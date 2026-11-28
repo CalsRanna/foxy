@@ -270,6 +270,10 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
   Widget _buildLeftBar() {
     final colors = ShadTheme.of(context).colorScheme;
     final expanded = _sidebarExpanded;
+    // Read here rather than inside LayoutBuilder: SignalBuilder only tracks
+    // signals read during build, so a read during layout would never rebuild
+    // the sidebar when the active menu changes.
+    final activeMenu = routerFacade.activeMenu;
     final menus = _menus;
     final bottomSet = const {RouterMenu.agent, RouterMenu.setting};
     final topMenus = menus.where((m) => !bottomSet.contains(m)).toList();
@@ -329,13 +333,13 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
 
             final bottomWidgets = <Widget>[
               if (bottomMenus.contains(RouterMenu.agent))
-                _buildLeftBarTile(RouterMenu.agent, showLabels),
+                _buildLeftBarTile(RouterMenu.agent, showLabels, activeMenu),
               _SidebarToggleTile(
                 expanded: showLabels,
                 onPressed: _toggleSidebarExpanded,
               ),
               if (bottomMenus.contains(RouterMenu.setting))
-                _buildLeftBarTile(RouterMenu.setting, showLabels),
+                _buildLeftBarTile(RouterMenu.setting, showLabels, activeMenu),
             ];
 
             return Column(
@@ -350,7 +354,10 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                       mainAxisSize: MainAxisSize.min,
                       spacing: 4,
                       children: topMenus
-                          .map((menu) => _buildLeftBarTile(menu, showLabels))
+                          .map(
+                            (menu) =>
+                                _buildLeftBarTile(menu, showLabels, activeMenu),
+                          )
                           .toList(),
                     ),
                   ),
@@ -376,11 +383,10 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     );
   }
 
-  Widget _buildLeftBarTile(RouterMenu menu, bool expanded) {
-    final active = routerFacade.activeMenu == menu;
+  Widget _buildLeftBarTile(RouterMenu menu, bool expanded, RouterMenu active) {
     return _SidebarTile(
       menu: menu,
-      active: active,
+      active: active == menu,
       expanded: expanded,
       onPressed: () => routerFacade.navigateToMenu(menu),
     );

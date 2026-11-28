@@ -367,6 +367,55 @@ void main() {
     expect(routerFacade.activeMenu, RouterMenu.more);
   });
 
+  testWidgets('Sidebar highlights the active menu as navigation changes', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+
+    Color? iconColor(RouterMenu menu) =>
+        tester.widget<Icon>(find.byIcon(menu.icon)).color;
+
+    final activeColor = iconColor(RouterMenu.dashboard);
+    final inactiveColor = iconColor(RouterMenu.more);
+    expect(activeColor, isNot(inactiveColor));
+
+    await tester.tap(find.byIcon(RouterMenu.more.icon));
+    await tester.pumpAndSettle();
+
+    expect(iconColor(RouterMenu.more), activeColor);
+    expect(iconColor(RouterMenu.dashboard), inactiveColor);
+  });
+
+  testWidgets('Sidebar rebuilds its menu list when pinned features change', (
+    tester,
+  ) async {
+    final featureState = GetIt.instance.get<FeatureStateViewModel>();
+    await pumpApp(tester);
+
+    expect(find.byIcon(RouterMenu.talent.icon), findsNothing);
+
+    featureState.replaceFeatures([
+      FeatureEntity(
+        id: 1,
+        name: '天赋管理',
+        description: '管理职业天赋树',
+        icon: 'sparkles',
+        routerMenu: RouterMenu.talent.name,
+        isPinned: true,
+        createdAt: DateTime(2026),
+        updatedAt: DateTime(2026),
+      ),
+    ]);
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(RouterMenu.talent.icon), findsOneWidget);
+
+    featureState.replaceFeatures(const []);
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(RouterMenu.talent.icon), findsNothing);
+  });
+
   testWidgets(
     'Sidebar toggles between collapsed icon rail and expanded text mode',
     (tester) async {
