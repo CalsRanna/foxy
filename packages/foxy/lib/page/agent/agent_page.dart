@@ -50,7 +50,7 @@ class _AgentPageState extends State<AgentPage> {
   @override
   Widget build(BuildContext context) {
     final divider = VerticalDivider(
-      color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.2),
+      color: ShadTheme.of(context).colorScheme.border,
       thickness: 1,
       width: 1,
     );

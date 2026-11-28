@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:window_manager/window_manager.dart';
 
 class WindowButton extends StatefulWidget {
@@ -9,33 +9,97 @@ class WindowButton extends StatefulWidget {
   State<WindowButton> createState() => _WindowButtonState();
 }
 
+class _WindowActionButton extends StatefulWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onPressed;
+  final bool destructive;
+
+  const _WindowActionButton({
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    this.destructive = false,
+  });
+
+  @override
+  State<_WindowActionButton> createState() => _WindowActionButtonState();
+}
+
+class _WindowActionButtonState extends State<_WindowActionButton> {
+  var _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
+    final hoverBackground = widget.destructive
+        ? colors.destructive
+        : colors.accent;
+    // Match the target RGB with alpha 0 so AnimatedContainer fades cleanly
+    // without interpolating through transparent black.
+    final background = _hovered
+        ? hoverBackground
+        : hoverBackground.withValues(alpha: 0);
+    final foreground = _hovered && widget.destructive
+        ? colors.destructiveForeground
+        : _hovered
+        ? colors.foreground
+        : colors.mutedForeground;
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: Semantics(
+        button: true,
+        label: widget.label,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onPressed,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 100),
+            width: 32,
+            height: 32,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: background,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(widget.icon, size: 16, color: foreground),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _WindowButtonState extends State<WindowButton> with WindowListener {
   var isMaximized = false;
 
   @override
   Widget build(BuildContext context) {
-    var minimizeButton = IconButton(
-      onPressed: () => windowManager.minimize(),
-      icon: const Icon(LucideIcons.minus),
-      visualDensity: VisualDensity.compact,
-    );
-    var maximizeButton = IconButton(
-      onPressed: _toggleMaximize,
-      icon: Icon(isMaximized ? LucideIcons.copy : LucideIcons.maximize),
-      visualDensity: VisualDensity.compact,
-    );
-    var closeButton = IconButton(
-      onPressed: () => windowManager.close(),
-      icon: const Icon(LucideIcons.x),
-      visualDensity: VisualDensity.compact,
-    );
-    var row = Row(
+    return Row(
       mainAxisSize: MainAxisSize.min,
       spacing: 4,
-      children: [minimizeButton, maximizeButton, closeButton],
+      children: [
+        _WindowActionButton(
+          icon: LucideIcons.minus,
+          label: '最小化',
+          onPressed: () => windowManager.minimize(),
+        ),
+        _WindowActionButton(
+          icon: isMaximized ? LucideIcons.copy : LucideIcons.maximize,
+          label: isMaximized ? '还原' : '最大化',
+          onPressed: _toggleMaximize,
+        ),
+        _WindowActionButton(
+          icon: LucideIcons.x,
+          label: '关闭',
+          destructive: true,
+          onPressed: () => windowManager.close(),
+        ),
+      ],
     );
-    var iconThemeData = IconThemeData(size: 16);
-    return IconTheme(data: iconThemeData, child: row);
   }
 
   @override

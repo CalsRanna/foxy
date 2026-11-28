@@ -10,6 +10,7 @@ import 'package:foxy/page/scaffold/setup_wizard_dialog.dart';
 import 'package:foxy/page/setting/combined_export_dialog.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/router/router_menu.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/use_case/dbc/check_dbc_reminder_use_case.dart';
 import 'package:foxy/view_model/feature_state_view_model.dart';
 import 'package:foxy/view_model/setup_status_view_model.dart';
@@ -73,17 +74,14 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
     var rightColumnChildren = [
       SignalBuilder(builder: (_) => _buildBreadcrumb()),
       Expanded(child: AutoRouter()),
     ];
     final children = [
       SignalBuilder(builder: (_) => _buildLeftBar()),
-      VerticalDivider(
-        color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.2),
-        thickness: 1,
-        width: 1,
-      ),
+      VerticalDivider(color: colors.border, thickness: 1, width: 1),
       Expanded(child: Column(children: rightColumnChildren)),
     ];
     final topWorkspace = Row(
@@ -131,12 +129,20 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
   }
 
   Widget _buildBreadcrumb() {
+    final colors = ShadTheme.of(context).colorScheme;
     final nodes = routerFacade.path.value;
     var children = <Widget>[];
     for (var i = 0; i < nodes.length; i++) {
       final node = nodes[i];
       final isLast = i == nodes.length - 1;
-      var text = Text(node.label);
+      var text = Text(
+        node.label,
+        style: TextStyle(
+          fontSize: 13,
+          fontWeight: isLast ? FontWeight.w500 : FontWeight.w400,
+          color: isLast ? colors.foreground : colors.mutedForeground,
+        ),
+      );
       if (!isLast) {
         final index = i;
         var item = ShadBreadcrumbLink(
@@ -148,23 +154,25 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
         children.add(text);
       }
     }
-    var borderSide = BorderSide(
-      color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.2),
-    );
+    var borderSide = BorderSide(color: colors.border);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onPanStart: (details) {
         windowManager.startDragging();
       },
+      onDoubleTap: _toggleMaximize,
       child: Container(
-        decoration: BoxDecoration(border: Border(bottom: borderSide)),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          color: colors.card,
+          border: Border(bottom: borderSide),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         width: double.infinity,
         child: Row(
           children: [
             ShadBreadcrumb(children: children),
-            Spacer(),
-            WindowButton(),
+            const Spacer(),
+            const WindowButton(),
           ],
         ),
       ),
@@ -172,53 +180,77 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
   }
 
   Widget _buildLeftBar() {
-    var iconButtons = _menus.map(_buildLeftBarTile).toList();
-    var children = [
-      const SizedBox(height: 16),
-      Text('FOXY', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500)),
-      const SizedBox(height: 12),
-      ...iconButtons,
-    ];
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 8),
-      child: Column(mainAxisSize: MainAxisSize.min, children: children),
+    final colors = ShadTheme.of(context).colorScheme;
+    final menus = _menus;
+    final bottomSet = const {RouterMenu.agent, RouterMenu.setting};
+    final topMenus = menus.where((m) => !bottomSet.contains(m)).toList();
+    final bottomMenus = menus.where(bottomSet.contains).toList();
+
+    final brandMark = Container(
+      width: 36,
+      height: 36,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: colors.primary,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Text(
+        'F',
+        style: TextStyle(
+          color: colors.primaryForeground,
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+          height: 1,
+        ),
+      ),
+    );
+
+    return ColoredBox(
+      color: FoxyTheme.shellBackground,
+      child: SizedBox(
+        width: 60,
+        child: Column(
+          children: [
+            const SizedBox(height: 12),
+            brandMark,
+            const SizedBox(height: 12),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 4,
+                  children: topMenus.map(_buildLeftBarTile).toList(),
+                ),
+              ),
+            ),
+            if (bottomMenus.isNotEmpty) ...[
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 8,
+                ),
+                child: Divider(height: 1, thickness: 1, color: colors.border),
+              ),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 4,
+                children: bottomMenus.map(_buildLeftBarTile).toList(),
+              ),
+              const SizedBox(height: 12),
+            ],
+          ],
+        ),
+      ),
     );
   }
 
   Widget _buildLeftBarTile(RouterMenu menu) {
-    final colorScheme = Theme.of(context).colorScheme;
     final active = routerFacade.activeMenu == menu;
-    final backgroundColor = active ? colorScheme.primary : null;
-    final iconColor = active ? colorScheme.onPrimary : colorScheme.onSurface;
-    var padding = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Icon(
-        menu.icon,
-        size: 16,
-        color: iconColor,
-        semanticLabel: menu.label,
-      ),
-    );
-    var iconButton = IconButton(
+    return _SidebarTile(
+      menu: menu,
+      active: active,
       onPressed: () => routerFacade.navigateToMenu(menu),
-      icon: padding,
-      isSelected: active,
-      style: ButtonStyle(
-        backgroundColor: WidgetStatePropertyAll(backgroundColor),
-      ),
-    );
-    var tooltip = ShadTooltip(
-      anchor: const ShadAnchor(
-        childAlignment: Alignment.centerLeft,
-        overlayAlignment: Alignment.centerRight,
-        offset: Offset(8, 0),
-      ),
-      builder: (_) => Text(menu.label),
-      child: ShadGestureDetector(child: iconButton),
-    );
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: tooltip,
     );
   }
 
@@ -326,6 +358,15 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
       ),
     );
   }
+
+  Future<void> _toggleMaximize() async {
+    if (kIsWeb || Platform.isAndroid || Platform.isIOS) return;
+    if (await windowManager.isMaximized()) {
+      await windowManager.unmaximize();
+    } else {
+      await windowManager.maximize();
+    }
+  }
 }
 
 class _ShortcutManager {
@@ -366,5 +407,105 @@ class _ShortcutManager {
       exportActivator: _CombinedExportIntent(),
       saveActivator: _SaveIntent(),
     };
+  }
+}
+
+class _SidebarTile extends StatefulWidget {
+  final RouterMenu menu;
+  final bool active;
+  final VoidCallback onPressed;
+
+  const _SidebarTile({
+    required this.menu,
+    required this.active,
+    required this.onPressed,
+  });
+
+  @override
+  State<_SidebarTile> createState() => _SidebarTileState();
+}
+
+class _SidebarTileState extends State<_SidebarTile> {
+  var _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
+    final active = widget.active;
+    final hoverBackground = colors.foreground.withValues(alpha: 0.08);
+    final backgroundColor = active
+        ? colors.primary.withValues(alpha: 0.12)
+        : _hovered
+        ? hoverBackground
+        : hoverBackground.withValues(alpha: 0);
+    final iconColor = active
+        ? colors.primary
+        : _hovered
+        ? colors.foreground
+        : colors.mutedForeground;
+
+    final tile = SizedBox(
+      width: 60,
+      height: 38,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          if (active)
+            Positioned(
+              left: 0,
+              child: Container(
+                width: 3,
+                height: 18,
+                decoration: BoxDecoration(
+                  color: colors.primary,
+                  borderRadius: const BorderRadius.horizontal(
+                    right: Radius.circular(3),
+                  ),
+                ),
+              ),
+            ),
+          MouseRegion(
+            cursor: SystemMouseCursors.click,
+            onEnter: (_) => setState(() => _hovered = true),
+            onExit: (_) => setState(() => _hovered = false),
+            child: Semantics(
+              button: true,
+              selected: active,
+              label: widget.menu.label,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: widget.onPressed,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 120),
+                  width: 38,
+                  height: 38,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: backgroundColor,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Icon(
+                    widget.menu.icon,
+                    size: 17,
+                    color: iconColor,
+                    semanticLabel: widget.menu.label,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    return ShadTooltip(
+      anchor: const ShadAnchor(
+        childAlignment: Alignment.centerLeft,
+        overlayAlignment: Alignment.centerRight,
+        offset: Offset(6, 0),
+      ),
+      builder: (_) => Text(widget.menu.label),
+      child: ShadGestureDetector(child: tile),
+    );
   }
 }

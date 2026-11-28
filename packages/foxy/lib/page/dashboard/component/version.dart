@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/page/dashboard/component/foxy_card.dart';
+import 'package:foxy/theme/foxy_theme.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 class Version extends StatelessWidget {
   final String coreVersion;
@@ -17,17 +19,51 @@ class Version extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final children = [
-      Text('核心版本：$coreVersion'),
-      Text('核心修订版本：$revision'),
-      Text('数据库版本：$databaseVersion'),
-      Text('软件版本：$softwareVersion'),
+    final rows = [
+      _VersionRow(label: '核心版本', value: coreVersion),
+      _VersionRow(label: '核心修订', value: revision),
+      _VersionRow(label: '数据库版本', value: databaseVersion),
+      _VersionRow(label: '软件版本', value: softwareVersion),
     ];
-    final column = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: children,
+    return FoxyCard(
+      title: const Text('版本信息'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 10,
+          children: rows,
+        ),
+      ),
     );
-    final padding = Padding(padding: EdgeInsets.all(16.0), child: column);
-    return FoxyCard(title: const Text('版本信息'), child: padding);
+  }
+}
+
+class _VersionRow extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _VersionRow({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 2,
+      children: [
+        Text(
+          label,
+          style: TextStyle(color: colors.mutedForeground, fontSize: 12),
+        ),
+        SelectableText(
+          value.isEmpty ? '—' : value,
+          style: FoxyTheme.monoStyle.copyWith(
+            color: colors.foreground,
+            fontSize: 12.5,
+          ),
+        ),
+      ],
+    );
   }
 }

@@ -53,64 +53,129 @@ class FoxyFeatureCard extends StatefulWidget {
 }
 
 class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
+  static const _favoriteColor = Color(0xFFD97706);
+
+  var _hovered = false;
+
   @override
   Widget build(BuildContext context) {
-    final surface = Theme.of(context).colorScheme.surface;
+    final colors = ShadTheme.of(context).colorScheme;
+    final hoverSurface = colors.muted.withValues(alpha: 0.55);
 
     final child = GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: widget.onTap,
       onSecondaryTapDown: widget.onSecondaryTap != null
           ? (details) => widget.onSecondaryTap!(details.globalPosition)
           : null,
       child: widget.seamless
-          ? Container(
-              decoration: BoxDecoration(border: widget.border, color: surface),
+          ? AnimatedContainer(
+              duration: const Duration(milliseconds: 120),
+              decoration: BoxDecoration(
+                border: widget.border,
+                color: _hovered ? hoverSurface : colors.card,
+              ),
               padding: const EdgeInsets.all(16),
-              child: _buildContent(),
+              child: _buildContent(colors),
             )
-          : ShadCard(padding: const EdgeInsets.all(16), child: _buildContent()),
+          : ShadCard(
+              backgroundColor: _hovered ? hoverSurface : colors.card,
+              border: ShadBorder.all(
+                color: _hovered
+                    ? colors.primary.withValues(alpha: 0.4)
+                    : colors.border,
+                width: 1,
+              ),
+              padding: const EdgeInsets.all(16),
+              child: _buildContent(colors),
+            ),
     );
 
-    return MouseRegion(cursor: SystemMouseCursors.click, child: child);
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: child,
+    );
   }
 
-  Widget _buildContent() {
+  Widget _buildContent(ShadColorScheme colors) {
     final iconData =
         FoxyFeatureCard._featureIconMap[widget.feature.icon] ??
         LucideIcons.circleAlert;
-    final tag = Text(
-      widget.feature.category.toUpperCase(),
-      style: const TextStyle(
-        fontSize: 10,
-        fontWeight: FontWeight.w400,
-        height: 1.5,
+    final accent = _categoryAccent(widget.feature.category, colors);
+
+    final iconBadge = Container(
+      width: 36,
+      height: 36,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Icon(iconData, size: 18, color: accent),
+    );
+
+    final tag = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+      decoration: BoxDecoration(
+        color: colors.muted,
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Text(
+        widget.feature.category.toUpperCase(),
+        style: TextStyle(
+          color: colors.mutedForeground,
+          fontSize: 10,
+          fontWeight: FontWeight.w500,
+          height: 1.4,
+        ),
       ),
     );
+
     final titleColumn = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [Text(widget.feature.name), tag],
-    );
-    final title = Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      spacing: 16,
+      spacing: 4,
       children: [
-        Icon(iconData),
-        Expanded(child: titleColumn),
-        if (!widget.seamless && widget.feature.isPinned) Icon(LucideIcons.pin),
-        if (!widget.seamless && widget.feature.isFavorite)
-          Icon(LucideIcons.star),
+        Text(
+          widget.feature.name,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            color: colors.foreground,
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        tag,
       ],
     );
+
+    final title = Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      spacing: 12,
+      children: [
+        iconBadge,
+        Expanded(child: titleColumn),
+        if (!widget.seamless && widget.feature.isPinned)
+          Icon(LucideIcons.pin, size: 14, color: colors.primary),
+        if (!widget.seamless && widget.feature.isFavorite)
+          const Icon(LucideIcons.star, size: 14, color: _favoriteColor),
+      ],
+    );
+
     final descriptionStyle = TextStyle(
-      fontSize: 13,
-      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+      fontSize: 12.5,
+      height: 1.5,
+      color: colors.mutedForeground,
     );
     final lineHeight = _measureLineHeight(descriptionStyle);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 12,
       children: [
         title,
-        const SizedBox(height: 16),
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -128,6 +193,16 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
         ),
       ],
     );
+  }
+
+  Color _categoryAccent(String category, ShadColorScheme colors) {
+    return switch (category.toLowerCase()) {
+      'dbc' => const Color(0xFF4F46E5),
+      'world' => colors.primary,
+      'loot' => const Color(0xFFD97706),
+      'script' || 'ai' => const Color(0xFF0D9488),
+      _ => const Color(0xFF57534E),
+    };
   }
 
   /// The line height is determined by font metrics (ascent + descent + leading),

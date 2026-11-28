@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 class FoxyHeader extends StatelessWidget {
   final String title;
@@ -6,7 +7,18 @@ class FoxyHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const textStyle = TextStyle(fontWeight: FontWeight.bold, fontSize: 20);
-    return Text(title, style: textStyle);
+    final foreground = ShadTheme.maybeOf(context)?.colorScheme.foreground;
+    return Semantics(
+      header: true,
+      child: Text(
+        title,
+        style: TextStyle(
+          color: foreground,
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+          letterSpacing: -0.2,
+        ),
+      ),
+    );
   }
 }

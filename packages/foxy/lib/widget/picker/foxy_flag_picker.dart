@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
@@ -111,6 +112,7 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
             width: 160,
             cell: (_, flag) => Text(
               '0x${flag.value.toRadixString(16).toUpperCase().padLeft(8, '0')}',
+              style: FoxyTheme.monoStyle,
             ),
           ),
           FoxyTableColumn.flex(

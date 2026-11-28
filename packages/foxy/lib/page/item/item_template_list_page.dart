@@ -125,8 +125,7 @@ class _ItemTemplateListPageState extends State<ItemTemplateListPage>
         FoxyTableColumn.flex(
           label: '名称',
           cell: (context, item) {
-            final qualityColor =
-                ItemQualityColor.colors[item.quality] ?? Colors.black;
+            final qualityColor = ItemQualityColor.of(item.quality);
             return FoxyIconText(
               iconPath: item.inventoryIcon,
               name: item.displayName,

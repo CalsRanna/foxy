@@ -97,9 +97,9 @@ class _ItemExtendedCostListPageState extends State<ItemExtendedCostListPage>
         if (itemId == 0) {
           return Text(item.displayItemName(index));
         }
-        final qualityColor =
-            ItemQualityColor.colors[item.displayItemQuality(index)] ??
-            Colors.black;
+        final qualityColor = ItemQualityColor.of(
+          item.displayItemQuality(index),
+        );
         return FoxyIconText(
           iconPath: item.displayItemIcon(index),
           name: item.displayItemName(index),

@@ -115,32 +115,48 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final primary = colorScheme.primary;
-    final surfaceContainer = colorScheme.surfaceContainer;
-    final disabledColor = colorScheme.onSurface.withValues(alpha: 0.38);
+    final shadColors = ShadTheme.maybeOf(context)?.colorScheme;
+    final materialColors = Theme.of(context).colorScheme;
+    final primary = shadColors?.primary ?? materialColors.primary;
+    final hoverBg = shadColors?.accent ?? materialColors.surfaceContainer;
+    final disabledColor =
+        shadColors?.mutedForeground.withValues(alpha: 0.4) ??
+        materialColors.onSurface.withValues(alpha: 0.38);
 
     final isDisabled = widget.disabled;
     final color = isDisabled
         ? disabledColor
         : (widget.active || hovered)
         ? primary
-        : null;
+        : shadColors?.foreground;
 
     var iconTheme = IconTheme.merge(
-      data: IconThemeData(color: color),
+      data: IconThemeData(color: color, size: 15),
       child: widget.child,
     );
     var merge = DefaultTextStyle.merge(
-      style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.bold),
+      style: TextStyle(
+        color: color,
+        fontSize: 12,
+        fontWeight: widget.active ? FontWeight.w600 : FontWeight.w500,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      ),
       textAlign: TextAlign.center,
       child: iconTheme,
     );
+    final backgroundColor = widget.active
+        ? primary.withValues(alpha: 0.08)
+        : (!isDisabled && hovered)
+        ? hoverBg
+        : null;
     var boxDecoration = BoxDecoration(
-      border: Border.all(color: widget.active ? primary : Colors.transparent),
-      borderRadius: BorderRadius.circular(4),
-      color: (!isDisabled && hovered) ? surfaceContainer : null,
+      border: Border.all(
+        color: widget.active
+            ? primary.withValues(alpha: 0.6)
+            : Colors.transparent,
+      ),
+      borderRadius: BorderRadius.circular(6),
+      color: backgroundColor,
     );
     var container = Container(
       alignment: Alignment.center,

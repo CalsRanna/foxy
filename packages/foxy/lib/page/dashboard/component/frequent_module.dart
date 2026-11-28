@@ -3,6 +3,7 @@ import 'package:foxy/entity/feature_entity.dart';
 import 'package:foxy/page/dashboard/component/foxy_card.dart';
 import 'package:foxy/router/router_menu.dart';
 import 'package:foxy/widget/feature/foxy_feature_card.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Dashboard "frequent modules" grid. Receives only the already-filtered
 /// favorite list and depends on no ViewModel; filtering and reactivity are
@@ -34,8 +35,8 @@ class FrequentModuleComponent extends StatelessWidget {
       );
     }
 
-    final theme = Theme.of(context);
-    final outline = theme.colorScheme.outline.withValues(alpha: 0.2);
+    final colors = ShadTheme.of(context).colorScheme;
+    final outline = colors.border;
     final totalRows = (features.length + kTotalColumns - 1) ~/ kTotalColumns;
 
     final tiles = features.map((feature) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 class Welcome extends StatelessWidget {
   final int activityLogCount;
@@ -11,39 +12,90 @@ class Welcome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final avatar = ClipOval(
-      child: Image.asset(
-        'asset/image/icon.png',
-        fit: BoxFit.cover,
-        height: 80,
-        width: 80,
+    final colors = ShadTheme.of(context).colorScheme;
+    final avatar = Container(
+      width: 64,
+      height: 64,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(13),
+        child: Image.asset(
+          'asset/image/icon.png',
+          fit: BoxFit.cover,
+          height: 64,
+          width: 64,
+        ),
       ),
     );
-    const supportChildren = [
-      Text('欢迎使用Foxy！', style: TextStyle(fontSize: 20)),
-      Text('支持 Azeroth | 3.3.5 12340 | Mysql 8.x'),
-    ];
-    const support = Column(
+    final support = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: supportChildren,
+      spacing: 4,
+      children: [
+        Text(
+          '欢迎使用 Foxy！',
+          style: TextStyle(
+            color: colors.foreground,
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        Text(
+          '支持 AzerothCore · 3.3.5 (12340) · MySQL 8.x',
+          style: TextStyle(color: colors.mutedForeground, fontSize: 13),
+        ),
+      ],
     );
-    var module = Column(
+
+    return ShadCard(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      child: Row(
+        spacing: 16,
+        children: [
+          avatar,
+          support,
+          const Spacer(),
+          _StatBlock(label: '模块数', value: '$featureCount'),
+          SizedBox(
+            height: 32,
+            child: VerticalDivider(color: colors.border, thickness: 1),
+          ),
+          _StatBlock(label: '使用次数', value: '$activityLogCount'),
+        ],
+      ),
+    );
+  }
+}
+
+class _StatBlock extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _StatBlock({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
-      children: [Text('模块数'), Text('$featureCount')],
+      spacing: 2,
+      children: [
+        Text(
+          label,
+          style: TextStyle(color: colors.mutedForeground, fontSize: 12),
+        ),
+        Text(
+          value,
+          style: TextStyle(
+            color: colors.foreground,
+            fontSize: 22,
+            fontWeight: FontWeight.w600,
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
+        ),
+      ],
     );
-    var count = Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [Text('使用次数'), Text('$activityLogCount')],
-    );
-    final children = [
-      avatar,
-      const SizedBox(width: 16),
-      support,
-      const Spacer(),
-      module,
-      const SizedBox(width: 16),
-      count,
-    ];
-    return Row(children: children);
   }
 }

@@ -14,7 +14,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// page (raw BLP format); the app ships no icons. Missing or
 /// client-nonexistent icons show a placeholder. Caching, deduplication and
 /// texture lifetime are managed by the framework's [ImageCache]; a
-/// `loading` frame shows a blank square.
+/// `loading` frame shows a muted square.
 class FoxyGameAssetIcon extends StatelessWidget {
   /// Raw DBC icon path (backslashes, case-insensitive; may carry an
   /// `interface/icons` prefix).
@@ -27,19 +27,37 @@ class FoxyGameAssetIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final shadColors = ShadTheme.maybeOf(context)?.colorScheme;
+    final placeholderBg =
+        shadColors?.muted ?? Theme.of(context).colorScheme.surfaceContainer;
+    final placeholderIconColor =
+        shadColors?.mutedForeground.withValues(alpha: 0.6) ??
+        Theme.of(context).disabledColor;
+
     return Image(
       image: FoxyBlpIconProvider(rawPath: rawPath),
       width: size,
       height: size,
       fit: BoxFit.cover,
       frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
-        return frame == null ? SizedBox.square(dimension: size) : child;
+        return frame == null
+            ? ColoredBox(
+                color: placeholderBg,
+                child: SizedBox.square(dimension: size),
+              )
+            : child;
       },
       errorBuilder: (context, error, stackTrace) {
-        return Icon(
-          LucideIcons.image,
-          size: size,
-          color: Theme.of(context).disabledColor,
+        return Container(
+          width: size,
+          height: size,
+          color: placeholderBg,
+          alignment: Alignment.center,
+          child: Icon(
+            LucideIcons.image,
+            size: size * 0.48,
+            color: placeholderIconColor,
+          ),
         );
       },
     );

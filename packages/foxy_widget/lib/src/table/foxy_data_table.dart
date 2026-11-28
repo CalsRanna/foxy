@@ -127,8 +127,8 @@ class FoxyTableColumn<T> {
 class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
   static const _doubleTapTimeout = Duration(milliseconds: 300);
 
-  /// Row height, matching ShadTable's default row height.
-  static const _rowHeight = 48.0;
+  /// Compact desktop row height balancing scan density and icon room.
+  static const _rowHeight = 42.0;
 
   // Double-tap detection state.
   int? _lastTappedRow;
@@ -164,24 +164,35 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
         final remaining = max(120.0, constraints.maxWidth - fixedTotal);
         final rows = widget.rows;
 
+        final colorScheme = ShadTheme.of(context).colorScheme;
+        final headerTextStyle = TextStyle(
+          color: colorScheme.mutedForeground,
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+        );
+
         Widget table = ShadTable(
           builder: (context, vicinity) {
             final row = vicinity.row;
             if (row < 0 || row >= rows.length) {
-              return const ShadTableCell(child: SizedBox());
+              return const ShadTableCell(height: _rowHeight, child: SizedBox());
             }
             return ShadTableCell(
+              height: _rowHeight,
               child: columns[vicinity.column].cell(context, rows[row]),
             );
           },
           columnCount: columns.length,
           rowCount: rows.length,
+          rowSpanExtent: (_) => const FixedTableSpanExtent(_rowHeight),
           header: (context, column) {
             final headerCell = columns[column].headerCell;
             if (headerCell != null) return headerCell(context);
             final label = columns[column].label;
-            // Empty label → blank header cell (e.g. a checkbox column).
+            // Empty label -> blank header cell (e.g. a checkbox column).
             return ShadTableCell.header(
+              height: _rowHeight,
+              style: headerTextStyle,
               child: label.isEmpty ? const SizedBox() : Text(label),
             );
           },
@@ -197,14 +208,28 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
           onRowTap: _handleRowTap,
           onRowSecondaryTapDown: _handleRowSecondaryTapDown,
           rowSpanBackgroundDecoration: (row) {
+            if (row == 0) {
+              return TableSpanDecoration(
+                color: colorScheme.muted.withValues(alpha: 0.65),
+                border: TableSpanBorder(
+                  trailing: BorderSide(color: colorScheme.border),
+                ),
+              );
+            }
             final keyOf = widget.keyOf;
             final selectedKey = widget.selectedKey;
             if (keyOf == null || selectedKey == null) return null;
             final dataRow = row - 1; // header occupies row 0
             if (dataRow < 0 || dataRow >= rows.length) return null;
             if (keyOf(rows[dataRow]) == selectedKey) {
+              final isLast = dataRow == rows.length - 1;
               return TableSpanDecoration(
-                color: ShadTheme.of(context).colorScheme.accent,
+                color: colorScheme.primary.withValues(alpha: 0.08),
+                border: TableSpanBorder(
+                  trailing: isLast
+                      ? BorderSide.none
+                      : BorderSide(color: colorScheme.border),
+                ),
               );
             }
             return null;

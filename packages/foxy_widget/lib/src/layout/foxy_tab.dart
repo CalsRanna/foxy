@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_widget/src/layout/foxy_lazy_indexed_stack.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 class FoxyTab extends StatefulWidget {
   final List<Widget> tabs;
@@ -22,20 +23,23 @@ class _FoxyTabIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final primary = colorScheme.primary;
-    var border = Border(bottom: BorderSide(color: primary, width: 2));
-    var boxDecoration = BoxDecoration(border: border);
+    final primary =
+        ShadTheme.maybeOf(context)?.colorScheme.primary ??
+        Theme.of(context).colorScheme.primary;
     return AnimatedContainer(
-      decoration: boxDecoration,
-      duration: Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+      height: 2,
       width: width,
+      decoration: BoxDecoration(
+        color: primary,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(2)),
+      ),
     );
   }
 }
 
-class _FoxyTabItem extends StatelessWidget {
+class _FoxyTabItem extends StatefulWidget {
   final bool active;
   final bool disabled;
   final void Function()? onTap;
@@ -49,30 +53,55 @@ class _FoxyTabItem extends StatelessWidget {
   });
 
   @override
+  State<_FoxyTabItem> createState() => _FoxyTabItemState();
+}
+
+class _FoxyTabItemState extends State<_FoxyTabItem> {
+  var _hovered = false;
+
+  @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final primary = colorScheme.primary;
-    final disabledColor = colorScheme.outline.withValues(alpha: 0.5);
+    final shadColors = ShadTheme.maybeOf(context)?.colorScheme;
+    final materialColors = Theme.of(context).colorScheme;
+    final primary = shadColors?.primary ?? materialColors.primary;
+    final foreground = shadColors?.foreground ?? materialColors.onSurface;
+    final mutedForeground =
+        shadColors?.mutedForeground ??
+        materialColors.onSurface.withValues(alpha: 0.65);
+    final disabledColor =
+        shadColors?.mutedForeground.withValues(alpha: 0.4) ??
+        materialColors.outline.withValues(alpha: 0.5);
+
+    final color = widget.disabled
+        ? disabledColor
+        : widget.active
+        ? primary
+        : _hovered
+        ? foreground
+        : mutedForeground;
+
     final textStyle = TextStyle(
-      color: disabled ? disabledColor : (active ? primary : null),
+      color: color,
+      fontSize: 13,
+      fontWeight: widget.active ? FontWeight.w600 : FontWeight.w500,
     );
-    var container = Container(
+    final container = Container(
       alignment: Alignment.center,
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: DefaultTextStyle.merge(style: textStyle, child: child),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: DefaultTextStyle.merge(style: textStyle, child: widget.child),
     );
-    if (disabled) {
+    if (widget.disabled) {
       return container;
     }
-    var gestureDetector = GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: container,
-    );
     return MouseRegion(
       cursor: SystemMouseCursors.click,
-      child: gestureDetector,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onTap,
+        child: container,
+      ),
     );
   }
 }
@@ -88,11 +117,11 @@ class _FoxyTabState extends State<FoxyTab> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final outline = colorScheme.outline;
+    final borderColor =
+        ShadTheme.maybeOf(context)?.colorScheme.border ??
+        Theme.of(context).colorScheme.outline.withValues(alpha: 0.2);
     var boxDecoration = BoxDecoration(
-      border: Border(bottom: BorderSide(color: outline.withValues(alpha: 0.2))),
+      border: Border(bottom: BorderSide(color: borderColor)),
     );
     final children = List.generate(widget.tabs.length, _buildItem);
     var listView = ListView(

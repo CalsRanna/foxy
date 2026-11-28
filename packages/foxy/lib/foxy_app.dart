@@ -1,7 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:foxy/router/router.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class FoxyApp extends StatelessWidget {
@@ -9,17 +8,11 @@ class FoxyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var shadSonnerTheme = ShadSonnerTheme(alignment: Alignment.topCenter);
-    var family = Platform.isWindows ? 'Microsoft YaHei UI' : null;
-    var shadTextTheme = ShadTextTheme(family: family);
-    var shadThemeData = ShadThemeData(
-      sonnerTheme: shadSonnerTheme,
-      textTheme: shadTextTheme,
-    );
     return ShadApp.router(
       debugShowCheckedModeBanner: false,
       routerConfig: FoxyRouter.router.config(),
-      theme: shadThemeData,
+      theme: FoxyTheme.light(),
+      materialThemeBuilder: FoxyTheme.materialTheme,
     );
   }
 }

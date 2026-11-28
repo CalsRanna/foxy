@@ -35,7 +35,7 @@ class Trend extends StatelessWidget {
     final children = <Widget>[];
     for (var i = 0; i < activities.length; i++) {
       if (i > 0) {
-        children.add(_Divider());
+        children.add(const _Divider());
       }
       children.add(_TrendItem(activity: activities[i]));
     }
@@ -55,12 +55,10 @@ class _Divider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final outline = colorScheme.outline;
+    final border = ShadTheme.of(context).colorScheme.border;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
-      child: Divider(color: outline.withValues(alpha: 0.2), height: 1),
+      child: Divider(color: border, height: 1, thickness: 1),
     );
   }
 }
@@ -73,6 +71,10 @@ class _TrendItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
+    final colors = theme.colorScheme;
+    final actionColor = ActivityLogPresentation.actionColor(
+      activity.actionType,
+    );
 
     final changes = activity.details?.fieldCount ?? 0;
     final summary = [
@@ -87,10 +89,19 @@ class _TrendItem extends StatelessWidget {
         context: context,
         builder: (_) => ActivityLogDetail(activity: activity),
       ),
-      leading: Icon(
-        ActivityLogPresentation.actionIcon(activity.actionType),
-        size: 14,
-        color: ActivityLogPresentation.actionColor(activity.actionType),
+      leading: Container(
+        width: 28,
+        height: 28,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: actionColor.withValues(alpha: 0.12),
+          borderRadius: BorderRadius.circular(6),
+        ),
+        child: Icon(
+          ActivityLogPresentation.actionIcon(activity.actionType),
+          size: 14,
+          color: actionColor,
+        ),
       ),
       title: Row(
         spacing: 8,
@@ -105,15 +116,17 @@ class _TrendItem extends StatelessWidget {
           Text(
             ActivityLogPresentation.timeAgo(activity.createdAt),
             style: theme.textTheme.muted.copyWith(
-              color: theme.colorScheme.mutedForeground,
+              color: colors.mutedForeground,
+              fontSize: 12,
+              fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
         ],
       ),
       trailing: Icon(
         LucideIcons.chevronRight,
-        size: 16,
-        color: theme.colorScheme.mutedForeground,
+        size: 15,
+        color: colors.mutedForeground,
       ),
     );
   }

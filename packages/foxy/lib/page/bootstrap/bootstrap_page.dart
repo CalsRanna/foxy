@@ -8,11 +8,13 @@ import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/page/bootstrap/bootstrap_simulator_form.dart';
 import 'package:foxy/page/bootstrap/bootstrap_window_header.dart';
 import 'package:foxy/router/router.gr.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/feature_state_view_model.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
 import 'package:foxy/view_model/workflow/bootstrap_workflow_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:get_it/get_it.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 @RoutePage()
@@ -82,7 +84,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
   }
 
   Widget _buildCoverPanel() {
-    final surfaceColor = Theme.of(context).colorScheme.surface;
+    final surfaceColor = ShadTheme.of(context).colorScheme.card;
     var image = _coverFile == null
         ? _buildAssetCover()
         : Image.file(
@@ -98,6 +100,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
     var linearGradient = LinearGradient(
       begin: Alignment.centerLeft,
       end: Alignment.centerRight,
+      stops: const [0.58, 1.0],
       colors: [Colors.transparent, surfaceColor],
     );
     var boxDecoration = BoxDecoration(gradient: linearGradient);
@@ -110,12 +113,23 @@ class _BootstrapPageState extends State<BootstrapPage> {
   }
 
   Widget _buildInformationPanel() {
+    final colors = ShadTheme.of(context).colorScheme;
     var column = Column(
       mainAxisAlignment: MainAxisAlignment.end,
-      children: [SignalBuilder(builder: (_) => Text(viewModel.version.value))],
+      children: [
+        SignalBuilder(
+          builder: (_) => Text(
+            viewModel.version.value,
+            style: FoxyTheme.monoStyle.copyWith(
+              fontSize: 12,
+              color: colors.mutedForeground,
+            ),
+          ),
+        ),
+      ],
     );
     return Container(
-      color: Theme.of(context).colorScheme.surface,
+      color: colors.card,
       height: double.infinity,
       padding: const EdgeInsets.all(16),
       width: double.infinity,

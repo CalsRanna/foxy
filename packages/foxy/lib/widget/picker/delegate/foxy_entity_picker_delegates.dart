@@ -2236,7 +2236,7 @@ class FoxyEntityPickerDelegates {
       FoxyEntityPickerColumn(
         header: '名称',
         cell: (BriefItemTemplateEntity t) {
-          final color = ItemQualityColor.colors[t.quality] ?? Colors.white;
+          final color = ItemQualityColor.of(t.quality);
           return FoxyIconText(
             iconPath: t.inventoryIcon,
             name: t.displayName,
