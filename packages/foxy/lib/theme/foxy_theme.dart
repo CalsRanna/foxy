@@ -1,28 +1,44 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:foxy/model/theme/foxy_theme_mode.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Application-wide visual design tokens and theme builders.
 ///
 /// Palette derives from the Foxy brand mark: warm fox-orange accent paired
 /// with warm stone neutrals and a three-tier surface hierarchy (shell chrome,
-/// canvas background, and crisp white content cards).
+/// canvas background, and elevated content cards).
 abstract final class FoxyTheme {
-  /// Subtle warm tint for navigation chrome (sidebar and header strip).
+  /// Subtle warm tint for light navigation chrome (sidebar and header strip).
   static const shellBackground = Color(0xFFF3F1EF);
 
-  /// Warm off-white workspace canvas behind elevated cards.
+  /// Warm off-white workspace canvas behind elevated cards in light mode.
   static const canvasBackground = Color(0xFFF8F7F6);
 
-  /// Pure white surface for cards, tables, dialogs, and form panels.
+  /// Pure white surface for cards, tables, dialogs, and form panels in light mode.
   static const cardSurface = Color(0xFFFFFFFF);
 
-  /// Brand accent derived from the Foxy fox emblem.
+  /// Brand accent derived from the Foxy fox emblem for light mode.
   static const brandPrimary = Color(0xFFE4601E);
 
-  /// Subtle warm border shared across dividers, cards, and inputs.
+  /// Subtle warm border shared across dividers, cards, and inputs in light mode.
   static const borderColor = Color(0xFFE6E2DE);
+
+  /// Deep warm stone background for dark navigation chrome.
+  static const darkShellBackground = Color(0xFF141211);
+
+  /// Warm stone workspace canvas behind elevated cards in dark mode.
+  static const darkCanvasBackground = Color(0xFF1A1716);
+
+  /// Elevated warm charcoal surface for cards, tables, dialogs, and form panels.
+  static const darkCardSurface = Color(0xFF231F1E);
+
+  /// Brighter fox-orange brand accent tuned for contrast on dark surfaces.
+  static const darkBrandPrimary = Color(0xFFF07332);
+
+  /// Subtle warm stone border shared across dividers, cards, and inputs in dark mode.
+  static const darkBorderColor = Color(0xFF332E2B);
 
   /// Cross-platform monospace font stack for IDs, hex flags, and diffs.
   static const monospaceFallback = [
@@ -61,40 +77,49 @@ abstract final class FoxyTheme {
     selection: Color(0xFFFDD8C2),
   );
 
-  /// Builds the primary light [ShadThemeData].
-  static ShadThemeData light() {
-    final family = Platform.isWindows ? 'Segoe UI' : null;
-    final fallback = Platform.isWindows ? const ['Microsoft YaHei UI'] : null;
-    final baseTextTheme = ShadTextTheme(family: family);
-    final textTheme = fallback == null
-        ? baseTextTheme
-        : baseTextTheme.apply(fontFamilyFallback: fallback);
+  static const _darkColorScheme = ShadColorScheme(
+    background: darkCanvasBackground,
+    foreground: Color(0xFFF5F3F1),
+    card: darkCardSurface,
+    cardForeground: Color(0xFFF5F3F1),
+    popover: Color(0xFF272321),
+    popoverForeground: Color(0xFFF5F3F1),
+    primary: darkBrandPrimary,
+    primaryForeground: Color(0xFFFFFFFF),
+    secondary: Color(0xFF2C2725),
+    secondaryForeground: Color(0xFFE7E3DF),
+    muted: Color(0xFF2C2725),
+    mutedForeground: Color(0xFFA69E98),
+    accent: Color(0xFF312C29),
+    accentForeground: Color(0xFFF5F3F1),
+    destructive: Color(0xFFEF4444),
+    destructiveForeground: Color(0xFFFFFFFF),
+    border: darkBorderColor,
+    input: Color(0xFF3D3734),
+    ring: darkBrandPrimary,
+    selection: Color(0xFF5C2D14),
+  );
 
-    return ShadThemeData(
-      brightness: Brightness.light,
-      colorScheme: _lightColorScheme,
-      radius: const BorderRadius.all(Radius.circular(8)),
-      sonnerTheme: const ShadSonnerTheme(alignment: Alignment.topCenter),
-      textTheme: textTheme,
-      cardTheme: ShadCardTheme(
-        backgroundColor: _lightColorScheme.card,
-        radius: const BorderRadius.all(Radius.circular(10)),
-        border: ShadBorder.all(color: _lightColorScheme.border, width: 1),
-        shadows: const [
-          BoxShadow(
-            color: Color(0x0A1A1716),
-            blurRadius: 6,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
-    );
-  }
+  /// Builds the dark [ShadThemeData].
+  static ShadThemeData dark() => _buildTheme(
+    brightness: Brightness.dark,
+    colorScheme: _darkColorScheme,
+    cardShadowColor: const Color(0x33000000),
+  );
+
+  /// Builds the primary light [ShadThemeData].
+  static ShadThemeData light() => _buildTheme(
+    brightness: Brightness.light,
+    colorScheme: _lightColorScheme,
+    cardShadowColor: const Color(0x0A1A1716),
+  );
 
   /// Aligns the underlying Material [ThemeData] with [FoxyTheme] tokens so
   /// Material widgets (Scaffold, IconButton, Divider) match shadcn_ui.
   static ThemeData materialTheme(BuildContext context, ThemeData base) {
-    final colors = _lightColorScheme;
+    final colors = base.brightness == Brightness.dark
+        ? _darkColorScheme
+        : _lightColorScheme;
     return base.copyWith(
       scaffoldBackgroundColor: colors.background,
       canvasColor: colors.card,
@@ -108,6 +133,55 @@ abstract final class FoxyTheme {
         outline: colors.border,
         error: colors.destructive,
         onError: colors.destructiveForeground,
+      ),
+    );
+  }
+
+  /// Resolves the navigation chrome background for the active theme brightness.
+  static Color shellBackgroundOf(BuildContext context) {
+    return ShadTheme.of(context).brightness == Brightness.dark
+        ? darkShellBackground
+        : shellBackground;
+  }
+
+  /// Maps persisted [FoxyThemeMode] preference to Flutter's [ThemeMode].
+  static ThemeMode toThemeMode(FoxyThemeMode mode) {
+    return switch (mode) {
+      FoxyThemeMode.system => ThemeMode.system,
+      FoxyThemeMode.light => ThemeMode.light,
+      FoxyThemeMode.dark => ThemeMode.dark,
+    };
+  }
+
+  static ShadThemeData _buildTheme({
+    required Brightness brightness,
+    required ShadColorScheme colorScheme,
+    required Color cardShadowColor,
+  }) {
+    final family = Platform.isWindows ? 'Segoe UI' : null;
+    final fallback = Platform.isWindows ? const ['Microsoft YaHei UI'] : null;
+    final baseTextTheme = ShadTextTheme(family: family);
+    final textTheme = fallback == null
+        ? baseTextTheme
+        : baseTextTheme.apply(fontFamilyFallback: fallback);
+
+    return ShadThemeData(
+      brightness: brightness,
+      colorScheme: colorScheme,
+      radius: const BorderRadius.all(Radius.circular(8)),
+      sonnerTheme: const ShadSonnerTheme(alignment: Alignment.topCenter),
+      textTheme: textTheme,
+      cardTheme: ShadCardTheme(
+        backgroundColor: colorScheme.card,
+        radius: const BorderRadius.all(Radius.circular(10)),
+        border: ShadBorder.all(color: colorScheme.border, width: 1),
+        shadows: [
+          BoxShadow(
+            color: cardShadowColor,
+            blurRadius: 6,
+            offset: const Offset(0, 1),
+          ),
+        ],
       ),
     );
   }

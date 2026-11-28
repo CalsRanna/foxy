@@ -5,9 +5,11 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/entity/feature_entity.dart';
 import 'package:foxy/infrastructure/config/config_util.dart';
 import 'package:foxy/infrastructure/dbc/dbc_sync_util.dart';
 import 'package:foxy/model/dbc/dbc_export_table.dart';
+import 'package:foxy/page/scaffold/quick_jump_dialog.dart';
 import 'package:foxy/page/scaffold/scaffold_page.dart';
 import 'package:foxy/page/setting/combined_export_dialog.dart';
 import 'package:foxy/repository/dbc_export_registry.dart';
@@ -299,6 +301,104 @@ void main() {
     await tester.pumpAndSettle();
     expect(GetIt.instance.get<RouterFacade>().activeMenu, RouterMenu.more);
   });
+
+  testWidgets('Ctrl/Cmd+K quick jump filters modules and navigates directly', (
+    tester,
+  ) async {
+    final featureState = GetIt.instance.get<FeatureStateViewModel>();
+    featureState.replaceFeatures([
+      FeatureEntity(
+        id: 1,
+        name: '天赋管理',
+        description: '管理职业天赋树',
+        icon: 'sparkles',
+        routerMenu: RouterMenu.talent.name,
+        isPinned: false,
+        createdAt: DateTime(2026),
+        updatedAt: DateTime(2026),
+      ),
+      FeatureEntity(
+        id: 2,
+        name: '生物模板',
+        description: '管理世界生物',
+        icon: 'pawPrint',
+        routerMenu: RouterMenu.creatureTemplate.name,
+        isPinned: true,
+        createdAt: DateTime(2026),
+        updatedAt: DateTime(2026),
+      ),
+    ]);
+
+    await pumpApp(tester);
+
+    final modifier = Platform.isMacOS
+        ? LogicalKeyboardKey.metaLeft
+        : LogicalKeyboardKey.controlLeft;
+    await tester.sendKeyDownEvent(modifier);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
+    await tester.sendKeyUpEvent(modifier);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(QuickJumpDialog), findsOneWidget);
+
+    // Pressing Ctrl/Cmd+K again while open does not stack another dialog.
+    await tester.sendKeyDownEvent(modifier);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
+    await tester.sendKeyUpEvent(modifier);
+    await tester.pumpAndSettle();
+    expect(find.byType(QuickJumpDialog), findsOneWidget);
+
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(QuickJumpDialog),
+        matching: find.byType(ShadInput),
+      ),
+      'talent',
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('天赋列表'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(QuickJumpDialog), findsNothing);
+    final routerFacade = GetIt.instance.get<RouterFacade>();
+    expect(routerFacade.path.value.last.menu, RouterMenu.talent);
+    expect(routerFacade.activeMenu, RouterMenu.more);
+  });
+
+  testWidgets(
+    'Sidebar toggles between collapsed icon rail and expanded text mode',
+    (tester) async {
+      await pumpApp(tester);
+
+      expect(find.text(RouterMenu.setting.label), findsNothing);
+      expect(find.text('FOXY'), findsNothing);
+
+      final agentY = tester.getCenter(find.byIcon(RouterMenu.agent.icon)).dy;
+      final toggleY = tester
+          .getCenter(find.byIcon(LucideIcons.panelLeftOpen))
+          .dy;
+      final settingY = tester
+          .getCenter(find.byIcon(RouterMenu.setting.icon))
+          .dy;
+      expect(toggleY, greaterThan(agentY));
+      expect(toggleY, lessThan(settingY));
+
+      await tester.tap(find.byIcon(LucideIcons.panelLeftOpen));
+      await tester.pumpAndSettle();
+
+      expect(find.text(RouterMenu.setting.label), findsOneWidget);
+      expect(find.text('FOXY'), findsOneWidget);
+      expect(find.text('收起'), findsOneWidget);
+
+      await tester.tap(find.byIcon(LucideIcons.panelLeftClose));
+      await tester.pumpAndSettle();
+
+      expect(find.text(RouterMenu.setting.label), findsNothing);
+      expect(find.text('FOXY'), findsNothing);
+    },
+  );
 }
 
 class _CombinedExportUseCase extends CombinedExportUseCase {

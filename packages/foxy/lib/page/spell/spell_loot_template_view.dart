@@ -230,14 +230,14 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
         // width like other loot tables.
         FoxyTableColumn.flex(
           label: '名称',
-          cell: (_, item) {
+          cell: (context, item) {
             final displayName = item.localeName.isNotEmpty
                 ? item.localeName
                 : item.itemName;
             return FoxyIconText(
               iconPath: item.icon,
               name: displayName,
-              nameColor: ItemQualityColor.of(item.quality),
+              nameColor: ItemQualityColor.ofContext(context, item.quality),
             );
           },
         ),

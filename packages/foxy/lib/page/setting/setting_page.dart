@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/infrastructure/config/config_util.dart';
 import 'package:foxy/infrastructure/database/database.dart';
+import 'package:foxy/model/theme/foxy_theme_mode.dart';
 import 'package:foxy/page/setting/agent_provider_dialog.dart';
 import 'package:foxy/page/setting/combined_export_dialog.dart';
 import 'package:foxy/page/setting/dbc_export_dialog.dart';
@@ -141,6 +142,7 @@ class _SettingPageState extends State<SettingPage> {
   bool _disconnecting = false;
   bool _editingAgentProvider = false;
   bool _savingLocale = false;
+  bool _savingThemeMode = false;
   final agentProviderConfig = GetIt.instance.get<AgentProviderConfigUseCase>();
   final setupViewModel = GetIt.instance.get<SetupStatusViewModel>();
   final importViewModel = GetIt.instance.get<DbcImportWorkflowViewModel>();
@@ -379,6 +381,17 @@ class _SettingPageState extends State<SettingPage> {
     return _SettingGroup(
       children: [
         SignalBuilder(
+          builder: (_) => _SettingItem(
+            title: SettingEntry.themeMode.title,
+            description: '选择界面外观，或跟随系统深浅色设置自动切换。',
+            trailing: _ThemeModeSelector(
+              value: stateViewModel.themeMode.value,
+              enabled: !_savingThemeMode,
+              onChanged: _setThemeMode,
+            ),
+          ),
+        ),
+        SignalBuilder(
           builder: (_) {
             final hasLocaleTables = stateViewModel.hasLocaleTables.value;
             return _SettingItem(
@@ -532,6 +545,22 @@ class _SettingPageState extends State<SettingPage> {
     }
   }
 
+  Future<void> _setThemeMode(FoxyThemeMode mode) async {
+    if (mode == stateViewModel.themeMode.value) return;
+    setState(() => _savingThemeMode = true);
+    try {
+      await GetIt.instance.get<ConfigUtil>().update({
+        FoxyStateViewModel.themeModeConfigKey: mode.configValue,
+      });
+      stateViewModel.setThemeMode(mode);
+    } catch (error) {
+      if (!mounted) return;
+      DialogUtil.instance.error('保存主题设置失败：${FoxyExceptions.message(error)}');
+    } finally {
+      if (mounted) setState(() => _savingThemeMode = false);
+    }
+  }
+
   Future<void> _showAgentProviderDialog() async {
     setState(() => _editingAgentProvider = true);
     try {
@@ -601,6 +630,63 @@ class _SettingPageState extends State<SettingPage> {
       context: context,
       barrierDismissible: false,
       builder: (context) => UpdateDialog(vm: updateViewModel),
+    );
+  }
+}
+
+class _ThemeModeSelector extends StatelessWidget {
+  final FoxyThemeMode value;
+  final bool enabled;
+  final ValueChanged<FoxyThemeMode> onChanged;
+
+  const _ThemeModeSelector({
+    required this.value,
+    required this.enabled,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: colors.muted,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: colors.border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 2,
+        children: FoxyThemeMode.values.map((mode) {
+          final selected = mode == value;
+          return Semantics(
+            button: true,
+            selected: selected,
+            label: mode.label,
+            child: ShadButton.ghost(
+              size: ShadButtonSize.sm,
+              height: 28,
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              backgroundColor: selected ? colors.card : Colors.transparent,
+              hoverBackgroundColor: selected
+                  ? colors.card
+                  : colors.foreground.withValues(alpha: 0.06),
+              foregroundColor: selected
+                  ? colors.foreground
+                  : colors.mutedForeground,
+              onPressed: enabled ? () => onChanged(mode) : null,
+              child: Text(
+                mode.label,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                ),
+              ),
+            ),
+          );
+        }).toList(),
+      ),
     );
   }
 }

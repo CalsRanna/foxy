@@ -225,7 +225,10 @@ class _MillingLootTemplateViewState extends State<MillingLootTemplateView>
         FoxyTableColumn.flex(
           label: '物品名称',
           cell: (context, loot) {
-            final qualityColor = ItemQualityColor.of(loot.itemQuality);
+            final qualityColor = ItemQualityColor.ofContext(
+              context,
+              loot.itemQuality,
+            );
             return loot.reference != 0
                 ? Text(
                     '关联掉落',

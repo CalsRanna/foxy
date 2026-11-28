@@ -92,12 +92,13 @@ class _ItemExtendedCostListPageState extends State<ItemExtendedCostListPage>
   ) {
     return FoxyTableColumn.flex(
       label: label,
-      cell: (_, item) {
+      cell: (context, item) {
         final itemId = index == 0 ? item.itemID0 : item.itemID1;
         if (itemId == 0) {
           return Text(item.displayItemName(index));
         }
-        final qualityColor = ItemQualityColor.of(
+        final qualityColor = ItemQualityColor.ofContext(
+          context,
           item.displayItemQuality(index),
         );
         return FoxyIconText(

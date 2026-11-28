@@ -122,7 +122,10 @@ class _ReferenceLootTemplateListPageState
         FoxyTableColumn.flex(
           label: '物品/行标识',
           cell: (context, template) {
-            final qualityColor = ItemQualityColor.of(template.itemQuality);
+            final qualityColor = ItemQualityColor.ofContext(
+              context,
+              template.itemQuality,
+            );
             if (template.reference != 0 || template.displayName.isEmpty) {
               return Text(
                 template.item.toString(),

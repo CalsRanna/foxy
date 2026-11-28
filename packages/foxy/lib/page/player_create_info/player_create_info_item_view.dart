@@ -120,10 +120,10 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
         ),
         FoxyTableColumn.flex(
           label: '物品名称',
-          cell: (_, item) => FoxyIconText(
+          cell: (context, item) => FoxyIconText(
             iconPath: item.itemIcon,
             name: item.displayName,
-            nameColor: ItemQualityColor.of(item.itemQuality),
+            nameColor: ItemQualityColor.ofContext(context, item.itemQuality),
           ),
         ),
         FoxyTableColumn.fixed(

@@ -8,6 +8,7 @@ enum SettingEntry {
   databaseConnection(SettingSection.environment, '数据库连接', '退出连接'),
   iconExtract(SettingSection.environment, '提取游戏图标', '提取'),
   localeTables(SettingSection.preferences, '使用独立本地化表'),
+  themeMode(SettingSection.preferences, '外观主题'),
   aiModel(SettingSection.preferences, 'AI 模型', '配置'),
   appUpdates(SettingSection.about, 'Foxy', '检查更新'),
   projectPage(SettingSection.about, '项目主页', '打开');

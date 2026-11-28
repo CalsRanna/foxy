@@ -109,8 +109,11 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
               ),
               FoxyTableColumn.flex(
                 label: '物品名称',
-                cell: (_, item) {
-                  final qualityColor = ItemQualityColor.of(item.itemQuality);
+                cell: (context, item) {
+                  final qualityColor = ItemQualityColor.ofContext(
+                    context,
+                    item.itemQuality,
+                  );
                   if (item.reference != 0) {
                     return Text(
                       '[${item.displayName}]',

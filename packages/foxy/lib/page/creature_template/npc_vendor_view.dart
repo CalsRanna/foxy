@@ -175,8 +175,11 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
         ),
         FoxyTableColumn.flex(
           label: '物品名称',
-          cell: (_, vendor) {
-            final qualityColor = ItemQualityColor.of(vendor.itemQuality);
+          cell: (context, vendor) {
+            final qualityColor = ItemQualityColor.ofContext(
+              context,
+              vendor.itemQuality,
+            );
             return FoxyIconText(
               iconPath: vendor.itemIcon,
               name: vendor.displayName,

@@ -508,10 +508,12 @@ class FoxyEntityPickerDelegates {
             header: '物品名',
             cell: (BriefReferenceLootTemplateEntity t) {
               if (t.reference != 0) return Text('引用 #${t.reference}');
-              return FoxyIconText(
-                iconPath: t.itemIcon,
-                name: t.displayName,
-                nameColor: ItemQualityColor.of(t.itemQuality),
+              return Builder(
+                builder: (context) => FoxyIconText(
+                  iconPath: t.itemIcon,
+                  name: t.displayName,
+                  nameColor: ItemQualityColor.ofContext(context, t.itemQuality),
+                ),
               );
             },
           ),
@@ -1786,10 +1788,15 @@ class FoxyEntityPickerDelegates {
             header: '物品名',
             cell: (BriefDisenchantLootTemplateEntity row) {
               if (row.reference != 0) return Text('引用 #${row.reference}');
-              return FoxyIconText(
-                iconPath: row.itemIcon,
-                name: row.displayName,
-                nameColor: ItemQualityColor.of(row.itemQuality),
+              return Builder(
+                builder: (context) => FoxyIconText(
+                  iconPath: row.itemIcon,
+                  name: row.displayName,
+                  nameColor: ItemQualityColor.ofContext(
+                    context,
+                    row.itemQuality,
+                  ),
+                ),
               );
             },
           ),
@@ -2235,14 +2242,13 @@ class FoxyEntityPickerDelegates {
       ),
       FoxyEntityPickerColumn(
         header: '名称',
-        cell: (BriefItemTemplateEntity t) {
-          final color = ItemQualityColor.of(t.quality);
-          return FoxyIconText(
+        cell: (BriefItemTemplateEntity t) => Builder(
+          builder: (context) => FoxyIconText(
             iconPath: t.inventoryIcon,
             name: t.displayName,
-            nameColor: color,
-          );
-        },
+            nameColor: ItemQualityColor.ofContext(context, t.quality),
+          ),
+        ),
       ),
       FoxyEntityPickerColumn(
         header: '物品等级',
@@ -2316,10 +2322,12 @@ class FoxyEntityPickerDelegates {
             header: '物品名',
             cell: (BriefCreatureLootTemplateEntity t) {
               if (t.reference != 0) return Text('引用 #${t.reference}');
-              return FoxyIconText(
-                iconPath: t.itemIcon,
-                name: t.displayName,
-                nameColor: ItemQualityColor.of(t.itemQuality),
+              return Builder(
+                builder: (context) => FoxyIconText(
+                  iconPath: t.itemIcon,
+                  name: t.displayName,
+                  nameColor: ItemQualityColor.ofContext(context, t.itemQuality),
+                ),
               );
             },
           ),
@@ -2353,10 +2361,12 @@ class FoxyEntityPickerDelegates {
             header: '物品名',
             cell: (BriefPickpocketingLootTemplateEntity t) {
               if (t.reference != 0) return Text('引用 #${t.reference}');
-              return FoxyIconText(
-                iconPath: t.itemIcon,
-                name: t.displayName,
-                nameColor: ItemQualityColor.of(t.itemQuality),
+              return Builder(
+                builder: (context) => FoxyIconText(
+                  iconPath: t.itemIcon,
+                  name: t.displayName,
+                  nameColor: ItemQualityColor.ofContext(context, t.itemQuality),
+                ),
               );
             },
           ),
@@ -2390,10 +2400,12 @@ class FoxyEntityPickerDelegates {
             header: '物品名',
             cell: (BriefSkinningLootTemplateEntity t) {
               if (t.reference != 0) return Text('引用 #${t.reference}');
-              return FoxyIconText(
-                iconPath: t.itemIcon,
-                name: t.displayName,
-                nameColor: ItemQualityColor.of(t.itemQuality),
+              return Builder(
+                builder: (context) => FoxyIconText(
+                  iconPath: t.itemIcon,
+                  name: t.displayName,
+                  nameColor: ItemQualityColor.ofContext(context, t.itemQuality),
+                ),
               );
             },
           ),
@@ -2426,10 +2438,12 @@ class FoxyEntityPickerDelegates {
             header: '物品名',
             cell: (BriefGameObjectLootTemplateEntity t) {
               if (t.reference != 0) return Text('引用 #${t.reference}');
-              return FoxyIconText(
-                iconPath: t.itemIcon,
-                name: t.displayName,
-                nameColor: ItemQualityColor.of(t.itemQuality),
+              return Builder(
+                builder: (context) => FoxyIconText(
+                  iconPath: t.itemIcon,
+                  name: t.displayName,
+                  nameColor: ItemQualityColor.ofContext(context, t.itemQuality),
+                ),
               );
             },
           ),

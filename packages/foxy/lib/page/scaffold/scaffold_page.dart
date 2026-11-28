@@ -4,7 +4,9 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:foxy/infrastructure/config/config_util.dart';
 import 'package:foxy/page/scaffold/dbc_reminder_dialog.dart';
+import 'package:foxy/page/scaffold/quick_jump_dialog.dart';
 import 'package:foxy/page/scaffold/server_dir_reminder_dialog.dart';
 import 'package:foxy/page/scaffold/setup_wizard_dialog.dart';
 import 'package:foxy/page/setting/combined_export_dialog.dart';
@@ -13,6 +15,7 @@ import 'package:foxy/router/router_menu.dart';
 import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/use_case/dbc/check_dbc_reminder_use_case.dart';
 import 'package:foxy/view_model/feature_state_view_model.dart';
+import 'package:foxy/view_model/foxy_state_view_model.dart';
 import 'package:foxy/view_model/setup_status_view_model.dart';
 import 'package:foxy/view_model/workflow/combined_export_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/dbc_export_workflow_view_model.dart';
@@ -58,12 +61,86 @@ class _NavigateSettingAction extends CallbackAction<_NavigateSettingIntent> {
 
 class _NavigateSettingIntent extends Intent {}
 
+class _QuickJumpIntent extends Intent {}
+
+class _QuickJumpTrigger extends StatefulWidget {
+  final VoidCallback onPressed;
+
+  const _QuickJumpTrigger({required this.onPressed});
+
+  @override
+  State<_QuickJumpTrigger> createState() => _QuickJumpTriggerState();
+}
+
+class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
+  var _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
+    final shortcutLabel = !kIsWeb && Platform.isMacOS ? '⌘K' : 'Ctrl+K';
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: Semantics(
+        button: true,
+        label: '快速跳转',
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onPressed,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 120),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: _hovered ? colors.accent : colors.muted,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: colors.border),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 8,
+              children: [
+                Icon(
+                  LucideIcons.search,
+                  size: 13,
+                  color: colors.mutedForeground,
+                ),
+                Text(
+                  '快速跳转',
+                  style: TextStyle(fontSize: 12, color: colors.mutedForeground),
+                ),
+                Text(
+                  shortcutLabel,
+                  style: FoxyTheme.monoStyle.copyWith(
+                    fontSize: 11,
+                    color: colors.mutedForeground,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _SaveIntent extends Intent {}
 
 class _ScaffoldPageState extends State<ScaffoldPage> {
+  static const _collapsedSidebarWidth = 60.0;
+  static const _expandedSidebarWidth = 188.0;
+
   final featureState = GetIt.instance.get<FeatureStateViewModel>();
   final setupViewModel = GetIt.instance.get<SetupStatusViewModel>();
   final routerFacade = GetIt.instance.get<RouterFacade>();
+  final FoxyStateViewModel? _stateViewModel =
+      GetIt.instance.isRegistered<FoxyStateViewModel>()
+      ? GetIt.instance.get<FoxyStateViewModel>()
+      : null;
+  var _localSidebarExpanded = false;
   Future<bool> Function()? _previousConfirmLeave;
 
   List<RouterMenu> get _menus => RouterMenu.sidebarMenus(
@@ -71,6 +148,9 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
       (feature) => RouterMenu.values.byName(feature.routerMenu),
     ),
   );
+
+  bool get _sidebarExpanded =>
+      _stateViewModel?.sidebarExpanded.value ?? _localSidebarExpanded;
 
   @override
   Widget build(BuildContext context) {
@@ -97,6 +177,12 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
         _CombinedExportIntent: CallbackAction<_CombinedExportIntent>(
           onInvoke: (_) {
             _showCombinedExportDialog();
+            return null;
+          },
+        ),
+        _QuickJumpIntent: CallbackAction<_QuickJumpIntent>(
+          onInvoke: (_) {
+            _showQuickJumpDialog();
             return null;
           },
         ),
@@ -169,9 +255,11 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         width: double.infinity,
         child: Row(
+          spacing: 8,
           children: [
             ShadBreadcrumb(children: children),
             const Spacer(),
+            _QuickJumpTrigger(onPressed: _showQuickJumpDialog),
             const WindowButton(),
           ],
         ),
@@ -181,6 +269,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
 
   Widget _buildLeftBar() {
     final colors = ShadTheme.of(context).colorScheme;
+    final expanded = _sidebarExpanded;
     final menus = _menus;
     final bottomSet = const {RouterMenu.agent, RouterMenu.setting};
     final topMenus = menus.where((m) => !bottomSet.contains(m)).toList();
@@ -189,67 +278,110 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     final brandMark = Container(
       width: 36,
       height: 36,
-      alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: colors.primary,
         borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: colors.border),
       ),
-      child: Text(
-        'F',
-        style: TextStyle(
-          color: colors.primaryForeground,
-          fontSize: 18,
-          fontWeight: FontWeight.w700,
-          height: 1,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(9),
+        child: Image.asset(
+          'asset/image/logo.png',
+          fit: BoxFit.cover,
+          width: 36,
+          height: 36,
         ),
       ),
     );
 
     return ColoredBox(
-      color: FoxyTheme.shellBackground,
-      child: SizedBox(
-        width: 60,
-        child: Column(
-          children: [
-            const SizedBox(height: 12),
-            brandMark,
-            const SizedBox(height: 12),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(vertical: 2),
-                child: Column(
+      color: FoxyTheme.shellBackgroundOf(context),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOutCubic,
+        width: expanded ? _expandedSidebarWidth : _collapsedSidebarWidth,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final showLabels = expanded && constraints.maxWidth >= 110;
+            final brandHeader = showLabels
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Row(
+                      spacing: 10,
+                      children: [
+                        brandMark,
+                        Expanded(
+                          child: Text(
+                            'FOXY',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: colors.foreground,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1.2,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                : brandMark;
+
+            final bottomWidgets = <Widget>[
+              if (bottomMenus.contains(RouterMenu.agent))
+                _buildLeftBarTile(RouterMenu.agent, showLabels),
+              _SidebarToggleTile(
+                expanded: showLabels,
+                onPressed: _toggleSidebarExpanded,
+              ),
+              if (bottomMenus.contains(RouterMenu.setting))
+                _buildLeftBarTile(RouterMenu.setting, showLabels),
+            ];
+
+            return Column(
+              children: [
+                const SizedBox(height: 12),
+                brandHeader,
+                const SizedBox(height: 12),
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(vertical: 2),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 4,
+                      children: topMenus
+                          .map((menu) => _buildLeftBarTile(menu, showLabels))
+                          .toList(),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
+                  child: Divider(height: 1, thickness: 1, color: colors.border),
+                ),
+                Column(
                   mainAxisSize: MainAxisSize.min,
                   spacing: 4,
-                  children: topMenus.map(_buildLeftBarTile).toList(),
+                  children: bottomWidgets,
                 ),
-              ),
-            ),
-            if (bottomMenus.isNotEmpty) ...[
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 8,
-                ),
-                child: Divider(height: 1, thickness: 1, color: colors.border),
-              ),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                spacing: 4,
-                children: bottomMenus.map(_buildLeftBarTile).toList(),
-              ),
-              const SizedBox(height: 12),
-            ],
-          ],
+                const SizedBox(height: 12),
+              ],
+            );
+          },
         ),
       ),
     );
   }
 
-  Widget _buildLeftBarTile(RouterMenu menu) {
+  Widget _buildLeftBarTile(RouterMenu menu, bool expanded) {
     final active = routerFacade.activeMenu == menu;
     return _SidebarTile(
       menu: menu,
       active: active,
+      expanded: expanded,
       onPressed: () => routerFacade.navigateToMenu(menu),
     );
   }
@@ -340,6 +472,20 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     );
   }
 
+  void _showQuickJumpDialog() {
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    DialogUtil.show<void>(
+      context: context,
+      builder: (_) => QuickJumpDialog(
+        features: featureState.allFeatures.value,
+        activeMenu: routerFacade.activeMenu,
+        onSelect: (menu, {parentMenu}) {
+          routerFacade.navigateToMenu(menu, parentMenu: parentMenu);
+        },
+      ),
+    );
+  }
+
   void _showServerDirReminderDialog() {
     DialogUtil.show(
       context: context,
@@ -365,6 +511,21 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
       await windowManager.unmaximize();
     } else {
       await windowManager.maximize();
+    }
+  }
+
+  void _toggleSidebarExpanded() {
+    final next = !_sidebarExpanded;
+    if (_stateViewModel case final vm?) {
+      vm.setSidebarExpanded(next);
+    } else {
+      setState(() => _localSidebarExpanded = next);
+    }
+    if (GetIt.instance.isRegistered<ConfigUtil>()) {
+      GetIt.instance
+          .get<ConfigUtil>()
+          .update({FoxyStateViewModel.sidebarExpandedConfigKey: next})
+          .catchError((Object _) {});
     }
   }
 }
@@ -395,6 +556,12 @@ class _ShortcutManager {
       shift: true,
       includeRepeats: false,
     );
+    final quickJumpActivator = SingleActivator(
+      LogicalKeyboardKey.keyK,
+      control: control,
+      meta: meta,
+      includeRepeats: false,
+    );
     final saveActivator = SingleActivator(
       LogicalKeyboardKey.keyS,
       control: control,
@@ -405,6 +572,7 @@ class _ShortcutManager {
       commaActivator: _NavigateSettingIntent(),
       keyQActivator: _ExitAppIntent(),
       exportActivator: _CombinedExportIntent(),
+      quickJumpActivator: _QuickJumpIntent(),
       saveActivator: _SaveIntent(),
     };
   }
@@ -413,11 +581,13 @@ class _ShortcutManager {
 class _SidebarTile extends StatefulWidget {
   final RouterMenu menu;
   final bool active;
+  final bool expanded;
   final VoidCallback onPressed;
 
   const _SidebarTile({
     required this.menu,
     required this.active,
+    required this.expanded,
     required this.onPressed,
   });
 
@@ -432,20 +602,21 @@ class _SidebarTileState extends State<_SidebarTile> {
   Widget build(BuildContext context) {
     final colors = ShadTheme.of(context).colorScheme;
     final active = widget.active;
+    final expanded = widget.expanded;
     final hoverBackground = colors.foreground.withValues(alpha: 0.08);
     final backgroundColor = active
         ? colors.primary.withValues(alpha: 0.12)
         : _hovered
         ? hoverBackground
         : hoverBackground.withValues(alpha: 0);
-    final iconColor = active
+    final foregroundColor = active
         ? colors.primary
         : _hovered
         ? colors.foreground
         : colors.mutedForeground;
 
     final tile = SizedBox(
-      width: 60,
+      width: double.infinity,
       height: 38,
       child: Stack(
         alignment: Alignment.center,
@@ -475,28 +646,67 @@ class _SidebarTileState extends State<_SidebarTile> {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: widget.onPressed,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 120),
-                  width: 38,
-                  height: 38,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: backgroundColor,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Icon(
-                    widget.menu.icon,
-                    size: 17,
-                    color: iconColor,
-                    semanticLabel: widget.menu.label,
-                  ),
-                ),
+                child: expanded
+                    ? Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 120),
+                          height: 38,
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          decoration: BoxDecoration(
+                            color: backgroundColor,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Row(
+                            spacing: 10,
+                            children: [
+                              Icon(
+                                widget.menu.icon,
+                                size: 17,
+                                color: foregroundColor,
+                              ),
+                              Expanded(
+                                child: Text(
+                                  widget.menu.label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: active
+                                        ? FontWeight.w600
+                                        : FontWeight.w500,
+                                    color: foregroundColor,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      )
+                    : AnimatedContainer(
+                        duration: const Duration(milliseconds: 120),
+                        width: 38,
+                        height: 38,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: backgroundColor,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Icon(
+                          widget.menu.icon,
+                          size: 17,
+                          color: foregroundColor,
+                          semanticLabel: widget.menu.label,
+                        ),
+                      ),
               ),
             ),
           ),
         ],
       ),
     );
+
+    if (expanded) return tile;
 
     return ShadTooltip(
       anchor: const ShadAnchor(
@@ -505,6 +715,117 @@ class _SidebarTileState extends State<_SidebarTile> {
         offset: Offset(6, 0),
       ),
       builder: (_) => Text(widget.menu.label),
+      child: ShadGestureDetector(child: tile),
+    );
+  }
+}
+
+class _SidebarToggleTile extends StatefulWidget {
+  final bool expanded;
+  final VoidCallback onPressed;
+
+  const _SidebarToggleTile({required this.expanded, required this.onPressed});
+
+  @override
+  State<_SidebarToggleTile> createState() => _SidebarToggleTileState();
+}
+
+class _SidebarToggleTileState extends State<_SidebarToggleTile> {
+  var _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
+    final expanded = widget.expanded;
+    final label = expanded ? '收起' : '展开';
+    final tooltipLabel = expanded ? '收起侧栏' : '展开侧栏';
+    final icon = expanded
+        ? LucideIcons.panelLeftClose
+        : LucideIcons.panelLeftOpen;
+    final hoverBackground = colors.foreground.withValues(alpha: 0.08);
+    final backgroundColor = _hovered
+        ? hoverBackground
+        : hoverBackground.withValues(alpha: 0);
+    final foregroundColor = _hovered
+        ? colors.foreground
+        : colors.mutedForeground;
+
+    final tile = SizedBox(
+      width: double.infinity,
+      height: 38,
+      child: Center(
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          onEnter: (_) => setState(() => _hovered = true),
+          onExit: (_) => setState(() => _hovered = false),
+          child: Semantics(
+            button: true,
+            label: tooltipLabel,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: widget.onPressed,
+              child: expanded
+                  ? Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 120),
+                        height: 38,
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        decoration: BoxDecoration(
+                          color: backgroundColor,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Row(
+                          spacing: 10,
+                          children: [
+                            Icon(icon, size: 17, color: foregroundColor),
+                            Expanded(
+                              child: Text(
+                                label,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500,
+                                  color: foregroundColor,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  : AnimatedContainer(
+                      duration: const Duration(milliseconds: 120),
+                      width: 38,
+                      height: 38,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: backgroundColor,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Icon(
+                        icon,
+                        size: 17,
+                        color: foregroundColor,
+                        semanticLabel: tooltipLabel,
+                      ),
+                    ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    if (expanded) return tile;
+
+    return ShadTooltip(
+      anchor: const ShadAnchor(
+        childAlignment: Alignment.centerLeft,
+        overlayAlignment: Alignment.centerRight,
+        offset: Offset(6, 0),
+      ),
+      builder: (_) => Text(tooltipLabel),
       child: ShadGestureDetector(child: tile),
     );
   }

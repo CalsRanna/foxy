@@ -74,6 +74,7 @@ class _TrendItem extends StatelessWidget {
     final colors = theme.colorScheme;
     final actionColor = ActivityLogPresentation.actionColor(
       activity.actionType,
+      brightness: theme.brightness,
     );
 
     final changes = activity.details?.fieldCount ?? 0;

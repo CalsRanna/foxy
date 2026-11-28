@@ -125,10 +125,10 @@ class _CurrencyTypeListPageState extends State<CurrencyTypeListPage>
         ),
         FoxyTableColumn.flex(
           label: '名称',
-          cell: (_, item) => FoxyIconText(
+          cell: (context, item) => FoxyIconText(
             iconPath: item.itemIcon,
             name: item.displayItemName,
-            nameColor: ItemQualityColor.of(item.itemQuality),
+            nameColor: ItemQualityColor.ofContext(context, item.itemQuality),
           ),
         ),
         FoxyTableColumn.fixed(

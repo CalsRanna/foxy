@@ -215,6 +215,7 @@ final class FindFoxyFeatureTool extends AgentTool {
         '点击「${entry.actionLabel}」，从已配置的客户端 MPQ 归档提取游戏图标。',
       SettingEntry.localeTables =>
         '打开「${entry.title}」开关，优先显示本地化表中的文本。检测到本地化表时可以使用。',
+      SettingEntry.themeMode => '在「${entry.title}」选择「跟随系统」「浅色」或「深色」切换界面外观。',
       SettingEntry.aiModel =>
         '在「${entry.title}」点击「${entry.actionLabel}」，填写服务商的 Base URL、模型名称和 API Key。',
       SettingEntry.appUpdates => '点击「${entry.actionLabel}」查看 Foxy 是否有新版本。',
@@ -235,6 +236,7 @@ final class FindFoxyFeatureTool extends AgentTool {
       ],
       SettingEntry.iconExtract => const ['游戏图标', '图标提取'],
       SettingEntry.localeTables => const ['本地化表', '翻译', '中文显示'],
+      SettingEntry.themeMode => const ['深色模式', '浅色模式', '跟随系统', '主题', '暗色模式'],
       SettingEntry.aiModel => const ['配置模型', '模型服务商', 'API Key'],
       SettingEntry.appUpdates => const ['应用更新'],
       SettingEntry.projectPage => const ['GitHub', '问题反馈'],

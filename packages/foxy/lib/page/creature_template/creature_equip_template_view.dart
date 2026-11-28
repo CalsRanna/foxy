@@ -176,34 +176,34 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
         ),
         FoxyTableColumn.flex(
           label: '主手武器',
-          cell: (_, equip) {
+          cell: (context, equip) {
             if (equip.itemID1 == 0) return Text(equip.displayName1);
             return FoxyIconText(
               iconPath: equip.icon1,
               name: equip.displayName1,
-              nameColor: ItemQualityColor.of(equip.quality1),
+              nameColor: ItemQualityColor.ofContext(context, equip.quality1),
             );
           },
         ),
         FoxyTableColumn.flex(
           label: '副手武器',
-          cell: (_, equip) {
+          cell: (context, equip) {
             if (equip.itemID2 == 0) return Text(equip.displayName2);
             return FoxyIconText(
               iconPath: equip.icon2,
               name: equip.displayName2,
-              nameColor: ItemQualityColor.of(equip.quality2),
+              nameColor: ItemQualityColor.ofContext(context, equip.quality2),
             );
           },
         ),
         FoxyTableColumn.flex(
           label: '远程武器',
-          cell: (_, equip) {
+          cell: (context, equip) {
             if (equip.itemID3 == 0) return Text(equip.displayName3);
             return FoxyIconText(
               iconPath: equip.icon3,
               name: equip.displayName3,
-              nameColor: ItemQualityColor.of(equip.quality3),
+              nameColor: ItemQualityColor.ofContext(context, equip.quality3),
             );
           },
         ),

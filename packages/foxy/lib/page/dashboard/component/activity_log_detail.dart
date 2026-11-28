@@ -375,6 +375,10 @@ class _FlagDiffView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final colors = theme.colorScheme;
+    final brightness = theme.brightness;
+    final addedColor = ActivityLogPresentation.addedColorFor(brightness);
+    final removedColor = ActivityLogPresentation.removedColorFor(brightness);
+    final chipAlpha = brightness == Brightness.dark ? 0.14 : 0.08;
 
     return Column(
       spacing: 6,
@@ -388,22 +392,18 @@ class _FlagDiffView extends StatelessWidget {
               (item) => _FlagChip(
                 marker: '+',
                 label: item.label,
-                markerColor: ActivityLogPresentation.addedColor,
+                markerColor: addedColor,
                 textColor: colors.foreground,
-                background: ActivityLogPresentation.addedColor.withValues(
-                  alpha: 0.08,
-                ),
+                background: addedColor.withValues(alpha: chipAlpha),
               ),
             ),
             ...diff.removed.map(
               (item) => _FlagChip(
                 marker: '-',
                 label: item.label,
-                markerColor: ActivityLogPresentation.removedColor,
+                markerColor: removedColor,
                 textColor: colors.mutedForeground,
-                background: ActivityLogPresentation.removedColor.withValues(
-                  alpha: 0.08,
-                ),
+                background: removedColor.withValues(alpha: chipAlpha),
               ),
             ),
           ],
@@ -505,16 +505,21 @@ class _MultilineDiffBlockState extends State<_MultilineDiffBlock> {
   }
 
   Widget _buildDiffLine(BuildContext context, ActivityDiffLine line) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final theme = ShadTheme.of(context);
+    final colors = theme.colorScheme;
+    final brightness = theme.brightness;
+    final addedColor = ActivityLogPresentation.addedColorFor(brightness);
+    final removedColor = ActivityLogPresentation.removedColorFor(brightness);
+    final tintAlpha = brightness == Brightness.dark ? 0.14 : 0.08;
     final (background, markerColor, textColor) = switch (line.marker) {
       '-' => (
-        ActivityLogPresentation.removedColor.withValues(alpha: 0.08),
-        ActivityLogPresentation.removedColor,
+        removedColor.withValues(alpha: tintAlpha),
+        removedColor,
         colors.foreground,
       ),
       '+' => (
-        ActivityLogPresentation.addedColor.withValues(alpha: 0.08),
-        ActivityLogPresentation.addedColor,
+        addedColor.withValues(alpha: tintAlpha),
+        addedColor,
         colors.foreground,
       ),
       _ => (Colors.transparent, colors.mutedForeground, colors.mutedForeground),

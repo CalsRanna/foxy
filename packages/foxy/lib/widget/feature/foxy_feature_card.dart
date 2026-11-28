@@ -59,7 +59,9 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final theme = ShadTheme.of(context);
+    final colors = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
     final hoverSurface = colors.muted.withValues(alpha: 0.55);
 
     final child = GestureDetector(
@@ -76,7 +78,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
                 color: _hovered ? hoverSurface : colors.card,
               ),
               padding: const EdgeInsets.all(16),
-              child: _buildContent(colors),
+              child: _buildContent(colors, isDark),
             )
           : ShadCard(
               backgroundColor: colors.card,
@@ -87,16 +89,18 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
                 width: 1,
               ),
               shadows: _hovered
-                  ? const [
+                  ? [
                       BoxShadow(
-                        color: Color(0x141A1716),
+                        color: isDark
+                            ? const Color(0x40000000)
+                            : const Color(0x141A1716),
                         blurRadius: 12,
-                        offset: Offset(0, 3),
+                        offset: const Offset(0, 3),
                       ),
                     ]
                   : null,
               padding: const EdgeInsets.all(16),
-              child: _buildContent(colors),
+              child: _buildContent(colors, isDark),
             ),
     );
 
@@ -108,11 +112,11 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
     );
   }
 
-  Widget _buildContent(ShadColorScheme colors) {
+  Widget _buildContent(ShadColorScheme colors, bool isDark) {
     final iconData =
         FoxyFeatureCard._featureIconMap[widget.feature.icon] ??
         LucideIcons.circleAlert;
-    final accent = _categoryAccent(widget.feature.category, colors);
+    final accent = _categoryAccent(widget.feature.category, colors, isDark);
 
     final iconBadge = Container(
       width: 36,
@@ -204,11 +208,11 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
     );
   }
 
-  Color _categoryAccent(String category, ShadColorScheme colors) {
+  Color _categoryAccent(String category, ShadColorScheme colors, bool isDark) {
     return switch (category.toLowerCase()) {
       'database' => colors.primary,
-      'dbc' => const Color(0xFF4F46E5),
-      _ => const Color(0xFF57534E),
+      'dbc' => isDark ? const Color(0xFF818CF8) : const Color(0xFF4F46E5),
+      _ => isDark ? colors.mutedForeground : const Color(0xFF57534E),
     };
   }
 

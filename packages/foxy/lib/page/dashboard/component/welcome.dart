@@ -13,23 +13,6 @@ class Welcome extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = ShadTheme.of(context).colorScheme;
-    final avatar = Container(
-      width: 64,
-      height: 64,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.border),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(13),
-        child: Image.asset(
-          'asset/image/icon.png',
-          fit: BoxFit.cover,
-          height: 64,
-          width: 64,
-        ),
-      ),
-    );
     final support = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 4,
@@ -54,7 +37,6 @@ class Welcome extends StatelessWidget {
       child: Row(
         spacing: 16,
         children: [
-          avatar,
           support,
           const Spacer(),
           _StatBlock(label: '模块数', value: '$featureCount'),

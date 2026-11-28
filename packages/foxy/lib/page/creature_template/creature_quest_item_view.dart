@@ -156,10 +156,13 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
         ),
         FoxyTableColumn.flex(
           label: '物品名称',
-          cell: (_, questItem) => FoxyIconText(
+          cell: (context, questItem) => FoxyIconText(
             iconPath: questItem.itemIcon,
             name: questItem.displayName,
-            nameColor: ItemQualityColor.of(questItem.itemQuality),
+            nameColor: ItemQualityColor.ofContext(
+              context,
+              questItem.itemQuality,
+            ),
           ),
         ),
         FoxyTableColumn.fixed(

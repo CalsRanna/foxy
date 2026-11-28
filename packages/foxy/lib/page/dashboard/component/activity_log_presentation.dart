@@ -49,15 +49,20 @@ final class ActivityFlagDiffItem {
 /// Shared visual tokens, semantic formatters, and diff helpers for dashboard
 /// activity logs.
 abstract final class ActivityLogPresentation {
-  /// Accent palette shared by the dashboard trend list and detail dialog.
-  ///
-  /// shadcn_ui exposes these hues through scheme constructors, and the app
-  /// ships a single light theme. Revisit when a dark palette is added.
-  static final _actionColors = <ActivityActionType, Color>{
+  /// Light-mode accent palette shared by the dashboard trend list and detail dialog.
+  static final _lightActionColors = <ActivityActionType, Color>{
     ActivityActionType.create: ShadGreenColorScheme.light().primary,
     ActivityActionType.update: ShadBlueColorScheme.light().primary,
     ActivityActionType.delete: ShadRedColorScheme.light().primary,
     ActivityActionType.copy: ShadOrangeColorScheme.light().primary,
+  };
+
+  /// Dark-mode accent palette tuned for contrast on dark surfaces.
+  static final _darkActionColors = <ActivityActionType, Color>{
+    ActivityActionType.create: ShadGreenColorScheme.dark().primary,
+    ActivityActionType.update: ShadBlueColorScheme.dark().primary,
+    ActivityActionType.delete: ShadRedColorScheme.dark().primary,
+    ActivityActionType.copy: ShadOrangeColorScheme.dark().primary,
   };
 
   /// Green accent used for inserted rows, added flags, and `+` diff lines.
@@ -164,7 +169,12 @@ abstract final class ActivityLogPresentation {
     'trainer_spell': '训练师法术',
   };
 
-  static Color actionColor(ActivityActionType type) => _actionColors[type]!;
+  static Color actionColor(
+    ActivityActionType type, {
+    Brightness brightness = Brightness.light,
+  }) => (brightness == Brightness.dark
+      ? _darkActionColors
+      : _lightActionColors)[type]!;
 
   static IconData actionIcon(ActivityActionType type) {
     return switch (type) {
@@ -174,6 +184,9 @@ abstract final class ActivityLogPresentation {
       ActivityActionType.copy => LucideIcons.copy,
     };
   }
+
+  static Color addedColorFor(Brightness brightness) =>
+      actionColor(ActivityActionType.create, brightness: brightness);
 
   /// Resolves generated [ColumnSemantics] for [table] and [column], tolerating
   /// optional `foxy.` prefixes and column casing differences.
@@ -330,6 +343,9 @@ abstract final class ActivityLogPresentation {
   /// Returns whether [value] represents an empty sentinel (`null` or `''`).
   static bool isEmptySentinel(Object? value) => value == null || value == '';
 
+  static Color removedColorFor(Brightness brightness) =>
+      actionColor(ActivityActionType.delete, brightness: brightness);
+
   /// Resolves a Chinese display name for a table or module identifier,
   /// returning null when no label is known.
   static String? tableDisplayName(String tableOrModule) {
@@ -360,6 +376,12 @@ abstract final class ActivityLogPresentation {
     final time = [local.hour, local.minute, local.second].map(_pad).join(':');
     return '$date $time';
   }
+
+  static Color updatedColorFor(Brightness brightness) =>
+      actionColor(ActivityActionType.update, brightness: brightness);
+
+  static Color warningColorFor(Brightness brightness) =>
+      actionColor(ActivityActionType.copy, brightness: brightness);
 
   static int? _asInt(Object? value) => switch (value) {
     final int number => number,

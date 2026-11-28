@@ -1,0 +1,180 @@
+import 'dart:io';
+
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/infrastructure/config/config_util.dart';
+import 'package:foxy/infrastructure/dbc/dbc_sync_util.dart';
+import 'package:foxy/model/dbc/dbc_export_table.dart';
+import 'package:foxy/model/theme/foxy_theme_mode.dart';
+import 'package:foxy/page/setting/setting_page.dart';
+import 'package:foxy/repository/dbc_export_registry.dart';
+import 'package:foxy/repository/locale_query_settings.dart';
+import 'package:foxy/router/setting_section.dart';
+import 'package:foxy/use_case/agent/agent_provider_config_use_case.dart';
+import 'package:foxy/use_case/combined/combined_export_use_case.dart';
+import 'package:foxy/use_case/dbc/export_dbc_use_case.dart';
+import 'package:foxy/use_case/dbc/import_dbc_use_case.dart';
+import 'package:foxy/use_case/game_asset/extract_game_icons_use_case.dart';
+import 'package:foxy/use_case/mpq/mpq_export_use_case.dart';
+import 'package:foxy/view_model/foxy_state_view_model.dart';
+import 'package:foxy/view_model/setup_status_view_model.dart';
+import 'package:foxy/view_model/update_view_model.dart';
+import 'package:foxy/view_model/workflow/combined_export_workflow_view_model.dart';
+import 'package:foxy/view_model/workflow/dbc_export_workflow_view_model.dart';
+import 'package:foxy/view_model/workflow/dbc_import_workflow_view_model.dart';
+import 'package:foxy/view_model/workflow/icon_extract_workflow_view_model.dart';
+import 'package:foxy/view_model/workflow/mpq_export_workflow_view_model.dart';
+import 'package:get_it/get_it.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late _MemoryConfigUtil config;
+  late FoxyStateViewModel stateVm;
+  late DbcImportWorkflowViewModel importVm;
+  late DbcExportWorkflowViewModel exportVm;
+  late MpqExportWorkflowViewModel mpqVm;
+  late CombinedExportWorkflowViewModel combinedVm;
+  late IconExtractWorkflowViewModel iconVm;
+
+  setUp(() async {
+    await GetIt.instance.reset();
+    config = _MemoryConfigUtil();
+    final sync = DbcSyncUtil();
+    final registry = _EmptyRegistry();
+
+    GetIt.instance.registerSingleton<ConfigUtil>(config);
+    GetIt.instance.registerSingleton(AgentProviderConfigUseCase(config));
+    GetIt.instance.registerSingleton(LocaleQuerySettings());
+    stateVm = FoxyStateViewModel();
+    GetIt.instance.registerSingleton(stateVm);
+
+    importVm = DbcImportWorkflowViewModel(
+      useCase: ImportDbcUseCase(configUtil: config, dbcSyncUtil: sync),
+      configUtil: config,
+    );
+    exportVm = DbcExportWorkflowViewModel(
+      useCase: ExportDbcUseCase(
+        registry: registry,
+        dbcSyncUtil: sync,
+        configUtil: config,
+      ),
+      configUtil: config,
+    );
+    mpqVm = MpqExportWorkflowViewModel(
+      useCase: MpqExportUseCase(
+        registry: registry,
+        dbcSyncUtil: sync,
+        configUtil: config,
+      ),
+      configUtil: config,
+    );
+    combinedVm = CombinedExportWorkflowViewModel(
+      useCase: _CombinedExportUseCase(),
+      configUtil: config,
+    );
+    iconVm = IconExtractWorkflowViewModel(
+      useCase: ExtractGameIconsUseCase(
+        configUtil: config,
+        outputDir: Directory.systemTemp.path,
+      ),
+      configUtil: config,
+    );
+    GetIt.instance.registerSingleton(importVm);
+    GetIt.instance.registerSingleton(exportVm);
+    GetIt.instance.registerSingleton(mpqVm);
+    GetIt.instance.registerSingleton(combinedVm);
+    GetIt.instance.registerSingleton(iconVm);
+    GetIt.instance.registerSingleton(SetupStatusViewModel(configUtil: config));
+    GetIt.instance.registerSingleton(UpdateViewModel());
+  });
+
+  tearDown(() async {
+    importVm.dispose();
+    exportVm.dispose();
+    mpqVm.dispose();
+    combinedVm.dispose();
+    iconVm.dispose();
+    await GetIt.instance.reset();
+  });
+
+  testWidgets('Preferences section switches and persists theme mode', (
+    tester,
+  ) async {
+    final router = RootStackRouter.build(
+      routes: [
+        NamedRouteDef(
+          name: 'SettingRoute',
+          path: '/',
+          builder: (_, _) => const Scaffold(
+            body: SettingPage(initialSection: SettingSection.preferences),
+          ),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    tester.view.physicalSize = const Size(1400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(ShadApp.router(routerConfig: router.config()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('外观主题'), findsOneWidget);
+    expect(find.text('跟随系统'), findsOneWidget);
+    expect(find.text('浅色'), findsOneWidget);
+    expect(find.text('深色'), findsOneWidget);
+
+    await tester.tap(find.text('深色'));
+    await tester.pumpAndSettle();
+    expect(stateVm.themeMode.value, FoxyThemeMode.dark);
+    expect(config.data['theme_mode'], 'dark');
+
+    await tester.tap(find.text('浅色'));
+    await tester.pumpAndSettle();
+    expect(stateVm.themeMode.value, FoxyThemeMode.light);
+    expect(config.data['theme_mode'], 'light');
+
+    await tester.tap(find.text('跟随系统'));
+    await tester.pumpAndSettle();
+    expect(stateVm.themeMode.value, FoxyThemeMode.system);
+    expect(config.data['theme_mode'], 'system');
+  });
+}
+
+class _CombinedExportUseCase extends CombinedExportUseCase {
+  _CombinedExportUseCase() : super.protected();
+
+  @override
+  bool get isRunning => false;
+
+  @override
+  Future<List<DbcExportTable>> loadTables() async => [];
+}
+
+class _EmptyRegistry implements DbcExportRegistry {
+  @override
+  bool contains(String tableName) => false;
+
+  @override
+  Future<DbcExportCountResult> countRows(String tableName) async =>
+      const DbcExportCountResult.success(0);
+
+  @override
+  Future<List<Map<String, dynamic>>> loadRows(String tableName) async => [];
+}
+
+class _MemoryConfigUtil extends ConfigUtil {
+  final Map<String, dynamic> data = {};
+
+  @override
+  Future<Map<String, dynamic>> load() async => Map.of(data);
+
+  @override
+  Future<void> update(Map<String, dynamic> values) async {
+    data.addAll(values);
+  }
+}

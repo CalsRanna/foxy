@@ -1,0 +1,215 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/entity/activity_log_entity.dart';
+import 'package:foxy/infrastructure/config/config_util.dart';
+import 'package:foxy/model/theme/foxy_theme_mode.dart';
+import 'package:foxy/page/dashboard/component/activity_log_presentation.dart';
+import 'package:foxy/theme/foxy_theme.dart';
+import 'package:foxy/theme/item_quality_color.dart';
+import 'package:foxy/view_model/foxy_state_view_model.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
+
+void main() {
+  group('FoxyThemeMode', () {
+    test('parses persisted config values and falls back to system', () {
+      expect(FoxyThemeMode.fromConfig('system'), FoxyThemeMode.system);
+      expect(FoxyThemeMode.fromConfig('light'), FoxyThemeMode.light);
+      expect(FoxyThemeMode.fromConfig('dark'), FoxyThemeMode.dark);
+      expect(FoxyThemeMode.fromConfig(null), FoxyThemeMode.system);
+      expect(FoxyThemeMode.fromConfig('invalid'), FoxyThemeMode.system);
+    });
+  });
+
+  group('FoxyTheme', () {
+    test('builds light and dark themes with matching MaterialTheme tokens', () {
+      final light = FoxyTheme.light();
+      final dark = FoxyTheme.dark();
+
+      expect(light.brightness, Brightness.light);
+      expect(dark.brightness, Brightness.dark);
+      expect(light.colorScheme.background, FoxyTheme.canvasBackground);
+      expect(dark.colorScheme.background, FoxyTheme.darkCanvasBackground);
+      expect(light.colorScheme.card, FoxyTheme.cardSurface);
+      expect(dark.colorScheme.card, FoxyTheme.darkCardSurface);
+      expect(FoxyTheme.toThemeMode(FoxyThemeMode.system), ThemeMode.system);
+      expect(FoxyTheme.toThemeMode(FoxyThemeMode.light), ThemeMode.light);
+      expect(FoxyTheme.toThemeMode(FoxyThemeMode.dark), ThemeMode.dark);
+    });
+
+    testWidgets('shellBackgroundOf and materialTheme adapt to brightness', (
+      tester,
+    ) async {
+      late Color lightShell;
+      late Color darkShell;
+      late Color lightScaffoldBg;
+      late Color darkScaffoldBg;
+
+      await tester.pumpWidget(
+        ShadApp(
+          theme: FoxyTheme.light(),
+          darkTheme: FoxyTheme.dark(),
+          themeMode: ThemeMode.light,
+          materialThemeBuilder: FoxyTheme.materialTheme,
+          home: Builder(
+            builder: (context) {
+              lightShell = FoxyTheme.shellBackgroundOf(context);
+              lightScaffoldBg = Theme.of(context).scaffoldBackgroundColor;
+              return const SizedBox.shrink();
+            },
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(
+        ShadApp(
+          theme: FoxyTheme.light(),
+          darkTheme: FoxyTheme.dark(),
+          themeMode: ThemeMode.dark,
+          materialThemeBuilder: FoxyTheme.materialTheme,
+          home: Builder(
+            builder: (context) {
+              darkShell = FoxyTheme.shellBackgroundOf(context);
+              darkScaffoldBg = Theme.of(context).scaffoldBackgroundColor;
+              return const SizedBox.shrink();
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(lightShell, FoxyTheme.shellBackground);
+      expect(darkShell, FoxyTheme.darkShellBackground);
+      expect(lightScaffoldBg, FoxyTheme.canvasBackground);
+      expect(darkScaffoldBg, FoxyTheme.darkCanvasBackground);
+    });
+  });
+
+  group('ItemQualityColor', () {
+    test('uses high-saturation native WoW colors in dark mode', () {
+      expect(
+        ItemQualityColor.of(1, brightness: Brightness.light),
+        const Color(0xFF1A1716),
+      );
+      expect(
+        ItemQualityColor.of(1, brightness: Brightness.dark),
+        const Color(0xFFFFFFFF),
+      );
+      expect(
+        ItemQualityColor.of(2, brightness: Brightness.dark),
+        const Color(0xFF1EFF00),
+      );
+      expect(
+        ItemQualityColor.of(4, brightness: Brightness.dark),
+        const Color(0xFFA335EE),
+      );
+      expect(
+        ItemQualityColor.of(5, brightness: Brightness.dark),
+        const Color(0xFFFF8000),
+      );
+      expect(
+        ItemQualityColor.of(6, brightness: Brightness.dark),
+        const Color(0xFFE6CC80),
+      );
+      expect(
+        ItemQualityColor.of(99, brightness: Brightness.dark),
+        const Color(0xFFFFFFFF),
+      );
+    });
+
+    testWidgets('ofContext resolves palette from ShadTheme brightness', (
+      tester,
+    ) async {
+      late Color lightUncommon;
+      late Color darkUncommon;
+
+      await tester.pumpWidget(
+        ShadApp(
+          theme: FoxyTheme.light(),
+          darkTheme: FoxyTheme.dark(),
+          themeMode: ThemeMode.light,
+          home: Builder(
+            builder: (context) {
+              lightUncommon = ItemQualityColor.ofContext(context, 2);
+              return const SizedBox.shrink();
+            },
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(
+        ShadApp(
+          theme: FoxyTheme.light(),
+          darkTheme: FoxyTheme.dark(),
+          themeMode: ThemeMode.dark,
+          home: Builder(
+            builder: (context) {
+              darkUncommon = ItemQualityColor.ofContext(context, 2);
+              return const SizedBox.shrink();
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(lightUncommon, const Color(0xFF15803D));
+      expect(darkUncommon, const Color(0xFF1EFF00));
+    });
+  });
+
+  group('ActivityLogPresentation semantic colors', () {
+    test('provides dark-mode semantic colors distinct from light mode', () {
+      expect(
+        ActivityLogPresentation.actionColor(
+          ActivityActionType.create,
+          brightness: Brightness.dark,
+        ),
+        ShadGreenColorScheme.dark().primary,
+      );
+      expect(
+        ActivityLogPresentation.actionColor(
+          ActivityActionType.update,
+          brightness: Brightness.dark,
+        ),
+        ShadBlueColorScheme.dark().primary,
+      );
+      expect(
+        ActivityLogPresentation.removedColorFor(Brightness.dark),
+        ShadRedColorScheme.dark().primary,
+      );
+      expect(
+        ActivityLogPresentation.warningColorFor(Brightness.dark),
+        ShadOrangeColorScheme.dark().primary,
+      );
+    });
+  });
+
+  group('FoxyStateViewModel preferences', () {
+    test(
+      'loads theme and sidebar preferences and preserves them on dispose',
+      () async {
+        final vm = FoxyStateViewModel();
+        final config = _MemoryConfigUtil({
+          'theme_mode': 'dark',
+          'sidebar_expanded': true,
+        });
+
+        await vm.loadPreferences(config);
+        expect(vm.themeMode.value, FoxyThemeMode.dark);
+        expect(vm.sidebarExpanded.value, isTrue);
+
+        vm.dispose();
+        expect(vm.themeMode.value, FoxyThemeMode.dark);
+        expect(vm.sidebarExpanded.value, isTrue);
+      },
+    );
+  });
+}
+
+class _MemoryConfigUtil extends ConfigUtil {
+  final Map<String, dynamic> data;
+
+  _MemoryConfigUtil([this.data = const {}]);
+
+  @override
+  Future<Map<String, dynamic>> load() async => Map.of(data);
+}
