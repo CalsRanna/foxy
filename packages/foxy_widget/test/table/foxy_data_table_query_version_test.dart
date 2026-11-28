@@ -51,6 +51,37 @@ void main() {
     await tester.pumpWidget(buildShrinkWrapTable(1));
     await tester.pumpAndSettle();
   });
+
+  testWidgets(
+    'Loading overlays existing rows without collapsing table height',
+    (tester) async {
+      await tester.pumpWidget(
+        ShadApp(
+          home: Scaffold(
+            body: SizedBox(
+              height: 300,
+              child: FoxyDataTable<int>(
+                loading: true,
+                rows: const [1, 2, 3],
+                columns: [
+                  FoxyTableColumn.fixed(
+                    label: '编号',
+                    width: 120,
+                    cell: (_, value) => Text('行$value'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.text('行1'), findsOneWidget);
+      expect(find.byType(FoxyLoadingIndicator), findsOneWidget);
+      expect(tester.getSize(find.byType(FoxyDataTable<int>)).height, 300);
+    },
+  );
 }
 
 /// Builds a bounded-height (scrollable) paginated table; [controller] is

@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class FoxyPagination extends StatelessWidget {
@@ -9,6 +9,7 @@ class FoxyPagination extends StatelessWidget {
   final int pageSize;
   final int total;
   final void Function(int)? onChange;
+
   const FoxyPagination({
     super.key,
     this.page = 1,
@@ -19,7 +20,7 @@ class FoxyPagination extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Ensure count is at least 1
+    // Ensure count is at least 1.
     final count = max(1, (total / pageSize).ceil());
     final canGoLeft = page > 1;
     final canGoRight = page < count;
@@ -39,7 +40,7 @@ class FoxyPagination extends StatelessWidget {
       child: const Text('1'),
     );
 
-    // Only show last when count > 1, avoiding a duplicate "1"
+    // Only show last when count > 1, avoiding a duplicate "1".
     final showLast = count > 1;
     final last = showLast
         ? _FoxyPaginationTile(
@@ -49,11 +50,21 @@ class FoxyPagination extends StatelessWidget {
           )
         : null;
 
-    List<_FoxyPaginationTile> tiles = [];
-    // Middle page numbers only needed when count > 2
+    final tiles = <_FoxyPaginationTile>[];
+    // Middle page numbers only needed when count > 2.
     if (count > 2) {
-      final lower = max(2, page - 2);
-      final upper = min(page + 2, count - 1);
+      var lower = max(2, page - 1);
+      var upper = min(count - 1, page + 1);
+      if (count <= 7) {
+        lower = 2;
+        upper = count - 1;
+      } else {
+        if (page <= 2) upper = min(count - 1, 3);
+        if (page >= count - 1) lower = max(2, count - 2);
+        // Never replace a single page with an ellipsis.
+        if (lower == 3) lower = 2;
+        if (upper == count - 2) upper = count - 1;
+      }
       for (var i = lower; i <= upper; i++) {
         tiles.add(
           _FoxyPaginationTile(
@@ -66,22 +77,49 @@ class FoxyPagination extends StatelessWidget {
       if (lower > 2) {
         final less = _FoxyPaginationTile(
           onClick: () => change(-3, count),
-          child: const Text('...'),
+          child: const Icon(LucideIcons.ellipsis),
         );
         tiles.insert(0, less);
       }
-      if (upper < count - 2) {
+      if (upper < count - 1) {
         final more = _FoxyPaginationTile(
           onClick: () => change(3, count),
-          child: const Text('...'),
+          child: const Icon(LucideIcons.ellipsis),
         );
         tiles.add(more);
       }
     }
 
+    final mutedColor =
+        ShadTheme.maybeOf(context)?.colorScheme.mutedForeground ??
+        Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6);
+
     return Row(
       mainAxisSize: MainAxisSize.min,
-      children: [left, first, ...tiles, ?last, right],
+      children: [
+        if (total > 0)
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Text(
+              '共 $total 条',
+              style: TextStyle(
+                color: mutedColor,
+                fontSize: 12,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+        left,
+        first,
+        ...tiles,
+        ?last,
+        right,
+        if (count > 5)
+          Padding(
+            padding: const EdgeInsets.only(left: 8),
+            child: _FoxyPaginationJumper(pageCount: count, onJump: handleClick),
+          ),
+      ],
     );
   }
 
@@ -91,6 +129,95 @@ class FoxyPagination extends StatelessWidget {
 
   void handleClick(int index) {
     onChange?.call(index);
+  }
+}
+
+class _FoxyPaginationJumper extends StatefulWidget {
+  final int pageCount;
+  final ValueChanged<int> onJump;
+
+  const _FoxyPaginationJumper({required this.pageCount, required this.onJump});
+
+  @override
+  State<_FoxyPaginationJumper> createState() => _FoxyPaginationJumperState();
+}
+
+class _FoxyPaginationJumperState extends State<_FoxyPaginationJumper> {
+  final _controller = TextEditingController();
+  final _focusNode = FocusNode();
+
+  @override
+  Widget build(BuildContext context) {
+    final shadColors = ShadTheme.maybeOf(context)?.colorScheme;
+    final materialColors = Theme.of(context).colorScheme;
+    final muted =
+        shadColors?.mutedForeground ??
+        materialColors.onSurface.withValues(alpha: 0.6);
+    final foreground = shadColors?.foreground ?? materialColors.onSurface;
+    final borderColor =
+        shadColors?.input ?? materialColors.outline.withValues(alpha: 0.35);
+    final primary = shadColors?.primary ?? materialColors.primary;
+    final background = shadColors?.card ?? materialColors.surface;
+
+    final labelStyle = TextStyle(color: muted, fontSize: 12);
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 6,
+      children: [
+        Text('跳至', style: labelStyle),
+        ListenableBuilder(
+          listenable: _focusNode,
+          builder: (_, child) => Container(
+            width: 44,
+            height: 30,
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            decoration: BoxDecoration(
+              color: background,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(
+                color: _focusNode.hasFocus ? primary : borderColor,
+              ),
+            ),
+            child: child,
+          ),
+          child: Material(
+            type: MaterialType.transparency,
+            child: TextField(
+              controller: _controller,
+              focusNode: _focusNode,
+              keyboardType: TextInputType.number,
+              textAlign: TextAlign.center,
+              textInputAction: TextInputAction.go,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              style: TextStyle(
+                color: foreground,
+                fontSize: 12,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+              decoration: const InputDecoration.collapsed(hintText: ''),
+              onSubmitted: _submit,
+            ),
+          ),
+        ),
+        Text('页', style: labelStyle),
+      ],
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  void _submit(String raw) {
+    final parsed = int.tryParse(raw.trim());
+    _controller.clear();
+    if (parsed == null) return;
+    widget.onJump(parsed.clamp(1, widget.pageCount));
   }
 }
 
@@ -160,11 +287,11 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
     );
     var container = Container(
       alignment: Alignment.center,
-      constraints: const BoxConstraints(minWidth: 32),
+      constraints: const BoxConstraints(minWidth: 30),
       decoration: boxDecoration,
-      height: 32,
-      margin: EdgeInsets.all(4),
-      padding: const EdgeInsets.symmetric(horizontal: 3),
+      height: 30,
+      margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
       child: merge,
     );
     var gestureDetector = GestureDetector(

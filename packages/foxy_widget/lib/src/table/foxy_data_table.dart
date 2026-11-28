@@ -171,6 +171,8 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
           fontWeight: FontWeight.w600,
         );
 
+        final hasRowTap =
+            widget.onRowTap != null || widget.onRowDoubleTap != null;
         Widget table = ShadTable(
           builder: (context, vicinity) {
             final row = vicinity.row;
@@ -205,7 +207,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
                   : remaining * columns[column].flex / flexTotal,
             );
           },
-          onRowTap: _handleRowTap,
+          onRowTap: hasRowTap ? _handleRowTap : null,
           onRowSecondaryTapDown: _handleRowSecondaryTapDown,
           rowSpanBackgroundDecoration: (row) {
             if (row == 0) {
@@ -242,19 +244,31 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
               : null,
         );
 
-        if (rows.isEmpty || widget.loading) {
+        if (rows.isEmpty) {
+          final status = Center(
+            child: widget.loading
+                ? const FoxyLoadingIndicator(size: 20, strokeWidth: 2)
+                : Text(
+                    '暂无数据',
+                    style: TextStyle(
+                      color: colorScheme.mutedForeground,
+                      fontSize: 13,
+                    ),
+                  ),
+          );
+          if (!widget.shrinkWrap && constraints.hasBoundedHeight) {
+            return Column(
+              children: [
+                SizedBox(height: _rowHeight, child: table),
+                Expanded(child: status),
+              ],
+            );
+          }
           return Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               SizedBox(height: _rowHeight, child: table),
-              SizedBox(
-                height: _rowHeight,
-                child: Center(
-                  child: widget.loading
-                      ? const FoxyLoadingIndicator(size: 20, strokeWidth: 2)
-                      : const Text('暂无数据'),
-                ),
-              ),
+              SizedBox(height: _rowHeight * 2, child: status),
             ],
           );
         }
@@ -272,6 +286,23 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
           );
         }
 
+        if (widget.loading) {
+          return Stack(
+            children: [
+              AbsorbPointer(child: table),
+              Positioned.fill(
+                top: _rowHeight,
+                child: ColoredBox(
+                  color: colorScheme.card.withValues(alpha: 0.6),
+                  child: const Center(
+                    child: FoxyLoadingIndicator(size: 20, strokeWidth: 2),
+                  ),
+                ),
+              ),
+            ],
+          );
+        }
+
         return table;
       },
     );
@@ -286,7 +317,8 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
     // so jumpTo takes effect immediately; if already unmounted (no
     // position) it silently no-ops, and after remount PageStorage also
     // restores 0.
-    if (widget.queryVersion != oldWidget.queryVersion) {
+    if (widget.queryVersion != oldWidget.queryVersion &&
+        _verticalScrollController.hasClients) {
       _verticalScrollController.jumpTo(0);
     }
   }

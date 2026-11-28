@@ -96,6 +96,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
   int _queryVersion = 0;
   List<T> _items = [];
   int _total = 0;
+  bool _loading = false;
   int? _selectedId;
 
   /// Whether the user actively clicked a row. Preselected values (an ID
@@ -111,6 +112,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
       _filterControllers.map((c) => c.text).toList();
 
   bool get _hasSelection =>
+      !_loading &&
       _items.any((item) => widget.delegate.idOf(item) == _selectedId);
 
   @override
@@ -119,30 +121,16 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
       title: Text(widget.delegate.title),
       scrollable: false,
       actions: [
-        FoxyPagination(
-          page: _page,
-          pageSize: 50,
-          total: _total,
-          onChange: _paginate,
+        ShadButton.outline(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text('取消'),
         ),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 8,
-          children: [
-            ShadButton.outline(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text('取消'),
-            ),
-            ShadButton(
-              enabled: _hasSelection,
-              onPressed: _confirm,
-              child: Text('确定'),
-            ),
-          ],
+        ShadButton(
+          enabled: _hasSelection,
+          onPressed: _confirm,
+          child: Text('确定'),
         ),
       ],
-      actionsMainAxisAlignment: MainAxisAlignment.spaceBetween,
-      actionsMainAxisSize: MainAxisSize.max,
       constraints: DialogUtil.constraints(context),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -150,6 +138,15 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
         children: [
           _buildFilter(),
           Flexible(child: _buildTable()),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FoxyPagination(
+              page: _page,
+              pageSize: 50,
+              total: _total,
+              onChange: _paginate,
+            ),
+          ),
         ],
       ),
     );
@@ -184,11 +181,9 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
         children: [
           for (int i = 0; i < _filterControllers.length; i++)
             Expanded(
-              child: ShadInput(
-                controller: _filterControllers[i],
-                placeholder: Text(widget.delegate.filters[i].placeholder),
-                textInputAction: TextInputAction.search,
-                onSubmitted: (_) => _doSearch(),
+              child: _buildFilterInput(
+                _filterControllers[i],
+                widget.delegate.filters[i].placeholder,
               ),
             ),
           Expanded(
@@ -214,13 +209,53 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
     );
   }
 
+  Widget _buildFilterInput(
+    TextEditingController controller,
+    String placeholder,
+  ) {
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: controller,
+      builder: (context, value, _) {
+        final colors = ShadTheme.of(context).colorScheme;
+        return ShadInput(
+          controller: controller,
+          placeholder: Text(placeholder),
+          textInputAction: TextInputAction.search,
+          onSubmitted: (_) => _doSearch(),
+          trailing: value.text.isEmpty
+              ? null
+              : ShadButton.ghost(
+                  height: 20,
+                  width: 20,
+                  padding: EdgeInsets.zero,
+                  onPressed: controller.clear,
+                  child: Icon(
+                    LucideIcons.x,
+                    size: 12,
+                    color: colors.mutedForeground,
+                  ),
+                ),
+        );
+      },
+    );
+  }
+
   Widget _buildTable() {
     final columns = widget.delegate.columns;
-    if (_items.isEmpty && widget.delegate.emptyText != null) {
-      return Center(child: Text(widget.delegate.emptyText!));
+    if (!_loading && _items.isEmpty && widget.delegate.emptyText != null) {
+      return Center(
+        child: Text(
+          widget.delegate.emptyText!,
+          style: TextStyle(
+            color: ShadTheme.of(context).colorScheme.mutedForeground,
+            fontSize: 13,
+          ),
+        ),
+      );
     }
 
     return FoxyDataTable<T>(
+      loading: _loading,
       queryVersion: _queryVersion,
       pinnedRowCount: 1,
       rows: _items,
@@ -272,12 +307,16 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
   void _doSearch() {
     _page = 1;
     _queryVersion++;
+    _selectedId = null;
+    _userSelected = false;
     _search();
   }
 
   void _paginate(int p) {
     _page = p;
     _queryVersion++;
+    _selectedId = null;
+    _userSelected = false;
     _search();
   }
 
@@ -287,13 +326,15 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
     }
     _page = 1;
     _queryVersion++;
+    _selectedId = null;
+    _userSelected = false;
     _search();
   }
 
   Future<void> _search() async {
     final values = _filterValues;
     final seq = ++_searchSeq;
-    setState(() => _items = []);
+    setState(() => _loading = true);
     try {
       final (result, count) = await (
         widget.delegate.fetch(_page, values),
@@ -301,6 +342,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
       ).wait;
       if (!mounted || seq != _searchSeq) return;
       setState(() {
+        _loading = false;
         _items = result;
         _total = count;
         if (!_hasSelection) {
@@ -314,6 +356,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
       // The UI only shows user copy mapped by FoxyExceptions.message; raw
       // exception strings go to the log.
       setState(() {
+        _loading = false;
         _selectedId = null;
         _userSelected = false;
       });

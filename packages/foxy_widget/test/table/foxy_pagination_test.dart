@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy_widget/foxy_widget.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
   testWidgets(
@@ -46,4 +47,92 @@ void main() {
       expect(tester.getSize(pageButton).width, width);
     },
   );
+
+  testWidgets(
+    'Shows total count, jumps to clamped page on submit, and fits inside 672px dialog width',
+    (tester) async {
+      var page = 1;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: StatefulBuilder(
+                builder: (context, setState) => FoxyPagination(
+                  page: page,
+                  pageSize: 50,
+                  total: 1234,
+                  onChange: (value) => setState(() => page = value),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('共 1234 条'), findsOneWidget);
+      expect(find.text('跳至'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), '12');
+      await tester.testTextInput.receiveAction(TextInputAction.go);
+      await tester.pump();
+      expect(page, 12);
+
+      // Clamps out-of-range page input to max page count (25).
+      await tester.enterText(find.byType(TextField), '999');
+      await tester.testTextInput.receiveAction(TextInputAction.go);
+      await tester.pump();
+      expect(page, 25);
+
+      // Worst-case 4-digit page numbers + 6-digit total + jumper fits inside
+      // DialogUtil.width (720) minus default dialog padding (48) = 672px.
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: 672,
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: FoxyPagination(
+                    page: 1000,
+                    pageSize: 50,
+                    total: 100000,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.text('共 100000 条'), findsOneWidget);
+      expect(find.text('跳至'), findsOneWidget);
+    },
+  );
+
+  testWidgets('Renders quick jumper in ShadApp without a Material ancestor', (
+    tester,
+  ) async {
+    var page = 1;
+    await tester.pumpWidget(
+      ShadApp(
+        home: Center(
+          child: StatefulBuilder(
+            builder: (context, setState) => FoxyPagination(
+              page: page,
+              pageSize: 50,
+              total: 1000,
+              onChange: (value) => setState(() => page = value),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    await tester.enterText(find.byType(TextField), '7');
+    await tester.testTextInput.receiveAction(TextInputAction.go);
+    await tester.pump();
+    expect(page, 7);
+  });
 }

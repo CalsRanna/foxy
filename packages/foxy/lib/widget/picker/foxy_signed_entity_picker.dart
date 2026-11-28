@@ -101,6 +101,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
   int _queryVersion = 0;
   List<SignedEntityBrief> _items = [];
   int _total = 0;
+  bool _loading = false;
   int? _selectedId;
 
   /// Whether the user actively clicked a row. Preselected values (an ID
@@ -113,7 +114,8 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
   /// accepted, so a slow request never overwrites a fast one.
   int _searchSeq = 0;
 
-  bool get _hasSelection => _items.any((item) => item.id == _selectedId);
+  bool get _hasSelection =>
+      !_loading && _items.any((item) => item.id == _selectedId);
 
   @override
   Widget build(BuildContext context) {
@@ -121,30 +123,16 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
       title: Text(_source.title),
       scrollable: false,
       actions: [
-        FoxyPagination(
-          page: _page,
-          pageSize: 50,
-          total: _total,
-          onChange: _paginate,
+        ShadButton.outline(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('取消'),
         ),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 8,
-          children: [
-            ShadButton.outline(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('取消'),
-            ),
-            ShadButton(
-              enabled: _hasSelection,
-              onPressed: _confirm,
-              child: const Text('确定'),
-            ),
-          ],
+        ShadButton(
+          enabled: _hasSelection,
+          onPressed: _confirm,
+          child: const Text('确定'),
         ),
       ],
-      actionsMainAxisAlignment: MainAxisAlignment.spaceBetween,
-      actionsMainAxisSize: MainAxisSize.max,
       constraints: DialogUtil.constraints(context),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -152,6 +140,15 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
         children: [
           _buildFilter(),
           Flexible(child: _buildTable()),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FoxyPagination(
+              page: _page,
+              pageSize: 50,
+              total: _total,
+              onChange: _paginate,
+            ),
+          ),
         ],
       ),
     );
@@ -184,22 +181,8 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
       child: Row(
         spacing: 8,
         children: [
-          Expanded(
-            child: ShadInput(
-              controller: _idController,
-              placeholder: const Text('编号'),
-              textInputAction: TextInputAction.search,
-              onSubmitted: (_) => _doSearch(),
-            ),
-          ),
-          Expanded(
-            child: ShadInput(
-              controller: _nameController,
-              placeholder: const Text('名称'),
-              textInputAction: TextInputAction.search,
-              onSubmitted: (_) => _doSearch(),
-            ),
-          ),
+          Expanded(child: _buildFilterInput(_idController, '编号')),
+          Expanded(child: _buildFilterInput(_nameController, '名称')),
           Expanded(
             child: Row(
               spacing: 8,
@@ -222,20 +205,60 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
     );
   }
 
+  Widget _buildFilterInput(
+    TextEditingController controller,
+    String placeholder,
+  ) {
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: controller,
+      builder: (context, value, _) {
+        final colors = ShadTheme.of(context).colorScheme;
+        return ShadInput(
+          controller: controller,
+          placeholder: Text(placeholder),
+          textInputAction: TextInputAction.search,
+          onSubmitted: (_) => _doSearch(),
+          trailing: value.text.isEmpty
+              ? null
+              : ShadButton.ghost(
+                  height: 20,
+                  width: 20,
+                  padding: EdgeInsets.zero,
+                  onPressed: controller.clear,
+                  child: Icon(
+                    LucideIcons.x,
+                    size: 12,
+                    color: colors.mutedForeground,
+                  ),
+                ),
+        );
+      },
+    );
+  }
+
   Widget _buildTable() {
     final screenHeight = MediaQuery.of(context).size.height;
     final tableMaxHeight = screenHeight * 0.5;
-    if (_items.isEmpty) {
+    if (!_loading && _items.isEmpty) {
       return Center(
         child: SizedBox(
           height: tableMaxHeight,
-          child: const Center(child: Text('无匹配数据')),
+          child: Center(
+            child: Text(
+              '无匹配数据',
+              style: TextStyle(
+                color: ShadTheme.of(context).colorScheme.mutedForeground,
+                fontSize: 13,
+              ),
+            ),
+          ),
         ),
       );
     }
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: tableMaxHeight),
       child: FoxyDataTable<SignedEntityBrief>(
+        loading: _loading,
         queryVersion: _queryVersion,
         pinnedRowCount: 1,
         rows: _items,
@@ -278,12 +301,16 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
   void _doSearch() {
     _page = 1;
     _queryVersion++;
+    _selectedId = null;
+    _userSelected = false;
     _search();
   }
 
   void _paginate(int page) {
     _page = page;
     _queryVersion++;
+    _selectedId = null;
+    _userSelected = false;
     _search();
   }
 
@@ -292,6 +319,8 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
     _nameController.clear();
     _page = 1;
     _queryVersion++;
+    _selectedId = null;
+    _userSelected = false;
     _search();
   }
 
@@ -299,7 +328,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
     final id = _idController.text;
     final name = _nameController.text;
     final seq = ++_searchSeq;
-    setState(() => _items = []);
+    setState(() => _loading = true);
     try {
       final (result, count) = await (
         _source.fetch(_page, id, name),
@@ -307,6 +336,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
       ).wait;
       if (!mounted || seq != _searchSeq) return;
       setState(() {
+        _loading = false;
         _items = result;
         _total = count;
         if (!_hasSelection) {
@@ -320,6 +350,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
       );
       if (!mounted || seq != _searchSeq) return;
       setState(() {
+        _loading = false;
         _selectedId = null;
         _userSelected = false;
       });

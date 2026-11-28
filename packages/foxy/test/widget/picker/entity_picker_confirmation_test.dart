@@ -6,6 +6,7 @@ import 'package:foxy/model/picker/signed_entity_source.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/widget/picker/foxy_entity_picker.dart';
 import 'package:foxy/widget/picker/foxy_signed_entity_picker.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -63,7 +64,8 @@ void main() {
         });
         await tester.pumpWidget(ShadApp(home: Scaffold(body: picker)));
         await tester.tap(find.byIcon(LucideIcons.search));
-        await tester.pumpAndSettle();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
         expect(_confirmButton(tester).enabled, isFalse);
 
         pending[0].complete([111]);
@@ -74,15 +76,17 @@ void main() {
         expect(_confirmButton(tester).enabled, isTrue);
 
         await tester.tap(find.text('查询'));
-        await tester.pumpAndSettle();
+        await tester.pump();
         expect(_confirmButton(tester).enabled, isFalse);
-        expect(find.text('记录111'), findsNothing);
+        // Existing rows stay visible under the loading overlay instead of flashing empty.
+        expect(find.text('记录111'), findsOneWidget);
+        expect(find.byType(FoxyLoadingIndicator), findsOneWidget);
         pending[1].complete([222]);
         await tester.pumpAndSettle();
         expect(_confirmButton(tester).enabled, isFalse);
 
         await tester.tap(find.text('重置'));
-        await tester.pumpAndSettle();
+        await tester.pump();
         pending[2].complete([111]);
         await tester.pumpAndSettle();
         expect(_confirmButton(tester).enabled, isFalse);
@@ -91,8 +95,9 @@ void main() {
         expect(_confirmButton(tester).enabled, isTrue);
 
         await tester.tap(find.byIcon(LucideIcons.chevronRight));
-        await tester.pumpAndSettle();
+        await tester.pump();
         expect(_confirmButton(tester).enabled, isFalse);
+        expect(find.byType(FoxyLoadingIndicator), findsOneWidget);
         pending[3].complete([333]);
         await tester.pumpAndSettle();
         expect(_confirmButton(tester).enabled, isFalse);
@@ -108,7 +113,8 @@ void main() {
         expect(controller.collect(), isNegative ? -333 : 333);
 
         await tester.tap(find.byIcon(LucideIcons.search));
-        await tester.pumpAndSettle();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
         pending[4].complete([444]);
         await tester.pumpAndSettle();
         await tester.tap(find.text('记录444'));

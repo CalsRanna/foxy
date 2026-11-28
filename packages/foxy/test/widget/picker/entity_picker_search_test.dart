@@ -106,7 +106,8 @@ Future<void> _openPicker(WidgetTester tester, _RecordingDelegate rec) async {
   );
   await tester.pump();
   await tester.tap(find.byIcon(LucideIcons.search));
-  await tester.pumpAndSettle();
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 300));
 }
 
 /// Delegate whose list/count queries each hand back a [Completer], so a test

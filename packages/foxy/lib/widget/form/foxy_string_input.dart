@@ -3,6 +3,9 @@ import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// String input.
+///
+/// Shows a subtle trailing clear button when configured as a search/filter
+/// input ([onSubmitted] provided) and its text is non-empty.
 class FoxyStringInput extends StatelessWidget {
   final StringFieldController controller;
   final String? placeholder;
@@ -26,13 +29,44 @@ class FoxyStringInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ShadInput(
-      controller: controller.controller,
-      placeholder: Text(placeholder ?? ''),
-      obscureText: obscureText,
-      maxLength: maxLength,
-      textInputAction: onSubmitted != null ? TextInputAction.search : null,
-      onSubmitted: onSubmitted,
+    final textController = controller.controller;
+    final clearable = onSubmitted != null && !obscureText;
+    if (!clearable) {
+      return ShadInput(
+        controller: textController,
+        placeholder: Text(placeholder ?? ''),
+        obscureText: obscureText,
+        maxLength: maxLength,
+        textInputAction: onSubmitted != null ? TextInputAction.search : null,
+        onSubmitted: onSubmitted,
+      );
+    }
+
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: textController,
+      builder: (context, value, _) {
+        final colors = ShadTheme.of(context).colorScheme;
+        return ShadInput(
+          controller: textController,
+          placeholder: Text(placeholder ?? ''),
+          maxLength: maxLength,
+          textInputAction: TextInputAction.search,
+          onSubmitted: onSubmitted,
+          trailing: value.text.isEmpty
+              ? null
+              : ShadButton.ghost(
+                  height: 20,
+                  width: 20,
+                  padding: EdgeInsets.zero,
+                  onPressed: textController.clear,
+                  child: Icon(
+                    LucideIcons.x,
+                    size: 12,
+                    color: colors.mutedForeground,
+                  ),
+                ),
+        );
+      },
     );
   }
 }

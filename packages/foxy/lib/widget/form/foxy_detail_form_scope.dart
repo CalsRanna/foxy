@@ -132,8 +132,6 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
 
   Widget _buildActionBar(BuildContext context) {
     final colors = ShadTheme.of(context).colorScheme;
-    final isMac = Theme.of(context).platform == TargetPlatform.macOS;
-    final shortcutLabel = isMac ? '⌘S' : 'Ctrl+S';
 
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12),
@@ -151,23 +149,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
               return ShadButton(
                 enabled: !loading && !submitting,
                 onPressed: () => unawaited(widget.onSave()),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: 6,
-                  children: [
-                    Text(submitting ? '保存中…' : '保存'),
-                    if (!submitting)
-                      Text(
-                        shortcutLabel,
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: colors.primaryForeground.withValues(
-                            alpha: 0.78,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
+                child: Text(submitting ? '保存中…' : '保存'),
               );
             },
           ),
