@@ -212,6 +212,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
               return TableSpanDecoration(
                 color: colorScheme.muted.withValues(alpha: 0.65),
                 border: TableSpanBorder(
+                  leading: BorderSide(color: colorScheme.border),
                   trailing: BorderSide(color: colorScheme.border),
                 ),
               );

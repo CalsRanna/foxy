@@ -143,9 +143,11 @@ class _AgentPageState extends State<AgentPage> {
               height: 56,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: colors.muted,
-                border: Border.all(color: colors.border),
-                borderRadius: BorderRadius.circular(18),
+                color: colors.primary.withValues(alpha: 0.10),
+                border: Border.all(
+                  color: colors.primary.withValues(alpha: 0.22),
+                ),
+                borderRadius: BorderRadius.circular(16),
               ),
               child: Icon(LucideIcons.astroid, size: 26, color: colors.primary),
             ),
@@ -180,19 +182,22 @@ class _AgentPageState extends State<AgentPage> {
       case AgentChatRole.user:
         return Align(
           alignment: Alignment.centerRight,
-          child: Container(
-            margin: const EdgeInsets.symmetric(vertical: 4),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: colors.primary,
-              borderRadius: theme.radius,
-            ),
-            child: SelectableText(
-              message.text,
-              style: theme.textTheme.p.copyWith(
-                fontSize: 13,
-                height: 1.4,
-                color: colors.primaryForeground,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 620),
+            child: Container(
+              margin: const EdgeInsets.symmetric(vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+              decoration: BoxDecoration(
+                color: colors.primary,
+                borderRadius: theme.radius,
+              ),
+              child: SelectableText(
+                message.text,
+                style: theme.textTheme.p.copyWith(
+                  fontSize: 13,
+                  height: 1.45,
+                  color: colors.primaryForeground,
+                ),
               ),
             ),
           ),
@@ -454,8 +459,8 @@ class _AgentPageState extends State<AgentPage> {
     required bool active,
     required bool running,
   }) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final foreground = active ? colorScheme.onPrimary : colorScheme.onSurface;
+    final colors = ShadTheme.of(context).colorScheme;
+    final foreground = active ? colors.primary : colors.foreground;
     return Padding(
       key: ValueKey(meta.id),
       padding: const EdgeInsets.symmetric(vertical: 2),
@@ -464,13 +469,10 @@ class _AgentPageState extends State<AgentPage> {
         height: 0,
         expands: true,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        backgroundColor: active ? colorScheme.primary : null,
+        backgroundColor: active ? colors.primary.withValues(alpha: 0.10) : null,
         hoverBackgroundColor: active
-            ? Color.alphaBlend(
-                foreground.withValues(alpha: 0.12),
-                colorScheme.primary,
-              )
-            : null,
+            ? colors.primary.withValues(alpha: 0.14)
+            : colors.foreground.withValues(alpha: 0.06),
         onPressed: () => unawaited(viewModel.selectSession(meta.id)),
         onHoverChange: (hovered) {
           if (hovered || _hoveredSessionId == meta.id) {
@@ -488,7 +490,11 @@ class _AgentPageState extends State<AgentPage> {
                   textAlign: TextAlign.start,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13, color: foreground),
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: active ? FontWeight.w500 : FontWeight.w400,
+                    color: foreground,
+                  ),
                 ),
               ),
               if (running)

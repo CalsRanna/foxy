@@ -14,12 +14,12 @@ class DbcExportTableRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final material = Theme.of(context);
+    final colors = ShadTheme.of(context).colorScheme;
     final failed = item.countFailed;
-    final countColor = material.colorScheme.onSurface.withValues(alpha: 0.65);
+    final countColor = colors.mutedForeground;
     final nameColor = failed
-        ? material.colorScheme.onSurface.withValues(alpha: 0.55)
-        : material.colorScheme.onSurface;
+        ? colors.mutedForeground.withValues(alpha: 0.7)
+        : colors.foreground;
 
     // Use a controlled Checkbox so the shadcn component's internal state
     // never drifts from the external `selected`.
@@ -48,7 +48,11 @@ class DbcExportTableRow extends StatelessWidget {
           child: Text(
             failed ? '—' : item.recordCountLabel,
             textAlign: TextAlign.end,
-            style: TextStyle(fontSize: 12, color: countColor),
+            style: TextStyle(
+              fontSize: 12,
+              color: countColor,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
           ),
         ),
       ],

@@ -79,13 +79,22 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
               child: _buildContent(colors),
             )
           : ShadCard(
-              backgroundColor: _hovered ? hoverSurface : colors.card,
+              backgroundColor: colors.card,
               border: ShadBorder.all(
                 color: _hovered
-                    ? colors.primary.withValues(alpha: 0.4)
+                    ? colors.primary.withValues(alpha: 0.45)
                     : colors.border,
                 width: 1,
               ),
+              shadows: _hovered
+                  ? const [
+                      BoxShadow(
+                        color: Color(0x141A1716),
+                        blurRadius: 12,
+                        offset: Offset(0, 3),
+                      ),
+                    ]
+                  : null,
               padding: const EdgeInsets.all(16),
               child: _buildContent(colors),
             ),
@@ -197,10 +206,8 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
 
   Color _categoryAccent(String category, ShadColorScheme colors) {
     return switch (category.toLowerCase()) {
+      'database' => colors.primary,
       'dbc' => const Color(0xFF4F46E5),
-      'world' => colors.primary,
-      'loot' => const Color(0xFFD97706),
-      'script' || 'ai' => const Color(0xFF0D9488),
       _ => const Color(0xFF57534E),
     };
   }

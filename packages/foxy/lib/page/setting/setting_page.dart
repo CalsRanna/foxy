@@ -277,24 +277,18 @@ class _SettingPageState extends State<SettingPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 28,
           children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: theme.colorScheme.muted.withValues(alpha: 0.55),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: theme.colorScheme.border),
+            ShadCard(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              border: ShadBorder.all(
+                color: theme.colorScheme.primary.withValues(alpha: 0.30),
+                width: 1,
               ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 16,
-                ),
-                child: _SettingItem(
-                  title: SettingEntry.combinedExport.title,
-                  description: '读取一次数据库，生成服务端 DBC 文件和客户端 MPQ 补丁。',
-                  trailing: ShadButton(
-                    onPressed: busy ? null : _showCombinedExportDialog,
-                    child: Text(SettingEntry.combinedExport.actionLabel),
-                  ),
+              child: _SettingItem(
+                title: SettingEntry.combinedExport.title,
+                description: '读取一次数据库，生成服务端 DBC 文件和客户端 MPQ 补丁。',
+                trailing: ShadButton(
+                  onPressed: busy ? null : _showCombinedExportDialog,
+                  child: Text(SettingEntry.combinedExport.actionLabel),
                 ),
               ),
             ),
@@ -423,8 +417,13 @@ class _SettingPageState extends State<SettingPage> {
         expands: true,
         mainAxisAlignment: MainAxisAlignment.start,
         padding: const EdgeInsets.symmetric(horizontal: 12),
-        backgroundColor: selected ? colors.muted : null,
-        foregroundColor: selected ? colors.foreground : colors.mutedForeground,
+        backgroundColor: selected
+            ? colors.primary.withValues(alpha: 0.10)
+            : null,
+        hoverBackgroundColor: selected
+            ? colors.primary.withValues(alpha: 0.14)
+            : colors.foreground.withValues(alpha: 0.06),
+        foregroundColor: selected ? colors.primary : colors.mutedForeground,
         onPressed: () => setState(() => _section = section),
         child: Text(
           section.label,

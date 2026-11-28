@@ -66,11 +66,18 @@ class _AgentComposerState extends State<AgentComposer> {
         margin: const EdgeInsetsDirectional.only(bottom: 16),
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: colors.background,
+          color: colors.card,
           border: Border.all(
             color: widget.focusNode.hasFocus ? colors.primary : colors.border,
           ),
           borderRadius: BorderRadius.circular(12),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x0A1A1716),
+              blurRadius: 8,
+              offset: Offset(0, 2),
+            ),
+          ],
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
