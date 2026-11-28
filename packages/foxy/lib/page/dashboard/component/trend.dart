@@ -1,24 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/entity/activity_log_entity.dart';
 import 'package:foxy/page/dashboard/component/activity_log_detail.dart';
+import 'package:foxy/page/dashboard/component/activity_log_presentation.dart';
 import 'package:foxy/page/dashboard/component/foxy_card.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class Trend extends StatelessWidget {
-  /// Action icon colors, the single source for the dashboard trend palette.
-  ///
-  /// shadcn_ui exposes the orange/green/red/blue palettes only through their
-  /// scheme constructors (`ShadXxxColorScheme.light()`), and the app ships a
-  /// single light theme — so these are intentionally static rather than
-  /// derived from the current theme. Revisit when a dark palette is added.
-  static final _actionColors = <ActivityActionType, Color>{
-    ActivityActionType.create: ShadGreenColorScheme.light().primary,
-    ActivityActionType.update: ShadBlueColorScheme.light().primary,
-    ActivityActionType.delete: ShadRedColorScheme.light().primary,
-    ActivityActionType.copy: ShadOrangeColorScheme.light().primary,
-  };
-
   final List<ActivityLogEntity> activities;
 
   const Trend({super.key, required this.activities});
@@ -100,9 +88,9 @@ class _TrendItem extends StatelessWidget {
         builder: (_) => ActivityLogDetail(activity: activity),
       ),
       leading: Icon(
-        _actionIcon(activity.actionType),
+        ActivityLogPresentation.actionIcon(activity.actionType),
         size: 14,
-        color: _actionColor(activity.actionType),
+        color: ActivityLogPresentation.actionColor(activity.actionType),
       ),
       title: Row(
         spacing: 8,
@@ -115,7 +103,7 @@ class _TrendItem extends StatelessWidget {
             ),
           ),
           Text(
-            _timeAgo(activity.createdAt),
+            ActivityLogPresentation.timeAgo(activity.createdAt),
             style: theme.textTheme.muted.copyWith(
               color: theme.colorScheme.mutedForeground,
             ),
@@ -128,26 +116,5 @@ class _TrendItem extends StatelessWidget {
         color: theme.colorScheme.mutedForeground,
       ),
     );
-  }
-
-  Color _actionColor(ActivityActionType type) => Trend._actionColors[type]!;
-
-  IconData _actionIcon(ActivityActionType type) {
-    return switch (type) {
-      ActivityActionType.create => LucideIcons.plus,
-      ActivityActionType.update => LucideIcons.squarePen,
-      ActivityActionType.delete => LucideIcons.trash,
-      ActivityActionType.copy => LucideIcons.copy,
-    };
-  }
-
-  String _timeAgo(DateTime dateTime) {
-    final now = DateTime.now();
-    final diff = now.difference(dateTime);
-    if (diff.inMinutes < 1) return '刚刚';
-    if (diff.inMinutes < 60) return '${diff.inMinutes} 分钟前';
-    if (diff.inHours < 24) return '${diff.inHours} 小时前';
-    if (diff.inDays < 30) return '${diff.inDays} 天前';
-    return '${dateTime.month}-${dateTime.day}';
   }
 }
