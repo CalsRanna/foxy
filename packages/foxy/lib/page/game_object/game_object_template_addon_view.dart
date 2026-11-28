@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/view_model/game_object_template_addon_linked_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
@@ -11,7 +10,6 @@ import 'package:foxy/widget/picker/foxy_flag_picker.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class GameObjectTemplateAddonView extends StatefulWidget {
@@ -43,7 +41,7 @@ class _GameObjectTemplateAddonViewState
       onSave: _persist,
       child: SignalBuilder(
         builder: (_) => SingleChildScrollView(
-          padding: const EdgeInsets.only(top: 16),
+          padding: const EdgeInsets.symmetric(vertical: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 16,
@@ -137,19 +135,6 @@ class _GameObjectTemplateAddonViewState
                   ),
                 ],
               ),
-              Row(
-                spacing: 8,
-                children: [
-                  SignalBuilder(
-                    builder: (_) => ShadButton(
-                      enabled: !viewModel.submitting.value,
-                      onPressed: () => _persist(),
-                      child: const Text('保存'),
-                    ),
-                  ),
-                  ShadButton.ghost(onPressed: _goBack, child: const Text('取消')),
-                ],
-              ),
             ],
           ),
         ),
@@ -186,10 +171,6 @@ class _GameObjectTemplateAddonViewState
         placeholder: 'artkit$index',
       ),
     );
-  }
-
-  void _goBack() {
-    GetIt.instance.get<RouterFacade>().goBack();
   }
 
   Future<void> _initialize() async {

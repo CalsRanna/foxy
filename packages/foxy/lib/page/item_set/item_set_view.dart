@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/view_model/item_set_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
@@ -10,8 +9,6 @@ import 'package:foxy/widget/picker/delegate/foxy_locale_picker_delegates.dart';
 import 'package:foxy/widget/picker/foxy_entity_picker.dart';
 import 'package:foxy/widget/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_widget/foxy_widget.dart';
-import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class ItemSetView extends StatelessWidget {
@@ -28,7 +25,7 @@ class ItemSetView extends StatelessWidget {
       errorMessage: viewModel.errorMessage,
       onSave: () => _persist(context),
       child: SingleChildScrollView(
-        padding: EdgeInsets.only(top: 16),
+        padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 16,
@@ -37,7 +34,6 @@ class ItemSetView extends StatelessWidget {
             _buildNameText(),
             _buildItemIds(),
             _buildSetEffects(),
-            _buildButtons(context),
           ],
         ),
       ),
@@ -82,22 +78,6 @@ class ItemSetView extends StatelessWidget {
             const Expanded(child: SizedBox()),
           ],
         ),
-      ],
-    );
-  }
-
-  Widget _buildButtons(BuildContext context) {
-    return Row(
-      children: [
-        SignalBuilder(
-          builder: (_) => ShadButton(
-            enabled: !viewModel.submitting.value,
-            onPressed: () => _persist(context),
-            child: Text('保存'),
-          ),
-        ),
-        const SizedBox(width: 8),
-        ShadButton.ghost(onPressed: _goBack, child: Text('取消')),
       ],
     );
   }
@@ -263,10 +243,6 @@ class ItemSetView extends StatelessWidget {
         ),
       ],
     );
-  }
-
-  void _goBack() {
-    GetIt.instance.get<RouterFacade>().goBack();
   }
 
   Widget _itemField(

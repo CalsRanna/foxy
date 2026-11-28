@@ -25,6 +25,7 @@ import 'package:foxy/view_model/workflow/dbc_export_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/dbc_import_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/mpq_export_workflow_view_model.dart';
 import 'package:foxy/widget/form/foxy_detail_form_scope.dart';
+import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
 import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
@@ -336,6 +337,74 @@ void main() {
     await tester.pumpAndSettle();
     expect(vm.hasUnsavedChanges, isTrue);
   });
+
+  testWidgets(
+    'FoxyDetailPageLayout pins record context and form tabs pin Save/dirty bar',
+    (tester) async {
+      final vm = _FakeDetailViewModel()..nameController.init('狼');
+      addTearDown(vm.dispose);
+
+      var saves = 0;
+      await pumpScaffold(
+        tester,
+        FoxyDetailPageLayout(
+          title: '生物详情',
+          recordKey: '#123',
+          recordName: '狼',
+          child: FoxyTab(
+            tabs: const [Text('生物模板'), Text('击杀掉落')],
+            contents: [
+              FoxyDetailFormScope(
+                viewModel: vm,
+                loading: vm.loading,
+                submitting: vm.submitting,
+                errorMessage: vm.errorMessage,
+                onSave: () async {
+                  vm.submitting.value = true;
+                  saves++;
+                  vm.submitting.value = false;
+                },
+                child: SingleChildScrollView(
+                  child: FoxyStringInput(
+                    controller: vm.nameController,
+                    placeholder: 'name',
+                  ),
+                ),
+              ),
+              const SingleChildScrollView(
+                child: SizedBox(height: 100, child: Text('掉落子表')),
+              ),
+            ],
+          ),
+        ),
+      );
+
+      expect(find.text('生物详情'), findsOneWidget);
+      expect(find.text('#123'), findsOneWidget);
+      expect(find.text('未保存'), findsNothing);
+      expect(find.text('保存'), findsOneWidget);
+
+      await tester.enterText(find.byType(EditableText).first, '霜狼');
+      await tester.pump();
+      expect(find.text('未保存'), findsOneWidget);
+
+      // Switching to a sub-table tab leaves only sub-table UI visible.
+      await tester.tap(find.text('击杀掉落'));
+      await tester.pumpAndSettle();
+      expect(find.text('掉落子表'), findsOneWidget);
+      expect(find.text('保存'), findsNothing);
+
+      // Switching back restores the form tab's pinned Save bar & dirty badge.
+      await tester.tap(find.text('生物模板'));
+      await tester.pumpAndSettle();
+      expect(find.text('未保存'), findsOneWidget);
+
+      await tester.tap(find.text('保存'));
+      await tester.pumpAndSettle();
+      expect(saves, 1);
+      expect(find.text('未保存'), findsNothing);
+    },
+  );
 }
 
 class _CombinedExportUseCase extends CombinedExportUseCase {

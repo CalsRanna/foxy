@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy_widget/src/layout/foxy_lazy_indexed_stack.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -6,11 +7,14 @@ class FoxyTab extends StatefulWidget {
   final List<Widget> tabs;
   final List<Widget> contents;
   final Set<int> disabledIndexes;
+  final ValueChanged<int>? onTabChanged;
+
   const FoxyTab({
     super.key,
     required this.tabs,
     required this.contents,
     this.disabledIndexes = const {},
+    this.onTabChanged,
   });
 
   @override
@@ -27,7 +31,7 @@ class _FoxyTabIndicator extends StatelessWidget {
         ShadTheme.maybeOf(context)?.colorScheme.primary ??
         Theme.of(context).colorScheme.primary;
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 220),
+      duration: const Duration(milliseconds: 200),
       curve: Curves.easeOutCubic,
       height: 2,
       width: width,
@@ -111,61 +115,119 @@ class _FoxyTabState extends State<FoxyTab> {
   List<GlobalKey> keys = [];
   List<double> width = [];
   double _opacity = 1.0;
-  bool _isAnimating = false;
   late final ScrollController _scrollController;
   double _scrollOffset = 0;
+  bool _canScrollLeft = false;
+  bool _canScrollRight = false;
 
   @override
   Widget build(BuildContext context) {
+    final shadColors = ShadTheme.maybeOf(context)?.colorScheme;
     final borderColor =
-        ShadTheme.maybeOf(context)?.colorScheme.border ??
+        shadColors?.border ??
         Theme.of(context).colorScheme.outline.withValues(alpha: 0.2);
-    var boxDecoration = BoxDecoration(
-      border: Border(bottom: BorderSide(color: borderColor)),
-    );
-    final children = List.generate(widget.tabs.length, _buildItem);
-    var listView = ListView(
-      padding: EdgeInsets.zero,
-      scrollDirection: Axis.horizontal,
-      controller: _scrollController,
-      children: children,
-    );
-    var container = Container(
-      decoration: boxDecoration,
-      height: 40,
-      width: double.infinity,
-      child: listView,
-    );
-    var animatedPositioned = AnimatedPositioned(
-      bottom: 0,
-      duration: Duration(milliseconds: 300),
-      // The indicator lives in the Stack (viewport) coordinate space, so its
-      // offset must subtract the tab bar's scroll offset to stay aligned.
-      left: _getOffset() - _scrollOffset,
-      child: _FoxyTabIndicator(width: width[index]),
+    final fadeBase =
+        shadColors?.background ?? Theme.of(context).scaffoldBackgroundColor;
+
+    final tabChildren = widget.tabs.indexed
+        .map((entry) => _buildItem(entry.$1))
+        .toList();
+
+    final listView = Listener(
+      onPointerSignal: _handlePointerSignal,
+      child: ListView(
+        padding: EdgeInsets.zero,
+        scrollDirection: Axis.horizontal,
+        controller: _scrollController,
+        children: tabChildren,
+      ),
     );
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Stack(children: [container, animatedPositioned]),
-        AnimatedOpacity(
+    final tabBar = SizedBox(
+      height: 40,
+      width: double.infinity,
+      child: Stack(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: borderColor)),
+            ),
+            child: listView,
+          ),
+          AnimatedPositioned(
+            bottom: 0,
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOutCubic,
+            // The indicator lives in the Stack (viewport) coordinate space,
+            // so its offset subtracts the tab bar's scroll offset.
+            left: _getOffset() - _scrollOffset,
+            child: _FoxyTabIndicator(width: width[index]),
+          ),
+          if (_canScrollLeft)
+            Positioned(
+              left: 0,
+              top: 0,
+              bottom: 1,
+              width: 24,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      colors: [fadeBase, fadeBase.withValues(alpha: 0)],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (_canScrollRight)
+            Positioned(
+              right: 0,
+              top: 0,
+              bottom: 1,
+              width: 24,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.centerRight,
+                      end: Alignment.centerLeft,
+                      colors: [fadeBase, fadeBase.withValues(alpha: 0)],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final boundedHeight = constraints.hasBoundedHeight;
+        final stack = AnimatedOpacity(
           opacity: _opacity,
-          duration: Duration(milliseconds: 150),
+          duration: const Duration(milliseconds: 110),
+          curve: Curves.easeOut,
           child: FoxyLazyIndexedStack(index: index, children: widget.contents),
-        ),
-      ],
+        );
+
+        return Column(
+          mainAxisSize: boundedHeight ? MainAxisSize.max : MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            tabBar,
+            if (boundedHeight) Expanded(child: stack) else stack,
+          ],
+        );
+      },
     );
   }
 
   @override
   void didUpdateWidget(covariant FoxyTab oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // All current call sites use a const tab list with dynamic
-    // disabledIndexes, so this only matters for a hypothetical dynamic tab
-    // list — without a rebuild the keys/width arrays would go stale and
-    // index out of range.
     if (widget.tabs.length == oldWidget.tabs.length) return;
     _resetTabState();
     _scheduleMeasureTabWidths();
@@ -177,50 +239,38 @@ class _FoxyTabState extends State<FoxyTab> {
     super.dispose();
   }
 
-  Future<void> handleTap(int targetIndex) async {
-    if (_isAnimating || targetIndex == index) return;
+  void handleTap(int targetIndex) {
+    if (targetIndex == index) return;
 
-    _isAnimating = true;
-
-    // 0. If the target tab is outside the tab bar's viewport, scroll it into
-    //    view first; the scroll duration matches the fade below.
     final targetContext = keys[targetIndex].currentContext;
     if (targetContext != null) {
-      await Scrollable.ensureVisible(
+      Scrollable.ensureVisible(
         targetContext,
         alignment: 0.5,
-        duration: const Duration(milliseconds: 150),
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOutCubic,
       );
     }
 
-    // 1. Fade out
-    setState(() => _opacity = 0.0);
-    await Future.delayed(Duration(milliseconds: 150));
-    if (!mounted) return;
+    setState(() {
+      index = targetIndex;
+      _opacity = 0.72;
+    });
+    widget.onTabChanged?.call(targetIndex);
 
-    // 2. Switch tab
-    setState(() => index = targetIndex);
-
-    // 3. Fade in
-    setState(() => _opacity = 1.0);
-    await Future.delayed(Duration(milliseconds: 150));
-    if (!mounted) return;
-
-    _isAnimating = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (_opacity != 1.0) {
+        setState(() => _opacity = 1.0);
+      }
+    });
   }
 
   @override
   void initState() {
     super.initState();
     _resetTabState();
-    _scrollController = ScrollController()
-      ..addListener(() {
-        // Sync the scroll offset so the indicator follows the tab bar.
-        final offset = _scrollController.offset;
-        if (offset != _scrollOffset) {
-          setState(() => _scrollOffset = offset);
-        }
-      });
+    _scrollController = ScrollController()..addListener(_handleScroll);
     _scheduleMeasureTabWidths();
   }
 
@@ -242,9 +292,43 @@ class _FoxyTabState extends State<FoxyTab> {
     };
   }
 
+  void _handlePointerSignal(PointerSignalEvent event) {
+    if (event is! PointerScrollEvent || !_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    if (!position.hasContentDimensions || position.maxScrollExtent <= 0) return;
+    final delta = event.scrollDelta.dx != 0
+        ? event.scrollDelta.dx
+        : event.scrollDelta.dy;
+    final target = (position.pixels + delta).clamp(
+      0.0,
+      position.maxScrollExtent,
+    );
+    if (target != position.pixels) {
+      _scrollController.jumpTo(target);
+    }
+  }
+
+  void _handleScroll() {
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    final offset = position.pixels;
+    final canLeft = position.hasContentDimensions && offset > 1;
+    final canRight =
+        position.hasContentDimensions && offset < position.maxScrollExtent - 1;
+    if (offset != _scrollOffset ||
+        canLeft != _canScrollLeft ||
+        canRight != _canScrollRight) {
+      setState(() {
+        _scrollOffset = offset;
+        _canScrollLeft = canLeft;
+        _canScrollRight = canRight;
+      });
+    }
+  }
+
   void _resetTabState() {
-    keys = widget.tabs.map((e) => GlobalKey()).toList();
-    width = List.generate(widget.tabs.length, (index) => 0.0);
+    keys = widget.tabs.map((_) => GlobalKey()).toList();
+    width = widget.tabs.map((_) => 0.0).toList();
     if (index >= widget.tabs.length) {
       index = widget.tabs.isEmpty ? 0 : widget.tabs.length - 1;
     }
@@ -252,19 +336,19 @@ class _FoxyTabState extends State<FoxyTab> {
 
   void _scheduleMeasureTabWidths() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      // The widget may already be removed before the first frame renders
-      // (e.g. a quick pop from the detail page); setState after dispose
-      // throws an assertion in debug mode.
       if (!mounted) return;
       for (var i = 0; i < keys.length; i++) {
         final key = keys[i];
-        final context = key.currentContext;
-        if (context == null) continue;
-        // In narrow windows, tabs outside the horizontal ListView viewport
-        // are never built and currentContext is null; a hard cast would
-        // throw TypeError.
-        final renderBox = context.findRenderObject() as RenderBox?;
+        final itemContext = key.currentContext;
+        if (itemContext == null) continue;
+        final renderBox = itemContext.findRenderObject() as RenderBox?;
         width[i] = renderBox?.size.width ?? 0;
+      }
+      if (_scrollController.hasClients &&
+          _scrollController.position.hasContentDimensions) {
+        final position = _scrollController.position;
+        _canScrollLeft = position.pixels > 1;
+        _canScrollRight = position.pixels < position.maxScrollExtent - 1;
       }
       setState(() {});
     });

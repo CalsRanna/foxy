@@ -7,6 +7,7 @@ import 'package:foxy/page/gossip_menu/gossip_menu_view.dart';
 import 'package:foxy/page/gossip_menu/npc_text_view.dart';
 import 'package:foxy/view_model/gossip_menu_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals_flutter/signals_flutter.dart';
@@ -29,29 +30,25 @@ class _GossipMenuDetailPageState extends State<GossipMenuDetailPage> {
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
-        return ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: FoxyHeader('对话详情'),
-            ),
-            FoxyTab(
-              tabs: const [Text('对话'), Text('文本'), Text('选项')],
-              contents: [
-                GossipMenuView(viewModel: viewModel),
-                NpcTextView(
-                  key: ValueKey(key?.textId),
-                  textId: key?.textId ?? 0,
-                ),
-                GossipMenuOptionView(
+        return FoxyDetailPageLayout(
+          title: '对话详情',
+          recordKey: key == null ? null : '#${key.menuId} · 文本 ${key.textId}',
+          isNew: key == null,
+          child: FoxyTab(
+            tabs: const [Text('对话'), Text('文本'), Text('选项')],
+            contents: [
+              GossipMenuView(viewModel: viewModel),
+              NpcTextView(key: ValueKey(key?.textId), textId: key?.textId ?? 0),
+              SingleChildScrollView(
+                padding: const EdgeInsets.only(bottom: 24),
+                child: GossipMenuOptionView(
                   key: ValueKey(key?.menuId),
                   menuId: key?.menuId ?? 0,
                 ),
-              ],
-              disabledIndexes: key == null ? const {1, 2} : const {},
-            ),
-          ],
+              ),
+            ],
+            disabledIndexes: key == null ? const {1, 2} : const {},
+          ),
         );
       },
     );

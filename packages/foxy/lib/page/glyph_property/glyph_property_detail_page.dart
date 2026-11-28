@@ -4,8 +4,10 @@ import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/page/glyph_property/glyph_property_view.dart';
 import 'package:foxy/view_model/glyph_property_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 @RoutePage()
 class GlyphPropertyDetailPage extends StatefulWidget {
@@ -23,18 +25,19 @@ class _GlyphPropertyDetailPageState extends State<GlyphPropertyDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: FoxyHeader('雕文属性详情'),
-        ),
-        FoxyTab(
-          tabs: const [Text('属性信息')],
-          contents: [GlyphPropertyView(viewModel: viewModel)],
-        ),
-      ],
+    return SignalBuilder(
+      builder: (_) {
+        final key = viewModel.persistedKey.value;
+        return FoxyDetailPageLayout(
+          title: '雕文属性详情',
+          recordKey: key == null ? null : '#$key',
+          isNew: key == null,
+          child: FoxyTab(
+            tabs: const [Text('属性信息')],
+            contents: [GlyphPropertyView(viewModel: viewModel)],
+          ),
+        );
+      },
     );
   }
 

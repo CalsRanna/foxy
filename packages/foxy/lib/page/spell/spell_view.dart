@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/entity/glyph_property_entity.dart';
-import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/view_model/spell_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
@@ -14,8 +13,6 @@ import 'package:foxy/widget/picker/foxy_flag_picker.dart';
 import 'package:foxy/widget/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
-import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class SpellView extends StatelessWidget {
@@ -1264,7 +1261,7 @@ class SpellView extends StatelessWidget {
       errorMessage: viewModel.errorMessage,
       onSave: () => _persist(context),
       child: SingleChildScrollView(
-        padding: EdgeInsets.only(top: 16),
+        padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 16,
@@ -1287,19 +1284,6 @@ class SpellView extends StatelessWidget {
             FoxyFormSection(title: '图腾', children: totemRows),
             FoxyFormSection(title: '施法材料', children: reagentRows),
             FoxyFormSection(title: '其他高级属性', children: otherRows),
-            Row(
-              spacing: 8,
-              children: [
-                SignalBuilder(
-                  builder: (_) => ShadButton(
-                    enabled: !viewModel.submitting.value,
-                    onPressed: () => _persist(context),
-                    child: Text('保存'),
-                  ),
-                ),
-                ShadButton.ghost(onPressed: _goBack, child: Text('取消')),
-              ],
-            ),
           ],
         ),
       ),
@@ -1718,10 +1702,6 @@ class SpellView extends StatelessWidget {
         );
       },
     );
-  }
-
-  void _goBack() {
-    GetIt.instance.get<RouterFacade>().goBack();
   }
 
   /// Dynamic label for MiscValueB

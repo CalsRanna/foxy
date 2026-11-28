@@ -1,13 +1,14 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:get_it/get_it.dart';
-import 'package:signals/signals.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:signals/signals_flutter.dart';
 
-/// Wires a detail form into the global save shortcut (`Cmd/Ctrl+S`) and the
-/// router's unsaved-changes leave guard.
+/// Wires a detail form into the global save shortcut (`Cmd/Ctrl+S`), the
+/// router's unsaved-changes leave guard, and a sticky bottom action bar.
 ///
 /// Tracks [loading] and [submitting] transitions on [viewModel] so
 /// `FieldControllerMixin.markClean` is refreshed after each successful load
@@ -53,6 +54,8 @@ class FoxyDetailFormScope extends StatefulWidget {
 }
 
 class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
+  static const _dirtyAccent = Color(0xFFD97706);
+
   VoidCallback? _unregisterDirtyCheck;
   void Function()? _unsubscribeLoading;
   void Function()? _unsubscribeSubmitting;
@@ -74,7 +77,27 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
   }
 
   @override
-  Widget build(BuildContext context) => widget.child;
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final actionBar = _buildActionBar(context);
+        if (constraints.hasBoundedHeight) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: widget.child),
+              actionBar,
+            ],
+          );
+        }
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [widget.child, actionBar],
+        );
+      },
+    );
+  }
 
   @override
   void didUpdateWidget(covariant FoxyDetailFormScope oldWidget) {
@@ -105,6 +128,93 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
           .registerDirtyCheck(() => widget.viewModel.hasUnsavedChanges);
     }
     _subscribeSignals();
+  }
+
+  Widget _buildActionBar(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
+    final isMac = Theme.of(context).platform == TargetPlatform.macOS;
+    final shortcutLabel = isMac ? '⌘S' : 'Ctrl+S';
+
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: BoxDecoration(
+        color: colors.background,
+        border: Border(top: BorderSide(color: colors.border)),
+      ),
+      child: Row(
+        spacing: 8,
+        children: [
+          SignalBuilder(
+            builder: (_) {
+              final loading = widget.loading.value;
+              final submitting = widget.submitting.value;
+              return ShadButton(
+                enabled: !loading && !submitting,
+                onPressed: () => unawaited(widget.onSave()),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 6,
+                  children: [
+                    Text(submitting ? '保存中…' : '保存'),
+                    if (!submitting)
+                      Text(
+                        shortcutLabel,
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: colors.primaryForeground.withValues(
+                            alpha: 0.78,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              );
+            },
+          ),
+          if (GetIt.instance.isRegistered<RouterFacade>())
+            ShadButton.ghost(
+              onPressed: () => GetIt.instance.get<RouterFacade>().goBack(),
+              child: const Text('取消'),
+            ),
+          const Spacer(),
+          ValueListenableBuilder<bool>(
+            valueListenable: widget.viewModel.dirtyListenable,
+            builder: (_, dirty, _) {
+              if (!dirty) return const SizedBox.shrink();
+              return Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: _dirtyAccent.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 6,
+                  children: [
+                    Container(
+                      width: 6,
+                      height: 6,
+                      decoration: const BoxDecoration(
+                        color: _dirtyAccent,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const Text(
+                      '未保存',
+                      style: TextStyle(
+                        color: _dirtyAccent,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+    );
   }
 
   void _subscribeSignals() {

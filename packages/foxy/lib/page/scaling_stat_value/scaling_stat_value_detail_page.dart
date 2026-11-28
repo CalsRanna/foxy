@@ -4,8 +4,10 @@ import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/page/scaling_stat_value/scaling_stat_value_view.dart';
 import 'package:foxy/view_model/scaling_stat_value_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 @RoutePage()
 class ScalingStatValueDetailPage extends StatefulWidget {
@@ -24,18 +26,19 @@ class _ScalingStatValueDetailPageState
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: FoxyHeader('缩放属性值详情'),
-        ),
-        FoxyTab(
-          tabs: const [Text('缩放属性值')],
-          contents: [ScalingStatValueView(viewModel: viewModel)],
-        ),
-      ],
+    return SignalBuilder(
+      builder: (_) {
+        final key = viewModel.persistedKey.value;
+        return FoxyDetailPageLayout(
+          title: '缩放属性值详情',
+          recordKey: key == null ? null : '#$key',
+          isNew: key == null,
+          child: FoxyTab(
+            tabs: const [Text('缩放属性值')],
+            contents: [ScalingStatValueView(viewModel: viewModel)],
+          ),
+        );
+      },
     );
   }
 

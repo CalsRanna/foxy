@@ -15,6 +15,7 @@ import 'package:foxy/page/creature_template/pickpocketing_loot_template_view.dar
 import 'package:foxy/page/creature_template/skinning_loot_template_view.dart';
 import 'package:foxy/view_model/creature_template_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals_flutter/signals_flutter.dart';
@@ -55,78 +56,93 @@ class _CreatureTemplateDetailPageState
       Text('偷窃掉落'),
       Text('剥皮掉落'),
     ];
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: FoxyHeader('生物详情'),
-        ),
-        SignalBuilder(
-          builder: (_) {
-            final key = viewModel.persistedKey.value;
-            final template = viewModel.entity.value;
-            final creatureId = key ?? 0;
-            return FoxyTab(
-              tabs: tabs,
-              contents: [
-                CreatureTemplateView(
-                  key: ValueKey('main-$key'),
-                  viewModel: viewModel,
-                ),
-                CreatureTemplateAddonView(
-                  key: ValueKey('addon-$creatureId'),
-                  creatureId: creatureId,
-                ),
-                CreatureOnKillReputationView(
-                  key: ValueKey('reputation-$creatureId'),
-                  creatureId: creatureId,
-                ),
+    return SignalBuilder(
+      builder: (_) {
+        final key = viewModel.persistedKey.value;
+        final template = viewModel.entity.value;
+        final creatureId = key ?? 0;
+        return FoxyDetailPageLayout(
+          title: '生物详情',
+          recordKey: key == null ? null : '#$key',
+          recordName: template?.name,
+          isNew: key == null,
+          child: FoxyTab(
+            tabs: tabs,
+            contents: [
+              CreatureTemplateView(
+                key: ValueKey('main-$key'),
+                viewModel: viewModel,
+              ),
+              CreatureTemplateAddonView(
+                key: ValueKey('addon-$creatureId'),
+                creatureId: creatureId,
+              ),
+              CreatureOnKillReputationView(
+                key: ValueKey('reputation-$creatureId'),
+                creatureId: creatureId,
+              ),
+              _scrollable(
                 CreatureTemplateResistanceView(
                   key: ValueKey('resistance-$creatureId'),
                   creatureId: creatureId,
                 ),
+              ),
+              _scrollable(
                 CreatureTemplateSpellView(
                   key: ValueKey('spell-$creatureId'),
                   creatureId: creatureId,
                 ),
+              ),
+              _scrollable(
                 CreatureEquipTemplateView(
                   key: ValueKey('equip-$creatureId'),
                   creatureId: creatureId,
                 ),
+              ),
+              _scrollable(
                 CreatureQuestItemView(
                   key: ValueKey('quest-item-$creatureId'),
                   creatureId: creatureId,
                 ),
+              ),
+              _scrollable(
                 NpcVendorView(
                   key: ValueKey('vendor-$creatureId'),
                   creatureId: creatureId,
                 ),
+              ),
+              _scrollable(
                 NpcTrainerView(
                   key: ValueKey('trainer-$creatureId'),
                   creatureId: creatureId,
                 ),
+              ),
+              _scrollable(
                 CreatureLootTemplateView(
                   key: ValueKey('loot-${template?.lootId ?? 0}'),
                   linkKey: template?.lootId ?? 0,
                 ),
+              ),
+              _scrollable(
                 PickpocketingLootTemplateView(
                   key: ValueKey('pickpocket-${template?.pickpocketLoot ?? 0}'),
                   linkKey: template?.pickpocketLoot ?? 0,
                 ),
+              ),
+              _scrollable(
                 SkinningLootTemplateView(
                   key: ValueKey('skinning-${template?.skinLoot ?? 0}'),
                   linkKey: template?.skinLoot ?? 0,
                 ),
-              ],
-              disabledIndexes: CreatureTemplateDetailPage.disabledTabIndexes(
-                key,
-                tabs.length,
               ),
-            );
-          },
-        ),
-      ],
+            ],
+            disabledIndexes: CreatureTemplateDetailPage.disabledTabIndexes(
+              key,
+              tabs.length,
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -149,5 +165,12 @@ class _CreatureTemplateDetailPageState
       if (!mounted) return;
       DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
     }
+  }
+
+  Widget _scrollable(Widget child) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(bottom: 24),
+      child: child,
+    );
   }
 }

@@ -10,6 +10,7 @@ import 'package:foxy/page/player_create_info/player_create_info_spell_custom_vie
 import 'package:foxy/page/player_create_info/player_create_info_view.dart';
 import 'package:foxy/view_model/player_create_info_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals_flutter/signals_flutter.dart';
@@ -46,44 +47,50 @@ class _PlayerCreateInfoDetailPageState
         Text('自定义法术'),
         Text('登录施法'),
       ];
-      return ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: FoxyHeader('出生信息详情'),
-          ),
-          FoxyTab(
-            tabs: tabs,
-            contents: [
-              PlayerCreateInfoView(viewModel: viewModel),
+      return FoxyDetailPageLayout(
+        title: '出生信息详情',
+        recordKey: key == null ? null : '种族 ${key.race} · 职业 ${key.class_}',
+        isNew: key == null,
+        child: FoxyTab(
+          tabs: tabs,
+          contents: [
+            PlayerCreateInfoView(viewModel: viewModel),
+            _scrollable(
               PlayerCreateInfoActionView(
                 race: key?.race,
                 playerClass: key?.class_,
               ),
+            ),
+            _scrollable(
               PlayerCreateInfoItemView(
                 race: key?.race,
                 playerClass: key?.class_,
               ),
+            ),
+            _scrollable(
               PlayerCreateInfoSkillView(
                 race: key?.race,
                 playerClass: key?.class_,
               ),
+            ),
+            _scrollable(
               PlayerCreateInfoSpellCustomView(
                 race: key?.race,
                 playerClass: key?.class_,
               ),
+            ),
+            _scrollable(
               PlayerCreateInfoCastSpellView(
                 race: key?.race,
                 playerClass: key?.class_,
               ),
-            ],
-            disabledIndexes: PlayerCreateInfoDetailPage.disabledTabIndexes(
-              key,
-              tabs.length,
             ),
+          ],
+          disabledIndexes: PlayerCreateInfoDetailPage.disabledTabIndexes(
+            key,
+            tabs.length,
           ),
-        ],
+        ),
       );
     },
   );
@@ -107,5 +114,12 @@ class _PlayerCreateInfoDetailPageState
       if (!mounted) return;
       DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
     }
+  }
+
+  Widget _scrollable(Widget child) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(bottom: 24),
+      child: child,
+    );
   }
 }

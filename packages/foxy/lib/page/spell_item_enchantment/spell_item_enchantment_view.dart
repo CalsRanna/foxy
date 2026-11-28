@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/view_model/spell_item_enchantment_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
@@ -13,8 +12,6 @@ import 'package:foxy/widget/picker/foxy_flag_picker.dart';
 import 'package:foxy/widget/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
-import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class SpellItemEnchantmentView extends StatelessWidget {
@@ -173,7 +170,7 @@ class SpellItemEnchantmentView extends StatelessWidget {
       errorMessage: viewModel.errorMessage,
       onSave: () => _persist(context),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.only(top: 16),
+        padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 16,
@@ -245,19 +242,6 @@ class SpellItemEnchantmentView extends StatelessWidget {
                     Expanded(child: nameLangFlagsInput),
                   ],
                 ),
-              ],
-            ),
-            Row(
-              spacing: 8,
-              children: [
-                SignalBuilder(
-                  builder: (_) => ShadButton(
-                    enabled: !viewModel.submitting.value,
-                    onPressed: () => _persist(context),
-                    child: const Text('保存'),
-                  ),
-                ),
-                ShadButton.ghost(onPressed: _goBack, child: const Text('取消')),
               ],
             ),
           ],
@@ -373,10 +357,6 @@ class SpellItemEnchantmentView extends StatelessWidget {
         placeholder: 'Effect$slot',
       ),
     );
-  }
-
-  void _goBack() {
-    GetIt.instance.get<RouterFacade>().goBack();
   }
 
   Future<void> _persist(BuildContext context) async {

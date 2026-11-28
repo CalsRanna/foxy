@@ -4,8 +4,10 @@ import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/page/quest_sort/quest_sort_view.dart';
 import 'package:foxy/view_model/quest_sort_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 @RoutePage()
 class QuestSortDetailPage extends StatefulWidget {
@@ -22,18 +24,20 @@ class _QuestSortDetailPageState extends State<QuestSortDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: FoxyHeader('任务排序详情'),
-        ),
-        FoxyTab(
-          tabs: const [Text('任务排序')],
-          contents: [QuestSortView(viewModel: viewModel)],
-        ),
-      ],
+    return SignalBuilder(
+      builder: (_) {
+        final key = viewModel.persistedKey.value;
+        return FoxyDetailPageLayout(
+          title: '任务排序详情',
+          recordKey: key == null ? null : '#$key',
+          recordName: viewModel.entity.value?.sortNameLangZhCN,
+          isNew: key == null,
+          child: FoxyTab(
+            tabs: const [Text('任务排序')],
+            contents: [QuestSortView(viewModel: viewModel)],
+          ),
+        );
+      },
     );
   }
 

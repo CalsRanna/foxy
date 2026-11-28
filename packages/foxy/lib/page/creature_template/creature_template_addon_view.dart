@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
-import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/view_model/creature_template_addon_linked_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/form/foxy_detail_form_scope.dart';
@@ -12,7 +11,6 @@ import 'package:foxy/widget/picker/foxy_enum_picker.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// Creature-template addon tab
@@ -44,7 +42,7 @@ class _CreatureTemplateAddonViewState extends State<CreatureTemplateAddonView>
       onSave: _persist,
       child: SignalBuilder(
         builder: (_) => SingleChildScrollView(
-          padding: EdgeInsets.only(top: 16),
+          padding: const EdgeInsets.symmetric(vertical: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 16,
@@ -158,22 +156,6 @@ class _CreatureTemplateAddonViewState extends State<CreatureTemplateAddonView>
                   ),
                 ],
               ),
-              Row(
-                spacing: 8,
-                children: [
-                  SignalBuilder(
-                    builder: (_) => ShadButton(
-                      enabled: !viewModel.submitting.value,
-                      onPressed: () => _persist(),
-                      child: Text('保存'),
-                    ),
-                  ),
-                  ShadButton.ghost(
-                    onPressed: () => _goBack(),
-                    child: Text('取消'),
-                  ),
-                ],
-              ),
             ],
           ),
         ),
@@ -199,10 +181,6 @@ class _CreatureTemplateAddonViewState extends State<CreatureTemplateAddonView>
   void initState() {
     super.initState();
     _initialize();
-  }
-
-  void _goBack() {
-    GetIt.instance.get<RouterFacade>().goBack();
   }
 
   Future<void> _initialize() async {

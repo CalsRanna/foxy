@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:foxy/view_model/form/field_parser.dart';
 import 'package:foxy/view_model/form/format_util.dart';
@@ -121,6 +122,7 @@ sealed class FieldController<T> {
 /// ```
 mixin FieldControllerMixin {
   final _fieldControllers = <FieldController>[];
+  final _dirty = ValueNotifier<bool>(false);
   Map<FieldController, Object?>? _cleanSnapshots;
 
   /// Disposed flag: when a slow initSignals query (cold connection/remote
@@ -129,6 +131,10 @@ mixin FieldControllerMixin {
   /// hand-written initSignals check this flag after await before touching
   /// controllers/signals.
   bool _disposed = false;
+
+  /// Reactive dirty flag updated whenever tracked controllers change or the
+  /// clean baseline is refreshed.
+  ValueListenable<bool> get dirtyListenable => _dirty;
 
   /// Whether any tracked controller differs from the last clean snapshot.
   bool get hasUnsavedChanges {
@@ -146,8 +152,10 @@ mixin FieldControllerMixin {
     _disposed = true;
     _cleanSnapshots = null;
     for (final controller in _fieldControllers) {
+      controller.removeListener(_onFieldChanged);
       controller.dispose();
     }
+    _dirty.dispose();
   }
 
   /// Records the current controller values as the clean baseline.
@@ -155,10 +163,12 @@ mixin FieldControllerMixin {
     _cleanSnapshots = Map.fromEntries(
       _fieldControllers.map((c) => MapEntry(c, c.snapshot())),
     );
+    _syncDirtyState();
   }
 
   T registerController<T extends FieldController>(T controller) {
     _fieldControllers.add(controller);
+    controller.addListener(_onFieldChanged);
     return controller;
   }
 
@@ -168,11 +178,25 @@ mixin FieldControllerMixin {
     final snapshots = _cleanSnapshots;
     if (snapshots == null || !snapshots.containsKey(controller)) return;
     snapshots[controller] = controller.snapshot();
+    _syncDirtyState();
   }
 
   /// Updates the clean baseline for each controller in [controllers].
   void syncCleanSnapshots(Iterable<FieldController> controllers) {
     controllers.forEach(syncCleanSnapshot);
+  }
+
+  void _onFieldChanged() {
+    if (_disposed) return;
+    _syncDirtyState();
+  }
+
+  void _syncDirtyState() {
+    if (_disposed) return;
+    final dirty = hasUnsavedChanges;
+    if (_dirty.value != dirty) {
+      _dirty.value = dirty;
+    }
   }
 }
 

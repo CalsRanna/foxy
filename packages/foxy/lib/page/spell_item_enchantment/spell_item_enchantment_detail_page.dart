@@ -4,8 +4,10 @@ import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/page/spell_item_enchantment/spell_item_enchantment_view.dart';
 import 'package:foxy/view_model/spell_item_enchantment_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 @RoutePage()
 class SpellItemEnchantmentDetailPage extends StatefulWidget {
@@ -27,18 +29,20 @@ class _SpellItemEnchantmentDetailPageState
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: FoxyHeader('法术附魔详情'),
-        ),
-        FoxyTab(
-          tabs: const [Text('法术附魔')],
-          contents: [SpellItemEnchantmentView(viewModel: viewModel)],
-        ),
-      ],
+    return SignalBuilder(
+      builder: (_) {
+        final key = viewModel.persistedKey.value;
+        return FoxyDetailPageLayout(
+          title: '法术附魔详情',
+          recordKey: key == null ? null : '#$key',
+          recordName: viewModel.entity.value?.nameLangZhCN,
+          isNew: key == null,
+          child: FoxyTab(
+            tabs: const [Text('法术附魔')],
+            contents: [SpellItemEnchantmentView(viewModel: viewModel)],
+          ),
+        );
+      },
     );
   }
 

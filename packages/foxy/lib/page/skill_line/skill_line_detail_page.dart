@@ -5,6 +5,7 @@ import 'package:foxy/page/skill_line/skill_line_ability_view.dart';
 import 'package:foxy/page/skill_line/skill_line_view.dart';
 import 'package:foxy/view_model/skill_line_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals_flutter/signals_flutter.dart';
@@ -24,31 +25,31 @@ class _SkillLineDetailPageState extends State<SkillLineDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: FoxyHeader('专业技能详情'),
-        ),
-        SignalBuilder(
-          builder: (_) {
-            final key = viewModel.persistedKey.value;
-            final skillLineId = key ?? 0;
-            return FoxyTab(
-              tabs: const [Text('基本信息'), Text('技能能力')],
-              contents: [
-                SkillLineView(viewModel: viewModel),
-                SkillLineAbilityView(
+    return SignalBuilder(
+      builder: (_) {
+        final key = viewModel.persistedKey.value;
+        final skillLineId = key ?? 0;
+        return FoxyDetailPageLayout(
+          title: '专业技能详情',
+          recordKey: key == null ? null : '#$key',
+          recordName: viewModel.entity.value?.displayNameLangZhCN,
+          isNew: key == null,
+          child: FoxyTab(
+            tabs: const [Text('基本信息'), Text('技能能力')],
+            contents: [
+              SkillLineView(viewModel: viewModel),
+              SingleChildScrollView(
+                padding: const EdgeInsets.only(bottom: 24),
+                child: SkillLineAbilityView(
                   key: ValueKey('ability-$skillLineId'),
                   skillLineId: skillLineId,
                 ),
-              ],
-              disabledIndexes: key == null ? const {1} : const {},
-            );
-          },
-        ),
-      ],
+              ),
+            ],
+            disabledIndexes: key == null ? const {1} : const {},
+          ),
+        );
+      },
     );
   }
 

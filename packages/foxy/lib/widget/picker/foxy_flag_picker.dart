@@ -7,7 +7,7 @@ import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Flag picker: shows the decimal value; clicking the input or the
-/// trailing button opens the edit dialog.
+/// trailing button opens the searchable edit dialog.
 ///
 /// `ShadInput.readOnly` prevents hand-editing the value; all editing goes
 /// through the dialog.
@@ -51,29 +51,34 @@ class _FlagPickerDialog extends StatefulWidget {
 
 class _FlagPickerDialogState extends State<_FlagPickerDialog> {
   late int _currentValue;
-
-  String get _displayValue {
-    final hex = _currentValue.toRadixString(16).toUpperCase().padLeft(8, '0');
-    return '$_currentValue (0x$hex)';
-  }
+  String _query = '';
+  int _queryVersion = 0;
 
   int get _selectedCount {
-    int count = 0;
-    for (var flag in widget.flags) {
-      if ((_currentValue & flag.value) != 0) count++;
-    }
-    return count;
+    return widget.flags
+        .where((flag) => (_currentValue & flag.value) != 0)
+        .length;
+  }
+
+  List<FlagItem> get _visibleFlags {
+    final q = _query.trim().toLowerCase();
+    if (q.isEmpty) return widget.flags;
+    return widget.flags.where((flag) {
+      return flag.label.toLowerCase().contains(q) ||
+          flag.value.toString().contains(q);
+    }).toList();
   }
 
   @override
   Widget build(BuildContext context) {
     final flags = widget.flags;
+    final visibleFlags = _visibleFlags;
 
     return ShadDialog(
       scrollable: false,
       constraints: DialogUtil.constraints(context),
       title: Text(widget.title),
-      description: Text('当前值: $_displayValue  |  已选: $_selectedCount 项'),
+      description: Text('当前值: $_currentValue  |  已选: $_selectedCount 项'),
       actions: [
         ShadButton.outline(
           size: ShadButtonSize.sm,
@@ -83,41 +88,60 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
         const Spacer(),
         ShadButton.outline(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text('取消'),
+          child: const Text('取消'),
         ),
         ShadButton(
           onPressed: () => Navigator.of(context).pop(_currentValue),
-          child: Text('确定'),
+          child: const Text('确定'),
         ),
       ],
-      // ShadDialog already wraps its child in a BoxyColumn + Flexible
-      // (shadcn_ui dialog.dart), so no extra Flexible here: a nested
-      // Flutter Flexible would compete for the same FlexParentData.
-      child: FoxyDataTable<FlagItem>(
-        pinnedRowCount: 1,
-        rows: flags,
-        onRowTap: (flag) => _toggleFlag(flag.value),
-        onRowDoubleTap: (flag) => Navigator.of(context).pop(flag.value),
-        columns: [
-          FoxyTableColumn.fixed(
-            label: '',
-            width: 120,
-            cell: (_, flag) => ShadCheckbox(
-              value: (_currentValue & flag.value) != 0,
-              onChanged: (_) => _toggleFlag(flag.value),
-            ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 8,
+        children: [
+          ShadInput(
+            autofocus: true,
+            placeholder: const Text('搜索标志名称或值'),
+            onChanged: _onQueryChanged,
           ),
-          FoxyTableColumn.fixed(
-            label: '标志值',
-            width: 160,
-            cell: (_, flag) => Text(
-              '0x${flag.value.toRadixString(16).toUpperCase().padLeft(8, '0')}',
-              style: FoxyTheme.monoStyle,
-            ),
-          ),
-          FoxyTableColumn.flex(
-            label: '名称',
-            cell: (_, flag) => Text(flag.label),
+          Flexible(
+            child: visibleFlags.isEmpty
+                ? Center(
+                    child: Text(
+                      '无匹配标志',
+                      style: ShadTheme.of(context).textTheme.muted,
+                    ),
+                  )
+                : FoxyDataTable<FlagItem>(
+                    pinnedRowCount: 1,
+                    queryVersion: _queryVersion,
+                    rows: visibleFlags,
+                    onRowTap: (flag) => _toggleFlag(flag.value),
+                    onRowDoubleTap: (flag) =>
+                        Navigator.of(context).pop(flag.value),
+                    columns: [
+                      FoxyTableColumn.fixed(
+                        label: '',
+                        width: 120,
+                        cell: (_, flag) => ShadCheckbox(
+                          value: (_currentValue & flag.value) != 0,
+                          onChanged: (_) => _toggleFlag(flag.value),
+                        ),
+                      ),
+                      FoxyTableColumn.fixed(
+                        label: '标志值',
+                        width: 120,
+                        cell: (_, flag) => Text(
+                          flag.value.toString(),
+                          style: FoxyTheme.monoStyle,
+                        ),
+                      ),
+                      FoxyTableColumn.flex(
+                        label: '名称',
+                        cell: (_, flag) => Text(flag.label),
+                      ),
+                    ],
+                  ),
           ),
         ],
       ),
@@ -130,9 +154,16 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
     _currentValue = widget.initialValue;
   }
 
+  void _onQueryChanged(String value) {
+    setState(() {
+      _query = value;
+      _queryVersion++;
+    });
+  }
+
   void _selectAll() {
     setState(() {
-      for (var flag in widget.flags) {
+      for (final flag in widget.flags) {
         _currentValue |= flag.value;
       }
     });
@@ -176,7 +207,7 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
           width: 20,
           padding: EdgeInsets.zero,
           onPressed: _openDialog,
-          child: Icon(LucideIcons.settings2, size: 12),
+          child: const Icon(LucideIcons.settings2, size: 12),
         ),
       ),
     );

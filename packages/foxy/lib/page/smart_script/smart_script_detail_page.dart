@@ -5,8 +5,10 @@ import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/page/smart_script/smart_script_view.dart';
 import 'package:foxy/view_model/smart_script_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 @RoutePage()
 class SmartScriptDetailPage extends StatefulWidget {
@@ -23,13 +25,19 @@ class _SmartScriptDetailPageState extends State<SmartScriptDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    var tabs = [const Text('脚本详情')];
-    var tabContents = [SmartScriptView(viewModel: viewModel)];
-    var tabBar = FoxyTab(tabs: tabs, contents: tabContents);
-
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [_buildHeader(), tabBar],
+    return SignalBuilder(
+      builder: (_) {
+        final key = viewModel.persistedKey.value;
+        return FoxyDetailPageLayout(
+          title: '脚本详情',
+          recordKey: key == null ? null : '#${key.entryOrGuid}:${key.id}',
+          isNew: key == null,
+          child: FoxyTab(
+            tabs: const [Text('脚本详情')],
+            contents: [SmartScriptView(viewModel: viewModel)],
+          ),
+        );
+      },
     );
   }
 
@@ -43,13 +51,6 @@ class _SmartScriptDetailPageState extends State<SmartScriptDetailPage> {
   void initState() {
     super.initState();
     _initialize();
-  }
-
-  Widget _buildHeader() {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: FoxyHeader('脚本详情'),
-    );
   }
 
   Future<void> _initialize() async {
