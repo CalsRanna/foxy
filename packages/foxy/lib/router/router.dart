@@ -126,6 +126,26 @@ class FoxyRouter extends RootStackRouter {
       AutoRoute(page: PlayerCreateInfoListRoute.page),
       AutoRoute(page: PlayerCreateInfoDetailRoute.page),
 
+      /// Trainer
+      AutoRoute(page: TrainerListRoute.page),
+      AutoRoute(page: TrainerDetailRoute.page),
+
+      /// Spell Group
+      AutoRoute(page: SpellGroupListRoute.page),
+      AutoRoute(page: SpellGroupDetailRoute.page),
+
+      /// Disenchant Loot Template
+      AutoRoute(page: DisenchantLootTemplateListRoute.page),
+      AutoRoute(page: DisenchantLootTemplateDetailRoute.page),
+
+      /// Item Enchantment Template
+      AutoRoute(page: ItemEnchantmentTemplateListRoute.page),
+      AutoRoute(page: ItemEnchantmentTemplateDetailRoute.page),
+
+      /// NPC Text
+      AutoRoute(page: NpcTextListRoute.page),
+      AutoRoute(page: NpcTextDetailRoute.page),
+
       /// More
       AutoRoute(page: MoreRoute.page),
     ];

@@ -4,21 +4,26 @@ part of 'item_enchantment_template_repository.dart';
 
 final class ItemEnchantmentTemplateFilter {
   final String entry;
+  final String ench;
 
-  const ItemEnchantmentTemplateFilter({this.entry = ''});
+  const ItemEnchantmentTemplateFilter({this.entry = '', this.ench = ''});
 
   factory ItemEnchantmentTemplateFilter.fromJson(Map<String, dynamic> json) {
     return ItemEnchantmentTemplateFilter(
       entry: json['entry']?.toString() ?? '',
+      ench: json['ench']?.toString() ?? '',
     );
   }
 
-  ItemEnchantmentTemplateFilter copyWith({String? entry}) {
-    return ItemEnchantmentTemplateFilter(entry: entry ?? this.entry);
+  ItemEnchantmentTemplateFilter copyWith({String? entry, String? ench}) {
+    return ItemEnchantmentTemplateFilter(
+      entry: entry ?? this.entry,
+      ench: ench ?? this.ench,
+    );
   }
 
   Map<String, dynamic> toJson() {
-    return {'entry': entry};
+    return {'entry': entry, 'ench': ench};
   }
 }
 

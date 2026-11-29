@@ -11,11 +11,7 @@ class CreatureDefaultTrainerEntity with _CreatureDefaultTrainerEntityMixin {
   @FoxyFullField('CreatureId', key: true)
   final int creatureId;
 
-  @FoxyFieldMeaning.reference(
-    '训练师',
-    table: 'trainer_spell',
-    column: 'TrainerId',
-  )
+  @FoxyFieldMeaning.reference('训练师', table: 'trainer', column: 'Id')
   @FoxyFullField('TrainerId')
   final int trainerId;
 

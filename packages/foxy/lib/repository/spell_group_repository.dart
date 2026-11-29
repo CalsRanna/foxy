@@ -6,43 +6,49 @@ import 'package:laconic/laconic.dart';
 
 part 'spell_group_repository.g.dart';
 
-@FoxyRepository(linkKey: ['spellId'])
+@FoxyRepository(linkKey: ['id'])
 class SpellGroupRepository with RepositoryMixin, _SpellGroupRepositoryMixin {
   @override
   Future<SpellGroupKey> copySpellGroup(SpellGroupKey key) async {
-    final source = await getSpellGroup(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'id'));
-    await storeSpellGroup(copied);
-    return SpellGroupKey.fromEntity(copied);
-  }
-
-  @override
-  Future<int> countSpellGroups(int spellId) {
-    return laconic.table(_table).where('spell_id', spellId).count();
-  }
-
-  @override
-  Future<SpellGroupEntity> createSpellGroup(int spellId) async {
-    return SpellGroupEntity(
-      id: await nextMaxPlusOne(_table, 'id'),
-      spellId: spellId,
+    throw CopyNotSupportedException(
+      'spell ID is part of a composite primary key; add a new member instead',
     );
   }
 
   @override
+  Future<int> countSpellGroups(int id) {
+    return laconic.table(_table).where('id', id).count();
+  }
+
+  @override
+  Future<SpellGroupEntity> createSpellGroup(int id) async {
+    return SpellGroupEntity(id: id);
+  }
+
+  @override
   Future<List<BriefSpellGroupEntity>> getBriefSpellGroups(
-    int spellId, {
+    int id, {
     int page = 1,
   }) async {
     final results = await laconic
-        .table(_table)
-        .select(['id', 'spell_id'])
-        .where('spell_id', spellId)
-        .orderBy('id')
-        .orderBy('spell_id')
+        .table('$_table as sg')
+        .select([
+          'sg.id',
+          'sg.spell_id',
+          'ds.Name_lang_zhCN as spellName',
+          'ds.NameSubtext_lang_zhCN as spellSubtext',
+          'dsi.TextureFilename as textureFilename',
+        ])
+        .leftJoin(
+          'foxy.dbc_spell as ds',
+          (join) => join.on('sg.spell_id', 'ds.ID'),
+        )
+        .leftJoin(
+          'foxy.dbc_spell_icon as dsi',
+          (join) => join.on('ds.SpellIconID', 'dsi.ID'),
+        )
+        .where('sg.id', id)
+        .orderBy('sg.spell_id')
         .limit(kPageSize)
         .offset((page - 1) * kPageSize)
         .get();

@@ -1,22 +1,18 @@
-import 'package:foxy/entity/npc_text_entity.dart';
-import 'package:foxy/infrastructure/logging/logger_util.dart';
-import 'package:foxy/repository/npc_text_repository.dart';
-import 'package:foxy/use_case/gossip_menu/destroy_npc_text_use_case.dart';
-import 'package:foxy/use_case/gossip_menu/save_npc_text_use_case.dart';
-import 'package:foxy/view_model/form/field_controller.dart';
-import 'package:get_it/get_it.dart';
-import 'package:signals/signals.dart';
+// GENERATED CODE - DO NOT MODIFY BY HAND
 
-class NpcTextLinkedDetailViewModel with FieldControllerMixin {
+part of 'npc_text_detail_view_model.dart';
+
+mixin _NpcTextDetailViewModelMixin on FieldControllerMixin {
   final _repository = GetIt.instance.get<NpcTextRepository>();
-  final _persistUseCase = GetIt.instance.get<SaveNpcTextUseCase>();
-  final _destroyUseCase = GetIt.instance.get<DestroyNpcTextUseCase>();
 
-  final linkKey = signal<int?>(null);
-  final editingKey = signal<int?>(null);
   final entity = signal<NpcTextEntity?>(null);
+
+  final persistedKey = signal<int?>(null);
+
   final loading = signal(false);
+
   final submitting = signal(false);
+
   final errorMessage = signal<String?>(null);
 
   late final idController = registerController(IntFieldController());
@@ -158,184 +154,172 @@ class NpcTextLinkedDetailViewModel with FieldControllerMixin {
   late final em75Controller = registerController(IntFieldController());
   late final verifiedBuildController = registerController(IntFieldController());
 
-  int _refreshToken = 0;
-  int _linkToken = 0;
+  void dispose() {
+    disposeControllers();
+  }
 
-  Future<void> destroy() async {
-    if (submitting.value) throw BusyException('operation already in progress');
-    final key = editingKey.value;
-    if (key == null) return;
-    final linkSnapshot = linkKey.value;
-    final linkToken = _linkToken;
-    submitting.value = true;
+  Future<void> initSignals({int? key}) async {
+    loading.value = true;
     errorMessage.value = null;
     try {
-      await _destroyUseCase.execute(
-        DestroyNpcTextInput(key: key, localeKey: null),
-      );
-      if (linkToken != _linkToken || linkKey.value != linkSnapshot) {
+      if (key == null) {
+        final blank = await _repository.createNpcText();
+        if (isDisposed) return;
+        entity.value = blank;
+        _applyCandidate(blank);
+        persistedKey.value = null;
         return;
       }
-      editingKey.value = null;
-      await _refresh();
-    } catch (error) {
-      if (linkToken != _linkToken || linkKey.value != linkSnapshot) {
-        return;
+      final result = await _repository.getNpcText(key);
+      if (result == null) {
+        throw RecordNotFoundException('record not found');
       }
+      if (isDisposed) return;
+      entity.value = result;
+      _applyCandidate(result);
+      persistedKey.value = key;
+    } catch (error, stackTrace) {
       errorMessage.value = FoxyExceptions.message(error);
+      LoggerUtil.instance.e(
+        'Failed to load details',
+        error: error,
+        stackTrace: stackTrace,
+      );
       rethrow;
     } finally {
-      submitting.value = false;
+      loading.value = false;
     }
   }
 
-  void dispose() => disposeControllers();
-
-  Future<void> initSignals({required int linkKey}) {
-    return setLinkKey(linkKey);
-  }
-
-  Future<void> persist() async {
-    if (submitting.value) throw BusyException('operation already in progress');
-    final linkSnapshot = linkKey.value;
-    if (linkSnapshot == null) {
-      throw LinkNotLoadedException('link record not loaded');
+  Future<void> persist() => EntityWrittenEvent.capture(() async {
+    if (submitting.value) {
+      throw BusyException('operation already in progress');
     }
-    final linkToken = _linkToken;
-    final candidate = _collectCandidate();
-    if (candidate.id <= 0) {
-      throw ValidationException(
-        'save the gossip menu and select a valid text first',
-      );
-    }
-    final originalKey = editingKey.value;
     submitting.value = true;
     errorMessage.value = null;
     try {
-      final result = await _persistUseCase.execute(
-        SaveNpcTextInput(
-          originalKey: originalKey,
-          candidate: candidate,
-          originalLocaleKey: null,
-          localeCandidate: null,
-        ),
-      );
-      if (linkToken != _linkToken || linkKey.value != linkSnapshot) {
-        return;
+      var candidate = _collectCandidate();
+      final originalKey = persistedKey.value;
+      final action = originalKey == null
+          ? ActivityActionType.create
+          : ActivityActionType.update;
+      if (originalKey == null) {
+        final storedKey = await _repository.storeNpcText(candidate);
+        persistedKey.value = storedKey;
+        if (storedKey != candidate.id) {
+          candidate = candidate.copyWith(id: storedKey);
+          if (!isDisposed) {
+            idController.init(storedKey);
+          }
+        }
+      } else {
+        await _repository.updateNpcText(originalKey, candidate);
+        persistedKey.value = candidate.id;
       }
       entity.value = candidate;
-      editingKey.value = result.persistedKey;
-      await _refresh();
+      _logActivity(action, candidate);
     } catch (error) {
-      if (linkToken != _linkToken || linkKey.value != linkSnapshot) {
-        return;
-      }
       errorMessage.value = FoxyExceptions.message(error);
       rethrow;
     } finally {
       submitting.value = false;
     }
-  }
+  });
 
-  Future<void> setLinkKey(int linkKey) async {
-    if (this.linkKey.value == linkKey && entity.value != null) return;
-    _linkToken++;
-    this.linkKey.value = linkKey;
-    editingKey.value = null;
-    await _refresh();
-  }
+  void _afterApplyCandidate(NpcTextEntity npcText) {}
 
-  void _applyCandidate(NpcTextEntity entity) {
-    idController.init(entity.id);
-    text00Controller.init(entity.text00);
-    text01Controller.init(entity.text01);
-    broadcastTextId0Controller.init(entity.broadcastTextId0);
-    lang0Controller.init(entity.lang0);
-    probability0Controller.init(entity.probability0);
-    em00Controller.init(entity.em00);
-    em01Controller.init(entity.em01);
-    em02Controller.init(entity.em02);
-    em03Controller.init(entity.em03);
-    em04Controller.init(entity.em04);
-    em05Controller.init(entity.em05);
-    text10Controller.init(entity.text10);
-    text11Controller.init(entity.text11);
-    broadcastTextId1Controller.init(entity.broadcastTextId1);
-    lang1Controller.init(entity.lang1);
-    probability1Controller.init(entity.probability1);
-    em10Controller.init(entity.em10);
-    em11Controller.init(entity.em11);
-    em12Controller.init(entity.em12);
-    em13Controller.init(entity.em13);
-    em14Controller.init(entity.em14);
-    em15Controller.init(entity.em15);
-    text20Controller.init(entity.text20);
-    text21Controller.init(entity.text21);
-    broadcastTextId2Controller.init(entity.broadcastTextId2);
-    lang2Controller.init(entity.lang2);
-    probability2Controller.init(entity.probability2);
-    em20Controller.init(entity.em20);
-    em21Controller.init(entity.em21);
-    em22Controller.init(entity.em22);
-    em23Controller.init(entity.em23);
-    em24Controller.init(entity.em24);
-    em25Controller.init(entity.em25);
-    text30Controller.init(entity.text30);
-    text31Controller.init(entity.text31);
-    broadcastTextId3Controller.init(entity.broadcastTextId3);
-    lang3Controller.init(entity.lang3);
-    probability3Controller.init(entity.probability3);
-    em30Controller.init(entity.em30);
-    em31Controller.init(entity.em31);
-    em32Controller.init(entity.em32);
-    em33Controller.init(entity.em33);
-    em34Controller.init(entity.em34);
-    em35Controller.init(entity.em35);
-    text40Controller.init(entity.text40);
-    text41Controller.init(entity.text41);
-    broadcastTextId4Controller.init(entity.broadcastTextId4);
-    lang4Controller.init(entity.lang4);
-    probability4Controller.init(entity.probability4);
-    em40Controller.init(entity.em40);
-    em41Controller.init(entity.em41);
-    em42Controller.init(entity.em42);
-    em43Controller.init(entity.em43);
-    em44Controller.init(entity.em44);
-    em45Controller.init(entity.em45);
-    text50Controller.init(entity.text50);
-    text51Controller.init(entity.text51);
-    broadcastTextId5Controller.init(entity.broadcastTextId5);
-    lang5Controller.init(entity.lang5);
-    probability5Controller.init(entity.probability5);
-    em50Controller.init(entity.em50);
-    em51Controller.init(entity.em51);
-    em52Controller.init(entity.em52);
-    em53Controller.init(entity.em53);
-    em54Controller.init(entity.em54);
-    em55Controller.init(entity.em55);
-    text60Controller.init(entity.text60);
-    text61Controller.init(entity.text61);
-    broadcastTextId6Controller.init(entity.broadcastTextId6);
-    lang6Controller.init(entity.lang6);
-    probability6Controller.init(entity.probability6);
-    em60Controller.init(entity.em60);
-    em61Controller.init(entity.em61);
-    em62Controller.init(entity.em62);
-    em63Controller.init(entity.em63);
-    em64Controller.init(entity.em64);
-    em65Controller.init(entity.em65);
-    text70Controller.init(entity.text70);
-    text71Controller.init(entity.text71);
-    broadcastTextId7Controller.init(entity.broadcastTextId7);
-    lang7Controller.init(entity.lang7);
-    probability7Controller.init(entity.probability7);
-    em70Controller.init(entity.em70);
-    em71Controller.init(entity.em71);
-    em72Controller.init(entity.em72);
-    em73Controller.init(entity.em73);
-    em74Controller.init(entity.em74);
-    em75Controller.init(entity.em75);
-    verifiedBuildController.init(entity.verifiedBuild);
+  void _applyCandidate(NpcTextEntity npcText) {
+    idController.init(npcText.id);
+    text00Controller.init(npcText.text00);
+    text01Controller.init(npcText.text01);
+    broadcastTextId0Controller.init(npcText.broadcastTextId0);
+    lang0Controller.init(npcText.lang0);
+    probability0Controller.init(npcText.probability0);
+    em00Controller.init(npcText.em00);
+    em01Controller.init(npcText.em01);
+    em02Controller.init(npcText.em02);
+    em03Controller.init(npcText.em03);
+    em04Controller.init(npcText.em04);
+    em05Controller.init(npcText.em05);
+    text10Controller.init(npcText.text10);
+    text11Controller.init(npcText.text11);
+    broadcastTextId1Controller.init(npcText.broadcastTextId1);
+    lang1Controller.init(npcText.lang1);
+    probability1Controller.init(npcText.probability1);
+    em10Controller.init(npcText.em10);
+    em11Controller.init(npcText.em11);
+    em12Controller.init(npcText.em12);
+    em13Controller.init(npcText.em13);
+    em14Controller.init(npcText.em14);
+    em15Controller.init(npcText.em15);
+    text20Controller.init(npcText.text20);
+    text21Controller.init(npcText.text21);
+    broadcastTextId2Controller.init(npcText.broadcastTextId2);
+    lang2Controller.init(npcText.lang2);
+    probability2Controller.init(npcText.probability2);
+    em20Controller.init(npcText.em20);
+    em21Controller.init(npcText.em21);
+    em22Controller.init(npcText.em22);
+    em23Controller.init(npcText.em23);
+    em24Controller.init(npcText.em24);
+    em25Controller.init(npcText.em25);
+    text30Controller.init(npcText.text30);
+    text31Controller.init(npcText.text31);
+    broadcastTextId3Controller.init(npcText.broadcastTextId3);
+    lang3Controller.init(npcText.lang3);
+    probability3Controller.init(npcText.probability3);
+    em30Controller.init(npcText.em30);
+    em31Controller.init(npcText.em31);
+    em32Controller.init(npcText.em32);
+    em33Controller.init(npcText.em33);
+    em34Controller.init(npcText.em34);
+    em35Controller.init(npcText.em35);
+    text40Controller.init(npcText.text40);
+    text41Controller.init(npcText.text41);
+    broadcastTextId4Controller.init(npcText.broadcastTextId4);
+    lang4Controller.init(npcText.lang4);
+    probability4Controller.init(npcText.probability4);
+    em40Controller.init(npcText.em40);
+    em41Controller.init(npcText.em41);
+    em42Controller.init(npcText.em42);
+    em43Controller.init(npcText.em43);
+    em44Controller.init(npcText.em44);
+    em45Controller.init(npcText.em45);
+    text50Controller.init(npcText.text50);
+    text51Controller.init(npcText.text51);
+    broadcastTextId5Controller.init(npcText.broadcastTextId5);
+    lang5Controller.init(npcText.lang5);
+    probability5Controller.init(npcText.probability5);
+    em50Controller.init(npcText.em50);
+    em51Controller.init(npcText.em51);
+    em52Controller.init(npcText.em52);
+    em53Controller.init(npcText.em53);
+    em54Controller.init(npcText.em54);
+    em55Controller.init(npcText.em55);
+    text60Controller.init(npcText.text60);
+    text61Controller.init(npcText.text61);
+    broadcastTextId6Controller.init(npcText.broadcastTextId6);
+    lang6Controller.init(npcText.lang6);
+    probability6Controller.init(npcText.probability6);
+    em60Controller.init(npcText.em60);
+    em61Controller.init(npcText.em61);
+    em62Controller.init(npcText.em62);
+    em63Controller.init(npcText.em63);
+    em64Controller.init(npcText.em64);
+    em65Controller.init(npcText.em65);
+    text70Controller.init(npcText.text70);
+    text71Controller.init(npcText.text71);
+    broadcastTextId7Controller.init(npcText.broadcastTextId7);
+    lang7Controller.init(npcText.lang7);
+    probability7Controller.init(npcText.probability7);
+    em70Controller.init(npcText.em70);
+    em71Controller.init(npcText.em71);
+    em72Controller.init(npcText.em72);
+    em73Controller.init(npcText.em73);
+    em74Controller.init(npcText.em74);
+    em75Controller.init(npcText.em75);
+    verifiedBuildController.init(npcText.verifiedBuild);
+    _afterApplyCandidate(npcText);
   }
 
   NpcTextEntity _collectCandidate() {
@@ -433,35 +417,17 @@ class NpcTextLinkedDetailViewModel with FieldControllerMixin {
     );
   }
 
-  Future<void> _refresh() async {
-    final token = ++_refreshToken;
-    final linkSnapshot = linkKey.value;
-    if (linkSnapshot == null || linkSnapshot <= 0) {
-      entity.value = null;
-      editingKey.value = null;
-      return;
-    }
-    loading.value = true;
-    errorMessage.value = null;
-    try {
-      final main = await _repository.getNpcText(linkSnapshot);
-      if (token != _refreshToken || isDisposed) return;
-      final candidate = main ?? await _repository.createNpcText(linkSnapshot);
-      if (token != _refreshToken || isDisposed) return;
-      entity.value = candidate;
-      editingKey.value = main == null ? null : linkSnapshot;
-      _applyCandidate(candidate);
-    } catch (error, stackTrace) {
-      if (token != _refreshToken) return;
-      errorMessage.value = FoxyExceptions.message(error);
-      LoggerUtil.instance.e(
-        'Failed to load NPC text',
-        error: error,
-        stackTrace: stackTrace,
-      );
-      rethrow;
-    } finally {
-      if (token == _refreshToken) loading.value = false;
-    }
+  /// Fires the activity-log event after a write; persistence is handled by
+  /// the single ActivityLogListener aspect.
+  void _logActivity(ActivityActionType action, NpcTextEntity npcText) {
+    EntityWrittenEvent.publish(
+      GetIt.instance.get<EventBus>(),
+      ActivityLogEntity(
+        module: 'npc_text',
+        actionType: action,
+        entityName: 'NpcText ${npcText.id}',
+        createdAt: DateTime.now(),
+      ),
+    );
   }
 }

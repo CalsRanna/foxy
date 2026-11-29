@@ -7,9 +7,9 @@ import 'package:laconic/laconic.dart';
 
 part 'disenchant_loot_template_repository.g.dart';
 
-@FoxyRepository(linkKey: ['entry'], autoIncrementKey: 'item')
+@FoxyRepository(autoIncrementKey: 'item', autoIncrementScope: ['entry'])
 @FoxyFilter.text('entry')
-@FoxyFilter.text('name')
+@FoxyFilter.text('name', column: 'it.name')
 class DisenchantLootTemplateRepository
     with RepositoryMixin, _DisenchantLootTemplateRepositoryMixin {
   static const primaryKeyColumns = {'Entry', 'Item'};
@@ -28,11 +28,7 @@ class DisenchantLootTemplateRepository
   }
 
   @override
-  Future<int> countDisenchantLootTemplates(int entry) {
-    return laconic.table(_table).where('Entry', entry).count();
-  }
-
-  Future<int> countLootTemplateRows({
+  Future<int> countDisenchantLootTemplates({
     DisenchantLootTemplateFilter? filter,
   }) async {
     final needsNameJoin = filter != null && filter.name.isNotEmpty;
@@ -54,20 +50,63 @@ class DisenchantLootTemplateRepository
         (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
       );
     }
-    builder = _applyRowFilter(builder, filter);
+    builder = _applyFilter(builder, filter);
     return builder.count();
   }
 
+  Future<int> countLootTemplateRows({DisenchantLootTemplateFilter? filter}) =>
+      countDisenchantLootTemplates(filter: filter);
+
   @override
-  Future<DisenchantLootTemplateEntity> createDisenchantLootTemplate(
-    int entry,
-  ) async {
-    return DisenchantLootTemplateEntity(entry: entry);
+  Future<DisenchantLootTemplateEntity> createDisenchantLootTemplate() async {
+    return DisenchantLootTemplateEntity(
+      entry: await nextMaxPlusOne(_table, 'Entry'),
+    );
   }
 
   @override
   Future<List<BriefDisenchantLootTemplateEntity>>
-  getBriefDisenchantLootTemplates(int entry, {int page = 1}) async {
+  getBriefDisenchantLootTemplates({
+    DisenchantLootTemplateFilter? filter,
+    int page = 1,
+  }) async {
+    final offset = (page - 1) * kPageSize;
+    var builder = laconic.table('$_table as lt');
+    final fields = <String>[
+      ..._briefFields('lt'),
+      'it.name as itemName',
+      if (localeEnabled) 'itl.Name as itemLocaleName',
+      'it.Quality as itemQuality',
+      'didi.InventoryIcon0 as itemIcon',
+    ];
+    builder = builder.select(fields);
+    builder = builder.leftJoin(
+      'item_template as it',
+      (join) => join.on('lt.Item', 'it.entry'),
+    );
+    if (localeEnabled) {
+      builder = builder.leftJoin(
+        'item_template_locale as itl',
+        (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
+      );
+    }
+    builder = builder.leftJoin(
+      'foxy.dbc_item_display_info as didi',
+      (join) => join.on('it.displayid', 'didi.ID'),
+    );
+    builder = _applyFilter(builder, filter);
+    builder = builder.orderBy('lt.Entry').orderBy('lt.Item');
+    builder = builder.limit(kPageSize).offset(offset);
+    final results = await builder.get();
+    return results
+        .map((e) => BriefDisenchantLootTemplateEntity.fromJson(e.toMap()))
+        .toList();
+  }
+
+  Future<List<BriefDisenchantLootTemplateEntity>> getBriefLootTemplates(
+    int entry, {
+    int page = 1,
+  }) async {
     var builder = laconic.table('$_table as lt');
     final fields = <String>[
       ..._briefFields('lt'),
@@ -94,7 +133,7 @@ class DisenchantLootTemplateRepository
     builder = builder.where('lt.Entry', entry);
     builder = builder.orderBy('lt.Item');
     builder = builder.limit(kPageSize).offset((page - 1) * kPageSize);
-    var results = await builder.get();
+    final results = await builder.get();
     return results
         .map((e) => BriefDisenchantLootTemplateEntity.fromJson(e.toMap()))
         .toList();
@@ -103,44 +142,13 @@ class DisenchantLootTemplateRepository
   Future<List<BriefDisenchantLootTemplateEntity>> getBriefLootTemplateRows({
     DisenchantLootTemplateFilter? filter,
     int page = 1,
-  }) async {
-    var offset = (page - 1) * kPageSize;
-    var builder = laconic.table('$_table as lt');
-    final fields = <String>[
-      ..._briefFields('lt'),
-      'it.name as itemName',
-      if (localeEnabled) 'itl.Name as itemLocaleName',
-      'it.Quality as itemQuality',
-      'didi.InventoryIcon0 as itemIcon',
-    ];
-    builder = builder.select(fields);
-    builder = builder.leftJoin(
-      'item_template as it',
-      (join) => join.on('lt.Item', 'it.entry'),
-    );
-    if (localeEnabled) {
-      builder = builder.leftJoin(
-        'item_template_locale as itl',
-        (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
-      );
-    }
-    builder = builder.leftJoin(
-      'foxy.dbc_item_display_info as didi',
-      (join) => join.on('it.displayid', 'didi.ID'),
-    );
-    builder = _applyRowFilter(builder, filter);
-    builder = builder.orderBy('lt.Entry').orderBy('lt.Item');
-    builder = builder.limit(kPageSize).offset(offset);
-    var results = await builder.get();
-    return results
-        .map((e) => BriefDisenchantLootTemplateEntity.fromJson(e.toMap()))
-        .toList();
-  }
+  }) => getBriefDisenchantLootTemplates(filter: filter, page: page);
 
   Future<int> getNextItemId(int entry) =>
       nextMaxPlusOne(_table, 'Item', where: {'Entry': entry});
 
-  QueryBuilder _applyRowFilter(
+  @override
+  QueryBuilder _applyFilter(
     QueryBuilder builder,
     DisenchantLootTemplateFilter? filter,
   ) {

@@ -4,7 +4,6 @@ import 'package:foxy/entity/gossip_menu_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/page/gossip_menu/gossip_menu_option_view.dart';
 import 'package:foxy/page/gossip_menu/gossip_menu_view.dart';
-import 'package:foxy/page/gossip_menu/npc_text_view.dart';
 import 'package:foxy/view_model/gossip_menu_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
@@ -35,10 +34,9 @@ class _GossipMenuDetailPageState extends State<GossipMenuDetailPage> {
           recordKey: key == null ? null : '#${key.menuId} · 文本 ${key.textId}',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('对话'), Text('文本'), Text('选项')],
+            tabs: const [Text('对话'), Text('选项')],
             contents: [
               GossipMenuView(viewModel: viewModel),
-              NpcTextView(key: ValueKey(key?.textId), textId: key?.textId ?? 0),
               SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 24),
                 child: GossipMenuOptionView(
@@ -47,7 +45,7 @@ class _GossipMenuDetailPageState extends State<GossipMenuDetailPage> {
                 ),
               ),
             ],
-            disabledIndexes: key == null ? const {1, 2} : const {},
+            disabledIndexes: key == null ? const {1} : const {},
           ),
         );
       },

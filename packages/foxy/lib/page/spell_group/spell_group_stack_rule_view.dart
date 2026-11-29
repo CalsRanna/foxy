@@ -1,0 +1,85 @@
+import 'package:flutter/material.dart';
+import 'package:foxy/exception/foxy_exceptions.dart';
+import 'package:foxy/view_model/spell_group_stack_rule_detail_view_model.dart';
+import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/form/foxy_detail_form_scope.dart';
+import 'package:foxy/widget/form/foxy_number_input.dart';
+import 'package:foxy/widget/form/foxy_string_input.dart';
+import 'package:foxy/widget/picker/foxy_enum_picker.dart';
+import 'package:foxy_game_definition/foxy_game_definition.dart';
+import 'package:foxy_widget/foxy_widget.dart';
+
+class SpellGroupStackRuleView extends StatelessWidget {
+  final SpellGroupStackRuleDetailViewModel viewModel;
+
+  const SpellGroupStackRuleView({super.key, required this.viewModel});
+
+  @override
+  Widget build(BuildContext context) {
+    final groupIdInput = FoxyFormItem(
+      label: '组编号',
+      child: FoxyNumberInput<int>(
+        placeholder: 'group_id',
+        controller: viewModel.groupIdController,
+      ),
+    );
+    final stackRuleInput = FoxyFormItem(
+      label: '叠加规则',
+      child: FoxyEnumPicker<int>(
+        title: '叠加规则',
+        controller: viewModel.stackRuleController,
+        options: SpellEnums.spellGroupStackRuleOptions,
+        placeholder: 'stack_rule',
+      ),
+    );
+    final descriptionInput = FoxyFormItem(
+      label: '描述',
+      child: FoxyStringInput(
+        placeholder: 'description',
+        controller: viewModel.descriptionController,
+      ),
+    );
+
+    return FoxyDetailFormScope(
+      viewModel: viewModel,
+      loading: viewModel.loading,
+      submitting: viewModel.submitting,
+      errorMessage: viewModel.errorMessage,
+      onSave: () => _persist(context),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 16,
+          children: [
+            FoxyFormSection(
+              title: '基本信息',
+              children: [
+                Row(
+                  spacing: 8,
+                  children: [
+                    Expanded(child: groupIdInput),
+                    Expanded(child: stackRuleInput),
+                    Expanded(child: descriptionInput),
+                    const Expanded(child: SizedBox()),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _persist(BuildContext context) async {
+    try {
+      await viewModel.persist();
+      if (!context.mounted) return;
+      DialogUtil.instance.success('法术组数据已保存');
+    } catch (error) {
+      if (!context.mounted) return;
+      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
+    }
+  }
+}

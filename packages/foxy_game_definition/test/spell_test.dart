@@ -21,6 +21,10 @@ void main() {
       expect(SpellEnums.spellAreaGenderOptions.keys, orderedEquals([0, 1, 2]));
       expect(SpellEnums.spellLinkedTypeOptions.keys, orderedEquals([0, 1, 2]));
       expect(
+        SpellEnums.spellGroupStackRuleOptions.keys,
+        orderedEquals([0, 1, 2, 3, 4]),
+      );
+      expect(
         SpellFlags.spellAreaQuestStatusOptions.map((item) => item.value),
         orderedEquals([0x01, 0x02, 0x08, 0x20, 0x40]),
       );

@@ -111,8 +111,7 @@ void main() {
       destroy: (repository, key) =>
           repository.destroyDisenchantLootTemplate(key),
       copy: (repository, key) => repository.copyDisenchantLootTemplate(key),
-      queryBrief: (repository) =>
-          repository.getBriefDisenchantLootTemplates(10, page: 2),
+      queryBrief: (repository) => repository.getBriefLootTemplates(10, page: 2),
     ),
     _testLootTemplate(
       table: 'prospecting_loot_template',

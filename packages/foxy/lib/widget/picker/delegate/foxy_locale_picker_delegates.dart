@@ -9,6 +9,7 @@ import 'package:foxy/entity/page_text_locale_entity.dart';
 import 'package:foxy/entity/quest_offer_reward_locale_entity.dart';
 import 'package:foxy/entity/quest_request_items_locale_entity.dart';
 import 'package:foxy/entity/quest_template_locale_entity.dart';
+import 'package:foxy/entity/trainer_locale_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/model/dbc/dbc_locale.dart';
 import 'package:foxy/model/locale/database_locale_changes.dart';
@@ -43,6 +44,7 @@ import 'package:foxy/repository/spell_item_enchantment_repository.dart';
 import 'package:foxy/repository/spell_range_repository.dart';
 import 'package:foxy/repository/spell_repository.dart';
 import 'package:foxy/repository/talent_tab_repository.dart';
+import 'package:foxy/repository/trainer_locale_repository.dart';
 import 'package:foxy/use_case/locale/apply_database_locale_changes_use_case.dart';
 import 'package:get_it/get_it.dart';
 
@@ -205,6 +207,8 @@ class FoxyLocalePickerDelegates {
       instance._questTemplateObjectiveText4;
   static DatabaseLocaleEditorDelegate get questTemplateTitle =>
       instance._questTemplateTitle;
+  static DatabaseLocaleEditorDelegate get trainerGreeting =>
+      instance._trainerGreeting;
 
   static ApplyDatabaseLocaleChangesUseCase get _applyDatabaseLocaleChanges =>
       GetIt.instance.get<ApplyDatabaseLocaleChangesUseCase>();
@@ -508,6 +512,50 @@ class FoxyLocalePickerDelegates {
         creations: creations,
         deletions: changes.deletedLocales
             .map((locale) => PageTextLocaleKey(id: entry, locale: locale))
+            .toList(),
+        updates: updates,
+      );
+    },
+  );
+
+  late final _trainerGreeting = DatabaseLocaleEditorDelegate(
+    fields: ['locale', 'greetingLang'],
+    fieldLabels: ['语言', '问候语'],
+    onLoad: _loadTrainerLocaleRows,
+    onSave: (entry, changes) async {
+      final repo = GetIt.instance.get<TrainerLocaleRepository>();
+      final creations = <TrainerLocaleEntity>[];
+      final updates = <TrainerLocaleKey, TrainerLocaleEntity>{};
+      for (final row in changes.rows) {
+        final d = row.values;
+        final originalLocale = row.originalLocale;
+        if (originalLocale == null) {
+          creations.add(
+            TrainerLocaleEntity(
+              id: entry,
+              locale: d['locale'] ?? '',
+              greetingLang: d['greetingLang'] ?? '',
+            ),
+          );
+          continue;
+        }
+        final originalKey = TrainerLocaleKey(id: entry, locale: originalLocale);
+        final existing = await repo.getTrainerLocale(originalKey);
+        if (existing == null) {
+          throw RecordNotFoundException('record not found');
+        }
+        updates[originalKey] = existing.copyWith(
+          locale: d['locale'] ?? '',
+          greetingLang: d['greetingLang'] ?? '',
+        );
+      }
+      await _applyDatabaseLocaleChanges.execute(
+        destroy: repo.destroyTrainerLocale,
+        update: repo.updateTrainerLocale,
+        store: repo.storeTrainerLocale,
+        creations: creations,
+        deletions: changes.deletedLocales
+            .map((locale) => TrainerLocaleKey(id: entry, locale: locale))
             .toList(),
         updates: updates,
       );
@@ -1159,6 +1207,33 @@ class FoxyLocalePickerDelegates {
         return DatabaseLocaleRow.persisted({
           'locale': locale.locale,
           'text': locale.text,
+        });
+      }),
+    );
+  }
+
+  static Future<List<DatabaseLocaleRow>> _loadTrainerLocaleRows(
+    int entry,
+  ) async {
+    final repo = GetIt.instance.get<TrainerLocaleRepository>();
+    final (briefs, count) = await (
+      repo.getBriefTrainerLocales(id: entry),
+      repo.countTrainerLocales(entry),
+    ).wait;
+    if (briefs.length != count) {
+      throw ValidationException(
+        'locale count exceeds the current editor page range',
+      );
+    }
+    return Future.wait(
+      briefs.map((brief) async {
+        final locale = await repo.getTrainerLocale(brief.key);
+        if (locale == null) {
+          throw RecordNotFoundException('record not found');
+        }
+        return DatabaseLocaleRow.persisted({
+          'locale': locale.locale,
+          'greetingLang': locale.greetingLang,
         });
       }),
     );

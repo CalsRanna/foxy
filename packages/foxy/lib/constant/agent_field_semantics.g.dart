@@ -351,7 +351,7 @@ abstract final class AgentFieldSemantics {
     'creature_default_trainer': {
       'TrainerId': ColumnSemantics.reference(
         label: '训练师',
-        reference: ColumnReference(table: 'trainer_spell', column: 'TrainerId'),
+        reference: ColumnReference(table: 'trainer', column: 'Id'),
       ),
     },
     'creature_equip_template': {
@@ -5067,9 +5067,24 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'spell_group': {
-      'spell_id': ColumnSemantics.reference(
-        label: '法术',
-        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      'id': ColumnSemantics.reference(
+        label: '法术组',
+        reference: ColumnReference(
+          table: 'spell_group_stack_rules',
+          column: 'group_id',
+        ),
+      ),
+    },
+    'spell_group_stack_rules': {
+      'stack_rule': ColumnSemantics.enumValues(
+        label: '叠加规则',
+        values: {
+          0: '默认（正常叠加）',
+          1: '同组互斥',
+          2: '同施法者互斥',
+          3: '同效果互斥',
+          4: '仅最高级生效',
+        },
       ),
     },
     'spell_linked_spell': {
@@ -5104,6 +5119,12 @@ abstract final class AgentFieldSemantics {
       'spell_id': ColumnSemantics.reference(
         label: '法术',
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+    },
+    'trainer': {
+      'Type': ColumnSemantics.enumValues(
+        label: '训练师类型',
+        values: {0: '职业训练师', 1: '坐骑训练师', 2: '专业技能训练师', 3: '宠物训练师'},
       ),
     },
     'trainer_spell': {

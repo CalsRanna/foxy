@@ -1,9 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/entity/creature_default_trainer_entity.dart';
 import 'package:foxy/entity/npc_trainer_entity.dart';
+import 'package:foxy/entity/trainer_entity.dart';
+import 'package:foxy/entity/trainer_locale_entity.dart';
+import 'package:foxy/page/trainer/trainer_detail_page.dart';
 import 'package:foxy/repository/creature_default_trainer_repository.dart';
 import 'package:foxy/repository/npc_trainer_repository.dart';
-import 'package:foxy/use_case/creature_template/resolve_npc_trainer_parent_use_case.dart';
+import 'package:foxy/repository/trainer_locale_repository.dart';
+import 'package:foxy/repository/trainer_repository.dart';
+import 'package:foxy/view_model/creature_default_trainer_linked_detail_view_model.dart';
 import 'package:foxy/view_model/npc_trainer_linked_list_view_model.dart';
 import 'package:get_it/get_it.dart';
 import 'package:laconic/laconic.dart';
@@ -46,9 +51,84 @@ void main() {
       expect(key.hashCode, same.hashCode);
       expect(key, isNot((entity.copyWith(creatureId: 11)).creatureId));
     });
+
+    test('Trainer and TrainerLocale entities serialize target SQL columns and display labels', () {
+      expect(const TrainerEntity().toJson().keys.toSet(), {
+        'Id',
+        'Type',
+        'Requirement',
+        'Greeting',
+        'VerifiedBuild',
+      });
+      expect(const TrainerLocaleEntity().toJson().keys.toSet(), {
+        'Id',
+        'locale',
+        'Greeting_lang',
+        'VerifiedBuild',
+      });
+      const brief = BriefTrainerEntity(
+        id: 1,
+        type: 2,
+        requirement: 2259,
+        greeting: 'Hello',
+        localeGreeting: '你好',
+        requirementSpellName: '炼金术',
+      );
+      expect(brief.typeLabel, '专业技能训练师');
+      expect(brief.displayGreeting, '你好');
+      expect(brief.displayRequirement, '炼金术');
+      expect(TrainerDetailPage.disabledTabIndexes(null, 2), {1});
+      expect(TrainerDetailPage.disabledTabIndexes(0, 2), {1});
+      expect(TrainerDetailPage.disabledTabIndexes(1, 2), isEmpty);
+    });
   });
 
   group('repository write contracts', () {
+    group('TrainerRepository', () {
+      const originalKey = 10;
+      const candidate = TrainerEntity(
+        id: 11,
+        type: 0,
+        requirement: 8,
+        greeting: 'Welcome mage',
+        verifiedBuild: 12340,
+      );
+
+      testRepositoryWrites(
+        createRepository: _TestTrainerRepository.new,
+        originalKey: originalKey,
+        candidate: candidate,
+        missingCandidate: const TrainerEntity(),
+        update: (repository, key, row) => repository.updateTrainer(key, row),
+        destroy: (repository, key) => repository.destroyTrainer(key),
+        expectedBindings: [...candidate.toJson().values, originalKey],
+      );
+    });
+
+    group('TrainerLocaleRepository', () {
+      const originalKey = TrainerLocaleKey(id: 10, locale: 'zhCN');
+      const candidate = TrainerLocaleEntity(
+        id: 10,
+        locale: 'zhTW',
+        greetingLang: '歡迎',
+        verifiedBuild: 12340,
+      );
+
+      testRepositoryWrites(
+        createRepository: _TestTrainerLocaleRepository.new,
+        originalKey: originalKey,
+        candidate: candidate,
+        missingCandidate: const TrainerLocaleEntity(),
+        update: (repository, key, row) =>
+            repository.updateTrainerLocale(key, row),
+        destroy: (repository, key) => repository.destroyTrainerLocale(key),
+        expectedBindings: [
+          ...candidate.toJson().values,
+          originalKey.id,
+          originalKey.locale,
+        ],
+      );
+    });
     group('NpcTrainerRepository', () {
       const originalKey = NpcTrainerKey(trainerId: 10, spellId: 20);
       const candidate = NpcTrainerEntity(
@@ -112,7 +192,6 @@ void main() {
 
   group('NpcTrainer inline editing identity', () {
     late _FakeNpcTrainerRepository repository;
-    late _FakeCreatureDefaultTrainerRepository relationRepository;
 
     late NpcTrainerLinkedListViewModel viewModel;
 
@@ -120,17 +199,7 @@ void main() {
       repository = _FakeNpcTrainerRepository([
         const NpcTrainerEntity(trainerId: 100, spellId: 20),
       ]);
-      relationRepository = _FakeCreatureDefaultTrainerRepository({
-        10: const CreatureDefaultTrainerEntity(creatureId: 10, trainerId: 100),
-        12: const CreatureDefaultTrainerEntity(creatureId: 12, trainerId: 200),
-      });
       GetIt.instance.registerSingleton<NpcTrainerRepository>(repository);
-      GetIt.instance.registerSingleton<CreatureDefaultTrainerRepository>(
-        relationRepository,
-      );
-      GetIt.instance.registerSingleton<ResolveNpcTrainerParentUseCase>(
-        ResolveNpcTrainerParentUseCase(repository: relationRepository),
-      );
 
       viewModel = NpcTrainerLinkedListViewModel();
       addTearDown(viewModel.dispose);
@@ -188,6 +257,47 @@ void main() {
       },
     );
   });
+
+  group('CreatureDefaultTrainerLinkedDetailViewModel', () {
+    late _FakeCreatureDefaultTrainerRepository relationRepository;
+    late CreatureDefaultTrainerLinkedDetailViewModel viewModel;
+
+    setUp(() {
+      relationRepository = _FakeCreatureDefaultTrainerRepository({
+        10: const CreatureDefaultTrainerEntity(creatureId: 10, trainerId: 100),
+      });
+      GetIt.instance.registerSingleton<CreatureDefaultTrainerRepository>(
+        relationRepository,
+      );
+      viewModel = CreatureDefaultTrainerLinkedDetailViewModel();
+      addTearDown(viewModel.dispose);
+    });
+
+    tearDown(() async => GetIt.instance.reset());
+
+    test(
+      'binds, updates, and unbinds a default trainer for a creature',
+      () async {
+        await viewModel.initSignals(linkKey: 20);
+        expect(viewModel.editingKey.value, isNull);
+        expect(viewModel.creatureIdController.collect(), 20);
+        expect(viewModel.trainerIdController.collect(), 0);
+
+        viewModel.trainerIdController.init(105);
+        await viewModel.persist();
+        expect(relationRepository.rows[20]?.trainerId, 105);
+        expect(viewModel.editingKey.value, 20);
+
+        viewModel.trainerIdController.init(106);
+        await viewModel.persist();
+        expect(relationRepository.rows[20]?.trainerId, 106);
+
+        await viewModel.destroy();
+        expect(relationRepository.rows[20], isNull);
+        expect(viewModel.editingKey.value, isNull);
+      },
+    );
+  });
 }
 
 class _FakeCreatureDefaultTrainerRepository
@@ -197,10 +307,32 @@ class _FakeCreatureDefaultTrainerRepository
   _FakeCreatureDefaultTrainerRepository(this.rows);
 
   @override
+  Future<void> destroyCreatureDefaultTrainer(int key) async {
+    rows.remove(key);
+  }
+
+  @override
   Future<CreatureDefaultTrainerEntity?> getCreatureDefaultTrainer(
     int key,
   ) async {
     return rows[key];
+  }
+
+  @override
+  Future<int> storeCreatureDefaultTrainer(
+    CreatureDefaultTrainerEntity entity,
+  ) async {
+    rows[entity.creatureId] = entity;
+    return entity.creatureId;
+  }
+
+  @override
+  Future<void> updateCreatureDefaultTrainer(
+    int originalKey,
+    CreatureDefaultTrainerEntity entity,
+  ) async {
+    rows.remove(originalKey);
+    rows[entity.creatureId] = entity;
   }
 }
 
@@ -269,4 +401,18 @@ class _TestNpcTrainerRepository extends NpcTrainerRepository {
   final Laconic laconic;
 
   _TestNpcTrainerRepository(this.laconic);
+}
+
+class _TestTrainerLocaleRepository extends TrainerLocaleRepository {
+  @override
+  final Laconic laconic;
+
+  _TestTrainerLocaleRepository(this.laconic);
+}
+
+class _TestTrainerRepository extends TrainerRepository {
+  @override
+  final Laconic laconic;
+
+  _TestTrainerRepository(this.laconic);
 }

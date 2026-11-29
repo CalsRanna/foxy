@@ -5,21 +5,25 @@ import 'package:foxy/view_model/spell_group_linked_list_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_form_dialog.dart';
 import 'package:foxy/widget/form/foxy_number_input.dart';
+import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
+import 'package:foxy/widget/picker/foxy_entity_picker.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
-class SpellGroupView extends StatefulWidget {
-  final int spellId;
+/// Spell group members tab (`spell_group`).
+class SpellGroupMemberView extends StatefulWidget {
+  final int groupId;
 
-  const SpellGroupView({super.key, required this.spellId});
+  const SpellGroupMemberView({super.key, required this.groupId});
 
   @override
-  State<SpellGroupView> createState() => _SpellGroupViewState();
+  State<SpellGroupMemberView> createState() => _SpellGroupMemberViewState();
 }
 
-class _SpellGroupViewState extends State<SpellGroupView> with DialogErrorState {
+class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
+    with DialogErrorState {
   final viewModel = GetIt.instance.get<SpellGroupLinkedListViewModel>();
 
   @override
@@ -27,18 +31,14 @@ class _SpellGroupViewState extends State<SpellGroupView> with DialogErrorState {
 
   @override
   Widget build(BuildContext context) {
-    return SignalBuilder(
-      builder: (context) {
-        return _buildTable();
-      },
-    );
+    return SignalBuilder(builder: (context) => _buildTable());
   }
 
   @override
-  void didUpdateWidget(covariant SpellGroupView oldWidget) {
+  void didUpdateWidget(covariant SpellGroupMemberView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.spellId != widget.spellId) {
-      viewModel.setLinkKey(widget.spellId);
+    if (oldWidget.groupId != widget.groupId && widget.groupId > 0) {
+      viewModel.setLinkKey(widget.groupId);
     }
   }
 
@@ -51,7 +51,9 @@ class _SpellGroupViewState extends State<SpellGroupView> with DialogErrorState {
   @override
   void initState() {
     super.initState();
-    viewModel.initSignals(linkKey: widget.spellId);
+    if (widget.groupId > 0) {
+      viewModel.initSignals(linkKey: widget.groupId);
+    }
   }
 
   Widget _buildDialogForm() {
@@ -60,30 +62,36 @@ class _SpellGroupViewState extends State<SpellGroupView> with DialogErrorState {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 12,
         children: [
           Row(
             spacing: 8,
             children: [
               Expanded(
                 child: FoxyFormItem(
-                  label: '法术ID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.spellIdController,
-                    placeholder: 'spell_id',
-                  ),
-                ),
-              ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '技能组',
+                  label: '组编号',
                   child: FoxyNumberInput<int>(
                     controller: viewModel.idController,
                     placeholder: 'id',
                   ),
                 ),
               ),
+              Expanded(
+                child: FoxyFormItem(
+                  label: '法术或负子组 ID',
+                  child: FoxyEntityPicker(
+                    delegate: FoxyEntityPickerDelegates.spell,
+                    controller: viewModel.spellIdController,
+                    placeholder: 'spell_id',
+                  ),
+                ),
+              ),
               const Expanded(child: SizedBox()),
             ],
+          ),
+          Text(
+            '正数为法术 ID，负数表示嵌套子法术组（如 -1001 引用组 1001）。',
+            style: ShadTheme.of(context).textTheme.muted,
           ),
         ],
       ),
@@ -91,15 +99,10 @@ class _SpellGroupViewState extends State<SpellGroupView> with DialogErrorState {
   }
 
   Widget _buildTable() {
-    var createButton = ShadButton(
-      onPressed: _showCreateDialog,
-      child: Text('新增'),
-    );
-
     final toolbar = Row(
       children: [
-        createButton,
-        Spacer(),
+        ShadButton(onPressed: _showCreateDialog, child: const Text('新增')),
+        const Spacer(),
         FoxyPagination(
           page: viewModel.page.value,
           pageSize: 50,
@@ -110,21 +113,35 @@ class _SpellGroupViewState extends State<SpellGroupView> with DialogErrorState {
     );
 
     final items = viewModel.items.value;
-
     final table = FoxyDataTable<BriefSpellGroupEntity>(
       shrinkWrap: true,
       rows: items,
       columns: [
+        FoxyTableColumn.fixed(
+          label: '成员 ID',
+          width: 140,
+          cell: (_, item) => Text(item.spellId.toString()),
+        ),
+        FoxyTableColumn.fixed(
+          label: '类型',
+          width: 120,
+          cell: (_, item) => Text(item.isSubGroup ? '子法术组' : '法术'),
+        ),
         FoxyTableColumn.flex(
-          label: '技能组',
-          cell: (_, item) => Text(item.id.toString()),
+          label: '名称',
+          cell: (_, item) => item.isSubGroup
+              ? Text(item.displayName)
+              : FoxyIconText(
+                  iconPath: item.textureFilename,
+                  name: item.displayName,
+                ),
         ),
       ],
       onRowDoubleTap: (item) async {
         viewModel.selectedKey.value = item.key;
-        if (!await _load(viewModel.selectedKey.value!)) return;
+        if (!await _load(item.key)) return;
         if (!mounted) return;
-        _showEditDialog(context);
+        _showEditDialog();
       },
       onRowSecondaryTapDownWithDetails: (item, details) {
         viewModel.selectedKey.value = item.key;
@@ -133,56 +150,34 @@ class _SpellGroupViewState extends State<SpellGroupView> with DialogErrorState {
           position: details.globalPosition,
           items: [
             ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
+              leading: const Icon(LucideIcons.squarePen, size: 16),
               onPressed: () async {
-                if (!await _load(viewModel.selectedKey.value!)) return;
+                if (!await _load(item.key)) return;
                 if (!mounted) return;
-                _showEditDialog(context);
+                _showEditDialog();
               },
-              child: Text('编辑'),
+              child: const Text('编辑'),
             ),
             ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(viewModel.selectedKey.value!),
-              child: Text('复制'),
-            ),
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(viewModel.selectedKey.value!),
-              child: Text('删除'),
+              leading: const Icon(LucideIcons.trash, size: 16),
+              onPressed: () => _destroy(item.key),
+              child: const Text('删除'),
             ),
           ],
         );
       },
     );
 
-    var children = [toolbar, table];
-    final column = Column(spacing: 16, children: children);
-    return Padding(padding: const EdgeInsets.only(top: 16), child: column);
-  }
-
-  Future<void> _copy(SpellGroupKey key) async {
-    final confirmed = await DialogUtil.instance.confirm(
-      title: '确认复制',
-      description: '确定要复制这条记录吗？',
-      confirmText: '复制',
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(spacing: 16, children: [toolbar, table]),
     );
-    if (!confirmed) return;
-    try {
-      await viewModel.copy(key);
-      if (!mounted) return;
-      DialogUtil.instance.success('复制成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('复制失败：${FoxyExceptions.message(error)}');
-    }
   }
 
   Future<void> _destroy(SpellGroupKey key) async {
     final confirmed = await DialogUtil.instance.confirm(
       title: '确认删除',
-      description: '确定要删除这条记录吗？此操作不可撤销。',
+      description: '确定要删除这条成员记录吗？此操作不可撤销。',
       confirmText: '删除',
       destructive: true,
     );
@@ -221,8 +216,8 @@ class _SpellGroupViewState extends State<SpellGroupView> with DialogErrorState {
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '新增技能组',
-        description: '新增一条技能组记录',
+        title: '新增组成员',
+        description: '向法术组添加法术或嵌套子法术组',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -233,12 +228,12 @@ class _SpellGroupViewState extends State<SpellGroupView> with DialogErrorState {
     );
   }
 
-  void _showEditDialog(BuildContext context) {
+  void _showEditDialog() {
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '编辑技能组',
-        description: '编辑选中的技能组记录',
+        title: '编辑组成员',
+        description: '编辑选中的法术组成员记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

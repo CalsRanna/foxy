@@ -123,6 +123,7 @@ import 'package:foxy/repository/spell_custom_attr_repository.dart';
 import 'package:foxy/repository/spell_duration_repository.dart';
 import 'package:foxy/repository/spell_focus_object_repository.dart';
 import 'package:foxy/repository/spell_group_repository.dart';
+import 'package:foxy/repository/spell_group_stack_rule_repository.dart';
 import 'package:foxy/repository/spell_icon_repository.dart';
 import 'package:foxy/repository/spell_item_enchantment_condition_repository.dart';
 import 'package:foxy/repository/spell_item_enchantment_repository.dart';
@@ -135,6 +136,8 @@ import 'package:foxy/repository/talent_repository.dart';
 import 'package:foxy/repository/talent_tab_repository.dart';
 import 'package:foxy/repository/taxi_path_repository.dart';
 import 'package:foxy/repository/totem_category_repository.dart';
+import 'package:foxy/repository/trainer_locale_repository.dart';
+import 'package:foxy/repository/trainer_repository.dart';
 import 'package:foxy/repository/vehicle_repository.dart';
 import 'package:foxy/repository/version_repository.dart';
 import 'package:foxy/repository/waypoint_data_repository.dart';
@@ -149,7 +152,6 @@ import 'package:foxy/use_case/agent/agent_provider_config_use_case.dart';
 import 'package:foxy/use_case/agent/agent_read_only_data_source.dart';
 import 'package:foxy/use_case/bootstrap/bootstrap_application_use_case.dart';
 import 'package:foxy/use_case/combined/combined_export_use_case.dart';
-import 'package:foxy/use_case/creature_template/resolve_npc_trainer_parent_use_case.dart';
 import 'package:foxy/use_case/dbc/check_dbc_reminder_use_case.dart';
 import 'package:foxy/use_case/dbc/export_dbc_use_case.dart';
 import 'package:foxy/use_case/dbc/import_dbc_use_case.dart';
@@ -168,6 +170,7 @@ import 'package:foxy/view_model/area_table_detail_view_model.dart';
 import 'package:foxy/view_model/area_table_list_view_model.dart';
 import 'package:foxy/view_model/condition_detail_view_model.dart';
 import 'package:foxy/view_model/condition_list_view_model.dart';
+import 'package:foxy/view_model/creature_default_trainer_linked_detail_view_model.dart';
 import 'package:foxy/view_model/creature_equip_template_linked_list_view_model.dart';
 import 'package:foxy/view_model/creature_loot_template_linked_list_view_model.dart';
 import 'package:foxy/view_model/creature_on_kill_reputation_linked_detail_view_model.dart';
@@ -182,7 +185,8 @@ import 'package:foxy/view_model/creature_template_spell_linked_list_view_model.d
 import 'package:foxy/view_model/currency_type_detail_view_model.dart';
 import 'package:foxy/view_model/currency_type_list_view_model.dart';
 import 'package:foxy/view_model/dashboard_read_view_model.dart';
-import 'package:foxy/view_model/disenchant_loot_template_linked_list_view_model.dart';
+import 'package:foxy/view_model/disenchant_loot_template_detail_view_model.dart';
+import 'package:foxy/view_model/disenchant_loot_template_list_view_model.dart';
 import 'package:foxy/view_model/emote_text_detail_view_model.dart';
 import 'package:foxy/view_model/emote_text_list_view_model.dart';
 import 'package:foxy/view_model/feature_state_view_model.dart';
@@ -201,7 +205,8 @@ import 'package:foxy/view_model/glyph_property_list_view_model.dart';
 import 'package:foxy/view_model/gossip_menu_detail_view_model.dart';
 import 'package:foxy/view_model/gossip_menu_list_view_model.dart';
 import 'package:foxy/view_model/gossip_menu_option_linked_list_view_model.dart';
-import 'package:foxy/view_model/item_enchantment_template_linked_list_view_model.dart';
+import 'package:foxy/view_model/item_enchantment_template_detail_view_model.dart';
+import 'package:foxy/view_model/item_enchantment_template_list_view_model.dart';
 import 'package:foxy/view_model/item_extended_cost_detail_view_model.dart';
 import 'package:foxy/view_model/item_extended_cost_list_view_model.dart';
 import 'package:foxy/view_model/item_loot_template_linked_list_view_model.dart';
@@ -211,7 +216,8 @@ import 'package:foxy/view_model/item_template_detail_view_model.dart';
 import 'package:foxy/view_model/item_template_list_view_model.dart';
 import 'package:foxy/view_model/milling_loot_template_linked_list_view_model.dart';
 import 'package:foxy/view_model/more_read_view_model.dart';
-import 'package:foxy/view_model/npc_text_linked_detail_view_model.dart';
+import 'package:foxy/view_model/npc_text_detail_view_model.dart';
+import 'package:foxy/view_model/npc_text_list_view_model.dart';
 import 'package:foxy/view_model/npc_trainer_linked_list_view_model.dart';
 import 'package:foxy/view_model/npc_vendor_linked_list_view_model.dart';
 import 'package:foxy/view_model/page_text_detail_view_model.dart';
@@ -254,6 +260,8 @@ import 'package:foxy/view_model/spell_bonus_data_linked_detail_view_model.dart';
 import 'package:foxy/view_model/spell_custom_attr_linked_detail_view_model.dart';
 import 'package:foxy/view_model/spell_detail_view_model.dart';
 import 'package:foxy/view_model/spell_group_linked_list_view_model.dart';
+import 'package:foxy/view_model/spell_group_stack_rule_detail_view_model.dart';
+import 'package:foxy/view_model/spell_group_stack_rule_list_view_model.dart';
 import 'package:foxy/view_model/spell_item_enchantment_detail_view_model.dart';
 import 'package:foxy/view_model/spell_item_enchantment_list_view_model.dart';
 import 'package:foxy/view_model/spell_linked_spell_linked_list_view_model.dart';
@@ -262,6 +270,8 @@ import 'package:foxy/view_model/spell_loot_template_linked_list_view_model.dart'
 import 'package:foxy/view_model/spell_rank_linked_list_view_model.dart';
 import 'package:foxy/view_model/talent_detail_view_model.dart';
 import 'package:foxy/view_model/talent_list_view_model.dart';
+import 'package:foxy/view_model/trainer_detail_view_model.dart';
+import 'package:foxy/view_model/trainer_list_view_model.dart';
 import 'package:foxy/view_model/update_view_model.dart';
 import 'package:foxy/view_model/workflow/bootstrap_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/combined_export_workflow_view_model.dart';
@@ -355,6 +365,11 @@ class DI {
     );
     _instance.registerFactory(() => CreatureTemplateSpellLinkedListViewModel());
     _instance.registerFactory(() => CreatureLootTemplateLinkedListViewModel());
+    _instance.registerFactory(
+      () => CreatureDefaultTrainerLinkedDetailViewModel(),
+    );
+    _instance.registerFactory(() => TrainerListViewModel());
+    _instance.registerFactory(() => TrainerDetailViewModel());
     _instance.registerFactory(() => NpcTrainerLinkedListViewModel());
     _instance.registerFactory(() => NpcVendorLinkedListViewModel());
     _instance.registerFactory(
@@ -373,16 +388,14 @@ class DI {
     _instance.registerFactory(() => ItemTemplateListViewModel());
     _instance.registerFactory(() => ItemTemplateDetailViewModel());
     _instance.registerFactory(() => ItemLootTemplateLinkedListViewModel());
-    _instance.registerFactory(
-      () => DisenchantLootTemplateLinkedListViewModel(),
-    );
+    _instance.registerFactory(() => DisenchantLootTemplateListViewModel());
+    _instance.registerFactory(() => DisenchantLootTemplateDetailViewModel());
     _instance.registerFactory(
       () => ProspectingLootTemplateLinkedListViewModel(),
     );
     _instance.registerFactory(() => MillingLootTemplateLinkedListViewModel());
-    _instance.registerFactory(
-      () => ItemEnchantmentTemplateLinkedListViewModel(),
-    );
+    _instance.registerFactory(() => ItemEnchantmentTemplateListViewModel());
+    _instance.registerFactory(() => ItemEnchantmentTemplateDetailViewModel());
     _instance.registerFactory(() => GossipMenuListViewModel());
     _instance.registerFactory(() => QuestTemplateListViewModel());
     _instance.registerFactory(() => QuestTemplateDetailViewModel());
@@ -396,7 +409,8 @@ class DI {
     );
     _instance.registerFactory(() => GameObjectQuestEnderLinkedListViewModel());
     _instance.registerFactory(() => GossipMenuDetailViewModel());
-    _instance.registerFactory(() => NpcTextLinkedDetailViewModel());
+    _instance.registerFactory(() => NpcTextListViewModel());
+    _instance.registerFactory(() => NpcTextDetailViewModel());
     _instance.registerFactory(() => GossipMenuOptionLinkedListViewModel());
     _instance.registerFactory(() => SmartScriptListViewModel());
     _instance.registerFactory(() => SmartScriptDetailViewModel());
@@ -405,6 +419,8 @@ class DI {
     _instance.registerFactory(() => SpellBonusDataLinkedDetailViewModel());
     _instance.registerFactory(() => SpellCustomAttrLinkedDetailViewModel());
     _instance.registerFactory(() => SpellAreaLinkedListViewModel());
+    _instance.registerFactory(() => SpellGroupStackRuleListViewModel());
+    _instance.registerFactory(() => SpellGroupStackRuleDetailViewModel());
     _instance.registerFactory(() => SpellGroupLinkedListViewModel());
     _instance.registerFactory(() => SpellLinkedSpellLinkedListViewModel());
     _instance.registerFactory(() => SpellRankLinkedListViewModel());
@@ -571,6 +587,7 @@ class DI {
     _instance.registerLazySingleton(() => SpellDurationRepository());
     _instance.registerLazySingleton(() => SpellFocusObjectRepository());
     _instance.registerLazySingleton(() => SpellGroupRepository());
+    _instance.registerLazySingleton(() => SpellGroupStackRuleRepository());
     _instance.registerLazySingleton(() => SpellIconRepository());
     _instance.registerLazySingleton(
       () => SpellItemEnchantmentConditionRepository(),
@@ -601,6 +618,8 @@ class DI {
     _instance.registerLazySingleton(() => SoundAmbienceRepository());
     _instance.registerLazySingleton(() => SoundProviderPreferencesRepository());
     _instance.registerLazySingleton(() => TotemCategoryRepository());
+    _instance.registerLazySingleton(() => TrainerRepository());
+    _instance.registerLazySingleton(() => TrainerLocaleRepository());
     _instance.registerLazySingleton(() => TalentRepository());
     _instance.registerLazySingleton(() => TalentTabRepository());
     _instance.registerLazySingleton(() => TaxiPathRepository());
@@ -624,11 +643,6 @@ class DI {
     );
     _instance.registerLazySingleton(
       () => AgentReadOnlyDataSource(_instance.get<ConfigUtil>()),
-    );
-    _instance.registerFactory(
-      () => ResolveNpcTrainerParentUseCase(
-        repository: _instance.get<CreatureDefaultTrainerRepository>(),
-      ),
     );
     _instance.registerLazySingleton(
       () => ImportDbcUseCase(

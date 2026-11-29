@@ -221,7 +221,7 @@ mixin _SpellGroupLinkedListViewModelMixin on FieldControllerMixin {
     final link = linkKey;
     editingKey.value = null;
     selectedKey.value = null;
-    _applyCandidate(SpellGroupEntity(spellId: link));
+    _applyCandidate(SpellGroupEntity(id: link));
     await _refresh();
   }
 

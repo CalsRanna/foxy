@@ -29,3 +29,4 @@ export 'package:foxy_game_definition/src/spell_enums.dart';
 export 'package:foxy_game_definition/src/spell_flags.dart';
 export 'package:foxy_game_definition/src/spell_item_enchantment_constants.dart';
 export 'package:foxy_game_definition/src/talent_constants.dart';
+export 'package:foxy_game_definition/src/trainer_constants.dart';

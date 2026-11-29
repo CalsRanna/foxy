@@ -69,6 +69,7 @@ import 'package:foxy/entity/talent_entity.dart';
 import 'package:foxy/entity/talent_tab_entity.dart';
 import 'package:foxy/entity/taxi_path_entity.dart';
 import 'package:foxy/entity/totem_category_entity.dart';
+import 'package:foxy/entity/trainer_entity.dart';
 import 'package:foxy/entity/vehicle_entity.dart';
 import 'package:foxy/entity/zone_intro_music_entity.dart';
 import 'package:foxy/entity/zone_music_entity.dart';
@@ -140,6 +141,7 @@ import 'package:foxy/repository/talent_repository.dart';
 import 'package:foxy/repository/talent_tab_repository.dart';
 import 'package:foxy/repository/taxi_path_repository.dart';
 import 'package:foxy/repository/totem_category_repository.dart';
+import 'package:foxy/repository/trainer_repository.dart';
 import 'package:foxy/repository/vehicle_repository.dart';
 import 'package:foxy/repository/waypoint_data_repository.dart';
 import 'package:foxy/repository/zone_intro_music_repository.dart';
@@ -308,6 +310,8 @@ class FoxyEntityPickerDelegates {
       instance._spellDuration;
   static FoxyEntityPickerDelegate<BriefSpellFocusObjectEntity>
   get spellFocusObject => instance._spellFocusObject;
+  static FoxyEntityPickerDelegate<BriefTrainerEntity> get trainer =>
+      instance._trainer;
 
   static FoxyEntityPickerDelegate<BriefSpellIconEntity> get spellIcon =>
       instance._spellIcon;
@@ -1725,13 +1729,13 @@ class FoxyEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<ItemEnchantmentTemplateRepository>()
             .getBriefItemEnchantmentTemplates(
-              filter: ItemEnchantmentTemplateFilter(entry: v[0]),
+              filter: ItemEnchantmentTemplateFilter(entry: v[0], ench: v[1]),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<ItemEnchantmentTemplateRepository>()
             .countItemEnchantmentTemplates(
-              filter: ItemEnchantmentTemplateFilter(entry: v[0]),
+              filter: ItemEnchantmentTemplateFilter(entry: v[0], ench: v[1]),
             ),
       );
 
@@ -2959,6 +2963,40 @@ class FoxyEntityPickerDelegates {
         ),
     count: (v) => GetIt.instance.get<SpellRangeRepository>().countSpellRanges(
       filter: SpellRangeFilter(id: v[0], name: v[1]),
+    ),
+  );
+
+  late final _trainer = FoxyEntityPickerDelegate<BriefTrainerEntity>(
+    title: '训练师',
+    errorLabel: '搜索训练师失败',
+    filters: const [
+      FoxyEntityPickerFilter('编号'),
+      FoxyEntityPickerFilter('问候语'),
+    ],
+    columns: [
+      FoxyEntityPickerColumn(
+        header: '编号',
+        width: 120,
+        text: (BriefTrainerEntity t) => t.id.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '类型',
+        width: 140,
+        text: (BriefTrainerEntity t) => t.typeLabel,
+      ),
+      FoxyEntityPickerColumn(
+        header: '问候语',
+        text: (BriefTrainerEntity t) => t.displayGreeting,
+      ),
+    ],
+    idOf: (BriefTrainerEntity t) => t.id,
+    fetch: (page, v) =>
+        GetIt.instance.get<TrainerRepository>().getBriefTrainers(
+          filter: TrainerFilter(id: v[0], greeting: v[1]),
+          page: page,
+        ),
+    count: (v) => GetIt.instance.get<TrainerRepository>().countTrainers(
+      filter: TrainerFilter(id: v[0], greeting: v[1]),
     ),
   );
 

@@ -122,63 +122,11 @@ void main() {
     },
   );
 
-  test(
-    'Item random enchantment and disenchant tabs require non-zero foreign keys',
-    () {
-      expect(ItemTemplateDetailPage.disabledTabIndexes(null, 6), {
-        1,
-        2,
-        3,
-        4,
-        5,
-      });
-      expect(ItemTemplateDetailPage.disabledTabIndexes(0, 6), {1, 2, 3, 4, 5});
-      expect(
-        ItemTemplateDetailPage.disabledTabIndexes(
-          100,
-          6,
-          template: const ItemTemplateEntity(entry: 100),
-        ),
-        {1, 3},
-      );
-      expect(
-        ItemTemplateDetailPage.disabledTabIndexes(
-          100,
-          6,
-          template: const ItemTemplateEntity(entry: 100, randomProperty: 10),
-        ),
-        {3},
-      );
-      expect(
-        ItemTemplateDetailPage.disabledTabIndexes(
-          100,
-          6,
-          template: const ItemTemplateEntity(entry: 100, randomSuffix: 20),
-        ),
-        {3},
-      );
-      expect(
-        ItemTemplateDetailPage.disabledTabIndexes(
-          100,
-          6,
-          template: const ItemTemplateEntity(entry: 100, disenchantId: 30),
-        ),
-        {1},
-      );
-      expect(
-        ItemTemplateDetailPage.disabledTabIndexes(
-          100,
-          6,
-          template: const ItemTemplateEntity(
-            entry: 100,
-            randomProperty: 10,
-            disenchantId: 30,
-          ),
-        ),
-        isEmpty,
-      );
-    },
-  );
+  test('Item detail tabs are disabled until the template is persisted', () {
+    expect(ItemTemplateDetailPage.disabledTabIndexes(null, 4), {1, 2, 3});
+    expect(ItemTemplateDetailPage.disabledTabIndexes(0, 4), {1, 2, 3});
+    expect(ItemTemplateDetailPage.disabledTabIndexes(100, 4), isEmpty);
+  });
 
   test(
     'DBC definitions required by the item module are marked as required',

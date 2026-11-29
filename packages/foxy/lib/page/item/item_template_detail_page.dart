@@ -1,11 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:foxy/entity/item_enchantment_template_entity.dart';
-import 'package:foxy/entity/item_enchantment_template_link_key.dart';
-import 'package:foxy/entity/item_template_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
-import 'package:foxy/page/item/disenchant_loot_template_view.dart';
-import 'package:foxy/page/item/item_enchantment_template_view.dart';
 import 'package:foxy/page/item/item_loot_template_view.dart';
 import 'package:foxy/page/item/item_template_view.dart';
 import 'package:foxy/page/item/milling_loot_template_view.dart';
@@ -26,18 +21,9 @@ class ItemTemplateDetailPage extends StatefulWidget {
   @override
   State<ItemTemplateDetailPage> createState() => _ItemTemplateDetailPageState();
 
-  static Set<int> disabledTabIndexes(
-    int? entry,
-    int tabCount, {
-    ItemTemplateEntity? template,
-  }) {
-    if (entry == null || entry <= 0) {
-      return {for (var index = 1; index < tabCount; index++) index};
-    }
-    final hasEnchantment =
-        template != null &&
-        (template.randomProperty != 0 || template.randomSuffix != 0);
-    return {if (!hasEnchantment) 1, if ((template?.disenchantId ?? 0) <= 0) 3};
+  static Set<int> disabledTabIndexes(int? entry, int tabCount) {
+    if (entry != null && entry > 0) return const {};
+    return {for (var index = 1; index < tabCount; index++) index};
   }
 }
 
@@ -46,59 +32,28 @@ class _ItemTemplateDetailPageState extends State<ItemTemplateDetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    const tabs = [Text('物品模板'), Text('物品掉落'), Text('选矿掉落'), Text('研磨掉落')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
         final template = viewModel.entity.value;
         final entry = key ?? 0;
-        final enchantmentParentKey = template == null
-            ? null
-            : template.randomProperty != 0
-            ? ItemEnchantmentTemplateLinkKey(
-                entry: template.randomProperty,
-                kind: ItemEnchantmentKind.randomProperty,
-              )
-            : template.randomSuffix != 0
-            ? ItemEnchantmentTemplateLinkKey(
-                entry: template.randomSuffix,
-                kind: ItemEnchantmentKind.randomSuffix,
-              )
-            : null;
         return FoxyDetailPageLayout(
           title: '物品详情',
           recordKey: key == null ? null : '#$key',
           recordName: template?.name,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [
-              Text('物品模板'),
-              Text('随机附魔组'),
-              Text('物品掉落'),
-              Text('分解掉落'),
-              Text('选矿掉落'),
-              Text('研磨掉落'),
-            ],
+            tabs: tabs,
             contents: [
               ItemTemplateView(
                 key: ValueKey('main-$key'),
                 viewModel: viewModel,
               ),
               _scrollable(
-                ItemEnchantmentTemplateView(
-                  key: ValueKey('enchantment-$enchantmentParentKey'),
-                  linkKey: enchantmentParentKey,
-                ),
-              ),
-              _scrollable(
                 ItemLootTemplateView(
                   key: ValueKey('loot-$entry'),
                   linkKey: entry,
-                ),
-              ),
-              _scrollable(
-                DisenchantLootTemplateView(
-                  key: ValueKey('disenchant-${template?.disenchantId ?? 0}'),
-                  linkKey: template?.disenchantId ?? 0,
                 ),
               ),
               _scrollable(
@@ -116,8 +71,7 @@ class _ItemTemplateDetailPageState extends State<ItemTemplateDetailPage> {
             ],
             disabledIndexes: ItemTemplateDetailPage.disabledTabIndexes(
               key,
-              6,
-              template: template,
+              tabs.length,
             ),
           ),
         );

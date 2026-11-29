@@ -39,22 +39,22 @@ mixin _DisenchantLootTemplateRepositoryMixin on RepositoryMixin {
         'disenchant_loot_template record not found',
       );
     }
-    final blank = await createDisenchantLootTemplate(source.entry);
+    final blank = await createDisenchantLootTemplate();
     final copied = source.copyWith(entry: blank.entry, item: blank.item);
     await storeDisenchantLootTemplate(copied);
     return DisenchantLootTemplateKey.fromEntity(copied);
   }
 
-  Future<int> countDisenchantLootTemplates(int entry) async {
-    return laconic.table(_table).where('`Entry`', entry).count();
+  Future<int> countDisenchantLootTemplates({
+    DisenchantLootTemplateFilter? filter,
+  }) async {
+    return _applyFilter(laconic.table(_table), filter).count();
   }
 
-  Future<DisenchantLootTemplateEntity> createDisenchantLootTemplate(
-    int entry,
-  ) async {
+  Future<DisenchantLootTemplateEntity> createDisenchantLootTemplate() async {
     return DisenchantLootTemplateEntity(
-      entry: entry,
-      item: await nextMaxPlusOne(_table, '`Item`', where: {'`Entry`': entry}),
+      entry: await nextMaxPlusOne(_table, '`Entry`'),
+      item: await nextMaxPlusOne(_table, '`Item`'),
     );
   }
 
@@ -83,7 +83,10 @@ mixin _DisenchantLootTemplateRepositoryMixin on RepositoryMixin {
   }
 
   Future<List<BriefDisenchantLootTemplateEntity>>
-  getBriefDisenchantLootTemplates(int entry, {int page = 1}) async {
+  getBriefDisenchantLootTemplates({
+    int page = 1,
+    DisenchantLootTemplateFilter? filter,
+  }) async {
     var offset = (page - 1) * kPageSize;
     var builder = laconic.table(_table).select([
       '`Entry`',
@@ -95,12 +98,21 @@ mixin _DisenchantLootTemplateRepositoryMixin on RepositoryMixin {
       '`MinCount`',
       '`MaxCount`',
     ]);
-    builder = builder.where('`Entry`', entry);
+    builder = _applyFilter(builder, filter);
     builder = builder.orderBy('`Entry`').orderBy('`Item`');
     builder = builder.limit(kPageSize).offset(offset);
     final results = await builder.get();
     return results
         .map((e) => BriefDisenchantLootTemplateEntity.fromJson(e.toMap()))
+        .toList();
+  }
+
+  Future<List<DisenchantLootTemplateEntity>>
+  getDisenchantLootTemplates() async {
+    var builder = laconic.table(_table).orderBy('`Entry`').orderBy('`Item`');
+    final results = await builder.get();
+    return results
+        .map((e) => DisenchantLootTemplateEntity.fromJson(e.toMap()))
         .toList();
   }
 
@@ -177,6 +189,20 @@ mixin _DisenchantLootTemplateRepositoryMixin on RepositoryMixin {
         'disenchant_loot_template record not found',
       );
     }
+  }
+
+  QueryBuilder _applyFilter(
+    QueryBuilder builder,
+    DisenchantLootTemplateFilter? filter,
+  ) {
+    if (filter == null) return builder;
+    if (filter.entry.isNotEmpty) {
+      builder = builder.where('`Entry`', filter.entry);
+    }
+    if (filter.name.isNotEmpty) {
+      builder = builder.where('`it`.`name`', filter.name);
+    }
+    return builder;
   }
 
   Future<void> _beforeDestroy(DisenchantLootTemplateKey key) async {}

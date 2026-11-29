@@ -9,8 +9,9 @@ part 'npc_text_repository.g.dart';
 
 @FoxyRepository()
 @FoxyFilter.text('id')
-@FoxyFilter.text('text')
+@FoxyFilter.text('text', column: 'text0_0')
 class NpcTextRepository with RepositoryMixin, _NpcTextRepositoryMixin {
+  @override
   Future<int> copyNpcText(int key) async {
     final source = await getNpcText(key);
     if (source == null) {
@@ -23,14 +24,17 @@ class NpcTextRepository with RepositoryMixin, _NpcTextRepositoryMixin {
     return copied.id;
   }
 
+  @override
   Future<int> countNpcTexts({NpcTextFilter? filter}) async {
     return _applyFilter(laconic.table(_table), filter).count();
   }
 
+  @override
   Future<NpcTextEntity> createNpcText([int? id]) async {
     return NpcTextEntity(id: id ?? await nextMaxPlusOne(_table, 'ID'));
   }
 
+  @override
   Future<List<BriefNpcTextEntity>> getBriefNpcTexts({
     int page = 1,
     NpcTextFilter? filter,
@@ -51,11 +55,13 @@ class NpcTextRepository with RepositoryMixin, _NpcTextRepositoryMixin {
         .toList();
   }
 
+  @override
   Future<List<NpcTextEntity>> getNpcTexts() async {
     final results = await laconic.table(_table).get();
     return results.map((row) => NpcTextEntity.fromJson(row.toMap())).toList();
   }
 
+  @override
   QueryBuilder _applyFilter(QueryBuilder builder, NpcTextFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {

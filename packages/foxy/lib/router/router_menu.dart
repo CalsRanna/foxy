@@ -36,7 +36,12 @@ enum RouterMenu {
   currencyType(label: '货币列表', icon: LucideIcons.banknote),
   scalingStatValue(label: '缩放属性值列表', icon: LucideIcons.ruler),
   itemSet(label: '套装列表', icon: LucideIcons.layers),
-  achievement(label: '成就列表', icon: LucideIcons.award);
+  achievement(label: '成就列表', icon: LucideIcons.award),
+  trainer(label: '训练师列表', icon: LucideIcons.graduationCap),
+  spellGroup(label: '法术组列表', icon: LucideIcons.boxes),
+  disenchantLootTemplate(label: '分解掉落列表', icon: LucideIcons.flame),
+  itemEnchantmentTemplate(label: '随机附魔列表', icon: LucideIcons.wandSparkles),
+  npcText(label: 'NPC 文本列表', icon: LucideIcons.messageSquareText);
 
   final String label;
   final IconData icon;
@@ -85,6 +90,13 @@ enum RouterMenu {
       RouterMenu.scalingStatValue => const ScalingStatValueListRoute(),
       RouterMenu.itemSet => const ItemSetListRoute(),
       RouterMenu.achievement => const AchievementListRoute(),
+      RouterMenu.trainer => const TrainerListRoute(),
+      RouterMenu.spellGroup => const SpellGroupListRoute(),
+      RouterMenu.disenchantLootTemplate =>
+        const DisenchantLootTemplateListRoute(),
+      RouterMenu.itemEnchantmentTemplate =>
+        const ItemEnchantmentTemplateListRoute(),
+      RouterMenu.npcText => const NpcTextListRoute(),
     };
   }
 

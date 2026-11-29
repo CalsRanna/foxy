@@ -10,20 +10,20 @@ mixin _SpellGroupRepositoryMixin on RepositoryMixin {
     if (source == null) {
       throw RecordNotFoundException('spell_group record not found');
     }
-    final blank = await createSpellGroup(source.spellId);
+    final blank = await createSpellGroup(source.id);
     final copied = source.copyWith(id: blank.id, spellId: blank.spellId);
     await storeSpellGroup(copied);
     return SpellGroupKey.fromEntity(copied);
   }
 
-  Future<int> countSpellGroups(int spellId) async {
-    return laconic.table(_table).where('`spell_id`', spellId).count();
+  Future<int> countSpellGroups(int id) async {
+    return laconic.table(_table).where('`id`', id).count();
   }
 
-  Future<SpellGroupEntity> createSpellGroup(int spellId) async {
+  Future<SpellGroupEntity> createSpellGroup(int id) async {
     return SpellGroupEntity(
-      spellId: spellId,
-      id: await nextMaxPlusOne(_table, '`id`', where: {'`spell_id`': spellId}),
+      id: id,
+      spellId: await nextMaxPlusOne(_table, '`spell_id`', where: {'`id`': id}),
     );
   }
 
@@ -46,12 +46,12 @@ mixin _SpellGroupRepositoryMixin on RepositoryMixin {
   }
 
   Future<List<BriefSpellGroupEntity>> getBriefSpellGroups(
-    int spellId, {
+    int id, {
     int page = 1,
   }) async {
     var offset = (page - 1) * kPageSize;
     var builder = laconic.table(_table).select(['`id`', '`spell_id`']);
-    builder = builder.where('`spell_id`', spellId);
+    builder = builder.where('`id`', id);
     builder = builder.orderBy('`id`').orderBy('`spell_id`');
     builder = builder.limit(kPageSize).offset(offset);
     final results = await builder.get();
@@ -72,10 +72,10 @@ mixin _SpellGroupRepositoryMixin on RepositoryMixin {
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
       final retried = spellGroup.copyWith(
-        id: await nextMaxPlusOne(
+        spellId: await nextMaxPlusOne(
           _table,
-          '`id`',
-          where: {'`spell_id`': spellGroup.spellId},
+          '`spell_id`',
+          where: {'`id`': spellGroup.id},
         ),
       );
       try {

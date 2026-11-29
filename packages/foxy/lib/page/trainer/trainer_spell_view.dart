@@ -1,48 +1,45 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/entity/disenchant_loot_template_entity.dart';
+import 'package:foxy/entity/npc_trainer_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
-import 'package:foxy/theme/item_quality_color.dart';
-import 'package:foxy/view_model/disenchant_loot_template_linked_list_view_model.dart';
+import 'package:foxy/view_model/npc_trainer_linked_list_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_form_dialog.dart';
 import 'package:foxy/widget/form/foxy_number_input.dart';
-import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
 import 'package:foxy/widget/picker/foxy_entity_picker.dart';
-import 'package:foxy/widget/picker/foxy_enum_picker.dart';
-import 'package:foxy/widget/picker/foxy_flag_picker.dart';
-import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
-/// Disenchant loot tab
-class DisenchantLootTemplateView extends StatefulWidget {
-  final int linkKey;
+/// Trainer spells tab (`trainer_spell`).
+class TrainerSpellView extends StatefulWidget {
+  final int trainerId;
 
-  const DisenchantLootTemplateView({super.key, required this.linkKey});
+  const TrainerSpellView({super.key, required this.trainerId});
 
   @override
-  State<DisenchantLootTemplateView> createState() =>
-      _DisenchantLootTemplateViewState();
+  State<TrainerSpellView> createState() => _TrainerSpellViewState();
 }
 
-class _DisenchantLootTemplateViewState extends State<DisenchantLootTemplateView>
+class _TrainerSpellViewState extends State<TrainerSpellView>
     with DialogErrorState {
-  final viewModel = GetIt.instance
-      .get<DisenchantLootTemplateLinkedListViewModel>();
+  final viewModel = GetIt.instance.get<NpcTrainerLinkedListViewModel>();
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
   Widget build(BuildContext context) {
-    return SignalBuilder(
-      builder: (context) {
-        return _buildTable();
-      },
-    );
+    return SignalBuilder(builder: (context) => _buildTable());
+  }
+
+  @override
+  void didUpdateWidget(covariant TrainerSpellView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.trainerId != widget.trainerId && widget.trainerId > 0) {
+      viewModel.setLinkKey(widget.trainerId);
+    }
   }
 
   @override
@@ -54,8 +51,8 @@ class _DisenchantLootTemplateViewState extends State<DisenchantLootTemplateView>
   @override
   void initState() {
     super.initState();
-    if (widget.linkKey > 0) {
-      viewModel.initSignals(linkKey: widget.linkKey);
+    if (widget.trainerId > 0) {
+      viewModel.initSignals(linkKey: widget.trainerId);
     }
   }
 
@@ -65,121 +62,119 @@ class _DisenchantLootTemplateViewState extends State<DisenchantLootTemplateView>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 16,
         children: [
           Row(
             spacing: 8,
             children: [
               Expanded(
                 child: FoxyFormItem(
-                  label: '分解模板 ID',
+                  label: '训练师 ID',
                   child: FoxyNumberInput<int>(
-                    controller: viewModel.entryController,
-                    placeholder: 'Entry',
+                    controller: viewModel.trainerIdController,
+                    placeholder: 'TrainerId',
                   ),
                 ),
               ),
               Expanded(
                 child: FoxyFormItem(
-                  label: '掉落物品',
+                  label: '技能',
                   child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.itemTemplate,
-                    controller: viewModel.itemController,
-                    placeholder: 'Item',
+                    delegate: FoxyEntityPickerDelegates.spell,
+                    controller: viewModel.spellIdController,
+                    placeholder: 'SpellId',
                   ),
                 ),
               ),
               Expanded(
                 child: FoxyFormItem(
-                  label: '关联ID',
+                  label: '金币花费',
+                  child: FoxyNumberInput<int>(
+                    controller: viewModel.moneyCostController,
+                    placeholder: 'MoneyCost',
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const Text('需求条件'),
+          Row(
+            spacing: 8,
+            children: [
+              Expanded(
+                child: FoxyFormItem(
+                  label: '需要专业技能',
                   child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.referenceLoot,
-                    controller: viewModel.referenceController,
-                    placeholder: 'Reference',
+                    delegate: FoxyEntityPickerDelegates.skillLine,
+                    controller: viewModel.reqSkillLineController,
+                    placeholder: 'ReqSkillLine',
+                  ),
+                ),
+              ),
+              Expanded(
+                child: FoxyFormItem(
+                  label: '需要技能等级',
+                  child: FoxyNumberInput<int>(
+                    controller: viewModel.reqSkillRankController,
+                    placeholder: 'ReqSkillRank',
+                  ),
+                ),
+              ),
+              Expanded(
+                child: FoxyFormItem(
+                  label: '前置技能 1',
+                  child: FoxyEntityPicker(
+                    delegate: FoxyEntityPickerDelegates.spell,
+                    controller: viewModel.reqAbility1Controller,
+                    placeholder: 'ReqAbility1',
                   ),
                 ),
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
               Expanded(
                 child: FoxyFormItem(
-                  label: '掉落几率',
-                  child: FoxyNumberInput<double>(
-                    controller: viewModel.chanceController,
-                    placeholder: 'Chance',
+                  label: '前置技能 2',
+                  child: FoxyEntityPicker(
+                    delegate: FoxyEntityPickerDelegates.spell,
+                    controller: viewModel.reqAbility2Controller,
+                    placeholder: 'ReqAbility2',
                   ),
                 ),
               ),
               Expanded(
                 child: FoxyFormItem(
-                  label: '需要任务',
-                  child: FoxyEnumPicker<int>(
-                    title: '需要任务',
-                    controller: viewModel.questRequiredController,
-                    options: CreatureEnums.booleanOptions,
-                    placeholder: 'QuestRequired',
+                  label: '前置技能 3',
+                  child: FoxyEntityPicker(
+                    delegate: FoxyEntityPickerDelegates.spell,
+                    controller: viewModel.reqAbility3Controller,
+                    placeholder: 'ReqAbility3',
                   ),
                 ),
               ),
               Expanded(
                 child: FoxyFormItem(
-                  label: '掉落模式',
-                  child: FoxyFlagPicker(
-                    controller: viewModel.lootModeController,
-                    flags: CreatureFlags.lootModeFlagOptions,
-                    title: '掉落模式',
-                    placeholder: 'LootMode',
+                  label: '需要等级',
+                  child: FoxyNumberInput<int>(
+                    controller: viewModel.reqLevelController,
+                    placeholder: 'ReqLevel',
                   ),
                 ),
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
               Expanded(
                 child: FoxyFormItem(
-                  label: '组ID',
+                  label: '验证版本',
                   child: FoxyNumberInput<int>(
-                    controller: viewModel.groupIdController,
-                    placeholder: 'GroupId',
-                  ),
-                ),
-              ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '最小数量',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.minCountController,
-                    placeholder: 'MinCount',
-                  ),
-                ),
-              ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '最大数量',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.maxCountController,
-                    placeholder: 'MaxCount',
-                  ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 16),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '备注',
-                  child: FoxyStringInput(
-                    controller: viewModel.commentController,
-                    placeholder: 'Comment',
+                    controller: viewModel.verifiedBuildController,
+                    placeholder: 'VerifiedBuild',
                   ),
                 ),
               ),
@@ -193,15 +188,10 @@ class _DisenchantLootTemplateViewState extends State<DisenchantLootTemplateView>
   }
 
   Widget _buildTable() {
-    var createButton = ShadButton(
-      onPressed: _showCreateDialog,
-      child: Text('新增'),
-    );
-
     final toolbar = Row(
       children: [
-        createButton,
-        Spacer(),
+        ShadButton(onPressed: _showCreateDialog, child: const Text('新增')),
+        const Spacer(),
         FoxyPagination(
           page: viewModel.page.value,
           pageSize: 50,
@@ -212,101 +202,91 @@ class _DisenchantLootTemplateViewState extends State<DisenchantLootTemplateView>
     );
 
     final items = viewModel.items.value;
-
-    final table = FoxyDataTable<BriefDisenchantLootTemplateEntity>(
+    final table = FoxyDataTable<BriefNpcTrainerEntity>(
       shrinkWrap: true,
       rows: items,
       columns: [
         FoxyTableColumn.fixed(
-          label: '物品ID',
+          label: '技能ID',
           width: 120,
-          cell: (_, loot) => Text(
-            loot.reference != 0 ? '${loot.item} (R)' : loot.item.toString(),
-          ),
+          cell: (_, trainer) => Text(trainer.spellId.toString()),
         ),
         FoxyTableColumn.flex(
-          label: '物品名称',
-          cell: (context, loot) {
-            final qualityColor = ItemQualityColor.ofContext(
-              context,
-              loot.itemQuality,
+          label: '技能名称',
+          cell: (_, trainer) {
+            final displayName = trainer.spellSubtext.isNotEmpty
+                ? '${trainer.spellName} - ${trainer.spellSubtext}'
+                : trainer.spellName;
+            return FoxyIconText(
+              iconPath: trainer.textureFilename,
+              name: displayName,
             );
-            return loot.reference != 0
-                ? Text(
-                    '关联掉落',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurface
-                          .withValues(alpha: 0.5),
-                    ),
-                  )
-                : FoxyIconText(
-                    iconPath: loot.itemIcon,
-                    name: loot.displayName,
-                    nameColor: qualityColor,
-                  );
           },
         ),
         FoxyTableColumn.fixed(
-          label: '几率',
+          label: '金币花费',
           width: 120,
-          cell: (_, loot) => Text('${loot.chance.toStringAsFixed(2)}%'),
+          cell: (_, trainer) => Text(trainer.moneyCost.toString()),
         ),
         FoxyTableColumn.fixed(
-          label: '数量',
+          label: '专业技能',
           width: 120,
-          cell: (_, loot) => Text('${loot.minCount}-${loot.maxCount}'),
+          cell: (_, trainer) => Text(trainer.reqSkillLine.toString()),
         ),
         FoxyTableColumn.fixed(
-          label: '任务',
-          width: 120,
-          cell: (_, loot) => Text(loot.questRequired ? '是' : '否'),
+          label: '技能名称',
+          width: 160,
+          cell: (_, trainer) => trainer.reqSkillLine <= 0
+              ? const Text('-')
+              : FoxyIconText(
+                  iconPath: trainer.skillLineTextureFilename,
+                  name: trainer.skillLineName,
+                ),
         ),
         FoxyTableColumn.fixed(
-          label: '组',
+          label: '等级要求',
           width: 120,
-          cell: (_, loot) => Text(loot.groupId.toString()),
+          cell: (_, trainer) => Text(trainer.reqLevel.toString()),
         ),
       ],
-      onRowDoubleTap: (loot) async {
-        viewModel.selectedKey.value = loot.key;
-        if (!await _load(viewModel.selectedKey.value!)) return;
+      onRowDoubleTap: (trainer) async {
+        viewModel.selectedKey.value = trainer.key;
+        if (!await _load(trainer.key)) return;
         if (!mounted) return;
         _showEditDialog();
       },
-      onRowSecondaryTapDownWithDetails: (loot, details) {
+      onRowSecondaryTapDownWithDetails: (trainer, details) {
+        viewModel.selectedKey.value = trainer.key;
         FoxyContextMenu.show(
           context: context,
           position: details.globalPosition,
           items: [
             ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
+              leading: const Icon(LucideIcons.squarePen, size: 16),
               onPressed: () async {
-                viewModel.selectedKey.value = loot.key;
-                if (!await _load(viewModel.selectedKey.value!)) return;
+                if (!await _load(trainer.key)) return;
                 if (!mounted) return;
                 _showEditDialog();
               },
-              child: Text('编辑'),
+              child: const Text('编辑'),
             ),
             ShadContextMenuItem(
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () {
-                viewModel.selectedKey.value = loot.key;
-                _destroy(loot.key);
-              },
-              child: Text('删除'),
+              leading: const Icon(LucideIcons.trash, size: 16),
+              onPressed: () => _destroy(trainer.key),
+              child: const Text('删除'),
             ),
           ],
         );
       },
     );
 
-    var children = [toolbar, table];
-    final column = Column(spacing: 16, children: children);
-    return Padding(padding: const EdgeInsets.only(top: 16), child: column);
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(spacing: 16, children: [toolbar, table]),
+    );
   }
 
-  Future<void> _destroy(DisenchantLootTemplateKey key) async {
+  Future<void> _destroy(NpcTrainerKey key) async {
     final confirmed = await DialogUtil.instance.confirm(
       title: '确认删除',
       description: '确定要删除这条记录吗？此操作不可撤销。',
@@ -324,7 +304,7 @@ class _DisenchantLootTemplateViewState extends State<DisenchantLootTemplateView>
     }
   }
 
-  Future<bool> _load(DisenchantLootTemplateKey key) async {
+  Future<bool> _load(NpcTrainerKey key) async {
     try {
       await viewModel.edit(key);
       return true;
@@ -348,8 +328,8 @@ class _DisenchantLootTemplateViewState extends State<DisenchantLootTemplateView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '新增掉落',
-        description: '新增一条掉落记录',
+        title: '新增训练师技能',
+        description: '新增一条训练师技能记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -364,8 +344,8 @@ class _DisenchantLootTemplateViewState extends State<DisenchantLootTemplateView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '编辑掉落',
-        description: '编辑选中的掉落记录',
+        title: '编辑训练师技能',
+        description: '编辑选中的训练师技能记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

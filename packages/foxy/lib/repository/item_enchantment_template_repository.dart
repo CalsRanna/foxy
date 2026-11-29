@@ -1,6 +1,7 @@
 import 'package:foxy/entity/brief_item_enchantment_template_entity.dart';
 import 'package:foxy/entity/item_enchantment_template_entity.dart';
 import 'package:foxy/infrastructure/database/mysql_error_util.dart';
+import 'package:foxy/infrastructure/database/parse_util.dart';
 import 'package:foxy/repository/repository_mixin.dart';
 import 'package:foxy_annotation/repository_annotations.dart';
 import 'package:laconic/laconic.dart';
@@ -9,6 +10,7 @@ part 'item_enchantment_template_repository.g.dart';
 
 @FoxyRepository()
 @FoxyFilter.text('entry')
+@FoxyFilter.text('ench')
 class ItemEnchantmentTemplateRepository
     with RepositoryMixin, _ItemEnchantmentTemplateRepositoryMixin {
   static const primaryKeyColumns = {'entry', 'ench'};
@@ -33,22 +35,15 @@ class ItemEnchantmentTemplateRepository
       (join) => join.on('iet.ench', 'random_ench.ID'),
     );
     builder = builder.whereNotNull('random_ench.ID');
-    builder = _applyFilter(builder, filter).groupBy('iet.entry');
+    builder = _applyGroupFilter(builder, filter).groupBy('iet.entry');
     return (await builder.get()).length;
   }
 
   Future<int> countItemEnchantmentTemplates({
     ItemEnchantmentTemplateFilter? filter,
-    ItemEnchantmentKind kind = ItemEnchantmentKind.randomProperty,
   }) async {
-    var builder = laconic.table('$_table as iet');
-    final dbcTable = dbcTableFor(kind);
-    builder = builder.leftJoin(
-      '$dbcTable as random_ench',
-      (join) => join.on('iet.ench', 'random_ench.ID'),
-    );
-    builder = builder.whereNotNull('random_ench.ID');
-    builder = _applyFilter(builder, filter);
+    var builder = _listJoinBuilder();
+    builder = _applyListFilter(builder, filter);
     return builder.count();
   }
 
@@ -60,10 +55,12 @@ class ItemEnchantmentTemplateRepository
     return builder.count();
   }
 
-  Future<ItemEnchantmentTemplateEntity> createItemEnchantmentTemplate(
-    int entry,
-  ) async {
-    return ItemEnchantmentTemplateEntity(entry: entry);
+  Future<ItemEnchantmentTemplateEntity> createItemEnchantmentTemplate([
+    int? entry,
+  ]) async {
+    return ItemEnchantmentTemplateEntity(
+      entry: entry ?? await nextMaxPlusOne(_table, 'entry'),
+    );
   }
 
   Future<List<BriefItemEnchantmentTemplateEntity>>
@@ -84,7 +81,7 @@ class ItemEnchantmentTemplateRepository
       (join) => join.on('iet.ench', 'random_ench.ID'),
     );
     builder = builder.whereNotNull('random_ench.ID');
-    builder = _applyFilter(builder, filter);
+    builder = _applyGroupFilter(builder, filter);
     builder = builder
         .groupBy('iet.entry')
         .orderBy('iet.entry')
@@ -100,12 +97,17 @@ class ItemEnchantmentTemplateRepository
   getBriefItemEnchantmentTemplates({
     ItemEnchantmentTemplateFilter? filter,
     int page = 1,
-    ItemEnchantmentKind kind = ItemEnchantmentKind.randomProperty,
   }) async {
     var offset = (page - 1) * kPageSize;
-    var builder = _briefBuilder(kind);
-    builder = _applyFilter(builder, filter);
-    builder = builder.orderBy('entry').orderBy('ench');
+    var builder = _listJoinBuilder().select([
+      'iet.entry',
+      'iet.ench',
+      'iet.chance',
+      'prop.Name_lang_zhCN as propertyName',
+      'suf.Name_lang_zhCN as suffixName',
+    ]);
+    builder = _applyListFilter(builder, filter);
+    builder = builder.orderBy('iet.entry').orderBy('iet.ench');
     builder = builder.limit(kPageSize).offset(offset);
     var results = await builder.get();
     return results
@@ -131,13 +133,36 @@ class ItemEnchantmentTemplateRepository
         .toList();
   }
 
-  QueryBuilder _applyFilter(
+  QueryBuilder _applyGroupFilter(
     QueryBuilder builder,
     ItemEnchantmentTemplateFilter? filter,
   ) {
     if (filter == null) return builder;
     if (filter.entry.isNotEmpty) {
       builder = builder.where('iet.entry', int.tryParse(filter.entry) ?? 0);
+    }
+    return builder;
+  }
+
+  QueryBuilder _applyListFilter(
+    QueryBuilder builder,
+    ItemEnchantmentTemplateFilter? filter,
+  ) {
+    if (filter == null) return builder;
+    if (filter.entry.isNotEmpty) {
+      builder = builder.where('iet.entry', int.tryParse(filter.entry) ?? 0);
+    }
+    if (filter.ench.isNotEmpty) {
+      final parsedEnch = int.tryParse(filter.ench);
+      if (parsedEnch != null) {
+        builder = builder.where('iet.ench', parsedEnch);
+      } else {
+        builder = builder.whereAny(
+          ['prop.Name_lang_zhCN', 'suf.Name_lang_zhCN'],
+          '%${ParseUtil.escapeLike(filter.ench)}%',
+          comparator: 'like',
+        );
+      }
     }
     return builder;
   }
@@ -182,6 +207,19 @@ class ItemEnchantmentTemplateRepository
     );
     builder = builder.whereNotNull('random_ench.ID');
     return builder;
+  }
+
+  QueryBuilder _listJoinBuilder() {
+    return laconic
+        .table('$_table as iet')
+        .leftJoin(
+          'foxy.dbc_item_random_properties as prop',
+          (join) => join.on('iet.ench', 'prop.ID'),
+        )
+        .leftJoin(
+          'foxy.dbc_item_random_suffix as suf',
+          (join) => join.on('iet.ench', 'suf.ID'),
+        );
   }
 
   static String dbcTableFor(ItemEnchantmentKind kind) =>

@@ -6,7 +6,6 @@ import 'package:foxy/event/entity_written_event.dart';
 import 'package:foxy/event/event_bus.dart';
 import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/repository/npc_trainer_repository.dart';
-import 'package:foxy/use_case/creature_template/resolve_npc_trainer_parent_use_case.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy_annotation/form_annotations.dart';
 import 'package:get_it/get_it.dart';
@@ -16,27 +15,4 @@ part 'npc_trainer_linked_list_view_model.g.dart';
 
 @FoxyLinkedListViewModel()
 class NpcTrainerLinkedListViewModel
-    with FieldControllerMixin, _NpcTrainerLinkedListViewModelMixin {
-  final _resolveParent = GetIt.instance.get<ResolveNpcTrainerParentUseCase>();
-
-  void clearLink() {
-    ++_refreshToken;
-    linkKey.value = null;
-    items.value = const [];
-    editingKey.value = null;
-    selectedKey.value = null;
-    page.value = 1;
-    total.value = 0;
-    loading.value = false;
-    errorMessage.value = null;
-    _applyCandidate(const NpcTrainerEntity());
-  }
-
-  /// Resolves the parent trainer for a creature via the default-trainer
-  /// relation; `null` when the creature has no default trainer.
-  ///
-  /// Exposed through the ViewModel so pages never reach into use cases
-  /// directly.
-  Future<int?> resolveParent(int creatureId) =>
-      _resolveParent.execute(creatureId);
-}
+    with FieldControllerMixin, _NpcTrainerLinkedListViewModelMixin {}

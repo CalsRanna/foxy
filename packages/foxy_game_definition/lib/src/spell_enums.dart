@@ -34,6 +34,15 @@ abstract final class SpellEnums {
   /// SpellPreventionType)
   static const spellPreventionTypeOptions = {0: '无', 1: '沉默', 2: '平静'};
 
+  /// SpellGroupStackRule options (`spell_group_stack_rules.stack_rule`).
+  static const spellGroupStackRuleOptions = {
+    0: '默认（正常叠加）',
+    1: '同组互斥',
+    2: '同施法者互斥',
+    3: '同效果互斥',
+    4: '仅最高级生效',
+  };
+
   /// Powers options (source: SharedDefines.h enum Powers)
   static const spellPowerTypeOptions = {
     0: '法力',

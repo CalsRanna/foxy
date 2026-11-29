@@ -5,8 +5,17 @@ part of 'spell_group_entity.dart';
 final class BriefSpellGroupEntity {
   final int id;
   final int spellId;
+  final String spellName;
+  final String spellSubtext;
+  final String textureFilename;
 
-  const BriefSpellGroupEntity({this.id = 0, this.spellId = 0});
+  const BriefSpellGroupEntity({
+    this.id = 0,
+    this.spellId = 0,
+    this.spellName = '',
+    this.spellSubtext = '',
+    this.textureFilename = '',
+  });
 
   factory BriefSpellGroupEntity.fromJson(Map<String, dynamic> json) {
     return BriefSpellGroupEntity(
@@ -20,11 +29,15 @@ final class BriefSpellGroupEntity {
           : json['spell_id'] == false
           ? 0
           : (json['spell_id'] as num?)?.toInt() ?? 0,
+      spellName: json['spellName']?.toString() ?? '',
+      spellSubtext: json['spellSubtext']?.toString() ?? '',
+      textureFilename: json['textureFilename']?.toString() ?? '',
     );
   }
 
   @override
-  int get hashCode => Object.hashAll([id, spellId]);
+  int get hashCode =>
+      Object.hashAll([id, spellId, spellName, spellSubtext, textureFilename]);
 
   SpellGroupKey get key {
     return SpellGroupKey(id: id, spellId: spellId);
@@ -35,14 +48,20 @@ final class BriefSpellGroupEntity {
     return identical(this, other) ||
         other is BriefSpellGroupEntity &&
             id == other.id &&
-            spellId == other.spellId;
+            spellId == other.spellId &&
+            spellName == other.spellName &&
+            spellSubtext == other.spellSubtext &&
+            textureFilename == other.textureFilename;
   }
 
   @override
   String toString() {
     return 'BriefSpellGroupEntity('
         'id: $id, '
-        'spellId: $spellId'
+        'spellId: $spellId, '
+        'spellName: $spellName, '
+        'spellSubtext: $spellSubtext, '
+        'textureFilename: $textureFilename'
         ')';
   }
 }
