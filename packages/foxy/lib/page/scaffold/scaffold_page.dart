@@ -92,9 +92,9 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
           onTap: widget.onPressed,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 120),
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            padding: const EdgeInsets.fromLTRB(10, 4, 6, 4),
             decoration: BoxDecoration(
-              color: _hovered ? colors.accent : colors.muted,
+              color: _hovered ? colors.accent : colors.card,
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: colors.border),
             ),
@@ -111,11 +111,22 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
                   '快速跳转',
                   style: TextStyle(fontSize: 12, color: colors.mutedForeground),
                 ),
-                Text(
-                  shortcutLabel,
-                  style: FoxyTheme.monoStyle.copyWith(
-                    fontSize: 11,
-                    color: colors.mutedForeground,
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 5,
+                    vertical: 1,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colors.muted,
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(color: colors.border),
+                  ),
+                  child: Text(
+                    shortcutLabel,
+                    style: FoxyTheme.monoStyle.copyWith(
+                      fontSize: 10.5,
+                      color: colors.mutedForeground,
+                    ),
                   ),
                 ),
               ],
@@ -130,6 +141,7 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
 class _SaveIntent extends Intent {}
 
 class _ScaffoldPageState extends State<ScaffoldPage> {
+  static const _headerHeight = 48.0;
   static const _collapsedSidebarWidth = 60.0;
   static const _expandedSidebarWidth = 188.0;
 
@@ -242,11 +254,12 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
       },
       onDoubleTap: _toggleMaximize,
       child: Container(
+        height: _headerHeight,
         decoration: BoxDecoration(
-          color: colors.card,
+          color: FoxyTheme.shellBackgroundOf(context),
           border: Border(bottom: borderSide),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
         width: double.infinity,
         child: Row(
           spacing: 8,
@@ -281,20 +294,15 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     final topMenus = menus.where((m) => !bottomSet.contains(m)).toList();
     final bottomMenus = menus.where(bottomSet.contains).toList();
 
-    final brandMark = Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: colors.border),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(9),
+    final brandMark = SizedBox(
+      width: 32,
+      height: 32,
+      child: Center(
         child: Image.asset(
           'asset/image/logo.png',
-          fit: BoxFit.cover,
-          width: 36,
-          height: 36,
+          fit: BoxFit.contain,
+          width: 30,
+          height: 30,
         ),
       ),
     );
@@ -308,10 +316,18 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
         child: LayoutBuilder(
           builder: (context, constraints) {
             final showLabels = expanded && constraints.maxWidth >= 110;
-            final brandHeader = showLabels
-                ? Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Row(
+            final brandHeader = Container(
+              height: _headerHeight,
+              width: double.infinity,
+              alignment: showLabels ? Alignment.centerLeft : Alignment.center,
+              padding: showLabels
+                  ? const EdgeInsets.symmetric(horizontal: 14)
+                  : EdgeInsets.zero,
+              decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(color: colors.border)),
+              ),
+              child: showLabels
+                  ? Row(
                       spacing: 10,
                       children: [
                         brandMark,
@@ -322,16 +338,16 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: colors.foreground,
-                              fontSize: 16,
+                              fontSize: 15,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 1.2,
                             ),
                           ),
                         ),
                       ],
-                    ),
-                  )
-                : brandMark;
+                    )
+                  : brandMark,
+            );
 
             final bottomWidgets = <Widget>[
               if (bottomMenus.contains(RouterMenu.agent))
@@ -341,10 +357,6 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                   activeMenu,
                   featureLabels,
                 ),
-              _SidebarToggleTile(
-                expanded: showLabels,
-                onPressed: _toggleSidebarExpanded,
-              ),
               if (bottomMenus.contains(RouterMenu.setting))
                 _buildLeftBarTile(
                   RouterMenu.setting,
@@ -352,13 +364,23 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                   activeMenu,
                   featureLabels,
                 ),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 4,
+                ),
+                child: Divider(height: 1, thickness: 1, color: colors.border),
+              ),
+              _SidebarToggleTile(
+                expanded: showLabels,
+                onPressed: _toggleSidebarExpanded,
+              ),
             ];
 
             return Column(
               children: [
-                const SizedBox(height: 12),
                 brandHeader,
-                const SizedBox(height: 12),
+                const SizedBox(height: 8),
                 Expanded(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.symmetric(vertical: 2),
@@ -390,7 +412,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                   spacing: 4,
                   children: bottomWidgets,
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
               ],
             );
           },

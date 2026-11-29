@@ -11,12 +11,14 @@ class WindowButton extends StatefulWidget {
 
 class _WindowActionButton extends StatefulWidget {
   final IconData icon;
+  final double iconSize;
   final String label;
   final VoidCallback onPressed;
   final bool destructive;
 
   const _WindowActionButton({
     required this.icon,
+    this.iconSize = 15,
     required this.label,
     required this.onPressed,
     this.destructive = false,
@@ -59,13 +61,13 @@ class _WindowActionButtonState extends State<_WindowActionButton> {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 100),
             width: 32,
-            height: 32,
+            height: 28,
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: background,
-              shape: BoxShape.circle,
+              borderRadius: BorderRadius.circular(6),
             ),
-            child: Icon(widget.icon, size: 16, color: foreground),
+            child: Icon(widget.icon, size: widget.iconSize, color: foreground),
           ),
         ),
       ),
@@ -80,7 +82,7 @@ class _WindowButtonState extends State<WindowButton> with WindowListener {
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
-      spacing: 4,
+      spacing: 2,
       children: [
         _WindowActionButton(
           icon: LucideIcons.minus,
@@ -88,7 +90,8 @@ class _WindowButtonState extends State<WindowButton> with WindowListener {
           onPressed: () => windowManager.minimize(),
         ),
         _WindowActionButton(
-          icon: isMaximized ? LucideIcons.copy : LucideIcons.maximize,
+          icon: isMaximized ? LucideIcons.copy : LucideIcons.square,
+          iconSize: 13,
           label: isMaximized ? '还原' : '最大化',
           onPressed: _toggleMaximize,
         ),

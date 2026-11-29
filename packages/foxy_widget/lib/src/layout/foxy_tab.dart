@@ -3,6 +3,35 @@ import 'package:flutter/material.dart';
 import 'package:foxy_widget/src/layout/foxy_lazy_indexed_stack.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+/// Optional visual style inherited by descendant [FoxyTab] widgets.
+///
+/// Allows a detail page layout to merge its header surface seamlessly with the
+/// tab strip while keeping content padding isolated from the bar.
+class FoxyTabStyle extends InheritedWidget {
+  final Color? barBackgroundColor;
+  final EdgeInsetsGeometry? barPadding;
+  final EdgeInsetsGeometry? contentPadding;
+
+  const FoxyTabStyle({
+    super.key,
+    this.barBackgroundColor,
+    this.barPadding,
+    this.contentPadding,
+    required super.child,
+  });
+
+  @override
+  bool updateShouldNotify(FoxyTabStyle oldWidget) {
+    return barBackgroundColor != oldWidget.barBackgroundColor ||
+        barPadding != oldWidget.barPadding ||
+        contentPadding != oldWidget.contentPadding;
+  }
+
+  static FoxyTabStyle? maybeOf(BuildContext context) {
+    return context.dependOnInheritedWidgetOfExactType<FoxyTabStyle>();
+  }
+}
+
 class FoxyTab extends StatefulWidget {
   final List<Widget> tabs;
   final List<Widget> contents;
@@ -114,7 +143,6 @@ class _FoxyTabState extends State<FoxyTab> {
   int index = 0;
   List<GlobalKey> keys = [];
   List<double> width = [];
-  double _opacity = 1.0;
   late final ScrollController _scrollController;
   double _scrollOffset = 0;
   bool _canScrollLeft = false;
@@ -123,11 +151,15 @@ class _FoxyTabState extends State<FoxyTab> {
   @override
   Widget build(BuildContext context) {
     final shadColors = ShadTheme.maybeOf(context)?.colorScheme;
+    final tabStyle = FoxyTabStyle.maybeOf(context);
+    final barBackground = tabStyle?.barBackgroundColor;
     final borderColor =
         shadColors?.border ??
         Theme.of(context).colorScheme.outline.withValues(alpha: 0.2);
     final fadeBase =
-        shadColors?.background ?? Theme.of(context).scaffoldBackgroundColor;
+        barBackground ??
+        shadColors?.background ??
+        Theme.of(context).scaffoldBackgroundColor;
 
     final tabChildren = widget.tabs.indexed
         .map((entry) => _buildItem(entry.$1))
@@ -143,75 +175,79 @@ class _FoxyTabState extends State<FoxyTab> {
       ),
     );
 
-    final tabBar = SizedBox(
+    final innerBar = Stack(
+      children: [
+        listView,
+        AnimatedPositioned(
+          bottom: 0,
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOutCubic,
+          // The indicator lives in the Stack (viewport) coordinate space,
+          // so its offset subtracts the tab bar's scroll offset.
+          left: _getOffset() - _scrollOffset,
+          child: _FoxyTabIndicator(width: width[index]),
+        ),
+        if (_canScrollLeft)
+          Positioned(
+            left: 0,
+            top: 0,
+            bottom: 0,
+            width: 24,
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    colors: [fadeBase, fadeBase.withValues(alpha: 0)],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        if (_canScrollRight)
+          Positioned(
+            right: 0,
+            top: 0,
+            bottom: 0,
+            width: 24,
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerRight,
+                    end: Alignment.centerLeft,
+                    colors: [fadeBase, fadeBase.withValues(alpha: 0)],
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+
+    final tabBar = Container(
       height: 40,
       width: double.infinity,
-      child: Stack(
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: borderColor)),
-            ),
-            child: listView,
-          ),
-          AnimatedPositioned(
-            bottom: 0,
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeOutCubic,
-            // The indicator lives in the Stack (viewport) coordinate space,
-            // so its offset subtracts the tab bar's scroll offset.
-            left: _getOffset() - _scrollOffset,
-            child: _FoxyTabIndicator(width: width[index]),
-          ),
-          if (_canScrollLeft)
-            Positioned(
-              left: 0,
-              top: 0,
-              bottom: 1,
-              width: 24,
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                      colors: [fadeBase, fadeBase.withValues(alpha: 0)],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          if (_canScrollRight)
-            Positioned(
-              right: 0,
-              top: 0,
-              bottom: 1,
-              width: 24,
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.centerRight,
-                      end: Alignment.centerLeft,
-                      colors: [fadeBase, fadeBase.withValues(alpha: 0)],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
+      padding: tabStyle?.barPadding,
+      decoration: BoxDecoration(
+        color: barBackground,
+        border: Border(bottom: BorderSide(color: borderColor)),
       ),
+      child: innerBar,
     );
 
     return LayoutBuilder(
       builder: (context, constraints) {
         final boundedHeight = constraints.hasBoundedHeight;
-        final stack = AnimatedOpacity(
-          opacity: _opacity,
-          duration: const Duration(milliseconds: 110),
-          curve: Curves.easeOut,
-          child: FoxyLazyIndexedStack(index: index, children: widget.contents),
+        final contentPadding = tabStyle?.contentPadding;
+        Widget stack = FoxyLazyIndexedStack(
+          index: index,
+          children: widget.contents,
         );
+        if (contentPadding != null) {
+          stack = Padding(padding: contentPadding, child: stack);
+        }
 
         return Column(
           mainAxisSize: boundedHeight ? MainAxisSize.max : MainAxisSize.min,
@@ -252,18 +288,8 @@ class _FoxyTabState extends State<FoxyTab> {
       );
     }
 
-    setState(() {
-      index = targetIndex;
-      _opacity = 0.72;
-    });
+    setState(() => index = targetIndex);
     widget.onTabChanged?.call(targetIndex);
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      if (_opacity != 1.0) {
-        setState(() => _opacity = 1.0);
-      }
-    });
   }
 
   @override

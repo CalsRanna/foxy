@@ -426,14 +426,14 @@ void main() {
       expect(find.text('FOXY'), findsNothing);
 
       final agentY = tester.getCenter(find.byIcon(RouterMenu.agent.icon)).dy;
-      final toggleY = tester
-          .getCenter(find.byIcon(LucideIcons.panelLeftOpen))
-          .dy;
       final settingY = tester
           .getCenter(find.byIcon(RouterMenu.setting.icon))
           .dy;
-      expect(toggleY, greaterThan(agentY));
-      expect(toggleY, lessThan(settingY));
+      final toggleY = tester
+          .getCenter(find.byIcon(LucideIcons.panelLeftOpen))
+          .dy;
+      expect(settingY, greaterThan(agentY));
+      expect(toggleY, greaterThan(settingY));
 
       await tester.tap(find.byIcon(LucideIcons.panelLeftOpen));
       await tester.pumpAndSettle();

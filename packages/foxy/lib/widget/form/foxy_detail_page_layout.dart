@@ -38,14 +38,19 @@ class FoxyDetailPageLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = ShadTheme.of(context).colorScheme;
+    final hasTabs = child is FoxyTab;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          padding: hasTabs
+              ? const EdgeInsets.fromLTRB(16, 12, 16, 4)
+              : const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           decoration: BoxDecoration(
             color: colors.card,
-            border: Border(bottom: BorderSide(color: colors.border)),
+            border: hasTabs
+                ? null
+                : Border(bottom: BorderSide(color: colors.border)),
           ),
           child: Row(
             spacing: 10,
@@ -59,10 +64,17 @@ class FoxyDetailPageLayout extends StatelessWidget {
           ),
         ),
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: child,
-          ),
+          child: hasTabs
+              ? FoxyTabStyle(
+                  barBackgroundColor: colors.card,
+                  barPadding: const EdgeInsets.symmetric(horizontal: 16),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: child,
+                )
+              : Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: child,
+                ),
         ),
       ],
     );
