@@ -28,6 +28,7 @@ import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/directory/directory_setting_row.dart';
 import 'package:foxy/widget/update/update_dialog.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -70,9 +71,10 @@ class _SettingGroup extends StatelessWidget {
               header: true,
               child: Text(
                 title,
-                style: const TextStyle(
-                  fontSize: 16,
+                style: TextStyle(
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
+                  color: theme.colorScheme.foreground,
                 ),
               ),
             ),
@@ -132,10 +134,7 @@ class _SettingItem extends StatelessWidget {
 }
 
 class _SettingPageState extends State<SettingPage> {
-  static const _titleStyle = TextStyle(
-    fontSize: 22,
-    fontWeight: FontWeight.w700,
-  );
+  static const _contentMaxWidth = 760.0;
 
   final stateViewModel = GetIt.instance.get<FoxyStateViewModel>();
   late SettingSection _section = widget.initialSection;
@@ -159,23 +158,23 @@ class _SettingPageState extends State<SettingPage> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(
-          width: 208,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 30, 16, 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 4,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 20),
-                  child: Semantics(
-                    header: true,
-                    child: const Text('设置', style: _titleStyle),
+        ColoredBox(
+          color: colors.card,
+          child: SizedBox(
+            width: 208,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 24, 14, 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 4,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(10, 0, 10, 16),
+                    child: FoxyHeader('设置'),
                   ),
-                ),
-                ...SettingSection.values.map(_buildSectionButton),
-              ],
+                  ...SettingSection.values.map(_buildSectionButton),
+                ],
+              ),
             ),
           ),
         ),
@@ -183,22 +182,25 @@ class _SettingPageState extends State<SettingPage> {
         Expanded(
           child: SingleChildScrollView(
             key: ValueKey(_section),
-            padding: const EdgeInsets.fromLTRB(48, 30, 48, 36),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 28,
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text(_section.label, style: _titleStyle),
+            padding: const EdgeInsets.fromLTRB(36, 24, 36, 36),
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 24,
+                  children: [
+                    FoxyHeader(_section.label),
+                    switch (_section) {
+                      SettingSection.environment => _buildEnvironmentSection(),
+                      SettingSection.data => _buildDataSection(),
+                      SettingSection.preferences => _buildPreferencesSection(),
+                      SettingSection.about => _buildUpdateSection(),
+                    },
+                  ],
                 ),
-                switch (_section) {
-                  SettingSection.environment => _buildEnvironmentSection(),
-                  SettingSection.data => _buildDataSection(),
-                  SettingSection.preferences => _buildPreferencesSection(),
-                  SettingSection.about => _buildUpdateSection(),
-                },
-              ],
+              ),
             ),
           ),
         ),

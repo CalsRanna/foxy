@@ -202,10 +202,11 @@ void main() {
     expect(combinedExportButton().hitTestable(), findsOneWidget);
 
     final exportButton = dbcExportButton();
-    final minimumWidthRight = tester.getTopRight(exportButton).dx;
+    final initialRight = tester.getTopRight(exportButton).dx;
     await tester.binding.setSurfaceSize(const Size(1535, 726));
     await tester.pumpAndSettle();
-    expect(tester.getTopRight(exportButton).dx - minimumWidthRight, 320);
+    // Content stays capped at maxWidth on wide windows instead of stretching apart.
+    expect(tester.getTopRight(exportButton).dx, initialRight);
 
     await tester.tap(find.widgetWithText(ShadButton, '关于 Foxy'));
     await tester.pumpAndSettle();

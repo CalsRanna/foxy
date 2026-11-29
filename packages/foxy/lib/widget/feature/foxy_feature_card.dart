@@ -39,6 +39,8 @@ class FoxyFeatureCard extends StatefulWidget {
   final Border? border;
   final VoidCallback onTap;
   final void Function(Offset position)? onSecondaryTap;
+  final VoidCallback? onTogglePinned;
+  final VoidCallback? onToggleFavorite;
 
   const FoxyFeatureCard({
     super.key,
@@ -47,6 +49,8 @@ class FoxyFeatureCard extends StatefulWidget {
     this.border,
     required this.onTap,
     this.onSecondaryTap,
+    this.onTogglePinned,
+    this.onToggleFavorite,
   });
 
   @override
@@ -168,16 +172,46 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
       ],
     );
 
+    final showPin =
+        !widget.seamless &&
+        (widget.feature.isPinned ||
+            (_hovered && widget.onTogglePinned != null));
+    final showFavorite =
+        !widget.seamless &&
+        (widget.feature.isFavorite ||
+            (_hovered && widget.onToggleFavorite != null));
+
     final title = Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       spacing: 12,
       children: [
         iconBadge,
         Expanded(child: titleColumn),
-        if (!widget.seamless && widget.feature.isPinned)
-          Icon(LucideIcons.pin, size: 14, color: colors.primary),
-        if (!widget.seamless && widget.feature.isFavorite)
-          Icon(LucideIcons.star, size: 14, color: favoriteColor),
+        if (showPin || showFavorite)
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 2,
+            children: [
+              if (showPin)
+                _CardActionIcon(
+                  icon: LucideIcons.pin,
+                  color: widget.feature.isPinned
+                      ? colors.primary
+                      : colors.mutedForeground,
+                  tooltip: widget.feature.isPinned ? '取消固定' : '钉到侧边栏',
+                  onTap: widget.onTogglePinned,
+                ),
+              if (showFavorite)
+                _CardActionIcon(
+                  icon: LucideIcons.star,
+                  color: widget.feature.isFavorite
+                      ? favoriteColor
+                      : colors.mutedForeground,
+                  tooltip: widget.feature.isFavorite ? '取消收藏' : '收藏到首页',
+                  onTap: widget.onToggleFavorite,
+                ),
+            ],
+          ),
       ],
     );
 
@@ -228,5 +262,63 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
       textDirection: TextDirection.ltr,
     )..layout();
     return painter.preferredLineHeight;
+  }
+}
+
+class _CardActionIcon extends StatefulWidget {
+  final IconData icon;
+  final Color color;
+  final String tooltip;
+  final VoidCallback? onTap;
+
+  const _CardActionIcon({
+    required this.icon,
+    required this.color,
+    required this.tooltip,
+    this.onTap,
+  });
+
+  @override
+  State<_CardActionIcon> createState() => _CardActionIconState();
+}
+
+class _CardActionIconState extends State<_CardActionIcon> {
+  var _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
+    final iconWidget = AnimatedContainer(
+      duration: const Duration(milliseconds: 100),
+      width: 24,
+      height: 24,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: _hovered && widget.onTap != null
+            ? colors.accent
+            : Colors.transparent,
+        borderRadius: BorderRadius.circular(5),
+      ),
+      child: Icon(widget.icon, size: 14, color: widget.color),
+    );
+    if (widget.onTap == null) return iconWidget;
+
+    return ShadTooltip(
+      builder: (_) => Text(widget.tooltip),
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: Semantics(
+          button: true,
+          label: widget.tooltip,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onTap,
+            child: iconWidget,
+          ),
+        ),
+      ),
+    );
   }
 }

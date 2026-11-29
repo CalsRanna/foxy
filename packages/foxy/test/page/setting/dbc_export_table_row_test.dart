@@ -31,13 +31,13 @@ void main() {
 
       await tester.tap(find.text(item.dbcFileName));
       expect(selection, [false]);
-      await tester.tap(find.byType(Checkbox).first);
+      await tester.tap(find.byType(ShadCheckbox).first);
       expect(selection, [false, false]);
       await tester.tap(find.text(failed.dbcFileName));
       expect(selection, [false, false]);
       expect(
-        tester.widget<Checkbox>(find.byType(Checkbox).last).onChanged,
-        isNull,
+        tester.widget<ShadCheckbox>(find.byType(ShadCheckbox).last).enabled,
+        isFalse,
       );
     },
   );

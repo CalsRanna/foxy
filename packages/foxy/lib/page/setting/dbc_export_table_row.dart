@@ -21,20 +21,17 @@ class DbcExportTableRow extends StatelessWidget {
         ? colors.mutedForeground.withValues(alpha: 0.7)
         : colors.foreground;
 
-    // Use a controlled Checkbox so the shadcn component's internal state
-    // never drifts from the external `selected`.
-    final checkbox = Checkbox(
+    final checkbox = ShadCheckbox(
       value: item.selected,
-      onChanged: item.canSelect ? (value) => onChanged(value ?? false) : null,
-      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      visualDensity: VisualDensity.compact,
+      enabled: item.canSelect,
+      onChanged: item.canSelect ? onChanged : null,
     );
 
     const padding = EdgeInsets.symmetric(horizontal: 12, vertical: 8);
     final content = Row(
+      spacing: 10,
       children: [
         checkbox,
-        const SizedBox(width: 8),
         Expanded(
           child: Text(
             item.dbcFileName,
@@ -57,18 +54,15 @@ class DbcExportTableRow extends StatelessWidget {
         ),
       ],
     );
-    return Material(
-      color: Colors.transparent,
-      child: item.canSelect
-          ? ShadButton.ghost(
-              width: double.infinity,
-              height: 0,
-              expands: true,
-              onPressed: () => onChanged(!item.selected),
-              padding: padding,
-              child: content,
-            )
-          : Padding(padding: padding, child: content),
-    );
+    return item.canSelect
+        ? ShadButton.ghost(
+            width: double.infinity,
+            height: 0,
+            expands: true,
+            onPressed: () => onChanged(!item.selected),
+            padding: padding,
+            child: content,
+          )
+        : Padding(padding: padding, child: content);
   }
 }

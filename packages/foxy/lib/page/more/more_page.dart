@@ -73,11 +73,11 @@ class _MorePageState extends State<MorePage> {
           );
         }
         return GridView.builder(
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 4,
-            crossAxisSpacing: 16,
-            mainAxisSpacing: 16,
-            childAspectRatio: 3 / 2,
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            maxCrossAxisExtent: 310,
+            crossAxisSpacing: 14,
+            mainAxisSpacing: 14,
+            mainAxisExtent: 126,
           ),
           itemCount: modules.length,
           itemBuilder: (context, index) {
@@ -87,6 +87,8 @@ class _MorePageState extends State<MorePage> {
               onTap: () => _navigateToModule(module),
               onSecondaryTap: (position) =>
                   _showContextMenu(context, module, position),
+              onTogglePinned: () => _togglePinned(module),
+              onToggleFavorite: () => _toggleFavorite(module),
             );
           },
         );
@@ -110,14 +112,14 @@ class _MorePageState extends State<MorePage> {
       size: ShadButtonSize.sm,
       child: const Text('重置'),
     );
-    var buttonsRow = Row(spacing: 16, children: [searchButton, resetButton]);
     return ShadCard(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(14),
       child: Row(
-        spacing: 16,
+        spacing: 12,
         children: [
-          Expanded(child: searchInput),
-          Expanded(flex: 3, child: buttonsRow),
+          SizedBox(width: 300, child: searchInput),
+          searchButton,
+          resetButton,
         ],
       ),
     );
