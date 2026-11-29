@@ -298,7 +298,6 @@ class _AgentPageState extends State<AgentPage> {
         label,
         thinking: thinking,
         runningTool: runningTool,
-        accordionTitle: true,
         icon: callCount > 0 ? LucideIcons.wrench : LucideIcons.brain,
       ),
       children: [
@@ -385,7 +384,6 @@ class _AgentPageState extends State<AgentPage> {
       title: _buildStepStatus(
         thinking ? '思考中' : '推理过程',
         thinking: thinking && !nested,
-        accordionTitle: true,
       ),
       children: [
         if (message.text.isNotEmpty)
@@ -537,16 +535,10 @@ class _AgentPageState extends State<AgentPage> {
     String label, {
     required bool thinking,
     bool runningTool = false,
-    bool accordionTitle = false,
     IconData icon = LucideIcons.brain,
   }) {
     final theme = ShadTheme.of(context);
-    final colors = accordionTitle
-        ? switch (theme.brightness) {
-            Brightness.light => const ShadNeutralColorScheme.light(),
-            Brightness.dark => const ShadNeutralColorScheme.dark(),
-          }
-        : theme.colorScheme;
+    final colors = theme.colorScheme;
     final text = Text(
       label,
       maxLines: 1,
@@ -563,7 +555,7 @@ class _AgentPageState extends State<AgentPage> {
         if (thinking)
           const FoxyLoadingIndicator(size: 13, strokeWidth: 1.5)
         else
-          Icon(icon, size: 13, color: theme.colorScheme.mutedForeground),
+          Icon(icon, size: 13, color: colors.mutedForeground),
         Flexible(
           child: thinking || runningTool
               ? _StepShimmer(colors: colors, child: text)
@@ -595,7 +587,6 @@ class _AgentPageState extends State<AgentPage> {
       title: _buildStepStatus(
         label,
         thinking: false,
-        accordionTitle: true,
         icon: LucideIcons.wrench,
       ),
       children: [

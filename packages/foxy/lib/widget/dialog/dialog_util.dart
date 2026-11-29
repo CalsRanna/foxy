@@ -3,6 +3,7 @@ import 'dart:collection';
 
 import 'package:flutter/material.dart';
 import 'package:foxy/router/router.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals.dart';
@@ -134,17 +135,29 @@ class DialogUtil {
     if (_errors.length == 1) unawaited(_showErrors());
   }
 
-  void loading() {
+  void loading({String message = '正在加载…'}) {
     final context = FoxyRouter.router.navigatorKey.currentContext!;
-    show(
+    show<void>(
       barrierDismissible: false,
       context: context,
       builder: (context) {
-        return const ShadDialog(
-          closeIcon: SizedBox.shrink(),
-          child: Padding(
-            padding: EdgeInsets.all(12),
-            child: FoxyLoadingIndicator(size: 28, strokeWidth: 3),
+        final colors = ShadTheme.of(context).colorScheme;
+        return ShadDialog(
+          closeIcon: const SizedBox.shrink(),
+          constraints: const BoxConstraints(maxWidth: 260),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 12,
+            children: [
+              const FoxyLoadingIndicator(size: 18, strokeWidth: 2),
+              Flexible(
+                child: Text(
+                  message,
+                  style: TextStyle(fontSize: 13, color: colors.foreground),
+                ),
+              ),
+            ],
           ),
         );
       },
@@ -232,7 +245,7 @@ class DialogUtil {
     required BuildContext context,
     required WidgetBuilder builder,
     bool barrierDismissible = true,
-    Color barrierColor = const Color(0xcc000000),
+    Color? barrierColor,
     String barrierLabel = '',
     bool useRootNavigator = true,
     RouteSettings? routeSettings,
@@ -247,7 +260,7 @@ class DialogUtil {
       context: context,
       builder: builder,
       barrierDismissible: barrierDismissible,
-      barrierColor: barrierColor,
+      barrierColor: barrierColor ?? FoxyTheme.dialogBarrierColorOf(context),
       barrierLabel: barrierLabel,
       useRootNavigator: useRootNavigator,
       routeSettings: routeSettings,

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:foxy/router/router_facade.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -54,8 +55,6 @@ class FoxyDetailFormScope extends StatefulWidget {
 }
 
 class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
-  static const _dirtyAccent = Color(0xFFD97706);
-
   VoidCallback? _unregisterDirtyCheck;
   void Function()? _unsubscribeLoading;
   void Function()? _unsubscribeSubmitting;
@@ -132,6 +131,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
 
   Widget _buildActionBar(BuildContext context) {
     final colors = ShadTheme.of(context).colorScheme;
+    final dirtyAccent = FoxyTheme.warningAccentOf(context);
 
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12),
@@ -166,7 +166,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: _dirtyAccent.withValues(alpha: 0.12),
+                  color: dirtyAccent.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Row(
@@ -176,15 +176,15 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
                     Container(
                       width: 6,
                       height: 6,
-                      decoration: const BoxDecoration(
-                        color: _dirtyAccent,
+                      decoration: BoxDecoration(
+                        color: dirtyAccent,
                         shape: BoxShape.circle,
                       ),
                     ),
-                    const Text(
+                    Text(
                       '未保存',
                       style: TextStyle(
-                        color: _dirtyAccent,
+                        color: dirtyAccent,
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                       ),

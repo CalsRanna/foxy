@@ -37,15 +37,27 @@ void main() {
       expect(FoxyTheme.toThemeMode(FoxyThemeMode.system), ThemeMode.system);
       expect(FoxyTheme.toThemeMode(FoxyThemeMode.light), ThemeMode.light);
       expect(FoxyTheme.toThemeMode(FoxyThemeMode.dark), ThemeMode.dark);
+      expect(FoxyTheme.monoStyle.fontFamily, 'monospace');
+      expect(FoxyTheme.monoStyle.fontFamilyFallback, FoxyTheme.monospaceFallback);
+      expect(
+        FoxyTheme.monoStyle.fontFeatures,
+        contains(const FontFeature.tabularFigures()),
+      );
     });
 
-    testWidgets('shellBackgroundOf and materialTheme adapt to brightness', (
+    testWidgets('brightness helpers and materialTheme adapt to brightness', (
       tester,
     ) async {
       late Color lightShell;
       late Color darkShell;
       late Color lightScaffoldBg;
       late Color darkScaffoldBg;
+      late Color lightWarning;
+      late Color darkWarning;
+      late Color lightShadow;
+      late Color darkShadow;
+      late Color lightBarrier;
+      late Color darkBarrier;
 
       await tester.pumpWidget(
         ShadApp(
@@ -57,6 +69,9 @@ void main() {
             builder: (context) {
               lightShell = FoxyTheme.shellBackgroundOf(context);
               lightScaffoldBg = Theme.of(context).scaffoldBackgroundColor;
+              lightWarning = FoxyTheme.warningAccentOf(context);
+              lightShadow = FoxyTheme.cardShadowColorOf(context);
+              lightBarrier = FoxyTheme.dialogBarrierColorOf(context);
               return const SizedBox.shrink();
             },
           ),
@@ -73,6 +88,9 @@ void main() {
             builder: (context) {
               darkShell = FoxyTheme.shellBackgroundOf(context);
               darkScaffoldBg = Theme.of(context).scaffoldBackgroundColor;
+              darkWarning = FoxyTheme.warningAccentOf(context);
+              darkShadow = FoxyTheme.cardShadowColorOf(context);
+              darkBarrier = FoxyTheme.dialogBarrierColorOf(context);
               return const SizedBox.shrink();
             },
           ),
@@ -84,6 +102,12 @@ void main() {
       expect(darkShell, FoxyTheme.darkShellBackground);
       expect(lightScaffoldBg, FoxyTheme.canvasBackground);
       expect(darkScaffoldBg, FoxyTheme.darkCanvasBackground);
+      expect(lightWarning, FoxyTheme.warningAccent);
+      expect(darkWarning, FoxyTheme.darkWarningAccent);
+      expect(lightShadow, FoxyTheme.lightShadowColor);
+      expect(darkShadow, FoxyTheme.darkShadowColor);
+      expect(lightBarrier, FoxyTheme.lightDialogBarrierColor);
+      expect(darkBarrier, FoxyTheme.darkDialogBarrierColor);
     });
 
     testWidgets(

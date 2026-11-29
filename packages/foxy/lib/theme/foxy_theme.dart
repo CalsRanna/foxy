@@ -25,6 +25,15 @@ abstract final class FoxyTheme {
   /// Subtle warm border shared across dividers, cards, and inputs in light mode.
   static const borderColor = Color(0xFFE6E2DE);
 
+  /// Warm amber accent for warnings, unsaved state, and favorites in light mode.
+  static const warningAccent = Color(0xFFD97706);
+
+  /// Subtle warm shadow color for elevated surfaces in light mode.
+  static const lightShadowColor = Color(0x0A1A1716);
+
+  /// Soft warm charcoal modal barrier for dialogs in light mode.
+  static const lightDialogBarrierColor = Color(0x591A1716);
+
   /// Deep warm stone background for dark navigation chrome.
   static const darkShellBackground = Color(0xFF141211);
 
@@ -40,6 +49,15 @@ abstract final class FoxyTheme {
   /// Subtle warm stone border shared across dividers, cards, and inputs in dark mode.
   static const darkBorderColor = Color(0xFF332E2B);
 
+  /// Brighter amber accent tuned for contrast on dark surfaces.
+  static const darkWarningAccent = Color(0xFFF59E0B);
+
+  /// Shadow color for elevated surfaces in dark mode.
+  static const darkShadowColor = Color(0x33000000);
+
+  /// Modal barrier for dialogs in dark mode.
+  static const darkDialogBarrierColor = Color(0x8A000000);
+
   /// Cross-platform monospace font stack for IDs, hex flags, and diffs.
   static const monospaceFallback = [
     'SF Mono',
@@ -51,6 +69,7 @@ abstract final class FoxyTheme {
 
   /// Tabular monospace style for numeric identifiers and bitmasks.
   static const monoStyle = TextStyle(
+    fontFamily: 'monospace',
     fontFamilyFallback: monospaceFallback,
     fontFeatures: [FontFeature.tabularFigures()],
   );
@@ -101,18 +120,32 @@ abstract final class FoxyTheme {
     selection: Color(0xFF5C2D14),
   );
 
+  /// Resolves the card shadow color for the active theme brightness.
+  static Color cardShadowColorOf(BuildContext context) {
+    return ShadTheme.of(context).brightness == Brightness.dark
+        ? darkShadowColor
+        : lightShadowColor;
+  }
+
   /// Builds the dark [ShadThemeData].
   static ShadThemeData dark() => _buildTheme(
     brightness: Brightness.dark,
     colorScheme: _darkColorScheme,
-    cardShadowColor: const Color(0x33000000),
+    cardShadowColor: darkShadowColor,
   );
+
+  /// Resolves the dialog modal barrier color for the active theme brightness.
+  static Color dialogBarrierColorOf(BuildContext context) {
+    return ShadTheme.of(context).brightness == Brightness.dark
+        ? darkDialogBarrierColor
+        : lightDialogBarrierColor;
+  }
 
   /// Builds the primary light [ShadThemeData].
   static ShadThemeData light() => _buildTheme(
     brightness: Brightness.light,
     colorScheme: _lightColorScheme,
-    cardShadowColor: const Color(0x0A1A1716),
+    cardShadowColor: lightShadowColor,
   );
 
   /// Aligns the underlying Material [ThemeData] with [FoxyTheme] tokens so
@@ -152,6 +185,13 @@ abstract final class FoxyTheme {
       FoxyThemeMode.light => ThemeMode.light,
       FoxyThemeMode.dark => ThemeMode.dark,
     };
+  }
+
+  /// Resolves the amber warning/favorite accent for the active theme brightness.
+  static Color warningAccentOf(BuildContext context) {
+    return ShadTheme.of(context).brightness == Brightness.dark
+        ? darkWarningAccent
+        : warningAccent;
   }
 
   static ShadThemeData _buildTheme({

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class AgentComposer extends StatefulWidget {
@@ -71,11 +72,11 @@ class _AgentComposerState extends State<AgentComposer> {
             color: widget.focusNode.hasFocus ? colors.primary : colors.border,
           ),
           borderRadius: BorderRadius.circular(12),
-          boxShadow: const [
+          boxShadow: [
             BoxShadow(
-              color: Color(0x0A1A1716),
+              color: FoxyTheme.cardShadowColorOf(context),
               blurRadius: 8,
-              offset: Offset(0, 2),
+              offset: const Offset(0, 2),
             ),
           ],
         ),

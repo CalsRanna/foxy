@@ -59,6 +59,22 @@ void main() {
     await tester.tap(ok);
     await tester.pumpAndSettle();
   });
+
+  testWidgets('loading dialog renders a compact frame with message', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_host());
+
+    DialogUtil.instance.loading(message: '正在连接数据库…');
+    await tester.pump();
+
+    expect(find.text('正在连接数据库…'), findsOneWidget);
+    expect(tester.getSize(_dialogFrame()).width, lessThanOrEqualTo(260));
+
+    await DialogUtil.instance.dismiss();
+    await tester.pumpAndSettle();
+    expect(find.byType(ShadDialog), findsNothing);
+  });
 }
 
 Finder _dialogFrame() {

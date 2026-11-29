@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/entity/feature_entity.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class FoxyFeatureCard extends StatefulWidget {
@@ -53,8 +54,6 @@ class FoxyFeatureCard extends StatefulWidget {
 }
 
 class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
-  static const _favoriteColor = Color(0xFFD97706);
-
   var _hovered = false;
 
   @override
@@ -62,6 +61,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
     final theme = ShadTheme.of(context);
     final colors = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
+    final favoriteColor = FoxyTheme.warningAccentOf(context);
     final hoverSurface = colors.muted.withValues(alpha: 0.55);
 
     final child = GestureDetector(
@@ -78,7 +78,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
                 color: _hovered ? hoverSurface : colors.card,
               ),
               padding: const EdgeInsets.all(16),
-              child: _buildContent(colors, isDark),
+              child: _buildContent(colors, isDark, favoriteColor),
             )
           : ShadCard(
               backgroundColor: colors.card,
@@ -100,7 +100,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
                     ]
                   : null,
               padding: const EdgeInsets.all(16),
-              child: _buildContent(colors, isDark),
+              child: _buildContent(colors, isDark, favoriteColor),
             ),
     );
 
@@ -112,7 +112,11 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
     );
   }
 
-  Widget _buildContent(ShadColorScheme colors, bool isDark) {
+  Widget _buildContent(
+    ShadColorScheme colors,
+    bool isDark,
+    Color favoriteColor,
+  ) {
     final iconData =
         FoxyFeatureCard._featureIconMap[widget.feature.icon] ??
         LucideIcons.circleAlert;
@@ -173,7 +177,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
         if (!widget.seamless && widget.feature.isPinned)
           Icon(LucideIcons.pin, size: 14, color: colors.primary),
         if (!widget.seamless && widget.feature.isFavorite)
-          const Icon(LucideIcons.star, size: 14, color: _favoriteColor),
+          Icon(LucideIcons.star, size: 14, color: favoriteColor),
       ],
     );
 
