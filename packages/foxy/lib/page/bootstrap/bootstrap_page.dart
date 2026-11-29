@@ -100,8 +100,12 @@ class _BootstrapPageState extends State<BootstrapPage> {
     var linearGradient = LinearGradient(
       begin: Alignment.centerLeft,
       end: Alignment.centerRight,
-      stops: const [0.58, 1.0],
-      colors: [Colors.transparent, surfaceColor],
+      stops: const [0.45, 0.78, 1.0],
+      colors: [
+        surfaceColor.withValues(alpha: 0),
+        surfaceColor.withValues(alpha: 0.45),
+        surfaceColor,
+      ],
     );
     var boxDecoration = BoxDecoration(gradient: linearGradient);
     return Stack(

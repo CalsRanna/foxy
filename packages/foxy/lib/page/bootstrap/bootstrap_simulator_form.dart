@@ -10,6 +10,7 @@ class BootstrapSimulatorForm extends StatelessWidget {
   final StringFieldController databaseController;
   final StringFieldController usernameController;
   final StringFieldController passwordController;
+
   const BootstrapSimulatorForm({
     super.key,
     this.onConnect,
@@ -22,66 +23,143 @@ class BootstrapSimulatorForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
     return Center(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: 640),
-        child: Padding(
-          padding: const EdgeInsets.all(64.0),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 48),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 380),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: 16,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            spacing: 24,
             children: [
-              Text(
-                'Welcome to Foxy',
-                style: TextStyle(fontSize: 32, fontWeight: FontWeight.w500),
+              Row(
+                spacing: 12,
+                children: [
+                  Image.asset(
+                    'asset/image/logo.png',
+                    width: 40,
+                    height: 40,
+                    fit: BoxFit.contain,
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 2,
+                      children: [
+                        Text(
+                          '欢迎使用 Foxy',
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: -0.3,
+                            color: colors.foreground,
+                          ),
+                        ),
+                        Text(
+                          '连接到 AzerothCore MySQL 数据库',
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: colors.mutedForeground,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
               Column(
                 mainAxisSize: MainAxisSize.min,
-                spacing: 16,
+                spacing: 14,
                 children: [
                   Row(
-                    spacing: 16,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 12,
                     children: [
                       Expanded(
-                        child: FoxyStringInput(
-                          controller: hostController,
-                          placeholder: 'Host',
+                        child: _BootstrapField(
+                          label: '主机地址',
+                          child: FoxyStringInput(
+                            controller: hostController,
+                            placeholder: '127.0.0.1',
+                          ),
                         ),
                       ),
                       SizedBox(
-                        width: 160,
-                        child: FoxyStringInput(
-                          controller: portController,
-                          placeholder: 'Port(Optional)',
+                        width: 112,
+                        child: _BootstrapField(
+                          label: '端口',
+                          child: FoxyStringInput(
+                            controller: portController,
+                            placeholder: '3306',
+                          ),
                         ),
                       ),
                     ],
                   ),
-                  FoxyStringInput(
-                    controller: databaseController,
-                    placeholder: 'Database',
+                  _BootstrapField(
+                    label: '世界数据库',
+                    child: FoxyStringInput(
+                      controller: databaseController,
+                      placeholder: 'acore_world',
+                    ),
                   ),
-                  FoxyStringInput(
-                    controller: usernameController,
-                    placeholder: 'Username',
+                  _BootstrapField(
+                    label: '用户名',
+                    child: FoxyStringInput(
+                      controller: usernameController,
+                      placeholder: 'root',
+                    ),
                   ),
-                  FoxyStringInput(
-                    controller: passwordController,
-                    placeholder: 'Password',
-                    obscureText: true,
+                  _BootstrapField(
+                    label: '密码',
+                    child: FoxyStringInput(
+                      controller: passwordController,
+                      placeholder: '输入数据库密码',
+                      obscureText: true,
+                      onSubmitted: (_) => onConnect?.call(),
+                    ),
                   ),
                 ],
               ),
               ShadButton(
                 width: double.infinity,
                 onPressed: onConnect,
-                child: Text('Connect'),
+                child: const Text('连接数据库'),
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class _BootstrapField extends StatelessWidget {
+  final String label;
+  final Widget child;
+
+  const _BootstrapField({required this.label, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      spacing: 6,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 12.5,
+            fontWeight: FontWeight.w500,
+            color: colors.foreground,
+          ),
+        ),
+        child,
+      ],
     );
   }
 }
