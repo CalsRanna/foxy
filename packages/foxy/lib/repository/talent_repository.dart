@@ -50,6 +50,8 @@ class TalentRepository with RepositoryMixin, _TalentRepositoryMixin {
       'dtt.Name_lang_zhCN as tabNameZhCN',
       'ds.Name_lang_enUS as spellNameEnUS',
       'ds.Name_lang_zhCN as spellNameZhCN',
+      'ds.Description_lang_enUS as spellDescriptionEnUS',
+      'ds.Description_lang_zhCN as spellDescriptionZhCN',
       'dsi.TextureFilename as textureFilename',
       'dtti.TextureFilename as tabTextureFilename',
     ];

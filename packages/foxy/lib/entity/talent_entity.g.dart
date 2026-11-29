@@ -12,6 +12,8 @@ final class BriefTalentEntity {
   final String tabNameZhCN;
   final String spellNameEnUS;
   final String spellNameZhCN;
+  final String spellDescriptionEnUS;
+  final String spellDescriptionZhCN;
   final String textureFilename;
   final String tabTextureFilename;
 
@@ -25,6 +27,8 @@ final class BriefTalentEntity {
     this.tabNameZhCN = '',
     this.spellNameEnUS = '',
     this.spellNameZhCN = '',
+    this.spellDescriptionEnUS = '',
+    this.spellDescriptionZhCN = '',
     this.textureFilename = '',
     this.tabTextureFilename = '',
   });
@@ -60,6 +64,8 @@ final class BriefTalentEntity {
       tabNameZhCN: json['tabNameZhCN']?.toString() ?? '',
       spellNameEnUS: json['spellNameEnUS']?.toString() ?? '',
       spellNameZhCN: json['spellNameZhCN']?.toString() ?? '',
+      spellDescriptionEnUS: json['spellDescriptionEnUS']?.toString() ?? '',
+      spellDescriptionZhCN: json['spellDescriptionZhCN']?.toString() ?? '',
       textureFilename: json['textureFilename']?.toString() ?? '',
       tabTextureFilename: json['tabTextureFilename']?.toString() ?? '',
     );
@@ -76,6 +82,8 @@ final class BriefTalentEntity {
     tabNameZhCN,
     spellNameEnUS,
     spellNameZhCN,
+    spellDescriptionEnUS,
+    spellDescriptionZhCN,
     textureFilename,
     tabTextureFilename,
   ]);
@@ -95,6 +103,8 @@ final class BriefTalentEntity {
             tabNameZhCN == other.tabNameZhCN &&
             spellNameEnUS == other.spellNameEnUS &&
             spellNameZhCN == other.spellNameZhCN &&
+            spellDescriptionEnUS == other.spellDescriptionEnUS &&
+            spellDescriptionZhCN == other.spellDescriptionZhCN &&
             textureFilename == other.textureFilename &&
             tabTextureFilename == other.tabTextureFilename;
   }
@@ -111,6 +121,8 @@ final class BriefTalentEntity {
         'tabNameZhCN: $tabNameZhCN, '
         'spellNameEnUS: $spellNameEnUS, '
         'spellNameZhCN: $spellNameZhCN, '
+        'spellDescriptionEnUS: $spellDescriptionEnUS, '
+        'spellDescriptionZhCN: $spellDescriptionZhCN, '
         'textureFilename: $textureFilename, '
         'tabTextureFilename: $tabTextureFilename'
         ')';

@@ -7,6 +7,8 @@ part 'talent_entity.g.dart';
 @FoxyBriefField.text('tabNameZhCN')
 @FoxyBriefField.text('spellNameEnUS')
 @FoxyBriefField.text('spellNameZhCN')
+@FoxyBriefField.text('spellDescriptionEnUS')
+@FoxyBriefField.text('spellDescriptionZhCN')
 @FoxyBriefField.text('textureFilename')
 @FoxyBriefField.text('tabTextureFilename')
 @FoxyFullEntity(table: 'foxy.dbc_talent')
@@ -116,6 +118,10 @@ class TalentEntity with _TalentEntityMixin {
 }
 
 extension BriefTalentEntityDisplay on BriefTalentEntity {
+  String get displaySpellDescription => spellDescriptionZhCN.isNotEmpty
+      ? spellDescriptionZhCN
+      : spellDescriptionEnUS;
+
   String get displaySpellName =>
       spellNameZhCN.isNotEmpty ? spellNameZhCN : spellNameEnUS;
 

@@ -140,6 +140,14 @@ class _TalentListPageState extends State<TalentListPage> with DialogErrorState {
             name: item.displaySpellName,
           ),
         ),
+        FoxyTableColumn.flex(
+          label: '法术描述',
+          cell: (_, item) => Text(
+            item.displaySpellDescription,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
       ],
       onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
       onRowSecondaryTapDownWithDetails: (item, details) {
