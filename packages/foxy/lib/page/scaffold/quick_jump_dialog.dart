@@ -23,12 +23,16 @@ class QuickJumpDialog extends StatefulWidget {
 
 class _QuickJumpDialogState extends State<QuickJumpDialog> {
   static const _itemExtent = 52.0;
+  static const _listVerticalPadding = 6.0;
 
   final _queryController = TextEditingController();
   final _scrollController = ScrollController();
+  late final _inputFocusNode = FocusNode(onKeyEvent: _handleKeyEvent);
   late final List<_QuickJumpEntry> _allEntries = _buildEntries(widget.features);
   late List<_QuickJumpEntry> _filteredEntries = _allEntries;
+  Offset? _lastHoverPosition;
   var _selectedIndex = 0;
+  var _submitted = false;
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +65,9 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                   : ListView.builder(
                       controller: _scrollController,
                       shrinkWrap: true,
-                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: _listVerticalPadding,
+                      ),
                       itemExtent: _itemExtent,
                       itemCount: _filteredEntries.length,
                       itemBuilder: (context, index) =>
@@ -78,6 +84,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
 
   @override
   void dispose() {
+    _inputFocusNode.dispose();
     _queryController.dispose();
     _scrollController.dispose();
     super.dispose();
@@ -109,7 +116,9 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
-        onEnter: (_) {
+        onHover: (event) {
+          if (_lastHoverPosition == event.position) return;
+          _lastHoverPosition = event.position;
           if (_selectedIndex != index) {
             setState(() => _selectedIndex = index);
           }
@@ -210,6 +219,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
           Expanded(
             child: ShadInput(
               controller: _queryController,
+              focusNode: _inputFocusNode,
               autofocus: true,
               placeholder: const Text('搜索模块名称或英文标识…'),
               decoration: const ShadDecoration(
@@ -236,6 +246,13 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
     if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
       return KeyEventResult.ignored;
     }
+    if (event.logicalKey == LogicalKeyboardKey.escape) {
+      Navigator.of(context).pop();
+      return KeyEventResult.handled;
+    }
+    if (_queryController.value.isComposingRangeValid) {
+      return KeyEventResult.ignored;
+    }
     if (event.logicalKey == LogicalKeyboardKey.arrowDown) {
       _moveSelection(1);
       return KeyEventResult.handled;
@@ -247,10 +264,6 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
     if (event.logicalKey == LogicalKeyboardKey.enter ||
         event.logicalKey == LogicalKeyboardKey.numpadEnter) {
       _confirmSelection();
-      return KeyEventResult.handled;
-    }
-    if (event.logicalKey == LogicalKeyboardKey.escape) {
-      Navigator.of(context).pop();
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
@@ -281,18 +294,28 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
 
   void _scrollToIndex(int index) {
     if (!_scrollController.hasClients) return;
-    final targetTop = index * _itemExtent;
-    final targetBottom = targetTop + _itemExtent;
-    final currentOffset = _scrollController.offset;
-    final viewportHeight = _scrollController.position.viewportDimension;
-    if (targetTop < currentOffset) {
-      _scrollController.jumpTo(targetTop);
-    } else if (targetBottom > currentOffset + viewportHeight) {
-      _scrollController.jumpTo(targetBottom - viewportHeight);
+    final position = _scrollController.position;
+    final itemTop = _listVerticalPadding + index * _itemExtent;
+    final itemBottom = itemTop + _itemExtent;
+    final currentOffset = position.pixels;
+    final viewportHeight = position.viewportDimension;
+    double? targetOffset;
+    if (itemTop - _listVerticalPadding < currentOffset) {
+      targetOffset = itemTop - _listVerticalPadding;
+    } else if (itemBottom + _listVerticalPadding >
+        currentOffset + viewportHeight) {
+      targetOffset = itemBottom + _listVerticalPadding - viewportHeight;
+    }
+    if (targetOffset != null) {
+      _scrollController.jumpTo(
+        targetOffset.clamp(position.minScrollExtent, position.maxScrollExtent),
+      );
     }
   }
 
   void _selectEntry(_QuickJumpEntry entry) {
+    if (_submitted || !mounted) return;
+    _submitted = true;
     Navigator.of(context).pop();
     widget.onSelect(entry.menu, parentMenu: entry.parentMenu);
   }

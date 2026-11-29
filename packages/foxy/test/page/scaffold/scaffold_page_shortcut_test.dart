@@ -503,6 +503,112 @@ void main() {
       expect(find.text('天赋列表'), findsNothing);
     },
   );
+
+  testWidgets(
+    'Quick jump arrow navigation scrolls cleanly without stationary mouse hijacking selection',
+    (tester) async {
+      await pumpApp(tester);
+
+      final modifier = Platform.isMacOS
+          ? LogicalKeyboardKey.metaLeft
+          : LogicalKeyboardKey.controlLeft;
+      await tester.sendKeyDownEvent(modifier);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
+      await tester.sendKeyUpEvent(modifier);
+      await tester.pumpAndSettle();
+
+      // Park the mouse over an early item in the list and leave it stationary.
+      final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(gesture.removePointer);
+      final thirdItem = find.text(RouterMenu.values[2].title);
+      await gesture.addPointer(location: Offset.zero);
+      await gesture.moveTo(tester.getCenter(thirdItem));
+      await tester.pumpAndSettle();
+
+      // Move down 10 times from index 2 -> index 12 (well past the first page).
+      for (var i = 0; i < 10; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.pump();
+      }
+      await tester.pumpAndSettle();
+
+      final listRect = tester.getRect(
+        find.descendant(
+          of: find.byType(QuickJumpDialog),
+          matching: find.byType(ListView),
+        ),
+      );
+      final expectedMenu = RouterMenu.values[12];
+      final expectedRect = tester.getRect(find.text(expectedMenu.title));
+      expect(expectedRect.top, greaterThanOrEqualTo(listRect.top));
+      expect(expectedRect.bottom, lessThanOrEqualTo(listRect.bottom));
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+
+      final routerFacade = GetIt.instance.get<RouterFacade>();
+      expect(routerFacade.path.value.last.menu, expectedMenu);
+    },
+  );
+
+  testWidgets(
+    'Quick jump arrow up wraps to the last item and works with search text',
+    (tester) async {
+      await pumpApp(tester);
+
+      final modifier = Platform.isMacOS
+          ? LogicalKeyboardKey.metaLeft
+          : LogicalKeyboardKey.controlLeft;
+      await tester.sendKeyDownEvent(modifier);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
+      await tester.sendKeyUpEvent(modifier);
+      await tester.pumpAndSettle();
+
+      // Wrap from index 0 to the last item using ArrowUp.
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      await tester.pumpAndSettle();
+
+      final listView = tester.widget<ListView>(
+        find.descendant(
+          of: find.byType(QuickJumpDialog),
+          matching: find.byType(ListView),
+        ),
+      );
+      final position = listView.controller!.position;
+      expect(position.pixels, position.maxScrollExtent);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+
+      final routerFacade = GetIt.instance.get<RouterFacade>();
+      expect(routerFacade.path.value.last.menu, RouterMenu.values.last);
+
+      // Re-open, type query matching multiple items, and navigate with arrows.
+      await tester.sendKeyDownEvent(modifier);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
+      await tester.sendKeyUpEvent(modifier);
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.descendant(
+          of: find.byType(QuickJumpDialog),
+          matching: find.byType(ShadInput),
+        ),
+        '任务',
+      );
+      await tester.pumpAndSettle();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      await tester.pumpAndSettle();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+
+      expect(routerFacade.path.value.last.menu, RouterMenu.questFactionReward);
+    },
+  );
 }
 
 class _CombinedExportUseCase extends CombinedExportUseCase {
