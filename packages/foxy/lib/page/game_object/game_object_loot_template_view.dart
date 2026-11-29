@@ -49,7 +49,9 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
   @override
   void initState() {
     super.initState();
-    viewModel.initSignals(linkKey: widget.linkKey);
+    if (widget.linkKey > 0) {
+      viewModel.initSignals(linkKey: widget.linkKey);
+    }
   }
 
   Widget _buildContent(BuildContext context) {
@@ -166,7 +168,7 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
             children: [
               Expanded(
                 child: FoxyFormItem(
-                  label: '游戏对象编号',
+                  label: '掉落模板 ID',
                   child: FoxyNumberInput<int>(
                     controller: viewModel.entryController,
                     placeholder: 'Entry',

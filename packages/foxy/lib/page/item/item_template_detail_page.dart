@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/entity/item_enchantment_template_entity.dart';
 import 'package:foxy/entity/item_enchantment_template_link_key.dart';
+import 'package:foxy/entity/item_template_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/page/item/disenchant_loot_template_view.dart';
 import 'package:foxy/page/item/item_enchantment_template_view.dart';
@@ -24,6 +25,20 @@ class ItemTemplateDetailPage extends StatefulWidget {
 
   @override
   State<ItemTemplateDetailPage> createState() => _ItemTemplateDetailPageState();
+
+  static Set<int> disabledTabIndexes(
+    int? entry,
+    int tabCount, {
+    ItemTemplateEntity? template,
+  }) {
+    if (entry == null || entry <= 0) {
+      return {for (var index = 1; index < tabCount; index++) index};
+    }
+    final hasEnchantment =
+        template != null &&
+        (template.randomProperty != 0 || template.randomSuffix != 0);
+    return {if (!hasEnchantment) 1, if ((template?.disenchantId ?? 0) <= 0) 3};
+  }
 }
 
 class _ItemTemplateDetailPageState extends State<ItemTemplateDetailPage> {
@@ -99,7 +114,11 @@ class _ItemTemplateDetailPageState extends State<ItemTemplateDetailPage> {
                 ),
               ),
             ],
-            disabledIndexes: key == null ? const {1, 2, 3, 4, 5} : const {},
+            disabledIndexes: ItemTemplateDetailPage.disabledTabIndexes(
+              key,
+              6,
+              template: template,
+            ),
           ),
         );
       },

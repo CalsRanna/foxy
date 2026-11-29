@@ -1,5 +1,4 @@
 import 'package:foxy_annotation/entity_annotations.dart';
-import 'package:foxy_annotation/semantic_annotations.dart';
 
 part 'item_enchantment_template_entity.g.dart';
 
@@ -13,11 +12,8 @@ class ItemEnchantmentTemplateEntity with _ItemEnchantmentTemplateEntityMixin {
   @FoxyFullField('entry', key: true)
   final int entry;
 
-  @FoxyFieldMeaning.reference(
-    '附魔',
-    table: 'foxy.dbc_spell_item_enchantment',
-    column: 'ID',
-  )
+  // References ItemRandomProperties.dbc or ItemRandomSuffix.dbc depending on
+  // whether the owning item uses RandomProperty or RandomSuffix.
   @FoxyFullField('ench', key: true)
   final int ench;
 

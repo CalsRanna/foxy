@@ -3470,15 +3470,6 @@ abstract final class AgentFieldSemantics {
         },
       ),
     },
-    'item_enchantment_template': {
-      'ench': ColumnSemantics.reference(
-        label: '附魔',
-        reference: ColumnReference(
-          table: 'foxy.dbc_spell_item_enchantment',
-          column: 'ID',
-        ),
-      ),
-    },
     'item_loot_template': {
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',

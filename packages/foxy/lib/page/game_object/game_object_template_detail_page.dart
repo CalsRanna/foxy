@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/entity/game_object_template_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/page/game_object/game_object_loot_template_view.dart';
 import 'package:foxy/page/game_object/game_object_quest_item_view.dart';
@@ -22,9 +23,25 @@ class GameObjectTemplateDetailPage extends StatefulWidget {
   State<GameObjectTemplateDetailPage> createState() =>
       _GameObjectTemplateDetailPageState();
 
-  static Set<int> disabledTabIndexes(int? entry, int tabCount) {
-    if (entry != null && entry > 0) return const {};
-    return {for (var index = 1; index < tabCount; index++) index};
+  static Set<int> disabledTabIndexes(
+    int? entry,
+    int tabCount, {
+    GameObjectTemplateEntity? template,
+  }) {
+    if (entry == null || entry <= 0) {
+      return {for (var index = 1; index < tabCount; index++) index};
+    }
+    return {if (lootTemplateId(template) <= 0) 3};
+  }
+
+  /// Resolves `gameobject_loot_template.Entry` from [template].
+  ///
+  /// Only Chest (`type == 3`) and FishingHole (`type == 25`) objects reference
+  /// a loot template, stored in `Data1`.
+  static int lootTemplateId(GameObjectTemplateEntity? template) {
+    if (template == null) return 0;
+    if (template.type != 3 && template.type != 25) return 0;
+    return template.data1 > 0 ? template.data1 : 0;
   }
 }
 
@@ -37,12 +54,14 @@ class _GameObjectTemplateDetailPageState
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
+        final template = viewModel.entity.value;
         final entry = key;
+        final lootId = GameObjectTemplateDetailPage.lootTemplateId(template);
         const tabs = [Text('游戏对象模板'), Text('模板补充'), Text('任务物品'), Text('物品掉落')];
         return FoxyDetailPageLayout(
           title: '游戏对象详情',
           recordKey: key == null ? null : '#$key',
-          recordName: viewModel.entity.value?.name,
+          recordName: template?.name,
           isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
@@ -60,14 +79,15 @@ class _GameObjectTemplateDetailPageState
               ),
               _scrollable(
                 GameObjectLootTemplateView(
-                  key: ValueKey('loot-$entry'),
-                  linkKey: entry ?? 0,
+                  key: ValueKey('loot-$lootId'),
+                  linkKey: lootId,
                 ),
               ),
             ],
             disabledIndexes: GameObjectTemplateDetailPage.disabledTabIndexes(
               key,
               tabs.length,
+              template: template,
             ),
           ),
         );

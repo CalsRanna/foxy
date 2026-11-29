@@ -5,6 +5,7 @@ import 'package:foxy/entity/creature_loot_template_entity.dart';
 import 'package:foxy/entity/creature_on_kill_reputation_entity.dart';
 import 'package:foxy/entity/creature_quest_item_entity.dart';
 import 'package:foxy/entity/creature_template_addon_entity.dart';
+import 'package:foxy/entity/creature_template_entity.dart';
 import 'package:foxy/entity/creature_template_resistance_entity.dart';
 import 'package:foxy/entity/creature_template_spell_entity.dart';
 import 'package:foxy/entity/npc_trainer_entity.dart';
@@ -181,16 +182,34 @@ void main() {
     );
   });
 
-  test(
-    'All 11 related tabs are disabled until the main record is persisted',
-    () {
-      expect(CreatureTemplateDetailPage.disabledTabIndexes(null, 12), {
-        for (var index = 1; index < 12; index++) index,
-      });
-      expect(CreatureTemplateDetailPage.disabledTabIndexes(0, 12), {
-        for (var index = 1; index < 12; index++) index,
-      });
-      expect(CreatureTemplateDetailPage.disabledTabIndexes(1, 12), isEmpty);
-    },
-  );
+  test('Related tabs are disabled until persisted, and loot tabs require non-zero loot IDs', () {
+    expect(CreatureTemplateDetailPage.disabledTabIndexes(null, 12), {
+      for (var index = 1; index < 12; index++) index,
+    });
+    expect(CreatureTemplateDetailPage.disabledTabIndexes(0, 12), {
+      for (var index = 1; index < 12; index++) index,
+    });
+    expect(CreatureTemplateDetailPage.disabledTabIndexes(1, 12), {9, 10, 11});
+    expect(
+      CreatureTemplateDetailPage.disabledTabIndexes(
+        1,
+        12,
+        template: const CreatureTemplateEntity(entry: 1, lootId: 100),
+      ),
+      {10, 11},
+    );
+    expect(
+      CreatureTemplateDetailPage.disabledTabIndexes(
+        1,
+        12,
+        template: const CreatureTemplateEntity(
+          entry: 1,
+          lootId: 100,
+          pickpocketLoot: 200,
+          skinLoot: 300,
+        ),
+      ),
+      isEmpty,
+    );
+  });
 }

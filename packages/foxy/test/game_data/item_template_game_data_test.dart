@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/constant/agent_field_semantics.dart';
 import 'package:foxy/constant/dbc_definitions.dart';
 import 'package:foxy/entity/item_enchantment_template_entity.dart';
 import 'package:foxy/entity/item_loot_template_entity.dart';
 import 'package:foxy/entity/item_template_entity.dart';
+import 'package:foxy/page/item/item_template_detail_page.dart';
 import 'package:foxy/repository/disenchant_loot_template_repository.dart';
 import 'package:foxy/repository/item_enchantment_template_repository.dart';
 import 'package:foxy/repository/item_loot_template_repository.dart';
@@ -112,6 +114,68 @@ void main() {
           ItemEnchantmentKind.randomSuffix,
         ),
         'foxy.dbc_item_random_suffix',
+      );
+      expect(
+        AgentFieldSemantics.values['item_enchantment_template']?['ench'],
+        isNull,
+      );
+    },
+  );
+
+  test(
+    'Item random enchantment and disenchant tabs require non-zero foreign keys',
+    () {
+      expect(ItemTemplateDetailPage.disabledTabIndexes(null, 6), {
+        1,
+        2,
+        3,
+        4,
+        5,
+      });
+      expect(ItemTemplateDetailPage.disabledTabIndexes(0, 6), {1, 2, 3, 4, 5});
+      expect(
+        ItemTemplateDetailPage.disabledTabIndexes(
+          100,
+          6,
+          template: const ItemTemplateEntity(entry: 100),
+        ),
+        {1, 3},
+      );
+      expect(
+        ItemTemplateDetailPage.disabledTabIndexes(
+          100,
+          6,
+          template: const ItemTemplateEntity(entry: 100, randomProperty: 10),
+        ),
+        {3},
+      );
+      expect(
+        ItemTemplateDetailPage.disabledTabIndexes(
+          100,
+          6,
+          template: const ItemTemplateEntity(entry: 100, randomSuffix: 20),
+        ),
+        {3},
+      );
+      expect(
+        ItemTemplateDetailPage.disabledTabIndexes(
+          100,
+          6,
+          template: const ItemTemplateEntity(entry: 100, disenchantId: 30),
+        ),
+        {1},
+      );
+      expect(
+        ItemTemplateDetailPage.disabledTabIndexes(
+          100,
+          6,
+          template: const ItemTemplateEntity(
+            entry: 100,
+            randomProperty: 10,
+            disenchantId: 30,
+          ),
+        ),
+        isEmpty,
       );
     },
   );

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/entity/creature_template_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/page/creature_template/creature_equip_template_view.dart';
 import 'package:foxy/page/creature_template/creature_loot_template_view.dart';
@@ -30,9 +31,19 @@ class CreatureTemplateDetailPage extends StatefulWidget {
   State<CreatureTemplateDetailPage> createState() =>
       _CreatureTemplateDetailPageState();
 
-  static Set<int> disabledTabIndexes(int? entry, int tabCount) {
-    if (entry != null && entry > 0) return const {};
-    return {for (var index = 1; index < tabCount; index++) index};
+  static Set<int> disabledTabIndexes(
+    int? entry,
+    int tabCount, {
+    CreatureTemplateEntity? template,
+  }) {
+    if (entry == null || entry <= 0) {
+      return {for (var index = 1; index < tabCount; index++) index};
+    }
+    return {
+      if ((template?.lootId ?? 0) <= 0) 9,
+      if ((template?.pickpocketLoot ?? 0) <= 0) 10,
+      if ((template?.skinLoot ?? 0) <= 0) 11,
+    };
   }
 }
 
@@ -139,6 +150,7 @@ class _CreatureTemplateDetailPageState
             disabledIndexes: CreatureTemplateDetailPage.disabledTabIndexes(
               key,
               tabs.length,
+              template: template,
             ),
           ),
         );

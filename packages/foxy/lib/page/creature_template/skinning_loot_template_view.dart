@@ -54,7 +54,9 @@ class _SkinningLootTemplateViewState extends State<SkinningLootTemplateView>
   @override
   void initState() {
     super.initState();
-    viewModel.initSignals(linkKey: widget.linkKey);
+    if (widget.linkKey > 0) {
+      viewModel.initSignals(linkKey: widget.linkKey);
+    }
   }
 
   /// Dialog form (vertical layout)

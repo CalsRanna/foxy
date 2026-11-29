@@ -54,7 +54,9 @@ class _DisenchantLootTemplateViewState extends State<DisenchantLootTemplateView>
   @override
   void initState() {
     super.initState();
-    viewModel.initSignals(linkKey: widget.linkKey);
+    if (widget.linkKey > 0) {
+      viewModel.initSignals(linkKey: widget.linkKey);
+    }
   }
 
   Widget _buildDialogForm() {
@@ -69,7 +71,7 @@ class _DisenchantLootTemplateViewState extends State<DisenchantLootTemplateView>
             children: [
               Expanded(
                 child: FoxyFormItem(
-                  label: '物品ID',
+                  label: '分解模板 ID',
                   child: FoxyNumberInput<int>(
                     controller: viewModel.entryController,
                     placeholder: 'Entry',
