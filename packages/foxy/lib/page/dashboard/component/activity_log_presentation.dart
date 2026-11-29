@@ -83,6 +83,7 @@ abstract final class ActivityLogPresentation {
     'Menlo',
     'Consolas',
     'monospace',
+    'Microsoft YaHei UI',
   ];
 
   static const _fallbackFieldLabels = <String, Map<String, String>>{

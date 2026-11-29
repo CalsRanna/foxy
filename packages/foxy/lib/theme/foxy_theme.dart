@@ -46,6 +46,7 @@ abstract final class FoxyTheme {
     'Menlo',
     'Consolas',
     'monospace',
+    'Microsoft YaHei UI',
   ];
 
   /// Tabular monospace style for numeric identifiers and bitmasks.
@@ -158,12 +159,8 @@ abstract final class FoxyTheme {
     required ShadColorScheme colorScheme,
     required Color cardShadowColor,
   }) {
-    final family = Platform.isWindows ? 'Segoe UI' : null;
-    final fallback = Platform.isWindows ? const ['Microsoft YaHei UI'] : null;
-    final baseTextTheme = ShadTextTheme(family: family);
-    final textTheme = fallback == null
-        ? baseTextTheme
-        : baseTextTheme.apply(fontFamilyFallback: fallback);
+    final family = Platform.isWindows ? 'Microsoft YaHei UI' : null;
+    final textTheme = ShadTextTheme(family: family);
 
     return ShadThemeData(
       brightness: brightness,

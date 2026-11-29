@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/entity/activity_log_entity.dart';
@@ -82,6 +84,40 @@ void main() {
       expect(lightScaffoldBg, FoxyTheme.canvasBackground);
       expect(darkScaffoldBg, FoxyTheme.darkCanvasBackground);
     });
+
+    testWidgets(
+      'prioritizes Microsoft YaHei UI for Shad and Material themes on Windows',
+      (tester) async {
+        if (!Platform.isWindows) return;
+
+        final light = FoxyTheme.light();
+        final dark = FoxyTheme.dark();
+        expect(light.textTheme.family, 'Microsoft YaHei UI');
+        expect(dark.textTheme.family, 'Microsoft YaHei UI');
+        expect(light.textTheme.p.fontFamily, 'Microsoft YaHei UI');
+        expect(dark.textTheme.p.fontFamily, 'Microsoft YaHei UI');
+
+        String? materialBodyFont;
+        await tester.pumpWidget(
+          ShadApp(
+            theme: light,
+            darkTheme: dark,
+            themeMode: ThemeMode.light,
+            materialThemeBuilder: FoxyTheme.materialTheme,
+            home: Builder(
+              builder: (context) {
+                materialBodyFont = Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.fontFamily;
+                return const SizedBox.shrink();
+              },
+            ),
+          ),
+        );
+
+        expect(materialBodyFont, 'Microsoft YaHei UI');
+      },
+    );
   });
 
   group('ItemQualityColor', () {
