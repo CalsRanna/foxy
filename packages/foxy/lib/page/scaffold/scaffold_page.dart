@@ -143,12 +143,6 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
   var _localSidebarExpanded = false;
   Future<bool> Function()? _previousConfirmLeave;
 
-  List<RouterMenu> get _menus => RouterMenu.sidebarMenus(
-    featureState.pinnedFeatures.value.map(
-      (feature) => RouterMenu.values.byName(feature.routerMenu),
-    ),
-  );
-
   bool get _sidebarExpanded =>
       _stateViewModel?.sidebarExpanded.value ?? _localSidebarExpanded;
 
@@ -274,7 +268,15 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     // signals read during build, so a read during layout would never rebuild
     // the sidebar when the active menu changes.
     final activeMenu = routerFacade.activeMenu;
-    final menus = _menus;
+    final pinnedFeatures = featureState.pinnedFeatures.value;
+    final featureLabels = {
+      for (final feature in pinnedFeatures) feature.routerMenu: feature.name,
+    };
+    final menus = RouterMenu.sidebarMenus(
+      pinnedFeatures.map(
+        (feature) => RouterMenu.values.byName(feature.routerMenu),
+      ),
+    );
     final bottomSet = const {RouterMenu.agent, RouterMenu.setting};
     final topMenus = menus.where((m) => !bottomSet.contains(m)).toList();
     final bottomMenus = menus.where(bottomSet.contains).toList();
@@ -333,13 +335,23 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
 
             final bottomWidgets = <Widget>[
               if (bottomMenus.contains(RouterMenu.agent))
-                _buildLeftBarTile(RouterMenu.agent, showLabels, activeMenu),
+                _buildLeftBarTile(
+                  RouterMenu.agent,
+                  showLabels,
+                  activeMenu,
+                  featureLabels,
+                ),
               _SidebarToggleTile(
                 expanded: showLabels,
                 onPressed: _toggleSidebarExpanded,
               ),
               if (bottomMenus.contains(RouterMenu.setting))
-                _buildLeftBarTile(RouterMenu.setting, showLabels, activeMenu),
+                _buildLeftBarTile(
+                  RouterMenu.setting,
+                  showLabels,
+                  activeMenu,
+                  featureLabels,
+                ),
             ];
 
             return Column(
@@ -355,8 +367,12 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                       spacing: 4,
                       children: topMenus
                           .map(
-                            (menu) =>
-                                _buildLeftBarTile(menu, showLabels, activeMenu),
+                            (menu) => _buildLeftBarTile(
+                              menu,
+                              showLabels,
+                              activeMenu,
+                              featureLabels,
+                            ),
                           )
                           .toList(),
                     ),
@@ -383,9 +399,19 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     );
   }
 
-  Widget _buildLeftBarTile(RouterMenu menu, bool expanded, RouterMenu active) {
+  Widget _buildLeftBarTile(
+    RouterMenu menu,
+    bool expanded,
+    RouterMenu active,
+    Map<String, String> featureLabels,
+  ) {
+    final featureName = featureLabels[menu.name];
+    final label = (featureName != null && featureName.isNotEmpty)
+        ? featureName
+        : menu.title;
     return _SidebarTile(
       menu: menu,
+      label: label,
       active: active == menu,
       expanded: expanded,
       onPressed: () => routerFacade.navigateToMenu(menu),
@@ -586,12 +612,14 @@ class _ShortcutManager {
 
 class _SidebarTile extends StatefulWidget {
   final RouterMenu menu;
+  final String label;
   final bool active;
   final bool expanded;
   final VoidCallback onPressed;
 
   const _SidebarTile({
     required this.menu,
+    required this.label,
     required this.active,
     required this.expanded,
     required this.onPressed,
@@ -648,7 +676,7 @@ class _SidebarTileState extends State<_SidebarTile> {
             child: Semantics(
               button: true,
               selected: active,
-              label: widget.menu.label,
+              label: widget.label,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: widget.onPressed,
@@ -673,7 +701,7 @@ class _SidebarTileState extends State<_SidebarTile> {
                               ),
                               Expanded(
                                 child: Text(
-                                  widget.menu.label,
+                                  widget.label,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
@@ -702,7 +730,7 @@ class _SidebarTileState extends State<_SidebarTile> {
                           widget.menu.icon,
                           size: 17,
                           color: foregroundColor,
-                          semanticLabel: widget.menu.label,
+                          semanticLabel: widget.label,
                         ),
                       ),
               ),
@@ -720,7 +748,7 @@ class _SidebarTileState extends State<_SidebarTile> {
         overlayAlignment: Alignment.centerRight,
         offset: Offset(6, 0),
       ),
-      builder: (_) => Text(widget.menu.label),
+      builder: (_) => Text(widget.label),
       child: ShadGestureDetector(child: tile),
     );
   }

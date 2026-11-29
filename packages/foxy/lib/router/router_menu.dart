@@ -43,9 +43,11 @@ enum RouterMenu {
 
   const RouterMenu({required this.label, required this.icon});
 
-  String get detailLabel => label.endsWith('列表')
-      ? '${label.substring(0, label.length - 2)}详情'
-      : '$label详情';
+  String get detailLabel => '$title详情';
+
+  /// Short menu title without the trailing list suffix, matching More cards.
+  String get title =>
+      label.endsWith('列表') ? label.substring(0, label.length - 2) : label;
 
   /// Returns the route for this menu
   PageRouteInfo get route {

@@ -306,16 +306,14 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
       final feature = featureByMenu[menu.name];
       final isFixed = fixedMenus.contains(menu);
       final isPinned = isFixed || (feature?.isPinned ?? false);
-      final title = menu.label;
-      final subtitle = feature == null
-          ? ''
-          : feature.description.isNotEmpty
-          ? feature.description
-          : feature.name;
+      final featureName = feature?.name;
+      final title = (featureName != null && featureName.isNotEmpty)
+          ? featureName
+          : menu.title;
+      final subtitle = feature?.description ?? '';
       return _QuickJumpEntry(
         menu: menu,
         title: title,
-        featureName: feature?.name ?? '',
         subtitle: subtitle,
         category: feature?.category ?? '',
         parentMenu: isPinned ? null : RouterMenu.more,
@@ -339,16 +337,15 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
 final class _QuickJumpEntry {
   final RouterMenu menu;
   final String title;
-  final String featureName;
   final String subtitle;
   final String category;
   final RouterMenu? parentMenu;
   late final String _lowerTitle = title.toLowerCase();
-  late final String _lowerFeatureName = featureName.toLowerCase();
+  late final String _lowerMenuLabel = menu.label.toLowerCase();
   late final String _lowerMenuName = menu.name.toLowerCase();
   late final String searchText = [
     _lowerTitle,
-    _lowerFeatureName,
+    _lowerMenuLabel,
     subtitle.toLowerCase(),
     _lowerMenuName,
     category.toLowerCase(),
@@ -357,18 +354,17 @@ final class _QuickJumpEntry {
   _QuickJumpEntry({
     required this.menu,
     required this.title,
-    required this.featureName,
     required this.subtitle,
     required this.category,
     required this.parentMenu,
   });
 
   int rankFor(String query) {
-    if (_lowerTitle == query || _lowerFeatureName == query) return 0;
-    if (_lowerTitle.startsWith(query) || _lowerFeatureName.startsWith(query)) {
+    if (_lowerTitle == query || _lowerMenuLabel == query) return 0;
+    if (_lowerTitle.startsWith(query) || _lowerMenuLabel.startsWith(query)) {
       return 1;
     }
-    if (_lowerTitle.contains(query) || _lowerFeatureName.contains(query)) {
+    if (_lowerTitle.contains(query) || _lowerMenuLabel.contains(query)) {
       return 2;
     }
     if (_lowerMenuName.startsWith(query)) return 3;

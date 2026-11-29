@@ -357,7 +357,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('天赋列表'), findsOneWidget);
+    expect(find.text('天赋管理'), findsOneWidget);
+    expect(find.text('天赋列表'), findsNothing);
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
 
@@ -446,6 +447,60 @@ void main() {
 
       expect(find.text(RouterMenu.setting.label), findsNothing);
       expect(find.text('FOXY'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'Sidebar uses More-page feature titles instead of list-suffixed labels',
+    (tester) async {
+      final featureState = GetIt.instance.get<FeatureStateViewModel>();
+      featureState.replaceFeatures([
+        FeatureEntity(
+          id: 1,
+          name: '生物',
+          description: 'NPC 与怪物的模板定义',
+          icon: 'pawPrint',
+          routerMenu: RouterMenu.creatureTemplate.name,
+          isPinned: true,
+          createdAt: DateTime(2026),
+          updatedAt: DateTime(2026),
+        ),
+        FeatureEntity(
+          id: 2,
+          name: '天赋',
+          description: '管理职业天赋树',
+          icon: 'sparkles',
+          routerMenu: RouterMenu.talent.name,
+          isPinned: true,
+          createdAt: DateTime(2026),
+          updatedAt: DateTime(2026),
+        ),
+      ]);
+
+      await pumpApp(tester);
+
+      // Collapsed hover tooltip shows the More-page title, not '生物列表'.
+      final creatureIcon = find.byIcon(RouterMenu.creatureTemplate.icon);
+      final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(gesture.removePointer);
+      await gesture.addPointer(location: Offset.zero);
+      await gesture.moveTo(tester.getCenter(creatureIcon));
+      await tester.pumpAndSettle();
+
+      expect(find.text('生物'), findsOneWidget);
+      expect(find.text('生物列表'), findsNothing);
+
+      await gesture.moveTo(Offset.zero);
+      await tester.pumpAndSettle();
+
+      // Expanded sidebar also shows the More-page titles.
+      await tester.tap(find.byIcon(LucideIcons.panelLeftOpen));
+      await tester.pumpAndSettle();
+
+      expect(find.text('生物'), findsOneWidget);
+      expect(find.text('天赋'), findsOneWidget);
+      expect(find.text('生物列表'), findsNothing);
+      expect(find.text('天赋列表'), findsNothing);
     },
   );
 }
