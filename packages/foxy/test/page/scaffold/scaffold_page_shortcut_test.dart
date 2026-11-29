@@ -450,6 +450,33 @@ void main() {
     },
   );
 
+  testWidgets('Ctrl/Cmd+B toggles sidebar expanded state', (tester) async {
+    await pumpApp(tester);
+
+    expect(find.text(RouterMenu.setting.label), findsNothing);
+    expect(find.text('FOXY'), findsNothing);
+
+    final modifier = Platform.isMacOS
+        ? LogicalKeyboardKey.metaLeft
+        : LogicalKeyboardKey.controlLeft;
+
+    await tester.sendKeyDownEvent(modifier);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyB);
+    await tester.sendKeyUpEvent(modifier);
+    await tester.pumpAndSettle();
+
+    expect(find.text(RouterMenu.setting.label), findsOneWidget);
+    expect(find.text('FOXY'), findsOneWidget);
+
+    await tester.sendKeyDownEvent(modifier);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyB);
+    await tester.sendKeyUpEvent(modifier);
+    await tester.pumpAndSettle();
+
+    expect(find.text(RouterMenu.setting.label), findsNothing);
+    expect(find.text('FOXY'), findsNothing);
+  });
+
   testWidgets(
     'Sidebar uses More-page feature titles instead of list-suffixed labels',
     (tester) async {

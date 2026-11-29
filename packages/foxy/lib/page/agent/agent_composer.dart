@@ -91,22 +91,16 @@ class _AgentComposerState extends State<AgentComposer> {
               ),
             ),
             if (widget.configured || widget.running)
-              IconButton.filled(
-                icon: Icon(
+              ShadButton(
+                width: 34,
+                height: 34,
+                padding: EdgeInsets.zero,
+                enabled: widget.running || _canSend,
+                onPressed: widget.running ? widget.onStop : widget.onSend,
+                child: Icon(
                   widget.running ? LucideIcons.square : LucideIcons.arrowUp,
                   size: 16,
                   semanticLabel: widget.running ? '停止' : '发送（Enter）',
-                  color: widget.running || _canSend
-                      ? Theme.of(context).colorScheme.onPrimary
-                      : null,
-                ),
-                onPressed: widget.running
-                    ? widget.onStop
-                    : (_canSend ? widget.onSend : null),
-                style: IconButton.styleFrom(
-                  minimumSize: const Size.square(34),
-                  padding: EdgeInsets.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
               )
             else

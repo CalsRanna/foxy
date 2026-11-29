@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:gpt_markdown/custom_widgets/code_field.dart';
 import 'package:gpt_markdown/gpt_markdown.dart';
@@ -125,16 +126,22 @@ class _AgentCodeBlockState extends State<_AgentCodeBlock> {
     final copyLabel = copied ? '已复制' : '复制代码';
     final language = widget.language.trim();
 
-    return DecoratedBox(
+    return Container(
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: colors.muted,
+        border: Border.all(color: colors.border),
         borderRadius: theme.radius,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 4, 0),
+          Container(
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 4, 4),
+            decoration: BoxDecoration(
+              color: colors.accent.withValues(alpha: 0.55),
+              border: Border(bottom: BorderSide(color: colors.border)),
+            ),
             child: Row(
               spacing: 8,
               children: [
@@ -143,7 +150,10 @@ class _AgentCodeBlockState extends State<_AgentCodeBlock> {
                     language.isEmpty ? '代码' : language,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.muted.copyWith(fontSize: 11),
+                    style: FoxyTheme.monoStyle.copyWith(
+                      fontSize: 11,
+                      color: colors.mutedForeground,
+                    ),
                   ),
                 ),
                 ShadButton.ghost(
@@ -168,7 +178,7 @@ class _AgentCodeBlockState extends State<_AgentCodeBlock> {
             style: CodeBlockStyle(
               backgroundColor: Colors.transparent,
               borderRadius: Radius.zero,
-              padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
               fontSize: 12,
               textColor: widget.color,
               showLanguageLabel: false,

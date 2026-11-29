@@ -20,45 +20,41 @@ class FrequentModuleComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const kTotalColumns = 3;
+    const totalColumns = 3;
+    final colors = ShadTheme.of(context).colorScheme;
 
     if (features.isEmpty) {
       return FoxyCard(
         title: const Text('常用功能'),
-        child: const Padding(
-          padding: EdgeInsets.all(16),
-          child: Text(
-            '还没有收藏的功能，在"更多功能"中右键卡片即可收藏。',
-            style: TextStyle(fontSize: 13),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 6,
+              children: [
+                Icon(
+                  LucideIcons.star,
+                  size: 18,
+                  color: colors.mutedForeground.withValues(alpha: 0.7),
+                ),
+                Text(
+                  '还没有收藏的功能，在「更多功能」中点击星标或右键即可收藏。',
+                  style: TextStyle(fontSize: 13, color: colors.mutedForeground),
+                ),
+              ],
+            ),
           ),
         ),
       );
     }
 
-    final colors = ShadTheme.of(context).colorScheme;
-    final outline = colors.border;
-    final totalRows = (features.length + kTotalColumns - 1) ~/ kTotalColumns;
-
     final tiles = features.map((feature) {
-      final index = features.indexOf(feature);
-      final col = index % kTotalColumns;
-      final row = index ~/ kTotalColumns;
-
-      final border = Border(
-        right: col < kTotalColumns - 1
-            ? BorderSide(color: outline)
-            : BorderSide.none,
-        bottom: row < totalRows - 1
-            ? BorderSide(color: outline)
-            : BorderSide.none,
-      );
-
       return SizedBox(
-        height: 160,
+        height: 118,
         child: FoxyFeatureCard(
-          seamless: true,
           feature: feature,
-          border: border,
+          showStatusIcons: false,
           onTap: () {
             final menu = RouterMenu.values.byName(feature.routerMenu);
             onMenuTap?.call(menu);
@@ -68,25 +64,29 @@ class FrequentModuleComponent extends StatelessWidget {
     }).toList();
 
     final rows = <Widget>[];
-    for (var i = 0; i < tiles.length; i += kTotalColumns) {
-      final end = (i + kTotalColumns > tiles.length)
+    for (var i = 0; i < tiles.length; i += totalColumns) {
+      final end = (i + totalColumns > tiles.length)
           ? tiles.length
-          : i + kTotalColumns;
+          : i + totalColumns;
       final rowWidgets = tiles
           .sublist(i, end)
           .map((t) => Expanded(child: t))
           .toList();
-      while (rowWidgets.length < kTotalColumns) {
+      while (rowWidgets.length < totalColumns) {
         rowWidgets.add(const Expanded(child: SizedBox()));
       }
-      rows.add(Row(children: rowWidgets));
+      rows.add(Row(spacing: 12, children: rowWidgets));
     }
 
     return FoxyCard(
       title: const Text('常用功能'),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: rows,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 12,
+          children: rows,
+        ),
       ),
     );
   }

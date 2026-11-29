@@ -140,6 +140,8 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
 
 class _SaveIntent extends Intent {}
 
+class _ToggleSidebarIntent extends Intent {}
+
 class _ScaffoldPageState extends State<ScaffoldPage> {
   static const _headerHeight = 48.0;
   static const _collapsedSidebarWidth = 60.0;
@@ -195,6 +197,12 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
         _SaveIntent: CallbackAction<_SaveIntent>(
           onInvoke: (_) {
             _saveActiveForm();
+            return null;
+          },
+        ),
+        _ToggleSidebarIntent: CallbackAction<_ToggleSidebarIntent>(
+          onInvoke: (_) {
+            _toggleSidebarExpanded();
             return null;
           },
         ),
@@ -622,12 +630,19 @@ class _ShortcutManager {
       meta: meta,
       includeRepeats: false,
     );
+    final toggleSidebarActivator = SingleActivator(
+      LogicalKeyboardKey.keyB,
+      control: control,
+      meta: meta,
+      includeRepeats: false,
+    );
     return {
       commaActivator: _NavigateSettingIntent(),
       keyQActivator: _ExitAppIntent(),
       exportActivator: _CombinedExportIntent(),
       quickJumpActivator: _QuickJumpIntent(),
       saveActivator: _SaveIntent(),
+      toggleSidebarActivator: _ToggleSidebarIntent(),
     };
   }
 }

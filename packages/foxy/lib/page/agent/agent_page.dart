@@ -28,6 +28,11 @@ class AgentPage extends StatefulWidget {
 class _AgentPageState extends State<AgentPage> {
   static const _toolCallPrefix = '调用 ';
   static const _toolFailurePrefix = '工具失败：';
+  static const _starterPrompts = [
+    '统计各品质物品数量',
+    '查询 80 级以上的精英生物',
+    '查找包含传送效果的法术',
+  ];
   static const _narrowBreakpoint = 900.0;
   static const _narrowSessionListWidth = 220.0;
   static const _sessionListWidth = 260.0;
@@ -169,6 +174,33 @@ class _AgentPageState extends State<AgentPage> {
                 '在「设置 → 编辑偏好」配置模型服务商后即可开始对话。',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.muted,
+              )
+            else
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: _starterPrompts
+                    .map(
+                      (prompt) => ShadButton.outline(
+                        size: ShadButtonSize.sm,
+                        backgroundColor: colors.card,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        onPressed: () => _sendStarterPrompt(prompt),
+                        child: Text(
+                          prompt,
+                          style: theme.textTheme.small.copyWith(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: colors.foreground,
+                          ),
+                        ),
+                      ),
+                    )
+                    .toList(),
               ),
           ],
         ),
@@ -179,6 +211,7 @@ class _AgentPageState extends State<AgentPage> {
   Widget _buildMessage(AgentChatMessage message) {
     final theme = ShadTheme.of(context);
     final colors = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
     switch (message.role) {
       case AgentChatRole.user:
         return Align(
@@ -186,18 +219,21 @@ class _AgentPageState extends State<AgentPage> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 620),
             child: Container(
-              margin: const EdgeInsets.symmetric(vertical: 4),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+              margin: const EdgeInsets.only(top: 14, bottom: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
-                color: colors.primary,
-                borderRadius: theme.radius,
+                color: colors.primary.withValues(alpha: isDark ? 0.18 : 0.10),
+                border: Border.all(
+                  color: colors.primary.withValues(alpha: isDark ? 0.30 : 0.22),
+                ),
+                borderRadius: BorderRadius.circular(12),
               ),
               child: SelectableText(
                 message.text,
                 style: theme.textTheme.p.copyWith(
                   fontSize: 13,
-                  height: 1.45,
-                  color: colors.primaryForeground,
+                  height: 1.5,
+                  color: colors.foreground,
                 ),
               ),
             ),
@@ -210,7 +246,7 @@ class _AgentPageState extends State<AgentPage> {
         final text = message.text.isEmpty ? '（无回复）' : message.text;
         return Container(
           width: double.infinity,
-          margin: const EdgeInsets.symmetric(vertical: 4),
+          margin: const EdgeInsets.only(top: 4, bottom: 10),
           child: AgentMarkdown(text),
         );
       case AgentChatRole.reasoning:
@@ -361,9 +397,13 @@ class _AgentPageState extends State<AgentPage> {
                 valueListenable: _followingBottom,
                 builder: (context, following, _) => following
                     ? const SizedBox.shrink()
-                    : IconButton.filledTonal(
+                    : ShadButton.outline(
+                        width: 34,
+                        height: 34,
+                        padding: EdgeInsets.zero,
+                        backgroundColor: ShadTheme.of(context).colorScheme.card,
                         onPressed: _followBottom,
-                        icon: const Icon(
+                        child: const Icon(
                           LucideIcons.arrowDown,
                           size: 16,
                           semanticLabel: '回到底部',
@@ -428,9 +468,33 @@ class _AgentPageState extends State<AgentPage> {
           final sessions = viewModel.sessions.value;
           final activeId = viewModel.activeSessionId.value;
           final runningIds = viewModel.runningSessionIds;
+          if (sessions.isEmpty) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 8,
+                  children: [
+                    Icon(
+                      LucideIcons.messageSquare,
+                      size: 20,
+                      color: theme.colorScheme.mutedForeground.withValues(
+                        alpha: 0.6,
+                      ),
+                    ),
+                    Text(
+                      '暂无历史会话',
+                      style: theme.textTheme.muted.copyWith(fontSize: 12),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
           return ListView.builder(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            itemCount: sessions.isEmpty ? 0 : sessions.length + 1,
+            itemCount: sessions.length + 1,
             itemBuilder: (context, index) {
               if (index == 0) {
                 return Padding(
@@ -452,7 +516,10 @@ class _AgentPageState extends State<AgentPage> {
         },
       ),
     );
-    return Column(children: [header, list]);
+    return ColoredBox(
+      color: theme.colorScheme.card,
+      child: Column(children: [header, list]),
+    );
   }
 
   Widget _buildSessionTile(
@@ -669,6 +736,13 @@ class _AgentPageState extends State<AgentPage> {
       // The lazy list can refine its scroll extent after the jump.
       _scrollToBottom();
     });
+  }
+
+  void _sendStarterPrompt(String prompt) {
+    if (viewModel.running.peek()) return;
+    viewModel.draftController.controller.text = prompt;
+    _followBottom();
+    unawaited(viewModel.send());
   }
 
   void _startNewSession() {

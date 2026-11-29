@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:foxy/infrastructure/database/database.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class Welcome extends StatelessWidget {
@@ -13,21 +15,45 @@ class Welcome extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = ShadTheme.of(context).colorScheme;
+    final config = Database.instance.config;
     final support = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 4,
       children: [
-        Text(
-          '欢迎使用 Foxy！',
-          style: TextStyle(
-            color: colors.foreground,
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-          ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 8,
+          children: [
+            Text(
+              '欢迎使用 Foxy',
+              style: TextStyle(
+                color: colors.foreground,
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+                letterSpacing: -0.2,
+              ),
+            ),
+            if (config != null)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                decoration: BoxDecoration(
+                  color: colors.primary.withValues(alpha: 0.10),
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Text(
+                  config.database,
+                  style: FoxyTheme.monoStyle.copyWith(
+                    color: colors.primary,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+          ],
         ),
         Text(
-          '支持 AzerothCore · 3.3.5 (12340) · MySQL 8.x',
-          style: TextStyle(color: colors.mutedForeground, fontSize: 13),
+          'AzerothCore · 3.3.5 (12340) · MySQL 8.x',
+          style: TextStyle(color: colors.mutedForeground, fontSize: 12.5),
         ),
       ],
     );
@@ -37,6 +63,12 @@ class Welcome extends StatelessWidget {
       child: Row(
         spacing: 16,
         children: [
+          Image.asset(
+            'asset/image/logo.png',
+            width: 38,
+            height: 38,
+            fit: BoxFit.contain,
+          ),
           support,
           const Spacer(),
           _StatBlock(label: '模块数', value: '$featureCount'),

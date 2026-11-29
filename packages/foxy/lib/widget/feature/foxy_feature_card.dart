@@ -36,6 +36,7 @@ class FoxyFeatureCard extends StatefulWidget {
 
   final FeatureEntity feature;
   final bool seamless;
+  final bool showStatusIcons;
   final Border? border;
   final VoidCallback onTap;
   final void Function(Offset position)? onSecondaryTap;
@@ -46,6 +47,7 @@ class FoxyFeatureCard extends StatefulWidget {
     super.key,
     required this.feature,
     this.seamless = false,
+    this.showStatusIcons = true,
     this.border,
     required this.onTap,
     this.onSecondaryTap,
@@ -173,16 +175,18 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
     );
 
     final showPin =
+        widget.showStatusIcons &&
         !widget.seamless &&
         (widget.feature.isPinned ||
             (_hovered && widget.onTogglePinned != null));
     final showFavorite =
+        widget.showStatusIcons &&
         !widget.seamless &&
         (widget.feature.isFavorite ||
             (_hovered && widget.onToggleFavorite != null));
 
     final title = Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 12,
       children: [
         iconBadge,
@@ -296,7 +300,7 @@ class _CardActionIconState extends State<_CardActionIcon> {
       decoration: BoxDecoration(
         color: _hovered && widget.onTap != null
             ? colors.accent
-            : Colors.transparent,
+            : colors.accent.withValues(alpha: 0),
         borderRadius: BorderRadius.circular(5),
       ),
       child: Icon(widget.icon, size: 14, color: widget.color),

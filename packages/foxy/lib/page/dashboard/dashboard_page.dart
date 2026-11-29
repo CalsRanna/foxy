@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/page/dashboard/component/frequent_module.dart';
 import 'package:foxy/page/dashboard/component/introduction.dart';
+import 'package:foxy/page/dashboard/component/shortcut_guide.dart';
 import 'package:foxy/page/dashboard/component/trend.dart';
 import 'package:foxy/page/dashboard/component/version.dart';
 import 'package:foxy/page/dashboard/component/welcome.dart';
@@ -61,40 +62,47 @@ class _DashboardPageRoute extends State<DashboardPage> {
   }
 
   Widget _buildWorkspace() {
-    final leftChildren = [
-      SignalBuilder(
-        builder: (_) => FrequentModuleComponent(
-          features: featureState.favoriteFeatures.value,
-          onMenuTap: _navigateToMenu,
+    final leftColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 16,
+      children: [
+        SignalBuilder(
+          builder: (_) => FrequentModuleComponent(
+            features: featureState.favoriteFeatures.value,
+            onMenuTap: _navigateToMenu,
+          ),
         ),
-      ),
-      SizedBox(height: 16),
-      SignalBuilder(
-        builder: (_) => Trend(activities: viewModel.recentActivities.value),
-      ),
-    ];
-    final leftColumn = Column(children: leftChildren);
-    final rightChildren = [
-      Introduction(),
-      SizedBox(height: 16),
-      SignalBuilder(
-        builder: (_) => Version(
-          coreVersion: viewModel.coreVersion.value,
-          revision: viewModel.coreRevision.value,
-          databaseVersion: viewModel.databaseVersion.value,
-          softwareVersion: viewModel.softwareVersion.value,
+        SignalBuilder(
+          builder: (_) => Trend(activities: viewModel.recentActivities.value),
         ),
+      ],
+    );
+    final rightColumn = SizedBox(
+      width: 340,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 16,
+        children: [
+          const Introduction(),
+          SignalBuilder(
+            builder: (_) => Version(
+              coreVersion: viewModel.coreVersion.value,
+              revision: viewModel.coreRevision.value,
+              databaseVersion: viewModel.databaseVersion.value,
+              softwareVersion: viewModel.softwareVersion.value,
+            ),
+          ),
+          const ShortcutGuide(),
+        ],
       ),
-    ];
-    final rightColumn = Column(children: rightChildren);
-    final children = [
-      Expanded(flex: 3, child: leftColumn),
-      SizedBox(width: 16),
-      Expanded(flex: 1, child: rightColumn),
-    ];
+    );
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: children,
+      spacing: 16,
+      children: [
+        Expanded(child: leftColumn),
+        rightColumn,
+      ],
     );
   }
 
