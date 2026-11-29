@@ -44,6 +44,56 @@ abstract final class SpellFlags {
     FlagItem(0x01000000, '死亡'),
   ];
 
+  /// Spell proc spell-type mask (SpellMgr.h ProcFlagsSpellType)
+  static const spellProcTypeMaskOptions = [
+    FlagItem(0x00000001, '伤害'),
+    FlagItem(0x00000002, '治疗'),
+    FlagItem(0x00000004, '无直接伤害/治疗'),
+  ];
+
+  /// Spell proc phase mask (SpellMgr.h ProcFlagsSpellPhase)
+  static const spellProcPhaseMaskOptions = [
+    FlagItem(0x00000001, '施放时'),
+    FlagItem(0x00000002, '命中时'),
+    FlagItem(0x00000004, '结束时'),
+  ];
+
+  /// Spell proc hit mask (SpellMgr.h ProcFlagsHit, also used by
+  /// spell_enchant_proc_data.procEx)
+  static const spellProcHitMaskOptions = [
+    FlagItem(0x00000001, '普通命中'),
+    FlagItem(0x00000002, '暴击'),
+    FlagItem(0x00000004, '未命中'),
+    FlagItem(0x00000008, '完全抵抗'),
+    FlagItem(0x00000010, '躲闪'),
+    FlagItem(0x00000020, '招架'),
+    FlagItem(0x00000040, '格挡'),
+    FlagItem(0x00000080, '闪避'),
+    FlagItem(0x00000100, '免疫'),
+    FlagItem(0x00000200, '偏转'),
+    FlagItem(0x00000400, '吸收'),
+    FlagItem(0x00000800, '反射'),
+    FlagItem(0x00001000, '打断'),
+    FlagItem(0x00002000, '完全格挡'),
+  ];
+
+  /// Spell proc attribute mask (SpellMgr.h ProcAttributes)
+  static const spellProcAttributesMaskOptions = [
+    FlagItem(0x00000001, '需要经验或荣誉目标'),
+    FlagItem(0x00000002, '触发法术可触发'),
+    FlagItem(0x00000004, '需要消耗法力'),
+    FlagItem(0x00000008, '需要法术修正'),
+    FlagItem(0x00000010, '消耗层数替代次数'),
+    FlagItem(0x00000080, '60级以上降低触发率'),
+    FlagItem(0x00000100, '不可由物品施法触发'),
+  ];
+
+  /// Enchantment proc attribute mask (SpellMgr.h EnchantProcAttributes)
+  static const enchantProcAttributeMaskOptions = [
+    FlagItem(0x00000001, '光环独占'),
+    FlagItem(0x00000002, '仅白字普攻触发'),
+  ];
+
   /// Interrupt flags (SpellInterruptFlags)
   static const spellInterruptFlagsOptions = [
     FlagItem(0x01, '移动打断'),

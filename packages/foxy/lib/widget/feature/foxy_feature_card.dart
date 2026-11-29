@@ -64,6 +64,64 @@ class FoxyFeatureCard extends StatefulWidget {
   State<FoxyFeatureCard> createState() => _FoxyFeatureCardState();
 }
 
+class _CardActionIcon extends StatefulWidget {
+  final IconData icon;
+  final Color color;
+  final String tooltip;
+  final VoidCallback? onTap;
+
+  const _CardActionIcon({
+    required this.icon,
+    required this.color,
+    required this.tooltip,
+    this.onTap,
+  });
+
+  @override
+  State<_CardActionIcon> createState() => _CardActionIconState();
+}
+
+class _CardActionIconState extends State<_CardActionIcon> {
+  var _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
+    final iconWidget = AnimatedContainer(
+      duration: const Duration(milliseconds: 100),
+      width: 24,
+      height: 24,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: _hovered && widget.onTap != null
+            ? colors.accent
+            : colors.accent.withValues(alpha: 0),
+        borderRadius: BorderRadius.circular(5),
+      ),
+      child: Icon(widget.icon, size: 14, color: widget.color),
+    );
+    if (widget.onTap == null) return iconWidget;
+
+    return ShadTooltip(
+      builder: (_) => Text(widget.tooltip),
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: Semantics(
+          button: true,
+          label: widget.tooltip,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onTap,
+            child: iconWidget,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
   var _hovered = false;
 
@@ -271,63 +329,5 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
       textDirection: TextDirection.ltr,
     )..layout();
     return painter.preferredLineHeight;
-  }
-}
-
-class _CardActionIcon extends StatefulWidget {
-  final IconData icon;
-  final Color color;
-  final String tooltip;
-  final VoidCallback? onTap;
-
-  const _CardActionIcon({
-    required this.icon,
-    required this.color,
-    required this.tooltip,
-    this.onTap,
-  });
-
-  @override
-  State<_CardActionIcon> createState() => _CardActionIconState();
-}
-
-class _CardActionIconState extends State<_CardActionIcon> {
-  var _hovered = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
-    final iconWidget = AnimatedContainer(
-      duration: const Duration(milliseconds: 100),
-      width: 24,
-      height: 24,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: _hovered && widget.onTap != null
-            ? colors.accent
-            : colors.accent.withValues(alpha: 0),
-        borderRadius: BorderRadius.circular(5),
-      ),
-      child: Icon(widget.icon, size: 14, color: widget.color),
-    );
-    if (widget.onTap == null) return iconWidget;
-
-    return ShadTooltip(
-      builder: (_) => Text(widget.tooltip),
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        onEnter: (_) => setState(() => _hovered = true),
-        onExit: (_) => setState(() => _hovered = false),
-        child: Semantics(
-          button: true,
-          label: widget.tooltip,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: widget.onTap,
-            child: iconWidget,
-          ),
-        ),
-      ),
-    );
   }
 }

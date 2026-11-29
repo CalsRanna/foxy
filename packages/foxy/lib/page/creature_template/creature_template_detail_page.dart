@@ -8,6 +8,8 @@ import 'package:foxy/page/creature_template/creature_loot_template_view.dart';
 import 'package:foxy/page/creature_template/creature_on_kill_reputation_view.dart';
 import 'package:foxy/page/creature_template/creature_quest_item_view.dart';
 import 'package:foxy/page/creature_template/creature_template_addon_view.dart';
+import 'package:foxy/page/creature_template/creature_template_model_view.dart';
+import 'package:foxy/page/creature_template/creature_template_movement_view.dart';
 import 'package:foxy/page/creature_template/creature_template_resistance_view.dart';
 import 'package:foxy/page/creature_template/creature_template_spell_view.dart';
 import 'package:foxy/page/creature_template/creature_template_view.dart';
@@ -40,9 +42,9 @@ class CreatureTemplateDetailPage extends StatefulWidget {
       return {for (var index = 1; index < tabCount; index++) index};
     }
     return {
-      if ((template?.lootId ?? 0) <= 0) 9,
-      if ((template?.pickpocketLoot ?? 0) <= 0) 10,
-      if ((template?.skinLoot ?? 0) <= 0) 11,
+      if ((template?.lootId ?? 0) <= 0) 11,
+      if ((template?.pickpocketLoot ?? 0) <= 0) 12,
+      if ((template?.skinLoot ?? 0) <= 0) 13,
     };
   }
 }
@@ -56,6 +58,8 @@ class _CreatureTemplateDetailPageState
     const tabs = [
       Text('生物模板'),
       Text('模板补充'),
+      Text('外观模型'),
+      Text('移动方式'),
       Text('击杀声望'),
       Text('抗性'),
       Text('技能'),
@@ -86,6 +90,16 @@ class _CreatureTemplateDetailPageState
               ),
               CreatureTemplateAddonView(
                 key: ValueKey('addon-$creatureId'),
+                creatureId: creatureId,
+              ),
+              _scrollable(
+                CreatureTemplateModelView(
+                  key: ValueKey('model-$creatureId'),
+                  creatureId: creatureId,
+                ),
+              ),
+              CreatureTemplateMovementView(
+                key: ValueKey('movement-$creatureId'),
                 creatureId: creatureId,
               ),
               CreatureOnKillReputationView(

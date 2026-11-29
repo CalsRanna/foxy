@@ -5,6 +5,7 @@ import 'package:foxy/page/quest/creature_quest_ender_view.dart';
 import 'package:foxy/page/quest/creature_quest_starter_view.dart';
 import 'package:foxy/page/quest/game_object_quest_ender_view.dart';
 import 'package:foxy/page/quest/game_object_quest_starter_view.dart';
+import 'package:foxy/page/quest/quest_details_view.dart';
 import 'package:foxy/page/quest/quest_offer_reward_view.dart';
 import 'package:foxy/page/quest/quest_request_items_view.dart';
 import 'package:foxy/page/quest/quest_template_addon_view.dart';
@@ -44,6 +45,7 @@ class _QuestTemplateDetailPageState extends State<QuestTemplateDetailPage> {
         const tabs = [
           Text('任务模板'),
           Text('模板补充'),
+          Text('接取表情'),
           Text('提交物品'),
           Text('发放奖励'),
           Text('开始生物'),
@@ -65,6 +67,10 @@ class _QuestTemplateDetailPageState extends State<QuestTemplateDetailPage> {
               ),
               QuestTemplateAddonView(
                 key: ValueKey('addon-$questId'),
+                questId: questId,
+              ),
+              QuestDetailsView(
+                key: ValueKey('details-$questId'),
                 questId: questId,
               ),
               QuestRequestItemsView(

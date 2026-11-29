@@ -310,28 +310,28 @@ class FoxyEntityPickerDelegates {
       instance._spellDuration;
   static FoxyEntityPickerDelegate<BriefSpellFocusObjectEntity>
   get spellFocusObject => instance._spellFocusObject;
-  static FoxyEntityPickerDelegate<BriefTrainerEntity> get trainer =>
-      instance._trainer;
-
   static FoxyEntityPickerDelegate<BriefSpellIconEntity> get spellIcon =>
       instance._spellIcon;
+
   static FoxyEntityPickerDelegate<BriefSpellItemEnchantmentEntity>
   get spellItemEnchantment => instance._spellItemEnchantment;
-
   static FoxyEntityPickerDelegate<BriefSpellItemEnchantmentConditionEntity>
   get spellItemEnchantmentCondition => instance._spellItemEnchantmentCondition;
+
   static FoxyEntityPickerDelegate<BriefSpellRangeEntity> get spellRange =>
       instance._spellRange;
-
   static FoxyEntityPickerDelegate<BriefTalentEntity> get talent =>
       instance._talent;
+
   static FoxyEntityPickerDelegate<BriefTalentTabEntity> get talentTab =>
       instance._talentTab;
-
   static FoxyEntityPickerDelegate<BriefTaxiPathEntity> get taxiPath =>
       instance._taxiPath;
+
   static FoxyEntityPickerDelegate<BriefTotemCategoryEntity> get totemCategory =>
       instance._totemCategory;
+  static FoxyEntityPickerDelegate<BriefTrainerEntity> get trainer =>
+      instance._trainer;
 
   static FoxyEntityPickerDelegate<BriefVehicleEntity> get vehicle =>
       instance._vehicle;

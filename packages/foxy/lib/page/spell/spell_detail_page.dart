@@ -6,6 +6,7 @@ import 'package:foxy/page/spell/spell_bonus_data_view.dart';
 import 'package:foxy/page/spell/spell_custom_attr_view.dart';
 import 'package:foxy/page/spell/spell_linked_spell_view.dart';
 import 'package:foxy/page/spell/spell_loot_template_view.dart';
+import 'package:foxy/page/spell/spell_proc_view.dart';
 import 'package:foxy/page/spell/spell_rank_view.dart';
 import 'package:foxy/page/spell/spell_view.dart';
 import 'package:foxy/view_model/spell_detail_view_model.dart';
@@ -44,6 +45,7 @@ class _SpellDetailPageState extends State<SpellDetailPage> {
           Text('基本信息'),
           Text('奖励系数'),
           Text('自定义属性'),
+          Text('触发配置'),
           Text('区域技能'),
           Text('链接技能'),
           Text('技能排行'),
@@ -66,6 +68,7 @@ class _SpellDetailPageState extends State<SpellDetailPage> {
                 key: ValueKey('custom-$spellId'),
                 spellId: spellId,
               ),
+              SpellProcView(key: ValueKey('proc-$spellId'), spellId: spellId),
               _scrollable(
                 SpellAreaView(key: ValueKey('area-$spellId'), spellId: spellId),
               ),

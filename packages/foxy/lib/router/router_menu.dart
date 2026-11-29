@@ -50,10 +50,6 @@ enum RouterMenu {
 
   String get detailLabel => '$title详情';
 
-  /// Short menu title without the trailing list suffix, matching More cards.
-  String get title =>
-      label.endsWith('列表') ? label.substring(0, label.length - 2) : label;
-
   /// Returns the route for this menu
   PageRouteInfo get route {
     return switch (this) {
@@ -99,6 +95,10 @@ enum RouterMenu {
       RouterMenu.npcText => const NpcTextListRoute(),
     };
   }
+
+  /// Short menu title without the trailing list suffix, matching More cards.
+  String get title =>
+      label.endsWith('列表') ? label.substring(0, label.length - 2) : label;
 
   /// Creates a navigation node
   RouterNode toNode() {

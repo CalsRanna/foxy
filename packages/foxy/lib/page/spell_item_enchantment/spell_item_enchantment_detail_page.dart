@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
+import 'package:foxy/page/spell_item_enchantment/spell_enchant_proc_data_view.dart';
 import 'package:foxy/page/spell_item_enchantment/spell_item_enchantment_view.dart';
 import 'package:foxy/view_model/spell_item_enchantment_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
@@ -21,6 +22,11 @@ class SpellItemEnchantmentDetailPage extends StatefulWidget {
   @override
   State<SpellItemEnchantmentDetailPage> createState() =>
       _SpellItemEnchantmentDetailPageState();
+
+  static Set<int> disabledTabIndexes(int? id, int tabCount) {
+    if (id != null && id > 0) return const {};
+    return {for (var index = 1; index < tabCount; index++) index};
+  }
 }
 
 class _SpellItemEnchantmentDetailPageState
@@ -29,17 +35,29 @@ class _SpellItemEnchantmentDetailPageState
 
   @override
   Widget build(BuildContext context) {
+    const tabs = [Text('法术附魔'), Text('触发配置')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
+        final enchantmentId = key ?? 0;
         return FoxyDetailPageLayout(
           title: '法术附魔详情',
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.nameLangZhCN,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('法术附魔')],
-            contents: [SpellItemEnchantmentView(viewModel: viewModel)],
+            tabs: tabs,
+            contents: [
+              SpellItemEnchantmentView(viewModel: viewModel),
+              SpellEnchantProcDataView(
+                key: ValueKey('proc-$enchantmentId'),
+                enchantmentId: enchantmentId,
+              ),
+            ],
+            disabledIndexes: SpellItemEnchantmentDetailPage.disabledTabIndexes(
+              key,
+              tabs.length,
+            ),
           ),
         );
       },

@@ -3,6 +3,24 @@ import 'package:flutter/material.dart';
 import 'package:foxy_widget/src/layout/foxy_lazy_indexed_stack.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+class FoxyTab extends StatefulWidget {
+  final List<Widget> tabs;
+  final List<Widget> contents;
+  final Set<int> disabledIndexes;
+  final ValueChanged<int>? onTabChanged;
+
+  const FoxyTab({
+    super.key,
+    required this.tabs,
+    required this.contents,
+    this.disabledIndexes = const {},
+    this.onTabChanged,
+  });
+
+  @override
+  State<FoxyTab> createState() => _FoxyTabState();
+}
+
 /// Optional visual style inherited by descendant [FoxyTab] widgets.
 ///
 /// Allows a detail page layout to merge its header surface seamlessly with the
@@ -30,24 +48,6 @@ class FoxyTabStyle extends InheritedWidget {
   static FoxyTabStyle? maybeOf(BuildContext context) {
     return context.dependOnInheritedWidgetOfExactType<FoxyTabStyle>();
   }
-}
-
-class FoxyTab extends StatefulWidget {
-  final List<Widget> tabs;
-  final List<Widget> contents;
-  final Set<int> disabledIndexes;
-  final ValueChanged<int>? onTabChanged;
-
-  const FoxyTab({
-    super.key,
-    required this.tabs,
-    required this.contents,
-    this.disabledIndexes = const {},
-    this.onTabChanged,
-  });
-
-  @override
-  State<FoxyTab> createState() => _FoxyTabState();
 }
 
 class _FoxyTabIndicator extends StatelessWidget {

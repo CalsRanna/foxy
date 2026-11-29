@@ -140,8 +140,6 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
 
 class _SaveIntent extends Intent {}
 
-class _ToggleSidebarIntent extends Intent {}
-
 class _ScaffoldPageState extends State<ScaffoldPage> {
   static const _headerHeight = 48.0;
   static const _collapsedSidebarWidth = 60.0;
@@ -901,3 +899,5 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
     );
   }
 }
+
+class _ToggleSidebarIntent extends Intent {}

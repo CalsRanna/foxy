@@ -6,6 +6,8 @@ import 'package:foxy/entity/creature_on_kill_reputation_entity.dart';
 import 'package:foxy/entity/creature_quest_item_entity.dart';
 import 'package:foxy/entity/creature_template_addon_entity.dart';
 import 'package:foxy/entity/creature_template_entity.dart';
+import 'package:foxy/entity/creature_template_model_entity.dart';
+import 'package:foxy/entity/creature_template_movement_entity.dart';
 import 'package:foxy/entity/creature_template_resistance_entity.dart';
 import 'package:foxy/entity/creature_template_spell_entity.dart';
 import 'package:foxy/entity/npc_trainer_entity.dart';
@@ -13,6 +15,7 @@ import 'package:foxy/entity/npc_vendor_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/page/creature_template/creature_template_detail_page.dart';
 import 'package:foxy/repository/creature_loot_template_repository.dart';
+import 'package:foxy/repository/creature_template_model_repository.dart';
 import 'package:foxy/repository/creature_template_resistance_repository.dart';
 import 'package:foxy/repository/creature_template_spell_repository.dart';
 import 'package:foxy/repository/dbc_item_repository.dart';
@@ -32,6 +35,24 @@ void main() {
       'bytes2',
       'visibilityDistanceType',
       'auras',
+    });
+    expect(const CreatureTemplateModelEntity().toJson().keys.toSet(), {
+      'CreatureID',
+      'Idx',
+      'CreatureDisplayID',
+      'DisplayScale',
+      'Probability',
+      'VerifiedBuild',
+    });
+    expect(const CreatureTemplateMovementEntity().toJson().keys.toSet(), {
+      'CreatureId',
+      'Ground',
+      'Swim',
+      'Flight',
+      'Rooted',
+      'Chase',
+      'Random',
+      'InteractionPauseTimer',
     });
     expect(const CreatureOnKillReputationEntity().toJson().keys.toSet(), {
       'creature_id',
@@ -182,26 +203,32 @@ void main() {
     );
   });
 
+  test('Model index allocation picks the lowest unused non-negative Idx', () {
+    expect(CreatureTemplateModelRepository.nextAvailableIdx(const []), 0);
+    expect(CreatureTemplateModelRepository.nextAvailableIdx({0, 2}), 1);
+    expect(CreatureTemplateModelRepository.nextAvailableIdx({0, 1, 2, 3}), 4);
+  });
+
   test('Related tabs are disabled until persisted, and loot tabs require non-zero loot IDs', () {
-    expect(CreatureTemplateDetailPage.disabledTabIndexes(null, 12), {
-      for (var index = 1; index < 12; index++) index,
+    expect(CreatureTemplateDetailPage.disabledTabIndexes(null, 14), {
+      for (var index = 1; index < 14; index++) index,
     });
-    expect(CreatureTemplateDetailPage.disabledTabIndexes(0, 12), {
-      for (var index = 1; index < 12; index++) index,
+    expect(CreatureTemplateDetailPage.disabledTabIndexes(0, 14), {
+      for (var index = 1; index < 14; index++) index,
     });
-    expect(CreatureTemplateDetailPage.disabledTabIndexes(1, 12), {9, 10, 11});
+    expect(CreatureTemplateDetailPage.disabledTabIndexes(1, 14), {11, 12, 13});
     expect(
       CreatureTemplateDetailPage.disabledTabIndexes(
         1,
-        12,
+        14,
         template: const CreatureTemplateEntity(entry: 1, lootId: 100),
       ),
-      {10, 11},
+      {12, 13},
     );
     expect(
       CreatureTemplateDetailPage.disabledTabIndexes(
         1,
-        12,
+        14,
         template: const CreatureTemplateEntity(
           entry: 1,
           lootId: 100,

@@ -1212,33 +1212,6 @@ class FoxyLocalePickerDelegates {
     );
   }
 
-  static Future<List<DatabaseLocaleRow>> _loadTrainerLocaleRows(
-    int entry,
-  ) async {
-    final repo = GetIt.instance.get<TrainerLocaleRepository>();
-    final (briefs, count) = await (
-      repo.getBriefTrainerLocales(id: entry),
-      repo.countTrainerLocales(entry),
-    ).wait;
-    if (briefs.length != count) {
-      throw ValidationException(
-        'locale count exceeds the current editor page range',
-      );
-    }
-    return Future.wait(
-      briefs.map((brief) async {
-        final locale = await repo.getTrainerLocale(brief.key);
-        if (locale == null) {
-          throw RecordNotFoundException('record not found');
-        }
-        return DatabaseLocaleRow.persisted({
-          'locale': locale.locale,
-          'greetingLang': locale.greetingLang,
-        });
-      }),
-    );
-  }
-
   static Future<List<DatabaseLocaleRow>> _loadQuestOfferRewardLocaleRows(
     int entry,
   ) async {
@@ -1323,6 +1296,33 @@ class FoxyLocalePickerDelegates {
           'objectiveText2': locale.objectiveText2,
           'objectiveText3': locale.objectiveText3,
           'objectiveText4': locale.objectiveText4,
+        });
+      }),
+    );
+  }
+
+  static Future<List<DatabaseLocaleRow>> _loadTrainerLocaleRows(
+    int entry,
+  ) async {
+    final repo = GetIt.instance.get<TrainerLocaleRepository>();
+    final (briefs, count) = await (
+      repo.getBriefTrainerLocales(id: entry),
+      repo.countTrainerLocales(entry),
+    ).wait;
+    if (briefs.length != count) {
+      throw ValidationException(
+        'locale count exceeds the current editor page range',
+      );
+    }
+    return Future.wait(
+      briefs.map((brief) async {
+        final locale = await repo.getTrainerLocale(brief.key);
+        if (locale == null) {
+          throw RecordNotFoundException('record not found');
+        }
+        return DatabaseLocaleRow.persisted({
+          'locale': locale.locale,
+          'greetingLang': locale.greetingLang,
         });
       }),
     );

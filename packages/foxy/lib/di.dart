@@ -27,6 +27,8 @@ import 'package:foxy/repository/creature_quest_starter_repository.dart';
 import 'package:foxy/repository/creature_spell_data_repository.dart';
 import 'package:foxy/repository/creature_template_addon_repository.dart';
 import 'package:foxy/repository/creature_template_locale_repository.dart';
+import 'package:foxy/repository/creature_template_model_repository.dart';
+import 'package:foxy/repository/creature_template_movement_repository.dart';
 import 'package:foxy/repository/creature_template_repository.dart';
 import 'package:foxy/repository/creature_template_resistance_repository.dart';
 import 'package:foxy/repository/creature_template_spell_repository.dart';
@@ -93,6 +95,7 @@ import 'package:foxy/repository/player_create_info_skill_repository.dart';
 import 'package:foxy/repository/player_create_info_spell_custom_repository.dart';
 import 'package:foxy/repository/point_of_interest_repository.dart';
 import 'package:foxy/repository/prospecting_loot_template_repository.dart';
+import 'package:foxy/repository/quest_details_repository.dart';
 import 'package:foxy/repository/quest_faction_reward_repository.dart';
 import 'package:foxy/repository/quest_info_repository.dart';
 import 'package:foxy/repository/quest_offer_reward_locale_repository.dart';
@@ -121,6 +124,7 @@ import 'package:foxy/repository/spell_area_repository.dart';
 import 'package:foxy/repository/spell_bonus_data_repository.dart';
 import 'package:foxy/repository/spell_custom_attr_repository.dart';
 import 'package:foxy/repository/spell_duration_repository.dart';
+import 'package:foxy/repository/spell_enchant_proc_data_repository.dart';
 import 'package:foxy/repository/spell_focus_object_repository.dart';
 import 'package:foxy/repository/spell_group_repository.dart';
 import 'package:foxy/repository/spell_group_stack_rule_repository.dart';
@@ -129,6 +133,7 @@ import 'package:foxy/repository/spell_item_enchantment_condition_repository.dart
 import 'package:foxy/repository/spell_item_enchantment_repository.dart';
 import 'package:foxy/repository/spell_linked_spell_repository.dart';
 import 'package:foxy/repository/spell_loot_template_repository.dart';
+import 'package:foxy/repository/spell_proc_repository.dart';
 import 'package:foxy/repository/spell_range_repository.dart';
 import 'package:foxy/repository/spell_rank_repository.dart';
 import 'package:foxy/repository/spell_repository.dart';
@@ -180,6 +185,8 @@ import 'package:foxy/view_model/creature_quest_starter_linked_list_view_model.da
 import 'package:foxy/view_model/creature_template_addon_linked_detail_view_model.dart';
 import 'package:foxy/view_model/creature_template_detail_view_model.dart';
 import 'package:foxy/view_model/creature_template_list_view_model.dart';
+import 'package:foxy/view_model/creature_template_model_linked_list_view_model.dart';
+import 'package:foxy/view_model/creature_template_movement_linked_detail_view_model.dart';
 import 'package:foxy/view_model/creature_template_resistance_linked_list_view_model.dart';
 import 'package:foxy/view_model/creature_template_spell_linked_list_view_model.dart';
 import 'package:foxy/view_model/currency_type_detail_view_model.dart';
@@ -231,6 +238,7 @@ import 'package:foxy/view_model/player_create_info_list_view_model.dart';
 import 'package:foxy/view_model/player_create_info_skill_linked_list_view_model.dart';
 import 'package:foxy/view_model/player_create_info_spell_custom_linked_list_view_model.dart';
 import 'package:foxy/view_model/prospecting_loot_template_linked_list_view_model.dart';
+import 'package:foxy/view_model/quest_details_linked_detail_view_model.dart';
 import 'package:foxy/view_model/quest_faction_reward_detail_view_model.dart';
 import 'package:foxy/view_model/quest_faction_reward_list_view_model.dart';
 import 'package:foxy/view_model/quest_info_detail_view_model.dart';
@@ -259,6 +267,7 @@ import 'package:foxy/view_model/spell_area_linked_list_view_model.dart';
 import 'package:foxy/view_model/spell_bonus_data_linked_detail_view_model.dart';
 import 'package:foxy/view_model/spell_custom_attr_linked_detail_view_model.dart';
 import 'package:foxy/view_model/spell_detail_view_model.dart';
+import 'package:foxy/view_model/spell_enchant_proc_data_linked_detail_view_model.dart';
 import 'package:foxy/view_model/spell_group_linked_list_view_model.dart';
 import 'package:foxy/view_model/spell_group_stack_rule_detail_view_model.dart';
 import 'package:foxy/view_model/spell_group_stack_rule_list_view_model.dart';
@@ -267,6 +276,7 @@ import 'package:foxy/view_model/spell_item_enchantment_list_view_model.dart';
 import 'package:foxy/view_model/spell_linked_spell_linked_list_view_model.dart';
 import 'package:foxy/view_model/spell_list_view_model.dart';
 import 'package:foxy/view_model/spell_loot_template_linked_list_view_model.dart';
+import 'package:foxy/view_model/spell_proc_linked_detail_view_model.dart';
 import 'package:foxy/view_model/spell_rank_linked_list_view_model.dart';
 import 'package:foxy/view_model/talent_detail_view_model.dart';
 import 'package:foxy/view_model/talent_list_view_model.dart';
@@ -355,6 +365,10 @@ class DI {
     _instance.registerFactory(
       () => CreatureTemplateAddonLinkedDetailViewModel(),
     );
+    _instance.registerFactory(() => CreatureTemplateModelLinkedListViewModel());
+    _instance.registerFactory(
+      () => CreatureTemplateMovementLinkedDetailViewModel(),
+    );
     _instance.registerFactory(
       () => CreatureOnKillReputationLinkedDetailViewModel(),
     );
@@ -400,6 +414,7 @@ class DI {
     _instance.registerFactory(() => QuestTemplateListViewModel());
     _instance.registerFactory(() => QuestTemplateDetailViewModel());
     _instance.registerFactory(() => QuestTemplateAddonLinkedDetailViewModel());
+    _instance.registerFactory(() => QuestDetailsLinkedDetailViewModel());
     _instance.registerFactory(() => QuestRequestItemsLinkedDetailViewModel());
     _instance.registerFactory(() => QuestOfferRewardLinkedDetailViewModel());
     _instance.registerFactory(() => CreatureQuestStarterLinkedListViewModel());
@@ -418,6 +433,7 @@ class DI {
     _instance.registerFactory(() => SpellDetailViewModel());
     _instance.registerFactory(() => SpellBonusDataLinkedDetailViewModel());
     _instance.registerFactory(() => SpellCustomAttrLinkedDetailViewModel());
+    _instance.registerFactory(() => SpellProcLinkedDetailViewModel());
     _instance.registerFactory(() => SpellAreaLinkedListViewModel());
     _instance.registerFactory(() => SpellGroupStackRuleListViewModel());
     _instance.registerFactory(() => SpellGroupStackRuleDetailViewModel());
@@ -460,6 +476,9 @@ class DI {
     _instance.registerFactory(() => ScalingStatDistributionDetailViewModel());
     _instance.registerFactory(() => SpellItemEnchantmentListViewModel());
     _instance.registerFactory(() => SpellItemEnchantmentDetailViewModel());
+    _instance.registerFactory(
+      () => SpellEnchantProcDataLinkedDetailViewModel(),
+    );
     _instance.registerFactory(() => GemPropertyListViewModel());
     _instance.registerFactory(() => GemPropertyDetailViewModel());
     _instance.registerFactory(() => GlyphPropertyListViewModel());
@@ -502,6 +521,8 @@ class DI {
     _instance.registerLazySingleton(() => CreatureSpellDataRepository());
     _instance.registerLazySingleton(() => CreatureTemplateAddonRepository());
     _instance.registerLazySingleton(() => CreatureTemplateLocaleRepository());
+    _instance.registerLazySingleton(() => CreatureTemplateModelRepository());
+    _instance.registerLazySingleton(() => CreatureTemplateMovementRepository());
     _instance.registerLazySingleton(() => CreatureTemplateRepository());
     _instance.registerLazySingleton(
       () => CreatureTemplateResistanceRepository(),
@@ -567,6 +588,7 @@ class DI {
       () => PlayerCreateInfoSpellCustomRepository(),
     );
     _instance.registerLazySingleton(() => PlayerCreateInfoSkillRepository());
+    _instance.registerLazySingleton(() => QuestDetailsRepository());
     _instance.registerLazySingleton(() => QuestFactionRewardRepository());
     _instance.registerLazySingleton(() => QuestInfoRepository());
     _instance.registerLazySingleton(() => QuestOfferRewardLocaleRepository());
@@ -585,6 +607,7 @@ class DI {
     _instance.registerLazySingleton(() => SpellBonusDataRepository());
     _instance.registerLazySingleton(() => SpellCustomAttrRepository());
     _instance.registerLazySingleton(() => SpellDurationRepository());
+    _instance.registerLazySingleton(() => SpellEnchantProcDataRepository());
     _instance.registerLazySingleton(() => SpellFocusObjectRepository());
     _instance.registerLazySingleton(() => SpellGroupRepository());
     _instance.registerLazySingleton(() => SpellGroupStackRuleRepository());
@@ -595,6 +618,7 @@ class DI {
     _instance.registerLazySingleton(() => SpellItemEnchantmentRepository());
     _instance.registerLazySingleton(() => SpellLinkedSpellRepository());
     _instance.registerLazySingleton(() => SpellLootTemplateRepository());
+    _instance.registerLazySingleton(() => SpellProcRepository());
     _instance.registerLazySingleton(() => CreatureLootTemplateRepository());
     _instance.registerLazySingleton(
       () => PickpocketingLootTemplateRepository(),

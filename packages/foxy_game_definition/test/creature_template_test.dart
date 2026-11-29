@@ -16,6 +16,26 @@ void main() {
         for (var value = 0; value <= 6; value++) value,
       });
       expect(CreatureEnums.movementTypeOptions.keys.toSet(), {0, 1, 2});
+      expect(CreatureEnums.creatureGroundMovementOptions.keys.toSet(), {
+        0,
+        1,
+        2,
+      });
+      expect(CreatureEnums.creatureFlightMovementOptions.keys.toSet(), {
+        0,
+        1,
+        2,
+      });
+      expect(CreatureEnums.creatureChaseMovementOptions.keys.toSet(), {
+        0,
+        1,
+        2,
+      });
+      expect(CreatureEnums.creatureRandomMovementOptions.keys.toSet(), {
+        0,
+        1,
+        2,
+      });
       expect(CreatureEnums.visibilityDistanceTypeOptions.keys.toSet(), {
         0,
         1,

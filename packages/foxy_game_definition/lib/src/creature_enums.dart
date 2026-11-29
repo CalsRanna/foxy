@@ -181,6 +181,18 @@ abstract final class CreatureEnums {
 
   /// RacialLeader / RegenHealth boolean options
   static const booleanOptions = {0: '否', 1: '是'};
+
+  /// creature_template_movement.Ground options (CreatureGroundMovementType)
+  static const creatureGroundMovementOptions = {0: '无', 1: '奔跑', 2: '悬停'};
+
+  /// creature_template_movement.Flight options (CreatureFlightMovementType)
+  static const creatureFlightMovementOptions = {0: '无', 1: '禁用重力', 2: '可飞行'};
+
+  /// creature_template_movement.Chase options (CreatureChaseMovementType)
+  static const creatureChaseMovementOptions = {0: '奔跑', 1: '可步行', 2: '始终步行'};
+
+  /// creature_template_movement.Random options (CreatureRandomMovementType)
+  static const creatureRandomMovementOptions = {0: '步行', 1: '可奔跑', 2: '始终奔跑'};
 }
 
 // Source: AzerothCore SharedDefines.h, UnitDefines.h

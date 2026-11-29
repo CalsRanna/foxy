@@ -32,6 +32,28 @@ void main() {
         SpellEnums.spellPowerTypeOptions.keys,
         containsAll([127, 0xFFFFFFFE]),
       );
+      expect(
+        SpellFlags.spellProcTypeMaskOptions.map((item) => item.value),
+        orderedEquals([0x01, 0x02, 0x04]),
+      );
+      expect(
+        SpellFlags.spellProcPhaseMaskOptions.map((item) => item.value),
+        orderedEquals([0x01, 0x02, 0x04]),
+      );
+      expect(
+        SpellFlags.spellProcHitMaskOptions
+            .map((item) => item.value)
+            .fold(0, (mask, value) => mask | value),
+        0x00003FFF,
+      );
+      expect(
+        SpellFlags.spellProcAttributesMaskOptions.map((item) => item.value),
+        orderedEquals([0x01, 0x02, 0x04, 0x08, 0x10, 0x80, 0x100]),
+      );
+      expect(
+        SpellFlags.enchantProcAttributeMaskOptions.map((item) => item.value),
+        orderedEquals([0x01, 0x02]),
+      );
     },
   );
 }

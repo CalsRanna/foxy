@@ -103,6 +103,11 @@ class DisenchantLootTemplateRepository
         .toList();
   }
 
+  Future<List<BriefDisenchantLootTemplateEntity>> getBriefLootTemplateRows({
+    DisenchantLootTemplateFilter? filter,
+    int page = 1,
+  }) => getBriefDisenchantLootTemplates(filter: filter, page: page);
+
   Future<List<BriefDisenchantLootTemplateEntity>> getBriefLootTemplates(
     int entry, {
     int page = 1,
@@ -138,11 +143,6 @@ class DisenchantLootTemplateRepository
         .map((e) => BriefDisenchantLootTemplateEntity.fromJson(e.toMap()))
         .toList();
   }
-
-  Future<List<BriefDisenchantLootTemplateEntity>> getBriefLootTemplateRows({
-    DisenchantLootTemplateFilter? filter,
-    int page = 1,
-  }) => getBriefDisenchantLootTemplates(filter: filter, page: page);
 
   Future<int> getNextItemId(int entry) =>
       nextMaxPlusOne(_table, 'Item', where: {'Entry': entry});

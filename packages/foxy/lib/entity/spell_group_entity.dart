@@ -32,11 +32,11 @@ class SpellGroupEntity with _SpellGroupEntityMixin {
 }
 
 extension BriefSpellGroupEntityDisplay on BriefSpellGroupEntity {
-  bool get isSubGroup => spellId < 0;
-
   String get displayName {
     if (isSubGroup) return '子法术组 #${-spellId}';
     if (spellName.isEmpty) return '-';
     return spellSubtext.isNotEmpty ? '$spellName - $spellSubtext' : spellName;
   }
+
+  bool get isSubGroup => spellId < 0;
 }
