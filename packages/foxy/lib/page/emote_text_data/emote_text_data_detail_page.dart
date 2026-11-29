@@ -29,12 +29,12 @@ class _EmoteTextDataDetailPageState extends State<EmoteTextDataDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '表情文本数据详情',
+          title: '表情文本详情',
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.textLangZhCN,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('表情文本数据')],
+            tabs: const [Text('表情文本')],
             contents: [EmoteTextDataView(viewModel: viewModel)],
           ),
         );
