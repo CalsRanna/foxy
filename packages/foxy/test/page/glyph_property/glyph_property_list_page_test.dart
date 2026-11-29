@@ -12,7 +12,7 @@ void main() {
   tearDown(() => GetIt.instance.reset());
 
   testWidgets(
-    'Shows spell IDs and applies the filter to both rows and total count',
+    'Shows spell IDs and filters both rows and total count by spell name',
     (tester) async {
       final queries = <LaconicQuery>[];
       GetIt.instance.registerSingleton<GlyphPropertyRepository>(
@@ -34,29 +34,38 @@ void main() {
       expect(find.text('12345'), findsOneWidget);
 
       final idInput = find.widgetWithText(ShadInput, '编号（ID）');
-      final spellIdInput = find.widgetWithText(ShadInput, '法术编号（SpellID）');
+      final spellNameInput = find.widgetWithText(ShadInput, '法术名称');
       await tester.enterText(idInput, '7');
-      await tester.enterText(spellIdInput, '12345');
+      await tester.enterText(spellNameInput, '火球术');
       queries.clear();
       await tester.tap(find.text('查询'));
       await tester.pumpAndSettle();
 
-      final spellCondition = RegExp(r'`?gp`?\.`?SpellID`? = \?');
+      final spellJoin = RegExp(r'left join `?foxy`?\.`?dbc_spell`? as `?sp`?');
+      final zhCondition = RegExp(r'`?sp`?\.`?Name_lang_zhCN`? like \?');
+      final enCondition = RegExp(r'`?sp`?\.`?Name_lang_enUS`? like \?');
       expect(queries, hasLength(2));
       for (final query in queries) {
-        expect(query.sql, contains(spellCondition));
-        expect(query.bindings.take(2), ['7', 12345]);
+        expect(query.sql, contains(spellJoin));
+        expect(query.sql, contains(zhCondition));
+        expect(query.sql, contains(enCondition));
+        expect(query.bindings.take(3), ['7', '%火球术%', '%火球术%']);
       }
 
       queries.clear();
       await tester.tap(find.text('重置'));
       await tester.pumpAndSettle();
 
-      expect(spellIdInput, findsOneWidget);
+      expect(spellNameInput, findsOneWidget);
       expect(queries, hasLength(2));
       for (final query in queries) {
-        expect(query.sql, isNot(contains(spellCondition)));
+        expect(query.sql, isNot(contains(zhCondition)));
+        expect(query.sql, isNot(contains(enCondition)));
       }
+      final countQuery = queries.firstWhere(
+        (query) => query.sql.contains('COUNT(*)'),
+      );
+      expect(countQuery.sql, isNot(contains(spellJoin)));
     },
   );
 

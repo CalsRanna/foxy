@@ -62,9 +62,9 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
       placeholder: '编号（ID）',
       onSubmitted: (_) => viewModel.search(),
     );
-    var spellIdInput = FoxyStringInput(
-      controller: viewModel.spellIdController,
-      placeholder: '法术编号（SpellID）',
+    var spellNameInput = FoxyStringInput(
+      controller: viewModel.spellNameController,
+      placeholder: '法术名称',
       onSubmitted: (_) => viewModel.search(),
     );
     var searchButton = ShadButton(
@@ -80,7 +80,7 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
     var row = Row(spacing: 16, children: [searchButton, resetButton]);
     final credentialChildren = [
       Expanded(child: entryInput),
-      Expanded(child: spellIdInput),
+      Expanded(child: spellNameInput),
       Expanded(flex: 2, child: row),
     ];
     return ShadCard(

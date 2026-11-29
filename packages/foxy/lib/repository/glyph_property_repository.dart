@@ -1,5 +1,6 @@
 import 'package:foxy/entity/glyph_property_entity.dart';
 import 'package:foxy/infrastructure/database/mysql_error_util.dart';
+import 'package:foxy/infrastructure/database/parse_util.dart';
 import 'package:foxy/repository/repository_mixin.dart';
 import 'package:foxy_annotation/repository_annotations.dart';
 import 'package:laconic/laconic.dart';
@@ -8,7 +9,7 @@ part 'glyph_property_repository.g.dart';
 
 @FoxyRepository()
 @FoxyFilter.text('id')
-@FoxyFilter.text('spellId')
+@FoxyFilter.text('spellName', column: 'sp.Name_lang_zhCN')
 class GlyphPropertyRepository
     with RepositoryMixin, _GlyphPropertyRepositoryMixin {
   @override
@@ -24,7 +25,14 @@ class GlyphPropertyRepository
 
   @override
   Future<int> countGlyphProperties({GlyphPropertyFilter? filter}) async {
-    return _applyFilter(laconic.table('$_table as gp'), filter).count();
+    var builder = laconic.table('$_table as gp');
+    if (filter != null && filter.spellName.isNotEmpty) {
+      builder = builder.leftJoin(
+        'foxy.dbc_spell as sp',
+        (join) => join.on('gp.SpellID', 'sp.ID'),
+      );
+    }
+    return _applyFilter(builder, filter).count();
   }
 
   @override
@@ -74,10 +82,12 @@ class GlyphPropertyRepository
     if (filter.id.isNotEmpty) {
       builder = builder.where('gp.ID', filter.id);
     }
-    if (filter.spellId.isNotEmpty) {
-      final spellId = int.tryParse(filter.spellId, radix: 10);
-      if (spellId == null) return builder.whereRaw('1 = 0');
-      builder = builder.where('gp.SpellID', spellId);
+    if (filter.spellName.isNotEmpty) {
+      builder = builder.whereAny(
+        ['sp.Name_lang_zhCN', 'sp.Name_lang_enUS'],
+        '%${ParseUtil.escapeLike(filter.spellName)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

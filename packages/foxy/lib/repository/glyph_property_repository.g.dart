@@ -4,26 +4,26 @@ part of 'glyph_property_repository.dart';
 
 final class GlyphPropertyFilter {
   final String id;
-  final String spellId;
+  final String spellName;
 
-  const GlyphPropertyFilter({this.id = '', this.spellId = ''});
+  const GlyphPropertyFilter({this.id = '', this.spellName = ''});
 
   factory GlyphPropertyFilter.fromJson(Map<String, dynamic> json) {
     return GlyphPropertyFilter(
       id: json['id']?.toString() ?? '',
-      spellId: json['spellId']?.toString() ?? '',
+      spellName: json['spellName']?.toString() ?? '',
     );
   }
 
-  GlyphPropertyFilter copyWith({String? id, String? spellId}) {
+  GlyphPropertyFilter copyWith({String? id, String? spellName}) {
     return GlyphPropertyFilter(
       id: id ?? this.id,
-      spellId: spellId ?? this.spellId,
+      spellName: spellName ?? this.spellName,
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {'id': id, 'spellId': spellId};
+    return {'id': id, 'spellName': spellName};
   }
 }
 
@@ -172,8 +172,8 @@ mixin _GlyphPropertyRepositoryMixin on RepositoryMixin {
     if (filter.id.isNotEmpty) {
       builder = builder.where('`ID`', filter.id);
     }
-    if (filter.spellId.isNotEmpty) {
-      builder = builder.where('`SpellID`', filter.spellId);
+    if (filter.spellName.isNotEmpty) {
+      builder = builder.where('`sp`.`Name_lang_zhCN`', filter.spellName);
     }
     return builder;
   }

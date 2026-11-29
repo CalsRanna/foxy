@@ -22,7 +22,7 @@ mixin _GlyphPropertyListViewModelMixin
 
   late final idController = registerController(StringFieldController());
 
-  late final spellIdController = registerController(StringFieldController());
+  late final spellNameController = registerController(StringFieldController());
 
   int _refreshToken = 0;
 
@@ -79,7 +79,7 @@ mixin _GlyphPropertyListViewModelMixin
 
   Future<void> reset() async {
     idController.init('');
-    spellIdController.init('');
+    spellNameController.init('');
     page.value = 1;
     markQueryVersion();
     await _refresh();
@@ -94,7 +94,7 @@ mixin _GlyphPropertyListViewModelMixin
   GlyphPropertyFilter _collectFilter() {
     return GlyphPropertyFilter(
       id: idController.collect(),
-      spellId: spellIdController.collect(),
+      spellName: spellNameController.collect(),
     );
   }
 
