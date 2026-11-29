@@ -60,7 +60,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView> {
         children: [
           Expanded(
             child: FoxyFormItem(
-              label: '表情 1',
+              label: '表情1',
               child: FoxyEntityPicker(
                 delegate: FoxyEntityPickerDelegates.dbcEmote,
                 controller: vm.emote1Controller,
@@ -70,7 +70,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView> {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '表情延迟 1 (毫秒)',
+              label: '表情延迟1',
               child: FoxyNumberInput<int>(
                 controller: vm.emoteDelay1Controller,
                 placeholder: 'EmoteDelay1',
@@ -79,7 +79,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView> {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '表情 2',
+              label: '表情2',
               child: FoxyEntityPicker(
                 delegate: FoxyEntityPickerDelegates.dbcEmote,
                 controller: vm.emote2Controller,
@@ -89,7 +89,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView> {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '表情延迟 2 (毫秒)',
+              label: '表情延迟2',
               child: FoxyNumberInput<int>(
                 controller: vm.emoteDelay2Controller,
                 placeholder: 'EmoteDelay2',
@@ -103,7 +103,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView> {
         children: [
           Expanded(
             child: FoxyFormItem(
-              label: '表情 3',
+              label: '表情3',
               child: FoxyEntityPicker(
                 delegate: FoxyEntityPickerDelegates.dbcEmote,
                 controller: vm.emote3Controller,
@@ -113,7 +113,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView> {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '表情延迟 3 (毫秒)',
+              label: '表情延迟3',
               child: FoxyNumberInput<int>(
                 controller: vm.emoteDelay3Controller,
                 placeholder: 'EmoteDelay3',
@@ -122,7 +122,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView> {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '表情 4',
+              label: '表情4',
               child: FoxyEntityPicker(
                 delegate: FoxyEntityPickerDelegates.dbcEmote,
                 controller: vm.emote4Controller,
@@ -132,7 +132,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView> {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '表情延迟 4 (毫秒)',
+              label: '表情延迟4',
               child: FoxyNumberInput<int>(
                 controller: vm.emoteDelay4Controller,
                 placeholder: 'EmoteDelay4',

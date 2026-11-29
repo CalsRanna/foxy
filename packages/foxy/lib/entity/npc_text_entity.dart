@@ -7,6 +7,8 @@ part 'npc_text_entity.g.dart';
 @FoxyBriefEntity()
 @FoxyBriefField.text('text0')
 @FoxyBriefField.text('text1')
+@FoxyBriefField.text('localeText0')
+@FoxyBriefField.text('localeText1')
 @FoxyFullEntity()
 class NpcTextEntity with _NpcTextEntityMixin {
   @FoxyBriefField()
@@ -466,5 +468,10 @@ class NpcTextEntity with _NpcTextEntityMixin {
 }
 
 extension BriefNpcTextEntityDisplay on BriefNpcTextEntity {
-  String get displayText => text0.isNotEmpty ? text0 : text1;
+  String get displayText =>
+      displayText0.isNotEmpty ? displayText0 : displayText1;
+
+  String get displayText0 => localeText0.isNotEmpty ? localeText0 : text0;
+
+  String get displayText1 => localeText1.isNotEmpty ? localeText1 : text1;
 }

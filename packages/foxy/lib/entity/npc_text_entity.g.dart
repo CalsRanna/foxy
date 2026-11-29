@@ -6,8 +6,16 @@ final class BriefNpcTextEntity {
   final int id;
   final String text0;
   final String text1;
+  final String localeText0;
+  final String localeText1;
 
-  const BriefNpcTextEntity({this.id = 0, this.text0 = '', this.text1 = ''});
+  const BriefNpcTextEntity({
+    this.id = 0,
+    this.text0 = '',
+    this.text1 = '',
+    this.localeText0 = '',
+    this.localeText1 = '',
+  });
 
   factory BriefNpcTextEntity.fromJson(Map<String, dynamic> json) {
     return BriefNpcTextEntity(
@@ -18,11 +26,14 @@ final class BriefNpcTextEntity {
           : (json['ID'] as num?)?.toInt() ?? 0,
       text0: json['text0']?.toString() ?? '',
       text1: json['text1']?.toString() ?? '',
+      localeText0: json['localeText0']?.toString() ?? '',
+      localeText1: json['localeText1']?.toString() ?? '',
     );
   }
 
   @override
-  int get hashCode => Object.hashAll([id, text0, text1]);
+  int get hashCode =>
+      Object.hashAll([id, text0, text1, localeText0, localeText1]);
 
   int get key => id;
 
@@ -32,7 +43,9 @@ final class BriefNpcTextEntity {
         other is BriefNpcTextEntity &&
             id == other.id &&
             text0 == other.text0 &&
-            text1 == other.text1;
+            text1 == other.text1 &&
+            localeText0 == other.localeText0 &&
+            localeText1 == other.localeText1;
   }
 
   @override
@@ -40,7 +53,9 @@ final class BriefNpcTextEntity {
     return 'BriefNpcTextEntity('
         'id: $id, '
         'text0: $text0, '
-        'text1: $text1'
+        'text1: $text1, '
+        'localeText0: $localeText0, '
+        'localeText1: $localeText1'
         ')';
   }
 }

@@ -118,13 +118,19 @@ class _NpcTextListPageState extends State<NpcTextListPage>
         ),
         FoxyTableColumn.flex(
           label: '文本 0',
-          cell: (_, item) =>
-              Text(item.text0, maxLines: 1, overflow: TextOverflow.ellipsis),
+          cell: (_, item) => Text(
+            item.displayText0,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
         FoxyTableColumn.flex(
           label: '文本 1',
-          cell: (_, item) =>
-              Text(item.text1, maxLines: 1, overflow: TextOverflow.ellipsis),
+          cell: (_, item) => Text(
+            item.displayText1,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
       ],
       onRowDoubleTap: (item) => _navigateToDetail(key: item.key),

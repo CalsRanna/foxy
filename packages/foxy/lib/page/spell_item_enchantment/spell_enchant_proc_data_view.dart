@@ -59,7 +59,7 @@ class _SpellEnchantProcDataViewState extends State<SpellEnchantProcDataView> {
                         ),
                         Expanded(
                           child: FoxyFormItem(
-                            label: '自定义几率 (%)',
+                            label: '自定义几率',
                             child: FoxyNumberInput<int>(
                               controller: viewModel.customChanceController,
                               placeholder: 'customChance',
@@ -68,7 +68,7 @@ class _SpellEnchantProcDataViewState extends State<SpellEnchantProcDataView> {
                         ),
                         Expanded(
                           child: FoxyFormItem(
-                            label: '每分钟触发 (PPM)',
+                            label: '每分钟触发',
                             child: FoxyNumberInput<double>(
                               controller: viewModel.ppmChanceController,
                               placeholder: 'PPMChance',

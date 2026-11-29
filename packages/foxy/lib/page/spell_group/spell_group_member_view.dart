@@ -78,7 +78,7 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
               ),
               Expanded(
                 child: FoxyFormItem(
-                  label: '法术或负子组 ID',
+                  label: '法术/子组ID',
                   child: FoxyEntityPicker(
                     delegate: FoxyEntityPickerDelegates.spell,
                     controller: viewModel.spellIdController,

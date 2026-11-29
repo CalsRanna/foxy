@@ -203,7 +203,7 @@ class _SpellProcViewState extends State<SpellProcView> {
                       children: [
                         Expanded(
                           child: FoxyFormItem(
-                            label: '每分钟触发 (PPM)',
+                            label: '每分钟触发',
                             child: FoxyNumberInput<double>(
                               controller: viewModel.procsPerMinuteController,
                               placeholder: 'ProcsPerMinute',
@@ -212,7 +212,7 @@ class _SpellProcViewState extends State<SpellProcView> {
                         ),
                         Expanded(
                           child: FoxyFormItem(
-                            label: '固定几率 (%)',
+                            label: '固定几率',
                             child: FoxyNumberInput<double>(
                               controller: viewModel.chanceController,
                               placeholder: 'Chance',
@@ -221,7 +221,7 @@ class _SpellProcViewState extends State<SpellProcView> {
                         ),
                         Expanded(
                           child: FoxyFormItem(
-                            label: '内置冷却 (毫秒)',
+                            label: '内置冷却',
                             child: FoxyNumberInput<int>(
                               controller: viewModel.cooldownController,
                               placeholder: 'Cooldown',

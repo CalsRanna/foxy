@@ -135,7 +135,7 @@ class _CreatureTemplateMovementViewState
                         ),
                         Expanded(
                           child: FoxyFormItem(
-                            label: '交互停顿时长(毫秒)',
+                            label: '交互停顿时长',
                             child: FoxyNumberInput<int>(
                               controller:
                                   viewModel.interactionPauseTimerController,

@@ -11,6 +11,8 @@ part 'npc_text_repository.g.dart';
 @FoxyFilter.text('id')
 @FoxyFilter.text('text', column: 'text0_0')
 class NpcTextRepository with RepositoryMixin, _NpcTextRepositoryMixin {
+  static const _localeTable = 'npc_text_locale';
+
   @override
   Future<int> copyNpcText(int key) async {
     final source = await getNpcText(key);
@@ -26,7 +28,20 @@ class NpcTextRepository with RepositoryMixin, _NpcTextRepositoryMixin {
 
   @override
   Future<int> countNpcTexts({NpcTextFilter? filter}) async {
-    return _applyFilter(laconic.table(_table), filter).count();
+    final needsLocaleJoin =
+        localeEnabled && filter != null && filter.text.isNotEmpty;
+    if (!needsLocaleJoin) {
+      var builder = laconic.table('$_table as nt');
+      builder = _applyFilter(builder, filter);
+      return builder.count();
+    }
+    var builder = laconic.table('$_table as nt');
+    builder = builder.leftJoin(
+      '$_localeTable as ntl',
+      (join) => join.on('nt.ID', 'ntl.ID').where('ntl.Locale', 'zhCN'),
+    );
+    builder = _applyFilter(builder, filter);
+    return builder.count();
   }
 
   @override
@@ -39,14 +54,26 @@ class NpcTextRepository with RepositoryMixin, _NpcTextRepositoryMixin {
     int page = 1,
     NpcTextFilter? filter,
   }) async {
-    var builder = laconic.table(_table).select([
-      'ID',
-      'text0_0 as text0',
-      'text0_1 as text1',
-    ]);
+    var builder = laconic.table('$_table as nt');
+    final fields = <String>[
+      'nt.ID',
+      'nt.text0_0 as text0',
+      'nt.text0_1 as text1',
+      if (localeEnabled) ...[
+        'ntl.Text0_0 as localeText0',
+        'ntl.Text0_1 as localeText1',
+      ],
+    ];
+    builder = builder.select(fields);
+    if (localeEnabled) {
+      builder = builder.leftJoin(
+        '$_localeTable as ntl',
+        (join) => join.on('nt.ID', 'ntl.ID').where('ntl.Locale', 'zhCN'),
+      );
+    }
     builder = _applyFilter(builder, filter);
     final results = await builder
-        .orderBy('ID')
+        .orderBy('nt.ID')
         .limit(kPageSize)
         .offset((page - 1) * kPageSize)
         .get();
@@ -65,11 +92,14 @@ class NpcTextRepository with RepositoryMixin, _NpcTextRepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, NpcTextFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+      builder = builder.where('nt.ID', int.tryParse(filter.id) ?? 0);
     }
     if (filter.text.isNotEmpty) {
+      final textColumns = localeEnabled
+          ? ['nt.text0_0', 'nt.text0_1', 'ntl.Text0_0', 'ntl.Text0_1']
+          : ['nt.text0_0', 'nt.text0_1'];
       builder = builder.whereAny(
-        ['text0_0', 'text0_1'],
+        textColumns,
         '%${ParseUtil.escapeLike(filter.text)}%',
         comparator: 'like',
       );

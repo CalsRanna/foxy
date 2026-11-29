@@ -506,7 +506,7 @@ void main() {
 
       await pumpApp(tester);
 
-      // Collapsed hover tooltip shows the More-page title, not '生物列表'.
+      // Collapsed hover tooltip shows the More-page title, not the list label.
       final creatureIcon = find.byIcon(RouterMenu.creatureTemplate.icon);
       final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
       addTearDown(gesture.removePointer);
