@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/entity/activity_log_entity.dart';
+import 'package:foxy/foxy_app.dart';
 import 'package:foxy/infrastructure/config/config_util.dart';
 import 'package:foxy/model/theme/foxy_theme_mode.dart';
 import 'package:foxy/page/dashboard/component/activity_log_presentation.dart';
@@ -116,6 +117,76 @@ void main() {
         );
 
         expect(materialBodyFont, 'Microsoft YaHei UI');
+      },
+    );
+  });
+
+  group('FoxyScrollBehavior', () {
+    testWidgets(
+      'uses clamping physics without overscroll indicators across platforms',
+      (tester) async {
+        for (final platform in const [
+          TargetPlatform.macOS,
+          TargetPlatform.iOS,
+          TargetPlatform.windows,
+          TargetPlatform.linux,
+        ]) {
+          late ScrollPhysics physics;
+          late Widget indicatorResult;
+          const child = SizedBox.shrink();
+
+          await tester.pumpWidget(
+            ShadApp(
+              theme: FoxyTheme.light(),
+              scrollBehavior: const FoxyScrollBehavior(),
+              materialThemeBuilder: (context, base) =>
+                  FoxyTheme.materialTheme(context, base).copyWith(
+                    platform: platform,
+                  ),
+              home: Builder(
+                builder: (context) {
+                  final behavior = ScrollConfiguration.of(context);
+                  physics = behavior.getScrollPhysics(context);
+                  indicatorResult = behavior.buildOverscrollIndicator(
+                    context,
+                    child,
+                    ScrollableDetails.vertical(),
+                  );
+                  return child;
+                },
+              ),
+            ),
+          );
+
+          expect(physics, isA<ClampingScrollPhysics>());
+          expect(physics, isNot(isA<BouncingScrollPhysics>()));
+          expect(indicatorResult, same(child));
+
+          final outOfRangeMetrics = FixedScrollMetrics(
+            minScrollExtent: 0,
+            maxScrollExtent: 400,
+            pixels: 1200,
+            viewportDimension: 300,
+            axisDirection: AxisDirection.down,
+            devicePixelRatio: 1,
+          );
+          final simulation = physics.createBallisticSimulation(
+            outOfRangeMetrics,
+            0,
+          );
+          expect(simulation, isNotNull);
+          expect(simulation, isNot(isA<ScrollSpringSimulation>()));
+          expect(simulation!.x(0), 400);
+          expect(simulation.isDone(0), isTrue);
+
+          final adjusted = physics.adjustPositionForNewDimensions(
+            oldPosition: outOfRangeMetrics,
+            newPosition: outOfRangeMetrics,
+            isScrolling: true,
+            velocity: 0,
+          );
+          expect(adjusted, 400);
+        }
       },
     );
   });

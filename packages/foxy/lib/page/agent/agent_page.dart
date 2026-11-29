@@ -35,13 +35,14 @@ class _AgentPageState extends State<AgentPage> {
   static const _workspaceMinPadding = 24.0;
 
   final viewModel = GetIt.instance.get<AgentViewModel>();
-  final scrollController = ScrollController();
+  final scrollController = ScrollController(keepScrollOffset: false);
   late final _followingBottom = ValueNotifier(true);
   late final _composerFocus = FocusNode();
 
   void Function()? _messageSubscription;
   String? _displayedSessionId;
   late bool _scrollScheduled = false;
+  var _programmaticScroll = false;
   var _newSessionHovered = false;
   String? _hoveredSessionId;
 
@@ -315,6 +316,7 @@ class _AgentPageState extends State<AgentPage> {
       builder: (_) {
         if (!viewModel.ready.value) return const SizedBox.shrink();
 
+        final sessionId = viewModel.activeSessionId.value;
         final messages = viewModel.messages.value;
         if (messages.isEmpty) {
           return _buildEmptyState(viewModel.provider.value != null);
@@ -334,13 +336,14 @@ class _AgentPageState extends State<AgentPage> {
             Positioned.fill(
               child: NotificationListener<ScrollUpdateNotification>(
                 onNotification: (notification) {
-                  if (notification.depth == 0) {
+                  if (notification.depth == 0 && !_programmaticScroll) {
                     _followingBottom.value =
                         notification.metrics.extentAfter <= 1;
                   }
                   return false;
                 },
                 child: ListView.builder(
+                  key: ValueKey(sessionId),
                   controller: scrollController,
                   itemCount: groups.length,
                   itemBuilder: (context, index) =>
@@ -666,7 +669,12 @@ class _AgentPageState extends State<AgentPage> {
       }
       final position = scrollController.position;
       if (position.extentAfter <= 1) return;
-      position.jumpTo(position.maxScrollExtent);
+      _programmaticScroll = true;
+      try {
+        position.jumpTo(position.maxScrollExtent);
+      } finally {
+        _programmaticScroll = false;
+      }
       // The lazy list can refine its scroll extent after the jump.
       _scrollToBottom();
     });

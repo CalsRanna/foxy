@@ -4,6 +4,7 @@ import 'dart:ui' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/foxy_app.dart';
 import 'package:foxy/infrastructure/agent/agent_session_store.dart';
 import 'package:foxy/infrastructure/config/config_util.dart';
 import 'package:foxy/model/agent/agent_chat_session.dart';
@@ -330,6 +331,55 @@ void main() {
       ];
       await tester.pumpAndSettle();
       expect(position.extentAfter, lessThanOrEqualTo(1));
+    },
+  );
+
+  testWidgets(
+    'Switching from a long session to a shorter session resets scroll state without out-of-range rebound',
+    (tester) async {
+      final viewModel = _TestAgentViewModel(ConfigUtil());
+      final longMessages = [
+        for (var index = 0; index < 40; index++)
+          AgentChatMessage(
+            role: AgentChatRole.user,
+            text: List.filled(index % 4 + 1, '长会话消息 $index').join('\n'),
+          ),
+      ];
+      final shortMessages = [
+        AgentChatMessage(role: AgentChatRole.user, text: '短会话提问'),
+        AgentChatMessage(role: AgentChatRole.assistant, text: '短会话回复'),
+      ];
+      viewModel.activeSessionId.value = 'long-session';
+      viewModel.messages.value = longMessages;
+      GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
+
+      await tester.pumpWidget(
+        const ShadApp(
+          scrollBehavior: FoxyScrollBehavior(),
+          home: Scaffold(body: AgentPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final list = find.byWidgetPredicate(
+        (widget) => widget is ListView && widget.controller != null,
+      );
+      final longPosition = tester.widget<ListView>(list).controller!.position;
+      expect(longPosition.pixels, greaterThan(500));
+
+      // Switch to a much shorter session and check the very first frame.
+      viewModel.activeSessionId.value = 'short-session';
+      viewModel.messages.value = shortMessages;
+      await tester.pump();
+
+      final shortPosition = tester.widget<ListView>(list).controller!.position;
+      expect(shortPosition, isNot(same(longPosition)));
+      expect(shortPosition.outOfRange, isFalse);
+      expect(shortPosition.pixels, 0);
+
+      await tester.pumpAndSettle();
+      expect(shortPosition.outOfRange, isFalse);
+      expect(find.text('短会话回复', findRichText: true), findsOneWidget);
     },
   );
 

@@ -30,7 +30,89 @@ class FoxyApp extends StatelessWidget {
       theme: FoxyTheme.light(),
       darkTheme: FoxyTheme.dark(),
       themeMode: themeMode,
+      scrollBehavior: const FoxyScrollBehavior(),
       materialThemeBuilder: FoxyTheme.materialTheme,
     );
   }
+}
+
+/// App-wide scroll behavior that disables overscroll bounce and indicators
+/// across all platforms while keeping desktop scrollbars from [ShadScrollBehavior].
+class FoxyScrollBehavior extends ShadScrollBehavior {
+  const FoxyScrollBehavior();
+
+  @override
+  Widget buildOverscrollIndicator(
+    BuildContext context,
+    Widget child,
+    ScrollableDetails details,
+  ) {
+    return child;
+  }
+
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) {
+    return const _FoxyScrollPhysics(parent: RangeMaintainingScrollPhysics());
+  }
+}
+
+class _FoxyScrollPhysics extends ClampingScrollPhysics {
+  const _FoxyScrollPhysics({super.parent});
+
+  @override
+  double adjustPositionForNewDimensions({
+    required ScrollMetrics oldPosition,
+    required ScrollMetrics newPosition,
+    required bool isScrolling,
+    required double velocity,
+  }) {
+    final adjusted = super.adjustPositionForNewDimensions(
+      oldPosition: oldPosition,
+      newPosition: newPosition,
+      isScrolling: isScrolling,
+      velocity: velocity,
+    );
+    if (newPosition.minScrollExtent > newPosition.maxScrollExtent) {
+      return adjusted;
+    }
+    return adjusted.clamp(
+      newPosition.minScrollExtent,
+      newPosition.maxScrollExtent,
+    );
+  }
+
+  @override
+  _FoxyScrollPhysics applyTo(ScrollPhysics? ancestor) {
+    return _FoxyScrollPhysics(parent: buildParent(ancestor));
+  }
+
+  @override
+  Simulation? createBallisticSimulation(
+    ScrollMetrics position,
+    double velocity,
+  ) {
+    if (position.outOfRange) {
+      final target = position.pixels.clamp(
+        position.minScrollExtent,
+        position.maxScrollExtent,
+      );
+      return _InstantSnapSimulation(target);
+    }
+    return super.createBallisticSimulation(position, velocity);
+  }
+}
+
+class _InstantSnapSimulation extends Simulation {
+  final double _target;
+
+  _InstantSnapSimulation(this._target);
+
+  @override
+  double dx(double time) => 0.0;
+
+  @override
+  bool isDone(double time) => true;
+
+  @override
+  double x(double time) => _target;
 }
