@@ -120,9 +120,7 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
                     onRowDoubleTap: (flag) =>
                         Navigator.of(context).pop(flag.value),
                     columns: [
-                      FoxyTableColumn.fixed(
-                        label: '',
-                        width: 120,
+                      FoxyTableColumn.selection(
                         cell: (_, flag) => ShadCheckbox(
                           value: (_currentValue & flag.value) != 0,
                           onChanged: (_) => _toggleFlag(flag.value),
@@ -138,7 +136,11 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
                       ),
                       FoxyTableColumn.flex(
                         label: '名称',
-                        cell: (_, flag) => Text(flag.label),
+                        cell: (_, flag) => Text(
+                          flag.label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                   ),
@@ -191,6 +193,7 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
     // Look matches the editable input; the outer MouseRegion guarantees the
     // hand cursor (with readOnly, ShadInput's internal AbsorbPointer kills
     // mouseCursor).
@@ -203,11 +206,15 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
         showCursor: false,
         onPressed: _openDialog,
         trailing: ShadButton.ghost(
-          height: 20,
-          width: 20,
+          height: 22,
+          width: 22,
           padding: EdgeInsets.zero,
           onPressed: _openDialog,
-          child: const Icon(LucideIcons.settings2, size: 12),
+          child: Icon(
+            LucideIcons.settings2,
+            size: 14,
+            color: colors.mutedForeground,
+          ),
         ),
       ),
     );

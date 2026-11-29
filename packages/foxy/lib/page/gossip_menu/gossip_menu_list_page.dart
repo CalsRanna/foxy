@@ -156,7 +156,7 @@ class _GossipMenuListPageState extends State<GossipMenuListPage>
     );
 
     return ShadCard(
-      padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
+      padding: EdgeInsets.all(16),
       child: Column(
         spacing: 16,
         children: [

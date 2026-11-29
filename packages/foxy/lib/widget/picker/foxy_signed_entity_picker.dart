@@ -34,15 +34,16 @@ class FoxySignedEntityPicker extends StatefulWidget {
 class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
   @override
   Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
     return ShadInput(
       controller: widget.controller.controller,
       placeholder: Text(widget.placeholder ?? ''),
       trailing: ShadButton.ghost(
-        height: 20,
-        width: 20,
+        height: 22,
+        width: 22,
         padding: EdgeInsets.zero,
         onPressed: _openDialog,
-        child: Icon(LucideIcons.search, size: 12),
+        child: Icon(LucideIcons.search, size: 14, color: colors.mutedForeground),
       ),
     );
   }
@@ -176,32 +177,22 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
   }
 
   Widget _buildFilter() {
-    return ShadCard(
-      padding: const EdgeInsets.all(16),
-      child: Row(
-        spacing: 8,
-        children: [
-          Expanded(child: _buildFilterInput(_idController, '编号')),
-          Expanded(child: _buildFilterInput(_nameController, '名称')),
-          Expanded(
-            child: Row(
-              spacing: 8,
-              children: [
-                ShadButton(
-                  onPressed: _doSearch,
-                  size: ShadButtonSize.sm,
-                  child: const Text('查询'),
-                ),
-                ShadButton.ghost(
-                  onPressed: _reset,
-                  size: ShadButtonSize.sm,
-                  child: const Text('重置'),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+    return Row(
+      spacing: 8,
+      children: [
+        Expanded(child: _buildFilterInput(_idController, '编号')),
+        Expanded(child: _buildFilterInput(_nameController, '名称')),
+        ShadButton(
+          onPressed: _doSearch,
+          size: ShadButtonSize.sm,
+          child: const Text('查询'),
+        ),
+        ShadButton.ghost(
+          onPressed: _reset,
+          size: ShadButtonSize.sm,
+          child: const Text('重置'),
+        ),
+      ],
     );
   }
 
@@ -238,7 +229,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
 
   Widget _buildTable() {
     final screenHeight = MediaQuery.of(context).size.height;
-    final tableMaxHeight = screenHeight * 0.5;
+    final tableMaxHeight = (screenHeight * 0.5).floorToDouble();
     if (!_loading && _items.isEmpty) {
       return Center(
         child: SizedBox(

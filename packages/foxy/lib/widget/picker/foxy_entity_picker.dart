@@ -174,38 +174,27 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
   }
 
   Widget _buildFilter() {
-    return ShadCard(
-      padding: const EdgeInsets.all(16),
-      child: Row(
-        spacing: 16,
-        children: [
-          for (int i = 0; i < _filterControllers.length; i++)
-            Expanded(
-              child: _buildFilterInput(
-                _filterControllers[i],
-                widget.delegate.filters[i].placeholder,
-              ),
-            ),
+    return Row(
+      spacing: 8,
+      children: [
+        for (int i = 0; i < _filterControllers.length; i++)
           Expanded(
-            flex: 4 - _filterControllers.length,
-            child: Row(
-              spacing: 16,
-              children: [
-                ShadButton(
-                  onPressed: _doSearch,
-                  size: ShadButtonSize.sm,
-                  child: Text('查询'),
-                ),
-                ShadButton.ghost(
-                  onPressed: _reset,
-                  size: ShadButtonSize.sm,
-                  child: Text('重置'),
-                ),
-              ],
+            child: _buildFilterInput(
+              _filterControllers[i],
+              widget.delegate.filters[i].placeholder,
             ),
           ),
-        ],
-      ),
+        ShadButton(
+          onPressed: _doSearch,
+          size: ShadButtonSize.sm,
+          child: Text('查询'),
+        ),
+        ShadButton.ghost(
+          onPressed: _reset,
+          size: ShadButtonSize.sm,
+          child: Text('重置'),
+        ),
+      ],
     );
   }
 
@@ -370,15 +359,16 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
 class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
   @override
   Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
     return ShadInput(
       controller: widget.controller.controller,
       placeholder: Text(widget.placeholder ?? ''),
       trailing: ShadButton.ghost(
-        height: 20,
-        width: 20,
+        height: 22,
+        width: 22,
         padding: EdgeInsets.zero,
         onPressed: _openDialog,
-        child: Icon(LucideIcons.search, size: 12),
+        child: Icon(LucideIcons.search, size: 14, color: colors.mutedForeground),
       ),
     );
   }

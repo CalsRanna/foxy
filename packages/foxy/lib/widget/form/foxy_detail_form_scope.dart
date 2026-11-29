@@ -134,10 +134,19 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
     final dirtyAccent = FoxyTheme.warningAccentOf(context);
 
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12),
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
-        color: colors.background,
-        border: Border(top: BorderSide(color: colors.border)),
+        color: colors.card,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: colors.border),
+        boxShadow: [
+          BoxShadow(
+            color: FoxyTheme.cardShadowColorOf(context),
+            blurRadius: 8,
+            offset: const Offset(0, -1),
+          ),
+        ],
       ),
       child: Row(
         spacing: 8,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy_widget/foxy_widget.dart';
@@ -91,9 +92,7 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
                     onRowTap: (row) => _selectionController.value = row.key,
                     onRowDoubleTap: (row) => Navigator.of(context).pop(row.key),
                     columns: [
-                      FoxyTableColumn.fixed(
-                        label: '',
-                        width: 120,
+                      FoxyTableColumn.selection(
                         cell: (_, row) => ShadRadioGroup<T>(
                           controller: _selectionController,
                           items: [ShadRadio<T>(value: row.key)],
@@ -102,7 +101,10 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
                       FoxyTableColumn.fixed(
                         label: '值',
                         width: 120,
-                        cell: (_, row) => Text(row.key.toString()),
+                        cell: (_, row) => Text(
+                          row.key.toString(),
+                          style: FoxyTheme.monoStyle,
+                        ),
                       ),
                       FoxyTableColumn.flex(
                         label: '名称',
@@ -167,6 +169,7 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: ShadInput(
@@ -178,11 +181,15 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
         enableInteractiveSelection: false,
         onPressed: _openDialog,
         trailing: ShadButton.ghost(
-          height: 20,
-          width: 20,
+          height: 22,
+          width: 22,
           padding: EdgeInsets.zero,
           onPressed: _openDialog,
-          child: const Icon(LucideIcons.list, size: 12),
+          child: Icon(
+            LucideIcons.chevronsUpDown,
+            size: 14,
+            color: colors.mutedForeground,
+          ),
         ),
       ),
     );

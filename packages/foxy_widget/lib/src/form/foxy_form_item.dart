@@ -9,7 +9,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// Layout only: creates no inputs and holds no Controller.
 class FoxyFormItem extends StatelessWidget {
   static const _maxLabelWidth = 12;
-  static const _stackBreakpoint = 250.0;
+  static const _stackBreakpoint = 220.0;
 
   final String? label;
   final Widget child;
@@ -37,7 +37,7 @@ class FoxyFormItem extends StatelessWidget {
     final labelColor =
         ShadTheme.maybeOf(context)?.colorScheme.mutedForeground ??
         Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.72);
-    final labelStyle = TextStyle(color: labelColor, fontSize: 13);
+    final labelStyle = TextStyle(color: labelColor, fontSize: 12.5);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -53,10 +53,10 @@ class FoxyFormItem extends StatelessWidget {
           );
         }
         return Row(
-          spacing: 10,
+          spacing: 8,
           children: [
             SizedBox(
-              width: 88,
+              width: 80,
               child: Text(label!, textAlign: TextAlign.end, style: labelStyle),
             ),
             Expanded(child: child),

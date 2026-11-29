@@ -132,7 +132,10 @@ Future<void> _pick(
   await tester.ensureVisible(picker);
   await tester.pumpAndSettle();
   await tester.tap(
-    find.descendant(of: picker, matching: find.byIcon(LucideIcons.list)),
+    find.descendant(
+      of: picker,
+      matching: find.byIcon(LucideIcons.chevronsUpDown),
+    ),
   );
   await tester.pumpAndSettle();
   await tester.enterText(

@@ -151,7 +151,7 @@ class _QuestSortListPageState extends State<QuestSortListPage>
 
     var children = [toolbar, Expanded(child: table)];
     final column = Column(spacing: 16, children: children);
-    return ShadCard(padding: EdgeInsets.fromLTRB(16, 16, 16, 0), child: column);
+    return ShadCard(padding: EdgeInsets.all(16), child: column);
   }
 
   Future<void> _copy(int key) async {

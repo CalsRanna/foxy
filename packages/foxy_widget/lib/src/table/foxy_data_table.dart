@@ -106,6 +106,12 @@ class FoxyTableColumn<T> {
   /// Optional header override (rendered instead of the default label text).
   final ShadTableCell Function(BuildContext context)? headerCell;
 
+  /// Optional cell padding override (e.g. tighter padding for selection columns).
+  final EdgeInsetsGeometry? cellPadding;
+
+  /// Optional cell alignment override.
+  final AlignmentGeometry? cellAlignment;
+
   // The field is `double?` while the fixed constructor takes a required
   // non-null `double`, so `this.width` cannot be an initializing formal.
   const FoxyTableColumn.fixed({
@@ -113,6 +119,8 @@ class FoxyTableColumn<T> {
     required double width,
     required this.cell,
     this.headerCell,
+    this.cellPadding,
+    this.cellAlignment,
   }) : width = width, // ignore: prefer_initializing_formals
        flex = 0;
 
@@ -121,7 +129,20 @@ class FoxyTableColumn<T> {
     this.flex = 1,
     required this.cell,
     this.headerCell,
+    this.cellPadding,
+    this.cellAlignment,
   }) : width = null;
+
+  /// Compact selection column (radio / checkbox) without a header label.
+  const FoxyTableColumn.selection({
+    required this.cell,
+    double width = 56,
+    this.headerCell,
+  }) : label = '',
+       width = width, // ignore: prefer_initializing_formals
+       flex = 0,
+       cellPadding = const EdgeInsets.symmetric(horizontal: 12),
+       cellAlignment = Alignment.center;
 }
 
 class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
@@ -133,6 +154,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
   // Double-tap detection state.
   int? _lastTappedRow;
   Timer? _doubleTapTimer;
+  int? _hoveredRow;
 
   // Right-click position capture.
   Offset? _lastSecondaryTapPosition;
@@ -160,8 +182,10 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
+        // Subtract the 2px outer border so fixed/flex columns fit without horizontal overflow.
+        final innerWidth = max(0.0, constraints.maxWidth - 2);
         // Remaining width for flex columns; floors at 120 in narrow windows.
-        final remaining = max(120.0, constraints.maxWidth - fixedTotal);
+        final remaining = max(120.0, innerWidth - fixedTotal);
         final rows = widget.rows;
 
         final colorScheme = ShadTheme.of(context).colorScheme;
@@ -179,9 +203,12 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
             if (row < 0 || row >= rows.length) {
               return const ShadTableCell(height: _rowHeight, child: SizedBox());
             }
+            final column = columns[vicinity.column];
             return ShadTableCell(
               height: _rowHeight,
-              child: columns[vicinity.column].cell(context, rows[row]),
+              padding: column.cellPadding,
+              alignment: column.cellAlignment,
+              child: column.cell(context, rows[row]),
             );
           },
           columnCount: columns.length,
@@ -209,33 +236,51 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
           },
           onRowTap: hasRowTap ? _handleRowTap : null,
           onRowSecondaryTapDown: _handleRowSecondaryTapDown,
+          onHoveredRowIndex: (row) {
+            if (_hoveredRow != row) {
+              setState(() => _hoveredRow = row);
+            }
+          },
           rowSpanBackgroundDecoration: (row) {
             if (row == 0) {
               return TableSpanDecoration(
-                color: colorScheme.muted.withValues(alpha: 0.65),
+                color: colorScheme.muted.withValues(alpha: 0.72),
                 border: TableSpanBorder(
-                  leading: BorderSide(color: colorScheme.border),
                   trailing: BorderSide(color: colorScheme.border),
                 ),
               );
             }
-            final keyOf = widget.keyOf;
-            final selectedKey = widget.selectedKey;
-            if (keyOf == null || selectedKey == null) return null;
             final dataRow = row - 1; // header occupies row 0
             if (dataRow < 0 || dataRow >= rows.length) return null;
-            if (keyOf(rows[dataRow]) == selectedKey) {
-              final isLast = dataRow == rows.length - 1;
+            final isLast = dataRow == rows.length - 1;
+            final border = TableSpanBorder(
+              trailing: isLast
+                  ? BorderSide.none
+                  : BorderSide(color: colorScheme.border.withValues(alpha: 0.6)),
+            );
+            final keyOf = widget.keyOf;
+            final selectedKey = widget.selectedKey;
+            final isSelected =
+                keyOf != null &&
+                selectedKey != null &&
+                keyOf(rows[dataRow]) == selectedKey;
+            final isHovered = _hoveredRow == row;
+
+            if (isSelected) {
               return TableSpanDecoration(
-                color: colorScheme.primary.withValues(alpha: 0.08),
-                border: TableSpanBorder(
-                  trailing: isLast
-                      ? BorderSide.none
-                      : BorderSide(color: colorScheme.border),
+                color: colorScheme.primary.withValues(
+                  alpha: isHovered ? 0.13 : 0.09,
                 ),
+                border: border,
               );
             }
-            return null;
+            if (isHovered) {
+              return TableSpanDecoration(
+                color: colorScheme.accent.withValues(alpha: 0.85),
+                border: border,
+              );
+            }
+            return TableSpanDecoration(border: border);
           },
           pinnedRowCount: widget.pinnedRowCount,
           verticalScrollController: _verticalScrollController,
@@ -244,32 +289,61 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
               : null,
         );
 
+        Widget wrapFrame(Widget child) {
+          return Container(
+            decoration: BoxDecoration(
+              color: colorScheme.card,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: colorScheme.border),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: child,
+          );
+        }
+
         if (rows.isEmpty) {
           final status = Center(
             child: widget.loading
                 ? const FoxyLoadingIndicator(size: 20, strokeWidth: 2)
-                : Text(
-                    '暂无数据',
-                    style: TextStyle(
-                      color: colorScheme.mutedForeground,
-                      fontSize: 13,
-                    ),
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 6,
+                    children: [
+                      Icon(
+                        LucideIcons.inbox,
+                        size: 15,
+                        color: colorScheme.mutedForeground.withValues(
+                          alpha: 0.75,
+                        ),
+                      ),
+                      Text(
+                        '暂无数据',
+                        style: TextStyle(
+                          color: colorScheme.mutedForeground,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ],
                   ),
           );
           if (!widget.shrinkWrap && constraints.hasBoundedHeight) {
-            return Column(
-              children: [
-                SizedBox(height: _rowHeight, child: table),
-                Expanded(child: status),
-              ],
+            return wrapFrame(
+              Column(
+                children: [
+                  SizedBox(height: _rowHeight, child: table),
+                  Expanded(child: status),
+                ],
+              ),
             );
           }
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox(height: _rowHeight, child: table),
-              SizedBox(height: _rowHeight * 2, child: status),
-            ],
+          return wrapFrame(
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(height: _rowHeight, child: table),
+                SizedBox(height: _rowHeight * 2, child: status),
+              ],
+            ),
           );
         }
 
@@ -287,23 +361,25 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
         }
 
         if (widget.loading) {
-          return Stack(
-            children: [
-              AbsorbPointer(child: table),
-              Positioned.fill(
-                top: _rowHeight,
-                child: ColoredBox(
-                  color: colorScheme.card.withValues(alpha: 0.6),
-                  child: const Center(
-                    child: FoxyLoadingIndicator(size: 20, strokeWidth: 2),
+          return wrapFrame(
+            Stack(
+              children: [
+                AbsorbPointer(child: table),
+                Positioned.fill(
+                  top: _rowHeight,
+                  child: ColoredBox(
+                    color: colorScheme.card.withValues(alpha: 0.6),
+                    child: const Center(
+                      child: FoxyLoadingIndicator(size: 20, strokeWidth: 2),
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           );
         }
 
-        return table;
+        return wrapFrame(table);
       },
     );
   }

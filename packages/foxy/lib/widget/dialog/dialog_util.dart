@@ -193,15 +193,18 @@ class DialogUtil {
   }
 
   /// Uniform dialog constraints: maxWidth fixed to [width], maxHeight by
-  /// screen ratio.
+  /// screen ratio snapped to an integer with matching viewport parity so
+  /// centered dialogs stay aligned on crisp physical pixels.
   ///
   /// Every business dialog's [ShadDialog.constraints] should use this
   /// function, keeping width and max height consistent project-wide.
   static BoxConstraints constraints(BuildContext context) {
-    return BoxConstraints(
-      maxWidth: width,
-      maxHeight: MediaQuery.of(context).size.height * maxHeightRatio,
-    );
+    final screenHeight = MediaQuery.of(context).size.height;
+    var maxHeight = (screenHeight * maxHeightRatio).floor();
+    if (maxHeight > 1 && (screenHeight.floor() - maxHeight).isOdd) {
+      maxHeight -= 1;
+    }
+    return BoxConstraints(maxWidth: width, maxHeight: maxHeight.toDouble());
   }
 
   /// Renders the standard blocking error in an existing dialog route.

@@ -220,6 +220,8 @@ abstract final class FoxyTheme {
           ),
         ],
       ),
+      primaryDialogTheme: ShadDialogTheme(backgroundColor: colorScheme.card),
+      alertDialogTheme: ShadDialogTheme(backgroundColor: colorScheme.card),
     );
   }
 }

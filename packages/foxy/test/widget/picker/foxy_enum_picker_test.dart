@@ -494,7 +494,7 @@ ShadInput _input(WidgetTester tester) => tester.widget<ShadInput>(
 );
 
 Future<void> _open(WidgetTester tester) async {
-  await tester.tap(find.byIcon(LucideIcons.list));
+  await tester.tap(find.byIcon(LucideIcons.chevronsUpDown));
   await tester.pumpAndSettle();
 }
 

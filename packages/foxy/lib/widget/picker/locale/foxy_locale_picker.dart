@@ -69,17 +69,24 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
             widget.delegate is DbcLocaleFieldEditorDelegate ||
             GetIt.instance.get<FoxyStateViewModel>().localeEnabled.value;
         final canOpen = widget.entry != null || widget.ownerKey != null;
+        final colors = ShadTheme.of(context).colorScheme;
         return ShadInput(
           controller: widget.controller.controller,
           placeholder: Text(widget.placeholder ?? ''),
           trailing: showLocaleButton
               ? ShadButton.ghost(
-                  height: 20,
-                  width: 20,
+                  height: 22,
+                  width: 22,
                   padding: EdgeInsets.zero,
                   enabled: canOpen,
                   onPressed: canOpen ? _openLocaleDialog : null,
-                  child: Icon(LucideIcons.globe, size: 12),
+                  child: Icon(
+                    LucideIcons.globe,
+                    size: 14,
+                    color: canOpen
+                        ? colors.mutedForeground
+                        : colors.mutedForeground.withValues(alpha: 0.4),
+                  ),
                 )
               : null,
         );
