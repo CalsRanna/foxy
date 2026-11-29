@@ -9,6 +9,8 @@ final class BriefGlyphPropertyEntity {
   final int spellIconId;
   final String spellName;
   final String localeSpellName;
+  final String spellDescription;
+  final String localeSpellDescription;
   final String textureFilename;
 
   const BriefGlyphPropertyEntity({
@@ -18,6 +20,8 @@ final class BriefGlyphPropertyEntity {
     this.spellIconId = 0,
     this.spellName = '',
     this.localeSpellName = '',
+    this.spellDescription = '',
+    this.localeSpellDescription = '',
     this.textureFilename = '',
   });
 
@@ -45,6 +49,8 @@ final class BriefGlyphPropertyEntity {
           : (json['SpellIconID'] as num?)?.toInt() ?? 0,
       spellName: json['spellName']?.toString() ?? '',
       localeSpellName: json['localeSpellName']?.toString() ?? '',
+      spellDescription: json['spellDescription']?.toString() ?? '',
+      localeSpellDescription: json['localeSpellDescription']?.toString() ?? '',
       textureFilename: json['textureFilename']?.toString() ?? '',
     );
   }
@@ -57,6 +63,8 @@ final class BriefGlyphPropertyEntity {
     spellIconId,
     spellName,
     localeSpellName,
+    spellDescription,
+    localeSpellDescription,
     textureFilename,
   ]);
 
@@ -72,6 +80,8 @@ final class BriefGlyphPropertyEntity {
             spellIconId == other.spellIconId &&
             spellName == other.spellName &&
             localeSpellName == other.localeSpellName &&
+            spellDescription == other.spellDescription &&
+            localeSpellDescription == other.localeSpellDescription &&
             textureFilename == other.textureFilename;
   }
 
@@ -84,6 +94,8 @@ final class BriefGlyphPropertyEntity {
         'spellIconId: $spellIconId, '
         'spellName: $spellName, '
         'localeSpellName: $localeSpellName, '
+        'spellDescription: $spellDescription, '
+        'localeSpellDescription: $localeSpellDescription, '
         'textureFilename: $textureFilename'
         ')';
   }

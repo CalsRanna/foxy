@@ -46,6 +46,8 @@ class GlyphPropertyRepository
       'gp.SpellIconID',
       'sp.Name_lang_enUS as spellName',
       'sp.Name_lang_zhCN as localeSpellName',
+      'sp.Description_lang_enUS as spellDescription',
+      'sp.Description_lang_zhCN as localeSpellDescription',
       'si.TextureFilename as textureFilename',
     ];
     builder = builder.select(fields);

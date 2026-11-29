@@ -129,6 +129,14 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
             name: item.displaySpellName,
           ),
         ),
+        FoxyTableColumn.flex(
+          label: '法术描述',
+          cell: (_, item) => Text(
+            item.displaySpellDescription,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
         FoxyTableColumn.fixed(
           label: '雕文类型',
           width: 120,

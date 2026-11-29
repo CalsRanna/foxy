@@ -59,6 +59,71 @@ void main() {
       }
     },
   );
+
+  testWidgets(
+    'Shows spell description column after spell and falls back to enUS',
+    (tester) async {
+      final queries = <LaconicQuery>[];
+      GetIt.instance.registerSingleton<GlyphPropertyRepository>(
+        _GlyphPropertyRepository(
+          Laconic(
+            _ReadDriver(
+              rows: [
+                {
+                  'ID': 7,
+                  'SpellID': 12345,
+                  'spellName': 'Test Spell',
+                  'localeSpellName': '测试法术',
+                  'spellDescription': 'English description',
+                  'localeSpellDescription': '中文法术描述',
+                },
+                {
+                  'ID': 8,
+                  'SpellID': 12346,
+                  'spellName': 'Fallback Spell',
+                  'spellDescription': 'Fallback English description',
+                  'localeSpellDescription': '',
+                },
+              ],
+            ),
+            listen: queries.add,
+          ),
+        ),
+      );
+      GetIt.instance.registerFactory(GlyphPropertyListViewModel.new);
+
+      await tester.pumpWidget(
+        const ShadApp(home: Scaffold(body: GlyphPropertyListPage())),
+      );
+      await tester.pumpAndSettle();
+
+      final descriptionHeader = tester.getTopLeft(find.text('法术描述'));
+      expect(
+        descriptionHeader.dx,
+        greaterThan(tester.getTopLeft(find.text('法术')).dx),
+      );
+      expect(
+        descriptionHeader.dx,
+        lessThan(tester.getTopLeft(find.text('雕文类型')).dx),
+      );
+      expect(find.text('中文法术描述'), findsOneWidget);
+      expect(find.text('Fallback English description'), findsOneWidget);
+
+      final listQuery = queries.firstWhere(
+        (query) => !query.sql.contains('COUNT(*)'),
+      );
+      expect(
+        listQuery.sql,
+        contains(RegExp(r'Description_lang_enUS`?\s+as\s+`?spellDescription')),
+      );
+      expect(
+        listQuery.sql,
+        contains(
+          RegExp(r'Description_lang_zhCN`?\s+as\s+`?localeSpellDescription'),
+        ),
+      );
+    },
+  );
 }
 
 class _GlyphPropertyRepository extends GlyphPropertyRepository {
@@ -69,8 +134,16 @@ class _GlyphPropertyRepository extends GlyphPropertyRepository {
 }
 
 class _ReadDriver implements DatabaseDriver {
+  final List<Map<String, Object?>> rows;
+
   @override
   final SqlGrammar grammar = MysqlGrammar();
+
+  _ReadDriver({
+    this.rows = const [
+      {'ID': 7, 'SpellID': 12345, 'spellName': '测试法术'},
+    ],
+  });
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -79,11 +152,9 @@ class _ReadDriver implements DatabaseDriver {
   Future<List<LaconicResult>> select(
     String sql, [
     List<Object?> params = const [],
-  ]) async => [
-    LaconicResult.fromMap(
-      sql.contains('COUNT(*) as aggregate')
-          ? {'aggregate': 1}
-          : {'ID': 7, 'SpellID': 12345, 'spellName': '测试法术'},
-    ),
-  ];
+  ]) async => sql.contains('COUNT(*) as aggregate')
+      ? [
+          LaconicResult.fromMap({'aggregate': rows.length}),
+        ]
+      : rows.map(LaconicResult.fromMap).toList();
 }

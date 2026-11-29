@@ -5,6 +5,8 @@ part 'glyph_property_entity.g.dart';
 @FoxyBriefEntity()
 @FoxyBriefField.text('spellName')
 @FoxyBriefField.text('localeSpellName')
+@FoxyBriefField.text('spellDescription')
+@FoxyBriefField.text('localeSpellDescription')
 @FoxyBriefField.text('textureFilename')
 @FoxyFullEntity(table: 'foxy.dbc_glyph_properties')
 class GlyphPropertyEntity with _GlyphPropertyEntityMixin {
@@ -36,6 +38,11 @@ class GlyphPropertyEntity with _GlyphPropertyEntityMixin {
 }
 
 extension BriefGlyphPropertyEntityDisplay on BriefGlyphPropertyEntity {
+  /// Display spell description: zhCN when available, enUS otherwise.
+  String get displaySpellDescription => localeSpellDescription.isNotEmpty
+      ? localeSpellDescription
+      : spellDescription;
+
   /// Display spell name: zhCN when available, enUS otherwise.
   String get displaySpellName =>
       localeSpellName.isNotEmpty ? localeSpellName : spellName;
