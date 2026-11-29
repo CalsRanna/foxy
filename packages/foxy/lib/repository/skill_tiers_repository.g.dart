@@ -2,6 +2,24 @@
 
 part of 'skill_tiers_repository.dart';
 
+final class SkillTiersFilter {
+  final String id;
+
+  const SkillTiersFilter({this.id = ''});
+
+  factory SkillTiersFilter.fromJson(Map<String, dynamic> json) {
+    return SkillTiersFilter(id: json['id']?.toString() ?? '');
+  }
+
+  SkillTiersFilter copyWith({String? id}) {
+    return SkillTiersFilter(id: id ?? this.id);
+  }
+
+  Map<String, dynamic> toJson() {
+    return {'id': id};
+  }
+}
+
 mixin _SkillTiersRepositoryMixin on RepositoryMixin {
   String get _table => 'foxy.dbc_skill_tiers';
 

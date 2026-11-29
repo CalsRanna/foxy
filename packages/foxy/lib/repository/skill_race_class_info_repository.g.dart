@@ -5,7 +5,33 @@ part of 'skill_race_class_info_repository.dart';
 mixin _SkillRaceClassInfoRepositoryMixin on RepositoryMixin {
   String get _table => 'foxy.dbc_skill_race_class_info';
 
-  Future<void> destroySkillRaceClassInfo(int key) async {
+  Future<SkillRaceClassInfoKey> copySkillRaceClassInfo(
+    SkillRaceClassInfoKey key,
+  ) async {
+    final source = await getSkillRaceClassInfo(key);
+    if (source == null) {
+      throw RecordNotFoundException(
+        'foxy.dbc_skill_race_class_info record not found',
+      );
+    }
+    final blank = await createSkillRaceClassInfo(source.skillId);
+    final copied = source.copyWith(id: blank.id, skillId: blank.skillId);
+    await storeSkillRaceClassInfo(copied);
+    return SkillRaceClassInfoKey.fromEntity(copied);
+  }
+
+  Future<int> countSkillRaceClassInfos(int skillId) async {
+    return laconic.table(_table).where('`SkillID`', skillId).count();
+  }
+
+  Future<SkillRaceClassInfoEntity> createSkillRaceClassInfo(int skillId) async {
+    return SkillRaceClassInfoEntity(
+      skillId: skillId,
+      id: await nextMaxPlusOne(_table, '`ID`', where: {'`SkillID`': skillId}),
+    );
+  }
+
+  Future<void> destroySkillRaceClassInfo(SkillRaceClassInfoKey key) async {
     await _beforeDestroy(key);
     final deletedRows = await trackActivityWrite(
       _table,
@@ -19,42 +45,69 @@ mixin _SkillRaceClassInfoRepositoryMixin on RepositoryMixin {
     }
   }
 
-  Future<SkillRaceClassInfoEntity?> getSkillRaceClassInfo(int key) async {
+  Future<SkillRaceClassInfoEntity?> getSkillRaceClassInfo(
+    SkillRaceClassInfoKey key,
+  ) async {
     final results = await _whereKey(laconic.table(_table), key).limit(1).get();
     if (results.isEmpty) return null;
     return SkillRaceClassInfoEntity.fromJson(results.first.toMap());
   }
 
-  Future<int> storeSkillRaceClassInfo(
+  Future<List<BriefSkillRaceClassInfoEntity>> getBriefSkillRaceClassInfos(
+    int skillId, {
+    int page = 1,
+  }) async {
+    var offset = (page - 1) * kPageSize;
+    var builder = laconic.table(_table).select([
+      '`ID`',
+      '`SkillID`',
+      '`RaceMask`',
+      '`ClassMask`',
+      '`Flags`',
+      '`MinLevel`',
+      '`SkillTierID`',
+      '`SkillCostIndex`',
+    ]);
+    builder = builder.where('`SkillID`', skillId);
+    builder = builder.orderBy('`ID`').orderBy('`SkillID`');
+    builder = builder.limit(kPageSize).offset(offset);
+    final results = await builder.get();
+    return results
+        .map((e) => BriefSkillRaceClassInfoEntity.fromJson(e.toMap()))
+        .toList();
+  }
+
+  Future<void> storeSkillRaceClassInfo(
     SkillRaceClassInfoEntity skillRaceClassInfo,
   ) async {
-    if (skillRaceClassInfo.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
     await _beforeStore(skillRaceClassInfo);
     final json = prepareWriteJson(skillRaceClassInfo.toJson());
     try {
       await trackActivityWrite(
         _table,
-        afterKey: activityKey(skillRaceClassInfo.id),
+        afterKey: activityKey(
+          SkillRaceClassInfoKey.fromEntity(skillRaceClassInfo),
+        ),
         write: () => laconic.table(_table).insert([json]),
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
       final retried = skillRaceClassInfo.copyWith(
-        id: await nextMaxPlusOne(_table, '`ID`'),
+        id: await nextMaxPlusOne(
+          _table,
+          '`ID`',
+          where: {'`SkillID`': skillRaceClassInfo.skillId},
+        ),
       );
       try {
         await trackActivityWrite(
           _table,
-          afterKey: activityKey(retried.id),
+          afterKey: activityKey(SkillRaceClassInfoKey.fromEntity(retried)),
           write: () => laconic.table(_table).insert([
             prepareWriteJson(retried.toJson()),
           ]),
         );
-        return retried.id;
+        return;
       } catch (retryError) {
         if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
           throw DuplicateKeyException(
@@ -64,11 +117,10 @@ mixin _SkillRaceClassInfoRepositoryMixin on RepositoryMixin {
         rethrow;
       }
     }
-    return skillRaceClassInfo.id;
   }
 
   Future<void> updateSkillRaceClassInfo(
-    int originalKey,
+    SkillRaceClassInfoKey originalKey,
     SkillRaceClassInfoEntity skillRaceClassInfo,
   ) async {
     await _beforeUpdate(originalKey, skillRaceClassInfo);
@@ -79,7 +131,9 @@ mixin _SkillRaceClassInfoRepositoryMixin on RepositoryMixin {
       matchedRows = await trackActivityWrite(
         _table,
         beforeKey: activityKey(originalKey),
-        afterKey: activityKey(skillRaceClassInfo.id),
+        afterKey: activityKey(
+          SkillRaceClassInfoKey.fromEntity(skillRaceClassInfo),
+        ),
         columns: values.keys,
         write: () => _whereKey(laconic.table(_table), originalKey).update(json),
       );
@@ -98,20 +152,26 @@ mixin _SkillRaceClassInfoRepositoryMixin on RepositoryMixin {
     }
   }
 
-  Future<void> _beforeDestroy(int key) async {}
+  Future<void> _beforeDestroy(SkillRaceClassInfoKey key) async {}
 
   Future<void> _beforeStore(
     SkillRaceClassInfoEntity skillRaceClassInfo,
   ) async {}
 
   Future<void> _beforeUpdate(
-    int originalKey,
+    SkillRaceClassInfoKey originalKey,
     SkillRaceClassInfoEntity skillRaceClassInfo,
   ) async {}
 
-  Map<String, Object?> activityKey(int key) => {'ID': key};
+  Map<String, Object?> activityKey(SkillRaceClassInfoKey key) => {
+    'ID': key.id,
+    'SkillID': key.skillId,
+  };
 
-  QueryBuilder _whereKey(QueryBuilder builder, int key) {
-    return builder.where('`ID`', key);
+  QueryBuilder _whereKey(QueryBuilder builder, SkillRaceClassInfoKey key) {
+    var query = builder;
+    query = query.where('`ID`', key.id);
+    query = query.where('`SkillID`', key.skillId);
+    return query;
   }
 }

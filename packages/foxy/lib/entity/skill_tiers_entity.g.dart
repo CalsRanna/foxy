@@ -4,8 +4,18 @@ part of 'skill_tiers_entity.dart';
 
 final class BriefSkillTiersEntity {
   final int id;
+  final int value0;
+  final int value1;
+  final int value2;
+  final int value3;
 
-  const BriefSkillTiersEntity({this.id = 0});
+  const BriefSkillTiersEntity({
+    this.id = 0,
+    this.value0 = 0,
+    this.value1 = 0,
+    this.value2 = 0,
+    this.value3 = 0,
+  });
 
   factory BriefSkillTiersEntity.fromJson(Map<String, dynamic> json) {
     return BriefSkillTiersEntity(
@@ -14,24 +24,53 @@ final class BriefSkillTiersEntity {
           : json['ID'] == false
           ? 0
           : (json['ID'] as num?)?.toInt() ?? 0,
+      value0: json['Value0'] == true
+          ? 1
+          : json['Value0'] == false
+          ? 0
+          : (json['Value0'] as num?)?.toInt() ?? 0,
+      value1: json['Value1'] == true
+          ? 1
+          : json['Value1'] == false
+          ? 0
+          : (json['Value1'] as num?)?.toInt() ?? 0,
+      value2: json['Value2'] == true
+          ? 1
+          : json['Value2'] == false
+          ? 0
+          : (json['Value2'] as num?)?.toInt() ?? 0,
+      value3: json['Value3'] == true
+          ? 1
+          : json['Value3'] == false
+          ? 0
+          : (json['Value3'] as num?)?.toInt() ?? 0,
     );
   }
 
   @override
-  int get hashCode => Object.hashAll([id]);
+  int get hashCode => Object.hashAll([id, value0, value1, value2, value3]);
 
   int get key => id;
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        other is BriefSkillTiersEntity && id == other.id;
+        other is BriefSkillTiersEntity &&
+            id == other.id &&
+            value0 == other.value0 &&
+            value1 == other.value1 &&
+            value2 == other.value2 &&
+            value3 == other.value3;
   }
 
   @override
   String toString() {
     return 'BriefSkillTiersEntity('
-        'id: $id'
+        'id: $id, '
+        'value0: $value0, '
+        'value1: $value1, '
+        'value2: $value2, '
+        'value3: $value3'
         ')';
   }
 }

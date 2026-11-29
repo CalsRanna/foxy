@@ -12,10 +12,12 @@ class SkillRaceClassInfoEntity with _SkillRaceClassInfoEntityMixin {
   @FoxyFullField('ID', key: true)
   final int id;
 
+  @FoxyBriefField()
   @FoxyFieldMeaning.reference('技能', table: 'foxy.dbc_skill_line', column: 'ID')
-  @FoxyFullField('SkillID')
+  @FoxyFullField('SkillID', key: true)
   final int skillId;
 
+  @FoxyBriefField()
   @FoxyFieldMeaning.flags(
     '种族掩码',
     flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
@@ -23,6 +25,7 @@ class SkillRaceClassInfoEntity with _SkillRaceClassInfoEntityMixin {
   @FoxyFullField('RaceMask')
   final int raceMask;
 
+  @FoxyBriefField()
   @FoxyFieldMeaning.flags(
     '职业掩码',
     flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
@@ -30,12 +33,15 @@ class SkillRaceClassInfoEntity with _SkillRaceClassInfoEntityMixin {
   @FoxyFullField('ClassMask')
   final int classMask;
 
+  @FoxyBriefField()
   @FoxyFullField('Flags')
   final int flags;
 
+  @FoxyBriefField()
   @FoxyFullField('MinLevel')
   final int minLevel;
 
+  @FoxyBriefField()
   @FoxyFieldMeaning.reference(
     '技能等级',
     table: 'foxy.dbc_skill_tiers',
@@ -44,6 +50,12 @@ class SkillRaceClassInfoEntity with _SkillRaceClassInfoEntityMixin {
   @FoxyFullField('SkillTierID')
   final int skillTierId;
 
+  @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '技能成本',
+    table: 'foxy.dbc_skill_costs_data',
+    column: 'ID',
+  )
   @FoxyFullField('SkillCostIndex')
   final int skillCostIndex;
 

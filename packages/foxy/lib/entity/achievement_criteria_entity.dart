@@ -1,5 +1,6 @@
 import 'package:foxy_annotation/entity_annotations.dart';
 import 'package:foxy_annotation/semantic_annotations.dart';
+import 'package:foxy_game_definition/foxy_game_definition.dart';
 
 part 'achievement_criteria_entity.g.dart';
 
@@ -12,16 +13,18 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference('成就', table: 'foxy.dbc_achievement', column: 'ID')
-  @FoxyFullField('Achievement_ID')
+  @FoxyFullField('Achievement_ID', key: true)
   final int achievementId;
 
   @FoxyBriefField()
   @FoxyFullField('Type')
   final int type;
 
+  @FoxyBriefField()
   @FoxyFullField('Asset_ID')
   final int assetId;
 
+  @FoxyBriefField()
   @FoxyFullField('Quantity')
   final int quantity;
 
@@ -89,6 +92,10 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
   @FoxyFullField('Description_lang_Flags')
   final int descriptionLangFlags;
 
+  @FoxyFieldMeaning.flags(
+    '条件标志',
+    flags: AchievementConstants.achievementCriteriaFlagOptions,
+  )
   @FoxyFullField('Flags')
   final int flags;
 
@@ -101,6 +108,7 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
   @FoxyFullField('Timer_time')
   final int timerTime;
 
+  @FoxyBriefField()
   @FoxyFullField('Ui_order')
   final int uiOrder;
 

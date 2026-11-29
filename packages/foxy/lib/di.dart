@@ -6,6 +6,8 @@ import 'package:foxy/infrastructure/dbc/dbc_sync_util.dart';
 import 'package:foxy/repository/achievement_category_repository.dart';
 import 'package:foxy/repository/achievement_criteria_repository.dart';
 import 'package:foxy/repository/achievement_repository.dart';
+import 'package:foxy/repository/achievement_reward_locale_repository.dart';
+import 'package:foxy/repository/achievement_reward_repository.dart';
 import 'package:foxy/repository/activity_log_repository.dart';
 import 'package:foxy/repository/area_table_repository.dart';
 import 'package:foxy/repository/broadcast_text_repository.dart';
@@ -168,8 +170,10 @@ import 'package:foxy/use_case/gossip_menu/save_gossip_menu_option_use_case.dart'
 import 'package:foxy/use_case/gossip_menu/save_npc_text_use_case.dart';
 import 'package:foxy/use_case/locale/apply_database_locale_changes_use_case.dart';
 import 'package:foxy/use_case/mpq/mpq_export_use_case.dart';
+import 'package:foxy/view_model/achievement_criteria_linked_list_view_model.dart';
 import 'package:foxy/view_model/achievement_detail_view_model.dart';
 import 'package:foxy/view_model/achievement_list_view_model.dart';
+import 'package:foxy/view_model/achievement_reward_linked_detail_view_model.dart';
 import 'package:foxy/view_model/agent_view_model.dart';
 import 'package:foxy/view_model/area_table_detail_view_model.dart';
 import 'package:foxy/view_model/area_table_list_view_model.dart';
@@ -194,6 +198,8 @@ import 'package:foxy/view_model/currency_type_list_view_model.dart';
 import 'package:foxy/view_model/dashboard_read_view_model.dart';
 import 'package:foxy/view_model/disenchant_loot_template_detail_view_model.dart';
 import 'package:foxy/view_model/disenchant_loot_template_list_view_model.dart';
+import 'package:foxy/view_model/emote_text_data_detail_view_model.dart';
+import 'package:foxy/view_model/emote_text_data_list_view_model.dart';
 import 'package:foxy/view_model/emote_text_detail_view_model.dart';
 import 'package:foxy/view_model/emote_text_list_view_model.dart';
 import 'package:foxy/view_model/feature_state_view_model.dart';
@@ -260,6 +266,7 @@ import 'package:foxy/view_model/setup_status_view_model.dart';
 import 'package:foxy/view_model/skill_line_ability_linked_list_view_model.dart';
 import 'package:foxy/view_model/skill_line_detail_view_model.dart';
 import 'package:foxy/view_model/skill_line_list_view_model.dart';
+import 'package:foxy/view_model/skill_race_class_info_linked_list_view_model.dart';
 import 'package:foxy/view_model/skinning_loot_template_linked_list_view_model.dart';
 import 'package:foxy/view_model/smart_script_detail_view_model.dart';
 import 'package:foxy/view_model/smart_script_list_view_model.dart';
@@ -464,6 +471,8 @@ class DI {
     _instance.registerFactory(() => AreaTableDetailViewModel());
     _instance.registerFactory(() => EmoteTextListViewModel());
     _instance.registerFactory(() => EmoteTextDetailViewModel());
+    _instance.registerFactory(() => EmoteTextDataListViewModel());
+    _instance.registerFactory(() => EmoteTextDataDetailViewModel());
     _instance.registerFactory(() => QuestFactionRewardListViewModel());
     _instance.registerFactory(() => QuestFactionRewardDetailViewModel());
     _instance.registerFactory(() => QuestSortListViewModel());
@@ -488,6 +497,7 @@ class DI {
     _instance.registerFactory(() => SkillLineListViewModel());
     _instance.registerFactory(() => SkillLineDetailViewModel());
     _instance.registerFactory(() => SkillLineAbilityLinkedListViewModel());
+    _instance.registerFactory(() => SkillRaceClassInfoLinkedListViewModel());
     _instance.registerFactory(() => CurrencyTypeListViewModel());
     _instance.registerFactory(() => CurrencyTypeDetailViewModel());
     _instance.registerFactory(() => ScalingStatValueListViewModel());
@@ -496,12 +506,16 @@ class DI {
     _instance.registerFactory(() => ItemSetDetailViewModel());
     _instance.registerFactory(() => AchievementListViewModel());
     _instance.registerFactory(() => AchievementDetailViewModel());
+    _instance.registerFactory(() => AchievementCriteriaLinkedListViewModel());
+    _instance.registerFactory(() => AchievementRewardLinkedDetailViewModel());
   }
 
   static void _registerRepositories() {
     _instance.registerLazySingleton(() => AchievementRepository());
     _instance.registerLazySingleton(() => AchievementCategoryRepository());
     _instance.registerLazySingleton(() => AchievementCriteriaRepository());
+    _instance.registerLazySingleton(() => AchievementRewardRepository());
+    _instance.registerLazySingleton(() => AchievementRewardLocaleRepository());
     _instance.registerLazySingleton(() => ActivityLogRepository());
     _instance.registerLazySingleton(() => AreaTableRepository());
     _instance.registerLazySingleton(() => BroadcastTextRepository());

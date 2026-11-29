@@ -35,7 +35,8 @@ class SkillLineView extends StatelessWidget {
     );
     final skillCostsIdInput = FoxyFormItem(
       label: '成本',
-      child: FoxyNumberInput<int>(
+      child: FoxyEntityPicker(
+        delegate: FoxyEntityPickerDelegates.skillCostsData,
         placeholder: 'SkillCostsID',
         controller: viewModel.skillCostsIdController,
       ),

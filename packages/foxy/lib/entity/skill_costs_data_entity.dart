@@ -10,15 +10,19 @@ class SkillCostsDataEntity with _SkillCostsDataEntityMixin {
   @FoxyFullField('ID', key: true)
   final int id;
 
+  @FoxyBriefField()
   @FoxyFullField('SkillCostsID')
   final int skillCostsId;
 
+  @FoxyBriefField()
   @FoxyFullField('Cost0')
   final int cost0;
 
+  @FoxyBriefField()
   @FoxyFullField('Cost1')
   final int cost1;
 
+  @FoxyBriefField()
   @FoxyFullField('Cost2')
   final int cost2;
 

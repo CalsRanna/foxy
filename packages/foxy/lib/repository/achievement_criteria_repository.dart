@@ -1,6 +1,5 @@
 import 'package:foxy/entity/achievement_criteria_entity.dart';
 import 'package:foxy/infrastructure/database/mysql_error_util.dart';
-import 'package:foxy/infrastructure/database/parse_util.dart';
 import 'package:foxy/model/dbc/dbc_locale.dart';
 import 'package:foxy/repository/dbc_locale_repository_mixin.dart';
 import 'package:foxy/repository/repository_mixin.dart';
@@ -9,11 +8,7 @@ import 'package:laconic/laconic.dart';
 
 part 'achievement_criteria_repository.g.dart';
 
-@FoxyRepository()
-@FoxyFilter.text('id')
-@FoxyFilter.text('achievementId')
-@FoxyFilter.text('type')
-@FoxyFilter.text('description')
+@FoxyRepository(linkKey: ['achievementId'])
 class AchievementCriteriaRepository
     with
         RepositoryMixin,
@@ -22,21 +17,29 @@ class AchievementCriteriaRepository
   @override
   String get dbcLocaleTableName => _table;
 
-  Future<int> copyAchievementCriterion(int key) async {
+  @override
+  Future<AchievementCriteriaKey> copyAchievementCriteria(
+    AchievementCriteriaKey key,
+  ) async {
     final source = await getAchievementCriteria(key);
     if (source == null) {
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await _getNextId());
     await storeAchievementCriteria(copied);
-    return copied.id;
+    return AchievementCriteriaKey.fromEntity(copied);
   }
 
-  Future<int> countAchievementCriteria({AchievementCriteriaFilter? filter}) =>
-      _applyFilter(laconic.table(_table), filter).count();
+  Future<int> countAllAchievementCriteria() => laconic.table(_table).count();
 
-  Future<AchievementCriteriaEntity> createAchievementCriterion() async {
-    return AchievementCriteriaEntity(id: await _getNextId());
+  @override
+  Future<AchievementCriteriaEntity> createAchievementCriteria(
+    int achievementId,
+  ) async {
+    return AchievementCriteriaEntity(
+      id: await _getNextId(),
+      achievementId: achievementId,
+    );
   }
 
   Future<List<AchievementCriteriaEntity>> getAllAchievementCriteria() async {
@@ -46,47 +49,31 @@ class AchievementCriteriaRepository
         .toList();
   }
 
-  Future<List<BriefAchievementCriteriaEntity>> getBriefAchievementCriteria({
+  @override
+  Future<List<BriefAchievementCriteriaEntity>> getBriefAchievementCriterias(
+    int achievementId, {
     int page = 1,
-    AchievementCriteriaFilter? filter,
   }) async {
-    var builder = _applyFilter(laconic.table(_table), filter);
-    builder = builder
-        .select(['ID', 'Achievement_ID', 'Type', 'Description_lang_zhCN'])
+    final rows = await laconic
+        .table(_table)
+        .select([
+          'ID',
+          'Achievement_ID',
+          'Type',
+          'Asset_ID',
+          'Quantity',
+          'Description_lang_zhCN',
+          'Ui_order',
+        ])
+        .where('Achievement_ID', achievementId)
+        .orderBy('Ui_order')
         .orderBy('ID')
         .limit(kPageSize)
-        .offset((page - 1) * kPageSize);
-    final rows = await builder.get();
+        .offset((page - 1) * kPageSize)
+        .get();
     return rows
         .map((row) => BriefAchievementCriteriaEntity.fromJson(row.toMap()))
         .toList();
-  }
-
-  QueryBuilder _applyFilter(
-    QueryBuilder builder,
-    AchievementCriteriaFilter? filter,
-  ) {
-    if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
-    }
-    if (filter.achievementId.isNotEmpty) {
-      builder = builder.where(
-        'Achievement_ID',
-        int.tryParse(filter.achievementId) ?? 0,
-      );
-    }
-    if (filter.type.isNotEmpty) {
-      builder = builder.where('Type', int.tryParse(filter.type) ?? 0);
-    }
-    if (filter.description.isNotEmpty) {
-      builder = builder.where(
-        'Description_lang_zhCN',
-        '%${ParseUtil.escapeLike(filter.description)}%',
-        comparator: 'like',
-      );
-    }
-    return builder;
   }
 
   Future<int> _getNextId() async {

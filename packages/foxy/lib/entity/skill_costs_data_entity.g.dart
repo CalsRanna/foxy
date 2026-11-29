@@ -4,8 +4,18 @@ part of 'skill_costs_data_entity.dart';
 
 final class BriefSkillCostsDataEntity {
   final int id;
+  final int skillCostsId;
+  final int cost0;
+  final int cost1;
+  final int cost2;
 
-  const BriefSkillCostsDataEntity({this.id = 0});
+  const BriefSkillCostsDataEntity({
+    this.id = 0,
+    this.skillCostsId = 0,
+    this.cost0 = 0,
+    this.cost1 = 0,
+    this.cost2 = 0,
+  });
 
   factory BriefSkillCostsDataEntity.fromJson(Map<String, dynamic> json) {
     return BriefSkillCostsDataEntity(
@@ -14,24 +24,53 @@ final class BriefSkillCostsDataEntity {
           : json['ID'] == false
           ? 0
           : (json['ID'] as num?)?.toInt() ?? 0,
+      skillCostsId: json['SkillCostsID'] == true
+          ? 1
+          : json['SkillCostsID'] == false
+          ? 0
+          : (json['SkillCostsID'] as num?)?.toInt() ?? 0,
+      cost0: json['Cost0'] == true
+          ? 1
+          : json['Cost0'] == false
+          ? 0
+          : (json['Cost0'] as num?)?.toInt() ?? 0,
+      cost1: json['Cost1'] == true
+          ? 1
+          : json['Cost1'] == false
+          ? 0
+          : (json['Cost1'] as num?)?.toInt() ?? 0,
+      cost2: json['Cost2'] == true
+          ? 1
+          : json['Cost2'] == false
+          ? 0
+          : (json['Cost2'] as num?)?.toInt() ?? 0,
     );
   }
 
   @override
-  int get hashCode => Object.hashAll([id]);
+  int get hashCode => Object.hashAll([id, skillCostsId, cost0, cost1, cost2]);
 
   int get key => id;
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        other is BriefSkillCostsDataEntity && id == other.id;
+        other is BriefSkillCostsDataEntity &&
+            id == other.id &&
+            skillCostsId == other.skillCostsId &&
+            cost0 == other.cost0 &&
+            cost1 == other.cost1 &&
+            cost2 == other.cost2;
   }
 
   @override
   String toString() {
     return 'BriefSkillCostsDataEntity('
-        'id: $id'
+        'id: $id, '
+        'skillCostsId: $skillCostsId, '
+        'cost0: $cost0, '
+        'cost1: $cost1, '
+        'cost2: $cost2'
         ')';
   }
 }

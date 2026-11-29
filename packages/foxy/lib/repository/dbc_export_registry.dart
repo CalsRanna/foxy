@@ -223,7 +223,7 @@ class DbcExportRegistry {
       ),
       'dbc_achievement_criteria': DbcExportDelegate.typed(
         load: achievementCriteria.getAllAchievementCriteria,
-        count: () => achievementCriteria.countAchievementCriteria(),
+        count: () => achievementCriteria.countAllAchievementCriteria(),
         toJson: (entity) => entity.toJson(),
       ),
       'dbc_area_table': DbcExportDelegate.typed(
@@ -468,7 +468,7 @@ class DbcExportRegistry {
       ),
       'dbc_skill_race_class_info': DbcExportDelegate.typed(
         load: skillRaceClassInfo.getSkillRaceClassInfos,
-        count: () => skillRaceClassInfo.countSkillRaceClassInfos(),
+        count: () => skillRaceClassInfo.countAllSkillRaceClassInfos(),
         toJson: (entity) => entity.toJson(),
       ),
       'dbc_sound_ambience': DbcExportDelegate.typed(

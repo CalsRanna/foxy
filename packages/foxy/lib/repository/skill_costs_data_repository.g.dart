@@ -2,6 +2,24 @@
 
 part of 'skill_costs_data_repository.dart';
 
+final class SkillCostsDataFilter {
+  final String id;
+
+  const SkillCostsDataFilter({this.id = ''});
+
+  factory SkillCostsDataFilter.fromJson(Map<String, dynamic> json) {
+    return SkillCostsDataFilter(id: json['id']?.toString() ?? '');
+  }
+
+  SkillCostsDataFilter copyWith({String? id}) {
+    return SkillCostsDataFilter(id: id ?? this.id);
+  }
+
+  Map<String, dynamic> toJson() {
+    return {'id': id};
+  }
+}
+
 mixin _SkillCostsDataRepositoryMixin on RepositoryMixin {
   String get _table => 'foxy.dbc_skill_costs_data';
 

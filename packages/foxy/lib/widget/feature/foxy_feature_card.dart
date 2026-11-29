@@ -37,6 +37,7 @@ class FoxyFeatureCard extends StatefulWidget {
     'flame': LucideIcons.flame,
     'wandSparkles': LucideIcons.wandSparkles,
     'messageSquareText': LucideIcons.messageSquareText,
+    'messageSquareQuote': LucideIcons.messageSquareQuote,
   };
 
   final FeatureEntity feature;

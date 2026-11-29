@@ -4,8 +4,24 @@ part of 'skill_race_class_info_entity.dart';
 
 final class BriefSkillRaceClassInfoEntity {
   final int id;
+  final int skillId;
+  final int raceMask;
+  final int classMask;
+  final int flags;
+  final int minLevel;
+  final int skillTierId;
+  final int skillCostIndex;
 
-  const BriefSkillRaceClassInfoEntity({this.id = 0});
+  const BriefSkillRaceClassInfoEntity({
+    this.id = 0,
+    this.skillId = 0,
+    this.raceMask = 0,
+    this.classMask = 0,
+    this.flags = 0,
+    this.minLevel = 0,
+    this.skillTierId = 0,
+    this.skillCostIndex = 0,
+  });
 
   factory BriefSkillRaceClassInfoEntity.fromJson(Map<String, dynamic> json) {
     return BriefSkillRaceClassInfoEntity(
@@ -14,24 +30,115 @@ final class BriefSkillRaceClassInfoEntity {
           : json['ID'] == false
           ? 0
           : (json['ID'] as num?)?.toInt() ?? 0,
+      skillId: json['SkillID'] == true
+          ? 1
+          : json['SkillID'] == false
+          ? 0
+          : (json['SkillID'] as num?)?.toInt() ?? 0,
+      raceMask: json['RaceMask'] == true
+          ? 1
+          : json['RaceMask'] == false
+          ? 0
+          : (json['RaceMask'] as num?)?.toInt() ?? 0,
+      classMask: json['ClassMask'] == true
+          ? 1
+          : json['ClassMask'] == false
+          ? 0
+          : (json['ClassMask'] as num?)?.toInt() ?? 0,
+      flags: json['Flags'] == true
+          ? 1
+          : json['Flags'] == false
+          ? 0
+          : (json['Flags'] as num?)?.toInt() ?? 0,
+      minLevel: json['MinLevel'] == true
+          ? 1
+          : json['MinLevel'] == false
+          ? 0
+          : (json['MinLevel'] as num?)?.toInt() ?? 0,
+      skillTierId: json['SkillTierID'] == true
+          ? 1
+          : json['SkillTierID'] == false
+          ? 0
+          : (json['SkillTierID'] as num?)?.toInt() ?? 0,
+      skillCostIndex: json['SkillCostIndex'] == true
+          ? 1
+          : json['SkillCostIndex'] == false
+          ? 0
+          : (json['SkillCostIndex'] as num?)?.toInt() ?? 0,
     );
   }
 
   @override
-  int get hashCode => Object.hashAll([id]);
+  int get hashCode => Object.hashAll([
+    id,
+    skillId,
+    raceMask,
+    classMask,
+    flags,
+    minLevel,
+    skillTierId,
+    skillCostIndex,
+  ]);
 
-  int get key => id;
+  SkillRaceClassInfoKey get key {
+    return SkillRaceClassInfoKey(id: id, skillId: skillId);
+  }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        other is BriefSkillRaceClassInfoEntity && id == other.id;
+        other is BriefSkillRaceClassInfoEntity &&
+            id == other.id &&
+            skillId == other.skillId &&
+            raceMask == other.raceMask &&
+            classMask == other.classMask &&
+            flags == other.flags &&
+            minLevel == other.minLevel &&
+            skillTierId == other.skillTierId &&
+            skillCostIndex == other.skillCostIndex;
   }
 
   @override
   String toString() {
     return 'BriefSkillRaceClassInfoEntity('
-        'id: $id'
+        'id: $id, '
+        'skillId: $skillId, '
+        'raceMask: $raceMask, '
+        'classMask: $classMask, '
+        'flags: $flags, '
+        'minLevel: $minLevel, '
+        'skillTierId: $skillTierId, '
+        'skillCostIndex: $skillCostIndex'
+        ')';
+  }
+}
+
+final class SkillRaceClassInfoKey {
+  final int id;
+  final int skillId;
+
+  const SkillRaceClassInfoKey({required this.id, required this.skillId});
+
+  factory SkillRaceClassInfoKey.fromEntity(SkillRaceClassInfoEntity entity) {
+    return SkillRaceClassInfoKey(id: entity.id, skillId: entity.skillId);
+  }
+
+  @override
+  int get hashCode => Object.hashAll([id, skillId]);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is SkillRaceClassInfoKey &&
+            id == other.id &&
+            skillId == other.skillId;
+  }
+
+  @override
+  String toString() {
+    return 'SkillRaceClassInfoKey('
+        'id: $id, '
+        'skillId: $skillId'
         ')';
   }
 }

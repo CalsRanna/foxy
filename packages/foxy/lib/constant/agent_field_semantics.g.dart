@@ -4,6 +4,35 @@ part of 'agent_field_semantics.dart';
 
 abstract final class AgentFieldSemantics {
   static const values = <String, Map<String, ColumnSemantics>>{
+    'achievement_reward': {
+      'ID': ColumnSemantics.reference(
+        label: '成就',
+        reference: ColumnReference(table: 'foxy.dbc_achievement', column: 'ID'),
+      ),
+      'ItemID': ColumnSemantics.reference(
+        label: '物品',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'MailTemplateID': ColumnSemantics.reference(
+        label: '邮件模板',
+        reference: ColumnReference(
+          table: 'foxy.dbc_mail_template',
+          column: 'ID',
+        ),
+      ),
+      'Sender': ColumnSemantics.reference(
+        label: '发件生物',
+        reference: ColumnReference(table: 'creature_template', column: 'entry'),
+      ),
+      'TitleA': ColumnSemantics.reference(
+        label: '联盟称号',
+        reference: ColumnReference(table: 'foxy.dbc_char_titles', column: 'ID'),
+      ),
+      'TitleH': ColumnSemantics.reference(
+        label: '部落称号',
+        reference: ColumnReference(table: 'foxy.dbc_char_titles', column: 'ID'),
+      ),
+    },
     'broadcast_text': {
       'LanguageID': ColumnSemantics.enumValues(
         label: '语言',
@@ -948,6 +977,17 @@ abstract final class AgentFieldSemantics {
       'Achievement_ID': ColumnSemantics.reference(
         label: '成就',
         reference: ColumnReference(table: 'foxy.dbc_achievement', column: 'ID'),
+      ),
+      'Flags': ColumnSemantics.flags(
+        label: '条件标志',
+        flags: [
+          ColumnFlag(value: 1, label: '显示进度条'),
+          ColumnFlag(value: 2, label: '隐藏'),
+          ColumnFlag(value: 4, label: '不满足即失败'),
+          ColumnFlag(value: 8, label: '开始时重置'),
+          ColumnFlag(value: 16, label: '日期显示'),
+          ColumnFlag(value: 32, label: '金钱格式'),
+        ],
       ),
     },
     'foxy.dbc_area_table': {
@@ -2336,6 +2376,13 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 512, label: '血精灵'),
           ColumnFlag(value: 1024, label: '德莱尼'),
         ],
+      ),
+      'SkillCostIndex': ColumnSemantics.reference(
+        label: '技能成本',
+        reference: ColumnReference(
+          table: 'foxy.dbc_skill_costs_data',
+          column: 'ID',
+        ),
       ),
       'SkillID': ColumnSemantics.reference(
         label: '技能',

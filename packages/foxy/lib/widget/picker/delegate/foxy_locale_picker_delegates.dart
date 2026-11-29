@@ -1,4 +1,5 @@
 import 'package:foxy/constant/dbc_locale_fields.dart';
+import 'package:foxy/entity/achievement_reward_locale_entity.dart';
 import 'package:foxy/entity/creature_template_locale_entity.dart';
 import 'package:foxy/entity/game_object_template_locale_entity.dart';
 import 'package:foxy/entity/gossip_menu_option_entity.dart';
@@ -17,6 +18,7 @@ import 'package:foxy/model/locale/foxy_locale_editor_delegate.dart';
 import 'package:foxy/repository/achievement_category_repository.dart';
 import 'package:foxy/repository/achievement_criteria_repository.dart';
 import 'package:foxy/repository/achievement_repository.dart';
+import 'package:foxy/repository/achievement_reward_locale_repository.dart';
 import 'package:foxy/repository/area_table_repository.dart';
 import 'package:foxy/repository/char_title_repository.dart';
 import 'package:foxy/repository/creature_template_locale_repository.dart';
@@ -57,6 +59,12 @@ import 'package:get_it/get_it.dart';
 /// so call sites stay unchanged.
 class FoxyLocalePickerDelegates {
   static final instance = FoxyLocalePickerDelegates._();
+
+  static DatabaseLocaleEditorDelegate get achievementRewardBody =>
+      instance._achievementRewardBody;
+
+  static DatabaseLocaleEditorDelegate get achievementRewardSubject =>
+      instance._achievementRewardSubject;
 
   static DatabaseLocaleEditorDelegate get creatureTemplateName =>
       instance._creatureTemplateName;
@@ -212,6 +220,11 @@ class FoxyLocalePickerDelegates {
 
   static ApplyDatabaseLocaleChangesUseCase get _applyDatabaseLocaleChanges =>
       GetIt.instance.get<ApplyDatabaseLocaleChangesUseCase>();
+  late final _achievementRewardSubject = _achievementRewardField(
+    'subject',
+    '邮件主题',
+  );
+  late final _achievementRewardBody = _achievementRewardField('text', '邮件正文');
   late final _creatureTemplateName = _creatureTemplateField('name', '名称');
 
   late final _creatureTemplateTitle = _creatureTemplateField('title', '称号');
@@ -1596,5 +1609,80 @@ class FoxyLocalePickerDelegates {
           .toList(),
       updates: updates,
     );
+  }
+
+  static DatabaseLocaleEditorDelegate _achievementRewardField(
+    String field,
+    String label,
+  ) {
+    return DatabaseLocaleEditorDelegate(
+      fields: ['locale', field],
+      fieldLabels: ['语言', label],
+      onLoad: _loadAchievementRewardLocaleRows,
+      onSave: (entry, changes) async {
+        final repo = GetIt.instance.get<AchievementRewardLocaleRepository>();
+        final creations = <AchievementRewardLocaleEntity>[];
+        final updates =
+            <AchievementRewardLocaleKey, AchievementRewardLocaleEntity>{};
+        for (final row in changes.rows) {
+          final d = row.values;
+          final originalLocale = row.originalLocale;
+          if (originalLocale == null) {
+            creations.add(
+              AchievementRewardLocaleEntity(
+                id: entry,
+                locale: d['locale'] ?? '',
+                subject: field == 'subject' ? (d['subject'] ?? '') : '',
+                text: field == 'text' ? (d['text'] ?? '') : '',
+              ),
+            );
+            continue;
+          }
+          final originalKey = AchievementRewardLocaleKey(
+            id: entry,
+            locale: originalLocale,
+          );
+          final existing = await repo.getAchievementRewardLocale(originalKey);
+          if (existing == null) {
+            throw RecordNotFoundException('record not found');
+          }
+          updates[originalKey] = existing.copyWith(
+            locale: d['locale'] ?? '',
+            subject: field == 'subject' ? (d['subject'] ?? '') : null,
+            text: field == 'text' ? (d['text'] ?? '') : null,
+          );
+        }
+        await _applyDatabaseLocaleChanges.execute(
+          destroy: repo.destroyAchievementRewardLocale,
+          update: repo.updateAchievementRewardLocale,
+          store: repo.storeAchievementRewardLocale,
+          creations: creations,
+          deletions: changes.deletedLocales
+              .map(
+                (locale) =>
+                    AchievementRewardLocaleKey(id: entry, locale: locale),
+              )
+              .toList(),
+          updates: updates,
+        );
+      },
+    );
+  }
+
+  static Future<List<DatabaseLocaleRow>> _loadAchievementRewardLocaleRows(
+    int id,
+  ) async {
+    final rows = await GetIt.instance
+        .get<AchievementRewardLocaleRepository>()
+        .getAchievementRewardLocales(id);
+    return rows
+        .map(
+          (row) => DatabaseLocaleRow.persisted({
+            'locale': row.locale,
+            'subject': row.subject,
+            'text': row.text,
+          }),
+        )
+        .toList();
   }
 }

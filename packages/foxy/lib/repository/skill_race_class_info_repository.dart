@@ -6,15 +6,15 @@ import 'package:laconic/laconic.dart';
 
 part 'skill_race_class_info_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(linkKey: ['skillId'])
 class SkillRaceClassInfoRepository
     with RepositoryMixin, _SkillRaceClassInfoRepositoryMixin {
-  Future<int> countSkillRaceClassInfos() async {
+  Future<int> countAllSkillRaceClassInfos() async {
     return laconic.table(_table).count();
   }
 
   Future<List<SkillRaceClassInfoEntity>> getSkillRaceClassInfos() async {
-    final rows = await laconic.table(_table).get();
+    final rows = await laconic.table(_table).orderBy('ID').get();
     return rows
         .map((row) => SkillRaceClassInfoEntity.fromJson(row.toMap()))
         .toList();

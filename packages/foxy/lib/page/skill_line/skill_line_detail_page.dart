@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/page/skill_line/skill_line_ability_view.dart';
 import 'package:foxy/page/skill_line/skill_line_view.dart';
+import 'package:foxy/page/skill_line/skill_race_class_info_view.dart';
 import 'package:foxy/view_model/skill_line_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
@@ -18,6 +19,11 @@ class SkillLineDetailPage extends StatefulWidget {
 
   @override
   State<SkillLineDetailPage> createState() => _SkillLineDetailPageState();
+
+  static Set<int> disabledTabIndexes(int? id, int tabCount) {
+    if (id != null && id > 0) return const {};
+    return {for (var index = 1; index < tabCount; index++) index};
+  }
 }
 
 class _SkillLineDetailPageState extends State<SkillLineDetailPage> {
@@ -25,6 +31,7 @@ class _SkillLineDetailPageState extends State<SkillLineDetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    const tabs = [Text('基本信息'), Text('技能能力'), Text('种族职业')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
@@ -35,7 +42,7 @@ class _SkillLineDetailPageState extends State<SkillLineDetailPage> {
           recordName: viewModel.entity.value?.displayNameLangZhCN,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('基本信息'), Text('技能能力')],
+            tabs: tabs,
             contents: [
               SkillLineView(viewModel: viewModel),
               SingleChildScrollView(
@@ -45,8 +52,18 @@ class _SkillLineDetailPageState extends State<SkillLineDetailPage> {
                   skillLineId: skillLineId,
                 ),
               ),
+              SingleChildScrollView(
+                padding: const EdgeInsets.only(bottom: 24),
+                child: SkillRaceClassInfoView(
+                  key: ValueKey('race-class-$skillLineId'),
+                  skillLineId: skillLineId,
+                ),
+              ),
             ],
-            disabledIndexes: key == null ? const {1} : const {},
+            disabledIndexes: SkillLineDetailPage.disabledTabIndexes(
+              key,
+              tabs.length,
+            ),
           ),
         );
       },

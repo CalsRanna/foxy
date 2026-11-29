@@ -53,8 +53,10 @@ import 'package:foxy/entity/quest_info_entity.dart';
 import 'package:foxy/entity/quest_template_entity.dart';
 import 'package:foxy/entity/reference_loot_template_entity.dart';
 import 'package:foxy/entity/scaling_stat_distribution_entity.dart';
+import 'package:foxy/entity/skill_costs_data_entity.dart';
 import 'package:foxy/entity/skill_line_category_entity.dart';
 import 'package:foxy/entity/skill_line_entity.dart';
+import 'package:foxy/entity/skill_tiers_entity.dart';
 import 'package:foxy/entity/skinning_loot_template_entity.dart';
 import 'package:foxy/entity/sound_ambience_entity.dart';
 import 'package:foxy/entity/sound_provider_preferences_entity.dart';
@@ -125,8 +127,10 @@ import 'package:foxy/repository/quest_info_repository.dart';
 import 'package:foxy/repository/quest_template_repository.dart';
 import 'package:foxy/repository/reference_loot_template_repository.dart';
 import 'package:foxy/repository/scaling_stat_distribution_repository.dart';
+import 'package:foxy/repository/skill_costs_data_repository.dart';
 import 'package:foxy/repository/skill_line_category_repository.dart';
 import 'package:foxy/repository/skill_line_repository.dart';
+import 'package:foxy/repository/skill_tiers_repository.dart';
 import 'package:foxy/repository/skinning_loot_template_repository.dart';
 import 'package:foxy/repository/sound_ambience_repository.dart';
 import 'package:foxy/repository/sound_provider_preferences_repository.dart';
@@ -291,10 +295,14 @@ class FoxyEntityPickerDelegates {
   static FoxyEntityPickerDelegate<BriefScalingStatDistributionEntity>
   get scalingStatDistribution => instance._scalingStatDistribution;
 
+  static FoxyEntityPickerDelegate<BriefSkillCostsDataEntity>
+  get skillCostsData => instance._skillCostsData;
   static FoxyEntityPickerDelegate<BriefSkillLineEntity> get skillLine =>
       instance._skillLine;
   static FoxyEntityPickerDelegate<BriefSkillLineCategoryEntity>
   get skillLineCategory => instance._skillLineCategory;
+  static FoxyEntityPickerDelegate<BriefSkillTiersEntity> get skillTiers =>
+      instance._skillTiers;
 
   static FoxyEntityPickerDelegate<BriefSkinningLootTemplateEntity>
   get skinningLoot => instance._skinningLoot;
@@ -2963,6 +2971,67 @@ class FoxyEntityPickerDelegates {
         ),
     count: (v) => GetIt.instance.get<SpellRangeRepository>().countSpellRanges(
       filter: SpellRangeFilter(id: v[0], name: v[1]),
+    ),
+  );
+
+  late final _skillCostsData =
+      FoxyEntityPickerDelegate<BriefSkillCostsDataEntity>(
+        title: '技能成本',
+        errorLabel: '搜索技能成本失败',
+        filters: const [FoxyEntityPickerFilter('编号')],
+        columns: [
+          FoxyEntityPickerColumn(
+            header: '编号',
+            width: 120,
+            text: (BriefSkillCostsDataEntity t) => t.id.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '成本 ID',
+            width: 120,
+            text: (BriefSkillCostsDataEntity t) => t.skillCostsId.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '成本 0 / 1 / 2',
+            text: (BriefSkillCostsDataEntity t) =>
+                '${t.cost0} / ${t.cost1} / ${t.cost2}',
+          ),
+        ],
+        idOf: (BriefSkillCostsDataEntity t) => t.id,
+        fetch: (page, v) => GetIt.instance
+            .get<SkillCostsDataRepository>()
+            .getBriefSkillCostsDatas(
+              filter: SkillCostsDataFilter(id: v[0]),
+              page: page,
+            ),
+        count: (v) => GetIt.instance
+            .get<SkillCostsDataRepository>()
+            .countSkillCostsDatas(filter: SkillCostsDataFilter(id: v[0])),
+      );
+
+  late final _skillTiers = FoxyEntityPickerDelegate<BriefSkillTiersEntity>(
+    title: '技能等级',
+    errorLabel: '搜索技能等级失败',
+    filters: const [FoxyEntityPickerFilter('编号')],
+    columns: [
+      FoxyEntityPickerColumn(
+        header: '编号',
+        width: 120,
+        text: (BriefSkillTiersEntity t) => t.id.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '等级上限 (0–3)',
+        text: (BriefSkillTiersEntity t) =>
+            '${t.value0} / ${t.value1} / ${t.value2} / ${t.value3}',
+      ),
+    ],
+    idOf: (BriefSkillTiersEntity t) => t.id,
+    fetch: (page, v) =>
+        GetIt.instance.get<SkillTiersRepository>().getBriefSkillTiers(
+          filter: SkillTiersFilter(id: v[0]),
+          page: page,
+        ),
+    count: (v) => GetIt.instance.get<SkillTiersRepository>().countAllSkillTiers(
+      filter: SkillTiersFilter(id: v[0]),
     ),
   );
 

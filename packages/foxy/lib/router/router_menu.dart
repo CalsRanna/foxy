@@ -41,7 +41,8 @@ enum RouterMenu {
   spellGroup(label: '法术组列表', icon: LucideIcons.boxes),
   disenchantLootTemplate(label: '分解掉落列表', icon: LucideIcons.flame),
   itemEnchantmentTemplate(label: '随机附魔列表', icon: LucideIcons.wandSparkles),
-  npcText(label: 'NPC 文本列表', icon: LucideIcons.messageSquareText);
+  npcText(label: 'NPC 文本列表', icon: LucideIcons.messageSquareText),
+  emoteTextData(label: '表情文本数据列表', icon: LucideIcons.messageSquareQuote);
 
   final String label;
   final IconData icon;
@@ -93,6 +94,7 @@ enum RouterMenu {
       RouterMenu.itemEnchantmentTemplate =>
         const ItemEnchantmentTemplateListRoute(),
       RouterMenu.npcText => const NpcTextListRoute(),
+      RouterMenu.emoteTextData => const EmoteTextDataListRoute(),
     };
   }
 

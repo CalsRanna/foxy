@@ -1,6 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
+import 'package:foxy/page/achievement/achievement_criteria_view.dart';
+import 'package:foxy/page/achievement/achievement_reward_view.dart';
 import 'package:foxy/page/achievement/achievement_view.dart';
 import 'package:foxy/view_model/achievement_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
@@ -17,6 +19,11 @@ class AchievementDetailPage extends StatefulWidget {
 
   @override
   State<AchievementDetailPage> createState() => _AchievementDetailPageState();
+
+  static Set<int> disabledTabIndexes(int? id, int tabCount) {
+    if (id != null && id > 0) return const {};
+    return {for (var index = 1; index < tabCount; index++) index};
+  }
 }
 
 class _AchievementDetailPageState extends State<AchievementDetailPage> {
@@ -24,19 +31,36 @@ class _AchievementDetailPageState extends State<AchievementDetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    const tabs = [Text('成就'), Text('达成条件'), Text('成就奖励')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
+        final achievementId = key ?? 0;
         return FoxyDetailPageLayout(
           title: '成就详情',
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.titleLangZhCN,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('成就')],
+            tabs: tabs,
             contents: [
               AchievementView(key: ValueKey('main-$key'), viewModel: viewModel),
+              SingleChildScrollView(
+                padding: const EdgeInsets.only(bottom: 24),
+                child: AchievementCriteriaView(
+                  key: ValueKey('criteria-$achievementId'),
+                  achievementId: achievementId,
+                ),
+              ),
+              AchievementRewardView(
+                key: ValueKey('reward-$achievementId'),
+                achievementId: achievementId,
+              ),
             ],
+            disabledIndexes: AchievementDetailPage.disabledTabIndexes(
+              key,
+              tabs.length,
+            ),
           ),
         );
       },

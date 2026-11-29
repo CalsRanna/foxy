@@ -6,13 +6,19 @@ final class BriefAchievementCriteriaEntity {
   final int id;
   final int achievementId;
   final int type;
+  final int assetId;
+  final int quantity;
   final String descriptionLangZhCN;
+  final int uiOrder;
 
   const BriefAchievementCriteriaEntity({
     this.id = 0,
     this.achievementId = 0,
     this.type = 0,
+    this.assetId = 0,
+    this.quantity = 0,
     this.descriptionLangZhCN = '',
+    this.uiOrder = 0,
   });
 
   factory BriefAchievementCriteriaEntity.fromJson(Map<String, dynamic> json) {
@@ -32,15 +38,39 @@ final class BriefAchievementCriteriaEntity {
           : json['Type'] == false
           ? 0
           : (json['Type'] as num?)?.toInt() ?? 0,
+      assetId: json['Asset_ID'] == true
+          ? 1
+          : json['Asset_ID'] == false
+          ? 0
+          : (json['Asset_ID'] as num?)?.toInt() ?? 0,
+      quantity: json['Quantity'] == true
+          ? 1
+          : json['Quantity'] == false
+          ? 0
+          : (json['Quantity'] as num?)?.toInt() ?? 0,
       descriptionLangZhCN: json['Description_lang_zhCN']?.toString() ?? '',
+      uiOrder: json['Ui_order'] == true
+          ? 1
+          : json['Ui_order'] == false
+          ? 0
+          : (json['Ui_order'] as num?)?.toInt() ?? 0,
     );
   }
 
   @override
-  int get hashCode =>
-      Object.hashAll([id, achievementId, type, descriptionLangZhCN]);
+  int get hashCode => Object.hashAll([
+    id,
+    achievementId,
+    type,
+    assetId,
+    quantity,
+    descriptionLangZhCN,
+    uiOrder,
+  ]);
 
-  int get key => id;
+  AchievementCriteriaKey get key {
+    return AchievementCriteriaKey(id: id, achievementId: achievementId);
+  }
 
   @override
   bool operator ==(Object other) {
@@ -49,7 +79,10 @@ final class BriefAchievementCriteriaEntity {
             id == other.id &&
             achievementId == other.achievementId &&
             type == other.type &&
-            descriptionLangZhCN == other.descriptionLangZhCN;
+            assetId == other.assetId &&
+            quantity == other.quantity &&
+            descriptionLangZhCN == other.descriptionLangZhCN &&
+            uiOrder == other.uiOrder;
   }
 
   @override
@@ -58,7 +91,43 @@ final class BriefAchievementCriteriaEntity {
         'id: $id, '
         'achievementId: $achievementId, '
         'type: $type, '
-        'descriptionLangZhCN: $descriptionLangZhCN'
+        'assetId: $assetId, '
+        'quantity: $quantity, '
+        'descriptionLangZhCN: $descriptionLangZhCN, '
+        'uiOrder: $uiOrder'
+        ')';
+  }
+}
+
+final class AchievementCriteriaKey {
+  final int id;
+  final int achievementId;
+
+  const AchievementCriteriaKey({required this.id, required this.achievementId});
+
+  factory AchievementCriteriaKey.fromEntity(AchievementCriteriaEntity entity) {
+    return AchievementCriteriaKey(
+      id: entity.id,
+      achievementId: entity.achievementId,
+    );
+  }
+
+  @override
+  int get hashCode => Object.hashAll([id, achievementId]);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is AchievementCriteriaKey &&
+            id == other.id &&
+            achievementId == other.achievementId;
+  }
+
+  @override
+  String toString() {
+    return 'AchievementCriteriaKey('
+        'id: $id, '
+        'achievementId: $achievementId'
         ')';
   }
 }

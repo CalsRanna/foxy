@@ -59,6 +59,16 @@ class Migration202611290000 implements Migration {
         'is_favorite': 0,
         'sort_order': 32,
       },
+      {
+        'name': '表情文本数据',
+        'description': '管理 EmotesTextData.dbc 表情文本字典与 16 语种本地化文本，供表情文本模板引用。',
+        'icon': 'messageSquareQuote',
+        'router_menu': 'emoteTextData',
+        'category': 'dbc',
+        'is_pinned': 0,
+        'is_favorite': 0,
+        'sort_order': 33,
+      },
     ]);
   }
 }

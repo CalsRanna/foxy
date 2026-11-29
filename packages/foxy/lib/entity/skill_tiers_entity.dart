@@ -59,15 +59,19 @@ class SkillTiersEntity with _SkillTiersEntityMixin {
   @FoxyFullField('Cost15')
   final int cost15;
 
+  @FoxyBriefField()
   @FoxyFullField('Value0')
   final int value0;
 
+  @FoxyBriefField()
   @FoxyFullField('Value1')
   final int value1;
 
+  @FoxyBriefField()
   @FoxyFullField('Value2')
   final int value2;
 
+  @FoxyBriefField()
   @FoxyFullField('Value3')
   final int value3;
 

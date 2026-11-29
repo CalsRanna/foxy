@@ -11,7 +11,7 @@ part 'emote_text_data_repository.g.dart';
 
 @FoxyRepository()
 @FoxyFilter.text('id')
-@FoxyFilter.text('text')
+@FoxyFilter.text('text', column: 'Text_lang_zhCN')
 class EmoteTextDataRepository
     with
         RepositoryMixin,
@@ -20,6 +20,7 @@ class EmoteTextDataRepository
   @override
   String get dbcLocaleTableName => _table;
 
+  @override
   Future<int> copyEmoteTextData(int key) async {
     final source = await getEmoteTextData(key);
     if (source == null) {
@@ -33,14 +34,17 @@ class EmoteTextDataRepository
     return copied.id;
   }
 
+  @override
   Future<int> countEmoteTextDatas({EmoteTextDataFilter? filter}) {
     return _applyFilter(laconic.table(_table), filter).count();
   }
 
+  @override
   Future<EmoteTextDataEntity> createEmoteTextData() async {
     return EmoteTextDataEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
+  @override
   Future<List<BriefEmoteTextDataEntity>> getBriefEmoteTextDatas({
     int page = 1,
     EmoteTextDataFilter? filter,
@@ -57,6 +61,7 @@ class EmoteTextDataRepository
         .toList();
   }
 
+  @override
   Future<List<EmoteTextDataEntity>> getEmoteTextDatas() async {
     final rows = await laconic.table(_table).get();
     return rows
@@ -64,6 +69,7 @@ class EmoteTextDataRepository
         .toList();
   }
 
+  @override
   QueryBuilder _applyFilter(QueryBuilder builder, EmoteTextDataFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {

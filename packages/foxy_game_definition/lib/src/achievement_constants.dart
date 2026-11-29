@@ -139,6 +139,16 @@ abstract final class AchievementConstants {
   /// AzerothCore DBCEnums.h::AchievementCriteriaFlags.
   static const achievementCriteriaKnownFlagMask = 0x0000003f;
 
+  /// AzerothCore DBCEnums.h::AchievementCriteriaFlags options.
+  static const achievementCriteriaFlagOptions = [
+    FlagItem(0x00000001, '显示进度条'),
+    FlagItem(0x00000002, '隐藏'),
+    FlagItem(0x00000004, '不满足即失败'),
+    FlagItem(0x00000008, '开始时重置'),
+    FlagItem(0x00000010, '日期显示'),
+    FlagItem(0x00000020, '金钱格式'),
+  ];
+
   /// AchievementCriteriaCondition values used by Start/Fail event fields.
   static const achievementCriteriaConditions = {0, 1, 2, 3, 4, 9, 10, 13};
 }

@@ -66,6 +66,10 @@ class FoxyRouter extends RootStackRouter {
       AutoRoute(page: EmoteTextListRoute.page),
       AutoRoute(page: EmoteTextDetailRoute.page),
 
+      /// EmoteTextData
+      AutoRoute(page: EmoteTextDataListRoute.page),
+      AutoRoute(page: EmoteTextDataDetailRoute.page),
+
       /// QuestFactionReward
       AutoRoute(page: QuestFactionRewardListRoute.page),
       AutoRoute(page: QuestFactionRewardDetailRoute.page),
