@@ -34,6 +34,18 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'broadcast_text': {
+      'EmoteID1': ColumnSemantics.reference(
+        label: '表情 1',
+        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'EmoteID2': ColumnSemantics.reference(
+        label: '表情 2',
+        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'EmoteID3': ColumnSemantics.reference(
+        label: '表情 3',
+        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
       'LanguageID': ColumnSemantics.enumValues(
         label: '语言',
         values: {
@@ -923,6 +935,59 @@ abstract final class AgentFieldSemantics {
       'Spell': ColumnSemantics.reference(
         label: '法术',
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+    },
+    'creature_text': {
+      'BroadcastTextId': ColumnSemantics.reference(
+        label: '广播文本',
+        reference: ColumnReference(table: 'broadcast_text', column: 'ID'),
+      ),
+      'CreatureID': ColumnSemantics.reference(
+        label: '生物',
+        reference: ColumnReference(table: 'creature_template', column: 'entry'),
+      ),
+      'Emote': ColumnSemantics.reference(
+        label: '表情',
+        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'Language': ColumnSemantics.enumValues(
+        label: '语言',
+        values: {
+          0: '全语言',
+          1: '兽人语',
+          2: '达纳苏斯语',
+          3: '牛头人语',
+          6: '矮人语',
+          7: '通用语（人类）',
+          8: '恶魔语',
+          9: '泰坦语',
+          10: '萨拉斯语',
+          11: '龙语',
+          12: '卡利姆多语',
+          13: '侏儒语',
+          14: '巨魔语',
+          33: '亡灵语',
+          35: '德莱尼语',
+          36: '僵尸语',
+          37: '侏儒二进制语',
+          38: '地精二进制语',
+        },
+      ),
+      'TextRange': ColumnSemantics.enumValues(
+        label: '范围',
+        values: {0: '普通范围', 1: '当前子区域', 2: '当前区域', 3: '整个地图', 4: '整个世界'},
+      ),
+      'Type': ColumnSemantics.enumValues(
+        label: '聊天类型',
+        values: {
+          12: '说话（生物）',
+          13: '小队（生物）',
+          14: '喊叫（生物）',
+          15: '悄悄话（生物）',
+          16: '表情（生物）',
+          41: '团队首领表情',
+          42: '团队首领悄悄话',
+        },
       ),
     },
     'disenchant_loot_template': {

@@ -6,6 +6,7 @@ export 'package:foxy_game_definition/src/condition_type.dart';
 export 'package:foxy_game_definition/src/condition_value_config.dart';
 export 'package:foxy_game_definition/src/creature_enums.dart';
 export 'package:foxy_game_definition/src/creature_flags.dart';
+export 'package:foxy_game_definition/src/creature_text_constants.dart';
 export 'package:foxy_game_definition/src/flag_item.dart';
 export 'package:foxy_game_definition/src/game_object_constants.dart';
 export 'package:foxy_game_definition/src/gem_property_constants.dart';

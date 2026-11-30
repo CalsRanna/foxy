@@ -27,6 +27,24 @@ final class BroadcastTextFilter {
 mixin _BroadcastTextRepositoryMixin on RepositoryMixin {
   String get _table => 'broadcast_text';
 
+  Future<int> copyBroadcastText(int key) async {
+    final source = await getBroadcastText(key);
+    if (source == null) {
+      throw RecordNotFoundException('broadcast_text record not found');
+    }
+    final blank = await createBroadcastText();
+    final copied = source.copyWith(id: blank.id);
+    return storeBroadcastText(copied);
+  }
+
+  Future<int> countBroadcastTexts({BroadcastTextFilter? filter}) async {
+    return _applyFilter(laconic.table(_table), filter).count();
+  }
+
+  Future<BroadcastTextEntity> createBroadcastText() async {
+    return BroadcastTextEntity(id: await nextMaxPlusOne(_table, '`ID`'));
+  }
+
   Future<void> destroyBroadcastText(int key) async {
     await _beforeDestroy(key);
     final deletedRows = await trackActivityWrite(
@@ -43,6 +61,32 @@ mixin _BroadcastTextRepositoryMixin on RepositoryMixin {
     final results = await _whereKey(laconic.table(_table), key).limit(1).get();
     if (results.isEmpty) return null;
     return BroadcastTextEntity.fromJson(results.first.toMap());
+  }
+
+  Future<List<BriefBroadcastTextEntity>> getBriefBroadcastTexts({
+    int page = 1,
+    BroadcastTextFilter? filter,
+  }) async {
+    var offset = (page - 1) * kPageSize;
+    var builder = laconic.table(_table).select([
+      '`ID`',
+      '`LanguageID`',
+      '`MaleText`',
+      '`FemaleText`',
+    ]);
+    builder = _applyFilter(builder, filter);
+    builder = builder.orderBy('`ID`');
+    builder = builder.limit(kPageSize).offset(offset);
+    final results = await builder.get();
+    return results
+        .map((e) => BriefBroadcastTextEntity.fromJson(e.toMap()))
+        .toList();
+  }
+
+  Future<List<BroadcastTextEntity>> getBroadcastTexts() async {
+    var builder = laconic.table(_table).orderBy('`ID`');
+    final results = await builder.get();
+    return results.map((e) => BroadcastTextEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeBroadcastText(BroadcastTextEntity broadcastText) async {
@@ -108,6 +152,17 @@ mixin _BroadcastTextRepositoryMixin on RepositoryMixin {
     if (matchedRows == 0) {
       throw RecordNotFoundException('broadcast_text record not found');
     }
+  }
+
+  QueryBuilder _applyFilter(QueryBuilder builder, BroadcastTextFilter? filter) {
+    if (filter == null) return builder;
+    if (filter.id.isNotEmpty) {
+      builder = builder.where('`bt`.`ID`', filter.id);
+    }
+    if (filter.text.isNotEmpty) {
+      builder = builder.where('`bt`.`MaleText`', filter.text);
+    }
+    return builder;
   }
 
   Future<void> _beforeDestroy(int key) async {}

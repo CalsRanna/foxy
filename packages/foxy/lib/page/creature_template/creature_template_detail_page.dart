@@ -12,6 +12,7 @@ import 'package:foxy/page/creature_template/creature_template_model_view.dart';
 import 'package:foxy/page/creature_template/creature_template_movement_view.dart';
 import 'package:foxy/page/creature_template/creature_template_resistance_view.dart';
 import 'package:foxy/page/creature_template/creature_template_spell_view.dart';
+import 'package:foxy/page/creature_template/creature_template_text_view.dart';
 import 'package:foxy/page/creature_template/creature_template_view.dart';
 import 'package:foxy/page/creature_template/npc_vendor_view.dart';
 import 'package:foxy/page/creature_template/pickpocketing_loot_template_view.dart';
@@ -70,6 +71,7 @@ class _CreatureTemplateDetailPageState
       Text('击杀掉落'),
       Text('偷窃掉落'),
       Text('剥皮掉落'),
+      Text('生物台词'),
     ];
     return SignalBuilder(
       builder: (_) {
@@ -156,6 +158,12 @@ class _CreatureTemplateDetailPageState
                 SkinningLootTemplateView(
                   key: ValueKey('skinning-${template?.skinLoot ?? 0}'),
                   linkKey: template?.skinLoot ?? 0,
+                ),
+              ),
+              _scrollable(
+                CreatureTemplateTextView(
+                  key: ValueKey('text-$creatureId'),
+                  creatureId: creatureId,
                 ),
               ),
             ],

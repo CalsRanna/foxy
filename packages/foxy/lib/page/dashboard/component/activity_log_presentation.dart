@@ -106,6 +106,7 @@ abstract final class ActivityLogPresentation {
     'creature_template_addon': '生物模板附加属性',
     'creature_template_resistance': '生物抗性',
     'creature_template_spell': '生物法术',
+    'creature_text': '生物台词',
     'dbc_achievement': '成就',
     'dbc_area_table': '区域',
     'dbc_currency_types': '货币',

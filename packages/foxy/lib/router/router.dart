@@ -150,6 +150,14 @@ class FoxyRouter extends RootStackRouter {
       AutoRoute(page: NpcTextListRoute.page),
       AutoRoute(page: NpcTextDetailRoute.page),
 
+      /// Broadcast Text
+      AutoRoute(page: BroadcastTextListRoute.page),
+      AutoRoute(page: BroadcastTextDetailRoute.page),
+
+      /// Creature Text
+      AutoRoute(page: CreatureTextListRoute.page),
+      AutoRoute(page: CreatureTextDetailRoute.page),
+
       /// More
       AutoRoute(page: MoreRoute.page),
     ];

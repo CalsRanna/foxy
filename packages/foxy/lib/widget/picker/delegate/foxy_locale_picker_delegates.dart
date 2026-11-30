@@ -1,6 +1,9 @@
 import 'package:foxy/constant/dbc_locale_fields.dart';
 import 'package:foxy/entity/achievement_reward_locale_entity.dart';
+import 'package:foxy/entity/broadcast_text_locale_entity.dart';
 import 'package:foxy/entity/creature_template_locale_entity.dart';
+import 'package:foxy/entity/creature_text_entity.dart';
+import 'package:foxy/entity/creature_text_locale_entity.dart';
 import 'package:foxy/entity/game_object_template_locale_entity.dart';
 import 'package:foxy/entity/gossip_menu_option_entity.dart';
 import 'package:foxy/entity/gossip_menu_option_locale_entity.dart';
@@ -20,8 +23,10 @@ import 'package:foxy/repository/achievement_criteria_repository.dart';
 import 'package:foxy/repository/achievement_repository.dart';
 import 'package:foxy/repository/achievement_reward_locale_repository.dart';
 import 'package:foxy/repository/area_table_repository.dart';
+import 'package:foxy/repository/broadcast_text_locale_repository.dart';
 import 'package:foxy/repository/char_title_repository.dart';
 import 'package:foxy/repository/creature_template_locale_repository.dart';
+import 'package:foxy/repository/creature_text_locale_repository.dart';
 import 'package:foxy/repository/currency_category_repository.dart';
 import 'package:foxy/repository/dbc_faction_repository.dart';
 import 'package:foxy/repository/emote_text_data_repository.dart';
@@ -66,11 +71,20 @@ class FoxyLocalePickerDelegates {
   static DatabaseLocaleEditorDelegate get achievementRewardSubject =>
       instance._achievementRewardSubject;
 
+  static DatabaseLocaleEditorDelegate get broadcastTextFemaleText =>
+      instance._broadcastTextFemaleText;
+
+  static DatabaseLocaleEditorDelegate get broadcastTextMaleText =>
+      instance._broadcastTextMaleText;
+
   static DatabaseLocaleEditorDelegate get creatureTemplateName =>
       instance._creatureTemplateName;
 
   static DatabaseLocaleEditorDelegate get creatureTemplateTitle =>
       instance._creatureTemplateTitle;
+
+  static CompositeKeyLocaleEditorDelegate get creatureTextText =>
+      instance._creatureTextText;
 
   static DbcLocaleFieldEditorDelegate get dbcAchievementCategoryName =>
       instance._dbcAchievementCategoryName;
@@ -225,9 +239,21 @@ class FoxyLocalePickerDelegates {
     '邮件主题',
   );
   late final _achievementRewardBody = _achievementRewardField('text', '邮件正文');
+  late final _broadcastTextMaleText = _broadcastTextField('maleText', '男性文本');
+  late final _broadcastTextFemaleText = _broadcastTextField(
+    'femaleText',
+    '女性文本',
+  );
   late final _creatureTemplateName = _creatureTemplateField('name', '名称');
 
   late final _creatureTemplateTitle = _creatureTemplateField('title', '称号');
+  late final _creatureTextText = CompositeKeyLocaleEditorDelegate(
+    fields: ['locale', 'text'],
+    fieldLabels: ['语言', '台词文本'],
+    onLoad: (key) => _loadCreatureTextLocaleRows(key as CreatureTextKey),
+    onSave: (key, changes) =>
+        _saveCreatureTextLocaleRows(key as CreatureTextKey, changes),
+  );
   late final _gameObjectName = DatabaseLocaleEditorDelegate(
     fields: ['locale', 'name'],
     fieldLabels: ['语言', '名称'],
@@ -997,6 +1023,72 @@ class FoxyLocalePickerDelegates {
     );
   }
 
+  static DatabaseLocaleEditorDelegate _broadcastTextField(
+    String field,
+    String label,
+  ) {
+    return DatabaseLocaleEditorDelegate(
+      fields: ['locale', field],
+      fieldLabels: ['语言', label],
+      onLoad: _loadBroadcastTextLocaleRows,
+      onSave: (entry, changes) async {
+        final repo = GetIt.instance.get<BroadcastTextLocaleRepository>();
+        final creations = <BroadcastTextLocaleEntity>[];
+        final updates = <BroadcastTextLocaleKey, BroadcastTextLocaleEntity>{};
+        for (final row in changes.rows) {
+          final d = row.values;
+          final originalLocale = row.originalLocale;
+          if (originalLocale == null) {
+            creations.add(
+              BroadcastTextLocaleEntity(
+                id: entry,
+                locale: d['locale'] ?? '',
+                maleText: field == 'maleText' ? (d['maleText'] ?? '') : '',
+                femaleText: field == 'femaleText'
+                    ? (d['femaleText'] ?? '')
+                    : '',
+              ),
+            );
+            continue;
+          }
+          final originalKey = BroadcastTextLocaleKey(
+            id: entry,
+            locale: originalLocale,
+          );
+          final existing = await repo.getBroadcastTextLocale(originalKey);
+          if (existing == null) {
+            throw RecordNotFoundException('record not found');
+          }
+          updates[originalKey] = switch (field) {
+            'maleText' => existing.copyWith(
+              locale: d['locale'] ?? '',
+              maleText: d['maleText'] ?? '',
+            ),
+            'femaleText' => existing.copyWith(
+              locale: d['locale'] ?? '',
+              femaleText: d['femaleText'] ?? '',
+            ),
+            _ => throw ArgumentError(
+              'unknown broadcast_text locale field: $field',
+            ),
+          };
+        }
+        await _applyDatabaseLocaleChanges.execute(
+          destroy: repo.destroyBroadcastTextLocale,
+          update: repo.updateBroadcastTextLocale,
+          store: repo.storeBroadcastTextLocale,
+          creations: creations,
+          deletions: changes.deletedLocales
+              .map(
+                (locale) => BroadcastTextLocaleKey(id: entry, locale: locale),
+              )
+              .toList(),
+          updates: updates,
+        );
+      },
+    );
+  }
+
   /// creature_template_locale single-field delegate: the editor only reads
   /// and writes the [field] column.
   static DatabaseLocaleEditorDelegate _creatureTemplateField(
@@ -1127,6 +1219,34 @@ class FoxyLocalePickerDelegates {
         .toList();
   }
 
+  static Future<List<DatabaseLocaleRow>> _loadBroadcastTextLocaleRows(
+    int entry,
+  ) async {
+    final repo = GetIt.instance.get<BroadcastTextLocaleRepository>();
+    final (briefs, count) = await (
+      repo.getBriefBroadcastTextLocales(id: entry),
+      repo.countBroadcastTextLocales(entry),
+    ).wait;
+    if (briefs.length != count) {
+      throw ValidationException(
+        'locale count exceeds the current editor page range',
+      );
+    }
+    return Future.wait(
+      briefs.map((brief) async {
+        final locale = await repo.getBroadcastTextLocale(brief.key);
+        if (locale == null) {
+          throw RecordNotFoundException('record not found');
+        }
+        return DatabaseLocaleRow.persisted({
+          'locale': locale.locale,
+          'maleText': locale.maleText,
+          'femaleText': locale.femaleText,
+        });
+      }),
+    );
+  }
+
   static Future<List<DatabaseLocaleRow>> _loadCreatureTemplateLocaleRows(
     int entry,
   ) async {
@@ -1153,6 +1273,21 @@ class FoxyLocalePickerDelegates {
         });
       }),
     );
+  }
+
+  static Future<List<DatabaseLocaleRow>> _loadCreatureTextLocaleRows(
+    CreatureTextKey key,
+  ) async {
+    final repo = GetIt.instance.get<CreatureTextLocaleRepository>();
+    final locales = await repo.getCreatureTextLocalesForText(key);
+    return locales
+        .map(
+          (locale) => DatabaseLocaleRow.persisted({
+            'locale': locale.locale,
+            'text': locale.text,
+          }),
+        )
+        .toList();
   }
 
   static Future<List<DatabaseLocaleRow>> _loadGameObjectTemplateLocaleRows(
@@ -1624,6 +1759,62 @@ class FoxyLocalePickerDelegates {
       objectiveText2: values['objectiveText2'] ?? '',
       objectiveText3: values['objectiveText3'] ?? '',
       objectiveText4: values['objectiveText4'] ?? '',
+    );
+  }
+
+  static Future<void> _saveCreatureTextLocaleRows(
+    CreatureTextKey key,
+    DatabaseLocaleChanges changes,
+  ) async {
+    final repo = GetIt.instance.get<CreatureTextLocaleRepository>();
+    final creations = <CreatureTextLocaleEntity>[];
+    final updates = <CreatureTextLocaleKey, CreatureTextLocaleEntity>{};
+    for (final row in changes.rows) {
+      final d = row.values;
+      final originalLocale = row.originalLocale;
+      if (originalLocale == null) {
+        creations.add(
+          CreatureTextLocaleEntity(
+            creatureId: key.creatureId,
+            groupId: key.groupId,
+            id: key.id,
+            locale: d['locale'] ?? '',
+            text: d['text'] ?? '',
+          ),
+        );
+        continue;
+      }
+      final originalKey = CreatureTextLocaleKey(
+        creatureId: key.creatureId,
+        groupId: key.groupId,
+        id: key.id,
+        locale: originalLocale,
+      );
+      final existing = await repo.getCreatureTextLocale(originalKey);
+      if (existing == null) {
+        throw RecordNotFoundException('record not found');
+      }
+      updates[originalKey] = existing.copyWith(
+        locale: d['locale'] ?? '',
+        text: d['text'] ?? '',
+      );
+    }
+    await _applyDatabaseLocaleChanges.execute(
+      destroy: repo.destroyCreatureTextLocale,
+      update: repo.updateCreatureTextLocale,
+      store: repo.storeCreatureTextLocale,
+      creations: creations,
+      deletions: changes.deletedLocales
+          .map(
+            (locale) => CreatureTextLocaleKey(
+              creatureId: key.creatureId,
+              groupId: key.groupId,
+              id: key.id,
+              locale: locale,
+            ),
+          )
+          .toList(),
+      updates: updates,
     );
   }
 

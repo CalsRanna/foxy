@@ -10,6 +10,7 @@ import 'package:foxy/repository/achievement_reward_locale_repository.dart';
 import 'package:foxy/repository/achievement_reward_repository.dart';
 import 'package:foxy/repository/activity_log_repository.dart';
 import 'package:foxy/repository/area_table_repository.dart';
+import 'package:foxy/repository/broadcast_text_locale_repository.dart';
 import 'package:foxy/repository/broadcast_text_repository.dart';
 import 'package:foxy/repository/char_title_repository.dart';
 import 'package:foxy/repository/cinematic_sequence_repository.dart';
@@ -34,6 +35,8 @@ import 'package:foxy/repository/creature_template_movement_repository.dart';
 import 'package:foxy/repository/creature_template_repository.dart';
 import 'package:foxy/repository/creature_template_resistance_repository.dart';
 import 'package:foxy/repository/creature_template_spell_repository.dart';
+import 'package:foxy/repository/creature_text_locale_repository.dart';
+import 'package:foxy/repository/creature_text_repository.dart';
 import 'package:foxy/repository/currency_category_repository.dart';
 import 'package:foxy/repository/currency_type_repository.dart';
 import 'package:foxy/repository/dbc_emote_repository.dart';
@@ -177,6 +180,8 @@ import 'package:foxy/view_model/achievement_reward_linked_detail_view_model.dart
 import 'package:foxy/view_model/agent_view_model.dart';
 import 'package:foxy/view_model/area_table_detail_view_model.dart';
 import 'package:foxy/view_model/area_table_list_view_model.dart';
+import 'package:foxy/view_model/broadcast_text_detail_view_model.dart';
+import 'package:foxy/view_model/broadcast_text_list_view_model.dart';
 import 'package:foxy/view_model/condition_detail_view_model.dart';
 import 'package:foxy/view_model/condition_list_view_model.dart';
 import 'package:foxy/view_model/creature_default_trainer_linked_detail_view_model.dart';
@@ -193,6 +198,9 @@ import 'package:foxy/view_model/creature_template_model_linked_list_view_model.d
 import 'package:foxy/view_model/creature_template_movement_linked_detail_view_model.dart';
 import 'package:foxy/view_model/creature_template_resistance_linked_list_view_model.dart';
 import 'package:foxy/view_model/creature_template_spell_linked_list_view_model.dart';
+import 'package:foxy/view_model/creature_text_detail_view_model.dart';
+import 'package:foxy/view_model/creature_text_linked_list_view_model.dart';
+import 'package:foxy/view_model/creature_text_list_view_model.dart';
 import 'package:foxy/view_model/currency_type_detail_view_model.dart';
 import 'package:foxy/view_model/currency_type_list_view_model.dart';
 import 'package:foxy/view_model/dashboard_read_view_model.dart';
@@ -385,6 +393,11 @@ class DI {
       () => CreatureTemplateResistanceLinkedListViewModel(),
     );
     _instance.registerFactory(() => CreatureTemplateSpellLinkedListViewModel());
+    _instance.registerFactory(() => CreatureTextLinkedListViewModel());
+    _instance.registerFactory(() => CreatureTextListViewModel());
+    _instance.registerFactory(() => CreatureTextDetailViewModel());
+    _instance.registerFactory(() => BroadcastTextListViewModel());
+    _instance.registerFactory(() => BroadcastTextDetailViewModel());
     _instance.registerFactory(() => CreatureLootTemplateLinkedListViewModel());
     _instance.registerFactory(
       () => CreatureDefaultTrainerLinkedDetailViewModel(),
@@ -518,6 +531,7 @@ class DI {
     _instance.registerLazySingleton(() => AchievementRewardLocaleRepository());
     _instance.registerLazySingleton(() => ActivityLogRepository());
     _instance.registerLazySingleton(() => AreaTableRepository());
+    _instance.registerLazySingleton(() => BroadcastTextLocaleRepository());
     _instance.registerLazySingleton(() => BroadcastTextRepository());
     _instance.registerLazySingleton(() => CharTitleRepository());
     _instance.registerLazySingleton(() => CinematicSequenceRepository());
@@ -542,6 +556,8 @@ class DI {
       () => CreatureTemplateResistanceRepository(),
     );
     _instance.registerLazySingleton(() => CreatureTemplateSpellRepository());
+    _instance.registerLazySingleton(() => CreatureTextLocaleRepository());
+    _instance.registerLazySingleton(() => CreatureTextRepository());
     _instance.registerLazySingleton(() => CreatureDefaultTrainerRepository());
     _instance.registerLazySingleton(() => CurrencyTypeRepository());
     _instance.registerLazySingleton(() => CurrencyCategoryRepository());

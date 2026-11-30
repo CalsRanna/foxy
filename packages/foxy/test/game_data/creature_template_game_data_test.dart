@@ -210,17 +210,17 @@ void main() {
   });
 
   test('Related tabs are disabled until persisted, and loot tabs require non-zero loot IDs', () {
-    expect(CreatureTemplateDetailPage.disabledTabIndexes(null, 14), {
-      for (var index = 1; index < 14; index++) index,
+    expect(CreatureTemplateDetailPage.disabledTabIndexes(null, 15), {
+      for (var index = 1; index < 15; index++) index,
     });
-    expect(CreatureTemplateDetailPage.disabledTabIndexes(0, 14), {
-      for (var index = 1; index < 14; index++) index,
+    expect(CreatureTemplateDetailPage.disabledTabIndexes(0, 15), {
+      for (var index = 1; index < 15; index++) index,
     });
-    expect(CreatureTemplateDetailPage.disabledTabIndexes(1, 14), {11, 12, 13});
+    expect(CreatureTemplateDetailPage.disabledTabIndexes(1, 15), {11, 12, 13});
     expect(
       CreatureTemplateDetailPage.disabledTabIndexes(
         1,
-        14,
+        15,
         template: const CreatureTemplateEntity(entry: 1, lootId: 100),
       ),
       {12, 13},
@@ -228,7 +228,7 @@ void main() {
     expect(
       CreatureTemplateDetailPage.disabledTabIndexes(
         1,
-        14,
+        15,
         template: const CreatureTemplateEntity(
           entry: 1,
           lootId: 100,

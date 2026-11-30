@@ -8,10 +8,13 @@ import 'package:laconic/laconic.dart';
 part 'broadcast_text_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
-@FoxyFilter.text('text')
+@FoxyFilter.text('id', column: 'bt.ID')
+@FoxyFilter.text('text', column: 'bt.MaleText')
 class BroadcastTextRepository
     with RepositoryMixin, _BroadcastTextRepositoryMixin {
+  static const _localeTable = 'broadcast_text_locale';
+
+  @override
   Future<int> copyBroadcastText(int key) async {
     final source = await getBroadcastText(key);
     if (source == null) {
@@ -22,52 +25,81 @@ class BroadcastTextRepository
     return copied.id;
   }
 
+  @override
   Future<int> countBroadcastTexts({BroadcastTextFilter? filter}) async {
-    var builder = laconic.table(_table);
+    final needsLocaleJoin =
+        localeEnabled && filter != null && filter.text.isNotEmpty;
+    var builder = laconic.table('$_table as bt');
+    if (needsLocaleJoin) {
+      builder = builder.leftJoin(
+        '$_localeTable as btl',
+        (join) => join.on('bt.ID', 'btl.ID').where('btl.locale', 'zhCN'),
+      );
+    }
     builder = _applyFilter(builder, filter);
     return builder.count();
   }
 
+  @override
   Future<BroadcastTextEntity> createBroadcastText() async {
     return BroadcastTextEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
+  @override
   Future<List<BriefBroadcastTextEntity>> getBriefBroadcastTexts({
     int page = 1,
     BroadcastTextFilter? filter,
   }) async {
-    var offset = (page - 1) * kPageSize;
-    var builder = laconic.table(_table);
-    builder = builder.select([
-      'ID',
-      'LanguageID',
-      "coalesce(nullif(MaleText, ''), FemaleText) as display_text",
-    ]);
+    final offset = (page - 1) * kPageSize;
+    var builder = laconic.table('$_table as bt');
+    final fields = <String>[
+      'bt.ID',
+      'bt.LanguageID',
+      'bt.MaleText',
+      'bt.FemaleText',
+      if (localeEnabled) ...[
+        'btl.MaleText as localeMaleText',
+        'btl.FemaleText as localeFemaleText',
+      ],
+    ];
+    builder = builder.select(fields);
+    if (localeEnabled) {
+      builder = builder.leftJoin(
+        '$_localeTable as btl',
+        (join) => join.on('bt.ID', 'btl.ID').where('btl.locale', 'zhCN'),
+      );
+    }
     builder = _applyFilter(builder, filter);
-    builder = builder.orderBy('ID');
-    builder = builder.limit(kPageSize).offset(offset);
-    var results = await builder.get();
-    return results.map((e) {
-      final map = e.toMap();
-      final displayText = map['display_text'] as String? ?? '';
-      map['MaleText'] = displayText;
-      return BriefBroadcastTextEntity.fromJson(map);
-    }).toList();
+    final results = await builder
+        .orderBy('bt.ID')
+        .limit(kPageSize)
+        .offset(offset)
+        .get();
+    return results
+        .map((row) => BriefBroadcastTextEntity.fromJson(row.toMap()))
+        .toList();
   }
 
+  @override
   Future<List<BroadcastTextEntity>> getBroadcastTexts() async {
-    var results = await laconic.table(_table).get();
-    return results.map((e) => BroadcastTextEntity.fromJson(e.toMap())).toList();
+    final results = await laconic.table(_table).get();
+    return results
+        .map((row) => BroadcastTextEntity.fromJson(row.toMap()))
+        .toList();
   }
 
+  @override
   QueryBuilder _applyFilter(QueryBuilder builder, BroadcastTextFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+      builder = builder.where('bt.ID', int.tryParse(filter.id) ?? 0);
     }
     if (filter.text.isNotEmpty) {
+      final textColumns = localeEnabled
+          ? ['bt.MaleText', 'bt.FemaleText', 'btl.MaleText', 'btl.FemaleText']
+          : ['bt.MaleText', 'bt.FemaleText'];
       builder = builder.whereAny(
-        ['MaleText', 'FemaleText'],
+        textColumns,
         '%${ParseUtil.escapeLike(filter.text)}%',
         comparator: 'like',
       );

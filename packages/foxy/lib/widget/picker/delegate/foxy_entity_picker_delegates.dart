@@ -1019,12 +1019,14 @@ class FoxyEntityPickerDelegates {
           ),
           FoxyEntityPickerColumn(
             header: '文本',
-            text: (BriefBroadcastTextEntity t) => t.maleText,
+            text: (BriefBroadcastTextEntity t) => t.displayText,
           ),
           FoxyEntityPickerColumn(
             header: '语言',
-            width: 120,
-            text: (BriefBroadcastTextEntity t) => t.languageId.toString(),
+            width: 140,
+            text: (BriefBroadcastTextEntity t) =>
+                GossipMenuOptionConstants.npcTextLanguages[t.languageId] ??
+                t.languageId.toString(),
           ),
         ],
         idOf: (BriefBroadcastTextEntity t) => t.id,

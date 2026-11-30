@@ -38,6 +38,8 @@ class FoxyFeatureCard extends StatefulWidget {
     'wandSparkles': LucideIcons.wandSparkles,
     'messageSquareText': LucideIcons.messageSquareText,
     'messageSquareQuote': LucideIcons.messageSquareQuote,
+    'megaphone': LucideIcons.megaphone,
+    'messagesSquare': LucideIcons.messagesSquare,
   };
 
   final FeatureEntity feature;
