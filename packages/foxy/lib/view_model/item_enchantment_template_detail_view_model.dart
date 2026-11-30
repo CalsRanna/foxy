@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:foxy/entity/activity_log_entity.dart';
 import 'package:foxy/entity/item_enchantment_template_entity.dart';
 import 'package:foxy/event/entity_written_event.dart';
@@ -14,52 +16,71 @@ part 'item_enchantment_template_detail_view_model.g.dart';
 @FoxyDetailViewModel()
 class ItemEnchantmentTemplateDetailViewModel
     with FieldControllerMixin, _ItemEnchantmentTemplateDetailViewModelMixin {
-  final kindController = EnumFieldController<int>(fallback: 0);
+  final referenceKind = signal(ItemEnchantmentReferenceKind.unbound);
 
-  ItemEnchantmentKind get kind => kindController.collect() == 1
-      ? ItemEnchantmentKind.randomSuffix
-      : ItemEnchantmentKind.randomProperty;
+  int _referenceKindToken = 0;
+  int? _lastQueriedEntry;
+  bool _suppressEntrySync = false;
+
+  ItemEnchantmentTemplateDetailViewModel() {
+    entryController.addListener(_onEntryChanged);
+  }
 
   @override
   void dispose() {
-    kindController.dispose();
+    entryController.removeListener(_onEntryChanged);
     super.dispose();
   }
 
-  Future<void> initWithKind({
-    ItemEnchantmentTemplateKey? key,
-    ItemEnchantmentKind initialKind = ItemEnchantmentKind.randomProperty,
-  }) async {
-    kindController.init(
-      initialKind == ItemEnchantmentKind.randomSuffix ? 1 : 0,
-    );
-    await initSignals(key: key);
+  @override
+  Future<void> initSignals({ItemEnchantmentTemplateKey? key}) async {
+    _suppressEntrySync = true;
+    try {
+      await super.initSignals(key: key);
+    } finally {
+      _suppressEntrySync = false;
+    }
+    if (!isDisposed) {
+      await _syncReferenceKind(force: true);
+    }
   }
 
-  @override
-  Future<void> persist() => EntityWrittenEvent.capture(() async {
-    if (submitting.value) throw BusyException('operation already in progress');
-    final candidate = _collectCandidate();
-    final originalKey = persistedKey.value;
-    submitting.value = true;
-    errorMessage.value = null;
+  void _onEntryChanged() {
+    if (_suppressEntrySync || isDisposed) return;
+    unawaited(_syncReferenceKind());
+  }
+
+  Future<void> _syncReferenceKind({bool force = false}) async {
+    final int entry;
     try {
-      final action = originalKey == null
-          ? ActivityActionType.create
-          : ActivityActionType.update;
-      if (originalKey == null) {
-        await _repository.storeItemEnchantmentTemplate(candidate);
-      } else {
-        await _repository.updateItemEnchantmentTemplate(originalKey, candidate);
-      }
-      entity.value = candidate;
-      persistedKey.value = ItemEnchantmentTemplateKey.fromEntity(candidate);
-      _logActivity(action, candidate);
-    } catch (error) {
-      errorMessage.value = FoxyExceptions.message(error);
-      rethrow;
-    } finally {
-      submitting.value = false;
+      entry = entryController.collect();
+    } on FormatException {
+      _referenceKindToken++;
+      _lastQueriedEntry = null;
+      referenceKind.value = ItemEnchantmentReferenceKind.unbound;
+      return;
     }
-  });
+    if (entry <= 0) {
+      _referenceKindToken++;
+      _lastQueriedEntry = entry;
+      referenceKind.value = ItemEnchantmentReferenceKind.unbound;
+      return;
+    }
+    if (!force && entry == _lastQueriedEntry) return;
+    _lastQueriedEntry = entry;
+    final token = ++_referenceKindToken;
+    try {
+      final resolved = await _repository.resolveReferenceKind(entry);
+      if (token != _referenceKindToken || isDisposed) return;
+      referenceKind.value = resolved;
+    } catch (error, stackTrace) {
+      if (token != _referenceKindToken || isDisposed) return;
+      referenceKind.value = ItemEnchantmentReferenceKind.unbound;
+      LoggerUtil.instance.w(
+        'Failed to resolve item enchantment reference kind for entry $entry',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
 }

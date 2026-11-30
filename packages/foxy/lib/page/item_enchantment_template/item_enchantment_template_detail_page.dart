@@ -8,17 +8,15 @@ import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:signals_flutter/signals_flutter.dart';
+import 'package:signals/signals_flutter.dart';
 
 @RoutePage()
 class ItemEnchantmentTemplateDetailPage extends StatefulWidget {
   final ItemEnchantmentTemplateKey? itemEnchantmentTemplateKey;
-  final ItemEnchantmentKind kind;
 
   const ItemEnchantmentTemplateDetailPage({
     super.key,
     this.itemEnchantmentTemplateKey,
-    this.kind = ItemEnchantmentKind.randomProperty,
   });
 
   @override
@@ -63,10 +61,7 @@ class _ItemEnchantmentTemplateDetailPageState
 
   Future<void> _initialize() async {
     try {
-      await viewModel.initWithKind(
-        key: widget.itemEnchantmentTemplateKey,
-        initialKind: widget.kind,
-      );
+      await viewModel.initSignals(key: widget.itemEnchantmentTemplateKey);
     } catch (error) {
       if (!mounted) return;
       DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');

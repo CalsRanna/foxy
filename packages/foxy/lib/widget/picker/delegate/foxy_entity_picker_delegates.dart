@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:foxy/entity/achievement_category_entity.dart';
 import 'package:foxy/entity/achievement_entity.dart';
 import 'package:foxy/entity/area_table_entity.dart';
-import 'package:foxy/entity/brief_item_enchantment_template_entity.dart';
 import 'package:foxy/entity/brief_waypoint_data_entity.dart';
 import 'package:foxy/entity/broadcast_text_entity.dart';
 import 'package:foxy/entity/char_title_entity.dart';
@@ -234,8 +233,6 @@ class FoxyEntityPickerDelegates {
 
   static FoxyEntityPickerDelegate<BriefItemDisplayInfoEntity>
   get itemDisplayInfo => instance._itemDisplayInfo;
-  static FoxyEntityPickerDelegate<BriefItemEnchantmentTemplateEntity>
-  get itemEnchantmentTemplate => instance._itemEnchantmentTemplate;
 
   static FoxyEntityPickerDelegate<BriefItemExtendedCostEntity>
   get itemExtendedCost => instance._itemExtendedCost;
@@ -1712,38 +1709,6 @@ class FoxyEntityPickerDelegates {
             .get<ItemDisplayInfoRepository>()
             .countItemDisplayInfos(
               filter: ItemDisplayInfoFilter(id: v[0], name: v[1]),
-            ),
-      );
-  late final _itemEnchantmentTemplate =
-      FoxyEntityPickerDelegate<BriefItemEnchantmentTemplateEntity>(
-        title: '附魔',
-        errorLabel: '搜索附魔失败',
-        filters: const [
-          FoxyEntityPickerFilter('编号'),
-          FoxyEntityPickerFilter('名称'),
-        ],
-        columns: [
-          FoxyEntityPickerColumn(
-            header: '编号',
-            width: 120,
-            text: (BriefItemEnchantmentTemplateEntity t) => t.entry.toString(),
-          ),
-          FoxyEntityPickerColumn(
-            header: '名称',
-            text: (BriefItemEnchantmentTemplateEntity t) => t.name,
-          ),
-        ],
-        idOf: (BriefItemEnchantmentTemplateEntity t) => t.entry,
-        fetch: (page, v) => GetIt.instance
-            .get<ItemEnchantmentTemplateRepository>()
-            .getBriefItemEnchantmentTemplates(
-              filter: ItemEnchantmentTemplateFilter(entry: v[0], ench: v[1]),
-              page: page,
-            ),
-        count: (v) => GetIt.instance
-            .get<ItemEnchantmentTemplateRepository>()
-            .countItemEnchantmentTemplates(
-              filter: ItemEnchantmentTemplateFilter(entry: v[0], ench: v[1]),
             ),
       );
 

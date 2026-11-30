@@ -1036,14 +1036,12 @@ class ItemEnchantmentTemplateDetailRoute
   ItemEnchantmentTemplateDetailRoute({
     _i74.Key? key,
     _i78.ItemEnchantmentTemplateKey? itemEnchantmentTemplateKey,
-    _i78.ItemEnchantmentKind kind = _i78.ItemEnchantmentKind.randomProperty,
     List<_i73.PageRouteInfo>? children,
   }) : super(
          ItemEnchantmentTemplateDetailRoute.name,
          args: ItemEnchantmentTemplateDetailRouteArgs(
            key: key,
            itemEnchantmentTemplateKey: itemEnchantmentTemplateKey,
-           kind: kind,
          ),
          initialChildren: children,
        );
@@ -1059,7 +1057,6 @@ class ItemEnchantmentTemplateDetailRoute
       return _i28.ItemEnchantmentTemplateDetailPage(
         key: args.key,
         itemEnchantmentTemplateKey: args.itemEnchantmentTemplateKey,
-        kind: args.kind,
       );
     },
   );
@@ -1069,18 +1066,15 @@ class ItemEnchantmentTemplateDetailRouteArgs {
   const ItemEnchantmentTemplateDetailRouteArgs({
     this.key,
     this.itemEnchantmentTemplateKey,
-    this.kind = _i78.ItemEnchantmentKind.randomProperty,
   });
 
   final _i74.Key? key;
 
   final _i78.ItemEnchantmentTemplateKey? itemEnchantmentTemplateKey;
 
-  final _i78.ItemEnchantmentKind kind;
-
   @override
   String toString() {
-    return 'ItemEnchantmentTemplateDetailRouteArgs{key: $key, itemEnchantmentTemplateKey: $itemEnchantmentTemplateKey, kind: $kind}';
+    return 'ItemEnchantmentTemplateDetailRouteArgs{key: $key, itemEnchantmentTemplateKey: $itemEnchantmentTemplateKey}';
   }
 
   @override
@@ -1088,13 +1082,11 @@ class ItemEnchantmentTemplateDetailRouteArgs {
     if (identical(this, other)) return true;
     if (other is! ItemEnchantmentTemplateDetailRouteArgs) return false;
     return key == other.key &&
-        itemEnchantmentTemplateKey == other.itemEnchantmentTemplateKey &&
-        kind == other.kind;
+        itemEnchantmentTemplateKey == other.itemEnchantmentTemplateKey;
   }
 
   @override
-  int get hashCode =>
-      key.hashCode ^ itemEnchantmentTemplateKey.hashCode ^ kind.hashCode;
+  int get hashCode => key.hashCode ^ itemEnchantmentTemplateKey.hashCode;
 }
 
 /// generated route for

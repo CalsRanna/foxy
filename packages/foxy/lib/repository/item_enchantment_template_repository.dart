@@ -1,4 +1,3 @@
-import 'package:foxy/entity/brief_item_enchantment_template_entity.dart';
 import 'package:foxy/entity/item_enchantment_template_entity.dart';
 import 'package:foxy/infrastructure/database/mysql_error_util.dart';
 import 'package:foxy/infrastructure/database/parse_util.dart';
@@ -15,7 +14,8 @@ class ItemEnchantmentTemplateRepository
     with RepositoryMixin, _ItemEnchantmentTemplateRepositoryMixin {
   static const primaryKeyColumns = {'entry', 'ench'};
 
-  Future<void> copyItemEnchantmentTemplate(
+  @override
+  Future<ItemEnchantmentTemplateKey> copyItemEnchantmentTemplate(
     ItemEnchantmentTemplateKey key,
   ) async {
     throw CopyNotSupportedException(
@@ -27,39 +27,38 @@ class ItemEnchantmentTemplateRepository
     required ItemEnchantmentKind kind,
     ItemEnchantmentTemplateFilter? filter,
   }) async {
-    final dbcTable = dbcTableFor(kind);
-    var builder = laconic.table('$_table as iet');
-    builder = builder.select(['iet.entry']);
-    builder = builder.leftJoin(
-      '$dbcTable as random_ench',
-      (join) => join.on('iet.ench', 'random_ench.ID'),
-    );
-    builder = builder.whereNotNull('random_ench.ID');
-    builder = _applyGroupFilter(builder, filter).groupBy('iet.entry');
-    return (await builder.get()).length;
+    var builder = _groupBaseBuilder(kind, filter);
+    final result = await builder.select([
+      'count(distinct iet.entry) as total',
+    ]).first();
+    final raw = result.toMap()['total'];
+    if (raw is int) return raw;
+    if (raw is num) return raw.toInt();
+    return int.tryParse(raw?.toString() ?? '') ?? 0;
   }
 
+  @override
   Future<int> countItemEnchantmentTemplates({
     ItemEnchantmentTemplateFilter? filter,
   }) async {
+    final needsNameJoin =
+        filter != null &&
+        filter.ench.isNotEmpty &&
+        int.tryParse(filter.ench) == null;
+    if (!needsNameJoin) {
+      var builder = laconic.table('$_table as iet');
+      builder = _applyListFilter(builder, filter);
+      return builder.count();
+    }
     var builder = _listJoinBuilder();
     builder = _applyListFilter(builder, filter);
     return builder.count();
   }
 
-  Future<int> countItemEnchantmentTemplatesByEntry(
-    int entry, {
-    required ItemEnchantmentKind kind,
-  }) {
-    var builder = _briefBuilder(kind).where('iet.entry', entry);
-    return builder.count();
-  }
-
-  Future<ItemEnchantmentTemplateEntity> createItemEnchantmentTemplate([
-    int? entry,
-  ]) async {
+  @override
+  Future<ItemEnchantmentTemplateEntity> createItemEnchantmentTemplate() async {
     return ItemEnchantmentTemplateEntity(
-      entry: entry ?? await nextMaxPlusOne(_table, 'entry'),
+      entry: await nextMaxPlusOne(_table, 'entry'),
     );
   }
 
@@ -69,20 +68,9 @@ class ItemEnchantmentTemplateRepository
     ItemEnchantmentTemplateFilter? filter,
     int page = 1,
   }) async {
-    final dbcTable = dbcTableFor(kind);
-    var builder = laconic.table('$_table as iet');
-    builder = builder.select([
-      'iet.entry',
-      'count(*) as ItemCount',
-      "'${kind.name}' as kind",
-    ]);
-    builder = builder.leftJoin(
-      '$dbcTable as random_ench',
-      (join) => join.on('iet.ench', 'random_ench.ID'),
-    );
-    builder = builder.whereNotNull('random_ench.ID');
-    builder = _applyGroupFilter(builder, filter);
+    var builder = _groupBaseBuilder(kind, filter);
     builder = builder
+        .select(['iet.entry', 'count(*) as itemCount'])
         .groupBy('iet.entry')
         .orderBy('iet.entry')
         .limit(kPageSize)
@@ -93,12 +81,13 @@ class ItemEnchantmentTemplateRepository
         .toList();
   }
 
+  @override
   Future<List<BriefItemEnchantmentTemplateEntity>>
   getBriefItemEnchantmentTemplates({
     ItemEnchantmentTemplateFilter? filter,
     int page = 1,
   }) async {
-    var offset = (page - 1) * kPageSize;
+    final offset = (page - 1) * kPageSize;
     var builder = _listJoinBuilder().select([
       'iet.entry',
       'iet.ench',
@@ -109,28 +98,49 @@ class ItemEnchantmentTemplateRepository
     builder = _applyListFilter(builder, filter);
     builder = builder.orderBy('iet.entry').orderBy('iet.ench');
     builder = builder.limit(kPageSize).offset(offset);
-    var results = await builder.get();
-    return results
-        .map((e) => BriefItemEnchantmentTemplateEntity.fromJson(e.toMap()))
+    final results = await builder.get();
+    if (results.isEmpty) return const [];
+    final rowMaps = results.map((e) => e.toMap()).toList();
+    final entries = rowMaps
+        .map((row) => (row['entry'] as num?)?.toInt() ?? 0)
+        .where((entry) => entry > 0)
+        .toSet()
         .toList();
+    final (propertyCounts, suffixCounts) = await _loadReferenceCounts(entries);
+    return rowMaps.map((row) {
+      final entry = (row['entry'] as num?)?.toInt() ?? 0;
+      return BriefItemEnchantmentTemplateEntity.fromJson({
+        ...row,
+        'propertyItemCount': propertyCounts[entry] ?? 0,
+        'suffixItemCount': suffixCounts[entry] ?? 0,
+      });
+    }).toList();
   }
 
-  Future<List<BriefItemEnchantmentTemplateEntity>>
-  getBriefItemEnchantmentTemplatesByEntry(
-    int entry, {
-    required ItemEnchantmentKind kind,
-    int page = 1,
-  }) async {
-    var builder = _briefBuilder(kind);
-    builder = builder
-        .where('iet.entry', entry)
-        .orderBy('iet.ench')
-        .limit(kPageSize)
-        .offset((page - 1) * kPageSize);
-    var results = await builder.get();
-    return results
-        .map((e) => BriefItemEnchantmentTemplateEntity.fromJson(e.toMap()))
-        .toList();
+  /// Resolves how `item_template` references [entry]: via `RandomProperty`,
+  /// `RandomSuffix`, both (`conflict`), or neither (`unbound`).
+  Future<ItemEnchantmentReferenceKind> resolveReferenceKind(int entry) async {
+    if (entry <= 0) return ItemEnchantmentReferenceKind.unbound;
+    final (propertyRows, suffixRows) = await (
+      laconic
+          .table('item_template')
+          .select(['entry'])
+          .where('RandomProperty', entry)
+          .limit(1)
+          .get(),
+      laconic
+          .table('item_template')
+          .select(['entry'])
+          .where('RandomSuffix', entry)
+          .limit(1)
+          .get(),
+    ).wait;
+    final hasProperty = propertyRows.isNotEmpty;
+    final hasSuffix = suffixRows.isNotEmpty;
+    if (hasProperty && hasSuffix) return ItemEnchantmentReferenceKind.conflict;
+    if (hasProperty) return ItemEnchantmentReferenceKind.randomProperty;
+    if (hasSuffix) return ItemEnchantmentReferenceKind.randomSuffix;
+    return ItemEnchantmentReferenceKind.unbound;
   }
 
   QueryBuilder _applyGroupFilter(
@@ -167,46 +177,25 @@ class ItemEnchantmentTemplateRepository
     return builder;
   }
 
-  QueryBuilder _briefBuilder(ItemEnchantmentKind kind) {
-    var builder = laconic.table('$_table as iet');
+  QueryBuilder _groupBaseBuilder(
+    ItemEnchantmentKind kind,
+    ItemEnchantmentTemplateFilter? filter,
+  ) {
     final dbcTable = dbcTableFor(kind);
-    builder = builder.select([
-      'iet.entry',
-      'iet.ench',
-      'iet.chance',
-      'random_ench.Name_lang_zhCN as name',
-      'dsie_1.Name_lang_zhCN as Enchantment_1',
-      'dsie_2.Name_lang_zhCN as Enchantment_2',
-      'dsie_3.Name_lang_zhCN as Enchantment_3',
-      'dsie_4.Name_lang_zhCN as Enchantment_4',
-      'dsie_5.Name_lang_zhCN as Enchantment_5',
-    ]);
-    builder = builder.leftJoin(
-      '$dbcTable as random_ench',
-      (join) => join.on('iet.ench', 'random_ench.ID'),
-    );
-    builder = builder.leftJoin(
-      'foxy.dbc_spell_item_enchantment as dsie_1',
-      (join) => join.on('random_ench.Enchantment0', 'dsie_1.ID'),
-    );
-    builder = builder.leftJoin(
-      'foxy.dbc_spell_item_enchantment as dsie_2',
-      (join) => join.on('random_ench.Enchantment1', 'dsie_2.ID'),
-    );
-    builder = builder.leftJoin(
-      'foxy.dbc_spell_item_enchantment as dsie_3',
-      (join) => join.on('random_ench.Enchantment2', 'dsie_3.ID'),
-    );
-    builder = builder.leftJoin(
-      'foxy.dbc_spell_item_enchantment as dsie_4',
-      (join) => join.on('random_ench.Enchantment3', 'dsie_4.ID'),
-    );
-    builder = builder.leftJoin(
-      'foxy.dbc_spell_item_enchantment as dsie_5',
-      (join) => join.on('random_ench.Enchantment4', 'dsie_5.ID'),
-    );
-    builder = builder.whereNotNull('random_ench.ID');
-    return builder;
+    final oppositeColumn = kind == ItemEnchantmentKind.randomProperty
+        ? 'RandomSuffix'
+        : 'RandomProperty';
+    var builder = laconic
+        .table('$_table as iet')
+        .leftJoin(
+          '$dbcTable as random_ench',
+          (join) => join.on('iet.ench', 'random_ench.ID'),
+        )
+        .whereNotNull('random_ench.ID')
+        .whereRaw(
+          'NOT EXISTS (SELECT 1 FROM item_template it WHERE it.$oppositeColumn = iet.entry)',
+        );
+    return _applyGroupFilter(builder, filter);
   }
 
   QueryBuilder _listJoinBuilder() {
@@ -221,6 +210,39 @@ class ItemEnchantmentTemplateRepository
           (join) => join.on('iet.ench', 'suf.ID'),
         );
   }
+
+  Future<(Map<int, int>, Map<int, int>)> _loadReferenceCounts(
+    List<int> entries,
+  ) async {
+    if (entries.isEmpty) return (const <int, int>{}, const <int, int>{});
+    final (propertyRows, suffixRows) = await (
+      laconic
+          .table('item_template')
+          .select(['RandomProperty as entry', 'count(*) as itemCount'])
+          .whereIn('RandomProperty', entries)
+          .groupBy('RandomProperty')
+          .get(),
+      laconic
+          .table('item_template')
+          .select(['RandomSuffix as entry', 'count(*) as itemCount'])
+          .whereIn('RandomSuffix', entries)
+          .groupBy('RandomSuffix')
+          .get(),
+    ).wait;
+    return (
+      _toCountMap(propertyRows.map((row) => row.toMap())),
+      _toCountMap(suffixRows.map((row) => row.toMap())),
+    );
+  }
+
+  Map<int, int> _toCountMap(Iterable<Map<String, dynamic>> rows) =>
+      Map.fromEntries(
+        rows.map((map) {
+          final entry = (map['entry'] as num?)?.toInt() ?? 0;
+          final count = (map['itemCount'] as num?)?.toInt() ?? 0;
+          return MapEntry(entry, count);
+        }),
+      );
 
   static String dbcTableFor(ItemEnchantmentKind kind) =>
       kind == ItemEnchantmentKind.randomProperty

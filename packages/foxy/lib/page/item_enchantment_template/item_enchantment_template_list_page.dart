@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:foxy/entity/brief_item_enchantment_template_entity.dart';
 import 'package:foxy/entity/item_enchantment_template_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/router/router.gr.dart';
@@ -121,22 +120,19 @@ class _ItemEnchantmentTemplateListPageState
           cell: (_, item) => Text(item.entry.toString()),
         ),
         FoxyTableColumn.fixed(
+          label: '引用类型',
+          width: 120,
+          cell: (_, item) => Text(item.referenceKindLabel),
+        ),
+        FoxyTableColumn.fixed(
           label: '词缀 ID',
           width: 120,
           cell: (_, item) => Text(item.ench.toString()),
         ),
         FoxyTableColumn.flex(
-          label: '随机属性名',
+          label: '词缀名称',
           cell: (_, item) => Text(
-            item.propertyName.isNotEmpty ? item.propertyName : '-',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        FoxyTableColumn.flex(
-          label: '随机后缀名',
-          cell: (_, item) => Text(
-            item.suffixName.isNotEmpty ? item.suffixName : '-',
+            item.displayName,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -147,8 +143,7 @@ class _ItemEnchantmentTemplateListPageState
           cell: (_, item) => Text('${item.chance.toStringAsFixed(2)}%'),
         ),
       ],
-      onRowDoubleTap: (item) =>
-          _navigateToDetail(key: item.key, kind: _preferredKind(item)),
+      onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
       onRowSecondaryTapDownWithDetails: (item, details) {
         FoxyContextMenu.show(
           context: context,
@@ -156,8 +151,7 @@ class _ItemEnchantmentTemplateListPageState
           items: [
             ShadContextMenuItem(
               leading: const Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () =>
-                  _navigateToDetail(key: item.key, kind: _preferredKind(item)),
+              onPressed: () => _navigateToDetail(key: item.key),
               child: const Text('编辑'),
             ),
             ShadContextMenuItem(
@@ -201,23 +195,12 @@ class _ItemEnchantmentTemplateListPageState
     }
   }
 
-  void _navigateToDetail({
-    ItemEnchantmentTemplateKey? key,
-    ItemEnchantmentKind kind = ItemEnchantmentKind.randomProperty,
-  }) {
+  void _navigateToDetail({ItemEnchantmentTemplateKey? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: ItemEnchantmentTemplateDetailRoute(
         itemEnchantmentTemplateKey: key,
-        kind: kind,
       ),
       parentMenu: RouterMenu.itemEnchantmentTemplate,
     );
-  }
-
-  ItemEnchantmentKind _preferredKind(BriefItemEnchantmentTemplateEntity item) {
-    if (item.propertyName.isEmpty && item.suffixName.isNotEmpty) {
-      return ItemEnchantmentKind.randomSuffix;
-    }
-    return ItemEnchantmentKind.randomProperty;
   }
 }

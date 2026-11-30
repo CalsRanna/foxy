@@ -7,18 +7,27 @@ import 'package:foxy/widget/form/foxy_detail_form_scope.dart';
 import 'package:foxy/widget/form/foxy_number_input.dart';
 import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
 import 'package:foxy/widget/picker/foxy_entity_picker.dart';
-import 'package:foxy/widget/picker/foxy_enum_picker.dart';
 import 'package:foxy_widget/foxy_widget.dart';
+import 'package:signals/signals_flutter.dart';
 
 class ItemEnchantmentTemplateView extends StatelessWidget {
-  static const _kindOptions = <int, String>{0: '随机属性', 1: '随机后缀'};
-
   final ItemEnchantmentTemplateDetailViewModel viewModel;
 
   const ItemEnchantmentTemplateView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
+    return FoxyDetailFormScope(
+      viewModel: viewModel,
+      loading: viewModel.loading,
+      submitting: viewModel.submitting,
+      errorMessage: viewModel.errorMessage,
+      onSave: () => _persist(context),
+      child: SignalBuilder(builder: (_) => _buildBody()),
+    );
+  }
+
+  Widget _buildBody() {
     final entryInput = FoxyFormItem(
       label: '附魔组 ID',
       child: FoxyNumberInput<int>(
@@ -26,39 +35,7 @@ class ItemEnchantmentTemplateView extends StatelessWidget {
         controller: viewModel.entryController,
       ),
     );
-    final kindInput = FoxyFormItem(
-      label: '词缀类型',
-      child: FoxyEnumPicker<int>(
-        title: '附魔词缀类型',
-        controller: viewModel.kindController,
-        options: _kindOptions,
-        placeholder: 'ItemRandomProperties / ItemRandomSuffix',
-      ),
-    );
-    final enchInput = ListenableBuilder(
-      listenable: viewModel.kindController.controller,
-      builder: (_, _) {
-        final kind = viewModel.kind;
-        return FoxyFormItem(
-          label: kind == ItemEnchantmentKind.randomProperty
-              ? '随机属性词缀'
-              : '随机后缀词缀',
-          child: kind == ItemEnchantmentKind.randomProperty
-              ? FoxyEntityPicker(
-                  key: const ValueKey(ItemEnchantmentKind.randomProperty),
-                  delegate: FoxyEntityPickerDelegates.itemRandomProperties,
-                  controller: viewModel.enchController,
-                  placeholder: 'ench',
-                )
-              : FoxyEntityPicker(
-                  key: const ValueKey(ItemEnchantmentKind.randomSuffix),
-                  delegate: FoxyEntityPickerDelegates.itemRandomSuffix,
-                  controller: viewModel.enchController,
-                  placeholder: 'ench',
-                ),
-        );
-      },
-    );
+    final enchInput = _buildEnchInput(viewModel.referenceKind.value);
     final chanceInput = FoxyFormItem(
       label: '几率',
       child: FoxyNumberInput<double>(
@@ -67,36 +44,60 @@ class ItemEnchantmentTemplateView extends StatelessWidget {
       ),
     );
 
-    return FoxyDetailFormScope(
-      viewModel: viewModel,
-      loading: viewModel.loading,
-      submitting: viewModel.submitting,
-      errorMessage: viewModel.errorMessage,
-      onSave: () => _persist(context),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
-          children: [
-            FoxyFormSection(
-              title: '基本信息',
-              children: [
-                Row(
-                  spacing: 8,
-                  children: [
-                    Expanded(child: entryInput),
-                    Expanded(child: kindInput),
-                    Expanded(child: enchInput),
-                    Expanded(child: chanceInput),
-                  ],
-                ),
-              ],
-            ),
-          ],
-        ),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 16,
+        children: [
+          FoxyFormSection(
+            title: '基本信息',
+            children: [
+              Row(
+                spacing: 8,
+                children: [
+                  Expanded(child: entryInput),
+                  Expanded(child: enchInput),
+                  Expanded(child: chanceInput),
+                  const Expanded(child: SizedBox()),
+                ],
+              ),
+            ],
+          ),
+        ],
       ),
     );
+  }
+
+  Widget _buildEnchInput(ItemEnchantmentReferenceKind referenceKind) {
+    return switch (referenceKind) {
+      ItemEnchantmentReferenceKind.randomProperty => FoxyFormItem(
+        label: '随机属性词缀',
+        child: FoxyEntityPicker(
+          key: const ValueKey(ItemEnchantmentReferenceKind.randomProperty),
+          delegate: FoxyEntityPickerDelegates.itemRandomProperties,
+          controller: viewModel.enchController,
+          placeholder: 'ench',
+        ),
+      ),
+      ItemEnchantmentReferenceKind.randomSuffix => FoxyFormItem(
+        label: '随机后缀词缀',
+        child: FoxyEntityPicker(
+          key: const ValueKey(ItemEnchantmentReferenceKind.randomSuffix),
+          delegate: FoxyEntityPickerDelegates.itemRandomSuffix,
+          controller: viewModel.enchController,
+          placeholder: 'ench',
+        ),
+      ),
+      ItemEnchantmentReferenceKind.unbound ||
+      ItemEnchantmentReferenceKind.conflict => FoxyFormItem(
+        label: '词缀 ID',
+        child: FoxyNumberInput<int>(
+          placeholder: 'ench',
+          controller: viewModel.enchController,
+        ),
+      ),
+    };
   }
 
   Future<void> _persist(BuildContext context) async {

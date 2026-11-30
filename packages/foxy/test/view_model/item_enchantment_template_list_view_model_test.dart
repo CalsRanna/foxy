@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:foxy/entity/brief_item_enchantment_template_entity.dart';
 import 'package:foxy/entity/item_enchantment_template_entity.dart';
 import 'package:foxy/event/event_bus.dart';
 import 'package:foxy/repository/item_enchantment_template_repository.dart';
@@ -10,16 +9,88 @@ import 'package:get_it/get_it.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  group('BriefItemEnchantmentTemplateEntityDisplay', () {
+    test(
+      'Resolves referenceKind and displayName from item_template counts',
+      () {
+        const propertyRow = BriefItemEnchantmentTemplateEntity(
+          entry: 10,
+          ench: 5,
+          propertyName: '灵猴之',
+          suffixName: '雄鹰之',
+          propertyItemCount: 3,
+        );
+        expect(
+          propertyRow.referenceKind,
+          ItemEnchantmentReferenceKind.randomProperty,
+        );
+        expect(propertyRow.referenceKindLabel, '随机属性');
+        expect(propertyRow.displayName, '灵猴之');
+
+        const suffixRow = BriefItemEnchantmentTemplateEntity(
+          entry: 20,
+          ench: 5,
+          propertyName: '灵猴之',
+          suffixName: '雄鹰之',
+          suffixItemCount: 2,
+        );
+        expect(
+          suffixRow.referenceKind,
+          ItemEnchantmentReferenceKind.randomSuffix,
+        );
+        expect(suffixRow.referenceKindLabel, '随机后缀');
+        expect(suffixRow.displayName, '雄鹰之');
+
+        const unboundAmbiguous = BriefItemEnchantmentTemplateEntity(
+          entry: 30,
+          ench: 5,
+          propertyName: '灵猴之',
+          suffixName: '雄鹰之',
+        );
+        expect(
+          unboundAmbiguous.referenceKind,
+          ItemEnchantmentReferenceKind.unbound,
+        );
+        expect(unboundAmbiguous.referenceKindLabel, '未绑定');
+        expect(unboundAmbiguous.displayName, '灵猴之 / 雄鹰之');
+
+        const unboundUnique = BriefItemEnchantmentTemplateEntity(
+          entry: 31,
+          ench: 500,
+          propertyName: '灵猴之',
+        );
+        expect(unboundUnique.displayName, '灵猴之');
+
+        const conflictRow = BriefItemEnchantmentTemplateEntity(
+          entry: 40,
+          ench: 5,
+          propertyName: '灵猴之',
+          suffixName: '雄鹰之',
+          propertyItemCount: 1,
+          suffixItemCount: 1,
+        );
+        expect(
+          conflictRow.referenceKind,
+          ItemEnchantmentReferenceKind.conflict,
+        );
+        expect(conflictRow.referenceKindLabel, '冲突');
+        expect(conflictRow.displayName, '灵猴之 / 雄鹰之');
+      },
+    );
+  });
+
   group('ItemEnchantmentTemplateListViewModel', () {
     const firstRow = BriefItemEnchantmentTemplateEntity(
       entry: 10,
       ench: 1,
       propertyName: '灵猴之',
+      propertyItemCount: 2,
     );
     const lastRow = BriefItemEnchantmentTemplateEntity(
       entry: 10,
       ench: 51,
       suffixName: '雄鹰之',
+      suffixItemCount: 1,
     );
     late _EnchantmentRepository repository;
     late ItemEnchantmentTemplateListViewModel viewModel;
@@ -96,26 +167,68 @@ void main() {
 
     tearDown(() => GetIt.instance.reset());
 
-    test('Creates and updates records while preserving kind', () async {
-      await viewModel.initWithKind(
-        initialKind: ItemEnchantmentKind.randomSuffix,
+    test('Resolves referenceKind on load and when entry changes', () async {
+      const key = ItemEnchantmentTemplateKey(entry: 200, ench: 15);
+      repository.rows[key] = const ItemEnchantmentTemplateEntity(
+        entry: 200,
+        ench: 15,
+        chance: 25.5,
+      );
+      repository.referenceKinds[200] =
+          ItemEnchantmentReferenceKind.randomSuffix;
+      repository.referenceKinds[10] =
+          ItemEnchantmentReferenceKind.randomProperty;
+
+      await viewModel.initSignals(key: key);
+      expect(
+        viewModel.referenceKind.value,
+        ItemEnchantmentReferenceKind.randomSuffix,
       );
 
-      expect(viewModel.kind, ItemEnchantmentKind.randomSuffix);
-      expect(viewModel.persistedKey.value, isNull);
-
-      viewModel.entryController.init(200);
-      viewModel.enchController.init(15);
-      viewModel.chanceController.init(25.5);
-      await viewModel.persist();
-
-      const key = ItemEnchantmentTemplateKey(entry: 200, ench: 15);
-      expect(viewModel.persistedKey.value, key);
+      viewModel.entryController.init(10);
+      await Future<void>.delayed(Duration.zero);
       expect(
-        repository.rows[key],
-        const ItemEnchantmentTemplateEntity(entry: 200, ench: 15, chance: 25.5),
+        viewModel.referenceKind.value,
+        ItemEnchantmentReferenceKind.randomProperty,
+      );
+
+      viewModel.entryController.init(999);
+      await Future<void>.delayed(Duration.zero);
+      expect(
+        viewModel.referenceKind.value,
+        ItemEnchantmentReferenceKind.unbound,
       );
     });
+
+    test(
+      'Creates records and falls back to unbound when lookup fails',
+      () async {
+        repository.throwOnResolve = true;
+        await viewModel.initSignals();
+
+        expect(
+          viewModel.referenceKind.value,
+          ItemEnchantmentReferenceKind.unbound,
+        );
+        expect(viewModel.persistedKey.value, isNull);
+
+        viewModel.entryController.init(200);
+        viewModel.enchController.init(15);
+        viewModel.chanceController.init(25.5);
+        await viewModel.persist();
+
+        const key = ItemEnchantmentTemplateKey(entry: 200, ench: 15);
+        expect(viewModel.persistedKey.value, key);
+        expect(
+          repository.rows[key],
+          const ItemEnchantmentTemplateEntity(
+            entry: 200,
+            ench: 15,
+            chance: 25.5,
+          ),
+        );
+      },
+    );
   });
 }
 
@@ -123,6 +236,8 @@ class _EnchantmentRepository extends ItemEnchantmentTemplateRepository {
   int totalCount = 0;
   final pages = <int, List<BriefItemEnchantmentTemplateEntity>>{};
   final rows = <ItemEnchantmentTemplateKey, ItemEnchantmentTemplateEntity>{};
+  final referenceKinds = <int, ItemEnchantmentReferenceKind>{};
+  bool throwOnResolve = false;
   ItemEnchantmentTemplateFilter? lastFilter;
   void Function(ItemEnchantmentTemplateKey)? onDestroy;
 
@@ -135,9 +250,8 @@ class _EnchantmentRepository extends ItemEnchantmentTemplateRepository {
   }
 
   @override
-  Future<ItemEnchantmentTemplateEntity> createItemEnchantmentTemplate([
-    int? entry,
-  ]) async => ItemEnchantmentTemplateEntity(entry: entry ?? 1);
+  Future<ItemEnchantmentTemplateEntity> createItemEnchantmentTemplate() async =>
+      const ItemEnchantmentTemplateEntity(entry: 1);
 
   @override
   Future<void> destroyItemEnchantmentTemplate(
@@ -160,12 +274,18 @@ class _EnchantmentRepository extends ItemEnchantmentTemplateRepository {
   ) async => rows[key];
 
   @override
-  Future<ItemEnchantmentTemplateKey> storeItemEnchantmentTemplate(
+  Future<ItemEnchantmentReferenceKind> resolveReferenceKind(int entry) async {
+    if (throwOnResolve) {
+      throw StateError('database unavailable');
+    }
+    return referenceKinds[entry] ?? ItemEnchantmentReferenceKind.unbound;
+  }
+
+  @override
+  Future<void> storeItemEnchantmentTemplate(
     ItemEnchantmentTemplateEntity entity,
   ) async {
-    final key = ItemEnchantmentTemplateKey.fromEntity(entity);
-    rows[key] = entity;
-    return key;
+    rows[ItemEnchantmentTemplateKey.fromEntity(entity)] = entity;
   }
 
   @override

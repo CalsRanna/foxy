@@ -30,6 +30,34 @@ final class ItemEnchantmentTemplateFilter {
 mixin _ItemEnchantmentTemplateRepositoryMixin on RepositoryMixin {
   String get _table => 'item_enchantment_template';
 
+  Future<ItemEnchantmentTemplateKey> copyItemEnchantmentTemplate(
+    ItemEnchantmentTemplateKey key,
+  ) async {
+    final source = await getItemEnchantmentTemplate(key);
+    if (source == null) {
+      throw RecordNotFoundException(
+        'item_enchantment_template record not found',
+      );
+    }
+    final blank = await createItemEnchantmentTemplate();
+    final copied = source.copyWith(entry: blank.entry, ench: blank.ench);
+    await storeItemEnchantmentTemplate(copied);
+    return ItemEnchantmentTemplateKey.fromEntity(copied);
+  }
+
+  Future<int> countItemEnchantmentTemplates({
+    ItemEnchantmentTemplateFilter? filter,
+  }) async {
+    return _applyFilter(laconic.table(_table), filter).count();
+  }
+
+  Future<ItemEnchantmentTemplateEntity> createItemEnchantmentTemplate() async {
+    return ItemEnchantmentTemplateEntity(
+      entry: await nextMaxPlusOne(_table, '`entry`'),
+      ench: await nextMaxPlusOne(_table, '`ench`'),
+    );
+  }
+
   Future<void> destroyItemEnchantmentTemplate(
     ItemEnchantmentTemplateKey key,
   ) async {
@@ -52,6 +80,35 @@ mixin _ItemEnchantmentTemplateRepositoryMixin on RepositoryMixin {
     final results = await _whereKey(laconic.table(_table), key).limit(1).get();
     if (results.isEmpty) return null;
     return ItemEnchantmentTemplateEntity.fromJson(results.first.toMap());
+  }
+
+  Future<List<BriefItemEnchantmentTemplateEntity>>
+  getBriefItemEnchantmentTemplates({
+    int page = 1,
+    ItemEnchantmentTemplateFilter? filter,
+  }) async {
+    var offset = (page - 1) * kPageSize;
+    var builder = laconic.table(_table).select([
+      '`entry`',
+      '`ench`',
+      '`chance`',
+    ]);
+    builder = _applyFilter(builder, filter);
+    builder = builder.orderBy('`entry`').orderBy('`ench`');
+    builder = builder.limit(kPageSize).offset(offset);
+    final results = await builder.get();
+    return results
+        .map((e) => BriefItemEnchantmentTemplateEntity.fromJson(e.toMap()))
+        .toList();
+  }
+
+  Future<List<ItemEnchantmentTemplateEntity>>
+  getItemEnchantmentTemplates() async {
+    var builder = laconic.table(_table).orderBy('`entry`').orderBy('`ench`');
+    final results = await builder.get();
+    return results
+        .map((e) => ItemEnchantmentTemplateEntity.fromJson(e.toMap()))
+        .toList();
   }
 
   Future<void> storeItemEnchantmentTemplate(
@@ -104,6 +161,20 @@ mixin _ItemEnchantmentTemplateRepositoryMixin on RepositoryMixin {
         'item_enchantment_template record not found',
       );
     }
+  }
+
+  QueryBuilder _applyFilter(
+    QueryBuilder builder,
+    ItemEnchantmentTemplateFilter? filter,
+  ) {
+    if (filter == null) return builder;
+    if (filter.entry.isNotEmpty) {
+      builder = builder.where('`entry`', filter.entry);
+    }
+    if (filter.ench.isNotEmpty) {
+      builder = builder.where('`ench`', filter.ench);
+    }
+    return builder;
   }
 
   Future<void> _beforeDestroy(ItemEnchantmentTemplateKey key) async {}
