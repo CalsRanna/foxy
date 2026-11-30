@@ -138,15 +138,16 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
         children: [
           _buildFilter(),
           Flexible(child: _buildTable()),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: FoxyPagination(
-              page: _page,
-              pageSize: 50,
-              total: _total,
-              onChange: _paginate,
+          if (_total > 0)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: FoxyPagination(
+                page: _page,
+                pageSize: 50,
+                total: _total,
+                onChange: _paginate,
+              ),
             ),
-          ),
         ],
       ),
     );
@@ -187,11 +188,13 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
         ShadButton(
           onPressed: _doSearch,
           size: ShadButtonSize.sm,
+          height: 38,
           child: Text('查询'),
         ),
         ShadButton.ghost(
           onPressed: _reset,
           size: ShadButtonSize.sm,
+          height: 38,
           child: Text('重置'),
         ),
       ],
@@ -231,23 +234,12 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
 
   Widget _buildTable() {
     final columns = widget.delegate.columns;
-    if (!_loading && _items.isEmpty && widget.delegate.emptyText != null) {
-      return Center(
-        child: Text(
-          widget.delegate.emptyText!,
-          style: TextStyle(
-            color: ShadTheme.of(context).colorScheme.mutedForeground,
-            fontSize: 13,
-          ),
-        ),
-      );
-    }
-
     return FoxyDataTable<T>(
       loading: _loading,
       queryVersion: _queryVersion,
       pinnedRowCount: 1,
       rows: _items,
+      emptyText: widget.delegate.emptyText ?? '暂无数据',
       keyOf: widget.delegate.idOf,
       selectedKey: _userSelected ? _selectedId : null,
       onRowTap: (item) {
@@ -266,27 +258,20 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
             FoxyTableColumn<T>.fixed(
               label: col.header,
               width: col.width!,
-              cell: (context, item) => _columnCell(col, item, flex: false),
+              cell: (context, item) => _columnCell(col, item),
             )
           else
             FoxyTableColumn<T>.flex(
               label: col.header,
-              cell: (context, item) => _columnCell(col, item, flex: true),
+              cell: (context, item) => _columnCell(col, item),
             ),
       ],
     );
   }
 
-  Widget _columnCell(
-    FoxyEntityPickerColumn<T> col,
-    T item, {
-    required bool flex,
-  }) {
+  Widget _columnCell(FoxyEntityPickerColumn<T> col, T item) {
     if (col.cell != null) return col.cell!(item);
-    final text = col.text!(item);
-    return flex
-        ? Text(text, maxLines: 1, overflow: TextOverflow.ellipsis)
-        : Text(text);
+    return Text(col.text!(item), maxLines: 1, overflow: TextOverflow.ellipsis);
   }
 
   void _confirm() {
@@ -364,11 +349,15 @@ class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
       controller: widget.controller.controller,
       placeholder: Text(widget.placeholder ?? ''),
       trailing: ShadButton.ghost(
-        height: 22,
-        width: 22,
+        height: 20,
+        width: 20,
         padding: EdgeInsets.zero,
         onPressed: _openDialog,
-        child: Icon(LucideIcons.search, size: 14, color: colors.mutedForeground),
+        child: Icon(
+          LucideIcons.search,
+          size: 14,
+          color: colors.mutedForeground,
+        ),
       ),
     );
   }

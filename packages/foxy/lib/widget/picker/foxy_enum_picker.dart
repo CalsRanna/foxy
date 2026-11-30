@@ -83,39 +83,40 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
             onChanged: _search,
           ),
           Flexible(
-            child: _rows.isEmpty
-                ? const Center(child: Text('无匹配选项'))
-                : FoxyDataTable<MapEntry<T, String>>(
-                    rows: _rows,
-                    pinnedRowCount: 1,
-                    queryVersion: _queryVersion,
-                    onRowTap: (row) => _selectionController.value = row.key,
-                    onRowDoubleTap: (row) => Navigator.of(context).pop(row.key),
-                    columns: [
-                      FoxyTableColumn.selection(
-                        cell: (_, row) => ShadRadioGroup<T>(
-                          controller: _selectionController,
-                          items: [ShadRadio<T>(value: row.key)],
-                        ),
-                      ),
-                      FoxyTableColumn.fixed(
-                        label: '值',
-                        width: 120,
-                        cell: (_, row) => Text(
-                          row.key.toString(),
-                          style: FoxyTheme.monoStyle,
-                        ),
-                      ),
-                      FoxyTableColumn.flex(
-                        label: '名称',
-                        cell: (_, row) => Text(
-                          row.value,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
+            child: FoxyDataTable<MapEntry<T, String>>(
+              rows: _rows,
+              pinnedRowCount: 1,
+              queryVersion: _queryVersion,
+              emptyText: '无匹配选项',
+              onRowTap: (row) => _selectionController.value = row.key,
+              onRowDoubleTap: (row) => Navigator.of(context).pop(row.key),
+              columns: [
+                FoxyTableColumn.selection(
+                  cell: (_, row) => ShadRadioGroup<T>(
+                    controller: _selectionController,
+                    items: [ShadRadio<T>(value: row.key)],
                   ),
+                ),
+                FoxyTableColumn.fixed(
+                  label: '值',
+                  width: 120,
+                  cell: (_, row) => Text(
+                    row.key.toString(),
+                    style: FoxyTheme.monoStyle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                FoxyTableColumn.flex(
+                  label: '名称',
+                  cell: (_, row) => Text(
+                    row.value,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -181,8 +182,8 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
         enableInteractiveSelection: false,
         onPressed: _openDialog,
         trailing: ShadButton.ghost(
-          height: 22,
-          width: 22,
+          height: 20,
+          width: 20,
           padding: EdgeInsets.zero,
           onPressed: _openDialog,
           child: Icon(

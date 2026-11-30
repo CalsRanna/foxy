@@ -2104,7 +2104,6 @@ class FoxyEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefItemExtendedCostEntity>(
         title: '选择扩展价格',
         errorLabel: '搜索扩展价格失败',
-        emptyText: '暂无数据',
         filters: const [FoxyEntityPickerFilter('编号')],
         columns: [
           FoxyEntityPickerColumn(
@@ -2142,7 +2141,6 @@ class FoxyEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefItemPurchaseGroupEntity>(
         title: '选择物品购买组',
         errorLabel: '搜索物品购买组失败',
-        emptyText: '暂无数据',
         filters: const [
           FoxyEntityPickerFilter('编号'),
           FoxyEntityPickerFilter('名称'),

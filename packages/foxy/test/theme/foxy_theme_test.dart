@@ -34,11 +34,22 @@ void main() {
       expect(dark.colorScheme.background, FoxyTheme.darkCanvasBackground);
       expect(light.colorScheme.card, FoxyTheme.cardSurface);
       expect(dark.colorScheme.card, FoxyTheme.darkCardSurface);
+      expect(
+        light.checkboxTheme.decoration?.border?.radius,
+        const BorderRadius.all(Radius.circular(4)),
+      );
+      expect(
+        dark.checkboxTheme.decoration?.border?.radius,
+        const BorderRadius.all(Radius.circular(4)),
+      );
       expect(FoxyTheme.toThemeMode(FoxyThemeMode.system), ThemeMode.system);
       expect(FoxyTheme.toThemeMode(FoxyThemeMode.light), ThemeMode.light);
       expect(FoxyTheme.toThemeMode(FoxyThemeMode.dark), ThemeMode.dark);
       expect(FoxyTheme.monoStyle.fontFamily, 'monospace');
-      expect(FoxyTheme.monoStyle.fontFamilyFallback, FoxyTheme.monospaceFallback);
+      expect(
+        FoxyTheme.monoStyle.fontFamilyFallback,
+        FoxyTheme.monospaceFallback,
+      );
       expect(
         FoxyTheme.monoStyle.fontFeatures,
         contains(const FontFeature.tabularFigures()),
@@ -131,9 +142,10 @@ void main() {
             materialThemeBuilder: FoxyTheme.materialTheme,
             home: Builder(
               builder: (context) {
-                materialBodyFont = Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.fontFamily;
+                materialBodyFont = Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.fontFamily;
                 return const SizedBox.shrink();
               },
             ),
@@ -163,10 +175,10 @@ void main() {
             ShadApp(
               theme: FoxyTheme.light(),
               scrollBehavior: const FoxyScrollBehavior(),
-              materialThemeBuilder: (context, base) =>
-                  FoxyTheme.materialTheme(context, base).copyWith(
-                    platform: platform,
-                  ),
+              materialThemeBuilder: (context, base) => FoxyTheme.materialTheme(
+                context,
+                base,
+              ).copyWith(platform: platform),
               home: Builder(
                 builder: (context) {
                   final behavior = ScrollConfiguration.of(context);

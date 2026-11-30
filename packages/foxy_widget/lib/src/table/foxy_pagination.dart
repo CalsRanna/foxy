@@ -94,32 +94,38 @@ class FoxyPagination extends StatelessWidget {
         ShadTheme.maybeOf(context)?.colorScheme.mutedForeground ??
         Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6);
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (total > 0)
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: Text(
-              '共 $total 条',
-              style: TextStyle(
-                color: mutedColor,
-                fontSize: 12,
-                fontFeatures: const [FontFeature.tabularFigures()],
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (total > 0)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Text(
+                '共 $total 条',
+                style: TextStyle(
+                  color: mutedColor,
+                  fontSize: 12,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
               ),
             ),
-          ),
-        left,
-        first,
-        ...tiles,
-        ?last,
-        right,
-        if (count > 5)
-          Padding(
-            padding: const EdgeInsets.only(left: 8),
-            child: _FoxyPaginationJumper(pageCount: count, onJump: handleClick),
-          ),
-      ],
+          left,
+          first,
+          ...tiles,
+          ?last,
+          right,
+          if (count > 5)
+            Padding(
+              padding: const EdgeInsets.only(left: 8),
+              child: _FoxyPaginationJumper(
+                pageCount: count,
+                onJump: handleClick,
+              ),
+            ),
+        ],
+      ),
     );
   }
 

@@ -222,6 +222,15 @@ abstract final class FoxyTheme {
       ),
       primaryDialogTheme: ShadDialogTheme(backgroundColor: colorScheme.card),
       alertDialogTheme: ShadDialogTheme(backgroundColor: colorScheme.card),
+      checkboxTheme: ShadCheckboxTheme(
+        decoration: ShadDecoration(
+          border: ShadBorder.all(
+            color: colorScheme.primary,
+            radius: const BorderRadius.all(Radius.circular(4)),
+            width: 1,
+          ),
+        ),
+      ),
     );
   }
 }

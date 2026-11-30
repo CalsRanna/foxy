@@ -383,6 +383,7 @@ void main() {
     final controller = EnumFieldController<int>(fallback: 0)..init(42);
     await _pumpPicker(tester, controller, options: const <int, String>{});
     await _open(tester);
+    expect(find.byType(FoxyDataTable<MapEntry<int, String>>), findsOneWidget);
     expect(find.text('无匹配选项'), findsOneWidget);
     expect(_confirmButton(tester).enabled, isFalse);
     await tester.tap(find.text('确定'), warnIfMissed: false);

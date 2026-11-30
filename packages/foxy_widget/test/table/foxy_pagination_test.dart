@@ -135,4 +135,20 @@ void main() {
     await tester.pump();
     expect(page, 7);
   });
+
+  testWidgets('Does not overflow horizontally in narrow containers', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 320,
+            child: FoxyPagination(page: 1000, pageSize: 50, total: 100000),
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+  });
 }

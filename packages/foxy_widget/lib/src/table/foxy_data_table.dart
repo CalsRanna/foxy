@@ -62,6 +62,9 @@ class FoxyDataTable<T> extends StatefulWidget {
   /// its lifecycle (this widget never disposes it).
   final ScrollController? verticalScrollController;
 
+  /// Message shown when [rows] is empty and [loading] is false.
+  final String emptyText;
+
   const FoxyDataTable({
     super.key,
     required this.columns,
@@ -76,6 +79,7 @@ class FoxyDataTable<T> extends StatefulWidget {
     this.loading = false,
     this.queryVersion,
     this.verticalScrollController,
+    this.emptyText = '暂无数据',
   });
 
   @override
@@ -222,7 +226,9 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
             return ShadTableCell.header(
               height: _rowHeight,
               style: headerTextStyle,
-              child: label.isEmpty ? const SizedBox() : Text(label),
+              child: label.isEmpty
+                  ? const SizedBox()
+                  : Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
             );
           },
           columnSpanExtent: (column) {
@@ -256,7 +262,9 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
             final border = TableSpanBorder(
               trailing: isLast
                   ? BorderSide.none
-                  : BorderSide(color: colorScheme.border.withValues(alpha: 0.6)),
+                  : BorderSide(
+                      color: colorScheme.border.withValues(alpha: 0.6),
+                    ),
             );
             final keyOf = widget.keyOf;
             final selectedKey = widget.selectedKey;
@@ -317,7 +325,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
                         ),
                       ),
                       Text(
-                        '暂无数据',
+                        widget.emptyText,
                         style: TextStyle(
                           color: colorScheme.mutedForeground,
                           fontSize: 13,

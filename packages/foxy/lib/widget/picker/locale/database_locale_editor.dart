@@ -111,6 +111,9 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
       scrollable: false,
       titlePinned: true,
       constraints: DialogUtil.constraints(context),
+      actionsAxis: Axis.horizontal,
+      actionsMainAxisSize: MainAxisSize.max,
+      expandActionsWhenTiny: false,
       actions: [
         ShadButton.outline(onPressed: _addRow, child: const Text('添加')),
         const Spacer(),

@@ -79,9 +79,11 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
       constraints: DialogUtil.constraints(context),
       title: Text(widget.title),
       description: Text('当前值: $_currentValue  |  已选: $_selectedCount 项'),
+      actionsAxis: Axis.horizontal,
+      actionsMainAxisSize: MainAxisSize.max,
+      expandActionsWhenTiny: false,
       actions: [
         ShadButton.outline(
-          size: ShadButtonSize.sm,
           onPressed: _selectedCount == flags.length ? _selectNone : _selectAll,
           child: Text(_selectedCount == flags.length ? '清空' : '全选'),
         ),
@@ -105,45 +107,40 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
             onChanged: _onQueryChanged,
           ),
           Flexible(
-            child: visibleFlags.isEmpty
-                ? Center(
-                    child: Text(
-                      '无匹配标志',
-                      style: ShadTheme.of(context).textTheme.muted,
-                    ),
-                  )
-                : FoxyDataTable<FlagItem>(
-                    pinnedRowCount: 1,
-                    queryVersion: _queryVersion,
-                    rows: visibleFlags,
-                    onRowTap: (flag) => _toggleFlag(flag.value),
-                    onRowDoubleTap: (flag) =>
-                        Navigator.of(context).pop(flag.value),
-                    columns: [
-                      FoxyTableColumn.selection(
-                        cell: (_, flag) => ShadCheckbox(
-                          value: (_currentValue & flag.value) != 0,
-                          onChanged: (_) => _toggleFlag(flag.value),
-                        ),
-                      ),
-                      FoxyTableColumn.fixed(
-                        label: '标志值',
-                        width: 120,
-                        cell: (_, flag) => Text(
-                          flag.value.toString(),
-                          style: FoxyTheme.monoStyle,
-                        ),
-                      ),
-                      FoxyTableColumn.flex(
-                        label: '名称',
-                        cell: (_, flag) => Text(
-                          flag.label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
+            child: FoxyDataTable<FlagItem>(
+              pinnedRowCount: 1,
+              queryVersion: _queryVersion,
+              rows: visibleFlags,
+              emptyText: '无匹配标志',
+              onRowTap: (flag) => _toggleFlag(flag.value),
+              onRowDoubleTap: (flag) => Navigator.of(context).pop(flag.value),
+              columns: [
+                FoxyTableColumn.selection(
+                  cell: (_, flag) => ShadCheckbox(
+                    value: (_currentValue & flag.value) != 0,
+                    onChanged: (_) => _toggleFlag(flag.value),
                   ),
+                ),
+                FoxyTableColumn.fixed(
+                  label: '标志值',
+                  width: 120,
+                  cell: (_, flag) => Text(
+                    flag.value.toString(),
+                    style: FoxyTheme.monoStyle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                FoxyTableColumn.flex(
+                  label: '名称',
+                  cell: (_, flag) => Text(
+                    flag.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -189,6 +186,9 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
 }
 
 class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
+  final _focusNode = FocusNode();
+  bool _dialogOpen = false;
+
   int get _currentValue => widget.controller.collect();
 
   @override
@@ -201,13 +201,15 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
       cursor: SystemMouseCursors.click,
       child: ShadInput(
         controller: widget.controller.controller,
+        focusNode: _focusNode,
         placeholder: Text(widget.placeholder ?? ''),
         readOnly: true,
         showCursor: false,
+        enableInteractiveSelection: false,
         onPressed: _openDialog,
         trailing: ShadButton.ghost(
-          height: 22,
-          width: 22,
+          height: 20,
+          width: 20,
           padding: EdgeInsets.zero,
           onPressed: _openDialog,
           child: Icon(
@@ -220,7 +222,15 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
     );
   }
 
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    super.dispose();
+  }
+
   Future<void> _openDialog() async {
+    if (_dialogOpen) return;
+    _dialogOpen = true;
     final result = await DialogUtil.show<int>(
       context: context,
       builder: (context) {
@@ -231,8 +241,11 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
         );
       },
     );
+    if (!mounted) return;
+    _dialogOpen = false;
     if (result != null) {
       widget.controller.init(result);
     }
+    _focusNode.requestFocus();
   }
 }

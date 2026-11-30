@@ -78,7 +78,80 @@ void main() {
       find.descendant(of: table, matching: find.text('标志三')),
       findsNothing,
     );
+
+    await tester.enterText(find.byType(EditableText).last, '不存在的标志');
+    await tester.pumpAndSettle();
+    expect(table, findsOneWidget);
+    expect(find.text('无匹配标志'), findsOneWidget);
   });
+
+  testWidgets(
+    'Trigger matches plain ShadInput height and disables text selection',
+    (tester) async {
+      final controller = FlagFieldController()..init(5);
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox());
+        controller.dispose();
+      });
+      await tester.pumpWidget(
+        ShadApp(
+          home: Scaffold(
+            body: Row(
+              children: [
+                const Expanded(child: ShadInput(key: ValueKey('plain-input'))),
+                Expanded(
+                  child: FoxyFlagPicker(
+                    key: const ValueKey('flag-picker'),
+                    controller: controller,
+                    title: '选择标志',
+                    flags: const [FlagItem(1, '标志一')],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final plainHeight = tester
+          .getSize(find.byKey(const ValueKey('plain-input')))
+          .height;
+      final pickerHeight = tester
+          .getSize(find.byKey(const ValueKey('flag-picker')))
+          .height;
+      expect(pickerHeight, plainHeight);
+
+      final pickerInput = tester.widget<ShadInput>(
+        find.descendant(
+          of: find.byKey(const ValueKey('flag-picker')),
+          matching: find.byType(ShadInput),
+        ),
+      );
+      expect(pickerInput.enableInteractiveSelection, isFalse);
+    },
+  );
+
+  testWidgets(
+    'Dialog actions align in height and stay layout-safe in narrow windows',
+    (tester) async {
+      tester.view.physicalSize = const Size(500, 700);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      final controller = FlagFieldController()..init(1);
+      await _openPicker(tester, controller);
+      expect(tester.takeException(), isNull);
+
+      final selectAllHeight = tester
+          .getSize(find.widgetWithText(ShadButton, '全选'))
+          .height;
+      final cancelHeight = tester
+          .getSize(find.widgetWithText(ShadButton, '取消'))
+          .height;
+      expect(selectAllHeight, cancelHeight);
+    },
+  );
 }
 
 Future<void> _openPicker(

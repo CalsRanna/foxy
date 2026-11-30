@@ -10,6 +10,7 @@ import 'package:foxy/repository/game_object_template_repository.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/widget/picker/delegate/signed_entity_sources.dart';
 import 'package:foxy/widget/picker/foxy_signed_entity_picker.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -199,6 +200,54 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(controller.collect(), -555);
+    },
+  );
+
+  testWidgets(
+    'Empty results keep FoxyDataTable frame, hide pagination, and align filter bar',
+    (tester) async {
+      final controller = IntFieldController()..init(0);
+      final source = SignedEntitySource(
+        title: '选择实体',
+        errorLabel: '查询失败',
+        fetch: (_, _, _) async => const [],
+        count: (_, _) async => 0,
+      );
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox());
+        controller.dispose();
+      });
+      await tester.pumpWidget(
+        _wrap(
+          FoxySignedEntityPicker(
+            controller: controller,
+            positiveSource: source,
+            negativeSource: source,
+          ),
+        ),
+      );
+      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(FoxyDataTable<SignedEntityBrief>), findsOneWidget);
+      expect(find.text('暂无数据'), findsOneWidget);
+      expect(find.byType(FoxyPagination), findsNothing);
+
+      final dialogFilterInput = find
+          .descendant(
+            of: find.byType(ShadDialog),
+            matching: find.byType(ShadInput),
+          )
+          .first;
+      final inputHeight = tester.getSize(dialogFilterInput).height;
+      final searchHeight = tester
+          .getSize(find.widgetWithText(ShadButton, '查询'))
+          .height;
+      final resetHeight = tester
+          .getSize(find.widgetWithText(ShadButton, '重置'))
+          .height;
+      expect(searchHeight, inputHeight);
+      expect(resetHeight, inputHeight);
     },
   );
 }

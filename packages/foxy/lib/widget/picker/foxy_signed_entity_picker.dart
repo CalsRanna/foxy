@@ -39,11 +39,15 @@ class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
       controller: widget.controller.controller,
       placeholder: Text(widget.placeholder ?? ''),
       trailing: ShadButton.ghost(
-        height: 22,
-        width: 22,
+        height: 20,
+        width: 20,
         padding: EdgeInsets.zero,
         onPressed: _openDialog,
-        child: Icon(LucideIcons.search, size: 14, color: colors.mutedForeground),
+        child: Icon(
+          LucideIcons.search,
+          size: 14,
+          color: colors.mutedForeground,
+        ),
       ),
     );
   }
@@ -141,15 +145,16 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
         children: [
           _buildFilter(),
           Flexible(child: _buildTable()),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: FoxyPagination(
-              page: _page,
-              pageSize: 50,
-              total: _total,
-              onChange: _paginate,
+          if (_total > 0)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: FoxyPagination(
+                page: _page,
+                pageSize: 50,
+                total: _total,
+                onChange: _paginate,
+              ),
             ),
-          ),
         ],
       ),
     );
@@ -185,11 +190,13 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
         ShadButton(
           onPressed: _doSearch,
           size: ShadButtonSize.sm,
+          height: 38,
           child: const Text('查询'),
         ),
         ShadButton.ghost(
           onPressed: _reset,
           size: ShadButtonSize.sm,
+          height: 38,
           child: const Text('重置'),
         ),
       ],
@@ -228,56 +235,39 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
   }
 
   Widget _buildTable() {
-    final screenHeight = MediaQuery.of(context).size.height;
-    final tableMaxHeight = (screenHeight * 0.5).floorToDouble();
-    if (!_loading && _items.isEmpty) {
-      return Center(
-        child: SizedBox(
-          height: tableMaxHeight,
-          child: Center(
-            child: Text(
-              '无匹配数据',
-              style: TextStyle(
-                color: ShadTheme.of(context).colorScheme.mutedForeground,
-                fontSize: 13,
-              ),
-            ),
+    return FoxyDataTable<SignedEntityBrief>(
+      loading: _loading,
+      queryVersion: _queryVersion,
+      pinnedRowCount: 1,
+      rows: _items,
+      keyOf: (row) => row.id,
+      selectedKey: _userSelected ? _selectedId : null,
+      onRowTap: (row) {
+        setState(() {
+          _selectedId = row.id;
+          _userSelected = true;
+        });
+      },
+      onRowDoubleTap: (row) {
+        _selectedId = row.id;
+        _confirm();
+      },
+      columns: [
+        FoxyTableColumn.fixed(
+          label: '编号',
+          width: 120,
+          cell: (_, row) => Text(
+            row.id.toString(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
         ),
-      );
-    }
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxHeight: tableMaxHeight),
-      child: FoxyDataTable<SignedEntityBrief>(
-        loading: _loading,
-        queryVersion: _queryVersion,
-        pinnedRowCount: 1,
-        rows: _items,
-        keyOf: (row) => row.id,
-        selectedKey: _userSelected ? _selectedId : null,
-        onRowTap: (row) {
-          setState(() {
-            _selectedId = row.id;
-            _userSelected = true;
-          });
-        },
-        onRowDoubleTap: (row) {
-          _selectedId = row.id;
-          _confirm();
-        },
-        columns: [
-          FoxyTableColumn.fixed(
-            label: '编号',
-            width: 120,
-            cell: (_, row) => Text(row.id.toString()),
-          ),
-          FoxyTableColumn.flex(
-            label: '名称',
-            cell: (_, row) =>
-                Text(row.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-          ),
-        ],
-      ),
+        FoxyTableColumn.flex(
+          label: '名称',
+          cell: (_, row) =>
+              Text(row.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+        ),
+      ],
     );
   }
 

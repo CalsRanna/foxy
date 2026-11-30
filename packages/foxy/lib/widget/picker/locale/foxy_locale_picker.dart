@@ -75,8 +75,8 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
           placeholder: Text(widget.placeholder ?? ''),
           trailing: showLocaleButton
               ? ShadButton.ghost(
-                  height: 22,
-                  width: 22,
+                  height: 20,
+                  width: 20,
                   padding: EdgeInsets.zero,
                   enabled: canOpen,
                   onPressed: canOpen ? _openLocaleDialog : null,
