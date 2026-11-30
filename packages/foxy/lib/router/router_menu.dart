@@ -51,7 +51,11 @@ enum RouterMenu {
   disable(label: '全局禁用列表', icon: LucideIcons.ban),
   gameTele(label: '传送点列表', icon: LucideIcons.compass),
   fishingLootTemplate(label: '钓鱼掉落列表', icon: LucideIcons.fish),
-  mailLootTemplate(label: '邮件掉落列表', icon: LucideIcons.mail);
+  mailLootTemplate(label: '邮件掉落列表', icon: LucideIcons.mail),
+  dbcFaction(label: '阵营列表', icon: LucideIcons.flag),
+  dbcFactionTemplate(label: '阵营模板列表', icon: LucideIcons.shield),
+  waypointData(label: '路径点列表', icon: LucideIcons.route),
+  poolTemplate(label: '刷新池列表', icon: LucideIcons.network);
 
   final String label;
   final IconData icon;
@@ -113,6 +117,10 @@ enum RouterMenu {
       RouterMenu.gameTele => const GameTeleListRoute(),
       RouterMenu.fishingLootTemplate => const FishingLootTemplateListRoute(),
       RouterMenu.mailLootTemplate => const MailLootTemplateListRoute(),
+      RouterMenu.dbcFaction => const DbcFactionListRoute(),
+      RouterMenu.dbcFactionTemplate => const DbcFactionTemplateListRoute(),
+      RouterMenu.waypointData => const WaypointDataListRoute(),
+      RouterMenu.poolTemplate => const PoolTemplateListRoute(),
     };
   }
 

@@ -186,6 +186,22 @@ class FoxyRouter extends RootStackRouter {
       AutoRoute(page: MailLootTemplateListRoute.page),
       AutoRoute(page: MailLootTemplateDetailRoute.page),
 
+      /// DBC Faction
+      AutoRoute(page: DbcFactionListRoute.page),
+      AutoRoute(page: DbcFactionDetailRoute.page),
+
+      /// DBC Faction Template
+      AutoRoute(page: DbcFactionTemplateListRoute.page),
+      AutoRoute(page: DbcFactionTemplateDetailRoute.page),
+
+      /// Waypoint Data
+      AutoRoute(page: WaypointDataListRoute.page),
+      AutoRoute(page: WaypointDataDetailRoute.page),
+
+      /// Pool Template
+      AutoRoute(page: PoolTemplateListRoute.page),
+      AutoRoute(page: PoolTemplateDetailRoute.page),
+
       /// More
       AutoRoute(page: MoreRoute.page),
     ];

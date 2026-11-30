@@ -1,0 +1,82 @@
+import 'package:flutter/material.dart';
+import 'package:foxy/exception/foxy_exceptions.dart';
+import 'package:foxy/view_model/pool_template_detail_view_model.dart';
+import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/form/foxy_detail_form_scope.dart';
+import 'package:foxy/widget/form/foxy_number_input.dart';
+import 'package:foxy/widget/form/foxy_string_input.dart';
+import 'package:foxy_widget/foxy_widget.dart';
+
+class PoolTemplateView extends StatelessWidget {
+  final PoolTemplateDetailViewModel viewModel;
+
+  const PoolTemplateView({super.key, required this.viewModel});
+
+  @override
+  Widget build(BuildContext context) {
+    return FoxyDetailFormScope(
+      viewModel: viewModel,
+      loading: viewModel.loading,
+      submitting: viewModel.submitting,
+      errorMessage: viewModel.errorMessage,
+      onSave: () => _persist(context),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 16,
+          children: [
+            FoxyFormSection(
+              title: '基本信息',
+              children: [
+                Row(
+                  spacing: 8,
+                  children: [
+                    Expanded(
+                      child: FoxyFormItem(
+                        label: '编号',
+                        child: FoxyNumberInput<int>(
+                          controller: viewModel.entryController,
+                          placeholder: 'entry',
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: FoxyFormItem(
+                        label: '刷新上限',
+                        child: FoxyNumberInput<int>(
+                          controller: viewModel.maxLimitController,
+                          placeholder: '0 表示无限制',
+                        ),
+                      ),
+                    ),
+                    const Expanded(child: SizedBox()),
+                    const Expanded(child: SizedBox()),
+                  ],
+                ),
+                FoxyFormItem(
+                  label: '描述',
+                  child: FoxyStringInput(
+                    controller: viewModel.descriptionController,
+                    placeholder: 'description',
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _persist(BuildContext context) async {
+    try {
+      await viewModel.persist();
+      if (!context.mounted) return;
+      DialogUtil.instance.success('刷新池数据已保存');
+    } catch (error) {
+      if (!context.mounted) return;
+      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
+    }
+  }
+}

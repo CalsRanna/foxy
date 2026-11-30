@@ -1,0 +1,152 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'dbc_faction_list_view_model.dart';
+
+mixin _DbcFactionListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
+  final _repository = GetIt.instance.get<DbcFactionRepository>();
+
+  final items = signal(<BriefDbcFactionEntity>[]);
+
+  @override
+  final page = signal(1);
+
+  final total = signal(0);
+
+  final loading = signal(false);
+
+  final submitting = signal(false);
+
+  final errorMessage = signal<String?>(null);
+  final refreshError = signal<String?>(null);
+
+  late final idController = registerController(StringFieldController());
+
+  late final nameController = registerController(StringFieldController());
+
+  int _refreshToken = 0;
+
+  Future<void> copy(int key) => EntityWrittenEvent.capture(() async {
+    if (submitting.value) {
+      throw BusyException('operation already in progress');
+    }
+    submitting.value = true;
+    errorMessage.value = null;
+    try {
+      await _repository.copyDbcFaction(key);
+      await _logActivity(ActivityActionType.copy, key);
+      await _refresh();
+    } catch (error) {
+      errorMessage.value = FoxyExceptions.message(error);
+      rethrow;
+    } finally {
+      submitting.value = false;
+    }
+  }, sourceKey: _repository.activityKey(key));
+
+  Future<void> destroy(int key) => EntityWrittenEvent.capture(() async {
+    if (submitting.value) {
+      throw BusyException('operation already in progress');
+    }
+    submitting.value = true;
+    errorMessage.value = null;
+    try {
+      final record = await _repository.getDbcFaction(key);
+      await _repository.destroyDbcFaction(key);
+      await _logActivity(ActivityActionType.delete, key, record);
+      normalizePageAfterDelete(total.value - 1);
+      await _refresh();
+    } catch (error) {
+      errorMessage.value = FoxyExceptions.message(error);
+      rethrow;
+    } finally {
+      submitting.value = false;
+    }
+  });
+
+  void dispose() {
+    disposeControllers();
+  }
+
+  Future<void> initSignals() async {
+    await _refresh();
+  }
+
+  Future<void> paginate(int page) async {
+    this.page.value = page;
+    markQueryVersion();
+    await _refresh();
+  }
+
+  Future<void> reset() async {
+    idController.init('');
+    nameController.init('');
+    page.value = 1;
+    markQueryVersion();
+    await _refresh();
+  }
+
+  Future<void> search() async {
+    page.value = 1;
+    markQueryVersion();
+    await _refresh();
+  }
+
+  DbcFactionFilter _collectFilter() {
+    return DbcFactionFilter(
+      id: idController.collect(),
+      name: nameController.collect(),
+    );
+  }
+
+  /// Fires the activity-log event after a write; persistence is handled by
+  /// the single ActivityLogListener aspect. The default resolves the
+  /// record's name from the database via the generated query layer
+  /// (pass [record] to skip the lookup, e.g. after a delete); override
+  /// in the hand-written class when the business log content differs.
+  Future<void> _logActivity(
+    ActivityActionType action,
+    int key, [
+    DbcFactionEntity? record,
+  ]) async {
+    final resolved = record ?? await _repository.getDbcFaction(key);
+    final entityName = resolved == null
+        ? key.toString()
+        : resolved.nameLangZhCN.isNotEmpty
+        ? resolved.nameLangZhCN
+        : key.toString();
+    EntityWrittenEvent.publish(
+      GetIt.instance.get<EventBus>(),
+      ActivityLogEntity(
+        module: 'dbc_faction',
+        actionType: action,
+        entityName: entityName,
+        createdAt: DateTime.now(),
+      ),
+    );
+  }
+
+  Future<void> _refresh() async {
+    final token = ++_refreshToken;
+    final filter = _collectFilter();
+    final currentPage = page.value;
+    loading.value = true;
+    errorMessage.value = null;
+    refreshError.value = null;
+    try {
+      final (nextItems, nextTotal) = await (
+        _repository.getBriefDbcFactions(page: currentPage, filter: filter),
+        _repository.countDbcFactions(filter: filter),
+      ).wait;
+      if (token != _refreshToken) return;
+      items.value = nextItems;
+      total.value = nextTotal;
+    } catch (error) {
+      if (token != _refreshToken) return;
+      LoggerUtil.instance.e('Failed to refresh list: $error');
+      errorMessage.value = '刷新列表失败: ${FoxyExceptions.message(error)}';
+      refreshError.value = errorMessage.value;
+    } finally {
+      if (token == _refreshToken) loading.value = false;
+    }
+  }
+}

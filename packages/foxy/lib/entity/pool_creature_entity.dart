@@ -1,0 +1,38 @@
+import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/semantic_annotations.dart';
+
+part 'pool_creature_entity.g.dart';
+
+/// Creature spawn membership in a pool (`pool_creature`).
+@FoxyBriefEntity()
+@FoxyBriefField.integer('creatureId')
+@FoxyBriefField.text('creatureName')
+@FoxyFullEntity(table: 'pool_creature')
+class PoolCreatureEntity with _PoolCreatureEntityMixin {
+  @FoxyBriefField()
+  @FoxyFullField('guid', key: true)
+  final int guid;
+
+  @FoxyBriefField()
+  @FoxyFieldMeaning.reference('刷新池', table: 'pool_template', column: 'entry')
+  @FoxyFullField('pool_entry', key: true)
+  final int poolEntry;
+
+  @FoxyBriefField()
+  @FoxyFullField('chance')
+  final double chance;
+
+  @FoxyBriefField()
+  @FoxyFullField('description')
+  final String description;
+
+  const PoolCreatureEntity({
+    this.guid = 0,
+    this.poolEntry = 0,
+    this.chance = 0.0,
+    this.description = '',
+  });
+
+  factory PoolCreatureEntity.fromJson(Map<String, dynamic> json) =>
+      _PoolCreatureEntityMixin.fromJson(json);
+}

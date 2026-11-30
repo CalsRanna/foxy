@@ -111,6 +111,8 @@ abstract final class ActivityLogPresentation {
     'dbc_area_table': '区域',
     'dbc_currency_types': '货币',
     'dbc_emotes_text': '表情文本',
+    'dbc_faction': '阵营',
+    'dbc_faction_template': '阵营模板',
     'dbc_gem_properties': '宝石属性',
     'dbc_glyph_properties': '雕文属性',
     'dbc_item_display_info': '物品外观',
@@ -155,6 +157,11 @@ abstract final class ActivityLogPresentation {
     'playercreateinfo_item': '出生物品',
     'playercreateinfo_skills': '出生技能',
     'playercreateinfo_spell_custom': '出生法术',
+    'pool_creature': '刷新池生物成员',
+    'pool_gameobject': '刷新池物体成员',
+    'pool_pool': '刷新池子池成员',
+    'pool_quest': '刷新池任务成员',
+    'pool_template': '刷新池',
     'prospecting_loot_template': '选矿掉落',
     'quest_info': '任务信息',
     'quest_offer_reward': '任务奖励文本',
@@ -176,6 +183,7 @@ abstract final class ActivityLogPresentation {
     'spell_loot_template': '法术掉落',
     'spell_ranks': '法术等级',
     'trainer_spell': '训练师法术',
+    'waypoint_data': '路径点',
   };
 
   static Color actionColor(

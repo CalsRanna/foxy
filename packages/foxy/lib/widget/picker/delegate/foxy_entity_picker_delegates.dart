@@ -48,6 +48,7 @@ import 'package:foxy/entity/npc_text_entity.dart';
 import 'package:foxy/entity/page_text_entity.dart';
 import 'package:foxy/entity/pickpocketing_loot_template_entity.dart';
 import 'package:foxy/entity/point_of_interest_entity.dart';
+import 'package:foxy/entity/pool_template_entity.dart';
 import 'package:foxy/entity/quest_info_entity.dart';
 import 'package:foxy/entity/quest_template_entity.dart';
 import 'package:foxy/entity/reference_loot_template_entity.dart';
@@ -122,6 +123,7 @@ import 'package:foxy/repository/npc_text_repository.dart';
 import 'package:foxy/repository/page_text_repository.dart';
 import 'package:foxy/repository/pickpocketing_loot_template_repository.dart';
 import 'package:foxy/repository/point_of_interest_repository.dart';
+import 'package:foxy/repository/pool_template_repository.dart';
 import 'package:foxy/repository/quest_info_repository.dart';
 import 'package:foxy/repository/quest_template_repository.dart';
 import 'package:foxy/repository/reference_loot_template_repository.dart';
@@ -276,6 +278,8 @@ class FoxyEntityPickerDelegates {
       instance._playerCreateMap;
   static FoxyEntityPickerDelegate<BriefPointOfInterestEntity>
   get pointOfInterest => instance._pointOfInterest;
+  static FoxyEntityPickerDelegate<BriefPoolTemplateEntity> get poolTemplate =>
+      instance._poolTemplate;
 
   static FoxyEntityPickerDelegate<BriefQuestInfoEntity> get questInfo =>
       instance._questInfo;
@@ -3058,6 +3062,41 @@ class FoxyEntityPickerDelegates {
     count: (v) => GetIt.instance.get<VehicleRepository>().countVehicles(
       filter: VehicleFilter(id: v[0]),
     ),
+  );
+
+  late final _poolTemplate = FoxyEntityPickerDelegate<BriefPoolTemplateEntity>(
+    title: '刷新池',
+    errorLabel: '搜索刷新池失败',
+    filters: const [
+      FoxyEntityPickerFilter('刷新池 ID'),
+      FoxyEntityPickerFilter('描述'),
+    ],
+    columns: [
+      FoxyEntityPickerColumn(
+        header: '编号',
+        width: 120,
+        text: (BriefPoolTemplateEntity t) => t.entry.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '上限',
+        width: 120,
+        text: (BriefPoolTemplateEntity t) => t.maxLimit.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '描述',
+        text: (BriefPoolTemplateEntity t) => t.description,
+      ),
+    ],
+    idOf: (BriefPoolTemplateEntity t) => t.entry,
+    fetch: (page, v) =>
+        GetIt.instance.get<PoolTemplateRepository>().getBriefPoolTemplates(
+          filter: PoolTemplateFilter(entry: v[0], description: v[1]),
+          page: page,
+        ),
+    count: (v) =>
+        GetIt.instance.get<PoolTemplateRepository>().countPoolTemplates(
+          filter: PoolTemplateFilter(entry: v[0], description: v[1]),
+        ),
   );
   FoxyEntityPickerDelegates._();
 

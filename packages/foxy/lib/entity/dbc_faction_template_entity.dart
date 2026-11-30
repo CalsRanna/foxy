@@ -1,5 +1,6 @@
 import 'package:foxy_annotation/entity_annotations.dart';
 import 'package:foxy_annotation/semantic_annotations.dart';
+import 'package:foxy_game_definition/foxy_game_definition.dart';
 
 part 'dbc_faction_template_entity.g.dart';
 
@@ -20,18 +21,25 @@ class DbcFactionTemplateEntity with _DbcFactionTemplateEntityMixin {
   final int faction;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.flags(
+    '阵营模板标志',
+    flags: FactionConstants.factionTemplateFlags,
+  )
   @FoxyFullField('Flags')
   final int flags;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.flags('阵营组', flags: FactionConstants.factionMasks)
   @FoxyFullField('FactionGroup')
   final int factionGroup;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.flags('友好组', flags: FactionConstants.factionMasks)
   @FoxyFullField('FriendGroup')
   final int friendGroup;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.flags('敌对组', flags: FactionConstants.factionMasks)
   @FoxyFullField('EnemyGroup')
   final int enemyGroup;
 

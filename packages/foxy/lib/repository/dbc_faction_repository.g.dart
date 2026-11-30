@@ -27,6 +27,24 @@ final class DbcFactionFilter {
 mixin _DbcFactionRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
   String get _table => 'foxy.dbc_faction';
 
+  Future<int> copyDbcFaction(int key) async {
+    final source = await getDbcFaction(key);
+    if (source == null) {
+      throw RecordNotFoundException('foxy.dbc_faction record not found');
+    }
+    final blank = await createDbcFaction();
+    final copied = source.copyWith(id: blank.id);
+    return storeDbcFaction(copied);
+  }
+
+  Future<int> countDbcFactions({DbcFactionFilter? filter}) async {
+    return _applyFilter(laconic.table(_table), filter).count();
+  }
+
+  Future<DbcFactionEntity> createDbcFaction() async {
+    return DbcFactionEntity(id: await nextMaxPlusOne(_table, '`ID`'));
+  }
+
   Future<void> destroyDbcFaction(int key) async {
     await _beforeDestroy(key);
     final deletedRows = await trackActivityWrite(
@@ -43,6 +61,31 @@ mixin _DbcFactionRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     final results = await _whereKey(laconic.table(_table), key).limit(1).get();
     if (results.isEmpty) return null;
     return DbcFactionEntity.fromJson(results.first.toMap());
+  }
+
+  Future<List<BriefDbcFactionEntity>> getBriefDbcFactions({
+    int page = 1,
+    DbcFactionFilter? filter,
+  }) async {
+    var offset = (page - 1) * kPageSize;
+    var builder = laconic.table(_table).select([
+      '`ID`',
+      '`Name_lang_zhCN`',
+      '`Description_lang_zhCN`',
+    ]);
+    builder = _applyFilter(builder, filter);
+    builder = builder.orderBy('`ID`');
+    builder = builder.limit(kPageSize).offset(offset);
+    final results = await builder.get();
+    return results
+        .map((e) => BriefDbcFactionEntity.fromJson(e.toMap()))
+        .toList();
+  }
+
+  Future<List<DbcFactionEntity>> getDbcFactions() async {
+    var builder = laconic.table(_table).orderBy('`ID`');
+    final results = await builder.get();
+    return results.map((e) => DbcFactionEntity.fromJson(e.toMap())).toList();
   }
 
   Future<List<DbcLocaleFieldValue>> getDbcFactionLocales(
@@ -119,6 +162,17 @@ mixin _DbcFactionRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     if (matchedRows == 0) {
       throw RecordNotFoundException('foxy.dbc_faction record not found');
     }
+  }
+
+  QueryBuilder _applyFilter(QueryBuilder builder, DbcFactionFilter? filter) {
+    if (filter == null) return builder;
+    if (filter.id.isNotEmpty) {
+      builder = builder.where('`ID`', filter.id);
+    }
+    if (filter.name.isNotEmpty) {
+      builder = builder.where('`Name_lang_zhCN`', filter.name);
+    }
+    return builder;
   }
 
   Future<void> _beforeDestroy(int key) async {}

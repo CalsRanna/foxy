@@ -47,6 +47,10 @@ class FoxyFeatureCard extends StatefulWidget {
     'compass': LucideIcons.compass,
     'fish': LucideIcons.fish,
     'mail': LucideIcons.mail,
+    'flag': LucideIcons.flag,
+    'shield': LucideIcons.shield,
+    'route': LucideIcons.route,
+    'network': LucideIcons.network,
   };
 
   final FeatureEntity feature;

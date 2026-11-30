@@ -10,24 +10,12 @@ part 'dbc_faction_template_repository.g.dart';
 @FoxyRepository()
 @FoxyFilter.text('id')
 @FoxyFilter.text('faction')
-@FoxyFilter.text('name')
+@FoxyFilter.text('name', column: 'Name_lang_zhCN')
 class DbcFactionTemplateRepository
     with RepositoryMixin, _DbcFactionTemplateRepositoryMixin {
   static const _factionTable = 'foxy.dbc_faction';
 
-  Future<int> copyDbcFactionTemplate(int key) async {
-    final source = await getDbcFactionTemplate(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = DbcFactionTemplateEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    await storeDbcFactionTemplate(copied);
-    return copied.id;
-  }
-
+  @override
   Future<int> countDbcFactionTemplates({
     DbcFactionTemplateFilter? filter,
   }) async {
@@ -39,10 +27,7 @@ class DbcFactionTemplateRepository
     return builder.count();
   }
 
-  Future<DbcFactionTemplateEntity> createDbcFactionTemplate() async {
-    return DbcFactionTemplateEntity(id: await nextMaxPlusOne(_table, 'ID'));
-  }
-
+  @override
   Future<List<BriefDbcFactionTemplateEntity>> getBriefDbcFactionTemplates({
     int page = 1,
     DbcFactionTemplateFilter? filter,
@@ -69,6 +54,7 @@ class DbcFactionTemplateRepository
         .toList();
   }
 
+  @override
   Future<List<DbcFactionTemplateEntity>> getDbcFactionTemplates() async {
     final results = await laconic.table(_table).get();
     return results
@@ -76,6 +62,7 @@ class DbcFactionTemplateRepository
         .toList();
   }
 
+  @override
   QueryBuilder _applyFilter(
     QueryBuilder builder,
     DbcFactionTemplateFilter? filter,

@@ -84,15 +84,19 @@ class DbcFactionEntity with _DbcFactionEntityMixin {
   @FoxyFullField('ReputationBase3')
   final int reputationBase3;
 
+  @FoxyFieldMeaning.flags('声望标志0', flags: FactionConstants.reputationFlags)
   @FoxyFullField('ReputationFlags0')
   final int reputationFlags0;
 
+  @FoxyFieldMeaning.flags('声望标志1', flags: FactionConstants.reputationFlags)
   @FoxyFullField('ReputationFlags1')
   final int reputationFlags1;
 
+  @FoxyFieldMeaning.flags('声望标志2', flags: FactionConstants.reputationFlags)
   @FoxyFullField('ReputationFlags2')
   final int reputationFlags2;
 
+  @FoxyFieldMeaning.flags('声望标志3', flags: FactionConstants.reputationFlags)
   @FoxyFullField('ReputationFlags3')
   final int reputationFlags3;
 

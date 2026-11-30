@@ -1357,6 +1357,58 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 1024, label: '德鲁伊'),
         ],
       ),
+      'ReputationFlags0': ColumnSemantics.flags(
+        label: '声望标志0',
+        flags: [
+          ColumnFlag(value: 1, label: '可见'),
+          ColumnFlag(value: 2, label: '处于交战'),
+          ColumnFlag(value: 4, label: '隐藏'),
+          ColumnFlag(value: 8, label: '强制不可见'),
+          ColumnFlag(value: 16, label: '强制和平'),
+          ColumnFlag(value: 32, label: '停用'),
+          ColumnFlag(value: 64, label: '敌对竞争'),
+          ColumnFlag(value: 128, label: '特殊'),
+        ],
+      ),
+      'ReputationFlags1': ColumnSemantics.flags(
+        label: '声望标志1',
+        flags: [
+          ColumnFlag(value: 1, label: '可见'),
+          ColumnFlag(value: 2, label: '处于交战'),
+          ColumnFlag(value: 4, label: '隐藏'),
+          ColumnFlag(value: 8, label: '强制不可见'),
+          ColumnFlag(value: 16, label: '强制和平'),
+          ColumnFlag(value: 32, label: '停用'),
+          ColumnFlag(value: 64, label: '敌对竞争'),
+          ColumnFlag(value: 128, label: '特殊'),
+        ],
+      ),
+      'ReputationFlags2': ColumnSemantics.flags(
+        label: '声望标志2',
+        flags: [
+          ColumnFlag(value: 1, label: '可见'),
+          ColumnFlag(value: 2, label: '处于交战'),
+          ColumnFlag(value: 4, label: '隐藏'),
+          ColumnFlag(value: 8, label: '强制不可见'),
+          ColumnFlag(value: 16, label: '强制和平'),
+          ColumnFlag(value: 32, label: '停用'),
+          ColumnFlag(value: 64, label: '敌对竞争'),
+          ColumnFlag(value: 128, label: '特殊'),
+        ],
+      ),
+      'ReputationFlags3': ColumnSemantics.flags(
+        label: '声望标志3',
+        flags: [
+          ColumnFlag(value: 1, label: '可见'),
+          ColumnFlag(value: 2, label: '处于交战'),
+          ColumnFlag(value: 4, label: '隐藏'),
+          ColumnFlag(value: 8, label: '强制不可见'),
+          ColumnFlag(value: 16, label: '强制和平'),
+          ColumnFlag(value: 32, label: '停用'),
+          ColumnFlag(value: 64, label: '敌对竞争'),
+          ColumnFlag(value: 128, label: '特殊'),
+        ],
+      ),
       'ReputationRaceMask0': ColumnSemantics.flags(
         label: '声望种族掩码0',
         flags: [
@@ -1435,9 +1487,46 @@ abstract final class AgentFieldSemantics {
         label: '敌对阵营3',
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
+      'EnemyGroup': ColumnSemantics.flags(
+        label: '敌对组',
+        flags: [
+          ColumnFlag(value: 1, label: '玩家'),
+          ColumnFlag(value: 2, label: '联盟'),
+          ColumnFlag(value: 4, label: '部落'),
+          ColumnFlag(value: 8, label: '怪物'),
+        ],
+      ),
       'Faction': ColumnSemantics.reference(
         label: '阵营',
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
+      'FactionGroup': ColumnSemantics.flags(
+        label: '阵营组',
+        flags: [
+          ColumnFlag(value: 1, label: '玩家'),
+          ColumnFlag(value: 2, label: '联盟'),
+          ColumnFlag(value: 4, label: '部落'),
+          ColumnFlag(value: 8, label: '怪物'),
+        ],
+      ),
+      'Flags': ColumnSemantics.flags(
+        label: '阵营模板标志',
+        flags: [
+          ColumnFlag(value: 1, label: '响应呼救'),
+          ColumnFlag(value: 2, label: '低优先级敌对广播'),
+          ColumnFlag(value: 4, label: '中优先级敌对广播'),
+          ColumnFlag(value: 8, label: '高优先级敌对广播'),
+          ColumnFlag(value: 16, label: '低优先级搜敌'),
+          ColumnFlag(value: 32, label: '中优先级搜敌'),
+          ColumnFlag(value: 64, label: '高优先级搜敌'),
+          ColumnFlag(value: 128, label: '低优先级搜友'),
+          ColumnFlag(value: 256, label: '中优先级搜友'),
+          ColumnFlag(value: 512, label: '高优先级搜友'),
+          ColumnFlag(value: 1024, label: '逃离呼救'),
+          ColumnFlag(value: 2048, label: 'PvP / 协助玩家'),
+          ColumnFlag(value: 4096, label: '争夺区卫兵'),
+          ColumnFlag(value: 8192, label: '默认敌对'),
+        ],
       ),
       'Friend0': ColumnSemantics.reference(
         label: '友好阵营0',
@@ -1454,6 +1543,15 @@ abstract final class AgentFieldSemantics {
       'Friend3': ColumnSemantics.reference(
         label: '友好阵营3',
         reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
+      'FriendGroup': ColumnSemantics.flags(
+        label: '友好组',
+        flags: [
+          ColumnFlag(value: 1, label: '玩家'),
+          ColumnFlag(value: 2, label: '联盟'),
+          ColumnFlag(value: 4, label: '部落'),
+          ColumnFlag(value: 8, label: '怪物'),
+        ],
       ),
     },
     'foxy.dbc_gem_properties': {
@@ -4750,6 +4848,38 @@ abstract final class AgentFieldSemantics {
         ],
       ),
     },
+    'pool_creature': {
+      'pool_entry': ColumnSemantics.reference(
+        label: '刷新池',
+        reference: ColumnReference(table: 'pool_template', column: 'entry'),
+      ),
+    },
+    'pool_gameobject': {
+      'pool_entry': ColumnSemantics.reference(
+        label: '刷新池',
+        reference: ColumnReference(table: 'pool_template', column: 'entry'),
+      ),
+    },
+    'pool_pool': {
+      'mother_pool': ColumnSemantics.reference(
+        label: '父刷新池',
+        reference: ColumnReference(table: 'pool_template', column: 'entry'),
+      ),
+      'pool_id': ColumnSemantics.reference(
+        label: '子刷新池',
+        reference: ColumnReference(table: 'pool_template', column: 'entry'),
+      ),
+    },
+    'pool_quest': {
+      'entry': ColumnSemantics.reference(
+        label: '任务',
+        reference: ColumnReference(table: 'quest_template', column: 'ID'),
+      ),
+      'pool_entry': ColumnSemantics.reference(
+        label: '刷新池',
+        reference: ColumnReference(table: 'pool_template', column: 'entry'),
+      ),
+    },
     'prospecting_loot_template': {
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
@@ -5656,6 +5786,16 @@ abstract final class AgentFieldSemantics {
       'SpellId': ColumnSemantics.reference(
         label: '法术',
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+    },
+    'waypoint_data': {
+      'move_type': ColumnSemantics.enumValues(
+        label: '移动方式',
+        values: {0: '行走', 1: '奔跑', 2: '降落', 3: '起飞'},
+      ),
+      'smoothTransition': ColumnSemantics.enumValues(
+        label: '平滑过渡',
+        values: {0: '否', 1: '是'},
       ),
     },
   };

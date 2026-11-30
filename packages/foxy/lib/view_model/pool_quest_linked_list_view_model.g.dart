@@ -1,0 +1,277 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'pool_quest_linked_list_view_model.dart';
+
+mixin _PoolQuestLinkedListViewModelMixin on FieldControllerMixin {
+  final _repository = GetIt.instance.get<PoolQuestRepository>();
+
+  final linkKey = signal<int?>(null);
+
+  final items = signal(<BriefPoolQuestEntity>[]);
+
+  final editingKey = signal<PoolQuestKey?>(null);
+
+  final selectedKey = signal<PoolQuestKey?>(null);
+
+  final page = signal(1);
+
+  final total = signal(0);
+
+  final loading = signal(false);
+
+  final submitting = signal(false);
+
+  final errorMessage = signal<String?>(null);
+  final refreshError = signal<String?>(null);
+
+  late final entryController = registerController(IntFieldController());
+  late final poolEntryController = registerController(IntFieldController());
+  late final descriptionController = registerController(
+    StringFieldController(),
+  );
+
+  void _afterApplyCandidate(PoolQuestEntity poolQuest) {}
+
+  void _applyCandidate(PoolQuestEntity poolQuest) {
+    entryController.init(poolQuest.entry);
+    poolEntryController.init(poolQuest.poolEntry);
+    descriptionController.init(poolQuest.description);
+    _afterApplyCandidate(poolQuest);
+  }
+
+  PoolQuestEntity _collectCandidate() {
+    return PoolQuestEntity(
+      entry: entryController.collect(),
+      poolEntry: poolEntryController.collect(),
+      description: descriptionController.collect(),
+    );
+  }
+
+  int _refreshToken = 0;
+  int _interactionToken = 0;
+
+  Future<void> copy(PoolQuestKey key) => EntityWrittenEvent.capture(() async {
+    if (submitting.value) {
+      throw BusyException('operation already in progress');
+    }
+    final link = linkKey.value;
+    if (link == null) {
+      throw LinkNotLoadedException('link record not loaded');
+    }
+    final token = ++_interactionToken;
+    submitting.value = true;
+    errorMessage.value = null;
+    try {
+      await _repository.copyPoolQuest(key);
+      if (token != _interactionToken || linkKey.value != link) return;
+      try {
+        _logActivity(ActivityActionType.copy, key);
+      } catch (_) {
+        // Activity log is best-effort; failure (e.g. not registered in
+        // tests) must not affect the main flow.
+      }
+      await _refresh();
+    } catch (error) {
+      if (token != _interactionToken || linkKey.value != link) {
+        return;
+      }
+      errorMessage.value = FoxyExceptions.message(error);
+      rethrow;
+    } finally {
+      submitting.value = false;
+    }
+  }, sourceKey: _repository.activityKey(key));
+
+  Future<void> create() async {
+    if (submitting.value) throw BusyException('operation already in progress');
+    final link = linkKey.value;
+    if (link == null) {
+      throw LinkNotLoadedException('link record not loaded');
+    }
+    final token = ++_interactionToken;
+    errorMessage.value = null;
+    try {
+      final candidate = await _repository.createPoolQuest(link);
+      if (token != _interactionToken || linkKey.value != link) return;
+      editingKey.value = null;
+      selectedKey.value = null;
+      _applyCandidate(candidate);
+    } catch (error) {
+      if (token != _interactionToken || linkKey.value != link) {
+        return;
+      }
+      errorMessage.value = FoxyExceptions.message(error);
+      rethrow;
+    }
+  }
+
+  Future<void> destroy(PoolQuestKey key) =>
+      EntityWrittenEvent.capture(() async {
+        if (submitting.value) {
+          throw BusyException('operation already in progress');
+        }
+        final link = linkKey.value;
+        if (link == null) {
+          throw LinkNotLoadedException('link record not loaded');
+        }
+        final token = ++_interactionToken;
+        submitting.value = true;
+        errorMessage.value = null;
+        try {
+          await _repository.destroyPoolQuest(key);
+          if (token != _interactionToken || linkKey.value != link) return;
+          try {
+            _logActivity(ActivityActionType.delete, key);
+          } catch (_) {
+            // Activity log is best-effort; failure (e.g. not registered in
+            // tests) must not affect the main flow.
+          }
+          await _refresh();
+        } catch (error) {
+          if (token != _interactionToken || linkKey.value != link) {
+            return;
+          }
+          errorMessage.value = FoxyExceptions.message(error);
+          rethrow;
+        } finally {
+          submitting.value = false;
+        }
+      });
+
+  void dispose() => disposeControllers();
+
+  Future<void> edit(PoolQuestKey key) async {
+    if (submitting.value) throw BusyException('operation already in progress');
+    final link = linkKey.value;
+    if (link == null) {
+      throw LinkNotLoadedException('link record not loaded');
+    }
+    final token = ++_interactionToken;
+    editingKey.value = key;
+    selectedKey.value = key;
+    loading.value = true;
+    errorMessage.value = null;
+    try {
+      final candidate = await _repository.getPoolQuest(key);
+      if (token != _interactionToken || linkKey.value != link) return;
+      if (candidate == null) {
+        throw RecordNotFoundException('record not found');
+      }
+      _applyCandidate(candidate);
+    } catch (error) {
+      if (token != _interactionToken || linkKey.value != link) {
+        return;
+      }
+      editingKey.value = null;
+      errorMessage.value = FoxyExceptions.message(error);
+      rethrow;
+    } finally {
+      if (token == _interactionToken) loading.value = false;
+    }
+  }
+
+  Future<void> initSignals({required int linkKey}) => setLinkKey(linkKey);
+
+  Future<void> paginate(int page) async {
+    _interactionToken++;
+    this.page.value = page;
+    await _refresh();
+  }
+
+  Future<void> persist() => EntityWrittenEvent.capture(() async {
+    if (submitting.value) {
+      throw BusyException('operation already in progress');
+    }
+    final link = linkKey.value;
+    if (link == null) {
+      throw LinkNotLoadedException('link record not loaded');
+    }
+    final candidate = _collectCandidate();
+    final originalKey = editingKey.value;
+    final token = ++_interactionToken;
+    submitting.value = true;
+    errorMessage.value = null;
+    try {
+      if (originalKey == null) {
+        await _repository.storePoolQuest(candidate);
+      } else {
+        await _repository.updatePoolQuest(originalKey, candidate);
+      }
+      final action = originalKey == null
+          ? ActivityActionType.create
+          : ActivityActionType.update;
+      try {
+        _logActivity(action, PoolQuestKey.fromEntity(candidate));
+      } catch (_) {
+        // Activity log is best-effort; failure (e.g. not registered in
+        // tests) must not affect the main flow.
+      }
+      if (token != _interactionToken || linkKey.value != link) return;
+      await _refresh();
+    } catch (error) {
+      if (token != _interactionToken || linkKey.value != link) {
+        return;
+      }
+      errorMessage.value = FoxyExceptions.message(error);
+      rethrow;
+    } finally {
+      submitting.value = false;
+    }
+  });
+
+  Future<void> setLinkKey(int linkKey) async {
+    _interactionToken++;
+    if (this.linkKey.value != linkKey) page.value = 1;
+    this.linkKey.value = linkKey;
+    final link = linkKey;
+    editingKey.value = null;
+    selectedKey.value = null;
+    _applyCandidate(PoolQuestEntity(poolEntry: link));
+    await _refresh();
+  }
+
+  /// Fires the activity-log event after a write; persistence is handled by
+  /// the single ActivityLogListener aspect.
+  void _logActivity(ActivityActionType action, PoolQuestKey key) {
+    EntityWrittenEvent.publish(
+      GetIt.instance.get<EventBus>(),
+      ActivityLogEntity(
+        module: 'pool_quest',
+        actionType: action,
+        entityName: key.toString(),
+        createdAt: DateTime.now(),
+      ),
+    );
+  }
+
+  Future<void> _refresh() async {
+    final link = linkKey.value;
+    if (link == null) return;
+    final currentPage = page.value;
+    final token = ++_refreshToken;
+    loading.value = true;
+    errorMessage.value = null;
+    refreshError.value = null;
+    try {
+      final count = await _repository.countPoolQuests(link);
+      if (token != _refreshToken) return;
+      final lastPage = max(1, (count / _repository.kPageSize).ceil());
+      final nextPage = min(currentPage, lastPage);
+      final data = await _repository.getBriefPoolQuests(link, page: nextPage);
+      if (token != _refreshToken) return;
+      page.value = nextPage;
+      items.value = data;
+      total.value = count;
+      editingKey.value = null;
+      selectedKey.value = null;
+    } catch (error) {
+      if (token == _refreshToken) {
+        errorMessage.value = FoxyExceptions.message(error);
+        refreshError.value = errorMessage.value;
+        LoggerUtil.instance.e('Failed to refresh child table list: $error');
+      }
+    } finally {
+      if (token == _refreshToken) loading.value = false;
+    }
+  }
+}

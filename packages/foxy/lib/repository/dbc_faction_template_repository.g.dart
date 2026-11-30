@@ -41,6 +41,28 @@ final class DbcFactionTemplateFilter {
 mixin _DbcFactionTemplateRepositoryMixin on RepositoryMixin {
   String get _table => 'foxy.dbc_faction_template';
 
+  Future<int> copyDbcFactionTemplate(int key) async {
+    final source = await getDbcFactionTemplate(key);
+    if (source == null) {
+      throw RecordNotFoundException(
+        'foxy.dbc_faction_template record not found',
+      );
+    }
+    final blank = await createDbcFactionTemplate();
+    final copied = source.copyWith(id: blank.id);
+    return storeDbcFactionTemplate(copied);
+  }
+
+  Future<int> countDbcFactionTemplates({
+    DbcFactionTemplateFilter? filter,
+  }) async {
+    return _applyFilter(laconic.table(_table), filter).count();
+  }
+
+  Future<DbcFactionTemplateEntity> createDbcFactionTemplate() async {
+    return DbcFactionTemplateEntity(id: await nextMaxPlusOne(_table, '`ID`'));
+  }
+
   Future<void> destroyDbcFactionTemplate(int key) async {
     await _beforeDestroy(key);
     final deletedRows = await trackActivityWrite(
@@ -59,6 +81,36 @@ mixin _DbcFactionTemplateRepositoryMixin on RepositoryMixin {
     final results = await _whereKey(laconic.table(_table), key).limit(1).get();
     if (results.isEmpty) return null;
     return DbcFactionTemplateEntity.fromJson(results.first.toMap());
+  }
+
+  Future<List<BriefDbcFactionTemplateEntity>> getBriefDbcFactionTemplates({
+    int page = 1,
+    DbcFactionTemplateFilter? filter,
+  }) async {
+    var offset = (page - 1) * kPageSize;
+    var builder = laconic.table(_table).select([
+      '`ID`',
+      '`Faction`',
+      '`Flags`',
+      '`FactionGroup`',
+      '`FriendGroup`',
+      '`EnemyGroup`',
+    ]);
+    builder = _applyFilter(builder, filter);
+    builder = builder.orderBy('`ID`');
+    builder = builder.limit(kPageSize).offset(offset);
+    final results = await builder.get();
+    return results
+        .map((e) => BriefDbcFactionTemplateEntity.fromJson(e.toMap()))
+        .toList();
+  }
+
+  Future<List<DbcFactionTemplateEntity>> getDbcFactionTemplates() async {
+    var builder = laconic.table(_table).orderBy('`ID`');
+    final results = await builder.get();
+    return results
+        .map((e) => DbcFactionTemplateEntity.fromJson(e.toMap()))
+        .toList();
   }
 
   Future<int> storeDbcFactionTemplate(
@@ -132,6 +184,23 @@ mixin _DbcFactionTemplateRepositoryMixin on RepositoryMixin {
         'foxy.dbc_faction_template record not found',
       );
     }
+  }
+
+  QueryBuilder _applyFilter(
+    QueryBuilder builder,
+    DbcFactionTemplateFilter? filter,
+  ) {
+    if (filter == null) return builder;
+    if (filter.id.isNotEmpty) {
+      builder = builder.where('`ID`', filter.id);
+    }
+    if (filter.faction.isNotEmpty) {
+      builder = builder.where('`Faction`', filter.faction);
+    }
+    if (filter.name.isNotEmpty) {
+      builder = builder.where('`Name_lang_zhCN`', filter.name);
+    }
+    return builder;
   }
 
   Future<void> _beforeDestroy(int key) async {}

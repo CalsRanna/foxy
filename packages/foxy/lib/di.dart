@@ -103,6 +103,11 @@ import 'package:foxy/repository/player_create_info_repository.dart';
 import 'package:foxy/repository/player_create_info_skill_repository.dart';
 import 'package:foxy/repository/player_create_info_spell_custom_repository.dart';
 import 'package:foxy/repository/point_of_interest_repository.dart';
+import 'package:foxy/repository/pool_creature_repository.dart';
+import 'package:foxy/repository/pool_game_object_repository.dart';
+import 'package:foxy/repository/pool_pool_repository.dart';
+import 'package:foxy/repository/pool_quest_repository.dart';
+import 'package:foxy/repository/pool_template_repository.dart';
 import 'package:foxy/repository/prospecting_loot_template_repository.dart';
 import 'package:foxy/repository/quest_details_repository.dart';
 import 'package:foxy/repository/quest_faction_reward_repository.dart';
@@ -154,6 +159,7 @@ import 'package:foxy/repository/trainer_locale_repository.dart';
 import 'package:foxy/repository/trainer_repository.dart';
 import 'package:foxy/repository/vehicle_repository.dart';
 import 'package:foxy/repository/version_repository.dart';
+import 'package:foxy/repository/waypoint_data_point_repository.dart';
 import 'package:foxy/repository/waypoint_data_repository.dart';
 import 'package:foxy/repository/zone_intro_music_repository.dart';
 import 'package:foxy/repository/zone_music_repository.dart';
@@ -210,6 +216,10 @@ import 'package:foxy/view_model/creature_text_list_view_model.dart';
 import 'package:foxy/view_model/currency_type_detail_view_model.dart';
 import 'package:foxy/view_model/currency_type_list_view_model.dart';
 import 'package:foxy/view_model/dashboard_read_view_model.dart';
+import 'package:foxy/view_model/dbc_faction_detail_view_model.dart';
+import 'package:foxy/view_model/dbc_faction_list_view_model.dart';
+import 'package:foxy/view_model/dbc_faction_template_detail_view_model.dart';
+import 'package:foxy/view_model/dbc_faction_template_list_view_model.dart';
 import 'package:foxy/view_model/disable_detail_view_model.dart';
 import 'package:foxy/view_model/disable_list_view_model.dart';
 import 'package:foxy/view_model/disenchant_loot_template_detail_view_model.dart';
@@ -271,6 +281,12 @@ import 'package:foxy/view_model/player_create_info_item_linked_list_view_model.d
 import 'package:foxy/view_model/player_create_info_list_view_model.dart';
 import 'package:foxy/view_model/player_create_info_skill_linked_list_view_model.dart';
 import 'package:foxy/view_model/player_create_info_spell_custom_linked_list_view_model.dart';
+import 'package:foxy/view_model/pool_creature_linked_list_view_model.dart';
+import 'package:foxy/view_model/pool_game_object_linked_list_view_model.dart';
+import 'package:foxy/view_model/pool_pool_linked_list_view_model.dart';
+import 'package:foxy/view_model/pool_quest_linked_list_view_model.dart';
+import 'package:foxy/view_model/pool_template_detail_view_model.dart';
+import 'package:foxy/view_model/pool_template_list_view_model.dart';
 import 'package:foxy/view_model/prospecting_loot_template_linked_list_view_model.dart';
 import 'package:foxy/view_model/quest_details_linked_detail_view_model.dart';
 import 'package:foxy/view_model/quest_faction_reward_detail_view_model.dart';
@@ -318,6 +334,8 @@ import 'package:foxy/view_model/talent_list_view_model.dart';
 import 'package:foxy/view_model/trainer_detail_view_model.dart';
 import 'package:foxy/view_model/trainer_list_view_model.dart';
 import 'package:foxy/view_model/update_view_model.dart';
+import 'package:foxy/view_model/waypoint_data_point_detail_view_model.dart';
+import 'package:foxy/view_model/waypoint_data_point_list_view_model.dart';
 import 'package:foxy/view_model/workflow/bootstrap_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/combined_export_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/dbc_export_workflow_view_model.dart';
@@ -555,6 +573,18 @@ class DI {
     _instance.registerFactory(() => AchievementDetailViewModel());
     _instance.registerFactory(() => AchievementCriteriaLinkedListViewModel());
     _instance.registerFactory(() => AchievementRewardLinkedDetailViewModel());
+    _instance.registerFactory(() => DbcFactionListViewModel());
+    _instance.registerFactory(() => DbcFactionDetailViewModel());
+    _instance.registerFactory(() => DbcFactionTemplateListViewModel());
+    _instance.registerFactory(() => DbcFactionTemplateDetailViewModel());
+    _instance.registerFactory(() => WaypointDataPointListViewModel());
+    _instance.registerFactory(() => WaypointDataPointDetailViewModel());
+    _instance.registerFactory(() => PoolTemplateListViewModel());
+    _instance.registerFactory(() => PoolTemplateDetailViewModel());
+    _instance.registerFactory(() => PoolCreatureLinkedListViewModel());
+    _instance.registerFactory(() => PoolGameObjectLinkedListViewModel());
+    _instance.registerFactory(() => PoolPoolLinkedListViewModel());
+    _instance.registerFactory(() => PoolQuestLinkedListViewModel());
   }
 
   static void _registerRepositories() {
@@ -719,7 +749,13 @@ class DI {
     _instance.registerLazySingleton(() => ZoneIntroMusicRepository());
     _instance.registerLazySingleton(() => ZoneMusicRepository());
     _instance.registerLazySingleton(() => VersionRepository());
+    _instance.registerLazySingleton(() => WaypointDataPointRepository());
     _instance.registerLazySingleton(() => WaypointDataRepository());
+    _instance.registerLazySingleton(() => PoolTemplateRepository());
+    _instance.registerLazySingleton(() => PoolCreatureRepository());
+    _instance.registerLazySingleton(() => PoolGameObjectRepository());
+    _instance.registerLazySingleton(() => PoolPoolRepository());
+    _instance.registerLazySingleton(() => PoolQuestRepository());
   }
 
   // Keep explicit concrete registrations here. Generic UseCase adapters and
