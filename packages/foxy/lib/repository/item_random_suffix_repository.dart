@@ -11,7 +11,7 @@ part 'item_random_suffix_repository.g.dart';
 
 @FoxyRepository()
 @FoxyFilter.text('id')
-@FoxyFilter.text('name')
+@FoxyFilter.text('name', column: 'Name_lang_zhCN')
 class ItemRandomSuffixRepository
     with
         RepositoryMixin,
@@ -20,6 +20,7 @@ class ItemRandomSuffixRepository
   @override
   String get dbcLocaleTableName => _table;
 
+  @override
   Future<int> copyItemRandomSuffix(int key) async {
     final source = await getItemRandomSuffix(key);
     if (source == null) {
@@ -36,6 +37,7 @@ class ItemRandomSuffixRepository
     return builder.count();
   }
 
+  @override
   Future<ItemRandomSuffixEntity> createItemRandomSuffix() async {
     return ItemRandomSuffixEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
@@ -63,6 +65,7 @@ class ItemRandomSuffixRepository
         .toList();
   }
 
+  @override
   QueryBuilder _applyFilter(
     QueryBuilder builder,
     ItemRandomSuffixFilter? filter,
@@ -72,8 +75,8 @@ class ItemRandomSuffixRepository
       builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
     }
     if (filter.name.isNotEmpty) {
-      builder = builder.where(
-        'Name_lang_zhCN',
+      builder = builder.whereAny(
+        ['Name_lang_zhCN', 'Name_lang_enUS', 'InternalName'],
         '%${ParseUtil.escapeLike(filter.name)}%',
         comparator: 'like',
       );

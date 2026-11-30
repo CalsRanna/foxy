@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/semantic_annotations.dart';
 
 part 'item_display_info_entity.g.dart';
 
@@ -77,6 +78,11 @@ class ItemDisplayInfoEntity with _ItemDisplayInfoEntityMixin {
   @FoxyFullField('Texture7')
   final String texture7;
 
+  @FoxyFieldMeaning.reference(
+    '物品特效',
+    table: 'foxy.dbc_item_visuals',
+    column: 'ID',
+  )
   @FoxyFullField('ItemVisual')
   final int itemVisual;
 

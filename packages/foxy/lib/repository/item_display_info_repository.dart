@@ -9,9 +9,10 @@ part 'item_display_info_repository.g.dart';
 
 @FoxyRepository()
 @FoxyFilter.text('id')
-@FoxyFilter.text('name')
+@FoxyFilter.text('name', column: 'ModelName0')
 class ItemDisplayInfoRepository
     with RepositoryMixin, _ItemDisplayInfoRepositoryMixin {
+  @override
   Future<int> copyItemDisplayInfo(int key) async {
     final source = await getItemDisplayInfo(key);
     if (source == null) {
@@ -25,16 +26,19 @@ class ItemDisplayInfoRepository
     return copied.id;
   }
 
+  @override
   Future<int> countItemDisplayInfos({ItemDisplayInfoFilter? filter}) async {
     var builder = laconic.table(_table);
     builder = _applyFilter(builder, filter);
     return builder.count();
   }
 
+  @override
   Future<ItemDisplayInfoEntity> createItemDisplayInfo() async {
     return ItemDisplayInfoEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
+  @override
   Future<List<BriefItemDisplayInfoEntity>> getBriefItemDisplayInfos({
     int page = 1,
     ItemDisplayInfoFilter? filter,
@@ -51,6 +55,7 @@ class ItemDisplayInfoRepository
         .toList();
   }
 
+  @override
   Future<List<ItemDisplayInfoEntity>> getItemDisplayInfos() async {
     var results = await laconic.table(_table).get();
     return results
@@ -58,6 +63,7 @@ class ItemDisplayInfoRepository
         .toList();
   }
 
+  @override
   QueryBuilder _applyFilter(
     QueryBuilder builder,
     ItemDisplayInfoFilter? filter,
@@ -67,8 +73,8 @@ class ItemDisplayInfoRepository
       builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
     }
     if (filter.name.isNotEmpty) {
-      builder = builder.where(
-        'ModelName0',
+      builder = builder.whereAny(
+        ['ModelName0', 'InventoryIcon0'],
         '%${ParseUtil.escapeLike(filter.name)}%',
         comparator: 'like',
       );

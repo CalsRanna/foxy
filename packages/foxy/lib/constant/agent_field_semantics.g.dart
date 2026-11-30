@@ -1468,6 +1468,15 @@ abstract final class AgentFieldSemantics {
         },
       ),
     },
+    'foxy.dbc_item_display_info': {
+      'ItemVisual': ColumnSemantics.reference(
+        label: '物品特效',
+        reference: ColumnReference(
+          table: 'foxy.dbc_item_visuals',
+          column: 'ID',
+        ),
+      ),
+    },
     'foxy.dbc_item_extended_cost': {
       'ArenaBracket': ColumnSemantics.enumValues(
         label: '最低竞技槽位',

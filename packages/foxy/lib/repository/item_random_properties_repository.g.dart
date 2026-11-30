@@ -31,6 +31,28 @@ mixin _ItemRandomPropertiesRepositoryMixin
     on RepositoryMixin, DbcLocaleRepositoryMixin {
   String get _table => 'foxy.dbc_item_random_properties';
 
+  Future<int> copyItemRandomProperties(int key) async {
+    final source = await getItemRandomProperties(key);
+    if (source == null) {
+      throw RecordNotFoundException(
+        'foxy.dbc_item_random_properties record not found',
+      );
+    }
+    final blank = await createItemRandomProperties();
+    final copied = source.copyWith(id: blank.id);
+    return storeItemRandomProperties(copied);
+  }
+
+  Future<int> countItemRandomPropertiess({
+    ItemRandomPropertiesFilter? filter,
+  }) async {
+    return _applyFilter(laconic.table(_table), filter).count();
+  }
+
+  Future<ItemRandomPropertiesEntity> createItemRandomProperties() async {
+    return ItemRandomPropertiesEntity(id: await nextMaxPlusOne(_table, '`ID`'));
+  }
+
   Future<void> destroyItemRandomProperties(int key) async {
     await _beforeDestroy(key);
     final deletedRows = await trackActivityWrite(
@@ -49,6 +71,33 @@ mixin _ItemRandomPropertiesRepositoryMixin
     final results = await _whereKey(laconic.table(_table), key).limit(1).get();
     if (results.isEmpty) return null;
     return ItemRandomPropertiesEntity.fromJson(results.first.toMap());
+  }
+
+  Future<List<BriefItemRandomPropertiesEntity>> getBriefItemRandomPropertiess({
+    int page = 1,
+    ItemRandomPropertiesFilter? filter,
+  }) async {
+    var offset = (page - 1) * kPageSize;
+    var builder = laconic.table(_table).select([
+      '`ID`',
+      '`Name`',
+      '`Name_lang_zhCN`',
+    ]);
+    builder = _applyFilter(builder, filter);
+    builder = builder.orderBy('`ID`');
+    builder = builder.limit(kPageSize).offset(offset);
+    final results = await builder.get();
+    return results
+        .map((e) => BriefItemRandomPropertiesEntity.fromJson(e.toMap()))
+        .toList();
+  }
+
+  Future<List<ItemRandomPropertiesEntity>> getItemRandomPropertiess() async {
+    var builder = laconic.table(_table).orderBy('`ID`');
+    final results = await builder.get();
+    return results
+        .map((e) => ItemRandomPropertiesEntity.fromJson(e.toMap()))
+        .toList();
   }
 
   Future<List<DbcLocaleFieldValue>> getItemRandomPropertiesLocales(
@@ -133,6 +182,20 @@ mixin _ItemRandomPropertiesRepositoryMixin
         'foxy.dbc_item_random_properties record not found',
       );
     }
+  }
+
+  QueryBuilder _applyFilter(
+    QueryBuilder builder,
+    ItemRandomPropertiesFilter? filter,
+  ) {
+    if (filter == null) return builder;
+    if (filter.id.isNotEmpty) {
+      builder = builder.where('`ID`', filter.id);
+    }
+    if (filter.name.isNotEmpty) {
+      builder = builder.where('`Name`', filter.name);
+    }
+    return builder;
   }
 
   Future<void> _beforeDestroy(int key) async {}

@@ -158,6 +158,18 @@ class FoxyRouter extends RootStackRouter {
       AutoRoute(page: CreatureTextListRoute.page),
       AutoRoute(page: CreatureTextDetailRoute.page),
 
+      /// Item Random Properties
+      AutoRoute(page: ItemRandomPropertiesListRoute.page),
+      AutoRoute(page: ItemRandomPropertiesDetailRoute.page),
+
+      /// Item Random Suffix
+      AutoRoute(page: ItemRandomSuffixListRoute.page),
+      AutoRoute(page: ItemRandomSuffixDetailRoute.page),
+
+      /// Item Display Info
+      AutoRoute(page: ItemDisplayInfoListRoute.page),
+      AutoRoute(page: ItemDisplayInfoDetailRoute.page),
+
       /// More
       AutoRoute(page: MoreRoute.page),
     ];

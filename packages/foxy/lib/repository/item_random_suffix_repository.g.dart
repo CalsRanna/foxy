@@ -28,6 +28,26 @@ mixin _ItemRandomSuffixRepositoryMixin
     on RepositoryMixin, DbcLocaleRepositoryMixin {
   String get _table => 'foxy.dbc_item_random_suffix';
 
+  Future<int> copyItemRandomSuffix(int key) async {
+    final source = await getItemRandomSuffix(key);
+    if (source == null) {
+      throw RecordNotFoundException(
+        'foxy.dbc_item_random_suffix record not found',
+      );
+    }
+    final blank = await createItemRandomSuffix();
+    final copied = source.copyWith(id: blank.id);
+    return storeItemRandomSuffix(copied);
+  }
+
+  Future<int> countItemRandomSuffixs({ItemRandomSuffixFilter? filter}) async {
+    return _applyFilter(laconic.table(_table), filter).count();
+  }
+
+  Future<ItemRandomSuffixEntity> createItemRandomSuffix() async {
+    return ItemRandomSuffixEntity(id: await nextMaxPlusOne(_table, '`ID`'));
+  }
+
   Future<void> destroyItemRandomSuffix(int key) async {
     await _beforeDestroy(key);
     final deletedRows = await trackActivityWrite(
@@ -46,6 +66,33 @@ mixin _ItemRandomSuffixRepositoryMixin
     final results = await _whereKey(laconic.table(_table), key).limit(1).get();
     if (results.isEmpty) return null;
     return ItemRandomSuffixEntity.fromJson(results.first.toMap());
+  }
+
+  Future<List<BriefItemRandomSuffixEntity>> getBriefItemRandomSuffixs({
+    int page = 1,
+    ItemRandomSuffixFilter? filter,
+  }) async {
+    var offset = (page - 1) * kPageSize;
+    var builder = laconic.table(_table).select([
+      '`ID`',
+      '`Name_lang_zhCN`',
+      '`InternalName`',
+    ]);
+    builder = _applyFilter(builder, filter);
+    builder = builder.orderBy('`ID`');
+    builder = builder.limit(kPageSize).offset(offset);
+    final results = await builder.get();
+    return results
+        .map((e) => BriefItemRandomSuffixEntity.fromJson(e.toMap()))
+        .toList();
+  }
+
+  Future<List<ItemRandomSuffixEntity>> getItemRandomSuffixs() async {
+    var builder = laconic.table(_table).orderBy('`ID`');
+    final results = await builder.get();
+    return results
+        .map((e) => ItemRandomSuffixEntity.fromJson(e.toMap()))
+        .toList();
   }
 
   Future<List<DbcLocaleFieldValue>> getItemRandomSuffixLocales(
@@ -130,6 +177,20 @@ mixin _ItemRandomSuffixRepositoryMixin
         'foxy.dbc_item_random_suffix record not found',
       );
     }
+  }
+
+  QueryBuilder _applyFilter(
+    QueryBuilder builder,
+    ItemRandomSuffixFilter? filter,
+  ) {
+    if (filter == null) return builder;
+    if (filter.id.isNotEmpty) {
+      builder = builder.where('`ID`', filter.id);
+    }
+    if (filter.name.isNotEmpty) {
+      builder = builder.where('`Name_lang_zhCN`', filter.name);
+    }
+    return builder;
   }
 
   Future<void> _beforeDestroy(int key) async {}

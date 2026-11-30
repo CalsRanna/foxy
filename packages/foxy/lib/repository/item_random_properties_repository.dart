@@ -20,7 +20,8 @@ class ItemRandomPropertiesRepository
   @override
   String get dbcLocaleTableName => _table;
 
-  Future<int> copyItemRandomProperty(int key) async {
+  @override
+  Future<int> copyItemRandomProperties(int key) async {
     final source = await getItemRandomProperties(key);
     if (source == null) {
       throw RecordNotFoundException('record not found');
@@ -38,7 +39,8 @@ class ItemRandomPropertiesRepository
     return builder.count();
   }
 
-  Future<ItemRandomPropertiesEntity> createItemRandomProperty() async {
+  @override
+  Future<ItemRandomPropertiesEntity> createItemRandomProperties() async {
     return ItemRandomPropertiesEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
@@ -65,6 +67,7 @@ class ItemRandomPropertiesRepository
         .toList();
   }
 
+  @override
   QueryBuilder _applyFilter(
     QueryBuilder builder,
     ItemRandomPropertiesFilter? filter,
@@ -74,8 +77,8 @@ class ItemRandomPropertiesRepository
       builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
     }
     if (filter.name.isNotEmpty) {
-      builder = builder.where(
-        'Name_lang_zhCN',
+      builder = builder.whereAny(
+        ['Name_lang_zhCN', 'Name_lang_enUS', 'Name'],
         '%${ParseUtil.escapeLike(filter.name)}%',
         comparator: 'like',
       );

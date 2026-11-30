@@ -27,6 +27,26 @@ final class ItemDisplayInfoFilter {
 mixin _ItemDisplayInfoRepositoryMixin on RepositoryMixin {
   String get _table => 'foxy.dbc_item_display_info';
 
+  Future<int> copyItemDisplayInfo(int key) async {
+    final source = await getItemDisplayInfo(key);
+    if (source == null) {
+      throw RecordNotFoundException(
+        'foxy.dbc_item_display_info record not found',
+      );
+    }
+    final blank = await createItemDisplayInfo();
+    final copied = source.copyWith(id: blank.id);
+    return storeItemDisplayInfo(copied);
+  }
+
+  Future<int> countItemDisplayInfos({ItemDisplayInfoFilter? filter}) async {
+    return _applyFilter(laconic.table(_table), filter).count();
+  }
+
+  Future<ItemDisplayInfoEntity> createItemDisplayInfo() async {
+    return ItemDisplayInfoEntity(id: await nextMaxPlusOne(_table, '`ID`'));
+  }
+
   Future<void> destroyItemDisplayInfo(int key) async {
     await _beforeDestroy(key);
     final deletedRows = await trackActivityWrite(
@@ -45,6 +65,33 @@ mixin _ItemDisplayInfoRepositoryMixin on RepositoryMixin {
     final results = await _whereKey(laconic.table(_table), key).limit(1).get();
     if (results.isEmpty) return null;
     return ItemDisplayInfoEntity.fromJson(results.first.toMap());
+  }
+
+  Future<List<BriefItemDisplayInfoEntity>> getBriefItemDisplayInfos({
+    int page = 1,
+    ItemDisplayInfoFilter? filter,
+  }) async {
+    var offset = (page - 1) * kPageSize;
+    var builder = laconic.table(_table).select([
+      '`ID`',
+      '`ModelName0`',
+      '`InventoryIcon0`',
+    ]);
+    builder = _applyFilter(builder, filter);
+    builder = builder.orderBy('`ID`');
+    builder = builder.limit(kPageSize).offset(offset);
+    final results = await builder.get();
+    return results
+        .map((e) => BriefItemDisplayInfoEntity.fromJson(e.toMap()))
+        .toList();
+  }
+
+  Future<List<ItemDisplayInfoEntity>> getItemDisplayInfos() async {
+    var builder = laconic.table(_table).orderBy('`ID`');
+    final results = await builder.get();
+    return results
+        .map((e) => ItemDisplayInfoEntity.fromJson(e.toMap()))
+        .toList();
   }
 
   Future<int> storeItemDisplayInfo(
@@ -118,6 +165,20 @@ mixin _ItemDisplayInfoRepositoryMixin on RepositoryMixin {
         'foxy.dbc_item_display_info record not found',
       );
     }
+  }
+
+  QueryBuilder _applyFilter(
+    QueryBuilder builder,
+    ItemDisplayInfoFilter? filter,
+  ) {
+    if (filter == null) return builder;
+    if (filter.id.isNotEmpty) {
+      builder = builder.where('`ID`', filter.id);
+    }
+    if (filter.name.isNotEmpty) {
+      builder = builder.where('`ModelName0`', filter.name);
+    }
+    return builder;
   }
 
   Future<void> _beforeDestroy(int key) async {}

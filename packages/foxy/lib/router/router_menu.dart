@@ -44,7 +44,10 @@ enum RouterMenu {
   npcText(label: 'NPC 文本列表', icon: LucideIcons.messageSquareText),
   emoteTextData(label: '表情文本列表', icon: LucideIcons.messageSquareQuote),
   broadcastText(label: '广播文本列表', icon: LucideIcons.megaphone),
-  creatureText(label: '生物台词列表', icon: LucideIcons.messagesSquare);
+  creatureText(label: '生物台词列表', icon: LucideIcons.messagesSquare),
+  itemRandomProperties(label: '随机属性列表', icon: LucideIcons.shuffle),
+  itemRandomSuffix(label: '随机后缀列表', icon: LucideIcons.tag),
+  itemDisplayInfo(label: '物品外观列表', icon: LucideIcons.shirt);
 
   final String label;
   final IconData icon;
@@ -99,6 +102,9 @@ enum RouterMenu {
       RouterMenu.emoteTextData => const EmoteTextDataListRoute(),
       RouterMenu.broadcastText => const BroadcastTextListRoute(),
       RouterMenu.creatureText => const CreatureTextListRoute(),
+      RouterMenu.itemRandomProperties => const ItemRandomPropertiesListRoute(),
+      RouterMenu.itemRandomSuffix => const ItemRandomSuffixListRoute(),
+      RouterMenu.itemDisplayInfo => const ItemDisplayInfoListRoute(),
     };
   }
 
