@@ -136,7 +136,7 @@ class ItemDisplayInfoView extends StatelessWidget {
               viewModel.geosetGroup2Controller,
             ),
             _intField(
-              '头盔可见（男）',
+              '头盔可见男',
               'HelmetGeosetVisID0',
               viewModel.helmetGeosetVisId0Controller,
             ),
@@ -146,7 +146,7 @@ class ItemDisplayInfoView extends StatelessWidget {
           spacing: 8,
           children: [
             _intField(
-              '头盔可见（女）',
+              '头盔可见女',
               'HelmetGeosetVisID1',
               viewModel.helmetGeosetVisId1Controller,
             ),
@@ -247,19 +247,19 @@ class ItemDisplayInfoView extends StatelessWidget {
         Row(
           spacing: 8,
           children: [
-            _stringField('贴图 0（上臂）', 'Texture0', viewModel.texture0Controller),
-            _stringField('贴图 1（下臂）', 'Texture1', viewModel.texture1Controller),
-            _stringField('贴图 2（手部）', 'Texture2', viewModel.texture2Controller),
-            _stringField('贴图 3（上躯干）', 'Texture3', viewModel.texture3Controller),
+            _stringField('上臂贴图', 'Texture0', viewModel.texture0Controller),
+            _stringField('下臂贴图', 'Texture1', viewModel.texture1Controller),
+            _stringField('手部贴图', 'Texture2', viewModel.texture2Controller),
+            _stringField('上躯干贴图', 'Texture3', viewModel.texture3Controller),
           ],
         ),
         Row(
           spacing: 8,
           children: [
-            _stringField('贴图 4（下躯干）', 'Texture4', viewModel.texture4Controller),
-            _stringField('贴图 5（上腿）', 'Texture5', viewModel.texture5Controller),
-            _stringField('贴图 6（下腿）', 'Texture6', viewModel.texture6Controller),
-            _stringField('贴图 7（脚部）', 'Texture7', viewModel.texture7Controller),
+            _stringField('下躯干贴图', 'Texture4', viewModel.texture4Controller),
+            _stringField('上腿贴图', 'Texture5', viewModel.texture5Controller),
+            _stringField('下腿贴图', 'Texture6', viewModel.texture6Controller),
+            _stringField('脚部贴图', 'Texture7', viewModel.texture7Controller),
           ],
         ),
       ],

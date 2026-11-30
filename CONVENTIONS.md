@@ -65,6 +65,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `no_flex_in_view` | View 文件禁止 `flex:` 具名参数，等间距用 `Expanded` |
 | `no_readonly_in_view` | View 文件禁止 `readOnly: true`（字段一律可编辑） |
 | `no_chinese_throw` | 异常消息必须英文 |
+| `max_form_item_label_width` | `FoxyFormItem` 的 `label` 宽度不超过 6 个汉字（12 单位） |
 | `min_table_column_width` | 表格列宽至少 120 |
 
 规则一律以 warning 规则注册（`registerWarningRule`），**默认开启**；`diagnostics:` 主要用于开启 lint 规则，也可用 `<rule>: false` 关闭 warning 规则。未写入 `diagnostics` 的 4 条因此也是开启状态：`annotation_file_mismatch`、`class_file_name_match`（等价检查由生成器 reader 在构建期完成）、`avoid_top_level_declarations`、`no_k_prefixed_static_member`；要关闭需显式写 `false`。

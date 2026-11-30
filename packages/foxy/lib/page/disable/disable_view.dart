@@ -83,7 +83,7 @@ class DisableView extends StatelessWidget {
                       children: [
                         Expanded(
                           child: FoxyFormItem(
-                            label: sourceType == 0 ? '地图列表（params_0）' : '参数 0',
+                            label: sourceType == 0 ? '地图列表' : '参数 0',
                             child: FoxyStringInput(
                               controller: viewModel.params0Controller,
                               placeholder: 'params_0',
@@ -92,7 +92,7 @@ class DisableView extends StatelessWidget {
                         ),
                         Expanded(
                           child: FoxyFormItem(
-                            label: sourceType == 0 ? '区域列表（params_1）' : '参数 1',
+                            label: sourceType == 0 ? '区域列表' : '参数 1',
                             child: FoxyStringInput(
                               controller: viewModel.params1Controller,
                               placeholder: 'params_1',
