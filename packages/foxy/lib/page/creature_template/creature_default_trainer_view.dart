@@ -38,6 +38,20 @@ class _CreatureDefaultTrainerViewState extends State<CreatureDefaultTrainerView>
       submitting: viewModel.submitting,
       errorMessage: viewModel.errorMessage,
       onSave: _persist,
+      extraActions: [
+        SignalBuilder(
+          builder: (_) {
+            if (viewModel.editingKey.value == null) {
+              return const SizedBox.shrink();
+            }
+            return ShadButton.destructive(
+              enabled: !viewModel.loading.value && !viewModel.submitting.value,
+              onPressed: _destroy,
+              child: const Text('解除绑定'),
+            );
+          },
+        ),
+      ],
       child: SignalBuilder(
         builder: (_) => SingleChildScrollView(
           padding: const EdgeInsets.symmetric(vertical: 16),
@@ -74,16 +88,6 @@ class _CreatureDefaultTrainerViewState extends State<CreatureDefaultTrainerView>
                       const Expanded(child: SizedBox()),
                     ],
                   ),
-                  if (viewModel.editingKey.value != null)
-                    Row(
-                      children: [
-                        ShadButton.destructive(
-                          enabled: !viewModel.submitting.value,
-                          onPressed: _destroy,
-                          child: const Text('解除绑定'),
-                        ),
-                      ],
-                    ),
                 ],
               ),
             ],

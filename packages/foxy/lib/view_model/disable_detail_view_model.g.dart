@@ -19,7 +19,7 @@ mixin _DisableDetailViewModelMixin on FieldControllerMixin {
     EnumFieldController<int>(fallback: 0),
   );
   late final entryController = registerController(IntFieldController());
-  late final flagsController = registerController(IntFieldController());
+  late final flagsController = registerController(IntFieldControllerGroup());
   late final params0Controller = registerController(StringFieldController());
   late final params1Controller = registerController(StringFieldController());
   late final commentController = registerController(StringFieldController());

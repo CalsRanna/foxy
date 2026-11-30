@@ -3,8 +3,8 @@ import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/view_model/waypoint_data_point_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/form/foxy_detail_form_scope.dart';
-import 'package:foxy/widget/form/foxy_nullable_string_input.dart';
 import 'package:foxy/widget/form/foxy_number_input.dart';
+import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy/widget/picker/foxy_enum_picker.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
@@ -58,7 +58,7 @@ class WaypointDataView extends StatelessWidget {
                 label: '停留时间',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.delayController,
-                  placeholder: 'delay (ms)',
+                  placeholder: 'delay',
                 ),
               ),
             ),
@@ -76,7 +76,7 @@ class WaypointDataView extends StatelessWidget {
                 label: '触发概率',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.actionChanceController,
-                  placeholder: 'action_chance (0-100)',
+                  placeholder: 'action_chance',
                 ),
               ),
             ),
@@ -193,9 +193,9 @@ class WaypointDataView extends StatelessWidget {
             Expanded(
               child: FoxyFormItem(
                 label: '朝向',
-                child: FoxyNullableStringInput(
+                child: FoxyStringInput(
                   controller: viewModel.orientationController,
-                  placeholder: '留空不改变朝向',
+                  placeholder: 'orientation',
                 ),
               ),
             ),

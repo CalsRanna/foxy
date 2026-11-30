@@ -61,7 +61,7 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 12,
+        spacing: 16,
         children: [
           Row(
             spacing: 8,
@@ -71,7 +71,7 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
                   label: '物体 GUID',
                   child: FoxyNumberInput<int>(
                     controller: viewModel.guidController,
-                    placeholder: 'gameobject.guid',
+                    placeholder: 'guid',
                   ),
                 ),
               ),
@@ -89,18 +89,27 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
                   label: '权重几率',
                   child: FoxyNumberInput<double>(
                     controller: viewModel.chanceController,
-                    placeholder: '0 表示均分',
+                    placeholder: 'chance',
                   ),
                 ),
               ),
             ],
           ),
-          FoxyFormItem(
-            label: '描述',
-            child: FoxyStringInput(
-              controller: viewModel.descriptionController,
-              placeholder: 'description',
-            ),
+          Row(
+            spacing: 8,
+            children: [
+              Expanded(
+                child: FoxyFormItem(
+                  label: '描述',
+                  child: FoxyStringInput(
+                    controller: viewModel.descriptionController,
+                    placeholder: 'description',
+                  ),
+                ),
+              ),
+              const Expanded(child: SizedBox()),
+              const Expanded(child: SizedBox()),
+            ],
           ),
         ],
       ),

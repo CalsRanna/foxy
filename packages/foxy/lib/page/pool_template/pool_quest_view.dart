@@ -62,7 +62,7 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 12,
+        spacing: 16,
         children: [
           Row(
             spacing: 8,
@@ -73,7 +73,7 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
                   child: FoxyEntityPicker(
                     delegate: FoxyEntityPickerDelegates.questTemplate,
                     controller: viewModel.entryController,
-                    placeholder: 'quest_template.ID',
+                    placeholder: 'entry',
                   ),
                 ),
               ),
@@ -86,15 +86,16 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
                   ),
                 ),
               ),
-              const Expanded(child: SizedBox()),
+              Expanded(
+                child: FoxyFormItem(
+                  label: '描述',
+                  child: FoxyStringInput(
+                    controller: viewModel.descriptionController,
+                    placeholder: 'description',
+                  ),
+                ),
+              ),
             ],
-          ),
-          FoxyFormItem(
-            label: '描述',
-            child: FoxyStringInput(
-              controller: viewModel.descriptionController,
-              placeholder: 'description',
-            ),
           ),
         ],
       ),

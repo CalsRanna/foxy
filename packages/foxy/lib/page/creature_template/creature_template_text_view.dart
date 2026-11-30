@@ -136,25 +136,27 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
               ),
             ],
           ),
-          SignalBuilder(
-            builder: (_) {
-              final selected = viewModel.selectedKey.value;
-              return FoxyFormItem(
-                label: '台词文本',
-                child: FoxyLocalePicker(
-                  entry: selected?.creatureId,
-                  ownerKey: selected,
-                  controller: viewModel.textController,
-                  delegate: FoxyLocalePickerDelegates.creatureTextText,
-                  placeholder: 'Text',
-                  title: '台词文本',
-                ),
-              );
-            },
-          ),
           Row(
             spacing: 8,
             children: [
+              Expanded(
+                child: FoxyFormItem(
+                  label: '台词文本',
+                  child: SignalBuilder(
+                    builder: (_) {
+                      final selected = viewModel.selectedKey.value;
+                      return FoxyLocalePicker(
+                        entry: selected?.creatureId,
+                        ownerKey: selected,
+                        controller: viewModel.textController,
+                        delegate: FoxyLocalePickerDelegates.creatureTextText,
+                        placeholder: 'Text',
+                        title: '台词文本',
+                      );
+                    },
+                  ),
+                ),
+              ),
               Expanded(
                 child: FoxyFormItem(
                   label: '广播文本',
@@ -175,6 +177,11 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
                   ),
                 ),
               ),
+            ],
+          ),
+          Row(
+            spacing: 8,
+            children: [
               Expanded(
                 child: FoxyFormItem(
                   label: '范围',
@@ -186,11 +193,6 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
                   ),
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
               Expanded(
                 child: FoxyFormItem(
                   label: '持续时间',
@@ -209,6 +211,11 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
                   ),
                 ),
               ),
+            ],
+          ),
+          Row(
+            spacing: 8,
+            children: [
               Expanded(
                 child: FoxyFormItem(
                   label: '备注',
@@ -218,6 +225,8 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
                   ),
                 ),
               ),
+              const Expanded(child: SizedBox()),
+              const Expanded(child: SizedBox()),
             ],
           ),
         ],

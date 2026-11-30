@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/entity/creature_text_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/view_model/creature_text_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
@@ -15,17 +14,10 @@ import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:signals/signals_flutter.dart';
 
-class CreatureTextView extends StatefulWidget {
+class CreatureTextView extends StatelessWidget {
   final CreatureTextDetailViewModel viewModel;
 
   const CreatureTextView({super.key, required this.viewModel});
-
-  @override
-  State<CreatureTextView> createState() => _CreatureTextViewState();
-}
-
-class _CreatureTextViewState extends State<CreatureTextView> {
-  CreatureTextDetailViewModel get viewModel => widget.viewModel;
 
   @override
   Widget build(BuildContext context) {
@@ -34,19 +26,14 @@ class _CreatureTextViewState extends State<CreatureTextView> {
       loading: viewModel.loading,
       submitting: viewModel.submitting,
       errorMessage: viewModel.errorMessage,
-      onSave: _persist,
-      child: SignalBuilder(
-        builder: (_) {
-          final key = viewModel.persistedKey.value;
-          return SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 16,
-              children: [_buildBasicSection(), _buildTextSection(key)],
-            ),
-          );
-        },
+      onSave: () => _persist(context),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 16,
+          children: [_buildBasicSection(), _buildTextSection()],
+        ),
       ),
     );
   }
@@ -148,24 +135,31 @@ class _CreatureTextViewState extends State<CreatureTextView> {
     );
   }
 
-  Widget _buildTextSection(CreatureTextKey? key) {
+  Widget _buildTextSection() {
     return FoxyFormSection(
       title: '文本与表现',
       children: [
-        FoxyFormItem(
-          label: '台词文本',
-          child: FoxyLocalePicker(
-            entry: key?.creatureId,
-            ownerKey: key,
-            controller: viewModel.textController,
-            delegate: FoxyLocalePickerDelegates.creatureTextText,
-            placeholder: 'Text',
-            title: '台词文本',
-          ),
-        ),
         Row(
           spacing: 8,
           children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '台词文本',
+                child: SignalBuilder(
+                  builder: (_) {
+                    final key = viewModel.persistedKey.value;
+                    return FoxyLocalePicker(
+                      entry: key?.creatureId,
+                      ownerKey: key,
+                      controller: viewModel.textController,
+                      delegate: FoxyLocalePickerDelegates.creatureTextText,
+                      placeholder: 'Text',
+                      title: '台词文本',
+                    );
+                  },
+                ),
+              ),
+            ),
             Expanded(
               child: FoxyFormItem(
                 label: '广播文本',
@@ -195,6 +189,11 @@ class _CreatureTextViewState extends State<CreatureTextView> {
                 ),
               ),
             ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '备注',
@@ -204,19 +203,22 @@ class _CreatureTextViewState extends State<CreatureTextView> {
                 ),
               ),
             ),
+            const Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
           ],
         ),
       ],
     );
   }
 
-  Future<void> _persist() async {
+  Future<void> _persist(BuildContext context) async {
     try {
       await viewModel.persist();
-      if (!mounted) return;
-      DialogUtil.instance.success('保存成功');
+      if (!context.mounted) return;
+      DialogUtil.instance.success('生物台词数据已保存');
     } catch (error) {
-      if (!mounted) return;
+      if (!context.mounted) return;
       DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
     }
   }

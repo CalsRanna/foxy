@@ -80,7 +80,7 @@ class _GameEventGameObjectQuestViewState
               child: FoxyEntityPicker(
                 delegate: FoxyEntityPickerDelegates.gameObjectTemplate,
                 controller: viewModel.idController,
-                placeholder: 'gameobject_template.entry',
+                placeholder: 'id',
               ),
             ),
           ),
@@ -90,7 +90,7 @@ class _GameEventGameObjectQuestViewState
               child: FoxyEntityPicker(
                 delegate: FoxyEntityPickerDelegates.questTemplate,
                 controller: viewModel.questController,
-                placeholder: 'quest_template.ID',
+                placeholder: 'quest',
               ),
             ),
           ),

@@ -13,17 +13,10 @@ import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:signals/signals_flutter.dart';
 
-class BroadcastTextView extends StatefulWidget {
+class BroadcastTextView extends StatelessWidget {
   final BroadcastTextDetailViewModel viewModel;
 
   const BroadcastTextView({super.key, required this.viewModel});
-
-  @override
-  State<BroadcastTextView> createState() => _BroadcastTextViewState();
-}
-
-class _BroadcastTextViewState extends State<BroadcastTextView> {
-  BroadcastTextDetailViewModel get viewModel => widget.viewModel;
 
   @override
   Widget build(BuildContext context) {
@@ -32,23 +25,18 @@ class _BroadcastTextViewState extends State<BroadcastTextView> {
       loading: viewModel.loading,
       submitting: viewModel.submitting,
       errorMessage: viewModel.errorMessage,
-      onSave: _persist,
-      child: SignalBuilder(
-        builder: (_) {
-          final entry = viewModel.persistedKey.value;
-          return SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 16,
-              children: [
-                _buildBasicSection(),
-                _buildTextSection(entry),
-                _buildEmoteSection(),
-              ],
-            ),
-          );
-        },
+      onSave: () => _persist(context),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 16,
+          children: [
+            _buildBasicSection(),
+            _buildTextSection(),
+            _buildEmoteSection(),
+          ],
+        ),
       ),
     );
   }
@@ -191,29 +179,44 @@ class _BroadcastTextViewState extends State<BroadcastTextView> {
     );
   }
 
-  Widget _buildTextSection(int? entry) {
+  Widget _buildTextSection() {
     return FoxyFormSection(
       title: '文本内容',
       children: [
-        FoxyFormItem(
-          label: '男性文本',
-          child: FoxyLocalePicker(
-            entry: entry,
-            controller: viewModel.maleTextController,
-            delegate: FoxyLocalePickerDelegates.broadcastTextMaleText,
-            placeholder: 'MaleText',
-            title: '男性文本',
-          ),
-        ),
-        FoxyFormItem(
-          label: '女性文本',
-          child: FoxyLocalePicker(
-            entry: entry,
-            controller: viewModel.femaleTextController,
-            delegate: FoxyLocalePickerDelegates.broadcastTextFemaleText,
-            placeholder: 'FemaleText',
-            title: '女性文本',
-          ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '男性文本',
+                child: SignalBuilder(
+                  builder: (_) => FoxyLocalePicker(
+                    entry: viewModel.persistedKey.value,
+                    controller: viewModel.maleTextController,
+                    delegate: FoxyLocalePickerDelegates.broadcastTextMaleText,
+                    placeholder: 'MaleText',
+                    title: '男性文本',
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '女性文本',
+                child: SignalBuilder(
+                  builder: (_) => FoxyLocalePicker(
+                    entry: viewModel.persistedKey.value,
+                    controller: viewModel.femaleTextController,
+                    delegate: FoxyLocalePickerDelegates.broadcastTextFemaleText,
+                    placeholder: 'FemaleText',
+                    title: '女性文本',
+                  ),
+                ),
+              ),
+            ),
+            const Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
+          ],
         ),
       ],
     );
@@ -248,13 +251,13 @@ class _BroadcastTextViewState extends State<BroadcastTextView> {
     );
   }
 
-  Future<void> _persist() async {
+  Future<void> _persist(BuildContext context) async {
     try {
       await viewModel.persist();
-      if (!mounted) return;
-      DialogUtil.instance.success('保存成功');
+      if (!context.mounted) return;
+      DialogUtil.instance.success('广播文本数据已保存');
     } catch (error) {
-      if (!mounted) return;
+      if (!context.mounted) return;
       DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
     }
   }

@@ -12,15 +12,15 @@ class GameEventEntity with _GameEventEntityMixin {
   @FoxyFullField('eventEntry', key: true)
   final int eventEntry;
 
-  /// Stored as nullable MySQL `timestamp`.
+  /// Stored as nullable MySQL `timestamp`; empty string maps to SQL `NULL`.
   @FoxyBriefField()
   @FoxyFullField('start_time')
-  final String? startTime;
+  final String startTime;
 
-  /// Stored as nullable MySQL `timestamp`.
+  /// Stored as nullable MySQL `timestamp`; empty string maps to SQL `NULL`.
   @FoxyBriefField()
   @FoxyFullField('end_time')
-  final String? endTime;
+  final String endTime;
 
   @FoxyBriefField()
   @FoxyFullField('occurence')
@@ -56,8 +56,8 @@ class GameEventEntity with _GameEventEntityMixin {
 
   const GameEventEntity({
     this.eventEntry = 0,
-    this.startTime,
-    this.endTime,
+    this.startTime = '',
+    this.endTime = '',
     this.occurence = 5184000,
     this.length = 2592000,
     this.holiday = 0,

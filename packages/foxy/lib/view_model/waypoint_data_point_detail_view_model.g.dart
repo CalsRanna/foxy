@@ -21,7 +21,7 @@ mixin _WaypointDataPointDetailViewModelMixin on FieldControllerMixin {
   late final positionYController = registerController(DoubleFieldController());
   late final positionZController = registerController(DoubleFieldController());
   late final orientationController = registerController(
-    NullableStringFieldController(),
+    StringFieldController(),
   );
   late final velocityController = registerController(DoubleFieldController());
   late final delayController = registerController(IntFieldController());

@@ -259,7 +259,7 @@ mixin _WaypointDataPointEntityMixin {
       positionX: (json['position_x'] as num?)?.toDouble() ?? 0.0,
       positionY: (json['position_y'] as num?)?.toDouble() ?? 0.0,
       positionZ: (json['position_z'] as num?)?.toDouble() ?? 0.0,
-      orientation: json['orientation']?.toString(),
+      orientation: json['orientation']?.toString() ?? '',
       velocity: (json['velocity'] as num?)?.toDouble() ?? 0.0,
       delay: json['delay'] == true
           ? 1

@@ -21,8 +21,11 @@ class SpellProcView extends StatefulWidget {
   State<SpellProcView> createState() => _SpellProcViewState();
 }
 
-class _SpellProcViewState extends State<SpellProcView> {
+class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
   final viewModel = GetIt.instance.get<SpellProcLinkedDetailViewModel>();
+
+  @override
+  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
   Widget build(BuildContext context) {

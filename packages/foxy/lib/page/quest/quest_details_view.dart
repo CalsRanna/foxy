@@ -20,8 +20,12 @@ class QuestDetailsView extends StatefulWidget {
   State<QuestDetailsView> createState() => _QuestDetailsViewState();
 }
 
-class _QuestDetailsViewState extends State<QuestDetailsView> {
+class _QuestDetailsViewState extends State<QuestDetailsView>
+    with DialogErrorState {
   final viewModel = GetIt.instance.get<QuestDetailsLinkedDetailViewModel>();
+
+  @override
+  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
   Widget build(BuildContext context) {

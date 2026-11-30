@@ -46,20 +46,21 @@ class PoolTemplateView extends StatelessWidget {
                         label: '刷新上限',
                         child: FoxyNumberInput<int>(
                           controller: viewModel.maxLimitController,
-                          placeholder: '0 表示无限制',
+                          placeholder: 'max_limit',
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: FoxyFormItem(
+                        label: '描述',
+                        child: FoxyStringInput(
+                          controller: viewModel.descriptionController,
+                          placeholder: 'description',
                         ),
                       ),
                     ),
                     const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
                   ],
-                ),
-                FoxyFormItem(
-                  label: '描述',
-                  child: FoxyStringInput(
-                    controller: viewModel.descriptionController,
-                    placeholder: 'description',
-                  ),
                 ),
               ],
             ),

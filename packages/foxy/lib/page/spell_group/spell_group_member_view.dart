@@ -59,40 +59,29 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
   Widget _buildDialogForm() {
     return ConstrainedBox(
       constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 12,
+      child: Row(
+        spacing: 8,
         children: [
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '组编号',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.idController,
-                    placeholder: 'id',
-                  ),
-                ),
+          Expanded(
+            child: FoxyFormItem(
+              label: '组编号',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.idController,
+                placeholder: 'id',
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '法术/子组ID',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.spell,
-                    controller: viewModel.spellIdController,
-                    placeholder: 'spell_id',
-                  ),
-                ),
+            ),
+          ),
+          Expanded(
+            child: FoxyFormItem(
+              label: '法术/子组ID',
+              child: FoxyEntityPicker(
+                delegate: FoxyEntityPickerDelegates.spell,
+                controller: viewModel.spellIdController,
+                placeholder: 'spell_id',
               ),
-              const Expanded(child: SizedBox()),
-            ],
+            ),
           ),
-          Text(
-            '正数为法术 ID，负数表示嵌套子法术组（如 -1001 引用组 1001）。',
-            style: ShadTheme.of(context).textTheme.muted,
-          ),
+          const Expanded(child: SizedBox()),
         ],
       ),
     );
@@ -217,7 +206,7 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增组成员',
-        description: '向法术组添加法术或嵌套子法术组',
+        description: '正数为法术 ID，负数表示嵌套子法术组（如 -1001 引用组 1001）。',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -233,7 +222,7 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑组成员',
-        description: '编辑选中的法术组成员记录',
+        description: '正数为法术 ID，负数表示嵌套子法术组（如 -1001 引用组 1001）。',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

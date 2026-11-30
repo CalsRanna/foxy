@@ -26,7 +26,7 @@ void main() {
         positionX: 73.26,
         positionY: -487.85,
         positionZ: 27.89,
-        orientation: null,
+        orientation: '',
         moveType: 1,
         actionChance: 100,
       );

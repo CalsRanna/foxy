@@ -28,10 +28,10 @@ class WaypointDataPointEntity with _WaypointDataPointEntityMixin {
   @FoxyFullField('position_z')
   final double positionZ;
 
-  /// Stored as nullable `float` in MySQL; `null` leaves creature orientation
-  /// unchanged on arrival.
+  /// Stored as nullable `float` in MySQL; empty string maps to SQL `NULL`
+  /// (leaves creature orientation unchanged on arrival).
   @FoxyFullField('orientation')
-  final String? orientation;
+  final String orientation;
 
   @FoxyFullField('velocity')
   final double velocity;
@@ -68,7 +68,7 @@ class WaypointDataPointEntity with _WaypointDataPointEntityMixin {
     this.positionX = 0.0,
     this.positionY = 0.0,
     this.positionZ = 0.0,
-    this.orientation,
+    this.orientation = '',
     this.velocity = 0.0,
     this.delay = 0,
     this.smoothTransition = 0,

@@ -62,7 +62,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 12,
+        spacing: 16,
         children: [
           Row(
             spacing: 8,
@@ -81,7 +81,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
                   label: '商人 GUID',
                   child: FoxyNumberInput<int>(
                     controller: viewModel.guidController,
-                    placeholder: 'creature.guid',
+                    placeholder: 'guid',
                   ),
                 ),
               ),
@@ -114,7 +114,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
                   label: '最大库存',
                   child: FoxyNumberInput<int>(
                     controller: viewModel.maxcountController,
-                    placeholder: '0 表示无限',
+                    placeholder: 'maxcount',
                   ),
                 ),
               ),

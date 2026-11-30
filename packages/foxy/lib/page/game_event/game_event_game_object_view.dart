@@ -59,39 +59,28 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
   Widget _buildDialogForm() {
     return ConstrainedBox(
       constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 12,
+      child: Row(
+        spacing: 8,
         children: [
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '事件编号',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.eventEntryController,
-                    placeholder: 'eventEntry（负数表示隐藏）',
-                  ),
-                ),
+          Expanded(
+            child: FoxyFormItem(
+              label: '事件编号',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.eventEntryController,
+                placeholder: 'eventEntry',
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '物体 GUID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.guidController,
-                    placeholder: 'gameobject.guid',
-                  ),
-                ),
+            ),
+          ),
+          Expanded(
+            child: FoxyFormItem(
+              label: '物体 GUID',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.guidController,
+                placeholder: 'guid',
               ),
-              const Expanded(child: SizedBox()),
-            ],
+            ),
           ),
-          Text(
-            '正数事件编号表示事件期间刷新该物体，负数（如 -${widget.eventEntry}）表示事件期间隐藏。',
-            style: ShadTheme.of(context).textTheme.muted,
-          ),
+          const Expanded(child: SizedBox()),
         ],
       ),
     );
@@ -221,7 +210,8 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增事件物体',
-        description: '为世界事件关联游戏物体刷点（gameobject.guid）',
+        description:
+            '正数事件编号表示事件期间刷新该物体，负数（如 -${widget.eventEntry}）表示事件期间隐藏。',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -237,7 +227,8 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑事件物体',
-        description: '编辑世界事件关联的物体刷点',
+        description:
+            '正数事件编号表示事件期间刷新该物体，负数（如 -${widget.eventEntry}）表示事件期间隐藏。',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

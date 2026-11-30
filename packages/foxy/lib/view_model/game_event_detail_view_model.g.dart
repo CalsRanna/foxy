@@ -16,12 +16,8 @@ mixin _GameEventDetailViewModelMixin on FieldControllerMixin {
   final errorMessage = signal<String?>(null);
 
   late final eventEntryController = registerController(IntFieldController());
-  late final startTimeController = registerController(
-    NullableStringFieldController(),
-  );
-  late final endTimeController = registerController(
-    NullableStringFieldController(),
-  );
+  late final startTimeController = registerController(StringFieldController());
+  late final endTimeController = registerController(StringFieldController());
   late final occurenceController = registerController(IntFieldController());
   late final lengthController = registerController(IntFieldController());
   late final holidayController = registerController(IntFieldController());

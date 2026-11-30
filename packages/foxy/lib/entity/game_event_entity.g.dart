@@ -4,8 +4,8 @@ part of 'game_event_entity.dart';
 
 final class BriefGameEventEntity {
   final int eventEntry;
-  final String? startTime;
-  final String? endTime;
+  final String startTime;
+  final String endTime;
   final int occurence;
   final int length;
   final int holiday;
@@ -14,8 +14,8 @@ final class BriefGameEventEntity {
 
   const BriefGameEventEntity({
     this.eventEntry = 0,
-    this.startTime,
-    this.endTime,
+    this.startTime = '',
+    this.endTime = '',
     this.occurence = 5184000,
     this.length = 2592000,
     this.holiday = 0,
@@ -30,8 +30,8 @@ final class BriefGameEventEntity {
           : json['eventEntry'] == false
           ? 0
           : (json['eventEntry'] as num?)?.toInt() ?? 0,
-      startTime: json['start_time']?.toString(),
-      endTime: json['end_time']?.toString(),
+      startTime: json['start_time']?.toString() ?? '',
+      endTime: json['end_time']?.toString() ?? '',
       occurence: json['occurence'] == true
           ? 1
           : json['occurence'] == false
@@ -203,8 +203,8 @@ mixin _GameEventEntityMixin {
           : json['eventEntry'] == false
           ? 0
           : (json['eventEntry'] as num?)?.toInt() ?? 0,
-      startTime: json['start_time']?.toString(),
-      endTime: json['end_time']?.toString(),
+      startTime: json['start_time']?.toString() ?? '',
+      endTime: json['end_time']?.toString() ?? '',
       occurence: json['occurence'] == true
           ? 1
           : json['occurence'] == false

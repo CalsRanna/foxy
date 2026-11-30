@@ -22,6 +22,7 @@ class FoxyDetailFormScope extends StatefulWidget {
   final ReadonlySignal<bool> submitting;
   final ReadonlySignal<String?> errorMessage;
   final Future<void> Function() onSave;
+  final List<Widget> extraActions;
   final Widget child;
 
   const FoxyDetailFormScope({
@@ -31,6 +32,7 @@ class FoxyDetailFormScope extends StatefulWidget {
     required this.submitting,
     required this.errorMessage,
     required this.onSave,
+    this.extraActions = const [],
     required this.child,
   });
 
@@ -167,6 +169,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
               onPressed: () => GetIt.instance.get<RouterFacade>().goBack(),
               child: const Text('取消'),
             ),
+          ...widget.extraActions,
           const Spacer(),
           ValueListenableBuilder<bool>(
             valueListenable: widget.viewModel.dirtyListenable,

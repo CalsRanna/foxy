@@ -96,21 +96,31 @@ class DbcFactionView extends StatelessWidget {
             ),
           ],
         ),
-        FoxyFormItem(
-          label: '阵营描述',
-          child: SignalBuilder(
-            builder: (_) {
-              final id = viewModel.persistedKey.value;
-              return FoxyLocalePicker(
-                entry: id,
-                controller: viewModel.descriptionLangZhCNController,
-                title: '阵营描述本地化',
-                placeholder: 'Description_lang_zhCN',
-                delegate: FoxyLocalePickerDelegates.dbcFactionDescription,
-                onSaved: viewModel.applyDescriptionLocales,
-              );
-            },
-          ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '阵营描述',
+                child: SignalBuilder(
+                  builder: (_) {
+                    final id = viewModel.persistedKey.value;
+                    return FoxyLocalePicker(
+                      entry: id,
+                      controller: viewModel.descriptionLangZhCNController,
+                      title: '阵营描述本地化',
+                      placeholder: 'Description_lang_zhCN',
+                      delegate: FoxyLocalePickerDelegates.dbcFactionDescription,
+                      onSaved: viewModel.applyDescriptionLocales,
+                    );
+                  },
+                ),
+              ),
+            ),
+            const Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
+          ],
         ),
       ],
     );

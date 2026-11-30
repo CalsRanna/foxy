@@ -3,7 +3,6 @@ import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/view_model/game_event_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/form/foxy_detail_form_scope.dart';
-import 'package:foxy/widget/form/foxy_nullable_string_input.dart';
 import 'package:foxy/widget/form/foxy_number_input.dart';
 import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
@@ -48,7 +47,7 @@ class GameEventView extends StatelessWidget {
                 label: '事件编号',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.eventEntryController,
-                  placeholder: 'eventEntry (1-255)',
+                  placeholder: 'eventEntry',
                 ),
               ),
             ),
@@ -98,17 +97,18 @@ class GameEventView extends StatelessWidget {
                 ),
               ),
             ),
-            const Expanded(child: SizedBox()),
+            Expanded(
+              child: FoxyFormItem(
+                label: '事件描述',
+                child: FoxyStringInput(
+                  controller: viewModel.descriptionController,
+                  placeholder: 'description',
+                ),
+              ),
+            ),
             const Expanded(child: SizedBox()),
             const Expanded(child: SizedBox()),
           ],
-        ),
-        FoxyFormItem(
-          label: '事件描述',
-          child: FoxyStringInput(
-            controller: viewModel.descriptionController,
-            placeholder: 'description',
-          ),
         ),
       ],
     );
@@ -124,18 +124,18 @@ class GameEventView extends StatelessWidget {
             Expanded(
               child: FoxyFormItem(
                 label: '开始时间',
-                child: FoxyNullableStringInput(
+                child: FoxyStringInput(
                   controller: viewModel.startTimeController,
-                  placeholder: 'YYYY-MM-DD HH:MM:SS',
+                  placeholder: 'start_time',
                 ),
               ),
             ),
             Expanded(
               child: FoxyFormItem(
                 label: '结束时间',
-                child: FoxyNullableStringInput(
+                child: FoxyStringInput(
                   controller: viewModel.endTimeController,
-                  placeholder: 'YYYY-MM-DD HH:MM:SS',
+                  placeholder: 'end_time',
                 ),
               ),
             ),

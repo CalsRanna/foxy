@@ -165,55 +165,16 @@ class ItemDisplayInfoView extends StatelessWidget {
       children: [
         Row(
           spacing: 8,
-          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '主图标',
-                child: Row(
-                  spacing: 8,
-                  children: [
-                    ValueListenableBuilder<TextEditingValue>(
-                      valueListenable:
-                          viewModel.inventoryIcon0Controller.controller,
-                      builder: (_, value, _) => ClipRRect(
-                        borderRadius: BorderRadius.circular(6),
-                        child: FoxyGameAssetIcon(rawPath: value.text, size: 36),
-                      ),
-                    ),
-                    Expanded(
-                      child: FoxyStringInput(
-                        controller: viewModel.inventoryIcon0Controller,
-                        placeholder: 'InventoryIcon0',
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            _stringField(
+              '主图标',
+              'InventoryIcon0',
+              viewModel.inventoryIcon0Controller,
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '副图标',
-                child: Row(
-                  spacing: 8,
-                  children: [
-                    ValueListenableBuilder<TextEditingValue>(
-                      valueListenable:
-                          viewModel.inventoryIcon1Controller.controller,
-                      builder: (_, value, _) => ClipRRect(
-                        borderRadius: BorderRadius.circular(6),
-                        child: FoxyGameAssetIcon(rawPath: value.text, size: 36),
-                      ),
-                    ),
-                    Expanded(
-                      child: FoxyStringInput(
-                        controller: viewModel.inventoryIcon1Controller,
-                        placeholder: 'InventoryIcon1',
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            _stringField(
+              '副图标',
+              'InventoryIcon1',
+              viewModel.inventoryIcon1Controller,
             ),
             _stringField('左模型', 'ModelName0', viewModel.modelName0Controller),
             _stringField('右模型', 'ModelName1', viewModel.modelName1Controller),

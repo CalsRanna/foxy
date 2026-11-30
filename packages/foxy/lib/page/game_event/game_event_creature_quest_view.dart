@@ -79,7 +79,7 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
               child: FoxyEntityPicker(
                 delegate: FoxyEntityPickerDelegates.creatureTemplate,
                 controller: viewModel.idController,
-                placeholder: 'creature_template.entry',
+                placeholder: 'id',
               ),
             ),
           ),
@@ -89,7 +89,7 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
               child: FoxyEntityPicker(
                 delegate: FoxyEntityPickerDelegates.questTemplate,
                 controller: viewModel.questController,
-                placeholder: 'quest_template.ID',
+                placeholder: 'quest',
               ),
             ),
           ),

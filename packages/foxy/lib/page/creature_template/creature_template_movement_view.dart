@@ -22,9 +22,13 @@ class CreatureTemplateMovementView extends StatefulWidget {
 }
 
 class _CreatureTemplateMovementViewState
-    extends State<CreatureTemplateMovementView> {
+    extends State<CreatureTemplateMovementView>
+    with DialogErrorState {
   final viewModel = GetIt.instance
       .get<CreatureTemplateMovementLinkedDetailViewModel>();
+
+  @override
+  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
   Widget build(BuildContext context) {

@@ -22,9 +22,13 @@ class AchievementRewardView extends StatefulWidget {
   State<AchievementRewardView> createState() => _AchievementRewardViewState();
 }
 
-class _AchievementRewardViewState extends State<AchievementRewardView> {
+class _AchievementRewardViewState extends State<AchievementRewardView>
+    with DialogErrorState {
   final viewModel = GetIt.instance
       .get<AchievementRewardLinkedDetailViewModel>();
+
+  @override
+  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
   Widget build(BuildContext context) {
