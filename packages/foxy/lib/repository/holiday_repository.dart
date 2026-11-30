@@ -1,41 +1,18 @@
 import 'package:foxy/entity/holiday_entity.dart';
+import 'package:foxy/infrastructure/database/mysql_error_util.dart';
 import 'package:foxy/repository/repository_mixin.dart';
 import 'package:foxy_annotation/repository_annotations.dart';
 import 'package:laconic/laconic.dart';
 
 part 'holiday_repository.g.dart';
 
+@FoxyRepository()
 @FoxyFilter.text('id')
-class HolidayRepository with RepositoryMixin {
-  static const _table = 'foxy.dbc_holidays';
-
-  Future<int> countHolidays({HolidayFilter? filter}) {
-    return _applyFilter(laconic.table(_table), filter).count();
-  }
-
-  Future<List<BriefHolidayEntity>> getBriefHolidays({
-    int page = 1,
-    HolidayFilter? filter,
-  }) async {
-    var builder = _applyFilter(laconic.table(_table), filter);
-    builder = builder
-        .select(['ID', 'HolidayNameID', 'TextureFileName'])
-        .orderBy('ID')
-        .limit(kPageSize)
-        .offset((page - 1) * kPageSize);
-    final rows = await builder.get();
-    return rows.map((row) => BriefHolidayEntity.fromJson(row.toMap())).toList();
-  }
-
+@FoxyFilter.text('textureFileName', column: 'TextureFileName')
+class HolidayRepository with RepositoryMixin, _HolidayRepositoryMixin {
+  @override
   Future<List<HolidayEntity>> getHolidays() async {
-    final rows = await laconic.table(_table).get();
+    final rows = await laconic.table(_table).orderBy('ID').get();
     return rows.map((row) => HolidayEntity.fromJson(row.toMap())).toList();
-  }
-
-  QueryBuilder _applyFilter(QueryBuilder builder, HolidayFilter? filter) {
-    if (filter != null && filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
-    }
-    return builder;
   }
 }

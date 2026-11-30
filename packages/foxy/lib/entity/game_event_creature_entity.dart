@@ -1,0 +1,26 @@
+import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/semantic_annotations.dart';
+
+part 'game_event_creature_entity.g.dart';
+
+/// Creature spawn linked to a world event (`game_event_creature`).
+/// Positive `eventEntry` spawns during the event; negative removes during it.
+@FoxyBriefEntity()
+@FoxyBriefField.integer('creatureId')
+@FoxyBriefField.text('creatureName')
+@FoxyFullEntity(table: 'game_event_creature')
+class GameEventCreatureEntity with _GameEventCreatureEntityMixin {
+  @FoxyBriefField()
+  @FoxyFieldMeaning.reference('世界事件', table: 'game_event', column: 'eventEntry')
+  @FoxyFullField('eventEntry', key: true)
+  final int eventEntry;
+
+  @FoxyBriefField()
+  @FoxyFullField('guid', key: true)
+  final int guid;
+
+  const GameEventCreatureEntity({this.eventEntry = 0, this.guid = 0});
+
+  factory GameEventCreatureEntity.fromJson(Map<String, dynamic> json) =>
+      _GameEventCreatureEntityMixin.fromJson(json);
+}

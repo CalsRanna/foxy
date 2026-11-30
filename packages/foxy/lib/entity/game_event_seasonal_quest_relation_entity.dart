@@ -1,0 +1,30 @@
+import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/semantic_annotations.dart';
+
+part 'game_event_seasonal_quest_relation_entity.g.dart';
+
+/// Seasonal quest reset binding (`game_event_seasonal_questrelation`).
+@FoxyBriefEntity()
+@FoxyBriefField.text('questTitle')
+@FoxyFullEntity(table: 'game_event_seasonal_questrelation')
+class GameEventSeasonalQuestRelationEntity
+    with _GameEventSeasonalQuestRelationEntityMixin {
+  @FoxyBriefField()
+  @FoxyFieldMeaning.reference('任务', table: 'quest_template', column: 'ID')
+  @FoxyFullField('questId', key: true)
+  final int questId;
+
+  @FoxyBriefField()
+  @FoxyFieldMeaning.reference('世界事件', table: 'game_event', column: 'eventEntry')
+  @FoxyFullField('eventEntry', key: true)
+  final int eventEntry;
+
+  const GameEventSeasonalQuestRelationEntity({
+    this.questId = 0,
+    this.eventEntry = 0,
+  });
+
+  factory GameEventSeasonalQuestRelationEntity.fromJson(
+    Map<String, dynamic> json,
+  ) => _GameEventSeasonalQuestRelationEntityMixin.fromJson(json);
+}

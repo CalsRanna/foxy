@@ -10,6 +10,7 @@ export 'package:foxy_game_definition/src/creature_text_constants.dart';
 export 'package:foxy_game_definition/src/disable_constants.dart';
 export 'package:foxy_game_definition/src/faction_constants.dart';
 export 'package:foxy_game_definition/src/flag_item.dart';
+export 'package:foxy_game_definition/src/game_event_constants.dart';
 export 'package:foxy_game_definition/src/game_object_constants.dart';
 export 'package:foxy_game_definition/src/gem_property_constants.dart';
 export 'package:foxy_game_definition/src/glyph_property_constants.dart';

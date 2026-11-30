@@ -21,6 +21,7 @@ import 'package:foxy/entity/destructible_model_data_entity.dart';
 import 'package:foxy/entity/disenchant_loot_template_entity.dart';
 import 'package:foxy/entity/emote_text_data_entity.dart';
 import 'package:foxy/entity/emote_text_entity.dart';
+import 'package:foxy/entity/game_event_entity.dart';
 import 'package:foxy/entity/game_object_art_kit_entity.dart';
 import 'package:foxy/entity/game_object_display_info_entity.dart';
 import 'package:foxy/entity/game_object_loot_template_entity.dart';
@@ -96,6 +97,7 @@ import 'package:foxy/repository/destructible_model_data_repository.dart';
 import 'package:foxy/repository/disenchant_loot_template_repository.dart';
 import 'package:foxy/repository/emote_text_data_repository.dart';
 import 'package:foxy/repository/emote_text_repository.dart';
+import 'package:foxy/repository/game_event_repository.dart';
 import 'package:foxy/repository/game_object_art_kit_repository.dart';
 import 'package:foxy/repository/game_object_display_info_repository.dart';
 import 'package:foxy/repository/game_object_loot_template_repository.dart';
@@ -210,6 +212,8 @@ class FoxyEntityPickerDelegates {
 
   static FoxyEntityPickerDelegate<BriefEmoteTextDataEntity> get emoteTextData =>
       instance._emoteTextData;
+  static FoxyEntityPickerDelegate<BriefGameEventEntity> get gameEvent =>
+      instance._gameEvent;
   static FoxyEntityPickerDelegate<BriefGameObjectArtKitEntity>
   get gameObjectArtKit => instance._gameObjectArtKit;
 
@@ -3097,6 +3101,41 @@ class FoxyEntityPickerDelegates {
         GetIt.instance.get<PoolTemplateRepository>().countPoolTemplates(
           filter: PoolTemplateFilter(entry: v[0], description: v[1]),
         ),
+  );
+
+  late final _gameEvent = FoxyEntityPickerDelegate<BriefGameEventEntity>(
+    title: '世界事件',
+    errorLabel: '搜索世界事件失败',
+    filters: const [
+      FoxyEntityPickerFilter('事件编号'),
+      FoxyEntityPickerFilter('事件描述'),
+    ],
+    columns: [
+      FoxyEntityPickerColumn(
+        header: '编号',
+        width: 120,
+        text: (BriefGameEventEntity t) => t.eventEntry.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '节日 ID',
+        width: 120,
+        text: (BriefGameEventEntity t) =>
+            t.holiday == 0 ? '-' : t.holiday.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '描述',
+        text: (BriefGameEventEntity t) => t.description,
+      ),
+    ],
+    idOf: (BriefGameEventEntity t) => t.eventEntry,
+    fetch: (page, v) =>
+        GetIt.instance.get<GameEventRepository>().getBriefGameEvents(
+          filter: GameEventFilter(eventEntry: v[0], description: v[1]),
+          page: page,
+        ),
+    count: (v) => GetIt.instance.get<GameEventRepository>().countGameEvents(
+      filter: GameEventFilter(eventEntry: v[0], description: v[1]),
+    ),
   );
   FoxyEntityPickerDelegates._();
 

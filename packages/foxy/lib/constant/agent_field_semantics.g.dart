@@ -3557,6 +3557,110 @@ abstract final class AgentFieldSemantics {
         values: {0: '不直接加入法术书', 1: '直接加入法术书'},
       ),
     },
+    'game_event': {
+      'announce': ColumnSemantics.enumValues(
+        label: '公告模式',
+        values: {0: '不公告', 1: '启用公告', 2: '跟随服务端配置'},
+      ),
+      'holiday': ColumnSemantics.reference(
+        label: '节日',
+        reference: ColumnReference(table: 'foxy.dbc_holidays', column: 'ID'),
+      ),
+      'world_event': ColumnSemantics.enumValues(
+        label: '事件类型',
+        values: {0: '普通事件', 1: '世界事件（条件推进）'},
+      ),
+    },
+    'game_event_creature': {
+      'eventEntry': ColumnSemantics.reference(
+        label: '世界事件',
+        reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
+      ),
+    },
+    'game_event_creature_quest': {
+      'eventEntry': ColumnSemantics.reference(
+        label: '世界事件',
+        reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
+      ),
+      'id': ColumnSemantics.reference(
+        label: '生物模板',
+        reference: ColumnReference(table: 'creature_template', column: 'entry'),
+      ),
+      'quest': ColumnSemantics.reference(
+        label: '任务',
+        reference: ColumnReference(table: 'quest_template', column: 'ID'),
+      ),
+    },
+    'game_event_gameobject': {
+      'eventEntry': ColumnSemantics.reference(
+        label: '世界事件',
+        reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
+      ),
+    },
+    'game_event_gameobject_quest': {
+      'eventEntry': ColumnSemantics.reference(
+        label: '世界事件',
+        reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
+      ),
+      'id': ColumnSemantics.reference(
+        label: '物体模板',
+        reference: ColumnReference(
+          table: 'gameobject_template',
+          column: 'entry',
+        ),
+      ),
+      'quest': ColumnSemantics.reference(
+        label: '任务',
+        reference: ColumnReference(table: 'quest_template', column: 'ID'),
+      ),
+    },
+    'game_event_npc_vendor': {
+      'ExtendedCost': ColumnSemantics.reference(
+        label: '扩展价格',
+        reference: ColumnReference(
+          table: 'foxy.dbc_item_extended_cost',
+          column: 'ID',
+        ),
+      ),
+      'eventEntry': ColumnSemantics.reference(
+        label: '世界事件',
+        reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
+      ),
+      'item': ColumnSemantics.reference(
+        label: '物品',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+    },
+    'game_event_pool': {
+      'eventEntry': ColumnSemantics.reference(
+        label: '世界事件',
+        reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
+      ),
+      'pool_entry': ColumnSemantics.reference(
+        label: '刷新池',
+        reference: ColumnReference(table: 'pool_template', column: 'entry'),
+      ),
+    },
+    'game_event_prerequisite': {
+      'eventEntry': ColumnSemantics.reference(
+        label: '世界事件',
+        reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
+      ),
+      'prerequisite_event': ColumnSemantics.reference(
+        label: '前置事件',
+        reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
+      ),
+    },
+    'game_event_seasonal_questrelation': {
+      'eventEntry': ColumnSemantics.reference(
+        label: '世界事件',
+        reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
+      ),
+      'questId': ColumnSemantics.reference(
+        label: '任务',
+        reference: ColumnReference(table: 'quest_template', column: 'ID'),
+      ),
+    },
     'game_tele': {
       'map': ColumnSemantics.reference(
         label: '地图',

@@ -202,6 +202,14 @@ class FoxyRouter extends RootStackRouter {
       AutoRoute(page: PoolTemplateListRoute.page),
       AutoRoute(page: PoolTemplateDetailRoute.page),
 
+      /// Holiday
+      AutoRoute(page: HolidayListRoute.page),
+      AutoRoute(page: HolidayDetailRoute.page),
+
+      /// Game Event
+      AutoRoute(page: GameEventListRoute.page),
+      AutoRoute(page: GameEventDetailRoute.page),
+
       /// More
       AutoRoute(page: MoreRoute.page),
     ];

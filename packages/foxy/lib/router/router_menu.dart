@@ -55,7 +55,9 @@ enum RouterMenu {
   dbcFaction(label: '阵营列表', icon: LucideIcons.flag),
   dbcFactionTemplate(label: '阵营模板列表', icon: LucideIcons.shield),
   waypointData(label: '路径点列表', icon: LucideIcons.route),
-  poolTemplate(label: '刷新池列表', icon: LucideIcons.network);
+  poolTemplate(label: '刷新池列表', icon: LucideIcons.network),
+  holiday(label: '节日列表', icon: LucideIcons.calendar),
+  gameEvent(label: '世界事件列表', icon: LucideIcons.calendarClock);
 
   final String label;
   final IconData icon;
@@ -121,6 +123,8 @@ enum RouterMenu {
       RouterMenu.dbcFactionTemplate => const DbcFactionTemplateListRoute(),
       RouterMenu.waypointData => const WaypointDataListRoute(),
       RouterMenu.poolTemplate => const PoolTemplateListRoute(),
+      RouterMenu.holiday => const HolidayListRoute(),
+      RouterMenu.gameEvent => const GameEventListRoute(),
     };
   }
 

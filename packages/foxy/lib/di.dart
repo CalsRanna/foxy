@@ -51,6 +51,15 @@ import 'package:foxy/repository/emote_text_data_repository.dart';
 import 'package:foxy/repository/emote_text_repository.dart';
 import 'package:foxy/repository/feature_repository.dart';
 import 'package:foxy/repository/fishing_loot_template_repository.dart';
+import 'package:foxy/repository/game_event_creature_quest_repository.dart';
+import 'package:foxy/repository/game_event_creature_repository.dart';
+import 'package:foxy/repository/game_event_game_object_quest_repository.dart';
+import 'package:foxy/repository/game_event_game_object_repository.dart';
+import 'package:foxy/repository/game_event_npc_vendor_repository.dart';
+import 'package:foxy/repository/game_event_pool_repository.dart';
+import 'package:foxy/repository/game_event_prerequisite_repository.dart';
+import 'package:foxy/repository/game_event_repository.dart';
+import 'package:foxy/repository/game_event_seasonal_quest_relation_repository.dart';
 import 'package:foxy/repository/game_object_art_kit_repository.dart';
 import 'package:foxy/repository/game_object_display_info_repository.dart';
 import 'package:foxy/repository/game_object_loot_template_repository.dart';
@@ -232,6 +241,16 @@ import 'package:foxy/view_model/feature_state_view_model.dart';
 import 'package:foxy/view_model/fishing_loot_template_detail_view_model.dart';
 import 'package:foxy/view_model/fishing_loot_template_list_view_model.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
+import 'package:foxy/view_model/game_event_creature_linked_list_view_model.dart';
+import 'package:foxy/view_model/game_event_creature_quest_linked_list_view_model.dart';
+import 'package:foxy/view_model/game_event_detail_view_model.dart';
+import 'package:foxy/view_model/game_event_game_object_linked_list_view_model.dart';
+import 'package:foxy/view_model/game_event_game_object_quest_linked_list_view_model.dart';
+import 'package:foxy/view_model/game_event_list_view_model.dart';
+import 'package:foxy/view_model/game_event_npc_vendor_linked_list_view_model.dart';
+import 'package:foxy/view_model/game_event_pool_linked_list_view_model.dart';
+import 'package:foxy/view_model/game_event_prerequisite_linked_list_view_model.dart';
+import 'package:foxy/view_model/game_event_seasonal_quest_relation_linked_list_view_model.dart';
 import 'package:foxy/view_model/game_object_loot_template_linked_list_view_model.dart';
 import 'package:foxy/view_model/game_object_quest_ender_linked_list_view_model.dart';
 import 'package:foxy/view_model/game_object_quest_item_linked_list_view_model.dart';
@@ -248,6 +267,8 @@ import 'package:foxy/view_model/glyph_property_list_view_model.dart';
 import 'package:foxy/view_model/gossip_menu_detail_view_model.dart';
 import 'package:foxy/view_model/gossip_menu_list_view_model.dart';
 import 'package:foxy/view_model/gossip_menu_option_linked_list_view_model.dart';
+import 'package:foxy/view_model/holiday_detail_view_model.dart';
+import 'package:foxy/view_model/holiday_list_view_model.dart';
 import 'package:foxy/view_model/item_display_info_detail_view_model.dart';
 import 'package:foxy/view_model/item_display_info_list_view_model.dart';
 import 'package:foxy/view_model/item_enchantment_template_detail_view_model.dart';
@@ -585,6 +606,24 @@ class DI {
     _instance.registerFactory(() => PoolGameObjectLinkedListViewModel());
     _instance.registerFactory(() => PoolPoolLinkedListViewModel());
     _instance.registerFactory(() => PoolQuestLinkedListViewModel());
+    _instance.registerFactory(() => HolidayListViewModel());
+    _instance.registerFactory(() => HolidayDetailViewModel());
+    _instance.registerFactory(() => GameEventListViewModel());
+    _instance.registerFactory(() => GameEventDetailViewModel());
+    _instance.registerFactory(() => GameEventCreatureLinkedListViewModel());
+    _instance.registerFactory(() => GameEventGameObjectLinkedListViewModel());
+    _instance.registerFactory(
+      () => GameEventCreatureQuestLinkedListViewModel(),
+    );
+    _instance.registerFactory(
+      () => GameEventGameObjectQuestLinkedListViewModel(),
+    );
+    _instance.registerFactory(() => GameEventNpcVendorLinkedListViewModel());
+    _instance.registerFactory(() => GameEventPoolLinkedListViewModel());
+    _instance.registerFactory(
+      () => GameEventSeasonalQuestRelationLinkedListViewModel(),
+    );
+    _instance.registerFactory(() => GameEventPrerequisiteLinkedListViewModel());
   }
 
   static void _registerRepositories() {
@@ -756,6 +795,17 @@ class DI {
     _instance.registerLazySingleton(() => PoolGameObjectRepository());
     _instance.registerLazySingleton(() => PoolPoolRepository());
     _instance.registerLazySingleton(() => PoolQuestRepository());
+    _instance.registerLazySingleton(() => GameEventRepository());
+    _instance.registerLazySingleton(() => GameEventCreatureRepository());
+    _instance.registerLazySingleton(() => GameEventGameObjectRepository());
+    _instance.registerLazySingleton(() => GameEventCreatureQuestRepository());
+    _instance.registerLazySingleton(() => GameEventGameObjectQuestRepository());
+    _instance.registerLazySingleton(() => GameEventNpcVendorRepository());
+    _instance.registerLazySingleton(() => GameEventPoolRepository());
+    _instance.registerLazySingleton(
+      () => GameEventSeasonalQuestRelationRepository(),
+    );
+    _instance.registerLazySingleton(() => GameEventPrerequisiteRepository());
   }
 
   // Keep explicit concrete registrations here. Generic UseCase adapters and
