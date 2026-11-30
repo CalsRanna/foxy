@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/constant/dbc_definitions.dart';
 import 'package:foxy/page/setting/dbc_export_table_row.dart';
+import 'package:foxy/page/setting/dbc_table_select_list.dart';
 import 'package:foxy/view_model/workflow/dbc_export_item.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -41,4 +42,26 @@ void main() {
       );
     },
   );
+
+  testWidgets('DbcTableSelectList aligns header label with row file name', (
+    tester,
+  ) async {
+    final item = DbcExportItem(definition: DbcDefinitions.all.first);
+    await tester.pumpWidget(
+      ShadApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 600,
+            child: DbcTableSelectList(items: [item], onToggle: (_) {}),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getTopLeft(find.text('文件')).dx,
+      tester.getTopLeft(find.text(item.dbcFileName)).dx,
+    );
+  });
 }

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/view_model/workflow/dbc_export_item.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-class DbcExportTableRow extends StatelessWidget {
+class DbcExportTableRow extends StatefulWidget {
   final DbcExportItem item;
   final ValueChanged<bool> onChanged;
 
@@ -13,7 +13,15 @@ class DbcExportTableRow extends StatelessWidget {
   });
 
   @override
+  State<DbcExportTableRow> createState() => _DbcExportTableRowState();
+}
+
+class _DbcExportTableRowState extends State<DbcExportTableRow> {
+  bool _hovered = false;
+
+  @override
   Widget build(BuildContext context) {
+    final item = widget.item;
     final colors = ShadTheme.of(context).colorScheme;
     final failed = item.countFailed;
     final countColor = colors.mutedForeground;
@@ -24,45 +32,55 @@ class DbcExportTableRow extends StatelessWidget {
     final checkbox = ShadCheckbox(
       value: item.selected,
       enabled: item.canSelect,
-      onChanged: item.canSelect ? onChanged : null,
+      checkboxPadding: EdgeInsets.zero,
+      onChanged: item.canSelect ? widget.onChanged : null,
     );
 
-    const padding = EdgeInsets.symmetric(horizontal: 12, vertical: 8);
-    final content = Row(
-      spacing: 10,
-      children: [
-        checkbox,
-        Expanded(
-          child: Text(
-            item.dbcFileName,
-            textAlign: TextAlign.start,
-            style: TextStyle(fontSize: 13, color: nameColor),
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        SizedBox(
-          width: 96,
-          child: Text(
-            failed ? '—' : item.recordCountLabel,
-            textAlign: TextAlign.end,
-            style: TextStyle(
-              fontSize: 12,
-              color: countColor,
-              fontFeatures: const [FontFeature.tabularFigures()],
+    final row = ColoredBox(
+      color: _hovered && item.canSelect
+          ? colors.accent.withValues(alpha: 0.85)
+          : Colors.transparent,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Row(
+          spacing: 10,
+          children: [
+            checkbox,
+            Expanded(
+              child: Text(
+                item.dbcFileName,
+                textAlign: TextAlign.start,
+                style: TextStyle(fontSize: 13, color: nameColor),
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
-          ),
+            SizedBox(
+              width: 96,
+              child: Text(
+                failed ? '—' : item.recordCountLabel,
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: countColor,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
-    return item.canSelect
-        ? ShadButton.ghost(
-            width: double.infinity,
-            height: 0,
-            expands: true,
-            onPressed: () => onChanged(!item.selected),
-            padding: padding,
-            child: content,
-          )
-        : Padding(padding: padding, child: content);
+    if (!item.canSelect) return row;
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => widget.onChanged(!item.selected),
+        child: row,
+      ),
+    );
   }
 }

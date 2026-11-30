@@ -1134,7 +1134,7 @@ class FoxyEntityPickerDelegates {
             text: (BriefCreatureImmunityEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '法术学派掩码',
+            header: '学派掩码',
             width: 120,
             text: (BriefCreatureImmunityEntity t) => t.schoolMask.toString(),
           ),
@@ -1295,7 +1295,7 @@ class FoxyEntityPickerDelegates {
           ),
           FoxyEntityPickerColumn(
             header: '组 / 友好 / 敌对',
-            width: 120,
+            width: 140,
             text: (BriefDbcFactionTemplateEntity t) =>
                 '${t.factionGroup} / ${t.friendGroup} / ${t.enemyGroup}',
           ),
@@ -1906,23 +1906,23 @@ class FoxyEntityPickerDelegates {
         text: (BriefItemVisualsEntity row) => row.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '视觉效果槽 0',
+        header: '槽位 0',
         text: (BriefItemVisualsEntity row) => row.slot0.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '视觉效果槽 1',
+        header: '槽位 1',
         text: (BriefItemVisualsEntity row) => row.slot1.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '视觉效果槽 2',
+        header: '槽位 2',
         text: (BriefItemVisualsEntity row) => row.slot2.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '视觉效果槽 3',
+        header: '槽位 3',
         text: (BriefItemVisualsEntity row) => row.slot3.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '视觉效果槽 4',
+        header: '槽位 4',
         text: (BriefItemVisualsEntity row) => row.slot4.toString(),
       ),
     ],
@@ -2080,7 +2080,7 @@ class FoxyEntityPickerDelegates {
         text: (BriefHolidayEntity row) => row.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '名称记录 ID',
+        header: '名称 ID',
         width: 120,
         text: (BriefHolidayEntity row) => row.holidayNameId.toString(),
       ),
@@ -2102,7 +2102,7 @@ class FoxyEntityPickerDelegates {
 
   late final _itemExtendedCost =
       FoxyEntityPickerDelegate<BriefItemExtendedCostEntity>(
-        title: '选择扩展价格',
+        title: '扩展价格',
         errorLabel: '搜索扩展价格失败',
         filters: const [FoxyEntityPickerFilter('编号')],
         columns: [
@@ -2139,7 +2139,7 @@ class FoxyEntityPickerDelegates {
       );
   late final _itemPurchaseGroup =
       FoxyEntityPickerDelegate<BriefItemPurchaseGroupEntity>(
-        title: '选择物品购买组',
+        title: '物品购买组',
         errorLabel: '搜索物品购买组失败',
         filters: const [
           FoxyEntityPickerFilter('编号'),
@@ -2804,7 +2804,7 @@ class FoxyEntityPickerDelegates {
       ),
       FoxyEntityPickerColumn(
         header: '名称',
-        width: 240,
+        width: 200,
         cell: (BriefSpellEntity t) =>
             FoxyIconText(iconPath: t.textureFilename, name: t.displayName),
       ),
@@ -2862,14 +2862,9 @@ class FoxyEntityPickerDelegates {
         text: (BriefTalentEntity row) => row.tabId.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '层',
+        header: '层 / 列',
         width: 120,
-        text: (BriefTalentEntity row) => row.tierId.toString(),
-      ),
-      FoxyEntityPickerColumn(
-        header: '列',
-        width: 120,
-        text: (BriefTalentEntity row) => row.columnIndex.toString(),
+        text: (BriefTalentEntity row) => '${row.tierId} / ${row.columnIndex}',
       ),
       FoxyEntityPickerColumn(
         header: '第 1 级法术',

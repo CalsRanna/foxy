@@ -7,6 +7,7 @@ import 'package:foxy/model/locale/database_locale_changes.dart';
 import 'package:foxy/model/locale/foxy_locale_editor_delegate.dart';
 import 'package:foxy/repository/locale_query_settings.dart';
 import 'package:foxy/router/router.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
 import 'package:foxy/widget/picker/locale/database_locale_editor.dart';
@@ -135,6 +136,11 @@ void main() {
       ),
       findsOneWidget,
     );
+    // Language code column stays compact so value text has most of the width.
+    final localeWidth = tester.getSize(inputs.at(0)).width;
+    final valueWidth = tester.getSize(inputs.at(1)).width;
+    expect(localeWidth, 120);
+    expect(valueWidth, greaterThan(localeWidth * 2));
   });
 
   testWidgets(
@@ -252,6 +258,16 @@ void main() {
       for (final locale in DbcLocale.values) {
         expect(find.text(locale.code), findsOneWidget);
       }
+
+      // Header and body columns share the same left edge, and locale codes use
+      // monospace foreground text with persistent Chinese labels.
+      expect(
+        tester.getTopLeft(find.text('语言编号')).dx,
+        tester.getTopLeft(find.text('enUS')).dx,
+      );
+      final codeText = tester.widget<Text>(find.text('zhCN'));
+      expect(codeText.style?.fontFamily, FoxyTheme.monoStyle.fontFamily);
+      expect(find.text('简体中文'), findsOneWidget);
     },
   );
 
@@ -277,6 +293,7 @@ void main() {
 
     final button = tester.widget<ShadButton>(find.byType(ShadButton));
     expect(button.enabled, isFalse);
+    expect(find.byType(ShadTooltip), findsOneWidget);
 
     await tester.tap(find.byIcon(LucideIcons.globe), warnIfMissed: false);
     await tester.pumpAndSettle();

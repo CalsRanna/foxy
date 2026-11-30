@@ -34,9 +34,15 @@ class DbcTableSelectList extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            color: theme.colorScheme.muted.withValues(alpha: 0.35),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.muted.withValues(alpha: 0.72),
+              border: Border(
+                bottom: BorderSide(color: theme.colorScheme.border),
+              ),
+            ),
             child: Row(
               children: [
+                // Matches checkbox outer width (16 + 2px border) + row spacing (10).
                 const SizedBox(width: 28),
                 Expanded(
                   child: Text(

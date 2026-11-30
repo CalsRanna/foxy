@@ -41,6 +41,7 @@ class _EnumPickerDialog<T> extends StatefulWidget {
 }
 
 class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
+  final _searchController = TextEditingController();
   final _selectionController = ShadRadioController<T>();
   late List<MapEntry<T, String>> _rows;
   int _queryVersion = 0;
@@ -51,6 +52,7 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
     final initial = widget.initialValue;
     final currentText = initial == null
         ? '未选择'
@@ -77,10 +79,34 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
         mainAxisSize: MainAxisSize.min,
         spacing: 8,
         children: [
-          ShadInput(
-            autofocus: true,
-            placeholder: const Text('搜索名称或值'),
-            onChanged: _search,
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _searchController,
+            builder: (context, value, _) {
+              return ShadInput(
+                controller: _searchController,
+                autofocus: true,
+                placeholder: const Text('搜索名称或值'),
+                leading: Icon(
+                  LucideIcons.search,
+                  size: 14,
+                  color: colors.mutedForeground,
+                ),
+                trailing: value.text.isEmpty
+                    ? null
+                    : ShadButton.ghost(
+                        height: 20,
+                        width: 20,
+                        padding: EdgeInsets.zero,
+                        onPressed: _clearSearch,
+                        child: Icon(
+                          LucideIcons.x,
+                          size: 12,
+                          color: colors.mutedForeground,
+                        ),
+                      ),
+                onChanged: _search,
+              );
+            },
           ),
           Flexible(
             child: FoxyDataTable<MapEntry<T, String>>(
@@ -94,7 +120,12 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
                 FoxyTableColumn.selection(
                   cell: (_, row) => ShadRadioGroup<T>(
                     controller: _selectionController,
-                    items: [ShadRadio<T>(value: row.key)],
+                    items: [
+                      ShadRadio<T>(
+                        value: row.key,
+                        radioPadding: EdgeInsets.zero,
+                      ),
+                    ],
                   ),
                 ),
                 FoxyTableColumn.fixed(
@@ -125,6 +156,7 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
 
   @override
   void dispose() {
+    _searchController.dispose();
     _selectionController.dispose();
     super.dispose();
   }
@@ -137,6 +169,11 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
       _selectionController.value = widget.initialValue;
     }
     _selectionController.addListener(_onSelectionChanged);
+  }
+
+  void _clearSearch() {
+    _searchController.clear();
+    _search('');
   }
 
   void _confirm() {

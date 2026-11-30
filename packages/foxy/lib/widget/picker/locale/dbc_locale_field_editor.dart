@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/model/dbc/dbc_locale.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -69,16 +70,18 @@ class DbcLocaleFieldEditor extends StatefulWidget {
 }
 
 class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
+  static const _localeColumnWidth = 148.0;
+
   late final List<TextEditingController> _controllers;
   bool _saving = false;
 
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
+    final colors = theme.colorScheme;
     return ShadDialog(
       title: Text(widget.title),
       scrollable: false,
-      titlePinned: true,
       constraints: DialogUtil.constraints(context),
       actions: [
         ShadButton.outline(
@@ -90,12 +93,20 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
           child: Text(_saving ? '保存中...' : '保存'),
         ),
       ],
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _buildHeader(theme),
-          Flexible(child: _buildTable(theme)),
-        ],
+      child: Container(
+        decoration: BoxDecoration(
+          color: colors.card,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: colors.border),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _buildHeader(theme),
+            Flexible(child: _buildTable(theme)),
+          ],
+        ),
       ),
     );
   }
@@ -122,20 +133,32 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
   }
 
   Widget _buildHeader(ShadThemeData theme) {
+    final colors = theme.colorScheme;
+    final headerStyle = TextStyle(
+      color: colors.mutedForeground,
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+    );
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: theme.colorScheme.border)),
+        color: colors.muted.withValues(alpha: 0.72),
+        border: Border(bottom: BorderSide(color: colors.border)),
       ),
       child: Row(
-        spacing: 16,
+        spacing: 12,
         children: [
           SizedBox(
-            width: 120,
-            child: Text('语言编号', style: theme.textTheme.muted),
+            width: _localeColumnWidth,
+            child: Text('语言编号', style: headerStyle),
           ),
           Expanded(
-            child: Text(widget.field.label, style: theme.textTheme.muted),
+            child: Text(
+              widget.field.label,
+              style: headerStyle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ],
       ),
@@ -143,28 +166,49 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
   }
 
   Widget _buildTable(ShadThemeData theme) {
+    final colors = theme.colorScheme;
+    final codeStyle = FoxyTheme.monoStyle.copyWith(
+      fontSize: 13,
+      fontWeight: FontWeight.w500,
+      color: colors.foreground,
+    );
+    final labelStyle = TextStyle(fontSize: 11, color: colors.mutedForeground);
     return ListView.builder(
       shrinkWrap: true,
+      padding: const EdgeInsets.symmetric(vertical: 4),
       itemCount: DbcLocale.values.length,
       itemBuilder: (context, index) {
         final locale = DbcLocale.values[index];
         return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2.5),
           child: Row(
-            spacing: 16,
+            spacing: 12,
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                width: 120,
-                child: Text(locale.code),
+              SizedBox(
+                width: _localeColumnWidth,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      locale.code,
+                      style: codeStyle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      locale.label,
+                      style: labelStyle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
               ),
               Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: ShadInput(
-                    controller: _controllers[index],
-                    placeholder: Text(locale.label),
-                  ),
+                child: ShadInput(
+                  controller: _controllers[index],
+                  placeholder: Text(locale.label),
                 ),
               ),
             ],

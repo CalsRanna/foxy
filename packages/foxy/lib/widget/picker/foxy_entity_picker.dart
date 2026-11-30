@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/infrastructure/logging/logger_util.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy_widget/foxy_widget.dart';
@@ -253,25 +254,36 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
         _confirm();
       },
       columns: [
-        for (final col in columns)
-          if (col.width != null)
+        for (int i = 0; i < columns.length; i++)
+          if (columns[i].width != null)
             FoxyTableColumn<T>.fixed(
-              label: col.header,
-              width: col.width!,
-              cell: (context, item) => _columnCell(col, item),
+              label: columns[i].header,
+              width: columns[i].width!,
+              cell: (context, item) =>
+                  _columnCell(columns[i], item, isIdColumn: i == 0),
             )
           else
             FoxyTableColumn<T>.flex(
-              label: col.header,
-              cell: (context, item) => _columnCell(col, item),
+              label: columns[i].header,
+              cell: (context, item) =>
+                  _columnCell(columns[i], item, isIdColumn: i == 0),
             ),
       ],
     );
   }
 
-  Widget _columnCell(FoxyEntityPickerColumn<T> col, T item) {
+  Widget _columnCell(
+    FoxyEntityPickerColumn<T> col,
+    T item, {
+    required bool isIdColumn,
+  }) {
     if (col.cell != null) return col.cell!(item);
-    return Text(col.text!(item), maxLines: 1, overflow: TextOverflow.ellipsis);
+    return Text(
+      col.text!(item),
+      style: isIdColumn ? FoxyTheme.monoStyle : null,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
   }
 
   void _confirm() {

@@ -99,6 +99,9 @@ final class _DatabaseLocaleEditingRow {
 }
 
 class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
+  static const _localeColumnWidth = 120.0;
+  static const _actionColumnWidth = 38.0;
+
   late List<_DatabaseLocaleEditingRow> _rows;
   late Set<String> _initialLocales;
   bool _saving = false;
@@ -106,10 +109,10 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
+    final colors = theme.colorScheme;
     return ShadDialog(
       title: Text(widget.title),
       scrollable: false,
-      titlePinned: true,
       constraints: DialogUtil.constraints(context),
       actionsAxis: Axis.horizontal,
       actionsMainAxisSize: MainAxisSize.max,
@@ -126,12 +129,20 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
           child: Text(_saving ? '保存中...' : '保存'),
         ),
       ],
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _buildHeader(theme),
-          Flexible(child: _buildTable()),
-        ],
+      child: Container(
+        decoration: BoxDecoration(
+          color: colors.card,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: colors.border),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _buildHeader(theme),
+            Flexible(child: _buildTable(theme)),
+          ],
+        ),
       ),
     );
   }
@@ -177,48 +188,93 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
   }
 
   Widget _buildHeader(ShadThemeData theme) {
+    final colors = theme.colorScheme;
+    final headerStyle = TextStyle(
+      color: colors.mutedForeground,
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+    );
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: theme.colorScheme.border)),
+        color: colors.muted.withValues(alpha: 0.72),
+        border: Border(bottom: BorderSide(color: colors.border)),
       ),
       child: Row(
-        spacing: 16,
+        spacing: 12,
         children: [
-          for (var label in widget.fieldLabels)
-            Expanded(child: Text(label, style: theme.textTheme.muted)),
-          const SizedBox(width: 40),
+          SizedBox(
+            width: _localeColumnWidth,
+            child: Text(widget.fieldLabels[0], style: headerStyle),
+          ),
+          Expanded(
+            child: Text(
+              widget.fieldLabels[1],
+              style: headerStyle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          const SizedBox(width: _actionColumnWidth),
         ],
       ),
     );
   }
 
-  Widget _buildTable() {
+  Widget _buildTable(ShadThemeData theme) {
+    final colors = theme.colorScheme;
     if (_rows.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.all(32),
-        child: Text('暂无多语言数据，点击添加按钮新增'),
+      return SizedBox(
+        height: 120,
+        child: Center(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 6,
+            children: [
+              Icon(
+                LucideIcons.inbox,
+                size: 15,
+                color: colors.mutedForeground.withValues(alpha: 0.75),
+              ),
+              Text(
+                '暂无多语言数据，点击添加按钮新增',
+                style: TextStyle(color: colors.mutedForeground, fontSize: 13),
+              ),
+            ],
+          ),
+        ),
       );
     }
     return ListView.builder(
       shrinkWrap: true,
+      padding: const EdgeInsets.symmetric(vertical: 4),
       itemCount: _rows.length,
       itemBuilder: (context, index) {
         final row = _rows[index];
         return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: Row(
-            spacing: 16,
+            spacing: 12,
             children: [
-              for (var c in row.controllers)
-                Expanded(child: ShadInput(controller: c)),
               SizedBox(
-                width: 40,
+                width: _localeColumnWidth,
+                child: ShadInput(
+                  controller: row.controllers[0],
+                  placeholder: const Text('如 zhCN'),
+                ),
+              ),
+              Expanded(child: ShadInput(controller: row.controllers[1])),
+              SizedBox(
+                width: _actionColumnWidth,
+                height: _actionColumnWidth,
                 child: ShadButton.ghost(
+                  height: _actionColumnWidth,
+                  width: _actionColumnWidth,
                   padding: EdgeInsets.zero,
+                  foregroundColor: colors.mutedForeground,
+                  hoverForegroundColor: colors.destructive,
                   onPressed: () => _removeRow(index),
-                  size: ShadButtonSize.sm,
-                  child: const Icon(LucideIcons.trash, size: 16),
+                  child: const Icon(LucideIcons.trash, size: 15),
                 ),
               ),
             ],

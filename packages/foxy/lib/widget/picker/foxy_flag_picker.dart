@@ -50,6 +50,7 @@ class _FlagPickerDialog extends StatefulWidget {
 }
 
 class _FlagPickerDialogState extends State<_FlagPickerDialog> {
+  final _searchController = TextEditingController();
   late int _currentValue;
   String _query = '';
   int _queryVersion = 0;
@@ -71,6 +72,7 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
     final flags = widget.flags;
     final visibleFlags = _visibleFlags;
 
@@ -101,10 +103,34 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
         mainAxisSize: MainAxisSize.min,
         spacing: 8,
         children: [
-          ShadInput(
-            autofocus: true,
-            placeholder: const Text('搜索标志名称或值'),
-            onChanged: _onQueryChanged,
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _searchController,
+            builder: (context, value, _) {
+              return ShadInput(
+                controller: _searchController,
+                autofocus: true,
+                placeholder: const Text('搜索标志名称或值'),
+                leading: Icon(
+                  LucideIcons.search,
+                  size: 14,
+                  color: colors.mutedForeground,
+                ),
+                trailing: value.text.isEmpty
+                    ? null
+                    : ShadButton.ghost(
+                        height: 20,
+                        width: 20,
+                        padding: EdgeInsets.zero,
+                        onPressed: _clearQuery,
+                        child: Icon(
+                          LucideIcons.x,
+                          size: 12,
+                          color: colors.mutedForeground,
+                        ),
+                      ),
+                onChanged: _onQueryChanged,
+              );
+            },
           ),
           Flexible(
             child: FoxyDataTable<FlagItem>(
@@ -118,6 +144,7 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
                 FoxyTableColumn.selection(
                   cell: (_, flag) => ShadCheckbox(
                     value: (_currentValue & flag.value) != 0,
+                    checkboxPadding: EdgeInsets.zero,
                     onChanged: (_) => _toggleFlag(flag.value),
                   ),
                 ),
@@ -148,9 +175,20 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
   }
 
   @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
   void initState() {
     super.initState();
     _currentValue = widget.initialValue;
+  }
+
+  void _clearQuery() {
+    _searchController.clear();
+    _onQueryChanged('');
   }
 
   void _onQueryChanged(String value) {

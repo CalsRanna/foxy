@@ -218,7 +218,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('无匹配选项'), findsOneWidget);
       expect(_confirmButton(tester).enabled, isFalse);
-      await tester.enterText(_search, '');
+      final searchInput = find.descendant(
+        of: find.byType(ShadDialog).last,
+        matching: find.byType(ShadInput),
+      );
+      final clearButton = find.descendant(
+        of: searchInput,
+        matching: find.byIcon(LucideIcons.x),
+      );
+      await tester.tap(clearButton);
       await tester.pumpAndSettle();
       expect(find.text('菠萝'), findsOneWidget);
       await tester.enterText(_search, '香蕉');
