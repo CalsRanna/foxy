@@ -170,6 +170,22 @@ class FoxyRouter extends RootStackRouter {
       AutoRoute(page: ItemDisplayInfoListRoute.page),
       AutoRoute(page: ItemDisplayInfoDetailRoute.page),
 
+      /// Disable
+      AutoRoute(page: DisableListRoute.page),
+      AutoRoute(page: DisableDetailRoute.page),
+
+      /// Game Tele
+      AutoRoute(page: GameTeleListRoute.page),
+      AutoRoute(page: GameTeleDetailRoute.page),
+
+      /// Fishing Loot Template
+      AutoRoute(page: FishingLootTemplateListRoute.page),
+      AutoRoute(page: FishingLootTemplateDetailRoute.page),
+
+      /// Mail Loot Template
+      AutoRoute(page: MailLootTemplateListRoute.page),
+      AutoRoute(page: MailLootTemplateDetailRoute.page),
+
       /// More
       AutoRoute(page: MoreRoute.page),
     ];

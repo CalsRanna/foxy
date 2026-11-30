@@ -1,0 +1,74 @@
+import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/semantic_annotations.dart';
+
+part 'fishing_loot_template_entity.g.dart';
+
+@FoxyBriefEntity()
+@FoxyBriefField.text('areaName')
+@FoxyBriefField.text('itemName')
+@FoxyBriefField.text('itemLocaleName')
+@FoxyBriefField.integer('itemQuality')
+@FoxyBriefField.text('itemIcon')
+@FoxyFullEntity()
+class FishingLootTemplateEntity with _FishingLootTemplateEntityMixin {
+  @FoxyBriefField()
+  @FoxyFieldMeaning.reference('区域', table: 'foxy.dbc_area_table', column: 'ID')
+  @FoxyFullField('Entry', key: true)
+  final int entry;
+
+  @FoxyBriefField()
+  @FoxyFullField('Item', key: true)
+  final int item;
+
+  @FoxyBriefField()
+  @FoxyFullField('Reference')
+  final int reference;
+
+  @FoxyBriefField()
+  @FoxyFullField('Chance')
+  final double chance;
+
+  @FoxyBriefField()
+  @FoxyFullField('QuestRequired')
+  final bool questRequired;
+
+  @FoxyFullField('LootMode')
+  final int lootMode;
+
+  @FoxyBriefField()
+  @FoxyFullField('GroupId')
+  final int groupId;
+
+  @FoxyBriefField()
+  @FoxyFullField('MinCount')
+  final int minCount;
+
+  @FoxyBriefField()
+  @FoxyFullField('MaxCount')
+  final int maxCount;
+
+  @FoxyFullField('Comment')
+  final String comment;
+
+  const FishingLootTemplateEntity({
+    this.entry = 0,
+    this.item = 0,
+    this.reference = 0,
+    this.chance = 100,
+    this.questRequired = false,
+    this.lootMode = 1,
+    this.groupId = 0,
+    this.minCount = 1,
+    this.maxCount = 1,
+    this.comment = '',
+  });
+
+  factory FishingLootTemplateEntity.fromJson(Map<String, dynamic> json) =>
+      _FishingLootTemplateEntityMixin.fromJson(json);
+}
+
+extension BriefFishingLootTemplateEntityDisplay
+    on BriefFishingLootTemplateEntity {
+  String get displayName =>
+      itemLocaleName.isNotEmpty ? itemLocaleName : itemName;
+}

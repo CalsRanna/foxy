@@ -47,7 +47,11 @@ enum RouterMenu {
   creatureText(label: '生物台词列表', icon: LucideIcons.messagesSquare),
   itemRandomProperties(label: '随机属性列表', icon: LucideIcons.shuffle),
   itemRandomSuffix(label: '随机后缀列表', icon: LucideIcons.tag),
-  itemDisplayInfo(label: '物品外观列表', icon: LucideIcons.shirt);
+  itemDisplayInfo(label: '物品外观列表', icon: LucideIcons.shirt),
+  disable(label: '全局禁用列表', icon: LucideIcons.ban),
+  gameTele(label: '传送点列表', icon: LucideIcons.compass),
+  fishingLootTemplate(label: '钓鱼掉落列表', icon: LucideIcons.fish),
+  mailLootTemplate(label: '邮件掉落列表', icon: LucideIcons.mail);
 
   final String label;
   final IconData icon;
@@ -105,6 +109,10 @@ enum RouterMenu {
       RouterMenu.itemRandomProperties => const ItemRandomPropertiesListRoute(),
       RouterMenu.itemRandomSuffix => const ItemRandomSuffixListRoute(),
       RouterMenu.itemDisplayInfo => const ItemDisplayInfoListRoute(),
+      RouterMenu.disable => const DisableListRoute(),
+      RouterMenu.gameTele => const GameTeleListRoute(),
+      RouterMenu.fishingLootTemplate => const FishingLootTemplateListRoute(),
+      RouterMenu.mailLootTemplate => const MailLootTemplateListRoute(),
     };
   }
 

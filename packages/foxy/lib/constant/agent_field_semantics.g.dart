@@ -990,7 +990,45 @@ abstract final class AgentFieldSemantics {
         },
       ),
     },
+    'disables': {
+      'sourceType': ColumnSemantics.enumValues(
+        label: '禁用类型',
+        values: {
+          0: '法术',
+          1: '任务',
+          2: '地图',
+          3: '战场',
+          4: '成就条件',
+          5: '户外 PVP',
+          6: 'VMAP',
+          7: 'MMAP',
+          8: '随机副本（LFG 地图）',
+        },
+      ),
+    },
     'disenchant_loot_template': {
+      'LootMode': ColumnSemantics.flags(
+        label: '掉落模式',
+        flags: [
+          ColumnFlag(value: 1, label: '默认'),
+          ColumnFlag(value: 2, label: '困难模式 1'),
+          ColumnFlag(value: 4, label: '困难模式 2'),
+          ColumnFlag(value: 8, label: '困难模式 3'),
+          ColumnFlag(value: 16, label: '困难模式 4'),
+          ColumnFlag(value: 32, label: '额外掉落模式 5'),
+          ColumnFlag(value: 32768, label: '垃圾鱼'),
+        ],
+      ),
+      'QuestRequired': ColumnSemantics.enumValues(
+        label: '需要任务',
+        values: {0: '否', 1: '是'},
+      ),
+    },
+    'fishing_loot_template': {
+      'Entry': ColumnSemantics.reference(
+        label: '区域',
+        reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
+      ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
         flags: [
@@ -3421,6 +3459,12 @@ abstract final class AgentFieldSemantics {
         values: {0: '不直接加入法术书', 1: '直接加入法术书'},
       ),
     },
+    'game_tele': {
+      'map': ColumnSemantics.reference(
+        label: '地图',
+        reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
+      ),
+    },
     'gameobject_loot_template': {
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
@@ -4018,6 +4062,31 @@ abstract final class AgentFieldSemantics {
           47: '法术穿透',
           48: '格挡值',
         },
+      ),
+    },
+    'mail_loot_template': {
+      'Entry': ColumnSemantics.reference(
+        label: '邮件模板',
+        reference: ColumnReference(
+          table: 'foxy.dbc_mail_template',
+          column: 'ID',
+        ),
+      ),
+      'LootMode': ColumnSemantics.flags(
+        label: '掉落模式',
+        flags: [
+          ColumnFlag(value: 1, label: '默认'),
+          ColumnFlag(value: 2, label: '困难模式 1'),
+          ColumnFlag(value: 4, label: '困难模式 2'),
+          ColumnFlag(value: 8, label: '困难模式 3'),
+          ColumnFlag(value: 16, label: '困难模式 4'),
+          ColumnFlag(value: 32, label: '额外掉落模式 5'),
+          ColumnFlag(value: 32768, label: '垃圾鱼'),
+        ],
+      ),
+      'QuestRequired': ColumnSemantics.enumValues(
+        label: '需要任务',
+        values: {0: '否', 1: '是'},
       ),
     },
     'milling_loot_template': {

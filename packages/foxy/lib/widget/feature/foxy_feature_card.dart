@@ -43,6 +43,10 @@ class FoxyFeatureCard extends StatefulWidget {
     'shuffle': LucideIcons.shuffle,
     'tag': LucideIcons.tag,
     'shirt': LucideIcons.shirt,
+    'ban': LucideIcons.ban,
+    'compass': LucideIcons.compass,
+    'fish': LucideIcons.fish,
+    'mail': LucideIcons.mail,
   };
 
   final FeatureEntity feature;
