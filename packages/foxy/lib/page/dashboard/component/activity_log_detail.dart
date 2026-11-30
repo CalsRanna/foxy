@@ -1,15 +1,41 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/entity/activity_log_entity.dart';
+import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/model/activity_log_details.dart';
 import 'package:foxy/page/dashboard/component/activity_log_presentation.dart';
+import 'package:foxy/page/dashboard/component/activity_sql_export_dialog.dart';
+import 'package:foxy/use_case/activity_log/rollback_activity_log_use_case.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-class ActivityLogDetail extends StatelessWidget {
+class ActivityLogDetail extends StatefulWidget {
   final ActivityLogEntity activity;
 
   const ActivityLogDetail({super.key, required this.activity});
+
+  @override
+  State<ActivityLogDetail> createState() => _ActivityLogDetailState();
+
+  static String _rowActionLabel(ActivityRowChange row) {
+    final before = row.beforeKey;
+    final after = row.afterKey;
+    if (before == null && after != null) return '新增';
+    if (before != null && after == null) return '删除';
+    if (before != null &&
+        after != null &&
+        !const DeepCollectionEquality().equals(before, after)) {
+      return '主键变更';
+    }
+    return '更新';
+  }
+}
+
+class _ActivityLogDetailState extends State<ActivityLogDetail> {
+  var _rollingBack = false;
+
+  ActivityLogEntity get activity => widget.activity;
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +45,13 @@ class ActivityLogDetail extends StatelessWidget {
     final entityName = activity.entityName.trim().isEmpty
         ? '未命名记录'
         : activity.entityName;
+    final eligibility = RollbackActivityLogUseCase.checkEligibility(activity);
+
+    final rollbackButton = ShadButton.destructive(
+      enabled: eligibility.canRollback && !_rollingBack,
+      onPressed: _rollback,
+      child: Text(_rollingBack ? '撤销中…' : '撤销变更'),
+    );
 
     return ShadDialog(
       constraints: DialogUtil.constraints(context),
@@ -30,8 +63,26 @@ class ActivityLogDetail extends StatelessWidget {
       description: Text(_descriptionText()),
       titlePinned: true,
       descriptionPinned: true,
+      actionsAxis: Axis.horizontal,
+      actionsMainAxisSize: MainAxisSize.max,
+      expandActionsWhenTiny: false,
       actions: [
+        if (rows.isNotEmpty)
+          ShadButton.outline(
+            enabled: !_rollingBack,
+            onPressed: _openExportDialog,
+            child: const Text('导出 SQL'),
+          ),
+        if (eligibility.canRollback)
+          rollbackButton
+        else
+          ShadTooltip(
+            builder: (_) => Text(eligibility.reason ?? '该变更不可撤销'),
+            child: rollbackButton,
+          ),
+        const Spacer(),
         ShadButton.outline(
+          enabled: !_rollingBack,
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('关闭'),
         ),
@@ -58,7 +109,8 @@ class ActivityLogDetail extends StatelessWidget {
                             ),
                     showRowAction:
                         rows.length > 1 ||
-                        _rowActionLabel(row) != activity.actionType.label,
+                        ActivityLogDetail._rowActionLabel(row) !=
+                            activity.actionType.label,
                   ),
                 ),
             ],
@@ -86,17 +138,33 @@ class ActivityLogDetail extends StatelessWidget {
     return parts.join(' · ');
   }
 
-  static String _rowActionLabel(ActivityRowChange row) {
-    final before = row.beforeKey;
-    final after = row.afterKey;
-    if (before == null && after != null) return '新增';
-    if (before != null && after == null) return '删除';
-    if (before != null &&
-        after != null &&
-        !const DeepCollectionEquality().equals(before, after)) {
-      return '主键变更';
+  void _openExportDialog() {
+    DialogUtil.show<void>(
+      context: context,
+      builder: (_) => ActivitySqlExportDialog(activity: activity),
+    );
+  }
+
+  Future<void> _rollback() async {
+    final confirmed = await DialogUtil.instance.confirm(
+      title: '确认撤销变更',
+      description: '确定要撤销这条「${activity.actionType.label}」变更并写回数据库吗？',
+      confirmText: '撤销',
+      destructive: true,
+    );
+    if (!confirmed || !mounted) return;
+    setState(() => _rollingBack = true);
+    try {
+      await GetIt.instance.get<RollbackActivityLogUseCase>().execute(activity);
+      if (!mounted) return;
+      DialogUtil.instance.success('已撤销该变更');
+      Navigator.of(context).pop();
+    } catch (error) {
+      if (!mounted) return;
+      DialogUtil.instance.error('撤销失败：${FoxyExceptions.message(error)}');
+    } finally {
+      if (mounted) setState(() => _rollingBack = false);
     }
-    return '更新';
   }
 }
 

@@ -90,6 +90,32 @@ void main() {
         findsOneWidget,
       );
 
+      final exportButton = find.ancestor(
+        of: find.descendant(of: dialog, matching: find.text('导出 SQL')),
+        matching: find.byType(ShadButton),
+      );
+      final rollbackButton = find.ancestor(
+        of: find.descendant(of: dialog, matching: find.text('撤销变更')),
+        matching: find.byType(ShadButton),
+      );
+      final closeButton = find.ancestor(
+        of: find.descendant(of: dialog, matching: find.text('关闭')),
+        matching: find.byType(ShadButton),
+      );
+      expect(
+        find.descendant(of: exportButton, matching: find.byType(Icon)),
+        findsNothing,
+      );
+      expect(
+        find.descendant(of: rollbackButton, matching: find.byType(Icon)),
+        findsNothing,
+      );
+      final exportRect = tester.getRect(exportButton);
+      final rollbackRect = tester.getRect(rollbackButton);
+      final closeRect = tester.getRect(closeButton);
+      expect(rollbackRect.left, greaterThanOrEqualTo(exportRect.right));
+      expect(closeRect.left - rollbackRect.right, greaterThan(40));
+
       await tester.tap(find.text('关闭'));
       await tester.pumpAndSettle();
 

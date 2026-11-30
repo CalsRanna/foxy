@@ -147,6 +147,38 @@ void main() {
       expect(rows.last.afterKey!['ElseGroup'], 2);
     },
   );
+
+  test(
+    'Deleting a record captures the beforeRow snapshot for rollback',
+    () async {
+      await EntityWrittenEvent.capture(() async {
+        await repository.destroyCondition(originalKey);
+        EntityWrittenEvent.publish(
+          bus,
+          ActivityLogEntity(
+            module: 'conditions',
+            actionType: ActivityActionType.delete,
+            entityName: 'Condition',
+            createdAt: DateTime.utc(2026, 11, 30),
+          ),
+        );
+      });
+
+      final saved = events.single;
+      final row = saved.details!.rows.single;
+      expect(row.beforeKey, isNotNull);
+      expect(row.afterKey, isNull);
+      expect(row.beforeRow, isNotNull);
+      expect(row.beforeRow!['ConditionValue1'], 10);
+
+      final readBack = ActivityLogEntity.fromJson({
+        ...saved.toJson(),
+        'id': 2,
+        'created_at': saved.createdAt.toIso8601String(),
+      });
+      expect(readBack.details!.rows.single.beforeRow!['ConditionValue1'], 10);
+    },
+  );
 }
 
 final class _RecordingDriver implements DatabaseDriver {

@@ -74,6 +74,9 @@ final class ActivityLogCapture {
         beforeKey: oldKey,
         afterKey: newKey,
         changes: changes,
+        beforeRow: beforeKey != null && afterKey == null && before != null
+            ? Map<String, Object?>.unmodifiable(before)
+            : null,
       ),
     );
   }
@@ -129,12 +132,14 @@ final class ActivityRowChange {
   final Map<String, Object?>? beforeKey;
   final Map<String, Object?>? afterKey;
   final Map<String, ActivityFieldChange> changes;
+  final Map<String, Object?>? beforeRow;
 
   const ActivityRowChange({
     required this.table,
     required this.beforeKey,
     required this.afterKey,
     this.changes = const {},
+    this.beforeRow,
   });
 
   factory ActivityRowChange.fromJson(Map<String, Object?> json) {
@@ -149,6 +154,7 @@ final class ActivityRowChange {
           ActivityFieldChange.fromJson(value as Map<String, Object?>),
         ),
       ),
+      beforeRow: json['before_row'] as Map<String, Object?>?,
     );
   }
 
@@ -159,5 +165,6 @@ final class ActivityRowChange {
     'changes': changes.map(
       (column, change) => MapEntry(column, change.toJson()),
     ),
+    if (beforeRow != null) 'before_row': beforeRow,
   };
 }

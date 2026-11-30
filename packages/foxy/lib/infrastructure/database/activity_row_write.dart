@@ -16,7 +16,7 @@ final class ActivityRowWrite {
     final capture = ActivityLogCapture.current;
     if (capture == null) return write();
 
-    if (beforeKey == null || afterKey == null) {
+    if (beforeKey == null) {
       return write().then((result) {
         if (result != 0) {
           DatabaseTransaction.afterCommit(() {
@@ -24,6 +24,29 @@ final class ActivityRowWrite {
               table: table,
               beforeKey: beforeKey,
               afterKey: afterKey,
+            );
+          });
+        }
+        return result;
+      });
+    }
+
+    if (afterKey == null) {
+      return DatabaseTransaction(laconic).execute(() async {
+        final before = await _readRow(
+          laconic,
+          table,
+          beforeKey,
+          binaryKeyColumns,
+        );
+        final result = await write();
+        if (result != 0) {
+          DatabaseTransaction.afterCommit(() {
+            capture.record(
+              table: table,
+              beforeKey: beforeKey,
+              afterKey: null,
+              before: before,
             );
           });
         }

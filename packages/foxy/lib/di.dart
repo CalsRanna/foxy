@@ -161,6 +161,8 @@ import 'package:foxy/router/find_foxy_feature_tool.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/use_case/activity_log/activity_log_listener.dart';
 import 'package:foxy/use_case/activity_log/activity_log_service.dart';
+import 'package:foxy/use_case/activity_log/activity_sql_exporter.dart';
+import 'package:foxy/use_case/activity_log/rollback_activity_log_use_case.dart';
 import 'package:foxy/use_case/agent/agent_chat_use_case.dart';
 import 'package:foxy/use_case/agent/agent_provider_config_use_case.dart';
 import 'package:foxy/use_case/agent/agent_read_only_data_source.dart';
@@ -818,5 +820,7 @@ class DI {
         activityLogService: _instance.get<ActivityLogService>(),
       ),
     );
+    _instance.registerFactory(() => const ExportActivitySqlUseCase());
+    _instance.registerFactory(() => const RollbackActivityLogUseCase());
   }
 }
