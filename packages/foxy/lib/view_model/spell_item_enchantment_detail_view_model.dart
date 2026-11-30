@@ -66,7 +66,7 @@ class SpellItemEnchantmentDetailViewModel
   SpellItemEnchantmentEntity _collectCandidate() {
     // Overlay UI fields from the loaded entity, so hidden columns such as
     // multi-language ones are never cleared.
-    return entity.value!.copyWith(
+    return (entity.value ?? const SpellItemEnchantmentEntity()).copyWith(
       id: idController.collect(),
       nameLangZhCN: nameController.collect(),
       charges: chargesController.collect(),
@@ -99,7 +99,7 @@ class SpellItemEnchantmentDetailViewModel
     SpellItemEnchantmentEntity spellItemEnchantment,
   ) {
     final log = ActivityLogEntity(
-      module: 'spell_item_enchantment',
+      module: 'dbc_spell_item_enchantment',
       actionType: action,
       entityName: spellItemEnchantment.nameLangZhCN,
       createdAt: DateTime.now(),

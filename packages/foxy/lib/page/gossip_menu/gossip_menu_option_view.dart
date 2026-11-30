@@ -271,8 +271,9 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
     final options = viewModel.items.value;
 
     final table = FoxyDataTable<BriefGossipMenuOptionEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
-      pinnedRowCount: 1,
       rows: options,
       columns: [
         FoxyTableColumn.fixed(
@@ -330,6 +331,7 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
               child: Text('复制'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: Icon(LucideIcons.trash, size: 16),
               onPressed: () => _destroy(o.key),
               child: Text('删除'),

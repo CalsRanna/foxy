@@ -217,6 +217,8 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
     final items = viewModel.items.value;
 
     final table = FoxyDataTable<BriefSpellLootTemplateEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: items,
       columns: [
@@ -231,13 +233,10 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
         FoxyTableColumn.flex(
           label: '名称',
           cell: (context, item) {
-            final displayName = item.localeName.isNotEmpty
-                ? item.localeName
-                : item.itemName;
             return FoxyIconText(
-              iconPath: item.icon,
-              name: displayName,
-              nameColor: ItemQualityColor.ofContext(context, item.quality),
+              iconPath: item.itemIcon,
+              name: item.displayName,
+              nameColor: ItemQualityColor.ofContext(context, item.itemQuality),
             );
           },
         ),
@@ -254,7 +253,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
         FoxyTableColumn.fixed(
           label: '需要任务',
           width: 120,
-          cell: (_, item) => Text(item.questRequired == 1 ? '是' : '否'),
+          cell: (_, item) => Text(item.questRequired ? '是' : '否'),
         ),
         FoxyTableColumn.fixed(
           label: '最小数量',
@@ -295,6 +294,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
               child: Text('复制'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: Icon(LucideIcons.trash, size: 16),
               onPressed: () => _destroy(viewModel.selectedKey.value!),
               child: Text('删除'),

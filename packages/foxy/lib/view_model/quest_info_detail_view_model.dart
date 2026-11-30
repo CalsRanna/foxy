@@ -61,7 +61,7 @@ class QuestInfoDetailViewModel
 
   @override
   QuestInfoEntity _collectCandidate() {
-    return entity.value!.copyWith(
+    return (entity.value ?? const QuestInfoEntity()).copyWith(
       id: idController.collect(),
       infoNameLangZhCN: nameController.collect(),
       infoNameLangFlags: infoNameLangFlagsController.collect(),
@@ -71,7 +71,7 @@ class QuestInfoDetailViewModel
   @override
   void _logActivity(ActivityActionType action, QuestInfoEntity questInfo) {
     final log = ActivityLogEntity(
-      module: 'quest_info',
+      module: 'dbc_quest_info',
       actionType: action,
       entityName: questInfo.infoNameLangZhCN,
       createdAt: DateTime.now(),

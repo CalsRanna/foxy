@@ -143,7 +143,7 @@ class SkillLineDetailViewModel
   SkillLineEntity _collectCandidate() {
     // Overlay UI fields from the loaded entity, so hidden columns such as
     // multi-language ones are never cleared.
-    return entity.value!.copyWith(
+    return (entity.value ?? const SkillLineEntity()).copyWith(
       id: idController.collect(),
       categoryId: categoryIdController.collect(),
       skillCostsId: skillCostsIdController.collect(),
@@ -161,7 +161,7 @@ class SkillLineDetailViewModel
   @override
   void _logActivity(ActivityActionType action, SkillLineEntity skillLine) {
     final log = ActivityLogEntity(
-      module: 'skill_line',
+      module: 'dbc_skill_line',
       actionType: action,
       entityName: skillLine.displayNameLangZhCN,
       createdAt: DateTime.now(),

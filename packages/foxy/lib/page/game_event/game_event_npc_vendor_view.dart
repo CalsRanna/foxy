@@ -166,6 +166,8 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
     );
     final items = viewModel.items.value;
     final table = FoxyDataTable<BriefGameEventNpcVendorEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: items,
       columns: [
@@ -232,6 +234,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
               child: const Text('编辑'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: const Icon(LucideIcons.trash, size: 16),
               onPressed: () => _destroy(item.key),
               child: const Text('删除'),

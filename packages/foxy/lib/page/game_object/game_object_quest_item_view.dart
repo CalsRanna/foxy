@@ -77,8 +77,9 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
             ],
           ),
           FoxyDataTable<BriefGameObjectQuestItemEntity>(
+            queryVersion: viewModel.queryVersion.value,
+            loading: viewModel.loading.value,
             shrinkWrap: true,
-            pinnedRowCount: 1,
             rows: items,
             onRowDoubleTap: (item) async {
               viewModel.selectedKey.value = item.key;
@@ -104,6 +105,7 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
                     child: Text('复制'),
                   ),
                   ShadContextMenuItem(
+                    enabled: !viewModel.submitting.value,
                     leading: Icon(LucideIcons.trash, size: 16),
                     onPressed: () => _destroy(item.key),
                     child: Text('删除'),

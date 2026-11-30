@@ -41,11 +41,7 @@ final class ExportDbcUseCase {
   Future<DbcSyncResult> execute(ExportDbcInput input) async {
     final outputDirectory = input.outputDirectory.trim();
     if (outputDirectory.isEmpty) {
-      throw ArgumentError.value(
-        outputDirectory,
-        'outputDirectory',
-        'select the DBC output directory first',
-      );
+      throw ValidationException('select the DBC output directory first');
     }
     if (input.definitions.isEmpty) {
       throw ValidationException('select at least one DBC table to export');

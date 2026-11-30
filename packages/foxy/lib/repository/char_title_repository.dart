@@ -26,8 +26,7 @@ class CharTitleRepository
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeCharTitle(copied);
-    return copied.id;
+    return storeCharTitle(copied);
   }
 
   Future<int> countCharTitles({CharTitleFilter? filter}) async {

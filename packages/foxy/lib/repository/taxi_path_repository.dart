@@ -18,8 +18,7 @@ class TaxiPathRepository with RepositoryMixin, _TaxiPathRepositoryMixin {
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeTaxiPath(copied);
-    return copied.id;
+    return storeTaxiPath(copied);
   }
 
   Future<int> countTaxiPaths({TaxiPathFilter? filter}) =>

@@ -21,8 +21,7 @@ class BroadcastTextRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    await storeBroadcastText(copied);
-    return copied.id;
+    return storeBroadcastText(copied);
   }
 
   @override

@@ -17,8 +17,7 @@ class TalentRepository with RepositoryMixin, _TalentRepositoryMixin {
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await _getNextId());
-    await storeTalent(copied);
-    return copied.id;
+    return storeTalent(copied);
   }
 
   @override

@@ -19,8 +19,7 @@ class CreatureOnKillReputationRepository
     final candidate = source.copyWith(
       creatureID: await nextMaxPlusOne(_table, 'creature_id'),
     );
-    await storeCreatureOnKillReputation(candidate);
-    return candidate.creatureID;
+    return storeCreatureOnKillReputation(candidate);
   }
 
   Future<int> countCreatureOnKillReputations() {

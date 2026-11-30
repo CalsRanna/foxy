@@ -17,6 +17,8 @@ mixin _SpellLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
 
   final total = signal(0);
 
+  final queryVersion = signal(0);
+
   final loading = signal(false);
 
   final submitting = signal(false);
@@ -44,7 +46,7 @@ mixin _SpellLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
     itemController.init(spellLootTemplate.item);
     referenceController.init(spellLootTemplate.reference);
     chanceController.init(spellLootTemplate.chance);
-    questRequiredController.init(spellLootTemplate.questRequired);
+    questRequiredController.init(spellLootTemplate.questRequired ? 1 : 0);
     lootModeController.init(spellLootTemplate.lootMode);
     groupIdController.init(spellLootTemplate.groupId);
     minCountController.init(spellLootTemplate.minCount);
@@ -59,7 +61,7 @@ mixin _SpellLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
       item: itemController.collect(),
       reference: referenceController.collect(),
       chance: chanceController.collect(),
-      questRequired: questRequiredController.collect(),
+      questRequired: questRequiredController.collect() == 1,
       lootMode: lootModeController.collect(),
       groupId: groupIdController.collect(),
       minCount: minCountController.collect(),
@@ -198,6 +200,7 @@ mixin _SpellLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
   Future<void> paginate(int page) async {
     _interactionToken++;
     this.page.value = page;
+    queryVersion.value++;
     await _refresh();
   }
 
@@ -244,7 +247,10 @@ mixin _SpellLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
 
   Future<void> setLinkKey(int linkKey) async {
     _interactionToken++;
-    if (this.linkKey.value != linkKey) page.value = 1;
+    if (this.linkKey.value != linkKey) {
+      page.value = 1;
+      queryVersion.value++;
+    }
     this.linkKey.value = linkKey;
     final link = linkKey;
     editingKey.value = null;
@@ -298,6 +304,7 @@ mixin _SpellLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
         page: nextPage,
       );
       if (token != _refreshToken) return;
+      if (nextPage != currentPage) queryVersion.value++;
       page.value = nextPage;
       items.value = data;
       total.value = count;

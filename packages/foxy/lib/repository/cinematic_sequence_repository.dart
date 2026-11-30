@@ -19,8 +19,7 @@ class CinematicSequenceRepository
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeCinematicSequence(copied);
-    return copied.id;
+    return storeCinematicSequence(copied);
   }
 
   Future<int> countCinematicSequences({CinematicSequenceFilter? filter}) =>

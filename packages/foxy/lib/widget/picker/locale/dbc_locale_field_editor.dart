@@ -52,7 +52,7 @@ class DbcLocaleFieldEditor extends StatefulWidget {
         stackTrace: s,
       );
       if (!context.mounted) return null;
-      DialogUtil.instance.error('加载失败: ${FoxyExceptions.message(e)}');
+      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(e)}');
       return null;
     }
     if (!context.mounted) return null;
@@ -85,12 +85,12 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
       constraints: DialogUtil.constraints(context),
       actions: [
         ShadButton.outline(
-          onPressed: _saving ? null : () => Navigator.of(context).pop(),
+          onPressed: () => Navigator.of(context).pop(),
           child: const Text('取消'),
         ),
         ShadButton(
           onPressed: _saving ? null : _save,
-          child: Text(_saving ? '保存中...' : '保存'),
+          child: Text(_saving ? '保存中…' : '保存'),
         ),
       ],
       child: Container(
@@ -231,6 +231,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
       ];
       await widget.onSave(values);
       if (mounted) {
+        DialogUtil.instance.success('保存成功');
         Navigator.of(context).pop(values);
       }
     } catch (e, s) {
@@ -241,7 +242,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
         stackTrace: s,
       );
       if (!mounted) return;
-      DialogUtil.instance.error('保存失败: ${FoxyExceptions.message(e)}');
+      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(e)}');
     } finally {
       if (mounted) {
         setState(() => _saving = false);

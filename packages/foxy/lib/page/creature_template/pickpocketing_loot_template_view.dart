@@ -218,6 +218,8 @@ class _PickpocketingLootTemplateViewState
     final items = viewModel.items.value;
 
     final table = FoxyDataTable<BriefPickpocketingLootTemplateEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: items,
       columns: [
@@ -293,6 +295,7 @@ class _PickpocketingLootTemplateViewState
               child: Text('编辑'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: Icon(LucideIcons.trash, size: 16),
               onPressed: () {
                 viewModel.selectedKey.value = loot.key;

@@ -99,6 +99,8 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
   Widget _buildTable() {
     final rows = viewModel.items.value;
     return FoxyDataTable<BriefPlayerCreateInfoSkillEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: rows,
       columns: [
@@ -143,6 +145,7 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
               child: const Text('编辑'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: const Icon(LucideIcons.trash, size: 16),
               onPressed: () => _destroy(row.key),
               child: const Text('删除'),

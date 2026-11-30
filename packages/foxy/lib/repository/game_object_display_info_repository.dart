@@ -21,8 +21,7 @@ class GameObjectDisplayInfoRepository
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeGameObjectDisplayInfo(copied);
-    return copied.id;
+    return storeGameObjectDisplayInfo(copied);
   }
 
   Future<int> countGameObjectDisplayInfos({

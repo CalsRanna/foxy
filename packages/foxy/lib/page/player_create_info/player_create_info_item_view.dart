@@ -100,6 +100,8 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
   Widget _buildTable() {
     final items = viewModel.items.value;
     return FoxyDataTable<BriefPlayerCreateInfoItemEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: items,
       columns: [
@@ -145,6 +147,7 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
               child: const Text('编辑'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: const Icon(LucideIcons.trash, size: 16),
               onPressed: () => _destroy(item.key),
               child: const Text('删除'),

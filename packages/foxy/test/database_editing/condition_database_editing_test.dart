@@ -179,6 +179,19 @@ void main() {
       expect(queries.single.bindings, ['value', 42]);
       expect(queries.single.sql, contains('limit 1'));
     });
+
+    test(
+      'copyCondition throws RecordNotFoundException when source is missing',
+      () async {
+        final repository = _TestConditionRepository(Laconic(RecordingDriver()));
+        final key = ConditionKey.fromEntity(_condition());
+
+        await expectLater(
+          repository.copyCondition(key),
+          throwsA(isA<RecordNotFoundException>()),
+        );
+      },
+    );
   });
 
   group('ConditionDetailViewModel persisted identity', () {
@@ -425,7 +438,10 @@ void main() {
       _initControllers(viewModel, _condition(sourceTypeOrReferenceId: -7));
       viewModel.sourceReferenceIdController.init(0);
 
-      await expectLater(viewModel.persist(), throwsArgumentError);
+      await expectLater(
+        viewModel.persist(),
+        throwsA(isA<ValidationException>()),
+      );
       expect(repository.stored!.sourceTypeOrReferenceId, isNot(-0));
     });
 

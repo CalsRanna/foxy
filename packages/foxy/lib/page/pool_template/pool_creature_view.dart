@@ -131,6 +131,8 @@ class _PoolCreatureViewState extends State<PoolCreatureView>
     );
     final items = viewModel.items.value;
     final table = FoxyDataTable<BriefPoolCreatureEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: items,
       columns: [
@@ -189,6 +191,7 @@ class _PoolCreatureViewState extends State<PoolCreatureView>
               child: const Text('编辑'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: const Icon(LucideIcons.trash, size: 16),
               onPressed: () => _destroy(item.key),
               child: const Text('删除'),

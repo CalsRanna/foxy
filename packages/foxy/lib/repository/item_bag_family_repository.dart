@@ -1,11 +1,19 @@
 import 'package:foxy/entity/item_bag_family_entity.dart';
+import 'package:foxy/infrastructure/database/mysql_error_util.dart';
 import 'package:foxy/model/dbc/dbc_locale.dart';
 import 'package:foxy/repository/dbc_locale_repository_mixin.dart';
 import 'package:foxy/repository/repository_mixin.dart';
+import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:laconic/laconic.dart';
 
-class ItemBagFamilyRepository with RepositoryMixin, DbcLocaleRepositoryMixin {
-  static const _table = 'foxy.dbc_item_bag_family';
+part 'item_bag_family_repository.g.dart';
 
+@FoxyRepository()
+class ItemBagFamilyRepository
+    with
+        RepositoryMixin,
+        DbcLocaleRepositoryMixin,
+        _ItemBagFamilyRepositoryMixin {
   @override
   String get dbcLocaleTableName => _table;
 
@@ -17,15 +25,4 @@ class ItemBagFamilyRepository with RepositoryMixin, DbcLocaleRepositoryMixin {
         .map((row) => ItemBagFamilyEntity.fromJson(row.toMap()))
         .toList();
   }
-
-  Future<List<DbcLocaleFieldValue>> getItemBagFamilyLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-  ) => loadDbcLocaleField(id, field);
-
-  Future<void> saveItemBagFamilyLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
 }

@@ -27,8 +27,7 @@ class ItemTemplateRepository
     final copied = source.copyWith(
       entry: await nextMaxPlusOne(_table, 'entry'),
     );
-    await storeItemTemplate(copied);
-    return copied.entry;
+    return storeItemTemplate(copied);
   }
 
   @override

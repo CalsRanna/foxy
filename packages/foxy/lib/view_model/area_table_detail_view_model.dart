@@ -67,7 +67,7 @@ class AreaTableDetailViewModel
   AreaTableEntity _collectCandidate() {
     // Overlay UI fields from the loaded entity, so hidden columns such as
     // multi-language ones are never cleared.
-    return entity.value!.copyWith(
+    return (entity.value ?? const AreaTableEntity()).copyWith(
       id: idController.collect(),
       areaNameLangZhCN: nameController.collect(),
       continentId: continentIdController.collect(),
@@ -96,7 +96,7 @@ class AreaTableDetailViewModel
   @override
   void _logActivity(ActivityActionType action, AreaTableEntity areaTable) {
     final log = ActivityLogEntity(
-      module: 'area_table',
+      module: 'dbc_area_table',
       actionType: action,
       entityName: areaTable.areaNameLangZhCN,
       createdAt: DateTime.now(),

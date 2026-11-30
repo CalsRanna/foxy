@@ -58,23 +58,10 @@ class SkillLineRepository
   }
 
   @override
-  Future<List<DbcLocaleFieldValue>> getSkillLineLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-  ) => loadDbcLocaleField(id, field);
-
-  @override
   Future<List<SkillLineEntity>> getSkillLines() async {
     final rows = await laconic.table(_table).get();
     return rows.map((row) => SkillLineEntity.fromJson(row.toMap())).toList();
   }
-
-  @override
-  Future<void> saveSkillLineLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
 
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, SkillLineFilter? filter) {

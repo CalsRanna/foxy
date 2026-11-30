@@ -48,9 +48,9 @@ class SpellLootTemplateRepository
       'slt.MaxCount',
       'slt.Comment',
       'it.name as itemName',
-      if (localeEnabled) 'itl.Name as localeName',
-      'it.Quality as quality',
-      'didi.InventoryIcon0 as icon',
+      if (localeEnabled) 'itl.Name as itemLocaleName',
+      'it.Quality as itemQuality',
+      'didi.InventoryIcon0 as itemIcon',
     ];
     builder = builder.select(fields);
     builder = builder.leftJoin(

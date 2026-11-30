@@ -1183,7 +1183,12 @@ class FoxyLocalePickerDelegates {
     return DbcLocaleFieldEditorDelegate(
       field: field,
       onLoad: (entry) => onLoad(repoOf(), entry, field),
-      onSave: (entry, values) => onSave(repoOf(), entry, field, values),
+      onSave: (entry, values) => _applyDatabaseLocaleChanges.saveDbcLocale(
+        tableName: field.tableName,
+        id: entry,
+        fieldLabel: field.label,
+        save: () => onSave(repoOf(), entry, field, values),
+      ),
     );
   }
 

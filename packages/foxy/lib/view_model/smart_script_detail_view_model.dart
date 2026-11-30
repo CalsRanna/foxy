@@ -43,12 +43,17 @@ class SmartScriptDetailViewModel
   final selectedActionType = signal(0);
   final selectedTargetType = signal(0);
 
+  bool _listenersWired = false;
+
   @override
   void dispose() {
-    sourceTypeController.removeListener(_onSourceTypeChange);
-    eventTypeController.removeListener(_onEventTypeChange);
-    actionTypeController.removeListener(_onActionTypeChange);
-    targetTypeController.removeListener(_onTargetTypeChange);
+    if (_listenersWired) {
+      sourceTypeController.removeListener(_onSourceTypeChange);
+      eventTypeController.removeListener(_onEventTypeChange);
+      actionTypeController.removeListener(_onActionTypeChange);
+      targetTypeController.removeListener(_onTargetTypeChange);
+      _listenersWired = false;
+    }
     disposeControllers();
   }
 
@@ -56,10 +61,13 @@ class SmartScriptDetailViewModel
   Future<void> initSignals({SmartScriptKey? key}) async {
     loading.value = true;
     errorMessage.value = null;
-    sourceTypeController.addListener(_onSourceTypeChange);
-    eventTypeController.addListener(_onEventTypeChange);
-    actionTypeController.addListener(_onActionTypeChange);
-    targetTypeController.addListener(_onTargetTypeChange);
+    if (!_listenersWired) {
+      sourceTypeController.addListener(_onSourceTypeChange);
+      eventTypeController.addListener(_onEventTypeChange);
+      actionTypeController.addListener(_onActionTypeChange);
+      targetTypeController.addListener(_onTargetTypeChange);
+      _listenersWired = true;
+    }
     try {
       if (key == null) {
         final blank = await _repository.createSmartScript();

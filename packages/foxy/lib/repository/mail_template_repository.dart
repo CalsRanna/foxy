@@ -29,8 +29,7 @@ class MailTemplateRepository
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeMailTemplate(copied);
-    return copied.id;
+    return storeMailTemplate(copied);
   }
 
   Future<int> countMailTemplates({MailTemplateFilter? filter}) {

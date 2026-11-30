@@ -19,8 +19,7 @@ class CreatureModelInfoRepository
       ...source.toJson(),
       'DisplayID': await nextMaxPlusOne(_table, 'DisplayID'),
     });
-    await storeCreatureModelInfo(copied);
-    return copied.displayId;
+    return storeCreatureModelInfo(copied);
   }
 
   Future<int> countCreatureModelInfos({CreatureModelInfoFilter? filter}) async {

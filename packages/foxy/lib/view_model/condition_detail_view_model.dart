@@ -86,27 +86,35 @@ class ConditionDetailViewModel with FieldControllerMixin {
   );
   late final scriptNameController = registerController(StringFieldController());
   late final commentController = registerController(StringFieldController());
+  bool _listenersWired = false;
+
   void dispose() {
-    sourceModeController.removeListener(_onSourceModeChange);
-    sourceTypeController.removeListener(_onSourceTypeChange);
-    sourceGroupController.removeListener(_onSourceGroupChange);
-    conditionModeController.removeListener(_onConditionModeChange);
-    conditionTypeController.removeListener(_onConditionTypeChange);
-    conditionValue1Controller.removeListener(_onConditionValue1Change);
-    errorTypeController.removeListener(_onErrorTypeChange);
+    if (_listenersWired) {
+      sourceModeController.removeListener(_onSourceModeChange);
+      sourceTypeController.removeListener(_onSourceTypeChange);
+      sourceGroupController.removeListener(_onSourceGroupChange);
+      conditionModeController.removeListener(_onConditionModeChange);
+      conditionTypeController.removeListener(_onConditionTypeChange);
+      conditionValue1Controller.removeListener(_onConditionValue1Change);
+      errorTypeController.removeListener(_onErrorTypeChange);
+      _listenersWired = false;
+    }
     disposeControllers();
   }
 
   Future<void> initSignals({ConditionKey? key}) async {
     loading.value = true;
     errorMessage.value = null;
-    sourceModeController.addListener(_onSourceModeChange);
-    sourceTypeController.addListener(_onSourceTypeChange);
-    sourceGroupController.addListener(_onSourceGroupChange);
-    conditionModeController.addListener(_onConditionModeChange);
-    conditionTypeController.addListener(_onConditionTypeChange);
-    conditionValue1Controller.addListener(_onConditionValue1Change);
-    errorTypeController.addListener(_onErrorTypeChange);
+    if (!_listenersWired) {
+      sourceModeController.addListener(_onSourceModeChange);
+      sourceTypeController.addListener(_onSourceTypeChange);
+      sourceGroupController.addListener(_onSourceGroupChange);
+      conditionModeController.addListener(_onConditionModeChange);
+      conditionTypeController.addListener(_onConditionTypeChange);
+      conditionValue1Controller.addListener(_onConditionValue1Change);
+      errorTypeController.addListener(_onErrorTypeChange);
+      _listenersWired = true;
+    }
     try {
       if (key == null) {
         final blank = await _repository.createCondition();
@@ -342,23 +350,21 @@ class ConditionDetailViewModel with FieldControllerMixin {
     final source = condition.sourceTypeOrReferenceId;
     if (source >= 0) {
       if (!ConditionSourceTypes.conditionSourceTypeLabels.containsKey(source)) {
-        throw ArgumentError.value(
-          source,
-          'SourceTypeOrReferenceId',
-          'current 3.3.5a core does not load this source type',
+        throw ValidationException(
+          'unsupported SourceTypeOrReferenceId: $source '
+          '(not loaded by 3.3.5a core)',
         );
       }
     } else if (condition.sourceGroup != 0 || condition.sourceEntry != 0) {
-      throw ArgumentError(
+      throw ValidationException(
         'reference template cannot set SourceGroup or SourceEntry',
       );
     }
     final type = condition.conditionTypeOrReference;
     if (type >= 0 && !ConditionType.conditionTypeLabels.containsKey(type)) {
-      throw ArgumentError.value(
-        type,
-        'ConditionTypeOrReference',
-        'unsupported condition type: $type (not loaded by 3.3.5a core)',
+      throw ValidationException(
+        'unsupported ConditionTypeOrReference: $type '
+        '(not loaded by 3.3.5a core)',
       );
     }
   }
@@ -375,7 +381,7 @@ class ConditionDetailViewModel with FieldControllerMixin {
 
   static int _positiveReferenceId(int id, String field) {
     if (id <= 0) {
-      throw ArgumentError.value(id, field, 'reference ID must be positive');
+      throw ValidationException('$field reference ID must be positive: $id');
     }
     return id;
   }

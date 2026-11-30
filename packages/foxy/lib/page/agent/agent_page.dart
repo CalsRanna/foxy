@@ -28,11 +28,7 @@ class AgentPage extends StatefulWidget {
 class _AgentPageState extends State<AgentPage> {
   static const _toolCallPrefix = '调用 ';
   static const _toolFailurePrefix = '工具失败：';
-  static const _starterPrompts = [
-    '统计各品质物品数量',
-    '查询 80 级以上的精英生物',
-    '查找包含传送效果的法术',
-  ];
+  static const _starterPrompts = ['统计各品质物品数量', '查询 80 级以上的精英生物', '查找包含传送效果的法术'];
   static const _narrowBreakpoint = 900.0;
   static const _narrowSessionListWidth = 220.0;
   static const _sessionListWidth = 260.0;
@@ -651,11 +647,7 @@ class _AgentPageState extends State<AgentPage> {
 
     return _AgentStepAccordion(
       key: PageStorageKey(message),
-      title: _buildStepStatus(
-        label,
-        thinking: false,
-        icon: LucideIcons.wrench,
-      ),
+      title: _buildStepStatus(label, thinking: false, icon: LucideIcons.wrench),
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: 8),

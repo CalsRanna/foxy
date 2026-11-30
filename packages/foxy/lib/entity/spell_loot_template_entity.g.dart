@@ -7,32 +7,32 @@ final class BriefSpellLootTemplateEntity {
   final int item;
   final int reference;
   final double chance;
-  final int questRequired;
+  final bool questRequired;
   final int lootMode;
   final int groupId;
   final int minCount;
   final int maxCount;
   final String comment;
   final String itemName;
-  final String localeName;
-  final int quality;
-  final String icon;
+  final String itemLocaleName;
+  final int itemQuality;
+  final String itemIcon;
 
   const BriefSpellLootTemplateEntity({
     this.entry = 0,
     this.item = 0,
     this.reference = 0,
     this.chance = 100.0,
-    this.questRequired = 0,
+    this.questRequired = false,
     this.lootMode = 1,
     this.groupId = 0,
     this.minCount = 1,
     this.maxCount = 1,
     this.comment = '',
     this.itemName = '',
-    this.localeName = '',
-    this.quality = 0,
-    this.icon = '',
+    this.itemLocaleName = '',
+    this.itemQuality = 0,
+    this.itemIcon = '',
   });
 
   factory BriefSpellLootTemplateEntity.fromJson(Map<String, dynamic> json) {
@@ -53,11 +53,9 @@ final class BriefSpellLootTemplateEntity {
           ? 0
           : (json['Reference'] as num?)?.toInt() ?? 0,
       chance: (json['Chance'] as num?)?.toDouble() ?? 100.0,
-      questRequired: json['QuestRequired'] == true
-          ? 1
-          : json['QuestRequired'] == false
-          ? 0
-          : (json['QuestRequired'] as num?)?.toInt() ?? 0,
+      questRequired: json['QuestRequired'] == null
+          ? false
+          : (json['QuestRequired'] == true || json['QuestRequired'] == 1),
       lootMode: json['LootMode'] == true
           ? 1
           : json['LootMode'] == false
@@ -80,13 +78,13 @@ final class BriefSpellLootTemplateEntity {
           : (json['MaxCount'] as num?)?.toInt() ?? 1,
       comment: json['Comment']?.toString() ?? '',
       itemName: json['itemName']?.toString() ?? '',
-      localeName: json['localeName']?.toString() ?? '',
-      quality: json['quality'] == true
+      itemLocaleName: json['itemLocaleName']?.toString() ?? '',
+      itemQuality: json['itemQuality'] == true
           ? 1
-          : json['quality'] == false
+          : json['itemQuality'] == false
           ? 0
-          : (json['quality'] as num?)?.toInt() ?? 0,
-      icon: json['icon']?.toString() ?? '',
+          : (json['itemQuality'] as num?)?.toInt() ?? 0,
+      itemIcon: json['itemIcon']?.toString() ?? '',
     );
   }
 
@@ -103,9 +101,9 @@ final class BriefSpellLootTemplateEntity {
     maxCount,
     comment,
     itemName,
-    localeName,
-    quality,
-    icon,
+    itemLocaleName,
+    itemQuality,
+    itemIcon,
   ]);
 
   SpellLootTemplateKey get key {
@@ -127,9 +125,9 @@ final class BriefSpellLootTemplateEntity {
             maxCount == other.maxCount &&
             comment == other.comment &&
             itemName == other.itemName &&
-            localeName == other.localeName &&
-            quality == other.quality &&
-            icon == other.icon;
+            itemLocaleName == other.itemLocaleName &&
+            itemQuality == other.itemQuality &&
+            itemIcon == other.itemIcon;
   }
 
   @override
@@ -146,9 +144,9 @@ final class BriefSpellLootTemplateEntity {
         'maxCount: $maxCount, '
         'comment: $comment, '
         'itemName: $itemName, '
-        'localeName: $localeName, '
-        'quality: $quality, '
-        'icon: $icon'
+        'itemLocaleName: $itemLocaleName, '
+        'itemQuality: $itemQuality, '
+        'itemIcon: $itemIcon'
         ')';
   }
 }
@@ -225,7 +223,7 @@ mixin _SpellLootTemplateEntityMixin {
     int? item,
     int? reference,
     double? chance,
-    int? questRequired,
+    bool? questRequired,
     int? lootMode,
     int? groupId,
     int? minCount,
@@ -254,7 +252,7 @@ mixin _SpellLootTemplateEntityMixin {
       'Item': self.item,
       'Reference': self.reference,
       'Chance': self.chance,
-      'QuestRequired': self.questRequired,
+      'QuestRequired': self.questRequired ? 1 : 0,
       'LootMode': self.lootMode,
       'GroupId': self.groupId,
       'MinCount': self.minCount,
@@ -298,11 +296,9 @@ mixin _SpellLootTemplateEntityMixin {
           ? 0
           : (json['Reference'] as num?)?.toInt() ?? 0,
       chance: (json['Chance'] as num?)?.toDouble() ?? 100.0,
-      questRequired: json['QuestRequired'] == true
-          ? 1
-          : json['QuestRequired'] == false
-          ? 0
-          : (json['QuestRequired'] as num?)?.toInt() ?? 0,
+      questRequired: json['QuestRequired'] == null
+          ? false
+          : (json['QuestRequired'] == true || json['QuestRequired'] == 1),
       lootMode: json['LootMode'] == true
           ? 1
           : json['LootMode'] == false

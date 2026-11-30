@@ -21,8 +21,7 @@ class CreatureSpellDataRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    await storeCreatureSpellData(copied);
-    return copied.id;
+    return storeCreatureSpellData(copied);
   }
 
   Future<int> countCreatureSpellDatas({CreatureSpellDataFilter? filter}) async {

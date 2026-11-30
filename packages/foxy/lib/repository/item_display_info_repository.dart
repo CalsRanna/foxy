@@ -22,8 +22,7 @@ class ItemDisplayInfoRepository
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeItemDisplayInfo(copied);
-    return copied.id;
+    return storeItemDisplayInfo(copied);
   }
 
   @override

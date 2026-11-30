@@ -26,7 +26,6 @@ class ActivitySqlExportDialog extends StatefulWidget {
 
 class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
   ActivitySqlExportResult? _result;
-  String? _error;
   var _generating = false;
   var _saving = false;
   var _excludeDbc = false;
@@ -40,10 +39,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
     final hasSql = _result != null && !_result!.isEmpty;
 
     return ShadDialog(
-      constraints: BoxConstraints(
-        maxWidth: 760,
-        maxHeight: MediaQuery.sizeOf(context).height * 0.85,
-      ),
+      constraints: DialogUtil.constraints(context),
       title: const Text('导出 SQL'),
       titlePinned: true,
       descriptionPinned: true,
@@ -51,6 +47,11 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
       actionsMainAxisSize: MainAxisSize.max,
       expandActionsWhenTiny: false,
       actions: [
+        ShadButton.outline(
+          onPressed: _saving ? null : () => Navigator.of(context).pop(),
+          child: const Text('关闭'),
+        ),
+        const Spacer(),
         ShadButton.outline(
           enabled: hasSql && !_generating && !_saving,
           onPressed: _copySql,
@@ -61,11 +62,6 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
           onPressed: _saveSqlFile,
           child: Text(_saving ? '保存中…' : '另存为'),
         ),
-        const Spacer(),
-        ShadButton.outline(
-          onPressed: _saving ? null : () => Navigator.of(context).pop(),
-          child: const Text('关闭'),
-        ),
       ],
       child: Padding(
         padding: const EdgeInsets.only(top: 8),
@@ -75,10 +71,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
           spacing: 12,
           children: [
             _buildOptionBar(),
-            if (_error != null)
-              _buildErrorBox(theme, colors, _error!)
-            else
-              SizedBox(height: 400, child: _buildPreviewPanel(theme, colors)),
+            SizedBox(height: 400, child: _buildPreviewPanel(theme, colors)),
           ],
         ),
       ),
@@ -89,25 +82,6 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
   void initState() {
     super.initState();
     _regenerateSql();
-  }
-
-  Widget _buildErrorBox(
-    ShadThemeData theme,
-    ShadColorScheme colors,
-    String message,
-  ) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: colors.destructive.withValues(alpha: 0.4)),
-        color: colors.destructive.withValues(alpha: 0.06),
-      ),
-      child: Text(
-        message,
-        style: theme.textTheme.small.copyWith(color: colors.destructive),
-      ),
-    );
   }
 
   Widget _buildOptionBar() {
@@ -175,10 +149,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
 
   Future<void> _regenerateSql() async {
     final token = ++_generationToken;
-    setState(() {
-      _generating = true;
-      _error = null;
-    });
+    setState(() => _generating = true);
     try {
       final useCase = GetIt.instance.get<ExportActivitySqlUseCase>();
       final result = await useCase.execute(
@@ -195,10 +166,8 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
       });
     } catch (error) {
       if (!mounted || token != _generationToken) return;
-      setState(() {
-        _generating = false;
-        _error = '生成 SQL 失败：${FoxyExceptions.message(error)}';
-      });
+      setState(() => _generating = false);
+      DialogUtil.instance.error('生成 SQL 失败：${FoxyExceptions.message(error)}');
     }
   }
 

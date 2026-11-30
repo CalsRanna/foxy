@@ -41,7 +41,7 @@ void main() {
       item: 21,
       reference: 22,
       chance: 23,
-      questRequired: 1,
+      questRequired: true,
       lootMode: 2,
       groupId: 24,
       minCount: 25,

@@ -129,7 +129,7 @@ mixin _NpcTextListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
     } catch (error) {
       if (token != _refreshToken) return;
       LoggerUtil.instance.e('Failed to refresh list: $error');
-      errorMessage.value = '刷新列表失败: ${FoxyExceptions.message(error)}';
+      errorMessage.value = '刷新列表失败：${FoxyExceptions.message(error)}';
       refreshError.value = errorMessage.value;
     } finally {
       if (token == _refreshToken) loading.value = false;

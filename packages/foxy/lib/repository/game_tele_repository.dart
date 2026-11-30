@@ -19,8 +19,7 @@ class GameTeleRepository with RepositoryMixin, _GameTeleRepositoryMixin {
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'id'));
-    await storeGameTele(copied);
-    return copied.id;
+    return storeGameTele(copied);
   }
 
   @override

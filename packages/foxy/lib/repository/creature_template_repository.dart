@@ -21,8 +21,7 @@ class CreatureTemplateRepository
     final copied = source.copyWith(
       entry: await nextMaxPlusOne(_table, 'entry'),
     );
-    await storeCreatureTemplate(copied);
-    return copied.entry;
+    return storeCreatureTemplate(copied);
   }
 
   @override

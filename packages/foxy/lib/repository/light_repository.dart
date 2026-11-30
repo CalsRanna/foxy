@@ -19,8 +19,7 @@ class LightRepository with RepositoryMixin, _LightRepositoryMixin {
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeLight(copied);
-    return copied.id;
+    return storeLight(copied);
   }
 
   Future<int> countLights({LightFilter? filter}) =>

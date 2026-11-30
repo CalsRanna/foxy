@@ -25,83 +25,85 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: DialogUtil.width,
-      child: SignalBuilder(
-        builder: (_) {
-          if (!_ready.value) {
-            return SettingDialogShell(
-              title: '正在提取图标',
-              child: const SizedBox(
-                height: 120,
-                child: Center(child: FoxyLoadingIndicator()),
-              ),
-            );
-          }
-
-          final workflowStatus = _vm.status.value;
-          final extracting =
-              workflowStatus == WorkflowStatus.preparing ||
-              workflowStatus == WorkflowStatus.running ||
-              workflowStatus == WorkflowStatus.cancelling;
-          final success = workflowStatus == WorkflowStatus.succeeded;
-
-          if (success) {
-            final result = _vm.result.value;
-            return SettingDialogShell(
-              title: '提取完成',
-              actions: [
-                ShadButton(
-                  onPressed: () => Navigator.of(context).maybePop(),
-                  child: const Text('确定'),
-                ),
-              ],
-              child: SelectableText(
-                '提取完成：成功 ${result?.extracted ?? 0} 个'
-                '${(result?.skipped ?? 0) > 0 ? '，跳过已存在 ${result!.skipped} 个' : ''}。'
-                '图标已缓存到应用数据目录，直接显示在列表页。',
-              ),
-            );
-          }
-
-          if (extracting) {
-            // Block Esc/back while a task is in flight: closing mid-run would
-            // leave the extraction running in the background with no visible
-            // state. Cancel (the only exit shown here) is in-dialog.
-            return PopScope(
+    return SignalBuilder(
+      builder: (_) {
+        if (!_ready.value) {
+          return const SizedBox(
+            width: DialogUtil.width,
+            child: PopScope(
               canPop: false,
               child: SettingDialogShell(
                 title: '正在提取图标',
-                child: SettingDialogShell.progressPanel(
-                  context,
-                  ratio: _vm.progress.value,
-                  label: _vm.progressLabel.value,
-                  detail: _vm.progressDetail.value,
-                  trailing: ShadButton.outline(
-                    size: ShadButtonSize.sm,
-                    onPressed: workflowStatus == WorkflowStatus.cancelling
-                        ? null
-                        : _vm.cancel,
-                    child: Text(
-                      workflowStatus == WorkflowStatus.cancelling
-                          ? '正在取消…'
-                          : '取消提取',
-                    ),
+                child: SizedBox(
+                  height: 120,
+                  child: Center(child: FoxyLoadingIndicator()),
+                ),
+              ),
+            ),
+          );
+        }
+
+        final workflowStatus = _vm.status.value;
+        final extracting =
+            workflowStatus == WorkflowStatus.preparing ||
+            workflowStatus == WorkflowStatus.running ||
+            workflowStatus == WorkflowStatus.cancelling;
+        final success = workflowStatus == WorkflowStatus.succeeded;
+
+        if (workflowStatus == WorkflowStatus.failed) {
+          return DialogUtil.errorDialog(
+            context,
+            _vm.errorMessage.value ?? '图标提取失败。',
+            onRetry: _prepareAndStart,
+          );
+        }
+
+        final Widget dialog;
+        if (success) {
+          final result = _vm.result.value;
+          dialog = SettingDialogShell(
+            title: '提取完成',
+            actions: [
+              ShadButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                child: const Text('确定'),
+              ),
+            ],
+            child: SelectableText(
+              '提取完成：成功 ${result?.extracted ?? 0} 个'
+              '${(result?.skipped ?? 0) > 0 ? '，跳过已存在 ${result!.skipped} 个' : ''}。'
+              '图标已缓存到应用数据目录，直接显示在列表页。',
+            ),
+          );
+        } else if (extracting) {
+          // Block Esc/back while a task is in flight: closing mid-run would
+          // leave the extraction running in the background with no visible
+          // state. Cancel (the only exit shown here) is in-dialog.
+          dialog = PopScope(
+            canPop: false,
+            child: SettingDialogShell(
+              title: '正在提取图标',
+              child: SettingDialogShell.progressPanel(
+                context,
+                ratio: _vm.progress.value,
+                label: _vm.progressLabel.value,
+                detail: _vm.progressDetail.value,
+                trailing: ShadButton.outline(
+                  size: ShadButtonSize.sm,
+                  onPressed: workflowStatus == WorkflowStatus.cancelling
+                      ? null
+                      : _vm.cancel,
+                  child: Text(
+                    workflowStatus == WorkflowStatus.cancelling
+                        ? '正在取消…'
+                        : '取消提取',
                   ),
                 ),
               ),
-            );
-          }
-
-          if (workflowStatus == WorkflowStatus.failed) {
-            return DialogUtil.errorDialog(
-              context,
-              _vm.errorMessage.value ?? '图标提取失败。',
-              onRetry: _prepareAndStart,
-            );
-          }
-
-          return SettingDialogShell(
+            ),
+          );
+        } else {
+          dialog = SettingDialogShell(
             title: '未配置客户端目录',
             actions: [
               ShadButton.outline(
@@ -111,8 +113,10 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
             ],
             child: SettingDialogShell.mutedHint(context, '请先在「目录设置」中配置客户端目录。'),
           );
-        },
-      ),
+        }
+
+        return SizedBox(width: DialogUtil.width, child: dialog);
+      },
     );
   }
 

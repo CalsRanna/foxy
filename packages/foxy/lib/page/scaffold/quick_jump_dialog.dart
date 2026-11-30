@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foxy/entity/feature_entity.dart';
 import 'package:foxy/router/router_menu.dart';
+import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Command-palette dialog for jumping directly to any desktop module.
@@ -42,7 +43,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
     return Focus(
       onKeyEvent: _handleKeyEvent,
       child: ShadDialog(
-        constraints: const BoxConstraints(maxWidth: 520),
+        constraints: const BoxConstraints(maxWidth: DialogUtil.quickJumpWidth),
         padding: EdgeInsets.zero,
         gap: 0,
         removeBorderRadiusWhenTiny: false,

@@ -13,15 +13,22 @@ class MoreReadViewModel with FieldControllerMixin {
 
   List<FeatureEntity> _source = const [];
   int _refreshToken = 0;
+  bool _listenersWired = false;
 
   void dispose() {
     _refreshToken++;
-    searchController.removeListener(search);
+    if (_listenersWired) {
+      searchController.removeListener(search);
+      _listenersWired = false;
+    }
     disposeControllers();
   }
 
   Future<void> initSignals() async {
-    searchController.addListener(search);
+    if (!_listenersWired) {
+      searchController.addListener(search);
+      _listenersWired = true;
+    }
     await _refresh();
   }
 

@@ -19,8 +19,7 @@ class DestructibleModelDataRepository
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeDestructibleModelData(copied);
-    return copied.id;
+    return storeDestructibleModelData(copied);
   }
 
   Future<int> countDestructibleModelDatas({

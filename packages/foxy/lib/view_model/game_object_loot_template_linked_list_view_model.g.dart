@@ -17,6 +17,8 @@ mixin _GameObjectLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
 
   final total = signal(0);
 
+  final queryVersion = signal(0);
+
   final loading = signal(false);
 
   final submitting = signal(false);
@@ -200,6 +202,7 @@ mixin _GameObjectLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
   Future<void> paginate(int page) async {
     _interactionToken++;
     this.page.value = page;
+    queryVersion.value++;
     await _refresh();
   }
 
@@ -249,7 +252,10 @@ mixin _GameObjectLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
 
   Future<void> setLinkKey(int linkKey) async {
     _interactionToken++;
-    if (this.linkKey.value != linkKey) page.value = 1;
+    if (this.linkKey.value != linkKey) {
+      page.value = 1;
+      queryVersion.value++;
+    }
     this.linkKey.value = linkKey;
     final link = linkKey;
     editingKey.value = null;
@@ -303,6 +309,7 @@ mixin _GameObjectLootTemplateLinkedListViewModelMixin on FieldControllerMixin {
         page: nextPage,
       );
       if (token != _refreshToken) return;
+      if (nextPage != currentPage) queryVersion.value++;
       page.value = nextPage;
       items.value = data;
       total.value = count;

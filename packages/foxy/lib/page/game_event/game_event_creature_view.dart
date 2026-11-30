@@ -99,6 +99,8 @@ class _GameEventCreatureViewState extends State<GameEventCreatureView>
     );
     final items = viewModel.items.value;
     final table = FoxyDataTable<BriefGameEventCreatureEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: items,
       columns: [
@@ -151,6 +153,7 @@ class _GameEventCreatureViewState extends State<GameEventCreatureView>
               child: const Text('编辑'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: const Icon(LucideIcons.trash, size: 16),
               onPressed: () => _destroy(item.key),
               child: const Text('删除'),
@@ -208,8 +211,7 @@ class _GameEventCreatureViewState extends State<GameEventCreatureView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增事件生物',
-        description:
-            '正数事件编号表示事件期间刷新该生物，负数（如 -${widget.eventEntry}）表示事件期间隐藏。',
+        description: '正数事件编号表示事件期间刷新该生物，负数（如 -${widget.eventEntry}）表示事件期间隐藏。',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -225,8 +227,7 @@ class _GameEventCreatureViewState extends State<GameEventCreatureView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑事件生物',
-        description:
-            '正数事件编号表示事件期间刷新该生物，负数（如 -${widget.eventEntry}）表示事件期间隐藏。',
+        description: '正数事件编号表示事件期间刷新该生物，负数（如 -${widget.eventEntry}）表示事件期间隐藏。',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

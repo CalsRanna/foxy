@@ -102,6 +102,8 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
     );
     final items = viewModel.items.value;
     final table = FoxyDataTable<BriefGameEventPoolEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: items,
       columns: [
@@ -150,6 +152,7 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
               child: const Text('编辑'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: const Icon(LucideIcons.trash, size: 16),
               onPressed: () => _destroy(item.key),
               child: const Text('删除'),
@@ -207,8 +210,7 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增事件刷新池',
-        description:
-            '正数事件编号表示事件期间启用刷新池，负数（如 -${widget.eventEntry}）表示事件期间停用。',
+        description: '正数事件编号表示事件期间启用刷新池，负数（如 -${widget.eventEntry}）表示事件期间停用。',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -224,8 +226,7 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑事件刷新池',
-        description:
-            '正数事件编号表示事件期间启用刷新池，负数（如 -${widget.eventEntry}）表示事件期间停用。',
+        description: '正数事件编号表示事件期间启用刷新池，负数（如 -${widget.eventEntry}）表示事件期间停用。',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

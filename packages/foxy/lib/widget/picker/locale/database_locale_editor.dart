@@ -64,7 +64,7 @@ class DatabaseLocaleEditor extends StatefulWidget {
         stackTrace: s,
       );
       if (!context.mounted) return null;
-      DialogUtil.instance.error('加载失败: ${FoxyExceptions.message(e)}');
+      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(e)}');
       return null;
     }
     if (!context.mounted) return null;
@@ -126,7 +126,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         ),
         ShadButton(
           onPressed: _saving ? null : _save,
-          child: Text(_saving ? '保存中...' : '保存'),
+          child: Text(_saving ? '保存中…' : '保存'),
         ),
       ],
       child: Container(
@@ -317,6 +317,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
       );
       await widget.onSave(changes);
       if (mounted) {
+        DialogUtil.instance.success('保存成功');
         Navigator.of(context).pop(true);
       }
     } catch (e, s) {
@@ -327,7 +328,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         stackTrace: s,
       );
       if (!mounted) return;
-      DialogUtil.instance.error('保存失败: ${FoxyExceptions.message(e)}');
+      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(e)}');
     } finally {
       if (mounted) {
         setState(() => _saving = false);

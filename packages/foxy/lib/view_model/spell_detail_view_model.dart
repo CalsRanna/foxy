@@ -623,15 +623,19 @@ class SpellDetailViewModel with FieldControllerMixin {
     submitting.value = true;
     errorMessage.value = null;
     try {
-      final candidate = _collectCandidate();
+      var candidate = _collectCandidate();
       final originalKey = persistedKey.value;
       final action = originalKey == null
           ? ActivityActionType.create
           : ActivityActionType.update;
       if (originalKey == null) {
         // store returns the actual written key: a duplicate-key retry may
-        // reallocate it, so persistedKey must reflect reality.
+        // reallocate it, so persistedKey and the ID field must reflect reality.
         final storedKey = await _repository.storeSpell(candidate);
+        if (storedKey != candidate.id) {
+          candidate = candidate.copyWith(id: storedKey);
+          idController.init(storedKey);
+        }
         persistedKey.value = storedKey;
       } else {
         await _repository.updateSpell(originalKey, candidate);
@@ -872,7 +876,7 @@ class SpellDetailViewModel with FieldControllerMixin {
   SpellEntity _collectCandidate() {
     // Overlay UI fields from the loaded entity, so hidden multi-language
     // and extension fields are never written as default empty values.
-    return entity.value!.copyWith(
+    return (entity.value ?? const SpellEntity()).copyWith(
       id: idController.collect(),
       // === Basic text ===
       nameLangZhCN: nameLangZhCNController.collect(),
@@ -1092,7 +1096,7 @@ class SpellDetailViewModel with FieldControllerMixin {
 
   void _logActivity(ActivityActionType action, SpellEntity t) {
     final log = ActivityLogEntity(
-      module: 'spell',
+      module: 'dbc_spell',
       actionType: action,
       entityName: t.nameLangZhCN,
       createdAt: DateTime.now(),

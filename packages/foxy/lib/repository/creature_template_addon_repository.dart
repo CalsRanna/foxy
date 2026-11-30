@@ -17,8 +17,7 @@ class CreatureTemplateAddonRepository
     final copied = source.copyWith(
       entry: await nextMaxPlusOne(_table, 'entry'),
     );
-    await storeCreatureTemplateAddon(copied);
-    return copied.entry;
+    return storeCreatureTemplateAddon(copied);
   }
 
   Future<int> countCreatureTemplateAddons() {

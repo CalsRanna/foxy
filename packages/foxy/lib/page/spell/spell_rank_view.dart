@@ -124,6 +124,8 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
     final items = viewModel.items.value;
 
     final table = FoxyDataTable<BriefSpellRankEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: items,
       columns: [
@@ -185,6 +187,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
               child: Text('复制'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: Icon(LucideIcons.trash, size: 16),
               onPressed: () => _destroy(viewModel.selectedKey.value!),
               child: Text('删除'),

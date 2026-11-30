@@ -17,8 +17,7 @@ class ItemExtendedCostRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await _getNextId());
-    await storeItemExtendedCost(copied);
-    return copied.id;
+    return storeItemExtendedCost(copied);
   }
 
   @override

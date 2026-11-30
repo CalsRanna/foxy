@@ -30,8 +30,7 @@ class EmoteTextDataRepository
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeEmoteTextData(copied);
-    return copied.id;
+    return storeEmoteTextData(copied);
   }
 
   @override

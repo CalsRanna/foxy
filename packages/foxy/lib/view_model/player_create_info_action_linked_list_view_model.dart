@@ -5,6 +5,7 @@ import 'package:foxy/entity/player_create_info_action_entity.dart';
 import 'package:foxy/entity/player_create_info_entity.dart';
 import 'package:foxy/event/entity_written_event.dart';
 import 'package:foxy/event/event_bus.dart';
+import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/repository/player_create_info_action_repository.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy_annotation/form_annotations.dart';
@@ -25,6 +26,7 @@ class PlayerCreateInfoActionLinkedListViewModel
   final selectedKey = signal<PlayerCreateInfoActionKey?>(null);
   final page = signal(1);
   final total = signal(0);
+  final queryVersion = signal(0);
   final loading = signal(false);
   final submitting = signal(false);
   final errorMessage = signal<String?>(null);
@@ -77,6 +79,15 @@ class PlayerCreateInfoActionLinkedListViewModel
         errorMessage.value = null;
         try {
           await _repository.destroyPlayerCreateInfoAction(key);
+          try {
+            _logActivity(
+              ActivityActionType.delete,
+              const PlayerCreateInfoActionEntity(),
+            );
+          } catch (_) {
+            // Activity log is best-effort; failure (e.g. not registered in
+            // tests) must not affect the main flow.
+          }
           if (token != _interactionToken || linkKey.value != link) return;
           await _refresh();
         } catch (error) {
@@ -131,6 +142,7 @@ class PlayerCreateInfoActionLinkedListViewModel
   Future<void> paginate(int page) async {
     _interactionToken++;
     this.page.value = page;
+    queryVersion.value++;
     await _refresh();
   }
 
@@ -172,7 +184,10 @@ class PlayerCreateInfoActionLinkedListViewModel
 
   Future<void> setLinkKey(PlayerCreateInfoKey linkKey) async {
     _interactionToken++;
-    if (this.linkKey.value != linkKey) page.value = 1;
+    if (this.linkKey.value != linkKey) {
+      page.value = 1;
+      queryVersion.value++;
+    }
     this.linkKey.value = linkKey;
     final link = linkKey;
     editingKey.value = null;
@@ -205,17 +220,21 @@ class PlayerCreateInfoActionLinkedListViewModel
         page: nextPage,
       );
       if (token != _refreshToken) return;
+      if (nextPage != currentPage) queryVersion.value++;
       page.value = nextPage;
       items.value = data;
       total.value = count;
       editingKey.value = null;
       selectedKey.value = null;
-    } catch (error) {
-      if (token == _refreshToken) {
-        errorMessage.value = FoxyExceptions.message(error);
-        refreshError.value = errorMessage.value;
-      }
-      rethrow;
+    } catch (error, stackTrace) {
+      if (token != _refreshToken) return;
+      LoggerUtil.instance.e(
+        'Failed to refresh linked list',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      errorMessage.value = FoxyExceptions.message(error);
+      refreshError.value = errorMessage.value;
     } finally {
       if (token == _refreshToken) loading.value = false;
     }

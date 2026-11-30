@@ -51,6 +51,9 @@ class DialogUtil {
   /// Default maximum width for business dialogs.
   static const width = 720.0;
 
+  /// Width for command-palette style quick jump dialogs.
+  static const quickJumpWidth = 520.0;
+
   static const _compactWidth = 480.0;
 
   /// Dialog max height = screen height × this ratio.
@@ -74,7 +77,8 @@ class DialogUtil {
         return ShadDialog.alert(
           title: Text(title),
           description: Text(message),
-          constraints: constraints(context),
+          constraints: compactConstraints(context),
+          actionsMainAxisSize: MainAxisSize.max,
           actions: [
             ShadButton(
               child: const Text('确定'),
@@ -165,7 +169,8 @@ class DialogUtil {
   }
 
   void success(String message) {
-    final context = FoxyRouter.router.navigatorKey.currentContext!;
+    final context = FoxyRouter.router.navigatorKey.currentContext;
+    if (context == null || !context.mounted) return;
     ShadSonner.of(context).show(ShadToast(description: Text(message)));
   }
 

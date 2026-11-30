@@ -167,7 +167,7 @@ class AchievementDetailViewModel
   @override
   void _logActivity(ActivityActionType action, AchievementEntity achievement) {
     final log = ActivityLogEntity(
-      module: 'achievement',
+      module: 'dbc_achievement',
       actionType: action,
       entityName: achievement.titleLangZhCN,
       createdAt: DateTime.now(),

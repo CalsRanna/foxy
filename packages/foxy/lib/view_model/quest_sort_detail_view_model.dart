@@ -61,7 +61,7 @@ class QuestSortDetailViewModel
 
   @override
   QuestSortEntity _collectCandidate() {
-    return entity.value!.copyWith(
+    return (entity.value ?? const QuestSortEntity()).copyWith(
       id: idController.collect(),
       sortNameLangZhCN: nameController.collect(),
       sortNameLangFlags: sortNameLangFlagsController.collect(),
@@ -71,7 +71,7 @@ class QuestSortDetailViewModel
   @override
   void _logActivity(ActivityActionType action, QuestSortEntity questSort) {
     final log = ActivityLogEntity(
-      module: 'quest_sort',
+      module: 'dbc_quest_sort',
       actionType: action,
       entityName: questSort.sortNameLangZhCN,
       createdAt: DateTime.now(),

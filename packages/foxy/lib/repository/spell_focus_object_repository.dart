@@ -29,8 +29,7 @@ class SpellFocusObjectRepository
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeSpellFocusObject(copied);
-    return copied.id;
+    return storeSpellFocusObject(copied);
   }
 
   Future<int> countSpellFocusObjects({SpellFocusObjectFilter? filter}) =>

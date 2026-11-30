@@ -21,8 +21,7 @@ class ScalingStatValueRepository
       id: await _getNextId(),
       charlevel: await _getNextCharlevel(),
     );
-    await storeScalingStatValue(copied);
-    return copied.id;
+    return storeScalingStatValue(copied);
   }
 
   @override

@@ -17,8 +17,7 @@ class ZoneMusicRepository with RepositoryMixin, _ZoneMusicRepositoryMixin {
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    await storeZoneMusic(copied);
-    return copied.id;
+    return storeZoneMusic(copied);
   }
 
   Future<int> countZoneMusics({ZoneMusicFilter? filter}) =>

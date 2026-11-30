@@ -31,7 +31,7 @@ class _EmoteTextDataListPageState extends State<EmoteTextDataListPage>
   @override
   Widget build(BuildContext context) {
     final children = [
-      FoxyHeader('表情文本列表'),
+      FoxyHeader('表情文本数据列表'),
       _buildFilter(),
       Expanded(child: SignalBuilder(builder: (_) => _buildTable())),
     ];

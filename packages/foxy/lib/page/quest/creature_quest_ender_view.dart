@@ -113,6 +113,8 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
     final items = viewModel.items.value;
 
     final table = FoxyDataTable<BriefCreatureQuestEnderEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: items,
       columns: [
@@ -152,6 +154,7 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
               child: Text('编辑'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: Icon(LucideIcons.trash, size: 16),
               onPressed: () => _destroy(viewModel.selectedKey.value!),
               child: Text('删除'),

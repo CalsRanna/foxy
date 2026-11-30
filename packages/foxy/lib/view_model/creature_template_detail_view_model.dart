@@ -43,7 +43,7 @@ class CreatureTemplateDetailViewModel
     submitting.value = true;
     errorMessage.value = null;
     try {
-      final candidate = _collectCandidate();
+      var candidate = _collectCandidate();
       if (candidate.entry <= 0) {
         throw ValidationException('invalid creature template entry');
       }
@@ -53,8 +53,13 @@ class CreatureTemplateDetailViewModel
           : ActivityActionType.update;
       if (originalKey == null) {
         // store returns the actual written key: a duplicate-key retry may
-        // reallocate it, so persistedKey must reflect reality.
+        // reallocate it, so persistedKey and the entry field must reflect
+        // reality.
         final storedKey = await _repository.storeCreatureTemplate(candidate);
+        if (storedKey != candidate.entry) {
+          candidate = candidate.copyWith(entry: storedKey);
+          entryController.init(storedKey);
+        }
         persistedKey.value = storedKey;
       } else {
         await _repository.updateCreatureTemplate(originalKey, candidate);

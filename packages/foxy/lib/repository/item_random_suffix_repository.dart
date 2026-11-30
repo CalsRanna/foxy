@@ -27,8 +27,7 @@ class ItemRandomSuffixRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    await storeItemRandomSuffix(copied);
-    return copied.id;
+    return storeItemRandomSuffix(copied);
   }
 
   Future<int> countItemRandomSuffixes({ItemRandomSuffixFilter? filter}) async {

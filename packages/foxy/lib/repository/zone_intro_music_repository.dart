@@ -18,8 +18,7 @@ class ZoneIntroMusicRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    await storeZoneIntroMusic(copied);
-    return copied.id;
+    return storeZoneIntroMusic(copied);
   }
 
   Future<int> countZoneIntroMusics({ZoneIntroMusicFilter? filter}) =>

@@ -91,7 +91,7 @@ void main() {
       final saveRect = tester.getRect(saveButton);
       final closeRect = tester.getRect(closeButton);
       expect(saveRect.left, greaterThanOrEqualTo(copyRect.right));
-      expect(closeRect.left - saveRect.right, greaterThan(40));
+      expect(copyRect.left - closeRect.right, greaterThan(40));
     },
   );
 }

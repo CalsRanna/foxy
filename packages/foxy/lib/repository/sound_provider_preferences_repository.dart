@@ -21,8 +21,7 @@ class SoundProviderPreferencesRepository
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeSoundProviderPreferences(copied);
-    return copied.id;
+    return storeSoundProviderPreferences(copied);
   }
 
   Future<int> countSoundProviderPreferences({

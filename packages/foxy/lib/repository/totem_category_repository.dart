@@ -1,4 +1,5 @@
 import 'package:foxy/entity/totem_category_entity.dart';
+import 'package:foxy/infrastructure/database/mysql_error_util.dart';
 import 'package:foxy/infrastructure/database/parse_util.dart';
 import 'package:foxy/model/dbc/dbc_locale.dart';
 import 'package:foxy/repository/dbc_locale_repository_mixin.dart';
@@ -8,11 +9,14 @@ import 'package:laconic/laconic.dart';
 
 part 'totem_category_repository.g.dart';
 
+@FoxyRepository()
 @FoxyFilter.text('id')
 @FoxyFilter.text('name')
-class TotemCategoryRepository with RepositoryMixin, DbcLocaleRepositoryMixin {
-  static const _table = 'foxy.dbc_totem_category';
-
+class TotemCategoryRepository
+    with
+        RepositoryMixin,
+        DbcLocaleRepositoryMixin,
+        _TotemCategoryRepositoryMixin {
   @override
   String get dbcLocaleTableName => _table;
 
@@ -47,17 +51,6 @@ class TotemCategoryRepository with RepositoryMixin, DbcLocaleRepositoryMixin {
         .map((row) => TotemCategoryEntity.fromJson(row.toMap()))
         .toList();
   }
-
-  Future<List<DbcLocaleFieldValue>> getTotemCategoryLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-  ) => loadDbcLocaleField(id, field);
-
-  Future<void> saveTotemCategoryLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
 
   QueryBuilder _applyFilter(QueryBuilder builder, TotemCategoryFilter? filter) {
     if (filter == null) return builder;

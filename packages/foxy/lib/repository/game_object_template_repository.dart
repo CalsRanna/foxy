@@ -21,8 +21,7 @@ class GameObjectTemplateRepository
     final copied = source.copyWith(
       entry: await nextMaxPlusOne(_table, 'entry'),
     );
-    await storeGameObjectTemplate(copied);
-    return copied.entry;
+    return storeGameObjectTemplate(copied);
   }
 
   @override

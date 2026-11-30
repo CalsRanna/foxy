@@ -16,8 +16,7 @@ class SpellItemEnchantmentConditionRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    await storeSpellItemEnchantmentCondition(copied);
-    return copied.id;
+    return storeSpellItemEnchantmentCondition(copied);
   }
 
   Future<int> countSpellItemEnchantmentConditions({

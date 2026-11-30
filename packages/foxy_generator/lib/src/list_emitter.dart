@@ -123,7 +123,7 @@ final class ListEmitter {
         "      LoggerUtil.instance.e('Failed to refresh list: \$error');",
       )
       ..writeln(
-        "      errorMessage.value = '刷新列表失败: \${FoxyExceptions.message(error)}';",
+        "      errorMessage.value = '刷新列表失败：\${FoxyExceptions.message(error)}';",
       )
       ..writeln('      refreshError.value = errorMessage.value;')
       ..writeln('    } finally {')

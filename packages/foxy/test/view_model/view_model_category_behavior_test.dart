@@ -93,10 +93,7 @@ void main() {
     repository.failFavorite = true;
     await expectLater(viewModel.toggleFavorite(1), throwsStateError);
     expect(viewModel.allFeatures.value.single.isFavorite, isTrue);
-    expect(
-      viewModel.errorMessage.value,
-      startsWith('Failed to update favorite status: '),
-    );
+    expect(viewModel.errorMessage.value, '内部状态异常，请重试');
   });
 
   test(

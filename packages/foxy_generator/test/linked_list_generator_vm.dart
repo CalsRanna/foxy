@@ -27,6 +27,8 @@ void main() {
                 contains('EnumFieldController<int>(fallback: 7)'),
                 contains('childId: childIdController.collect(),'),
                 contains('final editingKey = signal<ChildItemKey?>(null);'),
+                contains('final queryVersion = signal(0);'),
+                contains('queryVersion.value++;'),
                 contains('Future<void> copy(ChildItemKey key) =>'),
                 contains('await _repository.copyChildItem(key);'),
                 contains('sourceKey: _repository.activityKey(key)'),

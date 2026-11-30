@@ -26,8 +26,7 @@ class AchievementCategoryRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await _getNextId());
-    await storeAchievementCategory(copied);
-    return copied.id;
+    return storeAchievementCategory(copied);
   }
 
   Future<int> countAchievementCategories({AchievementCategoryFilter? filter}) =>

@@ -75,8 +75,9 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
             ],
           ),
           FoxyDataTable<BriefGameObjectLootTemplateEntity>(
+            queryVersion: viewModel.queryVersion.value,
+            loading: viewModel.loading.value,
             shrinkWrap: true,
-            pinnedRowCount: 1,
             rows: items,
             onRowDoubleTap: (item) async {
               viewModel.selectedKey.value = item.key;
@@ -96,6 +97,7 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
                     child: Text('编辑'),
                   ),
                   ShadContextMenuItem(
+                    enabled: !viewModel.submitting.value,
                     leading: Icon(LucideIcons.trash, size: 16),
                     onPressed: () => _destroy(item.key),
                     child: Text('删除'),

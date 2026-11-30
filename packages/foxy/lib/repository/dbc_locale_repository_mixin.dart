@@ -21,8 +21,8 @@ mixin DbcLocaleRepositoryMixin on RepositoryMixin {
 
   /// Loads the 16 language values of a locale field on the given record.
   ///
-  /// Throws [StateError] when the record does not exist, so an empty value
-  /// never masks a wrong ID.
+  /// Throws [RecordNotFoundException] when the record does not exist, so an
+  /// empty value never masks a wrong ID.
   Future<List<DbcLocaleFieldValue>> loadDbcLocaleField(
     int id,
     DbcLocaleFieldDefinition field,
@@ -54,9 +54,21 @@ mixin DbcLocaleRepositoryMixin on RepositoryMixin {
     List<DbcLocaleFieldValue> values,
   ) async {
     _ensureFieldBelongsToTable(field);
-    await _ensureRecordExists(id);
     final update = DbcLocaleFieldCodec.encode(field, values);
-    await laconic.table(dbcLocaleTableName).where('ID', id).update(update);
+    final key = <String, Object?>{'ID': id};
+    await trackActivityWrite(
+      dbcLocaleTableName,
+      beforeKey: key,
+      afterKey: key,
+      columns: update.keys,
+      write: () async {
+        await _ensureRecordExists(id);
+        await laconic
+            .table(dbcLocaleTableName)
+            .where('ID', id)
+            .update(prepareWriteJson(update));
+      },
+    );
   }
 
   void _ensureFieldBelongsToTable(DbcLocaleFieldDefinition field) {

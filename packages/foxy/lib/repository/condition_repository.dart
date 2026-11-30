@@ -31,7 +31,9 @@ class ConditionRepository with RepositoryMixin, _ConditionRepositoryMixin {
   @override
   Future<ConditionKey> copyCondition(ConditionKey key) async {
     var source = await getCondition(key);
-    if (source == null) return key;
+    if (source == null) {
+      throw RecordNotFoundException('condition record not found: $key');
+    }
     var nextElseGroup = source.elseGroup + 1;
     while (await getCondition(
           ConditionKey.fromEntity(source.copyWith(elseGroup: nextElseGroup)),

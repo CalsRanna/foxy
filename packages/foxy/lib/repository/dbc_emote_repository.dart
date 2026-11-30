@@ -20,8 +20,7 @@ class DbcEmoteRepository with RepositoryMixin, _DbcEmoteRepositoryMixin {
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeDbcEmote(copied);
-    return copied.id;
+    return storeDbcEmote(copied);
   }
 
   Future<int> countDbcEmotes({DbcEmoteFilter? filter}) =>

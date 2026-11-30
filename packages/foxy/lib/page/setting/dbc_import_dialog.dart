@@ -25,12 +25,12 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: DialogUtil.width,
-      child: SignalBuilder(
-        builder: (_) {
-          if (!_ready.value) {
-            return const PopScope(
+    return SignalBuilder(
+      builder: (_) {
+        if (!_ready.value) {
+          return const SizedBox(
+            width: DialogUtil.width,
+            child: PopScope(
               canPop: false,
               child: SettingDialogShell(
                 title: '正在导入 DBC',
@@ -39,70 +39,69 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
                   child: Center(child: FoxyLoadingIndicator()),
                 ),
               ),
-            );
-          }
+            ),
+          );
+        }
 
-          final workflowStatus = _vm.status.value;
-          final importing =
-              workflowStatus == WorkflowStatus.preparing ||
-              workflowStatus == WorkflowStatus.running ||
-              workflowStatus == WorkflowStatus.cancelling;
-          final success = workflowStatus == WorkflowStatus.succeeded;
+        final workflowStatus = _vm.status.value;
+        final importing =
+            workflowStatus == WorkflowStatus.preparing ||
+            workflowStatus == WorkflowStatus.running ||
+            workflowStatus == WorkflowStatus.cancelling;
+        final success = workflowStatus == WorkflowStatus.succeeded;
 
-          if (success) {
-            return SettingDialogShell(
-              title: '导入完成',
-              actions: [
-                ShadButton(
-                  onPressed: () => Navigator.of(context).maybePop(),
-                  child: const Text('确定'),
-                ),
-              ],
-              child: SelectableText(
-                '导入完成：写入 ${_vm.result.value?.completed ?? 0} 个文件'
-                '${(_vm.result.value?.skipped ?? 0) > 0 ? '，跳过 ${_vm.result.value!.skipped} 个' : ''}。',
+        if (workflowStatus == WorkflowStatus.failed) {
+          return DialogUtil.errorDialog(
+            context,
+            _vm.errorMessage.value ?? 'DBC 导入失败。',
+            onRetry: _prepareAndStart,
+          );
+        }
+
+        final Widget dialog;
+        if (success) {
+          dialog = SettingDialogShell(
+            title: '导入完成',
+            actions: [
+              ShadButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                child: const Text('确定'),
               ),
-            );
-          }
-
-          if (importing) {
-            // Block Esc/back while a task is in flight: closing mid-run would
-            // leave the import running in the background with no visible
-            // state. Cancel (the only exit shown here) is in-dialog.
-            return PopScope(
-              canPop: false,
-              child: SettingDialogShell(
-                title: '正在导入 DBC',
-                child: SettingDialogShell.progressPanel(
-                  context,
-                  ratio: _vm.progress.value,
-                  label: _vm.progressLabel.value,
-                  detail: _vm.progressDetail.value,
-                  trailing: ShadButton.outline(
-                    size: ShadButtonSize.sm,
-                    onPressed: workflowStatus == WorkflowStatus.cancelling
-                        ? null
-                        : _vm.cancel,
-                    child: Text(
-                      workflowStatus == WorkflowStatus.cancelling
-                          ? '正在取消…'
-                          : '取消导入',
-                    ),
+            ],
+            child: SelectableText(
+              '导入完成：写入 ${_vm.result.value?.completed ?? 0} 个文件'
+              '${(_vm.result.value?.skipped ?? 0) > 0 ? '，跳过 ${_vm.result.value!.skipped} 个' : ''}。',
+            ),
+          );
+        } else if (importing) {
+          // Block Esc/back while a task is in flight: closing mid-run would
+          // leave the import running in the background with no visible
+          // state. Cancel (the only exit shown here) is in-dialog.
+          dialog = PopScope(
+            canPop: false,
+            child: SettingDialogShell(
+              title: '正在导入 DBC',
+              child: SettingDialogShell.progressPanel(
+                context,
+                ratio: _vm.progress.value,
+                label: _vm.progressLabel.value,
+                detail: _vm.progressDetail.value,
+                trailing: ShadButton.outline(
+                  size: ShadButtonSize.sm,
+                  onPressed: workflowStatus == WorkflowStatus.cancelling
+                      ? null
+                      : _vm.cancel,
+                  child: Text(
+                    workflowStatus == WorkflowStatus.cancelling
+                        ? '正在取消…'
+                        : '取消导入',
                   ),
                 ),
               ),
-            );
-          }
-
-          if (workflowStatus == WorkflowStatus.failed) {
-            return DialogUtil.errorDialog(
-              context,
-              _vm.errorMessage.value ?? 'DBC 导入失败。',
-              onRetry: _prepareAndStart,
-            );
-          }
-
-          return SettingDialogShell(
+            ),
+          );
+        } else {
+          dialog = SettingDialogShell(
             title: '未配置服务端 DBC 目录',
             actions: [
               ShadButton.outline(
@@ -115,8 +114,10 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
               '请在「目录设置」中选择包含 DBC 文件的服务端目录。',
             ),
           );
-        },
-      ),
+        }
+
+        return SizedBox(width: DialogUtil.width, child: dialog);
+      },
     );
   }
 

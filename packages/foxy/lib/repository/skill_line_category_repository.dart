@@ -45,19 +45,6 @@ class SkillLineCategoryRepository
         .toList();
   }
 
-  @override
-  Future<List<DbcLocaleFieldValue>> getSkillLineCategoryLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-  ) => loadDbcLocaleField(id, field);
-
-  @override
-  Future<void> saveSkillLineCategoryLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   QueryBuilder _applyFilter(
     QueryBuilder builder,
     SkillLineCategoryFilter? filter,

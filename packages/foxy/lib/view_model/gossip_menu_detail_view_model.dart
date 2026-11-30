@@ -43,6 +43,7 @@ class GossipMenuDetailViewModel
         throw RecordNotFoundException('record not found');
       }
       if (isDisposed) return;
+      _reservedTextId = null;
       entity.value = existing;
       _applyCandidate(existing);
       persistedKey.value = key;
@@ -60,7 +61,7 @@ class GossipMenuDetailViewModel
   }
 
   @override
-  Future<void> persist() => EntityWrittenEvent.capture(() async {
+  Future<void> persist() async {
     if (submitting.value) throw BusyException('operation already in progress');
     submitting.value = true;
     errorMessage.value = null;
@@ -84,9 +85,6 @@ class GossipMenuDetailViewModel
         }
       }
       final originalKey = persistedKey.value;
-      final action = originalKey == null
-          ? ActivityActionType.create
-          : ActivityActionType.update;
       if (originalKey == null) {
         await _createUseCase.execute(
           CreateGossipMenuInput(
@@ -95,18 +93,18 @@ class GossipMenuDetailViewModel
           ),
         );
       } else {
-        await _repository.updateGossipMenu(originalKey, candidate);
+        await EntityWrittenEvent.capture(() async {
+          await _repository.updateGossipMenu(originalKey, candidate);
+          _logActivity(ActivityActionType.update, candidate);
+        });
       }
       persistedKey.value = GossipMenuKey.fromEntity(candidate);
       entity.value = candidate;
-      if (action == ActivityActionType.update) {
-        _logActivity(action, candidate);
-      }
     } catch (error) {
       errorMessage.value = FoxyExceptions.message(error);
       rethrow;
     } finally {
       submitting.value = false;
     }
-  });
+  }
 }

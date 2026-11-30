@@ -56,7 +56,7 @@ void main() {
           .values,
       1,
     ]);
-    expect(events.last.log.module, 'skill_line');
+    expect(events.last.log.module, 'dbc_skill_line');
     expect(events.last.log.entityName, '名称草稿');
   });
 

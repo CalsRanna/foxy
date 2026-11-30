@@ -67,6 +67,12 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
       actionsMainAxisSize: MainAxisSize.max,
       expandActionsWhenTiny: false,
       actions: [
+        ShadButton.outline(
+          enabled: !_rollingBack,
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('关闭'),
+        ),
+        const Spacer(),
         if (rows.isNotEmpty)
           ShadButton.outline(
             enabled: !_rollingBack,
@@ -80,12 +86,6 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
             builder: (_) => Text(eligibility.reason ?? '该变更不可撤销'),
             child: rollbackButton,
           ),
-        const Spacer(),
-        ShadButton.outline(
-          enabled: !_rollingBack,
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Text('关闭'),
-        ),
       ],
       child: SelectionArea(
         child: Padding(

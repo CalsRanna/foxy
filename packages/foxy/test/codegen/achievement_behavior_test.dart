@@ -72,7 +72,7 @@ void main() {
           .values,
       1,
     ]);
-    expect(events.last.log.module, 'achievement');
+    expect(events.last.log.module, 'dbc_achievement');
     expect(events.last.log.entityName, '标题草稿');
   });
 

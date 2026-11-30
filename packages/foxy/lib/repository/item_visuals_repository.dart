@@ -15,8 +15,7 @@ class ItemVisualsRepository with RepositoryMixin, _ItemVisualsRepositoryMixin {
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    await storeItemVisuals(copied);
-    return copied.id;
+    return storeItemVisuals(copied);
   }
 
   Future<int> countItemVisuals({ItemVisualsFilter? filter}) async {

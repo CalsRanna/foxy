@@ -166,6 +166,8 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
     final items = viewModel.items.value;
 
     final table = FoxyDataTable<BriefCreatureEquipTemplateEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: items,
       columns: [
@@ -244,6 +246,7 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
               child: Text('复制'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: Icon(LucideIcons.trash, size: 16),
               onPressed: () {
                 viewModel.selectedKey.value = equip.key;

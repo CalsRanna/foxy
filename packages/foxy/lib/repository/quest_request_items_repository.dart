@@ -15,8 +15,7 @@ class QuestRequestItemsRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    await storeQuestRequestItems(copied);
-    return copied.id;
+    return storeQuestRequestItems(copied);
   }
 
   Future<int> countQuestRequestItems() {

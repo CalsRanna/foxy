@@ -43,7 +43,7 @@ class FeatureStateViewModel {
     try {
       allFeatures.value = await _repository.getFeatures();
     } catch (error) {
-      errorMessage.value = 'Failed to load feature modules: $error';
+      errorMessage.value = FoxyExceptions.message(error);
       rethrow;
     } finally {
       loading.value = false;
@@ -79,7 +79,7 @@ class FeatureStateViewModel {
       );
       allFeatures.value = nextFeatures;
     } catch (error) {
-      errorMessage.value = 'Failed to update favorite status: $error';
+      errorMessage.value = FoxyExceptions.message(error);
       rethrow;
     }
   }
@@ -106,7 +106,7 @@ class FeatureStateViewModel {
       );
       allFeatures.value = nextFeatures;
     } catch (error) {
-      errorMessage.value = 'Failed to update pinned status: $error';
+      errorMessage.value = FoxyExceptions.message(error);
       rethrow;
     }
   }

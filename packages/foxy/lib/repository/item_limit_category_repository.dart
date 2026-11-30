@@ -1,4 +1,5 @@
 import 'package:foxy/entity/item_limit_category_entity.dart';
+import 'package:foxy/infrastructure/database/mysql_error_util.dart';
 import 'package:foxy/infrastructure/database/parse_util.dart';
 import 'package:foxy/model/dbc/dbc_locale.dart';
 import 'package:foxy/repository/dbc_locale_repository_mixin.dart';
@@ -8,12 +9,14 @@ import 'package:laconic/laconic.dart';
 
 part 'item_limit_category_repository.g.dart';
 
+@FoxyRepository()
 @FoxyFilter.text('id')
 @FoxyFilter.text('name')
 class ItemLimitCategoryRepository
-    with RepositoryMixin, DbcLocaleRepositoryMixin {
-  static const _table = 'foxy.dbc_item_limit_category';
-
+    with
+        RepositoryMixin,
+        DbcLocaleRepositoryMixin,
+        _ItemLimitCategoryRepositoryMixin {
   @override
   String get dbcLocaleTableName => _table;
 
@@ -43,17 +46,6 @@ class ItemLimitCategoryRepository
         .map((row) => ItemLimitCategoryEntity.fromJson(row.toMap()))
         .toList();
   }
-
-  Future<List<DbcLocaleFieldValue>> getItemLimitCategoryLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-  ) => loadDbcLocaleField(id, field);
-
-  Future<void> saveItemLimitCategoryLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
 
   QueryBuilder _applyFilter(
     QueryBuilder builder,

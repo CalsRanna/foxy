@@ -87,7 +87,7 @@ void main() {
       1,
     ]);
     expect(vm.persistedKey.value, 2);
-    expect(events.last.log.module, 'spell_item_enchantment');
+    expect(events.last.log.module, 'dbc_spell_item_enchantment');
     expect(events.last.log.entityName, 'edited zhCN');
   });
 

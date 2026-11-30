@@ -149,6 +149,8 @@ class _CreatureTemplateResistanceViewState
     final items = viewModel.items.value;
 
     final table = FoxyDataTable<BriefCreatureTemplateResistanceEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: items,
       columns: [
@@ -200,6 +202,7 @@ class _CreatureTemplateResistanceViewState
               child: Text('复制'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: Icon(LucideIcons.trash, size: 16),
               onPressed: () {
                 viewModel.selectedKey.value = resistance.key;

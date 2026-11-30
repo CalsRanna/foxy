@@ -23,8 +23,7 @@ class TalentTabRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await _getNextId());
-    await storeTalentTab(copied);
-    return copied.id;
+    return storeTalentTab(copied);
   }
 
   Future<int> countTalentTabs({TalentTabFilter? filter}) {

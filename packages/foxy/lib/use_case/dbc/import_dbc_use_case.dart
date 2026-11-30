@@ -48,14 +48,10 @@ final class ImportDbcUseCase {
 
     final directory = input.directory.trim();
     if (directory.isEmpty) {
-      throw ArgumentError.value(
-        directory,
-        'directory',
-        'select the DBC file directory first',
-      );
+      throw ValidationException('select the DBC file directory first');
     }
     if (!await Directory(directory).exists()) {
-      throw FileSystemException('DBC directory does not exist', directory);
+      throw ValidationException('DBC directory does not exist: $directory');
     }
 
     final cancelGeneration = _cancelGeneration;

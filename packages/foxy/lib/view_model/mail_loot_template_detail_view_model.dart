@@ -29,11 +29,11 @@ class MailLootTemplateDetailViewModel
   @override
   Future<void> persist() => EntityWrittenEvent.capture(() async {
     if (submitting.value) throw BusyException('operation already in progress');
-    final candidate = _collectCandidate();
     final originalKey = persistedKey.value;
     submitting.value = true;
     errorMessage.value = null;
     try {
+      final candidate = _collectCandidate();
       final action = originalKey == null
           ? ActivityActionType.create
           : ActivityActionType.update;

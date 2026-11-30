@@ -21,8 +21,7 @@ class GameObjectArtKitRepository
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeGameObjectArtKit(copied);
-    return copied.id;
+    return storeGameObjectArtKit(copied);
   }
 
   Future<int> countGameObjectArtKits({GameObjectArtKitFilter? filter}) =>

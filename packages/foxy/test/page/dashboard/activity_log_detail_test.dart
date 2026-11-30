@@ -114,7 +114,7 @@ void main() {
       final rollbackRect = tester.getRect(rollbackButton);
       final closeRect = tester.getRect(closeButton);
       expect(rollbackRect.left, greaterThanOrEqualTo(exportRect.right));
-      expect(closeRect.left - rollbackRect.right, greaterThan(40));
+      expect(exportRect.left - closeRect.right, greaterThan(40));
 
       await tester.tap(find.text('关闭'));
       await tester.pumpAndSettle();

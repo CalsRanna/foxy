@@ -24,6 +24,7 @@ class CreatureTextLinkedListViewModel
   final selectedKey = signal<CreatureTextKey?>(null);
   final page = signal(1);
   final total = signal(0);
+  final queryVersion = signal(0);
   final loading = signal(false);
   final submitting = signal(false);
   final errorMessage = signal<String?>(null);
@@ -45,7 +46,7 @@ class CreatureTextLinkedListViewModel
         submitting.value = true;
         errorMessage.value = null;
         try {
-          final copiedKey = await _repository.copyCreatureText(key);
+          await _repository.copyCreatureText(key);
           if (token != _interactionToken || linkKey.value != link) return;
           try {
             EntityWrittenEvent.publish(
@@ -53,7 +54,7 @@ class CreatureTextLinkedListViewModel
               ActivityLogEntity(
                 module: 'creature_text',
                 actionType: ActivityActionType.copy,
-                entityName: copiedKey.toString(),
+                entityName: key.toString(),
                 createdAt: DateTime.now(),
               ),
             );
@@ -172,6 +173,7 @@ class CreatureTextLinkedListViewModel
   Future<void> paginate(int page) async {
     _interactionToken++;
     this.page.value = page;
+    queryVersion.value++;
     await _refresh();
   }
 
@@ -217,7 +219,10 @@ class CreatureTextLinkedListViewModel
 
   Future<void> setLinkKey(int linkKey) async {
     _interactionToken++;
-    if (this.linkKey.value != linkKey) page.value = 1;
+    if (this.linkKey.value != linkKey) {
+      page.value = 1;
+      queryVersion.value++;
+    }
     this.linkKey.value = linkKey;
     editingKey.value = null;
     selectedKey.value = null;
@@ -243,6 +248,7 @@ class CreatureTextLinkedListViewModel
         page: nextPage,
       );
       if (token != _refreshToken) return;
+      if (nextPage != currentPage) queryVersion.value++;
       page.value = nextPage;
       items.value = data;
       total.value = count;

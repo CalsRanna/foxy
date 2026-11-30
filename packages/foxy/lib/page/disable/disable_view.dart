@@ -65,8 +65,9 @@ class DisableView extends StatelessWidget {
                             child: flagOptions.isNotEmpty
                                 ? FoxyFlagPicker(
                                     title: '禁用标志',
-                                    controller:
-                                        viewModel.flagsController.flagController,
+                                    controller: viewModel
+                                        .flagsController
+                                        .flagController,
                                     flags: flagOptions,
                                     placeholder: 'flags',
                                   )

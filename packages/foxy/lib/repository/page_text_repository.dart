@@ -23,8 +23,7 @@ class PageTextRepository with RepositoryMixin, _PageTextRepositoryMixin {
     final nextId = await _getNextId();
     final copied = source.copyWith(id: nextId);
     await _validateNextPage(copied.id, copied.nextPageId);
-    await storePageText(copied);
-    return copied.id;
+    return storePageText(copied);
   }
 
   @override

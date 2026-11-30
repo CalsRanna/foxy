@@ -217,6 +217,8 @@ class _CreatureLootTemplateViewState extends State<CreatureLootTemplateView>
     final items = viewModel.items.value;
 
     final table = FoxyDataTable<BriefCreatureLootTemplateEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: items,
       columns: [
@@ -292,6 +294,7 @@ class _CreatureLootTemplateViewState extends State<CreatureLootTemplateView>
               child: Text('编辑'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: Icon(LucideIcons.trash, size: 16),
               onPressed: () {
                 viewModel.selectedKey.value = loot.key;

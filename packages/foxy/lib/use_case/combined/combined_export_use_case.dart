@@ -62,19 +62,11 @@ class CombinedExportUseCase {
     _cancelRequested = false;
     final dbcOutputDirectory = input.dbcOutputDirectory.trim();
     if (dbcOutputDirectory.isEmpty) {
-      throw ArgumentError.value(
-        dbcOutputDirectory,
-        'dbcOutputDirectory',
-        'select the DBC output directory first',
-      );
+      throw ValidationException('select the DBC output directory first');
     }
     final mpqFilePath = input.mpqFilePath.trim();
     if (mpqFilePath.isEmpty) {
-      throw ArgumentError.value(
-        mpqFilePath,
-        'mpqFilePath',
-        'select the MPQ output path first',
-      );
+      throw ValidationException('select the MPQ output path first');
     }
     if (!mpqFilePath.toLowerCase().endsWith('.mpq')) {
       throw ValidationException('the MPQ file name must end with .mpq');

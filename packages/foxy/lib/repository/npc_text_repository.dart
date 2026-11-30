@@ -22,8 +22,7 @@ class NpcTextRepository with RepositoryMixin, _NpcTextRepositoryMixin {
     final json = source.toJson();
     json['ID'] = await nextMaxPlusOne(_table, 'ID');
     final copied = NpcTextEntity.fromJson(json);
-    await storeNpcText(copied);
-    return copied.id;
+    return storeNpcText(copied);
   }
 
   @override

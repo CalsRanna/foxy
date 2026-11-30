@@ -146,6 +146,8 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
     final items = viewModel.items.value;
 
     final table = FoxyDataTable<BriefCreatureQuestItemEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: items,
       columns: [
@@ -202,6 +204,7 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
               child: Text('复制'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: Icon(LucideIcons.trash, size: 16),
               onPressed: () {
                 viewModel.selectedKey.value = questItem.key;

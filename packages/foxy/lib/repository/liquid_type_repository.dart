@@ -20,8 +20,7 @@ class LiquidTypeRepository with RepositoryMixin, _LiquidTypeRepositoryMixin {
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeLiquidType(copied);
-    return copied.id;
+    return storeLiquidType(copied);
   }
 
   Future<int> countLiquidTypes({LiquidTypeFilter? filter}) =>

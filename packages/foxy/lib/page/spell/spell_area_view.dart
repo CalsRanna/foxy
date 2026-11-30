@@ -221,6 +221,8 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
     final items = viewModel.items.value;
 
     final table = FoxyDataTable<BriefSpellAreaEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: items,
       columns: [
@@ -292,6 +294,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
               child: Text('复制'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: Icon(LucideIcons.trash, size: 16),
               onPressed: () => _destroy(viewModel.selectedKey.value!),
               child: Text('删除'),

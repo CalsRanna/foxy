@@ -21,8 +21,7 @@ class SpellGroupStackRuleRepository
     final copied = source.copyWith(
       groupId: await nextMaxPlusOne(_table, 'group_id'),
     );
-    await storeSpellGroupStackRule(copied);
-    return copied.groupId;
+    return storeSpellGroupStackRule(copied);
   }
 
   @override

@@ -15,8 +15,7 @@ class VehicleRepository with RepositoryMixin, _VehicleRepositoryMixin {
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    await storeVehicle(copied);
-    return copied.id;
+    return storeVehicle(copied);
   }
 
   Future<int> countVehicles({VehicleFilter? filter}) async {

@@ -26,8 +26,7 @@ class SpellRangeRepository
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeSpellRange(copied);
-    return copied.id;
+    return storeSpellRange(copied);
   }
 
   Future<int> countSpellRanges({SpellRangeFilter? filter}) async {

@@ -21,8 +21,7 @@ class CreatureImmunityRepository
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeCreatureImmunity(copied);
-    return copied.id;
+    return storeCreatureImmunity(copied);
   }
 
   Future<int> countCreatureImmunities({CreatureImmunityFilter? filter}) async {

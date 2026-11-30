@@ -9,7 +9,7 @@ class AgentException implements Exception {
   const AgentException(this.message);
 
   @override
-  String toString() => 'AgentException: $message';
+  String toString() => '$runtimeType: $message';
 }
 
 /// The provider answered with a non-200 status code.

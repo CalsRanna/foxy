@@ -18,8 +18,7 @@ class ItemVisualEffectRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    await storeItemVisualEffect(copied);
-    return copied.id;
+    return storeItemVisualEffect(copied);
   }
 
   Future<int> countItemVisualEffects({ItemVisualEffectFilter? filter}) async {

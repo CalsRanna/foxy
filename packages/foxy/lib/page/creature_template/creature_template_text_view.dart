@@ -252,6 +252,8 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
       ],
     );
     final table = FoxyDataTable<BriefCreatureTextEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: viewModel.items.value,
       columns: [

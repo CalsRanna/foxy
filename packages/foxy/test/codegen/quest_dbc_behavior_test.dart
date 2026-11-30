@@ -48,7 +48,7 @@ void main() {
     await vm.persist();
     expect(driver.updates.last, [..._editedRow('InfoName_lang').values, 1]);
     expect(vm.persistedKey.value, 2);
-    expect(events.last.log.module, 'quest_info');
+    expect(events.last.log.module, 'dbc_quest_info');
     expect(events.last.log.entityName, 'edited zhCN');
   });
 
@@ -74,7 +74,7 @@ void main() {
     await vm.persist();
     expect(driver.updates.last, [..._editedRow('SortName_lang').values, 1]);
     expect(vm.persistedKey.value, 2);
-    expect(events.last.log.module, 'quest_sort');
+    expect(events.last.log.module, 'dbc_quest_sort');
     expect(events.last.log.entityName, 'edited zhCN');
   });
 

@@ -21,8 +21,7 @@ class GameEventRepository with RepositoryMixin, _GameEventRepositoryMixin {
       throw const RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(eventEntry: await _nextEventEntry());
-    await storeGameEvent(copied);
-    return copied.eventEntry;
+    return storeGameEvent(copied);
   }
 
   @override
@@ -76,6 +75,13 @@ class GameEventRepository with RepositoryMixin, _GameEventRepositoryMixin {
     return next;
   }
 
+  static String _formatSqlTimestamp(DateTime dt) {
+    String pad2(int n) => n.toString().padLeft(2, '0');
+    String pad4(int n) => n.toString().padLeft(4, '0');
+    return '${pad4(dt.year)}-${pad2(dt.month)}-${pad2(dt.day)} '
+        '${pad2(dt.hour)}:${pad2(dt.minute)}:${pad2(dt.second)}';
+  }
+
   static String? _normalizeTimestamp(Object? value, String field) {
     if (value == null) return null;
     if (value is DateTime) return _formatSqlTimestamp(value);
@@ -89,12 +95,5 @@ class GameEventRepository with RepositoryMixin, _GameEventRepositoryMixin {
       return _formatSqlTimestamp(parsed);
     }
     throw ValidationException('$field must be a valid timestamp or empty');
-  }
-
-  static String _formatSqlTimestamp(DateTime dt) {
-    String pad2(int n) => n.toString().padLeft(2, '0');
-    String pad4(int n) => n.toString().padLeft(4, '0');
-    return '${pad4(dt.year)}-${pad2(dt.month)}-${pad2(dt.day)} '
-        '${pad2(dt.hour)}:${pad2(dt.minute)}:${pad2(dt.second)}';
   }
 }

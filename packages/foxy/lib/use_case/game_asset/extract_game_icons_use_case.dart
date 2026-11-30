@@ -94,14 +94,10 @@ final class ExtractGameIconsUseCase {
 
     final clientDir = input.clientDir.trim();
     if (clientDir.isEmpty) {
-      throw ArgumentError.value(
-        clientDir,
-        'clientDir',
-        'select the client directory first',
-      );
+      throw ValidationException('select the client directory first');
     }
     if (!await Directory(clientDir).exists()) {
-      throw FileSystemException('client directory does not exist', clientDir);
+      throw ValidationException('client directory does not exist: $clientDir');
     }
 
     final cancelGeneration = _cancelGeneration;

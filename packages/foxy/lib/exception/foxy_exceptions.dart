@@ -10,6 +10,10 @@ library;
 
 import 'dart:io';
 
+import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_game_file/foxy_game_file.dart';
+import 'package:laconic/laconic.dart';
+
 /// The same operation is already in progress (mutually exclusive
 /// operations such as commit/save/import/export).
 final class BusyException extends FoxyException {
@@ -72,6 +76,29 @@ abstract final class FoxyExceptions {
       UpdateErrorKind.fileSystem => '更新文件写入失败，请检查磁盘空间后重试',
       UpdateErrorKind.canceled => '更新已取消',
     },
+    AgentHttpException(:final statusCode) => switch (statusCode) {
+      401 || 403 => 'AI 模型鉴权失败，请检查 API Key 和权限配置',
+      404 => 'AI 模型接口或模型名称不存在，请检查服务商配置',
+      429 => 'AI 模型请求过于频繁或额度不足，请稍后重试',
+      >= 500 => 'AI 模型服务暂时不可用（HTTP $statusCode），请稍后重试',
+      _ => 'AI 模型请求失败（HTTP $statusCode），请检查配置后重试',
+    },
+    AgentException() => 'AI 助手调用失败，请检查网络和模型配置后重试',
+    DbcFileException() => 'DBC 文件格式或内容无效，请检查文件后重试',
+    LaconicException(:final driver, :final code) when driver == 'mysql' =>
+      switch (code) {
+        '1062' => '相同主键的记录已存在',
+        '1205' => '数据库等待锁超时，请稍后重试',
+        '1213' => '数据库发生并发锁冲突，请重试',
+        '1264' => '输入数值超出数据库字段允许范围，请检查后重试',
+        '1366' => '字段包含数据库不支持的字符编码，请检查后重试',
+        '1406' => '输入文本超过数据库字段最大长度，请缩短后重试',
+        '1451' => '该记录正被其他数据引用，无法删除或修改',
+        '1452' => '引用的关联记录不存在，请检查外键字段后重试',
+        '1044' || '1045' || '1142' => '数据库账号权限不足，请检查连接配置',
+        '2002' || '2003' || '2006' || '2013' => '数据库连接已断开或不可达，请检查数据库状态',
+        _ => '$error',
+      },
     // Internal encode/decode or argument errors and invariant violations:
     // semantically correct Dart core types.
     ArgumentError() => '输入或参数不合法，请检查后重试',

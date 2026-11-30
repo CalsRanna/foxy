@@ -49,6 +49,7 @@ class PlayerCreateInfoCastSpellRepository with RepositoryMixin {
     final deletedRows = await trackActivityWrite(
       _table,
       beforeKey: values,
+      binaryKeyColumns: const {'note'},
       write: () => laconic.affectingStatement(sql, values.values.toList()),
     );
     if (deletedRows == 0) {
@@ -114,10 +115,11 @@ class PlayerCreateInfoCastSpellRepository with RepositoryMixin {
   Future<void> storePlayerCreateInfoCastSpell(
     PlayerCreateInfoCastSpellEntity entity,
   ) async {
+    final json = prepareWriteJson(entity.toJson());
     await trackActivityWrite(
       _table,
       afterKey: activityKey(PlayerCreateInfoCastSpellKey.fromEntity(entity)),
-      write: () => laconic.table(_table).insert([entity.toJson()]),
+      write: () => laconic.table(_table).insert([json]),
     );
   }
 

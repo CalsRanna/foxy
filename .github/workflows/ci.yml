@@ -27,33 +27,27 @@ jobs:
         working-directory: packages/foxy
         run: flutter pub get
 
-      - name: Analyze
-        working-directory: packages/foxy
-        run: flutter analyze
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed packages
 
-      - name: Test
+      - name: Analyze workspace
+        run: dart analyze
+
+      - name: Test app package
         working-directory: packages/foxy
         run: flutter test
-
-      - name: Analyze widget package
-        working-directory: packages/foxy_widget
-        run: flutter analyze
 
       - name: Test widget package
         working-directory: packages/foxy_widget
         run: flutter test
 
-      - name: Analyze game definition package
-        working-directory: packages/foxy_game_definition
-        run: dart analyze
+      - name: Test agent package
+        working-directory: packages/foxy_agent
+        run: dart test
 
       - name: Test game definition package
         working-directory: packages/foxy_game_definition
         run: dart test
-
-      - name: Analyze game file package
-        working-directory: packages/foxy_game_file
-        run: dart analyze
 
       - name: Test game file package
         working-directory: packages/foxy_game_file

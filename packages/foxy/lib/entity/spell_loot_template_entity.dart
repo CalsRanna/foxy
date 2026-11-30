@@ -1,4 +1,6 @@
 import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/semantic_annotations.dart';
+import 'package:foxy_game_definition/foxy_game_definition.dart';
 
 part 'spell_loot_template_entity.g.dart';
 
@@ -6,9 +8,9 @@ part 'spell_loot_template_entity.g.dart';
 
 @FoxyBriefEntity()
 @FoxyBriefField.text('itemName')
-@FoxyBriefField.text('localeName')
-@FoxyBriefField.integer('quality')
-@FoxyBriefField.text('icon')
+@FoxyBriefField.text('itemLocaleName')
+@FoxyBriefField.integer('itemQuality')
+@FoxyBriefField.text('itemIcon')
 @FoxyFullEntity()
 class SpellLootTemplateEntity with _SpellLootTemplateEntityMixin {
   @FoxyBriefField()
@@ -29,8 +31,9 @@ class SpellLootTemplateEntity with _SpellLootTemplateEntityMixin {
 
   @FoxyBriefField()
   @FoxyFullField('QuestRequired')
-  final int questRequired;
+  final bool questRequired;
 
+  @FoxyFieldMeaning.flags('掉落模式', flags: CreatureFlags.lootModeFlagOptions)
   @FoxyBriefField()
   @FoxyFullField('LootMode')
   final int lootMode;
@@ -56,7 +59,7 @@ class SpellLootTemplateEntity with _SpellLootTemplateEntityMixin {
     this.item = 0,
     this.reference = 0,
     this.chance = 100.0,
-    this.questRequired = 0,
+    this.questRequired = false,
     this.lootMode = 1,
     this.groupId = 0,
     this.minCount = 1,
@@ -69,5 +72,6 @@ class SpellLootTemplateEntity with _SpellLootTemplateEntityMixin {
 }
 
 extension BriefSpellLootTemplateEntityDisplay on BriefSpellLootTemplateEntity {
-  String get displayName => localeName.isNotEmpty ? localeName : itemName;
+  String get displayName =>
+      itemLocaleName.isNotEmpty ? itemLocaleName : itemName;
 }

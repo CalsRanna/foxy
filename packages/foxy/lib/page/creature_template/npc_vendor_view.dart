@@ -165,6 +165,8 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
       ],
     );
     final table = FoxyDataTable<BriefNpcVendorEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: items,
       columns: [
@@ -229,6 +231,7 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
               child: const Text('编辑'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: const Icon(LucideIcons.trash, size: 16),
               onPressed: () => _destroy(viewModel.selectedKey.value!),
               child: const Text('删除'),

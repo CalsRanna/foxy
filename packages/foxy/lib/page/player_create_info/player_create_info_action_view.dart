@@ -200,6 +200,8 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
     final actions = viewModel.items.value;
 
     return FoxyDataTable<BriefPlayerCreateInfoActionEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: actions,
       columns: [
@@ -238,6 +240,7 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
               child: Text('编辑'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: Icon(LucideIcons.trash, size: 16),
               onPressed: () => _destroy(item.key),
               child: Text('删除'),

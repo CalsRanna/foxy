@@ -16,8 +16,7 @@ class CreatureMovementInfoRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    await storeCreatureMovementInfo(copied);
-    return copied.id;
+    return storeCreatureMovementInfo(copied);
   }
 
   Future<int> countCreatureMovementInfos({

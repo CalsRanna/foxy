@@ -24,8 +24,7 @@ class ItemSetRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await _getNextId());
-    await storeItemSet(copied);
-    return copied.id;
+    return storeItemSet(copied);
   }
 
   @override

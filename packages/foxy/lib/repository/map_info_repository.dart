@@ -26,8 +26,7 @@ class MapInfoRepository
       ...source.toJson(),
       'ID': await nextMaxPlusOne(_table, 'ID'),
     });
-    await storeMapInfo(copied);
-    return copied.id;
+    return storeMapInfo(copied);
   }
 
   Future<int> countMapInfos({

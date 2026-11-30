@@ -19,8 +19,7 @@ class QuestTemplateRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    await storeQuestTemplate(copied);
-    return copied.id;
+    return storeQuestTemplate(copied);
   }
 
   @override

@@ -24,6 +24,7 @@ class GossipMenuOptionLinkedListViewModel with FieldControllerMixin {
   final selectedKey = signal<GossipMenuOptionKey?>(null);
   final page = signal(1);
   final total = signal(0);
+  final queryVersion = signal(0);
   final loading = signal(false);
   final submitting = signal(false);
   final errorMessage = signal<String?>(null);
@@ -181,6 +182,7 @@ class GossipMenuOptionLinkedListViewModel with FieldControllerMixin {
   Future<void> paginate(int page) async {
     _interactionToken++;
     this.page.value = page;
+    queryVersion.value++;
     await _refresh();
   }
 
@@ -219,7 +221,10 @@ class GossipMenuOptionLinkedListViewModel with FieldControllerMixin {
 
   Future<void> setLinkKey(int linkKey) async {
     _interactionToken++;
-    if (this.linkKey.value != linkKey) page.value = 1;
+    if (this.linkKey.value != linkKey) {
+      page.value = 1;
+      queryVersion.value++;
+    }
     this.linkKey.value = linkKey;
     _clearEditingState();
     _applyCandidate(GossipMenuOptionEntity(menuId: linkKey));
@@ -272,7 +277,7 @@ class GossipMenuOptionLinkedListViewModel with FieldControllerMixin {
     final log = ActivityLogEntity(
       module: 'gossip_menu_option',
       actionType: action,
-      entityName: key.toString(),
+      entityName: 'GossipMenuOption ${key.menuId}/${key.optionId}',
       createdAt: DateTime.now(),
     );
     EntityWrittenEvent.publish(GetIt.instance.get<EventBus>(), log);
@@ -296,6 +301,7 @@ class GossipMenuOptionLinkedListViewModel with FieldControllerMixin {
         page: nextPage,
       );
       if (token != _refreshToken) return;
+      if (nextPage != currentPage) queryVersion.value++;
       page.value = nextPage;
       items.value = data;
       total.value = count;

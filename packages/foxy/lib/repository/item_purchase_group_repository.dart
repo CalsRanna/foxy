@@ -26,8 +26,7 @@ class ItemPurchaseGroupRepository
       throw RecordNotFoundException('record not found');
     }
     final candidate = source.copyWith(id: await _getNextId());
-    await storeItemPurchaseGroup(candidate);
-    return candidate.id;
+    return storeItemPurchaseGroup(candidate);
   }
 
   Future<int> countItemPurchaseGroups({ItemPurchaseGroupFilter? filter}) {

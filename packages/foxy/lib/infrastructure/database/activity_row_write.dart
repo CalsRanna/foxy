@@ -1,4 +1,5 @@
 import 'package:foxy/infrastructure/database/database_transaction.dart';
+import 'package:foxy/infrastructure/database/mysql_error_util.dart';
 import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/model/activity_log_details.dart';
 import 'package:laconic/laconic.dart';
@@ -99,7 +100,7 @@ final class ActivityRowWrite {
       );
       return rows.firstOrNull?.toMap();
     } on LaconicException catch (error) {
-      if (error.code == '1213' || error.code == '1205') rethrow;
+      if (MysqlErrorUtil.isRetryableLockError(error)) rethrow;
       LoggerUtil.instance.e(
         'Failed to read activity log changes',
         error: error,

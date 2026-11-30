@@ -72,7 +72,7 @@ void main() {
         'AreaName_lang_${locale.code}': 'edited ${locale.code}',
     });
     expect(vm.persistedKey.value, 2);
-    expect(events.last.log.module, 'area_table');
+    expect(events.last.log.module, 'dbc_area_table');
     expect(events.last.log.entityName, 'edited zhCN');
   });
 

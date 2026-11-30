@@ -46,10 +46,14 @@ class GameObjectTemplateDetailViewModel
   /// Currently selected GameObject type; drives the Data0..Data23 edit
   /// specs
   final selectedType = signal(0);
+  bool _listenersWired = false;
 
   @override
   void dispose() {
-    typeController.removeListener(_onTypeChanged);
+    if (_listenersWired) {
+      typeController.removeListener(_onTypeChanged);
+      _listenersWired = false;
+    }
     disposeControllers();
   }
 
@@ -57,7 +61,10 @@ class GameObjectTemplateDetailViewModel
   Future<void> initSignals({int? key}) async {
     loading.value = true;
     errorMessage.value = null;
-    typeController.addListener(_onTypeChanged);
+    if (!_listenersWired) {
+      typeController.addListener(_onTypeChanged);
+      _listenersWired = true;
+    }
     try {
       if (key == null) {
         final blank = await _repository.createGameObjectTemplate();
@@ -86,6 +93,12 @@ class GameObjectTemplateDetailViewModel
     } finally {
       loading.value = false;
     }
+  }
+
+  @override
+  void _afterApplyCandidate(GameObjectTemplateEntity gameObjectTemplate) {
+    selectedType.value = gameObjectTemplate.type;
+    _refreshDataFieldEditors();
   }
 
   void _onTypeChanged() {

@@ -33,6 +33,7 @@ class DashboardReadViewModel {
   void dispose() {
     _refreshToken++;
     _activitySub?.cancel();
+    _activitySub = null;
   }
 
   Future<void> initSignals() async {

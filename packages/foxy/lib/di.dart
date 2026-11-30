@@ -814,6 +814,7 @@ class DI {
     _instance.registerLazySingleton(
       () => ApplyDatabaseLocaleChangesUseCase(
         transaction: _instance.get<DatabaseTransaction>(),
+        eventBus: _instance.get<EventBus>(),
       ),
     );
     _instance.registerLazySingleton(

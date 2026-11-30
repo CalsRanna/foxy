@@ -16,8 +16,7 @@ class GemPropertyRepository with RepositoryMixin, _GemPropertyRepositoryMixin {
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await _getNextId());
-    await storeGemProperty(copied);
-    return copied.id;
+    return storeGemProperty(copied);
   }
 
   @override

@@ -17,8 +17,7 @@ class SpellIconRepository with RepositoryMixin, _SpellIconRepositoryMixin {
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    await storeSpellIcon(copied);
-    return copied.id;
+    return storeSpellIcon(copied);
   }
 
   Future<int> countSpellIcons({SpellIconFilter? filter}) async {

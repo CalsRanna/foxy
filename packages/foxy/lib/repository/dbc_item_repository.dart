@@ -28,8 +28,7 @@ class DbcItemRepository with RepositoryMixin, _DbcItemRepositoryMixin {
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    await storeDbcItem(copied);
-    return copied.id;
+    return storeDbcItem(copied);
   }
 
   Future<int> countDbcItems({DbcItemFilter? filter}) =>

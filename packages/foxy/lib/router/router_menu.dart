@@ -42,7 +42,7 @@ enum RouterMenu {
   disenchantLootTemplate(label: '分解掉落列表', icon: LucideIcons.flame),
   itemEnchantmentTemplate(label: '随机附魔列表', icon: LucideIcons.wandSparkles),
   npcText(label: 'NPC 文本列表', icon: LucideIcons.messageSquareText),
-  emoteTextData(label: '表情文本列表', icon: LucideIcons.messageSquareQuote),
+  emoteTextData(label: '表情文本数据列表', icon: LucideIcons.messageSquareQuote),
   broadcastText(label: '广播文本列表', icon: LucideIcons.megaphone),
   creatureText(label: '生物台词列表', icon: LucideIcons.messagesSquare),
   itemRandomProperties(label: '随机属性列表', icon: LucideIcons.shuffle),

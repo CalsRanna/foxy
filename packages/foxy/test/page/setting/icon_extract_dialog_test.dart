@@ -107,6 +107,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(message), findsOneWidget);
     expect(find.text('重试').hitTestable(), findsOneWidget);
+    final dialogFrame = find
+        .descendant(
+          of: find.byType(ShadDialog),
+          matching: find.byType(ConstrainedBox),
+        )
+        .first;
+    expect(tester.getSize(dialogFrame).width, 480.0);
 
     await tester.tap(find.text('确定'));
     await tester.pumpAndSettle();

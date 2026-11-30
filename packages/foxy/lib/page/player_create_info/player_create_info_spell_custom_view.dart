@@ -103,6 +103,8 @@ class _PlayerCreateInfoSpellCustomViewState
   Widget _buildTable() {
     final spells = viewModel.items.value;
     return FoxyDataTable<BriefPlayerCreateInfoSpellCustomEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: spells,
       columns: [
@@ -142,6 +144,7 @@ class _PlayerCreateInfoSpellCustomViewState
               child: const Text('编辑'),
             ),
             ShadContextMenuItem(
+              enabled: !viewModel.submitting.value,
               leading: const Icon(LucideIcons.trash, size: 16),
               onPressed: () => _destroy(item.key),
               child: const Text('删除'),

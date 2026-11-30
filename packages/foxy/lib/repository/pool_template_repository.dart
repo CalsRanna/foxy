@@ -21,8 +21,7 @@ class PoolTemplateRepository
     final copied = source.copyWith(
       entry: await nextMaxPlusOne(_table, 'entry'),
     );
-    await storePoolTemplate(copied);
-    return copied.entry;
+    return storePoolTemplate(copied);
   }
 
   @override

@@ -17,8 +17,7 @@ class ScalingStatDistributionRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await _getNextId());
-    await storeScalingStatDistribution(copied);
-    return copied.id;
+    return storeScalingStatDistribution(copied);
   }
 
   @override

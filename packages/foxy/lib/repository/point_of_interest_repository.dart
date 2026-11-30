@@ -20,8 +20,7 @@ class PointOfInterestRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    await storePointOfInterest(copied);
-    return copied.id;
+    return storePointOfInterest(copied);
   }
 
   Future<int> countPointsOfInterest({PointOfInterestFilter? filter}) async {

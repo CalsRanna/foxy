@@ -274,6 +274,8 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
       ],
     );
     final table = FoxyDataTable<BriefAchievementCriteriaEntity>(
+      queryVersion: viewModel.queryVersion.value,
+      loading: viewModel.loading.value,
       shrinkWrap: true,
       rows: viewModel.items.value,
       columns: [

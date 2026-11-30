@@ -26,8 +26,7 @@ class CurrencyCategoryRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await _getNextId());
-    await storeCurrencyCategory(copied);
-    return copied.id;
+    return storeCurrencyCategory(copied);
   }
 
   Future<int> countCurrencyCategories({CurrencyCategoryFilter? filter}) {

@@ -20,8 +20,7 @@ class TrainerRepository with RepositoryMixin, _TrainerRepositoryMixin {
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'Id'));
-    await storeTrainer(copied);
-    return copied.id;
+    return storeTrainer(copied);
   }
 
   @override

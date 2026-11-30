@@ -397,9 +397,9 @@ void main() {
       final indicator = find.byType(CircularProgressIndicator);
       final details = find.text('检查表结构', findRichText: true);
       expect(thinking, findsOneWidget);
-      final titleColor = ShadTheme.of(
-        tester.element(thinking),
-      ).colorScheme.mutedForeground;
+      final titleColor = ShadTheme.of(tester.element(thinking))
+          .colorScheme
+          .mutedForeground;
       expect(tester.widget<Text>(thinking).style?.color, titleColor);
       expect(find.byIcon(LucideIcons.chevronDown), findsNothing);
       expect(indicator, findsOneWidget);

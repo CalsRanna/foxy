@@ -19,8 +19,7 @@ class GlyphPropertyRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await _getNextId());
-    await storeGlyphProperty(copied);
-    return copied.id;
+    return storeGlyphProperty(copied);
   }
 
   @override
