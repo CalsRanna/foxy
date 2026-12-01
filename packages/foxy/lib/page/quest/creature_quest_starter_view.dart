@@ -59,38 +59,35 @@ class _CreatureQuestStarterViewState extends State<CreatureQuestStarterView>
   }
 
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '生物编号',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.creatureTemplate,
-                    controller: viewModel.idController,
-                    placeholder: 'CreatureId',
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '生物编号',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.creatureTemplate,
+                  controller: viewModel.idController,
+                  placeholder: 'CreatureId',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '任务编号',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.questController,
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '任务编号',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.questController,
                 ),
               ),
-              const Expanded(child: SizedBox()),
-            ],
-          ),
-        ],
-      ),
+            ),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+      ],
     );
   }
 

@@ -1282,7 +1282,6 @@ class FoxyEntityPickerDelegates {
         errorLabel: '搜索阵营模板失败',
         filters: const [
           FoxyEntityPickerFilter('模板 ID'),
-          FoxyEntityPickerFilter('阵营 ID'),
           FoxyEntityPickerFilter('阵营名称'),
         ],
         columns: [
@@ -1312,20 +1311,12 @@ class FoxyEntityPickerDelegates {
             .get<DbcFactionTemplateRepository>()
             .getBriefDbcFactionTemplates(
               page: page,
-              filter: DbcFactionTemplateFilter(
-                id: v[0],
-                faction: v[1],
-                name: v[2],
-              ),
+              filter: DbcFactionTemplateFilter(id: v[0], name: v[1]),
             ),
         count: (v) => GetIt.instance
             .get<DbcFactionTemplateRepository>()
             .countDbcFactionTemplates(
-              filter: DbcFactionTemplateFilter(
-                id: v[0],
-                faction: v[1],
-                name: v[2],
-              ),
+              filter: DbcFactionTemplateFilter(id: v[0], name: v[1]),
             ),
       );
 

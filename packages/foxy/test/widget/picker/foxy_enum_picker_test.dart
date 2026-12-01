@@ -144,12 +144,13 @@ void main() {
       await _open(tester);
 
       await tester.enterText(_search, '香蕉');
+      await tester.tap(find.widgetWithText(ShadButton, '查询'));
       await tester.pumpAndSettle();
       expect(_confirmButton(tester).enabled, isFalse);
       await tester.tap(find.text('确定'), warnIfMissed: false);
       expect(find.byType(ShadDialog), findsOneWidget);
 
-      await tester.enterText(_search, '');
+      await tester.tap(find.widgetWithText(ShadButton, '重置'));
       await tester.pumpAndSettle();
       expect(_selectedRadioValues(tester), isEmpty);
       expect(_confirmButton(tester).enabled, isFalse);
@@ -208,13 +209,16 @@ void main() {
       await _pumpPicker(tester, controller);
       await _open(tester);
       await tester.enterText(_search, ' 香 ');
+      await tester.tap(find.widgetWithText(ShadButton, '查询'));
       await tester.pumpAndSettle();
       expect(find.text('香蕉'), findsOneWidget);
       expect(find.text('菠萝'), findsNothing);
       await tester.enterText(_search, '21');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pumpAndSettle();
       expect(find.text('香蕉'), findsOneWidget);
       await tester.enterText(_search, '999');
+      await tester.tap(find.widgetWithText(ShadButton, '查询'));
       await tester.pumpAndSettle();
       expect(find.text('无匹配选项'), findsOneWidget);
       expect(_confirmButton(tester).enabled, isFalse);
@@ -228,8 +232,12 @@ void main() {
       );
       await tester.tap(clearButton);
       await tester.pumpAndSettle();
+      expect(tester.widget<EditableText>(_search).controller.text, isEmpty);
+      await tester.tap(find.widgetWithText(ShadButton, '重置'));
+      await tester.pumpAndSettle();
       expect(find.text('菠萝'), findsOneWidget);
       await tester.enterText(_search, '香蕉');
+      await tester.tap(find.widgetWithText(ShadButton, '查询'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('香蕉').last);
       await tester.pump();
@@ -275,8 +283,16 @@ void main() {
     );
     await _open(tester);
     await tester.enterText(_search, 'b');
+    await tester.tap(find.widgetWithText(ShadButton, '查询'));
     await tester.pumpAndSettle();
     expect(find.text('Beta'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(FoxyDataTable<MapEntry<String, String>>),
+        matching: find.text('Alpha'),
+      ),
+      findsNothing,
+    );
     await tester.tap(find.text('Beta'));
     await tester.pump();
     await tester.tap(find.text('确定'));

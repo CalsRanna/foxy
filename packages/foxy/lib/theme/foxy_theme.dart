@@ -237,6 +237,8 @@ abstract final class FoxyTheme {
       ),
       primaryDialogTheme: ShadDialogTheme(
         backgroundColor: colorScheme.card,
+        padding: const EdgeInsets.all(24),
+        gap: 8,
         actionsAxis: Axis.horizontal,
         actionsMainAxisSize: MainAxisSize.max,
         actionsMainAxisAlignment: MainAxisAlignment.end,
@@ -245,6 +247,8 @@ abstract final class FoxyTheme {
       ),
       alertDialogTheme: ShadDialogTheme(
         backgroundColor: colorScheme.card,
+        padding: const EdgeInsets.all(24),
+        gap: 8,
         actionsAxis: Axis.horizontal,
         actionsMainAxisSize: MainAxisSize.max,
         actionsMainAxisAlignment: MainAxisAlignment.end,

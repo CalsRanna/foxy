@@ -62,64 +62,61 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
 
   /// Dialog form (vertical layout)
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: [
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '生物ID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.creatureIDController,
-                    placeholder: 'CreatureID',
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
+      children: [
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '生物ID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.creatureIDController,
+                  placeholder: 'CreatureID',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '索引',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.indexController,
-                    placeholder: 'Index',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '索引',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.indexController,
+                  placeholder: 'Index',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '技能',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.spell,
-                    controller: viewModel.spellController,
-                    placeholder: 'Spell',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '技能',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.spell,
+                  controller: viewModel.spellController,
+                  placeholder: 'Spell',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '验证版本',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.verifiedBuildController,
-                    placeholder: 'VerifiedBuild',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '验证版本',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.verifiedBuildController,
+                  placeholder: 'VerifiedBuild',
                 ),
               ),
-              const Expanded(child: SizedBox()),
-              const Expanded(child: SizedBox()),
-            ],
-          ),
-        ],
-      ),
+            ),
+            const Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+      ],
     );
   }
 

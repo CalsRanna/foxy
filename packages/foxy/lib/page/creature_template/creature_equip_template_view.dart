@@ -63,82 +63,79 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
 
   /// Dialog form (vertical layout)
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: [
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '生物ID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.creatureIDController,
-                    placeholder: 'CreatureID',
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
+      children: [
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '生物ID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.creatureIDController,
+                  placeholder: 'CreatureID',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '模板ID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.idController,
-                    placeholder: 'ID',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '模板ID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.idController,
+                  placeholder: 'ID',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '主手武器',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.handEquippableDbcItem,
-                    controller: viewModel.itemID1Controller,
-                    placeholder: 'ItemID1',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '主手武器',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.handEquippableDbcItem,
+                  controller: viewModel.itemID1Controller,
+                  placeholder: 'ItemID1',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '副手武器',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.handEquippableDbcItem,
-                    controller: viewModel.itemID2Controller,
-                    placeholder: 'ItemID2',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '副手武器',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.handEquippableDbcItem,
+                  controller: viewModel.itemID2Controller,
+                  placeholder: 'ItemID2',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '远程武器',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.handEquippableDbcItem,
-                    controller: viewModel.itemID3Controller,
-                    placeholder: 'ItemID3',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '远程武器',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.handEquippableDbcItem,
+                  controller: viewModel.itemID3Controller,
+                  placeholder: 'ItemID3',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '验证版本',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.verifiedBuildController,
-                    placeholder: 'VerifiedBuild',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '验证版本',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.verifiedBuildController,
+                  placeholder: 'VerifiedBuild',
                 ),
               ),
-            ],
-          ),
-        ],
-      ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 

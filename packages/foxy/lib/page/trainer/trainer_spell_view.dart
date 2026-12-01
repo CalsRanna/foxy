@@ -3,6 +3,7 @@ import 'package:foxy/entity/npc_trainer_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/view_model/npc_trainer_linked_list_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:foxy/widget/dialog/foxy_form_dialog.dart';
 import 'package:foxy/widget/form/foxy_number_input.dart';
 import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
@@ -57,133 +58,130 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
   }
 
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: [
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '训练师 ID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.trainerIdController,
-                    placeholder: 'TrainerId',
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
+      children: [
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '训练师 ID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.trainerIdController,
+                  placeholder: 'TrainerId',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '技能',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.spell,
-                    controller: viewModel.spellIdController,
-                    placeholder: 'SpellId',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '技能',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.spell,
+                  controller: viewModel.spellIdController,
+                  placeholder: 'SpellId',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '金币花费',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.moneyCostController,
-                    placeholder: 'MoneyCost',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '金币花费',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.moneyCostController,
+                  placeholder: 'MoneyCost',
                 ),
               ),
-            ],
-          ),
-          const Text('需求条件'),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '需要专业技能',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.skillLine,
-                    controller: viewModel.reqSkillLineController,
-                    placeholder: 'ReqSkillLine',
-                  ),
+            ),
+          ],
+        ),
+        FoxyDialog.sectionTitle(context, '需求条件'),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '需要专业技能',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.skillLine,
+                  controller: viewModel.reqSkillLineController,
+                  placeholder: 'ReqSkillLine',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '需要技能等级',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.reqSkillRankController,
-                    placeholder: 'ReqSkillRank',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '需要技能等级',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.reqSkillRankController,
+                  placeholder: 'ReqSkillRank',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '前置技能 1',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.spell,
-                    controller: viewModel.reqAbility1Controller,
-                    placeholder: 'ReqAbility1',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '前置技能 1',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.spell,
+                  controller: viewModel.reqAbility1Controller,
+                  placeholder: 'ReqAbility1',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '前置技能 2',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.spell,
-                    controller: viewModel.reqAbility2Controller,
-                    placeholder: 'ReqAbility2',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '前置技能 2',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.spell,
+                  controller: viewModel.reqAbility2Controller,
+                  placeholder: 'ReqAbility2',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '前置技能 3',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.spell,
-                    controller: viewModel.reqAbility3Controller,
-                    placeholder: 'ReqAbility3',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '前置技能 3',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.spell,
+                  controller: viewModel.reqAbility3Controller,
+                  placeholder: 'ReqAbility3',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '需要等级',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.reqLevelController,
-                    placeholder: 'ReqLevel',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '需要等级',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.reqLevelController,
+                  placeholder: 'ReqLevel',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '验证版本',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.verifiedBuildController,
-                    placeholder: 'VerifiedBuild',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '验证版本',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.verifiedBuildController,
+                  placeholder: 'VerifiedBuild',
                 ),
               ),
-              const Expanded(child: SizedBox()),
-              const Expanded(child: SizedBox()),
-            ],
-          ),
-        ],
-      ),
+            ),
+            const Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+      ],
     );
   }
 

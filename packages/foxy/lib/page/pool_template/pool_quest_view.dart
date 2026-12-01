@@ -57,48 +57,45 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
   }
 
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: [
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '任务',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.questTemplate,
-                    controller: viewModel.entryController,
-                    placeholder: 'entry',
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
+      children: [
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '任务',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.questTemplate,
+                  controller: viewModel.entryController,
+                  placeholder: 'entry',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '刷新池 ID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.poolEntryController,
-                    placeholder: 'pool_entry',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '刷新池 ID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.poolEntryController,
+                  placeholder: 'pool_entry',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '描述',
-                  child: FoxyStringInput(
-                    controller: viewModel.descriptionController,
-                    placeholder: 'description',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '描述',
+                child: FoxyStringInput(
+                  controller: viewModel.descriptionController,
+                  placeholder: 'description',
                 ),
               ),
-            ],
-          ),
-        ],
-      ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 

@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
 /// Uniform shell for business form dialogs (sub-table create/edit).
 ///
-/// Every sub-table dialog previously hand-rolled a [ShadDialog] with
-/// `titlePinned`, `descriptionPinned` and `DialogUtil.constraints` — this
-/// widget keeps those three behaviors in one place. Use it as the
-/// `builder` result of [DialogUtil.show].
+/// Thin specialization of [FoxyDialog] that pairs standard form dialog layout
+/// with [saveActions]. Use it as the `builder` result of [DialogUtil.show].
 class FoxyFormDialog extends StatelessWidget {
   final String title;
   final String? description;
@@ -33,15 +32,9 @@ class FoxyFormDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ShadDialog(
-      title: Text(title),
-      description: description != null ? Text(description!) : null,
-      titlePinned: true,
-      descriptionPinned: true,
-      constraints: DialogUtil.constraints(context),
-      actionsAxis: Axis.horizontal,
-      actionsMainAxisSize: MainAxisSize.max,
-      expandActionsWhenTiny: false,
+    return FoxyDialog(
+      title: title,
+      description: description,
       actions: actions,
       child: child,
     );

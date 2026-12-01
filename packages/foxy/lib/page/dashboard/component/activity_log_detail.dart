@@ -7,6 +7,7 @@ import 'package:foxy/page/dashboard/component/activity_log_presentation.dart';
 import 'package:foxy/page/dashboard/component/activity_sql_export_dialog.dart';
 import 'package:foxy/use_case/activity_log/rollback_activity_log_use_case.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -53,19 +54,9 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
       child: Text(_rollingBack ? '撤销中…' : '撤销变更'),
     );
 
-    return ShadDialog(
-      constraints: DialogUtil.constraints(context),
-      title: Text(
-        '${activity.actionType.label} $entityName',
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-      ),
-      description: Text(_descriptionText()),
-      titlePinned: true,
-      descriptionPinned: true,
-      actionsAxis: Axis.horizontal,
-      actionsMainAxisSize: MainAxisSize.max,
-      expandActionsWhenTiny: false,
+    return FoxyDialog(
+      title: '${activity.actionType.label} $entityName',
+      description: _descriptionText(),
       actions: [
         if (rows.isNotEmpty) ...[
           ShadButton.outline(
@@ -89,33 +80,30 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
           ),
       ],
       child: SelectionArea(
-        child: Padding(
-          padding: const EdgeInsets.only(top: 4),
-          child: Column(
-            spacing: 16,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (source != null) _CopySourceRow(sourceKey: source),
-              if (rows.isEmpty)
-                const _EmptyDetailState()
-              else
-                ...rows.map(
-                  (row) => _RowSection(
-                    row: row,
-                    showTableLabel:
-                        rows.length > 1 ||
-                        ActivityLogPresentation.tableDisplayName(row.table) !=
-                            ActivityLogPresentation.tableDisplayName(
-                              activity.module,
-                            ),
-                    showRowAction:
-                        rows.length > 1 ||
-                        ActivityLogDetail._rowActionLabel(row) !=
-                            activity.actionType.label,
-                  ),
+        child: Column(
+          spacing: 16,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (source != null) _CopySourceRow(sourceKey: source),
+            if (rows.isEmpty)
+              const _EmptyDetailState()
+            else
+              ...rows.map(
+                (row) => _RowSection(
+                  row: row,
+                  showTableLabel:
+                      rows.length > 1 ||
+                      ActivityLogPresentation.tableDisplayName(row.table) !=
+                          ActivityLogPresentation.tableDisplayName(
+                            activity.module,
+                          ),
+                  showRowAction:
+                      rows.length > 1 ||
+                      ActivityLogDetail._rowActionLabel(row) !=
+                          activity.actionType.label,
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
     );

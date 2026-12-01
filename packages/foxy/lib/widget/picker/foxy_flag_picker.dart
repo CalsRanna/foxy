@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -72,18 +73,13 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
     final flags = widget.flags;
     final visibleFlags = _visibleFlags;
 
-    return ShadDialog(
+    return FoxyDialog(
       scrollable: false,
-      constraints: DialogUtil.constraints(context),
-      title: Text(widget.title),
-      description: Text('当前值：$_currentValue  |  已选：$_selectedCount 项'),
-      actionsAxis: Axis.horizontal,
-      actionsMainAxisSize: MainAxisSize.max,
-      expandActionsWhenTiny: false,
+      title: widget.title,
+      description: '当前值：$_currentValue  |  已选：$_selectedCount 项',
       actions: [
         ShadButton.outline(
           onPressed: _selectedCount == flags.length ? _selectNone : _selectAll,
@@ -103,34 +99,17 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
         mainAxisSize: MainAxisSize.min,
         spacing: 8,
         children: [
-          ValueListenableBuilder<TextEditingValue>(
-            valueListenable: _searchController,
-            builder: (context, value, _) {
-              return ShadInput(
+          FoxyDialog.filterBar(
+            fields: [
+              FoxyDialog.filterInput(
                 controller: _searchController,
                 autofocus: true,
-                placeholder: const Text('搜索标志名称或值'),
-                leading: Icon(
-                  LucideIcons.search,
-                  size: 14,
-                  color: colors.mutedForeground,
-                ),
-                trailing: value.text.isEmpty
-                    ? null
-                    : ShadButton.ghost(
-                        height: 20,
-                        width: 20,
-                        padding: EdgeInsets.zero,
-                        onPressed: _clearQuery,
-                        child: Icon(
-                          LucideIcons.x,
-                          size: 12,
-                          color: colors.mutedForeground,
-                        ),
-                      ),
-                onChanged: _onQueryChanged,
-              );
-            },
+                placeholder: '标志名称或值',
+                onSubmitted: _doSearch,
+              ),
+            ],
+            onSearch: _doSearch,
+            onReset: _reset,
           ),
           Flexible(
             child: SizedBox(
@@ -189,16 +168,16 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
     _currentValue = widget.initialValue;
   }
 
-  void _clearQuery() {
-    _searchController.clear();
-    _onQueryChanged('');
-  }
-
-  void _onQueryChanged(String value) {
+  void _doSearch() {
     setState(() {
-      _query = value;
+      _query = _searchController.text;
       _queryVersion++;
     });
+  }
+
+  void _reset() {
+    _searchController.clear();
+    _doSearch();
   }
 
   void _selectAll() {

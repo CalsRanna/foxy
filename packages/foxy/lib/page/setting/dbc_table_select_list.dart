@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/page/setting/dbc_export_table_row.dart';
 import 'package:foxy/view_model/workflow/dbc_export_item.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Table-picker list shared by the DBC-export and MPQ-export dialogs:
@@ -28,17 +29,18 @@ class DbcTableSelectList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
-    return Container(
+    final headerStyle = TextStyle(
+      color: theme.colorScheme.mutedForeground,
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+    );
+    return FoxyDialog.panel(
+      context,
       height: DialogUtil.listHeight(
         totalCount ?? items.length,
         rowHeight: 37,
         headerHeight: 34,
       ),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: theme.colorScheme.border),
-      ),
-      clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
           Container(
@@ -53,24 +55,13 @@ class DbcTableSelectList extends StatelessWidget {
               children: [
                 // Matches checkbox outer width (16 + 2px border) + row spacing (10).
                 const SizedBox(width: 28),
-                Expanded(
-                  child: Text(
-                    '文件',
-                    style: theme.textTheme.muted.copyWith(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
+                Expanded(child: Text('文件', style: headerStyle)),
                 SizedBox(
                   width: 96,
                   child: Text(
                     '记录数',
                     textAlign: TextAlign.end,
-                    style: theme.textTheme.muted.copyWith(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: headerStyle,
                   ),
                 ),
               ],

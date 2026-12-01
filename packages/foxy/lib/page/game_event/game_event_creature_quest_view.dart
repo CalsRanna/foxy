@@ -59,42 +59,39 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
   }
 
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Row(
-        spacing: 8,
-        children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '事件编号',
-              child: FoxyNumberInput<int>(
-                controller: viewModel.eventEntryController,
-                placeholder: 'eventEntry',
-              ),
+    return Row(
+      spacing: 8,
+      children: [
+        Expanded(
+          child: FoxyFormItem(
+            label: '事件编号',
+            child: FoxyNumberInput<int>(
+              controller: viewModel.eventEntryController,
+              placeholder: 'eventEntry',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '生物模板',
-              child: FoxyEntityPicker(
-                delegate: FoxyEntityPickerDelegates.creatureTemplate,
-                controller: viewModel.idController,
-                placeholder: 'id',
-              ),
+        ),
+        Expanded(
+          child: FoxyFormItem(
+            label: '生物模板',
+            child: FoxyEntityPicker(
+              delegate: FoxyEntityPickerDelegates.creatureTemplate,
+              controller: viewModel.idController,
+              placeholder: 'id',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '任务',
-              child: FoxyEntityPicker(
-                delegate: FoxyEntityPickerDelegates.questTemplate,
-                controller: viewModel.questController,
-                placeholder: 'quest',
-              ),
+        ),
+        Expanded(
+          child: FoxyFormItem(
+            label: '任务',
+            child: FoxyEntityPicker(
+              delegate: FoxyEntityPickerDelegates.questTemplate,
+              controller: viewModel.questController,
+              placeholder: 'quest',
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 

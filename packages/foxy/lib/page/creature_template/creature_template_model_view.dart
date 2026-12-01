@@ -57,80 +57,77 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
   }
 
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: [
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '生物 ID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.creatureIDController,
-                    placeholder: 'CreatureID',
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
+      children: [
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '生物 ID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.creatureIDController,
+                  placeholder: 'CreatureID',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '索引',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.idxController,
-                    placeholder: 'Idx',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '索引',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.idxController,
+                  placeholder: 'Idx',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '显示模型',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.creatureDisplayInfo,
-                    controller: viewModel.creatureDisplayIDController,
-                    placeholder: 'CreatureDisplayID',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '显示模型',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.creatureDisplayInfo,
+                  controller: viewModel.creatureDisplayIDController,
+                  placeholder: 'CreatureDisplayID',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '缩放比例',
-                  child: FoxyNumberInput<double>(
-                    controller: viewModel.displayScaleController,
-                    placeholder: 'DisplayScale',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '缩放比例',
+                child: FoxyNumberInput<double>(
+                  controller: viewModel.displayScaleController,
+                  placeholder: 'DisplayScale',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '权重概率',
-                  child: FoxyNumberInput<double>(
-                    controller: viewModel.probabilityController,
-                    placeholder: 'Probability',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '权重概率',
+                child: FoxyNumberInput<double>(
+                  controller: viewModel.probabilityController,
+                  placeholder: 'Probability',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '验证版本',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.verifiedBuildController,
-                    placeholder: 'VerifiedBuild',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '验证版本',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.verifiedBuildController,
+                  placeholder: 'VerifiedBuild',
                 ),
               ),
-            ],
-          ),
-        ],
-      ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 

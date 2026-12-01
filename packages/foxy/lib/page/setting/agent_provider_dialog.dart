@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
-import 'package:foxy/widget/dialog/setting_dialog_shell.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Provider settings form for the AI agent.
@@ -28,9 +29,10 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return SettingDialogShell(
+    return FoxyDialog(
       size: DialogSize.medium,
       title: '模型服务商',
+      description: '支持任意兼容 Responses 协议的服务商，请求发往 {Base URL}/responses。',
       actions: [
         ShadButton.outline(
           onPressed: () => Navigator.of(context).pop(),
@@ -41,24 +43,32 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
+        spacing: 16,
         children: [
-          SettingDialogShell.mutedHint(
-            context,
-            '支持任意兼容 Responses 协议的服务商，请求发往 {Base URL}/responses。',
+          FoxyFormItem(
+            label: 'Base URL',
+            child: FoxyStringInput(
+              controller: _baseUrlController,
+              placeholder: 'https://api.openai.com/v1',
+            ),
           ),
-          FoxyStringInput(
-            controller: _baseUrlController,
-            placeholder: 'Base URL，例如 https://api.openai.com/v1',
+          FoxyFormItem(
+            label: '模型名称',
+            child: FoxyStringInput(
+              controller: _modelController,
+              placeholder: '例如 gpt-4o',
+            ),
           ),
-          FoxyStringInput(controller: _modelController, placeholder: '模型名称'),
-          FoxyStringInput(
-            controller: _apiKeyController,
-            placeholder: 'API Key（本地服务可留空）',
-            obscureText: true,
+          FoxyFormItem(
+            label: 'API Key',
+            child: FoxyStringInput(
+              controller: _apiKeyController,
+              placeholder: '本地服务可留空',
+              obscureText: true,
+            ),
           ),
           Row(
-            spacing: 12,
+            spacing: 8,
             children: [
               const Expanded(child: Text('请求推理摘要（仅支持的模型）')),
               ShadSwitch(

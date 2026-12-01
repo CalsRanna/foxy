@@ -61,176 +61,173 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
   }
 
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: [
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '生物 ID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.creatureIdController,
-                    placeholder: 'CreatureID',
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
+      children: [
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '生物 ID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.creatureIdController,
+                  placeholder: 'CreatureID',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '组 ID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.groupIdController,
-                    placeholder: 'GroupID',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '组 ID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.groupIdController,
+                  placeholder: 'GroupID',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: 'ID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.idController,
-                    placeholder: 'ID',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: 'ID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.idController,
+                  placeholder: 'ID',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '聊天类型',
-                  child: FoxyEnumPicker<int>(
-                    title: '聊天类型',
-                    controller: viewModel.typeController,
-                    options: CreatureTextConstants.chatTypes,
-                    placeholder: 'Type',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '聊天类型',
+                child: FoxyEnumPicker<int>(
+                  title: '聊天类型',
+                  controller: viewModel.typeController,
+                  options: CreatureTextConstants.chatTypes,
+                  placeholder: 'Type',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '语言',
-                  child: FoxyEnumPicker<int>(
-                    title: '语言',
-                    controller: viewModel.languageController,
-                    options: GossipMenuOptionConstants.npcTextLanguages,
-                    placeholder: 'Language',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '语言',
+                child: FoxyEnumPicker<int>(
+                  title: '语言',
+                  controller: viewModel.languageController,
+                  options: GossipMenuOptionConstants.npcTextLanguages,
+                  placeholder: 'Language',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '几率',
-                  child: FoxyNumberInput<double>(
-                    controller: viewModel.probabilityController,
-                    placeholder: 'Probability',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '几率',
+                child: FoxyNumberInput<double>(
+                  controller: viewModel.probabilityController,
+                  placeholder: 'Probability',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '台词文本',
-                  child: SignalBuilder(
-                    builder: (_) {
-                      final selected = viewModel.selectedKey.value;
-                      return FoxyLocalePicker(
-                        entry: selected?.creatureId,
-                        ownerKey: selected,
-                        controller: viewModel.textController,
-                        delegate: FoxyLocalePickerDelegates.creatureTextText,
-                        placeholder: 'Text',
-                        title: '台词文本',
-                      );
-                    },
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '台词文本',
+                child: SignalBuilder(
+                  builder: (_) {
+                    final selected = viewModel.selectedKey.value;
+                    return FoxyLocalePicker(
+                      entry: selected?.creatureId,
+                      ownerKey: selected,
+                      controller: viewModel.textController,
+                      delegate: FoxyLocalePickerDelegates.creatureTextText,
+                      placeholder: 'Text',
+                      title: '台词文本',
+                    );
+                  },
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '广播文本',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.broadcastText,
-                    controller: viewModel.broadcastTextIdController,
-                    placeholder: 'BroadcastTextId',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '广播文本',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.broadcastText,
+                  controller: viewModel.broadcastTextIdController,
+                  placeholder: 'BroadcastTextId',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '表情',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.dbcEmote,
-                    controller: viewModel.emoteController,
-                    placeholder: 'Emote',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '表情',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.dbcEmote,
+                  controller: viewModel.emoteController,
+                  placeholder: 'Emote',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '范围',
-                  child: FoxyEnumPicker<int>(
-                    title: '范围',
-                    controller: viewModel.textRangeController,
-                    options: CreatureTextConstants.textRanges,
-                    placeholder: 'TextRange',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '范围',
+                child: FoxyEnumPicker<int>(
+                  title: '范围',
+                  controller: viewModel.textRangeController,
+                  options: CreatureTextConstants.textRanges,
+                  placeholder: 'TextRange',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '持续时间',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.durationController,
-                    placeholder: 'Duration',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '持续时间',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.durationController,
+                  placeholder: 'Duration',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '音效',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.soundController,
-                    placeholder: 'Sound',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '音效',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.soundController,
+                  placeholder: 'Sound',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '备注',
-                  child: FoxyStringInput(
-                    controller: viewModel.commentController,
-                    placeholder: 'comment',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '备注',
+                child: FoxyStringInput(
+                  controller: viewModel.commentController,
+                  placeholder: 'comment',
                 ),
               ),
-              const Expanded(child: SizedBox()),
-              const Expanded(child: SizedBox()),
-            ],
-          ),
-        ],
-      ),
+            ),
+            const Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+      ],
     );
   }
 

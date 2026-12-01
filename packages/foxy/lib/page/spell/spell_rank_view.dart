@@ -57,48 +57,45 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
   }
 
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '起始技能',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.spell,
-                    controller: viewModel.firstSpellIdController,
-                    placeholder: 'first_spell_id',
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '起始技能',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.spell,
+                  controller: viewModel.firstSpellIdController,
+                  placeholder: 'first_spell_id',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '技能',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.spell,
-                    controller: viewModel.spellIdController,
-                    placeholder: 'spell_id',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '技能',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.spell,
+                  controller: viewModel.spellIdController,
+                  placeholder: 'spell_id',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '排行',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.rankController,
-                    placeholder: 'rank',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '排行',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.rankController,
+                  placeholder: 'rank',
                 ),
               ),
-            ],
-          ),
-        ],
-      ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 

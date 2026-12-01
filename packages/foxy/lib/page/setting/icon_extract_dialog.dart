@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/view_model/workflow/icon_extract_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/workflow_status.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
-import 'package:foxy/widget/dialog/setting_dialog_shell.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -28,16 +27,11 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
     return SignalBuilder(
       builder: (_) {
         if (!_ready.value) {
-          return PopScope(
-            canPop: false,
-            child: SettingDialogShell(
-              size: DialogSize.medium,
-              title: '正在提取图标',
-              child: SizedBox(
-                height: DialogContentHeight.small.height,
-                child: const Center(child: FoxyLoadingIndicator()),
-              ),
-            ),
+          return FoxyDialog(
+            size: DialogSize.medium,
+            title: '正在提取图标',
+            dismissible: false,
+            child: FoxyDialog.loadingPanel(context),
           );
         }
 
@@ -58,7 +52,7 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
 
         if (success) {
           final result = _vm.result.value;
-          return SettingDialogShell(
+          return FoxyDialog(
             size: DialogSize.medium,
             title: '提取完成',
             actions: [
@@ -67,10 +61,12 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
                 child: const Text('确定'),
               ),
             ],
-            child: SelectableText(
-              '提取完成：成功 ${result?.extracted ?? 0} 个'
-              '${(result?.skipped ?? 0) > 0 ? '，跳过已存在 ${result!.skipped} 个' : ''}。'
-              '图标已缓存到应用数据目录，直接显示在列表页。',
+            child: SelectionArea(
+              child: FoxyDialog.body(
+                '提取完成：成功 ${result?.extracted ?? 0} 个'
+                '${(result?.skipped ?? 0) > 0 ? '，跳过已存在 ${result!.skipped} 个' : ''}。'
+                '图标已缓存到应用数据目录，直接显示在列表页。',
+              ),
             ),
           );
         }
@@ -78,32 +74,30 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
           // Block Esc/back while a task is in flight: closing mid-run would
           // leave the extraction running in the background with no visible
           // state. Cancel (the only exit shown here) is in-dialog.
-          return PopScope(
-            canPop: false,
-            child: SettingDialogShell(
-              size: DialogSize.medium,
-              title: '正在提取图标',
-              actions: [
-                ShadButton.outline(
-                  enabled: workflowStatus != WorkflowStatus.cancelling,
-                  onPressed: _vm.cancel,
-                  child: Text(
-                    workflowStatus == WorkflowStatus.cancelling
-                        ? '正在取消…'
-                        : '取消提取',
-                  ),
+          return FoxyDialog(
+            size: DialogSize.medium,
+            title: '正在提取图标',
+            dismissible: false,
+            actions: [
+              ShadButton.outline(
+                enabled: workflowStatus != WorkflowStatus.cancelling,
+                onPressed: _vm.cancel,
+                child: Text(
+                  workflowStatus == WorkflowStatus.cancelling
+                      ? '正在取消…'
+                      : '取消提取',
                 ),
-              ],
-              child: SettingDialogShell.progressPanel(
-                context,
-                ratio: _vm.progress.value,
-                label: _vm.progressLabel.value,
-                detail: _vm.progressDetail.value,
               ),
+            ],
+            child: FoxyDialog.progressPanel(
+              context,
+              ratio: _vm.progress.value,
+              label: _vm.progressLabel.value,
+              detail: _vm.progressDetail.value,
             ),
           );
         }
-        return SettingDialogShell(
+        return FoxyDialog(
           size: DialogSize.medium,
           title: '未配置客户端目录',
           actions: [
@@ -112,9 +106,8 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
               child: const Text('确定'),
             ),
           ],
-          child: SettingDialogShell.mutedHint(
-            context,
-            '请先在「设置 → 游戏环境」中配置客户端目录。',
+          child: SelectionArea(
+            child: FoxyDialog.body('请先在「设置 → 游戏环境」中配置客户端目录。'),
           ),
         );
       },
@@ -124,7 +117,8 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
   @override
   void initState() {
     super.initState();
-    // Prepare outside the build phase; see DbcExportDialog.initState.
+    // Prepare after the first frame so signal writes do not land during
+    // the build phase.
     WidgetsBinding.instance.addPostFrameCallback((_) => _prepareAndStart());
   }
 

@@ -8,6 +8,7 @@ import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/page/dashboard/component/activity_log_presentation.dart';
 import 'package:foxy/use_case/activity_log/activity_sql_exporter.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -34,18 +35,10 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
-    final colors = theme.colorScheme;
     final hasSql = _result != null && !_result!.isEmpty;
 
-    return ShadDialog(
-      constraints: DialogUtil.constraints(context),
-      title: const Text('导出 SQL'),
-      titlePinned: true,
-      descriptionPinned: true,
-      actionsAxis: Axis.horizontal,
-      actionsMainAxisSize: MainAxisSize.max,
-      expandActionsWhenTiny: false,
+    return FoxyDialog(
+      title: '导出 SQL',
       actions: [
         ShadButton.outline(
           enabled: hasSql && !_generating && !_saving,
@@ -64,20 +57,11 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
           child: Text(_saving ? '保存中…' : '另存为'),
         ),
       ],
-      child: Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 12,
-          children: [
-            _buildOptionBar(),
-            SizedBox(
-              height: DialogContentHeight.large.height,
-              child: _buildPreviewPanel(theme, colors),
-            ),
-          ],
-        ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 16,
+        children: [_buildOptionBar(), _buildPreviewPanel(context)],
       ),
     );
   }
@@ -114,15 +98,12 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
     );
   }
 
-  Widget _buildPreviewPanel(ShadThemeData theme, ShadColorScheme colors) {
+  Widget _buildPreviewPanel(BuildContext context) {
     final sql = _result?.sql ?? '';
-    return Container(
-      decoration: BoxDecoration(
-        color: colors.muted.withValues(alpha: 0.28),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: colors.border),
-      ),
-      clipBehavior: Clip.antiAlias,
+    return FoxyDialog.panel(
+      context,
+      readOnly: true,
+      height: DialogContentHeight.large.height,
       child: _generating
           ? const Center(child: FoxyLoadingIndicator())
           : SelectionArea(

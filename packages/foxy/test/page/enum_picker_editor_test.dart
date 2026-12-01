@@ -145,6 +145,12 @@ Future<void> _pick(
     ),
     label,
   );
+  await tester.tap(
+    find.descendant(
+      of: find.byType(ShadDialog),
+      matching: find.widgetWithText(ShadButton, '查询'),
+    ),
+  );
   await tester.pumpAndSettle();
   await tester.tap(
     find.descendant(

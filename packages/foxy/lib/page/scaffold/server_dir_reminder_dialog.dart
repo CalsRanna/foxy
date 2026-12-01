@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/router/setting_section.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
-import 'package:foxy/widget/dialog/setting_dialog_shell.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -18,9 +18,10 @@ class ServerDirReminderDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SettingDialogShell(
+    return FoxyDialog(
       size: DialogSize.medium,
       title: '未配置服务端目录',
+      description: '请前往「设置 → 游戏环境」配置服务端目录，程序会自动搜索 DBC 文件所在位置。',
       actions: [
         ShadButton.outline(
           onPressed: () => Navigator.of(context).maybePop(),
@@ -36,18 +37,8 @@ class ServerDirReminderDialog extends StatelessWidget {
           child: const Text('前往设置'),
         ),
       ],
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
-        children: [
-          const SelectableText('未检测到服务端 DBC 目录配置，DBC 导入/导出功能不可用。'),
-          SettingDialogShell.mutedHint(
-            context,
-            '请前往「设置 → 游戏环境」配置服务端目录，'
-            '程序会自动搜索 DBC 文件所在位置。',
-          ),
-        ],
+      child: SelectionArea(
+        child: FoxyDialog.body('未检测到服务端 DBC 目录配置，DBC 导入/导出功能不可用。'),
       ),
     );
   }

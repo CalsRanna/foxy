@@ -57,32 +57,29 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
   }
 
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Row(
-        spacing: 8,
-        children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '事件编号',
-              child: FoxyNumberInput<int>(
-                controller: viewModel.eventEntryController,
-                placeholder: 'eventEntry',
-              ),
+    return Row(
+      spacing: 8,
+      children: [
+        Expanded(
+          child: FoxyFormItem(
+            label: '事件编号',
+            child: FoxyNumberInput<int>(
+              controller: viewModel.eventEntryController,
+              placeholder: 'eventEntry',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '物体 GUID',
-              child: FoxyNumberInput<int>(
-                controller: viewModel.guidController,
-                placeholder: 'guid',
-              ),
+        ),
+        Expanded(
+          child: FoxyFormItem(
+            label: '物体 GUID',
+            child: FoxyNumberInput<int>(
+              controller: viewModel.guidController,
+              placeholder: 'guid',
             ),
           ),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
+        ),
+        const Expanded(child: SizedBox()),
+      ],
     );
   }
 

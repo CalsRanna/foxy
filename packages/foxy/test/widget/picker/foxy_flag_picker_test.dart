@@ -58,6 +58,7 @@ void main() {
 
     final table = find.byType(FoxyDataTable<FlagItem>);
     await tester.enterText(find.byType(EditableText).last, '标志三');
+    await tester.tap(find.widgetWithText(ShadButton, '查询'));
     await tester.pumpAndSettle();
     expect(
       find.descendant(of: table, matching: find.text('标志一')),
@@ -69,6 +70,7 @@ void main() {
     );
 
     await tester.enterText(find.byType(EditableText).last, '2');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
     expect(
       find.descendant(of: table, matching: find.text('标志二')),
@@ -80,9 +82,17 @@ void main() {
     );
 
     await tester.enterText(find.byType(EditableText).last, '不存在的标志');
+    await tester.tap(find.widgetWithText(ShadButton, '查询'));
     await tester.pumpAndSettle();
     expect(table, findsOneWidget);
     expect(find.text('无匹配标志'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ShadButton, '重置'));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: table, matching: find.text('标志一')),
+      findsOneWidget,
+    );
   });
 
   testWidgets(

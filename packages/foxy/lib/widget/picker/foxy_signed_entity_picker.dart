@@ -4,6 +4,7 @@ import 'package:foxy/model/picker/signed_entity_source.dart';
 import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -125,12 +126,9 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return ShadDialog(
-      title: Text(_source.title),
+    return FoxyDialog(
+      title: _source.title,
       scrollable: false,
-      actionsAxis: Axis.horizontal,
-      actionsMainAxisSize: MainAxisSize.max,
-      expandActionsWhenTiny: false,
       actions: [
         ShadButton.outline(
           onPressed: () => Navigator.of(context).pop(),
@@ -142,7 +140,6 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
           child: const Text('确定'),
         ),
       ],
-      constraints: DialogUtil.constraints(context),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         spacing: 8,
@@ -191,55 +188,21 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
   }
 
   Widget _buildFilter() {
-    return Row(
-      spacing: 8,
-      children: [
-        Expanded(child: _buildFilterInput(_idController, '编号')),
-        Expanded(child: _buildFilterInput(_nameController, '名称')),
-        ShadButton(
-          onPressed: _doSearch,
-          size: ShadButtonSize.sm,
-          height: 38,
-          child: const Text('查询'),
+    return FoxyDialog.filterBar(
+      fields: [
+        FoxyDialog.filterInput(
+          controller: _idController,
+          placeholder: '编号',
+          onSubmitted: _doSearch,
         ),
-        ShadButton.ghost(
-          onPressed: _reset,
-          size: ShadButtonSize.sm,
-          height: 38,
-          child: const Text('重置'),
+        FoxyDialog.filterInput(
+          controller: _nameController,
+          placeholder: '名称',
+          onSubmitted: _doSearch,
         ),
       ],
-    );
-  }
-
-  Widget _buildFilterInput(
-    TextEditingController controller,
-    String placeholder,
-  ) {
-    return ValueListenableBuilder<TextEditingValue>(
-      valueListenable: controller,
-      builder: (context, value, _) {
-        final colors = ShadTheme.of(context).colorScheme;
-        return ShadInput(
-          controller: controller,
-          placeholder: Text(placeholder),
-          textInputAction: TextInputAction.search,
-          onSubmitted: (_) => _doSearch(),
-          trailing: value.text.isEmpty
-              ? null
-              : ShadButton.ghost(
-                  height: 20,
-                  width: 20,
-                  padding: EdgeInsets.zero,
-                  onPressed: controller.clear,
-                  child: Icon(
-                    LucideIcons.x,
-                    size: 12,
-                    color: colors.mutedForeground,
-                  ),
-                ),
-        );
-      },
+      onSearch: _doSearch,
+      onReset: _reset,
     );
   }
 

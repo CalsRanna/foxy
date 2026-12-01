@@ -57,33 +57,30 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
   }
 
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Row(
-        spacing: 8,
-        children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '组编号',
-              child: FoxyNumberInput<int>(
-                controller: viewModel.idController,
-                placeholder: 'id',
-              ),
+    return Row(
+      spacing: 8,
+      children: [
+        Expanded(
+          child: FoxyFormItem(
+            label: '组编号',
+            child: FoxyNumberInput<int>(
+              controller: viewModel.idController,
+              placeholder: 'id',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '法术/子组ID',
-              child: FoxyEntityPicker(
-                delegate: FoxyEntityPickerDelegates.spell,
-                controller: viewModel.spellIdController,
-                placeholder: 'spell_id',
-              ),
+        ),
+        Expanded(
+          child: FoxyFormItem(
+            label: '法术/子组ID',
+            child: FoxyEntityPicker(
+              delegate: FoxyEntityPickerDelegates.spell,
+              controller: viewModel.spellIdController,
+              placeholder: 'spell_id',
             ),
           ),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
+        ),
+        const Expanded(child: SizedBox()),
+      ],
     );
   }
 

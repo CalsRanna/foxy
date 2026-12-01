@@ -56,63 +56,60 @@ class _PoolCreatureViewState extends State<PoolCreatureView>
   }
 
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: [
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '生物 GUID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.guidController,
-                    placeholder: 'guid',
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
+      children: [
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '生物 GUID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.guidController,
+                  placeholder: 'guid',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '刷新池 ID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.poolEntryController,
-                    placeholder: 'pool_entry',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '刷新池 ID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.poolEntryController,
+                  placeholder: 'pool_entry',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '权重几率',
-                  child: FoxyNumberInput<double>(
-                    controller: viewModel.chanceController,
-                    placeholder: 'chance',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '权重几率',
+                child: FoxyNumberInput<double>(
+                  controller: viewModel.chanceController,
+                  placeholder: 'chance',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '描述',
-                  child: FoxyStringInput(
-                    controller: viewModel.descriptionController,
-                    placeholder: 'description',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '描述',
+                child: FoxyStringInput(
+                  controller: viewModel.descriptionController,
+                  placeholder: 'description',
                 ),
               ),
-              const Expanded(child: SizedBox()),
-              const Expanded(child: SizedBox()),
-            ],
-          ),
-        ],
-      ),
+            ),
+            const Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+      ],
     );
   }
 

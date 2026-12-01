@@ -6,7 +6,7 @@ import 'package:foxy/view_model/workflow/dbc_export_item.dart';
 import 'package:foxy/view_model/workflow/mpq_export_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/workflow_status.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
-import 'package:foxy/widget/dialog/setting_dialog_shell.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:path/path.dart' as p;
@@ -24,7 +24,7 @@ class CombinedExportDialog extends StatefulWidget {
 class _CombinedExportDialogState extends State<CombinedExportDialog>
     with DialogErrorState {
   final _fileNameController = StringFieldController();
-  final _searchController = StringFieldController();
+  final _searchController = TextEditingController();
 
   /// The following states use signals: SignalBuilder subscribes directly, avoiding
   /// a parent setState rebuilding the SignalBuilder and triggering signals_flutter's
@@ -32,6 +32,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
   final _fileName = signal('');
   final _loaded = signal(false);
   final _query = signal('');
+
   @override
   ReadonlySignal<String?> get dialogError => _vm.errorMessage;
 
@@ -50,31 +51,18 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
             workflowStatus == WorkflowStatus.running ||
             workflowStatus == WorkflowStatus.cancelling;
         final success = workflowStatus == WorkflowStatus.succeeded;
-        final theme = ShadTheme.of(context);
 
         if (!_loaded.value && !exporting) {
-          return SettingDialogShell(
+          return FoxyDialog(
             title: '一键导出 DBC + MPQ',
-            child: SizedBox(
-              height: DialogContentHeight.small.height,
-              child: const Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: 12,
-                  children: [
-                    FoxyLoadingIndicator(),
-                    Text('正在读取表统计…', style: TextStyle(fontSize: 13)),
-                  ],
-                ),
-              ),
-            ),
+            child: FoxyDialog.loadingPanel(context, label: '正在读取表统计…'),
           );
         }
 
         if (success) {
           final name = p.basename(_vm.fileName.value);
           final result = _vm.result.value;
-          return SettingDialogShell(
+          return FoxyDialog(
             title: '导出完成',
             actions: [
               ShadButton(
@@ -82,10 +70,12 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                 child: const Text('确定'),
               ),
             ],
-            child: SelectableText(
-              '已导出 ${result?.completed ?? 0} 个 DBC 文件'
-              '${(result?.skipped ?? 0) > 0 ? '，跳过 ${result!.skipped} 个空表' : ''}'
-              '，并生成 MPQ 补丁 $name。',
+            child: SelectionArea(
+              child: FoxyDialog.body(
+                '已导出 ${result?.completed ?? 0} 个 DBC 文件'
+                '${(result?.skipped ?? 0) > 0 ? '，跳过 ${result!.skipped} 个空表' : ''}'
+                '，并生成 MPQ 补丁 $name。',
+              ),
             ),
           );
         }
@@ -94,27 +84,25 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
           // Block Esc/back while a task is in flight: closing mid-run would
           // leave the export running in the background with no visible
           // state. Cancel (the only exit shown here) is in-dialog.
-          return PopScope(
-            canPop: false,
-            child: SettingDialogShell(
-              title: '正在一键导出 DBC + MPQ',
-              actions: [
-                ShadButton.outline(
-                  enabled: workflowStatus != WorkflowStatus.cancelling,
-                  onPressed: _vm.cancel,
-                  child: Text(
-                    workflowStatus == WorkflowStatus.cancelling
-                        ? '正在取消…'
-                        : '取消导出',
-                  ),
+          return FoxyDialog(
+            title: '正在一键导出 DBC + MPQ',
+            dismissible: false,
+            actions: [
+              ShadButton.outline(
+                enabled: workflowStatus != WorkflowStatus.cancelling,
+                onPressed: _vm.cancel,
+                child: Text(
+                  workflowStatus == WorkflowStatus.cancelling
+                      ? '正在取消…'
+                      : '取消导出',
                 ),
-              ],
-              child: SettingDialogShell.progressPanel(
-                context,
-                ratio: _vm.progress.value,
-                label: _vm.progressLabel.value,
-                detail: _vm.progressDetail.value,
               ),
+            ],
+            child: FoxyDialog.progressPanel(
+              context,
+              ratio: _vm.progress.value,
+              label: _vm.progressLabel.value,
+              detail: _vm.progressDetail.value,
             ),
           );
         }
@@ -134,10 +122,18 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
             _vm.mpqOutputDirectory.value != null;
         final fileNameReady = _fileName.value.trim().isNotEmpty;
 
-        return SettingDialogShell(
+        return FoxyDialog(
           title: '一键导出 DBC + MPQ',
+          description:
+              '同时导出 DBC 文件并打包 MPQ 补丁，全程只读取一次数据库。已选 $selectedCount / $selectableCount。',
+          scrollable: false,
           actions: [
-            if (workflowStatus == WorkflowStatus.failed) ...[
+            ShadButton.outline(
+              enabled: selectableCount > 0,
+              onPressed: () => _vm.setAllSelectableSelected(!allSelected),
+              child: Text(allSelected ? '取消全选' : '全选'),
+            ),
+            if (workflowStatus == WorkflowStatus.failed)
               ShadButton.outline(
                 enabled: hasOutputDirectories,
                 onPressed: () async {
@@ -150,8 +146,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                 },
                 child: const Text('重试'),
               ),
-              const Spacer(),
-            ],
+            const Spacer(),
             ShadButton.outline(
               onPressed: () => Navigator.of(context).maybePop(),
               child: const Text('取消'),
@@ -173,63 +168,50 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 12,
+            spacing: 16,
             children: [
-              SettingDialogShell.mutedHint(
-                context,
-                '同时导出 DBC 文件并打包 MPQ 补丁：MPQ 直接复用本次导出的 DBC 文件，'
-                '全程只读取一次数据库。',
-              ),
               if (!hasOutputDirectories)
-                SettingDialogShell.mutedHint(
-                  context,
-                  '请在「设置 → 游戏环境」中配置服务端和客户端目录。',
-                ),
-              Text(
-                'MPQ 文件名',
-                style: theme.textTheme.small.copyWith(
-                  fontWeight: FontWeight.w600,
+                FoxyDialog.hint(context, '请在「设置 → 游戏环境」中配置服务端和客户端目录。'),
+              FoxyFormItem(
+                label: 'MPQ 文件名',
+                child: FoxyStringInput(
+                  controller: _fileNameController,
+                  placeholder: MpqExportWorkflowViewModel.defaultPatchFileName,
+                  onChanged: (value) {
+                    final trimmed = value.trim();
+                    _fileName.value = trimmed.isEmpty ? '' : trimmed;
+                    _vm.setFileName(value);
+                  },
                 ),
               ),
-              FoxyStringInput(
-                controller: _fileNameController,
-                placeholder: MpqExportWorkflowViewModel.defaultPatchFileName,
-                onChanged: (value) {
-                  final trimmed = value.trim();
-                  _fileName.value = trimmed.isEmpty ? '' : trimmed;
-                  _vm.setFileName(value);
-                },
-              ),
-              Row(
-                spacing: 8,
-                children: [
-                  ShadButton.ghost(
-                    size: ShadButtonSize.sm,
-                    onPressed: selectableCount == 0
-                        ? null
-                        : () => _vm.setAllSelectableSelected(!allSelected),
-                    child: Text(allSelected ? '取消全选' : '全选'),
-                  ),
-                  Text(
-                    '已选 $selectedCount / $selectableCount',
-                    style: theme.textTheme.muted.copyWith(fontSize: 12),
-                  ),
-                  const Spacer(),
-                  SizedBox(
-                    width: 200,
-                    child: FoxyStringInput(
-                      controller: _searchController,
-                      placeholder: '搜索表名…',
+              Flexible(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 8,
+                  children: [
+                    FoxyDialog.filterBar(
+                      fields: [
+                        FoxyDialog.filterInput(
+                          controller: _searchController,
+                          placeholder: '表名',
+                          onSubmitted: _doSearch,
+                        ),
+                      ],
+                      onSearch: _doSearch,
+                      onReset: _reset,
                     ),
-                  ),
-                ],
-              ),
-              DbcTableSelectList(
-                items: items,
-                totalCount: allItems.length,
-                emptyText: _query.value.isEmpty ? '没有可导出的表' : '没有匹配的表',
-                onToggle: (item) =>
-                    _vm.setItemSelected(item.tableName, !item.selected),
+                    Flexible(
+                      child: DbcTableSelectList(
+                        items: items,
+                        totalCount: allItems.length,
+                        emptyText: _query.value.isEmpty ? '没有可导出的表' : '没有匹配的表',
+                        onToggle: (item) =>
+                            _vm.setItemSelected(item.tableName, !item.selected),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -248,9 +230,6 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
   @override
   void initState() {
     super.initState();
-    _searchController.addListener(() {
-      _query.value = _searchController.collect().trim().toLowerCase();
-    });
     // Prepare outside the build phase; see DbcExportDialog.initState.
     WidgetsBinding.instance.addPostFrameCallback((_) => _bootstrap());
   }
@@ -270,6 +249,10 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
     }
   }
 
+  void _doSearch() {
+    _query.value = _searchController.text.trim().toLowerCase();
+  }
+
   List<DbcExportItem> _filterItems(List<DbcExportItem> items) {
     final query = _query.value;
     if (query.isEmpty) return items;
@@ -280,5 +263,10 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
               item.tableName.toLowerCase().contains(query),
         )
         .toList();
+  }
+
+  void _reset() {
+    _searchController.clear();
+    _query.value = '';
   }
 }

@@ -57,33 +57,30 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
   }
 
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Row(
-        spacing: 8,
-        children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '事件编号',
-              child: FoxyNumberInput<int>(
-                controller: viewModel.eventEntryController,
-                placeholder: 'eventEntry',
-              ),
+    return Row(
+      spacing: 8,
+      children: [
+        Expanded(
+          child: FoxyFormItem(
+            label: '事件编号',
+            child: FoxyNumberInput<int>(
+              controller: viewModel.eventEntryController,
+              placeholder: 'eventEntry',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '刷新池',
-              child: FoxyEntityPicker(
-                delegate: FoxyEntityPickerDelegates.poolTemplate,
-                controller: viewModel.poolEntryController,
-                placeholder: 'pool_entry',
-              ),
+        ),
+        Expanded(
+          child: FoxyFormItem(
+            label: '刷新池',
+            child: FoxyEntityPicker(
+              delegate: FoxyEntityPickerDelegates.poolTemplate,
+              controller: viewModel.poolEntryController,
+              placeholder: 'pool_entry',
             ),
           ),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
+        ),
+        const Expanded(child: SizedBox()),
+      ],
     );
   }
 

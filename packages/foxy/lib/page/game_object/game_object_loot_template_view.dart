@@ -167,133 +167,130 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
   }
 
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: [
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '掉落模板 ID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.entryController,
-                    placeholder: 'Entry',
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
+      children: [
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '掉落模板 ID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.entryController,
+                  placeholder: 'Entry',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '物品 ID',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.itemTemplate,
-                    controller: viewModel.itemController,
-                    placeholder: 'Item',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '物品 ID',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.itemTemplate,
+                  controller: viewModel.itemController,
+                  placeholder: 'Item',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '引用掉落模板',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.referenceLoot,
-                    controller: viewModel.referenceController,
-                    placeholder: 'Reference',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '引用掉落模板',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.referenceLoot,
+                  controller: viewModel.referenceController,
+                  placeholder: 'Reference',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '掉落几率',
-                  child: FoxyNumberInput<double>(
-                    controller: viewModel.chanceController,
-                    placeholder: 'Chance',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '掉落几率',
+                child: FoxyNumberInput<double>(
+                  controller: viewModel.chanceController,
+                  placeholder: 'Chance',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '需要任务',
-                  child: FoxyEnumPicker<int>(
-                    title: '需要任务',
-                    controller: viewModel.questRequiredController,
-                    options: CreatureEnums.booleanOptions,
-                    placeholder: 'QuestRequired',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '需要任务',
+                child: FoxyEnumPicker<int>(
+                  title: '需要任务',
+                  controller: viewModel.questRequiredController,
+                  options: CreatureEnums.booleanOptions,
+                  placeholder: 'QuestRequired',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '掉落模式',
-                  child: FoxyFlagPicker(
-                    controller: viewModel.lootModeController,
-                    flags: CreatureFlags.lootModeFlagOptions,
-                    title: '掉落模式',
-                    placeholder: 'LootMode',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '掉落模式',
+                child: FoxyFlagPicker(
+                  controller: viewModel.lootModeController,
+                  flags: CreatureFlags.lootModeFlagOptions,
+                  title: '掉落模式',
+                  placeholder: 'LootMode',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '组 ID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.groupIdController,
-                    placeholder: 'GroupId',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '组 ID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.groupIdController,
+                  placeholder: 'GroupId',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '最小数量',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.minCountController,
-                    placeholder: 'MinCount',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '最小数量',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.minCountController,
+                  placeholder: 'MinCount',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '最大数量',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.maxCountController,
-                    placeholder: 'MaxCount',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '最大数量',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.maxCountController,
+                  placeholder: 'MaxCount',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '备注',
-                  child: FoxyStringInput(
-                    controller: viewModel.commentController,
-                    placeholder: 'Comment',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '备注',
+                child: FoxyStringInput(
+                  controller: viewModel.commentController,
+                  placeholder: 'Comment',
                 ),
               ),
-              const Expanded(child: SizedBox()),
-              const Expanded(child: SizedBox()),
-            ],
-          ),
-        ],
-      ),
+            ),
+            const Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+      ],
     );
   }
 

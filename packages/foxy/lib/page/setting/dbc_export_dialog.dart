@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/model/dbc/dbc_sync_progress.dart';
 import 'package:foxy/page/setting/dbc_table_select_list.dart';
-import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/view_model/workflow/dbc_export_item.dart';
 import 'package:foxy/view_model/workflow/dbc_export_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/workflow_status.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
-import 'package:foxy/widget/dialog/setting_dialog_shell.dart';
-import 'package:foxy/widget/form/foxy_string_input.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -22,13 +19,14 @@ class DbcExportDialog extends StatefulWidget {
 
 class _DbcExportDialogState extends State<DbcExportDialog>
     with DialogErrorState {
-  final _searchController = StringFieldController();
+  final _searchController = TextEditingController();
 
   /// The following states use signals: SignalBuilder subscribes directly, avoiding
   /// a parent setState rebuilding the SignalBuilder and triggering signals_flutter's
   /// didUpdateWidget→recompute chain that would break the subscription.
   final _loaded = signal(false);
   final _query = signal('');
+
   @override
   ReadonlySignal<String?> get dialogError => _vm.errorMessage;
 
@@ -50,28 +48,16 @@ class _DbcExportDialogState extends State<DbcExportDialog>
         final theme = ShadTheme.of(context);
 
         if (!_loaded.value && !exporting) {
-          return SettingDialogShell(
+          return FoxyDialog(
             title: '导出 DBC',
-            child: SizedBox(
-              height: DialogContentHeight.small.height,
-              child: const Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: 12,
-                  children: [
-                    FoxyLoadingIndicator(),
-                    Text('正在读取表统计…', style: TextStyle(fontSize: 13)),
-                  ],
-                ),
-              ),
-            ),
+            child: FoxyDialog.loadingPanel(context, label: '正在读取表统计…'),
           );
         }
 
         if (success) {
           final result = _vm.result.value;
           final warnings = result?.warnings ?? const <DbcSyncWarning>[];
-          return SettingDialogShell(
+          return FoxyDialog(
             title: '导出完成',
             actions: [
               ShadButton(
@@ -79,33 +65,35 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                 child: const Text('确定'),
               ),
             ],
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 12,
-              children: [
-                SelectableText(
-                  '成功导出 ${result?.completed ?? 0} 个文件'
-                  '${(result?.skipped ?? 0) > 0 ? '，跳过 ${result!.skipped} 个空表' : ''}。',
-                ),
-                if (warnings.isNotEmpty)
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 8,
-                    children: [
-                      Icon(
-                        LucideIcons.alertTriangle,
-                        size: 16,
-                        color: theme.colorScheme.destructive,
-                      ),
-                      Expanded(
-                        child: SelectableText(
-                          warnings.map((w) => w.message).join('\n\n'),
-                        ),
-                      ),
-                    ],
+            child: SelectionArea(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 16,
+                children: [
+                  FoxyDialog.body(
+                    '成功导出 ${result?.completed ?? 0} 个文件'
+                    '${(result?.skipped ?? 0) > 0 ? '，跳过 ${result!.skipped} 个空表' : ''}。',
                   ),
-              ],
+                  if (warnings.isNotEmpty)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 8,
+                      children: [
+                        Icon(
+                          LucideIcons.alertTriangle,
+                          size: 16,
+                          color: theme.colorScheme.destructive,
+                        ),
+                        Expanded(
+                          child: FoxyDialog.body(
+                            warnings.map((w) => w.message).join('\n\n'),
+                          ),
+                        ),
+                      ],
+                    ),
+                ],
+              ),
             ),
           );
         }
@@ -115,27 +103,25 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           // gesture): closing the dialog mid-run would leave the task
           // running in the background with no visible state. Cancel (the
           // only exit shown here) is in-dialog.
-          return PopScope(
-            canPop: false,
-            child: SettingDialogShell(
-              title: '正在导出 DBC',
-              actions: [
-                ShadButton.outline(
-                  enabled: workflowStatus != WorkflowStatus.cancelling,
-                  onPressed: _vm.cancel,
-                  child: Text(
-                    workflowStatus == WorkflowStatus.cancelling
-                        ? '正在取消…'
-                        : '取消导出',
-                  ),
+          return FoxyDialog(
+            title: '正在导出 DBC',
+            dismissible: false,
+            actions: [
+              ShadButton.outline(
+                enabled: workflowStatus != WorkflowStatus.cancelling,
+                onPressed: _vm.cancel,
+                child: Text(
+                  workflowStatus == WorkflowStatus.cancelling
+                      ? '正在取消…'
+                      : '取消导出',
                 ),
-              ],
-              child: SettingDialogShell.progressPanel(
-                context,
-                ratio: _vm.progress.value,
-                label: _vm.progressLabel.value,
-                detail: _vm.progressDetail.value,
               ),
+            ],
+            child: FoxyDialog.progressPanel(
+              context,
+              ratio: _vm.progress.value,
+              label: _vm.progressLabel.value,
+              detail: _vm.progressDetail.value,
             ),
           );
         }
@@ -152,10 +138,18 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                 .every((item) => item.selected);
         final hasOutputDirectory = _vm.outputDirectory.value != null;
 
-        return SettingDialogShell(
+        return FoxyDialog(
           title: '导出 DBC',
+          description:
+              '将数据库中的 DBC 表写出为 .dbc 文件，空表会自动跳过。已选 $selectedCount / $selectableCount。',
+          scrollable: false,
           actions: [
-            if (workflowStatus == WorkflowStatus.failed) ...[
+            ShadButton.outline(
+              enabled: selectableCount > 0,
+              onPressed: () => _vm.setAllSelectableSelected(!allSelected),
+              child: Text(allSelected ? '取消全选' : '全选'),
+            ),
+            if (workflowStatus == WorkflowStatus.failed)
               ShadButton.outline(
                 enabled: hasOutputDirectory,
                 onPressed: () async {
@@ -167,8 +161,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                 },
                 child: const Text('重试'),
               ),
-              const Spacer(),
-            ],
+            const Spacer(),
             ShadButton.outline(
               onPressed: () => Navigator.of(context).maybePop(),
               child: const Text('取消'),
@@ -188,44 +181,29 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 12,
+            spacing: 8,
             children: [
-              SettingDialogShell.mutedHint(
-                context,
-                '将数据库中的 DBC 表写出为 .dbc 文件。空表会自动跳过。',
-              ),
               if (!hasOutputDirectory)
-                SettingDialogShell.mutedHint(context, '请在「设置 → 游戏环境」中配置服务端目录。'),
-              Row(
-                spacing: 8,
-                children: [
-                  ShadButton.ghost(
-                    size: ShadButtonSize.sm,
-                    onPressed: selectableCount == 0
-                        ? null
-                        : () => _vm.setAllSelectableSelected(!allSelected),
-                    child: Text(allSelected ? '取消全选' : '全选'),
-                  ),
-                  Text(
-                    '已选 $selectedCount / $selectableCount',
-                    style: theme.textTheme.muted.copyWith(fontSize: 12),
-                  ),
-                  const Spacer(),
-                  SizedBox(
-                    width: 200,
-                    child: FoxyStringInput(
-                      controller: _searchController,
-                      placeholder: '搜索表名…',
-                    ),
+                FoxyDialog.hint(context, '请在「设置 → 游戏环境」中配置服务端目录。'),
+              FoxyDialog.filterBar(
+                fields: [
+                  FoxyDialog.filterInput(
+                    controller: _searchController,
+                    placeholder: '表名',
+                    onSubmitted: _doSearch,
                   ),
                 ],
+                onSearch: _doSearch,
+                onReset: _reset,
               ),
-              DbcTableSelectList(
-                items: items,
-                totalCount: allItems.length,
-                emptyText: _query.value.isEmpty ? '没有可导出的表' : '没有匹配的表',
-                onToggle: (item) =>
-                    _vm.setItemSelected(item.tableName, !item.selected),
+              Flexible(
+                child: DbcTableSelectList(
+                  items: items,
+                  totalCount: allItems.length,
+                  emptyText: _query.value.isEmpty ? '没有可导出的表' : '没有匹配的表',
+                  onToggle: (item) =>
+                      _vm.setItemSelected(item.tableName, !item.selected),
+                ),
               ),
             ],
           ),
@@ -243,9 +221,6 @@ class _DbcExportDialogState extends State<DbcExportDialog>
   @override
   void initState() {
     super.initState();
-    _searchController.addListener(() {
-      _query.value = _searchController.collect().trim().toLowerCase();
-    });
     // signals_flutter 7's SignalBuilder marks itself dirty synchronously from
     // its subscription callback, so a signal written during this widget's
     // first build throws "setState() called during build". Prepare after the
@@ -266,6 +241,10 @@ class _DbcExportDialogState extends State<DbcExportDialog>
     }
   }
 
+  void _doSearch() {
+    _query.value = _searchController.text.trim().toLowerCase();
+  }
+
   List<DbcExportItem> _filterItems(List<DbcExportItem> items) {
     final query = _query.value;
     if (query.isEmpty) return items;
@@ -276,5 +255,10 @@ class _DbcExportDialogState extends State<DbcExportDialog>
               item.tableName.toLowerCase().contains(query),
         )
         .toList();
+  }
+
+  void _reset() {
+    _searchController.clear();
+    _query.value = '';
   }
 }

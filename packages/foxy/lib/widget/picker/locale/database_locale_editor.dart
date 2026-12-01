@@ -3,6 +3,7 @@ import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/model/locale/database_locale_changes.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Legacy name kept for compatibility.
@@ -109,14 +110,9 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
-    final colors = theme.colorScheme;
-    return ShadDialog(
-      title: Text(widget.title),
+    return FoxyDialog(
+      title: widget.title,
       scrollable: false,
-      constraints: DialogUtil.constraints(context),
-      actionsAxis: Axis.horizontal,
-      actionsMainAxisSize: MainAxisSize.max,
-      expandActionsWhenTiny: false,
       actions: [
         ShadButton.outline(onPressed: _addRow, child: const Text('添加')),
         const Spacer(),
@@ -130,13 +126,8 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
           child: Text(_saving ? '保存中…' : '保存'),
         ),
       ],
-      child: Container(
-        decoration: BoxDecoration(
-          color: colors.card,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: colors.border),
-        ),
-        clipBehavior: Clip.antiAlias,
+      child: FoxyDialog.panel(
+        context,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -196,7 +187,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
       fontWeight: FontWeight.w600,
     );
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: colors.muted.withValues(alpha: 0.72),
         border: Border(bottom: BorderSide(color: colors.border)),

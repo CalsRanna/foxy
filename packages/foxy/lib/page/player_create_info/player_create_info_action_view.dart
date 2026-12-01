@@ -124,74 +124,71 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
         onSubmit: viewModel.persist,
         editing: isEditing,
       ),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: DialogUtil.width),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 16,
-          children: [
-            Row(
-              spacing: 8,
-              children: [
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '种族',
-                    child: FoxyEnumPicker<int>(
-                      title: '种族',
-                      controller: viewModel.raceController,
-                      options: PlayerCreateInfoConstants.playerRaceOptions,
-                      placeholder: 'race',
-                    ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 16,
+        children: [
+          Row(
+            spacing: 8,
+            children: [
+              Expanded(
+                child: FoxyFormItem(
+                  label: '种族',
+                  child: FoxyEnumPicker<int>(
+                    title: '种族',
+                    controller: viewModel.raceController,
+                    options: PlayerCreateInfoConstants.playerRaceOptions,
+                    placeholder: 'race',
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '职业',
-                    child: FoxyEnumPicker<int>(
-                      title: '职业',
-                      controller: viewModel.classController,
-                      options: PlayerCreateInfoConstants.playerClassOptions,
-                      placeholder: 'class',
-                    ),
+              ),
+              Expanded(
+                child: FoxyFormItem(
+                  label: '职业',
+                  child: FoxyEnumPicker<int>(
+                    title: '职业',
+                    controller: viewModel.classController,
+                    options: PlayerCreateInfoConstants.playerClassOptions,
+                    placeholder: 'class',
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '按钮',
-                    child: FoxyNumberInput<int>(
-                      placeholder: 'button (0..143)',
-                      controller: viewModel.buttonController,
-                    ),
+              ),
+              Expanded(
+                child: FoxyFormItem(
+                  label: '按钮',
+                  child: FoxyNumberInput<int>(
+                    placeholder: 'button (0..143)',
+                    controller: viewModel.buttonController,
                   ),
                 ),
-              ],
-            ),
-            Row(
-              spacing: 8,
-              children: [
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '动作',
-                    child: SignalBuilder(builder: (_) => _buildActionInput()),
+              ),
+            ],
+          ),
+          Row(
+            spacing: 8,
+            children: [
+              Expanded(
+                child: FoxyFormItem(
+                  label: '动作',
+                  child: SignalBuilder(builder: (_) => _buildActionInput()),
+                ),
+              ),
+              Expanded(
+                child: FoxyFormItem(
+                  label: '类型',
+                  child: FoxyEnumPicker<int>(
+                    title: '类型',
+                    controller: viewModel.typeController,
+                    options:
+                        PlayerCreateInfoConstants.playerActionButtonTypeOptions,
+                    placeholder: 'type',
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '类型',
-                    child: FoxyEnumPicker<int>(
-                      title: '类型',
-                      controller: viewModel.typeController,
-                      options: PlayerCreateInfoConstants
-                          .playerActionButtonTypeOptions,
-                      placeholder: 'type',
-                    ),
-                  ),
-                ),
-                const Expanded(child: SizedBox()),
-              ],
-            ),
-          ],
-        ),
+              ),
+              const Expanded(child: SizedBox()),
+            ],
+          ),
+        ],
       ),
     );
   }

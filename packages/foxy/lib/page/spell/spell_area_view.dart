@@ -60,140 +60,137 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
   }
 
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: [
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '法术ID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.spellController,
-                    placeholder: 'spell',
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
+      children: [
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '法术ID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.spellController,
+                  placeholder: 'spell',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '区域',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.areaTable,
-                    controller: viewModel.areaController,
-                    placeholder: 'area',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '区域',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.areaTable,
+                  controller: viewModel.areaController,
+                  placeholder: 'area',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '开始任务',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.questTemplate,
-                    controller: viewModel.questStartController,
-                    placeholder: 'quest_start',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '开始任务',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.questTemplate,
+                  controller: viewModel.questStartController,
+                  placeholder: 'quest_start',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '结束任务',
-                  child: FoxyEntityPicker(
-                    delegate: FoxyEntityPickerDelegates.questTemplate,
-                    controller: viewModel.questEndController,
-                    placeholder: 'quest_end',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '结束任务',
+                child: FoxyEntityPicker(
+                  delegate: FoxyEntityPickerDelegates.questTemplate,
+                  controller: viewModel.questEndController,
+                  placeholder: 'quest_end',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '开始任务掩码',
-                  child: FoxyFlagPicker(
-                    controller: viewModel.questStartStatusController,
-                    flags: SpellFlags.spellAreaQuestStatusOptions,
-                    title: '开始任务状态',
-                    placeholder: 'quest_start_status',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '开始任务掩码',
+                child: FoxyFlagPicker(
+                  controller: viewModel.questStartStatusController,
+                  flags: SpellFlags.spellAreaQuestStatusOptions,
+                  title: '开始任务状态',
+                  placeholder: 'quest_start_status',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '结束任务掩码',
-                  child: FoxyFlagPicker(
-                    controller: viewModel.questEndStatusController,
-                    flags: SpellFlags.spellAreaQuestStatusOptions,
-                    title: '结束任务状态',
-                    placeholder: 'quest_end_status',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '结束任务掩码',
+                child: FoxyFlagPicker(
+                  controller: viewModel.questEndStatusController,
+                  flags: SpellFlags.spellAreaQuestStatusOptions,
+                  title: '结束任务状态',
+                  placeholder: 'quest_end_status',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '光环',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.auraSpellController,
-                    placeholder: 'aura_spell',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '光环',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.auraSpellController,
+                  placeholder: 'aura_spell',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '种族掩码',
-                  child: FoxyFlagPicker(
-                    controller: viewModel.racemaskController,
-                    flags: ItemFlags.allowableRaceOptions,
-                    title: '种族掩码',
-                    placeholder: 'racemask',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '种族掩码',
+                child: FoxyFlagPicker(
+                  controller: viewModel.racemaskController,
+                  flags: ItemFlags.allowableRaceOptions,
+                  title: '种族掩码',
+                  placeholder: 'racemask',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '性别',
-                  child: FoxyEnumPicker<int>(
-                    title: '性别',
-                    controller: viewModel.genderController,
-                    options: SpellEnums.spellAreaGenderOptions,
-                    placeholder: 'gender',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '性别',
+                child: FoxyEnumPicker<int>(
+                  title: '性别',
+                  controller: viewModel.genderController,
+                  options: SpellEnums.spellAreaGenderOptions,
+                  placeholder: 'gender',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '自动施放',
-                  child: FoxyEnumPicker<int>(
-                    title: '自动施放',
-                    controller: viewModel.autocastController,
-                    options: CreatureEnums.booleanOptions,
-                    placeholder: 'autocast',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '自动施放',
+                child: FoxyEnumPicker<int>(
+                  title: '自动施放',
+                  controller: viewModel.autocastController,
+                  options: CreatureEnums.booleanOptions,
+                  placeholder: 'autocast',
                 ),
               ),
-              const Expanded(child: SizedBox()),
-              const Expanded(child: SizedBox()),
-            ],
-          ),
-        ],
-      ),
+            ),
+            const Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+      ],
     );
   }
 

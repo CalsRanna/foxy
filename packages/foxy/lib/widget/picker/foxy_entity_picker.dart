@@ -3,6 +3,7 @@ import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -118,24 +119,20 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
 
   @override
   Widget build(BuildContext context) {
-    return ShadDialog(
-      title: Text(widget.delegate.title),
+    return FoxyDialog(
+      title: widget.delegate.title,
       scrollable: false,
-      actionsAxis: Axis.horizontal,
-      actionsMainAxisSize: MainAxisSize.max,
-      expandActionsWhenTiny: false,
       actions: [
         ShadButton.outline(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text('取消'),
+          child: const Text('取消'),
         ),
         ShadButton(
           enabled: _hasSelection,
           onPressed: _confirm,
-          child: Text('确定'),
+          child: const Text('确定'),
         ),
       ],
-      constraints: DialogUtil.constraints(context),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         spacing: 8,
@@ -184,60 +181,18 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
   }
 
   Widget _buildFilter() {
-    return Row(
-      spacing: 8,
-      children: [
-        for (int i = 0; i < _filterControllers.length; i++)
-          Expanded(
-            child: _buildFilterInput(
-              _filterControllers[i],
-              widget.delegate.filters[i].placeholder,
+    return FoxyDialog.filterBar(
+      fields: _filterControllers.indexed
+          .map(
+            (entry) => FoxyDialog.filterInput(
+              controller: entry.$2,
+              placeholder: widget.delegate.filters[entry.$1].placeholder,
+              onSubmitted: _doSearch,
             ),
-          ),
-        ShadButton(
-          onPressed: _doSearch,
-          size: ShadButtonSize.sm,
-          height: 38,
-          child: Text('查询'),
-        ),
-        ShadButton.ghost(
-          onPressed: _reset,
-          size: ShadButtonSize.sm,
-          height: 38,
-          child: Text('重置'),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildFilterInput(
-    TextEditingController controller,
-    String placeholder,
-  ) {
-    return ValueListenableBuilder<TextEditingValue>(
-      valueListenable: controller,
-      builder: (context, value, _) {
-        final colors = ShadTheme.of(context).colorScheme;
-        return ShadInput(
-          controller: controller,
-          placeholder: Text(placeholder),
-          textInputAction: TextInputAction.search,
-          onSubmitted: (_) => _doSearch(),
-          trailing: value.text.isEmpty
-              ? null
-              : ShadButton.ghost(
-                  height: 20,
-                  width: 20,
-                  padding: EdgeInsets.zero,
-                  onPressed: controller.clear,
-                  child: Icon(
-                    LucideIcons.x,
-                    size: 12,
-                    color: colors.mutedForeground,
-                  ),
-                ),
-        );
-      },
+          )
+          .toList(),
+      onSearch: _doSearch,
+      onReset: _reset,
     );
   }
 

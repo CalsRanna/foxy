@@ -4,6 +4,7 @@ import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/model/dbc/dbc_locale.dart';
 import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// DBC single-field locale editor: fixed 16 rows of "language code +
@@ -78,14 +79,9 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
-    final colors = theme.colorScheme;
-    return ShadDialog(
-      title: Text(widget.title),
+    return FoxyDialog(
+      title: widget.title,
       scrollable: false,
-      constraints: DialogUtil.constraints(context),
-      actionsAxis: Axis.horizontal,
-      actionsMainAxisSize: MainAxisSize.max,
-      expandActionsWhenTiny: false,
       actions: [
         ShadButton.outline(
           onPressed: () => Navigator.of(context).pop(),
@@ -97,13 +93,8 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
           child: Text(_saving ? '保存中…' : '保存'),
         ),
       ],
-      child: Container(
-        decoration: BoxDecoration(
-          color: colors.card,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: colors.border),
-        ),
-        clipBehavior: Clip.antiAlias,
+      child: FoxyDialog.panel(
+        context,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

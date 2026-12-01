@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/router/setting_section.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/use_case/dbc/check_dbc_reminder_use_case.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
-import 'package:foxy/widget/dialog/setting_dialog_shell.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -22,9 +23,10 @@ class DbcReminderDialog extends StatelessWidget {
     final suffix = result.missingTables.length > 5
         ? '\n...等 ${result.missingTables.length} 张表'
         : '';
-    return SettingDialogShell(
+    return FoxyDialog(
       size: DialogSize.medium,
       title: '发现未导入的 DBC 数据',
+      description: '请前往「设置 → 数据工具」导入最新的 DBC 文件。',
       actions: [
         ShadButton.outline(
           onPressed: () => Navigator.of(context).maybePop(),
@@ -40,21 +42,22 @@ class DbcReminderDialog extends StatelessWidget {
           child: const Text('前往导入'),
         ),
       ],
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
-        children: [
-          SelectableText(
-            '检测到 ${result.missingTables.length} 张 DBC 表尚未导入数据库，'
-            '相关模块可能无法正常使用。',
-          ),
-          SelectableText(
-            shown + suffix,
-            style: const TextStyle(fontSize: 13, height: 1.4),
-          ),
-          SettingDialogShell.mutedHint(context, '请前往「设置 → 数据工具」导入最新的 DBC 文件。'),
-        ],
+      child: SelectionArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 16,
+          children: [
+            FoxyDialog.body(
+              '检测到 ${result.missingTables.length} 张 DBC 表尚未导入数据库，'
+              '相关模块可能无法正常使用。',
+            ),
+            Text(
+              shown + suffix,
+              style: FoxyTheme.monoStyle.copyWith(height: 1.5),
+            ),
+          ],
+        ),
       ),
     );
   }

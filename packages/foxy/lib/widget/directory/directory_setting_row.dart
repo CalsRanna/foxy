@@ -4,7 +4,9 @@ import 'package:foxy/model/directory_config_target.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/view_model/setup_status_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
-import 'package:foxy/widget/dialog/setting_dialog_shell.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
+import 'package:foxy/widget/form/foxy_string_input.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -29,21 +31,30 @@ class DirectoryPathFormState extends State<DirectoryPathForm> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 14,
+      spacing: 8,
       children: [
-        SettingDialogShell.mutedHint(context, target.description),
-        Text(
-          '目录路径',
-          style: theme.textTheme.small.copyWith(fontWeight: FontWeight.w600),
-        ),
-        SettingDialogShell.pathField(
-          controller: controller,
-          placeholder: '选择或输入${target.title}路径',
-          onBrowse: _browse,
+        FoxyDialog.hint(context, target.description),
+        FoxyFormItem(
+          label: '目录路径',
+          child: Row(
+            spacing: 8,
+            children: [
+              Expanded(
+                child: FoxyStringInput(
+                  controller: controller,
+                  placeholder: '选择或输入${target.title}路径',
+                ),
+              ),
+              ShadButton.outline(
+                size: ShadButtonSize.sm,
+                onPressed: _browse,
+                child: const Text('浏览'),
+              ),
+            ],
+          ),
         ),
       ],
     );

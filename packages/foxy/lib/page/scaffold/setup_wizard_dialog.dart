@@ -4,9 +4,8 @@ import 'package:foxy/view_model/workflow/dbc_import_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/icon_extract_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/workflow_status.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
-import 'package:foxy/widget/dialog/setting_dialog_shell.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:foxy/widget/directory/directory_setting_row.dart';
-import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -57,38 +56,34 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: false,
-      child: SignalBuilder(
-        builder: (_) {
-          if (!_checked.value) {
-            return SettingDialogShell(
-              title: '首次设置',
-              child: SizedBox(
-                height: DialogContentHeight.small.height,
-                child: const Center(child: FoxyLoadingIndicator()),
-              ),
-            );
-          }
-          return SettingDialogShell(
-            title: '首次设置引导',
-            actions: _buildActions(),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 18,
-              children: [
-                _buildStepIndicator(),
-                switch (_step.value) {
-                  0 => _buildDirectoryStep(0),
-                  1 => _buildDirectoryStep(1),
-                  _ => _buildStep3(),
-                },
-              ],
-            ),
+    return SignalBuilder(
+      builder: (_) {
+        if (!_checked.value) {
+          return FoxyDialog(
+            title: '首次设置',
+            dismissible: false,
+            child: FoxyDialog.loadingPanel(context),
           );
-        },
-      ),
+        }
+        return FoxyDialog(
+          title: '首次设置引导',
+          dismissible: false,
+          actions: _buildActions(),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 16,
+            children: [
+              _buildStepIndicator(),
+              switch (_step.value) {
+                0 => _buildDirectoryStep(0),
+                1 => _buildDirectoryStep(1),
+                _ => _buildStep3(),
+              },
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -151,11 +146,11 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 10,
+      spacing: 8,
       children: [
-        Text(
+        FoxyDialog.sectionTitle(
+          context,
           '第 ${stepIndex + 1} 步：设置${target.title}',
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
         ),
         DirectoryPathForm(
           key: stepIndex == 0 ? _step1FormKey : _step2FormKey,
@@ -167,56 +162,52 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
   }
 
   Widget _buildProgressDialog(Signal<_SetupTask> task) {
-    return PopScope(
-      canPop: false,
-      child: SignalBuilder(
-        builder: (context) {
-          if (task.value == _SetupTask.checkDbc) {
-            return SettingDialogShell(
-              size: DialogSize.medium,
-              title: '正在检查 DBC 数据',
-              child: SizedBox(
-                height: DialogContentHeight.small.height,
-                child: const Center(child: FoxyLoadingIndicator()),
-              ),
-            );
-          }
-          final importing = task.value == _SetupTask.importDbc;
-          final status = importing
-              ? _importVm.status.value
-              : _iconVm.status.value;
-          final cancelling = status == WorkflowStatus.cancelling;
-          return SettingDialogShell(
+    return SignalBuilder(
+      builder: (context) {
+        if (task.value == _SetupTask.checkDbc) {
+          return FoxyDialog(
             size: DialogSize.medium,
-            title: importing ? '正在导入 DBC' : '正在提取图标',
-            actions: [
-              ShadButton.outline(
-                enabled: !cancelling,
-                onPressed: importing ? _importVm.cancel : _iconVm.cancel,
-                child: Text(
-                  cancelling
-                      ? '正在取消…'
-                      : importing
-                      ? '取消导入'
-                      : '取消提取',
-                ),
-              ),
-            ],
-            child: SettingDialogShell.progressPanel(
-              context,
-              ratio: importing
-                  ? _importVm.progress.value
-                  : _iconVm.progress.value,
-              label: importing
-                  ? _importVm.progressLabel.value
-                  : _iconVm.progressLabel.value,
-              detail: importing
-                  ? _importVm.progressDetail.value
-                  : _iconVm.progressDetail.value,
-            ),
+            title: '正在检查 DBC 数据',
+            dismissible: false,
+            child: FoxyDialog.loadingPanel(context),
           );
-        },
-      ),
+        }
+        final importing = task.value == _SetupTask.importDbc;
+        final status = importing
+            ? _importVm.status.value
+            : _iconVm.status.value;
+        final cancelling = status == WorkflowStatus.cancelling;
+        return FoxyDialog(
+          size: DialogSize.medium,
+          title: importing ? '正在导入 DBC' : '正在提取图标',
+          dismissible: false,
+          actions: [
+            ShadButton.outline(
+              enabled: !cancelling,
+              onPressed: importing ? _importVm.cancel : _iconVm.cancel,
+              child: Text(
+                cancelling
+                    ? '正在取消…'
+                    : importing
+                    ? '取消导入'
+                    : '取消提取',
+              ),
+            ),
+          ],
+          child: FoxyDialog.progressPanel(
+            context,
+            ratio: importing
+                ? _importVm.progress.value
+                : _iconVm.progress.value,
+            label: importing
+                ? _importVm.progressLabel.value
+                : _iconVm.progressLabel.value,
+            detail: importing
+                ? _importVm.progressDetail.value
+                : _iconVm.progressDetail.value,
+          ),
+        );
+      },
     );
   }
 
@@ -226,21 +217,14 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 10,
+      spacing: 8,
       children: [
-        const Text(
-          '第 3 步：完成设置',
-          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-        ),
+        FoxyDialog.sectionTitle(context, '第 3 步：完成设置'),
         if (importsDbc)
-          SettingDialogShell.mutedHint(
-            context,
-            '将检查并按需导入 DBC 数据。导入会覆盖 Foxy 数据库中的对应表。',
-          ),
-        if (extractsIcons)
-          SettingDialogShell.mutedHint(context, '将从客户端目录提取游戏图标。'),
+          FoxyDialog.hint(context, '将检查并按需导入 DBC 数据。导入会覆盖 Foxy 数据库中的对应表。'),
+        if (extractsIcons) FoxyDialog.hint(context, '将从客户端目录提取游戏图标。'),
         if (!importsDbc && !extractsIcons)
-          SettingDialogShell.mutedHint(context, '可随时在设置中配置目录并准备游戏数据。'),
+          FoxyDialog.hint(context, '可随时在设置中配置目录并准备游戏数据。'),
       ],
     );
   }

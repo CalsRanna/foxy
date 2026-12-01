@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -52,21 +53,16 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
     final initial = widget.initialValue;
     final currentText = initial == null
         ? '未选择'
         : widget.options.containsKey(initial)
         ? '${widget.options[initial]} ($initial)'
         : initial.toString();
-    return ShadDialog(
-      title: Text(widget.title),
-      description: Text('当前值：$currentText'),
+    return FoxyDialog(
+      title: widget.title,
+      description: '当前值：$currentText',
       scrollable: false,
-      constraints: DialogUtil.constraints(context),
-      actionsAxis: Axis.horizontal,
-      actionsMainAxisSize: MainAxisSize.max,
-      expandActionsWhenTiny: false,
       actions: [
         ShadButton.outline(
           onPressed: () => Navigator.of(context).pop(),
@@ -82,34 +78,17 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
         mainAxisSize: MainAxisSize.min,
         spacing: 8,
         children: [
-          ValueListenableBuilder<TextEditingValue>(
-            valueListenable: _searchController,
-            builder: (context, value, _) {
-              return ShadInput(
+          FoxyDialog.filterBar(
+            fields: [
+              FoxyDialog.filterInput(
                 controller: _searchController,
                 autofocus: true,
-                placeholder: const Text('搜索名称或值'),
-                leading: Icon(
-                  LucideIcons.search,
-                  size: 14,
-                  color: colors.mutedForeground,
-                ),
-                trailing: value.text.isEmpty
-                    ? null
-                    : ShadButton.ghost(
-                        height: 20,
-                        width: 20,
-                        padding: EdgeInsets.zero,
-                        onPressed: _clearSearch,
-                        child: Icon(
-                          LucideIcons.x,
-                          size: 12,
-                          color: colors.mutedForeground,
-                        ),
-                      ),
-                onChanged: _search,
-              );
-            },
+                placeholder: '名称或值',
+                onSubmitted: _doSearch,
+              ),
+            ],
+            onSearch: _doSearch,
+            onReset: _reset,
           ),
           Flexible(
             child: SizedBox(
@@ -177,18 +156,20 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
     _selectionController.addListener(_onSelectionChanged);
   }
 
-  void _clearSearch() {
-    _searchController.clear();
-    _search('');
-  }
-
   void _confirm() {
     if (_hasSelection) {
       Navigator.of(context).pop(_selectedValue);
     }
   }
 
+  void _doSearch() => _search(_searchController.text);
+
   void _onSelectionChanged() => setState(() {});
+
+  void _reset() {
+    _searchController.clear();
+    _search('');
+  }
 
   void _search(String query) {
     final q = query.trim().toLowerCase();

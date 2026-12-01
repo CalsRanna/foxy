@@ -63,65 +63,62 @@ class _CreatureTemplateResistanceViewState
 
   /// Dialog form (vertical layout)
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: [
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '生物ID',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.creatureIDController,
-                    placeholder: 'CreatureID',
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
+      children: [
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '生物ID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.creatureIDController,
+                  placeholder: 'CreatureID',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '抗性类型',
-                  child: FoxyEnumPicker<int>(
-                    title: '抗性类型',
-                    controller: viewModel.schoolController,
-                    options: CreatureEnums.resistanceSchoolOptions,
-                    placeholder: 'School',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '抗性类型',
+                child: FoxyEnumPicker<int>(
+                  title: '抗性类型',
+                  controller: viewModel.schoolController,
+                  options: CreatureEnums.resistanceSchoolOptions,
+                  placeholder: 'School',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '抗性值',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.resistanceController,
-                    placeholder: 'Resistance',
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '抗性值',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.resistanceController,
+                  placeholder: 'Resistance',
                 ),
               ),
-            ],
-          ),
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '验证版本',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.verifiedBuildController,
-                    placeholder: 'VerifiedBuild',
-                  ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '验证版本',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.verifiedBuildController,
+                  placeholder: 'VerifiedBuild',
                 ),
               ),
-              const Expanded(child: SizedBox()),
-              const Expanded(child: SizedBox()),
-            ],
-          ),
-        ],
-      ),
+            ),
+            const Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+      ],
     );
   }
 

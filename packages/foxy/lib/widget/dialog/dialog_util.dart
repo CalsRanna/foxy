@@ -79,9 +79,6 @@ enum DialogSize {
 class DialogUtil {
   static final instance = DialogUtil._();
 
-  /// Default maximum width for business dialogs ([DialogSize.large]).
-  static const width = 720.0;
-
   /// Dialog max height = screen height × this ratio.
   static const maxHeightRatio = 0.8;
 
@@ -104,7 +101,7 @@ class DialogUtil {
       builder: (context) {
         return ShadDialog.alert(
           title: Text(title),
-          description: Text(message),
+          description: SelectionArea(child: Text(message)),
           constraints: constraints(context, size: DialogSize.medium),
           actionsAxis: Axis.horizontal,
           actionsMainAxisSize: MainAxisSize.max,
@@ -267,7 +264,7 @@ class DialogUtil {
       canPop: false,
       child: ShadDialog.alert(
         title: const Text('错误'),
-        description: Text(message),
+        description: SelectionArea(child: Text(message)),
         closeIcon: const SizedBox.shrink(),
         constraints: constraints(context, size: DialogSize.medium),
         actionsAxis: Axis.horizontal,

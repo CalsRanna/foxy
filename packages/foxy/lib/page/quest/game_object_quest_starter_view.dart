@@ -57,37 +57,34 @@ class _GameObjectQuestStarterViewState extends State<GameObjectQuestStarterView>
   }
 
   Widget _buildDialogForm() {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: DialogUtil.width),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '物体编号',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.idController,
-                    placeholder: 'GameobjectId',
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          spacing: 8,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '物体编号',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.idController,
+                  placeholder: 'GameobjectId',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '任务编号',
-                  child: FoxyNumberInput<int>(
-                    controller: viewModel.questController,
-                  ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '任务编号',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.questController,
                 ),
               ),
-              const Expanded(child: SizedBox()),
-            ],
-          ),
-        ],
-      ),
+            ),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+      ],
     );
   }
 

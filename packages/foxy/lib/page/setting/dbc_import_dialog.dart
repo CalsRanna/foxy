@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/view_model/workflow/dbc_import_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/workflow_status.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
-import 'package:foxy/widget/dialog/setting_dialog_shell.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -28,16 +27,11 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
     return SignalBuilder(
       builder: (_) {
         if (!_ready.value) {
-          return PopScope(
-            canPop: false,
-            child: SettingDialogShell(
-              size: DialogSize.medium,
-              title: '正在导入 DBC',
-              child: SizedBox(
-                height: DialogContentHeight.small.height,
-                child: const Center(child: FoxyLoadingIndicator()),
-              ),
-            ),
+          return FoxyDialog(
+            size: DialogSize.medium,
+            title: '正在导入 DBC',
+            dismissible: false,
+            child: FoxyDialog.loadingPanel(context),
           );
         }
 
@@ -57,7 +51,7 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
         }
 
         if (success) {
-          return SettingDialogShell(
+          return FoxyDialog(
             size: DialogSize.medium,
             title: '导入完成',
             actions: [
@@ -66,9 +60,11 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
                 child: const Text('确定'),
               ),
             ],
-            child: SelectableText(
-              '导入完成：写入 ${_vm.result.value?.completed ?? 0} 个文件'
-              '${(_vm.result.value?.skipped ?? 0) > 0 ? '，跳过 ${_vm.result.value!.skipped} 个' : ''}。',
+            child: SelectionArea(
+              child: FoxyDialog.body(
+                '导入完成：写入 ${_vm.result.value?.completed ?? 0} 个文件'
+                '${(_vm.result.value?.skipped ?? 0) > 0 ? '，跳过 ${_vm.result.value!.skipped} 个' : ''}。',
+              ),
             ),
           );
         }
@@ -76,32 +72,30 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
           // Block Esc/back while a task is in flight: closing mid-run would
           // leave the import running in the background with no visible
           // state. Cancel (the only exit shown here) is in-dialog.
-          return PopScope(
-            canPop: false,
-            child: SettingDialogShell(
-              size: DialogSize.medium,
-              title: '正在导入 DBC',
-              actions: [
-                ShadButton.outline(
-                  enabled: workflowStatus != WorkflowStatus.cancelling,
-                  onPressed: _vm.cancel,
-                  child: Text(
-                    workflowStatus == WorkflowStatus.cancelling
-                        ? '正在取消…'
-                        : '取消导入',
-                  ),
+          return FoxyDialog(
+            size: DialogSize.medium,
+            title: '正在导入 DBC',
+            dismissible: false,
+            actions: [
+              ShadButton.outline(
+                enabled: workflowStatus != WorkflowStatus.cancelling,
+                onPressed: _vm.cancel,
+                child: Text(
+                  workflowStatus == WorkflowStatus.cancelling
+                      ? '正在取消…'
+                      : '取消导入',
                 ),
-              ],
-              child: SettingDialogShell.progressPanel(
-                context,
-                ratio: _vm.progress.value,
-                label: _vm.progressLabel.value,
-                detail: _vm.progressDetail.value,
               ),
+            ],
+            child: FoxyDialog.progressPanel(
+              context,
+              ratio: _vm.progress.value,
+              label: _vm.progressLabel.value,
+              detail: _vm.progressDetail.value,
             ),
           );
         }
-        return SettingDialogShell(
+        return FoxyDialog(
           size: DialogSize.medium,
           title: '未配置服务端 DBC 目录',
           actions: [
@@ -110,9 +104,8 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
               child: const Text('确定'),
             ),
           ],
-          child: SettingDialogShell.mutedHint(
-            context,
-            '请在「设置 → 游戏环境」中选择包含 DBC 文件的服务端目录。',
+          child: SelectionArea(
+            child: FoxyDialog.body('请在「设置 → 游戏环境」中选择包含 DBC 文件的服务端目录。'),
           ),
         );
       },
