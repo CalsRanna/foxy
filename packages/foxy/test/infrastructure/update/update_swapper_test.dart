@@ -149,6 +149,8 @@ void main() {
     expect(UpdateSwapper.isPreserved('data/cover'), isTrue);
     expect(UpdateSwapper.isPreserved('data/cover/custom.jpg'), isTrue);
     expect(UpdateSwapper.isPreserved(r'data\cover\custom.jpg'), isTrue);
+    expect(UpdateSwapper.isPreserved('data/error.log'), isTrue);
+    expect(UpdateSwapper.isPreserved(r'data\error.log'), isTrue);
     expect(UpdateSwapper.isPreserved('data/flutter_assets/a.png'), isFalse);
     expect(UpdateSwapper.isPreserved('foxy.exe'), isFalse);
     expect(UpdateSwapper.isPreserved('data/icon_extra'), isFalse);

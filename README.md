@@ -210,6 +210,7 @@ client_setup_skipped: true
 | `data/session/` | 博学者的会话记录、标题和续聊上下文 |
 | `data/icon/` | 从游戏客户端提取的图标缓存 |
 | `data/cover/` | 首次引导使用的自定义封面 |
+| `data/error.log` | 本次运行的警告和错误日志，每次启动时清空，反馈问题时可附上 |
 
 ## 测试
 
@@ -243,7 +244,7 @@ client_setup_skipped: true
 
 更新入口为 `releases/latest/download/latest.yaml`。进入工作台时会自动检查，检查成功后至少间隔 24 小时。也可在「设置 → 关于 Foxy」手动检查。
 
-新版更新器会保留 `config.yaml`、`data/azerothcore/`、`data/session/`、`data/icon/`、`data/cover/` 和旧 `session/`。从会话仍存放在运行目录 `session/` 的旧版升级时，请先退出 Foxy 并备份该目录，再将新版 ZIP 覆盖解压到原目录。如果 `data/session/` 尚未创建，新版首次打开助手时会迁移旧目录。
+新版更新器会保留 `config.yaml`、`data/azerothcore/`、`data/session/`、`data/icon/`、`data/cover/`、`data/error.log` 和旧 `session/`。从会话仍存放在运行目录 `session/` 的旧版升级时，请先退出 Foxy 并备份该目录，再将新版 ZIP 覆盖解压到原目录。如果 `data/session/` 尚未创建，新版首次打开助手时会迁移旧目录。
 
 ## 文档
 

@@ -18,7 +18,9 @@
 ///   (`lib/infrastructure/cover/cover_selector.dart`);
 /// - `data/azerothcore/`: the DBC files prepared by Docker Compose;
 /// - `data/session/` and legacy `session/`: persisted agent chats
-///   (`lib/infrastructure/agent/agent_session_store.dart`).
+///   (`lib/infrastructure/agent/agent_session_store.dart`);
+/// - `data/error.log`: warnings and errors of the last run
+///   (`lib/infrastructure/logging/logger_util.dart`).
 /// Flutter's `data/flutter_assets` and `data/icudtl.dat` share `data/` with
 /// user data and must still be updated.
 library;
@@ -64,6 +66,7 @@ class UpdateSwapper {
     'data/cover',
     'data/azerothcore',
     'data/session',
+    'data/error.log',
     'session',
   ];
 
