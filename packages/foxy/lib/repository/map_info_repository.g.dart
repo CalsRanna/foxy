@@ -50,12 +50,6 @@ mixin _MapInfoRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> saveMapInfoLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   Future<int> storeMapInfo(MapInfoEntity mapInfo) async {
     if (mapInfo.id <= 0) {
       throw InvalidPrimaryKeyException(
@@ -117,6 +111,12 @@ mixin _MapInfoRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
       throw RecordNotFoundException('foxy.dbc_map record not found');
     }
   }
+
+  Future<void> updateMapInfoLocales(
+    int id,
+    DbcLocaleFieldDefinition field,
+    List<DbcLocaleFieldValue> locales,
+  ) => updateDbcLocaleField(id, field, locales);
 
   Future<void> _beforeDestroy(int key) async {}
 

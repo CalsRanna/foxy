@@ -61,9 +61,7 @@ class _Visitor extends SimpleAstVisitor<void> {
     }
 
     final name = node.name.lexeme;
-    if ((name.startsWith('save') || name == 'insertAndGetId') &&
-        !name.endsWith('Locales') &&
-        !name.endsWith('Locale')) {
+    if (name.startsWith('save') || name == 'insertAndGetId') {
       rule.reportAtNode(node);
     }
   }

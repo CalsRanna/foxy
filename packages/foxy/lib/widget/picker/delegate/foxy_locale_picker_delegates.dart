@@ -736,20 +736,23 @@ class FoxyLocalePickerDelegates {
     DbcLocaleFields.achievementTitle,
     () => GetIt.instance.get<AchievementRepository>(),
     (repo, id, field) => repo.getAchievementLocales(id, field),
-    (repo, id, field, values) => repo.saveAchievementLocales(id, field, values),
+    (repo, id, field, values) =>
+        repo.updateAchievementLocales(id, field, values),
   );
 
   late final _dbcAchievementDescription = _dbc(
     DbcLocaleFields.achievementDescription,
     () => GetIt.instance.get<AchievementRepository>(),
     (repo, id, field) => repo.getAchievementLocales(id, field),
-    (repo, id, field, values) => repo.saveAchievementLocales(id, field, values),
+    (repo, id, field, values) =>
+        repo.updateAchievementLocales(id, field, values),
   );
   late final _dbcAchievementReward = _dbc(
     DbcLocaleFields.achievementReward,
     () => GetIt.instance.get<AchievementRepository>(),
     (repo, id, field) => repo.getAchievementLocales(id, field),
-    (repo, id, field, values) => repo.saveAchievementLocales(id, field, values),
+    (repo, id, field, values) =>
+        repo.updateAchievementLocales(id, field, values),
   );
 
   late final _dbcAchievementCategoryName = _dbc(
@@ -757,54 +760,56 @@ class FoxyLocalePickerDelegates {
     () => GetIt.instance.get<AchievementCategoryRepository>(),
     (repo, id, field) => repo.getAchievementCategoryLocales(id, field),
     (repo, id, field, values) =>
-        repo.saveAchievementCategoryLocales(id, field, values),
+        repo.updateAchievementCategoryLocales(id, field, values),
   );
   late final _dbcAchievementCriteriaDescription = _dbc(
     DbcLocaleFields.achievementCriteriaDescription,
     () => GetIt.instance.get<AchievementCriteriaRepository>(),
     (repo, id, field) => repo.getAchievementCriteriaLocales(id, field),
     (repo, id, field, values) =>
-        repo.saveAchievementCriteriaLocales(id, field, values),
+        repo.updateAchievementCriteriaLocales(id, field, values),
   );
 
   late final _dbcAreaTableAreaName = _dbc(
     DbcLocaleFields.areaTableAreaName,
     () => GetIt.instance.get<AreaTableRepository>(),
     (repo, id, field) => repo.getAreaTableLocales(id, field),
-    (repo, id, field, values) => repo.saveAreaTableLocales(id, field, values),
+    (repo, id, field, values) => repo.updateAreaTableLocales(id, field, values),
   );
   late final _dbcCharTitlesName = _dbc(
     DbcLocaleFields.charTitlesName,
     () => GetIt.instance.get<CharTitleRepository>(),
     (repo, id, field) => repo.getCharTitleLocales(id, field),
-    (repo, id, field, values) => repo.saveCharTitleLocales(id, field, values),
+    (repo, id, field, values) => repo.updateCharTitleLocales(id, field, values),
   );
 
   late final _dbcCharTitlesName1 = _dbc(
     DbcLocaleFields.charTitlesName1,
     () => GetIt.instance.get<CharTitleRepository>(),
     (repo, id, field) => repo.getCharTitleLocales(id, field),
-    (repo, id, field, values) => repo.saveCharTitleLocales(id, field, values),
+    (repo, id, field, values) => repo.updateCharTitleLocales(id, field, values),
   );
   late final _dbcCurrencyCategoryName = _dbc(
     DbcLocaleFields.currencyCategoryName,
     () => GetIt.instance.get<CurrencyCategoryRepository>(),
     (repo, id, field) => repo.getCurrencyCategoryLocales(id, field),
     (repo, id, field, values) =>
-        repo.saveCurrencyCategoryLocales(id, field, values),
+        repo.updateCurrencyCategoryLocales(id, field, values),
   );
 
   late final _dbcFactionName = _dbc(
     DbcLocaleFields.factionName,
     () => GetIt.instance.get<DbcFactionRepository>(),
     (repo, id, field) => repo.getDbcFactionLocales(id, field),
-    (repo, id, field, values) => repo.saveDbcFactionLocales(id, field, values),
+    (repo, id, field, values) =>
+        repo.updateDbcFactionLocales(id, field, values),
   );
   late final _dbcFactionDescription = _dbc(
     DbcLocaleFields.factionDescription,
     () => GetIt.instance.get<DbcFactionRepository>(),
     (repo, id, field) => repo.getDbcFactionLocales(id, field),
-    (repo, id, field, values) => repo.saveDbcFactionLocales(id, field, values),
+    (repo, id, field, values) =>
+        repo.updateDbcFactionLocales(id, field, values),
   );
 
   late final _dbcEmotesTextDataText = _dbc(
@@ -812,14 +817,14 @@ class FoxyLocalePickerDelegates {
     () => GetIt.instance.get<EmoteTextDataRepository>(),
     (repo, id, field) => repo.getEmoteTextDataLocales(id, field),
     (repo, id, field, values) =>
-        repo.saveEmoteTextDataLocales(id, field, values),
+        repo.updateEmoteTextDataLocales(id, field, values),
   );
   late final _dbcMailTemplateSubject = _dbc(
     DbcLocaleFields.mailTemplateSubject,
     () => GetIt.instance.get<MailTemplateRepository>(),
     (repo, id, field) => repo.getMailTemplateLocales(id, field),
     (repo, id, field, values) =>
-        repo.saveMailTemplateLocales(id, field, values),
+        repo.updateMailTemplateLocales(id, field, values),
   );
 
   late final _dbcMailTemplateBody = _dbc(
@@ -827,14 +832,14 @@ class FoxyLocalePickerDelegates {
     () => GetIt.instance.get<MailTemplateRepository>(),
     (repo, id, field) => repo.getMailTemplateLocales(id, field),
     (repo, id, field, values) =>
-        repo.saveMailTemplateLocales(id, field, values),
+        repo.updateMailTemplateLocales(id, field, values),
   );
   late final _dbcItemRandomPropertiesName = _dbc(
     DbcLocaleFields.itemRandomPropertiesName,
     () => GetIt.instance.get<ItemRandomPropertiesRepository>(),
     (repo, id, field) => repo.getItemRandomPropertiesLocales(id, field),
     (repo, id, field, values) =>
-        repo.saveItemRandomPropertiesLocales(id, field, values),
+        repo.updateItemRandomPropertiesLocales(id, field, values),
   );
 
   late final _dbcItemRandomSuffixName = _dbc(
@@ -842,105 +847,105 @@ class FoxyLocalePickerDelegates {
     () => GetIt.instance.get<ItemRandomSuffixRepository>(),
     (repo, id, field) => repo.getItemRandomSuffixLocales(id, field),
     (repo, id, field, values) =>
-        repo.saveItemRandomSuffixLocales(id, field, values),
+        repo.updateItemRandomSuffixLocales(id, field, values),
   );
   late final _dbcItemSetName = _dbc(
     DbcLocaleFields.itemSetName,
     () => GetIt.instance.get<ItemSetRepository>(),
     (repo, id, field) => repo.getItemSetLocales(id, field),
-    (repo, id, field, values) => repo.saveItemSetLocales(id, field, values),
+    (repo, id, field, values) => repo.updateItemSetLocales(id, field, values),
   );
 
   late final _dbcMapMapName = _dbc(
     DbcLocaleFields.mapMapName,
     () => GetIt.instance.get<MapInfoRepository>(),
     (repo, id, field) => repo.getMapInfoLocales(id, field),
-    (repo, id, field, values) => repo.saveMapInfoLocales(id, field, values),
+    (repo, id, field, values) => repo.updateMapInfoLocales(id, field, values),
   );
   late final _dbcMapMapDescription0 = _dbc(
     DbcLocaleFields.mapMapDescription0,
     () => GetIt.instance.get<MapInfoRepository>(),
     (repo, id, field) => repo.getMapInfoLocales(id, field),
-    (repo, id, field, values) => repo.saveMapInfoLocales(id, field, values),
+    (repo, id, field, values) => repo.updateMapInfoLocales(id, field, values),
   );
 
   late final _dbcMapMapDescription1 = _dbc(
     DbcLocaleFields.mapMapDescription1,
     () => GetIt.instance.get<MapInfoRepository>(),
     (repo, id, field) => repo.getMapInfoLocales(id, field),
-    (repo, id, field, values) => repo.saveMapInfoLocales(id, field, values),
+    (repo, id, field, values) => repo.updateMapInfoLocales(id, field, values),
   );
   late final _dbcQuestInfoInfoName = _dbc(
     DbcLocaleFields.questInfoInfoName,
     () => GetIt.instance.get<QuestInfoRepository>(),
     (repo, id, field) => repo.getQuestInfoLocales(id, field),
-    (repo, id, field, values) => repo.saveQuestInfoLocales(id, field, values),
+    (repo, id, field, values) => repo.updateQuestInfoLocales(id, field, values),
   );
 
   late final _dbcQuestSortSortName = _dbc(
     DbcLocaleFields.questSortSortName,
     () => GetIt.instance.get<QuestSortRepository>(),
     (repo, id, field) => repo.getQuestSortLocales(id, field),
-    (repo, id, field, values) => repo.saveQuestSortLocales(id, field, values),
+    (repo, id, field, values) => repo.updateQuestSortLocales(id, field, values),
   );
   late final _dbcSpellName = _dbc(
     DbcLocaleFields.spellName,
     () => GetIt.instance.get<SpellRepository>(),
     (repo, id, field) => repo.getSpellLocales(id, field),
-    (repo, id, field, values) => repo.saveSpellLocales(id, field, values),
+    (repo, id, field, values) => repo.updateSpellLocales(id, field, values),
   );
 
   late final _dbcSpellNameSubtext = _dbc(
     DbcLocaleFields.spellNameSubtext,
     () => GetIt.instance.get<SpellRepository>(),
     (repo, id, field) => repo.getSpellLocales(id, field),
-    (repo, id, field, values) => repo.saveSpellLocales(id, field, values),
+    (repo, id, field, values) => repo.updateSpellLocales(id, field, values),
   );
   late final _dbcSpellDescription = _dbc(
     DbcLocaleFields.spellDescription,
     () => GetIt.instance.get<SpellRepository>(),
     (repo, id, field) => repo.getSpellLocales(id, field),
-    (repo, id, field, values) => repo.saveSpellLocales(id, field, values),
+    (repo, id, field, values) => repo.updateSpellLocales(id, field, values),
   );
 
   late final _dbcSpellAuraDescription = _dbc(
     DbcLocaleFields.spellAuraDescription,
     () => GetIt.instance.get<SpellRepository>(),
     (repo, id, field) => repo.getSpellLocales(id, field),
-    (repo, id, field, values) => repo.saveSpellLocales(id, field, values),
+    (repo, id, field, values) => repo.updateSpellLocales(id, field, values),
   );
   late final _dbcTalentTabName = _dbc(
     DbcLocaleFields.talentTabName,
     () => GetIt.instance.get<TalentTabRepository>(),
     (repo, id, field) => repo.getTalentTabLocales(id, field),
-    (repo, id, field, values) => repo.saveTalentTabLocales(id, field, values),
+    (repo, id, field, values) => repo.updateTalentTabLocales(id, field, values),
   );
 
   late final _dbcSkillLineDisplayName = _dbc(
     DbcLocaleFields.skillLineDisplayName,
     () => GetIt.instance.get<SkillLineRepository>(),
     (repo, id, field) => repo.getSkillLineLocales(id, field),
-    (repo, id, field, values) => repo.saveSkillLineLocales(id, field, values),
+    (repo, id, field, values) => repo.updateSkillLineLocales(id, field, values),
   );
   late final _dbcSkillLineDescription = _dbc(
     DbcLocaleFields.skillLineDescription,
     () => GetIt.instance.get<SkillLineRepository>(),
     (repo, id, field) => repo.getSkillLineLocales(id, field),
-    (repo, id, field, values) => repo.saveSkillLineLocales(id, field, values),
+    (repo, id, field, values) => repo.updateSkillLineLocales(id, field, values),
   );
 
   late final _dbcSkillLineAlternateVerb = _dbc(
     DbcLocaleFields.skillLineAlternateVerb,
     () => GetIt.instance.get<SkillLineRepository>(),
     (repo, id, field) => repo.getSkillLineLocales(id, field),
-    (repo, id, field, values) => repo.saveSkillLineLocales(id, field, values),
+    (repo, id, field, values) => repo.updateSkillLineLocales(id, field, values),
   );
   late final _dbcSkillLineCategoryName = _dbc(
     DbcLocaleFields.skillLineCategoryName,
     () => GetIt.instance.get<SkillLineCategoryRepository>(),
     (repo, id, field) => repo.getSkillLineCategoryLocales(id, field),
     (repo, id, field, values) =>
-        repo.saveSkillLineCategoryLocales(id, field, values),
+        repo.updateSkillLineCategoryLocales(id, field, values),
   );
 
   late final _dbcSpellItemEnchantmentName = _dbc(
@@ -948,20 +953,22 @@ class FoxyLocalePickerDelegates {
     () => GetIt.instance.get<SpellItemEnchantmentRepository>(),
     (repo, id, field) => repo.getSpellItemEnchantmentLocales(id, field),
     (repo, id, field, values) =>
-        repo.saveSpellItemEnchantmentLocales(id, field, values),
+        repo.updateSpellItemEnchantmentLocales(id, field, values),
   );
   late final _dbcSpellRangeDisplayName = _dbc(
     DbcLocaleFields.spellRangeDisplayName,
     () => GetIt.instance.get<SpellRangeRepository>(),
     (repo, id, field) => repo.getSpellRangeLocales(id, field),
-    (repo, id, field, values) => repo.saveSpellRangeLocales(id, field, values),
+    (repo, id, field, values) =>
+        repo.updateSpellRangeLocales(id, field, values),
   );
 
   late final _dbcSpellRangeDisplayNameShort = _dbc(
     DbcLocaleFields.spellRangeDisplayNameShort,
     () => GetIt.instance.get<SpellRangeRepository>(),
     (repo, id, field) => repo.getSpellRangeLocales(id, field),
-    (repo, id, field, values) => repo.saveSpellRangeLocales(id, field, values),
+    (repo, id, field, values) =>
+        repo.updateSpellRangeLocales(id, field, values),
   );
   FoxyLocalePickerDelegates._();
 
@@ -1230,7 +1237,7 @@ class FoxyLocalePickerDelegates {
     final repo = GetIt.instance.get<BroadcastTextLocaleRepository>();
     final (briefs, count) = await (
       repo.getBriefBroadcastTextLocales(id: entry),
-      repo.countBroadcastTextLocales(entry),
+      repo.countBroadcastTextLocales(id: entry),
     ).wait;
     if (briefs.length != count) {
       throw ValidationException(
@@ -1419,7 +1426,7 @@ class FoxyLocalePickerDelegates {
     final repo = GetIt.instance.get<PageTextLocaleRepository>();
     final (briefs, count) = await (
       repo.getBriefPageTextLocales(id: entry),
-      repo.countPageTextLocales(entry),
+      repo.countPageTextLocales(id: entry),
     ).wait;
     if (briefs.length != count) {
       throw ValidationException(
@@ -1535,7 +1542,7 @@ class FoxyLocalePickerDelegates {
     final repo = GetIt.instance.get<TrainerLocaleRepository>();
     final (briefs, count) = await (
       repo.getBriefTrainerLocales(id: entry),
-      repo.countTrainerLocales(entry),
+      repo.countTrainerLocales(id: entry),
     ).wait;
     if (briefs.length != count) {
       throw ValidationException(

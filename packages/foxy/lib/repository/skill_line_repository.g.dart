@@ -89,12 +89,6 @@ mixin _SkillLineRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> saveSkillLineLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   Future<int> storeSkillLine(SkillLineEntity skillLine) async {
     if (skillLine.id <= 0) {
       throw InvalidPrimaryKeyException(
@@ -159,6 +153,12 @@ mixin _SkillLineRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
       throw RecordNotFoundException('foxy.dbc_skill_line record not found');
     }
   }
+
+  Future<void> updateSkillLineLocales(
+    int id,
+    DbcLocaleFieldDefinition field,
+    List<DbcLocaleFieldValue> locales,
+  ) => updateDbcLocaleField(id, field, locales);
 
   QueryBuilder _applyFilter(QueryBuilder builder, SkillLineFilter? filter) {
     if (filter == null) return builder;

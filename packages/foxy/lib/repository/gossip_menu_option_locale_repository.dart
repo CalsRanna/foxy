@@ -24,16 +24,13 @@ class GossipMenuOptionLocaleRepository
     }
   }
 
-  Future<int> countGossipMenuOptionLocales({int menuId = 0}) {
-    final query = menuId == 0
-        ? laconic.table(_table)
-        : laconic.table(_table).where('MenuID', menuId);
-    return query.count();
+  Future<int> countGossipMenuOptionLocales({required int menuId}) {
+    return laconic.table(_table).where('MenuID', menuId).count();
   }
 
   Future<GossipMenuOptionLocaleEntity> createGossipMenuOptionLocale({
-    int menuId = 0,
-    int optionId = 0,
+    required int menuId,
+    required int optionId,
     String locale = 'zhCN',
   }) async {
     return GossipMenuOptionLocaleEntity(
@@ -44,19 +41,11 @@ class GossipMenuOptionLocaleRepository
   }
 
   Future<List<BriefGossipMenuOptionLocaleEntity>>
-  getBriefGossipMenuOptionLocales({int menuId = 0, int page = 1}) async {
-    final query = menuId == 0
-        ? laconic.table(_table).select([
-            'MenuID',
-            'OptionID',
-            'Locale',
-            'OptionText',
-          ])
-        : laconic
-              .table(_table)
-              .select(['MenuID', 'OptionID', 'Locale', 'OptionText'])
-              .where('MenuID', menuId);
-    final results = await query
+  getBriefGossipMenuOptionLocales({required int menuId, int page = 1}) async {
+    final results = await laconic
+        .table(_table)
+        .select(['MenuID', 'OptionID', 'Locale', 'OptionText'])
+        .where('MenuID', menuId)
         .orderBy('MenuID')
         .orderBy('OptionID')
         .orderBy('Locale')

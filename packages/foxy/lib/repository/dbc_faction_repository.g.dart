@@ -93,12 +93,6 @@ mixin _DbcFactionRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> saveDbcFactionLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   Future<int> storeDbcFaction(DbcFactionEntity dbcFaction) async {
     if (dbcFaction.id <= 0) {
       throw InvalidPrimaryKeyException(
@@ -163,6 +157,12 @@ mixin _DbcFactionRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
       throw RecordNotFoundException('foxy.dbc_faction record not found');
     }
   }
+
+  Future<void> updateDbcFactionLocales(
+    int id,
+    DbcLocaleFieldDefinition field,
+    List<DbcLocaleFieldValue> locales,
+  ) => updateDbcLocaleField(id, field, locales);
 
   QueryBuilder _applyFilter(QueryBuilder builder, DbcFactionFilter? filter) {
     if (filter == null) return builder;

@@ -11,13 +11,13 @@ class BroadcastTextLocaleRepository
     with RepositoryMixin, _BroadcastTextLocaleRepositoryMixin {
   static const primaryKeyColumns = {'ID', 'locale'};
 
-  Future<int> countBroadcastTextLocales(int id) {
+  Future<int> countBroadcastTextLocales({required int id}) {
     return laconic.table(_table).where('ID', id).count();
   }
 
   Future<BroadcastTextLocaleEntity> createBroadcastTextLocale({
     required int id,
-    required String locale,
+    String locale = 'zhCN',
   }) async {
     return BroadcastTextLocaleEntity(id: id, locale: locale);
   }

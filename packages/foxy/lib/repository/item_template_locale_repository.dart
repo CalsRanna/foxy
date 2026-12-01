@@ -16,7 +16,7 @@ class ItemTemplateLocaleRepository
   }
 
   Future<ItemTemplateLocaleEntity> createItemTemplateLocale({
-    int id = 0,
+    required int id,
     String locale = 'zhCN',
   }) async {
     return ItemTemplateLocaleEntity(id: id, locale: locale);

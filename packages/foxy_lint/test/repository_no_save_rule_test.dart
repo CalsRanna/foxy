@@ -30,6 +30,7 @@ class RepositoryNoSaveRuleTest extends AnalysisRuleTest {
 class SampleRepository {
   Future<int> storeSample() async => 0;
   Future<void> updateSample() async {}
+  Future<void> updateSampleLocales() async {}
   Future<void> destroySample() async {}
 }
 ''');
@@ -46,13 +47,15 @@ class SampleRepository {
     );
   }
 
-  void test_saveLocales_isAllowed() async {
-    await assertNoDiagnostics(r'''
+  void test_saveLocales_reports() async {
+    await assertDiagnostics(
+      r'''
 class SampleRepository {
   Future<void> saveSampleLocales() async {}
-  Future<void> saveSampleLocale() async {}
 }
-''');
+''',
+      [lint(27, 41)],
+    );
   }
 
   void test_saveMethod_reports() async {

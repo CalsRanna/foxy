@@ -320,7 +320,7 @@ final class RepositoryReader {
       );
     }
     // Locale-helper delegates need DbcLocaleRepositoryMixin's
-    // loadDbcLocaleField/storeDbcLocaleField and dbcLocaleTableName.
+    // loadDbcLocaleField/updateDbcLocaleField and dbcLocaleTableName.
     final localeHelpersEnabled =
         sourceShape
             .withClauseTypeNames(cls)

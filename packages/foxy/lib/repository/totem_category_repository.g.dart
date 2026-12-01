@@ -51,12 +51,6 @@ mixin _TotemCategoryRepositoryMixin
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> saveTotemCategoryLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   Future<int> storeTotemCategory(TotemCategoryEntity totemCategory) async {
     if (totemCategory.id <= 0) {
       throw InvalidPrimaryKeyException(
@@ -123,6 +117,12 @@ mixin _TotemCategoryRepositoryMixin
       throw RecordNotFoundException('foxy.dbc_totem_category record not found');
     }
   }
+
+  Future<void> updateTotemCategoryLocales(
+    int id,
+    DbcLocaleFieldDefinition field,
+    List<DbcLocaleFieldValue> locales,
+  ) => updateDbcLocaleField(id, field, locales);
 
   Future<void> _beforeDestroy(int key) async {}
 

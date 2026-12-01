@@ -94,12 +94,6 @@ mixin _EmoteTextDataRepositoryMixin
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> saveEmoteTextDataLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   Future<int> storeEmoteTextData(EmoteTextDataEntity emoteTextData) async {
     if (emoteTextData.id <= 0) {
       throw InvalidPrimaryKeyException(
@@ -170,6 +164,12 @@ mixin _EmoteTextDataRepositoryMixin
       );
     }
   }
+
+  Future<void> updateEmoteTextDataLocales(
+    int id,
+    DbcLocaleFieldDefinition field,
+    List<DbcLocaleFieldValue> locales,
+  ) => updateDbcLocaleField(id, field, locales);
 
   QueryBuilder _applyFilter(QueryBuilder builder, EmoteTextDataFilter? filter) {
     if (filter == null) return builder;

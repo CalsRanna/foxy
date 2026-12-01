@@ -16,7 +16,7 @@ class QuestOfferRewardLocaleRepository
   }
 
   Future<QuestOfferRewardLocaleEntity> createQuestOfferRewardLocale({
-    int id = 0,
+    required int id,
     String locale = 'zhCN',
   }) async {
     return QuestOfferRewardLocaleEntity(id: id, locale: locale);

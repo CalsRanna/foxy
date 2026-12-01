@@ -53,12 +53,6 @@ mixin _SpellFocusObjectRepositoryMixin
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> saveSpellFocusObjectLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   Future<int> storeSpellFocusObject(
     SpellFocusObjectEntity spellFocusObject,
   ) async {
@@ -131,6 +125,12 @@ mixin _SpellFocusObjectRepositoryMixin
       );
     }
   }
+
+  Future<void> updateSpellFocusObjectLocales(
+    int id,
+    DbcLocaleFieldDefinition field,
+    List<DbcLocaleFieldValue> locales,
+  ) => updateDbcLocaleField(id, field, locales);
 
   Future<void> _beforeDestroy(int key) async {}
 

@@ -96,12 +96,6 @@ mixin _AreaTableRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> saveAreaTableLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   Future<int> storeAreaTable(AreaTableEntity areaTable) async {
     if (areaTable.id <= 0) {
       throw InvalidPrimaryKeyException(
@@ -166,6 +160,12 @@ mixin _AreaTableRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
       throw RecordNotFoundException('foxy.dbc_area_table record not found');
     }
   }
+
+  Future<void> updateAreaTableLocales(
+    int id,
+    DbcLocaleFieldDefinition field,
+    List<DbcLocaleFieldValue> locales,
+  ) => updateDbcLocaleField(id, field, locales);
 
   QueryBuilder _applyFilter(QueryBuilder builder, AreaTableFilter? filter) {
     if (filter == null) return builder;

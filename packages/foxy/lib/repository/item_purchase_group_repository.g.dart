@@ -53,12 +53,6 @@ mixin _ItemPurchaseGroupRepositoryMixin
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> saveItemPurchaseGroupLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   Future<int> storeItemPurchaseGroup(
     ItemPurchaseGroupEntity itemPurchaseGroup,
   ) async {
@@ -131,6 +125,12 @@ mixin _ItemPurchaseGroupRepositoryMixin
       );
     }
   }
+
+  Future<void> updateItemPurchaseGroupLocales(
+    int id,
+    DbcLocaleFieldDefinition field,
+    List<DbcLocaleFieldValue> locales,
+  ) => updateDbcLocaleField(id, field, locales);
 
   Future<void> _beforeDestroy(int key) async {}
 

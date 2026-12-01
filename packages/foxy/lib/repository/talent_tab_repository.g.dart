@@ -50,12 +50,6 @@ mixin _TalentTabRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> saveTalentTabLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   Future<int> storeTalentTab(TalentTabEntity talentTab) async {
     if (talentTab.id <= 0) {
       throw InvalidPrimaryKeyException(
@@ -120,6 +114,12 @@ mixin _TalentTabRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
       throw RecordNotFoundException('foxy.dbc_talent_tab record not found');
     }
   }
+
+  Future<void> updateTalentTabLocales(
+    int id,
+    DbcLocaleFieldDefinition field,
+    List<DbcLocaleFieldValue> locales,
+  ) => updateDbcLocaleField(id, field, locales);
 
   Future<void> _beforeDestroy(int key) async {}
 

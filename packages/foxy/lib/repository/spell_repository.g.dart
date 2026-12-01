@@ -87,12 +87,6 @@ mixin _SpellRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> saveSpellLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   Future<int> storeSpell(SpellEntity spell) async {
     if (spell.id <= 0) {
       throw InvalidPrimaryKeyException(
@@ -152,6 +146,12 @@ mixin _SpellRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
       throw RecordNotFoundException('foxy.dbc_spell record not found');
     }
   }
+
+  Future<void> updateSpellLocales(
+    int id,
+    DbcLocaleFieldDefinition field,
+    List<DbcLocaleFieldValue> locales,
+  ) => updateDbcLocaleField(id, field, locales);
 
   QueryBuilder _applyFilter(QueryBuilder builder, SpellFilter? filter) {
     if (filter == null) return builder;

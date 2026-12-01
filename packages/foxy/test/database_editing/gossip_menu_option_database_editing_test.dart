@@ -147,8 +147,8 @@ void main() {
       testBriefPagination(
         queryPageTwo: (laconic) =>
             _TestGossipMenuOptionLocaleRepository(laconic)
-                .getBriefGossipMenuOptionLocales(page: 2),
-        verifyQuery: (query) => expect(query.bindings, [50, 50]),
+                .getBriefGossipMenuOptionLocales(menuId: 10, page: 2),
+        verifyQuery: (query) => expect(query.bindings, [10, 50, 50]),
       );
     });
   });

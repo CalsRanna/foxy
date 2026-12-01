@@ -124,7 +124,7 @@ class XxxRepository
 
 1. **filter 字段**:`@FoxyFilter.text/integer/decimal/boolean(name, {column, defaultValue})`。`column` 默认推导 = 名 → 实体字段 → 其 `@FoxyFullField` 列。**别名列(JOIN 列,如 `it.name`)必须显式 `column:`**,此时生成器强制你手写 `countXxxs`/`getBriefXxxs`(带 JOIN,见 `currency_type_repository.dart`)。
 2. **手写查询条件的场景**:filter 语义复杂(如 DBC 表的 `WHERE SortName_lang_zhCN LIKE`),覆写 `_applyFilter(builder, filter)`(`quest_sort_repository.dart` 样板;涉及 `ParseUtil.escapeLike` 转义)。
-3. **DBC 宽表**:混入 `DbcLocaleRepositoryMixin` 并 `@override String get dbcLocaleTableName => _table;` —— 生成器检测到后产出 `getXxxLocales` / `saveXxxLocales` 委托(16 语言读写)。
+3. **DBC 宽表**:混入 `DbcLocaleRepositoryMixin` 并 `@override String get dbcLocaleTableName => _table;` —— 生成器检测到后产出 `getXxxLocales` / `updateXxxLocales` 委托(16 语言读写)。
 4. **`_table` 由生成 part 提供**(`const _table`),不要手写(构建期拒绝)。
 5. **copy/create 的默认行**:生成器产出 `createXxx`(默认值行)和 `copyXxx`。需要"下一个自增 ID"时覆写,用 `nextMaxPlusOne(_table, 'ID')` + **越界抛 `IdExhaustedException`**(`quest_sort_repository._getNextId` 样板;参考 `BriefXxx` ID 上限,如 quest sort ≤32768)。
 6. **子表(linkKey)**:`@FoxyRepository(linkKey: ['entry'])`。生成的子集合方法带关联键位置参数;`@FoxyLinkedListViewModel` 按「同关联键下最大+1」分配自增。多关联键(复合)走手写(参考 `player_create_info_*` 仓库)。
@@ -418,7 +418,7 @@ class Migration202609030000 implements Migration {
 
 ### 11.2 locale picker 委托
 
-本模块有 16 语言字段且要在其他页面编辑时,在 `lib/widget/picker/delegate/foxy_locale_picker_delegates.dart` 加 `_dbc(...)` 委托(样板 skill-line 提交:每个语言字段一个 delegate,引用仓库的 `getXxxLocales`/`saveXxxLocales`)。
+本模块有 16 语言字段且要在其他页面编辑时,在 `lib/widget/picker/delegate/foxy_locale_picker_delegates.dart` 加 `_dbc(...)` 委托(样板 skill-line 提交:每个语言字段一个 delegate,引用仓库的 `getXxxLocales`/`updateXxxLocales`)。
 
 ✅ **验证**:`flutter analyze`;引用的页面冒烟选择成功。
 

@@ -94,7 +94,7 @@
     - `packages/foxy/lib/view_model/reference_loot_template_detail_view_model.dart:14`：标注 `@FoxyDetailViewModel()` 漏写了 `flags: {'lootMode'}`（其余 11 个 loot_template VM 均已声明），导致 `.g.dart:25` 生成 `IntFieldController` 而非 `FlagFieldController`。
   - **建议**：核对 AzerothCore 物理表主键与字段语义，补齐 `reference_loot_template` 的 `flags: {'lootMode'}`，拉齐 `spell_loot_template` 的字段类型、命名与语义注解。
 
-- [ ] **[P2] 代码生成覆写与 Locale 仓储命名不统一**
+- [x] **[P2] 代码生成覆写与 Locale 仓储命名不统一**
   - **位置**：
     - `packages/foxy/lib/repository/item_bag_family_repository.dart`、`item_limit_category_repository.dart`、`totem_category_repository.dart`：标准 DBC 单主键表却未标注 `@FoxyRepository()`，手写查询与 locale 方法（同类 DBC 辅助表如 `achievement_category_repository.dart` 等均使用 `@FoxyRepository()`）。
     - `packages/foxy/lib/repository/skill_line_repository.dart:60-77`、`skill_line_category_repository.dart:48-59`：已有 `@FoxyRepository()` 生成完全一致的 `get*Locales`/`save*Locales`，仍冗余手写 `@override`。

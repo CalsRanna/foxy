@@ -54,12 +54,6 @@ mixin _MailTemplateRepositoryMixin
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> saveMailTemplateLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   Future<int> storeMailTemplate(MailTemplateEntity mailTemplate) async {
     if (mailTemplate.id <= 0) {
       throw InvalidPrimaryKeyException(
@@ -126,6 +120,12 @@ mixin _MailTemplateRepositoryMixin
       throw RecordNotFoundException('foxy.dbc_mail_template record not found');
     }
   }
+
+  Future<void> updateMailTemplateLocales(
+    int id,
+    DbcLocaleFieldDefinition field,
+    List<DbcLocaleFieldValue> locales,
+  ) => updateDbcLocaleField(id, field, locales);
 
   Future<void> _beforeDestroy(int key) async {}
 

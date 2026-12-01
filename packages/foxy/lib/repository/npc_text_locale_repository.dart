@@ -15,9 +15,9 @@ class NpcTextLocaleRepository
     return laconic.table(_table).where('ID', id).count();
   }
 
-  Future<NpcTextLocaleEntity> createNpcTextLocale(
-    int id, {
-    String locale = '',
+  Future<NpcTextLocaleEntity> createNpcTextLocale({
+    required int id,
+    String locale = 'zhCN',
   }) async {
     return NpcTextLocaleEntity(id: id, locale: locale);
   }

@@ -5,7 +5,7 @@ import 'package:foxy/repository/repository_mixin.dart';
 /// Load/partial-update implementation for DBC wide-table locale fields.
 ///
 /// Each DBC Repository mixes in this and exposes table-named
-/// `get*Locales` / `save*Locales` methods; pages must never bypass the
+/// `get*Locales` / `update*Locales` methods; pages must never bypass the
 /// Repository to touch Laconic directly.
 mixin DbcLocaleRepositoryMixin on RepositoryMixin {
   /// Fully-qualified table name, e.g. `foxy.dbc_spell`.
@@ -48,7 +48,7 @@ mixin DbcLocaleRepositoryMixin on RepositoryMixin {
   /// Before updating, validates the field belongs to this table and the
   /// record exists; laconic's update does not return an affected-row count,
   /// so an existence check replaces the silent success of a 0-row UPDATE.
-  Future<void> storeDbcLocaleField(
+  Future<void> updateDbcLocaleField(
     int id,
     DbcLocaleFieldDefinition field,
     List<DbcLocaleFieldValue> values,

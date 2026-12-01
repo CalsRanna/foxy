@@ -53,12 +53,6 @@ mixin _ItemLimitCategoryRepositoryMixin
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> saveItemLimitCategoryLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   Future<int> storeItemLimitCategory(
     ItemLimitCategoryEntity itemLimitCategory,
   ) async {
@@ -131,6 +125,12 @@ mixin _ItemLimitCategoryRepositoryMixin
       );
     }
   }
+
+  Future<void> updateItemLimitCategoryLocales(
+    int id,
+    DbcLocaleFieldDefinition field,
+    List<DbcLocaleFieldValue> locales,
+  ) => updateDbcLocaleField(id, field, locales);
 
   Future<void> _beforeDestroy(int key) async {}
 

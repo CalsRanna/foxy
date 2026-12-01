@@ -106,12 +106,6 @@ mixin _SpellItemEnchantmentRepositoryMixin
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> saveSpellItemEnchantmentLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   Future<int> storeSpellItemEnchantment(
     SpellItemEnchantmentEntity spellItemEnchantment,
   ) async {
@@ -184,6 +178,12 @@ mixin _SpellItemEnchantmentRepositoryMixin
       );
     }
   }
+
+  Future<void> updateSpellItemEnchantmentLocales(
+    int id,
+    DbcLocaleFieldDefinition field,
+    List<DbcLocaleFieldValue> locales,
+  ) => updateDbcLocaleField(id, field, locales);
 
   QueryBuilder _applyFilter(
     QueryBuilder builder,

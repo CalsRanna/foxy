@@ -25,7 +25,7 @@ void main() {
       () async {
         final repo = SpellRepository();
         await expectLater(
-          repo.saveSpellLocales(
+          repo.updateSpellLocales(
             1,
             DbcLocaleFields.factionName,
             DbcLocaleFieldCodec.empty(),
@@ -43,7 +43,7 @@ void main() {
         await repo.getAreaTableLocales(1, DbcLocaleFields.areaTableAreaName);
         fail('expected database error');
       } on ArgumentError catch (e) {
-        fail('不应因表名校验失败: $e');
+        fail('Unexpected table-name validation failure: $e');
       } catch (_) {
         // Expected: Database/StateError etc.
       }

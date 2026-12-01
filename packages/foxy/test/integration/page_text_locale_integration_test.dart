@@ -213,14 +213,14 @@ create table `page_text` (
         await locale.storePageTextLocale(
           const PageTextLocaleEntity(id: 7, locale: 'deDE', text: 'de'),
         );
-        expect(await locale.countPageTextLocales(7), 2);
+        expect(await locale.countPageTextLocales(id: 7), 2);
 
         expect(
           (await locale.getBriefPageTextLocales(id: 7))
               .map((row) => row.locale)
               .toList(),
           ['deDE', 'zhCN'],
-          reason: '按 locale 排序',
+          reason: 'rows should be ordered by locale',
         );
 
         await locale.updatePageTextLocale(
@@ -233,7 +233,7 @@ create table `page_text` (
         await locale.destroyPageTextLocale(
           const PageTextLocaleKey(id: 7, locale: 'deDE'),
         );
-        expect(await locale.countPageTextLocales(7), 1);
+        expect(await locale.countPageTextLocales(id: 7), 1);
         await expectLater(
           locale.destroyPageTextLocale(
             const PageTextLocaleKey(id: 7, locale: 'deDE'),

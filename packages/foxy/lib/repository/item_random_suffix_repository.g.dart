@@ -100,12 +100,6 @@ mixin _ItemRandomSuffixRepositoryMixin
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> saveItemRandomSuffixLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   Future<int> storeItemRandomSuffix(
     ItemRandomSuffixEntity itemRandomSuffix,
   ) async {
@@ -178,6 +172,12 @@ mixin _ItemRandomSuffixRepositoryMixin
       );
     }
   }
+
+  Future<void> updateItemRandomSuffixLocales(
+    int id,
+    DbcLocaleFieldDefinition field,
+    List<DbcLocaleFieldValue> locales,
+  ) => updateDbcLocaleField(id, field, locales);
 
   QueryBuilder _applyFilter(
     QueryBuilder builder,

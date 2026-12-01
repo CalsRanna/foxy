@@ -138,7 +138,7 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWi
 
 ### Emitter([repository_emitter.dart])→ `_XxxRepositoryMixin on RepositoryMixin`
 
-成员按「Sort Members」:公开方法按名(copy → count → create → destroy → getBrief → get → getXxxs → getXxxLocales → saveXxxLocales → store → update),私有方法按名(_applyFilter → _before* → _whereKey)。
+成员按「Sort Members」:公开方法按名(copy → count → create → destroy → getBrief → get → getXxxs → getXxxLocales → store → update → updateXxxLocales),私有方法按名(_applyFilter → _before* → _whereKey)。
 
 | 方法 | 形态 | 说明 |
 | --- | --- | --- |

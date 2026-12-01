@@ -11,13 +11,13 @@ class PageTextLocaleRepository
     with RepositoryMixin, _PageTextLocaleRepositoryMixin {
   static const primaryKeyColumns = {'ID', 'locale'};
 
-  Future<int> countPageTextLocales(int id) {
+  Future<int> countPageTextLocales({required int id}) {
     return laconic.table(_table).where('ID', id).count();
   }
 
   Future<PageTextLocaleEntity> createPageTextLocale({
     required int id,
-    required String locale,
+    String locale = 'zhCN',
   }) async {
     return PageTextLocaleEntity(id: id, locale: locale);
   }

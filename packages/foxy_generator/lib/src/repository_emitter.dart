@@ -8,7 +8,7 @@ final class RepositoryEmitter {
 
   /// Member order follows the "Sort Members" rule: public methods by name
   /// (copy → count → create → destroy → getBrief → get → getXxxs →
-  /// getXxxLocales → saveXxxLocales → store → update), private methods by
+  /// getXxxLocales → store → update → updateXxxLocales), private methods by
   /// name (_applyFilter → _before* → _whereKey).
   String emit(RepositoryGenerationModel model) {
     final buffer = StringBuffer()
@@ -35,10 +35,12 @@ final class RepositoryEmitter {
     }
     if (model.localeHelpersEnabled) {
       _emitGetLocales(buffer, model);
-      _emitSaveLocales(buffer, model);
     }
     _emitStore(buffer, model);
     _emitUpdate(buffer, model);
+    if (model.localeHelpersEnabled) {
+      _emitUpdateLocales(buffer, model);
+    }
     if (model.listViewModelPresent) {
       _emitApplyFilter(buffer, model);
     }
@@ -329,17 +331,6 @@ final class RepositoryEmitter {
       ..writeln();
   }
 
-  void _emitSaveLocales(StringBuffer buffer, RepositoryGenerationModel model) {
-    buffer
-      ..writeln(
-        '  Future<void> save${model.baseName}Locales('
-        'int id, DbcLocaleFieldDefinition field, '
-        'List<DbcLocaleFieldValue> locales) =>',
-      )
-      ..writeln('      storeDbcLocaleField(id, field, locales);')
-      ..writeln();
-  }
-
   void _emitStore(StringBuffer buffer, RepositoryGenerationModel model) {
     final parameter = model.entityParameterName;
     // The store returns the *actual* primary key: the duplicate-key retry
@@ -508,6 +499,20 @@ final class RepositoryEmitter {
       ..writeln();
   }
 
+  void _emitUpdateLocales(
+    StringBuffer buffer,
+    RepositoryGenerationModel model,
+  ) {
+    buffer
+      ..writeln(
+        '  Future<void> update${model.baseName}Locales('
+        'int id, DbcLocaleFieldDefinition field, '
+        'List<DbcLocaleFieldValue> locales) =>',
+      )
+      ..writeln('      updateDbcLocaleField(id, field, locales);')
+      ..writeln();
+  }
+
   void _emitWhereKey(StringBuffer buffer, RepositoryGenerationModel model) {
     buffer.writeln(
       '  Map<String, Object?> activityKey(${model.keyType} key) => {',
@@ -581,7 +586,7 @@ final class RepositoryEmitter {
       .join();
 
   /// Locale helpers delegate to DbcLocaleRepositoryMixin's
-  /// loadDbcLocaleField/storeDbcLocaleField; the generated mixin's on clause
+  /// loadDbcLocaleField/updateDbcLocaleField; the generated mixin's on clause
   /// must be widened to that mixin (the repository class already mixes it in).
   String _onClause(RepositoryGenerationModel model) =>
       model.localeHelpersEnabled

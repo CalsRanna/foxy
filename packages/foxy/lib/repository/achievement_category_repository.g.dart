@@ -56,12 +56,6 @@ mixin _AchievementCategoryRepositoryMixin
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> saveAchievementCategoryLocales(
-    int id,
-    DbcLocaleFieldDefinition field,
-    List<DbcLocaleFieldValue> locales,
-  ) => storeDbcLocaleField(id, field, locales);
-
   Future<int> storeAchievementCategory(
     AchievementCategoryEntity achievementCategory,
   ) async {
@@ -134,6 +128,12 @@ mixin _AchievementCategoryRepositoryMixin
       );
     }
   }
+
+  Future<void> updateAchievementCategoryLocales(
+    int id,
+    DbcLocaleFieldDefinition field,
+    List<DbcLocaleFieldValue> locales,
+  ) => updateDbcLocaleField(id, field, locales);
 
   Future<void> _beforeDestroy(int key) async {}
 
