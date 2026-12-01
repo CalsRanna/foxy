@@ -140,8 +140,6 @@ class _DbcExportDialogState extends State<DbcExportDialog>
 
         return FoxyDialog(
           title: '导出 DBC',
-          description:
-              '将数据库中的 DBC 表写出为 .dbc 文件，空表会自动跳过。已选 $selectedCount / $selectableCount。',
           scrollable: false,
           actions: [
             ShadButton.outline(

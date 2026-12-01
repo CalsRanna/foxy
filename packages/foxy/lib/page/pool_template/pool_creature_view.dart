@@ -246,7 +246,6 @@ class _PoolCreatureViewState extends State<PoolCreatureView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增生物成员',
-        description: '将生物刷怪点（creature.guid）加入当前刷新池',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -262,7 +261,6 @@ class _PoolCreatureViewState extends State<PoolCreatureView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑生物成员',
-        description: '编辑刷新池中的生物成员配置',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

@@ -261,7 +261,6 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增任务物品',
-        description: '新增一条任务物品记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -279,7 +278,6 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑任务物品',
-        description: '编辑选中的任务物品记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

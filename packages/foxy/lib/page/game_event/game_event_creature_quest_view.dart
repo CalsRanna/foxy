@@ -220,7 +220,6 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增生物任务',
-        description: '为事件期间的生物模板绑定可接取任务',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -236,7 +235,6 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑生物任务',
-        description: '编辑事件生物任务关联',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

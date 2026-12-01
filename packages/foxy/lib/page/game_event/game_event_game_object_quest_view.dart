@@ -221,7 +221,6 @@ class _GameEventGameObjectQuestViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增物体任务',
-        description: '为事件期间的游戏物体模板绑定可接取任务',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -237,7 +236,6 @@ class _GameEventGameObjectQuestViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑物体任务',
-        description: '编辑事件物体任务关联',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

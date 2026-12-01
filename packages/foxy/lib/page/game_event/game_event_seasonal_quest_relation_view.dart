@@ -204,7 +204,6 @@ class _GameEventSeasonalQuestRelationViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增季节任务',
-        description: '绑定随该事件轮换重置完成状态的季节性任务',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -220,7 +219,6 @@ class _GameEventSeasonalQuestRelationViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑季节任务',
-        description: '编辑季节性任务与事件的关联关系',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

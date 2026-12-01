@@ -121,8 +121,6 @@ class _MpqExportDialogState extends State<MpqExportDialog>
 
         return FoxyDialog(
           title: '导出 MPQ 补丁',
-          description:
-              '将选中的 DBC 表打包为 MPQ 补丁，客户端启动时会加载补丁以覆盖原始 DBC。已选 $selectedCount / $selectableCount。',
           scrollable: false,
           actions: [
             ShadButton.outline(

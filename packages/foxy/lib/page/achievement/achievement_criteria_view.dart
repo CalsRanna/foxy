@@ -422,7 +422,6 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增达成条件',
-        description: '为成就新增一条达成条件记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -438,7 +437,6 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑达成条件',
-        description: '编辑选中的成就达成条件记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

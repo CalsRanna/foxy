@@ -364,7 +364,6 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增技能掉落',
-        description: '新增一条技能掉落记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -380,7 +379,6 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑技能掉落',
-        description: '编辑选中的技能掉落记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

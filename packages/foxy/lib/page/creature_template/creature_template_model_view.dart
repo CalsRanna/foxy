@@ -298,7 +298,6 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增外观模型',
-        description: '为生物新增一条显示模型记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -314,7 +313,6 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑外观模型',
-        description: '编辑选中的生物显示模型记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

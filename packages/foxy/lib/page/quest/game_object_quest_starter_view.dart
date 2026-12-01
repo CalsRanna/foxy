@@ -208,7 +208,6 @@ class _GameObjectQuestStarterViewState extends State<GameObjectQuestStarterView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增开始物体',
-        description: '新增一条开始物体记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -224,7 +223,6 @@ class _GameObjectQuestStarterViewState extends State<GameObjectQuestStarterView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑开始物体',
-        description: '编辑选中的开始物体记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

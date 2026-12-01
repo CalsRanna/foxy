@@ -390,7 +390,6 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增技能能力',
-        description: '新增一条技能能力记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -406,7 +405,6 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑技能能力',
-        description: '编辑选中的技能能力记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

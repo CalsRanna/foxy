@@ -278,7 +278,6 @@ class _CreatureTemplateResistanceViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增抗性',
-        description: '新增一条抗性记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -295,7 +294,6 @@ class _CreatureTemplateResistanceViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑抗性',
-        description: '编辑选中的抗性记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

@@ -340,7 +340,6 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增种族职业限制',
-        description: '为专业技能新增一条种族职业限制记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -356,7 +355,6 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑种族职业限制',
-        description: '编辑选中的种族职业限制记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

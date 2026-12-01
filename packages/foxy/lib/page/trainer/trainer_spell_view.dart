@@ -330,7 +330,6 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增训练师技能',
-        description: '新增一条训练师技能记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -346,7 +345,6 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑训练师技能',
-        description: '编辑选中的训练师技能记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

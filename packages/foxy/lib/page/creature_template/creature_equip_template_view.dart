@@ -322,7 +322,6 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增装备模板',
-        description: '新增一条装备模板记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -339,7 +338,6 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑装备模板',
-        description: '编辑选中的装备模板记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

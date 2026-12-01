@@ -273,7 +273,6 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增链接技能',
-        description: '新增一条链接技能记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -289,7 +288,6 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑链接技能',
-        description: '编辑选中的链接技能记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

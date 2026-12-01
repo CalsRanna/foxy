@@ -389,7 +389,6 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增选项',
-        description: '新增一条选项记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -413,7 +412,6 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑选项',
-        description: '编辑选中的选项记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

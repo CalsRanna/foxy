@@ -271,7 +271,6 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增技能',
-        description: '新增一条技能记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -288,7 +287,6 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑技能',
-        description: '编辑选中的技能记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

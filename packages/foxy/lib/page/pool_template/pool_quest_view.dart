@@ -222,7 +222,6 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增任务成员',
-        description: '将日常/周常任务加入当前刷新池',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -238,7 +237,6 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑任务成员',
-        description: '编辑刷新池中的任务成员配置',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

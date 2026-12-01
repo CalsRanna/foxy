@@ -289,7 +289,6 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增节日商品',
-        description: '为事件期间的指定商人添加限定出售物品',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -305,7 +304,6 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑节日商品',
-        description: '编辑节日商人限定物品配置',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

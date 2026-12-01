@@ -53,15 +53,8 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final initial = widget.initialValue;
-    final currentText = initial == null
-        ? '未选择'
-        : widget.options.containsKey(initial)
-        ? '${widget.options[initial]} ($initial)'
-        : initial.toString();
     return FoxyDialog(
       title: widget.title,
-      description: '当前值：$currentText',
       scrollable: false,
       actions: [
         ShadButton.outline(

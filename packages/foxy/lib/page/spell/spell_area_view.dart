@@ -364,7 +364,6 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增区域技能',
-        description: '新增一条区域技能记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -380,7 +379,6 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑区域技能',
-        description: '编辑选中的区域技能记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

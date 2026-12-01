@@ -354,7 +354,6 @@ class _ProspectingLootTemplateViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增掉落',
-        description: '新增一条掉落记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -370,7 +369,6 @@ class _ProspectingLootTemplateViewState
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑掉落',
-        description: '编辑选中的掉落记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

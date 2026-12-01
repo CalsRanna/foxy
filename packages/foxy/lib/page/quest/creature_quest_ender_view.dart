@@ -209,7 +209,6 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增结束生物',
-        description: '新增一条结束生物记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -225,7 +224,6 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑结束生物',
-        description: '编辑选中的结束生物记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

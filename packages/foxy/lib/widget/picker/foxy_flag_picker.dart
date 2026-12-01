@@ -79,7 +79,6 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
     return FoxyDialog(
       scrollable: false,
       title: widget.title,
-      description: '当前值：$_currentValue  |  已选：$_selectedCount 项',
       actions: [
         ShadButton.outline(
           onPressed: _selectedCount == flags.length ? _selectNone : _selectAll,

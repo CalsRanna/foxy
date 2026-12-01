@@ -285,7 +285,6 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增商品',
-        description: '新增一条商品记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -301,7 +300,6 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑商品',
-        description: '编辑选中的商品记录',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

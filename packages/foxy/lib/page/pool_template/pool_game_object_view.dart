@@ -246,7 +246,6 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增物体成员',
-        description: '将游戏物体刷点（gameobject.guid）加入当前刷新池',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -262,7 +261,6 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑物体成员',
-        description: '编辑刷新池中的物体成员配置',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

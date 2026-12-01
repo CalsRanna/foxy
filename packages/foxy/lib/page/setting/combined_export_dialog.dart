@@ -124,8 +124,6 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
 
         return FoxyDialog(
           title: '一键导出 DBC + MPQ',
-          description:
-              '同时导出 DBC 文件并打包 MPQ 补丁，全程只读取一次数据库。已选 $selectedCount / $selectableCount。',
           scrollable: false,
           actions: [
             ShadButton.outline(

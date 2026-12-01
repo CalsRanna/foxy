@@ -202,7 +202,6 @@ class _GameEventPrerequisiteViewState extends State<GameEventPrerequisiteView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '新增前置事件',
-        description: '为世界事件指定必须先完成的前置事件',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -218,7 +217,6 @@ class _GameEventPrerequisiteViewState extends State<GameEventPrerequisiteView>
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
         title: '编辑前置事件',
-        description: '编辑世界事件前置依赖',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
