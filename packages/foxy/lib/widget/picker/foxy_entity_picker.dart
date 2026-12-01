@@ -141,7 +141,12 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
         spacing: 8,
         children: [
           _buildFilter(),
-          Flexible(child: _buildTable()),
+          Flexible(
+            child: SizedBox(
+              height: DialogContentHeight.large.height,
+              child: _buildTable(),
+            ),
+          ),
           if (_total > 0)
             Align(
               alignment: Alignment.centerLeft,

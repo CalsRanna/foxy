@@ -226,7 +226,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
     final colors = theme.colorScheme;
     if (_rows.isEmpty) {
       return SizedBox(
-        height: 120,
+        height: DialogContentHeight.small.height,
         child: Center(
           child: Row(
             mainAxisSize: MainAxisSize.min,

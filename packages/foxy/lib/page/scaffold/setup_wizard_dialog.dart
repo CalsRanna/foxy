@@ -59,38 +59,35 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      child: SizedBox(
-        width: DialogUtil.width,
-        child: SignalBuilder(
-          builder: (_) {
-            if (!_checked.value) {
-              return SettingDialogShell(
-                title: '首次设置',
-                child: const SizedBox(
-                  height: 140,
-                  child: Center(child: FoxyLoadingIndicator()),
-                ),
-              );
-            }
+      child: SignalBuilder(
+        builder: (_) {
+          if (!_checked.value) {
             return SettingDialogShell(
-              title: '首次设置引导',
-              actions: _buildActions(),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 18,
-                children: [
-                  _buildStepIndicator(),
-                  switch (_step.value) {
-                    0 => _buildDirectoryStep(0),
-                    1 => _buildDirectoryStep(1),
-                    _ => _buildStep3(),
-                  },
-                ],
+              title: '首次设置',
+              child: SizedBox(
+                height: DialogContentHeight.small.height,
+                child: const Center(child: FoxyLoadingIndicator()),
               ),
             );
-          },
-        ),
+          }
+          return SettingDialogShell(
+            title: '首次设置引导',
+            actions: _buildActions(),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 18,
+              children: [
+                _buildStepIndicator(),
+                switch (_step.value) {
+                  0 => _buildDirectoryStep(0),
+                  1 => _buildDirectoryStep(1),
+                  _ => _buildStep3(),
+                },
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -175,11 +172,12 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
       child: SignalBuilder(
         builder: (context) {
           if (task.value == _SetupTask.checkDbc) {
-            return const SettingDialogShell(
+            return SettingDialogShell(
+              size: DialogSize.medium,
               title: '正在检查 DBC 数据',
               child: SizedBox(
-                height: 120,
-                child: Center(child: FoxyLoadingIndicator()),
+                height: DialogContentHeight.small.height,
+                child: const Center(child: FoxyLoadingIndicator()),
               ),
             );
           }
@@ -189,6 +187,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
               : _iconVm.status.value;
           final cancelling = status == WorkflowStatus.cancelling;
           return SettingDialogShell(
+            size: DialogSize.medium,
             title: importing ? '正在导入 DBC' : '正在提取图标',
             actions: [
               ShadButton.outline(

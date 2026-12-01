@@ -28,16 +28,14 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
     return SignalBuilder(
       builder: (_) {
         if (!_ready.value) {
-          return const SizedBox(
-            width: DialogUtil.width,
-            child: PopScope(
-              canPop: false,
-              child: SettingDialogShell(
-                title: '正在导入 DBC',
-                child: SizedBox(
-                  height: 120,
-                  child: Center(child: FoxyLoadingIndicator()),
-                ),
+          return PopScope(
+            canPop: false,
+            child: SettingDialogShell(
+              size: DialogSize.medium,
+              title: '正在导入 DBC',
+              child: SizedBox(
+                height: DialogContentHeight.small.height,
+                child: const Center(child: FoxyLoadingIndicator()),
               ),
             ),
           );
@@ -58,9 +56,9 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
           );
         }
 
-        final Widget dialog;
         if (success) {
-          dialog = SettingDialogShell(
+          return SettingDialogShell(
+            size: DialogSize.medium,
             title: '导入完成',
             actions: [
               ShadButton(
@@ -73,13 +71,15 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
               '${(_vm.result.value?.skipped ?? 0) > 0 ? '，跳过 ${_vm.result.value!.skipped} 个' : ''}。',
             ),
           );
-        } else if (importing) {
+        }
+        if (importing) {
           // Block Esc/back while a task is in flight: closing mid-run would
           // leave the import running in the background with no visible
           // state. Cancel (the only exit shown here) is in-dialog.
-          dialog = PopScope(
+          return PopScope(
             canPop: false,
             child: SettingDialogShell(
+              size: DialogSize.medium,
               title: '正在导入 DBC',
               actions: [
                 ShadButton.outline(
@@ -100,23 +100,21 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
               ),
             ),
           );
-        } else {
-          dialog = SettingDialogShell(
-            title: '未配置服务端 DBC 目录',
-            actions: [
-              ShadButton(
-                onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('确定'),
-              ),
-            ],
-            child: SettingDialogShell.mutedHint(
-              context,
-              '请在「设置 → 游戏环境」中选择包含 DBC 文件的服务端目录。',
-            ),
-          );
         }
-
-        return SizedBox(width: DialogUtil.width, child: dialog);
+        return SettingDialogShell(
+          size: DialogSize.medium,
+          title: '未配置服务端 DBC 目录',
+          actions: [
+            ShadButton(
+              onPressed: () => Navigator.of(context).maybePop(),
+              child: const Text('确定'),
+            ),
+          ],
+          child: SettingDialogShell.mutedHint(
+            context,
+            '请在「设置 → 游戏环境」中选择包含 DBC 文件的服务端目录。',
+          ),
+        );
       },
     );
   }

@@ -112,44 +112,47 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
             },
           ),
           Flexible(
-            child: FoxyDataTable<MapEntry<T, String>>(
-              rows: _rows,
-              pinnedRowCount: 1,
-              queryVersion: _queryVersion,
-              emptyText: '无匹配选项',
-              onRowTap: (row) => _selectionController.value = row.key,
-              onRowDoubleTap: (row) => Navigator.of(context).pop(row.key),
-              columns: [
-                FoxyTableColumn.selection(
-                  cell: (_, row) => ShadRadioGroup<T>(
-                    controller: _selectionController,
-                    items: [
-                      ShadRadio<T>(
-                        value: row.key,
-                        radioPadding: EdgeInsets.zero,
-                      ),
-                    ],
+            child: SizedBox(
+              height: DialogUtil.listHeight(widget.options.length),
+              child: FoxyDataTable<MapEntry<T, String>>(
+                rows: _rows,
+                pinnedRowCount: 1,
+                queryVersion: _queryVersion,
+                emptyText: '无匹配选项',
+                onRowTap: (row) => _selectionController.value = row.key,
+                onRowDoubleTap: (row) => Navigator.of(context).pop(row.key),
+                columns: [
+                  FoxyTableColumn.selection(
+                    cell: (_, row) => ShadRadioGroup<T>(
+                      controller: _selectionController,
+                      items: [
+                        ShadRadio<T>(
+                          value: row.key,
+                          radioPadding: EdgeInsets.zero,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                FoxyTableColumn.fixed(
-                  label: '值',
-                  width: 120,
-                  cell: (_, row) => Text(
-                    row.key.toString(),
-                    style: FoxyTheme.monoStyle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  FoxyTableColumn.fixed(
+                    label: '值',
+                    width: 120,
+                    cell: (_, row) => Text(
+                      row.key.toString(),
+                      style: FoxyTheme.monoStyle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                ),
-                FoxyTableColumn.flex(
-                  label: '名称',
-                  cell: (_, row) => Text(
-                    row.value,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  FoxyTableColumn.flex(
+                    label: '名称',
+                    cell: (_, row) => Text(
+                      row.value,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],

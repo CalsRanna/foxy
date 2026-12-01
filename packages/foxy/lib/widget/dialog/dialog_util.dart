@@ -8,6 +8,22 @@ import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals.dart';
 
+/// Standard content-area heights for dialog placeholders and scrollable panels
+/// (multiples of 120 logical pixels).
+enum DialogContentHeight {
+  /// Loading and empty-state placeholder height.
+  small(120),
+
+  /// Secondary scrollable panel inside medium dialogs (e.g. release notes).
+  medium(240),
+
+  /// Primary list or preview panel inside large dialogs.
+  large(360);
+
+  final double height;
+  const DialogContentHeight(this.height);
+}
+
 /// Reports failures from operations that handle exceptions in the view model.
 /// Each signal change is handled once, independently of widget rebuilds.
 mixin DialogErrorState<T extends StatefulWidget> on State<T> {
@@ -40,6 +56,21 @@ mixin DialogErrorState<T extends StatefulWidget> on State<T> {
   }
 }
 
+/// Standard dialog width tiers (multiples of 240 logical pixels).
+enum DialogSize {
+  /// Compact loading/status pill (max width, shrinks to content).
+  small(240),
+
+  /// Confirmation, alert, error, reminder, and single-step workflow dialogs.
+  medium(480),
+
+  /// Form, picker, locale editor, wizard, detail, and quick-jump dialogs.
+  large(720);
+
+  final double width;
+  const DialogSize(this.width);
+}
+
 /// Foxy dialog entry point: uniform sizing, project-wide behaviors, and
 /// singleton dialog service.
 ///
@@ -48,16 +79,13 @@ mixin DialogErrorState<T extends StatefulWidget> on State<T> {
 class DialogUtil {
   static final instance = DialogUtil._();
 
-  /// Default maximum width for business dialogs.
+  /// Default maximum width for business dialogs ([DialogSize.large]).
   static const width = 720.0;
-
-  /// Width for command-palette style quick jump dialogs.
-  static const quickJumpWidth = 520.0;
-
-  static const _compactWidth = 480.0;
 
   /// Dialog max height = screen height × this ratio.
   static const maxHeightRatio = 0.8;
+
+  static const _horizontalViewportMargin = 32.0;
 
   final _errors = Queue<String>();
 
@@ -77,7 +105,7 @@ class DialogUtil {
         return ShadDialog.alert(
           title: Text(title),
           description: Text(message),
-          constraints: compactConstraints(context),
+          constraints: constraints(context, size: DialogSize.medium),
           actionsAxis: Axis.horizontal,
           actionsMainAxisSize: MainAxisSize.max,
           expandActionsWhenTiny: false,
@@ -108,7 +136,7 @@ class DialogUtil {
         return ShadDialog.alert(
           title: Text(title),
           description: description != null ? Text(description) : null,
-          constraints: compactConstraints(context),
+          constraints: constraints(context, size: DialogSize.medium),
           actionsAxis: Axis.horizontal,
           actionsMainAxisSize: MainAxisSize.max,
           expandActionsWhenTiny: false,
@@ -152,7 +180,7 @@ class DialogUtil {
         final colors = ShadTheme.of(context).colorScheme;
         return ShadDialog(
           closeIcon: const SizedBox.shrink(),
-          constraints: const BoxConstraints(maxWidth: 260),
+          constraints: constraints(context, size: DialogSize.small),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -195,25 +223,38 @@ class DialogUtil {
     }
   }
 
-  /// Fixed width for dialogs that use the compact layout.
-  static BoxConstraints compactConstraints(BuildContext context) {
-    return constraints(context)
-        .copyWith(minWidth: _compactWidth, maxWidth: _compactWidth);
-  }
-
-  /// Uniform dialog constraints: maxWidth fixed to [width], maxHeight by
-  /// screen ratio snapped to an integer with matching viewport parity so
-  /// centered dialogs stay aligned on crisp physical pixels.
+  /// Uniform dialog constraints: width tier from [size] (fixed for
+  /// [DialogSize.medium] and [DialogSize.large], clamped to the viewport; max
+  /// width for [DialogSize.small]) and maxHeight by screen ratio snapped to an
+  /// integer with matching viewport parity so centered dialogs stay aligned on
+  /// crisp physical pixels.
   ///
   /// Every business dialog's [ShadDialog.constraints] should use this
   /// function, keeping width and max height consistent project-wide.
-  static BoxConstraints constraints(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
+  static BoxConstraints constraints(
+    BuildContext context, {
+    DialogSize size = DialogSize.large,
+  }) {
+    final screenSize = MediaQuery.sizeOf(context);
+    final screenHeight = screenSize.height;
     var maxHeight = (screenHeight * maxHeightRatio).floor();
     if (maxHeight > 1 && (screenHeight.floor() - maxHeight).isOdd) {
       maxHeight -= 1;
     }
-    return BoxConstraints(maxWidth: width, maxHeight: maxHeight.toDouble());
+    if (size == DialogSize.small) {
+      return BoxConstraints(
+        maxWidth: size.width,
+        maxHeight: maxHeight.toDouble(),
+      );
+    }
+    final maxAllowedWidth = (screenSize.width - _horizontalViewportMargin)
+        .clamp(0.0, size.width);
+    final effectiveWidth = maxAllowedWidth > 0 ? maxAllowedWidth : size.width;
+    return BoxConstraints(
+      minWidth: effectiveWidth,
+      maxWidth: effectiveWidth,
+      maxHeight: maxHeight.toDouble(),
+    );
   }
 
   /// Renders the standard blocking error in an existing dialog route.
@@ -228,7 +269,7 @@ class DialogUtil {
         title: const Text('错误'),
         description: Text(message),
         closeIcon: const SizedBox.shrink(),
-        constraints: compactConstraints(context),
+        constraints: constraints(context, size: DialogSize.medium),
         actionsAxis: Axis.horizontal,
         actionsMainAxisSize: MainAxisSize.max,
         expandActionsWhenTiny: false,
@@ -241,6 +282,21 @@ class DialogUtil {
           ),
         ],
       ),
+    );
+  }
+
+  /// Computes a stable list-panel height from the unfiltered [totalCount],
+  /// clamped between [DialogContentHeight.small] (120) and
+  /// [DialogContentHeight.large] (360) so small lists stay compact and
+  /// filtering never resizes the dialog.
+  static double listHeight(
+    int totalCount, {
+    double rowHeight = 42,
+    double headerHeight = 42,
+  }) {
+    return (headerHeight + totalCount * rowHeight + 2).clamp(
+      DialogContentHeight.small.height,
+      DialogContentHeight.large.height,
     );
   }
 

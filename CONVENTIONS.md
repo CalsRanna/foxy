@@ -90,7 +90,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 组件用 shadcn_ui + lucide_icons_flutter；中文界面。
 - UI 一致性约定（audit 2026-08 后确立）：
   - **错误提示一律阻塞模态**：`DialogUtil.instance.error('失败类型：${FoxyExceptions.message(error)}')`（标题"错误"，需手动确认）；禁止非阻塞错误 toast 或对话框内联错误。成功提示才用 `DialogUtil.instance.success(...)`（唯一 toast 入口，全库禁止裸 `ShadSonner.of`）。
-  - 统一外壳：`FoxyFormDialog`（子表增删改对话框）、`FoxyLoadingIndicator`（加载态）。对话框宽度由 `DialogUtil` 统一管理，确认、错误提示和软件更新对话框的宽度固定为 480 逻辑像素。
+  - 统一外壳与尺寸：`FoxyFormDialog`（子表增删改对话框）、`SettingDialogShell`（设置/工作流/提醒对话框）、`FoxyLoadingIndicator`（加载态）。对话框尺寸由 `DialogUtil` 统一管理：宽度分 3 档 `DialogSize`（`small` 240 最大宽用于轻提示 loading，`medium` 480 固定宽用于确认/错误/提示/提醒/单步进度流/单列设置，`large` 720 固定宽用于表单/选择器/向导/详情/命令面板，极窄窗口自动收缩留 32px 边距）；外壳最大高度统一为屏高 80%（`DialogUtil.maxHeightRatio`）；内容区基准高度分 3 档 `DialogContentHeight`（`small` 120 加载/空态占位、`medium` 240 紧凑弹窗辅助滚动区、`large` 360 标准弹窗主列表与预览区）。静态搜索列表按未过滤总条目数通过 `DialogUtil.listHeight(...)` 在 `[120, 360]` 内定高并搜索锁高；异步分页列表固定 `360`（矮屏受 80% 上限保护）。
   - **对话框 footer**：按钮一律放 `ShadDialog.actions`（含进度态的「取消 XX」与失败态的「重试」），不要写在 `child` 内部。对齐与排布统一为横向占满右对齐（`actionsAxis: Axis.horizontal`、`actionsMainAxisSize: MainAxisSize.max`、`expandActionsWhenTiny: false`）：常规 1～2 按钮全部右对齐（取消/次要在左、主操作在右）；含辅助/导航动作时用 `Spacer()` 分为左右两组（左侧放辅助/导航，右侧放 `[取消/关闭, 主操作]`）。按钮统一默认尺寸；主操作与单按钮提示框用 `ShadButton`（单按钮文案「确定」），破坏性操作用 `ShadButton.destructive`，取消/关闭/辅助用 `ShadButton.outline`。禁用统一用 `enabled:`，提交中不得隐藏按钮；子表增删改用 `FoxyFormDialog.saveActions(...)`，文案新增态「保存 / 保存中…」、编辑态「更新 / 更新中…」，保存失败走阻塞错误模态、成功 toast 后关闭。`test/widget/dialog/foxy_form_dialog_test.dart` 会递归检查 `lib/page` 拦回退。
   - **间距**：新代码统一用 Row/Column 的 `spacing:` 参数；`SizedBox` 只做固定尺寸，不做元素间距。
   - **空态文案**：列表/表格统一"暂无数据"（`FoxyDataTable` 内置）；其他场景按语境自定，不必强行统一。

@@ -10,6 +10,10 @@ class DbcTableSelectList extends StatelessWidget {
   final List<DbcExportItem> items;
   final ValueChanged<DbcExportItem> onToggle;
 
+  /// Total unfiltered item count used to lock the list height so search
+  /// filtering does not resize the enclosing dialog. Defaults to [items.length].
+  final int? totalCount;
+
   /// Shown when [items] is empty (search with no hits vs. nothing at all).
   final String emptyText;
 
@@ -17,6 +21,7 @@ class DbcTableSelectList extends StatelessWidget {
     super.key,
     required this.items,
     required this.onToggle,
+    this.totalCount,
     this.emptyText = '没有可导出的表',
   });
 
@@ -24,7 +29,11 @@ class DbcTableSelectList extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     return Container(
-      height: 300,
+      height: DialogUtil.listHeight(
+        totalCount ?? items.length,
+        rowHeight: 37,
+        headerHeight: 34,
+      ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: theme.colorScheme.border),

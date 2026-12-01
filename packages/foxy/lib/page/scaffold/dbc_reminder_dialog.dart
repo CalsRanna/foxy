@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/router/setting_section.dart';
 import 'package:foxy/use_case/dbc/check_dbc_reminder_use_case.dart';
+import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/setting_dialog_shell.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -22,6 +23,7 @@ class DbcReminderDialog extends StatelessWidget {
         ? '\n...等 ${result.missingTables.length} 张表'
         : '';
     return SettingDialogShell(
+      size: DialogSize.medium,
       title: '发现未导入的 DBC 数据',
       actions: [
         ShadButton.outline(

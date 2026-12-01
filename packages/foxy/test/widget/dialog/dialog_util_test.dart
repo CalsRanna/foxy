@@ -69,11 +69,21 @@ void main() {
     await tester.pump();
 
     expect(find.text('正在连接数据库…'), findsOneWidget);
-    expect(tester.getSize(_dialogFrame()).width, lessThanOrEqualTo(260));
+    expect(
+      tester.getSize(_dialogFrame()).width,
+      lessThanOrEqualTo(DialogSize.small.width),
+    );
 
     await DialogUtil.instance.dismiss();
     await tester.pumpAndSettle();
     expect(find.byType(ShadDialog), findsNothing);
+  });
+
+  test('DialogUtil.listHeight clamps unfiltered item counts to [120, 360]', () {
+    expect(DialogUtil.listHeight(0), DialogContentHeight.small.height);
+    expect(DialogUtil.listHeight(1), DialogContentHeight.small.height);
+    expect(DialogUtil.listHeight(3), 42 + 3 * 42 + 2);
+    expect(DialogUtil.listHeight(20), DialogContentHeight.large.height);
   });
 }
 

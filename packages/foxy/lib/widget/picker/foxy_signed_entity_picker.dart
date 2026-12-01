@@ -148,7 +148,12 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
         spacing: 8,
         children: [
           _buildFilter(),
-          Flexible(child: _buildTable()),
+          Flexible(
+            child: SizedBox(
+              height: DialogContentHeight.large.height,
+              child: _buildTable(),
+            ),
+          ),
           if (_total > 0)
             Align(
               alignment: Alignment.centerLeft,

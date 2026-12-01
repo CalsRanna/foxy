@@ -72,7 +72,10 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
           spacing: 12,
           children: [
             _buildOptionBar(),
-            SizedBox(height: 400, child: _buildPreviewPanel(theme, colors)),
+            SizedBox(
+              height: DialogContentHeight.large.height,
+              child: _buildPreviewPanel(theme, colors),
+            ),
           ],
         ),
       ),

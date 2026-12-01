@@ -40,44 +40,55 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
     final theme = ShadTheme.of(context);
     final colors = theme.colorScheme;
 
-    return Focus(
-      onKeyEvent: _handleKeyEvent,
-      child: ShadDialog(
-        constraints: const BoxConstraints(maxWidth: DialogUtil.quickJumpWidth),
-        padding: EdgeInsets.zero,
-        gap: 0,
-        removeBorderRadiusWhenTiny: false,
-        closeIcon: const SizedBox.shrink(),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _buildSearchHeader(colors),
-            Divider(height: 1, thickness: 1, color: colors.border),
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 360),
-              child: _filteredEntries.isEmpty
-                  ? Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 40),
-                      child: Center(
-                        child: Text('没有匹配的模块', style: theme.textTheme.muted),
+    final topOffset = (MediaQuery.sizeOf(context).height * 0.12).clamp(
+      24.0,
+      96.0,
+    );
+
+    return Padding(
+      padding: EdgeInsets.only(top: topOffset),
+      child: Focus(
+        onKeyEvent: _handleKeyEvent,
+        child: ShadDialog(
+          alignment: Alignment.topCenter,
+          constraints: DialogUtil.constraints(context),
+          padding: EdgeInsets.zero,
+          gap: 0,
+          removeBorderRadiusWhenTiny: false,
+          closeIcon: const SizedBox.shrink(),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _buildSearchHeader(colors),
+              Divider(height: 1, thickness: 1, color: colors.border),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: DialogContentHeight.large.height,
+                ),
+                child: _filteredEntries.isEmpty
+                    ? Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 40),
+                        child: Center(
+                          child: Text('没有匹配的模块', style: theme.textTheme.muted),
+                        ),
+                      )
+                    : ListView.builder(
+                        controller: _scrollController,
+                        shrinkWrap: true,
+                        padding: const EdgeInsets.symmetric(
+                          vertical: _listVerticalPadding,
+                        ),
+                        itemExtent: _itemExtent,
+                        itemCount: _filteredEntries.length,
+                        itemBuilder: (context, index) =>
+                            _buildItem(context, _filteredEntries[index], index),
                       ),
-                    )
-                  : ListView.builder(
-                      controller: _scrollController,
-                      shrinkWrap: true,
-                      padding: const EdgeInsets.symmetric(
-                        vertical: _listVerticalPadding,
-                      ),
-                      itemExtent: _itemExtent,
-                      itemCount: _filteredEntries.length,
-                      itemBuilder: (context, index) =>
-                          _buildItem(context, _filteredEntries[index], index),
-                    ),
-            ),
-            Divider(height: 1, thickness: 1, color: colors.border),
-            _buildFooter(colors),
-          ],
+              ),
+              Divider(height: 1, thickness: 1, color: colors.border),
+              _buildFooter(colors),
+            ],
+          ),
         ),
       ),
     );

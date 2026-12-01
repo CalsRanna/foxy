@@ -28,16 +28,14 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
     return SignalBuilder(
       builder: (_) {
         if (!_ready.value) {
-          return const SizedBox(
-            width: DialogUtil.width,
-            child: PopScope(
-              canPop: false,
-              child: SettingDialogShell(
-                title: '正在提取图标',
-                child: SizedBox(
-                  height: 120,
-                  child: Center(child: FoxyLoadingIndicator()),
-                ),
+          return PopScope(
+            canPop: false,
+            child: SettingDialogShell(
+              size: DialogSize.medium,
+              title: '正在提取图标',
+              child: SizedBox(
+                height: DialogContentHeight.small.height,
+                child: const Center(child: FoxyLoadingIndicator()),
               ),
             ),
           );
@@ -58,10 +56,10 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
           );
         }
 
-        final Widget dialog;
         if (success) {
           final result = _vm.result.value;
-          dialog = SettingDialogShell(
+          return SettingDialogShell(
+            size: DialogSize.medium,
             title: '提取完成',
             actions: [
               ShadButton(
@@ -75,13 +73,15 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
               '图标已缓存到应用数据目录，直接显示在列表页。',
             ),
           );
-        } else if (extracting) {
+        }
+        if (extracting) {
           // Block Esc/back while a task is in flight: closing mid-run would
           // leave the extraction running in the background with no visible
           // state. Cancel (the only exit shown here) is in-dialog.
-          dialog = PopScope(
+          return PopScope(
             canPop: false,
             child: SettingDialogShell(
+              size: DialogSize.medium,
               title: '正在提取图标',
               actions: [
                 ShadButton.outline(
@@ -102,23 +102,21 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
               ),
             ),
           );
-        } else {
-          dialog = SettingDialogShell(
-            title: '未配置客户端目录',
-            actions: [
-              ShadButton(
-                onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('确定'),
-              ),
-            ],
-            child: SettingDialogShell.mutedHint(
-              context,
-              '请先在「设置 → 游戏环境」中配置客户端目录。',
-            ),
-          );
         }
-
-        return SizedBox(width: DialogUtil.width, child: dialog);
+        return SettingDialogShell(
+          size: DialogSize.medium,
+          title: '未配置客户端目录',
+          actions: [
+            ShadButton(
+              onPressed: () => Navigator.of(context).maybePop(),
+              child: const Text('确定'),
+            ),
+          ],
+          child: SettingDialogShell.mutedHint(
+            context,
+            '请先在「设置 → 游戏环境」中配置客户端目录。',
+          ),
+        );
       },
     );
   }

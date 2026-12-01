@@ -15,14 +15,14 @@ class SettingDialogShell extends StatelessWidget {
 
   final List<Widget> actions;
 
-  final bool compact;
+  final DialogSize size;
 
   const SettingDialogShell({
     super.key,
     required this.title,
     required this.child,
     this.actions = const [],
-    this.compact = false,
+    this.size = DialogSize.large,
   });
 
   @override
@@ -30,9 +30,7 @@ class SettingDialogShell extends StatelessWidget {
     return ShadDialog(
       closeIcon: const SizedBox.shrink(),
       titlePinned: true,
-      constraints: compact
-          ? DialogUtil.compactConstraints(context)
-          : DialogUtil.constraints(context),
+      constraints: DialogUtil.constraints(context, size: size),
       actionsAxis: Axis.horizontal,
       actionsMainAxisSize: MainAxisSize.max,
       expandActionsWhenTiny: false,

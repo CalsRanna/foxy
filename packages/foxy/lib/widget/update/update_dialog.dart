@@ -33,7 +33,7 @@ class _ReleaseNotes extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     return Container(
-      height: 160,
+      height: DialogContentHeight.medium.height,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
@@ -79,10 +79,10 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
 
         if (checking) {
           return SettingDialogShell(
-            compact: true,
+            size: DialogSize.medium,
             title: '检查更新',
             child: SizedBox(
-              height: 120,
+              height: DialogContentHeight.small.height,
               child: Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -105,7 +105,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
         if (downloading) {
           final progress = vm.downloadProgress.value ?? 0;
           return SettingDialogShell(
-            compact: true,
+            size: DialogSize.medium,
             title: '正在下载更新',
             actions: [
               ShadButton.outline(
@@ -125,7 +125,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
         if (readyToRestart) {
           final restartFailed = error != null;
           return SettingDialogShell(
-            compact: true,
+            size: DialogSize.medium,
             title: restartFailed ? '软件更新' : '更新已就绪',
             actions: restartFailed
                 ? [
@@ -155,7 +155,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
 
         if (update != null) {
           return SettingDialogShell(
-            compact: true,
+            size: DialogSize.medium,
             title: '发现新版本 ${update.version}',
             actions: [
               ShadButton.outline(
@@ -182,7 +182,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
 
         if (error != null) {
           return SettingDialogShell(
-            compact: true,
+            size: DialogSize.medium,
             title: '检查更新',
             actions: [
               ShadButton.outline(
@@ -197,7 +197,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
 
         if (upToDate) {
           return SettingDialogShell(
-            compact: true,
+            size: DialogSize.medium,
             title: '已是最新版本',
             actions: [
               ShadButton(
@@ -212,9 +212,9 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
         // Fallback: theoretically unreachable (check not triggered yet or
         // state was reset).
         return SettingDialogShell(
-          compact: true,
+          size: DialogSize.medium,
           title: '检查更新',
-          child: const SizedBox(height: 120),
+          child: SizedBox(height: DialogContentHeight.small.height),
         );
       },
     );

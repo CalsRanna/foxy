@@ -133,40 +133,43 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
             },
           ),
           Flexible(
-            child: FoxyDataTable<FlagItem>(
-              pinnedRowCount: 1,
-              queryVersion: _queryVersion,
-              rows: visibleFlags,
-              emptyText: '无匹配标志',
-              onRowTap: (flag) => _toggleFlag(flag.value),
-              onRowDoubleTap: (flag) => Navigator.of(context).pop(flag.value),
-              columns: [
-                FoxyTableColumn.selection(
-                  cell: (_, flag) => ShadCheckbox(
-                    value: (_currentValue & flag.value) != 0,
-                    checkboxPadding: EdgeInsets.zero,
-                    onChanged: (_) => _toggleFlag(flag.value),
+            child: SizedBox(
+              height: DialogUtil.listHeight(flags.length),
+              child: FoxyDataTable<FlagItem>(
+                pinnedRowCount: 1,
+                queryVersion: _queryVersion,
+                rows: visibleFlags,
+                emptyText: '无匹配标志',
+                onRowTap: (flag) => _toggleFlag(flag.value),
+                onRowDoubleTap: (flag) => Navigator.of(context).pop(flag.value),
+                columns: [
+                  FoxyTableColumn.selection(
+                    cell: (_, flag) => ShadCheckbox(
+                      value: (_currentValue & flag.value) != 0,
+                      checkboxPadding: EdgeInsets.zero,
+                      onChanged: (_) => _toggleFlag(flag.value),
+                    ),
                   ),
-                ),
-                FoxyTableColumn.fixed(
-                  label: '标志值',
-                  width: 120,
-                  cell: (_, flag) => Text(
-                    flag.value.toString(),
-                    style: FoxyTheme.monoStyle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  FoxyTableColumn.fixed(
+                    label: '标志值',
+                    width: 120,
+                    cell: (_, flag) => Text(
+                      flag.value.toString(),
+                      style: FoxyTheme.monoStyle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                ),
-                FoxyTableColumn.flex(
-                  label: '名称',
-                  cell: (_, flag) => Text(
-                    flag.label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  FoxyTableColumn.flex(
+                    label: '名称',
+                    cell: (_, flag) => Text(
+                      flag.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],

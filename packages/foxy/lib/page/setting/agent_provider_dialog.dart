@@ -29,6 +29,7 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
   @override
   Widget build(BuildContext context) {
     return SettingDialogShell(
+      size: DialogSize.medium,
       title: '模型服务商',
       actions: [
         ShadButton.outline(
