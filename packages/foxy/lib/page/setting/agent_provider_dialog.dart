@@ -67,16 +67,19 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
               obscureText: true,
             ),
           ),
-          Row(
-            spacing: 8,
-            children: [
-              const Expanded(child: Text('请求推理摘要（仅支持的模型）')),
-              ShadSwitch(
-                value: _requestReasoningSummary,
-                onChanged: (value) =>
-                    setState(() => _requestReasoningSummary = value),
-              ),
-            ],
+          FoxyFormItem(
+            label: '推理摘要',
+            child: Row(
+              spacing: 8,
+              children: [
+                ShadSwitch(
+                  value: _requestReasoningSummary,
+                  onChanged: (value) =>
+                      setState(() => _requestReasoningSummary = value),
+                ),
+                Expanded(child: FoxyDialog.hint(context, '请求推理摘要（仅支持的模型）')),
+              ],
+            ),
           ),
         ],
       ),

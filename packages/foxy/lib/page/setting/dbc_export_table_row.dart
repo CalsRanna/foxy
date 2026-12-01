@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/workflow/dbc_export_item.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -50,7 +51,10 @@ class _DbcExportTableRowState extends State<DbcExportTableRow> {
               child: Text(
                 item.dbcFileName,
                 textAlign: TextAlign.start,
-                style: TextStyle(fontSize: 13, color: nameColor),
+                style: FoxyTheme.monoStyle.copyWith(
+                  fontSize: 13,
+                  color: nameColor,
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),

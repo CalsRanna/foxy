@@ -60,7 +60,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
       builder: (_) {
         if (!_checked.value) {
           return FoxyDialog(
-            title: '首次设置',
+            title: '首次设置引导',
             dismissible: false,
             child: FoxyDialog.loadingPanel(context),
           );
@@ -398,18 +398,18 @@ class _StepChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
-    final colorScheme = Theme.of(context).colorScheme;
+    final colors = theme.colorScheme;
     final Color badgeColor;
-    final Color? badgeForeground;
+    final Color badgeForeground;
     if (done) {
-      badgeColor = colorScheme.primary;
-      badgeForeground = colorScheme.onPrimary;
+      badgeColor = colors.primary;
+      badgeForeground = colors.primaryForeground;
     } else if (active) {
-      badgeColor = colorScheme.primary.withValues(alpha: 0.15);
-      badgeForeground = colorScheme.primary;
+      badgeColor = colors.primary.withValues(alpha: 0.15);
+      badgeForeground = colors.primary;
     } else {
-      badgeColor = colorScheme.surfaceContainerHighest;
-      badgeForeground = colorScheme.onSurface.withValues(alpha: 0.55);
+      badgeColor = colors.muted;
+      badgeForeground = colors.mutedForeground;
     }
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -435,9 +435,7 @@ class _StepChip extends StatelessWidget {
           label,
           style: theme.textTheme.muted.copyWith(
             fontSize: 12,
-            color: active
-                ? colorScheme.onSurface
-                : colorScheme.onSurface.withValues(alpha: 0.55),
+            color: active ? colors.foreground : colors.mutedForeground,
             fontWeight: active ? FontWeight.w600 : FontWeight.w400,
           ),
         ),

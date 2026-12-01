@@ -125,6 +125,7 @@ class BootstrapSimulatorForm extends StatelessWidget {
               ),
               ShadButton(
                 width: double.infinity,
+                enabled: onConnect != null,
                 onPressed: onConnect,
                 child: const Text('连接数据库'),
               ),

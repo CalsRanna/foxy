@@ -38,7 +38,10 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
           Expanded(
             child: FoxyFormItem(
               label: '编号',
-              child: FoxyNumberInput<int>(controller: vm.idController),
+              child: FoxyNumberInput<int>(
+                controller: vm.idController,
+                placeholder: 'ID',
+              ),
             ),
           ),
           Expanded(

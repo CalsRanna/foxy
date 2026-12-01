@@ -81,6 +81,7 @@ class _CreatureQuestStarterViewState extends State<CreatureQuestStarterView>
                 label: '任务编号',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.questController,
+                  placeholder: 'quest',
                 ),
               ),
             ),

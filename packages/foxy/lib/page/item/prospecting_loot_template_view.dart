@@ -239,8 +239,7 @@ class _ProspectingLootTemplateViewState
                 ? Text(
                     '关联掉落',
                     style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurface
-                          .withValues(alpha: 0.5),
+                      color: ShadTheme.of(context).colorScheme.mutedForeground,
                     ),
                   )
                 : FoxyIconText(

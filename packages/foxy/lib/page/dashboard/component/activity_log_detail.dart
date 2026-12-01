@@ -5,6 +5,7 @@ import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/model/activity_log_details.dart';
 import 'package:foxy/page/dashboard/component/activity_log_presentation.dart';
 import 'package:foxy/page/dashboard/component/activity_sql_export_dialog.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/use_case/activity_log/rollback_activity_log_use_case.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_dialog.dart';
@@ -173,13 +174,10 @@ class _CopySourceRow extends StatelessWidget {
         )
         .join(' · ');
 
-    return Container(
+    return FoxyDialog.panel(
+      context,
+      readOnly: true,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: colors.muted.withValues(alpha: 0.35),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: colors.border),
-      ),
       child: Row(
         spacing: 8,
         children: [
@@ -193,10 +191,9 @@ class _CopySourceRow extends StatelessWidget {
           Expanded(
             child: Text(
               keyText,
-              style: theme.textTheme.small.copyWith(
+              style: FoxyTheme.monoStyle.copyWith(
                 fontSize: 12,
-                fontFamily: 'monospace',
-                fontFamilyFallback: ActivityLogPresentation.monospaceFallback,
+                color: colors.foreground,
               ),
             ),
           ),
@@ -213,12 +210,9 @@ class _EmptyDetailState extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final colors = theme.colorScheme;
-    return Container(
+    return FoxyDialog.panel(
+      context,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: colors.border),
-      ),
       child: Column(
         spacing: 4,
         children: [
@@ -273,10 +267,9 @@ class _FieldChangeRow extends StatelessWidget {
         if (label != column)
           Text(
             column,
-            style: theme.textTheme.muted.copyWith(
+            style: FoxyTheme.monoStyle.copyWith(
               fontSize: 11,
-              fontFamily: 'monospace',
-              fontFamilyFallback: ActivityLogPresentation.monospaceFallback,
+              color: theme.colorScheme.mutedForeground,
             ),
           ),
       ],
@@ -467,10 +460,9 @@ class _FlagDiffView extends StatelessWidget {
         ),
         Text(
           '${diff.before} → ${diff.after}',
-          style: theme.textTheme.muted.copyWith(
+          style: FoxyTheme.monoStyle.copyWith(
             fontSize: 11,
-            fontFamily: 'monospace',
-            fontFamilyFallback: ActivityLogPresentation.monospaceFallback,
+            color: colors.mutedForeground,
           ),
         ),
       ],
@@ -546,15 +538,19 @@ class _MultilineDiffBlockState extends State<_MultilineDiffBlock> {
   Widget _buildCollapsedToggle(BuildContext context, int index, int count) {
     final theme = ShadTheme.of(context);
     final colors = theme.colorScheme;
-    return Material(
-      color: colors.muted.withValues(alpha: 0.55),
-      child: InkWell(
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: () => setState(() => _expandedSections.add(index)),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          child: Text(
-            '展开 $count 行未变更内容',
-            style: theme.textTheme.muted.copyWith(fontSize: 11),
+        child: ColoredBox(
+          color: colors.muted.withValues(alpha: 0.55),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            child: Text(
+              '展开 $count 行未变更内容',
+              style: theme.textTheme.muted.copyWith(fontSize: 11),
+            ),
           ),
         ),
       ),
@@ -581,12 +577,7 @@ class _MultilineDiffBlockState extends State<_MultilineDiffBlock> {
       ),
       _ => (Colors.transparent, colors.mutedForeground, colors.mutedForeground),
     };
-    const monoStyle = TextStyle(
-      fontSize: 12,
-      height: 1.55,
-      fontFamily: 'monospace',
-      fontFamilyFallback: ActivityLogPresentation.monospaceFallback,
-    );
+    final monoStyle = FoxyTheme.monoStyle.copyWith(fontSize: 12, height: 1.55);
 
     return ColoredBox(
       color: background,
@@ -664,10 +655,9 @@ class _RowSection extends StatelessWidget {
               ),
             Text(
               row.table,
-              style: theme.textTheme.muted.copyWith(
+              style: FoxyTheme.monoStyle.copyWith(
                 fontSize: 12,
-                fontFamily: 'monospace',
-                fontFamilyFallback: ActivityLogPresentation.monospaceFallback,
+                color: colors.mutedForeground,
               ),
             ),
             if (keySummary.isNotEmpty)
@@ -675,13 +665,10 @@ class _RowSection extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                 child: Text(
                   keySummary,
-                  style: TextStyle(
+                  style: FoxyTheme.monoStyle.copyWith(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
                     color: colors.secondaryForeground,
-                    fontFamily: 'monospace',
-                    fontFamilyFallback:
-                        ActivityLogPresentation.monospaceFallback,
                   ),
                 ),
               ),
@@ -695,12 +682,8 @@ class _RowSection extends StatelessWidget {
               ),
           ],
         ),
-        Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: colors.border),
-          ),
-          clipBehavior: Clip.antiAlias,
+        FoxyDialog.panel(
+          context,
           child: changeEntries.isEmpty
               ? _buildEmptyChangesBody(
                   context,
@@ -723,7 +706,7 @@ class _RowSection extends StatelessWidget {
                               horizontal: 12,
                               vertical: 8,
                             ),
-                            color: colors.muted.withValues(alpha: 0.35),
+                            color: colors.muted.withValues(alpha: 0.72),
                             child: Row(
                               spacing: 12,
                               children: [

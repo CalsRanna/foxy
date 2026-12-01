@@ -78,6 +78,7 @@ class _GameObjectQuestStarterViewState extends State<GameObjectQuestStarterView>
                 label: '任务编号',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.questController,
+                  placeholder: 'quest',
                 ),
               ),
             ),

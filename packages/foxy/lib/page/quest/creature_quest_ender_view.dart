@@ -79,6 +79,7 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
                 label: '任务编号',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.questController,
+                  placeholder: 'quest',
                 ),
               ),
             ),

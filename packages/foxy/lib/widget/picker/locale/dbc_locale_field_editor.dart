@@ -175,7 +175,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
       itemBuilder: (context, index) {
         final locale = DbcLocale.values[index];
         return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2.5),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: Row(
             spacing: 12,
             children: [

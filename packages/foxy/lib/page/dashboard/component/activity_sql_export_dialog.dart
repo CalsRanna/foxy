@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foxy/entity/activity_log_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
-import 'package:foxy/page/dashboard/component/activity_log_presentation.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/use_case/activity_log/activity_sql_exporter.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_dialog.dart';
@@ -111,12 +111,9 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
                 padding: const EdgeInsets.all(12),
                 child: Text(
                   sql,
-                  style: const TextStyle(
+                  style: FoxyTheme.monoStyle.copyWith(
                     fontSize: 12,
                     height: 1.5,
-                    fontFamily: 'monospace',
-                    fontFamilyFallback:
-                        ActivityLogPresentation.monospaceFallback,
                   ),
                 ),
               ),

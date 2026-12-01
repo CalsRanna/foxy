@@ -55,6 +55,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
         if (!_loaded.value && !exporting) {
           return FoxyDialog(
             title: '一键导出 DBC + MPQ',
+            dismissible: false,
             child: FoxyDialog.loadingPanel(context, label: '正在读取表统计'),
           );
         }

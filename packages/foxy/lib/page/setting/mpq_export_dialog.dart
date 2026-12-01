@@ -54,6 +54,7 @@ class _MpqExportDialogState extends State<MpqExportDialog>
         if (!_loaded.value && !exporting) {
           return FoxyDialog(
             title: '导出 MPQ 补丁',
+            dismissible: false,
             child: FoxyDialog.loadingPanel(context, label: '正在读取表统计'),
           );
         }

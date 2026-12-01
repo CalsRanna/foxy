@@ -160,7 +160,11 @@ class DialogUtil {
   }
 
   Future<void> dismiss() async {
-    await Navigator.maybePop(FoxyRouter.router.navigatorKey.currentContext!);
+    final navigator = Navigator.of(
+      FoxyRouter.router.navigatorKey.currentContext!,
+      rootNavigator: true,
+    );
+    if (navigator.canPop()) navigator.pop();
   }
 
   void error(String error) {
@@ -175,22 +179,25 @@ class DialogUtil {
       context: context,
       builder: (context) {
         final colors = ShadTheme.of(context).colorScheme;
-        return ShadDialog(
-          closeIcon: const SizedBox.shrink(),
-          constraints: constraints(context, size: DialogSize.small),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 12,
-            children: [
-              const FoxyLoadingIndicator(size: 18, strokeWidth: 2),
-              Flexible(
-                child: Text(
-                  message,
-                  style: TextStyle(fontSize: 13, color: colors.foreground),
+        return PopScope(
+          canPop: false,
+          child: ShadDialog(
+            closeIcon: const SizedBox.shrink(),
+            constraints: constraints(context, size: DialogSize.small),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 12,
+              children: [
+                const FoxyLoadingIndicator(size: 18, strokeWidth: 2),
+                Flexible(
+                  child: Text(
+                    message,
+                    style: TextStyle(fontSize: 13, color: colors.foreground),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },

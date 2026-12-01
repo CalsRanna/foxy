@@ -114,7 +114,11 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
       title: widget.title,
       scrollable: false,
       actions: [
-        ShadButton.outline(onPressed: _addRow, child: const Text('添加')),
+        ShadButton.outline(
+          enabled: !_saving,
+          onPressed: _addRow,
+          child: const Text('添加'),
+        ),
         const Spacer(),
         ShadButton.outline(
           onPressed: () => Navigator.of(context).pop(),
@@ -263,6 +267,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
                   height: _actionColumnWidth,
                   width: _actionColumnWidth,
                   padding: EdgeInsets.zero,
+                  enabled: !_saving,
                   foregroundColor: colors.mutedForeground,
                   hoverForegroundColor: colors.destructive,
                   onPressed: () => _removeRow(index),

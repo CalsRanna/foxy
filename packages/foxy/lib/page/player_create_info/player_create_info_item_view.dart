@@ -46,9 +46,8 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
           Row(
             children: [
               ShadButton(
-                onPressed: widget.race == null || widget.playerClass == null
-                    ? null
-                    : _showCreateDialog,
+                enabled: widget.race != null && widget.playerClass != null,
+                onPressed: _showCreateDialog,
                 child: const Text('新增'),
               ),
               const Spacer(),

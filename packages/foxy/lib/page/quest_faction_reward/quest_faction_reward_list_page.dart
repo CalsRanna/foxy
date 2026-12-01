@@ -91,7 +91,8 @@ class _QuestFactionRewardListPageState extends State<QuestFactionRewardListPage>
     // unlike a per-page check that misses rows on other pages.
     final canCreate = total < 2;
     var createButton = ShadButton(
-      onPressed: canCreate ? () => _navigateToDetail() : null,
+      enabled: canCreate,
+      onPressed: () => _navigateToDetail(),
       child: Text('新增'),
     );
     var pagination = FoxyPagination(

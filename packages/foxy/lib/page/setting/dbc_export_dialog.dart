@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/model/dbc/dbc_sync_progress.dart';
 import 'package:foxy/page/setting/dbc_table_select_list.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/workflow/dbc_export_item.dart';
 import 'package:foxy/view_model/workflow/dbc_export_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/workflow_status.dart';
@@ -45,11 +46,11 @@ class _DbcExportDialogState extends State<DbcExportDialog>
             workflowStatus == WorkflowStatus.running ||
             workflowStatus == WorkflowStatus.cancelling;
         final success = workflowStatus == WorkflowStatus.succeeded;
-        final theme = ShadTheme.of(context);
 
         if (!_loaded.value && !exporting) {
           return FoxyDialog(
             title: '导出 DBC',
+            dismissible: false,
             child: FoxyDialog.loadingPanel(context, label: '正在读取表统计'),
           );
         }
@@ -83,7 +84,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                         Icon(
                           LucideIcons.alertTriangle,
                           size: 16,
-                          color: theme.colorScheme.destructive,
+                          color: FoxyTheme.warningAccentOf(context),
                         ),
                         Expanded(
                           child: FoxyDialog.body(
@@ -177,28 +178,37 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 8,
+            spacing: 16,
             children: [
               if (!hasOutputDirectory)
                 FoxyDialog.hint(context, '请在「设置 → 游戏环境」中配置服务端目录。'),
-              FoxyDialog.filterBar(
-                fields: [
-                  FoxyDialog.filterInput(
-                    controller: _searchController,
-                    placeholder: '表名',
-                    onSubmitted: _doSearch,
-                  ),
-                ],
-                onSearch: _doSearch,
-                onReset: _reset,
-              ),
               Flexible(
-                child: DbcTableSelectList(
-                  items: items,
-                  totalCount: allItems.length,
-                  emptyText: _query.value.isEmpty ? '没有可导出的表' : '没有匹配的表',
-                  onToggle: (item) =>
-                      _vm.setItemSelected(item.tableName, !item.selected),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 8,
+                  children: [
+                    FoxyDialog.filterBar(
+                      fields: [
+                        FoxyDialog.filterInput(
+                          controller: _searchController,
+                          placeholder: '表名',
+                          onSubmitted: _doSearch,
+                        ),
+                      ],
+                      onSearch: _doSearch,
+                      onReset: _reset,
+                    ),
+                    Flexible(
+                      child: DbcTableSelectList(
+                        items: items,
+                        totalCount: allItems.length,
+                        emptyText: _query.value.isEmpty ? '没有可导出的表' : '没有匹配的表',
+                        onToggle: (item) =>
+                            _vm.setItemSelected(item.tableName, !item.selected),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],

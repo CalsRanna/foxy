@@ -229,7 +229,7 @@ class XxxDetailPage extends StatefulWidget {
 ```
 
 - `initState` → `viewModel.initSignals(key: widget.xxxKey)`,异常包 `DialogUtil.instance.error('加载失败：…')`。
-- 结构:`ListView` + `FoxyHeader('X详情')` + `SignalBuilder(builder: (_) { ... FoxyTab(...) })`。
+- 结构:`SignalBuilder` 包 `FoxyDetailPageLayout(title: 'X详情', recordKey: ..., recordName: ..., isNew: key == null, child: FoxyTab(...))`。
 - 带子表:`tabs: [Text('基本信息'), ...]`,`contents: [XxxView(viewModel:), XxxSubView(key: ValueKey('sub-$id'), parentId: id)]`,`disabledIndexes: key == null ? {1,...} : {}`(未保存时禁用子表 tab,先存主表)。
 - **新代码统一用 `didUpdateWidget` 里 `viewModel.setLinkKey(...)`**(比依赖 ValueKey 重建精确),同时保留 ValueKey 作为兜底。
 

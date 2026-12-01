@@ -248,7 +248,8 @@ class _SettingPageState extends State<SettingPage> {
               description: summary,
               trailing: ShadButton.outline(
                 size: ShadButtonSize.sm,
-                onPressed: busy || _disconnecting ? null : _disconnectDatabase,
+                enabled: !busy && !_disconnecting,
+                onPressed: _disconnectDatabase,
                 child: Text(SettingEntry.databaseConnection.actionLabel),
               ),
             ),
@@ -283,7 +284,8 @@ class _SettingPageState extends State<SettingPage> {
                 title: SettingEntry.combinedExport.title,
                 description: '读取一次数据库，生成服务端 DBC 文件和客户端 MPQ 补丁。',
                 trailing: ShadButton(
-                  onPressed: busy ? null : _showCombinedExportDialog,
+                  enabled: !busy,
+                  onPressed: _showCombinedExportDialog,
                   child: Text(SettingEntry.combinedExport.actionLabel),
                 ),
               ),
@@ -296,7 +298,8 @@ class _SettingPageState extends State<SettingPage> {
                   description: '从服务端目录读取 DBC 文件，覆盖 Foxy 数据库中的对应表。',
                   trailing: ShadButton.outline(
                     size: ShadButtonSize.sm,
-                    onPressed: busy ? null : _showImportDialog,
+                    enabled: !busy,
+                    onPressed: _showImportDialog,
                     child: Text(SettingEntry.dbcImport.actionLabel),
                   ),
                 ),
@@ -305,7 +308,8 @@ class _SettingPageState extends State<SettingPage> {
                   description: '将选中的数据库表导出到服务端 DBC 目录。',
                   trailing: ShadButton.outline(
                     size: ShadButtonSize.sm,
-                    onPressed: busy ? null : _showExportDialog,
+                    enabled: !busy,
+                    onPressed: _showExportDialog,
                     child: Text(SettingEntry.dbcExport.actionLabel),
                   ),
                 ),
@@ -314,7 +318,8 @@ class _SettingPageState extends State<SettingPage> {
                   description: '将选中的 DBC 表打包到客户端 MPQ 归档目录。',
                   trailing: ShadButton.outline(
                     size: ShadButtonSize.sm,
-                    onPressed: busy ? null : _showMpqExportDialog,
+                    enabled: !busy,
+                    onPressed: _showMpqExportDialog,
                     child: Text(SettingEntry.mpqExport.actionLabel),
                   ),
                 ),
@@ -360,9 +365,8 @@ class _SettingPageState extends State<SettingPage> {
             description: '从客户端 MPQ 归档提取图标，用于游戏数据列表。',
             trailing: ShadButton.outline(
               size: ShadButtonSize.sm,
-              onPressed: iconViewModel.isRunning
-                  ? null
-                  : _showIconExtractDialog,
+              enabled: !iconViewModel.isRunning,
+              onPressed: _showIconExtractDialog,
               child: Text(SettingEntry.iconExtract.actionLabel),
             ),
           ),
@@ -406,7 +410,8 @@ class _SettingPageState extends State<SettingPage> {
           description: '设置模型服务商的 Base URL、模型名称和 API Key。',
           trailing: ShadButton.outline(
             size: ShadButtonSize.sm,
-            onPressed: _editingAgentProvider ? null : _showAgentProviderDialog,
+            enabled: !_editingAgentProvider,
+            onPressed: _showAgentProviderDialog,
             child: Text(SettingEntry.aiModel.actionLabel),
           ),
         ),
@@ -669,7 +674,8 @@ class _ThemeModeSelector extends StatelessWidget {
               foregroundColor: selected
                   ? colors.foreground
                   : colors.mutedForeground,
-              onPressed: enabled ? () => onChanged(mode) : null,
+              enabled: enabled,
+              onPressed: () => onChanged(mode),
               child: Text(
                 mode.label,
                 style: TextStyle(

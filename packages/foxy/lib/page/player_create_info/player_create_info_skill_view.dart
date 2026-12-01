@@ -45,9 +45,8 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
           Row(
             children: [
               ShadButton(
-                onPressed: widget.race == null || widget.playerClass == null
-                    ? null
-                    : _showCreateDialog,
+                enabled: widget.race != null && widget.playerClass != null,
+                onPressed: _showCreateDialog,
                 child: const Text('新增'),
               ),
               const Spacer(),
@@ -224,6 +223,7 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
                       flags:
                           PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
                       title: '种族掩码',
+                      placeholder: 'raceMask',
                     ),
                   ),
                 ),
@@ -235,6 +235,7 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
                       flags:
                           PlayerCreateInfoConstants.playerCreateClassMaskFlags,
                       title: '职业掩码',
+                      placeholder: 'classMask',
                     ),
                   ),
                 ),
@@ -258,7 +259,7 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
                     label: '阶数',
                     child: FoxyNumberInput<int>(
                       controller: viewModel.rankController,
-                      placeholder: 'rank (0..15)',
+                      placeholder: 'rank',
                     ),
                   ),
                 ),

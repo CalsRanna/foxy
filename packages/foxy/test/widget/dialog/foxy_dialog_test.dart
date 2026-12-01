@@ -184,6 +184,53 @@ void main() {
       );
     },
   );
+
+  test(
+    'ShadButton disables via enabled instead of conditional null onPressed',
+    () {
+      final libDir = _libDir();
+      final shadButtonCall = RegExp(r'\bShadButton(?:\.\w+)?\(');
+      final conditionalNullOnPressed = RegExp(
+        r'onPressed:\s*[^,\)]*\?\s*(?:null\s*:|[^:,\)]+:\s*null\b)',
+      );
+      final offenders = <String>[];
+
+      for (final file in libDir.listSync(recursive: true).whereType<File>()) {
+        if (!file.path.endsWith('.dart')) continue;
+        final source = file.readAsStringSync();
+        for (final match in shadButtonCall.allMatches(source)) {
+          final slice = _constructorSlice(source, match.end - 1);
+          if (conditionalNullOnPressed.hasMatch(slice)) {
+            offenders.add(p.normalize(file.path));
+            break;
+          }
+        }
+      }
+
+      expect(
+        offenders,
+        isEmpty,
+        reason:
+            'Use ShadButton.enabled instead of conditional null onPressed so '
+            'disabled visuals and cursors stay consistent.',
+      );
+    },
+  );
+}
+
+/// Extracts the balanced parenthesized argument list starting at [openParen].
+String _constructorSlice(String source, int openParen) {
+  var depth = 0;
+  for (var i = openParen; i < source.length; i++) {
+    final codeUnit = source.codeUnitAt(i);
+    if (codeUnit == 40) {
+      depth++;
+    } else if (codeUnit == 41) {
+      depth--;
+      if (depth == 0) return source.substring(openParen, i + 1);
+    }
+  }
+  return source.substring(openParen);
 }
 
 Directory _libDir() {

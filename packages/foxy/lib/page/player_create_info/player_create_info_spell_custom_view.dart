@@ -49,9 +49,8 @@ class _PlayerCreateInfoSpellCustomViewState
           Row(
             children: [
               ShadButton(
-                onPressed: widget.race == null || widget.playerClass == null
-                    ? null
-                    : _showCreateDialog,
+                enabled: widget.race != null && widget.playerClass != null,
+                onPressed: _showCreateDialog,
                 child: const Text('新增'),
               ),
               const Spacer(),
@@ -223,6 +222,7 @@ class _PlayerCreateInfoSpellCustomViewState
                       flags:
                           PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
                       title: '种族掩码',
+                      placeholder: 'racemask',
                     ),
                   ),
                 ),
@@ -234,6 +234,7 @@ class _PlayerCreateInfoSpellCustomViewState
                       flags:
                           PlayerCreateInfoConstants.playerCreateClassMaskFlags,
                       title: '职业掩码',
+                      placeholder: 'classmask',
                     ),
                   ),
                 ),

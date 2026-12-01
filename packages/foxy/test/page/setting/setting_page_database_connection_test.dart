@@ -202,15 +202,15 @@ void main() {
     await pumpSettings(tester);
 
     final disconnectButton = find.widgetWithText(ShadButton, '退出连接');
-    expect(tester.widget<ShadButton>(disconnectButton).onPressed, isNotNull);
+    expect(tester.widget<ShadButton>(disconnectButton).enabled, isTrue);
 
     importVm.status.value = WorkflowStatus.running;
     await tester.pump();
-    expect(tester.widget<ShadButton>(disconnectButton).onPressed, isNull);
+    expect(tester.widget<ShadButton>(disconnectButton).enabled, isFalse);
 
     importVm.status.value = WorkflowStatus.succeeded;
     await tester.pump();
-    expect(tester.widget<ShadButton>(disconnectButton).onPressed, isNotNull);
+    expect(tester.widget<ShadButton>(disconnectButton).enabled, isTrue);
   });
 
   testWidgets(

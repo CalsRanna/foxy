@@ -44,9 +44,8 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
             Row(
               children: [
                 ShadButton(
-                  onPressed: widget.race == null || widget.playerClass == null
-                      ? null
-                      : _showCreateDialog,
+                  enabled: widget.race != null && widget.playerClass != null,
+                  onPressed: _showCreateDialog,
                   child: Text('新增'),
                 ),
                 const Spacer(),
@@ -101,15 +100,15 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
       0 => FoxyEntityPicker(
         controller: viewModel.actionController,
         delegate: FoxyEntityPickerDelegates.spell,
-        placeholder: 'action (Spell.dbc)',
+        placeholder: 'action',
       ),
       128 => FoxyEntityPicker(
         controller: viewModel.actionController,
         delegate: FoxyEntityPickerDelegates.itemTemplate,
-        placeholder: 'action (item_template)',
+        placeholder: 'action',
       ),
       _ => FoxyNumberInput<int>(
-        placeholder: 'action (0..16777215)',
+        placeholder: 'action',
         controller: viewModel.actionController,
       ),
     };
@@ -157,7 +156,7 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
                 child: FoxyFormItem(
                   label: '按钮',
                   child: FoxyNumberInput<int>(
-                    placeholder: 'button (0..143)',
+                    placeholder: 'button',
                     controller: viewModel.buttonController,
                   ),
                 ),

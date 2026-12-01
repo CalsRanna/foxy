@@ -77,7 +77,7 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
             width: 20,
             padding: EdgeInsets.zero,
             enabled: canOpen,
-            onPressed: canOpen ? _openLocaleDialog : null,
+            onPressed: _openLocaleDialog,
             child: Icon(
               LucideIcons.globe,
               size: 14,

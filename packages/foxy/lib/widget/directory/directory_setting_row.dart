@@ -163,7 +163,8 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
             ),
             ShadButton.outline(
               size: ShadButtonSize.sm,
-              onPressed: _selecting ? null : _selectDirectory,
+              enabled: !_selecting,
+              onPressed: _selectDirectory,
               child: Text('浏览目录'),
             ),
           ],

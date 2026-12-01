@@ -60,7 +60,7 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('loading dialog renders a compact frame with message', (
+  testWidgets('loading dialog renders a compact frame and blocks back pop', (
     tester,
   ) async {
     await tester.pumpWidget(_host());
@@ -73,6 +73,10 @@ void main() {
       tester.getSize(_dialogFrame()).width,
       lessThanOrEqualTo(DialogSize.small.width),
     );
+
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    expect(find.byType(ShadDialog), findsOneWidget);
 
     await DialogUtil.instance.dismiss();
     await tester.pumpAndSettle();

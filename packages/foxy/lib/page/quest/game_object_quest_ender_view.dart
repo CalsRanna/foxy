@@ -78,6 +78,7 @@ class _GameObjectQuestEnderViewState extends State<GameObjectQuestEnderView>
                 label: '任务编号',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.questController,
+                  placeholder: 'quest',
                 ),
               ),
             ),
