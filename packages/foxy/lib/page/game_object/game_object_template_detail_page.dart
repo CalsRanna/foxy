@@ -68,8 +68,8 @@ class _GameObjectTemplateDetailPageState
             contents: [
               GameObjectTemplateView(viewModel: viewModel),
               GameObjectTemplateAddonView(gameObjectId: entry ?? 0),
-              _scrollable(GameObjectQuestItemView(gameObjectId: entry ?? 0)),
-              _scrollable(GameObjectLootTemplateView(linkKey: lootId)),
+              GameObjectQuestItemView(gameObjectId: entry ?? 0),
+              GameObjectLootTemplateView(linkKey: lootId),
             ],
             disabledIndexes: GameObjectTemplateDetailPage.disabledTabIndexes(
               key,
@@ -101,12 +101,5 @@ class _GameObjectTemplateDetailPageState
       if (!mounted) return;
       DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
     }
-  }
-
-  Widget _scrollable(Widget child) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.only(bottom: 24),
-      child: child,
-    );
   }
 }

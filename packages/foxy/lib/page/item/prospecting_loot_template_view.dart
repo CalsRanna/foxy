@@ -195,119 +195,105 @@ class _ProspectingLootTemplateViewState
   }
 
   Widget _buildTable() {
-    var createButton = ShadButton(
-      onPressed: _showCreateDialog,
-      child: Text('新增'),
-    );
-
-    final toolbar = Row(
-      children: [
-        createButton,
-        Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
-
     final items = viewModel.items.value;
-
-    final table = FoxyDataTable<BriefProspectingLootTemplateEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '物品ID',
-          width: 120,
-          cell: (_, loot) => Text(
-            loot.reference != 0 ? '${loot.item} (R)' : loot.item.toString(),
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefProspectingLootTemplateEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '物品ID',
+            width: 120,
+            cell: (_, loot) => Text(
+              loot.reference != 0 ? '${loot.item} (R)' : loot.item.toString(),
+            ),
           ),
-        ),
-        FoxyTableColumn.flex(
-          label: '物品名称',
-          cell: (context, loot) {
-            final qualityColor = ItemQualityColor.ofContext(
-              context,
-              loot.itemQuality,
-            );
-            return loot.reference != 0
-                ? Text(
-                    '关联掉落',
-                    style: TextStyle(
-                      color: ShadTheme.of(context).colorScheme.mutedForeground,
-                    ),
-                  )
-                : FoxyIconText(
-                    iconPath: loot.itemIcon,
-                    name: loot.displayName,
-                    nameColor: qualityColor,
-                  );
-          },
-        ),
-        FoxyTableColumn.fixed(
-          label: '几率',
-          width: 120,
-          cell: (_, loot) => Text('${loot.chance.toStringAsFixed(2)}%'),
-        ),
-        FoxyTableColumn.fixed(
-          label: '数量',
-          width: 120,
-          cell: (_, loot) => Text('${loot.minCount}-${loot.maxCount}'),
-        ),
-        FoxyTableColumn.fixed(
-          label: '任务',
-          width: 120,
-          cell: (_, loot) => Text(loot.questRequired ? '是' : '否'),
-        ),
-        FoxyTableColumn.fixed(
-          label: '组',
-          width: 120,
-          cell: (_, loot) => Text(loot.groupId.toString()),
-        ),
-      ],
-      onRowDoubleTap: (loot) async {
-        viewModel.selectedKey.value = loot.key;
-        if (!await _load(viewModel.selectedKey.value!)) return;
-        if (!mounted) return;
-        _showEditDialog();
-      },
-      onRowSecondaryTapDownWithDetails: (loot, details) {
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                viewModel.selectedKey.value = loot.key;
-                if (!await _load(viewModel.selectedKey.value!)) return;
-                if (!mounted) return;
-                _showEditDialog();
-              },
-              child: Text('编辑'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () {
-                viewModel.selectedKey.value = loot.key;
-                _destroy(loot.key);
-              },
-              child: Text('删除'),
-            ),
-          ],
-        );
-      },
+          FoxyTableColumn.flex(
+            label: '物品名称',
+            cell: (context, loot) {
+              final qualityColor = ItemQualityColor.ofContext(
+                context,
+                loot.itemQuality,
+              );
+              return loot.reference != 0
+                  ? Text(
+                      '关联掉落',
+                      style: TextStyle(
+                        color: ShadTheme.of(context)
+                            .colorScheme
+                            .mutedForeground,
+                      ),
+                    )
+                  : FoxyIconText(
+                      iconPath: loot.itemIcon,
+                      name: loot.displayName,
+                      nameColor: qualityColor,
+                    );
+            },
+          ),
+          FoxyTableColumn.fixed(
+            label: '几率',
+            width: 120,
+            cell: (_, loot) => Text('${loot.chance.toStringAsFixed(2)}%'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '数量',
+            width: 120,
+            cell: (_, loot) => Text('${loot.minCount}-${loot.maxCount}'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '任务',
+            width: 120,
+            cell: (_, loot) => Text(loot.questRequired ? '是' : '否'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '组',
+            width: 120,
+            cell: (_, loot) => Text(loot.groupId.toString()),
+          ),
+        ],
+        onRowDoubleTap: (loot) async {
+          viewModel.selectedKey.value = loot.key;
+          if (!await _load(viewModel.selectedKey.value!)) return;
+          if (!mounted) return;
+          _showEditDialog();
+        },
+        onRowSecondaryTapDownWithDetails: (loot, details) {
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  viewModel.selectedKey.value = loot.key;
+                  if (!await _load(viewModel.selectedKey.value!)) return;
+                  if (!mounted) return;
+                  _showEditDialog();
+                },
+                child: Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.trash, size: 16),
+                onPressed: () {
+                  viewModel.selectedKey.value = loot.key;
+                  _destroy(loot.key);
+                },
+                child: Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
-
-    var children = [toolbar, table];
-    final column = Column(spacing: 16, children: children);
-    return Padding(padding: const EdgeInsets.only(top: 16), child: column);
   }
 
   Future<void> _destroy(ProspectingLootTemplateKey key) async {

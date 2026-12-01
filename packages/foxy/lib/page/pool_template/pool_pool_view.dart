@@ -116,88 +116,81 @@ class _PoolPoolViewState extends State<PoolPoolView> with DialogErrorState {
   }
 
   Widget _buildTable() {
-    final toolbar = Row(
-      children: [
-        ShadButton(onPressed: _showCreateDialog, child: const Text('新增')),
-        const Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
     final items = viewModel.items.value;
-    final table = FoxyDataTable<BriefPoolPoolEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '子刷新池',
-          width: 120,
-          cell: (_, item) => Text(item.poolId.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '子池描述',
-          width: 240,
-          cell: (_, item) => Text(
-            item.childPoolDescription.isEmpty ? '-' : item.childPoolDescription,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefPoolPoolEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '子刷新池',
+            width: 120,
+            cell: (_, item) => Text(item.poolId.toString()),
           ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '权重几率',
-          width: 120,
-          cell: (_, item) =>
-              Text(item.chance == 0 ? '均分 (0)' : item.chance.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '说明',
-          cell: (_, item) => Text(
-            item.description.isEmpty ? '-' : item.description,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          FoxyTableColumn.fixed(
+            label: '子池描述',
+            width: 240,
+            cell: (_, item) => Text(
+              item.childPoolDescription.isEmpty
+                  ? '-'
+                  : item.childPoolDescription,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
-        ),
-      ],
-      onRowDoubleTap: (item) async {
-        viewModel.selectedKey.value = item.key;
-        if (!await _load(item.key)) return;
-        if (!mounted) return;
-        _showEditDialog();
-      },
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        viewModel.selectedKey.value = item.key;
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: const Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                if (!await _load(item.key)) return;
-                if (!mounted) return;
-                _showEditDialog();
-              },
-              child: const Text('编辑'),
+          FoxyTableColumn.fixed(
+            label: '权重几率',
+            width: 120,
+            cell: (_, item) =>
+                Text(item.chance == 0 ? '均分 (0)' : item.chance.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '说明',
+            cell: (_, item) => Text(
+              item.description.isEmpty ? '-' : item.description,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(item.key),
-              child: const Text('删除'),
-            ),
-          ],
-        );
-      },
-    );
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Column(spacing: 16, children: [toolbar, table]),
+          ),
+        ],
+        onRowDoubleTap: (item) async {
+          viewModel.selectedKey.value = item.key;
+          if (!await _load(item.key)) return;
+          if (!mounted) return;
+          _showEditDialog();
+        },
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          viewModel.selectedKey.value = item.key;
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: const Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  if (!await _load(item.key)) return;
+                  if (!mounted) return;
+                  _showEditDialog();
+                },
+                child: const Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(item.key),
+                child: const Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 

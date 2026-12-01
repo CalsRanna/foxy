@@ -191,117 +191,104 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
   }
 
   Widget _buildTable() {
-    var createButton = ShadButton(
-      onPressed: _showCreateDialog,
-      child: Text('新增'),
-    );
-
-    final toolbar = Row(
-      children: [
-        createButton,
-        Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
-
     final items = viewModel.items.value;
-
-    final table = FoxyDataTable<BriefSpellLootTemplateEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '编号',
-          width: 120,
-          cell: (_, item) => Text(item.item.toString()),
-        ),
-        // Previously `flexWidth * 0.4` (a leftover approximation that left
-        // the table under-full); now the name column fills the remaining
-        // width like other loot tables.
-        FoxyTableColumn.flex(
-          label: '名称',
-          cell: (context, item) {
-            return FoxyIconText(
-              iconPath: item.itemIcon,
-              name: item.displayName,
-              nameColor: ItemQualityColor.ofContext(context, item.itemQuality),
-            );
-          },
-        ),
-        FoxyTableColumn.fixed(
-          label: '关联',
-          width: 120,
-          cell: (_, item) => Text(item.reference.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '几率',
-          width: 120,
-          cell: (_, item) => Text('${item.chance.toStringAsFixed(2)}%'),
-        ),
-        FoxyTableColumn.fixed(
-          label: '需要任务',
-          width: 120,
-          cell: (_, item) => Text(item.questRequired ? '是' : '否'),
-        ),
-        FoxyTableColumn.fixed(
-          label: '最小数量',
-          width: 120,
-          cell: (_, item) => Text(item.minCount.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '最大数量',
-          width: 120,
-          cell: (_, item) => Text(item.maxCount.toString()),
-        ),
-      ],
-      onRowDoubleTap: (item) async {
-        viewModel.selectedKey.value = item.key;
-        if (!await _load(viewModel.selectedKey.value!)) return;
-        if (!mounted) return;
-        _showEditDialog(context);
-      },
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        viewModel.selectedKey.value = item.key;
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                if (!await _load(viewModel.selectedKey.value!)) return;
-                if (!mounted) return;
-                _showEditDialog(context);
-              },
-              child: Text('编辑'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(item.key),
-              child: Text('复制'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(viewModel.selectedKey.value!),
-              child: Text('删除'),
-            ),
-          ],
-        );
-      },
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefSpellLootTemplateEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '编号',
+            width: 120,
+            cell: (_, item) => Text(item.item.toString()),
+          ),
+          // Previously `flexWidth * 0.4` (a leftover approximation that left
+          // the table under-full); now the name column fills the remaining
+          // width like other loot tables.
+          FoxyTableColumn.flex(
+            label: '名称',
+            cell: (context, item) {
+              return FoxyIconText(
+                iconPath: item.itemIcon,
+                name: item.displayName,
+                nameColor: ItemQualityColor.ofContext(
+                  context,
+                  item.itemQuality,
+                ),
+              );
+            },
+          ),
+          FoxyTableColumn.fixed(
+            label: '关联',
+            width: 120,
+            cell: (_, item) => Text(item.reference.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '几率',
+            width: 120,
+            cell: (_, item) => Text('${item.chance.toStringAsFixed(2)}%'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '需要任务',
+            width: 120,
+            cell: (_, item) => Text(item.questRequired ? '是' : '否'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '最小数量',
+            width: 120,
+            cell: (_, item) => Text(item.minCount.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '最大数量',
+            width: 120,
+            cell: (_, item) => Text(item.maxCount.toString()),
+          ),
+        ],
+        onRowDoubleTap: (item) async {
+          viewModel.selectedKey.value = item.key;
+          if (!await _load(viewModel.selectedKey.value!)) return;
+          if (!mounted) return;
+          _showEditDialog(context);
+        },
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          viewModel.selectedKey.value = item.key;
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  if (!await _load(viewModel.selectedKey.value!)) return;
+                  if (!mounted) return;
+                  _showEditDialog(context);
+                },
+                child: Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.copy, size: 16),
+                onPressed: () => _copy(item.key),
+                child: Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(viewModel.selectedKey.value!),
+                child: Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
-
-    var children = [toolbar, table];
-    final column = Column(spacing: 16, children: children);
-    return Padding(padding: const EdgeInsets.only(top: 16), child: column);
   }
 
   Future<void> _copy(SpellLootTemplateKey key) async {

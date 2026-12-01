@@ -104,6 +104,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
   - **空态文案**：列表/表格统一"暂无数据"（`FoxyDataTable` 内置）；其他场景按语境自定，不必强行统一。
   - **控件映射**：数字 → `FoxyNumberInput`；文本 → `FoxyStringInput`；可空 → `FoxyNullableStringInput`；枚举 → `FoxyEnumPicker`（title 必填，placeholder 传字符串）；位标志 → `FoxyFlagPicker`；引用 → `FoxyEntityPicker`；本地化 → `FoxyLocalePicker`。详情表单 `placeholder` 一律英文列名，列表页筛选框统一使用 `中文（column）` 格式。
   - **枚举字段**：控制器用 `EnumFieldController<T>`，生成器注解用 `enums`；动态整数枚举用 `IntegerEnumFieldSpec<R>`、`IntegerFieldEditor.enumValue` 和 `IntFieldControllerGroup.enumController`。Enum 表示有限候选值，支持 `int` / `String`，不要求 Dart `enum` 类型。选择器只在确认或双击时写回，取消保留原值；控制器的空值与 fallback 规则见 [字段控制器说明](doc/codegen/usage.md#枚举字段与动态编辑器)。
+  - **列表页与子表页外壳**（由 `test/widget/table/foxy_table_layout_guard_test.dart` 守护）：列表页统一使用 `FoxyListPageLayout`（画布底 `FoxyHeader` + 4 列等宽筛选卡 + `[查询, 重置]` 按钮 `sm / height: 38`、`spacing: 8`）与 `FoxyTableSection`（卡片内固定工具栏 `[新增, Spacer, FoxyPagination]` + `Expanded` 表格）。子表页统一使用 `FoxyTableSection(card: false, ...)` 且表体设 `pinnedRowCount: 1`、不设 `shrinkWrap: true`，详情页直接把子表视图传给 `FoxyTab`，不套外层 `SingleChildScrollView`，保证长子表的工具栏与表头常驻。
   - **详情页响应式两模式并存，均正确**：大模块在详情页层 `SignalBuilder` 包 `FoxyTab` + 主视图 `ValueKey('main-$key')` + `disabledTabIndexes`；小模块在视图内 per-field `SignalBuilder`。新模块按规模选择，不必改造存量。
   - **子表 linkKey 变化**：新代码统一在 `didUpdateWidget` 里调 `viewModel.setLinkKey(...)`（比依赖父页 ValueKey 重建更精确）。
 

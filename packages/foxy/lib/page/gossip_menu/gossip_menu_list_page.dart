@@ -30,17 +30,13 @@ class _GossipMenuListPageState extends State<GossipMenuListPage>
 
   @override
   Widget build(BuildContext context) {
-    final children = [
-      FoxyHeader('对话列表'),
-      _buildFilter(),
-      Expanded(child: SignalBuilder(builder: (_) => _buildTable())),
-    ];
-    final column = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 16,
-      children: children,
+    return FoxyListPageLayout(
+      title: '对话列表',
+      filters: _buildFilters(),
+      onSearch: viewModel.search,
+      onReset: viewModel.reset,
+      child: SignalBuilder(builder: (_) => _buildTable()),
     );
-    return Padding(padding: const EdgeInsets.all(16.0), child: column);
   }
 
   @override
@@ -55,114 +51,76 @@ class _GossipMenuListPageState extends State<GossipMenuListPage>
     viewModel.initSignals();
   }
 
-  Widget _buildFilter() {
-    final menuIdInput = FoxyStringInput(
-      controller: viewModel.menuIdController,
-      placeholder: '编号（MenuID）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    final textInput = FoxyStringInput(
-      controller: viewModel.textController,
-      placeholder: '文本（Text）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    final searchBtn = ShadButton(
-      onPressed: viewModel.search,
-      size: ShadButtonSize.sm,
-      child: Text('查询'),
-    );
-    final resetBtn = ShadButton.ghost(
-      onPressed: viewModel.reset,
-      size: ShadButtonSize.sm,
-      child: Text('重置'),
-    );
-    final row = Row(spacing: 16, children: [searchBtn, resetBtn]);
-    final children = [
-      Expanded(child: menuIdInput),
-      Expanded(child: textInput),
-      Expanded(flex: 2, child: row),
+  List<Widget> _buildFilters() {
+    return [
+      FoxyStringInput(
+        controller: viewModel.menuIdController,
+        placeholder: '编号（MenuID）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
+      FoxyStringInput(
+        controller: viewModel.textController,
+        placeholder: '文本（Text）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
     ];
-    return ShadCard(
-      padding: const EdgeInsets.all(16),
-      child: Row(spacing: 16, children: children),
-    );
   }
 
   Widget _buildTable() {
     final templates = viewModel.items.value;
-    final page = viewModel.page.value;
-    final total = viewModel.total.value;
-
-    final createBtn = ShadButton(
-      onPressed: () => _navigateToDetail(),
-      child: Text('新增'),
-    );
-    final pagination = FoxyPagination(
-      page: page,
-      pageSize: 50,
-      total: total,
-      onChange: viewModel.paginate,
-    );
-    final toolbar = Row(children: [createBtn, const Spacer(), pagination]);
-
-    final table = FoxyDataTable<BriefGossipMenuEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      pinnedRowCount: 1,
-      rows: templates,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '编号',
-          width: 120,
-          cell: (_, item) => Text(item.menuId.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '文本编号',
-          width: 120,
-          cell: (_, item) => Text(item.textId.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '文本',
-          cell: (_, item) =>
-              Text(item.text, maxLines: 1, overflow: TextOverflow.ellipsis),
-        ),
-      ],
-      onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () => _navigateToDetail(key: item.key),
-              child: Text('编辑'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(item.key),
-              child: Text('复制'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(item.key),
-              child: Text('删除'),
-            ),
-          ],
-        );
-      },
-    );
-
-    return ShadCard(
-      padding: EdgeInsets.all(16),
-      child: Column(
-        spacing: 16,
-        children: [
-          toolbar,
-          Expanded(child: table),
+    return FoxyTableSection(
+      onCreate: _navigateToDetail,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefGossipMenuEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: templates,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '编号',
+            width: 120,
+            cell: (_, item) => Text(item.menuId.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '文本编号',
+            width: 120,
+            cell: (_, item) => Text(item.textId.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '文本',
+            cell: (_, item) =>
+                Text(item.text, maxLines: 1, overflow: TextOverflow.ellipsis),
+          ),
         ],
+        onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () => _navigateToDetail(key: item.key),
+                child: Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.copy, size: 16),
+                onPressed: () => _copy(item.key),
+                child: Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(item.key),
+                child: Text('删除'),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

@@ -85,81 +85,70 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
   }
 
   Widget _buildTable() {
-    final toolbar = Row(
-      children: [
-        ShadButton(onPressed: _showCreateDialog, child: const Text('新增')),
-        const Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
-
     final items = viewModel.items.value;
-    final table = FoxyDataTable<BriefSpellGroupEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '成员 ID',
-          width: 140,
-          cell: (_, item) => Text(item.spellId.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '类型',
-          width: 120,
-          cell: (_, item) => Text(item.isSubGroup ? '子法术组' : '法术'),
-        ),
-        FoxyTableColumn.flex(
-          label: '名称',
-          cell: (_, item) => item.isSubGroup
-              ? Text(item.displayName)
-              : FoxyIconText(
-                  iconPath: item.textureFilename,
-                  name: item.displayName,
-                ),
-        ),
-      ],
-      onRowDoubleTap: (item) async {
-        viewModel.selectedKey.value = item.key;
-        if (!await _load(item.key)) return;
-        if (!mounted) return;
-        _showEditDialog();
-      },
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        viewModel.selectedKey.value = item.key;
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: const Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                if (!await _load(item.key)) return;
-                if (!mounted) return;
-                _showEditDialog();
-              },
-              child: const Text('编辑'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(item.key),
-              child: const Text('删除'),
-            ),
-          ],
-        );
-      },
-    );
-
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Column(spacing: 16, children: [toolbar, table]),
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefSpellGroupEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '成员 ID',
+            width: 140,
+            cell: (_, item) => Text(item.spellId.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '类型',
+            width: 120,
+            cell: (_, item) => Text(item.isSubGroup ? '子法术组' : '法术'),
+          ),
+          FoxyTableColumn.flex(
+            label: '名称',
+            cell: (_, item) => item.isSubGroup
+                ? Text(item.displayName)
+                : FoxyIconText(
+                    iconPath: item.textureFilename,
+                    name: item.displayName,
+                  ),
+          ),
+        ],
+        onRowDoubleTap: (item) async {
+          viewModel.selectedKey.value = item.key;
+          if (!await _load(item.key)) return;
+          if (!mounted) return;
+          _showEditDialog();
+        },
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          viewModel.selectedKey.value = item.key;
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: const Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  if (!await _load(item.key)) return;
+                  if (!mounted) return;
+                  _showEditDialog();
+                },
+                child: const Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(item.key),
+                child: const Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 

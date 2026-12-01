@@ -161,122 +161,108 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
   }
 
   Widget _buildTable() {
-    final createButton = ShadButton(
-      onPressed: _showCreateDialog,
-      child: const Text('新增'),
-    );
-    final toolbar = Row(
-      children: [
-        createButton,
-        const Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
-    final table = FoxyDataTable<BriefSkillRaceClassInfoEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: viewModel.items.value,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '编号',
-          width: 120,
-          cell: (_, item) => Text(item.id.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '种族掩码',
-          cell: (_, item) => Text(
-            item.raceMask == 0
-                ? '全部'
-                : FlagItem.maskLabel(
-                    item.raceMask,
-                    PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
-                  ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefSkillRaceClassInfoEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: viewModel.items.value,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '编号',
+            width: 120,
+            cell: (_, item) => Text(item.id.toString()),
           ),
-        ),
-        FoxyTableColumn.flex(
-          label: '职业掩码',
-          cell: (_, item) => Text(
-            item.classMask == 0
-                ? '全部'
-                : FlagItem.maskLabel(
-                    item.classMask,
-                    PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-                  ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          FoxyTableColumn.flex(
+            label: '种族掩码',
+            cell: (_, item) => Text(
+              item.raceMask == 0
+                  ? '全部'
+                  : FlagItem.maskLabel(
+                      item.raceMask,
+                      PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
+                    ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '最低等级',
-          width: 120,
-          cell: (_, item) => Text(item.minLevel.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '技能等级 ID',
-          width: 120,
-          cell: (_, item) => Text(item.skillTierId.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '成本 ID',
-          width: 120,
-          cell: (_, item) => Text(item.skillCostIndex.toString()),
-        ),
-      ],
-      onRowDoubleTap: (item) async {
-        viewModel.selectedKey.value = item.key;
-        if (!await _load(item.key)) return;
-        if (!mounted) return;
-        _showEditDialog();
-      },
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: const Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                viewModel.selectedKey.value = item.key;
-                if (!await _load(item.key)) return;
-                if (!mounted) return;
-                _showEditDialog();
-              },
-              child: const Text('编辑'),
+          FoxyTableColumn.flex(
+            label: '职业掩码',
+            cell: (_, item) => Text(
+              item.classMask == 0
+                  ? '全部'
+                  : FlagItem.maskLabel(
+                      item.classMask,
+                      PlayerCreateInfoConstants.playerCreateClassMaskFlags,
+                    ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.copy, size: 16),
-              onPressed: () {
-                viewModel.selectedKey.value = item.key;
-                _copy(item.key);
-              },
-              child: const Text('复制'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.trash, size: 16),
-              onPressed: () {
-                viewModel.selectedKey.value = item.key;
-                _destroy(item.key);
-              },
-              child: const Text('删除'),
-            ),
-          ],
-        );
-      },
-    );
-
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Column(spacing: 16, children: [toolbar, table]),
+          ),
+          FoxyTableColumn.fixed(
+            label: '最低等级',
+            width: 120,
+            cell: (_, item) => Text(item.minLevel.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '技能等级 ID',
+            width: 120,
+            cell: (_, item) => Text(item.skillTierId.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '成本 ID',
+            width: 120,
+            cell: (_, item) => Text(item.skillCostIndex.toString()),
+          ),
+        ],
+        onRowDoubleTap: (item) async {
+          viewModel.selectedKey.value = item.key;
+          if (!await _load(item.key)) return;
+          if (!mounted) return;
+          _showEditDialog();
+        },
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: const Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  viewModel.selectedKey.value = item.key;
+                  if (!await _load(item.key)) return;
+                  if (!mounted) return;
+                  _showEditDialog();
+                },
+                child: const Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.copy, size: 16),
+                onPressed: () {
+                  viewModel.selectedKey.value = item.key;
+                  _copy(item.key);
+                },
+                child: const Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.trash, size: 16),
+                onPressed: () {
+                  viewModel.selectedKey.value = item.key;
+                  _destroy(item.key);
+                },
+                child: const Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 

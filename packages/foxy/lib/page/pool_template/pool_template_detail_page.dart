@@ -56,22 +56,10 @@ class _PoolTemplateDetailPageState extends State<PoolTemplateDetailPage> {
                 key: ValueKey('main-$key'),
                 viewModel: viewModel,
               ),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: PoolCreatureView(poolEntry: poolEntry),
-              ),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: PoolGameObjectView(poolEntry: poolEntry),
-              ),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: PoolPoolView(motherPool: poolEntry),
-              ),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: PoolQuestView(poolEntry: poolEntry),
-              ),
+              PoolCreatureView(poolEntry: poolEntry),
+              PoolGameObjectView(poolEntry: poolEntry),
+              PoolPoolView(motherPool: poolEntry),
+              PoolQuestView(poolEntry: poolEntry),
             ],
             disabledIndexes: PoolTemplateDetailPage.disabledTabIndexes(
               key,

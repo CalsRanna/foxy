@@ -45,10 +45,7 @@ class _AchievementDetailPageState extends State<AchievementDetailPage> {
             tabs: tabs,
             contents: [
               AchievementView(key: ValueKey('main-$key'), viewModel: viewModel),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: AchievementCriteriaView(achievementId: achievementId),
-              ),
+              AchievementCriteriaView(achievementId: achievementId),
               AchievementRewardView(achievementId: achievementId),
             ],
             disabledIndexes: AchievementDetailPage.disabledTabIndexes(

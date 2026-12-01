@@ -31,17 +31,13 @@ class _QuestFactionRewardListPageState extends State<QuestFactionRewardListPage>
 
   @override
   Widget build(BuildContext context) {
-    final children = [
-      FoxyHeader('任务声望列表'),
-      _buildFilter(),
-      Expanded(child: SignalBuilder(builder: (_) => _buildTable())),
-    ];
-    var column = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 16,
-      children: children,
+    return FoxyListPageLayout(
+      title: '任务声望列表',
+      filters: _buildFilters(),
+      onSearch: viewModel.search,
+      onReset: viewModel.reset,
+      child: SignalBuilder(builder: (_) => _buildTable()),
     );
-    return Padding(padding: const EdgeInsets.all(16.0), child: column);
   }
 
   @override
@@ -56,137 +52,108 @@ class _QuestFactionRewardListPageState extends State<QuestFactionRewardListPage>
     viewModel.initSignals();
   }
 
-  Widget _buildFilter() {
-    var entryInput = FoxyStringInput(
-      controller: viewModel.idController,
-      placeholder: '编号（ID）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    var searchButton = ShadButton(
-      onPressed: viewModel.search,
-      size: ShadButtonSize.sm,
-      child: Text('查询'),
-    );
-    var resetButton = ShadButton.ghost(
-      onPressed: viewModel.reset,
-      size: ShadButtonSize.sm,
-      child: Text('重置'),
-    );
-    var row = Row(spacing: 16, children: [searchButton, resetButton]);
-    final credentialChildren = [
-      Expanded(child: entryInput),
-      Expanded(flex: 3, child: row),
+  List<Widget> _buildFilters() {
+    return [
+      FoxyStringInput(
+        controller: viewModel.idController,
+        placeholder: '编号（ID）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
     ];
-    return ShadCard(
-      padding: const EdgeInsets.all(16),
-      child: Row(spacing: 16, children: credentialChildren),
-    );
   }
 
   Widget _buildTable() {
     final rewards = viewModel.items.value;
-    final page = viewModel.page.value;
     final total = viewModel.total.value;
     // Fixed 2-row table (id 1/2): the total count is authoritative,
     // unlike a per-page check that misses rows on other pages.
     final canCreate = total < 2;
-    var createButton = ShadButton(
-      enabled: canCreate,
-      onPressed: () => _navigateToDetail(),
-      child: Text('新增'),
-    );
-    var pagination = FoxyPagination(
-      page: page,
-      pageSize: 50,
+    return FoxyTableSection(
+      onCreate: _navigateToDetail,
+      createEnabled: canCreate,
+      page: viewModel.page.value,
       total: total,
-      onChange: viewModel.paginate,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefQuestFactionRewardEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: rewards,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '编号',
+            width: 120,
+            cell: (_, item) => Text(item.id.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '难度 0 声望值',
+            cell: (_, item) => Text(item.difficulty0.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '难度 1 声望值',
+            cell: (_, item) => Text(item.difficulty1.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '难度 2 声望值',
+            cell: (_, item) => Text(item.difficulty2.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '难度 3 声望值',
+            cell: (_, item) => Text(item.difficulty3.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '难度 4 声望值',
+            cell: (_, item) => Text(item.difficulty4.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '难度 5 声望值',
+            cell: (_, item) => Text(item.difficulty5.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '难度 6 声望值',
+            cell: (_, item) => Text(item.difficulty6.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '难度 7 声望值',
+            cell: (_, item) => Text(item.difficulty7.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '难度 8 声望值',
+            cell: (_, item) => Text(item.difficulty8.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '难度 9 声望值',
+            cell: (_, item) => Text(item.difficulty9.toString()),
+          ),
+        ],
+        onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () => _navigateToDetail(key: item.key),
+                child: Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.copy, size: 16),
+                onPressed: () => _copy(item.key),
+                child: Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(item.key),
+                child: Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
-    final toolbarChildren = [createButton, const Spacer(), pagination];
-    final toolbar = Row(children: toolbarChildren);
-
-    final table = FoxyDataTable<BriefQuestFactionRewardEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      pinnedRowCount: 1,
-      rows: rewards,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '编号',
-          width: 120,
-          cell: (_, item) => Text(item.id.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '难度 0 声望值',
-          cell: (_, item) => Text(item.difficulty0.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '难度 1 声望值',
-          cell: (_, item) => Text(item.difficulty1.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '难度 2 声望值',
-          cell: (_, item) => Text(item.difficulty2.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '难度 3 声望值',
-          cell: (_, item) => Text(item.difficulty3.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '难度 4 声望值',
-          cell: (_, item) => Text(item.difficulty4.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '难度 5 声望值',
-          cell: (_, item) => Text(item.difficulty5.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '难度 6 声望值',
-          cell: (_, item) => Text(item.difficulty6.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '难度 7 声望值',
-          cell: (_, item) => Text(item.difficulty7.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '难度 8 声望值',
-          cell: (_, item) => Text(item.difficulty8.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '难度 9 声望值',
-          cell: (_, item) => Text(item.difficulty9.toString()),
-        ),
-      ],
-      onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () => _navigateToDetail(key: item.key),
-              child: Text('编辑'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(item.key),
-              child: Text('复制'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(item.key),
-              child: Text('删除'),
-            ),
-          ],
-        );
-      },
-    );
-
-    var children = [toolbar, Expanded(child: table)];
-    final column = Column(spacing: 16, children: children);
-    return ShadCard(padding: EdgeInsets.all(16), child: column);
   }
 
   Future<void> _copy(int key) async {

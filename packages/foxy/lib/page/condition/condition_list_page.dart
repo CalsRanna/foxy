@@ -30,17 +30,12 @@ class _ConditionListPageState extends State<ConditionListPage>
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: [
-          FoxyHeader('条件列表'),
-          _buildFilter(),
-          Expanded(child: SignalBuilder(builder: (_) => _buildTable())),
-        ],
-      ),
+    return FoxyListPageLayout(
+      title: '条件列表',
+      filters: _buildFilters(),
+      onSearch: viewModel.search,
+      onReset: viewModel.reset,
+      child: SignalBuilder(builder: (_) => _buildTable()),
     );
   }
 
@@ -56,133 +51,86 @@ class _ConditionListPageState extends State<ConditionListPage>
     viewModel.initSignals();
   }
 
-  Widget _buildFilter() {
-    return ShadCard(
-      padding: const EdgeInsets.all(16),
-      child: Row(
-        spacing: 16,
-        children: [
-          Expanded(
-            child: FoxyStringInput(
-              controller: viewModel.sourceTypeOrReferenceIdController,
-              placeholder: '来源类型（SourceTypeOrReferenceId）',
-              onSubmitted: (_) => viewModel.search(),
-            ),
-          ),
-          Expanded(
-            child: FoxyStringInput(
-              controller: viewModel.sourceEntryController,
-              placeholder: '来源编号（SourceEntry）',
-              onSubmitted: (_) => viewModel.search(),
-            ),
-          ),
-          Expanded(
-            flex: 2,
-            child: Row(
-              spacing: 16,
-              children: [
-                ShadButton(
-                  onPressed: viewModel.search,
-                  size: ShadButtonSize.sm,
-                  child: Text('查询'),
-                ),
-                ShadButton.ghost(
-                  onPressed: viewModel.reset,
-                  size: ShadButtonSize.sm,
-                  child: Text('重置'),
-                ),
-              ],
-            ),
-          ),
-        ],
+  List<Widget> _buildFilters() {
+    return [
+      FoxyStringInput(
+        controller: viewModel.sourceTypeOrReferenceIdController,
+        placeholder: '来源类型（SourceTypeOrReferenceId）',
+        onSubmitted: (_) => viewModel.search(),
       ),
-    );
+      FoxyStringInput(
+        controller: viewModel.sourceEntryController,
+        placeholder: '来源编号（SourceEntry）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
+    ];
   }
 
   Widget _buildTable() {
-    var createButton = ShadButton(
-      onPressed: () => _navigateToDetail(),
-      child: Text('新增'),
-    );
     final conditions = viewModel.items.value;
-    final page = viewModel.page.value;
-    final total = viewModel.total.value;
-    var pagination = FoxyPagination(
-      page: page,
-      pageSize: 50,
-      total: total,
-      onChange: viewModel.paginate,
-    );
-    final toolbar = Row(children: [createButton, const Spacer(), pagination]);
-
-    final table = FoxyDataTable<BriefConditionEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      pinnedRowCount: 1,
-      rows: conditions,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '来源条目',
-          width: 120,
-          cell: (_, condition) => Text(condition.sourceEntry.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '来源类型',
-          cell: (_, condition) => Text(condition.sourceTypeLabel),
-        ),
-        FoxyTableColumn.flex(
-          label: '条件类型',
-          cell: (_, condition) => Text(condition.conditionTypeLabel),
-        ),
-        FoxyTableColumn.flex(
-          label: '参数1',
-          cell: (_, condition) => Text(condition.conditionValue1Label),
-        ),
-        FoxyTableColumn.flex(
-          label: '说明',
-          cell: (_, condition) => Text(
-            condition.comment,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+    return FoxyTableSection(
+      onCreate: _navigateToDetail,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefConditionEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: conditions,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '来源条目',
+            width: 120,
+            cell: (_, condition) => Text(condition.sourceEntry.toString()),
           ),
-        ),
-      ],
-      onRowDoubleTap: (condition) => _navigateToDetail(condition: condition),
-      onRowSecondaryTapDownWithDetails: (condition, details) {
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () => _navigateToDetail(condition: condition),
-              child: Text('编辑'),
+          FoxyTableColumn.flex(
+            label: '来源类型',
+            cell: (_, condition) => Text(condition.sourceTypeLabel),
+          ),
+          FoxyTableColumn.flex(
+            label: '条件类型',
+            cell: (_, condition) => Text(condition.conditionTypeLabel),
+          ),
+          FoxyTableColumn.flex(
+            label: '参数1',
+            cell: (_, condition) => Text(condition.conditionValue1Label),
+          ),
+          FoxyTableColumn.flex(
+            label: '说明',
+            cell: (_, condition) => Text(
+              condition.comment,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(condition.key),
-              child: Text('复制'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(condition.key),
-              child: Text('删除'),
-            ),
-          ],
-        );
-      },
-    );
-
-    return ShadCard(
-      padding: EdgeInsets.all(16),
-      child: Column(
-        spacing: 16,
-        children: [
-          toolbar,
-          Expanded(child: table),
+          ),
         ],
+        onRowDoubleTap: (condition) => _navigateToDetail(condition: condition),
+        onRowSecondaryTapDownWithDetails: (condition, details) {
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () => _navigateToDetail(condition: condition),
+                child: Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.copy, size: 16),
+                onPressed: () => _copy(condition.key),
+                child: Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(condition.key),
+                child: Text('删除'),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

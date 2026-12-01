@@ -210,7 +210,7 @@ class XxxLinkedListViewModel
 ### 4.1 List page 要点(照抄样板)
 
 - `@RoutePage() class XxxListPage extends StatefulWidget`;`initState` 调 `viewModel.initSignals()`;`dispose` 调 `viewModel.dispose()`。
-- 结构:`FoxyHeader('X列表')` → 筛选 `ShadCard`(每个 `@FoxyFilter` 一个 `FoxyStringInput` + 查询/重置) → `FoxyDataTable<BriefXxxEntity>`。
+- 结构:`FoxyListPageLayout(title: 'X列表', filters: _buildFilters(), onSearch: viewModel.search, onReset: viewModel.reset, child: SignalBuilder(builder: (_) => _buildTable()))`；`_buildTable()` 返回 `FoxyTableSection` 包 `FoxyDataTable<BriefXxxEntity>`。
 - 表格列:`FoxyTableColumn.fixed(label, width, cell)` / `.flex`;长内容列注意 `min_table_column_width` lint 规则(列宽给足)。
 - 交互三件套(照抄 `skill_line_list_page.dart` 171-210 行):
   - 双击行 → `_navigateToDetail(key:)`;

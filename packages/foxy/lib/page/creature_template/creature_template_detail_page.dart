@@ -91,29 +91,21 @@ class _CreatureTemplateDetailPageState
                 viewModel: viewModel,
               ),
               CreatureTemplateAddonView(creatureId: creatureId),
-              _scrollable(CreatureTemplateModelView(creatureId: creatureId)),
+              CreatureTemplateModelView(creatureId: creatureId),
               CreatureTemplateMovementView(creatureId: creatureId),
               CreatureOnKillReputationView(creatureId: creatureId),
-              _scrollable(
-                CreatureTemplateResistanceView(creatureId: creatureId),
-              ),
-              _scrollable(CreatureTemplateSpellView(creatureId: creatureId)),
-              _scrollable(CreatureEquipTemplateView(creatureId: creatureId)),
-              _scrollable(CreatureQuestItemView(creatureId: creatureId)),
-              _scrollable(NpcVendorView(creatureId: creatureId)),
+              CreatureTemplateResistanceView(creatureId: creatureId),
+              CreatureTemplateSpellView(creatureId: creatureId),
+              CreatureEquipTemplateView(creatureId: creatureId),
+              CreatureQuestItemView(creatureId: creatureId),
+              NpcVendorView(creatureId: creatureId),
               CreatureDefaultTrainerView(creatureId: creatureId),
-              _scrollable(
-                CreatureLootTemplateView(linkKey: template?.lootId ?? 0),
+              CreatureLootTemplateView(linkKey: template?.lootId ?? 0),
+              PickpocketingLootTemplateView(
+                linkKey: template?.pickpocketLoot ?? 0,
               ),
-              _scrollable(
-                PickpocketingLootTemplateView(
-                  linkKey: template?.pickpocketLoot ?? 0,
-                ),
-              ),
-              _scrollable(
-                SkinningLootTemplateView(linkKey: template?.skinLoot ?? 0),
-              ),
-              _scrollable(CreatureTemplateTextView(creatureId: creatureId)),
+              SkinningLootTemplateView(linkKey: template?.skinLoot ?? 0),
+              CreatureTemplateTextView(creatureId: creatureId),
             ],
             disabledIndexes: CreatureTemplateDetailPage.disabledTabIndexes(
               key,
@@ -145,12 +137,5 @@ class _CreatureTemplateDetailPageState
       if (!mounted) return;
       DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
     }
-  }
-
-  Widget _scrollable(Widget child) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.only(bottom: 24),
-      child: child,
-    );
   }
 }

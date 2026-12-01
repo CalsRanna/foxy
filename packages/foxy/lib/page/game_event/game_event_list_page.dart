@@ -31,18 +31,12 @@ class _GameEventListPageState extends State<GameEventListPage>
 
   @override
   Widget build(BuildContext context) {
-    final children = [
-      FoxyHeader('世界事件列表'),
-      _buildFilter(),
-      Expanded(child: SignalBuilder(builder: (_) => _buildTable())),
-    ];
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: children,
-      ),
+    return FoxyListPageLayout(
+      title: '世界事件列表',
+      filters: _buildFilters(),
+      onSearch: viewModel.search,
+      onReset: viewModel.reset,
+      child: SignalBuilder(builder: (_) => _buildTable()),
     );
   }
 
@@ -58,140 +52,105 @@ class _GameEventListPageState extends State<GameEventListPage>
     viewModel.initSignals();
   }
 
-  Widget _buildFilter() {
-    final entryInput = FoxyStringInput(
-      controller: viewModel.eventEntryController,
-      placeholder: '事件编号（eventEntry）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    final descriptionInput = FoxyStringInput(
-      controller: viewModel.descriptionController,
-      placeholder: '描述（description）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    final holidayInput = FoxyStringInput(
-      controller: viewModel.holidayController,
-      placeholder: '节日编号（holiday）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    final searchButton = ShadButton(
-      onPressed: viewModel.search,
-      size: ShadButtonSize.sm,
-      child: const Text('查询'),
-    );
-    final resetButton = ShadButton.ghost(
-      onPressed: viewModel.reset,
-      size: ShadButtonSize.sm,
-      child: const Text('重置'),
-    );
-    final actions = Row(spacing: 16, children: [searchButton, resetButton]);
-    return ShadCard(
-      padding: const EdgeInsets.all(16),
-      child: Row(
-        spacing: 16,
-        children: [
-          Expanded(child: entryInput),
-          Expanded(child: descriptionInput),
-          Expanded(child: holidayInput),
-          Expanded(child: actions),
-        ],
+  List<Widget> _buildFilters() {
+    return [
+      FoxyStringInput(
+        controller: viewModel.eventEntryController,
+        placeholder: '事件编号（eventEntry）',
+        onSubmitted: (_) => viewModel.search(),
       ),
-    );
+      FoxyStringInput(
+        controller: viewModel.descriptionController,
+        placeholder: '描述（description）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
+      FoxyStringInput(
+        controller: viewModel.holidayController,
+        placeholder: '节日编号（holiday）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
+    ];
   }
 
   Widget _buildTable() {
-    final createButton = ShadButton(
-      onPressed: () => _navigateToDetail(),
-      child: const Text('新增'),
-    );
     final items = viewModel.items.value;
-    final pagination = FoxyPagination(
+    return FoxyTableSection(
+      onCreate: _navigateToDetail,
       page: viewModel.page.value,
-      pageSize: 50,
       total: viewModel.total.value,
-      onChange: viewModel.paginate,
-    );
-    final toolbar = Row(children: [createButton, const Spacer(), pagination]);
-    final table = FoxyDataTable<BriefGameEventEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      pinnedRowCount: 1,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '编号',
-          width: 120,
-          cell: (_, item) => Text(item.eventEntry.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '事件描述',
-          cell: (_, item) => Text(
-            item.description.isEmpty ? '-' : item.description,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefGameEventEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '编号',
+            width: 120,
+            cell: (_, item) => Text(item.eventEntry.toString()),
           ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '节日 ID',
-          width: 120,
-          cell: (_, item) => Text(item.holiday == 0 ? '-' : '${item.holiday}'),
-        ),
-        FoxyTableColumn.fixed(
-          label: '周期 (分)',
-          width: 120,
-          cell: (_, item) => Text(item.occurence.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '时长 (分)',
-          width: 120,
-          cell: (_, item) => Text(item.length.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '事件类型',
-          width: 150,
-          cell: (_, item) => Text(
-            GameEventConstants.worldEventTypes[item.worldEvent] ??
-                '${item.worldEvent}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          FoxyTableColumn.flex(
+            label: '事件描述',
+            cell: (_, item) => Text(
+              item.description.isEmpty ? '-' : item.description,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
-        ),
-      ],
-      onRowDoubleTap: (item) => _navigateToDetail(key: item.eventEntry),
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: const Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () => _navigateToDetail(key: item.eventEntry),
-              child: const Text('编辑'),
+          FoxyTableColumn.fixed(
+            label: '节日 ID',
+            width: 120,
+            cell: (_, item) =>
+                Text(item.holiday == 0 ? '-' : '${item.holiday}'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '周期 (分)',
+            width: 120,
+            cell: (_, item) => Text(item.occurence.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '时长 (分)',
+            width: 120,
+            cell: (_, item) => Text(item.length.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '事件类型',
+            width: 150,
+            cell: (_, item) => Text(
+              GameEventConstants.worldEventTypes[item.worldEvent] ??
+                  '${item.worldEvent}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(item.eventEntry),
-              child: const Text('复制'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(item.eventEntry),
-              child: const Text('删除'),
-            ),
-          ],
-        );
-      },
-    );
-    return ShadCard(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        spacing: 16,
-        children: [
-          toolbar,
-          Expanded(child: table),
+          ),
         ],
+        onRowDoubleTap: (item) => _navigateToDetail(key: item.eventEntry),
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: const Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () => _navigateToDetail(key: item.eventEntry),
+                child: const Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.copy, size: 16),
+                onPressed: () => _copy(item.eventEntry),
+                child: const Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(item.eventEntry),
+                child: const Text('删除'),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

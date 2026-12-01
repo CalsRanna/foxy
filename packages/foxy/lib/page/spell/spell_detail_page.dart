@@ -63,10 +63,10 @@ class _SpellDetailPageState extends State<SpellDetailPage> {
               SpellBonusDataView(spellId: spellId),
               SpellCustomAttrView(spellId: spellId),
               SpellProcView(spellId: spellId),
-              _scrollable(SpellAreaView(spellId: spellId)),
-              _scrollable(SpellLinkedSpellView(spellId: spellId)),
-              _scrollable(SpellRankView(spellId: spellId)),
-              _scrollable(SpellLootTemplateView(spellId: spellId)),
+              SpellAreaView(spellId: spellId),
+              SpellLinkedSpellView(spellId: spellId),
+              SpellRankView(spellId: spellId),
+              SpellLootTemplateView(spellId: spellId),
             ],
             disabledIndexes: SpellDetailPage.disabledTabIndexes(
               key,
@@ -97,12 +97,5 @@ class _SpellDetailPageState extends State<SpellDetailPage> {
       if (!mounted) return;
       DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
     }
-  }
-
-  Widget _scrollable(Widget child) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.only(bottom: 24),
-      child: child,
-    );
   }
 }

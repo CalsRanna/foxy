@@ -47,10 +47,7 @@ class _SpellGroupDetailPageState extends State<SpellGroupDetailPage> {
                 key: ValueKey('main-$key'),
                 viewModel: viewModel,
               ),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: SpellGroupMemberView(groupId: groupId),
-              ),
+              SpellGroupMemberView(groupId: groupId),
             ],
             disabledIndexes: SpellGroupDetailPage.disabledTabIndexes(
               key,

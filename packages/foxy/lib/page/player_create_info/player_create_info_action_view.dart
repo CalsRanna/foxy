@@ -36,30 +36,14 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
   @override
   Widget build(BuildContext context) {
     return SignalBuilder(
-      builder: (_) => Padding(
-        padding: const EdgeInsets.only(top: 16),
-        child: Column(
-          spacing: 16,
-          children: [
-            Row(
-              children: [
-                ShadButton(
-                  enabled: widget.race != null && widget.playerClass != null,
-                  onPressed: _showCreateDialog,
-                  child: Text('新增'),
-                ),
-                const Spacer(),
-                FoxyPagination(
-                  page: viewModel.page.value,
-                  pageSize: 50,
-                  total: viewModel.total.value,
-                  onChange: viewModel.paginate,
-                ),
-              ],
-            ),
-            _buildTable(),
-          ],
-        ),
+      builder: (_) => FoxyTableSection(
+        card: false,
+        onCreate: _showCreateDialog,
+        createEnabled: widget.race != null && widget.playerClass != null,
+        page: viewModel.page.value,
+        total: viewModel.total.value,
+        onPageChange: viewModel.paginate,
+        table: _buildTable(),
       ),
     );
   }
@@ -198,7 +182,7 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
     return FoxyDataTable<BriefPlayerCreateInfoActionEntity>(
       queryVersion: viewModel.queryVersion.value,
       loading: viewModel.loading.value,
-      shrinkWrap: true,
+      pinnedRowCount: 1,
       rows: actions,
       columns: [
         FoxyTableColumn.fixed(

@@ -31,18 +31,12 @@ class _WaypointDataListPageState extends State<WaypointDataListPage>
 
   @override
   Widget build(BuildContext context) {
-    final children = [
-      FoxyHeader('路径点列表'),
-      _buildFilter(),
-      Expanded(child: SignalBuilder(builder: (_) => _buildTable())),
-    ];
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: children,
-      ),
+    return FoxyListPageLayout(
+      title: '路径点列表',
+      filters: _buildFilters(),
+      onSearch: viewModel.search,
+      onReset: viewModel.reset,
+      child: SignalBuilder(builder: (_) => _buildTable()),
     );
   }
 
@@ -58,139 +52,103 @@ class _WaypointDataListPageState extends State<WaypointDataListPage>
     viewModel.initSignals();
   }
 
-  Widget _buildFilter() {
-    final idInput = FoxyStringInput(
-      controller: viewModel.idController,
-      placeholder: '路径编号（id）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    final pointInput = FoxyStringInput(
-      controller: viewModel.pointController,
-      placeholder: '点序号（point）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    final moveTypeInput = FoxyStringInput(
-      controller: viewModel.moveTypeController,
-      placeholder: '移动类型（move_type）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    final searchButton = ShadButton(
-      onPressed: viewModel.search,
-      size: ShadButtonSize.sm,
-      child: const Text('查询'),
-    );
-    final resetButton = ShadButton.ghost(
-      onPressed: viewModel.reset,
-      size: ShadButtonSize.sm,
-      child: const Text('重置'),
-    );
-    final actions = Row(spacing: 16, children: [searchButton, resetButton]);
-    return ShadCard(
-      padding: const EdgeInsets.all(16),
-      child: Row(
-        spacing: 16,
-        children: [
-          Expanded(child: idInput),
-          Expanded(child: pointInput),
-          Expanded(child: moveTypeInput),
-          Expanded(child: actions),
-        ],
+  List<Widget> _buildFilters() {
+    return [
+      FoxyStringInput(
+        controller: viewModel.idController,
+        placeholder: '路径编号（id）',
+        onSubmitted: (_) => viewModel.search(),
       ),
-    );
+      FoxyStringInput(
+        controller: viewModel.pointController,
+        placeholder: '点序号（point）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
+      FoxyStringInput(
+        controller: viewModel.moveTypeController,
+        placeholder: '移动类型（move_type）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
+    ];
   }
 
   Widget _buildTable() {
-    final createButton = ShadButton(
-      onPressed: () => _navigateToDetail(),
-      child: const Text('新增'),
-    );
     final items = viewModel.items.value;
-    final pagination = FoxyPagination(
+    return FoxyTableSection(
+      onCreate: _navigateToDetail,
       page: viewModel.page.value,
-      pageSize: 50,
       total: viewModel.total.value,
-      onChange: viewModel.paginate,
-    );
-    final toolbar = Row(children: [createButton, const Spacer(), pagination]);
-    final table = FoxyDataTable<BriefWaypointDataPointEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      pinnedRowCount: 1,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '路径 ID',
-          width: 120,
-          cell: (_, item) => Text(item.id.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '点序号',
-          width: 120,
-          cell: (_, item) => Text(item.point.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '坐标 (X, Y, Z)',
-          cell: (_, item) => Text(
-            '${item.positionX.toStringAsFixed(2)}, '
-            '${item.positionY.toStringAsFixed(2)}, '
-            '${item.positionZ.toStringAsFixed(2)}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefWaypointDataPointEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '路径 ID',
+            width: 120,
+            cell: (_, item) => Text(item.id.toString()),
           ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '移动方式',
-          width: 120,
-          cell: (_, item) => Text(
-            WaypointConstants.moveTypes[item.moveType] ?? '${item.moveType}',
+          FoxyTableColumn.fixed(
+            label: '点序号',
+            width: 120,
+            cell: (_, item) => Text(item.point.toString()),
           ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '停留 (ms)',
-          width: 120,
-          cell: (_, item) => Text(item.delay.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '动作',
-          width: 120,
-          cell: (_, item) => Text(item.action.toString()),
-        ),
-      ],
-      onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: const Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () => _navigateToDetail(key: item.key),
-              child: const Text('编辑'),
+          FoxyTableColumn.flex(
+            label: '坐标 (X, Y, Z)',
+            cell: (_, item) => Text(
+              '${item.positionX.toStringAsFixed(2)}, '
+              '${item.positionY.toStringAsFixed(2)}, '
+              '${item.positionZ.toStringAsFixed(2)}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(item.key),
-              child: const Text('复制'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '移动方式',
+            width: 120,
+            cell: (_, item) => Text(
+              WaypointConstants.moveTypes[item.moveType] ?? '${item.moveType}',
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(item.key),
-              child: const Text('删除'),
-            ),
-          ],
-        );
-      },
-    );
-    return ShadCard(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        spacing: 16,
-        children: [
-          toolbar,
-          Expanded(child: table),
+          ),
+          FoxyTableColumn.fixed(
+            label: '停留 (ms)',
+            width: 120,
+            cell: (_, item) => Text(item.delay.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '动作',
+            width: 120,
+            cell: (_, item) => Text(item.action.toString()),
+          ),
         ],
+        onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: const Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () => _navigateToDetail(key: item.key),
+                child: const Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.copy, size: 16),
+                onPressed: () => _copy(item.key),
+                child: const Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(item.key),
+                child: const Text('删除'),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

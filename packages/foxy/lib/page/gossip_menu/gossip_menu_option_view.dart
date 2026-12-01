@@ -245,99 +245,86 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
   }
 
   Widget _buildList() {
-    final createBtn = ShadButton(
-      onPressed: _showCreateDialog,
-      child: Text('新增'),
-    );
-    final toolbar = Row(
-      children: [
-        createBtn,
-        const Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
-
     final options = viewModel.items.value;
-
-    final table = FoxyDataTable<BriefGossipMenuOptionEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: options,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '编号',
-          width: 120,
-          cell: (_, o) => Text(o.optionId.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '图标',
-          width: 120,
-          cell: (_, o) => Text(
-            GossipMenuOptionConstants.gossipOptionIcons[o.optionIcon] ??
-                o.optionIcon.toString(),
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefGossipMenuOptionEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: options,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '编号',
+            width: 120,
+            cell: (_, o) => Text(o.optionId.toString()),
           ),
-        ),
-        FoxyTableColumn.flex(
-          label: '文本',
-          cell: (_, o) =>
-              Text(o.displayText, maxLines: 1, overflow: TextOverflow.ellipsis),
-        ),
-        FoxyTableColumn.fixed(
-          label: '类型',
-          width: 120,
-          cell: (_, o) => Text(
-            GossipMenuOptionConstants.gossipOptionTypes[o.optionType] ??
-                o.optionType.toString(),
+          FoxyTableColumn.fixed(
+            label: '图标',
+            width: 120,
+            cell: (_, o) => Text(
+              GossipMenuOptionConstants.gossipOptionIcons[o.optionIcon] ??
+                  o.optionIcon.toString(),
+            ),
           ),
-        ),
-        FoxyTableColumn.fixed(
-          label: 'NPC标识',
-          width: 120,
-          cell: (_, o) => Text(o.optionNpcFlagLabel),
-        ),
-        FoxyTableColumn.fixed(
-          label: '子选项',
-          width: 120,
-          cell: (_, o) => Text(o.actionMenuId.toString()),
-        ),
-      ],
-      onRowDoubleTap: (o) => _showEditDialog(o.key),
-      onRowSecondaryTapDownWithDetails: (o, details) {
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () => _showEditDialog(o.key),
-              child: Text('编辑'),
+          FoxyTableColumn.flex(
+            label: '文本',
+            cell: (_, o) => Text(
+              o.displayText,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(o.key),
-              child: Text('复制'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '类型',
+            width: 120,
+            cell: (_, o) => Text(
+              GossipMenuOptionConstants.gossipOptionTypes[o.optionType] ??
+                  o.optionType.toString(),
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(o.key),
-              child: Text('删除'),
-            ),
-          ],
-        );
-      },
-    );
-
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Column(spacing: 16, children: [toolbar, table]),
+          ),
+          FoxyTableColumn.fixed(
+            label: 'NPC标识',
+            width: 120,
+            cell: (_, o) => Text(o.optionNpcFlagLabel),
+          ),
+          FoxyTableColumn.fixed(
+            label: '子选项',
+            width: 120,
+            cell: (_, o) => Text(o.actionMenuId.toString()),
+          ),
+        ],
+        onRowDoubleTap: (o) => _showEditDialog(o.key),
+        onRowSecondaryTapDownWithDetails: (o, details) {
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () => _showEditDialog(o.key),
+                child: Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.copy, size: 16),
+                onPressed: () => _copy(o.key),
+                child: Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(o.key),
+                child: Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 

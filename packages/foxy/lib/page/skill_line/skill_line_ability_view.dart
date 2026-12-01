@@ -227,107 +227,92 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
   }
 
   Widget _buildTable() {
-    var createButton = ShadButton(
-      onPressed: _showCreateDialog,
-      child: Text('新增'),
-    );
-
-    final toolbar = Row(
-      children: [
-        createButton,
-        Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
-
     final items = viewModel.items.value;
-
-    final table = FoxyDataTable<BriefSkillLineAbilityEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '编号',
-          width: 120,
-          cell: (_, item) => Text(item.id.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '获得方式',
-          width: 120,
-          cell: (_, item) => Text(
-            SkillLineConstants.skillAcquireMethodOptions[item.acquireMethod] ??
-                item.acquireMethod.toString(),
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefSkillLineAbilityEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '编号',
+            width: 120,
+            cell: (_, item) => Text(item.id.toString()),
           ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '最低技能等级',
-          width: 140,
-          cell: (_, item) => Text(item.minSkillLineRank.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '法术',
-          cell: (_, item) => FoxyIconText(
-            iconPath: item.textureFilename,
-            name: item.displaySpellName,
+          FoxyTableColumn.fixed(
+            label: '获得方式',
+            width: 120,
+            cell: (_, item) => Text(
+              SkillLineConstants.skillAcquireMethodOptions[item
+                      .acquireMethod] ??
+                  item.acquireMethod.toString(),
+            ),
           ),
-        ),
-        FoxyTableColumn.flex(
-          label: '描述',
-          cell: (_, item) => Text(
-            item.displaySpellDescription,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          FoxyTableColumn.fixed(
+            label: '最低技能等级',
+            width: 140,
+            cell: (_, item) => Text(item.minSkillLineRank.toString()),
           ),
-        ),
-      ],
-      onRowDoubleTap: (item) async {
-        viewModel.selectedKey.value = item.key;
-        if (!await _load(viewModel.selectedKey.value!)) return;
-        if (!mounted) return;
-        _showEditDialog(context);
-      },
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        viewModel.selectedKey.value = item.key;
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                if (!await _load(viewModel.selectedKey.value!)) return;
-                if (!mounted) return;
-                _showEditDialog(context);
-              },
-              child: Text('编辑'),
+          FoxyTableColumn.flex(
+            label: '法术',
+            cell: (_, item) => FoxyIconText(
+              iconPath: item.textureFilename,
+              name: item.displaySpellName,
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(viewModel.selectedKey.value!),
-              child: Text('复制'),
+          ),
+          FoxyTableColumn.flex(
+            label: '描述',
+            cell: (_, item) => Text(
+              item.displaySpellDescription,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(viewModel.selectedKey.value!),
-              child: Text('删除'),
-            ),
-          ],
-        );
-      },
+          ),
+        ],
+        onRowDoubleTap: (item) async {
+          viewModel.selectedKey.value = item.key;
+          if (!await _load(viewModel.selectedKey.value!)) return;
+          if (!mounted) return;
+          _showEditDialog(context);
+        },
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          viewModel.selectedKey.value = item.key;
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  if (!await _load(viewModel.selectedKey.value!)) return;
+                  if (!mounted) return;
+                  _showEditDialog(context);
+                },
+                child: Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.copy, size: 16),
+                onPressed: () => _copy(viewModel.selectedKey.value!),
+                child: Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(viewModel.selectedKey.value!),
+                child: Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
-
-    var children = [toolbar, table];
-    final column = Column(spacing: 16, children: children);
-    return Padding(padding: const EdgeInsets.only(top: 16), child: column);
   }
 
   Future<void> _copy(SkillLineAbilityKey key) async {

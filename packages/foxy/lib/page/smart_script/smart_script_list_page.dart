@@ -31,17 +31,13 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
 
   @override
   Widget build(BuildContext context) {
-    final children = [
-      FoxyHeader('内建脚本列表'),
-      _buildFilter(),
-      Expanded(child: SignalBuilder(builder: (_) => _buildTable())),
-    ];
-    var column = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 16,
-      children: children,
+    return FoxyListPageLayout(
+      title: '内建脚本列表',
+      filters: _buildFilters(),
+      onSearch: viewModel.search,
+      onReset: viewModel.reset,
+      child: SignalBuilder(builder: (_) => _buildTable()),
     );
-    return Padding(padding: const EdgeInsets.all(16.0), child: column);
   }
 
   @override
@@ -56,142 +52,111 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
     viewModel.initSignals();
   }
 
-  Widget _buildFilter() {
-    var entryInput = FoxyStringInput(
-      controller: viewModel.entryOrGuidController,
-      placeholder: '实体编号（entryorguid）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    var commentInput = FoxyStringInput(
-      controller: viewModel.commentController,
-      placeholder: '备注（comment）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    var searchButton = ShadButton(
-      onPressed: viewModel.search,
-      size: ShadButtonSize.sm,
-      child: Text('查询'),
-    );
-    var resetButton = ShadButton.ghost(
-      onPressed: viewModel.reset,
-      size: ShadButtonSize.sm,
-      child: Text('重置'),
-    );
-    var row = Row(spacing: 16, children: [searchButton, resetButton]);
-    final credentialChildren = [
-      Expanded(child: entryInput),
-      Expanded(child: commentInput),
-      Expanded(flex: 2, child: row),
+  List<Widget> _buildFilters() {
+    return [
+      FoxyStringInput(
+        controller: viewModel.entryOrGuidController,
+        placeholder: '实体编号（entryorguid）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
+      FoxyStringInput(
+        controller: viewModel.commentController,
+        placeholder: '备注（comment）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
     ];
-    return ShadCard(
-      padding: const EdgeInsets.all(16),
-      child: Row(spacing: 16, children: credentialChildren),
-    );
   }
 
   Widget _buildTable() {
-    var createButton = ShadButton(
-      onPressed: () => _navigateToDetail(),
-      child: Text('新增'),
-    );
     final templates = viewModel.items.value;
-    final page = viewModel.page.value;
-    final total = viewModel.total.value;
-    var pagination = FoxyPagination(
-      page: page,
-      pageSize: 50,
-      total: total,
-      onChange: viewModel.paginate,
+    return FoxyTableSection(
+      onCreate: _navigateToDetail,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefSmartScriptEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: templates,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '编号',
+            width: 120,
+            cell: (_, script) => Text(script.entryOrGuid.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: 'ID',
+            width: 120,
+            cell: (_, script) => Text(script.id.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '事件类型',
+            width: 120,
+            cell: (_, script) => Text(
+              SmartScriptConstants.eventTypes[script.eventType] ??
+                  script.eventType.toString(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          FoxyTableColumn.fixed(
+            label: '动作类型',
+            width: 120,
+            cell: (_, script) => Text(
+              SmartScriptConstants.actionTypes[script.actionType] ??
+                  script.actionType.toString(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          FoxyTableColumn.fixed(
+            label: '目标类型',
+            width: 120,
+            cell: (_, script) => Text(
+              SmartScriptConstants.targetTypes[script.targetType] ??
+                  script.targetType.toString(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          FoxyTableColumn.flex(
+            label: '备注',
+            cell: (_, script) => Text(
+              script.comment,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+        onRowDoubleTap: (script) => _navigateToDetail(key: script.key),
+        onRowSecondaryTapDownWithDetails: (script, details) {
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () => _navigateToDetail(key: script.key),
+                child: Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.copy, size: 16),
+                onPressed: () => _copy(script.key),
+                child: Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(script.key),
+                child: Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
-    final toolbarChildren = [createButton, const Spacer(), pagination];
-    final toolbar = Row(children: toolbarChildren);
-
-    final table = FoxyDataTable<BriefSmartScriptEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      pinnedRowCount: 1,
-      rows: templates,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '编号',
-          width: 120,
-          cell: (_, script) => Text(script.entryOrGuid.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: 'ID',
-          width: 120,
-          cell: (_, script) => Text(script.id.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '事件类型',
-          width: 120,
-          cell: (_, script) => Text(
-            SmartScriptConstants.eventTypes[script.eventType] ??
-                script.eventType.toString(),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '动作类型',
-          width: 120,
-          cell: (_, script) => Text(
-            SmartScriptConstants.actionTypes[script.actionType] ??
-                script.actionType.toString(),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '目标类型',
-          width: 120,
-          cell: (_, script) => Text(
-            SmartScriptConstants.targetTypes[script.targetType] ??
-                script.targetType.toString(),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        FoxyTableColumn.flex(
-          label: '备注',
-          cell: (_, script) => Text(
-            script.comment,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-      ],
-      onRowDoubleTap: (script) => _navigateToDetail(key: script.key),
-      onRowSecondaryTapDownWithDetails: (script, details) {
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () => _navigateToDetail(key: script.key),
-              child: Text('编辑'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(script.key),
-              child: Text('复制'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(script.key),
-              child: Text('删除'),
-            ),
-          ],
-        );
-      },
-    );
-
-    var children = [toolbar, Expanded(child: table)];
-    final column = Column(spacing: 16, children: children);
-    return ShadCard(padding: EdgeInsets.all(16), child: column);
   }
 
   Future<void> _copy(SmartScriptKey key) async {

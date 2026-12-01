@@ -232,114 +232,104 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
   }
 
   Widget _buildTable() {
-    final createButton = ShadButton(
-      onPressed: _showCreateDialog,
-      child: const Text('新增'),
-    );
-    final toolbar = Row(
-      children: [
-        createButton,
-        const Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
-    final table = FoxyDataTable<BriefCreatureTextEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: viewModel.items.value,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '组 ID',
-          width: 120,
-          cell: (_, item) => Text(item.groupId.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: 'ID',
-          width: 120,
-          cell: (_, item) => Text(item.id.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '聊天类型',
-          width: 140,
-          cell: (_, item) => Text(
-            CreatureTextConstants.chatTypes[item.type] ?? item.type.toString(),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefCreatureTextEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: viewModel.items.value,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '组 ID',
+            width: 120,
+            cell: (_, item) => Text(item.groupId.toString()),
           ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '几率',
-          width: 120,
-          cell: (_, item) => Text(item.probability.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '台词文本',
-          cell: (_, item) => Text(
-            item.displayText,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          FoxyTableColumn.fixed(
+            label: 'ID',
+            width: 120,
+            cell: (_, item) => Text(item.id.toString()),
           ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '备注',
-          width: 180,
-          cell: (_, item) =>
-              Text(item.comment, maxLines: 1, overflow: TextOverflow.ellipsis),
-        ),
-      ],
-      onRowDoubleTap: (item) async {
-        viewModel.selectedKey.value = item.key;
-        if (!await _load(item.key)) return;
-        if (!mounted) return;
-        _showEditDialog();
-      },
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: const Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                viewModel.selectedKey.value = item.key;
-                if (!await _load(item.key)) return;
-                if (!mounted) return;
-                _showEditDialog();
-              },
-              child: const Text('编辑'),
+          FoxyTableColumn.fixed(
+            label: '聊天类型',
+            width: 140,
+            cell: (_, item) => Text(
+              CreatureTextConstants.chatTypes[item.type] ??
+                  item.type.toString(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.copy, size: 16),
-              onPressed: () {
-                viewModel.selectedKey.value = item.key;
-                _copy(item.key);
-              },
-              child: const Text('复制'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '几率',
+            width: 120,
+            cell: (_, item) => Text(item.probability.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '台词文本',
+            cell: (_, item) => Text(
+              item.displayText,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.trash, size: 16),
-              onPressed: () {
-                viewModel.selectedKey.value = item.key;
-                _destroy(item.key);
-              },
-              child: const Text('删除'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '备注',
+            width: 180,
+            cell: (_, item) => Text(
+              item.comment,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-          ],
-        );
-      },
-    );
-
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Column(spacing: 16, children: [toolbar, table]),
+          ),
+        ],
+        onRowDoubleTap: (item) async {
+          viewModel.selectedKey.value = item.key;
+          if (!await _load(item.key)) return;
+          if (!mounted) return;
+          _showEditDialog();
+        },
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: const Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  viewModel.selectedKey.value = item.key;
+                  if (!await _load(item.key)) return;
+                  if (!mounted) return;
+                  _showEditDialog();
+                },
+                child: const Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.copy, size: 16),
+                onPressed: () {
+                  viewModel.selectedKey.value = item.key;
+                  _copy(item.key);
+                },
+                child: const Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.trash, size: 16),
+                onPressed: () {
+                  viewModel.selectedKey.value = item.key;
+                  _destroy(item.key);
+                },
+                child: const Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 

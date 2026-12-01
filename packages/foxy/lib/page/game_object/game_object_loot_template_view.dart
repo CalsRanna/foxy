@@ -65,101 +65,88 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
   Widget _buildContent(BuildContext context) {
     final items = viewModel.items.value;
 
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Column(
-        spacing: 16,
-        children: [
-          Row(
-            children: [
-              ShadButton(onPressed: _showCreateDialog, child: Text('新增')),
-              const Spacer(),
-              FoxyPagination(
-                page: viewModel.page.value,
-                pageSize: 50,
-                total: viewModel.total.value,
-                onChange: viewModel.paginate,
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefGameObjectLootTemplateEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        onRowDoubleTap: (item) async {
+          viewModel.selectedKey.value = item.key;
+          await _showEditDialog();
+        },
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  viewModel.selectedKey.value = item.key;
+                  await _showEditDialog();
+                },
+                child: Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(item.key),
+                child: Text('删除'),
               ),
             ],
+          );
+        },
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '物品ID',
+            width: 120,
+            cell: (_, item) => Text(item.item.toString()),
           ),
-          FoxyDataTable<BriefGameObjectLootTemplateEntity>(
-            queryVersion: viewModel.queryVersion.value,
-            loading: viewModel.loading.value,
-            shrinkWrap: true,
-            rows: items,
-            onRowDoubleTap: (item) async {
-              viewModel.selectedKey.value = item.key;
-              await _showEditDialog();
-            },
-            onRowSecondaryTapDownWithDetails: (item, details) {
-              FoxyContextMenu.show(
-                context: context,
-                position: details.globalPosition,
-                items: [
-                  ShadContextMenuItem(
-                    leading: Icon(LucideIcons.squarePen, size: 16),
-                    onPressed: () async {
-                      viewModel.selectedKey.value = item.key;
-                      await _showEditDialog();
-                    },
-                    child: Text('编辑'),
-                  ),
-                  ShadContextMenuItem(
-                    enabled: !viewModel.submitting.value,
-                    leading: Icon(LucideIcons.trash, size: 16),
-                    onPressed: () => _destroy(item.key),
-                    child: Text('删除'),
-                  ),
-                ],
+          FoxyTableColumn.flex(
+            label: '物品名称',
+            cell: (context, item) {
+              final qualityColor = ItemQualityColor.ofContext(
+                context,
+                item.itemQuality,
+              );
+              if (item.reference != 0) {
+                return Text(
+                  '[${item.displayName}]',
+                  style: TextStyle(color: qualityColor),
+                );
+              }
+              return FoxyIconText(
+                iconPath: item.itemIcon,
+                name: item.displayName,
+                nameColor: qualityColor,
               );
             },
-            columns: [
-              FoxyTableColumn.fixed(
-                label: '物品ID',
-                width: 120,
-                cell: (_, item) => Text(item.item.toString()),
-              ),
-              FoxyTableColumn.flex(
-                label: '物品名称',
-                cell: (context, item) {
-                  final qualityColor = ItemQualityColor.ofContext(
-                    context,
-                    item.itemQuality,
-                  );
-                  if (item.reference != 0) {
-                    return Text(
-                      '[${item.displayName}]',
-                      style: TextStyle(color: qualityColor),
-                    );
-                  }
-                  return FoxyIconText(
-                    iconPath: item.itemIcon,
-                    name: item.displayName,
-                    nameColor: qualityColor,
-                  );
-                },
-              ),
-              FoxyTableColumn.fixed(
-                label: '几率',
-                width: 120,
-                cell: (_, item) => Text(item.chance.toString()),
-              ),
-              FoxyTableColumn.fixed(
-                label: '数量',
-                width: 120,
-                cell: (_, item) => Text('${item.minCount}-${item.maxCount}'),
-              ),
-              FoxyTableColumn.fixed(
-                label: '任务',
-                width: 120,
-                cell: (_, item) => Text(item.questRequired ? '是' : '否'),
-              ),
-              FoxyTableColumn.fixed(
-                label: '组',
-                width: 120,
-                cell: (_, item) => Text(item.groupId.toString()),
-              ),
-            ],
+          ),
+          FoxyTableColumn.fixed(
+            label: '几率',
+            width: 120,
+            cell: (_, item) => Text(item.chance.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '数量',
+            width: 120,
+            cell: (_, item) => Text('${item.minCount}-${item.maxCount}'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '任务',
+            width: 120,
+            cell: (_, item) => Text(item.questRequired ? '是' : '否'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '组',
+            width: 120,
+            cell: (_, item) => Text(item.groupId.toString()),
           ),
         ],
       ),

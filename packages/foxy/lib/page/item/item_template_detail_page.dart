@@ -50,9 +50,9 @@ class _ItemTemplateDetailPageState extends State<ItemTemplateDetailPage> {
                 key: ValueKey('main-$key'),
                 viewModel: viewModel,
               ),
-              _scrollable(ItemLootTemplateView(linkKey: entry)),
-              _scrollable(ProspectingLootTemplateView(linkKey: entry)),
-              _scrollable(MillingLootTemplateView(linkKey: entry)),
+              ItemLootTemplateView(linkKey: entry),
+              ProspectingLootTemplateView(linkKey: entry),
+              MillingLootTemplateView(linkKey: entry),
             ],
             disabledIndexes: ItemTemplateDetailPage.disabledTabIndexes(
               key,
@@ -83,12 +83,5 @@ class _ItemTemplateDetailPageState extends State<ItemTemplateDetailPage> {
       if (!mounted) return;
       DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
     }
-  }
-
-  Widget _scrollable(Widget child) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.only(bottom: 24),
-      child: child,
-    );
   }
 }

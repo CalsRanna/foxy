@@ -61,40 +61,14 @@ class _GameEventDetailPageState extends State<GameEventDetailPage> {
             tabs: tabs,
             contents: [
               GameEventView(key: ValueKey('main-$key'), viewModel: viewModel),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: GameEventCreatureView(eventEntry: eventEntry),
-              ),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: GameEventGameObjectView(eventEntry: eventEntry),
-              ),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: GameEventCreatureQuestView(eventEntry: eventEntry),
-              ),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: GameEventGameObjectQuestView(eventEntry: eventEntry),
-              ),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: GameEventNpcVendorView(eventEntry: eventEntry),
-              ),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: GameEventPoolView(eventEntry: eventEntry),
-              ),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: GameEventSeasonalQuestRelationView(
-                  eventEntry: eventEntry,
-                ),
-              ),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: GameEventPrerequisiteView(eventEntry: eventEntry),
-              ),
+              GameEventCreatureView(eventEntry: eventEntry),
+              GameEventGameObjectView(eventEntry: eventEntry),
+              GameEventCreatureQuestView(eventEntry: eventEntry),
+              GameEventGameObjectQuestView(eventEntry: eventEntry),
+              GameEventNpcVendorView(eventEntry: eventEntry),
+              GameEventPoolView(eventEntry: eventEntry),
+              GameEventSeasonalQuestRelationView(eventEntry: eventEntry),
+              GameEventPrerequisiteView(eventEntry: eventEntry),
             ],
             disabledIndexes: GameEventDetailPage.disabledTabIndexes(
               key,

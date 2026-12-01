@@ -195,113 +195,97 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
   }
 
   Widget _buildTable() {
-    var createButton = ShadButton(
-      onPressed: _showCreateDialog,
-      child: Text('新增'),
-    );
-
-    final toolbar = Row(
-      children: [
-        createButton,
-        Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
-
     final items = viewModel.items.value;
-
-    final table = FoxyDataTable<BriefSpellAreaEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '区域',
-          width: 120,
-          cell: (_, item) => Text(item.area.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '开始任务',
-          width: 120,
-          cell: (_, item) => Text(item.questStart.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '结束任务',
-          width: 120,
-          cell: (_, item) => Text(item.questEnd.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '光环',
-          width: 120,
-          cell: (_, item) => Text(item.auraSpell.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '光环名称',
-          width: 120,
-          cell: (_, item) => item.auraSpell <= 0
-              ? Text('-')
-              : FoxyIconText(
-                  iconPath: item.auraSpellTextureFilename,
-                  name: item.auraSpellName,
-                ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '开始任务掩码',
-          width: 120,
-          cell: (_, item) => Text(item.questStartStatusLabel),
-        ),
-        FoxyTableColumn.flex(
-          label: '结束任务掩码',
-          cell: (_, item) => Text(item.questEndStatusLabel),
-        ),
-      ],
-      onRowDoubleTap: (item) async {
-        viewModel.selectedKey.value = item.key;
-        if (!await _load(viewModel.selectedKey.value!)) return;
-        if (!mounted) return;
-        _showEditDialog(context);
-      },
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        viewModel.selectedKey.value = item.key;
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                if (!await _load(viewModel.selectedKey.value!)) return;
-                if (!mounted) return;
-                _showEditDialog(context);
-              },
-              child: Text('编辑'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(item.key),
-              child: Text('复制'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(viewModel.selectedKey.value!),
-              child: Text('删除'),
-            ),
-          ],
-        );
-      },
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefSpellAreaEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '区域',
+            width: 120,
+            cell: (_, item) => Text(item.area.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '开始任务',
+            width: 120,
+            cell: (_, item) => Text(item.questStart.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '结束任务',
+            width: 120,
+            cell: (_, item) => Text(item.questEnd.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '光环',
+            width: 120,
+            cell: (_, item) => Text(item.auraSpell.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '光环名称',
+            width: 120,
+            cell: (_, item) => item.auraSpell <= 0
+                ? Text('-')
+                : FoxyIconText(
+                    iconPath: item.auraSpellTextureFilename,
+                    name: item.auraSpellName,
+                  ),
+          ),
+          FoxyTableColumn.fixed(
+            label: '开始任务掩码',
+            width: 120,
+            cell: (_, item) => Text(item.questStartStatusLabel),
+          ),
+          FoxyTableColumn.flex(
+            label: '结束任务掩码',
+            cell: (_, item) => Text(item.questEndStatusLabel),
+          ),
+        ],
+        onRowDoubleTap: (item) async {
+          viewModel.selectedKey.value = item.key;
+          if (!await _load(viewModel.selectedKey.value!)) return;
+          if (!mounted) return;
+          _showEditDialog(context);
+        },
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          viewModel.selectedKey.value = item.key;
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  if (!await _load(viewModel.selectedKey.value!)) return;
+                  if (!mounted) return;
+                  _showEditDialog(context);
+                },
+                child: Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.copy, size: 16),
+                onPressed: () => _copy(item.key),
+                child: Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(viewModel.selectedKey.value!),
+                child: Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
-
-    var children = [toolbar, table];
-    final column = Column(spacing: 16, children: children);
-    return Padding(padding: const EdgeInsets.only(top: 16), child: column);
   }
 
   Future<void> _copy(SpellAreaKey key) async {

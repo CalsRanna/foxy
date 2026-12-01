@@ -37,10 +37,7 @@ class _GossipMenuDetailPageState extends State<GossipMenuDetailPage> {
             tabs: const [Text('对话'), Text('选项')],
             contents: [
               GossipMenuView(viewModel: viewModel),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: GossipMenuOptionView(menuId: key?.menuId ?? 0),
-              ),
+              GossipMenuOptionView(menuId: key?.menuId ?? 0),
             ],
             disabledIndexes: key == null ? const {1} : const {},
           ),

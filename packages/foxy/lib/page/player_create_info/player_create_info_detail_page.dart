@@ -55,35 +55,22 @@ class _PlayerCreateInfoDetailPageState
           tabs: tabs,
           contents: [
             PlayerCreateInfoView(viewModel: viewModel),
-            _scrollable(
-              PlayerCreateInfoActionView(
-                race: key?.race,
-                playerClass: key?.class_,
-              ),
+            PlayerCreateInfoActionView(
+              race: key?.race,
+              playerClass: key?.class_,
             ),
-            _scrollable(
-              PlayerCreateInfoItemView(
-                race: key?.race,
-                playerClass: key?.class_,
-              ),
+            PlayerCreateInfoItemView(race: key?.race, playerClass: key?.class_),
+            PlayerCreateInfoSkillView(
+              race: key?.race,
+              playerClass: key?.class_,
             ),
-            _scrollable(
-              PlayerCreateInfoSkillView(
-                race: key?.race,
-                playerClass: key?.class_,
-              ),
+            PlayerCreateInfoSpellCustomView(
+              race: key?.race,
+              playerClass: key?.class_,
             ),
-            _scrollable(
-              PlayerCreateInfoSpellCustomView(
-                race: key?.race,
-                playerClass: key?.class_,
-              ),
-            ),
-            _scrollable(
-              PlayerCreateInfoCastSpellView(
-                race: key?.race,
-                playerClass: key?.class_,
-              ),
+            PlayerCreateInfoCastSpellView(
+              race: key?.race,
+              playerClass: key?.class_,
             ),
           ],
           disabledIndexes: PlayerCreateInfoDetailPage.disabledTabIndexes(
@@ -114,12 +101,5 @@ class _PlayerCreateInfoDetailPageState
       if (!mounted) return;
       DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
     }
-  }
-
-  Widget _scrollable(Widget child) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.only(bottom: 24),
-      child: child,
-    );
   }
 }

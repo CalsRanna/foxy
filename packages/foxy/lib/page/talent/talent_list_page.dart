@@ -29,17 +29,13 @@ class _TalentListPageState extends State<TalentListPage> with DialogErrorState {
 
   @override
   Widget build(BuildContext context) {
-    final children = [
-      FoxyHeader('天赋列表'),
-      _buildFilter(),
-      Expanded(child: SignalBuilder(builder: (_) => _buildTable())),
-    ];
-    var column = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 16,
-      children: children,
+    return FoxyListPageLayout(
+      title: '天赋列表',
+      filters: _buildFilters(),
+      onSearch: viewModel.search,
+      onReset: viewModel.reset,
+      child: SignalBuilder(builder: (_) => _buildTable()),
     );
-    return Padding(padding: const EdgeInsets.all(16.0), child: column);
   }
 
   @override
@@ -54,132 +50,101 @@ class _TalentListPageState extends State<TalentListPage> with DialogErrorState {
     viewModel.initSignals();
   }
 
-  Widget _buildFilter() {
-    var entryInput = FoxyStringInput(
-      controller: viewModel.idController,
-      placeholder: '编号（ID）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    var spellInput = FoxyStringInput(
-      controller: viewModel.spellController,
-      placeholder: '法术编号（SpellRank0..8）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    var searchButton = ShadButton(
-      onPressed: viewModel.search,
-      size: ShadButtonSize.sm,
-      child: Text('查询'),
-    );
-    var resetButton = ShadButton.ghost(
-      onPressed: viewModel.reset,
-      size: ShadButtonSize.sm,
-      child: Text('重置'),
-    );
-    var row = Row(spacing: 16, children: [searchButton, resetButton]);
-    final credentialChildren = [
-      Expanded(child: entryInput),
-      Expanded(child: spellInput),
-      Expanded(flex: 2, child: row),
+  List<Widget> _buildFilters() {
+    return [
+      FoxyStringInput(
+        controller: viewModel.idController,
+        placeholder: '编号（ID）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
+      FoxyStringInput(
+        controller: viewModel.spellController,
+        placeholder: '法术编号（SpellRank0..8）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
     ];
-    return ShadCard(
-      padding: const EdgeInsets.all(16),
-      child: Row(spacing: 16, children: credentialChildren),
-    );
   }
 
   Widget _buildTable() {
-    var createButton = ShadButton(
-      onPressed: () => _navigateToDetail(),
-      child: Text('新增'),
-    );
     final items = viewModel.items.value;
-    final page = viewModel.page.value;
-    final total = viewModel.total.value;
-    var pagination = FoxyPagination(
-      page: page,
-      pageSize: 50,
-      total: total,
-      onChange: viewModel.paginate,
+    return FoxyTableSection(
+      onCreate: _navigateToDetail,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefTalentEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '编号',
+            width: 120,
+            cell: (_, item) => Text(item.id.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '天赋页',
+            width: 160,
+            cell: (_, item) => FoxyIconText(
+              iconPath: item.tabTextureFilename,
+              name: item.displayTabName,
+            ),
+          ),
+          FoxyTableColumn.fixed(
+            label: '层',
+            width: 120,
+            cell: (_, item) => Text(item.tierId.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '列',
+            width: 120,
+            cell: (_, item) => Text(item.columnIndex.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '法术',
+            cell: (_, item) => FoxyIconText(
+              iconPath: item.textureFilename,
+              name: item.displaySpellName,
+            ),
+          ),
+          FoxyTableColumn.flex(
+            label: '法术描述',
+            cell: (_, item) => Text(
+              item.displaySpellDescription,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+        onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () => _navigateToDetail(key: item.key),
+                child: Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.copy, size: 16),
+                onPressed: () => _copy(item.key),
+                child: Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(item.key),
+                child: Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
-    final toolbarChildren = [createButton, const Spacer(), pagination];
-    final toolbar = Row(children: toolbarChildren);
-
-    final table = FoxyDataTable<BriefTalentEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      pinnedRowCount: 1,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '编号',
-          width: 120,
-          cell: (_, item) => Text(item.id.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '天赋页',
-          width: 160,
-          cell: (_, item) => FoxyIconText(
-            iconPath: item.tabTextureFilename,
-            name: item.displayTabName,
-          ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '层',
-          width: 120,
-          cell: (_, item) => Text(item.tierId.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '列',
-          width: 120,
-          cell: (_, item) => Text(item.columnIndex.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '法术',
-          cell: (_, item) => FoxyIconText(
-            iconPath: item.textureFilename,
-            name: item.displaySpellName,
-          ),
-        ),
-        FoxyTableColumn.flex(
-          label: '法术描述',
-          cell: (_, item) => Text(
-            item.displaySpellDescription,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-      ],
-      onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () => _navigateToDetail(key: item.key),
-              child: Text('编辑'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(item.key),
-              child: Text('复制'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(item.key),
-              child: Text('删除'),
-            ),
-          ],
-        );
-      },
-    );
-
-    var children = [toolbar, Expanded(child: table)];
-    final column = Column(spacing: 16, children: children);
-    return ShadCard(padding: EdgeInsets.all(16), child: column);
   }
 
   Future<void> _copy(int key) async {

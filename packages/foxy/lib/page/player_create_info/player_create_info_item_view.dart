@@ -38,30 +38,14 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
 
   @override
   Widget build(BuildContext context) => SignalBuilder(
-    builder: (_) => Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Column(
-        spacing: 16,
-        children: [
-          Row(
-            children: [
-              ShadButton(
-                enabled: widget.race != null && widget.playerClass != null,
-                onPressed: _showCreateDialog,
-                child: const Text('新增'),
-              ),
-              const Spacer(),
-              FoxyPagination(
-                page: viewModel.page.value,
-                pageSize: 50,
-                total: viewModel.total.value,
-                onChange: viewModel.paginate,
-              ),
-            ],
-          ),
-          _buildTable(),
-        ],
-      ),
+    builder: (_) => FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      createEnabled: widget.race != null && widget.playerClass != null,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: _buildTable(),
     ),
   );
 
@@ -101,7 +85,7 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
     return FoxyDataTable<BriefPlayerCreateInfoItemEntity>(
       queryVersion: viewModel.queryVersion.value,
       loading: viewModel.loading.value,
-      shrinkWrap: true,
+      pinnedRowCount: 1,
       rows: items,
       columns: [
         FoxyTableColumn.fixed(

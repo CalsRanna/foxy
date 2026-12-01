@@ -149,100 +149,92 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
   }
 
   Widget _buildTable() {
-    final toolbar = Row(
-      children: [
-        ShadButton(onPressed: _showCreateDialog, child: const Text('新增')),
-        const Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
     final items = viewModel.items.value;
-    final table = FoxyDataTable<BriefGameEventNpcVendorEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '商人 GUID',
-          width: 120,
-          cell: (_, item) => Text(item.guid.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '商人名称',
-          width: 180,
-          cell: (_, item) => Text(
-            item.creatureId > 0
-                ? (item.creatureName.isNotEmpty
-                      ? '${item.creatureName} (#${item.creatureId})'
-                      : '#${item.creatureId}')
-                : '-',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefGameEventNpcVendorEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '商人 GUID',
+            width: 120,
+            cell: (_, item) => Text(item.guid.toString()),
           ),
-        ),
-        FoxyTableColumn.flex(
-          label: '物品',
-          cell: (_, item) => Text(
-            item.itemName.isNotEmpty
-                ? '${item.itemName} (#${item.item})'
-                : '#${item.item}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          FoxyTableColumn.fixed(
+            label: '商人名称',
+            width: 180,
+            cell: (_, item) => Text(
+              item.creatureId > 0
+                  ? (item.creatureName.isNotEmpty
+                        ? '${item.creatureName} (#${item.creatureId})'
+                        : '#${item.creatureId}')
+                  : '-',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '最大库存',
-          width: 120,
-          cell: (_, item) =>
-              Text(item.maxcount == 0 ? '无限 (0)' : item.maxcount.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '扩展价格',
-          width: 120,
-          cell: (_, item) =>
-              Text(item.extendedCost == 0 ? '-' : item.extendedCost.toString()),
-        ),
-      ],
-      onRowDoubleTap: (item) async {
-        viewModel.selectedKey.value = item.key;
-        if (!await _load(item.key)) return;
-        if (!mounted) return;
-        _showEditDialog();
-      },
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        viewModel.selectedKey.value = item.key;
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: const Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                if (!await _load(item.key)) return;
-                if (!mounted) return;
-                _showEditDialog();
-              },
-              child: const Text('编辑'),
+          FoxyTableColumn.flex(
+            label: '物品',
+            cell: (_, item) => Text(
+              item.itemName.isNotEmpty
+                  ? '${item.itemName} (#${item.item})'
+                  : '#${item.item}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(item.key),
-              child: const Text('删除'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '最大库存',
+            width: 120,
+            cell: (_, item) =>
+                Text(item.maxcount == 0 ? '无限 (0)' : item.maxcount.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '扩展价格',
+            width: 120,
+            cell: (_, item) => Text(
+              item.extendedCost == 0 ? '-' : item.extendedCost.toString(),
             ),
-          ],
-        );
-      },
-    );
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Column(spacing: 16, children: [toolbar, table]),
+          ),
+        ],
+        onRowDoubleTap: (item) async {
+          viewModel.selectedKey.value = item.key;
+          if (!await _load(item.key)) return;
+          if (!mounted) return;
+          _showEditDialog();
+        },
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          viewModel.selectedKey.value = item.key;
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: const Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  if (!await _load(item.key)) return;
+                  if (!mounted) return;
+                  _showEditDialog();
+                },
+                child: const Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(item.key),
+                child: const Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 

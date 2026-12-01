@@ -148,97 +148,88 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
 
   Widget _buildTable() {
     final items = viewModel.items.value;
-    final toolbar = Row(
-      children: [
-        ShadButton(onPressed: _showCreateDialog, child: const Text('新增')),
-        const Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
-    final table = FoxyDataTable<BriefNpcVendorEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '插槽',
-          width: 120,
-          cell: (_, vendor) => Text(vendor.slot.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '物品名称',
-          cell: (context, vendor) {
-            final qualityColor = ItemQualityColor.ofContext(
-              context,
-              vendor.itemQuality,
-            );
-            return FoxyIconText(
-              iconPath: vendor.itemIcon,
-              name: vendor.displayName,
-              nameColor: qualityColor,
-            );
-          },
-        ),
-        FoxyTableColumn.fixed(
-          label: '最大数量',
-          width: 120,
-          cell: (_, vendor) =>
-              Text(vendor.maxcount == 0 ? '无限' : vendor.maxcount.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '补货时间',
-          width: 120,
-          cell: (_, vendor) =>
-              Text(vendor.incrtime == 0 ? '-' : '${vendor.incrtime}s'),
-        ),
-        FoxyTableColumn.fixed(
-          label: '扩展价格',
-          width: 120,
-          cell: (_, vendor) => Text(
-            vendor.extendedCost == 0 ? '-' : vendor.extendedCost.toString(),
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefNpcVendorEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '插槽',
+            width: 120,
+            cell: (_, vendor) => Text(vendor.slot.toString()),
           ),
-        ),
-      ],
-      onRowDoubleTap: (vendor) async {
-        viewModel.selectedKey.value = vendor.key;
-        if (!await _load(viewModel.selectedKey.value!)) return;
-        if (!mounted) return;
-        _showEditDialog();
-      },
-      onRowSecondaryTapDownWithDetails: (vendor, details) {
-        viewModel.selectedKey.value = vendor.key;
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: const Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                if (!await _load(viewModel.selectedKey.value!)) return;
-                if (!mounted) return;
-                _showEditDialog();
-              },
-              child: const Text('编辑'),
+          FoxyTableColumn.flex(
+            label: '物品名称',
+            cell: (context, vendor) {
+              final qualityColor = ItemQualityColor.ofContext(
+                context,
+                vendor.itemQuality,
+              );
+              return FoxyIconText(
+                iconPath: vendor.itemIcon,
+                name: vendor.displayName,
+                nameColor: qualityColor,
+              );
+            },
+          ),
+          FoxyTableColumn.fixed(
+            label: '最大数量',
+            width: 120,
+            cell: (_, vendor) =>
+                Text(vendor.maxcount == 0 ? '无限' : vendor.maxcount.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '补货时间',
+            width: 120,
+            cell: (_, vendor) =>
+                Text(vendor.incrtime == 0 ? '-' : '${vendor.incrtime}s'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '扩展价格',
+            width: 120,
+            cell: (_, vendor) => Text(
+              vendor.extendedCost == 0 ? '-' : vendor.extendedCost.toString(),
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(viewModel.selectedKey.value!),
-              child: const Text('删除'),
-            ),
-          ],
-        );
-      },
-    );
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Column(spacing: 16, children: [toolbar, table]),
+          ),
+        ],
+        onRowDoubleTap: (vendor) async {
+          viewModel.selectedKey.value = vendor.key;
+          if (!await _load(viewModel.selectedKey.value!)) return;
+          if (!mounted) return;
+          _showEditDialog();
+        },
+        onRowSecondaryTapDownWithDetails: (vendor, details) {
+          viewModel.selectedKey.value = vendor.key;
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: const Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  if (!await _load(viewModel.selectedKey.value!)) return;
+                  if (!mounted) return;
+                  _showEditDialog();
+                },
+                child: const Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(viewModel.selectedKey.value!),
+                child: const Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 

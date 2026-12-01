@@ -84,86 +84,77 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
   }
 
   Widget _buildTable() {
-    final toolbar = Row(
-      children: [
-        ShadButton(onPressed: _showCreateDialog, child: const Text('新增')),
-        const Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
     final items = viewModel.items.value;
-    final table = FoxyDataTable<BriefGameEventGameObjectEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '物体 GUID',
-          width: 130,
-          cell: (_, item) => Text(item.guid.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '触发行为',
-          width: 150,
-          cell: (_, item) => Text(
-            item.eventEntry >= 0
-                ? '期间刷新 (+${item.eventEntry})'
-                : '期间隐藏 (${item.eventEntry})',
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefGameEventGameObjectEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '物体 GUID',
+            width: 130,
+            cell: (_, item) => Text(item.guid.toString()),
           ),
-        ),
-        FoxyTableColumn.flex(
-          label: '物体模板',
-          cell: (_, item) => Text(
-            item.gameObjectId > 0
-                ? (item.gameObjectName.isNotEmpty
-                      ? '${item.gameObjectName} (#${item.gameObjectId})'
-                      : '#${item.gameObjectId}')
-                : '-',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          FoxyTableColumn.fixed(
+            label: '触发行为',
+            width: 150,
+            cell: (_, item) => Text(
+              item.eventEntry >= 0
+                  ? '期间刷新 (+${item.eventEntry})'
+                  : '期间隐藏 (${item.eventEntry})',
+            ),
           ),
-        ),
-      ],
-      onRowDoubleTap: (item) async {
-        viewModel.selectedKey.value = item.key;
-        if (!await _load(item.key)) return;
-        if (!mounted) return;
-        _showEditDialog();
-      },
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        viewModel.selectedKey.value = item.key;
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: const Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                if (!await _load(item.key)) return;
-                if (!mounted) return;
-                _showEditDialog();
-              },
-              child: const Text('编辑'),
+          FoxyTableColumn.flex(
+            label: '物体模板',
+            cell: (_, item) => Text(
+              item.gameObjectId > 0
+                  ? (item.gameObjectName.isNotEmpty
+                        ? '${item.gameObjectName} (#${item.gameObjectId})'
+                        : '#${item.gameObjectId}')
+                  : '-',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(item.key),
-              child: const Text('删除'),
-            ),
-          ],
-        );
-      },
-    );
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Column(spacing: 16, children: [toolbar, table]),
+          ),
+        ],
+        onRowDoubleTap: (item) async {
+          viewModel.selectedKey.value = item.key;
+          if (!await _load(item.key)) return;
+          if (!mounted) return;
+          _showEditDialog();
+        },
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          viewModel.selectedKey.value = item.key;
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: const Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  if (!await _load(item.key)) return;
+                  if (!mounted) return;
+                  _showEditDialog();
+                },
+                child: const Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(item.key),
+                child: const Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 

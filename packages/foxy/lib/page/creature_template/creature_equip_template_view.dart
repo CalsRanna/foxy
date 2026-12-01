@@ -140,125 +140,107 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
   }
 
   Widget _buildTable() {
-    // Add button
-    var createButton = ShadButton(
-      onPressed: _showCreateDialog,
-      child: Text('新增'),
-    );
-
-    // Toolbar
-    final toolbar = Row(
-      children: [
-        createButton,
-        Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
-
     final items = viewModel.items.value;
-
-    final table = FoxyDataTable<BriefCreatureEquipTemplateEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: 'ID',
-          width: 120,
-          cell: (_, equip) => Text(equip.id.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '主手武器',
-          cell: (context, equip) {
-            if (equip.itemID1 == 0) return Text(equip.displayName1);
-            return FoxyIconText(
-              iconPath: equip.icon1,
-              name: equip.displayName1,
-              nameColor: ItemQualityColor.ofContext(context, equip.quality1),
-            );
-          },
-        ),
-        FoxyTableColumn.flex(
-          label: '副手武器',
-          cell: (context, equip) {
-            if (equip.itemID2 == 0) return Text(equip.displayName2);
-            return FoxyIconText(
-              iconPath: equip.icon2,
-              name: equip.displayName2,
-              nameColor: ItemQualityColor.ofContext(context, equip.quality2),
-            );
-          },
-        ),
-        FoxyTableColumn.flex(
-          label: '远程武器',
-          cell: (context, equip) {
-            if (equip.itemID3 == 0) return Text(equip.displayName3);
-            return FoxyIconText(
-              iconPath: equip.icon3,
-              name: equip.displayName3,
-              nameColor: ItemQualityColor.ofContext(context, equip.quality3),
-            );
-          },
-        ),
-        FoxyTableColumn.fixed(
-          label: '验证版本',
-          width: 120,
-          cell: (_, equip) => Text(equip.verifiedBuild.toString()),
-        ),
-      ],
-      onRowDoubleTap: (equip) async {
-        viewModel.selectedKey.value = equip.key;
-        if (!await _load(viewModel.selectedKey.value!)) return;
-        if (!mounted) return;
-        _showEditDialog(context);
-      },
-      onRowSecondaryTapDownWithDetails: (equip, details) {
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                viewModel.selectedKey.value = equip.key;
-                if (!await _load(viewModel.selectedKey.value!)) return;
-                if (!mounted) return;
-                _showEditDialog(context);
-              },
-              child: Text('编辑'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.copy, size: 16),
-              onPressed: () {
-                viewModel.selectedKey.value = equip.key;
-                _copy(viewModel.selectedKey.value!);
-              },
-              child: Text('复制'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () {
-                viewModel.selectedKey.value = equip.key;
-                _destroy(viewModel.selectedKey.value!);
-              },
-              child: Text('删除'),
-            ),
-          ],
-        );
-      },
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefCreatureEquipTemplateEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: 'ID',
+            width: 120,
+            cell: (_, equip) => Text(equip.id.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '主手武器',
+            cell: (context, equip) {
+              if (equip.itemID1 == 0) return Text(equip.displayName1);
+              return FoxyIconText(
+                iconPath: equip.icon1,
+                name: equip.displayName1,
+                nameColor: ItemQualityColor.ofContext(context, equip.quality1),
+              );
+            },
+          ),
+          FoxyTableColumn.flex(
+            label: '副手武器',
+            cell: (context, equip) {
+              if (equip.itemID2 == 0) return Text(equip.displayName2);
+              return FoxyIconText(
+                iconPath: equip.icon2,
+                name: equip.displayName2,
+                nameColor: ItemQualityColor.ofContext(context, equip.quality2),
+              );
+            },
+          ),
+          FoxyTableColumn.flex(
+            label: '远程武器',
+            cell: (context, equip) {
+              if (equip.itemID3 == 0) return Text(equip.displayName3);
+              return FoxyIconText(
+                iconPath: equip.icon3,
+                name: equip.displayName3,
+                nameColor: ItemQualityColor.ofContext(context, equip.quality3),
+              );
+            },
+          ),
+          FoxyTableColumn.fixed(
+            label: '验证版本',
+            width: 120,
+            cell: (_, equip) => Text(equip.verifiedBuild.toString()),
+          ),
+        ],
+        onRowDoubleTap: (equip) async {
+          viewModel.selectedKey.value = equip.key;
+          if (!await _load(viewModel.selectedKey.value!)) return;
+          if (!mounted) return;
+          _showEditDialog(context);
+        },
+        onRowSecondaryTapDownWithDetails: (equip, details) {
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  viewModel.selectedKey.value = equip.key;
+                  if (!await _load(viewModel.selectedKey.value!)) return;
+                  if (!mounted) return;
+                  _showEditDialog(context);
+                },
+                child: Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.copy, size: 16),
+                onPressed: () {
+                  viewModel.selectedKey.value = equip.key;
+                  _copy(viewModel.selectedKey.value!);
+                },
+                child: Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.trash, size: 16),
+                onPressed: () {
+                  viewModel.selectedKey.value = equip.key;
+                  _destroy(viewModel.selectedKey.value!);
+                },
+                child: Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
-
-    var children = [toolbar, table];
-    final column = Column(spacing: 16, children: children);
-    return Padding(padding: const EdgeInsets.only(top: 16), child: column);
   }
 
   Future<void> _copy(CreatureEquipTemplateKey key) async {

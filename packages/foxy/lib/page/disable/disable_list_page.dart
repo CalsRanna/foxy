@@ -31,18 +31,12 @@ class _DisableListPageState extends State<DisableListPage>
 
   @override
   Widget build(BuildContext context) {
-    final children = [
-      FoxyHeader('全局禁用列表'),
-      _buildFilter(),
-      Expanded(child: SignalBuilder(builder: (_) => _buildTable())),
-    ];
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: children,
-      ),
+    return FoxyListPageLayout(
+      title: '全局禁用列表',
+      filters: _buildFilters(),
+      onSearch: viewModel.search,
+      onReset: viewModel.reset,
+      child: SignalBuilder(builder: (_) => _buildTable()),
     );
   }
 
@@ -58,140 +52,112 @@ class _DisableListPageState extends State<DisableListPage>
     viewModel.initSignals();
   }
 
-  Widget _buildFilter() {
-    final sourceTypeInput = FoxyStringInput(
-      controller: viewModel.sourceTypeController,
-      placeholder: '来源类型（sourceType）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    final entryInput = FoxyStringInput(
-      controller: viewModel.entryController,
-      placeholder: '编号（entry）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    final commentInput = FoxyStringInput(
-      controller: viewModel.commentController,
-      placeholder: '备注或参数（comment / params）',
-      onSubmitted: (_) => viewModel.search(),
-    );
-    final searchButton = ShadButton(
-      onPressed: viewModel.search,
-      size: ShadButtonSize.sm,
-      child: const Text('查询'),
-    );
-    final resetButton = ShadButton.ghost(
-      onPressed: viewModel.reset,
-      size: ShadButtonSize.sm,
-      child: const Text('重置'),
-    );
-    final actions = Row(spacing: 16, children: [searchButton, resetButton]);
-    return ShadCard(
-      padding: const EdgeInsets.all(16),
-      child: Row(
-        spacing: 16,
-        children: [
-          Expanded(child: sourceTypeInput),
-          Expanded(child: entryInput),
-          Expanded(child: commentInput),
-          Expanded(child: actions),
-        ],
+  List<Widget> _buildFilters() {
+    return [
+      FoxyStringInput(
+        controller: viewModel.sourceTypeController,
+        placeholder: '来源类型（sourceType）',
+        onSubmitted: (_) => viewModel.search(),
       ),
-    );
+      FoxyStringInput(
+        controller: viewModel.entryController,
+        placeholder: '编号（entry）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
+      FoxyStringInput(
+        controller: viewModel.commentController,
+        placeholder: '备注或参数（comment / params）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
+    ];
   }
 
   Widget _buildTable() {
-    final createButton = ShadButton(
-      onPressed: () => _navigateToDetail(),
-      child: const Text('新增'),
-    );
     final items = viewModel.items.value;
-    final pagination = FoxyPagination(
+    return FoxyTableSection(
+      onCreate: _navigateToDetail,
       page: viewModel.page.value,
-      pageSize: 50,
       total: viewModel.total.value,
-      onChange: viewModel.paginate,
-    );
-    final toolbar = Row(children: [createButton, const Spacer(), pagination]);
-    final table = FoxyDataTable<BriefDisableEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      pinnedRowCount: 1,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '禁用类型',
-          width: 160,
-          cell: (_, item) => Text(
-            DisableConstants.sourceTypes[item.sourceType] ??
-                item.sourceType.toString(),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefDisableEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '禁用类型',
+            width: 160,
+            cell: (_, item) => Text(
+              DisableConstants.sourceTypes[item.sourceType] ??
+                  item.sourceType.toString(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '目标 ID',
-          width: 120,
-          cell: (_, item) => Text(item.entry.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '标志',
-          width: 120,
-          cell: (_, item) => Text(item.flags.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '参数 0',
-          width: 140,
-          cell: (_, item) =>
-              Text(item.params0, maxLines: 1, overflow: TextOverflow.ellipsis),
-        ),
-        FoxyTableColumn.fixed(
-          label: '参数 1',
-          width: 140,
-          cell: (_, item) =>
-              Text(item.params1, maxLines: 1, overflow: TextOverflow.ellipsis),
-        ),
-        FoxyTableColumn.flex(
-          label: '备注',
-          cell: (_, item) =>
-              Text(item.comment, maxLines: 1, overflow: TextOverflow.ellipsis),
-        ),
-      ],
-      onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: const Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () => _navigateToDetail(key: item.key),
-              child: const Text('编辑'),
+          FoxyTableColumn.fixed(
+            label: '目标 ID',
+            width: 120,
+            cell: (_, item) => Text(item.entry.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '标志',
+            width: 120,
+            cell: (_, item) => Text(item.flags.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '参数 0',
+            width: 140,
+            cell: (_, item) => Text(
+              item.params0,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(item.key),
-              child: const Text('复制'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '参数 1',
+            width: 140,
+            cell: (_, item) => Text(
+              item.params1,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(item.key),
-              child: const Text('删除'),
+          ),
+          FoxyTableColumn.flex(
+            label: '备注',
+            cell: (_, item) => Text(
+              item.comment,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-          ],
-        );
-      },
-    );
-
-    return ShadCard(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        spacing: 16,
-        children: [
-          toolbar,
-          Expanded(child: table),
+          ),
         ],
+        onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: const Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () => _navigateToDetail(key: item.key),
+                child: const Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.copy, size: 16),
+                onPressed: () => _copy(item.key),
+                child: const Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(item.key),
+                child: const Text('删除'),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

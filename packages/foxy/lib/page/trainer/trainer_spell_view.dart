@@ -186,104 +186,93 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
   }
 
   Widget _buildTable() {
-    final toolbar = Row(
-      children: [
-        ShadButton(onPressed: _showCreateDialog, child: const Text('新增')),
-        const Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
-
     final items = viewModel.items.value;
-    final table = FoxyDataTable<BriefNpcTrainerEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '技能ID',
-          width: 120,
-          cell: (_, trainer) => Text(trainer.spellId.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '技能名称',
-          cell: (_, trainer) {
-            final displayName = trainer.spellSubtext.isNotEmpty
-                ? '${trainer.spellName} - ${trainer.spellSubtext}'
-                : trainer.spellName;
-            return FoxyIconText(
-              iconPath: trainer.textureFilename,
-              name: displayName,
-            );
-          },
-        ),
-        FoxyTableColumn.fixed(
-          label: '金币花费',
-          width: 120,
-          cell: (_, trainer) => Text(trainer.moneyCost.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '专业技能',
-          width: 120,
-          cell: (_, trainer) => Text(trainer.reqSkillLine.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '技能名称',
-          width: 160,
-          cell: (_, trainer) => trainer.reqSkillLine <= 0
-              ? const Text('-')
-              : FoxyIconText(
-                  iconPath: trainer.skillLineTextureFilename,
-                  name: trainer.skillLineName,
-                ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '等级要求',
-          width: 120,
-          cell: (_, trainer) => Text(trainer.reqLevel.toString()),
-        ),
-      ],
-      onRowDoubleTap: (trainer) async {
-        viewModel.selectedKey.value = trainer.key;
-        if (!await _load(trainer.key)) return;
-        if (!mounted) return;
-        _showEditDialog();
-      },
-      onRowSecondaryTapDownWithDetails: (trainer, details) {
-        viewModel.selectedKey.value = trainer.key;
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: const Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                if (!await _load(trainer.key)) return;
-                if (!mounted) return;
-                _showEditDialog();
-              },
-              child: const Text('编辑'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(trainer.key),
-              child: const Text('删除'),
-            ),
-          ],
-        );
-      },
-    );
-
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Column(spacing: 16, children: [toolbar, table]),
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefNpcTrainerEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '技能ID',
+            width: 120,
+            cell: (_, trainer) => Text(trainer.spellId.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '技能名称',
+            cell: (_, trainer) {
+              final displayName = trainer.spellSubtext.isNotEmpty
+                  ? '${trainer.spellName} - ${trainer.spellSubtext}'
+                  : trainer.spellName;
+              return FoxyIconText(
+                iconPath: trainer.textureFilename,
+                name: displayName,
+              );
+            },
+          ),
+          FoxyTableColumn.fixed(
+            label: '金币花费',
+            width: 120,
+            cell: (_, trainer) => Text(trainer.moneyCost.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '专业技能',
+            width: 120,
+            cell: (_, trainer) => Text(trainer.reqSkillLine.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '技能名称',
+            width: 160,
+            cell: (_, trainer) => trainer.reqSkillLine <= 0
+                ? const Text('-')
+                : FoxyIconText(
+                    iconPath: trainer.skillLineTextureFilename,
+                    name: trainer.skillLineName,
+                  ),
+          ),
+          FoxyTableColumn.fixed(
+            label: '等级要求',
+            width: 120,
+            cell: (_, trainer) => Text(trainer.reqLevel.toString()),
+          ),
+        ],
+        onRowDoubleTap: (trainer) async {
+          viewModel.selectedKey.value = trainer.key;
+          if (!await _load(trainer.key)) return;
+          if (!mounted) return;
+          _showEditDialog();
+        },
+        onRowSecondaryTapDownWithDetails: (trainer, details) {
+          viewModel.selectedKey.value = trainer.key;
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: const Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  if (!await _load(trainer.key)) return;
+                  if (!mounted) return;
+                  _showEditDialog();
+                },
+                child: const Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: const Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(trainer.key),
+                child: const Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 

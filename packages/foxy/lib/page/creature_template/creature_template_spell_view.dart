@@ -121,93 +121,75 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
   }
 
   Widget _buildTable() {
-    // Add button
-    var createButton = ShadButton(
-      onPressed: _showCreateDialog,
-      child: Text('新增'),
-    );
-
-    // Toolbar
-    final toolbar = Row(
-      children: [
-        createButton,
-        Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
-
     final items = viewModel.items.value;
-
-    final table = FoxyDataTable<BriefCreatureTemplateSpellEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: items,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '索引',
-          width: 120,
-          cell: (_, spell) => Text(spell.index.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '技能名称',
-          cell: (_, spell) => FoxyIconText(
-            iconPath: spell.textureFilename,
-            name: spell.displayName,
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefCreatureTemplateSpellEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '索引',
+            width: 120,
+            cell: (_, spell) => Text(spell.index.toString()),
           ),
-        ),
-        FoxyTableColumn.fixed(
-          label: '验证版本',
-          width: 120,
-          cell: (_, spell) => Text(spell.verifiedBuild.toString()),
-        ),
-      ],
-      onRowDoubleTap: (spell) async {
-        viewModel.selectedKey.value = spell.key;
-        if (!await _load(viewModel.selectedKey.value!)) return;
-        if (!mounted) return;
-        _showEditDialog(context);
-      },
-      onRowSecondaryTapDownWithDetails: (spell, details) {
-        viewModel.selectedKey.value = spell.key;
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                if (!await _load(viewModel.selectedKey.value!)) return;
-                if (!mounted) return;
-                _showEditDialog(context);
-              },
-              child: Text('编辑'),
+          FoxyTableColumn.flex(
+            label: '技能名称',
+            cell: (_, spell) => FoxyIconText(
+              iconPath: spell.textureFilename,
+              name: spell.displayName,
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(viewModel.selectedKey.value!),
-              child: Text('复制'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(viewModel.selectedKey.value!),
-              child: Text('删除'),
-            ),
-          ],
-        );
-      },
+          ),
+          FoxyTableColumn.fixed(
+            label: '验证版本',
+            width: 120,
+            cell: (_, spell) => Text(spell.verifiedBuild.toString()),
+          ),
+        ],
+        onRowDoubleTap: (spell) async {
+          viewModel.selectedKey.value = spell.key;
+          if (!await _load(viewModel.selectedKey.value!)) return;
+          if (!mounted) return;
+          _showEditDialog(context);
+        },
+        onRowSecondaryTapDownWithDetails: (spell, details) {
+          viewModel.selectedKey.value = spell.key;
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  if (!await _load(viewModel.selectedKey.value!)) return;
+                  if (!mounted) return;
+                  _showEditDialog(context);
+                },
+                child: Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.copy, size: 16),
+                onPressed: () => _copy(viewModel.selectedKey.value!),
+                child: Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(viewModel.selectedKey.value!),
+                child: Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
-
-    var children = [toolbar, table];
-    final column = Column(spacing: 16, children: children);
-    return Padding(padding: const EdgeInsets.only(top: 16), child: column);
   }
 
   Future<void> _copy(CreatureTemplateSpellKey key) async {

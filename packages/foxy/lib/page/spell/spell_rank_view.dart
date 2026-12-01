@@ -100,103 +100,87 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
   }
 
   Widget _buildTable() {
-    var createButton = ShadButton(
-      onPressed: _showCreateDialog,
-      child: Text('新增'),
-    );
-
-    final toolbar = Row(
-      children: [
-        createButton,
-        Spacer(),
-        FoxyPagination(
-          page: viewModel.page.value,
-          pageSize: 50,
-          total: viewModel.total.value,
-          onChange: viewModel.paginate,
-        ),
-      ],
-    );
-
     final items = viewModel.items.value;
-
-    final table = FoxyDataTable<BriefSpellRankEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      shrinkWrap: true,
-      rows: items,
-      columns: [
-        FoxyTableColumn.flex(
-          label: '起始技能',
-          cell: (_, item) {
-            final firstDisplay = item.firstSpellSubtext.isNotEmpty
-                ? '${item.firstSpellName} - ${item.firstSpellSubtext}'
-                : item.firstSpellName;
-            return FoxyIconText(
-              iconPath: item.firstSpellTextureFilename,
-              name: firstDisplay,
-            );
-          },
-        ),
-        FoxyTableColumn.flex(
-          label: '技能',
-          cell: (_, item) {
-            final spellDisplay = item.spellSubtext.isNotEmpty
-                ? '${item.spellName} - ${item.spellSubtext}'
-                : item.spellName;
-            return FoxyIconText(
-              iconPath: item.textureFilename,
-              name: spellDisplay,
-            );
-          },
-        ),
-        FoxyTableColumn.fixed(
-          label: '排行',
-          width: 120,
-          cell: (_, item) => Text(item.rank.toString()),
-        ),
-      ],
-      onRowDoubleTap: (item) async {
-        viewModel.selectedKey.value = item.key;
-        if (!await _load(viewModel.selectedKey.value!)) return;
-        if (!mounted) return;
-        _showEditDialog(context);
-      },
-      onRowSecondaryTapDownWithDetails: (item, details) {
-        viewModel.selectedKey.value = item.key;
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                if (!await _load(viewModel.selectedKey.value!)) return;
-                if (!mounted) return;
-                _showEditDialog(context);
-              },
-              child: Text('编辑'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(item.key),
-              child: Text('复制'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(viewModel.selectedKey.value!),
-              child: Text('删除'),
-            ),
-          ],
-        );
-      },
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefSpellRankEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.flex(
+            label: '起始技能',
+            cell: (_, item) {
+              final firstDisplay = item.firstSpellSubtext.isNotEmpty
+                  ? '${item.firstSpellName} - ${item.firstSpellSubtext}'
+                  : item.firstSpellName;
+              return FoxyIconText(
+                iconPath: item.firstSpellTextureFilename,
+                name: firstDisplay,
+              );
+            },
+          ),
+          FoxyTableColumn.flex(
+            label: '技能',
+            cell: (_, item) {
+              final spellDisplay = item.spellSubtext.isNotEmpty
+                  ? '${item.spellName} - ${item.spellSubtext}'
+                  : item.spellName;
+              return FoxyIconText(
+                iconPath: item.textureFilename,
+                name: spellDisplay,
+              );
+            },
+          ),
+          FoxyTableColumn.fixed(
+            label: '排行',
+            width: 120,
+            cell: (_, item) => Text(item.rank.toString()),
+          ),
+        ],
+        onRowDoubleTap: (item) async {
+          viewModel.selectedKey.value = item.key;
+          if (!await _load(viewModel.selectedKey.value!)) return;
+          if (!mounted) return;
+          _showEditDialog(context);
+        },
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          viewModel.selectedKey.value = item.key;
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () async {
+                  if (!await _load(viewModel.selectedKey.value!)) return;
+                  if (!mounted) return;
+                  _showEditDialog(context);
+                },
+                child: Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.copy, size: 16),
+                onPressed: () => _copy(item.key),
+                child: Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(viewModel.selectedKey.value!),
+                child: Text('删除'),
+              ),
+            ],
+          );
+        },
+      ),
     );
-
-    var children = [toolbar, table];
-    final column = Column(spacing: 16, children: children);
-    return Padding(padding: const EdgeInsets.only(top: 16), child: column);
   }
 
   Future<void> _copy(SpellRankKey key) async {

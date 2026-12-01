@@ -45,14 +45,8 @@ class _SkillLineDetailPageState extends State<SkillLineDetailPage> {
             tabs: tabs,
             contents: [
               SkillLineView(viewModel: viewModel),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: SkillLineAbilityView(skillLineId: skillLineId),
-              ),
-              SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 24),
-                child: SkillRaceClassInfoView(skillLineId: skillLineId),
-              ),
+              SkillLineAbilityView(skillLineId: skillLineId),
+              SkillRaceClassInfoView(skillLineId: skillLineId),
             ],
             disabledIndexes: SkillLineDetailPage.disabledTabIndexes(
               key,

@@ -31,17 +31,12 @@ class _PlayerCreateInfoListPageState extends State<PlayerCreateInfoListPage>
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: [
-          FoxyHeader('出生信息列表'),
-          _buildFilter(),
-          Expanded(child: SignalBuilder(builder: (_) => _buildTable())),
-        ],
-      ),
+    return FoxyListPageLayout(
+      title: '出生信息列表',
+      filters: _buildFilters(),
+      onSearch: viewModel.search,
+      onReset: viewModel.reset,
+      child: SignalBuilder(builder: (_) => _buildTable()),
     );
   }
 
@@ -57,137 +52,90 @@ class _PlayerCreateInfoListPageState extends State<PlayerCreateInfoListPage>
     viewModel.initSignals();
   }
 
-  Widget _buildFilter() {
-    return ShadCard(
-      padding: const EdgeInsets.all(16),
-      child: Row(
-        spacing: 16,
-        children: [
-          Expanded(
-            child: FoxyStringInput(
-              controller: viewModel.raceController,
-              placeholder: '种族（race）',
-              onSubmitted: (_) => viewModel.search(),
-            ),
-          ),
-          Expanded(
-            child: FoxyStringInput(
-              controller: viewModel.classController,
-              placeholder: '职业（class）',
-              onSubmitted: (_) => viewModel.search(),
-            ),
-          ),
-          Expanded(
-            flex: 2,
-            child: Row(
-              spacing: 16,
-              children: [
-                ShadButton(
-                  onPressed: viewModel.search,
-                  size: ShadButtonSize.sm,
-                  child: Text('查询'),
-                ),
-                ShadButton.ghost(
-                  onPressed: viewModel.reset,
-                  size: ShadButtonSize.sm,
-                  child: Text('重置'),
-                ),
-              ],
-            ),
-          ),
-        ],
+  List<Widget> _buildFilters() {
+    return [
+      FoxyStringInput(
+        controller: viewModel.raceController,
+        placeholder: '种族（race）',
+        onSubmitted: (_) => viewModel.search(),
       ),
-    );
+      FoxyStringInput(
+        controller: viewModel.classController,
+        placeholder: '职业（class）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
+    ];
   }
 
   Widget _buildTable() {
-    var createButton = ShadButton(
-      onPressed: () => _navigateToDetail(),
-      child: Text('新增'),
-    );
     final infos = viewModel.items.value;
-    final page = viewModel.page.value;
-    final total = viewModel.total.value;
-    var pagination = FoxyPagination(
-      page: page,
-      pageSize: 50,
-      total: total,
-      onChange: viewModel.paginate,
-    );
-    final toolbar = Row(children: [createButton, const Spacer(), pagination]);
-
-    final table = FoxyDataTable<BriefPlayerCreateInfoEntity>(
-      queryVersion: viewModel.queryVersion.value,
-      loading: viewModel.loading.value,
-      pinnedRowCount: 1,
-      rows: infos,
-      columns: [
-        FoxyTableColumn.fixed(
-          label: '种族',
-          width: 120,
-          cell: (_, info) => Text(info.raceLabel),
-        ),
-        FoxyTableColumn.fixed(
-          label: '职业',
-          width: 120,
-          cell: (_, info) => Text(info.classLabel),
-        ),
-        FoxyTableColumn.fixed(
-          label: '地图',
-          width: 120,
-          cell: (_, info) => Text(info.map.toString()),
-        ),
-        FoxyTableColumn.fixed(
-          label: '区域',
-          width: 120,
-          cell: (_, info) => Text(info.zone.toString()),
-        ),
-        FoxyTableColumn.flex(
-          label: '坐标',
-          cell: (_, info) => Text(
-            '${info.positionX.toStringAsFixed(2)}, '
-            '${info.positionY.toStringAsFixed(2)}, '
-            '${info.positionZ.toStringAsFixed(2)}, '
-            '${info.orientation.toStringAsFixed(2)}',
+    return FoxyTableSection(
+      onCreate: _navigateToDetail,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefPlayerCreateInfoEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: infos,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '种族',
+            width: 120,
+            cell: (_, info) => Text(info.raceLabel),
           ),
-        ),
-      ],
-      onRowDoubleTap: (info) => _navigateToDetail(info: info),
-      onRowSecondaryTapDownWithDetails: (info, details) {
-        FoxyContextMenu.show(
-          context: context,
-          position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () => _navigateToDetail(info: info),
-              child: Text('编辑'),
+          FoxyTableColumn.fixed(
+            label: '职业',
+            width: 120,
+            cell: (_, info) => Text(info.classLabel),
+          ),
+          FoxyTableColumn.fixed(
+            label: '地图',
+            width: 120,
+            cell: (_, info) => Text(info.map.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '区域',
+            width: 120,
+            cell: (_, info) => Text(info.zone.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '坐标',
+            cell: (_, info) => Text(
+              '${info.positionX.toStringAsFixed(2)}, '
+              '${info.positionY.toStringAsFixed(2)}, '
+              '${info.positionZ.toStringAsFixed(2)}, '
+              '${info.orientation.toStringAsFixed(2)}',
             ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.copy, size: 16),
-              onPressed: () => _copy(info.key),
-              child: Text('复制'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(info.key),
-              child: Text('删除'),
-            ),
-          ],
-        );
-      },
-    );
-
-    return ShadCard(
-      padding: EdgeInsets.all(16),
-      child: Column(
-        spacing: 16,
-        children: [
-          toolbar,
-          Expanded(child: table),
+          ),
         ],
+        onRowDoubleTap: (info) => _navigateToDetail(info: info),
+        onRowSecondaryTapDownWithDetails: (info, details) {
+          FoxyContextMenu.show(
+            context: context,
+            position: details.globalPosition,
+            items: [
+              ShadContextMenuItem(
+                leading: Icon(LucideIcons.squarePen, size: 16),
+                onPressed: () => _navigateToDetail(info: info),
+                child: Text('编辑'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.copy, size: 16),
+                onPressed: () => _copy(info.key),
+                child: Text('复制'),
+              ),
+              ShadContextMenuItem(
+                enabled: !viewModel.submitting.value,
+                leading: Icon(LucideIcons.trash, size: 16),
+                onPressed: () => _destroy(info.key),
+                child: Text('删除'),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
