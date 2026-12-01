@@ -23,8 +23,7 @@ class FoxyDetailPageLayout extends StatelessWidget {
   /// Whether the page is currently creating a brand-new record.
   final bool isNew;
 
-  /// Typically a [FoxyTab].
-  final Widget child;
+  final FoxyTab child;
 
   const FoxyDetailPageLayout({
     super.key,
@@ -38,20 +37,12 @@ class FoxyDetailPageLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = ShadTheme.of(context).colorScheme;
-    final hasTabs = child is FoxyTab;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          padding: hasTabs
-              ? const EdgeInsets.fromLTRB(16, 16, 16, 4)
-              : const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          decoration: BoxDecoration(
-            color: colors.card,
-            border: hasTabs
-                ? null
-                : Border(bottom: BorderSide(color: colors.border)),
-          ),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+          color: colors.card,
           child: Row(
             spacing: 10,
             children: [
@@ -64,17 +55,12 @@ class FoxyDetailPageLayout extends StatelessWidget {
           ),
         ),
         Expanded(
-          child: hasTabs
-              ? FoxyTabStyle(
-                  barBackgroundColor: colors.card,
-                  barPadding: const EdgeInsets.symmetric(horizontal: 16),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: child,
-                )
-              : Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                  child: child,
-                ),
+          child: FoxyTabStyle(
+            barBackgroundColor: colors.card,
+            barPadding: const EdgeInsets.symmetric(horizontal: 16),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+            child: child,
+          ),
         ),
       ],
     );
