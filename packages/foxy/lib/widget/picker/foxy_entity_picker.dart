@@ -347,7 +347,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
         _userSelected = false;
       });
       DialogUtil.instance.error(
-        '${widget.delegate.errorLabel}: ${FoxyExceptions.message(e)}',
+        '${widget.delegate.errorLabel}：${FoxyExceptions.message(e)}',
       );
     }
   }
@@ -383,7 +383,7 @@ class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
       currentId = widget.controller.collect();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error(FoxyExceptions.message(error));
+      DialogUtil.instance.error('输入错误：${FoxyExceptions.message(error)}');
       return;
     }
     if (!mounted) return;

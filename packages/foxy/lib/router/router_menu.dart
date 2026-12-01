@@ -82,7 +82,7 @@ enum RouterMenu {
       RouterMenu.more => const MoreRoute(),
       RouterMenu.referenceLootTemplate =>
         const ReferenceLootTemplateListRoute(),
-      RouterMenu.pageText => const RouteTextListRoute(),
+      RouterMenu.pageText => const PageTextListRoute(),
       RouterMenu.condition => const ConditionListRoute(),
       RouterMenu.playerCreateInfo => const PlayerCreateInfoListRoute(),
       RouterMenu.areaTable => const AreaTableListRoute(),

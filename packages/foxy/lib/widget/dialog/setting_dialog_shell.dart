@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -58,9 +59,9 @@ class SettingDialogShell extends StatelessWidget {
       spacing: 8,
       children: [
         Expanded(
-          child: ShadInput(
-            controller: controller.controller,
-            placeholder: Text(placeholder),
+          child: FoxyStringInput(
+            controller: controller,
+            placeholder: placeholder,
             enabled: enabled,
             onChanged: onChanged,
             onSubmitted: onSubmitted,
@@ -81,7 +82,7 @@ class SettingDialogShell extends StatelessWidget {
     required double? ratio,
     required String label,
     required String detail,
-    String idleText = '正在准备...',
+    String idleText = '正在准备…',
     Widget? trailing,
   }) {
     final theme = ShadTheme.of(context);

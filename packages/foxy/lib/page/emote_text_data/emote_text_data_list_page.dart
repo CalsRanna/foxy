@@ -60,12 +60,12 @@ class _EmoteTextDataListPageState extends State<EmoteTextDataListPage>
   Widget _buildFilter() {
     final idInput = FoxyStringInput(
       controller: viewModel.idController,
-      placeholder: 'ID',
+      placeholder: '编号（ID）',
       onSubmitted: (_) => viewModel.search(),
     );
     final textInput = FoxyStringInput(
       controller: viewModel.textController,
-      placeholder: 'Text_lang_zhCN',
+      placeholder: '文本（Text_lang_zhCN）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

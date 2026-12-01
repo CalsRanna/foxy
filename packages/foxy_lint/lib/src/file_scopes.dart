@@ -1,8 +1,5 @@
 import 'package:path/path.dart' as p;
 
-/// Utility file paths excluded from entity checks.
-const _entityUtilities = {'dbc_locale_field_definition.dart'};
-
 String? collectionLoopScope(String path) {
   if (isEntityFile(path)) return 'Entity';
   if (isViewModelFile(path)) return 'ViewModel';
@@ -12,7 +9,6 @@ String? collectionLoopScope(String path) {
 
 bool isEntityFile(String path) {
   if (!path.endsWith('.dart')) return false;
-  if (_entityUtilities.contains(p.basename(path))) return false;
   return path.contains(RegExp(r'[/\\]entity[/\\]')) ||
       p.basename(path).endsWith('_entity.dart');
 }

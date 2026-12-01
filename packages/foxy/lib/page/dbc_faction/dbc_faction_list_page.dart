@@ -60,12 +60,12 @@ class _DbcFactionListPageState extends State<DbcFactionListPage>
   Widget _buildFilter() {
     final idInput = FoxyStringInput(
       controller: viewModel.idController,
-      placeholder: 'ID',
+      placeholder: '编号（ID）',
       onSubmitted: (_) => viewModel.search(),
     );
     final nameInput = FoxyStringInput(
       controller: viewModel.nameController,
-      placeholder: 'Name_lang_zhCN',
+      placeholder: '名称（Name_lang_zhCN）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

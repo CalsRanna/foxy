@@ -48,6 +48,61 @@ void main() {
     });
 
     test(
+      'maps every data module menu to a primary table for table lookup',
+      () async {
+        const shellMenus = {
+          RouterMenu.dashboard,
+          RouterMenu.agent,
+          RouterMenu.more,
+          RouterMenu.setting,
+        };
+        final dataMenus = RouterMenu.values
+            .where((menu) => !shellMenus.contains(menu))
+            .toList();
+        final catalog = FindFoxyFeatureTool(
+          dataMenus.map((menu) => _module(menu, menu.title)).toList(),
+        );
+
+        for (final menu in dataMenus) {
+          final result =
+              await catalog.call({'query': menu.title}) as Map<String, Object?>;
+          final features = (result['features'] as List<Object?>)
+              .cast<Map<String, Object?>>();
+          final matched = features.where(
+            (entry) => (entry['path'] as List<Object?>).contains(menu.label),
+          );
+          expect(
+            matched,
+            isNotEmpty,
+            reason: '${menu.name} should be searchable by its title',
+          );
+        }
+
+        // Spot-check newly mapped tables that were previously missing.
+        for (final pair in const {
+          'trainer': RouterMenu.trainer,
+          'dbc_emotes_text_data': RouterMenu.emoteTextData,
+          'game_event': RouterMenu.gameEvent,
+          'waypoint_data': RouterMenu.waypointData,
+          'pool_template': RouterMenu.poolTemplate,
+        }.entries) {
+          final result =
+              await catalog.call({'query': pair.key}) as Map<String, Object?>;
+          final features = (result['features'] as List<Object?>)
+              .cast<Map<String, Object?>>();
+          expect(
+            features.any(
+              (entry) =>
+                  (entry['path'] as List<Object?>).contains(pair.value.label),
+            ),
+            isTrue,
+            reason: '${pair.key} should match ${pair.value.name}',
+          );
+        }
+      },
+    );
+
+    test(
       'uses the pinned sidebar entry or the actual More card name',
       () async {
         final gem = _module(RouterMenu.gemProperty, '宝石属性配置');

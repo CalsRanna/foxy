@@ -58,31 +58,19 @@ class _PoolTemplateDetailPageState extends State<PoolTemplateDetailPage> {
               ),
               SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 24),
-                child: PoolCreatureView(
-                  key: ValueKey('creature-$poolEntry'),
-                  poolEntry: poolEntry,
-                ),
+                child: PoolCreatureView(poolEntry: poolEntry),
               ),
               SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 24),
-                child: PoolGameObjectView(
-                  key: ValueKey('gameobject-$poolEntry'),
-                  poolEntry: poolEntry,
-                ),
+                child: PoolGameObjectView(poolEntry: poolEntry),
               ),
               SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 24),
-                child: PoolPoolView(
-                  key: ValueKey('pool-$poolEntry'),
-                  motherPool: poolEntry,
-                ),
+                child: PoolPoolView(motherPool: poolEntry),
               ),
               SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 24),
-                child: PoolQuestView(
-                  key: ValueKey('quest-$poolEntry'),
-                  poolEntry: poolEntry,
-                ),
+                child: PoolQuestView(poolEntry: poolEntry),
               ),
             ],
             disabledIndexes: PoolTemplateDetailPage.disabledTabIndexes(

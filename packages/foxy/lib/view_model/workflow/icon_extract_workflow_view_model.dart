@@ -60,7 +60,7 @@ class IconExtractWorkflowViewModel {
       status.value = WorkflowStatus.idle;
     } catch (error) {
       if (token != _attemptToken) return;
-      errorMessage.value = '加载客户端配置失败: ${FoxyExceptions.message(error)}';
+      errorMessage.value = '加载客户端配置失败：${FoxyExceptions.message(error)}';
       status.value = WorkflowStatus.failed;
       rethrow;
     }

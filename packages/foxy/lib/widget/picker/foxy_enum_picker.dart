@@ -61,7 +61,7 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
         : initial.toString();
     return ShadDialog(
       title: Text(widget.title),
-      description: Text('当前值: $currentText'),
+      description: Text('当前值：$currentText'),
       scrollable: false,
       constraints: DialogUtil.constraints(context),
       actions: [

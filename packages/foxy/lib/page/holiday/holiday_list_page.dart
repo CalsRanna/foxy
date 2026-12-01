@@ -60,12 +60,12 @@ class _HolidayListPageState extends State<HolidayListPage>
   Widget _buildFilter() {
     final idInput = FoxyStringInput(
       controller: viewModel.idController,
-      placeholder: 'ID',
+      placeholder: '编号（ID）',
       onSubmitted: (_) => viewModel.search(),
     );
     final textureInput = FoxyStringInput(
       controller: viewModel.textureFileNameController,
-      placeholder: 'TextureFileName',
+      placeholder: '纹理名称（TextureFileName）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

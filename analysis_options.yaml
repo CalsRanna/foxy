@@ -22,19 +22,27 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
-include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    # Use absolute package: imports instead of relative imports.
+    always_use_package_imports: true
 
 plugins:
   foxy_lint:
     path: packages/foxy_lint
     diagnostics:
-      entity_scalar_only: true
-      repository_no_save: true
-      no_collection_loops: true
+      annotation_file_mismatch: true
+      avoid_top_level_declarations: true
+      class_file_name_match: true
       entity_no_flutter_import: true
-      view_model_no_router_facade: true
-      no_flex_in_view: true
-      no_readonly_in_view: true
-      no_chinese_throw: true
+      entity_scalar_only: true
       max_form_item_label_width: true
       min_table_column_width: true
+      no_chinese_throw: true
+      no_collection_loops: true
+      no_flex_in_view: true
+      no_k_prefixed_static_member: true
+      no_readonly_in_view: true
+      repository_no_save: true
+      view_model_no_router_facade: true

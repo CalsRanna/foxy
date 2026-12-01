@@ -64,7 +64,7 @@ class _CurrencyTypeListPageState extends State<CurrencyTypeListPage>
     );
     var nameInput = FoxyStringInput(
       controller: viewModel.nameController,
-      placeholder: '物品名称',
+      placeholder: '物品名称（ItemID）',
       onSubmitted: (_) => viewModel.search(),
     );
     var searchButton = ShadButton(

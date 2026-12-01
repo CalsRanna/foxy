@@ -13,7 +13,6 @@ class PlayerCreateInfoRepository
     with RepositoryMixin, _PlayerCreateInfoRepositoryMixin {
   // The generated query layer inlines the table-name literal (mixins cannot
   // access class statics); this only serves as a contract check.
-  // ignore: unused_field
 
   @override
   Future<PlayerCreateInfoKey> copyPlayerCreateInfo(PlayerCreateInfoKey key) {

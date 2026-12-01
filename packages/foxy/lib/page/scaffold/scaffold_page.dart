@@ -383,43 +383,51 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
               ),
             ];
 
-            return Column(
-              children: [
-                brandHeader,
-                const SizedBox(height: 8),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.symmetric(vertical: 2),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      spacing: 4,
-                      children: topMenus
-                          .map(
-                            (menu) => _buildLeftBarTile(
-                              menu,
-                              showLabels,
-                              activeMenu,
-                              featureLabels,
-                            ),
-                          )
-                          .toList(),
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: brandHeader,
+                  ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: 4,
+                        children: topMenus
+                            .map(
+                              (menu) => _buildLeftBarTile(
+                                menu,
+                                showLabels,
+                                activeMenu,
+                                featureLabels,
+                              ),
+                            )
+                            .toList(),
+                      ),
                     ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 8,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 8,
+                    ),
+                    child: Divider(
+                      height: 1,
+                      thickness: 1,
+                      color: colors.border,
+                    ),
                   ),
-                  child: Divider(height: 1, thickness: 1, color: colors.border),
-                ),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: 4,
-                  children: bottomWidgets,
-                ),
-                const SizedBox(height: 10),
-              ],
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 4,
+                    children: bottomWidgets,
+                  ),
+                ],
+              ),
             );
           },
         ),

@@ -61,12 +61,12 @@ class _ItemDisplayInfoListPageState extends State<ItemDisplayInfoListPage>
   Widget _buildFilter() {
     final idInput = FoxyStringInput(
       controller: viewModel.idController,
-      placeholder: 'ID',
+      placeholder: '编号（ID）',
       onSubmitted: (_) => viewModel.search(),
     );
     final nameInput = FoxyStringInput(
       controller: viewModel.nameController,
-      placeholder: 'ModelName0 / InventoryIcon0',
+      placeholder: '模型或图标（ModelName0 / InventoryIcon0）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

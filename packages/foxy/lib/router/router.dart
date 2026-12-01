@@ -22,13 +22,15 @@ class FoxyRouter extends RootStackRouter {
       AutoRoute(page: ItemTemplateListRoute.page),
       AutoRoute(page: GameObjectTemplateListRoute.page),
       AutoRoute(page: QuestTemplateListRoute.page),
-      AutoRoute(page: QuestTemplateDetailRoute.page),
       AutoRoute(page: GossipMenuListRoute.page),
       AutoRoute(page: SmartScriptListRoute.page),
       AutoRoute(page: SettingRoute.page),
 
       /// Creature Template
       AutoRoute(page: CreatureTemplateDetailRoute.page),
+
+      /// Quest Template
+      AutoRoute(page: QuestTemplateDetailRoute.page),
 
       /// Smart Script
       AutoRoute(page: SmartScriptDetailRoute.page),
@@ -51,8 +53,8 @@ class FoxyRouter extends RootStackRouter {
       AutoRoute(page: ReferenceLootTemplateDetailRoute.page),
 
       /// Page Text
-      AutoRoute(page: RouteTextListRoute.page),
-      AutoRoute(page: RouteTextDetailRoute.page),
+      AutoRoute(page: PageTextListRoute.page),
+      AutoRoute(page: PageTextDetailRoute.page),
 
       /// Condition
       AutoRoute(page: ConditionListRoute.page),

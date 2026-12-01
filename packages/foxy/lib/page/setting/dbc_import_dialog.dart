@@ -111,7 +111,7 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
             ],
             child: SettingDialogShell.mutedHint(
               context,
-              '请在「目录设置」中选择包含 DBC 文件的服务端目录。',
+              '请在「设置 → 游戏环境」中选择包含 DBC 文件的服务端目录。',
             ),
           );
         }

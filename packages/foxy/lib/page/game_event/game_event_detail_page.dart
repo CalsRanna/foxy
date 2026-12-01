@@ -63,59 +63,37 @@ class _GameEventDetailPageState extends State<GameEventDetailPage> {
               GameEventView(key: ValueKey('main-$key'), viewModel: viewModel),
               SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 24),
-                child: GameEventCreatureView(
-                  key: ValueKey('creature-$eventEntry'),
-                  eventEntry: eventEntry,
-                ),
+                child: GameEventCreatureView(eventEntry: eventEntry),
               ),
               SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 24),
-                child: GameEventGameObjectView(
-                  key: ValueKey('gameobject-$eventEntry'),
-                  eventEntry: eventEntry,
-                ),
+                child: GameEventGameObjectView(eventEntry: eventEntry),
               ),
               SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 24),
-                child: GameEventCreatureQuestView(
-                  key: ValueKey('creature-quest-$eventEntry'),
-                  eventEntry: eventEntry,
-                ),
+                child: GameEventCreatureQuestView(eventEntry: eventEntry),
               ),
               SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 24),
-                child: GameEventGameObjectQuestView(
-                  key: ValueKey('gameobject-quest-$eventEntry'),
-                  eventEntry: eventEntry,
-                ),
+                child: GameEventGameObjectQuestView(eventEntry: eventEntry),
               ),
               SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 24),
-                child: GameEventNpcVendorView(
-                  key: ValueKey('vendor-$eventEntry'),
-                  eventEntry: eventEntry,
-                ),
+                child: GameEventNpcVendorView(eventEntry: eventEntry),
               ),
               SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 24),
-                child: GameEventPoolView(
-                  key: ValueKey('pool-$eventEntry'),
-                  eventEntry: eventEntry,
-                ),
+                child: GameEventPoolView(eventEntry: eventEntry),
               ),
               SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 24),
                 child: GameEventSeasonalQuestRelationView(
-                  key: ValueKey('seasonal-quest-$eventEntry'),
                   eventEntry: eventEntry,
                 ),
               ),
               SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 24),
-                child: GameEventPrerequisiteView(
-                  key: ValueKey('prereq-$eventEntry'),
-                  eventEntry: eventEntry,
-                ),
+                child: GameEventPrerequisiteView(eventEntry: eventEntry),
               ),
             ],
             disabledIndexes: GameEventDetailPage.disabledTabIndexes(

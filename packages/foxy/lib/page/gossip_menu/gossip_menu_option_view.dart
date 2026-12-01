@@ -67,6 +67,7 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 16,
         children: [
           Row(
             spacing: 8,
@@ -102,7 +103,6 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -140,7 +140,6 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -181,7 +180,6 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -219,7 +217,6 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [

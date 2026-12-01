@@ -61,17 +61,17 @@ class _DisableListPageState extends State<DisableListPage>
   Widget _buildFilter() {
     final sourceTypeInput = FoxyStringInput(
       controller: viewModel.sourceTypeController,
-      placeholder: 'sourceType',
+      placeholder: '来源类型（sourceType）',
       onSubmitted: (_) => viewModel.search(),
     );
     final entryInput = FoxyStringInput(
       controller: viewModel.entryController,
-      placeholder: 'entry',
+      placeholder: '编号（entry）',
       onSubmitted: (_) => viewModel.search(),
     );
     final commentInput = FoxyStringInput(
       controller: viewModel.commentController,
-      placeholder: 'comment / params',
+      placeholder: '备注或参数（comment / params）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

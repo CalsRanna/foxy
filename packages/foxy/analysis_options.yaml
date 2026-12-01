@@ -1,6 +1,3 @@
-# Analyzer plugins can only be declared in the workspace-root
-# analysis_options.yaml; include it to get both flutter_lints and the
-# foxy_lint rules here.
 analyzer:
   exclude:
     - build/**
@@ -10,9 +7,6 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
-include: ../../analysis_options.yaml
-
-linter:
-  rules:
-    # Use absolute package: imports instead of relative imports.
-    always_use_package_imports: true
+include:
+  - ../../analysis_options.yaml
+  - package:flutter_lints/flutter.yaml

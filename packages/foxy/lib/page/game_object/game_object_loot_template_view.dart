@@ -41,6 +41,14 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
   }
 
   @override
+  void didUpdateWidget(covariant GameObjectLootTemplateView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.linkKey != widget.linkKey && widget.linkKey > 0) {
+      viewModel.setLinkKey(widget.linkKey);
+    }
+  }
+
+  @override
   void dispose() {
     viewModel.dispose();
     super.dispose();
@@ -164,6 +172,7 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 16,
         children: [
           Row(
             spacing: 8,
@@ -199,7 +208,6 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -236,7 +244,6 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
               ),
             ],
           ),
-          const SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -269,7 +276,6 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [

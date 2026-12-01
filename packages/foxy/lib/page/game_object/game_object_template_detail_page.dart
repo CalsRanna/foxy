@@ -67,22 +67,9 @@ class _GameObjectTemplateDetailPageState
             tabs: tabs,
             contents: [
               GameObjectTemplateView(viewModel: viewModel),
-              GameObjectTemplateAddonView(
-                key: ValueKey('addon-$entry'),
-                gameObjectId: entry ?? 0,
-              ),
-              _scrollable(
-                GameObjectQuestItemView(
-                  key: ValueKey('quest-item-$entry'),
-                  gameObjectId: entry ?? 0,
-                ),
-              ),
-              _scrollable(
-                GameObjectLootTemplateView(
-                  key: ValueKey('loot-$lootId'),
-                  linkKey: lootId,
-                ),
-              ),
+              GameObjectTemplateAddonView(gameObjectId: entry ?? 0),
+              _scrollable(GameObjectQuestItemView(gameObjectId: entry ?? 0)),
+              _scrollable(GameObjectLootTemplateView(linkKey: lootId)),
             ],
             disabledIndexes: GameObjectTemplateDetailPage.disabledTabIndexes(
               key,

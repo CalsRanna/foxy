@@ -63,7 +63,7 @@ class _AchievementListPageState extends State<AchievementListPage>
     );
     var titleInput = FoxyStringInput(
       controller: viewModel.titleController,
-      placeholder: '标题',
+      placeholder: '标题（Title_lang_zhCN）',
       onSubmitted: (_) => viewModel.search(),
     );
     var searchButton = ShadButton(

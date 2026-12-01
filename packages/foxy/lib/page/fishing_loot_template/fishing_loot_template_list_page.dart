@@ -63,12 +63,12 @@ class _FishingLootTemplateListPageState
   Widget _buildFilter() {
     final entryInput = FoxyStringInput(
       controller: viewModel.entryController,
-      placeholder: 'Entry',
+      placeholder: '模板编号（Entry）',
       onSubmitted: (_) => viewModel.search(),
     );
     final nameInput = FoxyStringInput(
       controller: viewModel.nameController,
-      placeholder: 'Item',
+      placeholder: '物品编号（Item）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

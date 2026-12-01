@@ -61,12 +61,12 @@ class _BroadcastTextListPageState extends State<BroadcastTextListPage>
   Widget _buildFilter() {
     final idInput = FoxyStringInput(
       controller: viewModel.idController,
-      placeholder: 'ID',
+      placeholder: '编号（ID）',
       onSubmitted: (_) => viewModel.search(),
     );
     final textInput = FoxyStringInput(
       controller: viewModel.textController,
-      placeholder: 'MaleText / FemaleText',
+      placeholder: '文本（MaleText / FemaleText）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

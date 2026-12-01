@@ -2373,25 +2373,24 @@ class NpcTextListRoute extends _i103.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i65.PageTextDetailPage]
-class RouteTextDetailRoute
-    extends _i103.PageRouteInfo<RouteTextDetailRouteArgs> {
-  RouteTextDetailRoute({
+class PageTextDetailRoute extends _i103.PageRouteInfo<PageTextDetailRouteArgs> {
+  PageTextDetailRoute({
     _i104.Key? key,
     int? pageTextKey,
     List<_i103.PageRouteInfo>? children,
   }) : super(
-         RouteTextDetailRoute.name,
-         args: RouteTextDetailRouteArgs(key: key, pageTextKey: pageTextKey),
+         PageTextDetailRoute.name,
+         args: PageTextDetailRouteArgs(key: key, pageTextKey: pageTextKey),
          initialChildren: children,
        );
 
-  static const String name = 'RouteTextDetailRoute';
+  static const String name = 'PageTextDetailRoute';
 
   static _i103.PageInfo page = _i103.PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<RouteTextDetailRouteArgs>(
-        orElse: () => const RouteTextDetailRouteArgs(),
+      final args = data.argsAs<PageTextDetailRouteArgs>(
+        orElse: () => const PageTextDetailRouteArgs(),
       );
       return _i65.PageTextDetailPage(
         key: args.key,
@@ -2401,8 +2400,8 @@ class RouteTextDetailRoute
   );
 }
 
-class RouteTextDetailRouteArgs {
-  const RouteTextDetailRouteArgs({this.key, this.pageTextKey});
+class PageTextDetailRouteArgs {
+  const PageTextDetailRouteArgs({this.key, this.pageTextKey});
 
   final _i104.Key? key;
 
@@ -2410,13 +2409,13 @@ class RouteTextDetailRouteArgs {
 
   @override
   String toString() {
-    return 'RouteTextDetailRouteArgs{key: $key, pageTextKey: $pageTextKey}';
+    return 'PageTextDetailRouteArgs{key: $key, pageTextKey: $pageTextKey}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    if (other is! RouteTextDetailRouteArgs) return false;
+    if (other is! PageTextDetailRouteArgs) return false;
     return key == other.key && pageTextKey == other.pageTextKey;
   }
 
@@ -2426,11 +2425,11 @@ class RouteTextDetailRouteArgs {
 
 /// generated route for
 /// [_i66.PageTextListPage]
-class RouteTextListRoute extends _i103.PageRouteInfo<void> {
-  const RouteTextListRoute({List<_i103.PageRouteInfo>? children})
-    : super(RouteTextListRoute.name, initialChildren: children);
+class PageTextListRoute extends _i103.PageRouteInfo<void> {
+  const PageTextListRoute({List<_i103.PageRouteInfo>? children})
+    : super(PageTextListRoute.name, initialChildren: children);
 
-  static const String name = 'RouteTextListRoute';
+  static const String name = 'PageTextListRoute';
 
   static _i103.PageInfo page = _i103.PageInfo(
     name,

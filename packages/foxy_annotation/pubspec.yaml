@@ -1,5 +1,5 @@
 name: foxy_annotation
-description: "Foxy 代码生成的注解定义(Entity / Repository / ViewModel)。"
+description: "Foxy 代码生成的注解定义（Entity / Repository / ViewModel / Semantics）。"
 publish_to: none
 
 environment:

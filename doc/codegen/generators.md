@@ -287,8 +287,8 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 
 ## 8. Builder 与 `build.yaml` 的接线
 
-- `build.yaml`:`generate_for` 限定三个 Builder 的输入范围(`lib/entity/**_entity.dart` 等),三个 Builder 的 `build_extensions` 都映射到同名 `.g.dart`(`build_to: cache` + `applies_builders: source_gen:combining_builder`,由 combining builder 汇总)。
-- `builder.dart`:SharedPartBuilder 的 part 名(第二个参数)是 `foxy_entity` / `foxy_repository` / `foxy_view_model`;生成器列表按名排序(见顶部表)。
+- `build.yaml`：`generate_for` 限定四个 Builder 的输入范围（`lib/entity/**_entity.dart`、`lib/repository/**_repository.dart`、`lib/view_model/**_view_model.dart`、`lib/constant/agent_field_semantics.dart`），四个 Builder 的 `build_extensions` 都映射到同名 `.g.dart`（`build_to: cache` + `applies_builders: source_gen:combining_builder`，由 combining builder 汇总）。
+- `builder.dart`：SharedPartBuilder 的 part 名（第二个参数）是 `foxy_entity` / `foxy_repository` / `foxy_view_model` / `foxy_semantics`；生成器列表按名排序（见顶部表）。
 - **为什么 Filter 生成器排在 Repository 前**:part 顶层遵循「Sort Members」,公开 class(Filter)在前、私有 mixin(Repository)在后。
 
 ## 9. 各生成器产物速查(以 `CurrencyType` 为例)

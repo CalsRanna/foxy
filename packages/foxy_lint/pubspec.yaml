@@ -1,5 +1,5 @@
 name: foxy_lint
-description: "Foxy 的 analyzer 插件 — 项目专属 lint 规则(官方 analyzer 插件系统, Dart 3.10+)。"
+description: "Foxy 的 analyzer 插件 — 项目专属 lint 规则（官方 analyzer 插件系统，Dart 3.10+）。"
 version: 0.1.0
 publish_to: none
 
@@ -17,6 +17,7 @@ dependencies:
 
 dev_dependencies:
   analyzer_testing: ^0.3.2
+  lints: ^6.0.0
   test: ^1.30.0
   test_reflective_loader: ^0.6.0
   yaml: ^3.1.3

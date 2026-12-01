@@ -60,17 +60,17 @@ class _GameTeleListPageState extends State<GameTeleListPage>
   Widget _buildFilter() {
     final idInput = FoxyStringInput(
       controller: viewModel.idController,
-      placeholder: 'id',
+      placeholder: '编号（id）',
       onSubmitted: (_) => viewModel.search(),
     );
     final nameInput = FoxyStringInput(
       controller: viewModel.nameController,
-      placeholder: 'name',
+      placeholder: '名称（name）',
       onSubmitted: (_) => viewModel.search(),
     );
     final mapInput = FoxyStringInput(
       controller: viewModel.mapController,
-      placeholder: 'map',
+      placeholder: '地图编号（map）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

@@ -66,6 +66,20 @@ class SpellEntity {}
 ''');
   }
 
+  void test_filterAnnotation_inEntityFile_reports() async {
+    await assertDiagnostics(
+      r'''
+class FoxyFilter {
+  const FoxyFilter();
+}
+
+@FoxyFilter()
+class SpellRepository {}
+''',
+      [lint(44, 38)],
+    );
+  }
+
   void test_repositoryAnnotation_inEntityFile_reports() async {
     await assertDiagnostics(
       r'''

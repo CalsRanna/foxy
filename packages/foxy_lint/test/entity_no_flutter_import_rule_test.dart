@@ -71,6 +71,15 @@ Future<void> f() async {}
 ''');
   }
 
+  void test_shadcnUiImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:shadcn_ui/shadcn_ui.dart';
+''',
+      [lint(0, 42), error(_uriDoesNotExist(), 7, 34)],
+    );
+  }
+
   void test_signalsFlutterImport_reports() async {
     await assertDiagnostics(
       r'''

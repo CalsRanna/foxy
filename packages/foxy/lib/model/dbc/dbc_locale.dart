@@ -181,7 +181,6 @@ extension DbcLocaleFieldValueListX on List<DbcLocaleFieldValue> {
 
   String valueOf(String code) {
     // Runtime-value lookup over the loaded rows, not a field expansion.
-    // ignore: foxy_lint/no_collection_loops
     for (final item in this) {
       if (item.locale.code == code) return item.value;
     }

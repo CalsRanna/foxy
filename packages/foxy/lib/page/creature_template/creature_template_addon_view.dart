@@ -147,7 +147,7 @@ class _CreatureTemplateAddonViewState extends State<CreatureTemplateAddonView>
                           label: '光环列表',
                           child: FoxyStringInput(
                             controller: viewModel.aurasController,
-                            placeholder: '以空格分隔的法术 ID',
+                            placeholder: 'auras',
                           ),
                         ),
                       ),

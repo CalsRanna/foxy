@@ -62,7 +62,7 @@ class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
       currentValue = widget.controller.collect();
     } catch (error) {
       if (!mounted) return;
-      DialogUtil.instance.error(FoxyExceptions.message(error));
+      DialogUtil.instance.error('输入错误：${FoxyExceptions.message(error)}');
       return;
     }
     if (!mounted) return;
@@ -338,7 +338,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
         _userSelected = false;
       });
       DialogUtil.instance.error(
-        '${_source.errorLabel}: ${FoxyExceptions.message(e)}',
+        '${_source.errorLabel}：${FoxyExceptions.message(e)}',
       );
     }
   }

@@ -50,24 +50,9 @@ class _ItemTemplateDetailPageState extends State<ItemTemplateDetailPage> {
                 key: ValueKey('main-$key'),
                 viewModel: viewModel,
               ),
-              _scrollable(
-                ItemLootTemplateView(
-                  key: ValueKey('loot-$entry'),
-                  linkKey: entry,
-                ),
-              ),
-              _scrollable(
-                ProspectingLootTemplateView(
-                  key: ValueKey('prospecting-$entry'),
-                  linkKey: entry,
-                ),
-              ),
-              _scrollable(
-                MillingLootTemplateView(
-                  key: ValueKey('milling-$entry'),
-                  linkKey: entry,
-                ),
-              ),
+              _scrollable(ItemLootTemplateView(linkKey: entry)),
+              _scrollable(ProspectingLootTemplateView(linkKey: entry)),
+              _scrollable(MillingLootTemplateView(linkKey: entry)),
             ],
             disabledIndexes: ItemTemplateDetailPage.disabledTabIndexes(
               key,

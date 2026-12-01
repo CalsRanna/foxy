@@ -51,7 +51,7 @@ foxy/
 
 ## 架构概览
 
-核心设计:**注解声明 + 代码生成**。手写代码只通过 `@Foxy*` 注解声明"表是什么",机械样板(列表行 DTO、完整实体、仓库 CRUD、表单控制器、ViewModel 信号)由三个 build_runner builder 生成到 `.g.dart` part 文件,手写类通过 `with` 混入生成的 mixin。
+核心设计：**注解声明 + 代码生成**。手写代码只通过 `@Foxy*` 注解声明「表是什么」，机械样板（列表行 DTO、完整实体、仓库 CRUD、表单控制器、ViewModel 信号与 Agent 字段语义注册表）由四个 build_runner builder 生成到 `.g.dart` part 文件，手写类通过 `with` 混入生成的 mixin。
 
 ```
 Page (SignalBuilder 订阅) ──► ViewModel (signals + 表单控制器) ──► UseCase / Repository ──► MySQL
@@ -218,7 +218,7 @@ client_setup_skipped: true
 - **game_data 测试**(`test/game_data/`):实体、仓储和 DBC 表映射对游戏定义的使用,纯内存运行。
 - **database_editing 测试**(`test/database_editing/`):复合主键值语义、编辑流程、查询构建行为,纯内存运行。
 - **identity 测试**(`test/identity/`):身份/状态保持语义(活动日志 ID、locale 草稿、路由面包屑)。
-- **分层测试**(`test/constant/`、`test/model/`、`test/infrastructure/`、`test/repository/`、`test/use_case/`、`test/view_model/`、`test/page/`、`test/widget/`):目录与被测代码对应,覆盖常量、更新服务、DBC 数据库同步与 MPQ 导出编排、表单控制器、业务流程及界面交互。
+- **分层测试**（`test/constant/`、`test/exception/`、`test/infrastructure/`、`test/repository/`、`test/router/`、`test/theme/`、`test/use_case/`、`test/view_model/`、`test/page/`、`test/widget/`）：目录与被测代码对应，覆盖常量、异常映射、更新服务、DBC 数据库同步与 MPQ 导出编排、表单控制器、业务流程及界面交互。
 - **依赖边界测试**(`test/architecture/`):检查基础设施、数据模型、仓储、业务流程和界面状态的依赖方向,避免文件再次进入错误的层。
 - **生成产物行为测试**(`test/codegen/`):真实生成代码的实体序列化、主键状态与列表刷新行为。
 - **集成测试**（`test/integration/`，标签 `integration`）。使用真实 MySQL 验证建库与迁移、仓储读写、DBC 导入导出往返，以及博学者的统计与引用展开。默认跳过。本地可先运行 `docker run -d --rm -p 127.0.0.1:3307:3306 -e MYSQL_ROOT_PASSWORD=foxy mysql:8.0` 创建一次性实例，待 MySQL 就绪后执行 `flutter test --tags integration --run-skipped -j 1`。重建 `foxy` 库和替换 `foxy.dbc_*` 表的用例分别通过 `FOXY_TEST_MYSQL_ALLOW_DROP=1`、`FOXY_TEST_MYSQL_ALLOW_DBC_WRITE=1` 在一次性实例上启用。
@@ -239,7 +239,7 @@ client_setup_skipped: true
 
 如需重跑发布，可删除该 tag 后重新推送。同一 tag 的新任务会取消仍在进行的发布任务。
 
-`.github/workflows/ci.yml` 在推送到 `main` 或发起指向 `main` 的 PR 时运行。Windows 作业对应用、组件、游戏定义和游戏文件包运行分析和测试，并以 `dart test -j 1` 执行生成器和 lint 测试。Linux 作业在 MySQL 8 容器上运行数据库集成测试。
+`.github/workflows/ci.yml` 在推送到 `main` 或发起指向 `main` 的 PR 时运行。Windows 作业对整个工作区运行格式检查与 `dart analyze`，对应用、组件、助手核心、游戏定义和游戏文件包运行测试，并以 `dart test -j 1` 执行生成器和 lint 测试。Linux 作业在 MySQL 8 容器上运行数据库集成测试。
 
 更新入口为 `releases/latest/download/latest.yaml`。进入工作台时会自动检查，检查成功后至少间隔 24 小时。也可在「设置 → 关于 Foxy」手动检查。
 

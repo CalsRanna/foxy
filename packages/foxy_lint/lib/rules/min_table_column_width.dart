@@ -60,8 +60,12 @@ class _ColumnWidthVisitor extends SimpleAstVisitor<void> {
       if (argument is! NamedArgument) continue;
       if (argument.name.lexeme != 'width') continue;
       final value = argument.argumentExpression;
-      if (value is! IntegerLiteral) continue;
-      final width = value.value;
+      final num? width = switch (value) {
+        IntegerLiteral(:final value) => value,
+        DoubleLiteral(:final value) => value,
+        _ => null,
+      };
+      if (value is! IntegerLiteral && value is! DoubleLiteral) continue;
       if (width == null || width < _minWidth) {
         rule.reportAtNode(argument);
       }

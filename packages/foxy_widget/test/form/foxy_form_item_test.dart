@@ -23,6 +23,7 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
+            // ignore: foxy_lint/max_form_item_label_width
             body: FoxyFormItem(label: '一二三四五六七', child: SizedBox()),
           ),
         ),

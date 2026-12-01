@@ -60,12 +60,12 @@ class _SpellGroupListPageState extends State<SpellGroupListPage>
   Widget _buildFilter() {
     final groupIdInput = FoxyStringInput(
       controller: viewModel.groupIdController,
-      placeholder: 'group_id',
+      placeholder: '分组编号（group_id）',
       onSubmitted: (_) => viewModel.search(),
     );
     final descriptionInput = FoxyStringInput(
       controller: viewModel.descriptionController,
-      placeholder: 'description',
+      placeholder: '描述（description）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

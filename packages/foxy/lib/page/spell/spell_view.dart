@@ -1887,7 +1887,7 @@ class _MiscValueInputState extends State<_MiscValueInput> {
         title: widget.title,
         controller: _enumController!,
         options: (widget.options! as _MiscValueEnumPicker).items,
-        placeholder: '选择...',
+        placeholder: 'MiscValue',
       );
     }
     if (widget.options is _MiscValueEntityPicker) {

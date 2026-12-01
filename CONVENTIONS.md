@@ -4,11 +4,11 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 
 ## 1. 语言与文案
 
-- 代码注释一律英文（`//`、`///`、yaml `#`）。CI 的 `foxy_lint` 测试会拦截 Dart 和 YAML 注释中的汉字与中文标点。
+- 代码注释一律英文（`//`、`///`、yaml `#`）。CI 的 `foxy_lint` 测试会拦截 Dart 和 YAML 注释以及测试描述（`test`/`testWidgets`/`testGoldens`/`group`）中的汉字与中文标点。
 - UI 文案、文档（README / AGENTS / CONVENTIONS / doc）用中文。
-- 技术日志和内部诊断消息一律英文，包括代码生成的日志与命令行工具的诊断输出。
+- 技术日志和内部诊断消息一律英文，包括代码生成的日志、测试断言诊断消息与命令行工具的诊断输出。
 - 异常消息一律英文 —— 由 lint `no_chinese_throw` 强制。
-- 导入统一 `package:` 绝对路径，禁止相对导入（`always_use_package_imports`，在 `packages/foxy/analysis_options.yaml` 开启）。
+- `lib/` 导入统一 `package:` 绝对路径，禁止相对导入（`always_use_package_imports`，在工作区根 `analysis_options.yaml` 开启并由全部 8 个成员包继承；`test/` 目录下引入同目录私有测试辅助文件不受此限）。
 - 提交信息 `type(scope): description`，描述用英文，如 `feat(codegen): add parent-key query layer`；主干分支 `main`。
 
 ## 2. 命名与结构
@@ -18,7 +18,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 类名 ↔ 文件名 snake_case：`XxxEntity` ↔ `xxx_entity.dart`，`XxxRepository` ↔ `xxx_repository.dart`，`XxxViewModel` ↔ `xxx_view_model.dart`；列表行 DTO 为 `BriefXxxEntity`。
 - 生成的方法名固定：`getBriefXxx` / `countXxx` / `getXxx` / `storeXxx` / `updateXxx` / `destroyXxx` / `createXxx` / `copyXxx`；过滤器类为 `XxxFilter`。
 - 手写类必须 `part 'xxx.g.dart';` + `with _XxxMixin`，实体还需保留委托工厂 `factory Xxx.fromJson(...) => _XxxMixin.fromJson(...);`（三件套缺一，构建期报错定位到元素）。
-- 生成器只处理固定 glob（`packages/foxy/build.yaml` 的 `generate_for`）：`lib/entity/**_entity.dart`、`lib/repository/**_repository.dart`、`lib/view_model/**_view_model.dart`。注解类放到不匹配的文件里会被**静默跳过**。
+- 生成器只处理固定 glob（`packages/foxy/build.yaml` 的 `generate_for`）：`lib/entity/**_entity.dart`、`lib/repository/**_repository.dart`、`lib/view_model/**_view_model.dart`、`lib/constant/agent_field_semantics.dart`。注解类放到不匹配的文件里会被**静默跳过**。
 - 物理列名只在 `@FoxyFullField('column')` 出现一次，其余从 Entity 派生。
 
 手写支撑代码按职责放置：
@@ -29,7 +29,8 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - `foxy_widget` 的 Dart 文件名以 `foxy_` 开头，类名以 `Foxy` 开头；私有类使用 `_Foxy` 前缀，测试文件和测试辅助类遵守同样约定。
 - `foxy_game_definition` 是纯 Dart 游戏定义包，放枚举、标志位、数值范围和动态参数元数据，以及 `FlagItem`、`IntegerFieldSpec` 等基础类型；实现平铺在 `lib/src/`。不依赖 Flutter、其他 Foxy 包、数据库或应用状态。入口为 `package:foxy_game_definition/foxy_game_definition.dart`，禁止跨包导入 `src/`。组件渲染和引用对象查询由应用负责；DBC 表映射、多语言字段注册及本地化模型留在 `foxy`。
 - `foxy_game_file` 是纯 Dart 包，放 DBC 文件读取、写入、头校验、复制替换，MPQ 读取、打包、图标提取及路径规则；实现平铺在 `lib/src/`。不依赖 Flutter、`foxy_widget`、应用配置、数据库、仓储、路由或状态。入口为 `package:foxy_game_file/foxy_game_file.dart`，禁止跨包导入 `src/`。DBC 记录保留原文件行索引；数据库表映射、SQL、暂存表切换和任务编排由 `foxy` 负责。BLP 解码与显示由 `foxy_widget` 负责。
-- 应用的 `widget/` 保留依赖字段控制器、业务或平台服务的组件，按 `form/`、`picker/`、`dialog/`、`directory/`、`update/`、`window/`、`feature/` 归类；`widget/table/` 保留页面的 badge 折叠布局计算；业务仓储到选择器的适配集中在 `widget/picker/delegate/`，选择器的数据协议放 `model/`。
+- `foxy_agent` 是纯 Dart 包，放 Responses 流式客户端、会话状态与内置只读工具；入口为 `package:foxy_agent/foxy_agent.dart`，禁止跨包导入 `src/`。应用侧的 MySQL 只读数据源、表目录及语义查询放 `use_case/agent/`，会话存储放 `infrastructure/agent/`，对话界面放 `page/agent/`，字段语义注册表放 `constant/agent_field_semantics.dart`。
+- 应用的 `widget/` 保留依赖字段控制器、业务或平台服务的组件，按 `form/`、`picker/`、`dialog/`、`directory/`、`update/`、`window/`、`feature/` 归类；`widget/table/` 保留页面的 badge 折叠布局计算；业务仓储到选择器的适配集中在 `widget/picker/delegate/`（其中 `foxy_locale_picker_delegates.dart` 豁免调用 `use_case/locale/apply_database_locale_changes_use_case.dart` 协调事务与活动日志），选择器的数据协议放 `model/`。
 - 只服务一个页面模块的组件和显示辅助函数放 `page/<module>/`；仪表盘卡片放 `page/dashboard/component/`，首次引导与启动提醒放 `page/scaffold/`。应用主题与路由外壳 `FoxyApp` 和 `main.dart` 同处 `lib/` 根目录，显示配色放 `theme/`。
 - `infrastructure/` 放数据库、文件与平台服务；数据库连接、事务和迁移统一放 `infrastructure/database/`，DBC 与 MPQ worker 分别放 `infrastructure/dbc/`、`infrastructure/mpq/`。
 - `infrastructure/` 不依赖仓储或业务流程；组合仓储的 DBC 导出注册表与查询偏好放 `repository/`，技术日志输出留在 `infrastructure/logging/`。
@@ -51,24 +52,28 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 插件由**分析服务器**加载：从 Dart 3.10 / Flutter 3.38 起，`flutter analyze` / `dart analyze` CLI 也会执行插件（CLI 内部会启动分析服务器），因此 CI 的 analyze 关卡同样覆盖这些规则。
 - 每次分析服务器启动时，插件管理器都会在 `~/.dartServer/.plugin_manager/<hash>/` 的合成包里执行 `dart pub upgrade` 解析插件依赖，这需要能访问 pub；解析失败时 CLI 会打印 `An error occurred while executing an analyzer plugin ...` 并跳过插件继续分析，结果里就看不到这些规则。
 - 规则同时由自身测试（`packages/foxy_lint/test/`，官方 `analyzer_testing` 框架）端到端保证。
-- 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中声明（路径相对该文件解析，成员包通过 `include:` 继承，见 dart-lang/sdk#61477）。
+- 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 8 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。
 
-已启用的规则：
+已启用的 14 条规则：
 
 | 规则 | 含义 |
 | --- | --- |
+| `annotation_file_mismatch` | `@Foxy*` 注解类必须位于对应生成器扫描的文件后缀中 |
+| `avoid_top_level_declarations` | 应用与数据/UI 包 `lib/` 禁止顶层变量与函数（`main` 和 `run*Worker` 除外；工具包与 `foxy_agent` 豁免） |
+| `class_file_name_match` | 类名与所在文件名 snake_case 保持一致 |
 | `entity_scalar_only` | Entity 只含标量字段（无 `List`/`Map`/`Set`） |
-| `entity_no_flutter_import` | Entity 层禁止 import Flutter / UI 包 |
+| `entity_no_flutter_import` | Entity 层禁止 import Flutter / UI 包（含 `shadcn_ui`、`lucide_icons_flutter`） |
 | `repository_no_save` | Repository 不得暴露裸 `save*`，改用生成的 store/update/destroy |
 | `view_model_no_router_facade` | ViewModel 不得触碰路由 |
 | `no_collection_loops` | 禁止手写 `List.generate` / `for-in` 集合循环，改用 `map/where/...` |
 | `no_flex_in_view` | View 文件禁止 `flex:` 具名参数，等间距用 `Expanded` |
 | `no_readonly_in_view` | View 文件禁止 `readOnly: true`（字段一律可编辑） |
 | `no_chinese_throw` | 异常消息必须英文 |
+| `no_k_prefixed_static_member` | 禁止 `k` 前缀静态常量成员命名 |
 | `max_form_item_label_width` | `FoxyFormItem` 的 `label` 宽度不超过 6 个汉字（12 单位） |
-| `min_table_column_width` | 表格列宽至少 120 |
+| `min_table_column_width` | 表格列宽至少 120（含整数与浮点字面量） |
 
-规则一律以 warning 规则注册（`registerWarningRule`），**默认开启**；`diagnostics:` 主要用于开启 lint 规则，也可用 `<rule>: false` 关闭 warning 规则。未写入 `diagnostics` 的 4 条因此也是开启状态：`annotation_file_mismatch`、`class_file_name_match`（等价检查由生成器 reader 在构建期完成）、`avoid_top_level_declarations`、`no_k_prefixed_static_member`；要关闭需显式写 `false`。
+规则一律以 warning 规则注册（`registerWarningRule`），**默认开启**；要关闭某条规则需在根 `analysis_options.yaml` 的 `diagnostics:` 中显式写 `<rule>: false`。
 
 ## 5. 错误处理
 
@@ -87,7 +92,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
   - **对话框 footer**：按钮一律放 `ShadDialog.actions`（`FoxyFormDialog` 的 `actions:` 参数），不要写在 `child` 末尾——后者会随内容滚动、长表单要滚到底才看得见。子表增删改用 `FoxyFormDialog.saveActions(...)`：取消在左、主操作在右，保存失败走阻塞错误模态、成功 toast 后关闭；不要在 view 里自己拼 try/catch/pop。文案：新增态「保存」、编辑态「更新」；进行中态禁用主按钮并在面板里给出「取消 XX」。`test/widget/dialog/foxy_form_dialog_test.dart` 会递归检查 `lib/page` 拦回退。
   - **间距**：新代码统一用 Row/Column 的 `spacing:` 参数；`SizedBox` 只做固定尺寸，不做元素间距。
   - **空态文案**：列表/表格统一"暂无数据"（`FoxyDataTable` 内置）；其他场景按语境自定，不必强行统一。
-  - **控件映射**：数字 → `FoxyNumberInput`；文本 → `FoxyStringInput`；可空 → `FoxyNullableStringInput`；枚举 → `FoxyEnumPicker`（title 必填，placeholder 传字符串）；位标志 → `FoxyFlagPicker`；引用 → `FoxyEntityPicker`；本地化 → `FoxyLocalePicker`。placeholder 一律英文列名。
+  - **控件映射**：数字 → `FoxyNumberInput`；文本 → `FoxyStringInput`；可空 → `FoxyNullableStringInput`；枚举 → `FoxyEnumPicker`（title 必填，placeholder 传字符串）；位标志 → `FoxyFlagPicker`；引用 → `FoxyEntityPicker`；本地化 → `FoxyLocalePicker`。详情表单 `placeholder` 一律英文列名，列表页筛选框统一使用 `中文（column）` 格式。
   - **枚举字段**：控制器用 `EnumFieldController<T>`，生成器注解用 `enums`；动态整数枚举用 `IntegerEnumFieldSpec<R>`、`IntegerFieldEditor.enumValue` 和 `IntFieldControllerGroup.enumController`。Enum 表示有限候选值，支持 `int` / `String`，不要求 Dart `enum` 类型。选择器只在确认或双击时写回，取消保留原值；控制器的空值与 fallback 规则见 [字段控制器说明](doc/codegen/usage.md#枚举字段与动态编辑器)。
   - **详情页响应式两模式并存，均正确**：大模块在详情页层 `SignalBuilder` 包 `FoxyTab` + 主视图 `ValueKey('main-$key')` + `disabledTabIndexes`；小模块在视图内 per-field `SignalBuilder`。新模块按规模选择，不必改造存量。
   - **子表 linkKey 变化**：新代码统一在 `didUpdateWidget` 里调 `viewModel.setLinkKey(...)`（比依赖父页 ValueKey 重建更精确）。
@@ -109,9 +114,11 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
   - 游戏数据测试（`test/game_data/`）：实体、仓储、DBC 表映射和列布局对游戏定义的使用，纯内存。
   - 编辑语义测试（`test/database_editing/`）：键值语义、编辑流程、查询构建，纯内存。
   - 身份保持测试（`test/identity/`）：活动日志行 ID、locale 草稿 vs 原值、路由面包屑。
-  - 分层测试（`test/constant/`、`test/model/`、`test/infrastructure/`、`test/repository/`、`test/use_case/`、`test/view_model/`、`test/page/`、`test/widget/`）：按被测代码的位置组织；页面测试按模块细分，跨页面编辑行为放 `test/page/`。
-  - 依赖边界测试（`test/architecture/`）：检查各层允许的依赖，防止基础设施引用业务层、数据模型引用 UI、ViewModel 引用页面或组件。
+  - 分层测试（`test/constant/`、`test/exception/`、`test/infrastructure/`、`test/repository/`、`test/router/`、`test/theme/`、`test/use_case/`、`test/view_model/`、`test/page/`、`test/widget/`）：按被测代码的位置组织；页面测试按模块细分，跨页面编辑行为放 `test/page/`。
+  - 依赖边界测试（`test/architecture/`）：检查各层与根入口允许的依赖，防止基础设施引用业务层、数据模型引用 UI、ViewModel 引用页面或组件、以及跨包导入私有 `src/`。
   - 真实生成产物行为测试（`test/codegen/`）：实体序列化、主键状态与列表刷新；生成器本身的单测仍放 `packages/foxy_generator/test/`。
+  - 助手核心测试（`packages/foxy_agent/test/`）：通过公开入口及协议单测验证 Responses 流式协议、只读工具、统计与引用展开，使用纯 Dart 的 `dart test` 运行。
+  - Lint 规则测试（`packages/foxy_lint/test/`）：通过 `analyzer_testing` 框架验证全部自定义规则与仓库注释语言约束，使用 `dart test -j 1` 运行。
   - 组件测试（`packages/foxy_widget/test/`）：使用公开入口测试组件、图片缓存与显示；内部 BLP 解码器在同包测试中直接导入，BLP/PNG fixture 随包放置。应用工作流测试保留自身所需的 fixture。
   - 游戏文件测试（`packages/foxy_game_file/test/`）：通过公开入口测试 DBC 读写与文件校验、MPQ 打包读取和图标提取，使用纯 Dart 的 `dart test` 运行。
   - 游戏定义测试（`packages/foxy_game_definition/test/`）：通过公开入口验证枚举、标志位、参数定义和标签展开，使用纯 Dart 的 `dart test` 运行。

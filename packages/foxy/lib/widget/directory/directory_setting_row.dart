@@ -1,5 +1,6 @@
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/model/directory_config_target.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/view_model/setup_status_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
@@ -7,71 +8,7 @@ import 'package:foxy/widget/dialog/setting_dialog_shell.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
-/// Directory-config targets: client directory / server directory.
-///
-/// Centralizes the mapping of both config items to
-/// [SetupStatusViewModel] (path/completeness/error/save), shared by the
-/// settings-page config rows and setup-wizard steps 1/2.
-enum DirectoryConfigTarget {
-  clientDir(
-    title: '客户端目录',
-    description:
-        '魔兽客户端根目录（含 Data 目录及其语言归档），用于从 MPQ 归档提取游戏图标。'
-        '保存时自动检测 MPQ 归档所在位置。',
-  ),
-  serverDir(
-    title: '服务端目录',
-    description:
-        '服务端根目录（如 AzerothCore）。保存时自动在其中搜索 DBC 文件所在目录，'
-        '用于导入/导出 DBC 数据到 foxy 库。',
-  );
-
-  static const groupLabel = '目录设置';
-
-  final String title;
-  final String description;
-
-  const DirectoryConfigTarget({required this.title, required this.description});
-
-  void clearError(SetupStatusViewModel vm) {
-    if (this == clientDir) {
-      vm.clientDirError.value = null;
-    } else {
-      vm.serverDirError.value = null;
-    }
-  }
-
-  bool configuredOf(SetupStatusViewModel vm) =>
-      this == clientDir ? vm.isClientDirConfigured : vm.isServerDirConfigured;
-
-  String? errorOf(SetupStatusViewModel vm) =>
-      this == clientDir ? vm.clientDirError.value : vm.serverDirError.value;
-
-  String? pathOf(SetupStatusViewModel vm) =>
-      this == clientDir ? vm.clientDir.value : vm.serverDir.value;
-
-  Future<bool> save(
-    BuildContext context,
-    SetupStatusViewModel vm,
-    String path,
-  ) async {
-    try {
-      final saved = await (this == clientDir
-          ? vm.saveClientDir(path)
-          : vm.saveServerDir(path));
-      if (!saved && context.mounted) {
-        final error = errorOf(vm);
-        if (error != null) DialogUtil.instance.error(error);
-      }
-      return saved;
-    } catch (error) {
-      if (context.mounted) {
-        DialogUtil.instance.error('保存目录失败：${FoxyExceptions.message(error)}');
-      }
-      return false;
-    }
-  }
-}
+export 'package:foxy/model/directory_config_target.dart';
 
 /// Directory-path input and browse form for setup wizard steps 1/2.
 class DirectoryPathForm extends StatefulWidget {
@@ -241,6 +178,54 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
       }
     } finally {
       if (mounted) setState(() => _selecting = false);
+    }
+  }
+}
+
+/// UI/ViewModel binding helpers for [DirectoryConfigTarget].
+extension DirectoryConfigTargetBehavior on DirectoryConfigTarget {
+  void clearError(SetupStatusViewModel vm) {
+    if (this == DirectoryConfigTarget.clientDir) {
+      vm.clientDirError.value = null;
+    } else {
+      vm.serverDirError.value = null;
+    }
+  }
+
+  bool configuredOf(SetupStatusViewModel vm) =>
+      this == DirectoryConfigTarget.clientDir
+      ? vm.isClientDirConfigured
+      : vm.isServerDirConfigured;
+
+  String? errorOf(SetupStatusViewModel vm) =>
+      this == DirectoryConfigTarget.clientDir
+      ? vm.clientDirError.value
+      : vm.serverDirError.value;
+
+  String? pathOf(SetupStatusViewModel vm) =>
+      this == DirectoryConfigTarget.clientDir
+      ? vm.clientDir.value
+      : vm.serverDir.value;
+
+  Future<bool> save(
+    BuildContext context,
+    SetupStatusViewModel vm,
+    String path,
+  ) async {
+    try {
+      final saved = await (this == DirectoryConfigTarget.clientDir
+          ? vm.saveClientDir(path)
+          : vm.saveServerDir(path));
+      if (!saved && context.mounted) {
+        final error = errorOf(vm);
+        if (error != null) DialogUtil.instance.error(error);
+      }
+      return saved;
+    } catch (error) {
+      if (context.mounted) {
+        DialogUtil.instance.error('保存目录失败：${FoxyExceptions.message(error)}');
+      }
+      return false;
     }
   }
 }

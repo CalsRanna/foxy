@@ -257,7 +257,7 @@ void main() {
       expect(
         result.skipped + result.extracted + result.failed,
         1,
-        reason: '取消后不再继续提取',
+        reason: 'extraction must stop after cancellation',
       );
     });
 

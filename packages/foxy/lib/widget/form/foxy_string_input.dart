@@ -10,6 +10,8 @@ class FoxyStringInput extends StatelessWidget {
   final StringFieldController controller;
   final String? placeholder;
   final bool obscureText;
+  final bool enabled;
+  final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
 
   /// Maximum input length (aligned with the target column width); null =
@@ -23,7 +25,9 @@ class FoxyStringInput extends StatelessWidget {
     required this.controller,
     this.placeholder,
     this.obscureText = false,
+    this.enabled = true,
     this.maxLength,
+    this.onChanged,
     this.onSubmitted,
   });
 
@@ -36,8 +40,10 @@ class FoxyStringInput extends StatelessWidget {
         controller: textController,
         placeholder: Text(placeholder ?? ''),
         obscureText: obscureText,
+        enabled: enabled,
         maxLength: maxLength,
         textInputAction: onSubmitted != null ? TextInputAction.search : null,
+        onChanged: onChanged,
         onSubmitted: onSubmitted,
       );
     }
@@ -49,16 +55,21 @@ class FoxyStringInput extends StatelessWidget {
         return ShadInput(
           controller: textController,
           placeholder: Text(placeholder ?? ''),
+          enabled: enabled,
           maxLength: maxLength,
           textInputAction: TextInputAction.search,
+          onChanged: onChanged,
           onSubmitted: onSubmitted,
-          trailing: value.text.isEmpty
+          trailing: value.text.isEmpty || !enabled
               ? null
               : ShadButton.ghost(
                   height: 20,
                   width: 20,
                   padding: EdgeInsets.zero,
-                  onPressed: textController.clear,
+                  onPressed: () {
+                    textController.clear();
+                    onChanged?.call('');
+                  },
                   child: Icon(
                     LucideIcons.x,
                     size: 12,

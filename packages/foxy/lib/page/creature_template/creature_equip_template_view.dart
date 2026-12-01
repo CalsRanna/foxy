@@ -68,6 +68,7 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 16,
         children: [
           Row(
             spacing: 8,
@@ -102,7 +103,6 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [

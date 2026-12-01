@@ -1,15 +1,6 @@
 analyzer:
   exclude:
     - build/**
-    - android/**
-    - ios/**
-    - web/**
-    - windows/**
-    - macos/**
-    - linux/**
-include: package:lints/recommended.yaml
-
-linter:
-  rules:
-    # Use absolute package: imports instead of relative imports.
-    always_use_package_imports: true
+include:
+  - ../../analysis_options.yaml
+  - package:lints/recommended.yaml

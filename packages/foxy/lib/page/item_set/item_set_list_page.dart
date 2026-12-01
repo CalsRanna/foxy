@@ -63,7 +63,7 @@ class _ItemSetListPageState extends State<ItemSetListPage>
     );
     var nameInput = FoxyStringInput(
       controller: viewModel.nameController,
-      placeholder: '名称',
+      placeholder: '名称（Name_lang_zhCN）',
       onSubmitted: (_) => viewModel.search(),
     );
     var searchButton = ShadButton(

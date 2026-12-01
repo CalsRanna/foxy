@@ -65,6 +65,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 16,
         children: [
           Row(
             spacing: 8,
@@ -102,7 +103,6 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [

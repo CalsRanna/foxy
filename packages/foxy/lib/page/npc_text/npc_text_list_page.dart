@@ -60,12 +60,12 @@ class _NpcTextListPageState extends State<NpcTextListPage>
   Widget _buildFilter() {
     final idInput = FoxyStringInput(
       controller: viewModel.idController,
-      placeholder: 'ID',
+      placeholder: '编号（ID）',
       onSubmitted: (_) => viewModel.search(),
     );
     final textInput = FoxyStringInput(
       controller: viewModel.textController,
-      placeholder: 'text0_0 / text0_1',
+      placeholder: '文本（text0_0 / text0_1）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

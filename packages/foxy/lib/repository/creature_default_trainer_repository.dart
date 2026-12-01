@@ -9,7 +9,6 @@ part 'creature_default_trainer_repository.g.dart';
 @FoxyRepository()
 class CreatureDefaultTrainerRepository
     with RepositoryMixin, _CreatureDefaultTrainerRepositoryMixin {
-  // ignore: unused_field
   static const primaryKeyColumns = {'CreatureId'};
 
   Future<CreatureDefaultTrainerEntity> createCreatureDefaultTrainer(

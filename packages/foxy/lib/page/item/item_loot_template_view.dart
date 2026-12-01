@@ -44,6 +44,14 @@ class _ItemLootTemplateViewState extends State<ItemLootTemplateView>
   }
 
   @override
+  void didUpdateWidget(covariant ItemLootTemplateView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.linkKey != widget.linkKey) {
+      viewModel.setLinkKey(widget.linkKey);
+    }
+  }
+
+  @override
   void dispose() {
     viewModel.dispose();
     super.dispose();
@@ -61,6 +69,7 @@ class _ItemLootTemplateViewState extends State<ItemLootTemplateView>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 16,
         children: [
           Row(
             spacing: 8,
@@ -96,7 +105,6 @@ class _ItemLootTemplateViewState extends State<ItemLootTemplateView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -133,7 +141,6 @@ class _ItemLootTemplateViewState extends State<ItemLootTemplateView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -166,7 +173,6 @@ class _ItemLootTemplateViewState extends State<ItemLootTemplateView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [

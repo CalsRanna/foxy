@@ -67,7 +67,7 @@ void main() {
         expect(
           PaintingBinding.instance.imageCache.statusForKey(key).untracked,
           isTrue,
-          reason: '失败的 key 不残留(否则会卡住后续重试)',
+          reason: 'failed keys must be evicted so retries can succeed',
         );
       },
     );

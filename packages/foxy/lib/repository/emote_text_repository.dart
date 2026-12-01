@@ -13,7 +13,6 @@ part 'emote_text_repository.g.dart';
 class EmoteTextRepository with RepositoryMixin, _EmoteTextRepositoryMixin {
   // The generated query layer inlines the table-name literal (mixins cannot
   // access class statics); this only serves as a contract check.
-  // ignore: unused_field
 
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, EmoteTextFilter? filter) {

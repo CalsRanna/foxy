@@ -12,7 +12,7 @@ import 'package:analyzer/error/error.dart';
 ///
 /// Top-level declarations pollute the package namespace and make
 /// dependencies implicit; every migrated symbol should live in its
-/// domain class (see the `doc/dependency_architecture.md` migration).
+/// domain class.
 class AvoidTopLevelDeclarations extends AnalysisRule {
   static const LintCode code = LintCode(
     'avoid_top_level_declarations',
@@ -44,6 +44,10 @@ class AvoidTopLevelDeclarations extends AnalysisRule {
 }
 
 class _Visitor extends SimpleAstVisitor<void> {
+  static final _excludedPackage = RegExp(
+    r'[/\\]packages[/\\](?:foxy_agent|foxy_generator|foxy_lint)[/\\]lib[/\\]',
+  );
+
   final AvoidTopLevelDeclarations rule;
 
   final RuleContext context;
@@ -69,8 +73,11 @@ class _Visitor extends SimpleAstVisitor<void> {
     }
   }
 
-  /// The rule targets the app's `lib/` namespace; test and tool scripts
-  /// may use top-level helpers.
-  bool _isLibPath(String path) =>
-      path.contains('/lib/') || path.contains(r'\lib\');
+  /// The rule targets the app and data/UI package `lib/` namespaces; tool
+  /// packages (`foxy_generator`, `foxy_lint`), `foxy_agent`'s functional API,
+  /// and test/tool scripts may use top-level helpers.
+  bool _isLibPath(String path) {
+    if (_excludedPackage.hasMatch(path)) return false;
+    return path.contains('/lib/') || path.contains(r'\lib\');
+  }
 }

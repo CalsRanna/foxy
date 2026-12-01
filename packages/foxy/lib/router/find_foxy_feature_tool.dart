@@ -1,8 +1,8 @@
 import 'package:foxy/entity/feature_entity.dart';
+import 'package:foxy/model/directory_config_target.dart';
 import 'package:foxy/router/router_menu.dart';
 import 'package:foxy/router/setting_entry.dart';
 import 'package:foxy/router/setting_section.dart';
-import 'package:foxy/widget/directory/directory_setting_row.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 
 final class FindFoxyFeatureTool extends AgentTool {
@@ -34,6 +34,27 @@ final class FindFoxyFeatureTool extends AgentTool {
     RouterMenu.scalingStatValue: 'dbc_scaling_stat_values',
     RouterMenu.itemSet: 'dbc_item_set',
     RouterMenu.achievement: 'dbc_achievement',
+    RouterMenu.trainer: 'trainer',
+    RouterMenu.spellGroup: 'spell_group_stack_rules',
+    RouterMenu.disenchantLootTemplate: 'disenchant_loot_template',
+    RouterMenu.itemEnchantmentTemplate: 'item_enchantment_template',
+    RouterMenu.npcText: 'npc_text',
+    RouterMenu.emoteTextData: 'dbc_emotes_text_data',
+    RouterMenu.broadcastText: 'broadcast_text',
+    RouterMenu.creatureText: 'creature_text',
+    RouterMenu.itemRandomProperties: 'dbc_item_random_properties',
+    RouterMenu.itemRandomSuffix: 'dbc_item_random_suffix',
+    RouterMenu.itemDisplayInfo: 'dbc_item_display_info',
+    RouterMenu.disable: 'disables',
+    RouterMenu.gameTele: 'game_tele',
+    RouterMenu.fishingLootTemplate: 'fishing_loot_template',
+    RouterMenu.mailLootTemplate: 'mail_loot_template',
+    RouterMenu.dbcFaction: 'dbc_faction',
+    RouterMenu.dbcFactionTemplate: 'dbc_faction_template',
+    RouterMenu.waypointData: 'waypoint_data',
+    RouterMenu.poolTemplate: 'pool_template',
+    RouterMenu.holiday: 'dbc_holidays',
+    RouterMenu.gameEvent: 'game_event',
   };
 
   static const _creatureLookup = '按「编号（entry）」或「名称（name）」查询，双击结果。';

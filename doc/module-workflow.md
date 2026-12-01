@@ -331,7 +331,7 @@ AutoRoute(page: GameEventDetailRoute.page),
 
 ### 8.1 新建迁移文件
 
-`lib/infrastructure/database/migration/migration_YYYYMMDDHHMM.dart`,时间戳**严格大于**现有最大。确认方式:`ls lib/infrastructure/database/migration/ | sort | tail -1`(当前最大 `migration_202608090002.dart`);也用它确认迁移总数(当前 10)。样板 `migration_202608090000.dart`(features 种子,即下面的示例):
+`lib/infrastructure/database/migration/migration_YYYYMMDDHHMM.dart`，时间戳**严格大于**现有最大。确认方式：`ls lib/infrastructure/database/migration/ | sort | tail -1`（当前最大 `migration_202611300005.dart`）；也用它确认迁移总数（当前 18）。样板 `migration_202608090000.dart`（features 种子，即下面的示例）：
 
 ```dart
 import 'package:foxy/infrastructure/database/migration_runner.dart';
@@ -369,11 +369,11 @@ class Migration202609030000 implements Migration {
 ### 8.2 注册迁移
 
 - `lib/infrastructure/database/migration_runner.dart`:import + `migrations` 列表末尾追加实例(按时间序)。
-- `packages/foxy/test/infrastructure/database/migration_runner_test.dart`:**迁移总数断言必须更新**(`hasLength(<总数>)`,当前 10;共 3 处),`containsAll` 列表加新迁移名。
+- `packages/foxy/test/infrastructure/database/migration_runner_test.dart`：**迁移总数断言必须更新**（`hasLength(<总数>)`，当前 18；共 3 处），`containsAll` 列表加新迁移名。
 
-### 8.3 图标注册(仅当使用新 icon)
+### 8.3 图标注册（仅当使用新 icon）
 
-`lib/widget/feature/foxy_feature_card.dart` 的 `_kFeatureIconMap` 加一行 `'calendarDays': LucideIcons.calendarDays`。**优先复用 map 中已有 icon**(list/bookOpen/mapPin/…),用新 icon 才加 map。map 缺失时降级为 `circleAlert`,不崩但显示错误图标 —— 所以 8.1 与 8.3 必须一起做。
+`lib/widget/feature/foxy_feature_card.dart` 的 `_featureIconMap` 加一行 `'calendarDays': LucideIcons.calendarDays`。**优先复用 map 中已有 icon**（list/bookOpen/mapPin/…），用新 icon 才加 map。map 缺失时降级为 `circleAlert`，不崩但显示错误图标 —— 所以 8.1 与 8.3 必须一起做。
 
 ✅ **验证**:`flutter test test/infrastructure/database/migration_runner_test.dart` 通过;`flutter analyze` 通过。
 
@@ -428,7 +428,7 @@ class Migration202609030000 implements Migration {
 
 单表 CRUD 不需要。跨表事务(如"创建 gossip 同时建 option"、"保存物品同步 Item.dbc")才建 UseCase:
 
-1. `lib/use_case/xxx_use_case.dart`(注入 `DatabaseTransaction`,`CONVENTIONS.md` 说 UseCase 手写、事务合并 zone marker)。
+1. `lib/use_case/<module>/xxx_use_case.dart`（按模块子目录归类，注入 `DatabaseTransaction`，`CONVENTIONS.md` 说 UseCase 手写、事务合并 zone marker）。
 2. `di.dart` `_registerUseCases()` 注册 `registerFactory`。
 3. 页面/VM 里经 GetIt 取用。
 
@@ -459,42 +459,39 @@ class Migration202609030000 implements Migration {
 
 ```bash
 cd packages/foxy && flutter analyze && flutter test
-cd packages/foxy_generator && dart test    # 只动了注解/生成器时才需要
+cd packages/foxy_generator && dart test -j 1    # 只动了注解/生成器时才需要
 ```
 
 ---
 
-## 步骤 14:文档与统计数字更新(最容易遗漏)
+## 步骤 14：文档与统计数字更新（最容易遗漏）
 
-**模块数量变化后,以下数字全部要求同步更新** —— 先 grep 再改,别凭记忆:
+**模块结构变化后，同步核对文档与目录说明**：
 
 ### README.md
 
 | 位置 | 内容 |
 | --- | --- |
-| 第 5 行 | 功能描述 "…等 **130 余张**数据表的图形化编辑能力" → 更新为实际数 |
-| 第 9 行 | "*120+* 张 world 表" → 更新 |
-| 仓库结构与测试说明 | 新增或移动测试目录时,同步被测职责与目录分类 |
-| 第 11 行 | DBC 表数 "约 50 张表"(仅 DBC 表新增时) |
-| 文档索引 | `doc/` 列表加本清单链接(如有) |
+| 仓库结构与测试说明 | 新增或移动测试目录、子包或代码生成器时，同步被测职责与目录分类 |
+| 文档索引 | `doc/` 列表加本清单链接（如有） |
 
 ### 统计命令
 
-在 `packages/foxy` 下执行,实测值备查:
+在 `packages/foxy` 下执行，实测值备查：
 
 ```bash
-ls lib/entity/*_entity.g.dart | wc -l          # 130
-ls lib/repository/*_repository.g.dart | wc -l  # 129
-ls lib/view_model/*_view_model.g.dart | wc -l  # 85
-grep -c "AutoRoute(" lib/router/router.dart    # 59
-grep -cE "^  [a-zA-Z]+\\(" lib/router/router_menu.dart  # 30 (enum 成员)
-grep -c "registerFactory(" lib/di.dart         # 111
-grep -c "registerLazySingleton(" lib/di.dart   # 143
+ls lib/entity/*_entity.g.dart | wc -l          # 162
+ls lib/repository/*_repository.g.dart | wc -l  # 162
+ls lib/view_model/*_view_model.g.dart | wc -l  # 153
+grep -c "AutoRoute(" lib/router/router.dart    # 102
+grep -cE "^  [a-zA-Z]+\\(" lib/router/router_menu.dart  # 52 (enum 成员)
+grep -c "registerFactory(" lib/di.dart         # 174
+grep -c "registerLazySingleton(" lib/di.dart   # 179
 grep -c "registerSingleton(" lib/di.dart       # 10
-ls lib/entity/*_entity.dart | wc -l            # 135 (含手写)
-ls lib/infrastructure/database/migration/*.dart | wc -l       # 10
-ls lib/constant/*.dart | wc -l                 # 2 (DBC 注册表)
-ls ../foxy_game_definition/lib/src/*.dart | wc -l # 31 (游戏定义与基础类型)
+ls lib/entity/*_entity.dart | wc -l            # 166 (含手写)
+ls lib/infrastructure/database/migration/*.dart | wc -l       # 18
+ls lib/constant/*.dart | wc -l                 # 6 (DBC 注册表 + Agent 字段语义)
+ls ../foxy_game_definition/lib/src/*.dart | wc -l # 37 (游戏定义与基础类型)
 rg --files lib/widget -g '*.dart' | wc -l      # 按职责分目录的共用组件
 ```
 

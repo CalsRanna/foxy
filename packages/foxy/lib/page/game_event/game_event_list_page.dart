@@ -61,17 +61,17 @@ class _GameEventListPageState extends State<GameEventListPage>
   Widget _buildFilter() {
     final entryInput = FoxyStringInput(
       controller: viewModel.eventEntryController,
-      placeholder: 'eventEntry',
+      placeholder: '事件编号（eventEntry）',
       onSubmitted: (_) => viewModel.search(),
     );
     final descriptionInput = FoxyStringInput(
       controller: viewModel.descriptionController,
-      placeholder: 'description',
+      placeholder: '描述（description）',
       onSubmitted: (_) => viewModel.search(),
     );
     final holidayInput = FoxyStringInput(
       controller: viewModel.holidayController,
-      placeholder: 'holiday',
+      placeholder: '节日编号（holiday）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

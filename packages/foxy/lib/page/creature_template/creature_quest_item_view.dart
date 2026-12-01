@@ -66,6 +66,7 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 16,
         children: [
           Row(
             spacing: 8,
@@ -100,7 +101,6 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [

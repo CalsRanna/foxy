@@ -11,7 +11,7 @@ Foxy 的纯 Dart Agent 核心包：实现 OpenAI Responses 接口协议，提供
 - `AgentTool`：工具抽象（名称、描述、JSON Schema、执行函数）；包内提供一组内置只读工具，见下文。
 - `sqlReadOnlyAssistantInstructions`：配合内置只读工具使用的系统提示词，应用可在其后追加领域上下文。
 - `AgentSession`：客户端持有的对话条目；请求无状态，每次携带完整 `input`，不依赖 `previous_response_id`。
-- 事件：`AgentTextDeltaEvent`、`AgentToolCallEvent`、`AgentToolResultEvent`、`AgentCompletedEvent`、`AgentFailedEvent`。
+- 事件：`AgentTextDeltaEvent`、`AgentReasoningStartedEvent`、`AgentReasoningDeltaEvent`、`AgentReasoningDoneEvent`、`AgentToolCallEvent`、`AgentToolResultEvent`、`AgentCompletedEvent`、`AgentFailedEvent`。
 - `AgentException` / `AgentHttpException`：英文诊断信息；界面中文文案由 `foxy` 按类型映射。
 
 本包只依赖 `http`，不依赖 Flutter、数据库或应用状态。内置只读工具通过 `ReadOnlyDataSource` 抽象访问数据，具体实现由 `foxy` 注入；其他自定义工具也可自行实现 `AgentTool`。
@@ -81,7 +81,7 @@ ORDER BY total DESC
 
 应用侧需要实现：
 
-- `TableCatalog` / `TableInfo` / `ColumnInfo`：表与列元数据（可由 `@FoxyEntity` 注解生成）；`foxy` 库自身也通过同一目录暴露（如 `foxy.activity_log`、`foxy.dbc_*`）。`ColumnInfo.semantics`（`ColumnSemantics`：enum 值表 / 位标志 / 引用目标）可选，由应用侧注入。
+- `TableCatalog` / `TableInfo` / `ColumnInfo`：表与列元数据（语义注册表可由 `@FoxyFullEntity` / `@FoxyFieldMeaning` 注解生成）；`foxy` 库自身也通过同一目录暴露（如 `foxy.activity_log`、`foxy.dbc_*`）。`ColumnInfo.semantics`（`ColumnSemantics`：enum 值表 / 位标志 / 引用目标）可选，由应用侧注入。
 - `ReadOnlyDataSource.querySql`：执行经 `ReadOnlySql.parse` 校验过的只读 SELECT，返回可 JSON 编码的值。
 - `ReadOnlyDataSource.serverTime`：从当前数据库连接读取时间并返回 `server_time` 的字段。
 

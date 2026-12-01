@@ -7,6 +7,7 @@ import 'package:foxy/view_model/workflow/dbc_export_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/workflow_status.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/setting_dialog_shell.dart';
+import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -223,9 +224,9 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                     const Spacer(),
                     SizedBox(
                       width: 200,
-                      child: ShadInput(
-                        controller: _searchController.controller,
-                        placeholder: const Text('搜索表名…'),
+                      child: FoxyStringInput(
+                        controller: _searchController,
+                        placeholder: '搜索表名…',
                       ),
                     ),
                   ],

@@ -66,6 +66,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 16,
         children: [
           Row(
             spacing: 8,
@@ -102,7 +103,6 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -139,7 +139,6 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -177,7 +176,6 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -210,7 +208,6 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [

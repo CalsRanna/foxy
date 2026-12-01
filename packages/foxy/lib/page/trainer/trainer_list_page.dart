@@ -60,12 +60,12 @@ class _TrainerListPageState extends State<TrainerListPage>
   Widget _buildFilter() {
     final idInput = FoxyStringInput(
       controller: viewModel.idController,
-      placeholder: 'Id',
+      placeholder: '编号（Id）',
       onSubmitted: (_) => viewModel.search(),
     );
     final greetingInput = FoxyStringInput(
       controller: viewModel.greetingController,
-      placeholder: 'Greeting',
+      placeholder: '问候语（Greeting）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

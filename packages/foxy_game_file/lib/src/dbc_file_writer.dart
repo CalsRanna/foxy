@@ -93,7 +93,7 @@ class DbcFileWriter {
   }) {
     Never invalid(String expected) {
       // Exception messages stay English diagnostics (no_chinese_throw);
-      // user-facing text is mapped through foxyErrorMessage.
+      // user-facing text is mapped through FoxyExceptions.message.
       throw FormatException(
         '$schemaName record ${recordIndex + 1} field $fieldName '
         'expected $expected, got ${value.runtimeType}: $value',
@@ -260,7 +260,7 @@ class DbcFileWriter {
     try {
       await probe.writeAsString('');
     } catch (error) {
-      // FileSystemException has a dedicated foxyErrorMessage mapping;
+      // FileSystemException has a dedicated FoxyExceptions.message mapping;
       // English message (Chinese copy comes from the mapping by type).
       throw FileSystemException(
         'output directory is not writable: $path ($error)',

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:foxy/constant/agent_field_semantics.dart';
 import 'package:foxy/entity/activity_log_entity.dart';
 import 'package:foxy/model/activity_log_details.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -78,13 +79,7 @@ abstract final class ActivityLogPresentation {
   static final updatedColor = ShadBlueColorScheme.light().primary;
 
   /// Cross-platform monospace font family fallback stack for keys and diffs.
-  static const monospaceFallback = [
-    'SF Mono',
-    'Menlo',
-    'Consolas',
-    'monospace',
-    'Microsoft YaHei UI',
-  ];
+  static const monospaceFallback = FoxyTheme.monospaceFallback;
 
   static const _fallbackFieldLabels = <String, Map<String, String>>{
     'creature_template': {'minlevel': '最低等级', 'maxlevel': '最高等级'},

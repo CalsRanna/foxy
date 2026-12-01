@@ -64,7 +64,7 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
     );
     var spellNameInput = FoxyStringInput(
       controller: viewModel.spellNameController,
-      placeholder: '法术名称',
+      placeholder: '法术名称（SpellID）',
       onSubmitted: (_) => viewModel.search(),
     );
     var searchButton = ShadButton(

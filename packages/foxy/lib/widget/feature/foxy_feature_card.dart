@@ -177,8 +177,8 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
                   ? [
                       BoxShadow(
                         color: isDark
-                            ? const Color(0x40000000)
-                            : const Color(0x141A1716),
+                            ? FoxyTheme.darkHoverShadowColor
+                            : FoxyTheme.lightHoverShadowColor,
                         blurRadius: 12,
                         offset: const Offset(0, 3),
                       ),
@@ -332,8 +332,8 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
   Color _categoryAccent(String category, ShadColorScheme colors, bool isDark) {
     return switch (category.toLowerCase()) {
       'database' => colors.primary,
-      'dbc' => isDark ? const Color(0xFF818CF8) : const Color(0xFF4F46E5),
-      _ => isDark ? colors.mutedForeground : const Color(0xFF57534E),
+      'dbc' => isDark ? FoxyTheme.darkDbcAccent : FoxyTheme.lightDbcAccent,
+      _ => isDark ? colors.mutedForeground : FoxyTheme.lightNeutralAccent,
     };
   }
 

@@ -60,33 +60,13 @@ class _SpellDetailPageState extends State<SpellDetailPage> {
             tabs: tabs,
             contents: [
               SpellView(key: ValueKey('main-$key'), viewModel: viewModel),
-              SpellBonusDataView(
-                key: ValueKey('bonus-$spellId'),
-                spellId: spellId,
-              ),
-              SpellCustomAttrView(
-                key: ValueKey('custom-$spellId'),
-                spellId: spellId,
-              ),
-              SpellProcView(key: ValueKey('proc-$spellId'), spellId: spellId),
-              _scrollable(
-                SpellAreaView(key: ValueKey('area-$spellId'), spellId: spellId),
-              ),
-              _scrollable(
-                SpellLinkedSpellView(
-                  key: ValueKey('linked-$spellId'),
-                  spellId: spellId,
-                ),
-              ),
-              _scrollable(
-                SpellRankView(key: ValueKey('rank-$spellId'), spellId: spellId),
-              ),
-              _scrollable(
-                SpellLootTemplateView(
-                  key: ValueKey('loot-$spellId'),
-                  spellId: spellId,
-                ),
-              ),
+              SpellBonusDataView(spellId: spellId),
+              SpellCustomAttrView(spellId: spellId),
+              SpellProcView(spellId: spellId),
+              _scrollable(SpellAreaView(spellId: spellId)),
+              _scrollable(SpellLinkedSpellView(spellId: spellId)),
+              _scrollable(SpellRankView(spellId: spellId)),
+              _scrollable(SpellLootTemplateView(spellId: spellId)),
             ],
             disabledIndexes: SpellDetailPage.disabledTabIndexes(
               key,

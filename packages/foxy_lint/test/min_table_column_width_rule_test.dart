@@ -24,6 +24,19 @@ class MinTableColumnWidthRuleTest extends AnalysisRuleTest {
     super.setUp();
   }
 
+  void test_narrowDoubleColumn_reports() async {
+    await assertDiagnostics(
+      r'''
+class FoxyTableColumn {
+  const FoxyTableColumn.fixed({double width = 120});
+}
+
+FoxyTableColumn build() => FoxyTableColumn.fixed(width: 80.0);
+''',
+      [lint(129, 11)],
+    );
+  }
+
   void test_narrowFixedColumn_reports() async {
     await assertDiagnostics(
       r'''

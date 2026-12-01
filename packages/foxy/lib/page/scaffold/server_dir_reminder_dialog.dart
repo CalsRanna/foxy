@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/router/router_facade.dart';
-import 'package:foxy/router/router_menu.dart';
+import 'package:foxy/router/setting_section.dart';
 import 'package:foxy/widget/dialog/setting_dialog_shell.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -27,8 +27,8 @@ class ServerDirReminderDialog extends StatelessWidget {
         ShadButton(
           onPressed: () {
             Navigator.of(context).maybePop();
-            GetIt.instance.get<RouterFacade>().navigateToMenu(
-              RouterMenu.setting,
+            GetIt.instance.get<RouterFacade>().navigateToSettings(
+              SettingSection.environment,
             );
           },
           child: const Text('前往设置'),
@@ -42,7 +42,7 @@ class ServerDirReminderDialog extends StatelessWidget {
           const SelectableText('未检测到服务端 DBC 目录配置，DBC 导入/导出功能不可用。'),
           SettingDialogShell.mutedHint(
             context,
-            '请前往「设置 → 目录设置」配置服务端目录，'
+            '请前往「设置 → 游戏环境」配置服务端目录，'
             '程序会自动搜索 DBC 文件所在位置。',
           ),
         ],

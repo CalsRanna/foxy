@@ -65,46 +65,14 @@ class _QuestTemplateDetailPageState extends State<QuestTemplateDetailPage> {
                 key: ValueKey('main-$key'),
                 viewModel: viewModel,
               ),
-              QuestTemplateAddonView(
-                key: ValueKey('addon-$questId'),
-                questId: questId,
-              ),
-              QuestDetailsView(
-                key: ValueKey('details-$questId'),
-                questId: questId,
-              ),
-              QuestRequestItemsView(
-                key: ValueKey('request-$questId'),
-                questId: questId,
-              ),
-              QuestOfferRewardView(
-                key: ValueKey('reward-$questId'),
-                questId: questId,
-              ),
-              _scrollable(
-                CreatureQuestStarterView(
-                  key: ValueKey('creature-start-$questId'),
-                  questId: questId,
-                ),
-              ),
-              _scrollable(
-                CreatureQuestEnderView(
-                  key: ValueKey('creature-end-$questId'),
-                  questId: questId,
-                ),
-              ),
-              _scrollable(
-                GameObjectQuestStarterView(
-                  key: ValueKey('gameobject-start-$questId'),
-                  questId: questId,
-                ),
-              ),
-              _scrollable(
-                GameObjectQuestEnderView(
-                  key: ValueKey('gameobject-end-$questId'),
-                  questId: questId,
-                ),
-              ),
+              QuestTemplateAddonView(questId: questId),
+              QuestDetailsView(questId: questId),
+              QuestRequestItemsView(questId: questId),
+              QuestOfferRewardView(questId: questId),
+              _scrollable(CreatureQuestStarterView(questId: questId)),
+              _scrollable(CreatureQuestEnderView(questId: questId)),
+              _scrollable(GameObjectQuestStarterView(questId: questId)),
+              _scrollable(GameObjectQuestEnderView(questId: questId)),
             ],
             disabledIndexes: QuestTemplateDetailPage.disabledTabIndexes(
               key,

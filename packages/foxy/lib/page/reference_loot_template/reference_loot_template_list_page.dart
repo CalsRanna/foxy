@@ -61,12 +61,12 @@ class _ReferenceLootTemplateListPageState
   Widget _buildFilter() {
     var entryInput = FoxyStringInput(
       controller: viewModel.entryController,
-      placeholder: 'Entry',
+      placeholder: '模板编号（Entry）',
       onSubmitted: (_) => viewModel.search(),
     );
     var nameInput = FoxyStringInput(
       controller: viewModel.nameController,
-      placeholder: 'Item',
+      placeholder: '物品编号（Item）',
       onSubmitted: (_) => viewModel.search(),
     );
     var searchButton = ShadButton(

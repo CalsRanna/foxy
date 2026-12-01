@@ -14,7 +14,9 @@ import 'package:path/path.dart' as p;
 const _expectedFileName = <String, (String, String)>{
   'FoxyBriefEntity': ('_entity.dart', '**_entity.dart'),
   'FoxyFullEntity': ('_entity.dart', '**_entity.dart'),
+  'FoxyFieldMeaning': ('_entity.dart', '**_entity.dart'),
   'FoxyRepository': ('_repository.dart', '**_repository.dart'),
+  'FoxyFilter': ('_repository.dart', '**_repository.dart'),
   'FoxyListViewModel': ('_view_model.dart', '**_view_model.dart'),
   'FoxyDetailViewModel': ('_view_model.dart', '**_view_model.dart'),
   'FoxyLinkedListViewModel': ('_view_model.dart', '**_view_model.dart'),

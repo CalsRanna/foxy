@@ -46,10 +46,7 @@ class _TrainerDetailPageState extends State<TrainerDetailPage> {
               TrainerView(key: ValueKey('main-$key'), viewModel: viewModel),
               SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 24),
-                child: TrainerSpellView(
-                  key: ValueKey('spell-$trainerId'),
-                  trainerId: trainerId,
-                ),
+                child: TrainerSpellView(trainerId: trainerId),
               ),
             ],
             disabledIndexes: TrainerDetailPage.disabledTabIndexes(

@@ -5,10 +5,10 @@
 # `flutter test` keeps working without any database, and CI runs them
 # explicitly:
 #
-#   flutter test --tags integration --run-skipped
+#   flutter test --tags integration --run-skipped -j 1
 #
 # See test/integration/integration_mysql.dart for the connection settings
 # (FOXY_TEST_MYSQL_* environment variables).
 tags:
   integration:
-    skip: "needs a real MySQL; run: flutter test --tags integration --run-skipped"
+    skip: "needs a real MySQL; run: flutter test --tags integration --run-skipped -j 1"

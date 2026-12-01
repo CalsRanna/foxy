@@ -9,7 +9,7 @@ import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
-@RoutePage()
+@RoutePage(name: 'PageTextDetailRoute')
 class PageTextDetailPage extends StatefulWidget {
   final int? pageTextKey;
 

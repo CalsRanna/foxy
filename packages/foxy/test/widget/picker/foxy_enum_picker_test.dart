@@ -18,7 +18,7 @@ void main() {
       expect(_input(tester).controller!.text, isEmpty);
       expect(find.text('请选择'), findsOneWidget);
       await _open(tester);
-      expect(find.text('当前值: 未选择'), findsOneWidget);
+      expect(find.text('当前值：未选择'), findsOneWidget);
       expect(_confirmButton(tester).enabled, isFalse);
       await tester.tap(find.text('取消'));
       await tester.pumpAndSettle();
@@ -42,7 +42,7 @@ void main() {
       expect(controller.collect(), 1);
 
       await _open(tester);
-      expect(find.text('当前值: 未选择'), findsOneWidget);
+      expect(find.text('当前值：未选择'), findsOneWidget);
       expect(_confirmButton(tester).enabled, isFalse);
       await tester.tap(find.text('取消'));
       await tester.pumpAndSettle();

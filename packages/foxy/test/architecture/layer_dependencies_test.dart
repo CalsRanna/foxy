@@ -7,7 +7,10 @@ void main() {
   const allowedLayers = {
     'constant': {'constant', 'model'},
     'entity': {'constant', 'entity', 'model'},
+    'event': {'entity', 'event', 'infrastructure', 'model'},
+    'exception': {'exception'},
     'model': {'constant', 'model'},
+    'theme': {'model', 'theme'},
     'infrastructure': {'constant', 'exception', 'infrastructure', 'model'},
     'repository': {
       'constant',
@@ -38,6 +41,7 @@ void main() {
       'use_case',
       'view_model',
     },
+    'router': {'entity', 'model', 'page', 'router'},
     'widget': {
       'constant',
       'entity',
@@ -49,9 +53,28 @@ void main() {
       'view_model',
       'widget',
     },
+    'page': {
+      'constant',
+      'entity',
+      'exception',
+      'infrastructure',
+      'model',
+      'page',
+      'router',
+      'theme',
+      'use_case',
+      'view_model',
+      'widget',
+    },
+  };
+  const encapsulatedPackages = {
+    'foxy_agent',
+    'foxy_game_definition',
+    'foxy_game_file',
+    'foxy_widget',
   };
   final directive = RegExp(
-    r'''^\s*(?:import|export)\s+['"](package:[^'"]+)['"]''',
+    r'''^\s*(?:import|export)\s+['"]((?:package|dart):[^'"]+)['"]''',
     multiLine: true,
   );
   final transaction = RegExp(r'\bDatabaseTransaction\b|\.transaction\s*\(');
@@ -80,7 +103,14 @@ void main() {
           violations.add('${file.path} coordinates a database transaction');
         }
         for (final match in directive.allMatches(source)) {
-          final uri = Uri.parse(match.group(1)!);
+          final rawUri = match.group(1)!;
+          final uri = Uri.parse(rawUri);
+          if (uri.scheme == 'dart') {
+            if (entry.key == 'model' && uri.path == 'ui') {
+              violations.add('${file.path} couples a shared model to $rawUri');
+            }
+            continue;
+          }
           final segments = uri.pathSegments;
           final localePickerSave =
               p.basename(file.path) == 'foxy_locale_picker_delegates.dart' &&
@@ -93,17 +123,15 @@ void main() {
                   !allowed.contains('widget'))) {
             violations.add('${file.path} imports $uri');
           }
-          if ({
-                'foxy_game_definition',
-                'foxy_game_file',
-                'foxy_widget',
-              }.contains(segments.first) &&
+          if (encapsulatedPackages.contains(segments.first) &&
+              segments.length > 1 &&
               segments[1] == 'src') {
             violations.add('${file.path} imports a private package API: $uri');
           }
           if (entry.key == 'model' &&
               {
                 'flutter',
+                'lucide_icons_flutter',
                 'shadcn_ui',
                 'signals_flutter',
               }.contains(segments.first)) {
@@ -115,4 +143,33 @@ void main() {
       expect(violations, isEmpty, reason: violations.join('\n'));
     });
   }
+
+  test(
+    'root entrypoints do not import private src/ APIs of workspace packages',
+    () {
+      final rootFiles = Directory('lib')
+          .listSync(recursive: false)
+          .whereType<File>()
+          .where((file) => p.extension(file.path) == '.dart')
+          .toList();
+      expect(rootFiles, isNotEmpty);
+
+      final violations = <String>[];
+      for (final file in rootFiles) {
+        final source = file.readAsStringSync();
+        for (final match in directive.allMatches(source)) {
+          final uri = Uri.parse(match.group(1)!);
+          if (uri.scheme != 'package') continue;
+          final segments = uri.pathSegments;
+          if (encapsulatedPackages.contains(segments.first) &&
+              segments.length > 1 &&
+              segments[1] == 'src') {
+            violations.add('${file.path} imports a private package API: $uri');
+          }
+        }
+      }
+
+      expect(violations, isEmpty, reason: violations.join('\n'));
+    },
+  );
 }

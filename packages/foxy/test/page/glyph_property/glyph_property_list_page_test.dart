@@ -34,7 +34,7 @@ void main() {
       expect(find.text('12345'), findsOneWidget);
 
       final idInput = find.widgetWithText(ShadInput, '编号（ID）');
-      final spellNameInput = find.widgetWithText(ShadInput, '法术名称');
+      final spellNameInput = find.widgetWithText(ShadInput, '法术名称（SpellID）');
       await tester.enterText(idInput, '7');
       await tester.enterText(spellNameInput, '火球术');
       queries.clear();

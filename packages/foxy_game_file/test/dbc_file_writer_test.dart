@@ -291,7 +291,11 @@ void main() {
         final copied = File(p.join(targetDir.path, 'SpellDuration.dbc'));
         expect(await copied.exists(), isTrue);
         expect(copied.readAsBytesSync(), [1, 2, 3]);
-        expect(await src.exists(), isTrue, reason: '源文件必须保留');
+        expect(
+          await src.exists(),
+          isTrue,
+          reason: 'source file must remain intact',
+        );
         // Skip files without the .dbc extension.
         expect(File(p.join(targetDir.path, 'notes.txt')).existsSync(), isFalse);
         // No temporary or backup files remain.

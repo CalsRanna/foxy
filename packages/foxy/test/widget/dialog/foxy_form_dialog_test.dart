@@ -127,19 +127,19 @@ void main() {
         // A cancel button popping `dialogContext` can only be a footer row:
         // through saveActions the dialog context is passed as `context:`.
         if (source.contains('Navigator.of(dialogContext).pop()')) {
-          offenders.add('${file.path}: 手写取消按钮');
+          offenders.add('${file.path}: handwritten cancel button');
         }
         // `onSubmit: viewModel.persist,` is the sanctioned form; a call with
         // parentheses means the view still owns the save sequence.
         if (source.contains('viewModel.persist()')) {
-          offenders.add('${file.path}: 手写 persist 调用');
+          offenders.add('${file.path}: handwritten persist() call');
         }
       }
 
       expect(
         offenders,
         isEmpty,
-        reason: '这些文件仍自己拼 footer，请改用 FoxyFormDialog.saveActions',
+        reason: 'These files still assemble custom footers; use FoxyFormDialog.saveActions instead.',
       );
     },
   );
@@ -151,5 +151,5 @@ Directory _pageDir() {
     final dir = Directory(candidate);
     if (dir.existsSync()) return dir;
   }
-  fail('找不到 lib/page，无法执行 footer 一致性检查');
+  fail('Could not locate lib/page to run the footer consistency check.');
 }

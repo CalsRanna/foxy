@@ -64,7 +64,7 @@ class _ScalingStatValueListPageState extends State<ScalingStatValueListPage>
     );
     var charlevelInput = FoxyStringInput(
       controller: viewModel.charlevelController,
-      placeholder: '角色等级',
+      placeholder: '角色等级（Charlevel）',
       onSubmitted: (_) => viewModel.search(),
     );
     var searchButton = ShadButton(

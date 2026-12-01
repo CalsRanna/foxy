@@ -7,6 +7,7 @@ import 'package:foxy/view_model/workflow/mpq_export_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/workflow_status.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/setting_dialog_shell.dart';
+import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:path/path.dart' as p;
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -183,11 +184,10 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  ShadInput(
-                    controller: _fileNameController.controller,
-                    placeholder: const Text(
-                      MpqExportWorkflowViewModel.defaultPatchFileName,
-                    ),
+                  FoxyStringInput(
+                    controller: _fileNameController,
+                    placeholder:
+                        MpqExportWorkflowViewModel.defaultPatchFileName,
                     onChanged: (value) {
                       final trimmed = value.trim();
                       _fileName.value = trimmed.isEmpty ? '' : trimmed;
@@ -229,9 +229,9 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                       const Spacer(),
                       SizedBox(
                         width: 200,
-                        child: ShadInput(
-                          controller: _searchController.controller,
-                          placeholder: const Text('搜索表名…'),
+                        child: FoxyStringInput(
+                          controller: _searchController,
+                          placeholder: '搜索表名…',
                         ),
                       ),
                     ],

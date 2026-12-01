@@ -14,14 +14,14 @@ final _cjk = RegExp(r'[㐀-鿿＀-￯]');
 ///
 /// Exceptions carry only a type plus English diagnostic info (for logs);
 /// user-facing Chinese copy is always mapped by type through
-/// `foxyErrorMessage`, so exception messages never scatter again.
+/// `FoxyExceptions.message`, so exception messages never scatter again.
 class NoChineseThrow extends AnalysisRule {
   static const LintCode code = LintCode(
     'no_chinese_throw',
     'Throw expressions must not contain Chinese string literals.',
     correctionMessage:
         'Use an English diagnostic message; user-facing Chinese copy is '
-        'mapped by type through foxyErrorMessage.',
+        'mapped by type through FoxyExceptions.message.',
     severity: DiagnosticSeverity.WARNING,
   );
 

@@ -61,17 +61,17 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
   Widget _buildFilter() {
     final creatureIdInput = FoxyStringInput(
       controller: viewModel.creatureIdController,
-      placeholder: 'CreatureID',
+      placeholder: '生物编号（CreatureID）',
       onSubmitted: (_) => viewModel.search(),
     );
     final textInput = FoxyStringInput(
       controller: viewModel.textController,
-      placeholder: 'Text',
+      placeholder: '台词（Text）',
       onSubmitted: (_) => viewModel.search(),
     );
     final commentInput = FoxyStringInput(
       controller: viewModel.commentController,
-      placeholder: 'comment',
+      placeholder: '备注（comment）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

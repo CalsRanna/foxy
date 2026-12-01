@@ -47,6 +47,14 @@ class _PickpocketingLootTemplateViewState
   }
 
   @override
+  void didUpdateWidget(covariant PickpocketingLootTemplateView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.linkKey != widget.linkKey && widget.linkKey > 0) {
+      viewModel.setLinkKey(widget.linkKey);
+    }
+  }
+
+  @override
   void dispose() {
     viewModel.dispose();
     super.dispose();
@@ -67,6 +75,7 @@ class _PickpocketingLootTemplateViewState
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 16,
         children: [
           Row(
             spacing: 8,
@@ -102,7 +111,6 @@ class _PickpocketingLootTemplateViewState
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -139,7 +147,6 @@ class _PickpocketingLootTemplateViewState
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -172,7 +179,6 @@ class _PickpocketingLootTemplateViewState
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [

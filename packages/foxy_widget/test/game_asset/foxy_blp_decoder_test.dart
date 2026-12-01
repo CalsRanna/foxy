@@ -120,16 +120,20 @@ void main() {
 
           expect(expected.length, image.rgba.length);
           for (var i = 0; i < expected.length; i += 4) {
-            expect(image.rgba[i], expected[i], reason: 'R 像素 $i 不一致（$variant）');
+            expect(
+              image.rgba[i],
+              expected[i],
+              reason: 'R channel mismatch at pixel $i ($variant)',
+            );
             expect(
               image.rgba[i + 1],
               expected[i + 1],
-              reason: 'G 像素 $i 不一致（$variant）',
+              reason: 'G channel mismatch at pixel $i ($variant)',
             );
             expect(
               image.rgba[i + 2],
               expected[i + 2],
-              reason: 'B 像素 $i 不一致（$variant）',
+              reason: 'B channel mismatch at pixel $i ($variant)',
             );
             // Old PNGs are fully opaque (alpha stripped by the original
             // extraction tool); BLP keeps real alpha (transparent

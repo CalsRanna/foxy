@@ -62,17 +62,17 @@ class _DbcFactionTemplateListPageState extends State<DbcFactionTemplateListPage>
   Widget _buildFilter() {
     final idInput = FoxyStringInput(
       controller: viewModel.idController,
-      placeholder: 'ID',
+      placeholder: '编号（ID）',
       onSubmitted: (_) => viewModel.search(),
     );
     final factionInput = FoxyStringInput(
       controller: viewModel.factionController,
-      placeholder: 'Faction',
+      placeholder: '阵营编号（Faction）',
       onSubmitted: (_) => viewModel.search(),
     );
     final nameInput = FoxyStringInput(
       controller: viewModel.nameController,
-      placeholder: '阵营名称',
+      placeholder: '阵营名称（Name_lang_zhCN）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

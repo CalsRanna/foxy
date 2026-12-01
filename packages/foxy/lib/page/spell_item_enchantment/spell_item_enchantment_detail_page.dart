@@ -49,10 +49,7 @@ class _SpellItemEnchantmentDetailPageState
             tabs: tabs,
             contents: [
               SpellItemEnchantmentView(viewModel: viewModel),
-              SpellEnchantProcDataView(
-                key: ValueKey('proc-$enchantmentId'),
-                enchantmentId: enchantmentId,
-              ),
+              SpellEnchantProcDataView(enchantmentId: enchantmentId),
             ],
             disabledIndexes: SpellItemEnchantmentDetailPage.disabledTabIndexes(
               key,

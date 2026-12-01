@@ -62,12 +62,12 @@ class _ItemEnchantmentTemplateListPageState
   Widget _buildFilter() {
     final entryInput = FoxyStringInput(
       controller: viewModel.entryController,
-      placeholder: 'entry',
+      placeholder: '编号（entry）',
       onSubmitted: (_) => viewModel.search(),
     );
     final enchInput = FoxyStringInput(
       controller: viewModel.enchController,
-      placeholder: 'ench',
+      placeholder: '附魔编号（ench）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

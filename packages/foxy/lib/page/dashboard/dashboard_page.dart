@@ -37,13 +37,15 @@ class _DashboardPageRoute extends State<DashboardPage> {
       padding: EdgeInsets.all(16.0),
       children: [
         _Header(),
-        SignalBuilder(
-          builder: (context) => Welcome(
-            activityLogCount: viewModel.activityCount.value,
-            featureCount: viewModel.featureCount.value,
+        Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: SignalBuilder(
+            builder: (context) => Welcome(
+              activityLogCount: viewModel.activityCount.value,
+              featureCount: viewModel.featureCount.value,
+            ),
           ),
         ),
-        SizedBox(height: 16),
         _buildWorkspace(),
       ],
     );

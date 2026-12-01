@@ -73,7 +73,7 @@ class DbcImportWorkflowViewModel {
       }
     } catch (error) {
       if (token != _attemptToken) return;
-      errorMessage.value = '检查 DBC 导入状态失败: ${FoxyExceptions.message(error)}';
+      errorMessage.value = '检查 DBC 导入状态失败：${FoxyExceptions.message(error)}';
       status.value = WorkflowStatus.failed;
     }
   }
@@ -97,7 +97,7 @@ class DbcImportWorkflowViewModel {
       status.value = WorkflowStatus.idle;
     } catch (error) {
       if (token != _attemptToken) return;
-      errorMessage.value = '加载 DBC 配置失败: ${FoxyExceptions.message(error)}';
+      errorMessage.value = '加载 DBC 配置失败：${FoxyExceptions.message(error)}';
       status.value = WorkflowStatus.failed;
       rethrow;
     }

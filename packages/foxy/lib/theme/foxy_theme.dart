@@ -31,6 +31,15 @@ abstract final class FoxyTheme {
   /// Subtle warm shadow color for elevated surfaces in light mode.
   static const lightShadowColor = Color(0x0A1A1716);
 
+  /// Stronger shadow color for hovered interactive cards in light mode.
+  static const lightHoverShadowColor = Color(0x141A1716);
+
+  /// Indigo accent used for DBC module categories in light mode.
+  static const lightDbcAccent = Color(0xFF4F46E5);
+
+  /// Neutral stone fallback accent for uncategorized modules in light mode.
+  static const lightNeutralAccent = Color(0xFF57534E);
+
   /// Soft warm charcoal modal barrier for dialogs in light mode.
   static const lightDialogBarrierColor = Color(0x591A1716);
 
@@ -54,6 +63,12 @@ abstract final class FoxyTheme {
 
   /// Shadow color for elevated surfaces in dark mode.
   static const darkShadowColor = Color(0x33000000);
+
+  /// Stronger shadow color for hovered interactive cards in dark mode.
+  static const darkHoverShadowColor = Color(0x40000000);
+
+  /// Indigo accent used for DBC module categories in dark mode.
+  static const darkDbcAccent = Color(0xFF818CF8);
 
   /// Modal barrier for dialogs in dark mode.
   static const darkDialogBarrierColor = Color(0x8A000000);

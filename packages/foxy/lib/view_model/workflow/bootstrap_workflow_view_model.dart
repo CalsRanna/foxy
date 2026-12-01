@@ -66,7 +66,7 @@ class BootstrapWorkflowViewModel with FieldControllerMixin {
       status.value = WorkflowStatus.idle;
     } catch (error) {
       if (token != _attemptToken) return;
-      errorMessage.value = '加载连接配置失败: ${FoxyExceptions.message(error)}';
+      errorMessage.value = '加载连接配置失败：${FoxyExceptions.message(error)}';
       status.value = WorkflowStatus.failed;
       rethrow;
     }

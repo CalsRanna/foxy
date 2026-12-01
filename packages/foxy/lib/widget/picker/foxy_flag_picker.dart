@@ -80,7 +80,7 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
       scrollable: false,
       constraints: DialogUtil.constraints(context),
       title: Text(widget.title),
-      description: Text('当前值: $_currentValue  |  已选: $_selectedCount 项'),
+      description: Text('当前值：$_currentValue  |  已选：$_selectedCount 项'),
       actionsAxis: Axis.horizontal,
       actionsMainAxisSize: MainAxisSize.max,
       expandActionsWhenTiny: false,

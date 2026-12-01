@@ -61,17 +61,17 @@ class _WaypointDataListPageState extends State<WaypointDataListPage>
   Widget _buildFilter() {
     final idInput = FoxyStringInput(
       controller: viewModel.idController,
-      placeholder: 'id（路径 ID）',
+      placeholder: '路径编号（id）',
       onSubmitted: (_) => viewModel.search(),
     );
     final pointInput = FoxyStringInput(
       controller: viewModel.pointController,
-      placeholder: 'point（点序号）',
+      placeholder: '点序号（point）',
       onSubmitted: (_) => viewModel.search(),
     );
     final moveTypeInput = FoxyStringInput(
       controller: viewModel.moveTypeController,
-      placeholder: 'move_type',
+      placeholder: '移动类型（move_type）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(

@@ -1,5 +1,5 @@
 name: foxy_agent
-description: "与 UI 无关的 Agent 核心:Responses 协议客户端、工具调用循环与会话状态,纯 Dart 实现。"
+description: "与 UI 无关的 Agent 核心：Responses 协议客户端、工具调用循环与会话状态，纯 Dart 实现。"
 publish_to: none
 
 environment:

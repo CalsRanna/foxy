@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/setting_dialog_shell.dart';
+import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -18,15 +20,9 @@ class AgentProviderDialog extends StatefulWidget {
 }
 
 class _AgentProviderDialogState extends State<AgentProviderDialog> {
-  late final _baseUrlController = TextEditingController(
-    text: widget.initial?.baseUrl ?? '',
-  );
-  late final _modelController = TextEditingController(
-    text: widget.initial?.model ?? '',
-  );
-  late final _apiKeyController = TextEditingController(
-    text: widget.initial?.apiKey ?? '',
-  );
+  final _baseUrlController = StringFieldController();
+  final _modelController = StringFieldController();
+  final _apiKeyController = StringFieldController();
   late bool _requestReasoningSummary =
       widget.initial?.requestReasoningSummary ?? false;
 
@@ -50,23 +46,20 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
             context,
             '支持任意兼容 Responses 协议的服务商，请求发往 {Base URL}/responses。',
           ),
-          ShadInput(
+          FoxyStringInput(
             controller: _baseUrlController,
-            placeholder: const Text('Base URL，例如 https://api.openai.com/v1'),
+            placeholder: 'Base URL，例如 https://api.openai.com/v1',
           ),
-          ShadInput(
-            controller: _modelController,
-            placeholder: const Text('模型名称'),
-          ),
-          ShadInput(
+          FoxyStringInput(controller: _modelController, placeholder: '模型名称'),
+          FoxyStringInput(
             controller: _apiKeyController,
-            placeholder: const Text('API Key（本地服务可留空）'),
+            placeholder: 'API Key（本地服务可留空）',
             obscureText: true,
           ),
           Row(
             spacing: 12,
             children: [
-              Expanded(child: const Text('请求推理摘要（仅支持的模型）')),
+              const Expanded(child: Text('请求推理摘要（仅支持的模型）')),
               ShadSwitch(
                 value: _requestReasoningSummary,
                 onChanged: (value) =>
@@ -87,9 +80,17 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
     super.dispose();
   }
 
+  @override
+  void initState() {
+    super.initState();
+    _baseUrlController.init(widget.initial?.baseUrl ?? '');
+    _modelController.init(widget.initial?.model ?? '');
+    _apiKeyController.init(widget.initial?.apiKey ?? '');
+  }
+
   void _submit() {
-    final baseUrl = _baseUrlController.text.trim();
-    final model = _modelController.text.trim();
+    final baseUrl = _baseUrlController.collect().trim();
+    final model = _modelController.collect().trim();
     if (baseUrl.isEmpty || model.isEmpty) {
       DialogUtil.instance.error('请填写 Base URL 和模型名称');
       return;
@@ -97,7 +98,7 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
     Navigator.of(context).pop(
       AgentProviderConfig(
         baseUrl: baseUrl,
-        apiKey: _apiKeyController.text.trim(),
+        apiKey: _apiKeyController.collect().trim(),
         model: model,
         requestReasoningSummary: _requestReasoningSummary,
       ),

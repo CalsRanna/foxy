@@ -39,10 +39,7 @@ class _GossipMenuDetailPageState extends State<GossipMenuDetailPage> {
               GossipMenuView(viewModel: viewModel),
               SingleChildScrollView(
                 padding: const EdgeInsets.only(bottom: 24),
-                child: GossipMenuOptionView(
-                  key: ValueKey(key?.menuId),
-                  menuId: key?.menuId ?? 0,
-                ),
+                child: GossipMenuOptionView(menuId: key?.menuId ?? 0),
               ),
             ],
             disabledIndexes: key == null ? const {1} : const {},

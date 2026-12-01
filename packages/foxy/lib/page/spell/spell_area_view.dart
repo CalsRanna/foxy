@@ -65,6 +65,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 16,
         children: [
           Row(
             spacing: 8,
@@ -100,7 +101,6 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -138,7 +138,6 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -175,7 +174,6 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [

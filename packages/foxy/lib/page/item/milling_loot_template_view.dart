@@ -46,6 +46,14 @@ class _MillingLootTemplateViewState extends State<MillingLootTemplateView>
   }
 
   @override
+  void didUpdateWidget(covariant MillingLootTemplateView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.linkKey != widget.linkKey) {
+      viewModel.setLinkKey(widget.linkKey);
+    }
+  }
+
+  @override
   void dispose() {
     viewModel.dispose();
     super.dispose();
@@ -63,6 +71,7 @@ class _MillingLootTemplateViewState extends State<MillingLootTemplateView>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 16,
         children: [
           Row(
             spacing: 8,
@@ -98,7 +107,6 @@ class _MillingLootTemplateViewState extends State<MillingLootTemplateView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -135,7 +143,6 @@ class _MillingLootTemplateViewState extends State<MillingLootTemplateView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [
@@ -168,7 +175,6 @@ class _MillingLootTemplateViewState extends State<MillingLootTemplateView>
               ),
             ],
           ),
-          SizedBox(height: 16),
           Row(
             spacing: 8,
             children: [

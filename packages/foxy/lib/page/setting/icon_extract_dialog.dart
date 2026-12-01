@@ -111,7 +111,10 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
                 child: const Text('取消'),
               ),
             ],
-            child: SettingDialogShell.mutedHint(context, '请先在「目录设置」中配置客户端目录。'),
+            child: SettingDialogShell.mutedHint(
+              context,
+              '请先在「设置 → 游戏环境」中配置客户端目录。',
+            ),
           );
         }
 

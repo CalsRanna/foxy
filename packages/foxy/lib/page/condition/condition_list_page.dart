@@ -65,14 +65,14 @@ class _ConditionListPageState extends State<ConditionListPage>
           Expanded(
             child: FoxyStringInput(
               controller: viewModel.sourceTypeOrReferenceIdController,
-              placeholder: 'SourceTypeOrReferenceId',
+              placeholder: '来源类型（SourceTypeOrReferenceId）',
               onSubmitted: (_) => viewModel.search(),
             ),
           ),
           Expanded(
             child: FoxyStringInput(
               controller: viewModel.sourceEntryController,
-              placeholder: 'SourceEntry',
+              placeholder: '来源编号（SourceEntry）',
               onSubmitted: (_) => viewModel.search(),
             ),
           ),

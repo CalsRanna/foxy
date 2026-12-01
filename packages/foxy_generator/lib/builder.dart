@@ -1,5 +1,3 @@
-// ignore_for_file: depend_on_referenced_packages
-
 import 'package:build/build.dart';
 import 'package:foxy_generator/src/entity_generator.dart';
 import 'package:foxy_generator/src/form_generator.dart';

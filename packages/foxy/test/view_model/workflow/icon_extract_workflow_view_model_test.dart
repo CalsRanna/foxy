@@ -127,9 +127,9 @@ void main() {
       final vm = buildVm();
       await vm.prepare();
       vm.setPath(p.join(tempDir.path, '不存在'));
-      await expectLater(vm.start(), throwsA(isA<FileSystemException>()));
+      await expectLater(vm.start(), throwsA(isA<ValidationException>()));
       expect(vm.status.value, WorkflowStatus.failed);
-      expect(vm.errorMessage.value, contains('文件系统错误'));
+      expect(vm.errorMessage.value, contains('输入不合法'));
     },
   );
 
@@ -205,7 +205,7 @@ Future<void> _waitFor(bool Function() condition) async {
   final deadline = DateTime.now().add(const Duration(seconds: 20));
   while (!condition()) {
     if (DateTime.now().isAfter(deadline)) {
-      fail('等待超时');
+      fail('Timed out waiting for condition');
     }
     await Future<void>.delayed(const Duration(milliseconds: 50));
   }

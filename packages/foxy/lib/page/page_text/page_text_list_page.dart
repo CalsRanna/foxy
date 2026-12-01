@@ -13,7 +13,7 @@ import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
-@RoutePage()
+@RoutePage(name: 'PageTextListRoute')
 class PageTextListPage extends StatefulWidget {
   const PageTextListPage({super.key});
 
@@ -60,12 +60,12 @@ class _PageTextListPageState extends State<PageTextListPage>
   Widget _buildFilter() {
     var idInput = FoxyStringInput(
       controller: viewModel.idController,
-      placeholder: 'ID',
+      placeholder: '编号（ID）',
       onSubmitted: (_) => viewModel.search(),
     );
     var textInput = FoxyStringInput(
       controller: viewModel.textController,
-      placeholder: '文本',
+      placeholder: '文本（Text）',
       onSubmitted: (_) => viewModel.search(),
     );
     var searchButton = ShadButton(
@@ -209,7 +209,7 @@ class _PageTextListPageState extends State<PageTextListPage>
 
   void _navigateToDetail({int? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
-      route: RouteTextDetailRoute(pageTextKey: key),
+      route: PageTextDetailRoute(pageTextKey: key),
       parentMenu: RouterMenu.pageText,
     );
   }

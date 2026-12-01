@@ -90,82 +90,30 @@ class _CreatureTemplateDetailPageState
                 key: ValueKey('main-$key'),
                 viewModel: viewModel,
               ),
-              CreatureTemplateAddonView(
-                key: ValueKey('addon-$creatureId'),
-                creatureId: creatureId,
-              ),
+              CreatureTemplateAddonView(creatureId: creatureId),
+              _scrollable(CreatureTemplateModelView(creatureId: creatureId)),
+              CreatureTemplateMovementView(creatureId: creatureId),
+              CreatureOnKillReputationView(creatureId: creatureId),
               _scrollable(
-                CreatureTemplateModelView(
-                  key: ValueKey('model-$creatureId'),
-                  creatureId: creatureId,
-                ),
+                CreatureTemplateResistanceView(creatureId: creatureId),
               ),
-              CreatureTemplateMovementView(
-                key: ValueKey('movement-$creatureId'),
-                creatureId: creatureId,
-              ),
-              CreatureOnKillReputationView(
-                key: ValueKey('reputation-$creatureId'),
-                creatureId: creatureId,
-              ),
+              _scrollable(CreatureTemplateSpellView(creatureId: creatureId)),
+              _scrollable(CreatureEquipTemplateView(creatureId: creatureId)),
+              _scrollable(CreatureQuestItemView(creatureId: creatureId)),
+              _scrollable(NpcVendorView(creatureId: creatureId)),
+              CreatureDefaultTrainerView(creatureId: creatureId),
               _scrollable(
-                CreatureTemplateResistanceView(
-                  key: ValueKey('resistance-$creatureId'),
-                  creatureId: creatureId,
-                ),
-              ),
-              _scrollable(
-                CreatureTemplateSpellView(
-                  key: ValueKey('spell-$creatureId'),
-                  creatureId: creatureId,
-                ),
-              ),
-              _scrollable(
-                CreatureEquipTemplateView(
-                  key: ValueKey('equip-$creatureId'),
-                  creatureId: creatureId,
-                ),
-              ),
-              _scrollable(
-                CreatureQuestItemView(
-                  key: ValueKey('quest-item-$creatureId'),
-                  creatureId: creatureId,
-                ),
-              ),
-              _scrollable(
-                NpcVendorView(
-                  key: ValueKey('vendor-$creatureId'),
-                  creatureId: creatureId,
-                ),
-              ),
-              CreatureDefaultTrainerView(
-                key: ValueKey('trainer-$creatureId'),
-                creatureId: creatureId,
-              ),
-              _scrollable(
-                CreatureLootTemplateView(
-                  key: ValueKey('loot-${template?.lootId ?? 0}'),
-                  linkKey: template?.lootId ?? 0,
-                ),
+                CreatureLootTemplateView(linkKey: template?.lootId ?? 0),
               ),
               _scrollable(
                 PickpocketingLootTemplateView(
-                  key: ValueKey('pickpocket-${template?.pickpocketLoot ?? 0}'),
                   linkKey: template?.pickpocketLoot ?? 0,
                 ),
               ),
               _scrollable(
-                SkinningLootTemplateView(
-                  key: ValueKey('skinning-${template?.skinLoot ?? 0}'),
-                  linkKey: template?.skinLoot ?? 0,
-                ),
+                SkinningLootTemplateView(linkKey: template?.skinLoot ?? 0),
               ),
-              _scrollable(
-                CreatureTemplateTextView(
-                  key: ValueKey('text-$creatureId'),
-                  creatureId: creatureId,
-                ),
-              ),
+              _scrollable(CreatureTemplateTextView(creatureId: creatureId)),
             ],
             disabledIndexes: CreatureTemplateDetailPage.disabledTabIndexes(
               key,

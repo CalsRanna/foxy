@@ -32,7 +32,7 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
   @override
   Widget build(BuildContext context) {
     final children = [
-      FoxyHeader('脚本列表'),
+      FoxyHeader('内建脚本列表'),
       _buildFilter(),
       Expanded(child: SignalBuilder(builder: (_) => _buildTable())),
     ];

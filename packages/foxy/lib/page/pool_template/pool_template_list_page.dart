@@ -60,12 +60,12 @@ class _PoolTemplateListPageState extends State<PoolTemplateListPage>
   Widget _buildFilter() {
     final entryInput = FoxyStringInput(
       controller: viewModel.entryController,
-      placeholder: 'entry',
+      placeholder: '编号（entry）',
       onSubmitted: (_) => viewModel.search(),
     );
     final descriptionInput = FoxyStringInput(
       controller: viewModel.descriptionController,
-      placeholder: 'description',
+      placeholder: '描述（description）',
       onSubmitted: (_) => viewModel.search(),
     );
     final searchButton = ShadButton(
