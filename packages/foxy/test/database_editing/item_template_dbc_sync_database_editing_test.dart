@@ -1,31 +1,51 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/entity/activity_log_entity.dart';
 import 'package:foxy/entity/item_template_entity.dart';
+import 'package:foxy/event/event_bus.dart';
+import 'package:foxy/repository/activity_log_repository.dart';
 import 'package:foxy/repository/dbc_item_repository.dart';
 import 'package:foxy/repository/item_template_repository.dart';
+import 'package:foxy/use_case/activity_log/activity_log_service.dart';
+import 'package:foxy/use_case/item_template/copy_item_template_use_case.dart';
+import 'package:foxy/use_case/item_template/destroy_item_template_use_case.dart';
+import 'package:foxy/use_case/item_template/save_item_template_use_case.dart';
 import 'package:get_it/get_it.dart';
 import 'package:laconic/laconic.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 
 void main() {
-  setUp(() => GetIt.instance.reset());
+  setUp(() {
+    GetIt.instance.registerSingleton(EventBus(sync: true));
+  });
 
-  test(
-    'Creating an item writes all eight mapped columns to foxy.dbc_item',
-    () async {
-      final env = _build();
-      final candidate = _candidate();
+  tearDown(() async {
+    GetIt.instance.get<EventBus>().destroy();
+    await GetIt.instance.reset();
+  });
 
-      final storedKey = await env.repository.storeItemTemplate(candidate);
-      expect(storedKey, 56807);
+  test('ItemTemplateRepository writes stay scoped to item_template without touching foxy.dbc_item', () async {
+    final env = _build();
+    await env.repository.storeItemTemplate(_candidate());
+    await env.repository.updateItemTemplate(56807, _candidate());
+    await env.repository.destroyItemTemplate(56807);
 
-      final dbcQueries = _dbcQueries(env.queries);
-      expect(dbcQueries, hasLength(2));
-      expect(dbcQueries[0].sql.toLowerCase(), contains('select'));
-      expect(dbcQueries[0].bindings.first, 56807);
-      expect(dbcQueries[1].sql.toLowerCase(), contains('insert'));
-      expect(dbcQueries[1].bindings, [56807, 16, 8, -1, 0, 58830, 0, 2]);
-    },
-  );
+    expect(_dbcQueries(env.queries), isEmpty);
+  });
+
+  test('Creating an item via SaveItemTemplateUseCase writes all eight mapped columns to foxy.dbc_item', () async {
+    final env = _build();
+    final candidate = _candidate();
+
+    final storedKey = await env.saveUseCase.execute(
+      SaveItemTemplateInput(originalKey: null, candidate: candidate),
+    );
+    expect(storedKey, 56807);
+
+    final dbcWrites = _dbcWriteQueries(env.queries);
+    expect(dbcWrites, hasLength(1));
+    expect(dbcWrites.single.sql.toLowerCase(), contains('insert'));
+    expect(dbcWrites.single.bindings, [56807, 16, 8, -1, 0, 58830, 0, 2]);
+  });
 
   test(
     'An existing DBC row is updated without inserting a duplicate',
@@ -36,12 +56,24 @@ void main() {
         ],
       );
 
-      await env.repository.storeItemTemplate(_candidate());
+      await env.saveUseCase.execute(
+        SaveItemTemplateInput(originalKey: null, candidate: _candidate()),
+      );
 
-      final dbcQueries = _dbcQueries(env.queries);
-      expect(dbcQueries, hasLength(2));
-      expect(dbcQueries[1].sql.toLowerCase(), contains('update'));
-      expect(dbcQueries[1].bindings, [56807, 16, 8, -1, 0, 58830, 0, 2, 56807]);
+      final dbcWrites = _dbcWriteQueries(env.queries);
+      expect(dbcWrites, hasLength(1));
+      expect(dbcWrites.single.sql.toLowerCase(), contains('update'));
+      expect(dbcWrites.single.bindings, [
+        56807,
+        16,
+        8,
+        -1,
+        0,
+        58830,
+        0,
+        2,
+        56807,
+      ]);
     },
   );
 
@@ -52,15 +84,27 @@ void main() {
       ],
     );
 
-    await env.repository.updateItemTemplate(
-      56807,
-      _candidate().copyWith(displayId: 70000),
+    await env.saveUseCase.execute(
+      SaveItemTemplateInput(
+        originalKey: 56807,
+        candidate: _candidate().copyWith(displayId: 70000),
+      ),
     );
 
-    final dbcQueries = _dbcQueries(env.queries);
-    expect(dbcQueries, hasLength(2));
-    expect(dbcQueries[1].sql.toLowerCase(), contains('update'));
-    expect(dbcQueries[1].bindings, [56807, 16, 8, -1, 0, 70000, 0, 2, 56807]);
+    final dbcWrites = _dbcWriteQueries(env.queries);
+    expect(dbcWrites, hasLength(1));
+    expect(dbcWrites.single.sql.toLowerCase(), contains('update'));
+    expect(dbcWrites.single.bindings, [
+      56807,
+      16,
+      8,
+      -1,
+      0,
+      70000,
+      0,
+      2,
+      56807,
+    ]);
   });
 
   test(
@@ -72,30 +116,53 @@ void main() {
         ],
       );
 
-      await env.repository.updateItemTemplate(
-        50000,
-        _candidate().copyWith(entry: 56807),
+      await env.saveUseCase.execute(
+        SaveItemTemplateInput(
+          originalKey: 50000,
+          candidate: _candidate().copyWith(entry: 56807),
+        ),
       );
 
-      final dbcQueries = _dbcQueries(env.queries);
-      expect(dbcQueries, hasLength(3));
-      expect(dbcQueries[0].sql.toLowerCase(), contains('delete'));
-      expect(dbcQueries[0].bindings, [50000]);
-      expect(dbcQueries[1].bindings.first, 56807);
-      expect(dbcQueries[2].sql.toLowerCase(), contains('update'));
-      expect(dbcQueries[2].bindings, [56807, 16, 8, -1, 0, 58830, 0, 2, 56807]);
+      final dbcWrites = _dbcWriteQueries(env.queries);
+      expect(dbcWrites, hasLength(2));
+      expect(dbcWrites[0].sql.toLowerCase(), contains('delete'));
+      expect(dbcWrites[0].bindings, [50000]);
+      expect(dbcWrites[1].sql.toLowerCase(), contains('update'));
+      expect(dbcWrites[1].bindings, [56807, 16, 8, -1, 0, 58830, 0, 2, 56807]);
     },
   );
+
+  test('Copying an item via CopyItemTemplateUseCase also syncs the copied row to foxy.dbc_item', () async {
+    final env = _build(
+      selectFor: (sql) {
+        if (sql.contains('dbc_item')) return const [];
+        if (sql.contains('max(')) {
+          return const [
+            {'max_id': 56807},
+          ];
+        }
+        return [_candidate().toJson()];
+      },
+    );
+
+    final copiedKey = await env.copyUseCase.execute(56807);
+    expect(copiedKey, 56808);
+
+    final dbcWrites = _dbcWriteQueries(env.queries);
+    expect(dbcWrites, hasLength(1));
+    expect(dbcWrites.single.sql.toLowerCase(), contains('insert'));
+    expect(dbcWrites.single.bindings, [56808, 16, 8, -1, 0, 58830, 0, 2]);
+  });
 
   test('Deleting an item also deletes its DBC row', () async {
     final env = _build();
 
-    await env.repository.destroyItemTemplate(56807);
+    await env.destroyUseCase.execute(56807);
 
-    final dbcQueries = _dbcQueries(env.queries);
-    expect(dbcQueries, hasLength(1));
-    expect(dbcQueries.single.sql.toLowerCase(), contains('delete'));
-    expect(dbcQueries.single.bindings, [56807]);
+    final dbcWrites = _dbcWriteQueries(env.queries);
+    expect(dbcWrites, hasLength(1));
+    expect(dbcWrites.single.sql.toLowerCase(), contains('delete'));
+    expect(dbcWrites.single.bindings, [56807]);
   });
 
   test('Deleting an item succeeds when its DBC row is missing', () async {
@@ -103,7 +170,7 @@ void main() {
       affectingRowsFor: (sql) => sql.contains('dbc_item') ? 0 : 1,
     );
 
-    await env.repository.destroyItemTemplate(56807);
+    await env.destroyUseCase.execute(56807);
   });
 
   test(
@@ -111,7 +178,9 @@ void main() {
     () async {
       final env = _build(selectThrowsFor: (sql) => sql.contains('dbc_item'));
 
-      final storedKey = await env.repository.storeItemTemplate(_candidate());
+      final storedKey = await env.saveUseCase.execute(
+        SaveItemTemplateInput(originalKey: null, candidate: _candidate()),
+      );
       expect(storedKey, 56807);
       // The existence-check select is recorded even though it throws; the
       // sync must stop there and never reach a dbc_item insert.
@@ -122,8 +191,16 @@ void main() {
   );
 }
 
-({List<LaconicQuery> queries, ItemTemplateRepository repository}) _build({
+({
+  List<LaconicQuery> queries,
+  ItemTemplateRepository repository,
+  SaveItemTemplateUseCase saveUseCase,
+  CopyItemTemplateUseCase copyUseCase,
+  DestroyItemTemplateUseCase destroyUseCase,
+})
+_build({
   List<Map<String, Object?>> selectResult = const [],
+  List<Map<String, Object?>> Function(String sql)? selectFor,
   bool Function(String sql)? selectThrowsFor,
   int Function(String sql)? affectingRowsFor,
 }) {
@@ -131,15 +208,34 @@ void main() {
   final laconic = Laconic(
     _RecordingDriver(
       selectResult: selectResult,
+      selectFor: selectFor,
       selectThrowsFor: selectThrowsFor,
       affectingRowsFor: affectingRowsFor,
     ),
     listen: queries.add,
   );
-  GetIt.instance.registerSingleton<DbcItemRepository>(
-    _TestDbcItemRepository(laconic),
+  final repository = _TestItemTemplateRepository(laconic);
+  final dbcItemRepository = _TestDbcItemRepository(laconic);
+  final activityLogService = ActivityLogService(_FakeActivityLogRepository());
+  return (
+    queries: queries,
+    repository: repository,
+    saveUseCase: SaveItemTemplateUseCase(
+      itemTemplateRepository: repository,
+      dbcItemRepository: dbcItemRepository,
+      activityLogService: activityLogService,
+    ),
+    copyUseCase: CopyItemTemplateUseCase(
+      itemTemplateRepository: repository,
+      dbcItemRepository: dbcItemRepository,
+      activityLogService: activityLogService,
+    ),
+    destroyUseCase: DestroyItemTemplateUseCase(
+      itemTemplateRepository: repository,
+      dbcItemRepository: dbcItemRepository,
+      activityLogService: activityLogService,
+    ),
   );
-  return (queries: queries, repository: _TestItemTemplateRepository(laconic));
 }
 
 ItemTemplateEntity _candidate() {
@@ -159,16 +255,29 @@ List<LaconicQuery> _dbcQueries(List<LaconicQuery> queries) {
   return queries.where((q) => q.sql.contains('dbc_item')).toList();
 }
 
+List<LaconicQuery> _dbcWriteQueries(List<LaconicQuery> queries) {
+  return _dbcQueries(queries)
+      .where((q) => !q.sql.trimLeft().toLowerCase().startsWith('select'))
+      .toList();
+}
+
+final class _FakeActivityLogRepository extends ActivityLogRepository {
+  @override
+  void storeActivityLogBestEffort(ActivityLogEntity log) {}
+}
+
 class _RecordingDriver implements DatabaseDriver {
   @override
   final SqlGrammar grammar = MysqlGrammar();
   final int affectedRows = 1;
   final List<Map<String, Object?>> selectResult;
+  final List<Map<String, Object?>> Function(String sql)? selectFor;
   final bool Function(String sql)? selectThrowsFor;
   final int Function(String sql)? affectingRowsFor;
 
   _RecordingDriver({
     this.selectResult = const [],
+    this.selectFor,
     this.selectThrowsFor,
     this.affectingRowsFor,
   });
@@ -198,7 +307,8 @@ class _RecordingDriver implements DatabaseDriver {
   ]) async {
     final fn = selectThrowsFor;
     if (fn != null && fn(sql)) throw StateError('simulated sync failure');
-    return [for (final row in selectResult) LaconicResult.fromMap(row)];
+    final rows = selectFor?.call(sql) ?? selectResult;
+    return [for (final row in rows) LaconicResult.fromMap(row)];
   }
 
   @override

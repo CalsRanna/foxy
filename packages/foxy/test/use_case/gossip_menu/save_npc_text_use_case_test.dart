@@ -261,6 +261,39 @@ void main() {
     expect(mainRepository.rows.keys, {30});
   });
 
+  test('Destroying an npc_text cascades to all of its locale rows', () async {
+    final mainRepository = _NpcTextRepository({
+      10: const NpcTextEntity(id: 10),
+    });
+    final localeRepository = _NpcTextLocaleRepository({
+      const NpcTextLocaleKey(id: 10, locale: 'zhCN'): const NpcTextLocaleEntity(
+        id: 10,
+        locale: 'zhCN',
+      ),
+      const NpcTextLocaleKey(id: 10, locale: 'deDE'): const NpcTextLocaleEntity(
+        id: 10,
+        locale: 'deDE',
+      ),
+      const NpcTextLocaleKey(id: 11, locale: 'zhCN'): const NpcTextLocaleEntity(
+        id: 11,
+        locale: 'zhCN',
+      ),
+    });
+    final useCase = DestroyNpcTextUseCase(
+      transaction: _Transaction(mainRepository, localeRepository),
+      npcTextRepository: mainRepository,
+      localeRepository: localeRepository,
+      activityLogService: ActivityLogService(_ActivityLogRepository()),
+    );
+
+    await useCase.execute(10);
+
+    expect(mainRepository.rows, isEmpty);
+    expect(localeRepository.rows.keys, {
+      const NpcTextLocaleKey(id: 11, locale: 'zhCN'),
+    });
+  });
+
   test(
     'A failed main-table delete rolls back the deleted locale rows',
     () async {
@@ -278,15 +311,7 @@ void main() {
         activityLogService: ActivityLogService(_ActivityLogRepository()),
       );
 
-      await expectLater(
-        useCase.execute(
-          const DestroyNpcTextInput(
-            key: 10,
-            localeKey: NpcTextLocaleKey(id: 10, locale: 'zhCN'),
-          ),
-        ),
-        throwsStateError,
-      );
+      await expectLater(useCase.execute(10), throwsStateError);
 
       expect(mainRepository.rows.keys, {10});
       expect(localeRepository.rows.keys, {
@@ -323,6 +348,11 @@ final class _NpcTextLocaleRepository extends NpcTextLocaleRepository {
   Future<void> destroyNpcTextLocale(NpcTextLocaleKey key) async {
     if (failWrites) throw StateError('locale failed');
     rows.remove(key);
+  }
+
+  @override
+  Future<List<NpcTextLocaleEntity>> getNpcTextLocales(int id) async {
+    return rows.values.where((row) => row.id == id).toList();
   }
 
   @override

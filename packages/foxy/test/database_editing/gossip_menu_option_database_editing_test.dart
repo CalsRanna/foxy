@@ -8,6 +8,7 @@ import 'package:foxy/repository/activity_log_repository.dart';
 import 'package:foxy/repository/gossip_menu_option_locale_repository.dart';
 import 'package:foxy/repository/gossip_menu_option_repository.dart';
 import 'package:foxy/use_case/activity_log/activity_log_service.dart';
+import 'package:foxy/use_case/gossip_menu/copy_gossip_menu_option_use_case.dart';
 import 'package:foxy/use_case/gossip_menu/destroy_gossip_menu_option_use_case.dart';
 import 'package:foxy/use_case/gossip_menu/save_gossip_menu_option_use_case.dart';
 import 'package:foxy/view_model/gossip_menu_option_linked_list_view_model.dart';
@@ -178,6 +179,14 @@ void main() {
       final transaction = _FakeTransaction(baseRepository, localeRepository);
       final activityLogService = ActivityLogService(_FakeActivityRepository());
       GetIt.instance.registerSingleton(
+        CopyGossipMenuOptionUseCase(
+          transaction: transaction,
+          optionRepository: baseRepository,
+          localeRepository: localeRepository,
+          activityLogService: activityLogService,
+        ),
+      );
+      GetIt.instance.registerSingleton(
         SaveGossipMenuOptionUseCase(
           transaction: transaction,
           optionRepository: baseRepository,
@@ -255,19 +264,47 @@ void main() {
       },
     );
 
-    test('Copy duplicates the main row only', () async {
+    test('Repository copy duplicates the main row only', () async {
       await baseRepository.copyGossipMenuOption(
         const GossipMenuOptionKey(menuId: 10, optionId: 2),
       );
 
-      // Copying creates a new parent row.
+      // Copying via the single-table repository creates only a new parent row.
       expect(baseRepository.rows, hasLength(2));
-      // The locale table still has only the source row.
       expect(localeRepository.rows, hasLength(1));
-      // The locale row still points to the source key.
       final locale = localeRepository.rows.single;
       expect(locale.menuId, 10);
       expect(locale.optionId, 2);
+    });
+
+    test('Copying via GossipMenuOptionLinkedListViewModel duplicates both main and locale rows', () async {
+      final viewModel = GossipMenuOptionLinkedListViewModel();
+      addTearDown(viewModel.dispose);
+      await viewModel.setLinkKey(10);
+
+      await viewModel.copy(const GossipMenuOptionKey(menuId: 10, optionId: 2));
+
+      expect(baseRepository.rows, hasLength(2));
+      expect(localeRepository.rows, hasLength(2));
+      expect(
+        localeRepository.rows.map(
+          (row) => (row.menuId, row.optionId, row.locale, row.optionText),
+        ),
+        unorderedEquals([(10, 2, 'zhCN', '旧文本'), (10, 0, 'zhCN', '旧文本')]),
+      );
+    });
+
+    test('CopyGossipMenuOptionUseCase rolls back the main row when locale copy fails', () async {
+      localeRepository.failStores = true;
+      final useCase = GetIt.instance.get<CopyGossipMenuOptionUseCase>();
+
+      await expectLater(
+        useCase.execute(const GossipMenuOptionKey(menuId: 10, optionId: 2)),
+        throwsStateError,
+      );
+
+      expect(baseRepository.rows, hasLength(1));
+      expect(localeRepository.rows, hasLength(1));
     });
 
     test('Copying a missing source reports a stable error and creates no destination row', () async {
@@ -344,6 +381,7 @@ class _FakeGossipMenuOptionLocaleRepository
   final List<GossipMenuOptionLocaleEntity> rows;
   final destroyKeys = <GossipMenuOptionLocaleKey>[];
   bool failUpdates = false;
+  bool failStores = false;
   final updateKeys = <GossipMenuOptionLocaleKey>[];
 
   _FakeGossipMenuOptionLocaleRepository(this.rows);
@@ -384,6 +422,7 @@ class _FakeGossipMenuOptionLocaleRepository
   Future<void> storeGossipMenuOptionLocale(
     GossipMenuOptionLocaleEntity model,
   ) async {
+    if (failStores) throw StateError('locale store failed');
     rows.add(model);
   }
 

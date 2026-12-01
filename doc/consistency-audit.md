@@ -61,7 +61,7 @@
     - `packages/foxy/lib/view_model/gossip_menu_detail_view_model.dart:63, 91` vs `packages/foxy/lib/use_case/gossip_menu/create_gossip_menu_use_case.dart:34`：外层与用例层冗余嵌套了两层 `EntityWrittenEvent.capture`。
   - **建议**：拉齐 `copy` 源 key 与 `entityName` 格式，去除多余嵌套捕获。
 
-- [ ] **[P2] 跨表同步与级联删除边界不统一**
+- [x] **[P2] 跨表同步与级联删除边界不统一**
   - **位置**：
     - `packages/foxy/lib/repository/item_template_repository.dart:69-72, 127-146, 173-207`：在 Repository 内部直接通过 `GetIt.instance.get<DbcItemRepository>()` 跨表同步 `foxy.dbc_item`（best-effort、不入事务），与“Repository 保持单物理表边界、跨表通过 UseCase 编排”的约定不一致。
     - `packages/foxy/lib/use_case/gossip_menu/save_npc_text_use_case.dart` 与 `destroy_npc_text_use_case.dart`（已在 `di.dart:894-908` 注册）全库零调用，`NpcText` 编辑与删除直接走生成仓储，不清理 `npc_text_locale`。

@@ -1,8 +1,17 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/entity/activity_log_entity.dart';
 import 'package:foxy/entity/npc_text_entity.dart';
+import 'package:foxy/entity/npc_text_locale_entity.dart';
 import 'package:foxy/event/event_bus.dart';
+import 'package:foxy/infrastructure/database/database_transaction.dart';
+import 'package:foxy/repository/activity_log_repository.dart';
+import 'package:foxy/repository/npc_text_locale_repository.dart';
 import 'package:foxy/repository/npc_text_repository.dart';
+import 'package:foxy/use_case/activity_log/activity_log_service.dart';
+import 'package:foxy/use_case/gossip_menu/destroy_npc_text_use_case.dart';
+import 'package:foxy/use_case/gossip_menu/save_npc_text_use_case.dart';
 import 'package:foxy/view_model/npc_text_detail_view_model.dart';
+import 'package:foxy/view_model/npc_text_list_view_model.dart';
 import 'package:get_it/get_it.dart';
 
 void main() {
@@ -10,15 +19,38 @@ void main() {
 
   group('NpcTextDetailViewModel', () {
     late _MemoryNpcTextRepository repository;
+    late _MemoryNpcTextLocaleRepository localeRepository;
     late NpcTextDetailViewModel viewModel;
 
     setUp(() {
       repository = _MemoryNpcTextRepository();
+      localeRepository = _MemoryNpcTextLocaleRepository();
       final eventBus = EventBus();
       addTearDown(eventBus.destroy);
+      final transaction = _PassThroughTransaction();
+      final activityLogService = ActivityLogService(
+        _NoopActivityLogRepository(),
+      );
       GetIt.instance
         ..registerSingleton<EventBus>(eventBus)
-        ..registerSingleton<NpcTextRepository>(repository);
+        ..registerSingleton<NpcTextRepository>(repository)
+        ..registerSingleton<NpcTextLocaleRepository>(localeRepository)
+        ..registerSingleton(
+          SaveNpcTextUseCase(
+            transaction: transaction,
+            npcTextRepository: repository,
+            localeRepository: localeRepository,
+            activityLogService: activityLogService,
+          ),
+        )
+        ..registerSingleton(
+          DestroyNpcTextUseCase(
+            transaction: transaction,
+            npcTextRepository: repository,
+            localeRepository: localeRepository,
+            activityLogService: activityLogService,
+          ),
+        );
       viewModel = NpcTextDetailViewModel();
       addTearDown(viewModel.dispose);
     });
@@ -76,7 +108,35 @@ void main() {
       expect(repository.rows.values.single, saved);
       expect(viewModel.persistedKey.value, 100);
     });
+
+    test('Deleting from NpcTextListViewModel cascades through DestroyNpcTextUseCase to npc_text_locale', () async {
+      repository.rows[10] = const NpcTextEntity(id: 10, text00: 'Greeting');
+      localeRepository.rows[const NpcTextLocaleKey(id: 10, locale: 'zhCN')] =
+          const NpcTextLocaleEntity(id: 10, locale: 'zhCN', text00: '你好');
+
+      final listViewModel = NpcTextListViewModel();
+      addTearDown(listViewModel.dispose);
+      await listViewModel.initSignals();
+      await listViewModel.destroy(10);
+
+      expect(repository.rows, isEmpty);
+      expect(localeRepository.rows, isEmpty);
+    });
   });
+}
+
+class _MemoryNpcTextLocaleRepository extends NpcTextLocaleRepository {
+  final rows = <NpcTextLocaleKey, NpcTextLocaleEntity>{};
+
+  @override
+  Future<void> destroyNpcTextLocale(NpcTextLocaleKey key) async {
+    rows.remove(key);
+  }
+
+  @override
+  Future<List<NpcTextLocaleEntity>> getNpcTextLocales(int id) async {
+    return rows.values.where((row) => row.id == id).toList();
+  }
 }
 
 class _MemoryNpcTextRepository extends NpcTextRepository {
@@ -85,8 +145,26 @@ class _MemoryNpcTextRepository extends NpcTextRepository {
   final updatedKeys = <int>[];
 
   @override
+  Future<int> countNpcTexts({NpcTextFilter? filter}) async => rows.length;
+
+  @override
   Future<NpcTextEntity> createNpcText([int? id]) async =>
       NpcTextEntity(id: id ?? 100);
+
+  @override
+  Future<void> destroyNpcText(int key) async {
+    rows.remove(key);
+  }
+
+  @override
+  Future<List<BriefNpcTextEntity>> getBriefNpcTexts({
+    int page = 1,
+    NpcTextFilter? filter,
+  }) async {
+    return rows.values
+        .map((e) => BriefNpcTextEntity(id: e.id, text0: e.text00))
+        .toList();
+  }
 
   @override
   Future<NpcTextEntity?> getNpcText(int key) async => rows[key];
@@ -103,4 +181,14 @@ class _MemoryNpcTextRepository extends NpcTextRepository {
     updatedKeys.add(originalKey);
     rows[originalKey] = npcText;
   }
+}
+
+final class _NoopActivityLogRepository extends ActivityLogRepository {
+  @override
+  void storeActivityLogBestEffort(ActivityLogEntity log) {}
+}
+
+final class _PassThroughTransaction extends DatabaseTransaction {
+  @override
+  Future<T> execute<T>(Future<T> Function() action) => action();
 }

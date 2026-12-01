@@ -6,13 +6,6 @@ import 'package:foxy/repository/npc_text_locale_repository.dart';
 import 'package:foxy/repository/npc_text_repository.dart';
 import 'package:foxy/use_case/activity_log/activity_log_service.dart';
 
-final class DestroyNpcTextInput {
-  final int key;
-
-  final NpcTextLocaleKey? localeKey;
-  const DestroyNpcTextInput({required this.key, required this.localeKey});
-}
-
 final class DestroyNpcTextUseCase {
   final DatabaseTransaction _transaction;
 
@@ -26,22 +19,23 @@ final class DestroyNpcTextUseCase {
     required this._activityLogService,
   });
 
-  Future<void> execute(DestroyNpcTextInput input) =>
-      EntityWrittenEvent.capture(() async {
-        await _transaction.execute(() async {
-          final localeKey = input.localeKey;
-          if (localeKey != null) {
-            await _localeRepository.destroyNpcTextLocale(localeKey);
-          }
-          await _npcTextRepository.destroyNpcText(input.key);
-        });
-        _activityLogService.publishBestEffort(
-          ActivityLogEntity(
-            module: 'npc_text',
-            actionType: ActivityActionType.delete,
-            entityName: 'NpcText ${input.key}',
-            createdAt: DateTime.now(),
-          ),
+  Future<void> execute(int key) => EntityWrittenEvent.capture(() async {
+    await _transaction.execute(() async {
+      final locales = await _localeRepository.getNpcTextLocales(key);
+      for (final locale in locales) {
+        await _localeRepository.destroyNpcTextLocale(
+          NpcTextLocaleKey.fromEntity(locale),
         );
-      });
+      }
+      await _npcTextRepository.destroyNpcText(key);
+    });
+    _activityLogService.publishBestEffort(
+      ActivityLogEntity(
+        module: 'npc_text',
+        actionType: ActivityActionType.delete,
+        entityName: 'NpcText $key',
+        createdAt: DateTime.now(),
+      ),
+    );
+  });
 }

@@ -1,11 +1,9 @@
 import 'dart:math';
 
-import 'package:foxy/entity/activity_log_entity.dart';
 import 'package:foxy/entity/gossip_menu_option_entity.dart';
-import 'package:foxy/event/entity_written_event.dart';
-import 'package:foxy/event/event_bus.dart';
 import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/repository/gossip_menu_option_repository.dart';
+import 'package:foxy/use_case/gossip_menu/copy_gossip_menu_option_use_case.dart';
 import 'package:foxy/use_case/gossip_menu/destroy_gossip_menu_option_use_case.dart';
 import 'package:foxy/use_case/gossip_menu/save_gossip_menu_option_use_case.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
@@ -15,6 +13,7 @@ import 'package:signals/signals.dart';
 class GossipMenuOptionLinkedListViewModel with FieldControllerMixin {
   final _repository = GetIt.instance.get<GossipMenuOptionRepository>();
 
+  final _copyUseCase = GetIt.instance.get<CopyGossipMenuOptionUseCase>();
   final _saveUseCase = GetIt.instance.get<SaveGossipMenuOptionUseCase>();
   final _destroyUseCase = GetIt.instance.get<DestroyGossipMenuOptionUseCase>();
   final linkKey = signal<int?>(null);
@@ -63,38 +62,31 @@ class GossipMenuOptionLinkedListViewModel with FieldControllerMixin {
   int _interactionToken = 0;
   void cancel() => _clearEditingState();
 
-  Future<void> copy(GossipMenuOptionKey key) =>
-      EntityWrittenEvent.capture(() async {
-        if (submitting.value) {
-          throw BusyException('operation already in progress');
-        }
-        final link = linkKey.value;
-        if (link == null) {
-          throw LinkNotLoadedException('link record not loaded');
-        }
-        final token = ++_interactionToken;
-        submitting.value = true;
-        errorMessage.value = null;
-        try {
-          await _repository.copyGossipMenuOption(key);
-          if (token != _interactionToken || linkKey.value != link) return;
-          try {
-            _logActivity(ActivityActionType.copy, key);
-          } catch (_) {
-            // Activity log is best-effort; failure (e.g. not registered in
-            // tests) must not affect the main flow.
-          }
-          await _refresh();
-        } catch (error) {
-          if (token != _interactionToken || linkKey.value != link) {
-            return;
-          }
-          errorMessage.value = FoxyExceptions.message(error);
-          rethrow;
-        } finally {
-          submitting.value = false;
-        }
-      }, sourceKey: _repository.activityKey(key));
+  Future<void> copy(GossipMenuOptionKey key) async {
+    if (submitting.value) {
+      throw BusyException('operation already in progress');
+    }
+    final link = linkKey.value;
+    if (link == null) {
+      throw LinkNotLoadedException('link record not loaded');
+    }
+    final token = ++_interactionToken;
+    submitting.value = true;
+    errorMessage.value = null;
+    try {
+      await _copyUseCase.execute(key);
+      if (token != _interactionToken || linkKey.value != link) return;
+      await _refresh();
+    } catch (error) {
+      if (token != _interactionToken || linkKey.value != link) {
+        return;
+      }
+      errorMessage.value = FoxyExceptions.message(error);
+      rethrow;
+    } finally {
+      submitting.value = false;
+    }
+  }
 
   Future<void> create({bool showForm = true}) async {
     if (submitting.value) throw BusyException('operation already in progress');
@@ -271,16 +263,6 @@ class GossipMenuOptionLinkedListViewModel with FieldControllerMixin {
       boxBroadcastTextId: boxBroadcastTextIdController.collect(),
       verifiedBuild: verifiedBuildController.collect(),
     );
-  }
-
-  void _logActivity(ActivityActionType action, GossipMenuOptionKey key) {
-    final log = ActivityLogEntity(
-      module: 'gossip_menu_option',
-      actionType: action,
-      entityName: 'GossipMenuOption ${key.menuId}/${key.optionId}',
-      createdAt: DateTime.now(),
-    );
-    EntityWrittenEvent.publish(GetIt.instance.get<EventBus>(), log);
   }
 
   Future<void> _refresh() async {

@@ -48,27 +48,36 @@ final class SaveNpcTextUseCase {
       EntityWrittenEvent.capture(() async {
         final candidate = input.candidate;
         final localeCandidate = input.localeCandidate;
-        await _transaction.execute(() async {
+        final result = await _transaction.execute(() async {
           final originalKey = input.originalKey;
+          final int storedKey;
           if (originalKey == null) {
-            await _npcTextRepository.storeNpcText(candidate);
+            storedKey = await _npcTextRepository.storeNpcText(candidate);
           } else {
             await _npcTextRepository.updateNpcText(originalKey, candidate);
+            storedKey = candidate.id;
           }
 
+          final effectiveLocale = localeCandidate?.copyWith(id: storedKey);
           final originalLocaleKey = input.originalLocaleKey;
-          if (localeCandidate != null) {
+          if (effectiveLocale != null) {
             if (originalLocaleKey == null) {
-              await _localeRepository.storeNpcTextLocale(localeCandidate);
+              await _localeRepository.storeNpcTextLocale(effectiveLocale);
             } else {
               await _localeRepository.updateNpcTextLocale(
                 originalLocaleKey,
-                localeCandidate,
+                effectiveLocale,
               );
             }
           } else if (originalLocaleKey != null) {
             await _localeRepository.destroyNpcTextLocale(originalLocaleKey);
           }
+          return SaveNpcTextResult(
+            persistedKey: storedKey,
+            localeKey: effectiveLocale == null
+                ? null
+                : NpcTextLocaleKey.fromEntity(effectiveLocale),
+          );
         });
 
         _activityLogService.publishBestEffort(
@@ -77,15 +86,10 @@ final class SaveNpcTextUseCase {
             actionType: input.originalKey == null
                 ? ActivityActionType.create
                 : ActivityActionType.update,
-            entityName: 'NpcText ${candidate.id}',
+            entityName: 'NpcText ${result.persistedKey}',
             createdAt: DateTime.now(),
           ),
         );
-        return SaveNpcTextResult(
-          persistedKey: candidate.id,
-          localeKey: localeCandidate == null
-              ? null
-              : NpcTextLocaleKey.fromEntity(localeCandidate),
-        );
+        return result;
       });
 }

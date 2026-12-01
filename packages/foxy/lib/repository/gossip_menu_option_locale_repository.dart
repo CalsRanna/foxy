@@ -16,27 +16,11 @@ class GossipMenuOptionLocaleRepository
     GossipMenuOptionKey sourceKey,
     GossipMenuOptionKey targetKey,
   ) async {
-    final results = await laconic
-        .table(_table)
-        .where('MenuID', sourceKey.menuId)
-        .where('OptionID', sourceKey.optionId)
-        .get();
-    if (results.isEmpty) return;
-    final jsons = results.map((row) {
-      final json = row.toMap();
-      json['MenuID'] = targetKey.menuId;
-      json['OptionID'] = targetKey.optionId;
-      return json;
-    }).toList();
-    try {
-      await laconic.table(_table).insert(jsons);
-    } catch (error) {
-      if (MysqlErrorUtil.isDuplicateEntry(error)) {
-        throw DuplicateKeyException(
-          'the copied locale primary key already exists',
-        );
-      }
-      rethrow;
+    final locales = await getGossipMenuOptionLocalesForOption(sourceKey);
+    for (final locale in locales) {
+      await storeGossipMenuOptionLocale(
+        locale.copyWith(menuId: targetKey.menuId, optionId: targetKey.optionId),
+      );
     }
   }
 

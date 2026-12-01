@@ -187,11 +187,15 @@ import 'package:foxy/use_case/dbc/check_dbc_reminder_use_case.dart';
 import 'package:foxy/use_case/dbc/export_dbc_use_case.dart';
 import 'package:foxy/use_case/dbc/import_dbc_use_case.dart';
 import 'package:foxy/use_case/game_asset/extract_game_icons_use_case.dart';
+import 'package:foxy/use_case/gossip_menu/copy_gossip_menu_option_use_case.dart';
 import 'package:foxy/use_case/gossip_menu/create_gossip_menu_use_case.dart';
 import 'package:foxy/use_case/gossip_menu/destroy_gossip_menu_option_use_case.dart';
 import 'package:foxy/use_case/gossip_menu/destroy_npc_text_use_case.dart';
 import 'package:foxy/use_case/gossip_menu/save_gossip_menu_option_use_case.dart';
 import 'package:foxy/use_case/gossip_menu/save_npc_text_use_case.dart';
+import 'package:foxy/use_case/item_template/copy_item_template_use_case.dart';
+import 'package:foxy/use_case/item_template/destroy_item_template_use_case.dart';
+import 'package:foxy/use_case/item_template/save_item_template_use_case.dart';
 import 'package:foxy/use_case/locale/apply_database_locale_changes_use_case.dart';
 import 'package:foxy/use_case/mpq/mpq_export_use_case.dart';
 import 'package:foxy/view_model/achievement_criteria_linked_list_view_model.dart';
@@ -892,6 +896,14 @@ class DI {
       ),
     );
     _instance.registerFactory(
+      () => CopyGossipMenuOptionUseCase(
+        transaction: _instance.get<DatabaseTransaction>(),
+        optionRepository: _instance.get<GossipMenuOptionRepository>(),
+        localeRepository: _instance.get<GossipMenuOptionLocaleRepository>(),
+        activityLogService: _instance.get<ActivityLogService>(),
+      ),
+    );
+    _instance.registerFactory(
       () => SaveNpcTextUseCase(
         transaction: _instance.get<DatabaseTransaction>(),
         npcTextRepository: _instance.get<NpcTextRepository>(),
@@ -904,6 +916,27 @@ class DI {
         transaction: _instance.get<DatabaseTransaction>(),
         npcTextRepository: _instance.get<NpcTextRepository>(),
         localeRepository: _instance.get<NpcTextLocaleRepository>(),
+        activityLogService: _instance.get<ActivityLogService>(),
+      ),
+    );
+    _instance.registerFactory(
+      () => SaveItemTemplateUseCase(
+        itemTemplateRepository: _instance.get<ItemTemplateRepository>(),
+        dbcItemRepository: _instance.get<DbcItemRepository>(),
+        activityLogService: _instance.get<ActivityLogService>(),
+      ),
+    );
+    _instance.registerFactory(
+      () => CopyItemTemplateUseCase(
+        itemTemplateRepository: _instance.get<ItemTemplateRepository>(),
+        dbcItemRepository: _instance.get<DbcItemRepository>(),
+        activityLogService: _instance.get<ActivityLogService>(),
+      ),
+    );
+    _instance.registerFactory(
+      () => DestroyItemTemplateUseCase(
+        itemTemplateRepository: _instance.get<ItemTemplateRepository>(),
+        dbcItemRepository: _instance.get<DbcItemRepository>(),
         activityLogService: _instance.get<ActivityLogService>(),
       ),
     );

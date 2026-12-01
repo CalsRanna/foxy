@@ -44,4 +44,9 @@ class NpcTextLocaleRepository
     final results = await laconic.table(_table).get();
     return results.map((e) => NpcTextLocaleEntity.fromJson(e.toMap())).toList();
   }
+
+  Future<List<NpcTextLocaleEntity>> getNpcTextLocales(int id) async {
+    final results = await laconic.table(_table).where('ID', id).get();
+    return results.map((e) => NpcTextLocaleEntity.fromJson(e.toMap())).toList();
+  }
 }
