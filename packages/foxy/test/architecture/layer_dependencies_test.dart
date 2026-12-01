@@ -137,6 +137,12 @@ void main() {
               }.contains(segments.first)) {
             violations.add('${file.path} couples a shared model to $uri');
           }
+          if (entry.key == 'use_case' &&
+              {'signals', 'signals_flutter'}.contains(segments.first)) {
+            violations.add(
+              '${file.path} holds reactive Signal state inside use_case: $uri',
+            );
+          }
         }
       }
 

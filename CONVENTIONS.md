@@ -84,7 +84,9 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 
 ## 6. 状态管理与 UI
 
-- 状态用 **signals / signals_flutter**（VM 暴露 `signal(...)` 字段，页面用 `SignalBuilder`）；禁止 Provider / Riverpod / Bloc。
+- 状态用 **signals / signals_flutter**（VM 暴露公开 `signal(...)` 字段，页面用 `SignalBuilder`）；禁止 Provider / Riverpod / Bloc。
+  - **UseCase 层不持有响应式状态**：`use_case/` 禁止导入 `signals` / `signals_flutter`（由 `layer_dependencies_test.dart` 守护）；跨页面共享的响应式配置/状态放全局状态 ViewModel（如 `AgentProviderStateViewModel`）。
+  - **派生状态边界**：需要记忆化缓存或作为 `ReadonlySignal` 暴露的集合过滤/复合状态使用 `late final x = computed(...)`（如 `FeatureStateViewModel.pinnedFeatures`、`AgentViewModel.running`）；轻量布尔判断与投影直接写普通 Dart getter，由 `SignalBuilder` 自动追踪上游依赖。
 - 组件用 shadcn_ui + lucide_icons_flutter；中文界面。
 - UI 一致性约定（audit 2026-08 后确立）：
   - **错误提示一律阻塞模态**：`DialogUtil.instance.error('失败类型：${FoxyExceptions.message(error)}')`（标题"错误"，需手动确认）；禁止非阻塞错误 toast 或对话框内联错误。成功提示才用 `DialogUtil.instance.success(...)`（唯一 toast 入口，全库禁止裸 `ShadSonner.of`）。
@@ -102,7 +104,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - `Database.instance` 单例（`lib/infrastructure/database/database.dart`）：`connect(MysqlConfig)` → `Laconic(MysqlDriver)`。配置来自运行目录的 `config.yaml`，经 `ConfigUtil` 读取（原子重写，损坏文件自愈到 `.bak`）。
 - **两个命名空间**：AzerothCore `world` 表（无前缀，如 `creature_template`）与应用自有 **`foxy` 元库**（`foxy.features` / `foxy.migrations` / `foxy.activity_log` / `foxy.dbc_*` 镜像表）。
 - **迁移**：`lib/infrastructure/database/migration/migration_YYYYMMDDHHMM.dart`，按时间顺序追加到 `lib/infrastructure/database/migration_runner.dart` 的列表。Runner 还会强制建 `foxy` 库为 utf8mb4，并幂等地把非 utf8mb4 表转为 utf8mb4。
-- **依赖装配全部显式**：`lib/di.dart` 用 get_it 显式注册（无服务定位器魔法）。
+- **依赖装配全部显式**：`lib/di.dart` 用 get_it 显式注册（无服务定位器魔法），生命周期划分统一遵循：Repository 与 UseCase 一律 `registerLazySingleton`；跨页面共享状态与全部导入/导出/图标提取工作流 ViewModel 注册为 `registerSingleton`（页面 `dispose()` 不得销毁全局单例 VM）；页面级交互 ViewModel（列表/详情/子表/对话/仪表盘等）注册为 `registerFactory`。
 - **活动日志**：编辑入口按一次用户操作收集记录变更。在事务中锁定更新前的记录，写入后读回并比较实际变化的列。提交后经 `EventBus` 发布 `EntityWrittenEvent`，由 `ActivityLogListener` 尽力落库。`foxy.activity_log.details` 保存 JSON 文本，包括记录的完整主键与字段旧值、新值。没有实际变化的更新跳过日志。
 - **事务**：跨表用例用 `DatabaseTransaction.execute()`（`lib/infrastructure/database/database_transaction.dart`）；嵌套调用经 zone marker **合并**为同一事务（laconic_mysql 每次 `transaction()` 都新开连接，嵌套会独立提交）。Repository 从不协调事务。
 - **本地化**：`RepositoryMixin.localeEnabled` 控制 zhCN JOIN 开关；`@FoxyBriefField.text` 标记 locale 展示名列；DBC 宽表用 `DbcLocaleRepositoryMixin` + `DbcLocaleFields`（16 语言）。

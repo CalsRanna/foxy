@@ -9,6 +9,7 @@ import 'package:foxy/model/agent/agent_chat_session.dart';
 import 'package:foxy/use_case/agent/agent_chat_use_case.dart';
 import 'package:foxy/use_case/agent/agent_provider_config_use_case.dart';
 import 'package:foxy/use_case/agent/agent_read_only_data_source.dart';
+import 'package:foxy/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/view_model/agent_view_model.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:http/http.dart' as http;
@@ -37,7 +38,9 @@ void main() {
     final secondChat = _FakeChat();
     final catalogs = <TableCatalog>[];
     final viewModel = AgentViewModel(
-      configUseCase: AgentProviderConfigUseCase(config),
+      providerState: AgentProviderStateViewModel(
+        useCase: AgentProviderConfigUseCase(config),
+      ),
       dataSource: AgentReadOnlyDataSource(config, laconic: Laconic(driver)),
       sessionStore: store,
       titleGenerator: (_, _) async => null,
@@ -575,11 +578,13 @@ void main() {
   );
 
   test('updates the active model when settings save a new provider', () async {
-    final configUseCase = AgentProviderConfigUseCase(_MemoryConfigUtil());
+    final providerState = AgentProviderStateViewModel(
+      useCase: AgentProviderConfigUseCase(_MemoryConfigUtil()),
+    );
     final viewModel = _buildViewModel(
       _FakeChat(),
       store,
-      configUseCase: configUseCase,
+      providerState: providerState,
     );
     addTearDown(viewModel.dispose);
     await viewModel.initSignals();
@@ -590,7 +595,7 @@ void main() {
       apiKey: 'test-key',
       model: 'updated-model',
     );
-    await configUseCase.save(updated);
+    await providerState.save(updated);
 
     expect(viewModel.provider.value, same(updated));
     expect(viewModel.sessions.value, isEmpty);
@@ -607,14 +612,17 @@ AgentViewModel _buildViewModel(
   AgentChatUseCase chat,
   AgentSessionStore store, {
   _FakeChat? nextChat,
-  AgentProviderConfigUseCase? configUseCase,
+  AgentProviderStateViewModel? providerState,
   AgentTitleGenerator? titleGenerator,
   _FakeDataSource? dataSource,
 }) {
   final chats = [chat, ?nextChat].iterator;
   return AgentViewModel(
-    configUseCase:
-        configUseCase ?? AgentProviderConfigUseCase(_MemoryConfigUtil()),
+    providerState:
+        providerState ??
+        AgentProviderStateViewModel(
+          useCase: AgentProviderConfigUseCase(_MemoryConfigUtil()),
+        ),
     dataSource: dataSource ?? _FakeDataSource(),
     chatFactory:
         ({

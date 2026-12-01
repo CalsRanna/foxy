@@ -13,6 +13,7 @@ import 'package:foxy/page/agent/agent_page.dart';
 import 'package:foxy/router/router.dart';
 import 'package:foxy/use_case/agent/agent_provider_config_use_case.dart';
 import 'package:foxy/use_case/agent/agent_read_only_data_source.dart';
+import 'package:foxy/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/view_model/agent_view_model.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
@@ -28,7 +29,9 @@ void main() {
     final config = _UnconfiguredAgentConfig();
     final store = _PendingAgentSessionStore();
     final viewModel = AgentViewModel(
-      configUseCase: AgentProviderConfigUseCase(config),
+      providerState: AgentProviderStateViewModel(
+        useCase: AgentProviderConfigUseCase(config),
+      ),
       dataSource: AgentReadOnlyDataSource(config),
       sessionStore: store,
     );
@@ -720,7 +723,9 @@ class _TestAgentViewModel extends AgentViewModel {
 
   _TestAgentViewModel(ConfigUtil configUtil)
     : super(
-        configUseCase: AgentProviderConfigUseCase(configUtil),
+        providerState: AgentProviderStateViewModel(
+          useCase: AgentProviderConfigUseCase(configUtil),
+        ),
         dataSource: AgentReadOnlyDataSource(configUtil),
         sessionStore: AgentSessionStore(),
       ) {

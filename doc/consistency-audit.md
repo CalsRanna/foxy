@@ -143,7 +143,7 @@
     - `packages/foxy/lib/view_model/dashboard_read_view_model.dart:33-36`：`dispose()` 取消 `_activitySub` 后未置 `null`。
   - **建议**：为监听器注册增加幂等保护或移至构造函数，消除 `entity.value!` 强解包。
 
-- [ ] **[P2] Signal 暴露风格与 DI 生命周期划分不统一**
+- [x] **[P2] Signal 暴露风格与 DI 生命周期划分不统一**
   - **位置**：
     - `packages/foxy/lib/use_case/agent/agent_provider_config_use_case.dart:17, 21`：作为 UseCase 持有响应式 UI 状态并暴露 `ReadonlySignal`；`packages/foxy/lib/view_model/agent_view_model.dart:55, 64, 95-97` 混用公开可写 `Signal`、`ReadonlySignal`、`computed` 和普通 getter；其余 150+ VM 统一暴露公开可写 `Signal<T>`。
     - 派生状态写法分裂：`FeatureStateViewModel:15-21` / `AgentViewModel:55` 用 `computed(...)`，`SetupStatusViewModel:62-77` / `DbcImportWorkflowViewModel:31-45` / `DbcExportWorkflowViewModel:32-46` 用普通 Dart getter。

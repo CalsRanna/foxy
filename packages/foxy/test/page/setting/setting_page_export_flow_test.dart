@@ -21,6 +21,7 @@ import 'package:foxy/use_case/dbc/export_dbc_use_case.dart';
 import 'package:foxy/use_case/dbc/import_dbc_use_case.dart';
 import 'package:foxy/use_case/game_asset/extract_game_icons_use_case.dart';
 import 'package:foxy/use_case/mpq/mpq_export_use_case.dart';
+import 'package:foxy/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
 import 'package:foxy/view_model/setup_status_view_model.dart';
 import 'package:foxy/view_model/update_view_model.dart';
@@ -68,7 +69,9 @@ void main() {
 
     GetIt.instance.reset();
     GetIt.instance.registerSingleton<ConfigUtil>(cfg);
-    GetIt.instance.registerSingleton(AgentProviderConfigUseCase(cfg));
+    GetIt.instance.registerSingleton(
+      AgentProviderStateViewModel(useCase: AgentProviderConfigUseCase(cfg)),
+    );
     localeSettings = LocaleQuerySettings();
     GetIt.instance.registerSingleton(localeSettings);
     stateVm = FoxyStateViewModel();
@@ -347,7 +350,7 @@ void main() {
       expect(cfg.data['agent_api_key'], 'test-key');
       expect(cfg.data['agent_request_reasoning_summary'], isTrue);
       final provider = await GetIt.instance
-          .get<AgentProviderConfigUseCase>()
+          .get<AgentProviderStateViewModel>()
           .load();
       expect(provider?.requestReasoningSummary, isTrue);
       expect(find.text('模型服务商配置已保存'), findsOneWidget);

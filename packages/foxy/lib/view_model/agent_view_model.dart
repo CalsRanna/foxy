@@ -6,9 +6,9 @@ import 'package:foxy/infrastructure/agent/agent_session_store.dart';
 import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/model/agent/agent_chat_session.dart';
 import 'package:foxy/use_case/agent/agent_chat_use_case.dart';
-import 'package:foxy/use_case/agent/agent_provider_config_use_case.dart';
 import 'package:foxy/use_case/agent/agent_read_only_data_source.dart';
 import 'package:foxy/use_case/agent/agent_session_title_generator.dart';
+import 'package:foxy/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:get_it/get_it.dart';
@@ -36,7 +36,7 @@ typedef AgentTitleGenerator = Future<String?> Function(
 class AgentViewModel with FieldControllerMixin {
   static const _defaultTitle = '新会话';
 
-  final AgentProviderConfigUseCase _configUseCase;
+  final AgentProviderStateViewModel _providerState;
 
   final AgentReadOnlyDataSource _dataSource;
 
@@ -68,13 +68,13 @@ class AgentViewModel with FieldControllerMixin {
   var _initialized = false;
 
   AgentViewModel({
-    AgentProviderConfigUseCase? configUseCase,
+    AgentProviderStateViewModel? providerState,
     AgentReadOnlyDataSource? dataSource,
     AgentChatFactory? chatFactory,
     this._titleGenerator = AgentSessionTitleGenerator.generate,
     AgentSessionStore? sessionStore,
-  }) : _configUseCase =
-           configUseCase ?? GetIt.instance.get<AgentProviderConfigUseCase>(),
+  }) : _providerState =
+           providerState ?? GetIt.instance.get<AgentProviderStateViewModel>(),
        _dataSource =
            dataSource ?? GetIt.instance.get<AgentReadOnlyDataSource>(),
        _chatFactory = chatFactory ?? _createChat,
@@ -92,7 +92,7 @@ class AgentViewModel with FieldControllerMixin {
     return sessions.value.where((meta) => meta.id == id).firstOrNull?.title;
   }
 
-  ReadonlySignal<AgentProviderConfig?> get provider => _configUseCase.provider;
+  Signal<AgentProviderConfig?> get provider => _providerState.provider;
 
   Iterable<String> get runningSessionIds => _runs.value.keys;
 
@@ -127,7 +127,7 @@ class AgentViewModel with FieldControllerMixin {
     _initialized = true;
     final selectionToken = _selectionToken;
     try {
-      await _configUseCase.load();
+      await _providerState.load();
     } catch (error) {
       LoggerUtil.instance.e('load agent provider config failed: $error');
     }

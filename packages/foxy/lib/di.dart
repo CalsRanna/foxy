@@ -202,6 +202,7 @@ import 'package:foxy/view_model/achievement_criteria_linked_list_view_model.dart
 import 'package:foxy/view_model/achievement_detail_view_model.dart';
 import 'package:foxy/view_model/achievement_list_view_model.dart';
 import 'package:foxy/view_model/achievement_reward_linked_detail_view_model.dart';
+import 'package:foxy/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/view_model/agent_view_model.dart';
 import 'package:foxy/view_model/area_table_detail_view_model.dart';
 import 'package:foxy/view_model/area_table_list_view_model.dart';
@@ -384,7 +385,11 @@ class DI {
   static void _registerGlobalStateViewModels() {
     _instance.registerSingleton(FoxyStateViewModel());
     _instance.registerSingleton(FeatureStateViewModel());
+    _instance.registerSingleton(AgentProviderStateViewModel());
     _instance.registerSingleton(DbcImportWorkflowViewModel());
+    _instance.registerSingleton(DbcExportWorkflowViewModel());
+    _instance.registerSingleton(MpqExportWorkflowViewModel());
+    _instance.registerSingleton(CombinedExportWorkflowViewModel());
     _instance.registerSingleton(IconExtractWorkflowViewModel());
     _instance.registerSingleton(SetupStatusViewModel());
     _instance.registerSingleton(UpdateViewModel());
@@ -433,9 +438,6 @@ class DI {
       ),
     );
     _instance.registerFactory(() => BootstrapWorkflowViewModel());
-    _instance.registerFactory(() => DbcExportWorkflowViewModel());
-    _instance.registerFactory(() => MpqExportWorkflowViewModel());
-    _instance.registerFactory(() => CombinedExportWorkflowViewModel());
     _instance.registerFactory(() => DashboardReadViewModel());
     _instance.registerFactory(() => MoreReadViewModel());
     _instance.registerFactory(() => CreatureTemplateListViewModel());
@@ -836,28 +838,28 @@ class DI {
     _instance.registerLazySingleton(
       () => ExtractGameIconsUseCase(configUtil: _instance.get<ConfigUtil>()),
     );
-    _instance.registerFactory(
+    _instance.registerLazySingleton(
       () => ExportDbcUseCase(
         registry: _instance.get<DbcExportRegistry>(),
         dbcSyncUtil: _instance.get<DbcSyncUtil>(),
         configUtil: _instance.get<ConfigUtil>(),
       ),
     );
-    _instance.registerFactory(
+    _instance.registerLazySingleton(
       () => MpqExportUseCase(
         registry: _instance.get<DbcExportRegistry>(),
         dbcSyncUtil: _instance.get<DbcSyncUtil>(),
         configUtil: _instance.get<ConfigUtil>(),
       ),
     );
-    _instance.registerFactory(
+    _instance.registerLazySingleton(
       () => CombinedExportUseCase(
         registry: _instance.get<DbcExportRegistry>(),
         dbcSyncUtil: _instance.get<DbcSyncUtil>(),
         configUtil: _instance.get<ConfigUtil>(),
       ),
     );
-    _instance.registerFactory(
+    _instance.registerLazySingleton(
       () => BootstrapApplicationUseCase(
         configUtil: _instance.get<ConfigUtil>(),
         featureRepository: _instance.get<FeatureRepository>(),
@@ -871,7 +873,7 @@ class DI {
         configUtil: _instance.get<ConfigUtil>(),
       ),
     );
-    _instance.registerFactory(
+    _instance.registerLazySingleton(
       () => CreateGossipMenuUseCase(
         transaction: _instance.get<DatabaseTransaction>(),
         gossipMenuRepository: _instance.get<GossipMenuRepository>(),
@@ -879,7 +881,7 @@ class DI {
         activityLogService: _instance.get<ActivityLogService>(),
       ),
     );
-    _instance.registerFactory(
+    _instance.registerLazySingleton(
       () => SaveGossipMenuOptionUseCase(
         transaction: _instance.get<DatabaseTransaction>(),
         optionRepository: _instance.get<GossipMenuOptionRepository>(),
@@ -887,7 +889,7 @@ class DI {
         activityLogService: _instance.get<ActivityLogService>(),
       ),
     );
-    _instance.registerFactory(
+    _instance.registerLazySingleton(
       () => DestroyGossipMenuOptionUseCase(
         transaction: _instance.get<DatabaseTransaction>(),
         optionRepository: _instance.get<GossipMenuOptionRepository>(),
@@ -895,7 +897,7 @@ class DI {
         activityLogService: _instance.get<ActivityLogService>(),
       ),
     );
-    _instance.registerFactory(
+    _instance.registerLazySingleton(
       () => CopyGossipMenuOptionUseCase(
         transaction: _instance.get<DatabaseTransaction>(),
         optionRepository: _instance.get<GossipMenuOptionRepository>(),
@@ -903,7 +905,7 @@ class DI {
         activityLogService: _instance.get<ActivityLogService>(),
       ),
     );
-    _instance.registerFactory(
+    _instance.registerLazySingleton(
       () => SaveNpcTextUseCase(
         transaction: _instance.get<DatabaseTransaction>(),
         npcTextRepository: _instance.get<NpcTextRepository>(),
@@ -911,7 +913,7 @@ class DI {
         activityLogService: _instance.get<ActivityLogService>(),
       ),
     );
-    _instance.registerFactory(
+    _instance.registerLazySingleton(
       () => DestroyNpcTextUseCase(
         transaction: _instance.get<DatabaseTransaction>(),
         npcTextRepository: _instance.get<NpcTextRepository>(),
@@ -919,28 +921,28 @@ class DI {
         activityLogService: _instance.get<ActivityLogService>(),
       ),
     );
-    _instance.registerFactory(
+    _instance.registerLazySingleton(
       () => SaveItemTemplateUseCase(
         itemTemplateRepository: _instance.get<ItemTemplateRepository>(),
         dbcItemRepository: _instance.get<DbcItemRepository>(),
         activityLogService: _instance.get<ActivityLogService>(),
       ),
     );
-    _instance.registerFactory(
+    _instance.registerLazySingleton(
       () => CopyItemTemplateUseCase(
         itemTemplateRepository: _instance.get<ItemTemplateRepository>(),
         dbcItemRepository: _instance.get<DbcItemRepository>(),
         activityLogService: _instance.get<ActivityLogService>(),
       ),
     );
-    _instance.registerFactory(
+    _instance.registerLazySingleton(
       () => DestroyItemTemplateUseCase(
         itemTemplateRepository: _instance.get<ItemTemplateRepository>(),
         dbcItemRepository: _instance.get<DbcItemRepository>(),
         activityLogService: _instance.get<ActivityLogService>(),
       ),
     );
-    _instance.registerFactory(() => const ExportActivitySqlUseCase());
-    _instance.registerFactory(() => const RollbackActivityLogUseCase());
+    _instance.registerLazySingleton(() => const ExportActivitySqlUseCase());
+    _instance.registerLazySingleton(() => const RollbackActivityLogUseCase());
   }
 }

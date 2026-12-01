@@ -14,7 +14,7 @@ import 'package:foxy/router/router.gr.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/router/setting_entry.dart';
 import 'package:foxy/router/setting_section.dart';
-import 'package:foxy/use_case/agent/agent_provider_config_use_case.dart';
+import 'package:foxy/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/view_model/feature_state_view_model.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
 import 'package:foxy/view_model/setup_status_view_model.dart';
@@ -142,7 +142,7 @@ class _SettingPageState extends State<SettingPage> {
   bool _editingAgentProvider = false;
   bool _savingLocale = false;
   bool _savingThemeMode = false;
-  final agentProviderConfig = GetIt.instance.get<AgentProviderConfigUseCase>();
+  final agentProviderState = GetIt.instance.get<AgentProviderStateViewModel>();
   final setupViewModel = GetIt.instance.get<SetupStatusViewModel>();
   final importViewModel = GetIt.instance.get<DbcImportWorkflowViewModel>();
   final exportViewModel = GetIt.instance.get<DbcExportWorkflowViewModel>();
@@ -214,14 +214,6 @@ class _SettingPageState extends State<SettingPage> {
     if (widget.initialSection != oldWidget.initialSection) {
       _section = widget.initialSection;
     }
-  }
-
-  @override
-  void dispose() {
-    exportViewModel.dispose();
-    mpqViewModel.dispose();
-    combinedViewModel.dispose();
-    super.dispose();
   }
 
   @override
@@ -566,14 +558,14 @@ class _SettingPageState extends State<SettingPage> {
   Future<void> _showAgentProviderDialog() async {
     setState(() => _editingAgentProvider = true);
     try {
-      final initial = await agentProviderConfig.load();
+      final initial = await agentProviderState.load();
       if (!mounted) return;
       final config = await DialogUtil.show<AgentProviderConfig>(
         context: context,
         builder: (context) => AgentProviderDialog(initial: initial),
       );
       if (config == null || !mounted) return;
-      await agentProviderConfig.save(config);
+      await agentProviderState.save(config);
       if (!mounted) return;
       DialogUtil.instance.success('模型服务商配置已保存');
     } catch (error) {

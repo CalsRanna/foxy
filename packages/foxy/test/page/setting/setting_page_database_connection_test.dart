@@ -21,6 +21,7 @@ import 'package:foxy/use_case/dbc/export_dbc_use_case.dart';
 import 'package:foxy/use_case/dbc/import_dbc_use_case.dart';
 import 'package:foxy/use_case/game_asset/extract_game_icons_use_case.dart';
 import 'package:foxy/use_case/mpq/mpq_export_use_case.dart';
+import 'package:foxy/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/view_model/feature_state_view_model.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
 import 'package:foxy/view_model/setup_status_view_model.dart';
@@ -57,7 +58,9 @@ void main() {
     final registry = _EmptyRegistry();
 
     GetIt.instance.registerSingleton<ConfigUtil>(config);
-    GetIt.instance.registerSingleton(AgentProviderConfigUseCase(config));
+    GetIt.instance.registerSingleton(
+      AgentProviderStateViewModel(useCase: AgentProviderConfigUseCase(config)),
+    );
     GetIt.instance.registerSingleton(LocaleQuerySettings());
     stateVm = FoxyStateViewModel()
       ..setLocaleSettings(hasLocaleTables: true, localeEnabled: true);
