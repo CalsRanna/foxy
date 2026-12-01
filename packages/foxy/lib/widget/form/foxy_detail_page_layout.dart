@@ -44,7 +44,7 @@ class FoxyDetailPageLayout extends StatelessWidget {
       children: [
         Container(
           padding: hasTabs
-              ? const EdgeInsets.fromLTRB(16, 12, 16, 4)
+              ? const EdgeInsets.fromLTRB(16, 16, 16, 4)
               : const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           decoration: BoxDecoration(
             color: colors.card,
