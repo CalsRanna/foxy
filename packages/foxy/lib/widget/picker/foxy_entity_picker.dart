@@ -123,6 +123,16 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
       title: widget.delegate.title,
       scrollable: false,
       actions: [
+        if (_total > 0) ...[
+          FoxyPagination(
+            page: _page,
+            pageSize: 50,
+            total: _total,
+            compact: true,
+            onChange: _paginate,
+          ),
+          const Spacer(),
+        ],
         ShadButton.outline(
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('取消'),
@@ -144,16 +154,6 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
               child: _buildTable(),
             ),
           ),
-          if (_total > 0)
-            Align(
-              alignment: Alignment.centerLeft,
-              child: FoxyPagination(
-                page: _page,
-                pageSize: 50,
-                total: _total,
-                onChange: _paginate,
-              ),
-            ),
         ],
       ),
     );

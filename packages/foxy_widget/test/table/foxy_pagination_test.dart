@@ -151,4 +151,59 @@ void main() {
     );
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'Compact mode omits total count, supports arrow/input navigation, and stays under 200px',
+    (tester) async {
+      var page = 1;
+      await tester.pumpWidget(
+        ShadApp(
+          home: Center(
+            child: StatefulBuilder(
+              builder: (context, setState) => FoxyPagination(
+                page: page,
+                pageSize: 50,
+                total: 100000,
+                compact: true,
+                onChange: (value) => setState(() => page = value),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('共 100000 条'), findsNothing);
+      expect(find.text('/ 2000'), findsOneWidget);
+      expect(tester.getSize(find.byType(FoxyPagination)).width, lessThan(200));
+
+      await tester.tap(find.byIcon(LucideIcons.chevronRight));
+      await tester.pump();
+      expect(page, 2);
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        '2',
+      );
+
+      await tester.enterText(find.byType(TextField), '9999');
+      await tester.testTextInput.receiveAction(TextInputAction.go);
+      await tester.pump();
+      expect(page, 2000);
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        '2000',
+      );
+
+      // Unsubmitted edit reverts to the active page on blur.
+      await tester.enterText(find.byType(TextField), '42');
+      await tester.pump();
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pump();
+      expect(page, 2000);
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        '2000',
+      );
+    },
+  );
 }

@@ -130,6 +130,16 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
       title: _source.title,
       scrollable: false,
       actions: [
+        if (_total > 0) ...[
+          FoxyPagination(
+            page: _page,
+            pageSize: 50,
+            total: _total,
+            compact: true,
+            onChange: _paginate,
+          ),
+          const Spacer(),
+        ],
         ShadButton.outline(
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('取消'),
@@ -151,16 +161,6 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
               child: _buildTable(),
             ),
           ),
-          if (_total > 0)
-            Align(
-              alignment: Alignment.centerLeft,
-              child: FoxyPagination(
-                page: _page,
-                pageSize: 50,
-                total: _total,
-                onChange: _paginate,
-              ),
-            ),
         ],
       ),
     );

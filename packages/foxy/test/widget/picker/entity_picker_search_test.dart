@@ -70,7 +70,7 @@ void main() {
 
     final filterInput = find.descendant(
       of: find.byType(ShadDialog),
-      matching: find.byType(EditableText),
+      matching: find.byType(ShadInput),
     );
     await tester.enterText(filterInput, '222');
     await tester.testTextInput.receiveAction(TextInputAction.search);
