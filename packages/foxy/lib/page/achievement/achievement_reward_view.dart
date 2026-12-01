@@ -195,7 +195,7 @@ class _AchievementRewardViewState extends State<AchievementRewardView>
     try {
       await viewModel.persist();
       if (!mounted) return;
-      DialogUtil.instance.success('成就奖励数据已保存');
+      DialogUtil.instance.success('保存成功');
     } catch (error) {
       if (!mounted) return;
       DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');

@@ -405,6 +405,99 @@ void main() {
       expect(find.text('未保存'), findsNothing);
     },
   );
+
+  testWidgets(
+    'FoxyDetailFormScope displays FoxyLoadingIndicator while loading',
+    (tester) async {
+      final vm = _FakeDetailViewModel();
+      addTearDown(vm.dispose);
+
+      await pumpScaffold(
+        tester,
+        FoxyDetailFormScope(
+          viewModel: vm,
+          loading: vm.loading,
+          submitting: vm.submitting,
+          errorMessage: vm.errorMessage,
+          onSave: () async {},
+          child: FoxyStringInput(
+            controller: vm.nameController,
+            placeholder: 'name',
+          ),
+        ),
+      );
+
+      expect(find.byType(FoxyLoadingIndicator), findsNothing);
+      expect(find.byType(FoxyStringInput), findsOneWidget);
+
+      vm.loading.value = true;
+      await tester.pump();
+
+      expect(find.byType(FoxyLoadingIndicator), findsOneWidget);
+      expect(find.byType(FoxyStringInput), findsNothing);
+
+      vm.loading.value = false;
+      await tester.pumpAndSettle();
+
+      expect(find.byType(FoxyLoadingIndicator), findsNothing);
+      expect(find.byType(FoxyStringInput), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'FoxyDetailFormScope disables Save and ghost Cancel buttons while submitting',
+    (tester) async {
+      final vm = _FakeDetailViewModel();
+      addTearDown(vm.dispose);
+
+      await pumpScaffold(
+        tester,
+        FoxyDetailFormScope(
+          viewModel: vm,
+          loading: vm.loading,
+          submitting: vm.submitting,
+          errorMessage: vm.errorMessage,
+          onSave: () async {},
+          child: FoxyStringInput(
+            controller: vm.nameController,
+            placeholder: 'name',
+          ),
+        ),
+      );
+
+      final cancelFinder = find.ancestor(
+        of: find.text('取消'),
+        matching: find.byType(ShadButton),
+      );
+      final saveFinder = find.ancestor(
+        of: find.text('保存'),
+        matching: find.byType(ShadButton),
+      );
+
+      expect(
+        tester.widget<ShadButton>(cancelFinder).variant,
+        ShadButtonVariant.ghost,
+      );
+      expect(tester.widget<ShadButton>(cancelFinder).enabled, isTrue);
+      expect(tester.widget<ShadButton>(saveFinder).enabled, isTrue);
+
+      vm.submitting.value = true;
+      await tester.pump();
+
+      final savingFinder = find.ancestor(
+        of: find.text('保存中'),
+        matching: find.byType(ShadButton),
+      );
+      expect(tester.widget<ShadButton>(savingFinder).enabled, isFalse);
+      expect(tester.widget<ShadButton>(cancelFinder).enabled, isFalse);
+
+      vm.submitting.value = false;
+      await tester.pump();
+
+      expect(tester.widget<ShadButton>(saveFinder).enabled, isTrue);
+      expect(tester.widget<ShadButton>(cancelFinder).enabled, isTrue);
+    },
+  );
 }
 
 class _CombinedExportUseCase extends CombinedExportUseCase {

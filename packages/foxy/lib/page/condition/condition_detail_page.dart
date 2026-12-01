@@ -35,7 +35,7 @@ class _ConditionDetailPageState extends State<ConditionDetailPage> {
               : '#${key.sourceTypeOrReferenceId}:${key.sourceEntry}',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('条件')],
+            tabs: const [Text('基本信息')],
             contents: [ConditionView(viewModel: viewModel)],
           ),
         );

@@ -39,7 +39,7 @@ class _ItemEnchantmentTemplateDetailPageState
           recordKey: key == null ? null : '#${key.entry}:${key.ench}',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('随机附魔')],
+            tabs: const [Text('基本信息')],
             contents: [ItemEnchantmentTemplateView(viewModel: viewModel)],
           ),
         );

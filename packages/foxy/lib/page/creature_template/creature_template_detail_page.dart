@@ -57,7 +57,7 @@ class _CreatureTemplateDetailPageState
   @override
   Widget build(BuildContext context) {
     const tabs = [
-      Text('生物模板'),
+      Text('基本信息'),
       Text('模板补充'),
       Text('外观模型'),
       Text('移动方式'),

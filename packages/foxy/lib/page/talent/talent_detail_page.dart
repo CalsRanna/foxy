@@ -32,7 +32,7 @@ class _TalentDetailPageState extends State<TalentDetailPage> {
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('天赋')],
+            tabs: const [Text('基本信息')],
             contents: [TalentView(viewModel: viewModel)],
           ),
         );

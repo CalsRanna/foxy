@@ -34,7 +34,7 @@ class _ScalingStatValueDetailPageState
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('缩放属性值')],
+            tabs: const [Text('基本信息')],
             contents: [ScalingStatValueView(viewModel: viewModel)],
           ),
         );

@@ -41,6 +41,11 @@ class _SpellDetailPageState extends State<SpellDetailPage> {
         final key = viewModel.persistedKey.value;
         final spell = viewModel.entity.value;
         final spellId = key ?? 0;
+        final recordName = spell == null
+            ? null
+            : (spell.nameLangZhCN.isNotEmpty
+                  ? spell.nameLangZhCN
+                  : spell.nameLangEnUS);
         const tabs = [
           Text('基本信息'),
           Text('奖励系数'),
@@ -54,7 +59,7 @@ class _SpellDetailPageState extends State<SpellDetailPage> {
         return FoxyDetailPageLayout(
           title: '法术详情',
           recordKey: key == null ? null : '#$key',
-          recordName: spell?.nameLangZhCN,
+          recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
             tabs: tabs,

@@ -33,7 +33,7 @@ class _EmoteTextDetailPageState extends State<EmoteTextDetailPage> {
           recordName: viewModel.entity.value?.name,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('表情文本')],
+            tabs: const [Text('基本信息')],
             contents: [EmoteTextView(viewModel: viewModel)],
           ),
         );

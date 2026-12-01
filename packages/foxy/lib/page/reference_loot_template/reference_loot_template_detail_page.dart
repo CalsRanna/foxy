@@ -38,7 +38,7 @@ class _ReferenceLootTemplateDetailPageState
           recordKey: key == null ? null : '#${key.entry}:${key.item}',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('关联掉落')],
+            tabs: const [Text('基本信息')],
             contents: [ReferenceLootTemplateView(viewModel: viewModel)],
           ),
         );

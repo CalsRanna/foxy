@@ -34,7 +34,7 @@ class _PoolTemplateDetailPageState extends State<PoolTemplateDetailPage> {
   @override
   Widget build(BuildContext context) {
     const tabs = [
-      Text('基础信息'),
+      Text('基本信息'),
       Text('生物成员'),
       Text('物体成员'),
       Text('子池成员'),

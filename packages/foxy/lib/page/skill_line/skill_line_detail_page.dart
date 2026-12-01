@@ -36,10 +36,16 @@ class _SkillLineDetailPageState extends State<SkillLineDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         final skillLineId = key ?? 0;
+        final entity = viewModel.entity.value;
+        final recordName = entity == null
+            ? null
+            : (entity.displayNameLangZhCN.isNotEmpty
+                  ? entity.displayNameLangZhCN
+                  : entity.displayNameLangEnUS);
         return FoxyDetailPageLayout(
           title: '专业技能详情',
           recordKey: key == null ? null : '#$key',
-          recordName: viewModel.entity.value?.displayNameLangZhCN,
+          recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
             tabs: tabs,

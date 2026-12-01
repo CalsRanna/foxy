@@ -32,7 +32,7 @@ class _ItemTemplateDetailPageState extends State<ItemTemplateDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [Text('物品模板'), Text('物品掉落'), Text('选矿掉落'), Text('研磨掉落')];
+    const tabs = [Text('基本信息'), Text('物品掉落'), Text('选矿掉落'), Text('研磨掉落')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;

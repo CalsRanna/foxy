@@ -37,7 +37,7 @@ class _HolidayDetailPageState extends State<HolidayDetailPage> {
           recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('节日')],
+            tabs: const [Text('基本信息')],
             contents: [HolidayView(viewModel: viewModel)],
           ),
         );

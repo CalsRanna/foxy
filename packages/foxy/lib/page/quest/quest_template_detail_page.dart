@@ -43,7 +43,7 @@ class _QuestTemplateDetailPageState extends State<QuestTemplateDetailPage> {
         final key = viewModel.persistedKey.value;
         final questId = key ?? 0;
         const tabs = [
-          Text('任务模板'),
+          Text('基本信息'),
           Text('模板补充'),
           Text('接取表情'),
           Text('提交物品'),

@@ -30,10 +30,10 @@ class _WaypointDataDetailPageState extends State<WaypointDataDetailPage> {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: '路径点详情',
-          recordKey: key == null ? null : '#${key.id} · 点 ${key.point}',
+          recordKey: key == null ? null : '#${key.id}:${key.point}',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('路径点')],
+            tabs: const [Text('基本信息')],
             contents: [WaypointDataView(viewModel: viewModel)],
           ),
         );

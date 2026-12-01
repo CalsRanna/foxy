@@ -1270,7 +1270,7 @@ class QuestTemplateView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 16,
           children: [
-            FoxyFormSection(title: '基础信息', children: basicRows),
+            FoxyFormSection(title: '基本信息', children: basicRows),
             FoxyFormSection(title: '接取条件', children: acceptConditionRows),
             FoxyFormSection(title: '任务目标', children: objectiveRows),
             FoxyFormSection(title: '基础奖励', children: basicRewardRows),
@@ -1288,7 +1288,7 @@ class QuestTemplateView extends StatelessWidget {
     try {
       await viewModel.persist();
       if (!context.mounted) return;
-      DialogUtil.instance.success('模板数据已保存');
+      DialogUtil.instance.success('保存成功');
     } catch (error) {
       if (!context.mounted) return;
       DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');

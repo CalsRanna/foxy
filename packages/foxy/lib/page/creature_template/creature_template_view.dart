@@ -656,7 +656,7 @@ class CreatureTemplateView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 16,
           children: [
-            FoxyFormSection(title: '基础信息', children: basicRows),
+            FoxyFormSection(title: '基本信息', children: basicRows),
             FoxyFormSection(title: '类型与阵营', children: typeRows),
             FoxyFormSection(title: '战斗属性', children: combatRows),
             FoxyFormSection(title: '移动属性', children: movementRows),
@@ -673,7 +673,7 @@ class CreatureTemplateView extends StatelessWidget {
     try {
       await viewModel.persist();
       if (!context.mounted) return;
-      DialogUtil.instance.success('模板数据已保存');
+      DialogUtil.instance.success('保存成功');
     } catch (error) {
       if (!context.mounted) return;
       DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');

@@ -35,15 +35,21 @@ class _SpellItemEnchantmentDetailPageState
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [Text('法术附魔'), Text('触发配置')];
+    const tabs = [Text('基本信息'), Text('触发配置')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
         final enchantmentId = key ?? 0;
+        final entity = viewModel.entity.value;
+        final recordName = entity == null
+            ? null
+            : (entity.nameLangZhCN.isNotEmpty
+                  ? entity.nameLangZhCN
+                  : entity.nameLangEnUS);
         return FoxyDetailPageLayout(
           title: '法术附魔详情',
           recordKey: key == null ? null : '#$key',
-          recordName: viewModel.entity.value?.nameLangZhCN,
+          recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
             tabs: tabs,

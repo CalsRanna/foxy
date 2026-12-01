@@ -35,7 +35,7 @@ class _DisableDetailPageState extends State<DisableDetailPage> {
           recordName: entity?.comment,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('禁用配置')],
+            tabs: const [Text('基本信息')],
             contents: [DisableView(viewModel: viewModel)],
           ),
         );

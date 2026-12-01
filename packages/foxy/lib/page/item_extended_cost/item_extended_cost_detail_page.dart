@@ -34,7 +34,7 @@ class _ItemExtendedCostDetailPageState
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('扩展价格')],
+            tabs: const [Text('基本信息')],
             contents: [ItemExtendedCostView(viewModel: viewModel)],
           ),
         );

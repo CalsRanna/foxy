@@ -38,7 +38,7 @@ class _GameEventDetailPageState extends State<GameEventDetailPage> {
   @override
   Widget build(BuildContext context) {
     const tabs = [
-      Text('基础信息'),
+      Text('基本信息'),
       Text('事件生物'),
       Text('事件物体'),
       Text('生物任务'),

@@ -39,7 +39,7 @@ class _DbcFactionTemplateDetailPageState
           recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('阵营模板')],
+            tabs: const [Text('基本信息')],
             contents: [DbcFactionTemplateView(viewModel: viewModel)],
           ),
         );

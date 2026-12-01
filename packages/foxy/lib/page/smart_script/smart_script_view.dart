@@ -45,7 +45,7 @@ class SmartScriptView extends StatelessWidget {
               spacing: 16,
               children: [
                 FoxyFormSection(
-                  title: '基础信息',
+                  title: '基本信息',
                   children: [
                     _row(
                       _numberItem(
@@ -423,7 +423,7 @@ class SmartScriptView extends StatelessWidget {
     try {
       await viewModel.persist();
       if (!context.mounted) return;
-      DialogUtil.instance.success('脚本数据已保存');
+      DialogUtil.instance.success('保存成功');
     } catch (error) {
       if (!context.mounted) return;
       DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');

@@ -33,7 +33,7 @@ class _SmartScriptDetailPageState extends State<SmartScriptDetailPage> {
           recordKey: key == null ? null : '#${key.entryOrGuid}:${key.id}',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('内建脚本')],
+            tabs: const [Text('基本信息')],
             contents: [SmartScriptView(viewModel: viewModel)],
           ),
         );

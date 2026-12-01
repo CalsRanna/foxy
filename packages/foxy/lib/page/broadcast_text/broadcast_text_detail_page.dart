@@ -35,7 +35,7 @@ class _BroadcastTextDetailPageState extends State<BroadcastTextDetailPage> {
           recordName: entity?.displayText,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('广播文本')],
+            tabs: const [Text('基本信息')],
             contents: [BroadcastTextView(viewModel: viewModel)],
           ),
         );

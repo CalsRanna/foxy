@@ -31,10 +31,10 @@ class _GossipMenuDetailPageState extends State<GossipMenuDetailPage> {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: '对话详情',
-          recordKey: key == null ? null : '#${key.menuId} · 文本 ${key.textId}',
+          recordKey: key == null ? null : '#${key.menuId}:${key.textId}',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('对话'), Text('选项')],
+            tabs: const [Text('基本信息'), Text('选项')],
             contents: [
               GossipMenuView(viewModel: viewModel),
               GossipMenuOptionView(menuId: key?.menuId ?? 0),

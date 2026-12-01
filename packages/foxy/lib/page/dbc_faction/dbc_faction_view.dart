@@ -215,7 +215,7 @@ class DbcFactionView extends StatelessWidget {
     try {
       await viewModel.persist();
       if (!context.mounted) return;
-      DialogUtil.instance.success('阵营数据已保存');
+      DialogUtil.instance.success('保存成功');
     } catch (error) {
       if (!context.mounted) return;
       DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');

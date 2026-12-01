@@ -30,7 +30,7 @@ class _SpellGroupDetailPageState extends State<SpellGroupDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [Text('叠加规则'), Text('组成员')];
+    const tabs = [Text('基本信息'), Text('组成员')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;

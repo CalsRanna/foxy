@@ -35,7 +35,7 @@ class _FishingLootTemplateDetailPageState
           recordKey: key == null ? null : '#${key.entry}:${key.item}',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('钓鱼掉落')],
+            tabs: const [Text('基本信息')],
             contents: [FishingLootTemplateView(viewModel: viewModel)],
           ),
         );

@@ -27,13 +27,19 @@ class _AreaTableDetailPageState extends State<AreaTableDetailPage> {
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
+        final entity = viewModel.entity.value;
+        final recordName = entity == null
+            ? null
+            : (entity.areaNameLangZhCN.isNotEmpty
+                  ? entity.areaNameLangZhCN
+                  : entity.areaNameLangEnUS);
         return FoxyDetailPageLayout(
           title: '区域详情',
           recordKey: key == null ? null : '#$key',
-          recordName: viewModel.entity.value?.areaNameLangZhCN,
+          recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('区域')],
+            tabs: const [Text('基本信息')],
             contents: [AreaTableView(viewModel: viewModel)],
           ),
         );

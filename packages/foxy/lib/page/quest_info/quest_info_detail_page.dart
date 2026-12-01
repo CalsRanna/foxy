@@ -27,13 +27,19 @@ class _QuestInfoDetailPageState extends State<QuestInfoDetailPage> {
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
+        final entity = viewModel.entity.value;
+        final recordName = entity == null
+            ? null
+            : (entity.infoNameLangZhCN.isNotEmpty
+                  ? entity.infoNameLangZhCN
+                  : entity.infoNameLangEnUS);
         return FoxyDetailPageLayout(
           title: '任务信息详情',
           recordKey: key == null ? null : '#$key',
-          recordName: viewModel.entity.value?.infoNameLangZhCN,
+          recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('任务信息')],
+            tabs: const [Text('基本信息')],
             contents: [QuestInfoView(viewModel: viewModel)],
           ),
         );

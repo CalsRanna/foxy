@@ -27,13 +27,19 @@ class _QuestSortDetailPageState extends State<QuestSortDetailPage> {
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
+        final entity = viewModel.entity.value;
+        final recordName = entity == null
+            ? null
+            : (entity.sortNameLangZhCN.isNotEmpty
+                  ? entity.sortNameLangZhCN
+                  : entity.sortNameLangEnUS);
         return FoxyDetailPageLayout(
           title: '任务排序详情',
           recordKey: key == null ? null : '#$key',
-          recordName: viewModel.entity.value?.sortNameLangZhCN,
+          recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('任务排序')],
+            tabs: const [Text('基本信息')],
             contents: [QuestSortView(viewModel: viewModel)],
           ),
         );

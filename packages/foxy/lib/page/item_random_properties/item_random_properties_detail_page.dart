@@ -44,7 +44,7 @@ class _ItemRandomPropertiesDetailPageState
           recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('随机属性')],
+            tabs: const [Text('基本信息')],
             contents: [ItemRandomPropertiesView(viewModel: viewModel)],
           ),
         );

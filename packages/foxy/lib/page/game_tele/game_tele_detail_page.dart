@@ -34,7 +34,7 @@ class _GameTeleDetailPageState extends State<GameTeleDetailPage> {
           recordName: entity?.name,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('传送点')],
+            tabs: const [Text('基本信息')],
             contents: [GameTeleView(viewModel: viewModel)],
           ),
         );

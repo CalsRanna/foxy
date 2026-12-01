@@ -151,7 +151,7 @@ class _SpellBonusDataViewState extends State<SpellBonusDataView> {
     try {
       await viewModel.persist();
       if (!mounted) return;
-      DialogUtil.instance.success('奖励系数已保存');
+      DialogUtil.instance.success('保存成功');
     } catch (error) {
       if (!mounted) return;
       DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');

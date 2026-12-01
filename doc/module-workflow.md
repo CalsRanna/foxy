@@ -229,13 +229,14 @@ class XxxDetailPage extends StatefulWidget {
 ```
 
 - `initState` → `viewModel.initSignals(key: widget.xxxKey)`,异常包 `DialogUtil.instance.error('加载失败：…')`。
-- 结构:`SignalBuilder` 包 `FoxyDetailPageLayout(title: 'X详情', recordKey: ..., recordName: ..., isNew: key == null, child: FoxyTab(...))`。
-- 带子表:`tabs: [Text('基本信息'), ...]`,`contents: [XxxView(viewModel:), XxxSubView(key: ValueKey('sub-$id'), parentId: id)]`,`disabledIndexes: key == null ? {1,...} : {}`(未保存时禁用子表 tab,先存主表)。
+- 结构:`SignalBuilder` 包 `FoxyDetailPageLayout(title: 'X详情', recordKey: ..., recordName: ..., isNew: key == null, child: FoxyTab(...))`。`recordKey` 统一 `#id` 或复合键 `#a:b`；DBC 详情页 `recordName` 按 `zhCN` 非空优先、否则回退 `enUS` / 内部名。
+- Tab 命名:所有详情页(含单 Tab 页)首个 Tab 统一 `Text('基本信息')`;带子表时 `contents: [XxxView(viewModel:), XxxSubView(key: ValueKey('sub-$id'), parentId: id)]`,`disabledIndexes: key == null ? {1,...} : {}`(未保存时禁用子表 tab,先存主表)。不要在详情页外层套 `SingleChildScrollView`。
 - **新代码统一用 `didUpdateWidget` 里 `viewModel.setLinkKey(...)`**(比依赖 ValueKey 重建精确),同时保留 ValueKey 作为兜底。
 
 ### 4.3 表单视图要点
 
-- 每个字段一个 `FoxyFormItem(label:, child:)`;按 4 列栅格 `Row(spacing: 8, children: [Expanded(...) x4])`;分组用 `FoxyFormSection`。
+- 外层统一包 `FoxyDetailFormScope(viewModel:, loading:, submitting:, errorMessage:, onSave: _persist, child: ...)`，自动托管初始加载态（`FoxyLoadingIndicator`）、`Cmd/Ctrl+S` 快捷键、未保存离开拦截与底部保存/取消栏。
+- 每个字段一个 `FoxyFormItem(label:, child:)`;按 4 列栅格 `Row(spacing: 8, children: [Expanded(...) x4])`;分组用 `FoxyFormSection`（首个主信息区块统一 `title: '基本信息'`）。
 - 控件映射(不要用裸 Material 控件,注意 `no_readonly_in_view` 等 lint):
 
 | 实体类型 | 控件 |
@@ -249,7 +250,7 @@ class XxxDetailPage extends StatefulWidget {
 | 16 语言 locale | `FoxyLocalePicker`(见 4.4) |
 
 - placeholder **一律英文列名**;`Row/Column` 间距用 `spacing:` 参数,`SizedBox` 只做固定尺寸(CONVENTIONS.md UI 约定)。
-- 保存/取消:`SignalBuilder(builder: (_) => ShadButton(enabled: !viewModel.submitting.value, onPressed: _persist))`;`_persist` 成功 `DialogUtil.instance.success('X数据已保存')`、失败 `DialogUtil.instance.error('保存失败：…')`;取消 → `RouterFacade.goBack()`。
+- `_persist` 成功统一 `DialogUtil.instance.success('保存成功')`、失败 `DialogUtil.instance.error('保存失败：…')`。
 
 ### 4.4 FoxyLocalePicker(DBC 宽表)
 

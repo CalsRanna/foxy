@@ -27,13 +27,19 @@ class _ItemSetDetailPageState extends State<ItemSetDetailPage> {
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
+        final entity = viewModel.entity.value;
+        final recordName = entity == null
+            ? null
+            : (entity.nameLangZhCN.isNotEmpty
+                  ? entity.nameLangZhCN
+                  : entity.nameLangEnUS);
         return FoxyDetailPageLayout(
           title: '套装详情',
           recordKey: key == null ? null : '#$key',
-          recordName: viewModel.entity.value?.nameLangZhCN,
+          recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('套装')],
+            tabs: const [Text('基本信息')],
             contents: [ItemSetView(viewModel: viewModel)],
           ),
         );

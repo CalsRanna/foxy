@@ -40,7 +40,7 @@ class _CreatureTextDetailPageState extends State<CreatureTextDetailPage> {
           recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('生物台词')],
+            tabs: const [Text('基本信息')],
             contents: [CreatureTextView(viewModel: viewModel)],
           ),
         );

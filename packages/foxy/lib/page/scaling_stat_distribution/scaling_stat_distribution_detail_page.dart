@@ -38,7 +38,7 @@ class _ScalingStatDistributionDetailPageState
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('属性缩放分布')],
+            tabs: const [Text('基本信息')],
             contents: [ScalingStatDistributionView(viewModel: viewModel)],
           ),
         );

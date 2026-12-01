@@ -41,7 +41,7 @@ class _ItemRandomSuffixDetailPageState
           recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('随机后缀')],
+            tabs: const [Text('基本信息')],
             contents: [ItemRandomSuffixView(viewModel: viewModel)],
           ),
         );

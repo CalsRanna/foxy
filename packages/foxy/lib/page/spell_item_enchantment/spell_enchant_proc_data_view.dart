@@ -154,7 +154,7 @@ class _SpellEnchantProcDataViewState extends State<SpellEnchantProcDataView>
     try {
       await viewModel.persist();
       if (!mounted) return;
-      DialogUtil.instance.success('附魔触发配置已保存');
+      DialogUtil.instance.success('保存成功');
     } catch (error) {
       if (!mounted) return;
       DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');

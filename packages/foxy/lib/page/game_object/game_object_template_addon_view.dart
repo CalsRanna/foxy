@@ -47,7 +47,7 @@ class _GameObjectTemplateAddonViewState
             spacing: 16,
             children: [
               FoxyFormSection(
-                title: '基础信息',
+                title: '基本信息',
                 children: [
                   Row(
                     spacing: 8,
@@ -186,7 +186,7 @@ class _GameObjectTemplateAddonViewState
     try {
       await viewModel.persist();
       if (!mounted) return;
-      DialogUtil.instance.success('模板补充数据已保存');
+      DialogUtil.instance.success('保存成功');
     } catch (error) {
       if (!mounted) return;
       DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');

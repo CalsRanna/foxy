@@ -35,7 +35,7 @@ class _MailLootTemplateDetailPageState
           recordKey: key == null ? null : '#${key.entry}:${key.item}',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('邮件掉落')],
+            tabs: const [Text('基本信息')],
             contents: [MailLootTemplateView(viewModel: viewModel)],
           ),
         );

@@ -28,13 +28,19 @@ class _EmoteTextDataDetailPageState extends State<EmoteTextDataDetailPage> {
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
+        final entity = viewModel.entity.value;
+        final recordName = entity == null
+            ? null
+            : (entity.textLangZhCN.isNotEmpty
+                  ? entity.textLangZhCN
+                  : entity.textLangEnUS);
         return FoxyDetailPageLayout(
           title: '表情文本数据详情',
           recordKey: key == null ? null : '#$key',
-          recordName: viewModel.entity.value?.textLangZhCN,
+          recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('表情文本数据')],
+            tabs: const [Text('基本信息')],
             contents: [EmoteTextDataView(viewModel: viewModel)],
           ),
         );

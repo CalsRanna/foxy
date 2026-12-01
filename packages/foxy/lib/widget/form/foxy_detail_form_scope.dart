@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -82,11 +83,23 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final actionBar = _buildActionBar(context);
+        final body = SignalBuilder(
+          builder: (_) {
+            if (!widget.loading.value) return widget.child;
+            if (constraints.hasBoundedHeight) {
+              return const Center(child: FoxyLoadingIndicator());
+            }
+            return const SizedBox(
+              height: 160,
+              child: Center(child: FoxyLoadingIndicator()),
+            );
+          },
+        );
         if (constraints.hasBoundedHeight) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(child: widget.child),
+              Expanded(child: body),
               actionBar,
             ],
           );
@@ -94,7 +107,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [widget.child, actionBar],
+          children: [body, actionBar],
         );
       },
     );
@@ -165,9 +178,12 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
             },
           ),
           if (GetIt.instance.isRegistered<RouterFacade>())
-            ShadButton.ghost(
-              onPressed: () => GetIt.instance.get<RouterFacade>().goBack(),
-              child: const Text('取消'),
+            SignalBuilder(
+              builder: (_) => ShadButton.ghost(
+                enabled: !widget.submitting.value,
+                onPressed: () => GetIt.instance.get<RouterFacade>().goBack(),
+                child: const Text('取消'),
+              ),
             ),
           ...widget.extraActions,
           const Spacer(),

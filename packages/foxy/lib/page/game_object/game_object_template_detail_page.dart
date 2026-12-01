@@ -57,7 +57,7 @@ class _GameObjectTemplateDetailPageState
         final template = viewModel.entity.value;
         final entry = key;
         final lootId = GameObjectTemplateDetailPage.lootTemplateId(template);
-        const tabs = [Text('游戏对象模板'), Text('模板补充'), Text('任务物品'), Text('物品掉落')];
+        const tabs = [Text('基本信息'), Text('模板补充'), Text('任务物品'), Text('物品掉落')];
         return FoxyDetailPageLayout(
           title: '游戏对象详情',
           recordKey: key == null ? null : '#$key',

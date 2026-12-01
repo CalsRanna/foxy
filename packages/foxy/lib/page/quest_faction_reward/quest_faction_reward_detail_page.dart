@@ -34,7 +34,7 @@ class _QuestFactionRewardDetailPageState
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('任务声望')],
+            tabs: const [Text('基本信息')],
             contents: [QuestFactionRewardView(viewModel: viewModel)],
           ),
         );

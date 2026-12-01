@@ -40,7 +40,7 @@ class _ItemDisplayInfoDetailPageState extends State<ItemDisplayInfoDetailPage> {
           recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('物品外观')],
+            tabs: const [Text('基本信息')],
             contents: [ItemDisplayInfoView(viewModel: viewModel)],
           ),
         );

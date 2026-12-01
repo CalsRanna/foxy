@@ -39,7 +39,7 @@ class _DbcFactionDetailPageState extends State<DbcFactionDetailPage> {
           recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('阵营')],
+            tabs: const [Text('基本信息')],
             contents: [DbcFactionView(viewModel: viewModel)],
           ),
         );

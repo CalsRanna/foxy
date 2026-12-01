@@ -30,7 +30,7 @@ class _TrainerDetailPageState extends State<TrainerDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [Text('训练师'), Text('教授技能')];
+    const tabs = [Text('基本信息'), Text('教授技能')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;

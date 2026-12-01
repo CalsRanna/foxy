@@ -31,15 +31,21 @@ class _AchievementDetailPageState extends State<AchievementDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [Text('成就'), Text('达成条件'), Text('成就奖励')];
+    const tabs = [Text('基本信息'), Text('达成条件'), Text('成就奖励')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
         final achievementId = key ?? 0;
+        final entity = viewModel.entity.value;
+        final recordName = entity == null
+            ? null
+            : (entity.titleLangZhCN.isNotEmpty
+                  ? entity.titleLangZhCN
+                  : entity.titleLangEnUS);
         return FoxyDetailPageLayout(
           title: '成就详情',
           recordKey: key == null ? null : '#$key',
-          recordName: viewModel.entity.value?.titleLangZhCN,
+          recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
             tabs: tabs,

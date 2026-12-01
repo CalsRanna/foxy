@@ -37,7 +37,7 @@ class _NpcTextDetailPageState extends State<NpcTextDetailPage> {
           recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('NPC 文本')],
+            tabs: const [Text('基本信息')],
             contents: [NpcTextView(viewModel: viewModel)],
           ),
         );

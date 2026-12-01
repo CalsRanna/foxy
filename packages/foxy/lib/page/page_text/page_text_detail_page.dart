@@ -30,9 +30,10 @@ class _PageTextDetailPageState extends State<PageTextDetailPage> {
         return FoxyDetailPageLayout(
           title: '页面文本详情',
           recordKey: key == null ? null : '#$key',
+          recordName: viewModel.entity.value?.text,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('页面文本')],
+            tabs: const [Text('基本信息')],
             contents: [PageTextView(viewModel: viewModel)],
           ),
         );

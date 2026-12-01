@@ -33,7 +33,7 @@ class _GlyphPropertyDetailPageState extends State<GlyphPropertyDetailPage> {
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('属性信息')],
+            tabs: const [Text('基本信息')],
             contents: [GlyphPropertyView(viewModel: viewModel)],
           ),
         );

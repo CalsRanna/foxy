@@ -40,7 +40,7 @@ class _PlayerCreateInfoDetailPageState
     builder: (_) {
       final key = viewModel.persistedKey.value;
       const tabs = [
-        Text('出生信息'),
+        Text('基本信息'),
         Text('动作按钮'),
         Text('起始物品'),
         Text('初始技能'),
@@ -49,7 +49,7 @@ class _PlayerCreateInfoDetailPageState
       ];
       return FoxyDetailPageLayout(
         title: '出生信息详情',
-        recordKey: key == null ? null : '种族 ${key.race} · 职业 ${key.class_}',
+        recordKey: key == null ? null : '#${key.race}:${key.class_}',
         isNew: key == null,
         child: FoxyTab(
           tabs: tabs,

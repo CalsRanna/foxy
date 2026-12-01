@@ -32,7 +32,7 @@ class _GemPropertyDetailPageState extends State<GemPropertyDetailPage> {
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('宝石属性')],
+            tabs: const [Text('基本信息')],
             contents: [GemPropertyView(viewModel: viewModel)],
           ),
         );

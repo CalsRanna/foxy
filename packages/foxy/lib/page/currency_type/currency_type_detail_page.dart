@@ -32,7 +32,7 @@ class _CurrencyTypeDetailPageState extends State<CurrencyTypeDetailPage> {
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('货币')],
+            tabs: const [Text('基本信息')],
             contents: [CurrencyTypeView(viewModel: viewModel)],
           ),
         );

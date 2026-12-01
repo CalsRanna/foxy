@@ -38,7 +38,7 @@ class _DisenchantLootTemplateDetailPageState
           recordKey: key == null ? null : '#${key.entry}:${key.item}',
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('分解掉落')],
+            tabs: const [Text('基本信息')],
             contents: [DisenchantLootTemplateView(viewModel: viewModel)],
           ),
         );
