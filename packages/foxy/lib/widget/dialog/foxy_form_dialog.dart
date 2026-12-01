@@ -39,6 +39,9 @@ class FoxyFormDialog extends StatelessWidget {
       titlePinned: true,
       descriptionPinned: true,
       constraints: DialogUtil.constraints(context),
+      actionsAxis: Axis.horizontal,
+      actionsMainAxisSize: MainAxisSize.max,
+      expandActionsWhenTiny: false,
       actions: actions,
       child: child,
     );
@@ -66,23 +69,28 @@ class FoxyFormDialog extends StatelessWidget {
         child: const Text('取消'),
       ),
       SignalBuilder(
-        builder: (_) => ShadButton(
-          enabled: !submitting.value,
-          onPressed: () async {
-            try {
-              await onSubmit();
-            } catch (error) {
-              DialogUtil.instance.error(
-                '保存失败：${FoxyExceptions.message(error)}',
-              );
-              return;
-            }
-            if (!context.mounted) return;
-            DialogUtil.instance.success('保存成功');
-            Navigator.of(context).pop();
-          },
-          child: Text(editing ? '更新' : '保存'),
-        ),
+        builder: (_) {
+          final busy = submitting.value;
+          return ShadButton(
+            enabled: !busy,
+            onPressed: () async {
+              try {
+                await onSubmit();
+              } catch (error) {
+                DialogUtil.instance.error(
+                  '保存失败：${FoxyExceptions.message(error)}',
+                );
+                return;
+              }
+              if (!context.mounted) return;
+              DialogUtil.instance.success('保存成功');
+              Navigator.of(context).pop();
+            },
+            child: Text(
+              busy ? (editing ? '更新中…' : '保存中…') : (editing ? '更新' : '保存'),
+            ),
+          );
+        },
       ),
     ];
   }

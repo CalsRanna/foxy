@@ -111,11 +111,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('错误'), findsOneWidget);
 
-    await tester.tap(find.text('确定'));
+    await tester.tap(find.text('确定').last);
     await tester.pumpAndSettle();
     expect(find.text('软件更新'), findsOneWidget);
     expect(find.text(error), findsNothing);
     expect(find.text('立即重启'), findsNothing);
+    _expectRightAligned(tester, '确定');
 
     await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
     await tester.pumpAndSettle();
@@ -126,11 +127,11 @@ void main() {
     vm.errorMessage.value = '启动更新程序失败，请重试';
     await tester.pumpAndSettle();
     expect(find.text(error), findsOneWidget);
-    await tester.tap(find.text('确定'));
+    await tester.tap(find.text('确定').last);
     await tester.pumpAndSettle();
     expect(find.text(error), findsNothing);
     expect(find.text('启动更新程序失败，请重试'), findsOneWidget);
-    await tester.tap(find.text('确定'));
+    await tester.tap(find.text('确定').last);
     await tester.pumpAndSettle();
     expect(find.text('错误'), findsNothing);
   });

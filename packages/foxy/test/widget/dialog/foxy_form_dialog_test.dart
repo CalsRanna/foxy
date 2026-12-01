@@ -66,7 +66,7 @@ void main() {
   });
 
   testWidgets(
-    'Submitting disables Save and resetting the signal re-enables it',
+    'Submitting disables Save with busy label and resetting re-enables it',
     (tester) async {
       final submitting = signal(true);
 
@@ -87,7 +87,7 @@ void main() {
 
       expect(
         tester
-            .widget<ShadButton>(find.widgetWithText(ShadButton, '保存'))
+            .widget<ShadButton>(find.widgetWithText(ShadButton, '保存中…'))
             .enabled,
         isFalse,
       );
@@ -103,6 +103,35 @@ void main() {
       );
     },
   );
+
+  testWidgets('Submitting in edit mode disables primary button with Updating', (
+    tester,
+  ) async {
+    final submitting = signal(true);
+
+    await tester.pumpWidget(
+      wrap(
+        (context) => FoxyFormDialog(
+          title: '编辑记录',
+          actions: FoxyFormDialog.saveActions(
+            context: context,
+            submitting: submitting,
+            onSubmit: () async {},
+            editing: true,
+          ),
+          child: const SizedBox(height: 40),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(
+      tester
+          .widget<ShadButton>(find.widgetWithText(ShadButton, '更新中…'))
+          .enabled,
+      isFalse,
+    );
+  });
 
   // The save path itself is not unit-tested here: `onSubmit` success reports
   // through `DialogUtil.instance.success`, which resolves its context from the

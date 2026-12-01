@@ -83,22 +83,22 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
             canPop: false,
             child: SettingDialogShell(
               title: '正在提取图标',
-              child: SettingDialogShell.progressPanel(
-                context,
-                ratio: _vm.progress.value,
-                label: _vm.progressLabel.value,
-                detail: _vm.progressDetail.value,
-                trailing: ShadButton.outline(
-                  size: ShadButtonSize.sm,
-                  onPressed: workflowStatus == WorkflowStatus.cancelling
-                      ? null
-                      : _vm.cancel,
+              actions: [
+                ShadButton.outline(
+                  enabled: workflowStatus != WorkflowStatus.cancelling,
+                  onPressed: _vm.cancel,
                   child: Text(
                     workflowStatus == WorkflowStatus.cancelling
                         ? '正在取消…'
                         : '取消提取',
                   ),
                 ),
+              ],
+              child: SettingDialogShell.progressPanel(
+                context,
+                ratio: _vm.progress.value,
+                label: _vm.progressLabel.value,
+                detail: _vm.progressDetail.value,
               ),
             ),
           );
@@ -106,9 +106,9 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
           dialog = SettingDialogShell(
             title: '未配置客户端目录',
             actions: [
-              ShadButton.outline(
+              ShadButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('取消'),
+                child: const Text('确定'),
               ),
             ],
             child: SettingDialogShell.mutedHint(

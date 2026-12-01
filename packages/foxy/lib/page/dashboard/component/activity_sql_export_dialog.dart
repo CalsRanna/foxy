@@ -48,14 +48,15 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
       expandActionsWhenTiny: false,
       actions: [
         ShadButton.outline(
-          onPressed: _saving ? null : () => Navigator.of(context).pop(),
-          child: const Text('关闭'),
-        ),
-        const Spacer(),
-        ShadButton.outline(
           enabled: hasSql && !_generating && !_saving,
           onPressed: _copySql,
           child: const Text('复制 SQL'),
+        ),
+        const Spacer(),
+        ShadButton.outline(
+          enabled: !_saving,
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('关闭'),
         ),
         ShadButton(
           enabled: hasSql && !_generating && !_saving,

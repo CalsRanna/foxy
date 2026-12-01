@@ -33,7 +33,9 @@ class SettingDialogShell extends StatelessWidget {
       constraints: compact
           ? DialogUtil.compactConstraints(context)
           : DialogUtil.constraints(context),
-      actionsMainAxisSize: compact ? MainAxisSize.max : null,
+      actionsAxis: Axis.horizontal,
+      actionsMainAxisSize: MainAxisSize.max,
+      expandActionsWhenTiny: false,
       title: Text(title),
       actions: actions,
       child: child,
@@ -83,7 +85,6 @@ class SettingDialogShell extends StatelessWidget {
     required String label,
     required String detail,
     String idleText = '正在准备…',
-    Widget? trailing,
   }) {
     final theme = ShadTheme.of(context);
     final muted = theme.textTheme.muted.copyWith(fontSize: 12);
@@ -116,8 +117,6 @@ class SettingDialogShell extends StatelessWidget {
           ),
         if (detail.isNotEmpty) Text(detail, style: muted),
         if (ratio == null && label.isEmpty) Text(idleText, style: muted),
-        if (trailing != null)
-          Align(alignment: Alignment.centerRight, child: trailing),
       ],
     );
   }

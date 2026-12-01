@@ -107,16 +107,17 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
           return SettingDialogShell(
             compact: true,
             title: '正在下载更新',
+            actions: [
+              ShadButton.outline(
+                onPressed: vm.cancelDownload,
+                child: const Text('取消下载'),
+              ),
+            ],
             child: SettingDialogShell.progressPanel(
               context,
               ratio: progress,
               label: '正在下载 Foxy ${update?.version ?? ''}',
               detail: '下载完成后需要重启应用以完成更新',
-              trailing: ShadButton.outline(
-                size: ShadButtonSize.sm,
-                onPressed: vm.cancelDownload,
-                child: const Text('取消下载'),
-              ),
             ),
           );
         }
@@ -126,17 +127,23 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
           return SettingDialogShell(
             compact: true,
             title: restartFailed ? '软件更新' : '更新已就绪',
-            actions: [
-              ShadButton.outline(
-                onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('稍后'),
-              ),
-              if (!restartFailed)
-                ShadButton(
-                  onPressed: _confirmRestart,
-                  child: const Text('立即重启'),
-                ),
-            ],
+            actions: restartFailed
+                ? [
+                    ShadButton(
+                      onPressed: () => Navigator.of(context).maybePop(),
+                      child: const Text('确定'),
+                    ),
+                  ]
+                : [
+                    ShadButton.outline(
+                      onPressed: () => Navigator.of(context).maybePop(),
+                      child: const Text('稍后再说'),
+                    ),
+                    ShadButton(
+                      onPressed: _confirmRestart,
+                      child: const Text('立即重启'),
+                    ),
+                  ],
             child: restartFailed
                 ? const SizedBox.shrink()
                 : SelectableText(

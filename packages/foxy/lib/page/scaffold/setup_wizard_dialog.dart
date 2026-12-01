@@ -103,37 +103,47 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
 
   List<Widget> _buildActions() {
     final step = _step.value;
+    final saving = _saving.value;
     if (step == 2) {
       return [
         ShadButton(
-          onPressed: _saving.value ? null : _enterApp,
+          enabled: !saving,
+          onPressed: _enterApp,
           child: const Text('进入应用'),
         ),
       ];
     }
-    if (_saving.value) return const [];
     if (step == 0) {
       return [
         ShadButton.outline(
+          enabled: !saving,
           onPressed: () => _saveAndAdvance(0, skip: true),
           child: const Text('跳过'),
         ),
         ShadButton(
+          enabled: !saving,
           onPressed: () => _saveAndAdvance(0),
-          child: const Text('下一步'),
+          child: Text(saving ? '保存中…' : '下一步'),
         ),
       ];
     }
     return [
       ShadButton.outline(
+        enabled: !saving,
         onPressed: () => _step.value = 0,
         child: const Text('上一步'),
       ),
+      const Spacer(),
       ShadButton.outline(
+        enabled: !saving,
         onPressed: () => _saveAndAdvance(1, skip: true),
         child: const Text('跳过'),
       ),
-      ShadButton(onPressed: () => _saveAndAdvance(1), child: const Text('下一步')),
+      ShadButton(
+        enabled: !saving,
+        onPressed: () => _saveAndAdvance(1),
+        child: Text(saving ? '保存中…' : '下一步'),
+      ),
     ];
   }
 
@@ -180,6 +190,19 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
           final cancelling = status == WorkflowStatus.cancelling;
           return SettingDialogShell(
             title: importing ? '正在导入 DBC' : '正在提取图标',
+            actions: [
+              ShadButton.outline(
+                enabled: !cancelling,
+                onPressed: importing ? _importVm.cancel : _iconVm.cancel,
+                child: Text(
+                  cancelling
+                      ? '正在取消…'
+                      : importing
+                      ? '取消导入'
+                      : '取消提取',
+                ),
+              ),
+            ],
             child: SettingDialogShell.progressPanel(
               context,
               ratio: importing
@@ -191,21 +214,6 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
               detail: importing
                   ? _importVm.progressDetail.value
                   : _iconVm.progressDetail.value,
-              trailing: ShadButton.outline(
-                size: ShadButtonSize.sm,
-                onPressed: cancelling
-                    ? null
-                    : importing
-                    ? _importVm.cancel
-                    : _iconVm.cancel,
-                child: Text(
-                  cancelling
-                      ? '正在取消…'
-                      : importing
-                      ? '取消导入'
-                      : '取消提取',
-                ),
-              ),
             ),
           );
         },

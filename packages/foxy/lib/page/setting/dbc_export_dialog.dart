@@ -121,22 +121,22 @@ class _DbcExportDialogState extends State<DbcExportDialog>
               canPop: false,
               child: SettingDialogShell(
                 title: '正在导出 DBC',
-                child: SettingDialogShell.progressPanel(
-                  context,
-                  ratio: _vm.progress.value,
-                  label: _vm.progressLabel.value,
-                  detail: _vm.progressDetail.value,
-                  trailing: ShadButton.outline(
-                    size: ShadButtonSize.sm,
-                    onPressed: workflowStatus == WorkflowStatus.cancelling
-                        ? null
-                        : _vm.cancel,
+                actions: [
+                  ShadButton.outline(
+                    enabled: workflowStatus != WorkflowStatus.cancelling,
+                    onPressed: _vm.cancel,
                     child: Text(
                       workflowStatus == WorkflowStatus.cancelling
                           ? '正在取消…'
                           : '取消导出',
                     ),
                   ),
+                ],
+                child: SettingDialogShell.progressPanel(
+                  context,
+                  ratio: _vm.progress.value,
+                  label: _vm.progressLabel.value,
+                  detail: _vm.progressDetail.value,
                 ),
               ),
             );
@@ -159,20 +159,33 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           return SettingDialogShell(
             title: '导出 DBC',
             actions: [
+              if (workflowStatus == WorkflowStatus.failed) ...[
+                ShadButton.outline(
+                  enabled: hasOutputDirectory,
+                  onPressed: () async {
+                    try {
+                      await _vm.retry();
+                    } catch (_) {
+                      // The workflow reports through errorMessage.
+                    }
+                  },
+                  child: const Text('重试'),
+                ),
+                const Spacer(),
+              ],
               ShadButton.outline(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('取消'),
               ),
               ShadButton(
-                onPressed: selectedCount == 0 || !hasOutputDirectory
-                    ? null
-                    : () async {
-                        try {
-                          await _vm.start();
-                        } catch (_) {
-                          // The workflow exposes the failure through errorMessage.
-                        }
-                      },
+                enabled: selectedCount > 0 && hasOutputDirectory,
+                onPressed: () async {
+                  try {
+                    await _vm.start();
+                  } catch (_) {
+                    // The workflow exposes the failure through errorMessage.
+                  }
+                },
                 child: const Text('导出'),
               ),
             ],
@@ -189,23 +202,6 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                   SettingDialogShell.mutedHint(
                     context,
                     '请在「设置 → 游戏环境」中配置服务端目录。',
-                  ),
-                if (workflowStatus == WorkflowStatus.failed)
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: ShadButton.outline(
-                      size: ShadButtonSize.sm,
-                      onPressed: !hasOutputDirectory
-                          ? null
-                          : () async {
-                              try {
-                                await _vm.retry();
-                              } catch (_) {
-                                // The workflow reports through errorMessage.
-                              }
-                            },
-                      child: const Text('重试'),
-                    ),
                   ),
                 Row(
                   spacing: 8,

@@ -235,8 +235,22 @@ abstract final class FoxyTheme {
           ),
         ],
       ),
-      primaryDialogTheme: ShadDialogTheme(backgroundColor: colorScheme.card),
-      alertDialogTheme: ShadDialogTheme(backgroundColor: colorScheme.card),
+      primaryDialogTheme: ShadDialogTheme(
+        backgroundColor: colorScheme.card,
+        actionsAxis: Axis.horizontal,
+        actionsMainAxisSize: MainAxisSize.max,
+        actionsMainAxisAlignment: MainAxisAlignment.end,
+        expandActionsWhenTiny: false,
+        actionsGap: 8,
+      ),
+      alertDialogTheme: ShadDialogTheme(
+        backgroundColor: colorScheme.card,
+        actionsAxis: Axis.horizontal,
+        actionsMainAxisSize: MainAxisSize.max,
+        actionsMainAxisAlignment: MainAxisAlignment.end,
+        expandActionsWhenTiny: false,
+        actionsGap: 8,
+      ),
       checkboxTheme: ShadCheckboxTheme(
         decoration: ShadDecoration(
           border: ShadBorder.all(

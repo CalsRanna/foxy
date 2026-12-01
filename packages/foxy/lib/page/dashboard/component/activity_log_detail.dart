@@ -67,18 +67,19 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
       actionsMainAxisSize: MainAxisSize.max,
       expandActionsWhenTiny: false,
       actions: [
-        ShadButton.outline(
-          enabled: !_rollingBack,
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Text('关闭'),
-        ),
-        const Spacer(),
-        if (rows.isNotEmpty)
+        if (rows.isNotEmpty) ...[
           ShadButton.outline(
             enabled: !_rollingBack,
             onPressed: _openExportDialog,
             child: const Text('导出 SQL'),
           ),
+          const Spacer(),
+        ],
+        ShadButton.outline(
+          enabled: !_rollingBack,
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('关闭'),
+        ),
         if (eligibility.canRollback)
           rollbackButton
         else

@@ -78,7 +78,9 @@ class DialogUtil {
           title: Text(title),
           description: Text(message),
           constraints: compactConstraints(context),
+          actionsAxis: Axis.horizontal,
           actionsMainAxisSize: MainAxisSize.max,
+          expandActionsWhenTiny: false,
           actions: [
             ShadButton(
               child: const Text('确定'),
@@ -94,7 +96,7 @@ class DialogUtil {
     BuildContext? context,
     required String title,
     String? description,
-    String confirmText = '确认',
+    String confirmText = '确定',
     String cancelText = '取消',
     bool destructive = false,
   }) async {
@@ -107,7 +109,9 @@ class DialogUtil {
           title: Text(title),
           description: description != null ? Text(description) : null,
           constraints: compactConstraints(context),
+          actionsAxis: Axis.horizontal,
           actionsMainAxisSize: MainAxisSize.max,
+          expandActionsWhenTiny: false,
           actions: [
             ShadButton.outline(
               child: Text(cancelText),
@@ -225,7 +229,9 @@ class DialogUtil {
         description: Text(message),
         closeIcon: const SizedBox.shrink(),
         constraints: compactConstraints(context),
+        actionsAxis: Axis.horizontal,
         actionsMainAxisSize: MainAxisSize.max,
+        expandActionsWhenTiny: false,
         actions: [
           if (onRetry != null)
             ShadButton.outline(onPressed: onRetry, child: const Text('重试')),

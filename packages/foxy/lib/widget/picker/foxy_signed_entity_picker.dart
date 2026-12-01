@@ -128,6 +128,9 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
     return ShadDialog(
       title: Text(_source.title),
       scrollable: false,
+      actionsAxis: Axis.horizontal,
+      actionsMainAxisSize: MainAxisSize.max,
+      expandActionsWhenTiny: false,
       actions: [
         ShadButton.outline(
           onPressed: () => Navigator.of(context).pop(),

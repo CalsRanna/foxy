@@ -64,6 +64,9 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
       description: Text('当前值：$currentText'),
       scrollable: false,
       constraints: DialogUtil.constraints(context),
+      actionsAxis: Axis.horizontal,
+      actionsMainAxisSize: MainAxisSize.max,
+      expandActionsWhenTiny: false,
       actions: [
         ShadButton.outline(
           onPressed: () => Navigator.of(context).pop(),

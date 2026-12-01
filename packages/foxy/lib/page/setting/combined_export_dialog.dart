@@ -100,22 +100,22 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
               canPop: false,
               child: SettingDialogShell(
                 title: '正在一键导出 DBC + MPQ',
-                child: SettingDialogShell.progressPanel(
-                  context,
-                  ratio: _vm.progress.value,
-                  label: _vm.progressLabel.value,
-                  detail: _vm.progressDetail.value,
-                  trailing: ShadButton.outline(
-                    size: ShadButtonSize.sm,
-                    onPressed: workflowStatus == WorkflowStatus.cancelling
-                        ? null
-                        : _vm.cancel,
+                actions: [
+                  ShadButton.outline(
+                    enabled: workflowStatus != WorkflowStatus.cancelling,
+                    onPressed: _vm.cancel,
                     child: Text(
                       workflowStatus == WorkflowStatus.cancelling
                           ? '正在取消…'
                           : '取消导出',
                     ),
                   ),
+                ],
+                child: SettingDialogShell.progressPanel(
+                  context,
+                  ratio: _vm.progress.value,
+                  label: _vm.progressLabel.value,
+                  detail: _vm.progressDetail.value,
                 ),
               ),
             );
@@ -141,24 +141,36 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
           return SettingDialogShell(
             title: '一键导出 DBC + MPQ',
             actions: [
+              if (workflowStatus == WorkflowStatus.failed) ...[
+                ShadButton.outline(
+                  enabled: hasOutputDirectories,
+                  onPressed: () async {
+                    _vm.setFileName(_fileName.value);
+                    try {
+                      await _vm.retry();
+                    } catch (_) {
+                      // The workflow reports through errorMessage.
+                    }
+                  },
+                  child: const Text('重试'),
+                ),
+                const Spacer(),
+              ],
               ShadButton.outline(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('取消'),
               ),
               ShadButton(
-                onPressed:
-                    selectedCount == 0 ||
-                        !hasOutputDirectories ||
-                        !fileNameReady
-                    ? null
-                    : () async {
-                        _vm.setFileName(_fileName.value);
-                        try {
-                          await _vm.start();
-                        } catch (_) {
-                          // The workflow exposes the failure through errorMessage.
-                        }
-                      },
+                enabled:
+                    selectedCount > 0 && hasOutputDirectories && fileNameReady,
+                onPressed: () async {
+                  _vm.setFileName(_fileName.value);
+                  try {
+                    await _vm.start();
+                  } catch (_) {
+                    // The workflow exposes the failure through errorMessage.
+                  }
+                },
                 child: const Text('导出'),
               ),
             ],
@@ -194,24 +206,6 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                       _vm.setFileName(value);
                     },
                   ),
-                  if (workflowStatus == WorkflowStatus.failed)
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: ShadButton.outline(
-                        size: ShadButtonSize.sm,
-                        onPressed: !hasOutputDirectories
-                            ? null
-                            : () async {
-                                _vm.setFileName(_fileName.value);
-                                try {
-                                  await _vm.retry();
-                                } catch (_) {
-                                  // The workflow reports through errorMessage.
-                                }
-                              },
-                        child: const Text('重试'),
-                      ),
-                    ),
                   Row(
                     spacing: 8,
                     children: [

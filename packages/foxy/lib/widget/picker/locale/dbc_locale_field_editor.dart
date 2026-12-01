@@ -83,13 +83,17 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
       title: Text(widget.title),
       scrollable: false,
       constraints: DialogUtil.constraints(context),
+      actionsAxis: Axis.horizontal,
+      actionsMainAxisSize: MainAxisSize.max,
+      expandActionsWhenTiny: false,
       actions: [
         ShadButton.outline(
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('取消'),
         ),
         ShadButton(
-          onPressed: _saving ? null : _save,
+          enabled: !_saving,
+          onPressed: _save,
           child: Text(_saving ? '保存中…' : '保存'),
         ),
       ],

@@ -91,7 +91,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - UI 一致性约定（audit 2026-08 后确立）：
   - **错误提示一律阻塞模态**：`DialogUtil.instance.error('失败类型：${FoxyExceptions.message(error)}')`（标题"错误"，需手动确认）；禁止非阻塞错误 toast 或对话框内联错误。成功提示才用 `DialogUtil.instance.success(...)`（唯一 toast 入口，全库禁止裸 `ShadSonner.of`）。
   - 统一外壳：`FoxyFormDialog`（子表增删改对话框）、`FoxyLoadingIndicator`（加载态）。对话框宽度由 `DialogUtil` 统一管理，确认、错误提示和软件更新对话框的宽度固定为 480 逻辑像素。
-  - **对话框 footer**：按钮一律放 `ShadDialog.actions`（`FoxyFormDialog` 的 `actions:` 参数），不要写在 `child` 末尾——后者会随内容滚动、长表单要滚到底才看得见。子表增删改用 `FoxyFormDialog.saveActions(...)`：取消在左、主操作在右，保存失败走阻塞错误模态、成功 toast 后关闭；不要在 view 里自己拼 try/catch/pop。文案：新增态「保存」、编辑态「更新」；进行中态禁用主按钮并在面板里给出「取消 XX」。`test/widget/dialog/foxy_form_dialog_test.dart` 会递归检查 `lib/page` 拦回退。
+  - **对话框 footer**：按钮一律放 `ShadDialog.actions`（含进度态的「取消 XX」与失败态的「重试」），不要写在 `child` 内部。对齐与排布统一为横向占满右对齐（`actionsAxis: Axis.horizontal`、`actionsMainAxisSize: MainAxisSize.max`、`expandActionsWhenTiny: false`）：常规 1～2 按钮全部右对齐（取消/次要在左、主操作在右）；含辅助/导航动作时用 `Spacer()` 分为左右两组（左侧放辅助/导航，右侧放 `[取消/关闭, 主操作]`）。按钮统一默认尺寸；主操作与单按钮提示框用 `ShadButton`（单按钮文案「确定」），破坏性操作用 `ShadButton.destructive`，取消/关闭/辅助用 `ShadButton.outline`。禁用统一用 `enabled:`，提交中不得隐藏按钮；子表增删改用 `FoxyFormDialog.saveActions(...)`，文案新增态「保存 / 保存中…」、编辑态「更新 / 更新中…」，保存失败走阻塞错误模态、成功 toast 后关闭。`test/widget/dialog/foxy_form_dialog_test.dart` 会递归检查 `lib/page` 拦回退。
   - **间距**：新代码统一用 Row/Column 的 `spacing:` 参数；`SizedBox` 只做固定尺寸，不做元素间距。
   - **空态文案**：列表/表格统一"暂无数据"（`FoxyDataTable` 内置）；其他场景按语境自定，不必强行统一。
   - **控件映射**：数字 → `FoxyNumberInput`；文本 → `FoxyStringInput`；可空 → `FoxyNullableStringInput`；枚举 → `FoxyEnumPicker`（title 必填，placeholder 传字符串）；位标志 → `FoxyFlagPicker`；引用 → `FoxyEntityPicker`；本地化 → `FoxyLocalePicker`。详情表单 `placeholder` 一律英文列名，列表页筛选框统一使用 `中文（column）` 格式。

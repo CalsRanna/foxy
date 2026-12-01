@@ -125,7 +125,8 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
           child: const Text('取消'),
         ),
         ShadButton(
-          onPressed: _saving ? null : _save,
+          enabled: !_saving,
+          onPressed: _save,
           child: Text(_saving ? '保存中…' : '保存'),
         ),
       ],

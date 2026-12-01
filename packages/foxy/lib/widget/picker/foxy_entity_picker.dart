@@ -121,6 +121,9 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
     return ShadDialog(
       title: Text(widget.delegate.title),
       scrollable: false,
+      actionsAxis: Axis.horizontal,
+      actionsMainAxisSize: MainAxisSize.max,
+      expandActionsWhenTiny: false,
       actions: [
         ShadButton.outline(
           onPressed: () => Navigator.of(context).pop(),
