@@ -3,7 +3,7 @@
 import 'package:analyzer/error/error.dart'
     show DiagnosticCode, diagnosticCodeValues;
 import 'package:analyzer_testing/analysis_rule/analysis_rule.dart';
-import 'package:foxy_lint/rules/entity_no_flutter_import.dart';
+import 'package:foxy_lint/src/rules/entity_no_flutter_import.dart';
 import 'package:test_reflective_loader/test_reflective_loader.dart';
 
 void main() {

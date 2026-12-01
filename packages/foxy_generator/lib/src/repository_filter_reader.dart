@@ -1,7 +1,7 @@
 import 'package:analyzer/dart/constant/value.dart';
 import 'package:analyzer/dart/element/element.dart';
 import 'package:build/build.dart';
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_generator/src/naming.dart';
 import 'package:foxy_generator/src/repository_filter_model.dart';
 import 'package:foxy_generator/src/source_shape.dart';

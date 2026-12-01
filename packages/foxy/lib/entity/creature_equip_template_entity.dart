@@ -1,5 +1,4 @@
-import 'package:foxy_annotation/entity_annotations.dart';
-import 'package:foxy_annotation/semantic_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 
 part 'creature_equip_template_entity.g.dart';
 

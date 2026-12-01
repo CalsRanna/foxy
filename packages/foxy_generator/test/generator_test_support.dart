@@ -1,11 +1,11 @@
 import 'dart:io';
 
-const annotationAsset = 'foxy_annotation|lib/entity_annotations.dart';
+const annotationAsset = 'foxy_annotation|lib/src/entity_annotations.dart';
 
 const compositeEntityAsset = 'foxy|lib/entity/codegen_relation_entity.dart';
 
 const compositeEntitySource = r'''
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/src/entity_annotations.dart';
 
 part 'codegen_relation_entity.g.dart';
 
@@ -38,7 +38,7 @@ class CodegenRelationEntity with _CodegenRelationEntityMixin {
 const standardEntityAsset = 'foxy|lib/entity/codegen_sample_entity.dart';
 
 const standardEntitySource = r'''
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/src/entity_annotations.dart';
 
 part 'codegen_sample_entity.g.dart';
 
@@ -78,7 +78,7 @@ class CodegenSampleEntity with _CodegenSampleEntityMixin {
 }
 ''';
 
-final annotationSource = foxyAnnotationSource('entity_annotations.dart');
+final annotationSource = foxyAnnotationSource('src/entity_annotations.dart');
 
 /// Reads the live annotation source from the sibling package.
 ///

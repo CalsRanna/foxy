@@ -16,13 +16,13 @@ import 'package:glob/glob.dart';
 import 'package:source_gen/source_gen.dart';
 
 const _fullEntityChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/entity_annotations.dart#FoxyFullEntity',
+  'package:foxy_annotation/src/entity_annotations.dart#FoxyFullEntity',
 );
 const _fullFieldChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/entity_annotations.dart#FoxyFullField',
+  'package:foxy_annotation/src/entity_annotations.dart#FoxyFullField',
 );
 const _meaningChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/semantic_annotations.dart#FoxyFieldMeaning',
+  'package:foxy_annotation/src/semantic_annotations.dart#FoxyFieldMeaning',
 );
 
 /// The builder's synthetic input; view inference runs only for it so test
@@ -31,16 +31,16 @@ const _semanticsInputPath = 'lib/constant/agent_field_semantics.dart';
 
 const _vmCheckers = [
   TypeChecker.fromUrl(
-    'package:foxy_annotation/form_annotations.dart#FoxyDetailViewModel',
+    'package:foxy_annotation/src/form_annotations.dart#FoxyDetailViewModel',
   ),
   TypeChecker.fromUrl(
-    'package:foxy_annotation/form_annotations.dart#FoxyLinkedDetailViewModel',
+    'package:foxy_annotation/src/form_annotations.dart#FoxyLinkedDetailViewModel',
   ),
   TypeChecker.fromUrl(
-    'package:foxy_annotation/form_annotations.dart#FoxyLinkedListViewModel',
+    'package:foxy_annotation/src/form_annotations.dart#FoxyLinkedListViewModel',
   ),
   TypeChecker.fromUrl(
-    'package:foxy_annotation/list_annotations.dart#FoxyListViewModel',
+    'package:foxy_annotation/src/list_annotations.dart#FoxyListViewModel',
   ),
 ];
 

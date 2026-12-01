@@ -1,4 +1,6 @@
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_agent/src/tools/read_only_tools.dart';
+import 'package:foxy_agent/src/tools/reference_tools.dart';
 import 'package:test/test.dart';
 
 void main() {

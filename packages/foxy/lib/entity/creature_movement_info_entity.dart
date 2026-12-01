@@ -1,4 +1,4 @@
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 
 part 'creature_movement_info_entity.g.dart';
 

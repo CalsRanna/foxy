@@ -155,7 +155,7 @@ void main() {
 }
 
 const addonEntitySource = r'''
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/src/entity_annotations.dart';
 
 @FoxyFullEntity(table: 'foxy.addon')
 class AddonEntity {
@@ -170,7 +170,7 @@ class AddonEntity {
 ''';
 const addonRepositorySource = r'''
 import 'package:foxy/entity/addon_entity.dart';
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'addon_repository.g.dart';
 
@@ -179,7 +179,7 @@ class AddonRepository with _AddonRepositoryMixin {}
 ''';
 const compositeEntityAsset = 'foxy|lib/entity/composite_entity.dart';
 const compositeEntitySource = r'''
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/src/entity_annotations.dart';
 
 @FoxyFullEntity(table: 'foxy.composite')
 class CompositeEntity {
@@ -196,7 +196,7 @@ const compositeRepositoryAsset =
     'foxy|lib/repository/composite_repository.dart';
 const compositeRepositorySource = r'''
 import 'package:foxy/entity/composite_entity.dart';
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'composite_repository.g.dart';
 
@@ -208,7 +208,7 @@ const compositeViewModelAsset =
     'foxy|lib/view_model/composite_linked_detail_view_model.dart';
 const compositeViewModelSource = r'''
 import 'package:foxy/entity/composite_entity.dart';
-import 'package:foxy_annotation/form_annotations.dart';
+import 'package:foxy_annotation/src/form_annotations.dart';
 import 'package:foxy/repository/composite_repository.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 
@@ -221,15 +221,15 @@ part 'composite_linked_detail_view_model.g.dart';
 class CompositeLinkedDetailViewModel
     with FieldControllerMixin, _CompositeLinkedDetailViewModelMixin {}
 ''';
-const entityAnnotationAsset = 'foxy_annotation|lib/entity_annotations.dart';
+const entityAnnotationAsset = 'foxy_annotation|lib/src/entity_annotations.dart';
 
 const entityAsset = 'foxy|lib/entity/addon_entity.dart';
 
-const formAnnotationAsset = 'foxy_annotation|lib/form_annotations.dart';
+const formAnnotationAsset = 'foxy_annotation|lib/src/form_annotations.dart';
 
 const linkedDetailViewModelSource = r'''
 import 'package:foxy/entity/addon_entity.dart';
-import 'package:foxy_annotation/form_annotations.dart';
+import 'package:foxy_annotation/src/form_annotations.dart';
 import 'package:foxy/repository/addon_repository.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 
@@ -244,19 +244,21 @@ class AddonLinkedDetailViewModel
 ''';
 
 const repositoryAnnotationAsset =
-    'foxy_annotation|lib/repository_annotations.dart';
+    'foxy_annotation|lib/src/repository_annotations.dart';
 
 const repositoryAsset = 'foxy|lib/repository/addon_repository.dart';
 
 const viewModelAsset =
     'foxy|lib/view_model/addon_linked_detail_view_model.dart';
 
-final entityAnnotationSource = foxyAnnotationSource('entity_annotations.dart');
+final entityAnnotationSource = foxyAnnotationSource(
+  'src/entity_annotations.dart',
+);
 
 /// Reads the real annotation source directly instead of keeping a
 /// hand-copied duplicate in tests.
-final formAnnotationSource = foxyAnnotationSource('form_annotations.dart');
+final formAnnotationSource = foxyAnnotationSource('src/form_annotations.dart');
 
 final repositoryAnnotationSource = foxyAnnotationSource(
-  'repository_annotations.dart',
+  'src/repository_annotations.dart',
 );

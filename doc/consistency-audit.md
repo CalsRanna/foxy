@@ -275,7 +275,7 @@
     4. `pubspec.yaml` 元数据细节不一：`packages/foxy/pubspec.yaml:3` 写 `publish_to: "none"`（其余为 `publish_to: none`）；`packages/foxy_lint/pubspec.yaml:3` 是除主应用外唯一声明 `version: 0.1.0` 的子包。
   - **建议**：明确 workspace 统一的静态分析基线（哪些 `foxy_lint` 规则跨包生效、是否全仓开启 strict 模式），清理纯 Dart 包冗余配置与隐式依赖。
 
-- [ ] **[P2] 子包 `lib/` 目录结构、导出粒度与 `README.md` 齐备度不一**
+- [x] **[P2] 子包 `lib/` 目录结构、导出粒度与 `README.md` 齐备度不一**
   - **位置**：
     - `packages/foxy_annotation/lib/` 直接平铺 5 个文件，既无 barrel 文件也无 `lib/src/`；`foxy_lint/lib/` 将规则暴露在 `lib/rules/` 而非 `lib/src/rules/`；`foxy_generator` 无自身 `build.yaml`，4 个 builder 全写在消费方 `packages/foxy/build.yaml:17-52`。
     - 5 个子包缺失 `README.md`：`foxy`、`foxy_annotation`、`foxy_generator`、`foxy_lint`、`foxy_widget`。

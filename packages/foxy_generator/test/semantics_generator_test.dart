@@ -82,8 +82,8 @@ void main() {
 const _meaningEntityAsset = 'foxy|lib/entity/codegen_meaning_entity.dart';
 
 const _meaningEntitySource = r'''
-import 'package:foxy_annotation/entity_annotations.dart';
-import 'package:foxy_annotation/semantic_annotations.dart';
+import 'package:foxy_annotation/src/entity_annotations.dart';
+import 'package:foxy_annotation/src/semantic_annotations.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 
 part 'codegen_meaning_entity.g.dart';
@@ -143,7 +143,7 @@ const _viewAsset = 'foxy|lib/page/codegen/codegen_view.dart';
 const _viewEntityAsset = 'foxy|lib/entity/codegen_view_entity.dart';
 
 const _viewEntitySource = r'''
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/src/entity_annotations.dart';
 
 @FoxyFullEntity(table: 'creature_template')
 class CodegenViewEntity {
@@ -178,8 +178,8 @@ Object codegenView(CodegenViewListViewModel viewModel) => FoxyEnumPicker<int>(
 
 Map<String, String> _assets(String entitySource) => {
   annotationAsset: annotationSource,
-  'foxy_annotation|lib/semantic_annotations.dart': foxyAnnotationSource(
-    'semantic_annotations.dart',
+  'foxy_annotation|lib/src/semantic_annotations.dart': foxyAnnotationSource(
+    'src/semantic_annotations.dart',
   ),
   _meaningEntityAsset: entitySource,
   _semanticsInputAsset: _semanticsInputSource,

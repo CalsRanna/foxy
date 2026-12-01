@@ -1,4 +1,4 @@
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 
 part 'scaling_stat_distribution_entity.g.dart';

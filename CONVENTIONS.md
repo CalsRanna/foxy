@@ -18,7 +18,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 类名 ↔ 文件名 snake_case：`XxxEntity` ↔ `xxx_entity.dart`，`XxxRepository` ↔ `xxx_repository.dart`，`XxxViewModel` ↔ `xxx_view_model.dart`；列表行 DTO 为 `BriefXxxEntity`。
 - 生成的方法名固定：`getBriefXxx` / `countXxx` / `getXxx` / `storeXxx` / `updateXxx` / `destroyXxx` / `createXxx` / `copyXxx`；过滤器类为 `XxxFilter`。
 - 手写类必须 `part 'xxx.g.dart';` + `with _XxxMixin`，实体还需保留委托工厂 `factory Xxx.fromJson(...) => _XxxMixin.fromJson(...);`（三件套缺一，构建期报错定位到元素）。
-- 生成器只处理固定 glob（`packages/foxy/build.yaml` 的 `generate_for`）：`lib/entity/**_entity.dart`、`lib/repository/**_repository.dart`、`lib/view_model/**_view_model.dart`、`lib/constant/agent_field_semantics.dart`。注解类放到不匹配的文件里会被**静默跳过**。
+- 生成器在 `packages/foxy_generator/build.yaml` 声明（`auto_apply: dependents`），主应用在 `packages/foxy/build.yaml` 的 `generate_for` 中限定扫描范围：`lib/entity/**_entity.dart`、`lib/repository/**_repository.dart`、`lib/view_model/**_view_model.dart`、`lib/constant/agent_field_semantics.dart`。注解类统一通过 `package:foxy_annotation/foxy_annotation.dart` 导入，放到不匹配的文件里会被**静默跳过**。
 - 物理列名只在 `@FoxyFullField('column')` 出现一次，其余从 Entity 派生。
 
 手写支撑代码按职责放置：

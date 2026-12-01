@@ -14,16 +14,16 @@ import 'package:foxy_generator/src/source_shape.dart';
 import 'package:source_gen/source_gen.dart';
 
 const _briefEntityChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/entity_annotations.dart#FoxyBriefEntity',
+  'package:foxy_annotation/src/entity_annotations.dart#FoxyBriefEntity',
 );
 const _briefFieldChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/entity_annotations.dart#FoxyBriefField',
+  'package:foxy_annotation/src/entity_annotations.dart#FoxyBriefField',
 );
 const _filterChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/repository_annotations.dart#FoxyFilter',
+  'package:foxy_annotation/src/repository_annotations.dart#FoxyFilter',
 );
 const _fullFieldChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/entity_annotations.dart#FoxyFullField',
+  'package:foxy_annotation/src/entity_annotations.dart#FoxyFullField',
 );
 
 final class RepositoryReader {

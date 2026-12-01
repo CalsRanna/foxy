@@ -25,15 +25,19 @@ Foxy 用 **「注解声明 + 代码生成 + 显式覆写」** 支撑 160 余张�
 
 ```text
 packages/foxy_annotation/lib/
-├── entity_annotations.dart      # Entity 层注解（@FoxyBriefEntity / @FoxyFullEntity / ...）
-├── form_annotations.dart        # Form 层注解（@FoxyDetailViewModel / @FoxyLinkedListViewModel / ...）
-├── list_annotations.dart        # 列表层注解（@FoxyListViewModel）
-├── repository_annotations.dart  # 仓库层注解（@FoxyRepository / @FoxyFilter）
-└── semantic_annotations.dart    # 语义层注解（@FoxyFieldMeaning）
-
-packages/foxy_generator/lib/
-├── builder.dart                 # build_runner Builder 入口（SharedPartBuilder）
+├── foxy_annotation.dart             # 唯一公开入口（导出全部注解）
 └── src/
+    ├── entity_annotations.dart      # Entity 层注解（@FoxyBriefEntity / @FoxyFullEntity / ...）
+    ├── form_annotations.dart        # Form 层注解（@FoxyDetailViewModel / @FoxyLinkedListViewModel / ...）
+    ├── list_annotations.dart        # 列表层注解（@FoxyListViewModel）
+    ├── repository_annotations.dart  # 仓库层注解（@FoxyRepository / @FoxyFilter）
+    └── semantic_annotations.dart    # 语义层注解（@FoxyFieldMeaning）
+
+packages/foxy_generator/
+├── build.yaml                       # 4 个 Builder 声明（auto_apply: dependents）
+└── lib/
+    ├── builder.dart                 # build_runner Builder 入口（SharedPartBuilder）
+    └── src/
     ├── entity_reader.dart       # 读取注解 + 校验 → EntityGenerationModel
     ├── entity_model.dart        # Entity 生成模型
     ├── entity_validator.dart    # Entity 模型级校验

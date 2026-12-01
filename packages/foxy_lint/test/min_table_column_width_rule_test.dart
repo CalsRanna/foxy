@@ -1,7 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 
 import 'package:analyzer_testing/analysis_rule/analysis_rule.dart';
-import 'package:foxy_lint/rules/min_table_column_width.dart';
+import 'package:foxy_lint/src/rules/min_table_column_width.dart';
 import 'package:test_reflective_loader/test_reflective_loader.dart';
 
 void main() {

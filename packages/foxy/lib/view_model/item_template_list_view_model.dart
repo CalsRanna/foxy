@@ -8,7 +8,7 @@ import 'package:foxy/use_case/item_template/copy_item_template_use_case.dart';
 import 'package:foxy/use_case/item_template/destroy_item_template_use_case.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/view_model/query_version_mixin.dart';
-import 'package:foxy_annotation/list_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 

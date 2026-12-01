@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:foxy_game_file/foxy_game_file.dart';
+import 'package:foxy_game_file/src/dbc_header_guard.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 

@@ -1,5 +1,4 @@
-import 'package:foxy_annotation/entity_annotations.dart';
-import 'package:foxy_annotation/semantic_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 
 part 'item_template_entity.g.dart';

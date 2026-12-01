@@ -4,7 +4,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/constant/value.dart';
 import 'package:analyzer/dart/element/element.dart';
 import 'package:build/build.dart';
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_generator/src/convention.dart';
 import 'package:foxy_generator/src/entity_model.dart';
 import 'package:foxy_generator/src/entity_validator.dart';
@@ -13,16 +13,16 @@ import 'package:foxy_generator/src/source_shape.dart';
 import 'package:source_gen/source_gen.dart';
 
 const _briefEntityChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/entity_annotations.dart#FoxyBriefEntity',
+  'package:foxy_annotation/src/entity_annotations.dart#FoxyBriefEntity',
 );
 const _briefFieldChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/entity_annotations.dart#FoxyBriefField',
+  'package:foxy_annotation/src/entity_annotations.dart#FoxyBriefField',
 );
 const _fullEntityChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/entity_annotations.dart#FoxyFullEntity',
+  'package:foxy_annotation/src/entity_annotations.dart#FoxyFullEntity',
 );
 const _fullFieldChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/entity_annotations.dart#FoxyFullField',
+  'package:foxy_annotation/src/entity_annotations.dart#FoxyFullField',
 );
 
 final class EntityReader {

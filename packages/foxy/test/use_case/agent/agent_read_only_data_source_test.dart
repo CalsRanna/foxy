@@ -167,9 +167,13 @@ void main() {
         laconic: Laconic(driver),
       );
       final catalog = await source.getCatalog();
-      final result = await DescribeReferencesTool(
-        catalog,
-      ).call({'table': 'players.item_instance'}) as Map<String, Object?>;
+      final describeReferences = createReadOnlyTools(
+        catalog: catalog,
+        dataSource: source,
+      ).firstWhere((tool) => tool.name == 'describe_references');
+      final result = await describeReferences.call({
+        'table': 'players.item_instance',
+      }) as Map<String, Object?>;
       expect(result['incoming'], [
         {
           'sourceTable': 'players.character_inventory',

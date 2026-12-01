@@ -1,4 +1,4 @@
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 
 final class RepositoryFilterFieldModel {
   /// Physical column name; `_applyFilter` does an equality match on this

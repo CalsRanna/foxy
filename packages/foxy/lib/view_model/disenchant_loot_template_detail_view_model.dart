@@ -5,7 +5,7 @@ import 'package:foxy/event/event_bus.dart';
 import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/repository/disenchant_loot_template_repository.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
-import 'package:foxy_annotation/form_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 

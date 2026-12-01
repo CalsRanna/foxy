@@ -6,7 +6,7 @@ import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/repository/holiday_repository.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/view_model/query_version_mixin.dart';
-import 'package:foxy_annotation/list_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 

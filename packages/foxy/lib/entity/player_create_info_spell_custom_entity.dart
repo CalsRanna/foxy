@@ -1,4 +1,4 @@
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 
 part 'player_create_info_spell_custom_entity.g.dart';

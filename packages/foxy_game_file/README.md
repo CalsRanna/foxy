@@ -10,12 +10,11 @@ Foxy 的纯 Dart 游戏文件包，负责 DBC 读写、MPQ 读取与打包、图
 | --- | --- |
 | `DbcFileReader` | 校验头部容量，按 schema 读取字段值，保留原文件行索引 |
 | `DbcFileWriter` | 字段归一化、写入、回读校验、文件复制与替换 |
-| `DbcHeaderGuard`、`DbcFileException` | DBC 读取前的容量限制与文件诊断 |
+| `DbcFileException` | DBC 文件读写异常与诊断信息 |
 | `MpqFilePacker` | 将已有 DBC 文件打包到 MPQ 的 `DBFilesClient` 目录，支持进度与取消 |
-| `GameMpqSource`、`WarcraftyMpqSource` | MPQ 文件枚举和内容读取 |
 | `GameIconExtractor`、提取 worker 与进度模型、`GameIconPaths` | 图标提取、归档优先级与路径规则 |
 
-实现文件直接放在 `lib/src/`，测试放在 `test/`，不再增加 `core/` 层级。包内实现保持纯 Dart，不依赖 Flutter 或 `foxy_widget`。外部调用使用公开入口，不直接导入 `src/`。
+实现文件直接放在 `lib/src/`，测试放在 `test/`，不再增加 `core/` 层级。`DbcHeaderGuard`、`GameMpqSource` 与 `WarcraftyMpqSource` 属于包内实现细节，不从公共入口导出（仅包内测试直接引用）。包内实现保持纯 Dart，不依赖 Flutter 或 `foxy_widget`。外部调用使用公开入口，不直接导入 `src/`。
 
 `GameIconExtractor` 和提取 worker 由调用者传入客户端目录与输出目录，保存原始 BLP 文件。`GameIconPaths` 定义运行目录下的 `data/icon/<归一化名称>.blp` 缓存布局与图标名称归一化规则。
 

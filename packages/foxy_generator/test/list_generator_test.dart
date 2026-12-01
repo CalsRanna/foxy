@@ -181,7 +181,7 @@ void main() {
   test('Query methods are called by naming convention without reading repository source', () async {
     const repository = r'''
 import 'package:foxy/entity/sample_entity.dart';
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'sample_repository.g.dart';
 
@@ -376,14 +376,14 @@ class BriefSampleEntity {
   );
 }
 
-const entityAnnotationAsset = 'foxy_annotation|lib/entity_annotations.dart';
+const entityAnnotationAsset = 'foxy_annotation|lib/src/entity_annotations.dart';
 const entityAsset = 'foxy|lib/entity/sample_entity.dart';
-const listAnnotationAsset = 'foxy_annotation|lib/list_annotations.dart';
+const listAnnotationAsset = 'foxy_annotation|lib/src/list_annotations.dart';
 const repositoryAnnotationAsset =
-    'foxy_annotation|lib/repository_annotations.dart';
+    'foxy_annotation|lib/src/repository_annotations.dart';
 const repositoryAsset = 'foxy|lib/repository/sample_repository.dart';
 const sampleEntitySource = r'''
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/src/entity_annotations.dart';
 
 @FoxyFullEntity(table: 'foxy.sample')
 class SampleEntity {
@@ -396,7 +396,7 @@ class SampleEntity {
 
 const sampleRepositorySource = r'''
 import 'package:foxy/entity/sample_entity.dart';
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'sample_repository.g.dart';
 
@@ -430,7 +430,7 @@ class BriefSampleEntity {
 
 const sampleViewModelSource = r'''
 import 'package:foxy/entity/sample_entity.dart';
-import 'package:foxy_annotation/list_annotations.dart';
+import 'package:foxy_annotation/src/list_annotations.dart';
 import 'package:foxy/repository/sample_repository.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/view_model/query_version_mixin.dart';
@@ -450,10 +450,12 @@ const viewModelAsset = 'foxy|lib/view_model/sample_list_view_model.dart';
 /// Copies silently drift when annotations gain parameters or change
 /// defaults, letting tests pass against stale definitions. Tests run from
 /// the foxy_generator package root.
-final entityAnnotationSource = foxyAnnotationSource('entity_annotations.dart');
+final entityAnnotationSource = foxyAnnotationSource(
+  'src/entity_annotations.dart',
+);
 
-final listAnnotationSource = foxyAnnotationSource('list_annotations.dart');
+final listAnnotationSource = foxyAnnotationSource('src/list_annotations.dart');
 
 final repositoryAnnotationSource = foxyAnnotationSource(
-  'repository_annotations.dart',
+  'src/repository_annotations.dart',
 );

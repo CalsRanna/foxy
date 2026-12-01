@@ -12,7 +12,7 @@ import 'package:foxy_generator/src/source_shape.dart';
 import 'package:source_gen/source_gen.dart';
 
 const _fullFieldChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/entity_annotations.dart#FoxyFullField',
+  'package:foxy_annotation/src/entity_annotations.dart#FoxyFullField',
 );
 
 /// Field types supported by default inference (non-nullable).

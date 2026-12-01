@@ -1,4 +1,4 @@
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 
 part 'game_object_template_addon_entity.g.dart';
 

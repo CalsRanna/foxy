@@ -1,6 +1,6 @@
 import 'package:analyzer/dart/element/element.dart';
 import 'package:build/build.dart';
-import 'package:foxy_annotation/form_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_generator/src/form_emitter.dart';
 import 'package:foxy_generator/src/form_reader.dart';
 import 'package:source_gen/source_gen.dart';
@@ -17,7 +17,7 @@ final class FoxyViewModelGenerator
 
   @override
   TypeChecker get typeChecker => const TypeChecker.fromUrl(
-    'package:foxy_annotation/form_annotations.dart#'
+    'package:foxy_annotation/src/form_annotations.dart#'
     'FoxyDetailViewModel',
   );
 

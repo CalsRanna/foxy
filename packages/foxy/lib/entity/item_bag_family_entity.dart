@@ -1,4 +1,4 @@
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 
 part 'item_bag_family_entity.g.dart';
 

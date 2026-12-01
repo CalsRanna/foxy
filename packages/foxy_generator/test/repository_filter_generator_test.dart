@@ -81,12 +81,12 @@ void main() {
   });
 }
 
-const annotationAsset = 'foxy_annotation|lib/repository_annotations.dart';
+const annotationAsset = 'foxy_annotation|lib/src/repository_annotations.dart';
 
 const repositoryAsset = 'foxy|lib/repository/sample_repository.dart';
 
 const repositorySource = r'''
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'sample_repository.g.dart';
 
@@ -97,4 +97,6 @@ part 'sample_repository.g.dart';
 class SampleRepository {}
 ''';
 
-final annotationSource = foxyAnnotationSource('repository_annotations.dart');
+final annotationSource = foxyAnnotationSource(
+  'src/repository_annotations.dart',
+);

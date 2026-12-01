@@ -108,7 +108,10 @@ void main() {
   );
 
   test('query_sql paginates explicit 200-row pages in MySQL', () async {
-    final tool = QuerySqlTool(catalog, source);
+    final tool = createReadOnlyTools(
+      catalog: catalog,
+      dataSource: source,
+    ).firstWhere((item) => item.name == 'query_sql');
     const sql = '''
 SELECT a.id AS row_id, b.id AS joined_id
 FROM agent_stat_fixture a
@@ -131,11 +134,13 @@ ORDER BY a.id, b.id''';
 
   test('real MySQL reports its session clock for timestamp filters', () async {
     final database = Database.instance.laconic;
+    final tools = createReadOnlyTools(catalog: catalog, dataSource: source);
+    final serverTime = tools.firstWhere((item) => item.name == 'server_time');
+    final querySql = tools.firstWhere((item) => item.name == 'query_sql');
     await database.transaction(() async {
       await database.statement("set session time_zone = '+05:30'");
       try {
-        final clock =
-            await ServerTimeTool(source).call({}) as Map<String, Object?>;
+        final clock = await serverTime.call({}) as Map<String, Object?>;
         expect(clock['sessionTimeZone'], '+05:30');
         expect(clock['utcOffsetSeconds'], 19800);
         final utc = DateTime.parse(clock['utcTime']! as String);
@@ -148,7 +153,7 @@ ORDER BY a.id, b.id''';
           'timestamp',
         );
         expect(
-          await QuerySqlTool(catalog, source).call({
+          await querySql.call({
             'sql':
                 "SELECT COUNT(*) AS total FROM agent_stat_fixture "
                 "WHERE created_at <= '$localTime'",
@@ -167,7 +172,10 @@ ORDER BY a.id, b.id''';
   });
 
   test('real MySQL preserves SQL empty-set and null semantics', () async {
-    final tool = QuerySqlTool(catalog, source);
+    final tool = createReadOnlyTools(
+      catalog: catalog,
+      dataSource: source,
+    ).firstWhere((item) => item.name == 'query_sql');
     expect(
       await tool.call({
         'sql':
@@ -192,7 +200,11 @@ ORDER BY a.id, b.id''';
   });
 
   test('real MySQL expands declared references without multiplying rows', () async {
-    final result = await QuerySqlTool(catalog, source).call({
+    final querySql = createReadOnlyTools(
+      catalog: catalog,
+      dataSource: source,
+    ).firstWhere((item) => item.name == 'query_sql');
+    final result = await querySql.call({
       'sql':
           'SELECT parent.id, child.id AS linked_id, child.name AS linked_name '
           'FROM agent_stat_fixture parent '

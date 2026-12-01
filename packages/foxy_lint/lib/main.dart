@@ -1,18 +1,18 @@
 import 'package:analysis_server_plugin/plugin.dart';
 import 'package:analysis_server_plugin/registry.dart';
-import 'package:foxy_lint/rules/annotation_file_mismatch.dart';
-import 'package:foxy_lint/rules/avoid_top_level_declarations.dart';
-import 'package:foxy_lint/rules/class_file_name_match.dart';
-import 'package:foxy_lint/rules/entity_no_flutter_import.dart';
-import 'package:foxy_lint/rules/entity_scalar_only.dart';
-import 'package:foxy_lint/rules/max_form_item_label_width.dart';
-import 'package:foxy_lint/rules/min_table_column_width.dart';
-import 'package:foxy_lint/rules/no_chinese_throw.dart';
-import 'package:foxy_lint/rules/no_collection_loops.dart';
-import 'package:foxy_lint/rules/no_flex_readonly_in_view.dart';
-import 'package:foxy_lint/rules/no_k_prefixed_static_member.dart';
-import 'package:foxy_lint/rules/repository_no_save.dart';
-import 'package:foxy_lint/rules/view_model_no_router_facade.dart';
+import 'package:foxy_lint/src/rules/annotation_file_mismatch.dart';
+import 'package:foxy_lint/src/rules/avoid_top_level_declarations.dart';
+import 'package:foxy_lint/src/rules/class_file_name_match.dart';
+import 'package:foxy_lint/src/rules/entity_no_flutter_import.dart';
+import 'package:foxy_lint/src/rules/entity_scalar_only.dart';
+import 'package:foxy_lint/src/rules/max_form_item_label_width.dart';
+import 'package:foxy_lint/src/rules/min_table_column_width.dart';
+import 'package:foxy_lint/src/rules/no_chinese_throw.dart';
+import 'package:foxy_lint/src/rules/no_collection_loops.dart';
+import 'package:foxy_lint/src/rules/no_flex_readonly_in_view.dart';
+import 'package:foxy_lint/src/rules/no_k_prefixed_static_member.dart';
+import 'package:foxy_lint/src/rules/repository_no_save.dart';
+import 'package:foxy_lint/src/rules/view_model_no_router_facade.dart';
 
 /// The plugin entrypoint. The analysis server looks for this top-level
 /// `plugin` variable when loading the plugin (Dart 3.10+ analyzer plugin

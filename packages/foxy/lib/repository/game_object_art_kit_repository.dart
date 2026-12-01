@@ -2,7 +2,7 @@ import 'package:foxy/entity/game_object_art_kit_entity.dart';
 import 'package:foxy/infrastructure/database/mysql_error_util.dart';
 import 'package:foxy/infrastructure/database/parse_util.dart';
 import 'package:foxy/repository/repository_mixin.dart';
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:laconic/laconic.dart';
 
 part 'game_object_art_kit_repository.g.dart';

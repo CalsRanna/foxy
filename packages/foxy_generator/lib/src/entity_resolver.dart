@@ -7,11 +7,11 @@ import 'package:foxy_generator/src/naming.dart';
 import 'package:source_gen/source_gen.dart';
 
 const _fullEntityChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/entity_annotations.dart#FoxyFullEntity',
+  'package:foxy_annotation/src/entity_annotations.dart#FoxyFullEntity',
 );
 
 const _fullFieldChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/entity_annotations.dart#FoxyFullField',
+  'package:foxy_annotation/src/entity_annotations.dart#FoxyFullField',
 );
 
 /// Candidate name fields of a Full Entity in priority order, used as the

@@ -5,10 +5,9 @@ export 'package:foxy_agent/src/agent_exception.dart';
 export 'package:foxy_agent/src/agent_session.dart';
 export 'package:foxy_agent/src/agent_tool.dart';
 export 'package:foxy_agent/src/tools/column_semantics.dart';
-export 'package:foxy_agent/src/tools/query_sql_tool.dart';
 export 'package:foxy_agent/src/tools/read_only_data_source.dart';
 export 'package:foxy_agent/src/tools/read_only_instructions.dart';
 export 'package:foxy_agent/src/tools/read_only_sql.dart';
-export 'package:foxy_agent/src/tools/read_only_tools.dart';
-export 'package:foxy_agent/src/tools/reference_tools.dart';
+export 'package:foxy_agent/src/tools/read_only_tools.dart'
+    show createReadOnlyTools;
 export 'package:foxy_agent/src/tools/table_catalog.dart';

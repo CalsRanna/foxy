@@ -59,7 +59,7 @@
 写一个 `XxxEntity`:
 
 ```dart
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 
 part 'xxx_entity.g.dart';
 
@@ -108,7 +108,7 @@ class XxxEntity with _XxxEntityMixin {
 位置:`packages/foxy/lib/repository/`。样板:`lib/repository/quest_sort_repository.dart`、`lib/repository/creature_loot_template_repository.dart`(linkKey)。
 
 ```dart
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy/repository/repository_mixin.dart';
 
 part 'xxx_repository.g.dart';

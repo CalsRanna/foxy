@@ -1,4 +1,4 @@
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_generator/src/dart_literal.dart';
 import 'package:foxy_generator/src/naming.dart';
 import 'package:foxy_generator/src/repository_model.dart';

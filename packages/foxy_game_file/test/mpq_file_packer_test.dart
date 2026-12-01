@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:foxy_game_file/foxy_game_file.dart';
+import 'package:foxy_game_file/src/game_mpq_source.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 import 'package:warcrafty/warcrafty.dart';

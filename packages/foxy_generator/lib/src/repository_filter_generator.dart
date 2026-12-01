@@ -7,7 +7,7 @@ import 'package:foxy_generator/src/repository_filter_reader.dart';
 import 'package:source_gen/source_gen.dart';
 
 const _filterChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/repository_annotations.dart#FoxyFilter',
+  'package:foxy_annotation/src/repository_annotations.dart#FoxyFilter',
 );
 
 final class FoxyFilterGenerator extends Generator {

@@ -84,7 +84,7 @@ class SampleRepository with _SampleRepositoryMixin {
         entityAsset: briefEntitySource,
         repositoryAsset: filterRepositorySource,
         listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource('list_annotations.dart'),
+        listAnnotationAsset: foxyAnnotationSource('src/list_annotations.dart'),
       },
       outputs: {
         'foxy|lib/repository/sample_repository.foxy_repository.g.part':
@@ -129,7 +129,7 @@ class SampleRepository with _SampleRepositoryMixin {
         propertyEntityAsset: propertyEntitySource,
         propertyRepositoryAsset: propertyRepositorySource,
         propertyListViewModelAsset: propertyListViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource('list_annotations.dart'),
+        listAnnotationAsset: foxyAnnotationSource('src/list_annotations.dart'),
       },
       outputs: {
         'foxy|lib/repository/sample_property_repository'
@@ -166,7 +166,7 @@ class SampleRepository with _SampleRepositoryMixin {
         entityAsset: briefEntitySource,
         repositoryAsset: repository,
         listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource('list_annotations.dart'),
+        listAnnotationAsset: foxyAnnotationSource('src/list_annotations.dart'),
       },
       outputs: {},
       onLog: (record) => logs.add(record.toString()),
@@ -289,7 +289,7 @@ class SampleRepository with _SampleRepositoryMixin {
 
   test('FoxyRepository locates rows using every physical column of a composite key', () async {
     const compositeEntity = r'''
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/src/entity_annotations.dart';
 
 @FoxyFullEntity(table: 'foxy.sample')
 class SampleEntity {
@@ -329,7 +329,7 @@ class SampleEntity {
 
   test('CRUD generation rejects nullable entity key fields', () async {
     const nullableKeyEntity = r'''
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/src/entity_annotations.dart';
 
 @FoxyFullEntity(table: 'foxy.sample')
 class SampleEntity {
@@ -413,7 +413,7 @@ class SampleEntity {
         entityAsset: briefEntitySource,
         repositoryAsset: dottedFilterRepositorySource,
         listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource('list_annotations.dart'),
+        listAnnotationAsset: foxyAnnotationSource('src/list_annotations.dart'),
       },
       outputs: {
         'foxy|lib/repository/sample_repository.foxy_repository.g.part':
@@ -444,7 +444,7 @@ class SampleEntity {
           '',
         ),
         listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource('list_annotations.dart'),
+        listAnnotationAsset: foxyAnnotationSource('src/list_annotations.dart'),
       },
       outputs: {},
       onLog: (record) => logs.add(record.toString()),
@@ -473,7 +473,7 @@ class SampleEntity {
           '',
         ),
         listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource('list_annotations.dart'),
+        listAnnotationAsset: foxyAnnotationSource('src/list_annotations.dart'),
       },
       outputs: {},
       onLog: (record) => logs.add(record.toString()),
@@ -496,7 +496,9 @@ class SampleEntity {
           entityAsset: aliasBriefEntitySource,
           repositoryAsset: filterRepositorySource,
           listViewModelAsset: listViewModelSource,
-          listAnnotationAsset: foxyAnnotationSource('list_annotations.dart'),
+          listAnnotationAsset: foxyAnnotationSource(
+            'src/list_annotations.dart',
+          ),
         },
         outputs: {},
         onLog: (record) => logs.add(record.toString()),
@@ -547,7 +549,7 @@ class SampleRepository with _SampleRepositoryMixin {
 /// (`localeName`): the alias comes from a JOINed table the generator cannot
 /// express, so getBrief must be hand-written (validated by the reader).
 const aliasBriefEntitySource = r'''
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/src/entity_annotations.dart';
 
 @FoxyBriefEntity()
 @FoxyBriefField.text('localeName')
@@ -568,7 +570,7 @@ class SampleEntity {
 /// Entity with a Brief projection and key, for query-layer generation
 /// tests.
 const briefEntitySource = r'''
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/src/entity_annotations.dart';
 
 @FoxyBriefEntity()
 @FoxyFullEntity(table: 'foxy.sample')
@@ -588,7 +590,7 @@ const childEntityAsset = 'foxy|lib/entity/child_record_entity.dart';
 
 /// Child-table entity: parent key ParentID + auto-increment ChildID.
 const childEntitySource = r'''
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/src/entity_annotations.dart';
 
 @FoxyBriefEntity()
 @FoxyFullEntity(table: 'foxy.child')
@@ -617,7 +619,7 @@ const childRepositoryAsset = 'foxy|lib/repository/child_record_repository.dart';
 /// Child-table repository declaring linkKey.
 const childRepositorySource = r'''
 import 'package:foxy/entity/child_record_entity.dart';
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'child_record_repository.g.dart';
 
@@ -633,7 +635,7 @@ const dbcLocaleMixinAsset =
 /// hand-written (validated by the reader).
 const dottedFilterRepositorySource = r'''
 import 'package:foxy/entity/sample_entity.dart';
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'sample_repository.g.dart';
 
@@ -652,14 +654,14 @@ class SampleRepository with _SampleRepositoryMixin {
 }
 ''';
 
-const entityAnnotationAsset = 'foxy_annotation|lib/entity_annotations.dart';
+const entityAnnotationAsset = 'foxy_annotation|lib/src/entity_annotations.dart';
 const entityAsset = 'foxy|lib/entity/sample_entity.dart';
 
 /// Repository declaring a text filter (with explicit column), for
 /// query-layer generation tests.
 const filterRepositorySource = r'''
 import 'package:foxy/entity/sample_entity.dart';
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'sample_repository.g.dart';
 
@@ -668,7 +670,7 @@ part 'sample_repository.g.dart';
 @FoxyFilter.text('name', column: 'Name_lang_zhCN')
 class SampleRepository with _SampleRepositoryMixin {}
 ''';
-const listAnnotationAsset = 'foxy_annotation|lib/list_annotations.dart';
+const listAnnotationAsset = 'foxy_annotation|lib/src/list_annotations.dart';
 const listViewModelAsset = 'foxy|lib/view_model/sample_list_view_model.dart';
 
 /// List-page presence marker: the Repository generator must enable the
@@ -677,7 +679,7 @@ const listViewModelAsset = 'foxy|lib/view_model/sample_list_view_model.dart';
 const listViewModelSource = r'''
 import 'package:foxy/entity/sample_entity.dart';
 import 'package:foxy/repository/sample_repository.dart';
-import 'package:foxy_annotation/list_annotations.dart';
+import 'package:foxy_annotation/src/list_annotations.dart';
 
 @FoxyListViewModel(
   entity: SampleEntity,
@@ -690,7 +692,7 @@ const localeEntityAsset = 'foxy|lib/entity/locale_entity.dart';
 /// Repository mixing in DbcLocaleRepositoryMixin (the locale-helper
 /// generation trigger).
 const localeEntitySource = r'''
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/src/entity_annotations.dart';
 
 @FoxyFullEntity(table: 'foxy.sample')
 class LocaleEntity {
@@ -705,7 +707,7 @@ const localeRepositoryAsset = 'foxy|lib/repository/locale_repository.dart';
 
 const localeRepositorySource = r'''
 import 'package:foxy/entity/locale_entity.dart';
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/src/repository_annotations.dart';
 import 'package:foxy/repository/dbc_locale_repository_mixin.dart';
 import 'package:foxy/repository/repository_mixin.dart';
 
@@ -723,7 +725,7 @@ const propertyEntityAsset = 'foxy|lib/entity/sample_property_entity.dart';
 
 /// Consonant + y base name (SampleProperty → SampleProperties).
 const propertyEntitySource = r'''
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/src/entity_annotations.dart';
 
 @FoxyBriefEntity()
 @FoxyFullEntity(table: 'foxy.sample')
@@ -747,7 +749,7 @@ const propertyListViewModelAsset =
 const propertyListViewModelSource = r'''
 import 'package:foxy/entity/sample_property_entity.dart';
 import 'package:foxy/repository/sample_property_repository.dart';
-import 'package:foxy_annotation/list_annotations.dart';
+import 'package:foxy_annotation/src/list_annotations.dart';
 
 @FoxyListViewModel(
   entity: SamplePropertyEntity,
@@ -761,7 +763,7 @@ const propertyRepositoryAsset =
 
 const propertyRepositorySource = r'''
 import 'package:foxy/entity/sample_property_entity.dart';
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'sample_property_repository.g.dart';
 
@@ -771,14 +773,14 @@ class SamplePropertyRepository with _SamplePropertyRepositoryMixin {}
 ''';
 
 const repositoryAnnotationAsset =
-    'foxy_annotation|lib/repository_annotations.dart';
+    'foxy_annotation|lib/src/repository_annotations.dart';
 
 const repositoryAsset = 'foxy|lib/repository/sample_repository.dart';
 
 const repositoryMixinAsset = 'foxy|lib/repository/repository_mixin.dart';
 
 const scalarEntitySource = r'''
-import 'package:foxy_annotation/entity_annotations.dart';
+import 'package:foxy_annotation/src/entity_annotations.dart';
 
 @FoxyFullEntity(table: 'foxy.sample')
 class SampleEntity {
@@ -791,7 +793,7 @@ class SampleEntity {
 
 const scalarRepositorySource = r'''
 import 'package:foxy/entity/sample_entity.dart';
-import 'package:foxy_annotation/repository_annotations.dart';
+import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'sample_repository.g.dart';
 
@@ -803,7 +805,9 @@ final dbcLocaleMixinSource = foxyAppSource(
   'repository/dbc_locale_repository_mixin.dart',
 );
 
-final entityAnnotationSource = foxyAnnotationSource('entity_annotations.dart');
+final entityAnnotationSource = foxyAnnotationSource(
+  'src/entity_annotations.dart',
+);
 
 /// Reads the real annotation source directly instead of keeping a
 /// hand-copied duplicate in tests.
@@ -812,7 +816,7 @@ final entityAnnotationSource = foxyAnnotationSource('entity_annotations.dart');
 /// defaults, letting tests pass against stale definitions. Tests run from
 /// the foxy_generator package root.
 final repositoryAnnotationSource = foxyAnnotationSource(
-  'repository_annotations.dart',
+  'src/repository_annotations.dart',
 );
 
 final repositoryMixinSource = foxyAppSource('repository/repository_mixin.dart');

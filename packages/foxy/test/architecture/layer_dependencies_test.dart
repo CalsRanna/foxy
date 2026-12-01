@@ -69,6 +69,7 @@ void main() {
   };
   const encapsulatedPackages = {
     'foxy_agent',
+    'foxy_annotation',
     'foxy_game_definition',
     'foxy_game_file',
     'foxy_widget',

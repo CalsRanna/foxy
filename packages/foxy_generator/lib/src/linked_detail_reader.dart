@@ -10,7 +10,7 @@ import 'package:foxy_generator/src/linked_detail_model.dart';
 import 'package:source_gen/source_gen.dart';
 
 const _repositoryChecker = TypeChecker.fromUrl(
-  'package:foxy_annotation/repository_annotations.dart#FoxyRepository',
+  'package:foxy_annotation/src/repository_annotations.dart#FoxyRepository',
 );
 
 final class LinkedDetailReader {
