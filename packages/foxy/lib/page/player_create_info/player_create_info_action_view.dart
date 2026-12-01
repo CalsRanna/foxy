@@ -12,7 +12,6 @@ import 'package:foxy/widget/picker/foxy_enum_picker.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class PlayerCreateInfoActionView extends StatefulWidget {
@@ -188,6 +187,7 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
         FoxyTableColumn.fixed(
           label: '按钮',
           width: 120,
+          mono: true,
           cell: (_, item) => Text(item.button.toString()),
         ),
         FoxyTableColumn.fixed(
@@ -206,26 +206,16 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
         _showDialog(isEditing: true);
       },
       onRowSecondaryTapDownWithDetails: (item, details) {
-        FoxyContextMenu.show(
+        FoxyContextMenu.showRecordActions(
           context: context,
           position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                if (!await _load(item.key)) return;
-                if (!mounted) return;
-                _showDialog(isEditing: true);
-              },
-              child: Text('编辑'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(item.key),
-              child: Text('删除'),
-            ),
-          ],
+          onEdit: () async {
+            if (!await _load(item.key)) return;
+            if (!mounted) return;
+            _showDialog(isEditing: true);
+          },
+          onDelete: () => _destroy(item.key),
+          busy: viewModel.submitting.value,
         );
       },
     );

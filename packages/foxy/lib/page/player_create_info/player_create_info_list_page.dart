@@ -10,7 +10,6 @@ import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 @RoutePage()
@@ -112,28 +111,13 @@ class _PlayerCreateInfoListPageState extends State<PlayerCreateInfoListPage>
         ],
         onRowDoubleTap: (info) => _navigateToDetail(info: info),
         onRowSecondaryTapDownWithDetails: (info, details) {
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () => _navigateToDetail(info: info),
-                child: Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.copy, size: 16),
-                onPressed: () => _copy(info.key),
-                child: Text('复制'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(info.key),
-                child: Text('删除'),
-              ),
-            ],
+            onEdit: () => _navigateToDetail(info: info),
+            onCopy: () => _copy(info.key),
+            onDelete: () => _destroy(info.key),
+            busy: viewModel.submitting.value,
           );
         },
       ),

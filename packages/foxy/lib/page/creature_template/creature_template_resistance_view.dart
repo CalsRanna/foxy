@@ -9,7 +9,6 @@ import 'package:foxy/widget/picker/foxy_enum_picker.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// Resistance tab
@@ -150,6 +149,7 @@ class _CreatureTemplateResistanceViewState
           FoxyTableColumn.fixed(
             label: '验证版本',
             width: 120,
+            mono: true,
             cell: (_, resistance) => Text(resistance.verifiedBuild.toString()),
           ),
         ],
@@ -160,39 +160,24 @@ class _CreatureTemplateResistanceViewState
           _showEditDialog(context);
         },
         onRowSecondaryTapDownWithDetails: (resistance, details) {
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () async {
-                  viewModel.selectedKey.value = resistance.key;
-                  if (!await _load(viewModel.selectedKey.value!)) return;
-                  if (!mounted) return;
-                  _showEditDialog(context);
-                },
-                child: Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.copy, size: 16),
-                onPressed: () {
-                  viewModel.selectedKey.value = resistance.key;
-                  _copy(viewModel.selectedKey.value!);
-                },
-                child: Text('复制'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.trash, size: 16),
-                onPressed: () {
-                  viewModel.selectedKey.value = resistance.key;
-                  _destroy(viewModel.selectedKey.value!);
-                },
-                child: Text('删除'),
-              ),
-            ],
+            onEdit: () async {
+              viewModel.selectedKey.value = resistance.key;
+              if (!await _load(viewModel.selectedKey.value!)) return;
+              if (!mounted) return;
+              _showEditDialog(context);
+            },
+            onCopy: () {
+              viewModel.selectedKey.value = resistance.key;
+              _copy(viewModel.selectedKey.value!);
+            },
+            onDelete: () {
+              viewModel.selectedKey.value = resistance.key;
+              _destroy(viewModel.selectedKey.value!);
+            },
+            busy: viewModel.submitting.value,
           );
         },
       ),

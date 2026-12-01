@@ -9,7 +9,6 @@ import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
 import 'package:foxy/widget/picker/foxy_entity_picker.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// World event vendor items tab (`game_event_npc_vendor`).
@@ -165,6 +164,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
           FoxyTableColumn.fixed(
             label: '商人 GUID',
             width: 120,
+            mono: true,
             cell: (_, item) => Text(item.guid.toString()),
           ),
           FoxyTableColumn.fixed(
@@ -194,7 +194,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
             label: '最大库存',
             width: 120,
             cell: (_, item) =>
-                Text(item.maxcount == 0 ? '无限 (0)' : item.maxcount.toString()),
+                Text(item.maxcount == 0 ? '无限' : item.maxcount.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '扩展价格',
@@ -212,26 +212,16 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
         },
         onRowSecondaryTapDownWithDetails: (item, details) {
           viewModel.selectedKey.value = item.key;
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: const Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () async {
-                  if (!await _load(item.key)) return;
-                  if (!mounted) return;
-                  _showEditDialog();
-                },
-                child: const Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: const Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(item.key),
-                child: const Text('删除'),
-              ),
-            ],
+            onEdit: () async {
+              if (!await _load(item.key)) return;
+              if (!mounted) return;
+              _showEditDialog();
+            },
+            onDelete: () => _destroy(item.key),
+            busy: viewModel.submitting.value,
           );
         },
       ),
@@ -241,7 +231,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
   Future<void> _destroy(GameEventNpcVendorKey key) async {
     final confirmed = await DialogUtil.instance.confirm(
       title: '确认删除',
-      description: '确定要移除商人 #${key.guid} 的节日物品 #${key.item} 吗？此操作不可撤销。',
+      description: '确定要删除这条记录吗？此操作不可撤销。',
       confirmText: '删除',
       destructive: true,
     );

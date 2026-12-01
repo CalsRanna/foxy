@@ -9,7 +9,6 @@ import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
 import 'package:foxy/widget/picker/foxy_entity_picker.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// Spell group members tab (`spell_group`).
@@ -101,6 +100,7 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
           FoxyTableColumn.fixed(
             label: '成员 ID',
             width: 140,
+            mono: true,
             cell: (_, item) => Text(item.spellId.toString()),
           ),
           FoxyTableColumn.fixed(
@@ -126,26 +126,16 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
         },
         onRowSecondaryTapDownWithDetails: (item, details) {
           viewModel.selectedKey.value = item.key;
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: const Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () async {
-                  if (!await _load(item.key)) return;
-                  if (!mounted) return;
-                  _showEditDialog();
-                },
-                child: const Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: const Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(item.key),
-                child: const Text('删除'),
-              ),
-            ],
+            onEdit: () async {
+              if (!await _load(item.key)) return;
+              if (!mounted) return;
+              _showEditDialog();
+            },
+            onDelete: () => _destroy(item.key),
+            busy: viewModel.submitting.value,
           );
         },
       ),
@@ -155,7 +145,7 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
   Future<void> _destroy(SpellGroupKey key) async {
     final confirmed = await DialogUtil.instance.confirm(
       title: '确认删除',
-      description: '确定要删除这条成员记录吗？此操作不可撤销。',
+      description: '确定要删除这条记录吗？此操作不可撤销。',
       confirmText: '删除',
       destructive: true,
     );

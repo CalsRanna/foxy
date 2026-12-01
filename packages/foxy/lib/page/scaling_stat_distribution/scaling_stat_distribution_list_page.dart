@@ -167,6 +167,7 @@ class _ScalingStatDistributionListPageState
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
+            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
@@ -179,28 +180,13 @@ class _ScalingStatDistributionListPageState
         ],
         onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
         onRowSecondaryTapDownWithDetails: (item, details) {
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () => _navigateToDetail(key: item.key),
-                child: Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.copy, size: 16),
-                onPressed: () => _copy(item.key),
-                child: Text('复制'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(item.key),
-                child: Text('删除'),
-              ),
-            ],
+            onEdit: () => _navigateToDetail(key: item.key),
+            onCopy: () => _copy(item.key),
+            onDelete: () => _destroy(item.key),
+            busy: viewModel.submitting.value,
           );
         },
       ),

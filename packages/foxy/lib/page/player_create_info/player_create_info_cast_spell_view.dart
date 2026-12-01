@@ -12,7 +12,6 @@ import 'package:foxy/widget/picker/foxy_flag_picker.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class PlayerCreateInfoCastSpellView extends StatefulWidget {
@@ -107,7 +106,10 @@ class _PlayerCreateInfoCastSpellViewState
         ),
         FoxyTableColumn.flex(
           label: '备注',
-          cell: (_, row) => Text(row.note ?? ''),
+          cell: (_, row) {
+            final note = row.note;
+            return Text(note == null || note.isEmpty ? '-' : note);
+          },
         ),
       ],
       onRowDoubleTap: (row) async {
@@ -116,26 +118,16 @@ class _PlayerCreateInfoCastSpellViewState
         _showDialog('编辑登录施法');
       },
       onRowSecondaryTapDownWithDetails: (row, details) {
-        FoxyContextMenu.show(
+        FoxyContextMenu.showRecordActions(
           context: context,
           position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: const Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () async {
-                if (!await _load(row.key)) return;
-                if (!mounted) return;
-                _showDialog('编辑登录施法');
-              },
-              child: const Text('编辑'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(row.key),
-              child: const Text('删除'),
-            ),
-          ],
+          onEdit: () async {
+            if (!await _load(row.key)) return;
+            if (!mounted) return;
+            _showDialog('编辑登录施法');
+          },
+          onDelete: () => _destroy(row.key),
+          busy: viewModel.submitting.value,
         );
       },
     );

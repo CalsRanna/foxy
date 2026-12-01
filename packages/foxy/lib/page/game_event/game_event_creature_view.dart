@@ -7,7 +7,6 @@ import 'package:foxy/widget/dialog/foxy_form_dialog.dart';
 import 'package:foxy/widget/form/foxy_number_input.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// World event creature spawns tab (`game_event_creature`).
@@ -98,6 +97,7 @@ class _GameEventCreatureViewState extends State<GameEventCreatureView>
           FoxyTableColumn.fixed(
             label: '生物 GUID',
             width: 130,
+            mono: true,
             cell: (_, item) => Text(item.guid.toString()),
           ),
           FoxyTableColumn.fixed(
@@ -130,26 +130,16 @@ class _GameEventCreatureViewState extends State<GameEventCreatureView>
         },
         onRowSecondaryTapDownWithDetails: (item, details) {
           viewModel.selectedKey.value = item.key;
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: const Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () async {
-                  if (!await _load(item.key)) return;
-                  if (!mounted) return;
-                  _showEditDialog();
-                },
-                child: const Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: const Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(item.key),
-                child: const Text('删除'),
-              ),
-            ],
+            onEdit: () async {
+              if (!await _load(item.key)) return;
+              if (!mounted) return;
+              _showEditDialog();
+            },
+            onDelete: () => _destroy(item.key),
+            busy: viewModel.submitting.value,
           );
         },
       ),
@@ -159,7 +149,7 @@ class _GameEventCreatureViewState extends State<GameEventCreatureView>
   Future<void> _destroy(GameEventCreatureKey key) async {
     final confirmed = await DialogUtil.instance.confirm(
       title: '确认删除',
-      description: '确定要移除事件生物 GUID #${key.guid} 吗？此操作不可撤销。',
+      description: '确定要删除这条记录吗？此操作不可撤销。',
       confirmText: '删除',
       destructive: true,
     );

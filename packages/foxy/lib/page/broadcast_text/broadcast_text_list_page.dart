@@ -11,7 +11,6 @@ import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 @RoutePage()
@@ -83,6 +82,7 @@ class _BroadcastTextListPageState extends State<BroadcastTextListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
+            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
@@ -114,28 +114,13 @@ class _BroadcastTextListPageState extends State<BroadcastTextListPage>
         ],
         onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
         onRowSecondaryTapDownWithDetails: (item, details) {
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: const Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () => _navigateToDetail(key: item.key),
-                child: const Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: const Icon(LucideIcons.copy, size: 16),
-                onPressed: () => _copy(item.key),
-                child: const Text('复制'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: const Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(item.key),
-                child: const Text('删除'),
-              ),
-            ],
+            onEdit: () => _navigateToDetail(key: item.key),
+            onCopy: () => _copy(item.key),
+            onDelete: () => _destroy(item.key),
+            busy: viewModel.submitting.value,
           );
         },
       ),

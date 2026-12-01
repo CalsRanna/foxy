@@ -10,7 +10,6 @@ import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 @RoutePage()
@@ -84,6 +83,7 @@ class _ItemEnchantmentTemplateListPageState
           FoxyTableColumn.fixed(
             label: '附魔组 ID',
             width: 120,
+            mono: true,
             cell: (_, item) => Text(item.entry.toString()),
           ),
           FoxyTableColumn.fixed(
@@ -94,6 +94,7 @@ class _ItemEnchantmentTemplateListPageState
           FoxyTableColumn.fixed(
             label: '词缀 ID',
             width: 120,
+            mono: true,
             cell: (_, item) => Text(item.ench.toString()),
           ),
           FoxyTableColumn.flex(
@@ -112,22 +113,12 @@ class _ItemEnchantmentTemplateListPageState
         ],
         onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
         onRowSecondaryTapDownWithDetails: (item, details) {
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: const Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () => _navigateToDetail(key: item.key),
-                child: const Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: const Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(item.key),
-                child: const Text('删除'),
-              ),
-            ],
+            onEdit: () => _navigateToDetail(key: item.key),
+            onDelete: () => _destroy(item.key),
+            busy: viewModel.submitting.value,
           );
         },
       ),

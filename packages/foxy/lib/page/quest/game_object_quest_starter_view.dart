@@ -7,7 +7,6 @@ import 'package:foxy/widget/dialog/foxy_form_dialog.dart';
 import 'package:foxy/widget/form/foxy_number_input.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class GameObjectQuestStarterView extends StatefulWidget {
@@ -106,6 +105,7 @@ class _GameObjectQuestStarterViewState extends State<GameObjectQuestStarterView>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
+            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
@@ -125,26 +125,16 @@ class _GameObjectQuestStarterViewState extends State<GameObjectQuestStarterView>
         },
         onRowSecondaryTapDownWithDetails: (item, details) {
           viewModel.selectedKey.value = item.key;
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () async {
-                  if (!await _load(viewModel.selectedKey.value!)) return;
-                  if (!mounted) return;
-                  _showEditDialog();
-                },
-                child: Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(viewModel.selectedKey.value!),
-                child: Text('删除'),
-              ),
-            ],
+            onEdit: () async {
+              if (!await _load(viewModel.selectedKey.value!)) return;
+              if (!mounted) return;
+              _showEditDialog();
+            },
+            onDelete: () => _destroy(viewModel.selectedKey.value!),
+            busy: viewModel.submitting.value,
           );
         },
       ),

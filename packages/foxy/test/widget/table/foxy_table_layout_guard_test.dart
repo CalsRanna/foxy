@@ -75,6 +75,50 @@ void main() {
           'views scroll within their bounded viewport.',
     );
   });
+
+  test(
+    'Table pages use FoxyContextMenu.showRecordActions and standard copy',
+    () {
+      final pageDir = _pageDir();
+      final offenders = <String>[];
+      final confirmPattern = RegExp(
+        r'DialogUtil\.instance\.confirm\(([^;]+?)\);',
+        dotAll: true,
+      );
+
+      for (final file in pageDir.listSync(recursive: true).whereType<File>()) {
+        final isListPage = file.path.endsWith('_list_page.dart');
+        final isView = file.path.endsWith('_view.dart');
+        if (!isListPage && !isView) continue;
+        final source = file.readAsStringSync();
+        if (!source.contains('FoxyDataTable<')) continue;
+
+        final normalized = p.normalize(file.path);
+        if (source.contains('FoxyContextMenu.show(')) {
+          offenders.add('$normalized: use FoxyContextMenu.showRecordActions');
+        }
+        for (final match in confirmPattern.allMatches(source)) {
+          final body = match.group(1)!;
+          if (body.contains("title: '确认删除'") &&
+              !body.contains("description: '确定要删除这条记录吗？此操作不可撤销。'")) {
+            offenders.add('$normalized: non-standard delete confirmation copy');
+          }
+          if (body.contains("title: '确认复制'") &&
+              !body.contains("description: '确定要复制这条记录吗？'")) {
+            offenders.add('$normalized: non-standard copy confirmation copy');
+          }
+        }
+      }
+
+      expect(
+        offenders,
+        isEmpty,
+        reason:
+            'Tables must use FoxyContextMenu.showRecordActions and standard '
+            'delete/copy confirmation wording.',
+      );
+    },
+  );
 }
 
 Directory _pageDir() {

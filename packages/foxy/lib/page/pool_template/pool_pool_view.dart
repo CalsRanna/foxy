@@ -10,7 +10,6 @@ import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
 import 'package:foxy/widget/picker/foxy_entity_picker.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// Child pools tab (`pool_pool`).
@@ -132,6 +131,7 @@ class _PoolPoolViewState extends State<PoolPoolView> with DialogErrorState {
           FoxyTableColumn.fixed(
             label: '子刷新池',
             width: 120,
+            mono: true,
             cell: (_, item) => Text(item.poolId.toString()),
           ),
           FoxyTableColumn.fixed(
@@ -168,26 +168,16 @@ class _PoolPoolViewState extends State<PoolPoolView> with DialogErrorState {
         },
         onRowSecondaryTapDownWithDetails: (item, details) {
           viewModel.selectedKey.value = item.key;
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: const Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () async {
-                  if (!await _load(item.key)) return;
-                  if (!mounted) return;
-                  _showEditDialog();
-                },
-                child: const Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: const Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(item.key),
-                child: const Text('删除'),
-              ),
-            ],
+            onEdit: () async {
+              if (!await _load(item.key)) return;
+              if (!mounted) return;
+              _showEditDialog();
+            },
+            onDelete: () => _destroy(item.key),
+            busy: viewModel.submitting.value,
           );
         },
       ),
@@ -197,7 +187,7 @@ class _PoolPoolViewState extends State<PoolPoolView> with DialogErrorState {
   Future<void> _destroy(PoolPoolKey key) async {
     final confirmed = await DialogUtil.instance.confirm(
       title: '确认删除',
-      description: '确定要移除子刷新池 #${key.poolId} 吗？此操作不可撤销。',
+      description: '确定要删除这条记录吗？此操作不可撤销。',
       confirmText: '删除',
       destructive: true,
     );

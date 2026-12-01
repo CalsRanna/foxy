@@ -81,32 +81,25 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
           await _showEditDialog();
         },
         onRowSecondaryTapDownWithDetails: (item, details) {
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () async {
-                  viewModel.selectedKey.value = item.key;
-                  await _showEditDialog();
-                },
-                child: Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(item.key),
-                child: Text('删除'),
-              ),
-            ],
+            onEdit: () async {
+              viewModel.selectedKey.value = item.key;
+              await _showEditDialog();
+            },
+            onDelete: () => _destroy(item.key),
+            busy: viewModel.submitting.value,
           );
         },
         columns: [
           FoxyTableColumn.fixed(
             label: '物品ID',
             width: 120,
-            cell: (_, item) => Text(item.item.toString()),
+            mono: true,
+            cell: (_, item) => Text(
+              item.reference != 0 ? '${item.item} (R)' : item.item.toString(),
+            ),
           ),
           FoxyTableColumn.flex(
             label: '物品名称',
@@ -115,23 +108,26 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
                 context,
                 item.itemQuality,
               );
-              if (item.reference != 0) {
-                return Text(
-                  '[${item.displayName}]',
-                  style: TextStyle(color: qualityColor),
-                );
-              }
-              return FoxyIconText(
-                iconPath: item.itemIcon,
-                name: item.displayName,
-                nameColor: qualityColor,
-              );
+              return item.reference != 0
+                  ? Text(
+                      '关联掉落',
+                      style: TextStyle(
+                        color: ShadTheme.of(context)
+                            .colorScheme
+                            .mutedForeground,
+                      ),
+                    )
+                  : FoxyIconText(
+                      iconPath: item.itemIcon,
+                      name: item.displayName,
+                      nameColor: qualityColor,
+                    );
             },
           ),
           FoxyTableColumn.fixed(
             label: '几率',
             width: 120,
-            cell: (_, item) => Text(item.chance.toString()),
+            cell: (_, item) => Text('${item.chance.toStringAsFixed(2)}%'),
           ),
           FoxyTableColumn.fixed(
             label: '数量',
@@ -146,6 +142,7 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
           FoxyTableColumn.fixed(
             label: '组',
             width: 120,
+            mono: true,
             cell: (_, item) => Text(item.groupId.toString()),
           ),
         ],

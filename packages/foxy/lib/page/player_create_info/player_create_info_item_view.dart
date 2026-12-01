@@ -14,7 +14,6 @@ import 'package:foxy/widget/picker/foxy_enum_picker.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class PlayerCreateInfoItemView extends StatefulWidget {
@@ -101,6 +100,7 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
         FoxyTableColumn.fixed(
           label: '物品ID',
           width: 120,
+          mono: true,
           cell: (_, item) => Text(item.itemId.toString()),
         ),
         FoxyTableColumn.flex(
@@ -120,22 +120,12 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
       ],
       onRowDoubleTap: (item) => _showEditDialog(item),
       onRowSecondaryTapDownWithDetails: (item, details) {
-        FoxyContextMenu.show(
+        FoxyContextMenu.showRecordActions(
           context: context,
           position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: const Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () => _showEditDialog(item),
-              child: const Text('编辑'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(item.key),
-              child: const Text('删除'),
-            ),
-          ],
+          onEdit: () => _showEditDialog(item),
+          onDelete: () => _destroy(item.key),
+          busy: viewModel.submitting.value,
         );
       },
     );

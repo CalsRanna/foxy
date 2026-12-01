@@ -10,7 +10,6 @@ import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
 import 'package:foxy/widget/picker/foxy_entity_picker.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// NPC vendor tab
@@ -163,6 +162,7 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
           FoxyTableColumn.fixed(
             label: '插槽',
             width: 120,
+            mono: true,
             cell: (_, vendor) => Text(vendor.slot.toString()),
           ),
           FoxyTableColumn.flex(
@@ -207,26 +207,16 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
         },
         onRowSecondaryTapDownWithDetails: (vendor, details) {
           viewModel.selectedKey.value = vendor.key;
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: const Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () async {
-                  if (!await _load(viewModel.selectedKey.value!)) return;
-                  if (!mounted) return;
-                  _showEditDialog();
-                },
-                child: const Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: const Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(viewModel.selectedKey.value!),
-                child: const Text('删除'),
-              ),
-            ],
+            onEdit: () async {
+              if (!await _load(viewModel.selectedKey.value!)) return;
+              if (!mounted) return;
+              _showEditDialog();
+            },
+            onDelete: () => _destroy(viewModel.selectedKey.value!),
+            busy: viewModel.submitting.value,
           );
         },
       ),

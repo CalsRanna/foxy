@@ -11,7 +11,6 @@ import 'package:foxy/widget/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// Achievement criteria sub-tab (`dbc_achievement_criteria`).
@@ -269,6 +268,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
+            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
@@ -299,6 +299,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           FoxyTableColumn.fixed(
             label: '排序',
             width: 120,
+            mono: true,
             cell: (_, item) => Text(item.uiOrder.toString()),
           ),
         ],
@@ -309,39 +310,24 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           _showEditDialog();
         },
         onRowSecondaryTapDownWithDetails: (item, details) {
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: const Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () async {
-                  viewModel.selectedKey.value = item.key;
-                  if (!await _load(item.key)) return;
-                  if (!mounted) return;
-                  _showEditDialog();
-                },
-                child: const Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: const Icon(LucideIcons.copy, size: 16),
-                onPressed: () {
-                  viewModel.selectedKey.value = item.key;
-                  _copy(item.key);
-                },
-                child: const Text('复制'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: const Icon(LucideIcons.trash, size: 16),
-                onPressed: () {
-                  viewModel.selectedKey.value = item.key;
-                  _destroy(item.key);
-                },
-                child: const Text('删除'),
-              ),
-            ],
+            onEdit: () async {
+              viewModel.selectedKey.value = item.key;
+              if (!await _load(item.key)) return;
+              if (!mounted) return;
+              _showEditDialog();
+            },
+            onCopy: () {
+              viewModel.selectedKey.value = item.key;
+              _copy(item.key);
+            },
+            onDelete: () {
+              viewModel.selectedKey.value = item.key;
+              _destroy(item.key);
+            },
+            busy: viewModel.submitting.value,
           );
         },
       ),

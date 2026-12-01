@@ -9,7 +9,6 @@ import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
 import 'package:foxy/widget/picker/foxy_entity_picker.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class SpellRankView extends StatefulWidget {
@@ -140,6 +139,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
           FoxyTableColumn.fixed(
             label: '排行',
             width: 120,
+            mono: true,
             cell: (_, item) => Text(item.rank.toString()),
           ),
         ],
@@ -151,32 +151,17 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
         },
         onRowSecondaryTapDownWithDetails: (item, details) {
           viewModel.selectedKey.value = item.key;
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () async {
-                  if (!await _load(viewModel.selectedKey.value!)) return;
-                  if (!mounted) return;
-                  _showEditDialog(context);
-                },
-                child: Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.copy, size: 16),
-                onPressed: () => _copy(item.key),
-                child: Text('复制'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(viewModel.selectedKey.value!),
-                child: Text('删除'),
-              ),
-            ],
+            onEdit: () async {
+              if (!await _load(viewModel.selectedKey.value!)) return;
+              if (!mounted) return;
+              _showEditDialog(context);
+            },
+            onCopy: () => _copy(item.key),
+            onDelete: () => _destroy(viewModel.selectedKey.value!),
+            busy: viewModel.submitting.value,
           );
         },
       ),

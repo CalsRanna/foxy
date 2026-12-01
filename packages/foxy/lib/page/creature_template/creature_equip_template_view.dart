@@ -10,7 +10,6 @@ import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
 import 'package:foxy/widget/picker/foxy_entity_picker.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// Equip-template tab
@@ -156,6 +155,7 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
           FoxyTableColumn.fixed(
             label: 'ID',
             width: 120,
+            mono: true,
             cell: (_, equip) => Text(equip.id.toString()),
           ),
           FoxyTableColumn.flex(
@@ -194,6 +194,7 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
           FoxyTableColumn.fixed(
             label: '验证版本',
             width: 120,
+            mono: true,
             cell: (_, equip) => Text(equip.verifiedBuild.toString()),
           ),
         ],
@@ -204,39 +205,24 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
           _showEditDialog(context);
         },
         onRowSecondaryTapDownWithDetails: (equip, details) {
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () async {
-                  viewModel.selectedKey.value = equip.key;
-                  if (!await _load(viewModel.selectedKey.value!)) return;
-                  if (!mounted) return;
-                  _showEditDialog(context);
-                },
-                child: Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.copy, size: 16),
-                onPressed: () {
-                  viewModel.selectedKey.value = equip.key;
-                  _copy(viewModel.selectedKey.value!);
-                },
-                child: Text('复制'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.trash, size: 16),
-                onPressed: () {
-                  viewModel.selectedKey.value = equip.key;
-                  _destroy(viewModel.selectedKey.value!);
-                },
-                child: Text('删除'),
-              ),
-            ],
+            onEdit: () async {
+              viewModel.selectedKey.value = equip.key;
+              if (!await _load(viewModel.selectedKey.value!)) return;
+              if (!mounted) return;
+              _showEditDialog(context);
+            },
+            onCopy: () {
+              viewModel.selectedKey.value = equip.key;
+              _copy(viewModel.selectedKey.value!);
+            },
+            onDelete: () {
+              viewModel.selectedKey.value = equip.key;
+              _destroy(viewModel.selectedKey.value!);
+            },
+            busy: viewModel.submitting.value,
           );
         },
       ),

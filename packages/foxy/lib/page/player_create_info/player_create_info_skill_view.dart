@@ -13,7 +13,6 @@ import 'package:foxy/widget/picker/foxy_flag_picker.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class PlayerCreateInfoSkillView extends StatefulWidget {
@@ -112,28 +111,22 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
         FoxyTableColumn.fixed(
           label: '阶数',
           width: 120,
+          mono: true,
           cell: (_, row) => Text(row.rank.toString()),
         ),
-        FoxyTableColumn.flex(label: '备注', cell: (_, row) => Text(row.comment)),
+        FoxyTableColumn.flex(
+          label: '备注',
+          cell: (_, row) => Text(row.comment.isEmpty ? '-' : row.comment),
+        ),
       ],
       onRowDoubleTap: (row) => _showEditDialog(row),
       onRowSecondaryTapDownWithDetails: (row, details) {
-        FoxyContextMenu.show(
+        FoxyContextMenu.showRecordActions(
           context: context,
           position: details.globalPosition,
-          items: [
-            ShadContextMenuItem(
-              leading: const Icon(LucideIcons.squarePen, size: 16),
-              onPressed: () => _showEditDialog(row),
-              child: const Text('编辑'),
-            ),
-            ShadContextMenuItem(
-              enabled: !viewModel.submitting.value,
-              leading: const Icon(LucideIcons.trash, size: 16),
-              onPressed: () => _destroy(row.key),
-              child: const Text('删除'),
-            ),
-          ],
+          onEdit: () => _showEditDialog(row),
+          onDelete: () => _destroy(row.key),
+          busy: viewModel.submitting.value,
         );
       },
     );

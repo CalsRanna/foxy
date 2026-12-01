@@ -205,30 +205,35 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: '物品ID',
             width: 120,
-            cell: (_, item) => Text(item.item.toString()),
+            mono: true,
+            cell: (_, item) => Text(
+              item.reference != 0 ? '${item.item} (R)' : item.item.toString(),
+            ),
           ),
-          // Previously `flexWidth * 0.4` (a leftover approximation that left
-          // the table under-full); now the name column fills the remaining
-          // width like other loot tables.
           FoxyTableColumn.flex(
-            label: '名称',
+            label: '物品名称',
             cell: (context, item) {
-              return FoxyIconText(
-                iconPath: item.itemIcon,
-                name: item.displayName,
-                nameColor: ItemQualityColor.ofContext(
-                  context,
-                  item.itemQuality,
-                ),
+              final qualityColor = ItemQualityColor.ofContext(
+                context,
+                item.itemQuality,
               );
+              return item.reference != 0
+                  ? Text(
+                      '关联掉落',
+                      style: TextStyle(
+                        color: ShadTheme.of(context)
+                            .colorScheme
+                            .mutedForeground,
+                      ),
+                    )
+                  : FoxyIconText(
+                      iconPath: item.itemIcon,
+                      name: item.displayName,
+                      nameColor: qualityColor,
+                    );
             },
-          ),
-          FoxyTableColumn.fixed(
-            label: '关联',
-            width: 120,
-            cell: (_, item) => Text(item.reference.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '几率',
@@ -236,19 +241,20 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
             cell: (_, item) => Text('${item.chance.toStringAsFixed(2)}%'),
           ),
           FoxyTableColumn.fixed(
-            label: '需要任务',
+            label: '数量',
+            width: 120,
+            cell: (_, item) => Text('${item.minCount}-${item.maxCount}'),
+          ),
+          FoxyTableColumn.fixed(
+            label: '任务',
             width: 120,
             cell: (_, item) => Text(item.questRequired ? '是' : '否'),
           ),
           FoxyTableColumn.fixed(
-            label: '最小数量',
+            label: '组',
             width: 120,
-            cell: (_, item) => Text(item.minCount.toString()),
-          ),
-          FoxyTableColumn.fixed(
-            label: '最大数量',
-            width: 120,
-            cell: (_, item) => Text(item.maxCount.toString()),
+            mono: true,
+            cell: (_, item) => Text(item.groupId.toString()),
           ),
         ],
         onRowDoubleTap: (item) async {
@@ -259,32 +265,17 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
         },
         onRowSecondaryTapDownWithDetails: (item, details) {
           viewModel.selectedKey.value = item.key;
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () async {
-                  if (!await _load(viewModel.selectedKey.value!)) return;
-                  if (!mounted) return;
-                  _showEditDialog(context);
-                },
-                child: Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.copy, size: 16),
-                onPressed: () => _copy(item.key),
-                child: Text('复制'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(viewModel.selectedKey.value!),
-                child: Text('删除'),
-              ),
-            ],
+            onEdit: () async {
+              if (!await _load(viewModel.selectedKey.value!)) return;
+              if (!mounted) return;
+              _showEditDialog(context);
+            },
+            onCopy: () => _copy(item.key),
+            onDelete: () => _destroy(viewModel.selectedKey.value!),
+            busy: viewModel.submitting.value,
           );
         },
       ),

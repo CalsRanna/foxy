@@ -14,7 +14,6 @@ import 'package:foxy/widget/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// Tab 3: gossip_menu_option dual-mode (list / form)
@@ -261,6 +260,7 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
+            mono: true,
             cell: (_, o) => Text(o.optionId.toString()),
           ),
           FoxyTableColumn.fixed(
@@ -300,28 +300,13 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
         ],
         onRowDoubleTap: (o) => _showEditDialog(o.key),
         onRowSecondaryTapDownWithDetails: (o, details) {
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () => _showEditDialog(o.key),
-                child: Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.copy, size: 16),
-                onPressed: () => _copy(o.key),
-                child: Text('复制'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(o.key),
-                child: Text('删除'),
-              ),
-            ],
+            onEdit: () => _showEditDialog(o.key),
+            onCopy: () => _copy(o.key),
+            onDelete: () => _destroy(o.key),
+            busy: viewModel.submitting.value,
           );
         },
       ),

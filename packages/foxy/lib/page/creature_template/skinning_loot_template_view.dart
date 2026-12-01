@@ -213,6 +213,7 @@ class _SkinningLootTemplateViewState extends State<SkinningLootTemplateView>
           FoxyTableColumn.fixed(
             label: '物品ID',
             width: 120,
+            mono: true,
             cell: (_, loot) => Text(
               loot.reference != 0 ? '${loot.item} (R)' : loot.item.toString(),
             ),
@@ -258,6 +259,7 @@ class _SkinningLootTemplateViewState extends State<SkinningLootTemplateView>
           FoxyTableColumn.fixed(
             label: '组',
             width: 120,
+            mono: true,
             cell: (_, loot) => Text(loot.groupId.toString()),
           ),
         ],
@@ -268,30 +270,20 @@ class _SkinningLootTemplateViewState extends State<SkinningLootTemplateView>
           _showEditDialog();
         },
         onRowSecondaryTapDownWithDetails: (loot, details) {
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () async {
-                  viewModel.selectedKey.value = loot.key;
-                  if (!await _load(viewModel.selectedKey.value!)) return;
-                  if (!mounted) return;
-                  _showEditDialog();
-                },
-                child: Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: Icon(LucideIcons.trash, size: 16),
-                onPressed: () {
-                  viewModel.selectedKey.value = loot.key;
-                  _destroy(viewModel.selectedKey.value!);
-                },
-                child: Text('删除'),
-              ),
-            ],
+            onEdit: () async {
+              viewModel.selectedKey.value = loot.key;
+              if (!await _load(viewModel.selectedKey.value!)) return;
+              if (!mounted) return;
+              _showEditDialog();
+            },
+            onDelete: () {
+              viewModel.selectedKey.value = loot.key;
+              _destroy(viewModel.selectedKey.value!);
+            },
+            busy: viewModel.submitting.value,
           );
         },
       ),

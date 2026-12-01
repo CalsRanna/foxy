@@ -10,7 +10,6 @@ import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 @RoutePage()
@@ -82,13 +81,14 @@ class _PoolTemplateListPageState extends State<PoolTemplateListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
+            mono: true,
             cell: (_, item) => Text(item.entry.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '刷新上限',
             width: 120,
             cell: (_, item) =>
-                Text(item.maxLimit == 0 ? '无限制 (0)' : item.maxLimit.toString()),
+                Text(item.maxLimit == 0 ? '无限' : item.maxLimit.toString()),
           ),
           FoxyTableColumn.flex(
             label: '描述',
@@ -101,28 +101,13 @@ class _PoolTemplateListPageState extends State<PoolTemplateListPage>
         ],
         onRowDoubleTap: (item) => _navigateToDetail(key: item.entry),
         onRowSecondaryTapDownWithDetails: (item, details) {
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: const Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () => _navigateToDetail(key: item.entry),
-                child: const Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: const Icon(LucideIcons.copy, size: 16),
-                onPressed: () => _copy(item.entry),
-                child: const Text('复制'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: const Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(item.entry),
-                child: const Text('删除'),
-              ),
-            ],
+            onEdit: () => _navigateToDetail(key: item.entry),
+            onCopy: () => _copy(item.entry),
+            onDelete: () => _destroy(item.entry),
+            busy: viewModel.submitting.value,
           );
         },
       ),
@@ -132,7 +117,7 @@ class _PoolTemplateListPageState extends State<PoolTemplateListPage>
   Future<void> _copy(int key) async {
     final confirmed = await DialogUtil.instance.confirm(
       title: '确认复制',
-      description: '确定要复制这条刷新池模板吗？',
+      description: '确定要复制这条记录吗？',
       confirmText: '复制',
     );
     if (!confirmed) return;
@@ -149,7 +134,7 @@ class _PoolTemplateListPageState extends State<PoolTemplateListPage>
   Future<void> _destroy(int key) async {
     final confirmed = await DialogUtil.instance.confirm(
       title: '确认删除',
-      description: '确定要删除这条刷新池模板吗？此操作不可撤销。',
+      description: '确定要删除这条记录吗？此操作不可撤销。',
       confirmText: '删除',
       destructive: true,
     );

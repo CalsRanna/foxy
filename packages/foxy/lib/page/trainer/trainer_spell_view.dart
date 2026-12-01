@@ -10,7 +10,6 @@ import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
 import 'package:foxy/widget/picker/foxy_entity_picker.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// Trainer spells tab (`trainer_spell`).
@@ -202,6 +201,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
           FoxyTableColumn.fixed(
             label: '技能ID',
             width: 120,
+            mono: true,
             cell: (_, trainer) => Text(trainer.spellId.toString()),
           ),
           FoxyTableColumn.flex(
@@ -250,26 +250,16 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
         },
         onRowSecondaryTapDownWithDetails: (trainer, details) {
           viewModel.selectedKey.value = trainer.key;
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: const Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () async {
-                  if (!await _load(trainer.key)) return;
-                  if (!mounted) return;
-                  _showEditDialog();
-                },
-                child: const Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: const Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(trainer.key),
-                child: const Text('删除'),
-              ),
-            ],
+            onEdit: () async {
+              if (!await _load(trainer.key)) return;
+              if (!mounted) return;
+              _showEditDialog();
+            },
+            onDelete: () => _destroy(trainer.key),
+            busy: viewModel.submitting.value,
           );
         },
       ),

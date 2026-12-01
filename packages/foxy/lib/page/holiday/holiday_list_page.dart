@@ -10,7 +10,6 @@ import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 @RoutePage()
@@ -82,11 +81,13 @@ class _HolidayListPageState extends State<HolidayListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
+            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '节日名称 ID',
             width: 140,
+            mono: true,
             cell: (_, item) => Text(item.holidayNameId.toString()),
           ),
           FoxyTableColumn.flex(
@@ -100,28 +101,13 @@ class _HolidayListPageState extends State<HolidayListPage>
         ],
         onRowDoubleTap: (item) => _navigateToDetail(key: item.id),
         onRowSecondaryTapDownWithDetails: (item, details) {
-          FoxyContextMenu.show(
+          FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            items: [
-              ShadContextMenuItem(
-                leading: const Icon(LucideIcons.squarePen, size: 16),
-                onPressed: () => _navigateToDetail(key: item.id),
-                child: const Text('编辑'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: const Icon(LucideIcons.copy, size: 16),
-                onPressed: () => _copy(item.id),
-                child: const Text('复制'),
-              ),
-              ShadContextMenuItem(
-                enabled: !viewModel.submitting.value,
-                leading: const Icon(LucideIcons.trash, size: 16),
-                onPressed: () => _destroy(item.id),
-                child: const Text('删除'),
-              ),
-            ],
+            onEdit: () => _navigateToDetail(key: item.id),
+            onCopy: () => _copy(item.id),
+            onDelete: () => _destroy(item.id),
+            busy: viewModel.submitting.value,
           );
         },
       ),
@@ -131,7 +117,7 @@ class _HolidayListPageState extends State<HolidayListPage>
   Future<void> _copy(int key) async {
     final confirmed = await DialogUtil.instance.confirm(
       title: '确认复制',
-      description: '确定要复制这条节日记录吗？',
+      description: '确定要复制这条记录吗？',
       confirmText: '复制',
     );
     if (!confirmed) return;
@@ -148,7 +134,7 @@ class _HolidayListPageState extends State<HolidayListPage>
   Future<void> _destroy(int key) async {
     final confirmed = await DialogUtil.instance.confirm(
       title: '确认删除',
-      description: '确定要删除这条节日记录吗？此操作不可撤销。',
+      description: '确定要删除这条记录吗？此操作不可撤销。',
       confirmText: '删除',
       destructive: true,
     );

@@ -61,4 +61,42 @@ abstract final class FoxyContextMenu {
 
     overlay.insert(entry);
   }
+
+  /// Shows the standard record context menu (Edit, optional Copy, Delete).
+  static void showRecordActions({
+    required BuildContext context,
+    required Offset position,
+    required VoidCallback onEdit,
+    VoidCallback? onCopy,
+    required VoidCallback onDelete,
+    bool busy = false,
+  }) {
+    final destructive =
+        ShadTheme.maybeOf(context)?.colorScheme.destructive ??
+        Theme.of(context).colorScheme.error;
+    show(
+      context: context,
+      position: position,
+      items: [
+        ShadContextMenuItem(
+          leading: const Icon(LucideIcons.squarePen, size: 16),
+          onPressed: onEdit,
+          child: const Text('编辑'),
+        ),
+        if (onCopy != null)
+          ShadContextMenuItem(
+            enabled: !busy,
+            leading: const Icon(LucideIcons.copy, size: 16),
+            onPressed: onCopy,
+            child: const Text('复制'),
+          ),
+        ShadContextMenuItem(
+          enabled: !busy,
+          leading: Icon(LucideIcons.trash, size: 16, color: destructive),
+          onPressed: onDelete,
+          child: Text('删除', style: TextStyle(color: destructive)),
+        ),
+      ],
+    );
+  }
 }
