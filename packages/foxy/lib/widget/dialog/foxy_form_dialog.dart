@@ -80,7 +80,7 @@ class FoxyFormDialog extends StatelessWidget {
               Navigator.of(context).pop();
             },
             child: Text(
-              busy ? (editing ? '更新中…' : '保存中…') : (editing ? '更新' : '保存'),
+              busy ? (editing ? '更新中' : '保存中') : (editing ? '更新' : '保存'),
             ),
           );
         },

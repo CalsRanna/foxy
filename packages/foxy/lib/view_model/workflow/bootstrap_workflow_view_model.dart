@@ -103,7 +103,7 @@ class BootstrapWorkflowViewModel with FieldControllerMixin {
     final token = ++_attemptToken;
     status.value = WorkflowStatus.running;
     progress.value = null;
-    progressLabel.value = '正在连接数据库...';
+    progressLabel.value = '正在连接数据库';
     progressDetail.value = '';
     errorMessage.value = null;
     result.value = null;

@@ -51,7 +51,7 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
     final rollbackButton = ShadButton.destructive(
       enabled: eligibility.canRollback && !_rollingBack,
       onPressed: _rollback,
-      child: Text(_rollingBack ? '撤销中…' : '撤销变更'),
+      child: Text(_rollingBack ? '撤销中' : '撤销变更'),
     );
 
     return FoxyDialog(

@@ -187,7 +187,7 @@ class FoxyDialog extends StatelessWidget {
     required double? ratio,
     required String label,
     required String detail,
-    String idleText = '正在准备…',
+    String idleText = '正在准备',
   }) {
     return Column(
       mainAxisSize: MainAxisSize.min,

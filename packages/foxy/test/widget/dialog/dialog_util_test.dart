@@ -65,10 +65,10 @@ void main() {
   ) async {
     await tester.pumpWidget(_host());
 
-    DialogUtil.instance.loading(message: '正在连接数据库…');
+    DialogUtil.instance.loading(message: '正在连接数据库');
     await tester.pump();
 
-    expect(find.text('正在连接数据库…'), findsOneWidget);
+    expect(find.text('正在连接数据库'), findsOneWidget);
     expect(
       tester.getSize(_dialogFrame()).width,
       lessThanOrEqualTo(DialogSize.small.width),

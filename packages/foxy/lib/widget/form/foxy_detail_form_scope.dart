@@ -160,7 +160,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
               return ShadButton(
                 enabled: !loading && !submitting,
                 onPressed: () => unawaited(widget.onSave()),
-                child: Text(submitting ? '保存中…' : '保存'),
+                child: Text(submitting ? '保存中' : '保存'),
               );
             },
           ),

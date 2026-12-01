@@ -81,9 +81,7 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
                 enabled: workflowStatus != WorkflowStatus.cancelling,
                 onPressed: _vm.cancel,
                 child: Text(
-                  workflowStatus == WorkflowStatus.cancelling
-                      ? '正在取消…'
-                      : '取消导入',
+                  workflowStatus == WorkflowStatus.cancelling ? '正在取消' : '取消导入',
                 ),
               ),
             ],

@@ -94,7 +94,7 @@ class GameIconExtractor {
       );
     }
 
-    onProgress?.call(GameIconExtractStatus('正在扫描 $locale 客户端归档...'));
+    onProgress?.call(GameIconExtractStatus('正在扫描 $locale 客户端归档'));
     final errors = <String>[];
     var failed = 0;
 
@@ -123,7 +123,7 @@ class GameIconExtractor {
       }
     }
 
-    onProgress?.call(GameIconExtractStatus('正在提取图标...'));
+    onProgress?.call(GameIconExtractStatus('正在提取图标'));
     Directory(outputDir).createSync(recursive: true);
     final byArchive = <String, List<MapEntry<String, String>>>{};
     for (final entry in index.entries) {
@@ -376,7 +376,7 @@ class GameIconExtractor {
     if (errors.length < _maxRecordedErrors) {
       errors.add(message);
     } else if (errors.length == _maxRecordedErrors) {
-      errors.add('...其余错误已省略');
+      errors.add('其余错误已省略');
     }
   }
 }

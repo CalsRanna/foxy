@@ -123,7 +123,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         ShadButton(
           enabled: !_saving,
           onPressed: _save,
-          child: Text(_saving ? '保存中…' : '保存'),
+          child: Text(_saving ? '保存中' : '保存'),
         ),
       ],
       child: FoxyDialog.panel(

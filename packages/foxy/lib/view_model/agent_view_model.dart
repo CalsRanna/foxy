@@ -283,8 +283,7 @@ class AgentViewModel with FieldControllerMixin {
 
   String _compactArguments(Map<String, Object?> arguments) {
     if (arguments.isEmpty) return '';
-    final text = jsonEncode(arguments);
-    return ' ${text.length <= 80 ? text : '${text.substring(0, 80)}...'}';
+    return ' ${jsonEncode(arguments)}';
   }
 
   AgentChatSession _createSession() {

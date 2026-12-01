@@ -77,7 +77,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
             title: '检查更新',
             child: FoxyDialog.loadingPanel(
               context,
-              label: '正在检查更新…',
+              label: '正在检查更新',
               detail: _currentVersion.value != null
                   ? '当前版本 ${_currentVersion.value}'
                   : null,

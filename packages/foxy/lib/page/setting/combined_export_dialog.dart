@@ -55,7 +55,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
         if (!_loaded.value && !exporting) {
           return FoxyDialog(
             title: '一键导出 DBC + MPQ',
-            child: FoxyDialog.loadingPanel(context, label: '正在读取表统计…'),
+            child: FoxyDialog.loadingPanel(context, label: '正在读取表统计'),
           );
         }
 
@@ -92,9 +92,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                 enabled: workflowStatus != WorkflowStatus.cancelling,
                 onPressed: _vm.cancel,
                 child: Text(
-                  workflowStatus == WorkflowStatus.cancelling
-                      ? '正在取消…'
-                      : '取消导出',
+                  workflowStatus == WorkflowStatus.cancelling ? '正在取消' : '取消导出',
                 ),
               ),
             ],

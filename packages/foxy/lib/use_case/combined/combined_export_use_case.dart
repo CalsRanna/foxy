@@ -107,7 +107,7 @@ class CombinedExportUseCase {
         DbcSyncStatus(
           operation: DbcSyncOperation.export,
           stage: DbcSyncStage.committing,
-          message: '正在拷贝到 DBC 目录...',
+          message: '正在拷贝到 DBC 目录',
         ),
       );
       final copyErrors = await DbcFileWriter.copyDbcFiles(

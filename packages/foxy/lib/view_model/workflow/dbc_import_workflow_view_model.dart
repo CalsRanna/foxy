@@ -138,7 +138,7 @@ class DbcImportWorkflowViewModel {
     final token = ++_attemptToken;
     status.value = WorkflowStatus.preparing;
     progress.value = 0;
-    progressLabel.value = '准备导入...';
+    progressLabel.value = '准备导入';
     progressDetail.value = '';
     result.value = null;
     try {
@@ -215,7 +215,7 @@ class DbcImportWorkflowViewModel {
           return '${result.tableName}: $message';
         })
         .join('\n');
-    final suffix = blocking.length > 5 ? '\n...等 ${blocking.length} 张表' : '';
+    final suffix = blocking.length > 5 ? '\n等 ${blocking.length} 张表' : '';
     return '$title\n$details$suffix';
   }
 }

@@ -36,7 +36,7 @@ Future<void> runMpqExportWorker(MpqExportWorkerArgs args) async {
 
   try {
     workerStage = 'scanning';
-    MpqExportWorker._sendStatus(sendPort, workerStage, '正在准备导出 MPQ...');
+    MpqExportWorker._sendStatus(sendPort, workerStage, '正在准备导出 MPQ');
 
     final definitions = <DbcDefinition>[
       for (final table in tableNames)

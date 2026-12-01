@@ -101,7 +101,7 @@ class IconExtractWorkflowViewModel {
     final token = ++_attemptToken;
     status.value = WorkflowStatus.preparing;
     progress.value = 0;
-    progressLabel.value = '准备提取...';
+    progressLabel.value = '准备提取';
     progressDetail.value = '';
     result.value = null;
     try {

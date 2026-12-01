@@ -49,7 +49,7 @@ void main() {
     );
     final message = DbcImportWorkflowViewModel.formatBlockingMessage(blocking);
 
-    expect(message, contains('...等 6 张表'));
+    expect(message, contains('\n等 6 张表'));
     expect(message, isNot(contains('dbc_table_5:')));
   });
 }

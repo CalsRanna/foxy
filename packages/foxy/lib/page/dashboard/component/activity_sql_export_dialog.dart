@@ -54,7 +54,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
         ShadButton(
           enabled: hasSql && !_generating && !_saving,
           onPressed: _saveSqlFile,
-          child: Text(_saving ? '保存中…' : '另存为'),
+          child: Text(_saving ? '保存中' : '另存为'),
         ),
       ],
       child: Column(

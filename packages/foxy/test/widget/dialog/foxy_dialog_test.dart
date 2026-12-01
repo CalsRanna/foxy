@@ -45,7 +45,7 @@ void main() {
           dismissible: false,
           child: FoxyDialog.loadingPanel(
             context,
-            label: '正在读取…',
+            label: '正在读取',
             detail: '当前版本 1.0.0',
           ),
         ),
@@ -56,7 +56,7 @@ void main() {
     expect(find.byIcon(LucideIcons.x), findsNothing);
     final popScope = tester.widget<PopScope>(find.byType(PopScope));
     expect(popScope.canPop, isFalse);
-    expect(find.text('正在读取…'), findsOneWidget);
+    expect(find.text('正在读取'), findsOneWidget);
     expect(find.text('当前版本 1.0.0'), findsOneWidget);
   });
 

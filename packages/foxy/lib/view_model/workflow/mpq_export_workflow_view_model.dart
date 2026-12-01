@@ -168,7 +168,7 @@ class MpqExportWorkflowViewModel {
     final token = ++_attemptToken;
     status.value = WorkflowStatus.preparing;
     progress.value = 0;
-    progressLabel.value = '准备导出...';
+    progressLabel.value = '准备导出';
     progressDetail.value = '';
     result.value = null;
     try {

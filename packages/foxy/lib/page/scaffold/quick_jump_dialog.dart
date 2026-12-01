@@ -233,7 +233,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
               controller: _queryController,
               focusNode: _inputFocusNode,
               autofocus: true,
-              placeholder: const Text('搜索模块名称或英文标识…'),
+              placeholder: const Text('搜索模块名称或英文标识'),
               decoration: const ShadDecoration(
                 border: ShadBorder.none,
                 focusedBorder: ShadBorder.none,

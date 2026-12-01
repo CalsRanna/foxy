@@ -115,7 +115,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
         ShadButton(
           enabled: !saving,
           onPressed: () => _saveAndAdvance(0),
-          child: Text(saving ? '保存中…' : '下一步'),
+          child: Text(saving ? '保存中' : '下一步'),
         ),
       ];
     }
@@ -134,7 +134,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
       ShadButton(
         enabled: !saving,
         onPressed: () => _saveAndAdvance(1),
-        child: Text(saving ? '保存中…' : '下一步'),
+        child: Text(saving ? '保存中' : '下一步'),
       ),
     ];
   }
@@ -187,7 +187,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
               onPressed: importing ? _importVm.cancel : _iconVm.cancel,
               child: Text(
                 cancelling
-                    ? '正在取消…'
+                    ? '正在取消'
                     : importing
                     ? '取消导入'
                     : '取消提取',

@@ -42,7 +42,7 @@ abstract final class MpqFilePacker {
       return 0;
     }
 
-    onStatus?.call('packing', '正在打包 MPQ 补丁...');
+    onStatus?.call('packing', '正在打包 MPQ 补丁');
     final tmpPath =
         '$mpqFilePath.foxy.${DateTime.now().microsecondsSinceEpoch}.tmp';
     var replaced = false;

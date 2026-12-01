@@ -87,7 +87,7 @@ void main() {
 
       expect(
         tester
-            .widget<ShadButton>(find.widgetWithText(ShadButton, '保存中…'))
+            .widget<ShadButton>(find.widgetWithText(ShadButton, '保存中'))
             .enabled,
         isFalse,
       );
@@ -126,9 +126,7 @@ void main() {
     await tester.pump();
 
     expect(
-      tester
-          .widget<ShadButton>(find.widgetWithText(ShadButton, '更新中…'))
-          .enabled,
+      tester.widget<ShadButton>(find.widgetWithText(ShadButton, '更新中')).enabled,
       isFalse,
     );
   });

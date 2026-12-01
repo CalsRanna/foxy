@@ -34,7 +34,7 @@ void main() {
       vm.checking.value = true;
 
       await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
-      expect(find.text('正在检查更新…'), findsOneWidget);
+      expect(find.text('正在检查更新'), findsOneWidget);
       final checkingFrame = _dialogFrame(tester);
       expect(checkingFrame.width, 480);
 

@@ -70,12 +70,12 @@ void main() {
 
     vm.status.value = WorkflowStatus.running;
     vm.progress.value = null;
-    vm.progressLabel.value = '正在扫描 zhCN 客户端归档...';
+    vm.progressLabel.value = '正在扫描 zhCN 客户端归档';
     vm.progressDetail.value = '';
     await tester.pump();
 
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
-    expect(find.text('正在扫描 zhCN 客户端归档...'), findsOneWidget);
+    expect(find.text('正在扫描 zhCN 客户端归档'), findsOneWidget);
   });
 
   testWidgets('An extraction failure requires closing only one dialog', (

@@ -516,7 +516,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('取消导入'));
       await tester.pumpAndSettle();
-      expect(find.text('正在取消…'), findsOneWidget);
+      expect(find.text('正在取消'), findsOneWidget);
 
       const error = '导入已取消';
       importVm.errorMessage.value = error;

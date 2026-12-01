@@ -40,7 +40,7 @@ Future<void> runDbcExportWorker(DbcExportWorkerArgs args) async {
 
   try {
     workerStage = 'scanning';
-    DbcExportWorker._sendStatus(sendPort, workerStage, '正在准备导出...');
+    DbcExportWorker._sendStatus(sendPort, workerStage, '正在准备导出');
 
     final definitions = <DbcDefinition>[
       for (final table in tableNames)

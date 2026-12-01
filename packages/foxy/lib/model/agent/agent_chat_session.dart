@@ -42,11 +42,8 @@ class AgentChatSession {
   AgentChatSession({required this.id, required this.title});
 
   /// Session title derived from the first user message.
-  static String titleFrom(String text, {int maxLength = 24}) {
-    final line = text.split('\n').first.trim();
-    return line.length <= maxLength
-        ? line
-        : '${line.substring(0, maxLength)}...';
+  static String titleFrom(String text) {
+    return text.split('\n').first.trim();
   }
 }
 

@@ -21,7 +21,7 @@ class DbcReminderDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final shown = result.missingTables.take(5).join('\n');
     final suffix = result.missingTables.length > 5
-        ? '\n...等 ${result.missingTables.length} 张表'
+        ? '\n等 ${result.missingTables.length} 张表'
         : '';
     return FoxyDialog(
       size: DialogSize.medium,

@@ -40,7 +40,7 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
   try {
     DbcImportWorker._throwIfCancelled(cancelled);
     workerStage = 'scanning';
-    DbcImportWorker._sendStatus(sendPort, 'scanning', '正在扫描 DBC 目录...');
+    DbcImportWorker._sendStatus(sendPort, 'scanning', '正在扫描 DBC 目录');
     final files = await DbcImportWorker._scanDirectory(directory);
     if (files.isEmpty) {
       errors.add(
@@ -91,7 +91,7 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
       DbcImportWorker._sendStatus(
         sendPort,
         'reading',
-        '正在处理 ${file.name}.dbc...',
+        '正在处理 ${file.name}.dbc',
         '${file.name}.dbc',
       );
 
@@ -130,7 +130,7 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
         DbcImportWorker._sendStatus(
           sendPort,
           'writing',
-          '正在准备 ${file.name}.dbc 导入表...',
+          '正在准备 ${file.name}.dbc 导入表',
           '${file.name}.dbc',
         );
         // Compatible and existing: LIKE preserves indexes/constraints/collation.
@@ -178,7 +178,7 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
         DbcImportWorker._sendStatus(
           sendPort,
           stage,
-          '正在验证 ${file.name}.dbc...',
+          '正在验证 ${file.name}.dbc',
           '${file.name}.dbc',
         );
         final storedRows = await connection.table(staging).count();
@@ -202,7 +202,7 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
         DbcImportWorker._sendStatus(
           sendPort,
           'committing',
-          '正在提交 ${file.name}.dbc...',
+          '正在提交 ${file.name}.dbc',
           '${file.name}.dbc',
         );
         if (targetExists) {

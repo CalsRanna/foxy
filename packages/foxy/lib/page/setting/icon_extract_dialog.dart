@@ -83,9 +83,7 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
                 enabled: workflowStatus != WorkflowStatus.cancelling,
                 onPressed: _vm.cancel,
                 child: Text(
-                  workflowStatus == WorkflowStatus.cancelling
-                      ? '正在取消…'
-                      : '取消提取',
+                  workflowStatus == WorkflowStatus.cancelling ? '正在取消' : '取消提取',
                 ),
               ),
             ],

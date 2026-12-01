@@ -50,7 +50,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
         if (!_loaded.value && !exporting) {
           return FoxyDialog(
             title: '导出 DBC',
-            child: FoxyDialog.loadingPanel(context, label: '正在读取表统计…'),
+            child: FoxyDialog.loadingPanel(context, label: '正在读取表统计'),
           );
         }
 
@@ -111,9 +111,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                 enabled: workflowStatus != WorkflowStatus.cancelling,
                 onPressed: _vm.cancel,
                 child: Text(
-                  workflowStatus == WorkflowStatus.cancelling
-                      ? '正在取消…'
-                      : '取消导出',
+                  workflowStatus == WorkflowStatus.cancelling ? '正在取消' : '取消导出',
                 ),
               ),
             ],

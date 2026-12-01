@@ -158,7 +158,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
   Future<void> _connect() async {
     var loadingShown = false;
     try {
-      DialogUtil.instance.loading(message: '正在连接数据库…');
+      DialogUtil.instance.loading(message: '正在连接数据库');
       loadingShown = true;
       await viewModel.start();
       final result = viewModel.result.value;

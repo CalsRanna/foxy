@@ -168,7 +168,7 @@ class DialogUtil {
     if (_errors.length == 1) unawaited(_showErrors());
   }
 
-  void loading({String message = '正在加载…'}) {
+  void loading({String message = '正在加载'}) {
     final context = FoxyRouter.router.navigatorKey.currentContext!;
     show<void>(
       barrierDismissible: false,
