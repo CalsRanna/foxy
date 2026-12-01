@@ -17,7 +17,7 @@ final class FoxyLinkedDetailViewModelGenerator
 
   @override
   TypeChecker get typeChecker => const TypeChecker.fromUrl(
-    'package:foxy_annotation/src/form_annotations.dart#'
+    'package:foxy_annotation/src/view_model_annotations.dart#'
     'FoxyLinkedDetailViewModel',
   );
 

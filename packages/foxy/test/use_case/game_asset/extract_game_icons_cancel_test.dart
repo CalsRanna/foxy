@@ -86,7 +86,7 @@ void main() {
   test('Canceling twice still allows a third attempt to start', () async {
     final useCase = buildUseCase();
 
-    Future<GameIconExtractionResult> runAndCancel() async {
+    Future<GameIconExtractResult> runAndCancel() async {
       final task = useCase.execute(
         ExtractGameIconsInput(clientDir: clientRoot.path),
       );
@@ -114,7 +114,7 @@ Future<void> _scriptedWorker(GameIconExtractWorkerArgs args) async {
   final sendPort = args.sendPort;
   final cancelPort = ReceivePort();
   var sent = false;
-  void sendResult(GameIconExtractionResult result) {
+  void sendResult(GameIconExtractResult result) {
     if (sent) return;
     sent = true;
     sendPort.send(('result', result));
@@ -123,7 +123,7 @@ Future<void> _scriptedWorker(GameIconExtractWorkerArgs args) async {
   final subscription = cancelPort.listen((message) {
     if (message == 'cancel') {
       sendResult(
-        const GameIconExtractionResult(
+        const GameIconExtractResult(
           extracted: 0,
           skipped: 0,
           failed: 0,
@@ -137,7 +137,7 @@ Future<void> _scriptedWorker(GameIconExtractWorkerArgs args) async {
 
   await Future<void>.delayed(const Duration(milliseconds: 1800));
   sendResult(
-    const GameIconExtractionResult(
+    const GameIconExtractResult(
       extracted: 1,
       skipped: 0,
       failed: 0,

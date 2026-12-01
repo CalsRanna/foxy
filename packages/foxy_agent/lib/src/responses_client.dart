@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:foxy_agent/src/agent_config.dart';
 import 'package:foxy_agent/src/agent_exception.dart';
+import 'package:foxy_agent/src/agent_provider_config.dart';
 import 'package:foxy_agent/src/json.dart';
 import 'package:foxy_agent/src/sse.dart';
 import 'package:http/http.dart' as http;

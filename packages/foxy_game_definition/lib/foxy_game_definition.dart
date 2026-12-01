@@ -2,7 +2,7 @@ export 'package:foxy_game_definition/src/achievement_constants.dart';
 export 'package:foxy_game_definition/src/area_table_constants.dart';
 export 'package:foxy_game_definition/src/condition_error_types.dart';
 export 'package:foxy_game_definition/src/condition_source_types.dart';
-export 'package:foxy_game_definition/src/condition_type.dart';
+export 'package:foxy_game_definition/src/condition_types.dart';
 export 'package:foxy_game_definition/src/condition_value_config.dart';
 export 'package:foxy_game_definition/src/creature_enums.dart';
 export 'package:foxy_game_definition/src/creature_flags.dart';

@@ -61,13 +61,13 @@ class GameIconExtractor {
   /// checked before each file — when it returns true, extraction stops
   /// early and the result is marked cancelled. Already-extracted files are
   /// skipped.
-  GameIconExtractionResult extract({
+  GameIconExtractResult extract({
     void Function(GameIconExtractProgress progress)? onProgress,
     bool Function()? isCancelled,
   }) {
     final localeDataDir = findLocaleDataDir(clientDir);
     if (localeDataDir == null) {
-      return GameIconExtractionResult(
+      return GameIconExtractResult(
         extracted: 0,
         skipped: 0,
         failed: 1,
@@ -85,7 +85,7 @@ class GameIconExtractor {
       locale,
     );
     if (chain.isEmpty) {
-      return GameIconExtractionResult(
+      return GameIconExtractResult(
         extracted: 0,
         skipped: 0,
         failed: 1,
@@ -188,7 +188,7 @@ class GameIconExtractor {
       }
     }
 
-    return GameIconExtractionResult(
+    return GameIconExtractResult(
       extracted: extracted,
       skipped: skipped,
       failed: failed,
@@ -314,13 +314,13 @@ class GameIconExtractor {
     return (4, 0); // custom
   }
 
-  static GameIconExtractionResult _cancelled(
+  static GameIconExtractResult _cancelled(
     int extracted,
     int skipped,
     int failed,
     List<String> errors,
   ) {
-    return GameIconExtractionResult(
+    return GameIconExtractResult(
       extracted: extracted,
       skipped: skipped,
       failed: failed,

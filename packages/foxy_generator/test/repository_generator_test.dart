@@ -84,7 +84,9 @@ class SampleRepository with _SampleRepositoryMixin {
         entityAsset: briefEntitySource,
         repositoryAsset: filterRepositorySource,
         listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource('src/list_annotations.dart'),
+        listAnnotationAsset: foxyAnnotationSource(
+          'src/view_model_annotations.dart',
+        ),
       },
       outputs: {
         'foxy|lib/repository/sample_repository.foxy_repository.g.part':
@@ -129,7 +131,9 @@ class SampleRepository with _SampleRepositoryMixin {
         propertyEntityAsset: propertyEntitySource,
         propertyRepositoryAsset: propertyRepositorySource,
         propertyListViewModelAsset: propertyListViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource('src/list_annotations.dart'),
+        listAnnotationAsset: foxyAnnotationSource(
+          'src/view_model_annotations.dart',
+        ),
       },
       outputs: {
         'foxy|lib/repository/sample_property_repository'
@@ -166,7 +170,9 @@ class SampleRepository with _SampleRepositoryMixin {
         entityAsset: briefEntitySource,
         repositoryAsset: repository,
         listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource('src/list_annotations.dart'),
+        listAnnotationAsset: foxyAnnotationSource(
+          'src/view_model_annotations.dart',
+        ),
       },
       outputs: {},
       onLog: (record) => logs.add(record.toString()),
@@ -413,7 +419,9 @@ class SampleEntity {
         entityAsset: briefEntitySource,
         repositoryAsset: dottedFilterRepositorySource,
         listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource('src/list_annotations.dart'),
+        listAnnotationAsset: foxyAnnotationSource(
+          'src/view_model_annotations.dart',
+        ),
       },
       outputs: {
         'foxy|lib/repository/sample_repository.foxy_repository.g.part':
@@ -444,7 +452,9 @@ class SampleEntity {
           '',
         ),
         listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource('src/list_annotations.dart'),
+        listAnnotationAsset: foxyAnnotationSource(
+          'src/view_model_annotations.dart',
+        ),
       },
       outputs: {},
       onLog: (record) => logs.add(record.toString()),
@@ -473,7 +483,9 @@ class SampleEntity {
           '',
         ),
         listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource('src/list_annotations.dart'),
+        listAnnotationAsset: foxyAnnotationSource(
+          'src/view_model_annotations.dart',
+        ),
       },
       outputs: {},
       onLog: (record) => logs.add(record.toString()),
@@ -497,7 +509,7 @@ class SampleEntity {
           repositoryAsset: filterRepositorySource,
           listViewModelAsset: listViewModelSource,
           listAnnotationAsset: foxyAnnotationSource(
-            'src/list_annotations.dart',
+            'src/view_model_annotations.dart',
           ),
         },
         outputs: {},
@@ -670,7 +682,8 @@ part 'sample_repository.g.dart';
 @FoxyFilter.text('name', column: 'Name_lang_zhCN')
 class SampleRepository with _SampleRepositoryMixin {}
 ''';
-const listAnnotationAsset = 'foxy_annotation|lib/src/list_annotations.dart';
+const listAnnotationAsset =
+    'foxy_annotation|lib/src/view_model_annotations.dart';
 const listViewModelAsset = 'foxy|lib/view_model/sample_list_view_model.dart';
 
 /// List-page presence marker: the Repository generator must enable the
@@ -679,7 +692,7 @@ const listViewModelAsset = 'foxy|lib/view_model/sample_list_view_model.dart';
 const listViewModelSource = r'''
 import 'package:foxy/entity/sample_entity.dart';
 import 'package:foxy/repository/sample_repository.dart';
-import 'package:foxy_annotation/src/list_annotations.dart';
+import 'package:foxy_annotation/src/view_model_annotations.dart';
 
 @FoxyListViewModel(
   entity: SampleEntity,
@@ -749,7 +762,7 @@ const propertyListViewModelAsset =
 const propertyListViewModelSource = r'''
 import 'package:foxy/entity/sample_property_entity.dart';
 import 'package:foxy/repository/sample_property_repository.dart';
-import 'package:foxy_annotation/src/list_annotations.dart';
+import 'package:foxy_annotation/src/view_model_annotations.dart';
 
 @FoxyListViewModel(
   entity: SamplePropertyEntity,

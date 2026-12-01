@@ -2,7 +2,7 @@ import 'package:foxy_agent/foxy_agent.dart';
 import 'package:http/http.dart' as http;
 
 /// Wires one provider configuration and the read-only toolset into a
-/// [FoxyAgent] for a single conversation run.
+/// [Agent] for a single conversation run.
 ///
 /// The caller owns the returned event stream and must [close] the use case
 /// when the run ends or the page is disposed.
@@ -15,7 +15,7 @@ class AgentChatUseCase {
 - 需要引导用户完成 DBC 导入时，调用 find_foxy_feature 搜索「导入 DBC」。先按工具结果说明自动开始的条件和整表替换范围，再给出入口和点击步骤。
 - 页面名称、标签页和操作以工具返回为准。找不到时，说明工具未查到已确认的入口；不要根据表名猜测菜单。工具仅提供指引，界面中的操作由用户执行。''';
 
-  final FoxyAgent _agent;
+  final Agent _agent;
 
   AgentChatUseCase({
     required AgentProviderConfig provider,
@@ -23,7 +23,7 @@ class AgentChatUseCase {
     required ReadOnlyDataSource dataSource,
     AgentTool? featureTool,
     http.Client? httpClient,
-  }) : _agent = FoxyAgent(
+  }) : _agent = Agent(
          provider: provider,
          instructions: '''$sqlReadOnlyAssistantInstructions
 

@@ -70,7 +70,7 @@ class ConditionView extends StatelessWidget {
                                 title: '来源类型',
                                 controller: viewModel.sourceTypeController,
                                 options: ConditionSourceTypes
-                                    .conditionSourceTypeLabels,
+                                    .conditionSourceTypeOptions,
                                 placeholder: 'SourceTypeOrReferenceId',
                               ),
                       ),
@@ -119,7 +119,7 @@ class ConditionView extends StatelessWidget {
                             : FoxyEnumPicker<int>(
                                 title: '条件类型',
                                 controller: viewModel.conditionTypeController,
-                                options: ConditionType.conditionTypeLabels,
+                                options: ConditionTypes.conditionTypeOptions,
                                 placeholder: 'ConditionTypeOrReference',
                               ),
                       ),

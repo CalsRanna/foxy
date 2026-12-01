@@ -18,9 +18,8 @@ void main() {
         ),
         'foxy_annotation|lib/src/repository_annotations.dart':
             foxyAnnotationSource('src/repository_annotations.dart'),
-        'foxy_annotation|lib/src/list_annotations.dart': foxyAnnotationSource(
-          'src/list_annotations.dart',
-        ),
+        'foxy_annotation|lib/src/view_model_annotations.dart':
+            foxyAnnotationSource('src/view_model_annotations.dart'),
         'foxy|lib/entity/codegen_sample_entity.dart': _sampleEntitySource,
         'foxy|lib/entity/codegen_relation_entity.dart': _relationEntitySource,
         'foxy|lib/repository/codegen_sample_repository.dart':
@@ -48,12 +47,8 @@ void main() {
         'foxy_annotation|lib/src/entity_annotations.dart': foxyAnnotationSource(
           'src/entity_annotations.dart',
         ),
-        'foxy_annotation|lib/src/form_annotations.dart': foxyAnnotationSource(
-          'src/form_annotations.dart',
-        ),
-        'foxy_annotation|lib/src/list_annotations.dart': foxyAnnotationSource(
-          'src/list_annotations.dart',
-        ),
+        'foxy_annotation|lib/src/view_model_annotations.dart':
+            foxyAnnotationSource('src/view_model_annotations.dart'),
         'foxy_annotation|lib/src/repository_annotations.dart':
             foxyAnnotationSource('src/repository_annotations.dart'),
         'foxy|lib/entity/codegen_sample_entity.dart': _sampleEntitySource,
@@ -118,7 +113,7 @@ class CodegenRelationRepository with _CodegenRelationRepositoryMixin {}
 const _sampleDetailViewModelSource = r'''
 import 'package:foxy/entity/codegen_sample_entity.dart';
 import 'package:foxy/repository/codegen_sample_repository.dart';
-import 'package:foxy_annotation/src/form_annotations.dart';
+import 'package:foxy_annotation/src/view_model_annotations.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 
 part 'codegen_sample_detail_view_model.g.dart';
@@ -167,7 +162,7 @@ class CodegenSampleEntity {
 const _sampleListViewModelSource = r'''
 import 'package:foxy/entity/codegen_sample_entity.dart';
 import 'package:foxy/repository/codegen_sample_repository.dart';
-import 'package:foxy_annotation/src/list_annotations.dart';
+import 'package:foxy_annotation/src/view_model_annotations.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/view_model/query_version_mixin.dart';
 

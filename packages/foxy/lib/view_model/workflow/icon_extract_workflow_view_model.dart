@@ -18,7 +18,7 @@ class IconExtractWorkflowViewModel {
   final progressDetail = signal('');
   final errorMessage = signal<String?>(null);
   final path = signal<String?>(null);
-  final result = signal<GameIconExtractionResult?>(null);
+  final result = signal<GameIconExtractResult?>(null);
 
   var _attemptToken = 0;
 
@@ -160,7 +160,7 @@ class IconExtractWorkflowViewModel {
         progress.value = total > 0 ? completed / total : null;
         progressLabel.value = fileName;
         progressDetail.value = '已处理 $completed / $total 个图标';
-      case GameIconExtractionResult():
+      case GameIconExtractResult():
         break;
     }
   }

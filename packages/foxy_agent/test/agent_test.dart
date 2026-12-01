@@ -333,11 +333,11 @@ void main() {
   });
 }
 
-FoxyAgent _buildAgent(
+Agent _buildAgent(
   http.Client client, {
   List<AgentTool> tools = const [],
   bool requestReasoningSummary = false,
-}) => FoxyAgent(
+}) => Agent(
   provider: AgentProviderConfig(
     baseUrl: 'https://example.test/v1',
     apiKey: 'test-key',

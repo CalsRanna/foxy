@@ -9,8 +9,9 @@ import 'package:foxy_lint/src/rules/max_form_item_label_width.dart';
 import 'package:foxy_lint/src/rules/min_table_column_width.dart';
 import 'package:foxy_lint/src/rules/no_chinese_throw.dart';
 import 'package:foxy_lint/src/rules/no_collection_loops.dart';
-import 'package:foxy_lint/src/rules/no_flex_readonly_in_view.dart';
+import 'package:foxy_lint/src/rules/no_flex_in_view.dart';
 import 'package:foxy_lint/src/rules/no_k_prefixed_static_member.dart';
+import 'package:foxy_lint/src/rules/no_readonly_in_view.dart';
 import 'package:foxy_lint/src/rules/repository_no_save.dart';
 import 'package:foxy_lint/src/rules/view_model_no_router_facade.dart';
 

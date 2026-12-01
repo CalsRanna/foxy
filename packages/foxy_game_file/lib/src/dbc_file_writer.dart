@@ -4,13 +4,11 @@ import 'package:meta/meta.dart';
 import 'package:path/path.dart' as p;
 import 'package:warcrafty/warcrafty.dart';
 
-enum DbcExportPhase { writing, validating, committing }
-
-final class DbcFileCopyError {
+final class DbcFileCopyFailure {
   final String fileName;
   final String message;
 
-  const DbcFileCopyError({required this.fileName, required this.message});
+  const DbcFileCopyFailure({required this.fileName, required this.message});
 }
 
 class DbcFileWriter {
@@ -37,7 +35,7 @@ class DbcFileWriter {
     required DbcSchema schema,
     required List<Map<String, dynamic>> rows,
     required String outputDirectory,
-    void Function(DbcExportPhase phase)? onPhase,
+    void Function(DbcWritePhase phase)? onPhase,
   }) async {
     final directory = Directory(outputDirectory);
     if (!await directory.exists()) {
@@ -64,16 +62,16 @@ class DbcFileWriter {
     final targetFile = File(targetPath);
 
     try {
-      onPhase?.call(DbcExportPhase.writing);
+      onPhase?.call(DbcWritePhase.writing);
       final writer = DbcWriter(temporaryPath, schema.format);
       await writer.writeAsync(records);
-      onPhase?.call(DbcExportPhase.validating);
+      onPhase?.call(DbcWritePhase.validating);
       _validateWrittenFile(
         temporaryPath,
         schema,
         expectedRecords: records.length,
       );
-      onPhase?.call(DbcExportPhase.committing);
+      onPhase?.call(DbcWritePhase.committing);
       await _replaceFile(
         temporaryFile: temporaryFile,
         targetFile: targetFile,
@@ -208,8 +206,8 @@ class DbcFileWriter {
   /// truncated DBC in place. Used after exporting into a temp directory (the
   /// DBC export and the combined DBC+MPQ export both land files in the
   /// target this way). Copying continues across individual failures, which
-  /// are returned as committing-stage [DbcFileCopyError]s.
-  static Future<List<DbcFileCopyError>> copyDbcFiles({
+  /// are returned as committing-stage [DbcFileCopyFailure]s.
+  static Future<List<DbcFileCopyFailure>> copyDbcFiles({
     required String sourceDirectory,
     required String targetDirectory,
     bool Function()? isCancelled,
@@ -222,7 +220,7 @@ class DbcFileWriter {
           entity,
     ]..sort((left, right) => left.path.compareTo(right.path));
 
-    final errors = <DbcFileCopyError>[];
+    final errors = <DbcFileCopyFailure>[];
     for (final file in files) {
       if (isCancelled?.call() ?? false) break;
       final targetPath = p.join(targetDirectory, p.basename(file.path));
@@ -238,7 +236,7 @@ class DbcFileWriter {
         );
       } catch (error) {
         errors.add(
-          DbcFileCopyError(
+          DbcFileCopyFailure(
             fileName: p.basename(file.path),
             message: error.toString(),
           ),
@@ -302,3 +300,5 @@ class DbcFileWriter {
     }
   }
 }
+
+enum DbcWritePhase { writing, validating, committing }

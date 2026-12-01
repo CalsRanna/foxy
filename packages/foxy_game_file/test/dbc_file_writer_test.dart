@@ -247,7 +247,7 @@ void main() {
   });
 
   test('Export reports writing, validating, and committing in order', () async {
-    final phases = <DbcExportPhase>[];
+    final phases = <DbcWritePhase>[];
     await util.write(
       schema: schema,
       rows: [sampleRow()],
@@ -255,9 +255,9 @@ void main() {
       onPhase: phases.add,
     );
     expect(phases, [
-      DbcExportPhase.writing,
-      DbcExportPhase.validating,
-      DbcExportPhase.committing,
+      DbcWritePhase.writing,
+      DbcWritePhase.validating,
+      DbcWritePhase.committing,
     ]);
   });
 

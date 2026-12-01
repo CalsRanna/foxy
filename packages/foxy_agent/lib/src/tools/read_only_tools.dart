@@ -1,9 +1,9 @@
 import 'package:foxy_agent/src/agent_tool.dart';
 import 'package:foxy_agent/src/tools/column_semantics.dart';
+import 'package:foxy_agent/src/tools/describe_references_tool.dart';
 import 'package:foxy_agent/src/tools/query_sql_tool.dart';
 import 'package:foxy_agent/src/tools/read_only_data_source.dart';
 import 'package:foxy_agent/src/tools/read_only_tool_input.dart';
-import 'package:foxy_agent/src/tools/reference_tools.dart';
 import 'package:foxy_agent/src/tools/table_catalog.dart';
 
 /// Combines catalog and server-time tools with the data source's query tool.

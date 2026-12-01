@@ -106,7 +106,7 @@ extension BriefConditionEntityLabel on BriefConditionEntity {
   String get conditionTypeLabel {
     final id = conditionTypeOrReference;
     if (id < 0) return '引用 $id';
-    return ConditionType.conditionTypeLabels[id] ?? id.toString();
+    return ConditionTypes.conditionTypeOptions[id] ?? id.toString();
   }
 
   /// Display label for parameter 1, using the field spec for the condition type.
@@ -138,6 +138,6 @@ extension BriefConditionEntityLabel on BriefConditionEntity {
   String get sourceTypeLabel {
     final id = sourceTypeOrReferenceId;
     if (id < 0) return '引用 $id';
-    return ConditionSourceTypes.conditionSourceTypeLabels[id] ?? id.toString();
+    return ConditionSourceTypes.conditionSourceTypeOptions[id] ?? id.toString();
   }
 }

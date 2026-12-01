@@ -74,7 +74,7 @@ abstract final class ConditionAgentFieldSemantics {
       final (:type, :value1) = context;
       final config = ConditionValueConfig.forType(type, value1: value1 ?? 0);
       return ColumnSemanticBranch(
-        label: ConditionType.conditionTypeLabels[type]!,
+        label: ConditionTypes.conditionTypeOptions[type]!,
         when: [
           ColumnSemanticCondition.equals(typeColumn, type),
           if (value1 != null)

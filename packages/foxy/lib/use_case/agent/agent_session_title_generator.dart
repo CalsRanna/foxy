@@ -8,7 +8,7 @@ abstract final class AgentSessionTitleGenerator {
     String message, {
     http.Client? httpClient,
   }) async {
-    final agent = FoxyAgent(
+    final agent = Agent(
       provider: provider,
       instructions: '''用用户首条消息的语言概括它的主要意图，生成一个简短的会话标题。
 中文标题尽量使用 4–10 个字，英文标题使用 2–6 个词。保留关键专有名词。

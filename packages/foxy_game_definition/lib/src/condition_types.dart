@@ -1,10 +1,10 @@
 // Condition Type enum constant definitions
 
-abstract final class ConditionType {
+abstract final class ConditionTypes {
   /// ConditionTypeOrReference condition-type labels
   /// Non-negative values map to condition types; negative values reference
   /// another condition group
-  static const conditionTypeLabels = <int, String>{
+  static const conditionTypeOptions = <int, String>{
     1: '光环', // CONDITION_AURA
     2: '物品', // CONDITION_ITEM
     3: '已装备物品', // CONDITION_ITEM_EQUIPPED

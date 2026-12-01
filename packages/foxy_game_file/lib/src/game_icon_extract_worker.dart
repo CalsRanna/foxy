@@ -10,7 +10,7 @@ import 'package:foxy_game_file/src/game_mpq_source.dart';
 /// - `('control', SendPort)` → cancel port (terminates early per file after
 ///   receiving `'cancel'`)
 /// - `('progress', GameIconExtractProgress)` → progress events
-/// - `('result', GameIconExtractionResult)` → final result
+/// - `('result', GameIconExtractResult)` → final result
 Future<void> runGameIconExtractWorker(GameIconExtractWorkerArgs args) async {
   final (sendPort: sendPort, clientDir: clientDir, outputDir: outputDir) = args;
   final cancelPort = ReceivePort();

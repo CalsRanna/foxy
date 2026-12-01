@@ -5,38 +5,38 @@ void main() {
   test(
     'Source types exclude NONE, unsupported 3.3.5a values, and enum sentinels',
     () {
-      expect(ConditionSourceTypes.conditionSourceTypeLabels.keys.toSet(), {
+      expect(ConditionSourceTypes.conditionSourceTypeOptions.keys.toSet(), {
         for (var value = 1; value <= 24; value++) value,
         28,
         29,
         30,
       });
       expect(
-        ConditionSourceTypes.conditionSourceTypeLabels,
+        ConditionSourceTypes.conditionSourceTypeOptions,
         isNot(contains(0)),
       );
       expect(
-        ConditionSourceTypes.conditionSourceTypeLabels,
+        ConditionSourceTypes.conditionSourceTypeOptions,
         isNot(contains(25)),
       );
       expect(
-        ConditionSourceTypes.conditionSourceTypeLabels,
+        ConditionSourceTypes.conditionSourceTypeOptions,
         isNot(contains(31)),
       );
     },
   );
 
   test('Condition types match the set ConditionMgr can load', () {
-    expect(ConditionType.conditionTypeLabels.keys.toSet(), {
+    expect(ConditionTypes.conditionTypeOptions.keys.toSet(), {
       for (var value = 1; value <= 40; value++) value,
       for (var value = 42; value <= 49; value++) value,
       for (var value = 101; value <= 106; value++) value,
     });
-    expect(ConditionType.conditionTypeLabels, isNot(contains(0)));
-    expect(ConditionType.conditionTypeLabels, isNot(contains(41)));
-    expect(ConditionType.conditionTypeLabels, isNot(contains(50)));
-    expect(ConditionType.conditionTypeLabels, isNot(contains(100)));
-    expect(ConditionType.conditionTypeLabels, isNot(contains(107)));
+    expect(ConditionTypes.conditionTypeOptions, isNot(contains(0)));
+    expect(ConditionTypes.conditionTypeOptions, isNot(contains(41)));
+    expect(ConditionTypes.conditionTypeOptions, isNot(contains(50)));
+    expect(ConditionTypes.conditionTypeOptions, isNot(contains(100)));
+    expect(ConditionTypes.conditionTypeOptions, isNot(contains(107)));
   });
 
   test('ConditionTarget counts come from the ConditionMgr source branches', () {

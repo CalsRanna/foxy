@@ -10,11 +10,11 @@ const _filterChecker = TypeChecker.fromUrl(
   'package:foxy_annotation/src/repository_annotations.dart#FoxyFilter',
 );
 
-final class FoxyFilterGenerator extends Generator {
+final class FoxyRepositoryFilterGenerator extends Generator {
   final RepositoryFilterEmitter emitter;
   final RepositoryFilterReader reader;
 
-  const FoxyFilterGenerator({
+  const FoxyRepositoryFilterGenerator({
     this.emitter = const RepositoryFilterEmitter(),
     this.reader = const RepositoryFilterReader(),
   });

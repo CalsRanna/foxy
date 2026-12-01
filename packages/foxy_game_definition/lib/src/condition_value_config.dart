@@ -1,4 +1,4 @@
-import 'package:foxy_game_definition/src/condition_type.dart';
+import 'package:foxy_game_definition/src/condition_types.dart';
 import 'package:foxy_game_definition/src/creature_enums.dart';
 import 'package:foxy_game_definition/src/flag_item.dart';
 import 'package:foxy_game_definition/src/integer_field_spec.dart';
@@ -451,7 +451,7 @@ class ConditionValueConfig {
   static Iterable<({int type, int? value1})> parameterContexts({
     required bool forValue2,
   }) sync* {
-    for (final type in ConditionType.conditionTypeLabels.keys) {
+    for (final type in ConditionTypes.conditionTypeOptions.keys) {
       final selector = forValue2 ? _value2Variants[type]?.call(0).value1 : null;
       if (selector is IntegerEnumFieldSpec<ConditionValueReference>) {
         for (final value1 in selector.options.keys) {

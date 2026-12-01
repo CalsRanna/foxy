@@ -30,7 +30,7 @@ abstract final class ConditionSourceTypes {
   /// SourceTypeOrReferenceId source-type labels
   /// Non-negative values map to source types; negative values reference
   /// another condition group
-  static const conditionSourceTypeLabels = <int, String>{
+  static const conditionSourceTypeOptions = <int, String>{
     1: '生物掉落', // CONDITION_SOURCE_TYPE_CREATURE_LOOT_TEMPLATE
     2: '分解掉落', // CONDITION_SOURCE_TYPE_DISENCHANT_LOOT_TEMPLATE
     3: '钓鱼掉落', // CONDITION_SOURCE_TYPE_FISHING_LOOT_TEMPLATE

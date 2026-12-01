@@ -28,10 +28,9 @@ packages/foxy_annotation/lib/
 ├── foxy_annotation.dart             # 唯一公开入口（导出全部注解）
 └── src/
     ├── entity_annotations.dart      # Entity 层注解（@FoxyBriefEntity / @FoxyFullEntity / ...）
-    ├── form_annotations.dart        # Form 层注解（@FoxyDetailViewModel / @FoxyLinkedListViewModel / ...）
-    ├── list_annotations.dart        # 列表层注解（@FoxyListViewModel）
     ├── repository_annotations.dart  # 仓库层注解（@FoxyRepository / @FoxyFilter）
-    └── semantic_annotations.dart    # 语义层注解（@FoxyFieldMeaning）
+    ├── semantic_annotations.dart    # 语义层注解（@FoxyFieldMeaning）
+    └── view_model_annotations.dart  # ViewModel 层注解（@FoxyDetailViewModel / @FoxyLinkedDetailViewModel / @FoxyLinkedListViewModel / @FoxyListViewModel）
 
 packages/foxy_generator/
 ├── build.yaml                       # 4 个 Builder 声明（auto_apply: dependents）

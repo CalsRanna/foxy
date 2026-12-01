@@ -5,19 +5,19 @@ import 'package:foxy_generator/src/form_emitter.dart';
 import 'package:foxy_generator/src/form_reader.dart';
 import 'package:source_gen/source_gen.dart';
 
-final class FoxyViewModelGenerator
+final class FoxyDetailViewModelGenerator
     extends GeneratorForAnnotation<FoxyDetailViewModel> {
   final FormEmitter emitter;
   final FormReader reader;
 
-  const FoxyViewModelGenerator({
+  const FoxyDetailViewModelGenerator({
     this.emitter = const FormEmitter(),
     this.reader = const FormReader(),
   }) : super(inPackage: 'foxy_annotation');
 
   @override
   TypeChecker get typeChecker => const TypeChecker.fromUrl(
-    'package:foxy_annotation/src/form_annotations.dart#'
+    'package:foxy_annotation/src/view_model_annotations.dart#'
     'FoxyDetailViewModel',
   );
 

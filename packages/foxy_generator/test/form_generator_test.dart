@@ -135,7 +135,7 @@ class SampleRepository {}
 ''';
 
 const _viewModelSource = r'''
-import 'package:foxy_annotation/src/form_annotations.dart';
+import 'package:foxy_annotation/src/view_model_annotations.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 
 part 'sample_detail_view_model.g.dart';
@@ -149,8 +149,8 @@ Map<String, String> _assets(String viewModel) => {
   'foxy_annotation|lib/src/entity_annotations.dart': foxyAnnotationSource(
     'src/entity_annotations.dart',
   ),
-  'foxy_annotation|lib/src/form_annotations.dart': foxyAnnotationSource(
-    'src/form_annotations.dart',
+  'foxy_annotation|lib/src/view_model_annotations.dart': foxyAnnotationSource(
+    'src/view_model_annotations.dart',
   ),
   'foxy_annotation|lib/src/repository_annotations.dart': foxyAnnotationSource(
     'src/repository_annotations.dart',

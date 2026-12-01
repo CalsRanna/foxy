@@ -1,6 +1,6 @@
 import 'package:build/build.dart';
+import 'package:foxy_generator/src/detail_view_model_generator.dart';
 import 'package:foxy_generator/src/entity_generator.dart';
-import 'package:foxy_generator/src/form_generator.dart';
 import 'package:foxy_generator/src/linked_detail_generator.dart';
 import 'package:foxy_generator/src/linked_list_generator.dart';
 import 'package:foxy_generator/src/list_generator.dart';
@@ -21,7 +21,7 @@ Builder foxyEntityBuilder(BuilderOptions options) {
 // before the private mixin (Repository), so the Filter generator goes first.
 Builder foxyRepositoryBuilder(BuilderOptions options) {
   return SharedPartBuilder(
-    [const FoxyFilterGenerator(), const FoxyRepositoryGenerator()],
+    [const FoxyRepositoryFilterGenerator(), const FoxyRepositoryGenerator()],
     'foxy_repository',
     writeDescriptions: false,
   );
@@ -37,16 +37,16 @@ Builder foxySemanticsBuilder(BuilderOptions options) {
   );
 }
 
-// Generators are ordered by name (FoxyLinkedDetailViewModelGenerator <
-// FoxyLinkedListViewModelGenerator < FoxyListViewModelGenerator <
-// FoxyViewModelGenerator).
+// Generators are ordered by name (FoxyDetailViewModelGenerator <
+// FoxyLinkedDetailViewModelGenerator < FoxyLinkedListViewModelGenerator <
+// FoxyListViewModelGenerator).
 Builder foxyViewModelBuilder(BuilderOptions options) {
   return SharedPartBuilder(
     [
+      const FoxyDetailViewModelGenerator(),
       const FoxyLinkedDetailViewModelGenerator(),
       const FoxyLinkedListViewModelGenerator(),
       const FoxyListViewModelGenerator(),
-      const FoxyViewModelGenerator(),
     ],
     'foxy_view_model',
     writeDescriptions: false,

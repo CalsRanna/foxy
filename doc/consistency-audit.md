@@ -281,7 +281,7 @@
     - 5 个子包缺失 `README.md`：`foxy`、`foxy_annotation`、`foxy_generator`、`foxy_lint`、`foxy_widget`。
     - 导出粒度偏宽：`foxy_game_file/lib/foxy_game_file.dart:1-10` 导出全部 10 个内部文件（含跨包未引用的 `DbcHeaderGuard`、`GameMpqSource`、`WarcraftyMpqSource`、`runGameIconExtractWorker` 等）；`foxy_agent/lib/foxy_agent.dart:7-14` 导出多个主应用未直接引用的具体 Tool 类。
 
-- [ ] **[P2] 跨包命名规范局部不一致**
+- [x] **[P2] 跨包命名规范局部不一致**
   - **位置**：
     - `packages/foxy_agent/lib/src/agent.dart:18`：`FoxyAgent` 是该包唯一带 `Foxy` 前缀的类（其余均为 `Agent*`）且文件名是 `agent.dart`；`agent_config.dart:6` 类名为 `AgentProviderConfig`；`tools/reference_tools.dart:9` 复数文件名仅含单个类 `DescribeReferencesTool`。
     - `packages/foxy_game_definition/lib/src/`：文件粒度与后缀存在 4 种风格并存（`*_constants.dart`、`*_enums.dart` + `*_flags.dart`、三者并存、无后缀），`condition_type.dart:3` 单数 vs `condition_error_types.dart:3` / `condition_source_types.dart:3` 复数，成员后缀混用 `Labels` 与 `Options`。

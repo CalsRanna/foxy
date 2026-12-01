@@ -24,14 +24,13 @@ final class ExtractGameIconsInput {
 /// background isolate (progress reported via SendPort), and supports
 /// cancellation.
 final class ExtractGameIconsUseCase {
-  static final GameIconExtractionResult _cancelledResult =
-      GameIconExtractionResult(
-        extracted: 0,
-        skipped: 0,
-        failed: 0,
-        errors: const [],
-        cancelled: true,
-      );
+  static final GameIconExtractResult _cancelledResult = GameIconExtractResult(
+    extracted: 0,
+    skipped: 0,
+    failed: 0,
+    errors: const [],
+    cancelled: true,
+  );
 
   final ConfigUtil _configUtil;
 
@@ -52,7 +51,7 @@ final class ExtractGameIconsUseCase {
   Isolate? _activeIsolate;
   SendPort? _controlPort;
 
-  Completer<GameIconExtractionResult>? _activeCompleter;
+  Completer<GameIconExtractResult>? _activeCompleter;
 
   ExtractGameIconsUseCase({
     required this._configUtil,
@@ -87,7 +86,7 @@ final class ExtractGameIconsUseCase {
     }
   }
 
-  Future<GameIconExtractionResult> execute(ExtractGameIconsInput input) async {
+  Future<GameIconExtractResult> execute(ExtractGameIconsInput input) async {
     if (_executing) {
       throw BusyException('an icon extraction task is already running');
     }
@@ -121,7 +120,7 @@ final class ExtractGameIconsUseCase {
     }
   }
 
-  Future<GameIconExtractionResult> _spawnWorker(
+  Future<GameIconExtractResult> _spawnWorker(
     String clientDir,
     void Function(GameIconExtractProgress progress)? onProgress,
     int cancelGeneration,
@@ -129,7 +128,7 @@ final class ExtractGameIconsUseCase {
     final receivePort = ReceivePort();
     final errorPort = ReceivePort();
     final exitPort = ReceivePort();
-    final completer = Completer<GameIconExtractionResult>();
+    final completer = Completer<GameIconExtractResult>();
     _activeCompleter = completer;
 
     final isolate = await Isolate.spawn(
@@ -146,7 +145,7 @@ final class ExtractGameIconsUseCase {
     _controlPort = null;
 
     var settled = false;
-    void settle(GameIconExtractionResult result) {
+    void settle(GameIconExtractResult result) {
       if (settled) return;
       settled = true;
       if (cancelGeneration == _cancelGeneration) {
@@ -165,7 +164,7 @@ final class ExtractGameIconsUseCase {
           }
         case ('progress', GameIconExtractProgress progress):
           onProgress?.call(progress);
-        case ('result', GameIconExtractionResult result):
+        case ('result', GameIconExtractResult result):
           settle(result);
       }
     });
@@ -173,7 +172,7 @@ final class ExtractGameIconsUseCase {
     // through onError.
     errorPort.listen((error) {
       settle(
-        GameIconExtractionResult(
+        GameIconExtractResult(
           extracted: 0,
           skipped: 0,
           failed: 0,

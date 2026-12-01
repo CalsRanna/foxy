@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:foxy_agent/src/agent_config.dart';
 import 'package:foxy_agent/src/agent_event.dart';
 import 'package:foxy_agent/src/agent_exception.dart';
+import 'package:foxy_agent/src/agent_provider_config.dart';
 import 'package:foxy_agent/src/agent_session.dart';
 import 'package:foxy_agent/src/agent_tool.dart';
 import 'package:foxy_agent/src/json.dart';
@@ -15,7 +15,7 @@ import 'package:http/http.dart' as http;
 /// response, executes requested tools concurrently, feeds the results back,
 /// and repeats until the model answers without tool calls. Errors are reported
 /// as [AgentFailedEvent] before the stream closes.
-final class FoxyAgent {
+final class Agent {
   /// Provider connection settings.
   final AgentProviderConfig provider;
 
@@ -30,7 +30,7 @@ final class FoxyAgent {
 
   final ResponsesClient _client;
 
-  FoxyAgent({
+  Agent({
     required this.provider,
     required this.instructions,
     required List<AgentTool> tools,

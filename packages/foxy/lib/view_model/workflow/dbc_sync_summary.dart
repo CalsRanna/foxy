@@ -17,7 +17,7 @@ abstract final class DbcSyncSummary {
 
   /// Failure summary for the icon-extraction workflow (its result-type
   /// fields differ, so implemented separately).
-  static String iconExtractionFailureSummary(GameIconExtractionResult result) {
+  static String iconExtractionFailureSummary(GameIconExtractResult result) {
     final top = result.errors.take(5).join('\n');
     final suffix = result.errors.length > 5
         ? '\n...等 ${result.errors.length} 个错误'

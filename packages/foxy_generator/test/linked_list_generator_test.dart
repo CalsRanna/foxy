@@ -102,7 +102,7 @@ class ChildItemRepository with _ChildItemRepositoryMixin {}
 ''';
 const editorViewModelSource = r'''
 import 'package:foxy/entity/child_item_entity.dart';
-import 'package:foxy_annotation/src/form_annotations.dart';
+import 'package:foxy_annotation/src/view_model_annotations.dart';
 import 'package:foxy/repository/child_item_repository.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 
@@ -117,7 +117,8 @@ class ChildItemEditorViewModel
 ''';
 const entityAnnotationAsset = 'foxy_annotation|lib/src/entity_annotations.dart';
 const entityAsset = 'foxy|lib/entity/child_item_entity.dart';
-const formAnnotationAsset = 'foxy_annotation|lib/src/form_annotations.dart';
+const formAnnotationAsset =
+    'foxy_annotation|lib/src/view_model_annotations.dart';
 
 const repositoryAnnotationAsset =
     'foxy_annotation|lib/src/repository_annotations.dart';
@@ -132,7 +133,9 @@ final entityAnnotationSource = foxyAnnotationSource(
 
 /// Reads the real annotation source directly instead of keeping a
 /// hand-copied duplicate in tests.
-final formAnnotationSource = foxyAnnotationSource('src/form_annotations.dart');
+final formAnnotationSource = foxyAnnotationSource(
+  'src/view_model_annotations.dart',
+);
 
 final repositoryAnnotationSource = foxyAnnotationSource(
   'src/repository_annotations.dart',

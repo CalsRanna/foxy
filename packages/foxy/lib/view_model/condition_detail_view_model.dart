@@ -349,7 +349,9 @@ class ConditionDetailViewModel with FieldControllerMixin {
   void _requireWriteableType(ConditionEntity condition) {
     final source = condition.sourceTypeOrReferenceId;
     if (source >= 0) {
-      if (!ConditionSourceTypes.conditionSourceTypeLabels.containsKey(source)) {
+      if (!ConditionSourceTypes.conditionSourceTypeOptions.containsKey(
+        source,
+      )) {
         throw ValidationException(
           'unsupported SourceTypeOrReferenceId: $source '
           '(not loaded by 3.3.5a core)',
@@ -361,7 +363,7 @@ class ConditionDetailViewModel with FieldControllerMixin {
       );
     }
     final type = condition.conditionTypeOrReference;
-    if (type >= 0 && !ConditionType.conditionTypeLabels.containsKey(type)) {
+    if (type >= 0 && !ConditionTypes.conditionTypeOptions.containsKey(type)) {
       throw ValidationException(
         'unsupported ConditionTypeOrReference: $type '
         '(not loaded by 3.3.5a core)',

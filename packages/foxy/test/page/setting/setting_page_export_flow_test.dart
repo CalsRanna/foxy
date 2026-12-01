@@ -738,7 +738,7 @@ final class _SuccessIconWorker {
   static Future<void> run(GameIconExtractWorkerArgs args) async {
     args.sendPort.send((
       'result',
-      const GameIconExtractionResult(
+      const GameIconExtractResult(
         extracted: 1,
         skipped: 0,
         failed: 0,

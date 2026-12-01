@@ -31,16 +31,16 @@ const _semanticsInputPath = 'lib/constant/agent_field_semantics.dart';
 
 const _vmCheckers = [
   TypeChecker.fromUrl(
-    'package:foxy_annotation/src/form_annotations.dart#FoxyDetailViewModel',
+    'package:foxy_annotation/src/view_model_annotations.dart#FoxyDetailViewModel',
   ),
   TypeChecker.fromUrl(
-    'package:foxy_annotation/src/form_annotations.dart#FoxyLinkedDetailViewModel',
+    'package:foxy_annotation/src/view_model_annotations.dart#FoxyLinkedDetailViewModel',
   ),
   TypeChecker.fromUrl(
-    'package:foxy_annotation/src/form_annotations.dart#FoxyLinkedListViewModel',
+    'package:foxy_annotation/src/view_model_annotations.dart#FoxyLinkedListViewModel',
   ),
   TypeChecker.fromUrl(
-    'package:foxy_annotation/src/list_annotations.dart#FoxyListViewModel',
+    'package:foxy_annotation/src/view_model_annotations.dart#FoxyListViewModel',
   ),
 ];
 
