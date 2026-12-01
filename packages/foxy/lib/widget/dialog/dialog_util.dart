@@ -187,13 +187,13 @@ class DialogUtil {
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: 12,
+              spacing: 8,
               children: [
                 const FoxyLoadingIndicator(size: 18, strokeWidth: 2),
                 Flexible(
                   child: Text(
                     message,
-                    style: TextStyle(fontSize: 13, color: colors.foreground),
+                    style: TextStyle(fontSize: 14, color: colors.foreground),
                   ),
                 ),
               ],

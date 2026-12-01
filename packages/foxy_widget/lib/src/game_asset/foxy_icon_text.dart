@@ -30,7 +30,7 @@ class FoxyIconText extends StatelessWidget {
     required this.name,
     this.nameColor,
     this.iconSize = 28,
-    this.iconRadius = 6,
+    this.iconRadius = 4,
   });
 
   @override

@@ -51,10 +51,10 @@ class _AgentComposerState extends State<AgentComposer> {
         maxLines: 6,
         keyboardType: TextInputType.multiline,
         textInputAction: TextInputAction.newline,
-        style: TextStyle(fontSize: 13, color: colors.foreground),
+        style: TextStyle(fontSize: 14, color: colors.foreground),
         decoration: InputDecoration.collapsed(
           hintText: '输入你的问题',
-          hintStyle: theme.textTheme.muted.copyWith(fontSize: 13),
+          hintStyle: theme.textTheme.muted.copyWith(fontSize: 14),
         ),
       ),
     );
@@ -71,7 +71,7 @@ class _AgentComposerState extends State<AgentComposer> {
           border: Border.all(
             color: widget.focusNode.hasFocus ? colors.primary : colors.border,
           ),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(8),
           boxShadow: [
             BoxShadow(
               color: FoxyTheme.cardShadowColorOf(context),
@@ -91,16 +91,19 @@ class _AgentComposerState extends State<AgentComposer> {
               ),
             ),
             if (widget.configured || widget.running)
-              ShadButton(
-                width: 34,
-                height: 34,
-                padding: EdgeInsets.zero,
-                enabled: widget.running || _canSend,
-                onPressed: widget.running ? widget.onStop : widget.onSend,
-                child: Icon(
-                  widget.running ? LucideIcons.square : LucideIcons.arrowUp,
-                  size: 16,
-                  semanticLabel: widget.running ? '停止' : '发送（Enter）',
+              ShadTooltip(
+                builder: (_) => Text(widget.running ? '停止' : '发送（Enter）'),
+                child: ShadButton(
+                  width: 34,
+                  height: 34,
+                  padding: EdgeInsets.zero,
+                  enabled: widget.running || _canSend,
+                  onPressed: widget.running ? widget.onStop : widget.onSend,
+                  child: Icon(
+                    widget.running ? LucideIcons.square : LucideIcons.arrowUp,
+                    size: 16,
+                    semanticLabel: widget.running ? '停止' : '发送（Enter）',
+                  ),
                 ),
               )
             else

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:foxy/constant/agent_field_semantics.dart';
 import 'package:foxy/entity/activity_log_entity.dart';
 import 'package:foxy/model/activity_log_details.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -49,34 +50,6 @@ final class ActivityFlagDiffItem {
 /// Shared visual tokens, semantic formatters, and diff helpers for dashboard
 /// activity logs.
 abstract final class ActivityLogPresentation {
-  /// Light-mode accent palette shared by the dashboard trend list and detail dialog.
-  static final _lightActionColors = <ActivityActionType, Color>{
-    ActivityActionType.create: ShadGreenColorScheme.light().primary,
-    ActivityActionType.update: ShadBlueColorScheme.light().primary,
-    ActivityActionType.delete: ShadRedColorScheme.light().primary,
-    ActivityActionType.copy: ShadOrangeColorScheme.light().primary,
-  };
-
-  /// Dark-mode accent palette tuned for contrast on dark surfaces.
-  static final _darkActionColors = <ActivityActionType, Color>{
-    ActivityActionType.create: ShadGreenColorScheme.dark().primary,
-    ActivityActionType.update: ShadBlueColorScheme.dark().primary,
-    ActivityActionType.delete: ShadRedColorScheme.dark().primary,
-    ActivityActionType.copy: ShadOrangeColorScheme.dark().primary,
-  };
-
-  /// Green accent used for inserted rows, added flags, and `+` diff lines.
-  static final addedColor = ShadGreenColorScheme.light().primary;
-
-  /// Red accent used for deleted rows, removed flags, and `−` diff lines.
-  static final removedColor = ShadRedColorScheme.light().primary;
-
-  /// Orange accent used for primary-key rewrites and copy banners.
-  static final warningColor = ShadOrangeColorScheme.light().primary;
-
-  /// Blue accent used for row updates.
-  static final updatedColor = ShadBlueColorScheme.light().primary;
-
   static const _fallbackFieldLabels = <String, Map<String, String>>{
     'creature_template': {'minlevel': '最低等级', 'maxlevel': '最高等级'},
   };
@@ -201,9 +174,12 @@ abstract final class ActivityLogPresentation {
   static Color actionColor(
     ActivityActionType type, {
     Brightness brightness = Brightness.light,
-  }) => (brightness == Brightness.dark
-      ? _darkActionColors
-      : _lightActionColors)[type]!;
+  }) => switch (type) {
+    ActivityActionType.create => FoxyTheme.successAccentFor(brightness),
+    ActivityActionType.update => FoxyTheme.infoAccentFor(brightness),
+    ActivityActionType.delete => FoxyTheme.destructiveAccentFor(brightness),
+    ActivityActionType.copy => FoxyTheme.warningAccentFor(brightness),
+  };
 
   static IconData actionIcon(ActivityActionType type) {
     return switch (type) {

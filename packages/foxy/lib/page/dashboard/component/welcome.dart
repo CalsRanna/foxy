@@ -28,7 +28,7 @@ class Welcome extends StatelessWidget {
               '欢迎使用 Foxy',
               style: TextStyle(
                 color: colors.foreground,
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.2,
               ),
@@ -38,13 +38,13 @@ class Welcome extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                 decoration: BoxDecoration(
                   color: colors.primary.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(5),
+                  borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(
                   config.database,
                   style: FoxyTheme.monoStyle.copyWith(
                     color: colors.primary,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -53,7 +53,7 @@ class Welcome extends StatelessWidget {
         ),
         Text(
           'AzerothCore · 3.3.5 (12340) · MySQL 8.x',
-          style: TextStyle(color: colors.mutedForeground, fontSize: 12.5),
+          style: TextStyle(color: colors.mutedForeground, fontSize: 12),
         ),
       ],
     );
@@ -94,7 +94,7 @@ class _StatBlock extends StatelessWidget {
     final colors = ShadTheme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
-      spacing: 2,
+      spacing: 4,
       children: [
         Text(
           label,
@@ -104,7 +104,7 @@ class _StatBlock extends StatelessWidget {
           value,
           style: TextStyle(
             color: colors.foreground,
-            fontSize: 22,
+            fontSize: 20,
             fontWeight: FontWeight.w600,
             fontFeatures: const [FontFeature.tabularFigures()],
           ),

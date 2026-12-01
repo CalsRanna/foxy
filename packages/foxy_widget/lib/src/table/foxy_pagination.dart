@@ -50,7 +50,7 @@ class FoxyPagination extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: 6,
+              spacing: 4,
               children: [
                 _FoxyCompactPageInput(
                   page: page,
@@ -211,7 +211,7 @@ class _FoxyCompactPageInputState extends State<_FoxyCompactPageInput> {
         padding: const EdgeInsets.symmetric(horizontal: 6),
         decoration: BoxDecoration(
           color: background,
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(4),
           border: Border.all(
             color: _focusNode.hasFocus ? primary : borderColor,
           ),
@@ -318,7 +318,7 @@ class _FoxyPaginationJumperState extends State<_FoxyPaginationJumper> {
 
     return Row(
       mainAxisSize: MainAxisSize.min,
-      spacing: 6,
+      spacing: 4,
       children: [
         Text('跳至', style: labelStyle),
         ListenableBuilder(
@@ -330,7 +330,7 @@ class _FoxyPaginationJumperState extends State<_FoxyPaginationJumper> {
             padding: const EdgeInsets.symmetric(horizontal: 6),
             decoration: BoxDecoration(
               color: background,
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(4),
               border: Border.all(
                 color: _focusNode.hasFocus ? primary : borderColor,
               ),
@@ -413,7 +413,7 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
         : shadColors?.foreground;
 
     var iconTheme = IconTheme.merge(
-      data: IconThemeData(color: color, size: 15),
+      data: IconThemeData(color: color, size: 14),
       child: widget.child,
     );
     var merge = DefaultTextStyle.merge(
@@ -437,7 +437,7 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
             ? primary.withValues(alpha: 0.6)
             : Colors.transparent,
       ),
-      borderRadius: BorderRadius.circular(6),
+      borderRadius: BorderRadius.circular(4),
       color: backgroundColor,
     );
     var container = Container(

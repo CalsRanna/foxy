@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/page/dashboard/component/foxy_card.dart';
-import 'package:foxy/theme/foxy_theme.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class ShortcutGuide extends StatelessWidget {
@@ -20,7 +20,7 @@ class ShortcutGuide extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 10,
+          spacing: 8,
           children: [
             _ShortcutRow(label: '快速跳转模块', shortcut: '${mod}K'),
             _ShortcutRow(label: '展开/收起侧栏', shortcut: '${mod}B'),
@@ -52,24 +52,10 @@ class _ShortcutRow extends StatelessWidget {
         Expanded(
           child: Text(
             label,
-            style: TextStyle(fontSize: 12.5, color: colors.foreground),
+            style: TextStyle(fontSize: 14, color: colors.foreground),
           ),
         ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-          decoration: BoxDecoration(
-            color: colors.muted,
-            borderRadius: BorderRadius.circular(4),
-            border: Border.all(color: colors.border),
-          ),
-          child: Text(
-            shortcut,
-            style: FoxyTheme.monoStyle.copyWith(
-              fontSize: 11,
-              color: colors.mutedForeground,
-            ),
-          ),
-        ),
+        FoxyKbd(shortcut),
       ],
     );
   }

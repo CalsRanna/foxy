@@ -20,7 +20,7 @@ class AgentMarkdown extends StatelessWidget {
     final colors = theme.colorScheme;
     final foreground = muted ? colors.mutedForeground : colors.foreground;
     final body = theme.textTheme.p.copyWith(
-      fontSize: 13,
+      fontSize: 14,
       height: 1.6,
       color: foreground,
     );
@@ -151,21 +151,24 @@ class _AgentCodeBlockState extends State<_AgentCodeBlock> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: FoxyTheme.monoStyle.copyWith(
-                      fontSize: 11,
+                      fontSize: 12,
                       color: colors.mutedForeground,
                     ),
                   ),
                 ),
-                ShadButton.ghost(
-                  width: 28,
-                  height: 28,
-                  padding: EdgeInsets.zero,
-                  foregroundColor: colors.mutedForeground,
-                  onPressed: _copyCode,
-                  child: Icon(
-                    copied ? LucideIcons.check : LucideIcons.copy,
-                    size: 14,
-                    semanticLabel: copyLabel,
+                ShadTooltip(
+                  builder: (_) => Text(copyLabel),
+                  child: ShadButton.ghost(
+                    width: 28,
+                    height: 28,
+                    padding: EdgeInsets.zero,
+                    foregroundColor: colors.mutedForeground,
+                    onPressed: _copyCode,
+                    child: Icon(
+                      copied ? LucideIcons.check : LucideIcons.copy,
+                      size: 14,
+                      semanticLabel: copyLabel,
+                    ),
                   ),
                 ),
               ],

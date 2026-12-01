@@ -32,10 +32,10 @@ class BootstrapSimulatorForm extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
-            spacing: 24,
+            spacing: 16,
             children: [
               Row(
-                spacing: 12,
+                spacing: 8,
                 children: [
                   Image.asset(
                     'asset/image/logo.png',
@@ -46,12 +46,12 @@ class BootstrapSimulatorForm extends StatelessWidget {
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 2,
+                      spacing: 4,
                       children: [
                         Text(
                           '欢迎使用 Foxy',
                           style: TextStyle(
-                            fontSize: 22,
+                            fontSize: 20,
                             fontWeight: FontWeight.w600,
                             letterSpacing: -0.3,
                             color: colors.foreground,
@@ -60,7 +60,7 @@ class BootstrapSimulatorForm extends StatelessWidget {
                         Text(
                           '连接到 AzerothCore MySQL 数据库',
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: 12,
                             color: colors.mutedForeground,
                           ),
                         ),
@@ -71,11 +71,11 @@ class BootstrapSimulatorForm extends StatelessWidget {
               ),
               Column(
                 mainAxisSize: MainAxisSize.min,
-                spacing: 14,
+                spacing: 16,
                 children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 12,
+                    spacing: 8,
                     children: [
                       Expanded(
                         child: _BootstrapField(
@@ -149,12 +149,12 @@ class _BootstrapField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
-      spacing: 6,
+      spacing: 4,
       children: [
         Text(
           label,
           style: TextStyle(
-            fontSize: 12.5,
+            fontSize: 12,
             fontWeight: FontWeight.w500,
             color: colors.foreground,
           ),

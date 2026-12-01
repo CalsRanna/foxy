@@ -113,9 +113,9 @@ class _MorePageState extends State<MorePage> {
       child: const Text('重置'),
     );
     return ShadCard(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(16),
       child: Row(
-        spacing: 12,
+        spacing: 8,
         children: [
           SizedBox(width: 300, child: searchInput),
           searchButton,

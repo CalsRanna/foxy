@@ -25,6 +25,7 @@ import 'package:foxy/view_model/workflow/mpq_export_workflow_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/form/foxy_detail_form_scope.dart';
 import 'package:foxy/widget/window/window_button.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -95,7 +96,7 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
             padding: const EdgeInsets.fromLTRB(10, 4, 6, 4),
             decoration: BoxDecoration(
               color: _hovered ? colors.accent : colors.card,
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(8),
               border: Border.all(color: colors.border),
             ),
             child: Row(
@@ -104,31 +105,14 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
               children: [
                 Icon(
                   LucideIcons.search,
-                  size: 13,
+                  size: 14,
                   color: colors.mutedForeground,
                 ),
                 Text(
                   '快速跳转',
                   style: TextStyle(fontSize: 12, color: colors.mutedForeground),
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 5,
-                    vertical: 1,
-                  ),
-                  decoration: BoxDecoration(
-                    color: colors.muted,
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: colors.border),
-                  ),
-                  child: Text(
-                    shortcutLabel,
-                    style: FoxyTheme.monoStyle.copyWith(
-                      fontSize: 10.5,
-                      color: colors.mutedForeground,
-                    ),
-                  ),
-                ),
+                FoxyKbd(shortcutLabel),
               ],
             ),
           ),
@@ -236,7 +220,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
       var text = Text(
         node.label,
         style: TextStyle(
-          fontSize: 13,
+          fontSize: 14,
           fontWeight: isLast ? FontWeight.w500 : FontWeight.w400,
           color: isLast ? colors.foreground : colors.mutedForeground,
         ),
@@ -334,7 +318,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
               ),
               child: showLabels
                   ? Row(
-                      spacing: 10,
+                      spacing: 8,
                       children: [
                         brandMark,
                         Expanded(
@@ -344,7 +328,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: colors.foreground,
-                              fontSize: 15,
+                              fontSize: 14,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 1.2,
                             ),
@@ -707,7 +691,7 @@ class _SidebarTileState extends State<_SidebarTile> {
                 decoration: BoxDecoration(
                   color: colors.primary,
                   borderRadius: const BorderRadius.horizontal(
-                    right: Radius.circular(3),
+                    right: Radius.circular(4),
                   ),
                 ),
               ),
@@ -735,11 +719,11 @@ class _SidebarTileState extends State<_SidebarTile> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
-                            spacing: 10,
+                            spacing: 8,
                             children: [
                               Icon(
                                 widget.menu.icon,
-                                size: 17,
+                                size: 16,
                                 color: foregroundColor,
                               ),
                               Expanded(
@@ -748,7 +732,7 @@ class _SidebarTileState extends State<_SidebarTile> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 13,
+                                    fontSize: 14,
                                     fontWeight: active
                                         ? FontWeight.w600
                                         : FontWeight.w500,
@@ -771,7 +755,7 @@ class _SidebarTileState extends State<_SidebarTile> {
                         ),
                         child: Icon(
                           widget.menu.icon,
-                          size: 17,
+                          size: 16,
                           color: foregroundColor,
                           semanticLabel: widget.label,
                         ),
@@ -853,16 +837,16 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(
-                          spacing: 10,
+                          spacing: 8,
                           children: [
-                            Icon(icon, size: 17, color: foregroundColor),
+                            Icon(icon, size: 16, color: foregroundColor),
                             Expanded(
                               child: Text(
                                 label,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 14,
                                   fontWeight: FontWeight.w500,
                                   color: foregroundColor,
                                 ),
@@ -883,7 +867,7 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
                       ),
                       child: Icon(
                         icon,
-                        size: 17,
+                        size: 16,
                         color: foregroundColor,
                         semanticLabel: tooltipLabel,
                       ),

@@ -141,7 +141,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
         border: Border(bottom: BorderSide(color: colors.border)),
       ),
       child: Row(
-        spacing: 12,
+        spacing: 8,
         children: [
           SizedBox(
             width: _localeColumnWidth,
@@ -163,11 +163,11 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
   Widget _buildTable(ShadThemeData theme) {
     final colors = theme.colorScheme;
     final codeStyle = FoxyTheme.monoStyle.copyWith(
-      fontSize: 13,
+      fontSize: 14,
       fontWeight: FontWeight.w500,
       color: colors.foreground,
     );
-    final labelStyle = TextStyle(fontSize: 11, color: colors.mutedForeground);
+    final labelStyle = TextStyle(fontSize: 12, color: colors.mutedForeground);
     return ListView.builder(
       shrinkWrap: true,
       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -177,7 +177,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: Row(
-            spacing: 12,
+            spacing: 8,
             children: [
               SizedBox(
                 width: _localeColumnWidth,

@@ -11,14 +11,12 @@ class WindowButton extends StatefulWidget {
 
 class _WindowActionButton extends StatefulWidget {
   final IconData icon;
-  final double iconSize;
   final String label;
   final VoidCallback onPressed;
   final bool destructive;
 
   const _WindowActionButton({
     required this.icon,
-    this.iconSize = 15,
     required this.label,
     required this.onPressed,
     this.destructive = false,
@@ -48,26 +46,29 @@ class _WindowActionButtonState extends State<_WindowActionButton> {
         ? colors.foreground
         : colors.mutedForeground;
 
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: Semantics(
-        button: true,
-        label: widget.label,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: widget.onPressed,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 100),
-            width: 32,
-            height: 28,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: background,
-              borderRadius: BorderRadius.circular(6),
+    return ShadTooltip(
+      builder: (_) => Text(widget.label),
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: Semantics(
+          button: true,
+          label: widget.label,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onPressed,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 100),
+              width: 32,
+              height: 28,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: background,
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: Icon(widget.icon, size: 14, color: foreground),
             ),
-            child: Icon(widget.icon, size: widget.iconSize, color: foreground),
           ),
         ),
       ),
@@ -82,7 +83,7 @@ class _WindowButtonState extends State<WindowButton> with WindowListener {
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
-      spacing: 2,
+      spacing: 4,
       children: [
         _WindowActionButton(
           icon: LucideIcons.minus,
@@ -91,7 +92,6 @@ class _WindowButtonState extends State<WindowButton> with WindowListener {
         ),
         _WindowActionButton(
           icon: isMaximized ? LucideIcons.copy : LucideIcons.square,
-          iconSize: 13,
           label: isMaximized ? '还原' : '最大化',
           onPressed: _toggleMaximize,
         ),

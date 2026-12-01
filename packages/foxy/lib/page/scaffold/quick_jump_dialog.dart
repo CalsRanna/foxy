@@ -103,11 +103,11 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
   }
 
   Widget _buildFooter(ShadColorScheme colors) {
-    final hintStyle = TextStyle(fontSize: 11, color: colors.mutedForeground);
+    final hintStyle = TextStyle(fontSize: 12, color: colors.mutedForeground);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       child: Row(
-        spacing: 14,
+        spacing: 16,
         children: [
           Text('↑↓ 选择', style: hintStyle),
           Text('↵ 跳转', style: hintStyle),
@@ -142,10 +142,10 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
             padding: const EdgeInsets.symmetric(horizontal: 10),
             decoration: BoxDecoration(
               color: selected ? colors.accent : Colors.transparent,
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(8),
             ),
             child: Row(
-              spacing: 10,
+              spacing: 8,
               children: [
                 Icon(
                   entry.menu.icon,
@@ -158,14 +158,14 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 2,
+                    spacing: 4,
                     children: [
                       Text(
                         entry.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: selected
                               ? FontWeight.w600
                               : FontWeight.w500,
@@ -178,7 +178,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             color: colors.mutedForeground,
                           ),
                         ),
@@ -198,7 +198,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                     child: Text(
                       entry.category.toUpperCase(),
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w500,
                         color: colors.mutedForeground,
                       ),
@@ -208,7 +208,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                   Text(
                     '当前',
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: FontWeight.w500,
                       color: colors.primary,
                     ),

@@ -116,12 +116,12 @@ class _SettingItem extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 4,
             children: [
-              Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+              Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
               Text(
                 description,
                 style: theme.textTheme.muted.copyWith(
                   color: theme.colorScheme.mutedForeground,
-                  fontSize: 13,
+                  fontSize: 12,
                 ),
               ),
             ],
@@ -189,7 +189,7 @@ class _SettingPageState extends State<SettingPage> {
                 constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 24,
+                  spacing: 16,
                   children: [
                     FoxyHeader(_section.label),
                     switch (_section) {
@@ -272,7 +272,7 @@ class _SettingPageState extends State<SettingPage> {
         final theme = ShadTheme.of(context);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 28,
+          spacing: 16,
           children: [
             ShadCard(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -334,7 +334,7 @@ class _SettingPageState extends State<SettingPage> {
   Widget _buildEnvironmentSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 24,
+      spacing: 16,
       children: [
         _buildDatabaseSection(),
         _SettingGroup(
@@ -656,7 +656,7 @@ class _ThemeModeSelector extends StatelessWidget {
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: 2,
+        spacing: 4,
         children: FoxyThemeMode.values.map((mode) {
           final selected = mode == value;
           return Semantics(

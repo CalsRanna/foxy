@@ -23,11 +23,11 @@ class Trend extends StatelessWidget {
           child: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              spacing: 6,
+              spacing: 8,
               children: [
                 Icon(
                   LucideIcons.activity,
-                  size: 18,
+                  size: 16,
                   color: theme.colorScheme.mutedForeground.withValues(
                     alpha: 0.7,
                   ),
@@ -132,7 +132,7 @@ class _TrendItemState extends State<_TrendItem> {
           color: _hovered ? hoverBg : hoverBg.withValues(alpha: 0),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: Row(
-            spacing: 12,
+            spacing: 8,
             children: [
               Container(
                 width: 28,
@@ -140,7 +140,7 @@ class _TrendItemState extends State<_TrendItem> {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: actionColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(4),
                 ),
                 child: Icon(
                   ActivityLogPresentation.actionIcon(activity.actionType),

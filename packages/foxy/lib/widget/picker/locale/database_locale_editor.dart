@@ -197,7 +197,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         border: Border(bottom: BorderSide(color: colors.border)),
       ),
       child: Row(
-        spacing: 12,
+        spacing: 8,
         children: [
           SizedBox(
             width: _localeColumnWidth,
@@ -225,16 +225,16 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         child: Center(
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: 6,
+            spacing: 8,
             children: [
               Icon(
                 LucideIcons.inbox,
-                size: 15,
+                size: 16,
                 color: colors.mutedForeground.withValues(alpha: 0.75),
               ),
               Text(
                 '暂无多语言数据，点击添加按钮新增',
-                style: TextStyle(color: colors.mutedForeground, fontSize: 13),
+                style: TextStyle(color: colors.mutedForeground, fontSize: 14),
               ),
             ],
           ),
@@ -250,7 +250,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: Row(
-            spacing: 12,
+            spacing: 8,
             children: [
               SizedBox(
                 width: _localeColumnWidth,
@@ -271,7 +271,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
                   foregroundColor: colors.mutedForeground,
                   hoverForegroundColor: colors.destructive,
                   onPressed: () => _removeRow(index),
-                  child: const Icon(LucideIcons.trash, size: 15),
+                  child: const Icon(LucideIcons.trash, size: 14),
                 ),
               ),
             ],

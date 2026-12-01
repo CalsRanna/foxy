@@ -140,7 +140,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
         color: colors.card,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: colors.border),
         boxShadow: [
           BoxShadow(
@@ -179,11 +179,11 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: dirtyAccent.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(4),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  spacing: 6,
+                  spacing: 4,
                   children: [
                     Container(
                       width: 6,

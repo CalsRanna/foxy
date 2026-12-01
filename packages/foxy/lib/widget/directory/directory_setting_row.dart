@@ -120,7 +120,7 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
     final colors = theme.colorScheme;
     final detailStyle = theme.textTheme.muted.copyWith(
       color: colors.mutedForeground,
-      fontSize: 13,
+      fontSize: 12,
     );
     return SignalBuilder(
       builder: (_) {
@@ -133,7 +133,7 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 5,
+                spacing: 4,
                 children: [
                   Text(
                     target.title,

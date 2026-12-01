@@ -28,6 +28,15 @@ abstract final class FoxyTheme {
   /// Warm amber accent for warnings, unsaved state, and favorites in light mode.
   static const warningAccent = Color(0xFFD97706);
 
+  /// Green semantic accent for creations, additions, and positive states in light mode.
+  static const successAccent = Color(0xFF16A34A);
+
+  /// Blue semantic accent for updates and informational highlights in light mode.
+  static const infoAccent = Color(0xFF2563EB);
+
+  /// Red semantic accent for deletions and destructive states in light mode.
+  static const destructiveAccent = Color(0xFFDC2626);
+
   /// Subtle warm shadow color for elevated surfaces in light mode.
   static const lightShadowColor = Color(0x0A1A1716);
 
@@ -60,6 +69,15 @@ abstract final class FoxyTheme {
 
   /// Brighter amber accent tuned for contrast on dark surfaces.
   static const darkWarningAccent = Color(0xFFF59E0B);
+
+  /// Brighter green semantic accent tuned for contrast on dark surfaces.
+  static const darkSuccessAccent = Color(0xFF22C55E);
+
+  /// Brighter blue semantic accent tuned for contrast on dark surfaces.
+  static const darkInfoAccent = Color(0xFF3B82F6);
+
+  /// Brighter red semantic accent tuned for contrast on dark surfaces.
+  static const darkDestructiveAccent = Color(0xFFEF4444);
 
   /// Shadow color for elevated surfaces in dark mode.
   static const darkShadowColor = Color(0x33000000);
@@ -104,7 +122,7 @@ abstract final class FoxyTheme {
     mutedForeground: Color(0xFF716B66),
     accent: Color(0xFFEEECE9),
     accentForeground: Color(0xFF1A1716),
-    destructive: Color(0xFFDC2626),
+    destructive: destructiveAccent,
     destructiveForeground: Color(0xFFFFFFFF),
     border: borderColor,
     input: Color(0xFFE2DDD8),
@@ -127,7 +145,7 @@ abstract final class FoxyTheme {
     mutedForeground: Color(0xFFA69E98),
     accent: Color(0xFF312C29),
     accentForeground: Color(0xFFF5F3F1),
-    destructive: Color(0xFFEF4444),
+    destructive: darkDestructiveAccent,
     destructiveForeground: Color(0xFFFFFFFF),
     border: darkBorderColor,
     input: Color(0xFF3D3734),
@@ -149,11 +167,42 @@ abstract final class FoxyTheme {
     cardShadowColor: darkShadowColor,
   );
 
+  /// Resolves the indigo DBC module accent for the active theme brightness.
+  static Color dbcAccentOf(BuildContext context) {
+    return ShadTheme.of(context).brightness == Brightness.dark
+        ? darkDbcAccent
+        : lightDbcAccent;
+  }
+
+  /// Resolves the red destructive accent for [brightness].
+  static Color destructiveAccentFor(Brightness brightness) {
+    return brightness == Brightness.dark
+        ? darkDestructiveAccent
+        : destructiveAccent;
+  }
+
   /// Resolves the dialog modal barrier color for the active theme brightness.
   static Color dialogBarrierColorOf(BuildContext context) {
     return ShadTheme.of(context).brightness == Brightness.dark
         ? darkDialogBarrierColor
         : lightDialogBarrierColor;
+  }
+
+  /// Resolves the hovered card shadow color for the active theme brightness.
+  static Color hoverShadowColorOf(BuildContext context) {
+    return ShadTheme.of(context).brightness == Brightness.dark
+        ? darkHoverShadowColor
+        : lightHoverShadowColor;
+  }
+
+  /// Resolves the blue informational accent for [brightness].
+  static Color infoAccentFor(Brightness brightness) {
+    return brightness == Brightness.dark ? darkInfoAccent : infoAccent;
+  }
+
+  /// Resolves the blue informational accent for the active theme brightness.
+  static Color infoAccentOf(BuildContext context) {
+    return infoAccentFor(ShadTheme.of(context).brightness);
   }
 
   /// Builds the primary light [ShadThemeData].
@@ -186,11 +235,29 @@ abstract final class FoxyTheme {
     );
   }
 
+  /// Resolves the neutral fallback accent for the active theme brightness.
+  static Color neutralAccentOf(BuildContext context) {
+    final theme = ShadTheme.of(context);
+    return theme.brightness == Brightness.dark
+        ? theme.colorScheme.mutedForeground
+        : lightNeutralAccent;
+  }
+
   /// Resolves the navigation chrome background for the active theme brightness.
   static Color shellBackgroundOf(BuildContext context) {
     return ShadTheme.of(context).brightness == Brightness.dark
         ? darkShellBackground
         : shellBackground;
+  }
+
+  /// Resolves the green success accent for [brightness].
+  static Color successAccentFor(Brightness brightness) {
+    return brightness == Brightness.dark ? darkSuccessAccent : successAccent;
+  }
+
+  /// Resolves the green success accent for the active theme brightness.
+  static Color successAccentOf(BuildContext context) {
+    return successAccentFor(ShadTheme.of(context).brightness);
   }
 
   /// Maps persisted [FoxyThemeMode] preference to Flutter's [ThemeMode].
@@ -202,11 +269,14 @@ abstract final class FoxyTheme {
     };
   }
 
+  /// Resolves the amber warning/favorite accent for [brightness].
+  static Color warningAccentFor(Brightness brightness) {
+    return brightness == Brightness.dark ? darkWarningAccent : warningAccent;
+  }
+
   /// Resolves the amber warning/favorite accent for the active theme brightness.
   static Color warningAccentOf(BuildContext context) {
-    return ShadTheme.of(context).brightness == Brightness.dark
-        ? darkWarningAccent
-        : warningAccent;
+    return warningAccentFor(ShadTheme.of(context).brightness);
   }
 
   static ShadThemeData _buildTheme({
@@ -225,7 +295,7 @@ abstract final class FoxyTheme {
       textTheme: textTheme,
       cardTheme: ShadCardTheme(
         backgroundColor: colorScheme.card,
-        radius: const BorderRadius.all(Radius.circular(10)),
+        radius: const BorderRadius.all(Radius.circular(8)),
         border: ShadBorder.all(color: colorScheme.border, width: 1),
         shadows: [
           BoxShadow(

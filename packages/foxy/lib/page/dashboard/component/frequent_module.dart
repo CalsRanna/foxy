@@ -31,16 +31,16 @@ class FrequentModuleComponent extends StatelessWidget {
           child: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              spacing: 6,
+              spacing: 8,
               children: [
                 Icon(
                   LucideIcons.star,
-                  size: 18,
+                  size: 16,
                   color: colors.mutedForeground.withValues(alpha: 0.7),
                 ),
                 Text(
                   '还没有收藏的功能，在「更多功能」中点击星标或右键即可收藏。',
-                  style: TextStyle(fontSize: 13, color: colors.mutedForeground),
+                  style: TextStyle(fontSize: 14, color: colors.mutedForeground),
                 ),
               ],
             ),
@@ -75,16 +75,16 @@ class FrequentModuleComponent extends StatelessWidget {
       while (rowWidgets.length < totalColumns) {
         rowWidgets.add(const Expanded(child: SizedBox()));
       }
-      rows.add(Row(spacing: 12, children: rowWidgets));
+      rows.add(Row(spacing: 8, children: rowWidgets));
     }
 
     return FoxyCard(
       title: const Text('常用功能'),
       child: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 12,
+          spacing: 8,
           children: rows,
         ),
       ),

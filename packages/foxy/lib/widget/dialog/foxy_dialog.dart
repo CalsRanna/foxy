@@ -119,7 +119,7 @@ class FoxyDialog extends StatelessWidget {
                   onPressed: controller.clear,
                   child: Icon(
                     LucideIcons.x,
-                    size: 12,
+                    size: 14,
                     color: colors.mutedForeground,
                   ),
                 ),

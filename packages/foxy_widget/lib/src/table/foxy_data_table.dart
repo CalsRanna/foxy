@@ -315,11 +315,11 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
                 ? const FoxyLoadingIndicator(size: 20, strokeWidth: 2)
                 : Row(
                     mainAxisSize: MainAxisSize.min,
-                    spacing: 6,
+                    spacing: 8,
                     children: [
                       Icon(
                         LucideIcons.inbox,
-                        size: 15,
+                        size: 16,
                         color: colorScheme.mutedForeground.withValues(
                           alpha: 0.75,
                         ),
@@ -328,7 +328,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
                         widget.emptyText,
                         style: TextStyle(
                           color: colorScheme.mutedForeground,
-                          fontSize: 13,
+                          fontSize: 14,
                         ),
                       ),
                     ],

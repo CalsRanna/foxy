@@ -10,6 +10,7 @@ import 'package:foxy/page/dashboard/component/activity_log_presentation.dart';
 import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/theme/item_quality_color.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
+import 'package:path/path.dart' as p;
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -34,6 +35,11 @@ void main() {
       expect(dark.colorScheme.background, FoxyTheme.darkCanvasBackground);
       expect(light.colorScheme.card, FoxyTheme.cardSurface);
       expect(dark.colorScheme.card, FoxyTheme.darkCardSurface);
+      expect(
+        light.cardTheme.radius,
+        const BorderRadius.all(Radius.circular(8)),
+      );
+      expect(dark.cardTheme.radius, const BorderRadius.all(Radius.circular(8)));
       expect(
         light.checkboxTheme.decoration?.border?.radius,
         const BorderRadius.all(Radius.circular(4)),
@@ -65,8 +71,18 @@ void main() {
       late Color darkScaffoldBg;
       late Color lightWarning;
       late Color darkWarning;
+      late Color lightSuccess;
+      late Color darkSuccess;
+      late Color lightInfo;
+      late Color darkInfo;
+      late Color lightDbc;
+      late Color darkDbc;
+      late Color lightNeutral;
+      late Color darkNeutral;
       late Color lightShadow;
       late Color darkShadow;
+      late Color lightHoverShadow;
+      late Color darkHoverShadow;
       late Color lightBarrier;
       late Color darkBarrier;
 
@@ -81,7 +97,12 @@ void main() {
               lightShell = FoxyTheme.shellBackgroundOf(context);
               lightScaffoldBg = Theme.of(context).scaffoldBackgroundColor;
               lightWarning = FoxyTheme.warningAccentOf(context);
+              lightSuccess = FoxyTheme.successAccentOf(context);
+              lightInfo = FoxyTheme.infoAccentOf(context);
+              lightDbc = FoxyTheme.dbcAccentOf(context);
+              lightNeutral = FoxyTheme.neutralAccentOf(context);
               lightShadow = FoxyTheme.cardShadowColorOf(context);
+              lightHoverShadow = FoxyTheme.hoverShadowColorOf(context);
               lightBarrier = FoxyTheme.dialogBarrierColorOf(context);
               return const SizedBox.shrink();
             },
@@ -100,7 +121,12 @@ void main() {
               darkShell = FoxyTheme.shellBackgroundOf(context);
               darkScaffoldBg = Theme.of(context).scaffoldBackgroundColor;
               darkWarning = FoxyTheme.warningAccentOf(context);
+              darkSuccess = FoxyTheme.successAccentOf(context);
+              darkInfo = FoxyTheme.infoAccentOf(context);
+              darkDbc = FoxyTheme.dbcAccentOf(context);
+              darkNeutral = FoxyTheme.neutralAccentOf(context);
               darkShadow = FoxyTheme.cardShadowColorOf(context);
+              darkHoverShadow = FoxyTheme.hoverShadowColorOf(context);
               darkBarrier = FoxyTheme.dialogBarrierColorOf(context);
               return const SizedBox.shrink();
             },
@@ -115,8 +141,18 @@ void main() {
       expect(darkScaffoldBg, FoxyTheme.darkCanvasBackground);
       expect(lightWarning, FoxyTheme.warningAccent);
       expect(darkWarning, FoxyTheme.darkWarningAccent);
+      expect(lightSuccess, FoxyTheme.successAccent);
+      expect(darkSuccess, FoxyTheme.darkSuccessAccent);
+      expect(lightInfo, FoxyTheme.infoAccent);
+      expect(darkInfo, FoxyTheme.darkInfoAccent);
+      expect(lightDbc, FoxyTheme.lightDbcAccent);
+      expect(darkDbc, FoxyTheme.darkDbcAccent);
+      expect(lightNeutral, FoxyTheme.lightNeutralAccent);
+      expect(darkNeutral, FoxyTheme.dark().colorScheme.mutedForeground);
       expect(lightShadow, FoxyTheme.lightShadowColor);
       expect(darkShadow, FoxyTheme.darkShadowColor);
+      expect(lightHoverShadow, FoxyTheme.lightHoverShadowColor);
+      expect(darkHoverShadow, FoxyTheme.darkHoverShadowColor);
       expect(lightBarrier, FoxyTheme.lightDialogBarrierColor);
       expect(darkBarrier, FoxyTheme.darkDialogBarrierColor);
     });
@@ -306,22 +342,82 @@ void main() {
           ActivityActionType.create,
           brightness: Brightness.dark,
         ),
-        ShadGreenColorScheme.dark().primary,
+        FoxyTheme.darkSuccessAccent,
       );
       expect(
         ActivityLogPresentation.actionColor(
           ActivityActionType.update,
           brightness: Brightness.dark,
         ),
-        ShadBlueColorScheme.dark().primary,
+        FoxyTheme.darkInfoAccent,
       );
       expect(
         ActivityLogPresentation.removedColorFor(Brightness.dark),
-        ShadRedColorScheme.dark().primary,
+        FoxyTheme.darkDestructiveAccent,
       );
       expect(
         ActivityLogPresentation.warningColorFor(Brightness.dark),
-        ShadOrangeColorScheme.dark().primary,
+        FoxyTheme.darkWarningAccent,
+      );
+    });
+  });
+
+  group('Visual token tiers', () {
+    test('UI source files adhere to font, spacing, and radius tiers', () {
+      final allowedFonts = {12.0, 14.0, 20.0};
+      final allowedSpacings = {4.0, 8.0, 16.0};
+      final allowedRadii = {4.0, 8.0};
+
+      final fontPattern = RegExp(r'\bfontSize:\s*([0-9]+(?:\.[0-9]+)?)');
+      final spacingPattern = RegExp(
+        r'\b(?:spacing|runSpacing):\s*([0-9]+(?:\.[0-9]+)?)',
+      );
+      final radiusPattern = RegExp(
+        r'\b(?:BorderRadius|Radius)\.circular\(\s*([0-9]+(?:\.[0-9]+)?)\s*\)',
+      );
+
+      final offenders = <String>[];
+      for (final root in _uiSourceDirs()) {
+        for (final file in root.listSync(recursive: true).whereType<File>()) {
+          if (!file.path.endsWith('.dart') || file.path.endsWith('.g.dart')) {
+            continue;
+          }
+          final normalized = p.normalize(file.path);
+          final source = file.readAsStringSync();
+          final isMarkdown = normalized.endsWith('agent_markdown.dart');
+          final isTab = normalized.endsWith('foxy_tab.dart');
+
+          if (!isMarkdown) {
+            for (final match in fontPattern.allMatches(source)) {
+              final value = double.parse(match.group(1)!);
+              if (!allowedFonts.contains(value)) {
+                offenders.add('$normalized: fontSize $value');
+              }
+            }
+          }
+          for (final match in spacingPattern.allMatches(source)) {
+            final value = double.parse(match.group(1)!);
+            if (!allowedSpacings.contains(value)) {
+              offenders.add('$normalized: spacing $value');
+            }
+          }
+          if (!isTab) {
+            for (final match in radiusPattern.allMatches(source)) {
+              final value = double.parse(match.group(1)!);
+              if (!allowedRadii.contains(value)) {
+                offenders.add('$normalized: radius $value');
+              }
+            }
+          }
+        }
+      }
+
+      expect(
+        offenders,
+        isEmpty,
+        reason:
+            'Keep UI tokens on the standard tiers: fontSize 12/14/20, '
+            'spacing 4/8/16, radius 4/8.',
       );
     });
   });
@@ -346,6 +442,18 @@ void main() {
       },
     );
   });
+}
+
+List<Directory> _uiSourceDirs() {
+  final candidates = [
+    ['lib', '../foxy_widget/lib'],
+    ['packages/foxy/lib', 'packages/foxy_widget/lib'],
+  ];
+  for (final pair in candidates) {
+    final dirs = pair.map(Directory.new).toList();
+    if (dirs.every((dir) => dir.existsSync())) return dirs;
+  }
+  fail('Could not locate foxy and foxy_widget lib/ directories.');
 }
 
 class _MemoryConfigUtil extends ConfigUtil {

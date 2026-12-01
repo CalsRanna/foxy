@@ -31,7 +31,7 @@ class Version extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 10,
+          spacing: 8,
           children: rows,
         ),
       ),
@@ -50,7 +50,7 @@ class _VersionRow extends StatelessWidget {
     final colors = ShadTheme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 2,
+      spacing: 4,
       children: [
         Text(
           label,
@@ -60,7 +60,7 @@ class _VersionRow extends StatelessWidget {
           value.isEmpty ? '—' : value,
           style: FoxyTheme.monoStyle.copyWith(
             color: colors.foreground,
-            fontSize: 12.5,
+            fontSize: 12,
           ),
         ),
       ],

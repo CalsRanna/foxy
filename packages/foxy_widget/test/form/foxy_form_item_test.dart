@@ -32,4 +32,23 @@ void main() {
       expect(tester.takeException(), isA<AssertionError>());
     },
   );
+
+  testWidgets('Omitting label renders child directly without spacer row', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: FoxyFormItem(child: Text('value'))),
+      ),
+    );
+
+    expect(find.text('value'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(FoxyFormItem),
+        matching: find.byType(Row),
+      ),
+      findsNothing,
+    );
+  });
 }

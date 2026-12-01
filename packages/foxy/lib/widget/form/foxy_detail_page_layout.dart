@@ -44,7 +44,7 @@ class FoxyDetailPageLayout extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
           color: colors.card,
           child: Row(
-            spacing: 10,
+            spacing: 8,
             children: [
               FoxyHeader(title),
               if (recordKey != null)
@@ -77,7 +77,7 @@ class _NewRecordBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color: colors.primary.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(4),
       ),
       child: Text(
         '新建',
@@ -110,7 +110,7 @@ class _RecordBadge extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
               color: colors.muted,
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(4),
             ),
             child: Text(
               recordKey,
@@ -129,7 +129,7 @@ class _RecordBadge extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: colors.mutedForeground,
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: FontWeight.w500,
                 ),
               ),

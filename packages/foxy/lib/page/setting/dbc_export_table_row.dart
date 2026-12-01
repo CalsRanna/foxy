@@ -44,7 +44,7 @@ class _DbcExportTableRowState extends State<DbcExportTableRow> {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Row(
-          spacing: 10,
+          spacing: 8,
           children: [
             checkbox,
             Expanded(
@@ -52,7 +52,7 @@ class _DbcExportTableRowState extends State<DbcExportTableRow> {
                 item.dbcFileName,
                 textAlign: TextAlign.start,
                 style: FoxyTheme.monoStyle.copyWith(
-                  fontSize: 13,
+                  fontSize: 14,
                   color: nameColor,
                 ),
                 overflow: TextOverflow.ellipsis,

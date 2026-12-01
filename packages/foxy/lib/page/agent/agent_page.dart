@@ -149,9 +149,9 @@ class _AgentPageState extends State<AgentPage> {
                 border: Border.all(
                   color: colors.primary.withValues(alpha: 0.22),
                 ),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(LucideIcons.astroid, size: 26, color: colors.primary),
+              child: Icon(LucideIcons.astroid, size: 24, color: colors.primary),
             ),
             Semantics(
               header: true,
@@ -160,7 +160,7 @@ class _AgentPageState extends State<AgentPage> {
                 textAlign: TextAlign.center,
                 style: theme.textTheme.h3.copyWith(
                   color: colors.foreground,
-                  fontSize: 26,
+                  fontSize: 20,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -222,12 +222,12 @@ class _AgentPageState extends State<AgentPage> {
                 border: Border.all(
                   color: colors.primary.withValues(alpha: isDark ? 0.30 : 0.22),
                 ),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(
                 message.text,
                 style: theme.textTheme.p.copyWith(
-                  fontSize: 13,
+                  fontSize: 14,
                   height: 1.5,
                   color: colors.foreground,
                 ),
@@ -267,11 +267,11 @@ class _AgentPageState extends State<AgentPage> {
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 2),
           child: Row(
-            spacing: 6,
+            spacing: 4,
             children: [
               Icon(
                 LucideIcons.wrench,
-                size: 13,
+                size: 14,
                 color: theme.colorScheme.mutedForeground,
               ),
               Expanded(
@@ -393,16 +393,21 @@ class _AgentPageState extends State<AgentPage> {
                 valueListenable: _followingBottom,
                 builder: (context, following, _) => following
                     ? const SizedBox.shrink()
-                    : ShadButton.outline(
-                        width: 34,
-                        height: 34,
-                        padding: EdgeInsets.zero,
-                        backgroundColor: ShadTheme.of(context).colorScheme.card,
-                        onPressed: _followBottom,
-                        child: const Icon(
-                          LucideIcons.arrowDown,
-                          size: 16,
-                          semanticLabel: '回到底部',
+                    : ShadTooltip(
+                        builder: (_) => const Text('回到底部'),
+                        child: ShadButton.outline(
+                          width: 34,
+                          height: 34,
+                          padding: EdgeInsets.zero,
+                          backgroundColor: ShadTheme.of(context)
+                              .colorScheme
+                              .card,
+                          onPressed: _followBottom,
+                          child: const Icon(
+                            LucideIcons.arrowDown,
+                            size: 16,
+                            semanticLabel: '回到底部',
+                          ),
                         ),
                       ),
               ),
@@ -447,13 +452,9 @@ class _AgentPageState extends State<AgentPage> {
         child: Row(
           spacing: 8,
           children: [
-            const Icon(LucideIcons.plus, size: 15),
+            const Icon(LucideIcons.plus, size: 16),
             const Expanded(child: Text('新建会话', textAlign: TextAlign.left)),
-            if (_newSessionHovered)
-              Text(
-                _isMac ? '⌘N' : 'Ctrl+N',
-                style: theme.textTheme.muted.copyWith(fontSize: 11),
-              ),
+            if (_newSessionHovered) FoxyKbd(_isMac ? '⌘N' : 'Ctrl+N'),
           ],
         ),
       ),
@@ -474,7 +475,7 @@ class _AgentPageState extends State<AgentPage> {
                   children: [
                     Icon(
                       LucideIcons.messageSquare,
-                      size: 20,
+                      size: 16,
                       color: theme.colorScheme.mutedForeground.withValues(
                         alpha: 0.6,
                       ),
@@ -546,7 +547,7 @@ class _AgentPageState extends State<AgentPage> {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 20),
           child: Row(
-            spacing: 6,
+            spacing: 4,
             children: [
               Expanded(
                 child: Text(
@@ -555,7 +556,7 @@ class _AgentPageState extends State<AgentPage> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: active ? FontWeight.w500 : FontWeight.w400,
                     color: foreground,
                   ),
@@ -570,19 +571,22 @@ class _AgentPageState extends State<AgentPage> {
                   ),
                 )
               else if (_hoveredSessionId == meta.id)
-                Semantics(
-                  button: true,
-                  label: '删除会话',
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => unawaited(_confirmDelete(meta)),
-                    child: SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: Icon(
-                        LucideIcons.trash,
-                        size: 14,
-                        color: foreground.withValues(alpha: 0.7),
+                ShadTooltip(
+                  builder: (_) => const Text('删除会话'),
+                  child: Semantics(
+                    button: true,
+                    label: '删除会话',
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => unawaited(_confirmDelete(meta)),
+                      child: SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: Icon(
+                          LucideIcons.trash,
+                          size: 14,
+                          color: foreground.withValues(alpha: 0.7),
+                        ),
                       ),
                     ),
                   ),
@@ -613,12 +617,12 @@ class _AgentPageState extends State<AgentPage> {
     );
     return Row(
       mainAxisSize: MainAxisSize.min,
-      spacing: 6,
+      spacing: 4,
       children: [
         if (thinking)
-          const FoxyLoadingIndicator(size: 13, strokeWidth: 1.5)
+          const FoxyLoadingIndicator(size: 14, strokeWidth: 1.5)
         else
-          Icon(icon, size: 13, color: colors.mutedForeground),
+          Icon(icon, size: 14, color: colors.mutedForeground),
         Flexible(
           child: thinking || runningTool
               ? _StepShimmer(colors: colors, child: text)

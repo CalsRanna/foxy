@@ -53,8 +53,8 @@ class DbcTableSelectList extends StatelessWidget {
             ),
             child: Row(
               children: [
-                // Matches checkbox outer width (16 + 2px border) + row spacing (10).
-                const SizedBox(width: 28),
+                // Matches checkbox outer width (16 + 2px border) + row spacing (8).
+                const SizedBox(width: 26),
                 Expanded(child: Text('文件', style: headerStyle)),
                 SizedBox(
                   width: 96,

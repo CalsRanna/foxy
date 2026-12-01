@@ -158,7 +158,7 @@ class _ScalingStatDistributionListPageState
     final hidden = entries.length - count;
     return Wrap(
       spacing: _badgeSpacing,
-      runSpacing: 2,
+      runSpacing: 4,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         for (final (statId, bonus) in entries.take(count))

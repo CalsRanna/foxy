@@ -24,20 +24,12 @@ class FoxyFormItem extends StatelessWidget {
       '$label',
     );
     final hasLabel = label != null && label!.isNotEmpty;
-    if (!hasLabel) {
-      return Row(
-        spacing: 10,
-        children: [
-          const SizedBox(),
-          Expanded(child: child),
-        ],
-      );
-    }
+    if (!hasLabel) return child;
 
     final labelColor =
         ShadTheme.maybeOf(context)?.colorScheme.mutedForeground ??
         Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.72);
-    final labelStyle = TextStyle(color: labelColor, fontSize: 12.5);
+    final labelStyle = TextStyle(color: labelColor, fontSize: 12);
 
     return LayoutBuilder(
       builder: (context, constraints) {

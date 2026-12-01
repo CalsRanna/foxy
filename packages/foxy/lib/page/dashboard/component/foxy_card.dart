@@ -23,7 +23,7 @@ class FoxyCard extends StatelessWidget {
     final colors = ShadTheme.of(context).colorScheme;
     final textStyle = TextStyle(
       color: colors.foreground,
-      fontSize: 15,
+      fontSize: 14,
       fontWeight: FontWeight.w600,
     );
     return ShadCard(

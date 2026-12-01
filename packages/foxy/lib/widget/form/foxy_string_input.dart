@@ -72,7 +72,7 @@ class FoxyStringInput extends StatelessWidget {
                   },
                   child: Icon(
                     LucideIcons.x,
-                    size: 12,
+                    size: 14,
                     color: colors.mutedForeground,
                   ),
                 ),
