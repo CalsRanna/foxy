@@ -69,7 +69,7 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
                 child: FoxyEntityPicker(
                   delegate: FoxyEntityPickerDelegates.creatureTemplate,
                   controller: viewModel.idController,
-                  placeholder: 'CreatureId',
+                  placeholder: 'id',
                 ),
               ),
             ),

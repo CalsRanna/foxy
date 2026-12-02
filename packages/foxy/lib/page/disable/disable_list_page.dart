@@ -65,7 +65,7 @@ class _DisableListPageState extends State<DisableListPage>
       ),
       FoxyStringInput(
         controller: viewModel.commentController,
-        placeholder: '备注或参数（comment / params）',
+        placeholder: '备注或参数（comment / params_0 / params_1）',
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

@@ -59,7 +59,7 @@ class _GossipMenuListPageState extends State<GossipMenuListPage>
       ),
       FoxyStringInput(
         controller: viewModel.textController,
-        placeholder: '文本（Text）',
+        placeholder: '文本（text0_0 / text0_1）',
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

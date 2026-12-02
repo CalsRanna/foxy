@@ -1093,22 +1093,22 @@ class FoxyEntityPickerDelegates {
             text: (BriefCreatureSpellDataEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '技能1',
+            header: '技能0',
             cell: (BriefCreatureSpellDataEntity t) =>
                 FoxyIconText(iconPath: t.textureFilename1, name: t.spellName1),
           ),
           FoxyEntityPickerColumn(
-            header: '技能2',
+            header: '技能1',
             cell: (BriefCreatureSpellDataEntity t) =>
                 FoxyIconText(iconPath: t.textureFilename2, name: t.spellName2),
           ),
           FoxyEntityPickerColumn(
-            header: '技能3',
+            header: '技能2',
             cell: (BriefCreatureSpellDataEntity t) =>
                 FoxyIconText(iconPath: t.textureFilename3, name: t.spellName3),
           ),
           FoxyEntityPickerColumn(
-            header: '技能4',
+            header: '技能3',
             cell: (BriefCreatureSpellDataEntity t) =>
                 FoxyIconText(iconPath: t.textureFilename4, name: t.spellName4),
           ),
@@ -2833,7 +2833,7 @@ class FoxyEntityPickerDelegates {
         text: (BriefTalentEntity row) => '${row.tierId} / ${row.columnIndex}',
       ),
       FoxyEntityPickerColumn(
-        header: '第 1 级法术',
+        header: '法术等级 0',
         width: 120,
         text: (BriefTalentEntity row) => row.spellRank0.toString(),
       ),

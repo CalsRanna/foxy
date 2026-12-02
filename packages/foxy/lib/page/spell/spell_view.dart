@@ -42,7 +42,7 @@ class SpellView extends StatelessWidget {
             entry: entry,
             controller: vm.nameLangZhCNController,
             title: '法术名称本地化',
-            placeholder: 'Name_Lang_zhCN',
+            placeholder: 'Name_lang_zhCN',
             delegate: FoxyLocalePickerDelegates.dbcSpellName,
             onSaved: vm.applyNameLocales,
           );
@@ -58,7 +58,7 @@ class SpellView extends StatelessWidget {
             entry: entry,
             controller: vm.nameSubtextLangZhCNController,
             title: '法术副标题本地化',
-            placeholder: 'NameSubtext_Lang_zhCN',
+            placeholder: 'NameSubtext_lang_zhCN',
             delegate: FoxyLocalePickerDelegates.dbcSpellNameSubtext,
             onSaved: vm.applyNameSubtextLocales,
           );
@@ -74,7 +74,7 @@ class SpellView extends StatelessWidget {
             entry: entry,
             controller: vm.descriptionLangZhCNController,
             title: '法术描述本地化',
-            placeholder: 'Description_Lang_zhCN',
+            placeholder: 'Description_lang_zhCN',
             delegate: FoxyLocalePickerDelegates.dbcSpellDescription,
             onSaved: vm.applyDescriptionLocales,
           );
@@ -90,7 +90,7 @@ class SpellView extends StatelessWidget {
             entry: entry,
             controller: vm.auraDescriptionLangZhCNController,
             title: '光环描述本地化',
-            placeholder: 'AuraDescription_Lang_zhCN',
+            placeholder: 'AuraDescription_lang_zhCN',
             delegate: FoxyLocalePickerDelegates.dbcSpellAuraDescription,
             onSaved: vm.applyAuraDescriptionLocales,
           );
@@ -144,14 +144,14 @@ class SpellView extends StatelessWidget {
       ),
     );
     final spellVisualID0Input = FoxyFormItem(
-      label: '视觉',
+      label: '视觉0',
       child: FoxyNumberInput<int>(
         placeholder: 'SpellVisualID0',
         controller: vm.spellVisualID0Controller,
       ),
     );
     final spellVisualID1Input = FoxyFormItem(
-      label: '视觉',
+      label: '视觉1',
       child: FoxyNumberInput<int>(
         placeholder: 'SpellVisualID1',
         controller: vm.spellVisualID1Controller,
@@ -239,7 +239,7 @@ class SpellView extends StatelessWidget {
     final spellDescriptionVariableIDInput = FoxyFormItem(
       label: '描述变量',
       child: FoxyNumberInput<int>(
-        placeholder: 'SpellDescriptionVariableID',
+        placeholder: 'DescriptionVariablesID',
         controller: vm.spellDescriptionVariableIDController,
       ),
     );
@@ -269,7 +269,7 @@ class SpellView extends StatelessWidget {
     final spellDifficultyIDInput = FoxyFormItem(
       label: '难度ID',
       child: FoxyNumberInput<int>(
-        placeholder: 'SpellDifficultyID',
+        placeholder: 'Difficulty',
         controller: vm.spellDifficultyIDController,
       ),
     );
@@ -626,7 +626,7 @@ class SpellView extends StatelessWidget {
 
     // === Totems/casting materials ===
     final requiredTotemCategoryID0Input = FoxyFormItem(
-      label: '图腾1类型',
+      label: '图腾0类型',
       child: FoxyEntityPicker(
         delegate: FoxyEntityPickerDelegates.totemCategory,
         placeholder: 'RequiredTotemCategoryID0',
@@ -634,7 +634,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final totem0Input = FoxyFormItem(
-      label: '图腾1',
+      label: '图腾0',
       child: FoxyEntityPicker(
         delegate: FoxyEntityPickerDelegates.itemTemplate,
         placeholder: 'Totem0',
@@ -642,7 +642,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final requiredTotemCategoryID1Input = FoxyFormItem(
-      label: '图腾2类型',
+      label: '图腾1类型',
       child: FoxyEntityPicker(
         delegate: FoxyEntityPickerDelegates.totemCategory,
         placeholder: 'RequiredTotemCategoryID1',
@@ -650,7 +650,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final totem1Input = FoxyFormItem(
-      label: '图腾2',
+      label: '图腾1',
       child: FoxyEntityPicker(
         delegate: FoxyEntityPickerDelegates.itemTemplate,
         placeholder: 'Totem1',
@@ -658,112 +658,112 @@ class SpellView extends StatelessWidget {
       ),
     );
     final reagent0Input = FoxyFormItem(
-      label: '施法材料1',
+      label: '施法材料0',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent0',
         controller: vm.reagent0Controller,
       ),
     );
     final reagentCount0Input = FoxyFormItem(
-      label: '材料1数量',
+      label: '材料0数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount0',
         controller: vm.reagentCount0Controller,
       ),
     );
     final reagent1Input = FoxyFormItem(
-      label: '施法材料2',
+      label: '施法材料1',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent1',
         controller: vm.reagent1Controller,
       ),
     );
     final reagentCount1Input = FoxyFormItem(
-      label: '材料2数量',
+      label: '材料1数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount1',
         controller: vm.reagentCount1Controller,
       ),
     );
     final reagent2Input = FoxyFormItem(
-      label: '施法材料3',
+      label: '施法材料2',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent2',
         controller: vm.reagent2Controller,
       ),
     );
     final reagentCount2Input = FoxyFormItem(
-      label: '材料3数量',
+      label: '材料2数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount2',
         controller: vm.reagentCount2Controller,
       ),
     );
     final reagent3Input = FoxyFormItem(
-      label: '施法材料4',
+      label: '施法材料3',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent3',
         controller: vm.reagent3Controller,
       ),
     );
     final reagentCount3Input = FoxyFormItem(
-      label: '材料4数量',
+      label: '材料3数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount3',
         controller: vm.reagentCount3Controller,
       ),
     );
     final reagent4Input = FoxyFormItem(
-      label: '施法材料5',
+      label: '施法材料4',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent4',
         controller: vm.reagent4Controller,
       ),
     );
     final reagentCount4Input = FoxyFormItem(
-      label: '材料5数量',
+      label: '材料4数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount4',
         controller: vm.reagentCount4Controller,
       ),
     );
     final reagent5Input = FoxyFormItem(
-      label: '施法材料6',
+      label: '施法材料5',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent5',
         controller: vm.reagent5Controller,
       ),
     );
     final reagentCount5Input = FoxyFormItem(
-      label: '材料6数量',
+      label: '材料5数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount5',
         controller: vm.reagentCount5Controller,
       ),
     );
     final reagent6Input = FoxyFormItem(
-      label: '施法材料7',
+      label: '施法材料6',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent6',
         controller: vm.reagent6Controller,
       ),
     );
     final reagentCount6Input = FoxyFormItem(
-      label: '材料7数量',
+      label: '材料6数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount6',
         controller: vm.reagentCount6Controller,
       ),
     );
     final reagent7Input = FoxyFormItem(
-      label: '施法材料8',
+      label: '施法材料7',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent7',
         controller: vm.reagent7Controller,
       ),
     );
     final reagentCount7Input = FoxyFormItem(
-      label: '材料8数量',
+      label: '材料7数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount7',
         controller: vm.reagentCount7Controller,
@@ -975,12 +975,23 @@ class SpellView extends StatelessWidget {
         children: [
           Expanded(
             child: FoxyFormItem(
-              label: '分类掩码1',
+              label: '分类掩码0',
               child: FoxyFlagPicker(
                 controller: vm.spellClassMask0Controller,
                 flags: SpellFlags.spellClassMaskBits,
-                title: '分类掩码1',
+                title: '分类掩码0',
                 placeholder: 'SpellClassMask0',
+              ),
+            ),
+          ),
+          Expanded(
+            child: FoxyFormItem(
+              label: '分类掩码1',
+              child: FoxyFlagPicker(
+                controller: vm.spellClassMask1Controller,
+                flags: SpellFlags.spellClassMaskBits,
+                title: '分类掩码1',
+                placeholder: 'SpellClassMask1',
               ),
             ),
           ),
@@ -988,20 +999,9 @@ class SpellView extends StatelessWidget {
             child: FoxyFormItem(
               label: '分类掩码2',
               child: FoxyFlagPicker(
-                controller: vm.spellClassMask1Controller,
-                flags: SpellFlags.spellClassMaskBits,
-                title: '分类掩码2',
-                placeholder: 'SpellClassMask1',
-              ),
-            ),
-          ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '分类掩码3',
-              child: FoxyFlagPicker(
                 controller: vm.spellClassMask2Controller,
                 flags: SpellFlags.spellClassMaskBits,
-                title: '分类掩码3',
+                title: '分类掩码2',
                 placeholder: 'SpellClassMask2',
               ),
             ),
@@ -1277,9 +1277,9 @@ class SpellView extends StatelessWidget {
             FoxyFormSection(title: '能量消耗', children: powerRows),
             FoxyFormSection(title: '标志位', children: attributeFlagRows),
             FoxyFormSection(title: '触发', children: procRows),
-            _buildEffectSection('效果1', 0),
-            _buildEffectSection('效果2', 1),
-            _buildEffectSection('效果3', 2),
+            _buildEffectSection('效果0', 0),
+            _buildEffectSection('效果1', 1),
+            _buildEffectSection('效果2', 2),
             FoxyFormSection(title: '装备限制', children: equipRows),
             FoxyFormSection(title: '图腾', children: totemRows),
             FoxyFormSection(title: '施法材料', children: reagentRows),
@@ -1456,7 +1456,7 @@ class SpellView extends StatelessWidget {
                       title: '$title · 类型',
                       controller: effCtrl,
                       options: SpellEnums.spellEffectOptions,
-                      placeholder: 'Effect',
+                      placeholder: 'Effect$i',
                     ),
                   ),
                 ),
@@ -1464,7 +1464,7 @@ class SpellView extends StatelessWidget {
                   child: FoxyFormItem(
                     label: '基础值',
                     child: FoxyNumberInput<int>(
-                      placeholder: 'BasePoints',
+                      placeholder: 'EffectBasePoints$i',
                       controller: basePointsCtrl,
                     ),
                   ),
@@ -1473,7 +1473,7 @@ class SpellView extends StatelessWidget {
                   child: FoxyFormItem(
                     label: '波动值',
                     child: FoxyNumberInput<int>(
-                      placeholder: 'DieSides',
+                      placeholder: 'EffectDieSides$i',
                       controller: dieSidesCtrl,
                     ),
                   ),
@@ -1482,7 +1482,7 @@ class SpellView extends StatelessWidget {
                   child: FoxyFormItem(
                     label: '每级加成',
                     child: FoxyNumberInput<double>(
-                      placeholder: 'RealPointsPerLevel',
+                      placeholder: 'EffectRealPointsPerLevel$i',
                       controller: pointsPerLevelCtrl,
                     ),
                   ),
@@ -1499,7 +1499,7 @@ class SpellView extends StatelessWidget {
                       title: '$title · 机制',
                       controller: mechanicCtrl,
                       options: SpellEnums.spellMechanicOptions,
-                      placeholder: 'Mechanic',
+                      placeholder: 'EffectMechanic$i',
                     ),
                   ),
                 ),
@@ -1507,7 +1507,7 @@ class SpellView extends StatelessWidget {
                   child: FoxyFormItem(
                     label: '连锁目标',
                     child: FoxyNumberInput<int>(
-                      placeholder: 'ChainTarget',
+                      placeholder: 'EffectChainTargets$i',
                       controller: chainTargetsCtrl,
                     ),
                   ),
@@ -1519,7 +1519,7 @@ class SpellView extends StatelessWidget {
                       title: '$title · 光环',
                       controller: auraCtrl,
                       options: SpellEnums.spellAuraTypeOptions,
-                      placeholder: 'Aura',
+                      placeholder: 'EffectAura$i',
                     ),
                   ),
                 ),
@@ -1527,7 +1527,7 @@ class SpellView extends StatelessWidget {
                   child: FoxyFormItem(
                     label: '光环周期',
                     child: FoxyNumberInput<int>(
-                      placeholder: 'AuraPeriod',
+                      placeholder: 'EffectAuraPeriod$i',
                       controller: auraPeriodCtrl,
                     ),
                   ),
@@ -1541,7 +1541,7 @@ class SpellView extends StatelessWidget {
                   child: FoxyFormItem(
                     label: '效果值倍率',
                     child: FoxyNumberInput<double>(
-                      placeholder: 'Amplitude',
+                      placeholder: 'EffectAmplitude$i',
                       controller: amplitudeCtrl,
                     ),
                   ),
@@ -1553,7 +1553,7 @@ class SpellView extends StatelessWidget {
                       title: '$title · 目标A',
                       controller: targetACtrl,
                       options: SpellEnums.spellImplicitTargetOptions,
-                      placeholder: 'TargetA',
+                      placeholder: 'ImplicitTargetA$i',
                     ),
                   ),
                 ),
@@ -1564,7 +1564,7 @@ class SpellView extends StatelessWidget {
                       title: '$title · 目标B',
                       controller: targetBCtrl,
                       options: SpellEnums.spellImplicitTargetOptions,
-                      placeholder: 'TargetB',
+                      placeholder: 'ImplicitTargetB$i',
                     ),
                   ),
                 ),
@@ -1574,6 +1574,7 @@ class SpellView extends StatelessWidget {
                     child: _MiscValueInput(
                       title:
                           '$title · ${_miscValueLabel(effectValue, auraValue)}',
+                      placeholder: 'EffectMiscValue$i',
                       controller: miscValueCtrl,
                       options: miscOptions,
                     ),
@@ -1590,6 +1591,7 @@ class SpellView extends StatelessWidget {
                     child: _MiscValueInput(
                       title:
                           '$title · ${_miscValueBLabel(effectValue, auraValue)}',
+                      placeholder: 'EffectMiscValueB$i',
                       controller: miscValueBCtrl,
                       options: miscBOptions,
                     ),
@@ -1599,7 +1601,7 @@ class SpellView extends StatelessWidget {
                   child: FoxyFormItem(
                     label: '半径',
                     child: FoxyNumberInput<int>(
-                      placeholder: 'RadiusIndex',
+                      placeholder: 'EffectRadiusIndex$i',
                       controller: radiusCtrl,
                     ),
                   ),
@@ -1608,7 +1610,7 @@ class SpellView extends StatelessWidget {
                   child: FoxyFormItem(
                     label: '效果伤害倍率',
                     child: FoxyNumberInput<double>(
-                      placeholder: 'ChainAmplitude',
+                      placeholder: 'EffectChainAmplitude$i',
                       controller: chainAmpCtrl,
                     ),
                   ),
@@ -1617,7 +1619,7 @@ class SpellView extends StatelessWidget {
                   child: FoxyFormItem(
                     label: '效果加成倍率',
                     child: FoxyNumberInput<double>(
-                      placeholder: 'BonusCoefficient',
+                      placeholder: 'EffectBonusCoefficient$i',
                       controller: bonusCoefCtrl,
                     ),
                   ),
@@ -1633,7 +1635,7 @@ class SpellView extends StatelessWidget {
                     child: FoxyEntityPicker(
                       delegate: FoxyEntityPickerDelegates.itemTemplate,
                       controller: itemTypeCtrl,
-                      placeholder: 'ItemType',
+                      placeholder: 'EffectItemType$i',
                     ),
                   ),
                 ),
@@ -1642,7 +1644,7 @@ class SpellView extends StatelessWidget {
                     label: '触发法术',
                     child: FoxyEntityPicker(
                       delegate: FoxyEntityPickerDelegates.spell,
-                      placeholder: 'TriggerSpell',
+                      placeholder: 'EffectTriggerSpell$i',
                       controller: triggerSpellCtrl,
                     ),
                   ),
@@ -1651,7 +1653,7 @@ class SpellView extends StatelessWidget {
                   child: FoxyFormItem(
                     label: '连击点数',
                     child: FoxyNumberInput<double>(
-                      placeholder: 'PointsPerCombo',
+                      placeholder: 'EffectPointsPerCombo$i',
                       controller: comboCtrl,
                     ),
                   ),
@@ -1669,7 +1671,7 @@ class SpellView extends StatelessWidget {
                       controller: maskAController,
                       flags: SpellFlags.spellClassMaskBits,
                       title: '分类掩码A',
-                      placeholder: 'MaskA',
+                      placeholder: 'EffectSpellClassMaskA$i',
                     ),
                   ),
                 ),
@@ -1680,7 +1682,7 @@ class SpellView extends StatelessWidget {
                       controller: maskBController,
                       flags: SpellFlags.spellClassMaskBits,
                       title: '分类掩码B',
-                      placeholder: 'MaskB',
+                      placeholder: 'EffectSpellClassMaskB$i',
                     ),
                   ),
                 ),
@@ -1691,7 +1693,7 @@ class SpellView extends StatelessWidget {
                       controller: maskCController,
                       flags: SpellFlags.spellClassMaskBits,
                       title: '分类掩码C',
-                      placeholder: 'MaskC',
+                      placeholder: 'EffectSpellClassMaskC$i',
                     ),
                   ),
                 ),
@@ -1853,9 +1855,11 @@ class _MiscValueInput extends StatefulWidget {
   final String title;
   final IntFieldController controller;
   final _MiscValueOptions? options;
+  final String placeholder;
 
   const _MiscValueInput({
     required this.title,
+    required this.placeholder,
     required this.controller,
     this.options,
   });
@@ -1879,7 +1883,7 @@ class _MiscValueInputState extends State<_MiscValueInput> {
         controller: _flagController!,
         flags: (widget.options! as _MiscValueFlagPicker).flags,
         title: '杂项值',
-        placeholder: 'MiscValue',
+        placeholder: widget.placeholder,
       );
     }
     if (_isEnumMode) {
@@ -1887,7 +1891,7 @@ class _MiscValueInputState extends State<_MiscValueInput> {
         title: widget.title,
         controller: _enumController!,
         options: (widget.options! as _MiscValueEnumPicker).items,
-        placeholder: 'MiscValue',
+        placeholder: widget.placeholder,
       );
     }
     if (widget.options is _MiscValueEntityPicker) {
@@ -1895,11 +1899,11 @@ class _MiscValueInputState extends State<_MiscValueInput> {
       return FoxyEntityPicker<BriefGlyphPropertyEntity>(
         controller: widget.controller,
         delegate: options.delegate,
-        placeholder: 'MiscValue',
+        placeholder: widget.placeholder,
       );
     }
     return FoxyNumberInput<int>(
-      placeholder: 'MiscValue',
+      placeholder: widget.placeholder,
       controller: widget.controller,
     );
   }

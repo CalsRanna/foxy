@@ -65,7 +65,7 @@ class TalentView extends StatelessWidget {
     );
 
     final spellRank0Input = FoxyFormItem(
-      label: '第 1 级法术',
+      label: '法术等级 0',
       child: FoxyEntityPicker(
         placeholder: 'SpellRank0',
         controller: viewModel.spellRank0Controller,
@@ -73,7 +73,7 @@ class TalentView extends StatelessWidget {
       ),
     );
     final spellRank1Input = FoxyFormItem(
-      label: '第 2 级法术',
+      label: '法术等级 1',
       child: FoxyEntityPicker(
         placeholder: 'SpellRank1',
         controller: viewModel.spellRank1Controller,
@@ -81,7 +81,7 @@ class TalentView extends StatelessWidget {
       ),
     );
     final spellRank2Input = FoxyFormItem(
-      label: '第 3 级法术',
+      label: '法术等级 2',
       child: FoxyEntityPicker(
         placeholder: 'SpellRank2',
         controller: viewModel.spellRank2Controller,
@@ -89,7 +89,7 @@ class TalentView extends StatelessWidget {
       ),
     );
     final spellRank3Input = FoxyFormItem(
-      label: '第 4 级法术',
+      label: '法术等级 3',
       child: FoxyEntityPicker(
         placeholder: 'SpellRank3',
         controller: viewModel.spellRank3Controller,
@@ -97,7 +97,7 @@ class TalentView extends StatelessWidget {
       ),
     );
     final spellRank4Input = FoxyFormItem(
-      label: '第 5 级法术',
+      label: '法术等级 4',
       child: FoxyEntityPicker(
         placeholder: 'SpellRank4',
         controller: viewModel.spellRank4Controller,
@@ -105,7 +105,7 @@ class TalentView extends StatelessWidget {
       ),
     );
     final spellRank5Input = FoxyFormItem(
-      label: '第 6 级法术',
+      label: '法术等级 5',
       child: FoxyEntityPicker(
         placeholder: 'SpellRank5',
         controller: viewModel.spellRank5Controller,
@@ -113,7 +113,7 @@ class TalentView extends StatelessWidget {
       ),
     );
     final spellRank6Input = FoxyFormItem(
-      label: '第 7 级法术',
+      label: '法术等级 6',
       child: FoxyEntityPicker(
         placeholder: 'SpellRank6',
         controller: viewModel.spellRank6Controller,
@@ -121,7 +121,7 @@ class TalentView extends StatelessWidget {
       ),
     );
     final spellRank7Input = FoxyFormItem(
-      label: '第 8 级法术',
+      label: '法术等级 7',
       child: FoxyEntityPicker(
         placeholder: 'SpellRank7',
         controller: viewModel.spellRank7Controller,
@@ -129,7 +129,7 @@ class TalentView extends StatelessWidget {
       ),
     );
     final spellRank8Input = FoxyFormItem(
-      label: '第 9 级法术',
+      label: '法术等级 8',
       child: FoxyEntityPicker(
         placeholder: 'SpellRank8',
         controller: viewModel.spellRank8Controller,
@@ -138,7 +138,7 @@ class TalentView extends StatelessWidget {
     );
 
     final prereqTalent0Input = FoxyFormItem(
-      label: '前置天赋 1',
+      label: '前置天赋 0',
       child: FoxyEntityPicker(
         placeholder: 'PrereqTalent0',
         controller: viewModel.prereqTalent0Controller,
@@ -146,7 +146,7 @@ class TalentView extends StatelessWidget {
       ),
     );
     final prereqTalent1Input = FoxyFormItem(
-      label: '前置天赋 2',
+      label: '前置天赋 1',
       child: FoxyEntityPicker(
         placeholder: 'PrereqTalent1',
         controller: viewModel.prereqTalent1Controller,
@@ -154,7 +154,7 @@ class TalentView extends StatelessWidget {
       ),
     );
     final prereqTalent2Input = FoxyFormItem(
-      label: '前置天赋 3',
+      label: '前置天赋 2',
       child: FoxyEntityPicker(
         placeholder: 'PrereqTalent2',
         controller: viewModel.prereqTalent2Controller,
@@ -163,21 +163,21 @@ class TalentView extends StatelessWidget {
     );
 
     final prereqRank0Input = FoxyFormItem(
-      label: '前置等级 1',
+      label: '前置等级 0',
       child: FoxyNumberInput<int>(
         placeholder: 'PrereqRank0',
         controller: viewModel.prereqRank0Controller,
       ),
     );
     final prereqRank1Input = FoxyFormItem(
-      label: '前置等级 2',
+      label: '前置等级 1',
       child: FoxyNumberInput<int>(
         placeholder: 'PrereqRank1',
         controller: viewModel.prereqRank1Controller,
       ),
     );
     final prereqRank2Input = FoxyFormItem(
-      label: '前置等级 3',
+      label: '前置等级 2',
       child: FoxyNumberInput<int>(
         placeholder: 'PrereqRank2',
         controller: viewModel.prereqRank2Controller,

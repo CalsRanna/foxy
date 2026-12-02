@@ -54,12 +54,12 @@ class _QuestTemplateListPageState extends State<QuestTemplateListPage>
     return [
       FoxyStringInput(
         controller: viewModel.idController,
-        placeholder: '编号（Entry）',
+        placeholder: '编号（ID）',
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.titleController,
-        placeholder: '标题（Title）',
+        placeholder: '标题（LogTitle）',
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

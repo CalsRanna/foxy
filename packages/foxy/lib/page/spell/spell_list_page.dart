@@ -58,7 +58,7 @@ class _SpellListPageState extends State<SpellListPage> with DialogErrorState {
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: '名称（name）',
+        placeholder: '名称（Name_lang_zhCN）',
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

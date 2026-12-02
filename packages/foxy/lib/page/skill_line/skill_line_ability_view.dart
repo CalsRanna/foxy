@@ -196,7 +196,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '角色点数1',
+                label: '角色点数0',
                 child: FoxyNumberInput<int>(
                   placeholder: 'CharacterPoints0',
                   controller: viewModel.characterPoints0Controller,
@@ -210,7 +210,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '角色点数2',
+                label: '角色点数1',
                 child: FoxyNumberInput<int>(
                   placeholder: 'CharacterPoints1',
                   controller: viewModel.characterPoints1Controller,

@@ -465,7 +465,7 @@ class CreatureTemplateView extends StatelessWidget {
         title: '默认移动方式',
         controller: viewModel.movementTypeController,
         options: CreatureEnums.movementTypeOptions,
-        placeholder: 'movementType',
+        placeholder: 'MovementType',
       ),
     );
     final hoverHeightInput = FoxyFormItem(

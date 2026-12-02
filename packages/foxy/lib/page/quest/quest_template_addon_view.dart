@@ -71,7 +71,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
               child: FoxyEntityPicker(
                 delegate: FoxyEntityPickerDelegates.spell,
                 controller: vm.sourceSpellIdController,
-                placeholder: 'SourceSpellId',
+                placeholder: 'SourceSpellID',
               ),
             ),
           ),
@@ -135,7 +135,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
               child: FoxyEntityPicker(
                 delegate: FoxyEntityPickerDelegates.skillLine,
                 controller: vm.requiredSkillIdController,
-                placeholder: 'RequiredSkillId',
+                placeholder: 'RequiredSkillID',
               ),
             ),
           ),
@@ -207,7 +207,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
               child: FoxyEntityPicker(
                 delegate: FoxyEntityPickerDelegates.mailTemplate,
                 controller: vm.rewardMailTemplateIdController,
-                placeholder: 'RewardMailTemplateId',
+                placeholder: 'RewardMailTemplateID',
               ),
             ),
           ),

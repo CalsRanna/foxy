@@ -59,7 +59,7 @@ class _SkillLineListPageState extends State<SkillLineListPage>
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: '名称（name）',
+        placeholder: '名称（DisplayName_lang_zhCN）',
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

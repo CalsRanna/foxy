@@ -437,7 +437,7 @@ class ItemTemplateView extends StatelessWidget {
         controller: viewModel.flagsController,
         flags: ItemFlags.itemFlagOptions,
         title: '物品标识',
-        placeholder: 'flags',
+        placeholder: 'Flags',
       ),
     );
     final flagsExtraInput = FoxyFormItem(
@@ -446,7 +446,7 @@ class ItemTemplateView extends StatelessWidget {
         controller: viewModel.flagsExtraController,
         flags: ItemFlags.itemFlagsExtraOptions,
         title: '额外标识',
-        placeholder: 'flagsExtra',
+        placeholder: 'FlagsExtra',
       ),
     );
     final flagsCustomInput = FoxyFormItem(
