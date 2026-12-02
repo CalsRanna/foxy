@@ -86,43 +86,43 @@ class _QuestFactionRewardListPageState extends State<QuestFactionRewardListPage>
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 0 声望值',
+            label: '难度 0',
             cell: (_, item) => Text(item.difficulty0.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 1 声望值',
+            label: '难度 1',
             cell: (_, item) => Text(item.difficulty1.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 2 声望值',
+            label: '难度 2',
             cell: (_, item) => Text(item.difficulty2.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 3 声望值',
+            label: '难度 3',
             cell: (_, item) => Text(item.difficulty3.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 4 声望值',
+            label: '难度 4',
             cell: (_, item) => Text(item.difficulty4.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 5 声望值',
+            label: '难度 5',
             cell: (_, item) => Text(item.difficulty5.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 6 声望值',
+            label: '难度 6',
             cell: (_, item) => Text(item.difficulty6.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 7 声望值',
+            label: '难度 7',
             cell: (_, item) => Text(item.difficulty7.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 8 声望值',
+            label: '难度 8',
             cell: (_, item) => Text(item.difficulty8.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '难度 9 声望值',
+            label: '难度 9',
             cell: (_, item) => Text(item.difficulty9.toString()),
           ),
         ],
