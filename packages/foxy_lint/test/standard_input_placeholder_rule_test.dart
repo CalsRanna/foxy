@@ -1,0 +1,122 @@
+// ignore_for_file: non_constant_identifier_names
+
+import 'package:analyzer_testing/analysis_rule/analysis_rule.dart';
+import 'package:foxy_lint/src/rules/standard_input_placeholder.dart';
+import 'package:test_reflective_loader/test_reflective_loader.dart';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(StandardInputPlaceholderListPageRuleTest);
+    defineReflectiveTests(StandardInputPlaceholderViewRuleTest);
+  });
+}
+
+@reflectiveTest
+class StandardInputPlaceholderListPageRuleTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'page/sample/sample_list_page.dart';
+
+  @override
+  void setUp() {
+    rule = StandardInputPlaceholder();
+    super.setUp();
+  }
+
+  void test_halfWidthParensOrMissingColumn_reports() async {
+    const source = r'''
+class FoxyListPageLayout {
+  const FoxyListPageLayout({List<Object>? filters});
+}
+class FoxyStringInput {
+  const FoxyStringInput({String? placeholder});
+}
+Object build() => const FoxyListPageLayout(
+  filters: [
+    FoxyStringInput(placeholder: '编号(entry)'),
+    FoxyStringInput(placeholder: '名称'),
+  ],
+);
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf("placeholder: '编号(entry)'"), 24),
+      lint(source.indexOf("placeholder: '名称'"), 17),
+    ]);
+  }
+
+  void test_standardListPlaceholders_doesNotReport() async {
+    await assertNoDiagnostics(r'''
+class FoxyListPageLayout {
+  const FoxyListPageLayout({List<Object>? filters});
+}
+class FoxyStringInput {
+  const FoxyStringInput({String? placeholder});
+}
+Object build() => const FoxyListPageLayout(
+  filters: [
+    FoxyStringInput(placeholder: '编号（entry）'),
+    FoxyStringInput(placeholder: '名称（Name_lang_zhCN / Name）'),
+    FoxyStringInput(placeholder: '法术编号（SpellRank0..8）'),
+  ],
+);
+''');
+  }
+}
+
+@reflectiveTest
+class StandardInputPlaceholderViewRuleTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'page/sample/sample_view.dart';
+
+  @override
+  void setUp() {
+    rule = StandardInputPlaceholder();
+    super.setUp();
+  }
+
+  void test_chineseOrEmptyDetailPlaceholder_reports() async {
+    const source = r'''
+class FoxyDetailFormScope {
+  const FoxyDetailFormScope({Object? child});
+}
+class FoxyStringInput {
+  const FoxyStringInput({String? placeholder});
+}
+class FoxyNumberInput<T> {
+  const FoxyNumberInput({String? placeholder});
+}
+Object build(int slot) => FoxyDetailFormScope(
+  child: [
+    const FoxyStringInput(placeholder: '输入名称'),
+    const FoxyNumberInput<int>(placeholder: ''),
+    FoxyNumberInput<int>(placeholder: '法术$slot'),
+  ],
+);
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf("placeholder: '输入名称'"), 19),
+      lint(source.indexOf("placeholder: ''"), 15),
+      lint(source.indexOf(r"placeholder: '法术$slot'"), 22),
+    ]);
+  }
+
+  void test_englishDetailPlaceholder_doesNotReport() async {
+    await assertNoDiagnostics(r'''
+class FoxyDetailFormScope {
+  const FoxyDetailFormScope({Object? child});
+}
+class FoxyStringInput {
+  const FoxyStringInput({String? placeholder});
+}
+class FoxyNumberInput<T> {
+  const FoxyNumberInput({String? placeholder});
+}
+Object build(int slot) => FoxyDetailFormScope(
+  child: [
+    const FoxyStringInput(placeholder: 'Name_lang_zhCN'),
+    const FoxyNumberInput<int>(placeholder: 'entry'),
+    FoxyNumberInput<int>(placeholder: 'spellid_$slot'),
+  ],
+);
+''');
+  }
+}

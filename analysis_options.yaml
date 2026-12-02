@@ -39,6 +39,7 @@ plugins:
       detail_page_no_scroll_wrapper: true
       detail_page_standard_record_key: true
       detail_page_use_standard_layout: true
+      dialog_filter_bar_use_filter_input: true
       english_comments: true
       english_test_descriptions: true
       entity_scalar_only: true
@@ -61,7 +62,9 @@ plugins:
       no_sized_box_spacing: true
       repository_no_save: true
       repository_no_transaction: true
+      router_menu_unique_icons: true
       shad_button_use_enabled: true
+      standard_input_placeholder: true
       subtable_use_standard_section: true
       table_standard_confirm_copy: true
       table_use_record_actions_menu: true

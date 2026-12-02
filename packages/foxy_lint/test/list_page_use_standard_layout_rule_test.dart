@@ -21,6 +21,82 @@ class ListPageUseStandardLayoutRuleTest extends AnalysisRuleTest {
     super.setUp();
   }
 
+  void test_filterMissingOnSubmittedOrWrongType_reports() async {
+    const source = r'''
+class FoxyListPageLayout {
+  const FoxyListPageLayout({List<Object>? filters, Object? child});
+}
+class FoxyTableSection {
+  const FoxyTableSection({Object? table});
+}
+class FoxyDataTable<T> {
+  const FoxyDataTable({
+    int pinnedRowCount = 0,
+    bool loading = false,
+    int queryVersion = 0,
+  });
+}
+class FoxyStringInput {
+  const FoxyStringInput({void Function(String)? onSubmitted});
+}
+class FoxyEnumPicker {
+  const FoxyEnumPicker();
+}
+class SampleListPage {
+  List<Object> _buildFilters() => [
+    const FoxyStringInput(),
+    const FoxyEnumPicker(),
+  ];
+  Object build() => FoxyListPageLayout(
+    filters: _buildFilters(),
+    child: const FoxyTableSection(
+      table: FoxyDataTable<int>(
+        pinnedRowCount: 1,
+        loading: false,
+        queryVersion: 0,
+      ),
+    ),
+  );
+}
+''';
+    await assertDiagnostics(source, [
+      lint(source.lastIndexOf('const FoxyStringInput()'), 23),
+      lint(source.lastIndexOf('const FoxyEnumPicker()'), 22),
+    ]);
+  }
+
+  void test_missingDataTableStandardArgs_reports() async {
+    const source = r'''
+class FoxyListPageLayout {
+  const FoxyListPageLayout({List<Object>? filters, Object? child});
+}
+class FoxyTableSection {
+  const FoxyTableSection({Object? table});
+}
+class FoxyDataTable<T> {
+  const FoxyDataTable({
+    int pinnedRowCount = 0,
+    bool loading = false,
+    int queryVersion = 0,
+  });
+}
+class FoxyStringInput {
+  const FoxyStringInput({void Function(String)? onSubmitted});
+}
+class SampleListPage {
+  Object build() => FoxyListPageLayout(
+    filters: [FoxyStringInput(onSubmitted: (_) {})],
+    child: const FoxyTableSection(
+      table: FoxyDataTable<int>(pinnedRowCount: 1),
+    ),
+  );
+}
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf('FoxyDataTable<int>(pinnedRowCount: 1)'), 18),
+    ]);
+  }
+
   void test_missingTableSection_reports() async {
     await assertDiagnostics(
       r'''
@@ -35,16 +111,39 @@ class SampleListPage {
     );
   }
 
-  void test_standardLayoutAndTableSection_doesNotReport() async {
+  void test_standardLayoutTableAndFilters_doesNotReport() async {
     await assertNoDiagnostics(r'''
 class FoxyListPageLayout {
-  const FoxyListPageLayout({Object? child});
+  const FoxyListPageLayout({List<Object>? filters, Object? child});
 }
 class FoxyTableSection {
-  const FoxyTableSection();
+  const FoxyTableSection({Object? table});
+}
+class FoxyDataTable<T> {
+  const FoxyDataTable({
+    int pinnedRowCount = 0,
+    bool loading = false,
+    int queryVersion = 0,
+  });
+}
+class FoxyStringInput {
+  const FoxyStringInput({void Function(String)? onSubmitted});
 }
 class SampleListPage {
-  Object build() => const FoxyListPageLayout(child: FoxyTableSection());
+  List<Object> _buildFilters() {
+    return [FoxyStringInput(onSubmitted: (_) {})];
+  }
+
+  Object build() => FoxyListPageLayout(
+    filters: _buildFilters(),
+    child: const FoxyTableSection(
+      table: FoxyDataTable<int>(
+        pinnedRowCount: 1,
+        loading: false,
+        queryVersion: 0,
+      ),
+    ),
+  );
 }
 ''');
   }

@@ -143,14 +143,6 @@ void main() {
     await tester.sendKeyUpEvent(modifier);
   }
 
-  test(
-    'Scaling stat distribution and quest sort use distinct sidebar icons',
-    () {
-      expect(RouterMenu.scalingStatDistribution.icon, LucideIcons.trendingUp);
-      expect(RouterMenu.questSort.icon, LucideIcons.arrowUpDown);
-    },
-  );
-
   testWidgets(
     'Startup honors saved skip choices without showing setup or checking DBC',
     (tester) async {

@@ -39,17 +39,35 @@ void build() {
     );
   }
 
-  void test_showRecordActions_doesNotReport() async {
+  void test_showRecordActionsMissingBusy_reports() async {
+    const source = r'''
+class FoxyDataTable<T> {
+  const FoxyDataTable();
+}
+class FoxyContextMenu {
+  static void showRecordActions({bool busy = false}) {}
+}
+void build() {
+  const FoxyDataTable<int>();
+  FoxyContextMenu.showRecordActions();
+}
+''';
+    await assertDiagnostics(source, [
+      lint(source.lastIndexOf('showRecordActions'), 17),
+    ]);
+  }
+
+  void test_showRecordActionsWithBusy_doesNotReport() async {
     await assertNoDiagnostics(r'''
 class FoxyDataTable<T> {
   const FoxyDataTable();
 }
 class FoxyContextMenu {
-  static void showRecordActions() {}
+  static void showRecordActions({bool busy = false}) {}
 }
 void build() {
   const FoxyDataTable<int>();
-  FoxyContextMenu.showRecordActions();
+  FoxyContextMenu.showRecordActions(busy: false);
 }
 ''');
   }

@@ -28,14 +28,41 @@ class FoxyTableSection {
   const FoxyTableSection({bool card = true, Object? child});
 }
 class FoxyDataTable<T> {
-  const FoxyDataTable({bool shrinkWrap = false, int pinnedRowCount = 0});
+  const FoxyDataTable({
+    bool shrinkWrap = false,
+    int pinnedRowCount = 0,
+    bool loading = false,
+    int queryVersion = 0,
+  });
 }
 Object build() => const FoxyTableSection(
   child: FoxyDataTable<int>(shrinkWrap: true),
 );
 ''',
-      [lint(213, 16), lint(240, 18), lint(259, 16)],
+      [lint(278, 16), lint(305, 18), lint(324, 16)],
     );
+  }
+
+  void test_missingLoadingOrQueryVersion_reports() async {
+    const source = r'''
+class FoxyTableSection {
+  const FoxyTableSection({bool card = true, Object? child});
+}
+class FoxyDataTable<T> {
+  const FoxyDataTable({
+    int pinnedRowCount = 0,
+    bool loading = false,
+    int queryVersion = 0,
+  });
+}
+Object build() => const FoxyTableSection(
+  card: false,
+  child: FoxyDataTable<int>(pinnedRowCount: 1),
+);
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf('FoxyDataTable<int>(pinnedRowCount: 1)'), 18),
+    ]);
   }
 
   void test_standardFlatSectionAndPinnedHeader_doesNotReport() async {
@@ -44,11 +71,20 @@ class FoxyTableSection {
   const FoxyTableSection({bool card = true, Object? child});
 }
 class FoxyDataTable<T> {
-  const FoxyDataTable({bool shrinkWrap = false, int pinnedRowCount = 0});
+  const FoxyDataTable({
+    bool shrinkWrap = false,
+    int pinnedRowCount = 0,
+    bool loading = false,
+    int queryVersion = 0,
+  });
 }
 Object build() => const FoxyTableSection(
   card: false,
-  child: FoxyDataTable<int>(pinnedRowCount: 1),
+  child: FoxyDataTable<int>(
+    pinnedRowCount: 1,
+    loading: false,
+    queryVersion: 0,
+  ),
 );
 ''');
   }

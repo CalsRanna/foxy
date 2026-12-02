@@ -7,16 +7,18 @@ import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 
 /// Sub-table views (`*_view.dart` containing `FoxyDataTable`) must use
-/// `FoxyTableSection(card: false, ...)` with `pinnedRowCount: 1` and must not
-/// set `shrinkWrap: true`.
+/// `FoxyTableSection(card: false, ...)` with `pinnedRowCount: 1`, `loading:`,
+/// and `queryVersion:`, and must not set `shrinkWrap: true`.
 class SubtableUseStandardSection extends AnalysisRule {
   static const LintCode code = LintCode(
     'subtable_use_standard_section',
     'Sub-table views must use FoxyTableSection(card: false) with '
-        'pinnedRowCount: 1 and without shrinkWrap: true.',
+        'pinnedRowCount: 1, loading, and queryVersion, without shrinkWrap: '
+        'true.',
     correctionMessage:
-        'Wrap FoxyDataTable in FoxyTableSection(card: false, ...), set '
-        'pinnedRowCount: 1, and remove shrinkWrap: true.',
+        'Wrap FoxyDataTable in FoxyTableSection(card: false, ...), pass '
+        'pinnedRowCount: 1, loading, and queryVersion, and remove '
+        'shrinkWrap: true.',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -25,7 +27,8 @@ class SubtableUseStandardSection extends AnalysisRule {
         name: 'subtable_use_standard_section',
         description:
             'Requires sub-table views to pin toolbars and headers using '
-            'FoxyTableSection(card: false) and pinnedRowCount: 1.',
+            'FoxyTableSection(card: false), pinnedRowCount: 1, loading, and '
+            'queryVersion.',
       );
 
   @override
@@ -113,7 +116,13 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
             arg.argumentExpression is IntegerLiteral &&
             (arg.argumentExpression as IntegerLiteral).value == 1,
       );
-      if (!hasPinnedHeader) {
+      final hasLoading = table.argumentList.arguments.any(
+        (arg) => arg is NamedArgument && arg.name.lexeme == 'loading',
+      );
+      final hasQueryVersion = table.argumentList.arguments.any(
+        (arg) => arg is NamedArgument && arg.name.lexeme == 'queryVersion',
+      );
+      if (!hasPinnedHeader || !hasLoading || !hasQueryVersion) {
         rule.reportAtNode(table.constructorName);
       }
     }

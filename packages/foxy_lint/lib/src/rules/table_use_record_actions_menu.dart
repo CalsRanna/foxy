@@ -7,15 +7,17 @@ import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 
 /// List pages and sub-table views containing `FoxyDataTable` must use
-/// `FoxyContextMenu.showRecordActions(...)` instead of raw
+/// `FoxyContextMenu.showRecordActions(..., busy: ...)` instead of raw
 /// `FoxyContextMenu.show(...)`.
 class TableUseRecordActionsMenu extends AnalysisRule {
   static const LintCode code = LintCode(
     'table_use_record_actions_menu',
-    'Use FoxyContextMenu.showRecordActions instead of FoxyContextMenu.show.',
+    'Use FoxyContextMenu.showRecordActions with busy instead of raw '
+        'FoxyContextMenu.show.',
     correctionMessage:
-        'Use FoxyContextMenu.showRecordActions so edit, copy, and destructive '
-        'delete actions stay uniform across tables.',
+        'Use FoxyContextMenu.showRecordActions and pass busy so edit, copy, '
+        'and destructive delete actions stay uniform and guarded while '
+        'submitting.',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -24,7 +26,7 @@ class TableUseRecordActionsMenu extends AnalysisRule {
         name: 'table_use_record_actions_menu',
         description:
             'Requires table pages and views to use '
-            'FoxyContextMenu.showRecordActions.',
+            'FoxyContextMenu.showRecordActions with busy.',
       );
 
   @override
@@ -47,10 +49,18 @@ class _Checker extends RecursiveAstVisitor<void> {
   @override
   void visitMethodInvocation(MethodInvocation node) {
     final target = node.target;
-    if (target is SimpleIdentifier &&
-        target.name == 'FoxyContextMenu' &&
-        node.methodName.name == 'show') {
-      rule.reportAtNode(node);
+    if (target is SimpleIdentifier && target.name == 'FoxyContextMenu') {
+      final methodName = node.methodName.name;
+      if (methodName == 'show') {
+        rule.reportAtNode(node);
+      } else if (methodName == 'showRecordActions') {
+        final hasBusy = node.argumentList.arguments.any(
+          (arg) => arg is NamedArgument && arg.name.lexeme == 'busy',
+        );
+        if (!hasBusy) {
+          rule.reportAtNode(node.methodName);
+        }
+      }
     }
     super.visitMethodInvocation(node);
   }

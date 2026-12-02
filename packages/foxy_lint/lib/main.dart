@@ -7,6 +7,7 @@ import 'package:foxy_lint/src/rules/detail_form_standard_copy.dart';
 import 'package:foxy_lint/src/rules/detail_page_no_scroll_wrapper.dart';
 import 'package:foxy_lint/src/rules/detail_page_standard_record_key.dart';
 import 'package:foxy_lint/src/rules/detail_page_use_standard_layout.dart';
+import 'package:foxy_lint/src/rules/dialog_filter_bar_use_filter_input.dart';
 import 'package:foxy_lint/src/rules/english_comments.dart';
 import 'package:foxy_lint/src/rules/english_test_descriptions.dart';
 import 'package:foxy_lint/src/rules/entity_scalar_only.dart';
@@ -29,7 +30,9 @@ import 'package:foxy_lint/src/rules/no_redundant_dialog_width_constraint.dart';
 import 'package:foxy_lint/src/rules/no_sized_box_spacing.dart';
 import 'package:foxy_lint/src/rules/repository_no_save.dart';
 import 'package:foxy_lint/src/rules/repository_no_transaction.dart';
+import 'package:foxy_lint/src/rules/router_menu_unique_icons.dart';
 import 'package:foxy_lint/src/rules/shad_button_use_enabled.dart';
+import 'package:foxy_lint/src/rules/standard_input_placeholder.dart';
 import 'package:foxy_lint/src/rules/subtable_use_standard_section.dart';
 import 'package:foxy_lint/src/rules/table_standard_confirm_copy.dart';
 import 'package:foxy_lint/src/rules/table_use_record_actions_menu.dart';
@@ -58,6 +61,7 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(DetailPageNoScrollWrapper())
       ..registerWarningRule(DetailPageStandardRecordKey())
       ..registerWarningRule(DetailPageUseStandardLayout())
+      ..registerWarningRule(DialogFilterBarUseFilterInput())
       ..registerWarningRule(EnglishComments())
       ..registerWarningRule(EnglishTestDescriptions())
       ..registerWarningRule(EntityScalarOnly())
@@ -80,7 +84,9 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(NoSizedBoxSpacing())
       ..registerWarningRule(RepositoryNoSave())
       ..registerWarningRule(RepositoryNoTransaction())
+      ..registerWarningRule(RouterMenuUniqueIcons())
       ..registerWarningRule(ShadButtonUseEnabled())
+      ..registerWarningRule(StandardInputPlaceholder())
       ..registerWarningRule(SubtableUseStandardSection())
       ..registerWarningRule(TableStandardConfirmCopy())
       ..registerWarningRule(TableUseRecordActionsMenu())
