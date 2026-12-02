@@ -105,7 +105,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '注解',
+                label: '备注',
                 child: FoxyStringInput(
                   controller: viewModel.commentController,
                   placeholder: 'comment',

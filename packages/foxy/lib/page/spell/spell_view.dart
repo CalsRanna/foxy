@@ -144,14 +144,14 @@ class SpellView extends StatelessWidget {
       ),
     );
     final spellVisualID0Input = FoxyFormItem(
-      label: '视觉0',
+      label: '视觉 0',
       child: FoxyNumberInput<int>(
         placeholder: 'SpellVisualID0',
         controller: vm.spellVisualID0Controller,
       ),
     );
     final spellVisualID1Input = FoxyFormItem(
-      label: '视觉1',
+      label: '视觉 1',
       child: FoxyNumberInput<int>(
         placeholder: 'SpellVisualID1',
         controller: vm.spellVisualID1Controller,
@@ -626,7 +626,7 @@ class SpellView extends StatelessWidget {
 
     // === Totems/casting materials ===
     final requiredTotemCategoryID0Input = FoxyFormItem(
-      label: '图腾0类型',
+      label: '图腾 0 类型',
       child: FoxyEntityPicker(
         delegate: FoxyEntityPickerDelegates.totemCategory,
         placeholder: 'RequiredTotemCategoryID0',
@@ -634,7 +634,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final totem0Input = FoxyFormItem(
-      label: '图腾0',
+      label: '图腾 0',
       child: FoxyEntityPicker(
         delegate: FoxyEntityPickerDelegates.itemTemplate,
         placeholder: 'Totem0',
@@ -642,7 +642,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final requiredTotemCategoryID1Input = FoxyFormItem(
-      label: '图腾1类型',
+      label: '图腾 1 类型',
       child: FoxyEntityPicker(
         delegate: FoxyEntityPickerDelegates.totemCategory,
         placeholder: 'RequiredTotemCategoryID1',
@@ -650,7 +650,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final totem1Input = FoxyFormItem(
-      label: '图腾1',
+      label: '图腾 1',
       child: FoxyEntityPicker(
         delegate: FoxyEntityPickerDelegates.itemTemplate,
         placeholder: 'Totem1',
@@ -658,112 +658,112 @@ class SpellView extends StatelessWidget {
       ),
     );
     final reagent0Input = FoxyFormItem(
-      label: '施法材料0',
+      label: '施法材料 0',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent0',
         controller: vm.reagent0Controller,
       ),
     );
     final reagentCount0Input = FoxyFormItem(
-      label: '材料0数量',
+      label: '材料 0 数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount0',
         controller: vm.reagentCount0Controller,
       ),
     );
     final reagent1Input = FoxyFormItem(
-      label: '施法材料1',
+      label: '施法材料 1',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent1',
         controller: vm.reagent1Controller,
       ),
     );
     final reagentCount1Input = FoxyFormItem(
-      label: '材料1数量',
+      label: '材料 1 数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount1',
         controller: vm.reagentCount1Controller,
       ),
     );
     final reagent2Input = FoxyFormItem(
-      label: '施法材料2',
+      label: '施法材料 2',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent2',
         controller: vm.reagent2Controller,
       ),
     );
     final reagentCount2Input = FoxyFormItem(
-      label: '材料2数量',
+      label: '材料 2 数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount2',
         controller: vm.reagentCount2Controller,
       ),
     );
     final reagent3Input = FoxyFormItem(
-      label: '施法材料3',
+      label: '施法材料 3',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent3',
         controller: vm.reagent3Controller,
       ),
     );
     final reagentCount3Input = FoxyFormItem(
-      label: '材料3数量',
+      label: '材料 3 数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount3',
         controller: vm.reagentCount3Controller,
       ),
     );
     final reagent4Input = FoxyFormItem(
-      label: '施法材料4',
+      label: '施法材料 4',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent4',
         controller: vm.reagent4Controller,
       ),
     );
     final reagentCount4Input = FoxyFormItem(
-      label: '材料4数量',
+      label: '材料 4 数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount4',
         controller: vm.reagentCount4Controller,
       ),
     );
     final reagent5Input = FoxyFormItem(
-      label: '施法材料5',
+      label: '施法材料 5',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent5',
         controller: vm.reagent5Controller,
       ),
     );
     final reagentCount5Input = FoxyFormItem(
-      label: '材料5数量',
+      label: '材料 5 数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount5',
         controller: vm.reagentCount5Controller,
       ),
     );
     final reagent6Input = FoxyFormItem(
-      label: '施法材料6',
+      label: '施法材料 6',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent6',
         controller: vm.reagent6Controller,
       ),
     );
     final reagentCount6Input = FoxyFormItem(
-      label: '材料6数量',
+      label: '材料 6 数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount6',
         controller: vm.reagentCount6Controller,
       ),
     );
     final reagent7Input = FoxyFormItem(
-      label: '施法材料7',
+      label: '施法材料 7',
       child: FoxyNumberInput<int>(
         placeholder: 'Reagent7',
         controller: vm.reagent7Controller,
       ),
     );
     final reagentCount7Input = FoxyFormItem(
-      label: '材料7数量',
+      label: '材料 7 数量',
       child: FoxyNumberInput<int>(
         placeholder: 'ReagentCount7',
         controller: vm.reagentCount7Controller,
@@ -915,26 +915,26 @@ class SpellView extends StatelessWidget {
         children: [
           Expanded(child: idInput),
           Expanded(child: nameInput),
-          Expanded(child: nameLangFlagsInput),
           Expanded(child: subtextInput),
+          const Expanded(child: SizedBox()),
         ],
       ),
       Row(
         spacing: FoxySpacing.sm,
         children: [
-          Expanded(child: nameSubtextLangFlagsInput),
           Expanded(child: descriptionInput),
-          Expanded(child: descriptionLangFlagsInput),
           Expanded(child: auraDescriptionInput),
+          const Expanded(child: SizedBox()),
+          const Expanded(child: SizedBox()),
         ],
       ),
       Row(
         spacing: FoxySpacing.sm,
         children: [
+          Expanded(child: nameLangFlagsInput),
+          Expanded(child: nameSubtextLangFlagsInput),
+          Expanded(child: descriptionLangFlagsInput),
           Expanded(child: auraDescriptionLangFlagsInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
         ],
       ),
     ];
@@ -975,33 +975,33 @@ class SpellView extends StatelessWidget {
         children: [
           Expanded(
             child: FoxyFormItem(
-              label: '分类掩码0',
+              label: '分类掩码 0',
               child: FoxyFlagPicker(
                 controller: vm.spellClassMask0Controller,
                 flags: SpellFlags.spellClassMaskBits,
-                title: '分类掩码0',
+                title: '分类掩码 0',
                 placeholder: 'SpellClassMask0',
               ),
             ),
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '分类掩码1',
+              label: '分类掩码 1',
               child: FoxyFlagPicker(
                 controller: vm.spellClassMask1Controller,
                 flags: SpellFlags.spellClassMaskBits,
-                title: '分类掩码1',
+                title: '分类掩码 1',
                 placeholder: 'SpellClassMask1',
               ),
             ),
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '分类掩码2',
+              label: '分类掩码 2',
               child: FoxyFlagPicker(
                 controller: vm.spellClassMask2Controller,
                 flags: SpellFlags.spellClassMaskBits,
-                title: '分类掩码2',
+                title: '分类掩码 2',
                 placeholder: 'SpellClassMask2',
               ),
             ),
@@ -1108,25 +1108,25 @@ class SpellView extends StatelessWidget {
           Expanded(child: interruptFlagsInput),
           Expanded(child: auraInterruptFlagsInput),
           Expanded(child: channelInterruptFlagsInput),
-          Expanded(child: attributesInput),
+          const Expanded(child: SizedBox()),
         ],
       ),
       Row(
         spacing: FoxySpacing.sm,
         children: [
+          Expanded(child: attributesInput),
           Expanded(child: attributesExInput),
           Expanded(child: attributesExBInput),
           Expanded(child: attributesExCInput),
-          Expanded(child: attributesExDInput),
         ],
       ),
       Row(
         spacing: FoxySpacing.sm,
         children: [
+          Expanded(child: attributesExDInput),
           Expanded(child: attributesExEInput),
           Expanded(child: attributesExFInput),
           Expanded(child: attributesExGInput),
-          const Expanded(child: SizedBox()),
         ],
       ),
     ];
@@ -1211,9 +1211,9 @@ class SpellView extends StatelessWidget {
         spacing: FoxySpacing.sm,
         children: [
           Expanded(child: casterAuraSpellInput),
+          Expanded(child: targetAuraSpellInput),
           Expanded(child: cumulativeAuraInput),
-          Expanded(child: minFactionIDInput),
-          Expanded(child: minReputationInput),
+          Expanded(child: requiredAuraVisionInput),
         ],
       ),
       Row(
@@ -1228,27 +1228,27 @@ class SpellView extends StatelessWidget {
       Row(
         spacing: FoxySpacing.sm,
         children: [
-          Expanded(child: spellPriorityInput),
-          Expanded(child: modalNextSpellInput),
-          Expanded(child: requiredAuraVisionInput),
-          Expanded(child: targetAuraSpellInput),
-        ],
-      ),
-      Row(
-        spacing: FoxySpacing.sm,
-        children: [
-          Expanded(child: stanceBarOrderInput),
           Expanded(child: shapeshiftMask0Input),
           Expanded(child: shapeshiftMask1Input),
           Expanded(child: shapeshiftExclude0Input),
+          Expanded(child: shapeshiftExclude1Input),
         ],
       ),
       Row(
         spacing: FoxySpacing.sm,
         children: [
-          Expanded(child: shapeshiftExclude1Input),
+          Expanded(child: minFactionIDInput),
+          Expanded(child: minReputationInput),
           const Expanded(child: SizedBox()),
           const Expanded(child: SizedBox()),
+        ],
+      ),
+      Row(
+        spacing: FoxySpacing.sm,
+        children: [
+          Expanded(child: spellPriorityInput),
+          Expanded(child: modalNextSpellInput),
+          Expanded(child: stanceBarOrderInput),
           const Expanded(child: SizedBox()),
         ],
       ),
@@ -1266,23 +1266,31 @@ class SpellView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxySpacing.md,
           children: [
-            FoxyFormSection(title: '基础文本', children: basicRows),
+            FoxyFormSection(title: '基本信息', children: basicRows),
             FoxyFormSection(title: '图标视觉', children: visualRows),
             FoxyFormSection(title: '分类类型', children: categoryRows),
-            FoxyFormSection(title: '施法参数', children: castingRows),
-            FoxyFormSection(title: '冷却恢复', children: recoveryRows),
-            FoxyFormSection(title: '目标', children: targetRows),
-            FoxyFormSection(title: '状态', children: stateRows),
-            FoxyFormSection(title: '需求', children: requiredRows),
+            FoxyFormSection(
+              title: '施法与冷却',
+              children: [...castingRows, ...recoveryRows],
+            ),
+            FoxyFormSection(
+              title: '目标与状态',
+              children: [...targetRows, ...stateRows],
+            ),
+            FoxyFormSection(
+              title: '施法需求',
+              children: [...requiredRows, ...equipRows],
+            ),
             FoxyFormSection(title: '能量消耗', children: powerRows),
             FoxyFormSection(title: '标志位', children: attributeFlagRows),
             FoxyFormSection(title: '触发', children: procRows),
-            _buildEffectSection('效果0', 0),
-            _buildEffectSection('效果1', 1),
-            _buildEffectSection('效果2', 2),
-            FoxyFormSection(title: '装备限制', children: equipRows),
-            FoxyFormSection(title: '图腾', children: totemRows),
-            FoxyFormSection(title: '施法材料', children: reagentRows),
+            _buildEffectSection('效果 0', 0),
+            _buildEffectSection('效果 1', 1),
+            _buildEffectSection('效果 2', 2),
+            FoxyFormSection(
+              title: '图腾与材料',
+              children: [...totemRows, ...reagentRows],
+            ),
             FoxyFormSection(title: '其他高级属性', children: otherRows),
           ],
         ),
@@ -1539,15 +1547,6 @@ class SpellView extends StatelessWidget {
               children: [
                 Expanded(
                   child: FoxyFormItem(
-                    label: '效果值倍率',
-                    child: FoxyNumberInput<double>(
-                      placeholder: 'EffectAmplitude$i',
-                      controller: amplitudeCtrl,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: FoxyFormItem(
                     label: '目标A',
                     child: FoxyEnumPicker<int>(
                       title: '$title · 目标A',
@@ -1570,6 +1569,21 @@ class SpellView extends StatelessWidget {
                 ),
                 Expanded(
                   child: FoxyFormItem(
+                    label: '半径',
+                    child: FoxyNumberInput<int>(
+                      placeholder: 'EffectRadiusIndex$i',
+                      controller: radiusCtrl,
+                    ),
+                  ),
+                ),
+                const Expanded(child: SizedBox()),
+              ],
+            ),
+            Row(
+              spacing: FoxySpacing.sm,
+              children: [
+                Expanded(
+                  child: FoxyFormItem(
                     label: _miscValueLabel(effectValue, auraValue),
                     child: _MiscValueInput(
                       title:
@@ -1580,11 +1594,6 @@ class SpellView extends StatelessWidget {
                     ),
                   ),
                 ),
-              ],
-            ),
-            Row(
-              spacing: FoxySpacing.sm,
-              children: [
                 Expanded(
                   child: FoxyFormItem(
                     label: _miscValueBLabel(effectValue, auraValue),
@@ -1597,12 +1606,19 @@ class SpellView extends StatelessWidget {
                     ),
                   ),
                 ),
+                const Expanded(child: SizedBox()),
+                const Expanded(child: SizedBox()),
+              ],
+            ),
+            Row(
+              spacing: FoxySpacing.sm,
+              children: [
                 Expanded(
                   child: FoxyFormItem(
-                    label: '半径',
-                    child: FoxyNumberInput<int>(
-                      placeholder: 'EffectRadiusIndex$i',
-                      controller: radiusCtrl,
+                    label: '效果值倍率',
+                    child: FoxyNumberInput<double>(
+                      placeholder: 'EffectAmplitude$i',
+                      controller: amplitudeCtrl,
                     ),
                   ),
                 ),
@@ -1621,6 +1637,15 @@ class SpellView extends StatelessWidget {
                     child: FoxyNumberInput<double>(
                       placeholder: 'EffectBonusCoefficient$i',
                       controller: bonusCoefCtrl,
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: FoxyFormItem(
+                    label: '连击点数',
+                    child: FoxyNumberInput<double>(
+                      placeholder: 'EffectPointsPerCombo$i',
+                      controller: comboCtrl,
                     ),
                   ),
                 ),
@@ -1649,15 +1674,7 @@ class SpellView extends StatelessWidget {
                     ),
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '连击点数',
-                    child: FoxyNumberInput<double>(
-                      placeholder: 'EffectPointsPerCombo$i',
-                      controller: comboCtrl,
-                    ),
-                  ),
-                ),
+                const Expanded(child: SizedBox()),
                 const Expanded(child: SizedBox()),
               ],
             ),

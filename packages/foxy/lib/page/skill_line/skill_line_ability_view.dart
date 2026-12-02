@@ -3,6 +3,7 @@ import 'package:foxy/entity/skill_line_ability_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/view_model/skill_line_ability_linked_list_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:foxy/widget/dialog/foxy_form_dialog.dart';
 import 'package:foxy/widget/form/foxy_number_input.dart';
 import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
@@ -173,18 +174,10 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
             ),
           ],
         ),
+        FoxyDialog.sectionTitle(context, '等级上限与点数'),
         Row(
           spacing: FoxySpacing.sm,
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '高等级上限',
-                child: FoxyNumberInput<int>(
-                  placeholder: 'TrivialSkillLineRankHigh',
-                  controller: viewModel.trivialSkillLineRankHighController,
-                ),
-              ),
-            ),
             Expanded(
               child: FoxyFormItem(
                 label: '低等级上限',
@@ -196,13 +189,14 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '角色点数0',
+                label: '高等级上限',
                 child: FoxyNumberInput<int>(
-                  placeholder: 'CharacterPoints0',
-                  controller: viewModel.characterPoints0Controller,
+                  placeholder: 'TrivialSkillLineRankHigh',
+                  controller: viewModel.trivialSkillLineRankHighController,
                 ),
               ),
             ),
+            const Expanded(child: SizedBox()),
           ],
         ),
         Row(
@@ -210,14 +204,22 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '角色点数1',
+                label: '角色点数 0',
+                child: FoxyNumberInput<int>(
+                  placeholder: 'CharacterPoints0',
+                  controller: viewModel.characterPoints0Controller,
+                ),
+              ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '角色点数 1',
                 child: FoxyNumberInput<int>(
                   placeholder: 'CharacterPoints1',
                   controller: viewModel.characterPoints1Controller,
                 ),
               ),
             ),
-            const Expanded(child: SizedBox()),
             const Expanded(child: SizedBox()),
           ],
         ),

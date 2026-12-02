@@ -221,6 +221,13 @@ class NpcTextView extends StatelessWidget {
                 ),
               ),
             ),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+        Row(
+          spacing: FoxySpacing.sm,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '文本 0',
@@ -235,12 +242,6 @@ class NpcTextView extends StatelessWidget {
                 ),
               ),
             ),
-          ],
-        ),
-        Row(
-          spacing: FoxySpacing.sm,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '文本 1',
@@ -255,6 +256,13 @@ class NpcTextView extends StatelessWidget {
                 ),
               ),
             ),
+            const Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+        Row(
+          spacing: FoxySpacing.sm,
+          children: [
             Expanded(
               child: _delayField('延迟 1', 'em${index}_0', delay0Controller),
             ),
@@ -264,20 +272,21 @@ class NpcTextView extends StatelessWidget {
             Expanded(
               child: _delayField('延迟 2', 'em${index}_2', delay1Controller),
             ),
+            Expanded(
+              child: _emoteField('表情 2', 'em${index}_3', emote1Controller),
+            ),
           ],
         ),
         Row(
           spacing: FoxySpacing.sm,
           children: [
             Expanded(
-              child: _emoteField('表情 2', 'em${index}_3', emote1Controller),
-            ),
-            Expanded(
               child: _delayField('延迟 3', 'em${index}_4', delay2Controller),
             ),
             Expanded(
               child: _emoteField('表情 3', 'em${index}_5', emote2Controller),
             ),
+            const Expanded(child: SizedBox()),
             const Expanded(child: SizedBox()),
           ],
         ),

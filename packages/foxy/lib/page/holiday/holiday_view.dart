@@ -145,7 +145,7 @@ class HolidayView extends StatelessWidget {
 
   Widget _buildCalendarFlagsSection() {
     return FoxyFormSection(
-      title: '日历标志（0–9）',
+      title: '日历标志',
       children: [
         _intRow([
           ('标志 0', 'CalendarFlags0', viewModel.calendarFlags0Controller),
@@ -169,7 +169,7 @@ class HolidayView extends StatelessWidget {
 
   Widget _buildDateSection() {
     return FoxyFormSection(
-      title: '触发日期编码（Date 0–25）',
+      title: '触发日期编码',
       children: [
         _intRow([
           ('日期 0', 'Date0', viewModel.date0Controller),
@@ -217,7 +217,7 @@ class HolidayView extends StatelessWidget {
 
   Widget _buildDurationSection() {
     return FoxyFormSection(
-      title: '阶段持续小时（Duration 0–9）',
+      title: '阶段持续小时',
       children: [
         _intRow([
           ('时长 0', 'Duration0', viewModel.duration0Controller),

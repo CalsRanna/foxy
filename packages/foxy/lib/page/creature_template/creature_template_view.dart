@@ -384,17 +384,17 @@ class CreatureTemplateView extends StatelessWidget {
       Row(
         spacing: FoxySpacing.sm,
         children: [
-          Expanded(child: damageSchoolInput),
-          Expanded(child: damageModifierInput),
-          Expanded(child: armorModifierInput),
           Expanded(child: healthModifierInput),
+          Expanded(child: manaModifierInput),
+          Expanded(child: armorModifierInput),
+          Expanded(child: experienceModifierInput),
         ],
       ),
       Row(
         spacing: FoxySpacing.sm,
         children: [
-          Expanded(child: manaModifierInput),
-          Expanded(child: experienceModifierInput),
+          Expanded(child: damageSchoolInput),
+          Expanded(child: damageModifierInput),
           Expanded(child: baseAttackTimeInput),
           Expanded(child: baseVarianceInput),
         ],
@@ -607,16 +607,16 @@ class CreatureTemplateView extends StatelessWidget {
         children: [
           Expanded(child: minGoldInput),
           Expanded(child: maxGoldInput),
-          Expanded(child: lootInput),
-          Expanded(child: pickpocketLootInput),
+          const Expanded(child: SizedBox()),
+          const Expanded(child: SizedBox()),
         ],
       ),
       Row(
         spacing: FoxySpacing.sm,
         children: [
+          Expanded(child: lootInput),
+          Expanded(child: pickpocketLootInput),
           Expanded(child: skinLootInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
           const Expanded(child: SizedBox()),
         ],
       ),
@@ -629,17 +629,26 @@ class CreatureTemplateView extends StatelessWidget {
         children: [
           Expanded(child: killCredit1Input),
           Expanded(child: killCredit2input),
-          Expanded(child: difficultyEntry1Input),
-          Expanded(child: difficultyEntry2Input),
+          const Expanded(child: SizedBox()),
+          const Expanded(child: SizedBox()),
         ],
       ),
       Row(
         spacing: FoxySpacing.sm,
         children: [
+          Expanded(child: difficultyEntry1Input),
+          Expanded(child: difficultyEntry2Input),
           Expanded(child: difficultyEntry3Input),
+          const Expanded(child: SizedBox()),
+        ],
+      ),
+      Row(
+        spacing: FoxySpacing.sm,
+        children: [
           Expanded(child: aiNameInput),
           Expanded(child: scriptNameInput),
           Expanded(child: verifiedBuildInput),
+          const Expanded(child: SizedBox()),
         ],
       ),
     ];

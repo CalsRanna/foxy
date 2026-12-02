@@ -175,7 +175,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '注解',
+                label: '备注',
                 child: FoxyStringInput(
                   controller: viewModel.commentController,
                   placeholder: 'Comment',

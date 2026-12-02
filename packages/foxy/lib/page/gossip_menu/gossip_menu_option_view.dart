@@ -3,6 +3,7 @@ import 'package:foxy/entity/gossip_menu_option_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/view_model/gossip_menu_option_linked_list_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:foxy/widget/dialog/foxy_form_dialog.dart';
 import 'package:foxy/widget/form/foxy_number_input.dart';
 import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
@@ -163,6 +164,21 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
             ),
             Expanded(
               child: FoxyFormItem(
+                label: '所需铜币',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.boxMoneyController,
+                  placeholder: 'BoxMoney',
+                ),
+              ),
+            ),
+          ],
+        ),
+        FoxyDialog.sectionTitle(context, '选项与确认文本'),
+        Row(
+          spacing: FoxySpacing.sm,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
                 label: '选项文本',
                 child: FoxyLocalePicker(
                   entry: viewModel.selectedKey.value?.menuId,
@@ -175,11 +191,6 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
                 ),
               ),
             ),
-          ],
-        ),
-        Row(
-          spacing: FoxySpacing.sm,
-          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '选项广播文本',
@@ -190,15 +201,12 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
                 ),
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '验证版本',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.verifiedBuildController,
-                  placeholder: 'VerifiedBuild',
-                ),
-              ),
-            ),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+        Row(
+          spacing: FoxySpacing.sm,
+          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '确认文本',
@@ -212,11 +220,6 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
                 ),
               ),
             ),
-          ],
-        ),
-        Row(
-          spacing: FoxySpacing.sm,
-          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '确认广播文本',
@@ -227,15 +230,22 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
                 ),
               ),
             ),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+        Row(
+          spacing: FoxySpacing.sm,
+          children: [
             Expanded(
               child: FoxyFormItem(
-                label: '所需铜币',
+                label: '验证版本',
                 child: FoxyNumberInput<int>(
-                  controller: viewModel.boxMoneyController,
-                  placeholder: 'BoxMoney',
+                  controller: viewModel.verifiedBuildController,
+                  placeholder: 'VerifiedBuild',
                 ),
               ),
             ),
+            const Expanded(child: SizedBox()),
             const Expanded(child: SizedBox()),
           ],
         ),

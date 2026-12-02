@@ -36,7 +36,7 @@ class ReferenceLootTemplateView extends StatelessWidget {
 
   Widget _buildBody(BuildContext context) {
     final entryInput = FoxyFormItem(
-      label: 'Entry',
+      label: '掉落模板 ID',
       child: FoxyNumberInput<int>(
         placeholder: 'Entry',
         controller: viewModel.entryController,

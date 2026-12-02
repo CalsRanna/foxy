@@ -29,12 +29,7 @@ class ItemSetView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxySpacing.md,
-          children: [
-            _buildBasicInfo(),
-            _buildNameText(),
-            _buildItemIds(),
-            _buildSetEffects(),
-          ],
+          children: [_buildBasicInfo(), _buildItemIds(), _buildSetEffects()],
         ),
       ),
     );
@@ -58,6 +53,24 @@ class ItemSetView extends StatelessWidget {
             ),
             Expanded(
               child: FoxyFormItem(
+                label: '名称',
+                child: SignalBuilder(
+                  builder: (_) {
+                    final id = viewModel.persistedKey.value;
+                    return FoxyLocalePicker(
+                      entry: id,
+                      controller: viewModel.nameLangZhCNController,
+                      title: '套装名称本地化',
+                      placeholder: 'Name_lang_zhCN',
+                      delegate: FoxyLocalePickerDelegates.dbcItemSetName,
+                      onSaved: viewModel.applyNameLocales,
+                    );
+                  },
+                ),
+              ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
                 label: '需求技能',
                 child: FoxyEntityPicker(
                   delegate: FoxyEntityPickerDelegates.skillLine,
@@ -75,7 +88,6 @@ class ItemSetView extends StatelessWidget {
                 ),
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],
@@ -89,77 +101,43 @@ class ItemSetView extends StatelessWidget {
         Row(
           spacing: FoxySpacing.sm,
           children: [
-            _itemField('物品0', 'ItemID0', viewModel.itemId0Controller),
-            _itemField('物品1', 'ItemID1', viewModel.itemId1Controller),
-            _itemField('物品2', 'ItemID2', viewModel.itemId2Controller),
-            _itemField('物品3', 'ItemID3', viewModel.itemId3Controller),
+            _itemField('物品 0', 'ItemID0', viewModel.itemId0Controller),
+            _itemField('物品 1', 'ItemID1', viewModel.itemId1Controller),
+            _itemField('物品 2', 'ItemID2', viewModel.itemId2Controller),
+            _itemField('物品 3', 'ItemID3', viewModel.itemId3Controller),
           ],
         ),
         Row(
           spacing: FoxySpacing.sm,
           children: [
-            _itemField('物品4', 'ItemID4', viewModel.itemId4Controller),
-            _itemField('物品5', 'ItemID5', viewModel.itemId5Controller),
-            _itemField('物品6', 'ItemID6', viewModel.itemId6Controller),
-            _itemField('物品7', 'ItemID7', viewModel.itemId7Controller),
+            _itemField('物品 4', 'ItemID4', viewModel.itemId4Controller),
+            _itemField('物品 5', 'ItemID5', viewModel.itemId5Controller),
+            _itemField('物品 6', 'ItemID6', viewModel.itemId6Controller),
+            _itemField('物品 7', 'ItemID7', viewModel.itemId7Controller),
           ],
         ),
         Row(
           spacing: FoxySpacing.sm,
           children: [
-            _itemField('物品8', 'ItemID8', viewModel.itemId8Controller),
-            _itemField('物品9', 'ItemID9', viewModel.itemId9Controller),
-            _itemField('物品10', 'ItemID10', viewModel.itemId10Controller),
-            _itemField('物品11', 'ItemID11', viewModel.itemId11Controller),
+            _itemField('物品 8', 'ItemID8', viewModel.itemId8Controller),
+            _itemField('物品 9', 'ItemID9', viewModel.itemId9Controller),
+            _itemField('物品 10', 'ItemID10', viewModel.itemId10Controller),
+            _itemField('物品 11', 'ItemID11', viewModel.itemId11Controller),
           ],
         ),
         Row(
           spacing: FoxySpacing.sm,
           children: [
-            _itemField('物品12', 'ItemID12', viewModel.itemId12Controller),
-            _itemField('物品13', 'ItemID13', viewModel.itemId13Controller),
-            _itemField('物品14', 'ItemID14', viewModel.itemId14Controller),
-            _itemField('物品15', 'ItemID15', viewModel.itemId15Controller),
+            _itemField('物品 12', 'ItemID12', viewModel.itemId12Controller),
+            _itemField('物品 13', 'ItemID13', viewModel.itemId13Controller),
+            _itemField('物品 14', 'ItemID14', viewModel.itemId14Controller),
+            _itemField('物品 15', 'ItemID15', viewModel.itemId15Controller),
           ],
         ),
         Row(
           spacing: FoxySpacing.sm,
           children: [
-            _itemField('物品16', 'ItemID16', viewModel.itemId16Controller),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _buildNameText() {
-    return FoxyFormSection(
-      title: '名称文本',
-      children: [
-        Row(
-          spacing: FoxySpacing.sm,
-          children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '名称',
-                child: SignalBuilder(
-                  builder: (_) {
-                    final id = viewModel.persistedKey.value;
-                    return FoxyLocalePicker(
-                      entry: id,
-                      controller: viewModel.nameLangZhCNController,
-                      title: '套装名称本地化',
-                      placeholder: 'Name_lang_zhCN',
-                      delegate: FoxyLocalePickerDelegates.dbcItemSetName,
-                      onSaved: viewModel.applyNameLocales,
-                    );
-                  },
-                ),
-              ),
-            ),
+            _itemField('物品 16', 'ItemID16', viewModel.itemId16Controller),
             const Expanded(child: SizedBox()),
             const Expanded(child: SizedBox()),
             const Expanded(child: SizedBox()),
@@ -176,15 +154,15 @@ class ItemSetView extends StatelessWidget {
         Row(
           spacing: FoxySpacing.sm,
           children: [
-            _spellField('法术0', 'SetSpellID0', viewModel.setSpellId0Controller),
+            _spellField('法术 0', 'SetSpellID0', viewModel.setSpellId0Controller),
             _thresholdField(
-              '触发件数0',
+              '触发件数 0',
               'SetThreshold0',
               viewModel.setThreshold0Controller,
             ),
-            _spellField('法术1', 'SetSpellID1', viewModel.setSpellId1Controller),
+            _spellField('法术 1', 'SetSpellID1', viewModel.setSpellId1Controller),
             _thresholdField(
-              '触发件数1',
+              '触发件数 1',
               'SetThreshold1',
               viewModel.setThreshold1Controller,
             ),
@@ -193,15 +171,15 @@ class ItemSetView extends StatelessWidget {
         Row(
           spacing: FoxySpacing.sm,
           children: [
-            _spellField('法术2', 'SetSpellID2', viewModel.setSpellId2Controller),
+            _spellField('法术 2', 'SetSpellID2', viewModel.setSpellId2Controller),
             _thresholdField(
-              '触发件数2',
+              '触发件数 2',
               'SetThreshold2',
               viewModel.setThreshold2Controller,
             ),
-            _spellField('法术3', 'SetSpellID3', viewModel.setSpellId3Controller),
+            _spellField('法术 3', 'SetSpellID3', viewModel.setSpellId3Controller),
             _thresholdField(
-              '触发件数3',
+              '触发件数 3',
               'SetThreshold3',
               viewModel.setThreshold3Controller,
             ),
@@ -210,15 +188,15 @@ class ItemSetView extends StatelessWidget {
         Row(
           spacing: FoxySpacing.sm,
           children: [
-            _spellField('法术4', 'SetSpellID4', viewModel.setSpellId4Controller),
+            _spellField('法术 4', 'SetSpellID4', viewModel.setSpellId4Controller),
             _thresholdField(
-              '触发件数4',
+              '触发件数 4',
               'SetThreshold4',
               viewModel.setThreshold4Controller,
             ),
-            _spellField('法术5', 'SetSpellID5', viewModel.setSpellId5Controller),
+            _spellField('法术 5', 'SetSpellID5', viewModel.setSpellId5Controller),
             _thresholdField(
-              '触发件数5',
+              '触发件数 5',
               'SetThreshold5',
               viewModel.setThreshold5Controller,
             ),
@@ -227,15 +205,15 @@ class ItemSetView extends StatelessWidget {
         Row(
           spacing: FoxySpacing.sm,
           children: [
-            _spellField('法术6', 'SetSpellID6', viewModel.setSpellId6Controller),
+            _spellField('法术 6', 'SetSpellID6', viewModel.setSpellId6Controller),
             _thresholdField(
-              '触发件数6',
+              '触发件数 6',
               'SetThreshold6',
               viewModel.setThreshold6Controller,
             ),
-            _spellField('法术7', 'SetSpellID7', viewModel.setSpellId7Controller),
+            _spellField('法术 7', 'SetSpellID7', viewModel.setSpellId7Controller),
             _thresholdField(
-              '触发件数7',
+              '触发件数 7',
               'SetThreshold7',
               viewModel.setThreshold7Controller,
             ),

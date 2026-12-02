@@ -3,6 +3,7 @@ import 'package:foxy/entity/achievement_criteria_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/view_model/achievement_criteria_linked_list_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:foxy/widget/dialog/foxy_form_dialog.dart';
 import 'package:foxy/widget/form/foxy_number_input.dart';
 import 'package:foxy/widget/picker/delegate/foxy_locale_picker_delegates.dart';
@@ -168,6 +169,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
             ),
           ],
         ),
+        FoxyDialog.sectionTitle(context, '事件与计时'),
         Row(
           spacing: FoxySpacing.sm,
           children: [
@@ -189,6 +191,12 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
                 ),
               ),
             ),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+        Row(
+          spacing: FoxySpacing.sm,
+          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '失败事件',
@@ -198,11 +206,6 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
                 ),
               ),
             ),
-          ],
-        ),
-        Row(
-          spacing: FoxySpacing.sm,
-          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '失败资源',
@@ -212,6 +215,12 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
                 ),
               ),
             ),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+        Row(
+          spacing: FoxySpacing.sm,
+          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '计时事件',
@@ -230,11 +239,6 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
                 ),
               ),
             ),
-          ],
-        ),
-        Row(
-          spacing: FoxySpacing.sm,
-          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '计时时长',
@@ -244,8 +248,6 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
                 ),
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

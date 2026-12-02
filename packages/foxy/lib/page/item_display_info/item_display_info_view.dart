@@ -135,22 +135,22 @@ class ItemDisplayInfoView extends StatelessWidget {
               'GeosetGroup2',
               viewModel.geosetGroup2Controller,
             ),
-            _intField(
-              '头盔可见男',
-              'HelmetGeosetVisID0',
-              viewModel.helmetGeosetVisId0Controller,
-            ),
+            const Expanded(child: SizedBox()),
           ],
         ),
         Row(
           spacing: FoxySpacing.sm,
           children: [
             _intField(
+              '头盔可见男',
+              'HelmetGeosetVisID0',
+              viewModel.helmetGeosetVisId0Controller,
+            ),
+            _intField(
               '头盔可见女',
               'HelmetGeosetVisID1',
               viewModel.helmetGeosetVisId1Controller,
             ),
-            const Expanded(child: SizedBox()),
             const Expanded(child: SizedBox()),
             const Expanded(child: SizedBox()),
           ],

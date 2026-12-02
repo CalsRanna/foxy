@@ -69,7 +69,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '法术ID',
+                label: '法术 ID',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.spellController,
                   placeholder: 'spell',
@@ -88,6 +88,22 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
             ),
             Expanded(
               child: FoxyFormItem(
+                label: '自动施放',
+                child: FoxyEnumPicker<int>(
+                  title: '自动施放',
+                  controller: viewModel.autocastController,
+                  options: CreatureEnums.booleanOptions,
+                  placeholder: 'autocast',
+                ),
+              ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: FoxySpacing.sm,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
                 label: '开始任务',
                 child: FoxyEntityPicker(
                   delegate: FoxyEntityPickerDelegates.questTemplate,
@@ -96,6 +112,18 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
                 ),
               ),
             ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '开始任务掩码',
+                child: FoxyFlagPicker(
+                  controller: viewModel.questStartStatusController,
+                  flags: SpellFlags.spellAreaQuestStatusOptions,
+                  title: '开始任务状态',
+                  placeholder: 'quest_start_status',
+                ),
+              ),
+            ),
+            const Expanded(child: SizedBox()),
           ],
         ),
         Row(
@@ -113,17 +141,6 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '开始任务掩码',
-                child: FoxyFlagPicker(
-                  controller: viewModel.questStartStatusController,
-                  flags: SpellFlags.spellAreaQuestStatusOptions,
-                  title: '开始任务状态',
-                  placeholder: 'quest_start_status',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
                 label: '结束任务掩码',
                 child: FoxyFlagPicker(
                   controller: viewModel.questEndStatusController,
@@ -133,6 +150,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
                 ),
               ),
             ),
+            const Expanded(child: SizedBox()),
           ],
         ),
         Row(
@@ -169,24 +187,6 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
                 ),
               ),
             ),
-          ],
-        ),
-        Row(
-          spacing: FoxySpacing.sm,
-          children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '自动施放',
-                child: FoxyEnumPicker<int>(
-                  title: '自动施放',
-                  controller: viewModel.autocastController,
-                  options: CreatureEnums.booleanOptions,
-                  placeholder: 'autocast',
-                ),
-              ),
-            ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

@@ -177,7 +177,7 @@ class DbcFactionView extends StatelessWidget {
 
   Widget _buildReputationSection() {
     return FoxyFormSection(
-      title: '初始声望配置（0–3）',
+      title: '初始声望配置',
       children: [
         _reputationRow(
           0,

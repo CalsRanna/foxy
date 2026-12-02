@@ -101,6 +101,15 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
           children: [
             Expanded(
               child: FoxyFormItem(
+                label: '需要等级',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.reqLevelController,
+                  placeholder: 'ReqLevel',
+                ),
+              ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
                 label: '需要专业技能',
                 child: FoxyEntityPicker(
                   delegate: FoxyEntityPickerDelegates.skillLine,
@@ -118,6 +127,11 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
                 ),
               ),
             ),
+          ],
+        ),
+        Row(
+          spacing: FoxySpacing.sm,
+          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '前置技能 1',
@@ -128,11 +142,6 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
                 ),
               ),
             ),
-          ],
-        ),
-        Row(
-          spacing: FoxySpacing.sm,
-          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '前置技能 2',
@@ -150,15 +159,6 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
                   delegate: FoxyEntityPickerDelegates.spell,
                   controller: viewModel.reqAbility3Controller,
                   placeholder: 'ReqAbility3',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '需要等级',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.reqLevelController,
-                  placeholder: 'ReqLevel',
                 ),
               ),
             ),

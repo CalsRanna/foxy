@@ -187,26 +187,13 @@ class ItemExtendedCostView extends StatelessWidget {
       ),
     ];
 
-    /// 3. Arena requirements
-    final ratingRows = [
+    /// 3. Arena requirements & purchase group
+    final requirementRows = [
       Row(
         spacing: FoxySpacing.sm,
         children: [
           Expanded(child: requiredArenaRatingInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
-    ];
-
-    /// 4. Purchase groups
-    final purchaseGroupRows = [
-      Row(
-        spacing: FoxySpacing.sm,
-        children: [
           Expanded(child: itemPurchaseGroupInput),
-          const Expanded(child: SizedBox()),
           const Expanded(child: SizedBox()),
           const Expanded(child: SizedBox()),
         ],
@@ -227,8 +214,7 @@ class ItemExtendedCostView extends StatelessWidget {
           children: [
             FoxyFormSection(title: '基本信息', children: basicRows),
             FoxyFormSection(title: '所需物品', children: itemRows),
-            FoxyFormSection(title: '评分需求', children: ratingRows),
-            FoxyFormSection(title: '购买组', children: purchaseGroupRows),
+            FoxyFormSection(title: '限制与购买组', children: requirementRows),
           ],
         ),
       ),

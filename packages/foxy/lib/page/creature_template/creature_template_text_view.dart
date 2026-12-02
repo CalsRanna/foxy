@@ -3,6 +3,7 @@ import 'package:foxy/entity/creature_text_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/view_model/creature_text_linked_list_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:foxy/widget/dialog/foxy_form_dialog.dart';
 import 'package:foxy/widget/form/foxy_number_input.dart';
 import 'package:foxy/widget/form/foxy_string_input.dart';
@@ -133,6 +134,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
             ),
           ],
         ),
+        FoxyDialog.sectionTitle(context, '文本与表现'),
         Row(
           spacing: FoxySpacing.sm,
           children: [

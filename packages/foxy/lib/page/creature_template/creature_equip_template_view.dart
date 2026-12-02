@@ -72,7 +72,7 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '生物ID',
+                label: '生物 ID',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.creatureIDController,
                   placeholder: 'CreatureID',
@@ -81,13 +81,27 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '模板ID',
+                label: '模板 ID',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.idController,
                   placeholder: 'ID',
                 ),
               ),
             ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '验证版本',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.verifiedBuildController,
+                  placeholder: 'VerifiedBuild',
+                ),
+              ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: FoxySpacing.sm,
+          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '主手武器',
@@ -98,11 +112,6 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
                 ),
               ),
             ),
-          ],
-        ),
-        Row(
-          spacing: FoxySpacing.sm,
-          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '副手武器',
@@ -120,15 +129,6 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
                   delegate: FoxyEntityPickerDelegates.handEquippableDbcItem,
                   controller: viewModel.itemID3Controller,
                   placeholder: 'ItemID3',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '验证版本',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.verifiedBuildController,
-                  placeholder: 'VerifiedBuild',
                 ),
               ),
             ),

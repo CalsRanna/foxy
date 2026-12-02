@@ -148,59 +148,40 @@ class SkillLineView extends StatelessWidget {
                   spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: idInput),
+                    Expanded(child: displayNameInput),
                     Expanded(child: categoryIdInput),
-                    Expanded(child: skillCostsIdInput),
                     Expanded(child: spellIconIdInput),
                   ],
                 ),
                 Row(
                   spacing: FoxySpacing.sm,
                   children: [
+                    Expanded(child: skillCostsIdInput),
                     Expanded(child: canLinkInput),
                     const Expanded(child: SizedBox()),
                     const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
                   ],
                 ),
               ],
             ),
             FoxyFormSection(
-              title: '名称本地化',
-              children: [
-                Row(
-                  spacing: FoxySpacing.sm,
-                  children: [
-                    Expanded(child: displayNameInput),
-                    Expanded(child: displayNameLangFlagsInput),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                  ],
-                ),
-              ],
-            ),
-            FoxyFormSection(
-              title: '描述本地化',
+              title: '本地化文本',
               children: [
                 Row(
                   spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: descriptionInput),
-                    Expanded(child: descriptionLangFlagsInput),
+                    Expanded(child: alternateVerbInput),
                     const Expanded(child: SizedBox()),
                     const Expanded(child: SizedBox()),
                   ],
                 ),
-              ],
-            ),
-            FoxyFormSection(
-              title: '备选动词本地化',
-              children: [
                 Row(
                   spacing: FoxySpacing.sm,
                   children: [
-                    Expanded(child: alternateVerbInput),
+                    Expanded(child: displayNameLangFlagsInput),
+                    Expanded(child: descriptionLangFlagsInput),
                     Expanded(child: alternateVerbLangFlagsInput),
-                    const Expanded(child: SizedBox()),
                     const Expanded(child: SizedBox()),
                   ],
                 ),

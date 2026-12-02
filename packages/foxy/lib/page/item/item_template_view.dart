@@ -374,21 +374,21 @@ class ItemTemplateView extends StatelessWidget {
           Expanded(child: buyPriceInput),
           Expanded(child: sellPriceInput),
           Expanded(child: buyCountInput),
-          Expanded(child: maxcountInput),
+          const Expanded(child: SizedBox()),
         ],
       ),
       Row(
         spacing: FoxySpacing.sm,
         children: [
           Expanded(child: stackableInput),
-          const Expanded(child: SizedBox()),
+          Expanded(child: maxcountInput),
           const Expanded(child: SizedBox()),
           const Expanded(child: SizedBox()),
         ],
       ),
     ];
 
-    final containerRows = [
+    final containerMiscRows = [
       Row(
         spacing: FoxySpacing.sm,
         children: [
@@ -398,9 +398,6 @@ class ItemTemplateView extends StatelessWidget {
           const Expanded(child: SizedBox()),
         ],
       ),
-    ];
-
-    final miscRows2 = [
       Row(
         spacing: FoxySpacing.sm,
         children: [
@@ -503,46 +500,46 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
     final dmgType1Input = FoxyFormItem(
-      label: '伤害类型1',
+      label: '伤害类型 1',
       child: FoxyEnumPicker<int>(
-        title: '伤害类型1',
+        title: '伤害类型 1',
         controller: viewModel.dmgType1Controller,
         options: CreatureEnums.damageSchoolOptions,
         placeholder: 'dmg_type1',
       ),
     );
     final dmgMin1Input = FoxyFormItem(
-      label: '最小伤害1',
+      label: '最小伤害 1',
       child: FoxyNumberInput<double>(
         placeholder: 'dmg_min1',
         controller: viewModel.dmgMin1Controller,
       ),
     );
     final dmgMax1Input = FoxyFormItem(
-      label: '最大伤害1',
+      label: '最大伤害 1',
       child: FoxyNumberInput<double>(
         placeholder: 'dmg_max1',
         controller: viewModel.dmgMax1Controller,
       ),
     );
     final dmgType2Input = FoxyFormItem(
-      label: '伤害类型2',
+      label: '伤害类型 2',
       child: FoxyEnumPicker<int>(
-        title: '伤害类型2',
+        title: '伤害类型 2',
         controller: viewModel.dmgType2Controller,
         options: CreatureEnums.damageSchoolOptions,
         placeholder: 'dmg_type2',
       ),
     );
     final dmgMin2Input = FoxyFormItem(
-      label: '最小伤害2',
+      label: '最小伤害 2',
       child: FoxyNumberInput<double>(
         placeholder: 'dmg_min2',
         controller: viewModel.dmgMin2Controller,
       ),
     );
     final dmgMax2Input = FoxyFormItem(
-      label: '最大伤害2',
+      label: '最大伤害 2',
       child: FoxyNumberInput<double>(
         placeholder: 'dmg_max2',
         controller: viewModel.dmgMax2Controller,
@@ -567,28 +564,37 @@ class ItemTemplateView extends StatelessWidget {
       Row(
         spacing: FoxySpacing.sm,
         children: [
-          Expanded(child: delayInput),
-          Expanded(child: rangedModRangeInput),
-          Expanded(child: armorDamageModifierInput),
-          Expanded(child: ammoTypeInput),
-        ],
-      ),
-      Row(
-        spacing: FoxySpacing.sm,
-        children: [
           Expanded(child: dmgType1Input),
           Expanded(child: dmgMin1Input),
           Expanded(child: dmgMax1Input),
-          Expanded(child: dmgType2Input),
+          const Expanded(child: SizedBox()),
         ],
       ),
       Row(
         spacing: FoxySpacing.sm,
         children: [
+          Expanded(child: dmgType2Input),
           Expanded(child: dmgMin2Input),
           Expanded(child: dmgMax2Input),
+          const Expanded(child: SizedBox()),
+        ],
+      ),
+      Row(
+        spacing: FoxySpacing.sm,
+        children: [
+          Expanded(child: delayInput),
+          Expanded(child: ammoTypeInput),
+          Expanded(child: rangedModRangeInput),
+          const Expanded(child: SizedBox()),
+        ],
+      ),
+      Row(
+        spacing: FoxySpacing.sm,
+        children: [
           Expanded(child: armorInput),
           Expanded(child: blockInput),
+          Expanded(child: armorDamageModifierInput),
+          const Expanded(child: SizedBox()),
         ],
       ),
     ];
@@ -873,48 +879,48 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
     final socketColor1Input = FoxyFormItem(
-      label: '插槽颜色1',
+      label: '插槽颜色 1',
       child: FoxyFlagPicker(
         controller: viewModel.socketColor1Controller,
         flags: ItemFlags.itemSocketColorFlagOptions,
-        title: '插槽颜色1',
+        title: '插槽颜色 1',
         placeholder: 'socketColor_1',
       ),
     );
     final socketColor2Input = FoxyFormItem(
-      label: '插槽颜色2',
+      label: '插槽颜色 2',
       child: FoxyFlagPicker(
         controller: viewModel.socketColor2Controller,
         flags: ItemFlags.itemSocketColorFlagOptions,
-        title: '插槽颜色2',
+        title: '插槽颜色 2',
         placeholder: 'socketColor_2',
       ),
     );
     final socketColor3Input = FoxyFormItem(
-      label: '插槽颜色3',
+      label: '插槽颜色 3',
       child: FoxyFlagPicker(
         controller: viewModel.socketColor3Controller,
         flags: ItemFlags.itemSocketColorFlagOptions,
-        title: '插槽颜色3',
+        title: '插槽颜色 3',
         placeholder: 'socketColor_3',
       ),
     );
     final socketContent1Input = FoxyFormItem(
-      label: '插槽内容1',
+      label: '插槽内容 1',
       child: FoxyNumberInput<int>(
         placeholder: 'socketContent_1',
         controller: viewModel.socketContent1Controller,
       ),
     );
     final socketContent2Input = FoxyFormItem(
-      label: '插槽内容2',
+      label: '插槽内容 2',
       child: FoxyNumberInput<int>(
         placeholder: 'socketContent_2',
         controller: viewModel.socketContent2Controller,
       ),
     );
     final socketContent3Input = FoxyFormItem(
-      label: '插槽内容3',
+      label: '插槽内容 3',
       child: FoxyNumberInput<int>(
         placeholder: 'socketContent_3',
         controller: viewModel.socketContent3Controller,
@@ -927,17 +933,26 @@ class ItemTemplateView extends StatelessWidget {
         children: [
           Expanded(child: gemPropertiesInput),
           Expanded(child: socketBonusInput),
-          Expanded(child: socketColor1Input),
-          Expanded(child: socketColor2Input),
+          const Expanded(child: SizedBox()),
+          const Expanded(child: SizedBox()),
         ],
       ),
       Row(
         spacing: FoxySpacing.sm,
         children: [
+          Expanded(child: socketColor1Input),
+          Expanded(child: socketColor2Input),
           Expanded(child: socketColor3Input),
+          const Expanded(child: SizedBox()),
+        ],
+      ),
+      Row(
+        spacing: FoxySpacing.sm,
+        children: [
           Expanded(child: socketContent1Input),
           Expanded(child: socketContent2Input),
           Expanded(child: socketContent3Input),
+          const Expanded(child: SizedBox()),
         ],
       ),
     ];
@@ -984,7 +999,7 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
 
-    final pageContentRows = [
+    final pageScriptRows = [
       Row(
         spacing: FoxySpacing.sm,
         children: [
@@ -994,9 +1009,6 @@ class ItemTemplateView extends StatelessWidget {
           const Expanded(child: SizedBox()),
         ],
       ),
-    ];
-
-    final scriptRows = [
       Row(
         spacing: FoxySpacing.sm,
         children: [
@@ -1023,14 +1035,13 @@ class ItemTemplateView extends StatelessWidget {
             FoxyFormSection(title: '基本信息', children: basicRows),
             FoxyFormSection(title: '套装与随机', children: setRows),
             FoxyFormSection(title: '价格与数量', children: pricingRows),
-            FoxyFormSection(title: '容器', children: containerRows),
-            FoxyFormSection(title: '杂项', children: miscRows2),
+            FoxyFormSection(title: '容器与杂项', children: containerMiscRows),
             FoxyFormSection(title: '标识', children: flagsRows),
-            FoxyFormSection(title: '伤害/护甲', children: damageArmorRows),
-            FoxyFormSection(title: '缩放属性', children: scalingRows),
+            FoxyFormSection(title: '伤害与护甲', children: damageArmorRows),
             FoxyFormSection(
-              title: '属性',
+              title: '属性与缩放',
               children: [
+                ...scalingRows,
                 _buildStatRow(
                   firstNumber: 1,
                   firstTypeController: viewModel.statType1Controller,
@@ -1135,9 +1146,8 @@ class ItemTemplateView extends StatelessWidget {
               ],
             ),
             FoxyFormSection(title: '需求', children: requirementRows),
-            FoxyFormSection(title: '插槽/宝石', children: socketGemRows),
-            FoxyFormSection(title: '书本内容', children: pageContentRows),
-            FoxyFormSection(title: '脚本', children: scriptRows),
+            FoxyFormSection(title: '插槽与宝石', children: socketGemRows),
+            FoxyFormSection(title: '书本与脚本', children: pageScriptRows),
             // Save/cancel buttons
           ],
         ),
@@ -1161,7 +1171,7 @@ class ItemTemplateView extends StatelessWidget {
         children: [
           Expanded(
             child: FoxyFormItem(
-              label: '法术$number',
+              label: '法术 $number',
               child: FoxyEntityPicker(
                 delegate: FoxyEntityPickerDelegates.spell,
                 controller: idController,
@@ -1249,9 +1259,9 @@ class ItemTemplateView extends StatelessWidget {
       children: [
         Expanded(
           child: FoxyFormItem(
-            label: '属性类型$firstNumber',
+            label: '属性类型 $firstNumber',
             child: FoxyEnumPicker<int>(
-              title: '属性类型$firstNumber',
+              title: '属性类型 $firstNumber',
               controller: firstTypeController,
               options: ItemEnums.itemStatTypeOptions,
               placeholder: 'stat_type$firstNumber',
@@ -1260,7 +1270,7 @@ class ItemTemplateView extends StatelessWidget {
         ),
         Expanded(
           child: FoxyFormItem(
-            label: '属性值$firstNumber',
+            label: '属性值 $firstNumber',
             child: FoxyNumberInput<int>(
               placeholder: 'stat_value$firstNumber',
               controller: firstValueController,
@@ -1269,9 +1279,9 @@ class ItemTemplateView extends StatelessWidget {
         ),
         Expanded(
           child: FoxyFormItem(
-            label: '属性类型$secondNumber',
+            label: '属性类型 $secondNumber',
             child: FoxyEnumPicker<int>(
-              title: '属性类型$secondNumber',
+              title: '属性类型 $secondNumber',
               controller: secondTypeController,
               options: ItemEnums.itemStatTypeOptions,
               placeholder: 'stat_type$secondNumber',
@@ -1280,7 +1290,7 @@ class ItemTemplateView extends StatelessWidget {
         ),
         Expanded(
           child: FoxyFormItem(
-            label: '属性值$secondNumber',
+            label: '属性值 $secondNumber',
             child: FoxyNumberInput<int>(
               placeholder: 'stat_value$secondNumber',
               controller: secondValueController,

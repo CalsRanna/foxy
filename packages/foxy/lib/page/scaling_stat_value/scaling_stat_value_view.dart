@@ -253,16 +253,16 @@ class ScalingStatValueView extends StatelessWidget {
                 Row(
                   spacing: FoxySpacing.sm,
                   children: [
-                    Expanded(child: clothCloakArmorInput),
                     Expanded(child: clothChestArmorInput),
                     Expanded(child: leatherChestArmorInput),
                     Expanded(child: mailChestArmorInput),
+                    Expanded(child: plateChestArmorInput),
                   ],
                 ),
                 Row(
                   spacing: FoxySpacing.sm,
                   children: [
-                    Expanded(child: plateChestArmorInput),
+                    Expanded(child: clothCloakArmorInput),
                     const Expanded(child: SizedBox()),
                     const Expanded(child: SizedBox()),
                     const Expanded(child: SizedBox()),

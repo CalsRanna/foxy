@@ -67,20 +67,20 @@ class _GameEventSeasonalQuestRelationViewState
       children: [
         Expanded(
           child: FoxyFormItem(
-            label: '任务',
-            child: FoxyEntityPicker(
-              delegate: FoxyEntityPickerDelegates.questTemplate,
-              controller: viewModel.questIdController,
-              placeholder: 'questId',
+            label: '事件编号',
+            child: FoxyNumberInput<int>(
+              controller: viewModel.eventEntryController,
+              placeholder: 'eventEntry',
             ),
           ),
         ),
         Expanded(
           child: FoxyFormItem(
-            label: '事件编号',
-            child: FoxyNumberInput<int>(
-              controller: viewModel.eventEntryController,
-              placeholder: 'eventEntry',
+            label: '任务',
+            child: FoxyEntityPicker(
+              delegate: FoxyEntityPickerDelegates.questTemplate,
+              controller: viewModel.questIdController,
+              placeholder: 'questId',
             ),
           ),
         ),

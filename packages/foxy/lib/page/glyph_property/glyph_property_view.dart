@@ -77,7 +77,7 @@ class GlyphPropertyView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: FoxySpacing.md,
-          children: [FoxyFormSection(title: '属性信息', children: propertyRows)],
+          children: [FoxyFormSection(title: '基本信息', children: propertyRows)],
         ),
       ),
     );
