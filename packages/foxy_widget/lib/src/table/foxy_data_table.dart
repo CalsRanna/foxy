@@ -4,6 +4,10 @@ import 'dart:math';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy_widget/src/layout/foxy_loading_indicator.dart';
+import 'package:foxy_widget/src/token/foxy_font_size.dart';
+import 'package:foxy_widget/src/token/foxy_icon_size.dart';
+import 'package:foxy_widget/src/token/foxy_radius.dart';
+import 'package:foxy_widget/src/token/foxy_spacing.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// A typed column-declaration table built directly on shadcn's [ShadTable].
@@ -213,7 +217,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
         final colorScheme = ShadTheme.of(context).colorScheme;
         final headerTextStyle = TextStyle(
           color: colorScheme.mutedForeground,
-          fontSize: 12,
+          fontSize: FoxyFontSize.small,
           fontWeight: FontWeight.w600,
         );
 
@@ -324,7 +328,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
           return Container(
             decoration: BoxDecoration(
               color: colorScheme.card,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(FoxyRadius.md),
               border: Border.all(color: colorScheme.border),
             ),
             clipBehavior: Clip.antiAlias,
@@ -338,11 +342,11 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
                 ? const FoxyLoadingIndicator(size: 20, strokeWidth: 2)
                 : Row(
                     mainAxisSize: MainAxisSize.min,
-                    spacing: 8,
+                    spacing: FoxySpacing.sm,
                     children: [
                       Icon(
                         LucideIcons.inbox,
-                        size: 16,
+                        size: FoxyIconSize.md,
                         color: colorScheme.mutedForeground.withValues(
                           alpha: 0.75,
                         ),
@@ -351,7 +355,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
                         widget.emptyText,
                         style: TextStyle(
                           color: colorScheme.mutedForeground,
-                          fontSize: 14,
+                          fontSize: FoxyFontSize.body,
                         ),
                       ),
                     ],

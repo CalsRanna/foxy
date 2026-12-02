@@ -20,7 +20,7 @@ class ShortcutGuide extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             _ShortcutRow(label: '快速跳转模块', shortcut: '${mod}K'),
             _ShortcutRow(label: '展开/收起侧栏', shortcut: '${mod}B'),
@@ -47,12 +47,15 @@ class _ShortcutRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = ShadTheme.of(context).colorScheme;
     return Row(
-      spacing: 8,
+      spacing: FoxySpacing.sm,
       children: [
         Expanded(
           child: Text(
             label,
-            style: TextStyle(fontSize: 14, color: colors.foreground),
+            style: TextStyle(
+              fontSize: FoxyFontSize.body,
+              color: colors.foreground,
+            ),
           ),
         ),
         FoxyKbd(shortcut),

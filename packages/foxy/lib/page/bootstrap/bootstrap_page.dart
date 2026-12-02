@@ -13,6 +13,7 @@ import 'package:foxy/view_model/feature_state_view_model.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
 import 'package:foxy/view_model/workflow/bootstrap_workflow_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -125,7 +126,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
           builder: (_) => Text(
             viewModel.version.value,
             style: FoxyTheme.monoStyle.copyWith(
-              fontSize: 12,
+              fontSize: FoxyFontSize.small,
               color: colors.mutedForeground,
             ),
           ),

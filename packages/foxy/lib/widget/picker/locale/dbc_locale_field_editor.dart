@@ -5,6 +5,7 @@ import 'package:foxy/model/dbc/dbc_locale.dart';
 import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_dialog.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// DBC single-field locale editor: fixed 16 rows of "language code +
@@ -131,7 +132,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
     final colors = theme.colorScheme;
     final headerStyle = TextStyle(
       color: colors.mutedForeground,
-      fontSize: 12,
+      fontSize: FoxyFontSize.small,
       fontWeight: FontWeight.w600,
     );
     return Container(
@@ -141,7 +142,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
         border: Border(bottom: BorderSide(color: colors.border)),
       ),
       child: Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           SizedBox(
             width: _localeColumnWidth,
@@ -163,11 +164,14 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
   Widget _buildTable(ShadThemeData theme) {
     final colors = theme.colorScheme;
     final codeStyle = FoxyTheme.monoStyle.copyWith(
-      fontSize: 14,
+      fontSize: FoxyFontSize.body,
       fontWeight: FontWeight.w500,
       color: colors.foreground,
     );
-    final labelStyle = TextStyle(fontSize: 12, color: colors.mutedForeground);
+    final labelStyle = TextStyle(
+      fontSize: FoxyFontSize.small,
+      color: colors.mutedForeground,
+    );
     return ListView.builder(
       shrinkWrap: true,
       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -177,7 +181,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: Row(
-            spacing: 8,
+            spacing: FoxySpacing.sm,
             children: [
               SizedBox(
                 width: _localeColumnWidth,

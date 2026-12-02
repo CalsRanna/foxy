@@ -187,10 +187,10 @@ class _PlayerCreateInfoCastSpellViewState
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             Row(
-              spacing: 8,
+              spacing: FoxySpacing.sm,
               children: [
                 Expanded(
                   child: FoxyFormItem(
@@ -229,7 +229,7 @@ class _PlayerCreateInfoCastSpellViewState
               ],
             ),
             Row(
-              spacing: 8,
+              spacing: FoxySpacing.sm,
               children: [
                 Expanded(
                   child: FoxyFormItem(

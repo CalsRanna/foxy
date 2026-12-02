@@ -3,16 +3,40 @@ import 'package:analysis_server_plugin/registry.dart';
 import 'package:foxy_lint/src/rules/annotation_file_mismatch.dart';
 import 'package:foxy_lint/src/rules/avoid_top_level_declarations.dart';
 import 'package:foxy_lint/src/rules/class_file_name_match.dart';
-import 'package:foxy_lint/src/rules/entity_no_flutter_import.dart';
+import 'package:foxy_lint/src/rules/detail_form_standard_copy.dart';
+import 'package:foxy_lint/src/rules/detail_page_no_scroll_wrapper.dart';
+import 'package:foxy_lint/src/rules/detail_page_standard_record_key.dart';
+import 'package:foxy_lint/src/rules/detail_page_use_standard_layout.dart';
+import 'package:foxy_lint/src/rules/english_comments.dart';
+import 'package:foxy_lint/src/rules/english_test_descriptions.dart';
 import 'package:foxy_lint/src/rules/entity_scalar_only.dart';
+import 'package:foxy_lint/src/rules/foxy_form_dialog_use_save_actions.dart';
+import 'package:foxy_lint/src/rules/foxy_widget_naming.dart';
+import 'package:foxy_lint/src/rules/layer_dependency_boundary.dart';
+import 'package:foxy_lint/src/rules/list_page_use_standard_layout.dart';
 import 'package:foxy_lint/src/rules/max_form_item_label_width.dart';
 import 'package:foxy_lint/src/rules/min_table_column_width.dart';
+import 'package:foxy_lint/src/rules/no_bare_shad_dialog.dart';
+import 'package:foxy_lint/src/rules/no_bare_shad_sonner.dart';
 import 'package:foxy_lint/src/rules/no_chinese_throw.dart';
 import 'package:foxy_lint/src/rules/no_collection_loops.dart';
+import 'package:foxy_lint/src/rules/no_disallowed_state_management.dart';
 import 'package:foxy_lint/src/rules/no_flex_in_view.dart';
 import 'package:foxy_lint/src/rules/no_k_prefixed_static_member.dart';
+import 'package:foxy_lint/src/rules/no_package_src_import.dart';
 import 'package:foxy_lint/src/rules/no_readonly_in_view.dart';
+import 'package:foxy_lint/src/rules/no_redundant_dialog_width_constraint.dart';
+import 'package:foxy_lint/src/rules/no_sized_box_spacing.dart';
 import 'package:foxy_lint/src/rules/repository_no_save.dart';
+import 'package:foxy_lint/src/rules/repository_no_transaction.dart';
+import 'package:foxy_lint/src/rules/shad_button_use_enabled.dart';
+import 'package:foxy_lint/src/rules/subtable_use_standard_section.dart';
+import 'package:foxy_lint/src/rules/table_standard_confirm_copy.dart';
+import 'package:foxy_lint/src/rules/table_use_record_actions_menu.dart';
+import 'package:foxy_lint/src/rules/use_foxy_font_size.dart';
+import 'package:foxy_lint/src/rules/use_foxy_icon_size.dart';
+import 'package:foxy_lint/src/rules/use_foxy_radius.dart';
+import 'package:foxy_lint/src/rules/use_foxy_spacing.dart';
 import 'package:foxy_lint/src/rules/view_model_no_router_facade.dart';
 
 /// The plugin entrypoint. The analysis server looks for this top-level
@@ -28,18 +52,42 @@ class _FoxyLintPlugin extends Plugin {
   void register(PluginRegistry registry) {
     registry
       ..registerWarningRule(AnnotationFileMismatch())
-      ..registerWarningRule(EntityScalarOnly())
-      ..registerWarningRule(NoCollectionLoops())
-      ..registerWarningRule(EntityNoFlutterImport())
-      ..registerWarningRule(ViewModelNoRouterFacade())
-      ..registerWarningRule(RepositoryNoSave())
-      ..registerWarningRule(NoFlexInView())
-      ..registerWarningRule(NoReadOnlyInView())
-      ..registerWarningRule(NoChineseThrow())
       ..registerWarningRule(AvoidTopLevelDeclarations())
-      ..registerWarningRule(NoKPrefixedStaticMember())
       ..registerWarningRule(ClassFileNameMatch())
+      ..registerWarningRule(DetailFormStandardCopy())
+      ..registerWarningRule(DetailPageNoScrollWrapper())
+      ..registerWarningRule(DetailPageStandardRecordKey())
+      ..registerWarningRule(DetailPageUseStandardLayout())
+      ..registerWarningRule(EnglishComments())
+      ..registerWarningRule(EnglishTestDescriptions())
+      ..registerWarningRule(EntityScalarOnly())
+      ..registerWarningRule(FoxyFormDialogUseSaveActions())
+      ..registerWarningRule(FoxyWidgetNaming())
+      ..registerWarningRule(LayerDependencyBoundary())
+      ..registerWarningRule(ListPageUseStandardLayout())
       ..registerWarningRule(MaxFormItemLabelWidth())
-      ..registerWarningRule(MinTableColumnWidth());
+      ..registerWarningRule(MinTableColumnWidth())
+      ..registerWarningRule(NoBareShadDialog())
+      ..registerWarningRule(NoBareShadSonner())
+      ..registerWarningRule(NoChineseThrow())
+      ..registerWarningRule(NoCollectionLoops())
+      ..registerWarningRule(NoDisallowedStateManagement())
+      ..registerWarningRule(NoFlexInView())
+      ..registerWarningRule(NoKPrefixedStaticMember())
+      ..registerWarningRule(NoPackageSrcImport())
+      ..registerWarningRule(NoReadOnlyInView())
+      ..registerWarningRule(NoRedundantDialogWidthConstraint())
+      ..registerWarningRule(NoSizedBoxSpacing())
+      ..registerWarningRule(RepositoryNoSave())
+      ..registerWarningRule(RepositoryNoTransaction())
+      ..registerWarningRule(ShadButtonUseEnabled())
+      ..registerWarningRule(SubtableUseStandardSection())
+      ..registerWarningRule(TableStandardConfirmCopy())
+      ..registerWarningRule(TableUseRecordActionsMenu())
+      ..registerWarningRule(UseFoxyFontSize())
+      ..registerWarningRule(UseFoxyIconSize())
+      ..registerWarningRule(UseFoxyRadius())
+      ..registerWarningRule(UseFoxySpacing())
+      ..registerWarningRule(ViewModelNoRouterFacade());
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Input that can explicitly switch between database `NULL` and plain
@@ -24,7 +25,7 @@ class FoxyNullableStringInput extends StatelessWidget {
     return ValueListenableBuilder<bool>(
       valueListenable: controller.isNull,
       builder: (context, isNull, _) => Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: ShadInput(

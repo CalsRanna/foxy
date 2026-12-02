@@ -45,13 +45,13 @@ class _CreatureOnKillReputationViewState
           padding: const EdgeInsets.symmetric(vertical: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 16,
+            spacing: FoxySpacing.md,
             children: [
               FoxyFormSection(
                 title: '击杀声望',
                 children: [
                   Row(
-                    spacing: 8,
+                    spacing: FoxySpacing.sm,
                     children: [
                       Expanded(
                         child: FoxyFormItem(
@@ -78,7 +78,7 @@ class _CreatureOnKillReputationViewState
                     ],
                   ),
                   Row(
-                    spacing: 8,
+                    spacing: FoxySpacing.sm,
                     children: [
                       Expanded(
                         child: FoxyFormItem(
@@ -107,7 +107,7 @@ class _CreatureOnKillReputationViewState
                     ],
                   ),
                   Row(
-                    spacing: 8,
+                    spacing: FoxySpacing.sm,
                     children: [
                       Expanded(
                         child: FoxyFormItem(
@@ -132,7 +132,7 @@ class _CreatureOnKillReputationViewState
                     ],
                   ),
                   Row(
-                    spacing: 8,
+                    spacing: FoxySpacing.sm,
                     children: [
                       Expanded(
                         child: FoxyFormItem(
@@ -161,7 +161,7 @@ class _CreatureOnKillReputationViewState
                     ],
                   ),
                   Row(
-                    spacing: 8,
+                    spacing: FoxySpacing.sm,
                     children: [
                       Expanded(
                         child: FoxyFormItem(

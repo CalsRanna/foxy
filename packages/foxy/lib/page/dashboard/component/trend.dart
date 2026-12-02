@@ -4,6 +4,7 @@ import 'package:foxy/page/dashboard/component/activity_log_detail.dart';
 import 'package:foxy/page/dashboard/component/activity_log_presentation.dart';
 import 'package:foxy/page/dashboard/component/foxy_card.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class Trend extends StatelessWidget {
@@ -23,11 +24,11 @@ class Trend extends StatelessWidget {
           child: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              spacing: 8,
+              spacing: FoxySpacing.sm,
               children: [
                 Icon(
                   LucideIcons.activity,
-                  size: 16,
+                  size: FoxyIconSize.md,
                   color: theme.colorScheme.mutedForeground.withValues(
                     alpha: 0.7,
                   ),
@@ -41,7 +42,7 @@ class Trend extends StatelessWidget {
                 Text(
                   '编辑、复制或删除数据后的变更记录将显示在这里',
                   style: theme.textTheme.muted.copyWith(
-                    fontSize: 12,
+                    fontSize: FoxyFontSize.small,
                     color: theme.colorScheme.mutedForeground.withValues(
                       alpha: 0.8,
                     ),
@@ -132,7 +133,7 @@ class _TrendItemState extends State<_TrendItem> {
           color: _hovered ? hoverBg : hoverBg.withValues(alpha: 0),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: Row(
-            spacing: 8,
+            spacing: FoxySpacing.sm,
             children: [
               Container(
                 width: 28,
@@ -140,11 +141,11 @@ class _TrendItemState extends State<_TrendItem> {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: actionColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: BorderRadius.circular(FoxyRadius.sm),
                 ),
                 child: Icon(
                   ActivityLogPresentation.actionIcon(activity.actionType),
-                  size: 14,
+                  size: FoxyIconSize.sm,
                   color: actionColor,
                 ),
               ),
@@ -159,13 +160,13 @@ class _TrendItemState extends State<_TrendItem> {
                 ActivityLogPresentation.timeAgo(activity.createdAt),
                 style: theme.textTheme.muted.copyWith(
                   color: colors.mutedForeground,
-                  fontSize: 12,
+                  fontSize: FoxyFontSize.small,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
               Icon(
                 LucideIcons.chevronRight,
-                size: 14,
+                size: FoxyIconSize.sm,
                 color: colors.mutedForeground,
               ),
             ],

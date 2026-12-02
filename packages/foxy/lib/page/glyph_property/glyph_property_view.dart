@@ -56,7 +56,7 @@ class GlyphPropertyView extends StatelessWidget {
     /// Card rows
     final propertyRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: idInput),
           Expanded(child: spellIdInput),
@@ -76,7 +76,7 @@ class GlyphPropertyView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [FoxyFormSection(title: '属性信息', children: propertyRows)],
         ),
       ),

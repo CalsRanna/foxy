@@ -63,10 +63,10 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 16,
+      spacing: FoxySpacing.md,
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -98,7 +98,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -134,7 +134,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -177,7 +177,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -211,7 +211,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(

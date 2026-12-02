@@ -43,7 +43,7 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 16,
+        spacing: FoxySpacing.md,
         children: [
           FoxyFormItem(
             label: 'Base URL',
@@ -70,7 +70,7 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
           FoxyFormItem(
             label: '推理摘要',
             child: Row(
-              spacing: 8,
+              spacing: FoxySpacing.sm,
               children: [
                 ShadSwitch(
                   value: _requestReasoningSummary,

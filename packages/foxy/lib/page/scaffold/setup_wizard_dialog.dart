@@ -6,6 +6,7 @@ import 'package:foxy/view_model/workflow/workflow_status.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:foxy/widget/directory/directory_setting_row.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -72,7 +73,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 16,
+            spacing: FoxySpacing.md,
             children: [
               _buildStepIndicator(),
               switch (_step.value) {
@@ -146,7 +147,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 8,
+      spacing: FoxySpacing.sm,
       children: [
         FoxyDialog.sectionTitle(
           context,
@@ -217,7 +218,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 8,
+      spacing: FoxySpacing.sm,
       children: [
         FoxyDialog.sectionTitle(context, '第 3 步：完成设置'),
         if (importsDbc)
@@ -413,7 +414,7 @@ class _StepChip extends StatelessWidget {
     }
     return Column(
       mainAxisSize: MainAxisSize.min,
-      spacing: 4,
+      spacing: FoxySpacing.xs,
       children: [
         Container(
           width: 24,
@@ -421,11 +422,15 @@ class _StepChip extends StatelessWidget {
           decoration: BoxDecoration(color: badgeColor, shape: BoxShape.circle),
           alignment: Alignment.center,
           child: done
-              ? Icon(LucideIcons.check, size: 14, color: badgeForeground)
+              ? Icon(
+                  LucideIcons.check,
+                  size: FoxyIconSize.sm,
+                  color: badgeForeground,
+                )
               : Text(
                   '${index + 1}',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: FoxyFontSize.small,
                     fontWeight: FontWeight.w600,
                     color: badgeForeground,
                   ),
@@ -434,7 +439,7 @@ class _StepChip extends StatelessWidget {
         Text(
           label,
           style: theme.textTheme.muted.copyWith(
-            fontSize: 12,
+            fontSize: FoxyFontSize.small,
             color: active ? colors.foreground : colors.mutedForeground,
             fontWeight: active ? FontWeight.w600 : FontWeight.w400,
           ),

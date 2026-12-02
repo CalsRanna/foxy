@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/infrastructure/database/database.dart';
 import 'package:foxy/theme/foxy_theme.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class Welcome extends StatelessWidget {
@@ -18,17 +19,17 @@ class Welcome extends StatelessWidget {
     final config = Database.instance.config;
     final support = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 4,
+      spacing: FoxySpacing.xs,
       children: [
         Row(
           mainAxisSize: MainAxisSize.min,
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Text(
               '欢迎使用 Foxy',
               style: TextStyle(
                 color: colors.foreground,
-                fontSize: 20,
+                fontSize: FoxyFontSize.title,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.2,
               ),
@@ -38,13 +39,13 @@ class Welcome extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                 decoration: BoxDecoration(
                   color: colors.primary.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: BorderRadius.circular(FoxyRadius.sm),
                 ),
                 child: Text(
                   config.database,
                   style: FoxyTheme.monoStyle.copyWith(
                     color: colors.primary,
-                    fontSize: 12,
+                    fontSize: FoxyFontSize.small,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -53,7 +54,10 @@ class Welcome extends StatelessWidget {
         ),
         Text(
           'AzerothCore · 3.3.5 (12340) · MySQL 8.x',
-          style: TextStyle(color: colors.mutedForeground, fontSize: 12),
+          style: TextStyle(
+            color: colors.mutedForeground,
+            fontSize: FoxyFontSize.small,
+          ),
         ),
       ],
     );
@@ -61,7 +65,7 @@ class Welcome extends StatelessWidget {
     return ShadCard(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       child: Row(
-        spacing: 16,
+        spacing: FoxySpacing.md,
         children: [
           Image.asset(
             'asset/image/logo.png',
@@ -94,17 +98,20 @@ class _StatBlock extends StatelessWidget {
     final colors = ShadTheme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
-      spacing: 4,
+      spacing: FoxySpacing.xs,
       children: [
         Text(
           label,
-          style: TextStyle(color: colors.mutedForeground, fontSize: 12),
+          style: TextStyle(
+            color: colors.mutedForeground,
+            fontSize: FoxyFontSize.small,
+          ),
         ),
         Text(
           value,
           style: TextStyle(
             color: colors.foreground,
-            fontSize: 20,
+            fontSize: FoxyFontSize.title,
             fontWeight: FontWeight.w600,
             fontFeatures: const [FontFeature.tabularFigures()],
           ),

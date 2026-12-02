@@ -33,7 +33,7 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
 
     final basicRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -61,7 +61,7 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
 
     final emoteRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -104,7 +104,7 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -147,7 +147,7 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -181,7 +181,7 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
           padding: const EdgeInsets.symmetric(vertical: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 16,
+            spacing: FoxySpacing.md,
             children: [
               FoxyFormSection(title: '基本信息', children: basicRows),
               FoxyFormSection(title: '表情与奖励文本', children: emoteRows),

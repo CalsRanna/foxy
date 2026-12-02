@@ -1,0 +1,54 @@
+// ignore_for_file: non_constant_identifier_names
+
+import 'package:analyzer_testing/analysis_rule/analysis_rule.dart';
+import 'package:foxy_lint/src/rules/detail_page_use_standard_layout.dart';
+import 'package:test_reflective_loader/test_reflective_loader.dart';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(DetailPageUseStandardLayoutRuleTest);
+  });
+}
+
+@reflectiveTest
+class DetailPageUseStandardLayoutRuleTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'page/sample/sample_detail_page.dart';
+
+  @override
+  void setUp() {
+    rule = DetailPageUseStandardLayout();
+    super.setUp();
+  }
+
+  void test_standardDetailLayoutAndFirstTab_doesNotReport() async {
+    await assertNoDiagnostics('''
+class Text {
+  const Text(String data);
+}
+class FoxyDetailPageLayout {
+  const FoxyDetailPageLayout({required List<Object> tabs});
+}
+class SampleDetailPage {
+  Object build() => const FoxyDetailPageLayout(tabs: [Text('\u57fa\u672c\u4fe1\u606f')]);
+}
+''');
+  }
+
+  void test_wrongFirstTabLabel_reports() async {
+    await assertDiagnostics(
+      '''
+class Text {
+  const Text(String data);
+}
+class FoxyDetailPageLayout {
+  const FoxyDetailPageLayout({required List<Object> tabs});
+}
+class SampleDetailPage {
+  Object build() => const FoxyDetailPageLayout(tabs: [Text('\u57fa\u7840\u4fe1\u606f')]);
+}
+''',
+      [lint(212, 12)],
+    );
+  }
+}

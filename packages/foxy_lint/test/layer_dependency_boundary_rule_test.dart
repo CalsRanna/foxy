@@ -1,0 +1,247 @@
+// ignore_for_file: non_constant_identifier_names
+
+import 'package:analyzer/error/error.dart'
+    show DiagnosticCode, diagnosticCodeValues;
+import 'package:analyzer_testing/analysis_rule/analysis_rule.dart';
+import 'package:foxy_lint/src/rules/layer_dependency_boundary.dart';
+import 'package:test_reflective_loader/test_reflective_loader.dart';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(LayerDependencyEntityTest);
+    defineReflectiveTests(LayerDependencyModelTest);
+    defineReflectiveTests(LayerDependencyUseCaseTest);
+    defineReflectiveTests(LayerDependencyThemeTest);
+    defineReflectiveTests(LayerDependencyPickerDelegateTest);
+    defineReflectiveTests(LayerDependencyInfrastructureTest);
+  });
+}
+
+DiagnosticCode _uriDoesNotExist() => diagnosticCodeValues.firstWhere(
+  (code) => code.lowerCaseUniqueName == 'uri_does_not_exist',
+);
+
+@reflectiveTest
+class LayerDependencyEntityTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'entity/sample_entity.dart';
+
+  @override
+  void setUp() {
+    rule = LayerDependencyBoundary();
+    super.setUp();
+  }
+
+  void test_allowedModelImport_doesNotReport() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/model/foo.dart';
+''',
+      [error(_uriDoesNotExist(), 7, 29)],
+    );
+  }
+
+  void test_dartUiImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'dart:ui';
+''',
+      [lint(0, 17), error(_uriDoesNotExist(), 7, 9)],
+    );
+  }
+
+  void test_flutterImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:flutter/material.dart';
+''',
+      [lint(0, 39), error(_uriDoesNotExist(), 7, 31)],
+    );
+  }
+
+  void test_foxyWidgetImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy_widget/foxy_widget.dart';
+''',
+      [lint(0, 46), error(_uriDoesNotExist(), 7, 38)],
+    );
+  }
+
+  void test_repositoryImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/repository/foo_repository.dart';
+''',
+      [lint(0, 53), error(_uriDoesNotExist(), 7, 45)],
+    );
+  }
+
+  void test_shadcnImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:shadcn_ui/shadcn_ui.dart';
+''',
+      [lint(0, 42), error(_uriDoesNotExist(), 7, 34)],
+    );
+  }
+
+  void test_signalsFlutterImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:signals_flutter/signals_flutter.dart';
+''',
+      [lint(0, 54), error(_uriDoesNotExist(), 7, 46)],
+    );
+  }
+}
+
+@reflectiveTest
+class LayerDependencyInfrastructureTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'infrastructure/database/db.dart';
+
+  @override
+  void setUp() {
+    rule = LayerDependencyBoundary();
+    super.setUp();
+  }
+
+  void test_repositoryImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/repository/foo_repository.dart';
+''',
+      [lint(0, 53), error(_uriDoesNotExist(), 7, 45)],
+    );
+  }
+
+  void test_useCaseExport_reports() async {
+    await assertDiagnostics(
+      r'''
+export 'package:foxy/use_case/foo.dart';
+''',
+      [lint(0, 40), error(_uriDoesNotExist(), 7, 32)],
+    );
+  }
+}
+
+@reflectiveTest
+class LayerDependencyModelTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'model/sample_model.dart';
+
+  @override
+  void setUp() {
+    rule = LayerDependencyBoundary();
+    super.setUp();
+  }
+
+  void test_dartUiImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'dart:ui';
+''',
+      [lint(0, 17), error(_uriDoesNotExist(), 7, 9)],
+    );
+  }
+
+  void test_flutterImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:flutter/widgets.dart';
+''',
+      [lint(0, 38), error(_uriDoesNotExist(), 7, 30)],
+    );
+  }
+}
+
+@reflectiveTest
+class LayerDependencyPickerDelegateTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'widget/picker/delegate/sample_delegate.dart';
+
+  @override
+  void setUp() {
+    rule = LayerDependencyBoundary();
+    super.setUp();
+  }
+
+  void test_repositoryImport_doesNotReport() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/repository/foo_repository.dart';
+''',
+      [error(_uriDoesNotExist(), 7, 45)],
+    );
+  }
+
+  void test_useCaseImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/use_case/foo_use_case.dart';
+''',
+      [lint(0, 49), error(_uriDoesNotExist(), 7, 41)],
+    );
+  }
+}
+
+@reflectiveTest
+class LayerDependencyThemeTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'theme/foxy_theme.dart';
+
+  @override
+  void setUp() {
+    rule = LayerDependencyBoundary();
+    super.setUp();
+  }
+
+  void test_foxyWidgetImport_doesNotReport() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy_widget/foxy_widget.dart';
+''',
+      [error(_uriDoesNotExist(), 7, 38)],
+    );
+  }
+
+  void test_widgetLayerImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/widget/dialog/foxy_dialog.dart';
+''',
+      [lint(0, 53), error(_uriDoesNotExist(), 7, 45)],
+    );
+  }
+}
+
+@reflectiveTest
+class LayerDependencyUseCaseTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'use_case/sample_use_case.dart';
+
+  @override
+  void setUp() {
+    rule = LayerDependencyBoundary();
+    super.setUp();
+  }
+
+  void test_signalsFlutterImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:signals_flutter/signals_flutter.dart';
+''',
+      [lint(0, 54), error(_uriDoesNotExist(), 7, 46)],
+    );
+  }
+
+  void test_signalsImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:signals/signals.dart';
+''',
+      [lint(0, 38), error(_uriDoesNotExist(), 7, 30)],
+    );
+  }
+}

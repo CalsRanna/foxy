@@ -60,10 +60,10 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 16,
+      spacing: FoxySpacing.md,
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -97,7 +97,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
         ),
         FoxyDialog.sectionTitle(context, '需求条件'),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -131,7 +131,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -165,7 +165,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(

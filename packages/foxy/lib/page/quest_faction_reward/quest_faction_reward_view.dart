@@ -96,7 +96,7 @@ class QuestFactionRewardView extends StatelessWidget {
     /// 1. Basic info
     final basicRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: idInput),
           const Expanded(child: SizedBox()),
@@ -109,7 +109,7 @@ class QuestFactionRewardView extends StatelessWidget {
     /// 2. Reputation reward values
     final difficultyRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: difficulty0Input),
           Expanded(child: difficulty1Input),
@@ -118,7 +118,7 @@ class QuestFactionRewardView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: difficulty4Input),
           Expanded(child: difficulty5Input),
@@ -127,7 +127,7 @@ class QuestFactionRewardView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: difficulty8Input),
           Expanded(child: difficulty9Input),
@@ -147,7 +147,7 @@ class QuestFactionRewardView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             FoxyFormSection(title: '基本信息', children: basicRows),
             FoxyFormSection(title: '声望奖励值', children: difficultyRows),

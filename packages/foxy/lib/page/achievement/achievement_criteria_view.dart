@@ -61,10 +61,10 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 16,
+      spacing: FoxySpacing.md,
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -96,7 +96,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -128,7 +128,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -169,7 +169,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -201,7 +201,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -233,7 +233,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(

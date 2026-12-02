@@ -5,6 +5,7 @@ import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/use_case/dbc/check_dbc_reminder_use_case.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_dialog.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -46,7 +47,7 @@ class DbcReminderDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             FoxyDialog.body(
               '检测到 ${result.missingTables.length} 张 DBC 表尚未导入数据库，'

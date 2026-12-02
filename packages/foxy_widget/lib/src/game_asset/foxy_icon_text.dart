@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_widget/src/game_asset/foxy_game_asset_icon.dart';
+import 'package:foxy_widget/src/token/foxy_spacing.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Single-line "game icon + name" row, used for name columns in list pages
@@ -41,7 +42,7 @@ class FoxyIconText extends StatelessWidget {
         Theme.of(context).colorScheme.outline.withValues(alpha: 0.25);
 
     return Row(
-      spacing: 8,
+      spacing: FoxySpacing.sm,
       children: [
         DecoratedBox(
           decoration: BoxDecoration(

@@ -31,7 +31,7 @@ class CreatureTextView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [_buildBasicSection(), _buildTextSection()],
         ),
       ),
@@ -43,7 +43,7 @@ class CreatureTextView extends StatelessWidget {
       title: '基本信息',
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -87,7 +87,7 @@ class CreatureTextView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -140,7 +140,7 @@ class CreatureTextView extends StatelessWidget {
       title: '文本与表现',
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -192,7 +192,7 @@ class CreatureTextView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(

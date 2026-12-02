@@ -66,7 +66,7 @@ class _DashboardPageRoute extends State<DashboardPage> {
   Widget _buildWorkspace() {
     final leftColumn = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 16,
+      spacing: FoxySpacing.md,
       children: [
         SignalBuilder(
           builder: (_) => FrequentModuleComponent(
@@ -83,7 +83,7 @@ class _DashboardPageRoute extends State<DashboardPage> {
       width: 340,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 16,
+        spacing: FoxySpacing.md,
         children: [
           const Introduction(),
           SignalBuilder(
@@ -100,7 +100,7 @@ class _DashboardPageRoute extends State<DashboardPage> {
     );
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 16,
+      spacing: FoxySpacing.md,
       children: [
         Expanded(child: leftColumn),
         rightColumn,

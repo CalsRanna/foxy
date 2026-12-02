@@ -118,13 +118,13 @@ class MailLootTemplateView extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
+        spacing: FoxySpacing.md,
         children: [
           FoxyFormSection(
             title: '基本信息',
             children: [
               Row(
-                spacing: 8,
+                spacing: FoxySpacing.sm,
                 children: [
                   Expanded(child: entryInput),
                   Expanded(child: itemInput),
@@ -133,7 +133,7 @@ class MailLootTemplateView extends StatelessWidget {
                 ],
               ),
               Row(
-                spacing: 8,
+                spacing: FoxySpacing.sm,
                 children: [
                   Expanded(child: questRequiredInput),
                   Expanded(child: lootModeInput),
@@ -142,7 +142,7 @@ class MailLootTemplateView extends StatelessWidget {
                 ],
               ),
               Row(
-                spacing: 8,
+                spacing: FoxySpacing.sm,
                 children: [
                   Expanded(child: minCountInput),
                   Expanded(child: maxCountInput),

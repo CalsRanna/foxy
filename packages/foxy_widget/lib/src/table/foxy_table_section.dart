@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_widget/src/table/foxy_pagination.dart';
+import 'package:foxy_widget/src/token/foxy_spacing.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Shared table section with a pinned toolbar (create button + pagination)
@@ -33,7 +34,7 @@ class FoxyTableSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final content = Column(
-      spacing: 16,
+      spacing: FoxySpacing.md,
       children: [
         Row(
           children: [

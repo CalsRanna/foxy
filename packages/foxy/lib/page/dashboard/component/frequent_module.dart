@@ -3,6 +3,7 @@ import 'package:foxy/entity/feature_entity.dart';
 import 'package:foxy/page/dashboard/component/foxy_card.dart';
 import 'package:foxy/router/router_menu.dart';
 import 'package:foxy/widget/feature/foxy_feature_card.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Dashboard "frequent modules" grid. Receives only the already-filtered
@@ -31,16 +32,19 @@ class FrequentModuleComponent extends StatelessWidget {
           child: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              spacing: 8,
+              spacing: FoxySpacing.sm,
               children: [
                 Icon(
                   LucideIcons.star,
-                  size: 16,
+                  size: FoxyIconSize.md,
                   color: colors.mutedForeground.withValues(alpha: 0.7),
                 ),
                 Text(
                   '还没有收藏的功能，在「更多功能」中点击星标或右键即可收藏。',
-                  style: TextStyle(fontSize: 14, color: colors.mutedForeground),
+                  style: TextStyle(
+                    fontSize: FoxyFontSize.body,
+                    color: colors.mutedForeground,
+                  ),
                 ),
               ],
             ),
@@ -75,7 +79,7 @@ class FrequentModuleComponent extends StatelessWidget {
       while (rowWidgets.length < totalColumns) {
         rowWidgets.add(const Expanded(child: SizedBox()));
       }
-      rows.add(Row(spacing: 8, children: rowWidgets));
+      rows.add(Row(spacing: FoxySpacing.sm, children: rowWidgets));
     }
 
     return FoxyCard(
@@ -84,7 +88,7 @@ class FrequentModuleComponent extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: rows,
         ),
       ),

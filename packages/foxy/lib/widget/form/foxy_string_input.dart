@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// String input.
@@ -72,7 +73,7 @@ class FoxyStringInput extends StatelessWidget {
                   },
                   child: Icon(
                     LucideIcons.x,
-                    size: 14,
+                    size: FoxyIconSize.sm,
                     color: colors.mutedForeground,
                   ),
                 ),

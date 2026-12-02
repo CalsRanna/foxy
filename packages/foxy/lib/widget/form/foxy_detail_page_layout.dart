@@ -44,7 +44,7 @@ class FoxyDetailPageLayout extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
           color: colors.card,
           child: Row(
-            spacing: 8,
+            spacing: FoxySpacing.sm,
             children: [
               FoxyHeader(title),
               if (recordKey != null)
@@ -77,13 +77,13 @@ class _NewRecordBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color: colors.primary.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(FoxyRadius.sm),
       ),
       child: Text(
         '新建',
         style: TextStyle(
           color: colors.primary,
-          fontSize: 12,
+          fontSize: FoxyFontSize.small,
           fontWeight: FontWeight.w500,
         ),
       ),
@@ -104,19 +104,19 @@ class _RecordBadge extends StatelessWidget {
     return Flexible(
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
               color: colors.muted,
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(FoxyRadius.sm),
             ),
             child: Text(
               recordKey,
               style: FoxyTheme.monoStyle.copyWith(
                 color: colors.mutedForeground,
-                fontSize: 12,
+                fontSize: FoxyFontSize.small,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -129,7 +129,7 @@ class _RecordBadge extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: colors.mutedForeground,
-                  fontSize: 14,
+                  fontSize: FoxyFontSize.body,
                   fontWeight: FontWeight.w500,
                 ),
               ),

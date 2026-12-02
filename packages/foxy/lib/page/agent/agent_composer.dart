@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foxy/theme/foxy_theme.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class AgentComposer extends StatefulWidget {
@@ -51,10 +52,12 @@ class _AgentComposerState extends State<AgentComposer> {
         maxLines: 6,
         keyboardType: TextInputType.multiline,
         textInputAction: TextInputAction.newline,
-        style: TextStyle(fontSize: 14, color: colors.foreground),
+        style: TextStyle(fontSize: FoxyFontSize.body, color: colors.foreground),
         decoration: InputDecoration.collapsed(
           hintText: '输入你的问题',
-          hintStyle: theme.textTheme.muted.copyWith(fontSize: 14),
+          hintStyle: theme.textTheme.muted.copyWith(
+            fontSize: FoxyFontSize.body,
+          ),
         ),
       ),
     );
@@ -71,7 +74,7 @@ class _AgentComposerState extends State<AgentComposer> {
           border: Border.all(
             color: widget.focusNode.hasFocus ? colors.primary : colors.border,
           ),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(FoxyRadius.md),
           boxShadow: [
             BoxShadow(
               color: FoxyTheme.cardShadowColorOf(context),
@@ -82,7 +85,7 @@ class _AgentComposerState extends State<AgentComposer> {
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: Padding(
@@ -101,7 +104,7 @@ class _AgentComposerState extends State<AgentComposer> {
                   onPressed: widget.running ? widget.onStop : widget.onSend,
                   child: Icon(
                     widget.running ? LucideIcons.square : LucideIcons.arrowUp,
-                    size: 16,
+                    size: FoxyIconSize.md,
                     semanticLabel: widget.running ? '停止' : '发送（Enter）',
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/workflow/dbc_export_item.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class DbcExportTableRow extends StatefulWidget {
@@ -44,7 +45,7 @@ class _DbcExportTableRowState extends State<DbcExportTableRow> {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             checkbox,
             Expanded(
@@ -52,7 +53,7 @@ class _DbcExportTableRowState extends State<DbcExportTableRow> {
                 item.dbcFileName,
                 textAlign: TextAlign.start,
                 style: FoxyTheme.monoStyle.copyWith(
-                  fontSize: 14,
+                  fontSize: FoxyFontSize.body,
                   color: nameColor,
                 ),
                 overflow: TextOverflow.ellipsis,
@@ -64,7 +65,7 @@ class _DbcExportTableRowState extends State<DbcExportTableRow> {
                 failed ? '—' : item.recordCountLabel,
                 textAlign: TextAlign.end,
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: FoxyFontSize.small,
                   color: countColor,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),

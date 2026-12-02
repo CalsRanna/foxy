@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy_widget/src/layout/foxy_lazy_indexed_stack.dart';
+import 'package:foxy_widget/src/token/foxy_font_size.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class FoxyTab extends StatefulWidget {
@@ -66,6 +67,8 @@ class _FoxyTabIndicator extends StatelessWidget {
       width: width,
       decoration: BoxDecoration(
         color: primary,
+        // Tab underline indicator uses a 2px top cap.
+        // ignore: foxy_lint/use_foxy_radius
         borderRadius: const BorderRadius.vertical(top: Radius.circular(2)),
       ),
     );
@@ -115,7 +118,7 @@ class _FoxyTabItemState extends State<_FoxyTabItem> {
 
     final textStyle = TextStyle(
       color: color,
-      fontSize: 14,
+      fontSize: FoxyFontSize.body,
       fontWeight: widget.active ? FontWeight.w600 : FontWeight.w500,
     );
     final container = Container(

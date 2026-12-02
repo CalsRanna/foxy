@@ -37,7 +37,7 @@ class _MorePageState extends State<MorePage> {
     ];
     final column = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 16,
+      spacing: FoxySpacing.md,
       children: children,
     );
     return Padding(padding: const EdgeInsets.all(16.0), child: column);
@@ -115,7 +115,7 @@ class _MorePageState extends State<MorePage> {
     return ShadCard(
       padding: const EdgeInsets.all(16),
       child: Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           SizedBox(width: 300, child: searchInput),
           searchButton,
@@ -144,7 +144,7 @@ class _MorePageState extends State<MorePage> {
         ShadContextMenuItem(
           leading: Icon(
             feature.isPinned ? LucideIcons.pinOff : LucideIcons.pin,
-            size: 16,
+            size: FoxyIconSize.md,
           ),
           onPressed: () => _togglePinned(feature),
           child: Text(feature.isPinned ? '取消固定' : '钉到侧边栏'),
@@ -152,7 +152,7 @@ class _MorePageState extends State<MorePage> {
         ShadContextMenuItem(
           leading: Icon(
             feature.isFavorite ? LucideIcons.starOff : LucideIcons.star,
-            size: 16,
+            size: FoxyIconSize.md,
           ),
           onPressed: () => _toggleFavorite(feature),
           child: Text(feature.isFavorite ? '取消收藏' : '收藏到首页'),

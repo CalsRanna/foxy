@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:window_manager/window_manager.dart';
 
@@ -65,9 +66,13 @@ class _WindowActionButtonState extends State<_WindowActionButton> {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: background,
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(FoxyRadius.sm),
               ),
-              child: Icon(widget.icon, size: 14, color: foreground),
+              child: Icon(
+                widget.icon,
+                size: FoxyIconSize.sm,
+                color: foreground,
+              ),
             ),
           ),
         ),
@@ -83,7 +88,7 @@ class _WindowButtonState extends State<WindowButton> with WindowListener {
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
-      spacing: 4,
+      spacing: FoxySpacing.xs,
       children: [
         _WindowActionButton(
           icon: LucideIcons.minus,

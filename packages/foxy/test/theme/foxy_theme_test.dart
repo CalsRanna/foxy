@@ -10,7 +10,6 @@ import 'package:foxy/page/dashboard/component/activity_log_presentation.dart';
 import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/theme/item_quality_color.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
-import 'package:path/path.dart' as p;
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -362,66 +361,6 @@ void main() {
     });
   });
 
-  group('Visual token tiers', () {
-    test('UI source files adhere to font, spacing, and radius tiers', () {
-      final allowedFonts = {12.0, 14.0, 20.0};
-      final allowedSpacings = {4.0, 8.0, 16.0};
-      final allowedRadii = {4.0, 8.0};
-
-      final fontPattern = RegExp(r'\bfontSize:\s*([0-9]+(?:\.[0-9]+)?)');
-      final spacingPattern = RegExp(
-        r'\b(?:spacing|runSpacing):\s*([0-9]+(?:\.[0-9]+)?)',
-      );
-      final radiusPattern = RegExp(
-        r'\b(?:BorderRadius|Radius)\.circular\(\s*([0-9]+(?:\.[0-9]+)?)\s*\)',
-      );
-
-      final offenders = <String>[];
-      for (final root in _uiSourceDirs()) {
-        for (final file in root.listSync(recursive: true).whereType<File>()) {
-          if (!file.path.endsWith('.dart') || file.path.endsWith('.g.dart')) {
-            continue;
-          }
-          final normalized = p.normalize(file.path);
-          final source = file.readAsStringSync();
-          final isMarkdown = normalized.endsWith('agent_markdown.dart');
-          final isTab = normalized.endsWith('foxy_tab.dart');
-
-          if (!isMarkdown) {
-            for (final match in fontPattern.allMatches(source)) {
-              final value = double.parse(match.group(1)!);
-              if (!allowedFonts.contains(value)) {
-                offenders.add('$normalized: fontSize $value');
-              }
-            }
-          }
-          for (final match in spacingPattern.allMatches(source)) {
-            final value = double.parse(match.group(1)!);
-            if (!allowedSpacings.contains(value)) {
-              offenders.add('$normalized: spacing $value');
-            }
-          }
-          if (!isTab) {
-            for (final match in radiusPattern.allMatches(source)) {
-              final value = double.parse(match.group(1)!);
-              if (!allowedRadii.contains(value)) {
-                offenders.add('$normalized: radius $value');
-              }
-            }
-          }
-        }
-      }
-
-      expect(
-        offenders,
-        isEmpty,
-        reason:
-            'Keep UI tokens on the standard tiers: fontSize 12/14/20, '
-            'spacing 4/8/16, radius 4/8.',
-      );
-    });
-  });
-
   group('FoxyStateViewModel preferences', () {
     test(
       'loads theme and sidebar preferences and preserves them on dispose',
@@ -442,18 +381,6 @@ void main() {
       },
     );
   });
-}
-
-List<Directory> _uiSourceDirs() {
-  final candidates = [
-    ['lib', '../foxy_widget/lib'],
-    ['packages/foxy/lib', 'packages/foxy_widget/lib'],
-  ];
-  for (final pair in candidates) {
-    final dirs = pair.map(Directory.new).toList();
-    if (dirs.every((dir) => dir.existsSync())) return dirs;
-  }
-  fail('Could not locate foxy and foxy_widget lib/ directories.');
 }
 
 class _MemoryConfigUtil extends ConfigUtil {

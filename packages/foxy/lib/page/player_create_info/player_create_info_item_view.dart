@@ -186,10 +186,10 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             Row(
-              spacing: 8,
+              spacing: FoxySpacing.sm,
               children: [
                 Expanded(
                   child: FoxyFormItem(
@@ -226,7 +226,7 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
               ],
             ),
             Row(
-              spacing: 8,
+              spacing: FoxySpacing.sm,
               children: [
                 Expanded(
                   child: FoxyFormItem(

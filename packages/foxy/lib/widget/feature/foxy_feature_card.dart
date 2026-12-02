@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/entity/feature_entity.dart';
 import 'package:foxy/theme/foxy_theme.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class FoxyFeatureCard extends StatefulWidget {
@@ -112,9 +113,9 @@ class _CardActionIconState extends State<_CardActionIcon> {
         color: _hovered && widget.onTap != null
             ? colors.accent
             : colors.accent.withValues(alpha: 0),
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(FoxyRadius.sm),
       ),
-      child: Icon(widget.icon, size: 14, color: widget.color),
+      child: Icon(widget.icon, size: FoxyIconSize.sm, color: widget.color),
     );
     if (widget.onTap == null) return iconWidget;
 
@@ -209,22 +210,22 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: accent.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(FoxyRadius.md),
       ),
-      child: Icon(iconData, size: 16, color: accent),
+      child: Icon(iconData, size: FoxyIconSize.md, color: accent),
     );
 
     final tag = Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
       decoration: BoxDecoration(
         color: colors.muted,
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(FoxyRadius.sm),
       ),
       child: Text(
         widget.feature.category.toUpperCase(),
         style: TextStyle(
           color: colors.mutedForeground,
-          fontSize: 12,
+          fontSize: FoxyFontSize.small,
           fontWeight: FontWeight.w500,
           height: 1.4,
         ),
@@ -233,7 +234,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
 
     final titleColumn = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 4,
+      spacing: FoxySpacing.xs,
       children: [
         Text(
           widget.feature.name,
@@ -241,7 +242,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
             color: colors.foreground,
-            fontSize: 14,
+            fontSize: FoxyFontSize.body,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -262,14 +263,14 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
 
     final title = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 8,
+      spacing: FoxySpacing.sm,
       children: [
         iconBadge,
         Expanded(child: titleColumn),
         if (showPin || showFavorite)
           Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: 4,
+            spacing: FoxySpacing.xs,
             children: [
               if (showPin)
                 _CardActionIcon(
@@ -295,7 +296,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
     );
 
     final descriptionStyle = TextStyle(
-      fontSize: 12,
+      fontSize: FoxyFontSize.small,
       height: 1.5,
       color: colors.mutedForeground,
     );
@@ -303,7 +304,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 8,
+      spacing: FoxySpacing.sm,
       children: [
         title,
         Expanded(

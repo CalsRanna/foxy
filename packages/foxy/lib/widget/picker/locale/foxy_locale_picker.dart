@@ -5,6 +5,7 @@ import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
 import 'package:foxy/widget/picker/locale/database_locale_editor.dart';
 import 'package:foxy/widget/picker/locale/dbc_locale_field_editor.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -80,7 +81,7 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
             onPressed: _openLocaleDialog,
             child: Icon(
               LucideIcons.globe,
-              size: 14,
+              size: FoxyIconSize.sm,
               color: canOpen
                   ? colors.mutedForeground
                   : colors.mutedForeground.withValues(alpha: 0.4),

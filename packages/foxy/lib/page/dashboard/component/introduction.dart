@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/page/dashboard/component/foxy_card.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 
 class Introduction extends StatelessWidget {
   const Introduction({super.key});
@@ -12,7 +13,7 @@ class Introduction extends StatelessWidget {
       '从列表检索、详情编辑到关联子表维护，Foxy 为内容制作提供更简单的方式，'
       '让游戏数据的制作高效而直观。\n\n'
       '希望新的 Foxy 能继续实现最初的愿景——做最好的魔兽世界编辑器。',
-      style: TextStyle(fontSize: 14, height: 1.65),
+      style: TextStyle(fontSize: FoxyFontSize.body, height: 1.65),
     );
     return FoxyCard(
       title: const Text('介绍'),

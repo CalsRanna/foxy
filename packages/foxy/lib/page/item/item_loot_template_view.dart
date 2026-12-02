@@ -67,10 +67,10 @@ class _ItemLootTemplateViewState extends State<ItemLootTemplateView>
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 16,
+      spacing: FoxySpacing.md,
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -104,7 +104,7 @@ class _ItemLootTemplateViewState extends State<ItemLootTemplateView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -140,7 +140,7 @@ class _ItemLootTemplateViewState extends State<ItemLootTemplateView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -172,7 +172,7 @@ class _ItemLootTemplateViewState extends State<ItemLootTemplateView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foxy_widget/src/token/foxy_font_size.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class FoxyHeader extends StatelessWidget {
@@ -14,7 +15,7 @@ class FoxyHeader extends StatelessWidget {
         title,
         style: TextStyle(
           color: foreground,
-          fontSize: 20,
+          fontSize: FoxyFontSize.title,
           fontWeight: FontWeight.w600,
           letterSpacing: -0.2,
         ),

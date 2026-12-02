@@ -96,21 +96,24 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
             padding: const EdgeInsets.fromLTRB(10, 4, 6, 4),
             decoration: BoxDecoration(
               color: _hovered ? colors.accent : colors.card,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(FoxyRadius.md),
               border: Border.all(color: colors.border),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: 8,
+              spacing: FoxySpacing.sm,
               children: [
                 Icon(
                   LucideIcons.search,
-                  size: 14,
+                  size: FoxyIconSize.sm,
                   color: colors.mutedForeground,
                 ),
                 Text(
                   '快速跳转',
-                  style: TextStyle(fontSize: 12, color: colors.mutedForeground),
+                  style: TextStyle(
+                    fontSize: FoxyFontSize.small,
+                    color: colors.mutedForeground,
+                  ),
                 ),
                 FoxyKbd(shortcutLabel),
               ],
@@ -220,7 +223,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
       var text = Text(
         node.label,
         style: TextStyle(
-          fontSize: 14,
+          fontSize: FoxyFontSize.body,
           fontWeight: isLast ? FontWeight.w500 : FontWeight.w400,
           color: isLast ? colors.foreground : colors.mutedForeground,
         ),
@@ -252,7 +255,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         width: double.infinity,
         child: Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             ShadBreadcrumb(children: children),
             const Spacer(),
@@ -318,7 +321,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
               ),
               child: showLabels
                   ? Row(
-                      spacing: 8,
+                      spacing: FoxySpacing.sm,
                       children: [
                         brandMark,
                         Expanded(
@@ -328,7 +331,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: colors.foreground,
-                              fontSize: 14,
+                              fontSize: FoxyFontSize.body,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 1.2,
                             ),
@@ -380,7 +383,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                       padding: const EdgeInsets.symmetric(vertical: 2),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
-                        spacing: 4,
+                        spacing: FoxySpacing.xs,
                         children: topMenus
                             .map(
                               (menu) => _buildLeftBarTile(
@@ -407,7 +410,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                   ),
                   Column(
                     mainAxisSize: MainAxisSize.min,
-                    spacing: 4,
+                    spacing: FoxySpacing.xs,
                     children: bottomWidgets,
                   ),
                 ],
@@ -691,7 +694,7 @@ class _SidebarTileState extends State<_SidebarTile> {
                 decoration: BoxDecoration(
                   color: colors.primary,
                   borderRadius: const BorderRadius.horizontal(
-                    right: Radius.circular(4),
+                    right: Radius.circular(FoxyRadius.sm),
                   ),
                 ),
               ),
@@ -716,14 +719,14 @@ class _SidebarTileState extends State<_SidebarTile> {
                           padding: const EdgeInsets.symmetric(horizontal: 10),
                           decoration: BoxDecoration(
                             color: backgroundColor,
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(FoxyRadius.md),
                           ),
                           child: Row(
-                            spacing: 8,
+                            spacing: FoxySpacing.sm,
                             children: [
                               Icon(
                                 widget.menu.icon,
-                                size: 16,
+                                size: FoxyIconSize.md,
                                 color: foregroundColor,
                               ),
                               Expanded(
@@ -732,7 +735,7 @@ class _SidebarTileState extends State<_SidebarTile> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 14,
+                                    fontSize: FoxyFontSize.body,
                                     fontWeight: active
                                         ? FontWeight.w600
                                         : FontWeight.w500,
@@ -751,11 +754,11 @@ class _SidebarTileState extends State<_SidebarTile> {
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: backgroundColor,
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(FoxyRadius.md),
                         ),
                         child: Icon(
                           widget.menu.icon,
-                          size: 16,
+                          size: FoxyIconSize.md,
                           color: foregroundColor,
                           semanticLabel: widget.label,
                         ),
@@ -834,19 +837,23 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         decoration: BoxDecoration(
                           color: backgroundColor,
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(FoxyRadius.md),
                         ),
                         child: Row(
-                          spacing: 8,
+                          spacing: FoxySpacing.sm,
                           children: [
-                            Icon(icon, size: 16, color: foregroundColor),
+                            Icon(
+                              icon,
+                              size: FoxyIconSize.md,
+                              color: foregroundColor,
+                            ),
                             Expanded(
                               child: Text(
                                 label,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: FoxyFontSize.body,
                                   fontWeight: FontWeight.w500,
                                   color: foregroundColor,
                                 ),
@@ -863,11 +870,11 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: backgroundColor,
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(FoxyRadius.md),
                       ),
                       child: Icon(
                         icon,
-                        size: 16,
+                        size: FoxyIconSize.md,
                         color: foregroundColor,
                         semanticLabel: tooltipLabel,
                       ),

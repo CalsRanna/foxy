@@ -29,6 +29,8 @@ class FoxyDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // FoxyDialog is the sanctioned app wrapper around ShadDialog.
+    // ignore: foxy_lint/no_bare_shad_dialog
     final dialog = ShadDialog(
       title: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),
       description: description != null ? Text(description!) : null,
@@ -66,7 +68,7 @@ class FoxyDialog extends StatelessWidget {
       'FoxyDialog.filterBar accepts 1 or 2 fields.',
     );
     final actionGroup = Row(
-      spacing: 8,
+      spacing: FoxySpacing.sm,
       children: [
         ShadButton(
           onPressed: onSearch,
@@ -83,7 +85,7 @@ class FoxyDialog extends StatelessWidget {
       ],
     );
     return Row(
-      spacing: 8,
+      spacing: FoxySpacing.sm,
       children: [
         ...fields.map((field) => Expanded(child: field)),
         Expanded(child: actionGroup),
@@ -119,7 +121,7 @@ class FoxyDialog extends StatelessWidget {
                   onPressed: controller.clear,
                   child: Icon(
                     LucideIcons.x,
-                    size: 14,
+                    size: FoxyIconSize.sm,
                     color: colors.mutedForeground,
                   ),
                 ),
@@ -131,7 +133,10 @@ class FoxyDialog extends StatelessWidget {
   /// Secondary hint text inside dialog content (not for dialog descriptions).
   static Widget hint(BuildContext context, String text) {
     final theme = ShadTheme.of(context);
-    return Text(text, style: theme.textTheme.muted.copyWith(fontSize: 12));
+    return Text(
+      text,
+      style: theme.textTheme.muted.copyWith(fontSize: FoxyFontSize.small),
+    );
   }
 
   /// Standard loading placeholder locked to [DialogContentHeight.small].
@@ -145,7 +150,7 @@ class FoxyDialog extends StatelessWidget {
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             const FoxyLoadingIndicator(),
             if (label != null && label.isNotEmpty) Text(label),
@@ -173,7 +178,7 @@ class FoxyDialog extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: readOnly ? colors.muted.withValues(alpha: 0.28) : colors.card,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(FoxyRadius.md),
         border: Border.all(color: colors.border),
       ),
       clipBehavior: Clip.antiAlias,
@@ -192,7 +197,7 @@ class FoxyDialog extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 8,
+      spacing: FoxySpacing.sm,
       children: [
         if (ratio != null) ...[
           Row(
@@ -206,7 +211,7 @@ class FoxyDialog extends StatelessWidget {
             ],
           ),
           ClipRRect(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(FoxyRadius.sm),
             child: LinearProgressIndicator(value: ratio, minHeight: 8),
           ),
         ] else
@@ -228,7 +233,7 @@ class FoxyDialog extends StatelessWidget {
         text,
         style: TextStyle(
           color: foreground,
-          fontSize: 14,
+          fontSize: FoxyFontSize.body,
           fontWeight: FontWeight.w600,
         ),
       ),

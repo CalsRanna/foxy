@@ -30,7 +30,7 @@ class BroadcastTextView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             _buildBasicSection(),
             _buildTextSection(),
@@ -46,7 +46,7 @@ class BroadcastTextView extends StatelessWidget {
       title: '基本信息',
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -89,7 +89,7 @@ class BroadcastTextView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -122,7 +122,7 @@ class BroadcastTextView extends StatelessWidget {
       title: '表情配置',
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: _emoteField(
@@ -155,7 +155,7 @@ class BroadcastTextView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: _emoteField(
@@ -184,7 +184,7 @@ class BroadcastTextView extends StatelessWidget {
       title: '文本内容',
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(

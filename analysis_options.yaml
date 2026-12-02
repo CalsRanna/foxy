@@ -35,14 +35,38 @@ plugins:
       annotation_file_mismatch: true
       avoid_top_level_declarations: true
       class_file_name_match: true
-      entity_no_flutter_import: true
+      detail_form_standard_copy: true
+      detail_page_no_scroll_wrapper: true
+      detail_page_standard_record_key: true
+      detail_page_use_standard_layout: true
+      english_comments: true
+      english_test_descriptions: true
       entity_scalar_only: true
+      foxy_form_dialog_use_save_actions: true
+      foxy_widget_naming: true
+      layer_dependency_boundary: true
+      list_page_use_standard_layout: true
       max_form_item_label_width: true
       min_table_column_width: true
+      no_bare_shad_dialog: true
+      no_bare_shad_sonner: true
       no_chinese_throw: true
       no_collection_loops: true
+      no_disallowed_state_management: true
       no_flex_in_view: true
       no_k_prefixed_static_member: true
+      no_package_src_import: true
       no_readonly_in_view: true
+      no_redundant_dialog_width_constraint: true
+      no_sized_box_spacing: true
       repository_no_save: true
+      repository_no_transaction: true
+      shad_button_use_enabled: true
+      subtable_use_standard_section: true
+      table_standard_confirm_copy: true
+      table_use_record_actions_menu: true
+      use_foxy_font_size: true
+      use_foxy_icon_size: true
+      use_foxy_radius: true
+      use_foxy_spacing: true
       view_model_no_router_facade: true

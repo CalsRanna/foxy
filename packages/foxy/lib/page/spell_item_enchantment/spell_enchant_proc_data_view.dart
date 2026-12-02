@@ -44,13 +44,13 @@ class _SpellEnchantProcDataViewState extends State<SpellEnchantProcDataView>
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 16,
+              spacing: FoxySpacing.md,
               children: [
                 FoxyFormSection(
                   title: '附魔触发配置',
                   children: [
                     Row(
-                      spacing: 8,
+                      spacing: FoxySpacing.sm,
                       children: [
                         Expanded(
                           child: FoxyFormItem(
@@ -93,7 +93,7 @@ class _SpellEnchantProcDataViewState extends State<SpellEnchantProcDataView>
                       ],
                     ),
                     Row(
-                      spacing: 8,
+                      spacing: FoxySpacing.sm,
                       children: [
                         Expanded(
                           child: FoxyFormItem(

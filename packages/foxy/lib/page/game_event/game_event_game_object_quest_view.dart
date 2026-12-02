@@ -60,7 +60,7 @@ class _GameEventGameObjectQuestViewState
 
   Widget _buildDialogForm() {
     return Row(
-      spacing: 8,
+      spacing: FoxySpacing.sm,
       children: [
         Expanded(
           child: FoxyFormItem(

@@ -7,6 +7,7 @@ import 'package:foxy/view_model/workflow/dbc_export_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/workflow_status.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_dialog.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -70,7 +71,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 16,
+                spacing: FoxySpacing.md,
                 children: [
                   FoxyDialog.body(
                     '成功导出 ${result?.completed ?? 0} 个文件'
@@ -79,11 +80,11 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                   if (warnings.isNotEmpty)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 8,
+                      spacing: FoxySpacing.sm,
                       children: [
                         Icon(
                           LucideIcons.alertTriangle,
-                          size: 16,
+                          size: FoxyIconSize.md,
                           color: FoxyTheme.warningAccentOf(context),
                         ),
                         Expanded(
@@ -178,7 +179,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 16,
+            spacing: FoxySpacing.md,
             children: [
               if (!hasOutputDirectory)
                 FoxyDialog.hint(context, '请在「设置 → 游戏环境」中配置服务端目录。'),
@@ -186,7 +187,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     FoxyDialog.filterBar(
                       fields: [

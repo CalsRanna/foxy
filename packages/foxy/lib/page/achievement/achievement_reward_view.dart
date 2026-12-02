@@ -46,13 +46,13 @@ class _AchievementRewardViewState extends State<AchievementRewardView>
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 16,
+              spacing: FoxySpacing.md,
               children: [
                 FoxyFormSection(
                   title: '称号与物品奖励',
                   children: [
                     Row(
-                      spacing: 8,
+                      spacing: FoxySpacing.sm,
                       children: [
                         Expanded(
                           child: FoxyFormItem(
@@ -101,7 +101,7 @@ class _AchievementRewardViewState extends State<AchievementRewardView>
                   title: '奖励邮件',
                   children: [
                     Row(
-                      spacing: 8,
+                      spacing: FoxySpacing.sm,
                       children: [
                         Expanded(
                           child: FoxyFormItem(

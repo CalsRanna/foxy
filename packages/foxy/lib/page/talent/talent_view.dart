@@ -209,13 +209,13 @@ class TalentView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             FoxyFormSection(
               title: '基本信息',
               children: [
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: idInput),
                     Expanded(child: tabIdInput),
@@ -224,7 +224,7 @@ class TalentView extends StatelessWidget {
                   ],
                 ),
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: flagsInput),
                     Expanded(child: requiredSpellIdInput),
@@ -238,7 +238,7 @@ class TalentView extends StatelessWidget {
               title: '法术等级',
               children: [
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: spellRank0Input),
                     Expanded(child: spellRank1Input),
@@ -247,7 +247,7 @@ class TalentView extends StatelessWidget {
                   ],
                 ),
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: spellRank4Input),
                     Expanded(child: spellRank5Input),
@@ -256,7 +256,7 @@ class TalentView extends StatelessWidget {
                   ],
                 ),
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: spellRank8Input),
                     const Expanded(child: SizedBox()),
@@ -270,7 +270,7 @@ class TalentView extends StatelessWidget {
               title: '前置条件',
               children: [
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: prereqTalent0Input),
                     Expanded(child: prereqRank0Input),
@@ -279,7 +279,7 @@ class TalentView extends StatelessWidget {
                   ],
                 ),
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: prereqTalent2Input),
                     Expanded(child: prereqRank2Input),
@@ -293,7 +293,7 @@ class TalentView extends StatelessWidget {
               title: '分类掩码',
               children: [
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: categoryMask0Input),
                     Expanded(child: categoryMask1Input),

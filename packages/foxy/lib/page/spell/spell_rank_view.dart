@@ -61,7 +61,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(

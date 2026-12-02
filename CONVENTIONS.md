@@ -4,7 +4,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 
 ## 1. 语言与文案
 
-- 代码注释一律英文（`//`、`///`、yaml `#`）。CI 的 `foxy_lint` 测试会拦截 Dart 和 YAML 注释以及测试描述（`test`/`testWidgets`/`testGoldens`/`group`）中的汉字与中文标点。
+- 代码注释一律英文（`//`、`///`、yaml `#`）。Dart 注释与测试描述（`test`/`testWidgets`/`testGoldens`/`group`）由 `foxy_lint` 的 `english_comments` / `english_test_descriptions` 强制；YAML 注释由 `packages/foxy_lint/test/comment_language_test.dart` 拦截。
 - UI 文案、文档（README / AGENTS / CONVENTIONS / doc）用中文。
 - 技术日志和内部诊断消息一律英文，包括代码生成的日志、测试断言诊断消息与命令行工具的诊断输出。
 - 异常消息一律英文 —— 由 lint `no_chinese_throw` 强制。
@@ -49,29 +49,53 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 
 `packages/foxy_lint` 是项目专属 analyzer 插件。
 
-- 插件由**分析服务器**加载：从 Dart 3.10 / Flutter 3.38 起，`flutter analyze` / `dart analyze` CLI 也会执行插件（CLI 内部会启动分析服务器），因此 CI 的 analyze 关卡同样覆盖这些规则。
-- 每次分析服务器启动时，插件管理器都会在 `~/.dartServer/.plugin_manager/<hash>/` 的合成包里执行 `dart pub upgrade` 解析插件依赖，这需要能访问 pub；解析失败时 CLI 会打印 `An error occurred while executing an analyzer plugin ...` 并跳过插件继续分析，结果里就看不到这些规则。
+- 插件由**分析服务器**加载：从 Dart 3.10 / Flutter 3.38 起，`flutter analyze` / `dart analyze` CLI 也会执行插件（CLI 内部会启动分析服务器），因此 CI 的 analyze 关卡同样覆盖这些规则；`check.sh` 与 CI 同时校验 `dart analyze` 输出，防止插件解析失败时静默跳过。
+- 每次分析服务器启动时，插件管理器都会在 `~/.dartServer/.plugin_manager/<hash>/` 的合成包里执行 `dart pub upgrade` 解析插件依赖，这需要能访问 pub；解析失败时 CLI 会打印 `An error occurred while executing an analyzer plugin ...` 并跳过插件继续分析。
 - 规则同时由自身测试（`packages/foxy_lint/test/`，官方 `analyzer_testing` 框架）端到端保证。
-- 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 8 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。
+- 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 8 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。极少数合法例外在目标代码行就地使用 `// ignore: foxy_lint/<rule>` 并附英文原因说明。
 
-已启用的 14 条规则：
+已启用的 38 条原子规则：
 
 | 规则 | 含义 |
 | --- | --- |
 | `annotation_file_mismatch` | `@Foxy*` 注解类必须位于对应生成器扫描的文件后缀中 |
 | `avoid_top_level_declarations` | 应用与数据/UI 包 `lib/` 禁止顶层变量与函数（`main` 和 `run*Worker` 除外；工具包与 `foxy_agent` 豁免） |
-| `class_file_name_match` | 类名与所在文件名 snake_case 保持一致 |
+| `class_file_name_match` | 命名空间类名与所在文件名 PascalCase 保持一致 |
+| `detail_form_standard_copy` | 含 `FoxyDetailFormScope` 的详情表单视图禁止旧式 `...已保存` toast 与 `基础信息` 分节标题 |
+| `detail_page_no_scroll_wrapper` | `*_detail_page.dart` 禁止使用 `SingleChildScrollView` 包裹 Tab 视图 |
+| `detail_page_standard_record_key` | 详情页复合 `recordKey` 禁止使用 `·`（统一 `#a:b` 格式） |
+| `detail_page_use_standard_layout` | `*_detail_page.dart` 必须使用 `FoxyDetailPageLayout` 且首 Tab 为「基本信息」 |
+| `english_comments` | Dart 代码注释（`//`、`///`、`/* ... */`）必须英文 |
+| `english_test_descriptions` | 测试与分组描述（`test`/`testWidgets`/`testGoldens`/`group`）必须英文 |
 | `entity_scalar_only` | Entity 只含标量字段（无 `List`/`Map`/`Set`） |
-| `entity_no_flutter_import` | Entity 层禁止 import Flutter / UI 包（含 `shadcn_ui`、`lucide_icons_flutter`） |
-| `repository_no_save` | Repository 不得暴露裸 `save*`，改用生成的 store/update/destroy |
-| `view_model_no_router_facade` | ViewModel 不得触碰路由 |
-| `no_collection_loops` | 禁止手写 `List.generate` / `for-in` 集合循环，改用 `map/where/...` |
-| `no_flex_in_view` | View 文件禁止 `flex:` 具名参数，等间距用 `Expanded` |
-| `no_readonly_in_view` | View 文件禁止 `readOnly: true`（字段一律可编辑） |
-| `no_chinese_throw` | 异常消息必须英文 |
-| `no_k_prefixed_static_member` | 禁止 `k` 前缀静态常量成员命名 |
+| `foxy_form_dialog_use_save_actions` | 含 `FoxyFormDialog` 的页面禁止手写取消弹窗与 `viewModel.persist()`，统一走 `FoxyFormDialog.saveActions` |
+| `foxy_widget_naming` | `foxy_widget` 文件名须以 `foxy_` 开头，公开类以 `Foxy` 开头、私有类以 `_Foxy` 开头 |
+| `layer_dependency_boundary` | 强制 `foxy/lib/<layer>/` 13 层依赖边界（含 `entity/` 与 `model/` 禁 Flutter/UI、`use_case/` 禁 `signals`、`foxy_widget` 边界） |
+| `list_page_use_standard_layout` | `*_list_page.dart` 必须使用 `FoxyListPageLayout` 与 `FoxyTableSection` |
 | `max_form_item_label_width` | `FoxyFormItem` 的 `label` 宽度不超过 6 个汉字（12 单位） |
 | `min_table_column_width` | 表格列宽至少 120（含整数与浮点字面量） |
+| `no_bare_shad_dialog` | 业务代码禁止直接实例化裸 `ShadDialog`（统一使用 `FoxyDialog` / `FoxyFormDialog`） |
+| `no_bare_shad_sonner` | 业务代码禁止直接调用 `ShadSonner.of`（统一使用 `DialogUtil.instance.success`） |
+| `no_chinese_throw` | 异常消息必须英文 |
+| `no_collection_loops` | 禁止手写 `List.generate` / `for-in` 集合循环，改用 `map/where/...` |
+| `no_disallowed_state_management` | 禁止导入 Provider / Riverpod / Bloc 状态管理包 |
+| `no_flex_in_view` | View 文件禁止 `flex:` 具名参数，等间距用 `Expanded` |
+| `no_k_prefixed_static_member` | 禁止 `k` 前缀静态常量成员命名 |
+| `no_package_src_import` | 禁止跨包导入/导出工作区封装包的私有 `src/` |
+| `no_readonly_in_view` | View 文件禁止 `readOnly: true`（字段一律可编辑） |
+| `no_redundant_dialog_width_constraint` | 含 `FoxyFormDialog` 的页面禁止再套冗余 `ConstrainedBox(maxWidth: ...)` |
+| `no_sized_box_spacing` | 禁止使用无 `child:` 的单轴数字 `SizedBox` 做元素间距（改用 `spacing:` / `runSpacing:`） |
+| `repository_no_save` | Repository 不得暴露裸 `save*`，改用生成的 store/update/destroy |
+| `repository_no_transaction` | Repository 禁止引用 `DatabaseTransaction` 或调用 `.transaction(...)` |
+| `shad_button_use_enabled` | `ShadButton` 禁用必须使用 `enabled:`，禁止 `onPressed: cond ? null : ...` |
+| `subtable_use_standard_section` | 含 `FoxyDataTable` 的子表视图必须使用 `FoxyTableSection(card: false)` + `pinnedRowCount: 1` 且禁 `shrinkWrap: true` |
+| `table_standard_confirm_copy` | 列表/子表删除与复制确认框必须使用标准描述文案 |
+| `table_use_record_actions_menu` | 列表/子表右键菜单必须调用 `FoxyContextMenu.showRecordActions` |
+| `use_foxy_font_size` | UI 源码 `fontSize:` 禁止数字字面量，必须使用 `FoxyFontSize.*`（`small`/`body`/`title`） |
+| `use_foxy_icon_size` | UI 源码 `Icon(..., size:)` 禁止数字字面量，必须使用 `FoxyIconSize.*`（`sm`/`md`） |
+| `use_foxy_radius` | UI 源码 `BorderRadius.circular` / `Radius.circular` 禁止数字字面量，必须使用 `FoxyRadius.*`（`sm`/`md`） |
+| `use_foxy_spacing` | UI 源码 `spacing:` / `runSpacing:` 禁止数字字面量，必须使用 `FoxySpacing.*`（`xs`/`sm`/`md`） |
+| `view_model_no_router_facade` | ViewModel 不得触碰路由 |
 
 规则一律以 warning 规则注册（`registerWarningRule`），**默认开启**；要关闭某条规则需在根 `analysis_options.yaml` 的 `diagnostics:` 中显式写 `<rule>: false`。
 
@@ -85,28 +109,28 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 ## 6. 状态管理与 UI
 
 - 状态用 **signals / signals_flutter**（VM 暴露公开 `signal(...)` 字段，页面用 `SignalBuilder`）；禁止 Provider / Riverpod / Bloc。
-  - **UseCase 层不持有响应式状态**：`use_case/` 禁止导入 `signals` / `signals_flutter`（由 `layer_dependencies_test.dart` 守护）；跨页面共享的响应式配置/状态放全局状态 ViewModel（如 `AgentProviderStateViewModel`）。
+  - **UseCase 层不持有响应式状态**：`use_case/` 禁止导入 `signals` / `signals_flutter`（由 lint `layer_dependency_boundary` 守护）；跨页面共享的响应式配置/状态放全局状态 ViewModel（如 `AgentProviderStateViewModel`）。
   - **派生状态边界**：需要记忆化缓存或作为 `ReadonlySignal` 暴露的集合过滤/复合状态使用 `late final x = computed(...)`（如 `FeatureStateViewModel.pinnedFeatures`、`AgentViewModel.running`）；轻量布尔判断与投影直接写普通 Dart getter，由 `SignalBuilder` 自动追踪上游依赖。
 - 组件用 shadcn_ui + lucide_icons_flutter；中文界面。
 - UI 一致性约定（audit 2026-08 后确立）：
   - **错误提示一律阻塞模态**：`DialogUtil.instance.error('失败类型：${FoxyExceptions.message(error)}')`（标题"错误"，需手动确认）；禁止非阻塞错误 toast 或对话框内联错误。成功提示才用 `DialogUtil.instance.success(...)`（唯一 toast 入口，全库禁止裸 `ShadSonner.of`）。
   - 统一外壳与尺寸：`FoxyDialog`（全项目唯一业务对话框底壳，除 `DialogUtil.loading` 轻提示胶囊与 `QuickJumpDialog` 命令面板外禁止业务代码直接写裸 `ShadDialog`）、`FoxyFormDialog`（基于 `FoxyDialog` 的子表增删改薄封装）、`FoxyLoadingIndicator`（加载态）。`FoxyDialog` 锁死 Header 固定（`titlePinned` / `descriptionPinned`）、`description` 槽位（用于补充说明或上下文摘要的一句话一律放这里，不塞进 `child` 首行；列表搜索类弹窗不放 `description`），并将 `dismissible` 与右上角 `×` 及 `PopScope` 强绑定（阻断态自动隐藏 `×` 并拦截退出）。对话框尺寸由 `DialogUtil` 统一管理：宽度分 3 档 `DialogSize`（`small` 240 最大宽用于轻提示 loading，`medium` 480 固定宽用于确认/错误/提示/提醒/单步进度流/单列设置，`large` 720 固定宽用于表单/选择器/向导/详情/命令面板，极窄窗口自动收缩留 32px 边距）；外壳最大高度统一为屏高 80%（`DialogUtil.maxHeightRatio`）；内容区基准高度分 3 档 `DialogContentHeight`（`small` 120 加载/空态占位、`medium` 240 紧凑弹窗辅助滚动区、`large` 360 标准弹窗主列表与预览区）。静态搜索列表按未过滤总条目数通过 `DialogUtil.listHeight(...)` 在 `[120, 360]` 内定高并搜索锁高；异步分页列表固定 `360`（含内部滚动列表的弹窗统一 `scrollable: false` + `Flexible`，矮屏受 80% 上限保护且无双层滚动）。`FoxyTheme` 显式锁定 `padding: 24` 与 `gap: 8`，禁止在 `child` 顶层手写 `EdgeInsets.only(top: ...)` 补丁。
-  - **对话框内容与搜索**：内容区遵循 8px 网格两档间距——组内紧凑 `8`（筛选行 ↔ 表格、小节标题 ↔ 内容、横排控件、`loadingPanel`/`progressPanel` 内部）、区块标准 `16`（正文顶层区块、表单行距、段落/步骤/分节之间）。文字层级对齐 `foxy_widget`：小节标题用 `FoxyDialog.sectionTitle`（14px w600 + `Semantics(header: true)`，对齐 `FoxyFormSection`）、正文用 `FoxyDialog.body`（行高 1.5）、局部辅助说明用 `FoxyDialog.hint`（muted 12px）、内嵌表头对齐 `FoxyDataTable`（muted 12px w600，`padding: 12×8`）、ID/表名/路径/SQL 用 `FoxyTheme.monoStyle`；展示/结果/错误正文一律包 `SelectionArea` 可复制。内嵌圆角容器用 `FoxyDialog.panel`（圆角 8、1px `border`，交互表格用 `card` 底色、只读预览设 `readOnly: true` 用 `muted(0.28)` 底色）；加载占位与进度流统一用 `FoxyDialog.loadingPanel` / `FoxyDialog.progressPanel`。所有带列表搜索的弹窗（选择器、导出表选择）统一用 `FoxyDialog.filterBar` + `FoxyDialog.filterInput`：固定 3 列等宽网格（1～2 个输入框 + `[查询, 重置]` 按钮组，空列占位），无左侧放大镜、回车/点击查询触发、右侧清除 `×` 仅清当前框、`placeholder` 直接写简短字段名。单列设置弹窗文本输入框用 `FoxyFormItem`；子表表单不得再包冗余 `ConstrainedBox(maxWidth: ...)`。`test/widget/dialog/foxy_dialog_test.dart` 会扫描仓库拦截裸 `ShadDialog` 与冗余宽度约束回退。
-  - **对话框 footer**：按钮一律放 `ShadDialog.actions`（含进度态的「取消 XX」与失败态的「重试」），不要写在 `child` 内部。对齐与排布统一为横向占满右对齐（`actionsAxis: Axis.horizontal`、`actionsMainAxisSize: MainAxisSize.max`、`expandActionsWhenTiny: false`）：常规 1～2 按钮全部右对齐（取消/次要在左、主操作在右）；含辅助/导航动作或紧凑分页条（`FoxyPagination(compact: true)`）时用 `Spacer()` 分为左右两组（左侧放辅助/导航/分页，右侧放 `[取消/关闭, 主操作]`）。按钮统一默认尺寸；主操作与单按钮提示框用 `ShadButton`（单按钮文案「确定」），破坏性操作用 `ShadButton.destructive`，取消/关闭/辅助用 `ShadButton.outline`。提交中不得隐藏按钮；子表增删改用 `FoxyFormDialog.saveActions(...)`，文案新增态「保存 / 保存中」、编辑态「更新 / 更新中」，保存失败走阻塞错误模态、成功 toast 后关闭。`test/widget/dialog/foxy_form_dialog_test.dart` 会递归检查 `lib/page` 拦回退。
-  - **按钮禁用**：全项目所有 `ShadButton` 禁用一律使用 `enabled:`，禁止通过 `onPressed: condition ? null : ...` 禁用（`shadcn_ui` 仅依据 `enabled:` 切换禁用视觉与鼠标手势）。`test/widget/dialog/foxy_dialog_test.dart` 会扫描 `lib/` 拦截回退。纯图标按钮一律配 `ShadTooltip`。
-  - **视觉基础档位与原子组件**（由 `test/theme/foxy_theme_test.dart` 扫描 `foxy/lib` 与 `foxy_widget/lib` 守护）：
-    - 字号 3 档：`12`（辅助说明、表头、表单标签、徽章、快捷键、分页、时间戳）、`14`（正文与控件 `w400/w500`；小节与卡片标题 `w600` 靠字重区分）、`20`（页面主标题 `FoxyHeader` 及独立页标题；仅 `AgentMarkdown` 文档保留 h1~h4）。
-    - 间距 3 档：`4`（微元素紧贴）、`8`（组内紧凑与表单行距）、`16`（区块标准与页面/卡片边距）；统一用 Row/Column/Wrap 的 `spacing:` / `runSpacing:`，`SizedBox` 只做固定尺寸，不做元素间距。
-    - 圆角 2 档：`4`（复选框、进度条、徽章、快捷键、分页格、图标裁剪）、`8`（输入框、按钮、表格、内嵌面板、侧栏项、卡片 `ShadCardTheme`；仅 `FoxyTab` 2px 下划线指示条豁免）。
-    - 图标 2 档：`14`（紧凑/内嵌图标）、`16`（标准图标）；Hero 装饰图标按需放宽。
+  - **对话框内容与搜索**：内容区遵循 8px 网格两档间距——组内紧凑 `8`（筛选行 ↔ 表格、小节标题 ↔ 内容、横排控件、`loadingPanel`/`progressPanel` 内部）、区块标准 `16`（正文顶层区块、表单行距、段落/步骤/分节之间）。文字层级对齐 `foxy_widget`：小节标题用 `FoxyDialog.sectionTitle`（14px w600 + `Semantics(header: true)`，对齐 `FoxyFormSection`）、正文用 `FoxyDialog.body`（行高 1.5）、局部辅助说明用 `FoxyDialog.hint`（muted 12px）、内嵌表头对齐 `FoxyDataTable`（muted 12px w600，`padding: 12×8`）、ID/表名/路径/SQL 用 `FoxyTheme.monoStyle`；展示/结果/错误正文一律包 `SelectionArea` 可复制。内嵌圆角容器用 `FoxyDialog.panel`（圆角 8、1px `border`，交互表格用 `card` 底色、只读预览设 `readOnly: true` 用 `muted(0.28)` 底色）；加载占位与进度流统一用 `FoxyDialog.loadingPanel` / `FoxyDialog.progressPanel`。所有带列表搜索的弹窗（选择器、导出表选择）统一用 `FoxyDialog.filterBar` + `FoxyDialog.filterInput`：固定 3 列等宽网格（1～2 个输入框 + `[查询, 重置]` 按钮组，空列占位），无左侧放大镜、回车/点击查询触发、右侧清除 `×` 仅清当前框、`placeholder` 直接写简短字段名。单列设置弹窗文本输入框用 `FoxyFormItem`；子表表单不得再包冗余 `ConstrainedBox(maxWidth: ...)`。由 lint `no_bare_shad_dialog` 与 `no_redundant_dialog_width_constraint` 强制守护。
+  - **对话框 footer**：按钮一律放 `ShadDialog.actions`（含进度态的「取消 XX」与失败态的「重试」），不要写在 `child` 内部。对齐与排布统一为横向占满右对齐（`actionsAxis: Axis.horizontal`、`actionsMainAxisSize: MainAxisSize.max`、`expandActionsWhenTiny: false`）：常规 1～2 按钮全部右对齐（取消/次要在左、主操作在右）；含辅助/导航动作或紧凑分页条（`FoxyPagination(compact: true)`）时用 `Spacer()` 分为左右两组（左侧放辅助/导航/分页，右侧放 `[取消/关闭, 主操作]`）。按钮统一默认尺寸；主操作与单按钮提示框用 `ShadButton`（单按钮文案「确定」），破坏性操作用 `ShadButton.destructive`，取消/关闭/辅助用 `ShadButton.outline`。提交中不得隐藏按钮；子表增删改用 `FoxyFormDialog.saveActions(...)`，文案新增态「保存 / 保存中」、编辑态「更新 / 更新中」，保存失败走阻塞错误模态、成功 toast 后关闭（由 lint `foxy_form_dialog_use_save_actions` 守护）。
+  - **按钮禁用**：全项目所有 `ShadButton` 禁用一律使用 `enabled:`，禁止通过 `onPressed: condition ? null : ...` 禁用（`shadcn_ui` 仅依据 `enabled:` 切换禁用视觉与鼠标手势，由 lint `shad_button_use_enabled` 守护）。纯图标按钮一律配 `ShadTooltip`。
+  - **视觉基础档位与原子组件**（Token 统一定义在 `foxy_widget`：`FoxyFontSize` / `FoxySpacing` / `FoxyRadius` / `FoxyIconSize`，由 lint `use_foxy_font_size` / `use_foxy_spacing` / `use_foxy_radius` / `use_foxy_icon_size` / `no_sized_box_spacing` 强制禁止数字字面量）：
+    - 字号 3 档：`FoxyFontSize.small`（`12`，辅助说明、表头、表单标签、徽章、快捷键、分页、时间戳）、`FoxyFontSize.body`（`14`，正文与控件 `w400/w500`；小节与卡片标题 `w600` 靠字重区分）、`FoxyFontSize.title`（`20`，页面主标题 `FoxyHeader` 及独立页标题；仅 `AgentMarkdown` 文档 h1~h3 就地豁免）。
+    - 间距 3 档：`FoxySpacing.xs`（`4`，微元素紧贴）、`FoxySpacing.sm`（`8`，组内紧凑与表单行距）、`FoxySpacing.md`（`16`，区块标准与页面/卡片边距）；统一用 Row/Column/Wrap 的 `spacing:` / `runSpacing:`，`SizedBox` 只做固定尺寸，不做元素间距。
+    - 圆角 2 档：`FoxyRadius.sm`（`4`，复选框、进度条、徽章、快捷键、分页格、图标裁剪）、`FoxyRadius.md`（`8`，输入框、按钮、表格、内嵌面板、侧栏项、卡片 `ShadCardTheme`；仅 `FoxyTab` 2px 下划线指示条就地豁免）。
+    - 图标 2 档：`FoxyIconSize.sm`（`14`，紧凑/内嵌图标）、`FoxyIconSize.md`（`16`，标准图标）；Hero 装饰图标按需就地豁免。
     - 语义色统一归口 `FoxyTheme`（`successAccent` / `infoAccent` / `warningAccent` / `destructiveAccent` / `dbcAccent` / `neutralAccent` 及对应 `*Of(context)` / `*For(brightness)` 方法），页面不得手写亮暗色分支。
     - 快捷键芯片统一使用 `FoxyKbd`（`foxy_widget`）。
   - **空态文案**：列表/表格统一"暂无数据"（`FoxyDataTable` 内置）；其他场景按语境自定，不必强行统一。
   - **控件映射**：数字 → `FoxyNumberInput`；文本 → `FoxyStringInput`；可空 → `FoxyNullableStringInput`；枚举 → `FoxyEnumPicker`（title 必填，placeholder 传字符串）；位标志 → `FoxyFlagPicker`；引用 → `FoxyEntityPicker`；本地化 → `FoxyLocalePicker`。详情表单 `placeholder` 一律英文列名，列表页筛选框统一使用 `中文（column）` 格式。
   - **枚举字段**：控制器用 `EnumFieldController<T>`，生成器注解用 `enums`；动态整数枚举用 `IntegerEnumFieldSpec<R>`、`IntegerFieldEditor.enumValue` 和 `IntFieldControllerGroup.enumController`。Enum 表示有限候选值，支持 `int` / `String`，不要求 Dart `enum` 类型。选择器只在确认或双击时写回，取消保留原值；控制器的空值与 fallback 规则见 [字段控制器说明](doc/codegen/usage.md#枚举字段与动态编辑器)。
-  - **列表页与子表页外壳**（由 `test/widget/table/foxy_table_layout_guard_test.dart` 守护）：列表页统一使用 `FoxyListPageLayout`（画布底 `FoxyHeader` + 4 列等宽筛选卡 + `[查询, 重置]` 按钮 `sm / height: 38`、`spacing: 8`）与 `FoxyTableSection`（卡片内固定工具栏 `[新增, Spacer, FoxyPagination]` + `Expanded` 表格）。子表页统一使用 `FoxyTableSection(card: false, ...)` 且表体设 `pinnedRowCount: 1`、不设 `shrinkWrap: true`，详情页直接把子表视图传给 `FoxyTab`，不套外层 `SingleChildScrollView`，保证长子表的工具栏与表头常驻。
+  - **列表页与子表页外壳**（由 lint `list_page_use_standard_layout` / `subtable_use_standard_section` / `detail_page_no_scroll_wrapper` / `table_use_record_actions_menu` / `table_standard_confirm_copy` 守护）：列表页统一使用 `FoxyListPageLayout`（画布底 `FoxyHeader` + 4 列等宽筛选卡 + `[查询, 重置]` 按钮 `sm / height: 38`、`spacing: FoxySpacing.sm`）与 `FoxyTableSection`（卡片内固定工具栏 `[新增, Spacer, FoxyPagination]` + `Expanded` 表格）。子表页统一使用 `FoxyTableSection(card: false, ...)` 且表体设 `pinnedRowCount: 1`、不设 `shrinkWrap: true`，详情页直接把子表视图传给 `FoxyTab`，不套外层 `SingleChildScrollView`，保证长子表的工具栏与表头常驻。
   - **表格展示与行操作**：`FoxyDataTable` 默认给数据单元格注入单行 `TextOverflow.ellipsis`；ID / 编号 / GUID / 索引列统一设 `FoxyTableColumn.fixed(..., mono: true)` 等宽展示；空值统一 `'-'`，无限值统一 `'无限'`；掉落子表统一 `(R)` + `mutedForeground` `'关联掉落'` + 两位小数 `%`。列表/子表右键菜单一律调用 `FoxyContextMenu.showRecordActions(...)`（删除项自动 destructive 红色），删除/复制确认文案统一为「确定要删除这条记录吗？此操作不可撤销。」/「确定要复制这条记录吗？」。
-  - **详情页与表单视图**（由 `test/widget/form/foxy_detail_page_guard_test.dart` 与 `foxy_detail_form_scope_test.dart` 守护）：详情页统一使用 `FoxyDetailPageLayout`，`recordKey` 一律 `#id` 或复合键 `#a:b` 格式；DBC 详情页 `recordName` 按 `zhCN` → 英文/内部名兜底；所有详情页首个 Tab 与主表单首个 `FoxyFormSection` 统一命名「基本信息」。详情表单由 `FoxyDetailFormScope` 统一托管初始加载态（`loading == true` 居中展示 `FoxyLoadingIndicator`）与底部动作栏（保存按钮 `ShadButton`、取消按钮 `ShadButton.ghost`，提交中一并禁用），保存成功 toast 统一为 `'保存成功'`。
+  - **详情页与表单视图**（由 lint `detail_page_use_standard_layout` / `detail_page_standard_record_key` / `detail_form_standard_copy` 与 `foxy_detail_form_scope_test.dart` 守护）：详情页统一使用 `FoxyDetailPageLayout`，`recordKey` 一律 `#id` 或复合键 `#a:b` 格式；DBC 详情页 `recordName` 按 `zhCN` → 英文/内部名兜底；所有详情页首个 Tab 与主表单首个 `FoxyFormSection` 统一命名「基本信息」。详情表单由 `FoxyDetailFormScope` 统一托管初始加载态（`loading == true` 居中展示 `FoxyLoadingIndicator`）与底部动作栏（保存按钮 `ShadButton`、取消按钮 `ShadButton.ghost`，提交中一并禁用），保存成功 toast 统一为 `'保存成功'`。
   - **详情页响应式两模式并存，均正确**：大模块在详情页层 `SignalBuilder` 包 `FoxyTab` + 主视图 `ValueKey('main-$key')` + `disabledTabIndexes`；小模块在视图内 per-field `SignalBuilder`。新模块按规模选择，不必改造存量。
   - **子表 linkKey 变化**：新代码统一在 `didUpdateWidget` 里调 `viewModel.setLinkKey(...)`（比依赖父页 ValueKey 重建更精确）。
 
@@ -128,10 +152,9 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
   - 编辑语义测试（`test/database_editing/`）：键值语义、编辑流程、查询构建，纯内存。
   - 身份保持测试（`test/identity/`）：活动日志行 ID、locale 草稿 vs 原值、路由面包屑。
   - 分层测试（`test/constant/`、`test/exception/`、`test/infrastructure/`、`test/repository/`、`test/router/`、`test/theme/`、`test/use_case/`、`test/view_model/`、`test/page/`、`test/widget/`）：按被测代码的位置组织；页面测试按模块细分，跨页面编辑行为放 `test/page/`。
-  - 依赖边界测试（`test/architecture/`）：检查各层与根入口允许的依赖，防止基础设施引用业务层、数据模型引用 UI、ViewModel 引用页面或组件、以及跨包导入私有 `src/`。
   - 真实生成产物行为测试（`test/codegen/`）：实体序列化、主键状态与列表刷新；生成器本身的单测仍放 `packages/foxy_generator/test/`。
   - 助手核心测试（`packages/foxy_agent/test/`）：通过公开入口及协议单测验证 Responses 流式协议、只读工具、统计与引用展开，使用纯 Dart 的 `dart test` 运行。
-  - Lint 规则测试（`packages/foxy_lint/test/`）：通过 `analyzer_testing` 框架验证全部自定义规则与仓库注释语言约束，使用 `dart test -j 1` 运行。
+  - Lint 规则测试（`packages/foxy_lint/test/`）：通过 `analyzer_testing` 框架验证全部自定义规则与 YAML 注释语言约束，使用 `dart test -j 1` 运行。
   - 组件测试（`packages/foxy_widget/test/`）：使用公开入口测试组件、图片缓存与显示；内部 BLP 解码器在同包测试中直接导入，BLP/PNG fixture 随包放置。应用工作流测试保留自身所需的 fixture。
   - 游戏文件测试（`packages/foxy_game_file/test/`）：通过公开入口测试 DBC 读写与文件校验、MPQ 打包读取和图标提取，使用纯 Dart 的 `dart test` 运行。
   - 游戏定义测试（`packages/foxy_game_definition/test/`）：通过公开入口验证枚举、标志位、参数定义和标签展开，使用纯 Dart 的 `dart test` 运行。

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:foxy_widget/src/token/foxy_font_size.dart';
+import 'package:foxy_widget/src/token/foxy_spacing.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Uniform form-section area: title + card container.
@@ -20,7 +22,7 @@ class FoxyFormSection extends StatelessWidget {
     final foreground = ShadTheme.maybeOf(context)?.colorScheme.foreground;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 8,
+      spacing: FoxySpacing.sm,
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -30,7 +32,7 @@ class FoxyFormSection extends StatelessWidget {
               title,
               style: TextStyle(
                 color: foreground,
-                fontSize: 14,
+                fontSize: FoxyFontSize.body,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -40,7 +42,7 @@ class FoxyFormSection extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 8,
+            spacing: FoxySpacing.sm,
             children: children,
           ),
         ),

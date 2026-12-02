@@ -153,7 +153,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
         color: colors.card,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(FoxyRadius.md),
         border: Border.all(color: colors.border),
         boxShadow: [
           BoxShadow(
@@ -164,7 +164,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
         ],
       ),
       child: Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           SignalBuilder(
             builder: (_) {
@@ -195,11 +195,11 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: dirtyAccent.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: BorderRadius.circular(FoxyRadius.sm),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  spacing: 4,
+                  spacing: FoxySpacing.xs,
                   children: [
                     Container(
                       width: 6,
@@ -213,7 +213,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
                       '未保存',
                       style: TextStyle(
                         color: dirtyAccent,
-                        fontSize: 12,
+                        fontSize: FoxyFontSize.small,
                         fontWeight: FontWeight.w500,
                       ),
                     ),

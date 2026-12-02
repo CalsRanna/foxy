@@ -203,7 +203,7 @@ class ScalingStatDistributionView extends StatelessWidget {
 
     final basicRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: idInput),
           Expanded(child: maxlevelInput),
@@ -214,7 +214,7 @@ class ScalingStatDistributionView extends StatelessWidget {
     ];
     final statRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: statId0Input),
           Expanded(child: bonus0Input),
@@ -223,7 +223,7 @@ class ScalingStatDistributionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: statId2Input),
           Expanded(child: bonus2Input),
@@ -232,7 +232,7 @@ class ScalingStatDistributionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: statId4Input),
           Expanded(child: bonus4Input),
@@ -241,7 +241,7 @@ class ScalingStatDistributionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: statId6Input),
           Expanded(child: bonus6Input),
@@ -250,7 +250,7 @@ class ScalingStatDistributionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: statId8Input),
           Expanded(child: bonus8Input),
@@ -270,7 +270,7 @@ class ScalingStatDistributionView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             FoxyFormSection(title: '基本信息', children: basicRows),
             FoxyFormSection(title: '缩放属性', children: statRows),

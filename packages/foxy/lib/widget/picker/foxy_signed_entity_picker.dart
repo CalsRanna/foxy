@@ -47,7 +47,7 @@ class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
         onPressed: _openDialog,
         child: Icon(
           LucideIcons.search,
-          size: 14,
+          size: FoxyIconSize.sm,
           color: colors.mutedForeground,
         ),
       ),
@@ -152,7 +152,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
       ],
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           _buildFilter(),
           Flexible(

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:gpt_markdown/custom_widgets/code_field.dart';
 import 'package:gpt_markdown/gpt_markdown.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -20,7 +21,7 @@ class AgentMarkdown extends StatelessWidget {
     final colors = theme.colorScheme;
     final foreground = muted ? colors.mutedForeground : colors.foreground;
     final body = theme.textTheme.p.copyWith(
-      fontSize: 14,
+      fontSize: FoxyFontSize.body,
       height: 1.6,
       color: foreground,
     );
@@ -33,10 +34,14 @@ class AgentMarkdown extends StatelessWidget {
     return GptMarkdownTheme(
       gptThemeData: GptMarkdownThemeData(
         brightness: theme.brightness,
+        // Markdown headings keep a dedicated h1-h3 typographic scale.
+        // ignore: foxy_lint/use_foxy_font_size
         h1: heading.copyWith(fontSize: 22),
+        // ignore: foxy_lint/use_foxy_font_size
         h2: heading.copyWith(fontSize: 18),
+        // ignore: foxy_lint/use_foxy_font_size
         h3: heading.copyWith(fontSize: 16),
-        h4: heading.copyWith(fontSize: 14),
+        h4: heading.copyWith(fontSize: FoxyFontSize.body),
         h5: heading,
         h6: heading,
         autoAddDividerLineAfterH1: false,
@@ -54,7 +59,7 @@ class AgentMarkdown extends StatelessWidget {
             color: foreground,
             backgroundColor: colors.muted,
             borderWidth: 0,
-            borderRadius: const Radius.circular(4),
+            borderRadius: const Radius.circular(FoxyRadius.sm),
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
           ),
           table: TableStyle(
@@ -143,7 +148,7 @@ class _AgentCodeBlockState extends State<_AgentCodeBlock> {
               border: Border(bottom: BorderSide(color: colors.border)),
             ),
             child: Row(
-              spacing: 8,
+              spacing: FoxySpacing.sm,
               children: [
                 Expanded(
                   child: Text(
@@ -151,7 +156,7 @@ class _AgentCodeBlockState extends State<_AgentCodeBlock> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: FoxyTheme.monoStyle.copyWith(
-                      fontSize: 12,
+                      fontSize: FoxyFontSize.small,
                       color: colors.mutedForeground,
                     ),
                   ),
@@ -166,7 +171,7 @@ class _AgentCodeBlockState extends State<_AgentCodeBlock> {
                     onPressed: _copyCode,
                     child: Icon(
                       copied ? LucideIcons.check : LucideIcons.copy,
-                      size: 14,
+                      size: FoxyIconSize.sm,
                       semanticLabel: copyLabel,
                     ),
                   ),
@@ -182,7 +187,7 @@ class _AgentCodeBlockState extends State<_AgentCodeBlock> {
               backgroundColor: Colors.transparent,
               borderRadius: Radius.zero,
               padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-              fontSize: 12,
+              fontSize: FoxyFontSize.small,
               textColor: widget.color,
               showLanguageLabel: false,
               showCopyButton: false,

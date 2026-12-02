@@ -145,7 +145,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
       ],
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           _buildFilter(),
           Flexible(
@@ -330,7 +330,7 @@ class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
         onPressed: _openDialog,
         child: Icon(
           LucideIcons.search,
-          size: 14,
+          size: FoxyIconSize.sm,
           color: colors.mutedForeground,
         ),
       ),

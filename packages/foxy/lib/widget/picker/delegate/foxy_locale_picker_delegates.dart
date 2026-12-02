@@ -52,6 +52,9 @@ import 'package:foxy/repository/spell_range_repository.dart';
 import 'package:foxy/repository/spell_repository.dart';
 import 'package:foxy/repository/talent_tab_repository.dart';
 import 'package:foxy/repository/trainer_locale_repository.dart';
+// Locale delegates coordinate transactional saves and activity logs via this
+// use case.
+// ignore: foxy_lint/layer_dependency_boundary
 import 'package:foxy/use_case/locale/apply_database_locale_changes_use_case.dart';
 import 'package:get_it/get_it.dart';
 

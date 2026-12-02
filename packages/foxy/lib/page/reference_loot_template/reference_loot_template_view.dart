@@ -119,7 +119,7 @@ class ReferenceLootTemplateView extends StatelessWidget {
 
     final basicRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: entryInput),
           Expanded(child: itemInput),
@@ -128,7 +128,7 @@ class ReferenceLootTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: questRequiredInput),
           Expanded(child: lootModeInput),
@@ -137,7 +137,7 @@ class ReferenceLootTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: minCountInput),
           Expanded(child: maxCountInput),
@@ -151,7 +151,7 @@ class ReferenceLootTemplateView extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
+        spacing: FoxySpacing.md,
         children: [FoxyFormSection(title: '基本信息', children: basicRows)],
       ),
     );

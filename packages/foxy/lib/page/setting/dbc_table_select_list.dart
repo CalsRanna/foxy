@@ -3,6 +3,7 @@ import 'package:foxy/page/setting/dbc_export_table_row.dart';
 import 'package:foxy/view_model/workflow/dbc_export_item.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_dialog.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Table-picker list shared by the DBC-export and MPQ-export dialogs:
@@ -31,7 +32,7 @@ class DbcTableSelectList extends StatelessWidget {
     final theme = ShadTheme.of(context);
     final headerStyle = TextStyle(
       color: theme.colorScheme.mutedForeground,
-      fontSize: 12,
+      fontSize: FoxyFontSize.small,
       fontWeight: FontWeight.w600,
     );
     return FoxyDialog.panel(
@@ -54,6 +55,7 @@ class DbcTableSelectList extends StatelessWidget {
             child: Row(
               children: [
                 // Matches checkbox outer width (16 + 2px border) + row spacing (8).
+                // ignore: foxy_lint/no_sized_box_spacing
                 const SizedBox(width: 26),
                 Expanded(child: Text('文件', style: headerStyle)),
                 SizedBox(

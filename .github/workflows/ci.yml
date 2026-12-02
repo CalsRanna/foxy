@@ -31,7 +31,14 @@ jobs:
         run: dart format --output=none --set-exit-if-changed packages
 
       - name: Analyze workspace
-        run: dart analyze
+        run: |
+          $output = dart analyze 2>&1 | Out-String
+          Write-Host $output
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($output -match 'An error occurred while executing an analyzer plugin') {
+            Write-Error 'Analyzer plugin failed to load.'
+            exit 1
+          }
 
       - name: Test app package
         working-directory: packages/foxy

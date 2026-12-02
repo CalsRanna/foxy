@@ -5,7 +5,16 @@ cd "$(dirname "$0")"
 
 dart run sort_members
 dart format packages
-dart analyze
+analyze_status=0
+analyze_output="$(dart analyze 2>&1)" || analyze_status=$?
+printf '%s\n' "$analyze_output"
+if [ "$analyze_status" -ne 0 ]; then
+  exit "$analyze_status"
+fi
+if grep -q "An error occurred while executing an analyzer plugin" <<< "$analyze_output"; then
+  echo "Error: analyzer plugin failed to load." >&2
+  exit 1
+fi
 
 for package in foxy foxy_widget; do
   (cd "packages/$package" && flutter test --dart-define=FOXY_LOG_STACK_TRACES=false)

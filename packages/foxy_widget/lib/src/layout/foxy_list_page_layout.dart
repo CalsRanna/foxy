@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_widget/src/layout/foxy_header.dart';
+import 'package:foxy_widget/src/token/foxy_spacing.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Shared list-page shell: page header, 4-column filter bar card, and a
@@ -26,7 +27,7 @@ class FoxyListPageLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final actions = Row(
-      spacing: 8,
+      spacing: FoxySpacing.sm,
       children: [
         ShadButton(
           onPressed: onSearch,
@@ -45,7 +46,7 @@ class FoxyListPageLayout extends StatelessWidget {
     final filterCard = ShadCard(
       padding: const EdgeInsets.all(16),
       child: Row(
-        spacing: 16,
+        spacing: FoxySpacing.md,
         children: [
           ...filters.map((filter) => Expanded(child: filter)),
           Expanded(flex: 4 - filters.length, child: actions),
@@ -56,7 +57,7 @@ class FoxyListPageLayout extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
+        spacing: FoxySpacing.md,
         children: [
           FoxyHeader(title),
           filterCard,

@@ -27,7 +27,7 @@ class QuestTemplateView extends StatelessWidget {
     /// 1. Basic info
     final basicRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -70,7 +70,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -122,7 +122,7 @@ class QuestTemplateView extends StatelessWidget {
     /// 1b. Accept conditions
     final acceptConditionRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -169,7 +169,7 @@ class QuestTemplateView extends StatelessWidget {
     /// 2. Quest objectives
     final objectiveRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -218,7 +218,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -259,7 +259,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -304,7 +304,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -347,7 +347,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -388,7 +388,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -409,7 +409,7 @@ class QuestTemplateView extends StatelessWidget {
     /// 3. Base rewards
     final basicRewardRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -455,7 +455,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -498,7 +498,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -532,7 +532,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -554,7 +554,7 @@ class QuestTemplateView extends StatelessWidget {
     /// 4. Reward items
     final rewardItemRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -597,7 +597,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -640,7 +640,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -683,7 +683,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -726,7 +726,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -769,7 +769,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -812,7 +812,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -859,7 +859,7 @@ class QuestTemplateView extends StatelessWidget {
     /// 5. Reward reputation
     final rewardFactionRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -893,7 +893,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -927,7 +927,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -961,7 +961,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -995,7 +995,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -1033,7 +1033,7 @@ class QuestTemplateView extends StatelessWidget {
     /// 6. Quest text
     final textRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -1064,7 +1064,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -1095,7 +1095,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -1115,7 +1115,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -1172,7 +1172,7 @@ class QuestTemplateView extends StatelessWidget {
     /// 7. Location & misc
     final miscRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -1214,7 +1214,7 @@ class QuestTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -1268,7 +1268,7 @@ class QuestTemplateView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             FoxyFormSection(title: '基本信息', children: basicRows),
             FoxyFormSection(title: '接取条件', children: acceptConditionRows),

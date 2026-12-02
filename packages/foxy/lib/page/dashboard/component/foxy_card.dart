@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Dashboard card: title + content in a [ShadCard] container.
@@ -23,7 +24,7 @@ class FoxyCard extends StatelessWidget {
     final colors = ShadTheme.of(context).colorScheme;
     final textStyle = TextStyle(
       color: colors.foreground,
-      fontSize: 14,
+      fontSize: FoxyFontSize.body,
       fontWeight: FontWeight.w600,
     );
     return ShadCard(

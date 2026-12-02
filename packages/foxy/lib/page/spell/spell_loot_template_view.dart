@@ -66,10 +66,10 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 16,
+      spacing: FoxySpacing.md,
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -103,7 +103,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -139,7 +139,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -171,7 +171,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(

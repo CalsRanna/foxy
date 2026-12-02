@@ -202,7 +202,7 @@ class AreaTableView extends StatelessWidget {
     /// 1. Basic info
     final basicRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: idInput),
           Expanded(child: nameInput),
@@ -211,7 +211,7 @@ class AreaTableView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: areaBitInput),
           Expanded(child: flagsInput),
@@ -220,7 +220,7 @@ class AreaTableView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: areaNameLangFlagsInput),
           const Expanded(child: SizedBox()),
@@ -233,7 +233,7 @@ class AreaTableView extends StatelessWidget {
     /// 2. Environment & sound
     final soundRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: ambienceIdInput),
           Expanded(child: ambientMultiplierInput),
@@ -242,7 +242,7 @@ class AreaTableView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: soundProviderPrefInput),
           Expanded(child: soundProviderPrefUnderwaterInput),
@@ -255,7 +255,7 @@ class AreaTableView extends StatelessWidget {
     /// 3. Liquid types
     final liquidRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: liquidTypeId0Input),
           Expanded(child: liquidTypeId1Input),
@@ -275,7 +275,7 @@ class AreaTableView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             FoxyFormSection(title: '基本信息', children: basicRows),
             FoxyFormSection(title: '环境与音效', children: soundRows),

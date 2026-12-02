@@ -30,7 +30,7 @@ class DbcFactionView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             _buildBasicSection(),
             _buildParentSection(),
@@ -46,7 +46,7 @@ class DbcFactionView extends StatelessWidget {
       title: '基本信息',
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -97,7 +97,7 @@ class DbcFactionView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -131,7 +131,7 @@ class DbcFactionView extends StatelessWidget {
       title: '父阵营联动',
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -254,7 +254,7 @@ class DbcFactionView extends StatelessWidget {
       _ => '声望标志 3',
     };
     return Row(
-      spacing: 8,
+      spacing: FoxySpacing.sm,
       children: [
         Expanded(
           child: FoxyFormItem(

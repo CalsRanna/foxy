@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:foxy/model/theme/foxy_theme_mode.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Application-wide visual design tokens and theme builders.
@@ -290,12 +291,12 @@ abstract final class FoxyTheme {
     return ShadThemeData(
       brightness: brightness,
       colorScheme: colorScheme,
-      radius: const BorderRadius.all(Radius.circular(8)),
+      radius: const BorderRadius.all(Radius.circular(FoxyRadius.md)),
       sonnerTheme: const ShadSonnerTheme(alignment: Alignment.topCenter),
       textTheme: textTheme,
       cardTheme: ShadCardTheme(
         backgroundColor: colorScheme.card,
-        radius: const BorderRadius.all(Radius.circular(8)),
+        radius: const BorderRadius.all(Radius.circular(FoxyRadius.md)),
         border: ShadBorder.all(color: colorScheme.border, width: 1),
         shadows: [
           BoxShadow(
@@ -329,7 +330,7 @@ abstract final class FoxyTheme {
         decoration: ShadDecoration(
           border: ShadBorder.all(
             color: colorScheme.primary,
-            radius: const BorderRadius.all(Radius.circular(4)),
+            radius: const BorderRadius.all(Radius.circular(FoxyRadius.sm)),
             width: 1,
           ),
         ),

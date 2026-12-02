@@ -69,7 +69,7 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
       ],
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           FoxyDialog.filterBar(
             fields: [
@@ -205,7 +205,7 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
           onPressed: _openDialog,
           child: Icon(
             LucideIcons.chevronsUpDown,
-            size: 14,
+            size: FoxyIconSize.sm,
             color: colors.mutedForeground,
           ),
         ),

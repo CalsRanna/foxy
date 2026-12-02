@@ -4,6 +4,7 @@ import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/model/locale/database_locale_changes.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_dialog.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Legacy name kept for compatibility.
@@ -187,7 +188,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
     final colors = theme.colorScheme;
     final headerStyle = TextStyle(
       color: colors.mutedForeground,
-      fontSize: 12,
+      fontSize: FoxyFontSize.small,
       fontWeight: FontWeight.w600,
     );
     return Container(
@@ -197,7 +198,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         border: Border(bottom: BorderSide(color: colors.border)),
       ),
       child: Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           SizedBox(
             width: _localeColumnWidth,
@@ -225,16 +226,19 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         child: Center(
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: 8,
+            spacing: FoxySpacing.sm,
             children: [
               Icon(
                 LucideIcons.inbox,
-                size: 16,
+                size: FoxyIconSize.md,
                 color: colors.mutedForeground.withValues(alpha: 0.75),
               ),
               Text(
                 '暂无多语言数据，点击添加按钮新增',
-                style: TextStyle(color: colors.mutedForeground, fontSize: 14),
+                style: TextStyle(
+                  color: colors.mutedForeground,
+                  fontSize: FoxyFontSize.body,
+                ),
               ),
             ],
           ),
@@ -250,7 +254,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: Row(
-            spacing: 8,
+            spacing: FoxySpacing.sm,
             children: [
               SizedBox(
                 width: _localeColumnWidth,
@@ -271,7 +275,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
                   foregroundColor: colors.mutedForeground,
                   hoverForegroundColor: colors.destructive,
                   onPressed: () => _removeRow(index),
-                  child: const Icon(LucideIcons.trash, size: 14),
+                  child: const Icon(LucideIcons.trash, size: FoxyIconSize.sm),
                 ),
               ),
             ],

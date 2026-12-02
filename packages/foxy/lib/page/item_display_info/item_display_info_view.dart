@@ -26,7 +26,7 @@ class ItemDisplayInfoView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             _buildBasicSection(),
             _buildIconAndModelSection(),
@@ -43,7 +43,7 @@ class ItemDisplayInfoView extends StatelessWidget {
       title: '基本信息',
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -85,7 +85,7 @@ class ItemDisplayInfoView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -118,7 +118,7 @@ class ItemDisplayInfoView extends StatelessWidget {
       title: '几何体与头盔',
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             _intField(
               '几何组 0',
@@ -143,7 +143,7 @@ class ItemDisplayInfoView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             _intField(
               '头盔可见女',
@@ -164,7 +164,7 @@ class ItemDisplayInfoView extends StatelessWidget {
       title: '图标与模型',
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             _stringField(
               '主图标',
@@ -181,7 +181,7 @@ class ItemDisplayInfoView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             _stringField(
               '左模型贴图',
@@ -206,7 +206,7 @@ class ItemDisplayInfoView extends StatelessWidget {
       title: '护甲贴图',
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             _stringField('上臂贴图', 'Texture0', viewModel.texture0Controller),
             _stringField('下臂贴图', 'Texture1', viewModel.texture1Controller),
@@ -215,7 +215,7 @@ class ItemDisplayInfoView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             _stringField('下躯干贴图', 'Texture4', viewModel.texture4Controller),
             _stringField('上腿贴图', 'Texture5', viewModel.texture5Controller),

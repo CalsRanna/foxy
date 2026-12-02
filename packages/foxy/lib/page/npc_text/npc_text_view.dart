@@ -31,7 +31,7 @@ class NpcTextView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             _buildMetaSection(),
             _buildEntrySection(
@@ -188,7 +188,7 @@ class NpcTextView extends StatelessWidget {
       title: '组 $index',
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
@@ -238,7 +238,7 @@ class NpcTextView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
@@ -267,7 +267,7 @@ class NpcTextView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: _emoteField('表情 2', 'em${index}_3', emote1Controller),
@@ -290,7 +290,7 @@ class NpcTextView extends StatelessWidget {
       title: '基本信息',
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(

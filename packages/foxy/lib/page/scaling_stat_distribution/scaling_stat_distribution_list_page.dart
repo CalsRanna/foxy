@@ -63,7 +63,7 @@ class _ScalingStatDistributionListPageState
   /// Width measurement uses the same weight because it affects glyph widths.
   TextStyle _badgeTextStyle(BuildContext context) =>
       ShadTheme.of(context).textTheme.small
-          .copyWith(fontSize: 12, fontWeight: FontWeight.w600);
+          .copyWith(fontSize: FoxyFontSize.small, fontWeight: FontWeight.w600);
 
   /// Total badge width, including text and horizontal padding.
   /// Measurement matches the rendered font style and padding.
@@ -137,7 +137,7 @@ class _ScalingStatDistributionListPageState
     final hidden = entries.length - count;
     return Wrap(
       spacing: _badgeSpacing,
-      runSpacing: 4,
+      runSpacing: FoxySpacing.xs,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         for (final (statId, bonus) in entries.take(count))

@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/widget/dialog/foxy_form_dialog.dart';
@@ -137,46 +135,4 @@ void main() {
   // host in a bare widget test. The button wiring (text, enabled state) is
   // covered above; the save sequence is covered by the view/dialog tests that
   // mount the real router.
-
-  test(
-    'Page views do not append a handwritten footer button row to the child',
-    () {
-      // Repository-wide check: the drift is a copy-paste behaviour, so a new
-      // view copied from an old one carries the old hand-rolled footer with it.
-      final pageDir = _pageDir();
-      final offenders = <String>[];
-
-      for (final file in pageDir.listSync(recursive: true).whereType<File>()) {
-        if (!file.path.endsWith('.dart')) continue;
-        final source = file.readAsStringSync();
-        if (!source.contains('FoxyFormDialog(')) continue;
-
-        // A cancel button popping `dialogContext` can only be a footer row:
-        // through saveActions the dialog context is passed as `context:`.
-        if (source.contains('Navigator.of(dialogContext).pop()')) {
-          offenders.add('${file.path}: handwritten cancel button');
-        }
-        // `onSubmit: viewModel.persist,` is the sanctioned form; a call with
-        // parentheses means the view still owns the save sequence.
-        if (source.contains('viewModel.persist()')) {
-          offenders.add('${file.path}: handwritten persist() call');
-        }
-      }
-
-      expect(
-        offenders,
-        isEmpty,
-        reason: 'These files still assemble custom footers; use FoxyFormDialog.saveActions instead.',
-      );
-    },
-  );
-}
-
-/// Locates `lib/page` from the package root (flutter test runs there).
-Directory _pageDir() {
-  for (final candidate in ['lib/page', 'packages/foxy/lib/page']) {
-    final dir = Directory(candidate);
-    if (dir.existsSync()) return dir;
-  }
-  fail('Could not locate lib/page to run the footer consistency check.');
 }

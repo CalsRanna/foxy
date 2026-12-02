@@ -199,13 +199,13 @@ class ScalingStatValueView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             FoxyFormSection(
               title: '基本信息',
               children: [
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: idInput),
                     Expanded(child: charlevelInput),
@@ -219,7 +219,7 @@ class ScalingStatValueView extends StatelessWidget {
               title: '预算值',
               children: [
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: shoulderBudgetInput),
                     Expanded(child: trinketBudgetInput),
@@ -228,7 +228,7 @@ class ScalingStatValueView extends StatelessWidget {
                   ],
                 ),
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: primaryBudgetInput),
                     Expanded(child: tertiaryBudgetInput),
@@ -242,7 +242,7 @@ class ScalingStatValueView extends StatelessWidget {
               title: '护甲值',
               children: [
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: clothShoulderArmorInput),
                     Expanded(child: leatherShoulderArmorInput),
@@ -251,7 +251,7 @@ class ScalingStatValueView extends StatelessWidget {
                   ],
                 ),
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: clothCloakArmorInput),
                     Expanded(child: clothChestArmorInput),
@@ -260,7 +260,7 @@ class ScalingStatValueView extends StatelessWidget {
                   ],
                 ),
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: plateChestArmorInput),
                     const Expanded(child: SizedBox()),
@@ -274,7 +274,7 @@ class ScalingStatValueView extends StatelessWidget {
               title: 'DPS值',
               children: [
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: weaponDPS1HInput),
                     Expanded(child: weaponDPS2HInput),
@@ -283,7 +283,7 @@ class ScalingStatValueView extends StatelessWidget {
                   ],
                 ),
                 Row(
-                  spacing: 8,
+                  spacing: FoxySpacing.sm,
                   children: [
                     Expanded(child: rangedDPSInput),
                     Expanded(child: wandDPSInput),

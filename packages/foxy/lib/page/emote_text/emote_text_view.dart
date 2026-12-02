@@ -169,7 +169,7 @@ class EmoteTextView extends StatelessWidget {
 
     final basicRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: idInput),
           Expanded(child: nameInput),
@@ -180,7 +180,7 @@ class EmoteTextView extends StatelessWidget {
     ];
     final emoteTextRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: emoteText0Input),
           Expanded(child: emoteText1Input),
@@ -189,7 +189,7 @@ class EmoteTextView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: emoteText4Input),
           Expanded(child: emoteText5Input),
@@ -198,7 +198,7 @@ class EmoteTextView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: emoteText8Input),
           Expanded(child: emoteText9Input),
@@ -207,7 +207,7 @@ class EmoteTextView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: emoteText12Input),
           Expanded(child: emoteText13Input),
@@ -227,7 +227,7 @@ class EmoteTextView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             FoxyFormSection(title: '基本信息', children: basicRows),
             FoxyFormSection(title: '表情文本', children: emoteTextRows),

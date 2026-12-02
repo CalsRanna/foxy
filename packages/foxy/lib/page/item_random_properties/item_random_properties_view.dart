@@ -29,7 +29,7 @@ class ItemRandomPropertiesView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [_buildBasicSection(), _buildEnchantmentSection()],
         ),
       ),
@@ -41,7 +41,7 @@ class ItemRandomPropertiesView extends StatelessWidget {
       title: '基本信息',
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -92,7 +92,7 @@ class ItemRandomPropertiesView extends StatelessWidget {
       title: '附魔效果',
       children: [
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             _enchantmentField(
               '附魔 0',
@@ -117,7 +117,7 @@ class ItemRandomPropertiesView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: FoxySpacing.sm,
           children: [
             _enchantmentField(
               '附魔 4',

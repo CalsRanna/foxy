@@ -160,7 +160,7 @@ class CreatureTemplateView extends StatelessWidget {
     /// 1. Basic info
     final basicRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: entryInput),
           Expanded(child: nameInput),
@@ -169,7 +169,7 @@ class CreatureTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: minLevelInput),
           Expanded(child: maxLevelInput),
@@ -178,7 +178,7 @@ class CreatureTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: gossipMenuIdInput),
           const Expanded(child: SizedBox()),
@@ -202,7 +202,7 @@ class CreatureTemplateView extends StatelessWidget {
     /// 2. Type & faction
     final typeRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: typeInput),
           Expanded(child: familyInput),
@@ -211,7 +211,7 @@ class CreatureTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: expInput),
           Expanded(child: petSpellDataIdInput),
@@ -382,7 +382,7 @@ class CreatureTemplateView extends StatelessWidget {
     /// 4. Combat stats (11 fields)
     final combatRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: damageSchoolInput),
           Expanded(child: damageModifierInput),
@@ -391,7 +391,7 @@ class CreatureTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: manaModifierInput),
           Expanded(child: experienceModifierInput),
@@ -400,7 +400,7 @@ class CreatureTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: rangeAttackTimeInput),
           Expanded(child: rangeVarianceInput),
@@ -486,7 +486,7 @@ class CreatureTemplateView extends StatelessWidget {
     /// 5. Movement
     final movementRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: movementIdInput),
           Expanded(child: movementTypeInput),
@@ -495,7 +495,7 @@ class CreatureTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: speedSwimInput),
           Expanded(child: speedFlightInput),
@@ -518,7 +518,7 @@ class CreatureTemplateView extends StatelessWidget {
     /// 6. Flags & immunities
     final flagImmuneRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: npcFlagInput),
           Expanded(child: unitFlagInput),
@@ -527,7 +527,7 @@ class CreatureTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: dynamicFlagInput),
           Expanded(child: extraFlagInput),
@@ -603,7 +603,7 @@ class CreatureTemplateView extends StatelessWidget {
     /// 7. Loot
     final lootRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: minGoldInput),
           Expanded(child: maxGoldInput),
@@ -612,7 +612,7 @@ class CreatureTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: skinLootInput),
           const Expanded(child: SizedBox()),
@@ -625,7 +625,7 @@ class CreatureTemplateView extends StatelessWidget {
     /// 8. Difficulty & scripts
     final difficultyScriptRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: killCredit1Input),
           Expanded(child: killCredit2input),
@@ -634,7 +634,7 @@ class CreatureTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: difficultyEntry3Input),
           Expanded(child: aiNameInput),
@@ -654,7 +654,7 @@ class CreatureTemplateView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             FoxyFormSection(title: '基本信息', children: basicRows),
             FoxyFormSection(title: '类型与阵营', children: typeRows),

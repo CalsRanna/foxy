@@ -146,7 +146,7 @@ class ItemExtendedCostView extends StatelessWidget {
     /// 1. Basic info
     final basicRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: idInput),
           Expanded(child: honorPointsInput),
@@ -159,7 +159,7 @@ class ItemExtendedCostView extends StatelessWidget {
     /// 2. Required items
     final itemRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: itemID0Input),
           Expanded(child: itemCount0Input),
@@ -168,7 +168,7 @@ class ItemExtendedCostView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: itemID2Input),
           Expanded(child: itemCount2Input),
@@ -177,7 +177,7 @@ class ItemExtendedCostView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: itemID4Input),
           Expanded(child: itemCount4Input),
@@ -190,7 +190,7 @@ class ItemExtendedCostView extends StatelessWidget {
     /// 3. Arena requirements
     final ratingRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: requiredArenaRatingInput),
           const Expanded(child: SizedBox()),
@@ -203,7 +203,7 @@ class ItemExtendedCostView extends StatelessWidget {
     /// 4. Purchase groups
     final purchaseGroupRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: itemPurchaseGroupInput),
           const Expanded(child: SizedBox()),
@@ -223,7 +223,7 @@ class ItemExtendedCostView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             FoxyFormSection(title: '基本信息', children: basicRows),
             FoxyFormSection(title: '所需物品', children: itemRows),

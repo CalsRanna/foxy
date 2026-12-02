@@ -60,7 +60,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 16,
+        spacing: FoxySpacing.md,
         children: [_buildOptionBar(), _buildPreviewPanel(context)],
       ),
     );
@@ -74,8 +74,8 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
 
   Widget _buildOptionBar() {
     return Wrap(
-      spacing: 16,
-      runSpacing: 8,
+      spacing: FoxySpacing.md,
+      runSpacing: FoxySpacing.sm,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         ShadCheckbox(
@@ -112,7 +112,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
                 child: Text(
                   sql,
                   style: FoxyTheme.monoStyle.copyWith(
-                    fontSize: 12,
+                    fontSize: FoxyFontSize.small,
                     height: 1.5,
                   ),
                 ),

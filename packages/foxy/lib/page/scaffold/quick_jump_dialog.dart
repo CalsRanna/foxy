@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:foxy/entity/feature_entity.dart';
 import 'package:foxy/router/router_menu.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Command-palette dialog for jumping directly to any desktop module.
@@ -49,6 +50,8 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
       padding: EdgeInsets.only(top: topOffset),
       child: Focus(
         onKeyEvent: _handleKeyEvent,
+        // Command palette uses custom chrome instead of FoxyDialog.
+        // ignore: foxy_lint/no_bare_shad_dialog
         child: ShadDialog(
           alignment: Alignment.topCenter,
           constraints: DialogUtil.constraints(context),
@@ -103,11 +106,14 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
   }
 
   Widget _buildFooter(ShadColorScheme colors) {
-    final hintStyle = TextStyle(fontSize: 12, color: colors.mutedForeground);
+    final hintStyle = TextStyle(
+      fontSize: FoxyFontSize.small,
+      color: colors.mutedForeground,
+    );
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       child: Row(
-        spacing: 16,
+        spacing: FoxySpacing.md,
         children: [
           Text('↑↓ 选择', style: hintStyle),
           Text('↵ 跳转', style: hintStyle),
@@ -142,14 +148,14 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
             padding: const EdgeInsets.symmetric(horizontal: 10),
             decoration: BoxDecoration(
               color: selected ? colors.accent : Colors.transparent,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(FoxyRadius.md),
             ),
             child: Row(
-              spacing: 8,
+              spacing: FoxySpacing.sm,
               children: [
                 Icon(
                   entry.menu.icon,
-                  size: 16,
+                  size: FoxyIconSize.md,
                   color: selected || isCurrent
                       ? colors.primary
                       : colors.mutedForeground,
@@ -158,14 +164,14 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 4,
+                    spacing: FoxySpacing.xs,
                     children: [
                       Text(
                         entry.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: FoxyFontSize.body,
                           fontWeight: selected
                               ? FontWeight.w600
                               : FontWeight.w500,
@@ -178,7 +184,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: FoxyFontSize.small,
                             color: colors.mutedForeground,
                           ),
                         ),
@@ -193,12 +199,12 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                     ),
                     decoration: BoxDecoration(
                       color: colors.muted,
-                      borderRadius: BorderRadius.circular(4),
+                      borderRadius: BorderRadius.circular(FoxyRadius.sm),
                     ),
                     child: Text(
                       entry.category.toUpperCase(),
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: FoxyFontSize.small,
                         fontWeight: FontWeight.w500,
                         color: colors.mutedForeground,
                       ),
@@ -208,7 +214,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                   Text(
                     '当前',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: FoxyFontSize.small,
                       fontWeight: FontWeight.w500,
                       color: colors.primary,
                     ),
@@ -225,9 +231,13 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
       child: Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
-          Icon(LucideIcons.search, size: 16, color: colors.mutedForeground),
+          Icon(
+            LucideIcons.search,
+            size: FoxyIconSize.md,
+            color: colors.mutedForeground,
+          ),
           Expanded(
             child: ShadInput(
               controller: _queryController,

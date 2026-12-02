@@ -99,6 +99,8 @@ class DialogUtil {
     await show<void>(
       context: context,
       builder: (context) {
+        // DialogUtil is the sanctioned wrapper for alert dialogs.
+        // ignore: foxy_lint/no_bare_shad_dialog
         return ShadDialog.alert(
           title: Text(title),
           description: SelectionArea(child: Text(message)),
@@ -130,6 +132,8 @@ class DialogUtil {
     final result = await show<bool>(
       context: targetContext,
       builder: (context) {
+        // DialogUtil is the sanctioned wrapper for confirmation dialogs.
+        // ignore: foxy_lint/no_bare_shad_dialog
         return ShadDialog.alert(
           title: Text(title),
           description: description != null ? Text(description) : null,
@@ -181,19 +185,24 @@ class DialogUtil {
         final colors = ShadTheme.of(context).colorScheme;
         return PopScope(
           canPop: false,
+          // Lightweight loading capsule intentionally bypasses FoxyDialog.
+          // ignore: foxy_lint/no_bare_shad_dialog
           child: ShadDialog(
             closeIcon: const SizedBox.shrink(),
             constraints: constraints(context, size: DialogSize.small),
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: 8,
+              spacing: FoxySpacing.sm,
               children: [
                 const FoxyLoadingIndicator(size: 18, strokeWidth: 2),
                 Flexible(
                   child: Text(
                     message,
-                    style: TextStyle(fontSize: 14, color: colors.foreground),
+                    style: TextStyle(
+                      fontSize: FoxyFontSize.body,
+                      color: colors.foreground,
+                    ),
                   ),
                 ),
               ],
@@ -207,6 +216,8 @@ class DialogUtil {
   void success(String message) {
     final context = FoxyRouter.router.navigatorKey.currentContext;
     if (context == null || !context.mounted) return;
+    // DialogUtil.success is the sole sanctioned toast entrypoint.
+    // ignore: foxy_lint/no_bare_shad_sonner
     ShadSonner.of(context).show(ShadToast(description: Text(message)));
   }
 
@@ -269,6 +280,8 @@ class DialogUtil {
   }) {
     return PopScope(
       canPop: false,
+      // DialogUtil is the sanctioned wrapper for blocking error dialogs.
+      // ignore: foxy_lint/no_bare_shad_dialog
       child: ShadDialog.alert(
         title: const Text('错误'),
         description: SelectionArea(child: Text(message)),

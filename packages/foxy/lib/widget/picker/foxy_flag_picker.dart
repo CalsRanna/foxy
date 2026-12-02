@@ -96,7 +96,7 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
       ],
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           FoxyDialog.filterBar(
             fields: [
@@ -233,7 +233,7 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
           onPressed: _openDialog,
           child: Icon(
             LucideIcons.settings2,
-            size: 14,
+            size: FoxyIconSize.sm,
             color: colors.mutedForeground,
           ),
         ),

@@ -72,7 +72,7 @@ class _SettingGroup extends StatelessWidget {
               child: Text(
                 title,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: FoxyFontSize.body,
                   fontWeight: FontWeight.w600,
                   color: theme.colorScheme.foreground,
                 ),
@@ -109,19 +109,19 @@ class _SettingItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     return Row(
-      spacing: 16,
+      spacing: FoxySpacing.md,
       children: [
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 4,
+            spacing: FoxySpacing.xs,
             children: [
               Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
               Text(
                 description,
                 style: theme.textTheme.muted.copyWith(
                   color: theme.colorScheme.mutedForeground,
-                  fontSize: 12,
+                  fontSize: FoxyFontSize.small,
                 ),
               ),
             ],
@@ -166,7 +166,7 @@ class _SettingPageState extends State<SettingPage> {
               padding: const EdgeInsets.fromLTRB(14, 24, 14, 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 4,
+                spacing: FoxySpacing.xs,
                 children: [
                   const Padding(
                     padding: EdgeInsets.fromLTRB(10, 0, 10, 16),
@@ -189,7 +189,7 @@ class _SettingPageState extends State<SettingPage> {
                 constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 16,
+                  spacing: FoxySpacing.md,
                   children: [
                     FoxyHeader(_section.label),
                     switch (_section) {
@@ -272,7 +272,7 @@ class _SettingPageState extends State<SettingPage> {
         final theme = ShadTheme.of(context);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             ShadCard(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -334,7 +334,7 @@ class _SettingPageState extends State<SettingPage> {
   Widget _buildEnvironmentSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 16,
+      spacing: FoxySpacing.md,
       children: [
         _buildDatabaseSection(),
         _SettingGroup(
@@ -651,12 +651,12 @@ class _ThemeModeSelector extends StatelessWidget {
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         color: colors.muted,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(FoxyRadius.md),
         border: Border.all(color: colors.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: 4,
+        spacing: FoxySpacing.xs,
         children: FoxyThemeMode.values.map((mode) {
           final selected = mode == value;
           return Semantics(
@@ -679,7 +679,7 @@ class _ThemeModeSelector extends StatelessWidget {
               child: Text(
                 mode.label,
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: FoxyFontSize.small,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                 ),
               ),

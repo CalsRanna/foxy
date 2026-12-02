@@ -181,7 +181,7 @@ class ItemTemplateView extends StatelessWidget {
 
     final basicRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: entryInput),
           Expanded(child: nameInput),
@@ -190,7 +190,7 @@ class ItemTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: classInput),
           Expanded(child: subclassInput),
@@ -199,7 +199,7 @@ class ItemTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: displayIdInput),
           Expanded(child: inventoryTypeInput),
@@ -357,7 +357,7 @@ class ItemTemplateView extends StatelessWidget {
 
     final setRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: itemsetInput),
           Expanded(child: randomPropertyInput),
@@ -369,7 +369,7 @@ class ItemTemplateView extends StatelessWidget {
 
     final pricingRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: buyPriceInput),
           Expanded(child: sellPriceInput),
@@ -378,7 +378,7 @@ class ItemTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: stackableInput),
           const Expanded(child: SizedBox()),
@@ -390,7 +390,7 @@ class ItemTemplateView extends StatelessWidget {
 
     final containerRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: containerSlotsInput),
           Expanded(child: bagFamilyInput),
@@ -402,7 +402,7 @@ class ItemTemplateView extends StatelessWidget {
 
     final miscRows2 = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: maxDurabilityInput),
           Expanded(child: totemCategoryInput),
@@ -411,7 +411,7 @@ class ItemTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: startquestInput),
           Expanded(child: durationInput),
@@ -420,7 +420,7 @@ class ItemTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: minMoneyLootInput),
           Expanded(child: maxMoneyLootInput),
@@ -461,7 +461,7 @@ class ItemTemplateView extends StatelessWidget {
 
     final flagsRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: flagsInput),
           Expanded(child: flagsExtraInput),
@@ -565,7 +565,7 @@ class ItemTemplateView extends StatelessWidget {
 
     final damageArmorRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: delayInput),
           Expanded(child: rangedModRangeInput),
@@ -574,7 +574,7 @@ class ItemTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: dmgType1Input),
           Expanded(child: dmgMin1Input),
@@ -583,7 +583,7 @@ class ItemTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: dmgMin2Input),
           Expanded(child: dmgMax2Input),
@@ -614,7 +614,7 @@ class ItemTemplateView extends StatelessWidget {
 
     final scalingRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: scalingStatDistributionInput),
           Expanded(child: scalingStatValueInput),
@@ -670,7 +670,7 @@ class ItemTemplateView extends StatelessWidget {
 
     final resistanceRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: holyResInput),
           Expanded(child: fireResInput),
@@ -679,7 +679,7 @@ class ItemTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: shadowResInput),
           Expanded(child: frostResInput),
@@ -818,7 +818,7 @@ class ItemTemplateView extends StatelessWidget {
 
     final requirementRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: allowableClassInput),
           Expanded(child: allowableRaceInput),
@@ -827,7 +827,7 @@ class ItemTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: requiredSkillInput),
           Expanded(child: requiredSkillRankInput),
@@ -836,7 +836,7 @@ class ItemTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: requiredCityRankInput),
           Expanded(child: requiredReputationFactionInput),
@@ -845,7 +845,7 @@ class ItemTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: mapIdInput),
           Expanded(child: areaInput),
@@ -923,7 +923,7 @@ class ItemTemplateView extends StatelessWidget {
 
     final socketGemRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: gemPropertiesInput),
           Expanded(child: socketBonusInput),
@@ -932,7 +932,7 @@ class ItemTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: socketColor3Input),
           Expanded(child: socketContent1Input),
@@ -986,7 +986,7 @@ class ItemTemplateView extends StatelessWidget {
 
     final pageContentRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: pageTextInput),
           Expanded(child: pageMaterialInput),
@@ -998,7 +998,7 @@ class ItemTemplateView extends StatelessWidget {
 
     final scriptRows = [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(child: scriptNameInput),
           Expanded(child: verifiedBuildInput),
@@ -1018,7 +1018,7 @@ class ItemTemplateView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: FoxySpacing.md,
           children: [
             FoxyFormSection(title: '基本信息', children: basicRows),
             FoxyFormSection(title: '套装与随机', children: setRows),
@@ -1157,7 +1157,7 @@ class ItemTemplateView extends StatelessWidget {
   }) {
     return [
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -1201,7 +1201,7 @@ class ItemTemplateView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: 8,
+        spacing: FoxySpacing.sm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -1245,7 +1245,7 @@ class ItemTemplateView extends StatelessWidget {
     required IntFieldController secondValueController,
   }) {
     return Row(
-      spacing: 8,
+      spacing: FoxySpacing.sm,
       children: [
         Expanded(
           child: FoxyFormItem(

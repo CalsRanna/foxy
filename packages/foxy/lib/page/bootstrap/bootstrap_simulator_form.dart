@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/widget/form/foxy_string_input.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class BootstrapSimulatorForm extends StatelessWidget {
@@ -32,10 +33,10 @@ class BootstrapSimulatorForm extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
-            spacing: 16,
+            spacing: FoxySpacing.md,
             children: [
               Row(
-                spacing: 8,
+                spacing: FoxySpacing.sm,
                 children: [
                   Image.asset(
                     'asset/image/logo.png',
@@ -46,12 +47,12 @@ class BootstrapSimulatorForm extends StatelessWidget {
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 4,
+                      spacing: FoxySpacing.xs,
                       children: [
                         Text(
                           '欢迎使用 Foxy',
                           style: TextStyle(
-                            fontSize: 20,
+                            fontSize: FoxyFontSize.title,
                             fontWeight: FontWeight.w600,
                             letterSpacing: -0.3,
                             color: colors.foreground,
@@ -60,7 +61,7 @@ class BootstrapSimulatorForm extends StatelessWidget {
                         Text(
                           '连接到 AzerothCore MySQL 数据库',
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: FoxyFontSize.small,
                             color: colors.mutedForeground,
                           ),
                         ),
@@ -71,11 +72,11 @@ class BootstrapSimulatorForm extends StatelessWidget {
               ),
               Column(
                 mainAxisSize: MainAxisSize.min,
-                spacing: 16,
+                spacing: FoxySpacing.md,
                 children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 8,
+                    spacing: FoxySpacing.sm,
                     children: [
                       Expanded(
                         child: _BootstrapField(
@@ -149,12 +150,12 @@ class _BootstrapField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
-      spacing: 4,
+      spacing: FoxySpacing.xs,
       children: [
         Text(
           label,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: FoxyFontSize.small,
             fontWeight: FontWeight.w500,
             color: colors.foreground,
           ),
