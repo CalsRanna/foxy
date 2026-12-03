@@ -58,7 +58,11 @@ class SmartScriptDetailViewModel
   }
 
   @override
-  Future<void> initSignals({SmartScriptKey? key}) async {
+  Future<void> initSignals({
+    SmartScriptKey? key,
+    int initialEntryOrGuid = 0,
+    int initialSourceType = 0,
+  }) async {
     loading.value = true;
     errorMessage.value = null;
     if (!_listenersWired) {
@@ -70,7 +74,10 @@ class SmartScriptDetailViewModel
     }
     try {
       if (key == null) {
-        final blank = await _repository.createSmartScript();
+        final blank = await _repository.createSmartScript(
+          entryOrGuid: initialEntryOrGuid,
+          sourceType: initialSourceType,
+        );
         if (isDisposed) return;
         entity.value = blank;
         _applyCandidate(blank);

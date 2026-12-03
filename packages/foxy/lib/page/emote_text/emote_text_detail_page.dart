@@ -1,13 +1,14 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
+import 'package:foxy/page/emote_text/emote_text_data_sub_view.dart';
 import 'package:foxy/page/emote_text/emote_text_view.dart';
 import 'package:foxy/view_model/emote_text_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:signals_flutter/signals_flutter.dart';
+import 'package:signals/signals_flutter.dart';
 
 @RoutePage()
 class EmoteTextDetailPage extends StatefulWidget {
@@ -17,6 +18,11 @@ class EmoteTextDetailPage extends StatefulWidget {
 
   @override
   State<EmoteTextDetailPage> createState() => _EmoteTextDetailPageState();
+
+  static Set<int> disabledTabIndexes(int? id, int tabCount) {
+    if (id != null && id > 0) return const {};
+    return {for (var index = 1; index < tabCount; index++) index};
+  }
 }
 
 class _EmoteTextDetailPageState extends State<EmoteTextDetailPage> {
@@ -24,6 +30,7 @@ class _EmoteTextDetailPageState extends State<EmoteTextDetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    const tabs = [Text('基本信息'), Text('文本内容')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
@@ -33,8 +40,15 @@ class _EmoteTextDetailPageState extends State<EmoteTextDetailPage> {
           recordName: viewModel.entity.value?.name,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('基本信息')],
-            contents: [EmoteTextView(viewModel: viewModel)],
+            tabs: tabs,
+            contents: [
+              EmoteTextView(viewModel: viewModel),
+              EmoteTextDataSubView(emoteTextViewModel: viewModel),
+            ],
+            disabledIndexes: EmoteTextDetailPage.disabledTabIndexes(
+              key,
+              tabs.length,
+            ),
           ),
         );
       },

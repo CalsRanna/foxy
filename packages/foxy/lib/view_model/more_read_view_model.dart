@@ -6,6 +6,7 @@ import 'package:signals/signals.dart';
 
 class MoreReadViewModel with FieldControllerMixin {
   final filteredModules = signal<List<FeatureEntity>>([]);
+  final selectedCategory = signal<String?>(null);
   final loading = signal(false);
   final errorMessage = signal<String?>(null);
 
@@ -36,10 +37,17 @@ class MoreReadViewModel with FieldControllerMixin {
 
   void reset() {
     searchController.init('');
+    selectedCategory.value = null;
     unawaited(_refresh());
   }
 
   void search() {
+    unawaited(_refresh());
+  }
+
+  void setCategory(String? category) {
+    if (selectedCategory.value == category) return;
+    selectedCategory.value = category;
     unawaited(_refresh());
   }
 
@@ -53,12 +61,14 @@ class MoreReadViewModel with FieldControllerMixin {
     loading.value = true;
     errorMessage.value = null;
     final query = searchController.collect().trim().toLowerCase();
+    final category = selectedCategory.value;
     try {
-      final result = query.isEmpty
-          ? List.of(_source)
-          : _source
-                .where((module) => module.name.toLowerCase().contains(query))
-                .toList();
+      final result = _source.where((module) {
+        if (category != null && module.category != category) return false;
+        if (query.isEmpty) return true;
+        return module.name.toLowerCase().contains(query) ||
+            module.description.toLowerCase().contains(query);
+      }).toList();
       if (token != _refreshToken) return;
       filteredModules.value = result;
     } catch (error) {

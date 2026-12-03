@@ -141,6 +141,28 @@ class RouterFacade {
     );
   }
 
+  /// Pushes a detail route onto the current navigation stack (for jumping from
+  /// a detail sub-tab or cross-entity lookup while preserving Back return).
+  void pushDetail({
+    required PageRouteInfo route,
+    required RouterMenu menu,
+    VoidCallback? onPopped,
+  }) {
+    _runWithLeaveGuard(() {
+      final currentPath = path.value;
+      final detailNode = RouterNode(
+        label: menu.detailLabel,
+        route: route,
+        parentMenu: currentPath.isNotEmpty ? currentPath.last.parentMenu : menu,
+      );
+      path.value = [...currentPath, detailNode];
+      final future = _router?.push(route);
+      if (future != null && onPopped != null) {
+        unawaited(future.whenComplete(onPopped));
+      }
+    });
+  }
+
   /// Registers a dirty-state predicate for an active form; returns an
   /// unregister callback to call from `dispose`.
   VoidCallback registerDirtyCheck(bool Function() check) {

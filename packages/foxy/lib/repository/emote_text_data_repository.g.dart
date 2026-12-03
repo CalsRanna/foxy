@@ -28,26 +28,6 @@ mixin _EmoteTextDataRepositoryMixin
     on RepositoryMixin, DbcLocaleRepositoryMixin {
   String get _table => 'foxy.dbc_emotes_text_data';
 
-  Future<int> copyEmoteTextData(int key) async {
-    final source = await getEmoteTextData(key);
-    if (source == null) {
-      throw RecordNotFoundException(
-        'foxy.dbc_emotes_text_data record not found',
-      );
-    }
-    final blank = await createEmoteTextData();
-    final copied = source.copyWith(id: blank.id);
-    return storeEmoteTextData(copied);
-  }
-
-  Future<int> countEmoteTextDatas({EmoteTextDataFilter? filter}) async {
-    return _applyFilter(laconic.table(_table), filter).count();
-  }
-
-  Future<EmoteTextDataEntity> createEmoteTextData() async {
-    return EmoteTextDataEntity(id: await nextMaxPlusOne(_table, '`ID`'));
-  }
-
   Future<void> destroyEmoteTextData(int key) async {
     await _beforeDestroy(key);
     final deletedRows = await trackActivityWrite(
@@ -66,27 +46,6 @@ mixin _EmoteTextDataRepositoryMixin
     final results = await _whereKey(laconic.table(_table), key).limit(1).get();
     if (results.isEmpty) return null;
     return EmoteTextDataEntity.fromJson(results.first.toMap());
-  }
-
-  Future<List<BriefEmoteTextDataEntity>> getBriefEmoteTextDatas({
-    int page = 1,
-    EmoteTextDataFilter? filter,
-  }) async {
-    var offset = (page - 1) * kPageSize;
-    var builder = laconic.table(_table).select(['`ID`', '`Text_lang_zhCN`']);
-    builder = _applyFilter(builder, filter);
-    builder = builder.orderBy('`ID`');
-    builder = builder.limit(kPageSize).offset(offset);
-    final results = await builder.get();
-    return results
-        .map((e) => BriefEmoteTextDataEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<EmoteTextDataEntity>> getEmoteTextDatas() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => EmoteTextDataEntity.fromJson(e.toMap())).toList();
   }
 
   Future<List<DbcLocaleFieldValue>> getEmoteTextDataLocales(
@@ -170,17 +129,6 @@ mixin _EmoteTextDataRepositoryMixin
     DbcLocaleFieldDefinition field,
     List<DbcLocaleFieldValue> locales,
   ) => updateDbcLocaleField(id, field, locales);
-
-  QueryBuilder _applyFilter(QueryBuilder builder, EmoteTextDataFilter? filter) {
-    if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('`ID`', filter.id);
-    }
-    if (filter.text.isNotEmpty) {
-      builder = builder.where('`Text_lang_zhCN`', filter.text);
-    }
-    return builder;
-  }
 
   Future<void> _beforeDestroy(int key) async {}
 

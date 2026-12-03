@@ -15,6 +15,24 @@ part 'game_object_loot_template_linked_list_view_model.g.dart';
 
 @FoxyLinkedListViewModel(flags: {'lootMode'})
 class GameObjectLootTemplateLinkedListViewModel
-    with
-        FieldControllerMixin,
-        _GameObjectLootTemplateLinkedListViewModelMixin {}
+    with FieldControllerMixin, _GameObjectLootTemplateLinkedListViewModelMixin {
+  final sharedOwnerCount = signal(0);
+  int _sharedCountToken = 0;
+
+  @override
+  Future<void> setLinkKey(int linkKey) async {
+    await super.setLinkKey(linkKey);
+    await _refreshSharedOwnerCount(linkKey);
+  }
+
+  Future<void> _refreshSharedOwnerCount(int lootId) async {
+    final token = ++_sharedCountToken;
+    try {
+      final count = await _repository.countSharedOwners(lootId);
+      if (token != _sharedCountToken || isDisposed) return;
+      sharedOwnerCount.value = count;
+    } catch (_) {
+      // Warning banner is best-effort; do not block editing on failure.
+    }
+  }
+}

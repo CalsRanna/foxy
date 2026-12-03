@@ -4,26 +4,41 @@ part of 'smart_script_repository.dart';
 
 final class SmartScriptFilter {
   final String entryOrGuid;
+  final String sourceType;
   final String comment;
 
-  const SmartScriptFilter({this.entryOrGuid = '', this.comment = ''});
+  const SmartScriptFilter({
+    this.entryOrGuid = '',
+    this.sourceType = '',
+    this.comment = '',
+  });
 
   factory SmartScriptFilter.fromJson(Map<String, dynamic> json) {
     return SmartScriptFilter(
       entryOrGuid: json['entryOrGuid']?.toString() ?? '',
+      sourceType: json['sourceType']?.toString() ?? '',
       comment: json['comment']?.toString() ?? '',
     );
   }
 
-  SmartScriptFilter copyWith({String? entryOrGuid, String? comment}) {
+  SmartScriptFilter copyWith({
+    String? entryOrGuid,
+    String? sourceType,
+    String? comment,
+  }) {
     return SmartScriptFilter(
       entryOrGuid: entryOrGuid ?? this.entryOrGuid,
+      sourceType: sourceType ?? this.sourceType,
       comment: comment ?? this.comment,
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {'entryOrGuid': entryOrGuid, 'comment': comment};
+    return {
+      'entryOrGuid': entryOrGuid,
+      'sourceType': sourceType,
+      'comment': comment,
+    };
   }
 }
 
@@ -186,6 +201,9 @@ mixin _SmartScriptRepositoryMixin on RepositoryMixin {
     if (filter == null) return builder;
     if (filter.entryOrGuid.isNotEmpty) {
       builder = builder.where('`entryorguid`', filter.entryOrGuid);
+    }
+    if (filter.sourceType.isNotEmpty) {
+      builder = builder.where('`source_type`', filter.sourceType);
     }
     if (filter.comment.isNotEmpty) {
       builder = builder.where('`comment`', filter.comment);

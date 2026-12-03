@@ -10,6 +10,7 @@ import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
 import 'package:foxy/widget/picker/foxy_entity_picker.dart';
 import 'package:foxy/widget/picker/foxy_flag_picker.dart';
+import 'package:foxy/widget/table/foxy_shared_warning_banner.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
@@ -36,15 +37,32 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
 
   @override
   Widget build(BuildContext context) => SignalBuilder(
-    builder: (_) => FoxyTableSection(
-      card: false,
-      onCreate: _showCreateDialog,
-      createEnabled: widget.race != null && widget.playerClass != null,
-      page: viewModel.page.value,
-      total: viewModel.total.value,
-      onPageChange: viewModel.paginate,
-      table: _buildTable(),
-    ),
+    builder: (_) {
+      final hasSharedMask = viewModel.items.value.any(
+        (row) =>
+            FoxySharedWarningBanner.isSharedBitmask(row.raceMask) ||
+            FoxySharedWarningBanner.isSharedBitmask(row.classMask),
+      );
+      final section = FoxyTableSection(
+        card: false,
+        onCreate: _showCreateDialog,
+        createEnabled: widget.race != null && widget.playerClass != null,
+        page: viewModel.page.value,
+        total: viewModel.total.value,
+        onPageChange: viewModel.paginate,
+        table: _buildTable(),
+      );
+      if (!hasSharedMask) return section;
+      return Column(
+        spacing: FoxySpacing.sm,
+        children: [
+          const FoxySharedWarningBanner(
+            message: '当前列表中包含跨种族或跨职业共享的初始技能（掩码为 0 或多选），修改将同时影响所有匹配的出生角色。',
+          ),
+          Expanded(child: section),
+        ],
+      );
+    },
   );
 
   @override

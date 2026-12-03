@@ -1,13 +1,14 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
+import 'package:foxy/page/area_table/area_table_fishing_loot_view.dart';
 import 'package:foxy/page/area_table/area_table_view.dart';
 import 'package:foxy/view_model/area_table_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:signals_flutter/signals_flutter.dart';
+import 'package:signals/signals_flutter.dart';
 
 @RoutePage()
 class AreaTableDetailPage extends StatefulWidget {
@@ -17,6 +18,11 @@ class AreaTableDetailPage extends StatefulWidget {
 
   @override
   State<AreaTableDetailPage> createState() => _AreaTableDetailPageState();
+
+  static Set<int> disabledTabIndexes(int? id, int tabCount) {
+    if (id != null && id > 0) return const {};
+    return {for (var index = 1; index < tabCount; index++) index};
+  }
 }
 
 class _AreaTableDetailPageState extends State<AreaTableDetailPage> {
@@ -24,6 +30,7 @@ class _AreaTableDetailPageState extends State<AreaTableDetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    const tabs = [Text('基本信息'), Text('钓鱼掉落')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
@@ -39,8 +46,15 @@ class _AreaTableDetailPageState extends State<AreaTableDetailPage> {
           recordName: recordName,
           isNew: key == null,
           child: FoxyTab(
-            tabs: const [Text('基本信息')],
-            contents: [AreaTableView(viewModel: viewModel)],
+            tabs: tabs,
+            contents: [
+              AreaTableView(viewModel: viewModel),
+              AreaTableFishingLootView(areaId: key ?? 0),
+            ],
+            disabledIndexes: AreaTableDetailPage.disabledTabIndexes(
+              key,
+              tabs.length,
+            ),
           ),
         );
       },

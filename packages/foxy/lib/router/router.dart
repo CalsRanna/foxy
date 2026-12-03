@@ -68,10 +68,6 @@ class FoxyRouter extends RootStackRouter {
       AutoRoute(page: EmoteTextListRoute.page),
       AutoRoute(page: EmoteTextDetailRoute.page),
 
-      /// EmoteTextData
-      AutoRoute(page: EmoteTextDataListRoute.page),
-      AutoRoute(page: EmoteTextDataDetailRoute.page),
-
       /// QuestFactionReward
       AutoRoute(page: QuestFactionRewardListRoute.page),
       AutoRoute(page: QuestFactionRewardDetailRoute.page),
@@ -211,6 +207,14 @@ class FoxyRouter extends RootStackRouter {
       /// Game Event
       AutoRoute(page: GameEventListRoute.page),
       AutoRoute(page: GameEventDetailRoute.page),
+
+      /// Dual-entry global lookup pages
+      AutoRoute(page: NpcVendorListRoute.page),
+      AutoRoute(page: GossipMenuOptionListRoute.page),
+      AutoRoute(page: CreatureLootTemplateListRoute.page),
+      AutoRoute(page: PickpocketingLootTemplateListRoute.page),
+      AutoRoute(page: SkinningLootTemplateListRoute.page),
+      AutoRoute(page: GameObjectLootTemplateListRoute.page),
 
       /// More
       AutoRoute(page: MoreRoute.page),

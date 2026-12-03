@@ -58,6 +58,14 @@ class PickpocketingLootTemplateRepository
     return laconic.table(_table).where('Entry', entry).count();
   }
 
+  Future<int> countSharedOwners(int lootId) {
+    if (lootId <= 0) return Future.value(0);
+    return laconic
+        .table('creature_template')
+        .where('pickpocketloot', lootId)
+        .count();
+  }
+
   @override
   Future<PickpocketingLootTemplateEntity> createPickpocketingLootTemplate(
     int entry,

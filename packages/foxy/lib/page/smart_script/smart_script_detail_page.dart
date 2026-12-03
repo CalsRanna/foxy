@@ -13,8 +13,15 @@ import 'package:signals_flutter/signals_flutter.dart';
 @RoutePage()
 class SmartScriptDetailPage extends StatefulWidget {
   final SmartScriptKey? scriptKey;
+  final int? initialEntryOrGuid;
+  final int? initialSourceType;
 
-  const SmartScriptDetailPage({super.key, this.scriptKey});
+  const SmartScriptDetailPage({
+    super.key,
+    this.scriptKey,
+    this.initialEntryOrGuid,
+    this.initialSourceType,
+  });
 
   @override
   State<SmartScriptDetailPage> createState() => _SmartScriptDetailPageState();
@@ -55,7 +62,11 @@ class _SmartScriptDetailPageState extends State<SmartScriptDetailPage> {
 
   Future<void> _initialize() async {
     try {
-      await viewModel.initSignals(key: widget.scriptKey);
+      await viewModel.initSignals(
+        key: widget.scriptKey,
+        initialEntryOrGuid: widget.initialEntryOrGuid ?? 0,
+        initialSourceType: widget.initialSourceType ?? 0,
+      );
     } catch (error) {
       if (!mounted) return;
       DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');

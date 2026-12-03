@@ -13,8 +13,13 @@ import 'package:signals/signals_flutter.dart';
 @RoutePage()
 class FishingLootTemplateDetailPage extends StatefulWidget {
   final FishingLootTemplateKey? fishingLootTemplateKey;
+  final int? initialEntry;
 
-  const FishingLootTemplateDetailPage({super.key, this.fishingLootTemplateKey});
+  const FishingLootTemplateDetailPage({
+    super.key,
+    this.fishingLootTemplateKey,
+    this.initialEntry,
+  });
 
   @override
   State<FishingLootTemplateDetailPage> createState() =>
@@ -58,6 +63,11 @@ class _FishingLootTemplateDetailPageState
   Future<void> _initialize() async {
     try {
       await viewModel.initSignals(key: widget.fishingLootTemplateKey);
+      if (widget.fishingLootTemplateKey == null &&
+          widget.initialEntry != null &&
+          widget.initialEntry! > 0) {
+        viewModel.entryController.init(widget.initialEntry!);
+      }
     } catch (error) {
       if (!mounted) return;
       DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');

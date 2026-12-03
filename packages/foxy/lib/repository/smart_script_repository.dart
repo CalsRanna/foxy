@@ -12,6 +12,7 @@ part 'smart_script_repository.g.dart';
   autoIncrementScope: ['entryOrGuid', 'sourceType'],
 )
 @FoxyFilter.text('entryOrGuid')
+@FoxyFilter.text('sourceType')
 @FoxyFilter.text('comment')
 class SmartScriptRepository with RepositoryMixin, _SmartScriptRepositoryMixin {
   static const primaryKeyColumns = {'entryorguid', 'source_type', 'id', 'link'};
@@ -59,6 +60,12 @@ class SmartScriptRepository with RepositoryMixin, _SmartScriptRepositoryMixin {
       builder = builder.where(
         'entryorguid',
         int.tryParse(filter.entryOrGuid) ?? 0,
+      );
+    }
+    if (filter.sourceType.isNotEmpty) {
+      builder = builder.where(
+        'source_type',
+        int.tryParse(filter.sourceType) ?? 0,
       );
     }
     if (filter.comment.isNotEmpty) {

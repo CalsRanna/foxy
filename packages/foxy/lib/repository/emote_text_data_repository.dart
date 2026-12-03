@@ -20,7 +20,6 @@ class EmoteTextDataRepository
   @override
   String get dbcLocaleTableName => _table;
 
-  @override
   Future<int> copyEmoteTextData(int key) async {
     final source = await getEmoteTextData(key);
     if (source == null) {
@@ -33,17 +32,14 @@ class EmoteTextDataRepository
     return storeEmoteTextData(copied);
   }
 
-  @override
   Future<int> countEmoteTextDatas({EmoteTextDataFilter? filter}) {
     return _applyFilter(laconic.table(_table), filter).count();
   }
 
-  @override
   Future<EmoteTextDataEntity> createEmoteTextData() async {
     return EmoteTextDataEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
-  @override
   Future<List<BriefEmoteTextDataEntity>> getBriefEmoteTextDatas({
     int page = 1,
     EmoteTextDataFilter? filter,
@@ -60,7 +56,6 @@ class EmoteTextDataRepository
         .toList();
   }
 
-  @override
   Future<List<EmoteTextDataEntity>> getEmoteTextDatas() async {
     final rows = await laconic.table(_table).get();
     return rows
@@ -68,7 +63,20 @@ class EmoteTextDataRepository
         .toList();
   }
 
-  @override
+  Future<Map<int, EmoteTextDataEntity>> getEmoteTextDatasByIds(
+    Iterable<int> ids,
+  ) async {
+    final nonZeroIds = ids.where((id) => id > 0).toSet().toList();
+    if (nonZeroIds.isEmpty) return const {};
+    final rows = await laconic.table(_table).whereIn('ID', nonZeroIds).get();
+    final map = <int, EmoteTextDataEntity>{};
+    for (final row in rows) {
+      final entity = EmoteTextDataEntity.fromJson(row.toMap());
+      map[entity.id] = entity;
+    }
+    return map;
+  }
+
   QueryBuilder _applyFilter(QueryBuilder builder, EmoteTextDataFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {

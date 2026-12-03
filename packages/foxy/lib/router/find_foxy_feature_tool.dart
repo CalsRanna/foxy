@@ -39,7 +39,6 @@ final class FindFoxyFeatureTool extends AgentTool {
     RouterMenu.disenchantLootTemplate: 'disenchant_loot_template',
     RouterMenu.itemEnchantmentTemplate: 'item_enchantment_template',
     RouterMenu.npcText: 'npc_text',
-    RouterMenu.emoteTextData: 'dbc_emotes_text_data',
     RouterMenu.broadcastText: 'broadcast_text',
     RouterMenu.creatureText: 'creature_text',
     RouterMenu.itemRandomProperties: 'dbc_item_random_properties',
@@ -55,6 +54,12 @@ final class FindFoxyFeatureTool extends AgentTool {
     RouterMenu.poolTemplate: 'pool_template',
     RouterMenu.holiday: 'dbc_holidays',
     RouterMenu.gameEvent: 'game_event',
+    RouterMenu.npcVendor: 'npc_vendor',
+    RouterMenu.gossipMenuOption: 'gossip_menu_option',
+    RouterMenu.creatureLootTemplate: 'creature_loot_template',
+    RouterMenu.pickpocketingLootTemplate: 'pickpocketing_loot_template',
+    RouterMenu.skinningLootTemplate: 'skinning_loot_template',
+    RouterMenu.gameObjectLootTemplate: 'gameobject_loot_template',
   };
 
   static const _creatureLookup = '按「编号（entry）」或「名称（name）」查询，双击结果。';
@@ -216,7 +221,62 @@ final class FindFoxyFeatureTool extends AgentTool {
           '$open$_creatureLookup 打开「击杀掉落」后，点击「新增」添加物品，或双击现有行编辑掉落几率等设置。',
           keywords: const ['creature_loot_template', '怪物掉落', 'loot', '掉率'],
         ),
+        _FeatureEntry(
+          '生物内建脚本',
+          [...path, menu.detailLabel, '内建脚本'],
+          '$open$_creatureLookup 打开「内建脚本」查看或维护该生物的 SmartAI 脚本。',
+          keywords: const ['smart_scripts', 'SmartAI', '生物脚本'],
+        ),
+        _FeatureEntry(
+          '生物关联任务',
+          [...path, menu.detailLabel, '关联任务'],
+          '$open$_creatureLookup 打开「关联任务」查看或维护该生物接取/交付的任务。',
+          keywords: const [
+            'creature_queststarter',
+            'creature_questender',
+            'NPC任务',
+          ],
+        ),
       ],
+      if (menu == RouterMenu.gameObjectTemplate) ...[
+        _FeatureEntry(
+          '物体内建脚本',
+          [...path, menu.detailLabel, '内建脚本'],
+          '$open$lookup 打开「${menu.detailLabel}」后切换至「内建脚本」维护该物体的 SmartAI 脚本。',
+          keywords: const ['smart_scripts', '物体脚本'],
+        ),
+        _FeatureEntry(
+          '物体关联任务',
+          [...path, menu.detailLabel, '关联任务'],
+          '$open$lookup 打开「${menu.detailLabel}」后切换至「关联任务」维护该物体接取/交付的任务。',
+          keywords: const [
+            'gameobject_queststarter',
+            'gameobject_questender',
+            '物体任务',
+          ],
+        ),
+      ],
+      if (menu == RouterMenu.emoteText)
+        _FeatureEntry(
+          '表情文本数据',
+          [...path, menu.detailLabel, '文本内容'],
+          '$open$lookup 打开「${menu.detailLabel}」后切换至「文本内容」编辑各槽位的本地化文本。',
+          keywords: const ['dbc_emotes_text_data', '表情文本内容'],
+        ),
+      if (menu == RouterMenu.areaTable)
+        _FeatureEntry(
+          '区域钓鱼掉落',
+          [...path, menu.detailLabel, '钓鱼掉落'],
+          '$open$lookup 打开「${menu.detailLabel}」后切换至「钓鱼掉落」维护该区域的钓鱼掉落列表。',
+          keywords: const ['fishing_loot_template', '区域钓鱼'],
+        ),
+      if (menu == RouterMenu.dbcFaction)
+        _FeatureEntry(
+          '阵营关联模板',
+          [...path, menu.detailLabel, '阵营模板'],
+          '$open$lookup 打开「${menu.detailLabel}」后切换至「阵营模板」维护归属该阵营的阵营模板。',
+          keywords: const ['dbc_faction_template', '阵营敌友模板'],
+        ),
     ];
   }
 

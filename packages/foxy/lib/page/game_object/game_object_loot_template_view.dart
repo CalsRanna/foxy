@@ -11,6 +11,7 @@ import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
 import 'package:foxy/widget/picker/foxy_entity_picker.dart';
 import 'package:foxy/widget/picker/foxy_enum_picker.dart';
 import 'package:foxy/widget/picker/foxy_flag_picker.dart';
+import 'package:foxy/widget/table/foxy_shared_warning_banner.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
@@ -37,7 +38,26 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
 
   @override
   Widget build(BuildContext context) {
-    return SignalBuilder(builder: (_) => _buildContent(context));
+    return SignalBuilder(
+      builder: (_) {
+        final sharedCount = viewModel.sharedOwnerCount.value;
+        if (sharedCount <= 1) return _buildContent(context);
+        return Column(
+          spacing: FoxySpacing.sm,
+          children: [
+            FoxySharedWarningBanner(
+              message: FoxySharedWarningBanner.sharedLootMessage(
+                lootId: widget.linkKey,
+                ownerCount: sharedCount,
+                lootLabel: '物品掉落',
+                ownerLabel: '游戏对象',
+              ),
+            ),
+            Expanded(child: _buildContent(context)),
+          ],
+        );
+      },
+    );
   }
 
   @override

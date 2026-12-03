@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/entity/feature_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
+import 'package:foxy/router/feature_domain.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/router/router_menu.dart';
 import 'package:foxy/view_model/feature_state_view_model.dart';
@@ -60,11 +61,45 @@ class _MorePageState extends State<MorePage> {
     );
   }
 
+  Widget _buildCategoryButton(String label, String? value, String? selected) {
+    final isSelected = value == selected;
+    if (isSelected) {
+      return ShadButton.secondary(
+        onPressed: () => viewModel.setCategory(value),
+        size: ShadButtonSize.sm,
+        child: Text(label),
+      );
+    }
+    return ShadButton.ghost(
+      onPressed: () => viewModel.setCategory(value),
+      size: ShadButtonSize.sm,
+      child: Text(label),
+    );
+  }
+
+  Widget _buildCategoryFilter() {
+    return SignalBuilder(
+      builder: (_) {
+        final selected = viewModel.selectedCategory.value;
+        return Row(
+          spacing: FoxySpacing.xs,
+          children: [
+            _buildCategoryButton('全部', null, selected),
+            _buildCategoryButton('世界库', 'database', selected),
+            _buildCategoryButton('DBC', 'dbc', selected),
+          ],
+        );
+      },
+    );
+  }
+
   Widget _buildGrid() {
     return SignalBuilder(
       builder: (_) {
-        final modules = viewModel.filteredModules.value;
-        if (modules.isEmpty) {
+        final groups = FeatureDomain.groupFeatures(
+          viewModel.filteredModules.value,
+        );
+        if (groups.isEmpty) {
           return Center(
             child: Text(
               '没有匹配的模块',
@@ -72,25 +107,61 @@ class _MorePageState extends State<MorePage> {
             ),
           );
         }
-        return GridView.builder(
-          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: 310,
-            crossAxisSpacing: 14,
-            mainAxisSpacing: 14,
-            mainAxisExtent: 126,
-          ),
-          itemCount: modules.length,
-          itemBuilder: (context, index) {
-            final module = modules[index];
-            return FoxyFeatureCard(
-              feature: module,
-              onTap: () => _navigateToModule(module),
-              onSecondaryTap: (position) =>
-                  _showContextMenu(context, module, position),
-              onTogglePinned: () => _togglePinned(module),
-              onToggleFavorite: () => _toggleFavorite(module),
-            );
-          },
+        final theme = ShadTheme.of(context);
+        return CustomScrollView(
+          slivers: [
+            for (var i = 0; i < groups.length; i++) ...[
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    top: i == 0 ? 4 : 20,
+                    bottom: 10,
+                    left: 2,
+                  ),
+                  child: Row(
+                    spacing: FoxySpacing.sm,
+                    children: [
+                      Text(
+                        groups[i].domain.label,
+                        style: theme.textTheme.h4.copyWith(
+                          fontSize: FoxyFontSize.body,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Text(
+                        '${groups[i].features.length}',
+                        style: theme.textTheme.muted,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              SliverPadding(
+                padding: EdgeInsets.only(
+                  bottom: i == groups.length - 1 ? 16 : 0,
+                ),
+                sliver: SliverGrid(
+                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: 310,
+                    crossAxisSpacing: 14,
+                    mainAxisSpacing: 14,
+                    mainAxisExtent: 126,
+                  ),
+                  delegate: SliverChildBuilderDelegate((context, index) {
+                    final module = groups[i].features[index];
+                    return FoxyFeatureCard(
+                      feature: module,
+                      onTap: () => _navigateToModule(module),
+                      onSecondaryTap: (position) =>
+                          _showContextMenu(context, module, position),
+                      onTogglePinned: () => _togglePinned(module),
+                      onToggleFavorite: () => _toggleFavorite(module),
+                    );
+                  }, childCount: groups[i].features.length),
+                ),
+              ),
+            ],
+          ],
         );
       },
     );
@@ -99,7 +170,7 @@ class _MorePageState extends State<MorePage> {
   Widget _buildSearch() {
     var searchInput = FoxyStringInput(
       controller: viewModel.searchController,
-      placeholder: '搜索模块名称',
+      placeholder: '搜索模块名称或说明',
       onSubmitted: (_) => viewModel.search(),
     );
     var searchButton = ShadButton(
@@ -120,6 +191,8 @@ class _MorePageState extends State<MorePage> {
           SizedBox(width: 300, child: searchInput),
           searchButton,
           resetButton,
+          const Spacer(),
+          _buildCategoryFilter(),
         ],
       ),
     );

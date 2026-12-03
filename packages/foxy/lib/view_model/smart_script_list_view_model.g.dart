@@ -24,6 +24,8 @@ mixin _SmartScriptListViewModelMixin
     StringFieldController(),
   );
 
+  late final sourceTypeController = registerController(StringFieldController());
+
   late final commentController = registerController(StringFieldController());
 
   int _refreshToken = 0;
@@ -83,6 +85,7 @@ mixin _SmartScriptListViewModelMixin
 
   Future<void> reset() async {
     entryOrGuidController.init('');
+    sourceTypeController.init('');
     commentController.init('');
     page.value = 1;
     markQueryVersion();
@@ -98,6 +101,7 @@ mixin _SmartScriptListViewModelMixin
   SmartScriptFilter _collectFilter() {
     return SmartScriptFilter(
       entryOrGuid: entryOrGuidController.collect(),
+      sourceType: sourceTypeController.collect(),
       comment: commentController.collect(),
     );
   }

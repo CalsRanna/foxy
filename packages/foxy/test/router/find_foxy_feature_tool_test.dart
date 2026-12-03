@@ -81,10 +81,14 @@ void main() {
         // Spot-check newly mapped tables that were previously missing.
         for (final pair in const {
           'trainer': RouterMenu.trainer,
-          'dbc_emotes_text_data': RouterMenu.emoteTextData,
+          'dbc_emotes_text_data': RouterMenu.emoteText,
           'game_event': RouterMenu.gameEvent,
           'waypoint_data': RouterMenu.waypointData,
           'pool_template': RouterMenu.poolTemplate,
+          'npc_vendor': RouterMenu.npcVendor,
+          'gossip_menu_option': RouterMenu.gossipMenuOption,
+          'creature_loot_template': RouterMenu.creatureLootTemplate,
+          'gameobject_loot_template': RouterMenu.gameObjectLootTemplate,
         }.entries) {
           final result =
               await catalog.call({'query': pair.key}) as Map<String, Object?>;

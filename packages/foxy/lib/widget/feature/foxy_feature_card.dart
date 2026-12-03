@@ -54,6 +54,12 @@ class FoxyFeatureCard extends StatefulWidget {
     'network': LucideIcons.network,
     'calendar': LucideIcons.calendar,
     'calendarClock': LucideIcons.calendarClock,
+    'store': LucideIcons.store,
+    'messageSquarePlus': LucideIcons.messageSquarePlus,
+    'skull': LucideIcons.skull,
+    'handCoins': LucideIcons.handCoins,
+    'scissors': LucideIcons.scissors,
+    'packageOpen': LucideIcons.packageOpen,
   };
 
   final FeatureEntity feature;

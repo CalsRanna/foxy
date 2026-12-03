@@ -42,7 +42,6 @@ enum RouterMenu {
   disenchantLootTemplate(label: '分解掉落列表', icon: LucideIcons.flame),
   itemEnchantmentTemplate(label: '随机附魔列表', icon: LucideIcons.wandSparkles),
   npcText(label: 'NPC 文本列表', icon: LucideIcons.messageSquareText),
-  emoteTextData(label: '表情文本数据列表', icon: LucideIcons.messageSquareQuote),
   broadcastText(label: '广播文本列表', icon: LucideIcons.megaphone),
   creatureText(label: '生物台词列表', icon: LucideIcons.messagesSquare),
   itemRandomProperties(label: '随机属性列表', icon: LucideIcons.shuffle),
@@ -57,7 +56,13 @@ enum RouterMenu {
   waypointData(label: '路径点列表', icon: LucideIcons.route),
   poolTemplate(label: '刷新池列表', icon: LucideIcons.network),
   holiday(label: '节日列表', icon: LucideIcons.calendar),
-  gameEvent(label: '世界事件列表', icon: LucideIcons.calendarClock);
+  gameEvent(label: '世界事件列表', icon: LucideIcons.calendarClock),
+  npcVendor(label: 'NPC 商人列表', icon: LucideIcons.store),
+  gossipMenuOption(label: '对话选项列表', icon: LucideIcons.messageSquarePlus),
+  creatureLootTemplate(label: '击杀掉落列表', icon: LucideIcons.skull),
+  pickpocketingLootTemplate(label: '偷窃掉落列表', icon: LucideIcons.handCoins),
+  skinningLootTemplate(label: '剥皮掉落列表', icon: LucideIcons.scissors),
+  gameObjectLootTemplate(label: '物体掉落列表', icon: LucideIcons.packageOpen);
 
   final String label;
   final IconData icon;
@@ -109,7 +114,6 @@ enum RouterMenu {
       RouterMenu.itemEnchantmentTemplate =>
         const ItemEnchantmentTemplateListRoute(),
       RouterMenu.npcText => const NpcTextListRoute(),
-      RouterMenu.emoteTextData => const EmoteTextDataListRoute(),
       RouterMenu.broadcastText => const BroadcastTextListRoute(),
       RouterMenu.creatureText => const CreatureTextListRoute(),
       RouterMenu.itemRandomProperties => const ItemRandomPropertiesListRoute(),
@@ -125,6 +129,14 @@ enum RouterMenu {
       RouterMenu.poolTemplate => const PoolTemplateListRoute(),
       RouterMenu.holiday => const HolidayListRoute(),
       RouterMenu.gameEvent => const GameEventListRoute(),
+      RouterMenu.npcVendor => const NpcVendorListRoute(),
+      RouterMenu.gossipMenuOption => const GossipMenuOptionListRoute(),
+      RouterMenu.creatureLootTemplate => const CreatureLootTemplateListRoute(),
+      RouterMenu.pickpocketingLootTemplate =>
+        const PickpocketingLootTemplateListRoute(),
+      RouterMenu.skinningLootTemplate => const SkinningLootTemplateListRoute(),
+      RouterMenu.gameObjectLootTemplate =>
+        const GameObjectLootTemplateListRoute(),
     };
   }
 

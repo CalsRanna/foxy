@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/entity/npc_vendor_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
+import 'package:foxy/page/creature_template/npc_vendor_form_fields.dart';
 import 'package:foxy/theme/item_quality_color.dart';
 import 'package:foxy/view_model/npc_vendor_linked_list_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_form_dialog.dart';
-import 'package:foxy/widget/form/foxy_number_input.dart';
-import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
-import 'package:foxy/widget/picker/foxy_entity_picker.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -54,94 +52,14 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
   }
 
   Widget _buildDialogForm() {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.md,
-      children: [
-        Row(
-          spacing: FoxySpacing.sm,
-          children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '商人 ID',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.entryController,
-                  placeholder: 'entry',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '插槽',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.slotController,
-                  placeholder: 'slot',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '物品',
-                child: FoxyEntityPicker(
-                  delegate: FoxyEntityPickerDelegates.itemTemplate,
-                  controller: viewModel.itemController,
-                  placeholder: 'item',
-                ),
-              ),
-            ),
-          ],
-        ),
-        Row(
-          spacing: FoxySpacing.sm,
-          children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '最大数量',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.maxcountController,
-                  placeholder: 'maxcount',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '补货时间',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.incrtimeController,
-                  placeholder: 'incrtime',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '扩展价格',
-                child: FoxyEntityPicker(
-                  delegate: FoxyEntityPickerDelegates.itemExtendedCost,
-                  controller: viewModel.extendedCostController,
-                  placeholder: 'ExtendedCost',
-                ),
-              ),
-            ),
-          ],
-        ),
-        Row(
-          spacing: FoxySpacing.sm,
-          children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '验证版本',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.verifiedBuildController,
-                  placeholder: 'VerifiedBuild',
-                ),
-              ),
-            ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
-          ],
-        ),
-      ],
+    return NpcVendorFormFields(
+      entryController: viewModel.entryController,
+      slotController: viewModel.slotController,
+      itemController: viewModel.itemController,
+      maxcountController: viewModel.maxcountController,
+      incrtimeController: viewModel.incrtimeController,
+      extendedCostController: viewModel.extendedCostController,
+      verifiedBuildController: viewModel.verifiedBuildController,
     );
   }
 

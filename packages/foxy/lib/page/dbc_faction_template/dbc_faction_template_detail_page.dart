@@ -12,8 +12,13 @@ import 'package:signals_flutter/signals_flutter.dart';
 @RoutePage()
 class DbcFactionTemplateDetailPage extends StatefulWidget {
   final int? dbcFactionTemplateKey;
+  final int? initialFaction;
 
-  const DbcFactionTemplateDetailPage({super.key, this.dbcFactionTemplateKey});
+  const DbcFactionTemplateDetailPage({
+    super.key,
+    this.dbcFactionTemplateKey,
+    this.initialFaction,
+  });
 
   @override
   State<DbcFactionTemplateDetailPage> createState() =>
@@ -62,6 +67,11 @@ class _DbcFactionTemplateDetailPageState
   Future<void> _initialize() async {
     try {
       await viewModel.initSignals(key: widget.dbcFactionTemplateKey);
+      if (widget.dbcFactionTemplateKey == null &&
+          widget.initialFaction != null &&
+          widget.initialFaction! > 0) {
+        viewModel.factionController.init(widget.initialFaction!);
+      }
     } catch (error) {
       if (!mounted) return;
       DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');

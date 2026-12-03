@@ -69,8 +69,9 @@ abstract final class FoxyContextMenu {
     required Offset position,
     required VoidCallback onEdit,
     VoidCallback? onCopy,
-    required VoidCallback onDelete,
+    VoidCallback? onDelete,
     bool busy = false,
+    List<ShadContextMenuItem> extraItems = const [],
   }) {
     final destructive =
         ShadTheme.maybeOf(context)?.colorScheme.destructive ??
@@ -91,16 +92,18 @@ abstract final class FoxyContextMenu {
             onPressed: onCopy,
             child: const Text('复制'),
           ),
-        ShadContextMenuItem(
-          enabled: !busy,
-          leading: Icon(
-            LucideIcons.trash,
-            size: FoxyIconSize.md,
-            color: destructive,
+        ...extraItems,
+        if (onDelete != null)
+          ShadContextMenuItem(
+            enabled: !busy,
+            leading: Icon(
+              LucideIcons.trash,
+              size: FoxyIconSize.md,
+              color: destructive,
+            ),
+            onPressed: onDelete,
+            child: Text('删除', style: TextStyle(color: destructive)),
           ),
-          onPressed: onDelete,
-          child: Text('删除', style: TextStyle(color: destructive)),
-        ),
       ],
     );
   }

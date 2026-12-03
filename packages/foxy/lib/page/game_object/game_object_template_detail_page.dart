@@ -6,6 +6,8 @@ import 'package:foxy/page/game_object/game_object_loot_template_view.dart';
 import 'package:foxy/page/game_object/game_object_quest_item_view.dart';
 import 'package:foxy/page/game_object/game_object_template_addon_view.dart';
 import 'package:foxy/page/game_object/game_object_template_view.dart';
+import 'package:foxy/page/quest/entity_quest_relation_view.dart';
+import 'package:foxy/page/smart_script/entity_smart_script_view.dart';
 import 'package:foxy/view_model/game_object_template_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
@@ -57,7 +59,14 @@ class _GameObjectTemplateDetailPageState
         final template = viewModel.entity.value;
         final entry = key;
         final lootId = GameObjectTemplateDetailPage.lootTemplateId(template);
-        const tabs = [Text('基本信息'), Text('模板补充'), Text('任务物品'), Text('物品掉落')];
+        const tabs = [
+          Text('基本信息'),
+          Text('模板补充'),
+          Text('任务物品'),
+          Text('物品掉落'),
+          Text('内建脚本'),
+          Text('关联任务'),
+        ];
         return FoxyDetailPageLayout(
           title: '游戏对象详情',
           recordKey: key == null ? null : '#$key',
@@ -70,6 +79,8 @@ class _GameObjectTemplateDetailPageState
               GameObjectTemplateAddonView(gameObjectId: entry ?? 0),
               GameObjectQuestItemView(gameObjectId: entry ?? 0),
               GameObjectLootTemplateView(linkKey: lootId),
+              EntitySmartScriptView(entryOrGuid: entry ?? 0, sourceType: 1),
+              EntityQuestRelationView(entityId: entry ?? 0, isGameObject: true),
             ],
             disabledIndexes: GameObjectTemplateDetailPage.disabledTabIndexes(
               key,

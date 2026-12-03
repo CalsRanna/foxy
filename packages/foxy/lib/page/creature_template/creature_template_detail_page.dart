@@ -17,6 +17,8 @@ import 'package:foxy/page/creature_template/creature_template_view.dart';
 import 'package:foxy/page/creature_template/npc_vendor_view.dart';
 import 'package:foxy/page/creature_template/pickpocketing_loot_template_view.dart';
 import 'package:foxy/page/creature_template/skinning_loot_template_view.dart';
+import 'package:foxy/page/quest/entity_quest_relation_view.dart';
+import 'package:foxy/page/smart_script/entity_smart_script_view.dart';
 import 'package:foxy/view_model/creature_template_detail_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
@@ -72,6 +74,8 @@ class _CreatureTemplateDetailPageState
       Text('偷窃掉落'),
       Text('剥皮掉落'),
       Text('生物台词'),
+      Text('内建脚本'),
+      Text('关联任务'),
     ];
     return SignalBuilder(
       builder: (_) {
@@ -106,6 +110,11 @@ class _CreatureTemplateDetailPageState
               ),
               SkinningLootTemplateView(linkKey: template?.skinLoot ?? 0),
               CreatureTemplateTextView(creatureId: creatureId),
+              EntitySmartScriptView(entryOrGuid: creatureId, sourceType: 0),
+              EntityQuestRelationView(
+                entityId: creatureId,
+                isGameObject: false,
+              ),
             ],
             disabledIndexes: CreatureTemplateDetailPage.disabledTabIndexes(
               key,
