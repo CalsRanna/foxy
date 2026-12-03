@@ -157,7 +157,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
           _buildFilter(),
           Flexible(
             child: SizedBox(
-              height: DialogContentHeight.large.height,
+              height: DialogContentHeight.large,
               child: _buildTable(),
             ),
           ),

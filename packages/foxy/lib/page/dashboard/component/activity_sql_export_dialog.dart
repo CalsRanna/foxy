@@ -103,7 +103,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
     return FoxyDialog.panel(
       context,
       readOnly: true,
-      height: DialogContentHeight.large.height,
+      height: DialogContentHeight.large,
       child: _generating
           ? const Center(child: FoxyLoadingIndicator())
           : SelectionArea(

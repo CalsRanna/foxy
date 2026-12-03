@@ -146,7 +146,7 @@ class FoxyDialog extends StatelessWidget {
     String? detail,
   }) {
     return SizedBox(
-      height: DialogContentHeight.small.height,
+      height: DialogContentHeight.small,
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,

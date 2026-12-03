@@ -23,6 +23,14 @@ void main() {
       ).stackRuleLabel,
       '同组互斥',
     );
+    expect(
+      const BriefSpellGroupStackRuleEntity(
+        groupId: 1012,
+        hasStackRule: false,
+        memberCount: 3,
+      ).stackRuleLabel,
+      '未配置',
+    );
   });
 
   test(

@@ -503,15 +503,15 @@ abstract final class AgentFieldSemantics {
     },
     'creature_onkill_reputation': {
       'IsTeamAward1': ColumnSemantics.enumValues(
-        label: '包括声望组1',
+        label: '包括声望组 1',
         values: {0: '否', 1: '是'},
       ),
       'IsTeamAward2': ColumnSemantics.enumValues(
-        label: '包括声望组2',
+        label: '包括声望组 2',
         values: {0: '否', 1: '是'},
       ),
       'MaxStanding1': ColumnSemantics.enumValues(
-        label: '最高声望1',
+        label: '最高声望 1',
         values: {
           0: '仇恨',
           1: '敌对',
@@ -524,7 +524,7 @@ abstract final class AgentFieldSemantics {
         },
       ),
       'MaxStanding2': ColumnSemantics.enumValues(
-        label: '最高声望2',
+        label: '最高声望 2',
         values: {
           0: '仇恨',
           1: '敌对',
@@ -3343,7 +3343,7 @@ abstract final class AgentFieldSemantics {
         ],
       ),
       'SpellClassMask0': ColumnSemantics.flags(
-        label: '分类掩码1',
+        label: '分类掩码 0',
         flags: [
           ColumnFlag(value: 1, label: '位 0'),
           ColumnFlag(value: 2, label: '位 1'),
@@ -3380,7 +3380,7 @@ abstract final class AgentFieldSemantics {
         ],
       ),
       'SpellClassMask1': ColumnSemantics.flags(
-        label: '分类掩码2',
+        label: '分类掩码 1',
         flags: [
           ColumnFlag(value: 1, label: '位 0'),
           ColumnFlag(value: 2, label: '位 1'),
@@ -3417,7 +3417,7 @@ abstract final class AgentFieldSemantics {
         ],
       ),
       'SpellClassMask2': ColumnSemantics.flags(
-        label: '分类掩码3',
+        label: '分类掩码 2',
         flags: [
           ColumnFlag(value: 1, label: '位 0'),
           ColumnFlag(value: 2, label: '位 1'),

@@ -6,11 +6,15 @@ final class BriefSpellGroupStackRuleEntity {
   final int groupId;
   final int stackRule;
   final String description;
+  final int memberCount;
+  final bool hasStackRule;
 
   const BriefSpellGroupStackRuleEntity({
     this.groupId = 0,
     this.stackRule = 0,
     this.description = '',
+    this.memberCount = 0,
+    this.hasStackRule = true,
   });
 
   factory BriefSpellGroupStackRuleEntity.fromJson(Map<String, dynamic> json) {
@@ -26,11 +30,25 @@ final class BriefSpellGroupStackRuleEntity {
           ? 0
           : (json['stack_rule'] as num?)?.toInt() ?? 0,
       description: json['description']?.toString() ?? '',
+      memberCount: json['memberCount'] == true
+          ? 1
+          : json['memberCount'] == false
+          ? 0
+          : (json['memberCount'] as num?)?.toInt() ?? 0,
+      hasStackRule: json['hasStackRule'] == null
+          ? true
+          : (json['hasStackRule'] == true || json['hasStackRule'] == 1),
     );
   }
 
   @override
-  int get hashCode => Object.hashAll([groupId, stackRule, description]);
+  int get hashCode => Object.hashAll([
+    groupId,
+    stackRule,
+    description,
+    memberCount,
+    hasStackRule,
+  ]);
 
   int get key => groupId;
 
@@ -40,7 +58,9 @@ final class BriefSpellGroupStackRuleEntity {
         other is BriefSpellGroupStackRuleEntity &&
             groupId == other.groupId &&
             stackRule == other.stackRule &&
-            description == other.description;
+            description == other.description &&
+            memberCount == other.memberCount &&
+            hasStackRule == other.hasStackRule;
   }
 
   @override
@@ -48,7 +68,9 @@ final class BriefSpellGroupStackRuleEntity {
     return 'BriefSpellGroupStackRuleEntity('
         'groupId: $groupId, '
         'stackRule: $stackRule, '
-        'description: $description'
+        'description: $description, '
+        'memberCount: $memberCount, '
+        'hasStackRule: $hasStackRule'
         ')';
   }
 }

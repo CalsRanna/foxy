@@ -84,10 +84,10 @@ void main() {
   });
 
   test('DialogUtil.listHeight clamps unfiltered item counts to [120, 360]', () {
-    expect(DialogUtil.listHeight(0), DialogContentHeight.small.height);
-    expect(DialogUtil.listHeight(1), DialogContentHeight.small.height);
+    expect(DialogUtil.listHeight(0), DialogContentHeight.small);
+    expect(DialogUtil.listHeight(1), DialogContentHeight.small);
     expect(DialogUtil.listHeight(3), 42 + 3 * 42 + 2);
-    expect(DialogUtil.listHeight(20), DialogContentHeight.large.height);
+    expect(DialogUtil.listHeight(20), DialogContentHeight.large);
   });
 }
 

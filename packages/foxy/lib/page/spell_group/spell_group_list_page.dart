@@ -85,6 +85,12 @@ class _SpellGroupListPageState extends State<SpellGroupListPage>
             cell: (_, item) => Text(item.groupId.toString()),
           ),
           FoxyTableColumn.fixed(
+            label: '成员数',
+            width: 120,
+            mono: true,
+            cell: (_, item) => Text(item.memberCount.toString()),
+          ),
+          FoxyTableColumn.fixed(
             label: '叠加规则',
             width: 160,
             cell: (_, item) => Text(item.stackRuleLabel),
@@ -92,7 +98,7 @@ class _SpellGroupListPageState extends State<SpellGroupListPage>
           FoxyTableColumn.flex(
             label: '描述',
             cell: (_, item) => Text(
-              item.description,
+              item.description.isNotEmpty ? item.description : '-',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

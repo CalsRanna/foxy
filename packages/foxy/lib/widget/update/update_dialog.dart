@@ -33,7 +33,7 @@ class _ReleaseNotes extends StatelessWidget {
     return FoxyDialog.panel(
       context,
       readOnly: true,
-      height: DialogContentHeight.medium.height,
+      height: DialogContentHeight.medium,
       child: SelectionArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(12),
@@ -193,7 +193,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
         return FoxyDialog(
           size: DialogSize.medium,
           title: '检查更新',
-          child: SizedBox(height: DialogContentHeight.small.height),
+          child: const SizedBox(height: DialogContentHeight.small),
         );
       },
     );

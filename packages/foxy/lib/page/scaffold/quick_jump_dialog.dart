@@ -66,8 +66,8 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
               _buildSearchHeader(colors),
               Divider(height: 1, thickness: 1, color: colors.border),
               ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxHeight: DialogContentHeight.large.height,
+                constraints: const BoxConstraints(
+                  maxHeight: DialogContentHeight.large,
                 ),
                 child: _filteredEntries.isEmpty
                     ? Padding(

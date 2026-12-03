@@ -4,25 +4,12 @@ import 'dart:collection';
 import 'package:flutter/material.dart';
 import 'package:foxy/router/router.dart';
 import 'package:foxy/theme/foxy_theme.dart';
+import 'package:foxy/widget/dialog/dialog_content_height.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals.dart';
 
-/// Standard content-area heights for dialog placeholders and scrollable panels
-/// (multiples of 120 logical pixels).
-enum DialogContentHeight {
-  /// Loading and empty-state placeholder height.
-  small(120),
-
-  /// Secondary scrollable panel inside medium dialogs (e.g. release notes).
-  medium(240),
-
-  /// Primary list or preview panel inside large dialogs.
-  large(360);
-
-  final double height;
-  const DialogContentHeight(this.height);
-}
+export 'package:foxy/widget/dialog/dialog_content_height.dart';
 
 /// Reports failures from operations that handle exceptions in the view model.
 /// Each signal change is handled once, independently of widget rebuilds.
@@ -312,8 +299,8 @@ class DialogUtil {
     double headerHeight = 42,
   }) {
     return (headerHeight + totalCount * rowHeight + 2).clamp(
-      DialogContentHeight.small.height,
-      DialogContentHeight.large.height,
+      DialogContentHeight.small,
+      DialogContentHeight.large,
     );
   }
 

@@ -150,7 +150,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
           _buildFilter(),
           Flexible(
             child: SizedBox(
-              height: DialogContentHeight.large.height,
+              height: DialogContentHeight.large,
               child: _buildTable(),
             ),
           ),

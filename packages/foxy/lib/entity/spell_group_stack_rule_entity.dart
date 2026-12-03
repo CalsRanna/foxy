@@ -4,6 +4,8 @@ import 'package:foxy_game_definition/foxy_game_definition.dart';
 part 'spell_group_stack_rule_entity.g.dart';
 
 @FoxyBriefEntity()
+@FoxyBriefField.integer('memberCount')
+@FoxyBriefField.boolean('hasStackRule', defaultValue: true)
 @FoxyFullEntity(table: 'spell_group_stack_rules')
 class SpellGroupStackRuleEntity with _SpellGroupStackRuleEntityMixin {
   @FoxyBriefField()
@@ -34,6 +36,9 @@ class SpellGroupStackRuleEntity with _SpellGroupStackRuleEntityMixin {
 
 extension BriefSpellGroupStackRuleEntityLabel
     on BriefSpellGroupStackRuleEntity {
-  String get stackRuleLabel =>
-      SpellEnums.spellGroupStackRuleOptions[stackRule] ?? stackRule.toString();
+  String get stackRuleLabel {
+    if (!hasStackRule) return '未配置';
+    return SpellEnums.spellGroupStackRuleOptions[stackRule] ??
+        stackRule.toString();
+  }
 }
