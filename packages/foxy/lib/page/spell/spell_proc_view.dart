@@ -48,10 +48,6 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                 FoxyFormSection(
                   title: '基础过滤',
                   children: [
-                    Text(
-                      '法术编号为正数时仅作用于当前法术；为负数（如 -法术ID）时作用于该法术及其全等级链。',
-                      style: ShadTheme.of(context).textTheme.muted,
-                    ),
                     Row(
                       spacing: FoxySpacing.sm,
                       children: [
