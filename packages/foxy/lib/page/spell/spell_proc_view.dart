@@ -9,7 +9,6 @@ import 'package:foxy/widget/picker/foxy_flag_picker.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// Spell aura proc configuration sub-tab (`spell_proc`).
