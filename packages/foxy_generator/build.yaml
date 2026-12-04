@@ -8,6 +8,15 @@ builders:
     build_to: cache
     applies_builders: ["source_gen:combining_builder"]
 
+  foxy_feature_catalog:
+    import: "package:foxy_generator/builder.dart"
+    builder_factories: ["foxyFeatureCatalogBuilder"]
+    build_extensions:
+      ".dart": [".foxy_feature_catalog.g.part"]
+    auto_apply: dependents
+    build_to: cache
+    applies_builders: ["source_gen:combining_builder"]
+
   foxy_repository:
     import: "package:foxy_generator/builder.dart"
     builder_factories: ["foxyRepositoryBuilder"]

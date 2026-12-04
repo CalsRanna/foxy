@@ -1,84 +1,49 @@
 import 'package:foxy/entity/feature_entity.dart';
 import 'package:foxy/model/directory_config_target.dart';
+import 'package:foxy/router/foxy_feature_catalog.dart';
 import 'package:foxy/router/router_menu.dart';
 import 'package:foxy/router/setting_entry.dart';
 import 'package:foxy/router/setting_section.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 
 final class FindFoxyFeatureTool extends AgentTool {
-  static const _primaryTables = {
-    RouterMenu.creatureTemplate: 'creature_template',
-    RouterMenu.itemTemplate: 'item_template',
-    RouterMenu.questTemplate: 'quest_template',
-    RouterMenu.gameObjectTemplate: 'gameobject_template',
-    RouterMenu.gossipMenu: 'gossip_menu',
-    RouterMenu.smartScript: 'smart_scripts',
-    RouterMenu.spell: 'dbc_spell',
-    RouterMenu.referenceLootTemplate: 'reference_loot_template',
-    RouterMenu.pageText: 'page_text',
-    RouterMenu.condition: 'conditions',
-    RouterMenu.playerCreateInfo: 'playercreateinfo',
-    RouterMenu.areaTable: 'dbc_area_table',
-    RouterMenu.emoteText: 'dbc_emotes_text',
-    RouterMenu.questFactionReward: 'dbc_quest_faction_reward',
-    RouterMenu.questSort: 'dbc_quest_sort',
-    RouterMenu.questInfo: 'dbc_quest_info',
-    RouterMenu.itemExtendedCost: 'dbc_item_extended_cost',
-    RouterMenu.scalingStatDistribution: 'dbc_scaling_stat_distribution',
-    RouterMenu.spellItemEnchantment: 'dbc_spell_item_enchantment',
-    RouterMenu.gemProperty: 'dbc_gem_properties',
-    RouterMenu.glyphProperty: 'dbc_glyph_properties',
-    RouterMenu.talent: 'dbc_talent',
-    RouterMenu.skillLine: 'dbc_skill_line',
-    RouterMenu.currencyType: 'dbc_currency_types',
-    RouterMenu.scalingStatValue: 'dbc_scaling_stat_values',
-    RouterMenu.itemSet: 'dbc_item_set',
-    RouterMenu.achievement: 'dbc_achievement',
-    RouterMenu.trainer: 'trainer',
-    RouterMenu.spellGroup: 'spell_group',
-    RouterMenu.disenchantLootTemplate: 'disenchant_loot_template',
-    RouterMenu.itemEnchantmentTemplate: 'item_enchantment_template',
-    RouterMenu.npcText: 'npc_text',
-    RouterMenu.broadcastText: 'broadcast_text',
-    RouterMenu.creatureText: 'creature_text',
-    RouterMenu.itemRandomProperties: 'dbc_item_random_properties',
-    RouterMenu.itemRandomSuffix: 'dbc_item_random_suffix',
-    RouterMenu.itemDisplayInfo: 'dbc_item_display_info',
-    RouterMenu.disable: 'disables',
-    RouterMenu.gameTele: 'game_tele',
-    RouterMenu.fishingLootTemplate: 'fishing_loot_template',
-    RouterMenu.mailLootTemplate: 'mail_loot_template',
-    RouterMenu.dbcFaction: 'dbc_faction',
-    RouterMenu.dbcFactionTemplate: 'dbc_faction_template',
-    RouterMenu.waypointData: 'waypoint_data',
-    RouterMenu.poolTemplate: 'pool_template',
-    RouterMenu.holiday: 'dbc_holidays',
-    RouterMenu.gameEvent: 'game_event',
-    RouterMenu.npcVendor: 'npc_vendor',
-    RouterMenu.gossipMenuOption: 'gossip_menu_option',
-    RouterMenu.creatureLootTemplate: 'creature_loot_template',
-    RouterMenu.pickpocketingLootTemplate: 'pickpocketing_loot_template',
-    RouterMenu.skinningLootTemplate: 'skinning_loot_template',
-    RouterMenu.gameObjectLootTemplate: 'gameobject_loot_template',
+  static final _databasePrefix = RegExp(r'^[\w-]+\.(?=\w+$)');
+
+  static const _moduleKeywords = <RouterMenu, List<String>>{
+    RouterMenu.creatureTemplate: ['NPC', '怪物'],
+    RouterMenu.itemTemplate: ['item', '装备', '购买价格', '出售价格'],
+    RouterMenu.questTemplate: ['quest', '任务奖励', '任务目标'],
   };
 
-  static const _creatureLookup = '按「编号（entry）」或「名称（name）」查询，双击结果。';
-
-  static const _templateGuides = {
-    RouterMenu.creatureTemplate: (
-      tab: '生物模板',
-      lookup: _creatureLookup,
-      keywords: ['NPC', '怪物'],
+  /// Hand-written supplements for synonyms and multi-table sub-views (such as
+  /// `EntityQuestRelationView`) whose tables cannot be inferred from a single
+  /// ViewModel class.
+  static const _tabOverrides = <(RouterMenu, String), _TabOverride>{
+    (RouterMenu.creatureTemplate, '商人'): _TabOverride(
+      name: 'NPC 商人',
+      keywords: ['NPC商人', 'vendor', '售卖物品', '售卖列表'],
     ),
-    RouterMenu.itemTemplate: (
-      tab: '物品模板',
-      lookup: '按「编号（entry）」或「名称（name）」查询，双击结果。',
-      keywords: ['item', '装备', '购买价格', '出售价格'],
+    (RouterMenu.creatureTemplate, '击杀掉落'): _TabOverride(
+      keywords: ['怪物掉落', 'loot', '掉率'],
     ),
-    RouterMenu.questTemplate: (
-      tab: '任务模板',
-      lookup: '按「编号（Entry）」或「标题（Title）」查询，双击结果。',
-      keywords: ['quest', '任务奖励', '任务目标'],
+    (RouterMenu.creatureTemplate, '内建脚本'): _TabOverride(
+      keywords: ['SmartAI', '生物脚本'],
+    ),
+    (RouterMenu.creatureTemplate, '关联任务'): _TabOverride(
+      keywords: ['creature_queststarter', 'creature_questender', 'NPC任务'],
+    ),
+    (RouterMenu.gameObjectTemplate, '内建脚本'): _TabOverride(keywords: ['物体脚本']),
+    (RouterMenu.gameObjectTemplate, '关联任务'): _TabOverride(
+      keywords: ['gameobject_queststarter', 'gameobject_questender', '物体任务'],
+    ),
+    (RouterMenu.emoteText, '文本内容'): _TabOverride(
+      name: '表情文本数据',
+      keywords: ['表情文本内容'],
+    ),
+    (RouterMenu.areaTable, '钓鱼掉落'): _TabOverride(keywords: ['区域钓鱼']),
+    (RouterMenu.dbcFaction, '阵营模板'): _TabOverride(
+      name: '阵营关联模板',
+      keywords: ['阵营敌友模板'],
     ),
   };
 
@@ -118,12 +83,11 @@ final class FindFoxyFeatureTool extends AgentTool {
       return 'Provide a non-empty "query" with a feature keyword or table name.';
     }
 
-    final databasePrefix = RegExp(r'^[\w-]+\.(?=\w+$)');
     final keywords = query
         .trim()
         .toLowerCase()
         .split(RegExp(r'\s+'))
-        .map((keyword) => keyword.replaceFirst(databasePrefix, ''))
+        .map(_stripDatabasePrefix)
         .toList();
     final exactQuery = keywords.join(' ');
     final exact = _entries.where((entry) => entry.terms.contains(exactQuery));
@@ -178,10 +142,19 @@ final class FindFoxyFeatureTool extends AgentTool {
     ];
   }
 
+  static String _formatLookup(List<String> filters) {
+    if (filters.isEmpty) return '查询目标记录后双击结果。';
+    final quoted = filters.map((filter) => '「$filter」').toList();
+    if (quoted.length == 1) return '按${quoted.first}查询，双击结果。';
+    final head = quoted.sublist(0, quoted.length - 1).join('、');
+    return '按$head或${quoted.last}查询，双击结果。';
+  }
+
   static List<_FeatureEntry> _moduleEntries(
     RouterMenu menu,
     FeatureEntity module,
   ) {
+    final catalog = FoxyFeatureCatalog.modules[menu.name];
     final path = [
       if (!module.isPinned) ...[RouterMenu.more.label, module.name],
       menu.label,
@@ -189,94 +162,24 @@ final class FindFoxyFeatureTool extends AgentTool {
     final open = module.isPinned
         ? '在侧栏打开「${menu.label}」。'
         : '在「${RouterMenu.more.label}」搜索并打开「${module.name}」。';
-    final template = _templateGuides[menu];
-    final lookup = template?.lookup ?? '查询目标记录后双击结果。';
-    final save = template == null ? '' : '在「${template.tab}」修改字段后点击「保存」。';
+    final lookup = _formatLookup(catalog?.filters ?? const []);
     return [
       _FeatureEntry(
         module.name,
         path,
-        '$open$lookup 打开「${menu.detailLabel}」。$save',
+        '$open$lookup 打开「${menu.detailLabel}」。在「基本信息」修改字段后点击「保存」。',
         description: module.description,
         keywords: [
           menu.name,
           menu.route.routeName,
           menu.detailLabel,
-          ?_primaryTables[menu],
-          if (menu == RouterMenu.spellGroup) 'spell_group_stack_rules',
-          ?template?.tab,
-          ...?template?.keywords,
+          if (catalog != null) _stripDatabasePrefix(catalog.primaryTable),
+          ...?_moduleKeywords[menu],
         ],
       ),
-      if (menu == RouterMenu.creatureTemplate) ...[
-        _FeatureEntry(
-          'NPC 商人',
-          [...path, menu.detailLabel, '商人'],
-          '$open$_creatureLookup 打开「商人」后，点击「新增」添加物品，或双击现有行编辑并点击「更新」。',
-          keywords: const ['npc_vendor', 'NPC商人', 'vendor', '售卖物品', '售卖列表'],
-        ),
-        _FeatureEntry(
-          '生物击杀掉落',
-          [...path, menu.detailLabel, '击杀掉落'],
-          '$open$_creatureLookup 打开「击杀掉落」后，点击「新增」添加物品，或双击现有行编辑掉落几率等设置。',
-          keywords: const ['creature_loot_template', '怪物掉落', 'loot', '掉率'],
-        ),
-        _FeatureEntry(
-          '生物内建脚本',
-          [...path, menu.detailLabel, '内建脚本'],
-          '$open$_creatureLookup 打开「内建脚本」查看或维护该生物的 SmartAI 脚本。',
-          keywords: const ['smart_scripts', 'SmartAI', '生物脚本'],
-        ),
-        _FeatureEntry(
-          '生物关联任务',
-          [...path, menu.detailLabel, '关联任务'],
-          '$open$_creatureLookup 打开「关联任务」查看或维护该生物接取/交付的任务。',
-          keywords: const [
-            'creature_queststarter',
-            'creature_questender',
-            'NPC任务',
-          ],
-        ),
-      ],
-      if (menu == RouterMenu.gameObjectTemplate) ...[
-        _FeatureEntry(
-          '物体内建脚本',
-          [...path, menu.detailLabel, '内建脚本'],
-          '$open$lookup 打开「${menu.detailLabel}」后切换至「内建脚本」维护该物体的 SmartAI 脚本。',
-          keywords: const ['smart_scripts', '物体脚本'],
-        ),
-        _FeatureEntry(
-          '物体关联任务',
-          [...path, menu.detailLabel, '关联任务'],
-          '$open$lookup 打开「${menu.detailLabel}」后切换至「关联任务」维护该物体接取/交付的任务。',
-          keywords: const [
-            'gameobject_queststarter',
-            'gameobject_questender',
-            '物体任务',
-          ],
-        ),
-      ],
-      if (menu == RouterMenu.emoteText)
-        _FeatureEntry(
-          '表情文本数据',
-          [...path, menu.detailLabel, '文本内容'],
-          '$open$lookup 打开「${menu.detailLabel}」后切换至「文本内容」编辑各槽位的本地化文本。',
-          keywords: const ['dbc_emotes_text_data', '表情文本内容'],
-        ),
-      if (menu == RouterMenu.areaTable)
-        _FeatureEntry(
-          '区域钓鱼掉落',
-          [...path, menu.detailLabel, '钓鱼掉落'],
-          '$open$lookup 打开「${menu.detailLabel}」后切换至「钓鱼掉落」维护该区域的钓鱼掉落列表。',
-          keywords: const ['fishing_loot_template', '区域钓鱼'],
-        ),
-      if (menu == RouterMenu.dbcFaction)
-        _FeatureEntry(
-          '阵营关联模板',
-          [...path, menu.detailLabel, '阵营模板'],
-          '$open$lookup 打开「${menu.detailLabel}」后切换至「阵营模板」维护归属该阵营的阵营模板。',
-          keywords: const ['dbc_faction_template', '阵营敌友模板'],
-        ),
+      ...(catalog?.tabs ?? const <FoxyFeatureTab>[]).map(
+        (tab) => _tabEntry(menu, path, open, lookup, tab),
+      ),
     ];
   }
 
@@ -346,6 +249,40 @@ final class FindFoxyFeatureTool extends AgentTool {
         : '在侧栏打开「${menu.label}」。',
     keywords: [menu.name, menu.route.routeName],
   );
+
+  static String _stripDatabasePrefix(String value) =>
+      value.replaceFirst(_databasePrefix, '');
+
+  static _FeatureEntry _tabEntry(
+    RouterMenu menu,
+    List<String> path,
+    String open,
+    String lookup,
+    FoxyFeatureTab tab,
+  ) {
+    final override = _tabOverrides[(menu, tab.label)];
+    final name =
+        override?.name ??
+        (tab.label.startsWith(menu.title)
+            ? tab.label
+            : '${menu.title}${tab.label}');
+    final steps = switch (tab.kind) {
+      FoxyFeatureTabKind.table =>
+        '$open$lookup 打开「${tab.label}」后，点击「新增」添加记录，或双击现有行编辑并点击「更新」。',
+      FoxyFeatureTabKind.form =>
+        '$open$lookup 打开「${menu.detailLabel}」后切换至「${tab.label}」编辑并保存。',
+    };
+    return _FeatureEntry(
+      name,
+      [...path, menu.detailLabel, tab.label],
+      steps,
+      keywords: [
+        if (tab.table != null) _stripDatabasePrefix(tab.table!),
+        tab.label,
+        ...?override?.keywords,
+      ],
+    );
+  }
 }
 
 final class _FeatureEntry {
@@ -373,4 +310,11 @@ final class _FeatureEntry {
        ].map((term) => term.toLowerCase()).toList();
 
   Map<String, Object?> toJson() => {'name': name, 'path': path, 'steps': steps};
+}
+
+final class _TabOverride {
+  final String? name;
+  final List<String> keywords;
+
+  const _TabOverride({this.name, this.keywords = const []});
 }

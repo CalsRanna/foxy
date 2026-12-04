@@ -1,6 +1,7 @@
 import 'package:build/build.dart';
 import 'package:foxy_generator/src/detail_view_model_generator.dart';
 import 'package:foxy_generator/src/entity_generator.dart';
+import 'package:foxy_generator/src/feature_catalog_generator.dart';
 import 'package:foxy_generator/src/linked_detail_generator.dart';
 import 'package:foxy_generator/src/linked_list_generator.dart';
 import 'package:foxy_generator/src/list_generator.dart';
@@ -13,6 +14,16 @@ Builder foxyEntityBuilder(BuilderOptions options) {
   return SharedPartBuilder(
     [const FoxyEntityGenerator()],
     'foxy_entity',
+    writeDescriptions: false,
+  );
+}
+
+/// Aggregates module tables, list filter placeholders, and detail sub-tabs into
+/// the runtime feature catalog used by `FindFoxyFeatureTool`.
+Builder foxyFeatureCatalogBuilder(BuilderOptions options) {
+  return SharedPartBuilder(
+    [const FoxyFeatureCatalogGenerator()],
+    'foxy_feature_catalog',
     writeDescriptions: false,
   );
 }

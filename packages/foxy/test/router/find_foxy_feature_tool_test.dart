@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/entity/feature_entity.dart';
 import 'package:foxy/router/find_foxy_feature_tool.dart';
+import 'package:foxy/router/foxy_feature_catalog.dart';
 import 'package:foxy/router/router.dart';
 import 'package:foxy/router/router_menu.dart';
 import 'package:foxy/router/setting_entry.dart';
@@ -64,6 +65,11 @@ void main() {
         );
 
         for (final menu in dataMenus) {
+          expect(
+            FoxyFeatureCatalog.modules.containsKey(menu.name),
+            isTrue,
+            reason: '${menu.name} should exist in generated FoxyFeatureCatalog',
+          );
           final result =
               await catalog.call({'query': menu.title}) as Map<String, Object?>;
           final features = (result['features'] as List<Object?>)
@@ -78,7 +84,7 @@ void main() {
           );
         }
 
-        // Spot-check newly mapped tables that were previously missing.
+        // Spot-check newly mapped and generated sub-tab tables.
         for (final pair in const {
           'trainer': RouterMenu.trainer,
           'dbc_emotes_text_data': RouterMenu.emoteText,
@@ -89,6 +95,11 @@ void main() {
           'gossip_menu_option': RouterMenu.gossipMenuOption,
           'creature_loot_template': RouterMenu.creatureLootTemplate,
           'gameobject_loot_template': RouterMenu.gameObjectLootTemplate,
+          'item_loot_template': RouterMenu.itemTemplate,
+          'spell_ranks': RouterMenu.spell,
+          'creature_template_addon': RouterMenu.creatureTemplate,
+          'spell_group': RouterMenu.spellGroup,
+          'spell_group_stack_rules': RouterMenu.spellGroup,
         }.entries) {
           final result =
               await catalog.call({'query': pair.key}) as Map<String, Object?>;
@@ -200,6 +211,19 @@ void main() {
         });
       },
     );
+
+    test('uses generated list filter placeholders in lookup guidance', () async {
+      final quest = _module(RouterMenu.questTemplate, '任务');
+      final questTool = FindFoxyFeatureTool([quest]);
+      expect(await questTool.call({'query': 'quest_template'}), {
+        'features': [
+          containsPair(
+            'steps',
+            allOf(contains('编号（ID）'), contains('标题（LogTitle）')),
+          ),
+        ],
+      });
+    });
 
     test('returns no GUI path for an unsupported table', () async {
       expect(await tool.call({'query': 'acore_auth.account_banned'}), {
