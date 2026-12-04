@@ -129,13 +129,11 @@ class _PoolCreatureViewState extends State<PoolCreatureView>
           FoxyTableColumn.fixed(
             label: '生物 GUID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.guid.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '生物模板',
             width: 220,
-            mono: true,
             cell: (_, item) => Text(
               item.creatureId > 0
                   ? (item.creatureName.isNotEmpty

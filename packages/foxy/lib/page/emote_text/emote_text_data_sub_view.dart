@@ -108,13 +108,11 @@ class _EmoteTextDataSubViewState extends State<EmoteTextDataSubView> {
               FoxyTableColumn.fixed(
                 label: '槽位',
                 width: 140,
-                mono: true,
                 cell: (_, row) => Text('EmoteText${row.slotIndex}'),
               ),
               FoxyTableColumn.fixed(
                 label: '文本 ID',
                 width: 120,
-                mono: true,
                 cell: (_, row) =>
                     Text(row.dataId > 0 ? row.dataId.toString() : '-'),
               ),

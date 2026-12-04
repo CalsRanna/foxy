@@ -81,7 +81,6 @@ class _TrainerListPageState extends State<TrainerListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, trainer) => Text(trainer.id.toString()),
           ),
           FoxyTableColumn.fixed(

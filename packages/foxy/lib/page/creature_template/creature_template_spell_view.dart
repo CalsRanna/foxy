@@ -136,7 +136,6 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
           FoxyTableColumn.fixed(
             label: '索引',
             width: 120,
-            mono: true,
             cell: (_, spell) => Text(spell.index.toString()),
           ),
           FoxyTableColumn.flex(
@@ -149,7 +148,6 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
           FoxyTableColumn.fixed(
             label: '验证版本',
             width: 120,
-            mono: true,
             cell: (_, spell) => Text(spell.verifiedBuild.toString()),
           ),
         ],

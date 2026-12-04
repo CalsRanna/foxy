@@ -100,7 +100,6 @@ class _GameEventPoolViewState extends State<GameEventPoolView>
           FoxyTableColumn.fixed(
             label: '刷新池 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.poolEntry.toString()),
           ),
           FoxyTableColumn.fixed(

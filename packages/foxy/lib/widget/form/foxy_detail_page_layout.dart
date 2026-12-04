@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -114,7 +113,7 @@ class _RecordBadge extends StatelessWidget {
             ),
             child: Text(
               recordKey,
-              style: FoxyTheme.monoStyle.copyWith(
+              style: TextStyle(
                 color: colors.mutedForeground,
                 fontSize: FoxyFontSize.small,
                 fontWeight: FontWeight.w500,

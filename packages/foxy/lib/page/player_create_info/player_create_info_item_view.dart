@@ -100,7 +100,6 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
         FoxyTableColumn.fixed(
           label: '物品ID',
           width: 120,
-          mono: true,
           cell: (_, item) => Text(item.itemId.toString()),
         ),
         FoxyTableColumn.flex(

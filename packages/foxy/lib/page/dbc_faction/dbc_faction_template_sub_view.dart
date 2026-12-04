@@ -53,7 +53,6 @@ class _DbcFactionTemplateSubViewState extends State<DbcFactionTemplateSubView>
             FoxyTableColumn.fixed(
               label: '模板编号',
               width: 120,
-              mono: true,
               cell: (_, item) => Text(item.id.toString()),
             ),
             FoxyTableColumn.flex(
@@ -83,7 +82,6 @@ class _DbcFactionTemplateSubViewState extends State<DbcFactionTemplateSubView>
             FoxyTableColumn.fixed(
               label: '标志',
               width: 120,
-              mono: true,
               cell: (_, item) => Text(item.flags.toString()),
             ),
           ],

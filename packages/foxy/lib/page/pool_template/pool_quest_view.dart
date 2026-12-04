@@ -115,7 +115,6 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
           FoxyTableColumn.fixed(
             label: '任务 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.entry.toString()),
           ),
           FoxyTableColumn.fixed(

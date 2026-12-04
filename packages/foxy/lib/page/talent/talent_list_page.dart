@@ -80,7 +80,6 @@ class _TalentListPageState extends State<TalentListPage> with DialogErrorState {
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(

@@ -1,6 +1,8 @@
 #include "my_application.h"
 
+#include <cstring>
 #include <flutter_linux/flutter_linux.h>
+#include <pango/pangocairo.h>
 #ifdef GDK_WINDOWING_X11
 #include <gdk/gdkx.h>
 #endif
@@ -10,9 +12,44 @@
 struct _MyApplication {
   GtkApplication parent_instance;
   char** dart_entrypoint_arguments;
+  FlMethodChannel* system_fonts_channel;
 };
 
 G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
+
+static void system_fonts_method_call_cb(FlMethodChannel* /*channel*/,
+                                        FlMethodCall* method_call,
+                                        gpointer /*user_data*/) {
+  g_autoptr(FlMethodResponse) response = nullptr;
+  const gchar* method = fl_method_call_get_name(method_call);
+  if (strcmp(method, "listFontFamilies") == 0) {
+    PangoFontMap* font_map = pango_cairo_font_map_get_default();
+    PangoFontFamily** families = nullptr;
+    int n_families = 0;
+    pango_font_map_list_families(font_map, &families, &n_families);
+
+    g_autoptr(FlValue) result = fl_value_new_list();
+    for (int i = 0; i < n_families; i++) {
+      const char* name = pango_font_family_get_name(families[i]);
+      if (name == nullptr || name[0] == '\0') {
+        continue;
+      }
+      FlValue* entry = fl_value_new_map();
+      fl_value_set_string_take(entry, "family", fl_value_new_string(name));
+      fl_value_set_string_take(entry, "displayName", fl_value_new_string(name));
+      fl_value_append_take(result, entry);
+    }
+    g_free(families);
+    response = FL_METHOD_RESPONSE(fl_method_success_response_new(result));
+  } else {
+    response = FL_METHOD_RESPONSE(fl_method_not_implemented_response_new());
+  }
+
+  g_autoptr(GError) error = nullptr;
+  if (!fl_method_call_respond(method_call, response, &error)) {
+    g_warning("Failed to send system fonts response: %s", error->message);
+  }
+}
 
 // Implements GApplication::activate.
 static void my_application_activate(GApplication* application) {
@@ -59,6 +96,16 @@ static void my_application_activate(GApplication* application) {
 
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
 
+  FlEngine* engine = fl_view_get_engine(view);
+  FlBinaryMessenger* messenger = fl_engine_get_binary_messenger(engine);
+  g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
+  g_clear_object(&self->system_fonts_channel);
+  self->system_fonts_channel = fl_method_channel_new(
+      messenger, "foxy/system_fonts", FL_METHOD_CODEC(codec));
+  fl_method_channel_set_method_call_handler(
+      self->system_fonts_channel, system_fonts_method_call_cb, nullptr,
+      nullptr);
+
   gtk_widget_grab_focus(GTK_WIDGET(view));
 }
 
@@ -102,6 +149,7 @@ static void my_application_shutdown(GApplication* application) {
 // Implements GObject::dispose.
 static void my_application_dispose(GObject* object) {
   MyApplication* self = MY_APPLICATION(object);
+  g_clear_object(&self->system_fonts_channel);
   g_clear_pointer(&self->dart_entrypoint_arguments, g_strfreev);
   G_OBJECT_CLASS(my_application_parent_class)->dispose(object);
 }

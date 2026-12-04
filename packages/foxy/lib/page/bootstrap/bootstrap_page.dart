@@ -8,7 +8,6 @@ import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/page/bootstrap/bootstrap_simulator_form.dart';
 import 'package:foxy/page/bootstrap/bootstrap_window_header.dart';
 import 'package:foxy/router/router.gr.dart';
-import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/feature_state_view_model.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
 import 'package:foxy/view_model/workflow/bootstrap_workflow_view_model.dart';
@@ -125,7 +124,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
         SignalBuilder(
           builder: (_) => Text(
             viewModel.version.value,
-            style: FoxyTheme.monoStyle.copyWith(
+            style: TextStyle(
               fontSize: FoxyFontSize.small,
               color: colors.mutedForeground,
             ),

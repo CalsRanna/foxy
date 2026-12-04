@@ -99,7 +99,6 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
           FoxyTableColumn.fixed(
             label: '物体 GUID',
             width: 130,
-            mono: true,
             cell: (_, item) => Text(item.guid.toString()),
           ),
           FoxyTableColumn.fixed(

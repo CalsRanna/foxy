@@ -135,7 +135,6 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
           FoxyTableColumn.fixed(
             label: '索引',
             width: 120,
-            mono: true,
             cell: (_, questItem) => Text(questItem.idx.toString()),
           ),
           FoxyTableColumn.flex(
@@ -152,7 +151,6 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
           FoxyTableColumn.fixed(
             label: '验证版本',
             width: 120,
-            mono: true,
             cell: (_, questItem) => Text(questItem.verifiedBuild.toString()),
           ),
         ],

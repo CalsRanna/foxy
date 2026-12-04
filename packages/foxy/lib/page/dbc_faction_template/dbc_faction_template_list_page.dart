@@ -88,13 +88,11 @@ class _DbcFactionTemplateListPageState extends State<DbcFactionTemplateListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '阵营 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.faction.toString()),
           ),
           FoxyTableColumn.flex(

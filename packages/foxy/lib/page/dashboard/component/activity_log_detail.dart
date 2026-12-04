@@ -5,7 +5,6 @@ import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/model/activity_log_details.dart';
 import 'package:foxy/page/dashboard/component/activity_log_presentation.dart';
 import 'package:foxy/page/dashboard/component/activity_sql_export_dialog.dart';
-import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/use_case/activity_log/rollback_activity_log_use_case.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_dialog.dart';
@@ -192,7 +191,7 @@ class _CopySourceRow extends StatelessWidget {
           Expanded(
             child: Text(
               keyText,
-              style: FoxyTheme.monoStyle.copyWith(
+              style: TextStyle(
                 fontSize: FoxyFontSize.small,
                 color: colors.foreground,
               ),
@@ -268,7 +267,7 @@ class _FieldChangeRow extends StatelessWidget {
         if (label != column)
           Text(
             column,
-            style: FoxyTheme.monoStyle.copyWith(
+            style: TextStyle(
               fontSize: FoxyFontSize.small,
               color: theme.colorScheme.mutedForeground,
             ),
@@ -466,7 +465,7 @@ class _FlagDiffView extends StatelessWidget {
         ),
         Text(
           '${diff.before} → ${diff.after}',
-          style: FoxyTheme.monoStyle.copyWith(
+          style: TextStyle(
             fontSize: FoxyFontSize.small,
             color: colors.mutedForeground,
           ),
@@ -585,10 +584,7 @@ class _MultilineDiffBlockState extends State<_MultilineDiffBlock> {
       ),
       _ => (Colors.transparent, colors.mutedForeground, colors.mutedForeground),
     };
-    final monoStyle = FoxyTheme.monoStyle.copyWith(
-      fontSize: FoxyFontSize.small,
-      height: 1.55,
-    );
+    final lineStyle = TextStyle(fontSize: FoxyFontSize.small, height: 1.55);
 
     return ColoredBox(
       color: background,
@@ -596,7 +592,7 @@ class _MultilineDiffBlockState extends State<_MultilineDiffBlock> {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 1),
         child: Text.rich(
           TextSpan(
-            style: monoStyle,
+            style: lineStyle,
             children: [
               TextSpan(
                 text: '${line.marker} ',
@@ -666,7 +662,7 @@ class _RowSection extends StatelessWidget {
               ),
             Text(
               row.table,
-              style: FoxyTheme.monoStyle.copyWith(
+              style: TextStyle(
                 fontSize: FoxyFontSize.small,
                 color: colors.mutedForeground,
               ),
@@ -676,7 +672,7 @@ class _RowSection extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                 child: Text(
                   keySummary,
-                  style: FoxyTheme.monoStyle.copyWith(
+                  style: TextStyle(
                     fontSize: FoxyFontSize.small,
                     fontWeight: FontWeight.w500,
                     color: colors.secondaryForeground,

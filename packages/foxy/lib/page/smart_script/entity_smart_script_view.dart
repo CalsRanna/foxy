@@ -56,7 +56,6 @@ class _EntitySmartScriptViewState extends State<EntitySmartScriptView>
             FoxyTableColumn.fixed(
               label: '序号',
               width: 120,
-              mono: true,
               cell: (_, item) => Text('${item.id} (${item.link})'),
             ),
             FoxyTableColumn.fixed(

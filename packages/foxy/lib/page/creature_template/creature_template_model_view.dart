@@ -146,13 +146,11 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
           FoxyTableColumn.fixed(
             label: '索引',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.idx.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '显示 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.creatureDisplayID.toString()),
           ),
           FoxyTableColumn.flex(
@@ -176,7 +174,6 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
           FoxyTableColumn.fixed(
             label: '验证版本',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.verifiedBuild.toString()),
           ),
         ],

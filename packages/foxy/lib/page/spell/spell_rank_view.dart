@@ -139,7 +139,6 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
           FoxyTableColumn.fixed(
             label: '排行',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.rank.toString()),
           ),
         ],

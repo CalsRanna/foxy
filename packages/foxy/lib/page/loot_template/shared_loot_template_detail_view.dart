@@ -177,7 +177,6 @@ class SharedLootTemplateDetailView extends StatelessWidget {
       FoxyTableColumn.fixed(
         label: '模板 ID',
         width: 120,
-        mono: true,
         cell: (_, row) => Text(row.entry.toString()),
       ),
       FoxyTableColumn.flex(
@@ -197,26 +196,22 @@ class SharedLootTemplateDetailView extends StatelessWidget {
       FoxyTableColumn.fixed(
         label: '关联模板',
         width: 120,
-        mono: true,
         cell: (_, row) =>
             Text(row.reference > 0 ? row.reference.toString() : '-'),
       ),
       FoxyTableColumn.fixed(
         label: '掉率(%)',
         width: 120,
-        mono: true,
         cell: (_, row) => Text(row.chance.toString()),
       ),
       FoxyTableColumn.fixed(
         label: '组 ID',
         width: 120,
-        mono: true,
         cell: (_, row) => Text(row.groupId.toString()),
       ),
       FoxyTableColumn.fixed(
         label: '数量范围',
         width: 120,
-        mono: true,
         cell: (_, row) => Text('${row.minCount} ~ ${row.maxCount}'),
       ),
     ];

@@ -84,7 +84,6 @@ class _DisenchantLootTemplateListPageState
           FoxyTableColumn.fixed(
             label: '分解模板 ID',
             width: 120,
-            mono: true,
             cell: (_, template) => Text(template.entry.toString()),
           ),
           FoxyTableColumn.flex(
@@ -110,7 +109,6 @@ class _DisenchantLootTemplateListPageState
           FoxyTableColumn.fixed(
             label: '关联',
             width: 120,
-            mono: true,
             cell: (_, template) => Text(template.reference.toString()),
           ),
           FoxyTableColumn.fixed(

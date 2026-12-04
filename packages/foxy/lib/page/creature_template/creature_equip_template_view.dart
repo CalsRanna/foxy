@@ -155,7 +155,6 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
           FoxyTableColumn.fixed(
             label: 'ID',
             width: 120,
-            mono: true,
             cell: (_, equip) => Text(equip.id.toString()),
           ),
           FoxyTableColumn.flex(
@@ -194,7 +193,6 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
           FoxyTableColumn.fixed(
             label: '验证版本',
             width: 120,
-            mono: true,
             cell: (_, equip) => Text(equip.verifiedBuild.toString()),
           ),
         ],

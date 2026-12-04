@@ -93,13 +93,11 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
           FoxyTableColumn.fixed(
             label: '生物 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.entry.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '插槽',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.slot.toString()),
           ),
           FoxyTableColumn.flex(
@@ -125,14 +123,12 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
           FoxyTableColumn.fixed(
             label: '限量',
             width: 120,
-            mono: true,
             cell: (_, item) =>
                 Text(item.maxcount == 0 ? '无限' : item.maxcount.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '扩展价格',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(
               item.extendedCost > 0 ? item.extendedCost.toString() : '-',
             ),

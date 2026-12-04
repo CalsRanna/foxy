@@ -3,6 +3,7 @@ import 'package:foxy/infrastructure/agent/agent_session_store.dart';
 import 'package:foxy/infrastructure/config/config_util.dart';
 import 'package:foxy/infrastructure/database/database_transaction.dart';
 import 'package:foxy/infrastructure/dbc/dbc_sync_util.dart';
+import 'package:foxy/infrastructure/font/system_font_service.dart';
 import 'package:foxy/model/shared_loot_kind.dart';
 import 'package:foxy/repository/achievement_category_repository.dart';
 import 'package:foxy/repository/achievement_criteria_repository.dart';
@@ -407,6 +408,7 @@ class DI {
     _instance.registerSingleton(EventBus());
     _instance.registerSingleton(LocaleQuerySettings());
     _instance.registerLazySingleton(() => ConfigUtil());
+    _instance.registerLazySingleton(() => SystemFontService());
     _instance.registerLazySingleton(() => AgentSessionStore());
     _instance.registerLazySingleton(() => const DatabaseTransaction());
     _instance.registerLazySingleton(() => DbcSyncUtil());

@@ -59,7 +59,6 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
               FoxyTableColumn.fixed(
                 label: '任务 ID',
                 width: 120,
-                mono: true,
                 cell: (_, row) => Text(row.questId.toString()),
               ),
               FoxyTableColumn.flex(

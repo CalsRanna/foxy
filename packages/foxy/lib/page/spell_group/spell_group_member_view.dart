@@ -100,7 +100,6 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
           FoxyTableColumn.fixed(
             label: '成员 ID',
             width: 140,
-            mono: true,
             cell: (_, item) => Text(item.spellId.toString()),
           ),
           FoxyTableColumn.fixed(

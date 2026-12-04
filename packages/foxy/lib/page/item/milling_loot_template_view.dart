@@ -210,7 +210,6 @@ class _MillingLootTemplateViewState extends State<MillingLootTemplateView>
           FoxyTableColumn.fixed(
             label: '物品ID',
             width: 120,
-            mono: true,
             cell: (_, loot) => Text(
               loot.reference != 0 ? '${loot.item} (R)' : loot.item.toString(),
             ),
@@ -256,7 +255,6 @@ class _MillingLootTemplateViewState extends State<MillingLootTemplateView>
           FoxyTableColumn.fixed(
             label: '组',
             width: 120,
-            mono: true,
             cell: (_, loot) => Text(loot.groupId.toString()),
           ),
         ],

@@ -81,13 +81,11 @@ class _GossipMenuListPageState extends State<GossipMenuListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.menuId.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '文本编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.textId.toString()),
           ),
           FoxyTableColumn.flex(

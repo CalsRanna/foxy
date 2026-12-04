@@ -87,7 +87,6 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
           FoxyTableColumn.fixed(
             label: '生物 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.creatureId.toString()),
           ),
           FoxyTableColumn.fixed(
@@ -104,13 +103,11 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
           FoxyTableColumn.fixed(
             label: '组 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.groupId.toString()),
           ),
           FoxyTableColumn.fixed(
             label: 'ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(

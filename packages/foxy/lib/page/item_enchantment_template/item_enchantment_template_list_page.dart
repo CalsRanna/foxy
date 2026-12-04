@@ -83,7 +83,6 @@ class _ItemEnchantmentTemplateListPageState
           FoxyTableColumn.fixed(
             label: '附魔组 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.entry.toString()),
           ),
           FoxyTableColumn.fixed(
@@ -94,7 +93,6 @@ class _ItemEnchantmentTemplateListPageState
           FoxyTableColumn.fixed(
             label: '词缀 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.ench.toString()),
           ),
           FoxyTableColumn.flex(

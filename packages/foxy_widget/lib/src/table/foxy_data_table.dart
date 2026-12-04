@@ -120,9 +120,6 @@ class FoxyTableColumn<T> {
   /// Optional cell alignment override.
   final AlignmentGeometry? cellAlignment;
 
-  /// Whether cell text defaults to tabular monospace typography (for IDs/keys).
-  final bool mono;
-
   // The field is `double?` while the fixed constructor takes a required
   // non-null `double`, so `this.width` cannot be an initializing formal.
   const FoxyTableColumn.fixed({
@@ -132,7 +129,6 @@ class FoxyTableColumn<T> {
     this.headerCell,
     this.cellPadding,
     this.cellAlignment,
-    this.mono = false,
   }) : width = width, // ignore: prefer_initializing_formals
        flex = 0;
 
@@ -143,7 +139,6 @@ class FoxyTableColumn<T> {
     this.headerCell,
     this.cellPadding,
     this.cellAlignment,
-    this.mono = false,
   }) : width = null;
 
   /// Compact selection column (radio / checkbox) without a header label.
@@ -155,8 +150,7 @@ class FoxyTableColumn<T> {
        width = width, // ignore: prefer_initializing_formals
        flex = 0,
        cellPadding = const EdgeInsets.symmetric(horizontal: 12),
-       cellAlignment = Alignment.center,
-       mono = false;
+       cellAlignment = Alignment.center;
 }
 
 class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
@@ -164,18 +158,6 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
 
   /// Compact desktop row height balancing scan density and icon room.
   static const _rowHeight = 42.0;
-
-  static const _monoStyle = TextStyle(
-    fontFamily: 'monospace',
-    fontFamilyFallback: [
-      'SF Mono',
-      'Menlo',
-      'Consolas',
-      'monospace',
-      'Microsoft YaHei UI',
-    ],
-    fontFeatures: [FontFeature.tabularFigures()],
-  );
 
   // Double-tap detection state.
   int? _lastTappedRow;
@@ -237,7 +219,6 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
               child: DefaultTextStyle.merge(
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: column.mono ? _monoStyle : null,
                 child: column.cell(context, rows[row]),
               ),
             );

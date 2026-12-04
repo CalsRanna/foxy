@@ -111,7 +111,6 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
           FoxyTableColumn.fixed(
             label: '生物模板',
             width: 240,
-            mono: true,
             cell: (_, item) => Text(
               item.creatureName.isNotEmpty
                   ? '${item.creatureName} (#${item.id})'
@@ -123,7 +122,6 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
           FoxyTableColumn.fixed(
             label: '任务 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.quest.toString()),
           ),
           FoxyTableColumn.flex(

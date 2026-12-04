@@ -80,7 +80,6 @@ class _SpellListPageState extends State<SpellListPage> with DialogErrorState {
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, spell) => Text(spell.id.toString()),
           ),
           FoxyTableColumn.flex(

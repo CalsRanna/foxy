@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/router/setting_section.dart';
-import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/use_case/dbc/check_dbc_reminder_use_case.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_dialog.dart';
@@ -53,10 +52,7 @@ class DbcReminderDialog extends StatelessWidget {
               '检测到 ${result.missingTables.length} 张 DBC 表尚未导入数据库，'
               '相关模块可能无法正常使用。',
             ),
-            Text(
-              shown + suffix,
-              style: FoxyTheme.monoStyle.copyWith(height: 1.5),
-            ),
+            Text(shown + suffix, style: const TextStyle(height: 1.5)),
           ],
         ),
       ),

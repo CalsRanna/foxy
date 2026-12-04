@@ -129,7 +129,6 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
         FoxyTableColumn.fixed(
           label: '阶数',
           width: 120,
-          mono: true,
           cell: (_, row) => Text(row.rank.toString()),
         ),
         FoxyTableColumn.flex(

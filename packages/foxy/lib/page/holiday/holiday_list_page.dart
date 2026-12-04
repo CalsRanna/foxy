@@ -81,13 +81,11 @@ class _HolidayListPageState extends State<HolidayListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '节日名称 ID',
             width: 140,
-            mono: true,
             cell: (_, item) => Text(item.holidayNameId.toString()),
           ),
           FoxyTableColumn.flex(

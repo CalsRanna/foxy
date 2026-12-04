@@ -84,7 +84,6 @@ class _ReferenceLootTemplateListPageState
           FoxyTableColumn.fixed(
             label: 'Entry',
             width: 120,
-            mono: true,
             cell: (_, template) => Text(template.entry.toString()),
           ),
           FoxyTableColumn.flex(
@@ -110,7 +109,6 @@ class _ReferenceLootTemplateListPageState
           FoxyTableColumn.fixed(
             label: '关联',
             width: 120,
-            mono: true,
             cell: (_, template) => Text(template.reference.toString()),
           ),
           FoxyTableColumn.fixed(

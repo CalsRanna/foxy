@@ -50,15 +50,6 @@ void main() {
       expect(FoxyTheme.toThemeMode(FoxyThemeMode.system), ThemeMode.system);
       expect(FoxyTheme.toThemeMode(FoxyThemeMode.light), ThemeMode.light);
       expect(FoxyTheme.toThemeMode(FoxyThemeMode.dark), ThemeMode.dark);
-      expect(FoxyTheme.monoStyle.fontFamily, 'monospace');
-      expect(
-        FoxyTheme.monoStyle.fontFamilyFallback,
-        FoxyTheme.monospaceFallback,
-      );
-      expect(
-        FoxyTheme.monoStyle.fontFeatures,
-        contains(const FontFeature.tabularFigures()),
-      );
     });
 
     testWidgets('brightness helpers and materialTheme adapt to brightness', (
@@ -188,6 +179,40 @@ void main() {
         );
 
         expect(materialBodyFont, 'Microsoft YaHei UI');
+      },
+    );
+
+    testWidgets(
+      'applies custom font family and CJK fallback to Shad and Material themes',
+      (tester) async {
+        final light = FoxyTheme.light(fontFamily: '  Inter  ');
+        final dark = FoxyTheme.dark(fontFamily: 'Inter');
+        expect(light.textTheme.family, 'Inter');
+        expect(dark.textTheme.family, 'Inter');
+        expect(light.textTheme.p.fontFamily, 'Inter');
+        expect(light.textTheme.p.fontFamilyFallback, isNotEmpty);
+
+        String? materialBodyFont;
+        List<String>? materialFallback;
+        await tester.pumpWidget(
+          ShadApp(
+            theme: light,
+            darkTheme: dark,
+            themeMode: ThemeMode.light,
+            materialThemeBuilder: FoxyTheme.materialTheme,
+            home: Builder(
+              builder: (context) {
+                final body = Theme.of(context).textTheme.bodyMedium;
+                materialBodyFont = body?.fontFamily;
+                materialFallback = body?.fontFamilyFallback;
+                return const SizedBox.shrink();
+              },
+            ),
+          ),
+        );
+
+        expect(materialBodyFont, 'Inter');
+        expect(materialFallback, isNotEmpty);
       },
     );
   });
@@ -362,24 +387,27 @@ void main() {
   });
 
   group('FoxyStateViewModel preferences', () {
-    test(
-      'loads theme and sidebar preferences and preserves them on dispose',
-      () async {
-        final vm = FoxyStateViewModel();
-        final config = _MemoryConfigUtil({
-          'theme_mode': 'dark',
-          'sidebar_expanded': true,
-        });
+    test('loads theme, font, and sidebar preferences and preserves them on dispose', () async {
+      final vm = FoxyStateViewModel();
+      final config = _MemoryConfigUtil({
+        'theme_mode': 'dark',
+        'font_family': '  PingFang SC  ',
+        'sidebar_expanded': true,
+      });
 
-        await vm.loadPreferences(config);
-        expect(vm.themeMode.value, FoxyThemeMode.dark);
-        expect(vm.sidebarExpanded.value, isTrue);
+      await vm.loadPreferences(config);
+      expect(vm.themeMode.value, FoxyThemeMode.dark);
+      expect(vm.fontFamily.value, 'PingFang SC');
+      expect(vm.sidebarExpanded.value, isTrue);
 
-        vm.dispose();
-        expect(vm.themeMode.value, FoxyThemeMode.dark);
-        expect(vm.sidebarExpanded.value, isTrue);
-      },
-    );
+      vm.dispose();
+      expect(vm.themeMode.value, FoxyThemeMode.dark);
+      expect(vm.fontFamily.value, 'PingFang SC');
+      expect(vm.sidebarExpanded.value, isTrue);
+
+      vm.setFontFamily('   ');
+      expect(vm.fontFamily.value, isNull);
+    });
   });
 }
 

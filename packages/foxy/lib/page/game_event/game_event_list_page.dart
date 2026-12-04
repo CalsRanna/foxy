@@ -87,7 +87,6 @@ class _GameEventListPageState extends State<GameEventListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.eventEntry.toString()),
           ),
           FoxyTableColumn.flex(
@@ -101,7 +100,6 @@ class _GameEventListPageState extends State<GameEventListPage>
           FoxyTableColumn.fixed(
             label: '节日 ID',
             width: 120,
-            mono: true,
             cell: (_, item) =>
                 Text(item.holiday == 0 ? '-' : '${item.holiday}'),
           ),

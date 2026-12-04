@@ -92,22 +92,6 @@ abstract final class FoxyTheme {
   /// Modal barrier for dialogs in dark mode.
   static const darkDialogBarrierColor = Color(0x8A000000);
 
-  /// Cross-platform monospace font stack for IDs, hex flags, and diffs.
-  static const monospaceFallback = [
-    'SF Mono',
-    'Menlo',
-    'Consolas',
-    'monospace',
-    'Microsoft YaHei UI',
-  ];
-
-  /// Tabular monospace style for numeric identifiers and bitmasks.
-  static const monoStyle = TextStyle(
-    fontFamily: 'monospace',
-    fontFamilyFallback: monospaceFallback,
-    fontFeatures: [FontFeature.tabularFigures()],
-  );
-
   static const _lightColorScheme = ShadColorScheme(
     background: canvasBackground,
     foreground: Color(0xFF1A1716),
@@ -154,6 +138,11 @@ abstract final class FoxyTheme {
     selection: Color(0xFF5C2D14),
   );
 
+  /// Default platform font family used when the user has not selected a custom
+  /// font.
+  static String get defaultFontFamily =>
+      Platform.isWindows ? 'Microsoft YaHei UI' : ShadTextTheme().family;
+
   /// Resolves the card shadow color for the active theme brightness.
   static Color cardShadowColorOf(BuildContext context) {
     return ShadTheme.of(context).brightness == Brightness.dark
@@ -161,11 +150,23 @@ abstract final class FoxyTheme {
         : lightShadowColor;
   }
 
+  /// Platform CJK fallback stack paired with custom font families so Chinese
+  /// glyphs stay legible when an English-only font is selected.
+  static List<String>? cjkFontFallback() {
+    if (Platform.isWindows) return const ['Microsoft YaHei UI'];
+    if (Platform.isMacOS) return const ['PingFang SC'];
+    if (Platform.isLinux) {
+      return const ['Noto Sans CJK SC', 'WenQuanYi Micro Hei'];
+    }
+    return null;
+  }
+
   /// Builds the dark [ShadThemeData].
-  static ShadThemeData dark() => _buildTheme(
+  static ShadThemeData dark({String? fontFamily}) => _buildTheme(
     brightness: Brightness.dark,
     colorScheme: _darkColorScheme,
     cardShadowColor: darkShadowColor,
+    fontFamily: fontFamily,
   );
 
   /// Resolves the indigo DBC module accent for the active theme brightness.
@@ -207,10 +208,11 @@ abstract final class FoxyTheme {
   }
 
   /// Builds the primary light [ShadThemeData].
-  static ShadThemeData light() => _buildTheme(
+  static ShadThemeData light({String? fontFamily}) => _buildTheme(
     brightness: Brightness.light,
     colorScheme: _lightColorScheme,
     cardShadowColor: lightShadowColor,
+    fontFamily: fontFamily,
   );
 
   /// Aligns the underlying Material [ThemeData] with [FoxyTheme] tokens so
@@ -219,10 +221,17 @@ abstract final class FoxyTheme {
     final colors = base.brightness == Brightness.dark
         ? _darkColorScheme
         : _lightColorScheme;
+    final fallback = ShadTheme.maybeOf(context)?.textTheme.p.fontFamilyFallback;
     return base.copyWith(
       scaffoldBackgroundColor: colors.background,
       canvasColor: colors.card,
       dividerColor: colors.border,
+      textTheme: fallback != null && fallback.isNotEmpty
+          ? base.textTheme.apply(fontFamilyFallback: fallback)
+          : base.textTheme,
+      primaryTextTheme: fallback != null && fallback.isNotEmpty
+          ? base.primaryTextTheme.apply(fontFamilyFallback: fallback)
+          : base.primaryTextTheme,
       colorScheme: base.colorScheme.copyWith(
         primary: colors.primary,
         onPrimary: colors.primaryForeground,
@@ -284,9 +293,18 @@ abstract final class FoxyTheme {
     required Brightness brightness,
     required ShadColorScheme colorScheme,
     required Color cardShadowColor,
+    String? fontFamily,
   }) {
-    final family = Platform.isWindows ? 'Microsoft YaHei UI' : null;
-    final textTheme = ShadTextTheme(family: family);
+    final customFamily = fontFamily?.trim();
+    final hasCustomFamily = customFamily != null && customFamily.isNotEmpty;
+    final family = hasCustomFamily
+        ? customFamily
+        : (Platform.isWindows ? 'Microsoft YaHei UI' : null);
+    final fallback = hasCustomFamily ? cjkFontFallback() : null;
+    var textTheme = ShadTextTheme(family: family);
+    if (fallback != null && fallback.isNotEmpty) {
+      textTheme = textTheme.apply(fontFamilyFallback: fallback);
+    }
 
     return ShadThemeData(
       brightness: brightness,

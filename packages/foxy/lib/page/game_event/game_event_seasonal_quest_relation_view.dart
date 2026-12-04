@@ -106,7 +106,6 @@ class _GameEventSeasonalQuestRelationViewState
           FoxyTableColumn.fixed(
             label: '任务 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.questId.toString()),
           ),
           FoxyTableColumn.flex(

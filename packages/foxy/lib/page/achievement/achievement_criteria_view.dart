@@ -270,7 +270,6 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
@@ -301,7 +300,6 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           FoxyTableColumn.fixed(
             label: '排序',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.uiOrder.toString()),
           ),
         ],

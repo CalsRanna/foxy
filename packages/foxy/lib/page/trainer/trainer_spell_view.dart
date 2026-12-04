@@ -201,7 +201,6 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
           FoxyTableColumn.fixed(
             label: '技能ID',
             width: 120,
-            mono: true,
             cell: (_, trainer) => Text(trainer.spellId.toString()),
           ),
           FoxyTableColumn.flex(

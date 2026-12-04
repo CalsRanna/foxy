@@ -102,7 +102,6 @@ class _GameEventPrerequisiteViewState extends State<GameEventPrerequisiteView>
           FoxyTableColumn.fixed(
             label: '前置事件 ID',
             width: 130,
-            mono: true,
             cell: (_, item) => Text(item.prerequisiteEvent.toString()),
           ),
           FoxyTableColumn.flex(

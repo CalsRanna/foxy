@@ -81,13 +81,11 @@ class _SpellGroupListPageState extends State<SpellGroupListPage>
           FoxyTableColumn.fixed(
             label: '组编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.groupId.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '成员数',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.memberCount.toString()),
           ),
           FoxyTableColumn.fixed(

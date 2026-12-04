@@ -56,7 +56,7 @@ void main() {
     },
   );
 
-  testWidgets('FoxyDataTable applies monospace style to mono columns', (
+  testWidgets('FoxyDataTable applies single-line ellipsis to cell text', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -68,7 +68,6 @@ void main() {
               FoxyTableColumn.fixed(
                 label: '编号',
                 width: 120,
-                mono: true,
                 cell: (_, value) => Text('$value'),
               ),
               FoxyTableColumn.flex(
@@ -87,7 +86,7 @@ void main() {
     final idDefault = DefaultTextStyle.of(idContext);
     final nameDefault = DefaultTextStyle.of(nameContext);
 
-    expect(idDefault.style.fontFamily, 'monospace');
+    expect(idDefault.style.fontFamily, isNot('monospace'));
     expect(idDefault.maxLines, 1);
     expect(idDefault.overflow, TextOverflow.ellipsis);
     expect(nameDefault.style.fontFamily, isNot('monospace'));

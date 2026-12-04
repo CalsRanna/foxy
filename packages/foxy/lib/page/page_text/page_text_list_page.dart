@@ -81,7 +81,6 @@ class _PageTextListPageState extends State<PageTextListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, pageText) => Text(pageText.id.toString()),
           ),
           FoxyTableColumn.flex(
@@ -95,7 +94,6 @@ class _PageTextListPageState extends State<PageTextListPage>
           FoxyTableColumn.fixed(
             label: '下一页编号',
             width: 120,
-            mono: true,
             cell: (_, pageText) => Text(pageText.nextPageId.toString()),
           ),
         ],

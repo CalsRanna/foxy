@@ -149,7 +149,6 @@ class _CreatureTemplateResistanceViewState
           FoxyTableColumn.fixed(
             label: '验证版本',
             width: 120,
-            mono: true,
             cell: (_, resistance) => Text(resistance.verifiedBuild.toString()),
           ),
         ],

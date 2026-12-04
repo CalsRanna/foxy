@@ -72,26 +72,22 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
             FoxyTableColumn.fixed(
               label: '关联模板',
               width: 120,
-              mono: true,
               cell: (_, item) =>
                   Text(item.reference > 0 ? item.reference.toString() : '-'),
             ),
             FoxyTableColumn.fixed(
               label: '掉率(%)',
               width: 120,
-              mono: true,
               cell: (_, item) => Text(item.chance.toString()),
             ),
             FoxyTableColumn.fixed(
               label: '组 ID',
               width: 120,
-              mono: true,
               cell: (_, item) => Text(item.groupId.toString()),
             ),
             FoxyTableColumn.fixed(
               label: '数量范围',
               width: 120,
-              mono: true,
               cell: (_, item) => Text('${item.minCount} ~ ${item.maxCount}'),
             ),
           ],

@@ -164,7 +164,6 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
           FoxyTableColumn.fixed(
             label: '商人 GUID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.guid.toString()),
           ),
           FoxyTableColumn.fixed(

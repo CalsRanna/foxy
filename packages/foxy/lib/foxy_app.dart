@@ -15,20 +15,22 @@ class FoxyApp extends StatelessWidget {
         ? GetIt.instance.get<FoxyStateViewModel>()
         : null;
     if (stateViewModel == null) {
-      return _buildApp(ThemeMode.system);
+      return _buildApp(ThemeMode.system, null);
     }
     return SignalBuilder(
-      builder: (_) =>
-          _buildApp(FoxyTheme.toThemeMode(stateViewModel.themeMode.value)),
+      builder: (_) => _buildApp(
+        FoxyTheme.toThemeMode(stateViewModel.themeMode.value),
+        stateViewModel.fontFamily.value,
+      ),
     );
   }
 
-  Widget _buildApp(ThemeMode themeMode) {
+  Widget _buildApp(ThemeMode themeMode, String? fontFamily) {
     return ShadApp.router(
       debugShowCheckedModeBanner: false,
       routerConfig: FoxyRouter.router.config(),
-      theme: FoxyTheme.light(),
-      darkTheme: FoxyTheme.dark(),
+      theme: FoxyTheme.light(fontFamily: fontFamily),
+      darkTheme: FoxyTheme.dark(fontFamily: fontFamily),
       themeMode: themeMode,
       scrollBehavior: const FoxyScrollBehavior(),
       materialThemeBuilder: FoxyTheme.materialTheme,

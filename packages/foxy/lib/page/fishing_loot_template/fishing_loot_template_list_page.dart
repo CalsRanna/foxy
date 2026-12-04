@@ -115,7 +115,6 @@ class _FishingLootTemplateListPageState
           FoxyTableColumn.fixed(
             label: '关联',
             width: 120,
-            mono: true,
             cell: (_, template) => Text(template.reference.toString()),
           ),
           FoxyTableColumn.fixed(

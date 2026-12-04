@@ -187,7 +187,6 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
         FoxyTableColumn.fixed(
           label: '按钮',
           width: 120,
-          mono: true,
           cell: (_, item) => Text(item.button.toString()),
         ),
         FoxyTableColumn.fixed(

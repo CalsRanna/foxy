@@ -90,7 +90,6 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
           FoxyTableColumn.fixed(
             label: '索引',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.idx.toString()),
           ),
           FoxyTableColumn.flex(
@@ -104,7 +103,6 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
           FoxyTableColumn.fixed(
             label: '验证版本',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.verifiedBuild.toString()),
           ),
         ],

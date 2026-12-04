@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/model/dbc/dbc_locale.dart';
-import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_dialog.dart';
 import 'package:foxy_widget/foxy_widget.dart';
@@ -163,7 +162,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
 
   Widget _buildTable(ShadThemeData theme) {
     final colors = theme.colorScheme;
-    final codeStyle = FoxyTheme.monoStyle.copyWith(
+    final codeStyle = TextStyle(
       fontSize: FoxyFontSize.body,
       fontWeight: FontWeight.w500,
       color: colors.foreground,

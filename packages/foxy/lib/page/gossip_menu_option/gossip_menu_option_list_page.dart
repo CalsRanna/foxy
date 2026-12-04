@@ -88,13 +88,11 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
           FoxyTableColumn.fixed(
             label: '菜单 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.menuId.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '选项 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.optionId.toString()),
           ),
           FoxyTableColumn.fixed(
@@ -121,7 +119,6 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
           FoxyTableColumn.fixed(
             label: '跳转菜单',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(
               item.actionMenuId > 0 ? item.actionMenuId.toString() : '-',
             ),

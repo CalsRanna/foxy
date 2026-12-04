@@ -82,13 +82,11 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '法术编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.spellId.toString()),
           ),
           FoxyTableColumn.flex(

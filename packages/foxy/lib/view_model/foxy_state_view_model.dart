@@ -6,6 +6,7 @@ import 'package:signals/signals.dart';
 
 class FoxyStateViewModel {
   static const themeModeConfigKey = 'theme_mode';
+  static const fontFamilyConfigKey = 'font_family';
   static const sidebarExpandedConfigKey = 'sidebar_expanded';
 
   final initialized = signal(false);
@@ -14,6 +15,7 @@ class FoxyStateViewModel {
   final hasLocaleTables = signal(false);
   final localeEnabled = signal(false);
   final themeMode = signal(FoxyThemeMode.system);
+  final fontFamily = signal<String?>(null);
   final sidebarExpanded = signal(false);
 
   void dispose() {
@@ -39,6 +41,7 @@ class FoxyStateViewModel {
     try {
       final config = await configUtil.load();
       themeMode.value = FoxyThemeMode.fromConfig(config[themeModeConfigKey]);
+      fontFamily.value = parseFontFamily(config[fontFamilyConfigKey]);
       sidebarExpanded.value = config[sidebarExpandedConfigKey] == true;
     } catch (_) {
       // Keep default preferences when config cannot be read.
@@ -46,6 +49,10 @@ class FoxyStateViewModel {
   }
 
   Future<void> refresh() => initSignals();
+
+  void setFontFamily(String? family) {
+    fontFamily.value = parseFontFamily(family);
+  }
 
   void setLocaleSettings({
     required bool hasLocaleTables,
@@ -66,5 +73,13 @@ class FoxyStateViewModel {
 
   void setThemeMode(FoxyThemeMode mode) {
     themeMode.value = mode;
+  }
+
+  /// Normalizes a persisted `font_family` config value; blank or non-string
+  /// values resolve to `null` (system default).
+  static String? parseFontFamily(Object? raw) {
+    if (raw is! String) return null;
+    final trimmed = raw.trim();
+    return trimmed.isEmpty ? null : trimmed;
   }
 }

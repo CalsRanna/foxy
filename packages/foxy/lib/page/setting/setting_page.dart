@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/infrastructure/config/config_util.dart';
 import 'package:foxy/infrastructure/database/database.dart';
+import 'package:foxy/infrastructure/font/system_font_service.dart';
 import 'package:foxy/model/theme/foxy_theme_mode.dart';
+import 'package:foxy/model/theme/system_font.dart';
 import 'package:foxy/page/setting/agent_provider_dialog.dart';
 import 'package:foxy/page/setting/combined_export_dialog.dart';
 import 'package:foxy/page/setting/dbc_export_dialog.dart';
@@ -14,6 +16,7 @@ import 'package:foxy/router/router.gr.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/router/setting_entry.dart';
 import 'package:foxy/router/setting_section.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/view_model/feature_state_view_model.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
@@ -45,6 +48,207 @@ class SettingPage extends StatefulWidget {
 
   @override
   State<SettingPage> createState() => _SettingPageState();
+}
+
+class _FontFamilyOption {
+  final String value;
+  final String label;
+  final String? secondaryLabel;
+  final String? previewFontFamily;
+
+  const _FontFamilyOption({
+    required this.value,
+    required this.label,
+    this.secondaryLabel,
+    this.previewFontFamily,
+  });
+}
+
+class _FontFamilySelector extends StatefulWidget {
+  static const _defaultOptionValue = '';
+  static const _defaultOptionLabel = '默认字体';
+
+  final String? value;
+  final List<SystemFont> fonts;
+  final bool loading;
+  final bool enabled;
+  final ValueChanged<String?> onChanged;
+
+  const _FontFamilySelector({
+    required this.value,
+    required this.fonts,
+    required this.loading,
+    required this.enabled,
+    required this.onChanged,
+  });
+
+  @override
+  State<_FontFamilySelector> createState() => _FontFamilySelectorState();
+}
+
+class _FontFamilySelectorState extends State<_FontFamilySelector> {
+  late final ShadSelectController<String> _controller;
+  String _searchQuery = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = ShadTheme.of(context);
+    final colors = theme.colorScheme;
+    final options = _buildFilteredOptions();
+    return ShadSelect<String>.withSearch(
+      controller: _controller,
+      enabled: widget.enabled,
+      minWidth: 220,
+      maxWidth: 260,
+      maxHeight: 280,
+      shrinkWrap: true,
+      clearSearchOnClose: true,
+      ensureSelectedVisible: false,
+      placeholder: const Text(_FontFamilySelector._defaultOptionLabel),
+      searchPlaceholder: const Text('搜索字体...'),
+      onSearchChanged: (value) => setState(() => _searchQuery = value),
+      onChanged: (selected) {
+        if (selected == null) return;
+        widget.onChanged(selected.isEmpty ? null : selected);
+      },
+      selectedOptionBuilder: (_, value) => Text(
+        _labelForSelected(value),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontSize: FoxyFontSize.small),
+      ),
+      itemCount: options.isEmpty ? 1 : options.length,
+      optionsBuilder: (_, index) {
+        if (options.isEmpty) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            child: Text(
+              widget.loading ? '正在读取系统字体...' : '未找到匹配字体',
+              style: TextStyle(
+                fontSize: FoxyFontSize.small,
+                color: colors.mutedForeground,
+              ),
+            ),
+          );
+        }
+        final option = options[index];
+        final labelStyle = TextStyle(
+          fontSize: FoxyFontSize.small,
+          fontFamily: option.previewFontFamily,
+          fontFamilyFallback: option.previewFontFamily == null
+              ? null
+              : FoxyTheme.cjkFontFallback(),
+        );
+        return ShadOption<String>(
+          value: option.value,
+          child: option.secondaryLabel == null
+              ? Text(
+                  option.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: labelStyle,
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      option.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: labelStyle,
+                    ),
+                    Text(
+                      option.secondaryLabel!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: FoxyFontSize.small,
+                        color: colors.mutedForeground,
+                      ),
+                    ),
+                  ],
+                ),
+        );
+      },
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant _FontFamilySelector oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final nextValue = widget.value ?? _FontFamilySelector._defaultOptionValue;
+    if (_controller.value.firstOrNull != nextValue) {
+      _controller.value = {nextValue};
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = ShadSelectController<String>(
+      initialValue: {widget.value ?? _FontFamilySelector._defaultOptionValue},
+    );
+  }
+
+  List<_FontFamilyOption> _buildFilteredOptions() {
+    final query = _searchQuery.trim().toLowerCase();
+    final options = <_FontFamilyOption>[];
+    final matchesDefault =
+        query.isEmpty ||
+        _FontFamilySelector._defaultOptionLabel.contains(query) ||
+        '跟随系统'.contains(query) ||
+        'default'.contains(query) ||
+        'system'.contains(query);
+    if (matchesDefault) {
+      options.add(
+        _FontFamilyOption(
+          value: _FontFamilySelector._defaultOptionValue,
+          label: _FontFamilySelector._defaultOptionLabel,
+          previewFontFamily: FoxyTheme.defaultFontFamily,
+        ),
+      );
+    }
+
+    final current = widget.value;
+    final hasCurrentInInstalled =
+        current != null && widget.fonts.any((font) => font.family == current);
+    if (current != null && !hasCurrentInInstalled) {
+      final missingLabel = widget.loading ? current : '$current（未安装）';
+      if (query.isEmpty ||
+          current.toLowerCase().contains(query) ||
+          missingLabel.toLowerCase().contains(query)) {
+        options.add(_FontFamilyOption(value: current, label: missingLabel));
+      }
+    }
+
+    for (final font in widget.fonts) {
+      if (!font.matchesQuery(query)) continue;
+      options.add(
+        _FontFamilyOption(
+          value: font.family,
+          label: font.displayName,
+          secondaryLabel: font.displayName == font.family ? null : font.family,
+          previewFontFamily: font.family,
+        ),
+      );
+    }
+    return options;
+  }
+
+  String _labelForSelected(String value) {
+    if (value.isEmpty) return _FontFamilySelector._defaultOptionLabel;
+    for (final font in widget.fonts) {
+      if (font.family == value) return font.displayName;
+    }
+    return widget.loading ? value : '$value（未安装）';
+  }
 }
 
 class _SettingGroup extends StatelessWidget {
@@ -137,11 +341,19 @@ class _SettingPageState extends State<SettingPage> {
   static const _contentMaxWidth = 760.0;
 
   final stateViewModel = GetIt.instance.get<FoxyStateViewModel>();
+  final SystemFontService _systemFontService =
+      GetIt.instance.isRegistered<SystemFontService>()
+      ? GetIt.instance.get<SystemFontService>()
+      : SystemFontService();
   late SettingSection _section = widget.initialSection;
   bool _disconnecting = false;
   bool _editingAgentProvider = false;
+  bool _fontsLoaded = false;
+  bool _loadingFonts = false;
+  bool _savingFontFamily = false;
   bool _savingLocale = false;
   bool _savingThemeMode = false;
+  List<SystemFont> _systemFonts = const [];
   final agentProviderState = GetIt.instance.get<AgentProviderStateViewModel>();
   final setupViewModel = GetIt.instance.get<SetupStatusViewModel>();
   final importViewModel = GetIt.instance.get<DbcImportWorkflowViewModel>();
@@ -213,6 +425,9 @@ class _SettingPageState extends State<SettingPage> {
     super.didUpdateWidget(oldWidget);
     if (widget.initialSection != oldWidget.initialSection) {
       _section = widget.initialSection;
+      if (_section == SettingSection.preferences) {
+        _ensureFontsLoaded();
+      }
     }
   }
 
@@ -221,6 +436,9 @@ class _SettingPageState extends State<SettingPage> {
     super.initState();
     setupViewModel.prepare();
     updateViewModel.prepare();
+    if (_section == SettingSection.preferences) {
+      _ensureFontsLoaded();
+    }
   }
 
   Widget _buildDatabaseSection() {
@@ -390,6 +608,19 @@ class _SettingPageState extends State<SettingPage> {
           ),
         ),
         SignalBuilder(
+          builder: (_) => _SettingItem(
+            title: SettingEntry.fontFamily.title,
+            description: '搜索并切换为本机已安装字体，选择后立即生效。',
+            trailing: _FontFamilySelector(
+              value: stateViewModel.fontFamily.value,
+              fonts: _systemFonts,
+              loading: _loadingFonts,
+              enabled: !_savingFontFamily,
+              onChanged: _setFontFamily,
+            ),
+          ),
+        ),
+        SignalBuilder(
           builder: (_) {
             final hasLocaleTables = stateViewModel.hasLocaleTables.value;
             return _SettingItem(
@@ -436,7 +667,12 @@ class _SettingPageState extends State<SettingPage> {
             ? colors.primary.withValues(alpha: 0.14)
             : colors.foreground.withValues(alpha: 0.06),
         foregroundColor: selected ? colors.primary : colors.mutedForeground,
-        onPressed: () => setState(() => _section = section),
+        onPressed: () {
+          setState(() => _section = section);
+          if (section == SettingSection.preferences) {
+            _ensureFontsLoaded();
+          }
+        },
         child: Text(
           section.label,
           textAlign: TextAlign.start,
@@ -516,6 +752,23 @@ class _SettingPageState extends State<SettingPage> {
     }
   }
 
+  Future<void> _ensureFontsLoaded() async {
+    if (_fontsLoaded || _loadingFonts) return;
+    setState(() => _loadingFonts = true);
+    try {
+      final fonts = await _systemFontService.listFonts();
+      if (!mounted) return;
+      setState(() {
+        _systemFonts = fonts;
+        _fontsLoaded = true;
+      });
+    } catch (_) {
+      // Leave the selector usable with default font even if listing fails.
+    } finally {
+      if (mounted) setState(() => _loadingFonts = false);
+    }
+  }
+
   Future<void> _openProjectPage() async {
     final ok = await launchUrl(
       Uri.parse('https://github.com/CalsRanna/foxy'),
@@ -523,6 +776,25 @@ class _SettingPageState extends State<SettingPage> {
     );
     if (!ok) {
       DialogUtil.instance.error('无法打开项目主页');
+    }
+  }
+
+  Future<void> _setFontFamily(String? family) async {
+    final normalized = FoxyStateViewModel.parseFontFamily(family);
+    final previous = stateViewModel.fontFamily.value;
+    if (normalized == previous) return;
+    stateViewModel.setFontFamily(normalized);
+    setState(() => _savingFontFamily = true);
+    try {
+      await GetIt.instance.get<ConfigUtil>().update({
+        FoxyStateViewModel.fontFamilyConfigKey: normalized,
+      });
+    } catch (error) {
+      stateViewModel.setFontFamily(previous);
+      if (!mounted) return;
+      DialogUtil.instance.error('保存字体设置失败：${FoxyExceptions.message(error)}');
+    } finally {
+      if (mounted) setState(() => _savingFontFamily = false);
     }
   }
 

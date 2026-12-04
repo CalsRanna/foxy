@@ -82,13 +82,11 @@ class _CurrencyTypeListPageState extends State<CurrencyTypeListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '物品编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.itemId.toString()),
           ),
           FoxyTableColumn.flex(
@@ -107,7 +105,6 @@ class _CurrencyTypeListPageState extends State<CurrencyTypeListPage>
           FoxyTableColumn.fixed(
             label: '位索引',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.bitIndex.toString()),
           ),
         ],

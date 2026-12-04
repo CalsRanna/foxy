@@ -81,7 +81,6 @@ class _ConditionListPageState extends State<ConditionListPage>
           FoxyTableColumn.fixed(
             label: '来源条目',
             width: 120,
-            mono: true,
             cell: (_, condition) => Text(condition.sourceEntry.toString()),
           ),
           FoxyTableColumn.flex(

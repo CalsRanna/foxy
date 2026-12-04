@@ -4,7 +4,7 @@ import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
-  testWidgets('FoxyKbd renders monospace badge with 4px radius under ShadApp', (
+  testWidgets('FoxyKbd renders badge with 4px radius under ShadApp', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -14,7 +14,7 @@ void main() {
     );
 
     final text = tester.widget<Text>(find.text('⌘K'));
-    expect(text.style?.fontFamily, 'monospace');
+    expect(text.style?.fontFamily, isNull);
     expect(text.style?.fontSize, 12);
 
     final container = tester.widget<Container>(

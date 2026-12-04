@@ -131,7 +131,6 @@ class _PoolPoolViewState extends State<PoolPoolView> with DialogErrorState {
           FoxyTableColumn.fixed(
             label: '子刷新池',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.poolId.toString()),
           ),
           FoxyTableColumn.fixed(

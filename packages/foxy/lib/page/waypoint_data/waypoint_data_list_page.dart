@@ -87,13 +87,11 @@ class _WaypointDataListPageState extends State<WaypointDataListPage>
           FoxyTableColumn.fixed(
             label: '路径 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '点序号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.point.toString()),
           ),
           FoxyTableColumn.flex(

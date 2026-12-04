@@ -97,7 +97,6 @@ class _DisableListPageState extends State<DisableListPage>
           FoxyTableColumn.fixed(
             label: '目标 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.entry.toString()),
           ),
           FoxyTableColumn.fixed(

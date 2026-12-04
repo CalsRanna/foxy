@@ -81,7 +81,6 @@ class _NpcTextListPageState extends State<NpcTextListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(

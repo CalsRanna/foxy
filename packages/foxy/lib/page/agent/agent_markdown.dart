@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:gpt_markdown/custom_widgets/code_field.dart';
@@ -155,7 +154,7 @@ class _AgentCodeBlockState extends State<_AgentCodeBlock> {
                     language.isEmpty ? '代码' : language,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: FoxyTheme.monoStyle.copyWith(
+                    style: TextStyle(
                       fontSize: FoxyFontSize.small,
                       color: colors.mutedForeground,
                     ),

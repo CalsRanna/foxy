@@ -3,16 +3,8 @@ import 'package:foxy_widget/src/token/foxy_font_size.dart';
 import 'package:foxy_widget/src/token/foxy_radius.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-/// Compact keyboard-shortcut badge with monospace typography.
+/// Compact keyboard-shortcut badge.
 class FoxyKbd extends StatelessWidget {
-  static const _monospaceFallback = [
-    'SF Mono',
-    'Menlo',
-    'Consolas',
-    'monospace',
-    'Microsoft YaHei UI',
-  ];
-
   final String label;
 
   const FoxyKbd(this.label, {super.key});
@@ -38,9 +30,6 @@ class FoxyKbd extends StatelessWidget {
       child: Text(
         label,
         style: TextStyle(
-          fontFamily: 'monospace',
-          fontFamilyFallback: _monospaceFallback,
-          fontFeatures: const [FontFeature.tabularFigures()],
           fontSize: FoxyFontSize.small,
           fontWeight: FontWeight.w500,
           color: foreground,

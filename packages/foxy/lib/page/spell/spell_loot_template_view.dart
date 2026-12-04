@@ -207,7 +207,6 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
           FoxyTableColumn.fixed(
             label: '物品ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(
               item.reference != 0 ? '${item.item} (R)' : item.item.toString(),
             ),
@@ -253,7 +252,6 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
           FoxyTableColumn.fixed(
             label: '组',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.groupId.toString()),
           ),
         ],

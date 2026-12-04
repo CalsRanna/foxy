@@ -5,12 +5,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/infrastructure/config/config_util.dart';
 import 'package:foxy/infrastructure/dbc/dbc_sync_util.dart';
+import 'package:foxy/infrastructure/font/system_font_service.dart';
 import 'package:foxy/model/dbc/dbc_export_table.dart';
 import 'package:foxy/model/theme/foxy_theme_mode.dart';
+import 'package:foxy/model/theme/system_font.dart';
 import 'package:foxy/page/setting/setting_page.dart';
 import 'package:foxy/repository/dbc_export_registry.dart';
 import 'package:foxy/repository/locale_query_settings.dart';
 import 'package:foxy/router/setting_section.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/use_case/agent/agent_provider_config_use_case.dart';
 import 'package:foxy/use_case/combined/combined_export_use_case.dart';
 import 'package:foxy/use_case/dbc/export_dbc_use_case.dart';
@@ -47,6 +50,12 @@ void main() {
     final registry = _EmptyRegistry();
 
     GetIt.instance.registerSingleton<ConfigUtil>(config);
+    GetIt.instance.registerSingleton<SystemFontService>(
+      _FakeSystemFontService(const [
+        SystemFont(family: 'Inter', displayName: 'Inter'),
+        SystemFont(family: 'PingFang SC', displayName: '苹方-简'),
+      ]),
+    );
     GetIt.instance.registerSingleton(
       AgentProviderStateViewModel(useCase: AgentProviderConfigUseCase(config)),
     );
@@ -146,6 +155,90 @@ void main() {
     expect(stateVm.themeMode.value, FoxyThemeMode.system);
     expect(config.data['theme_mode'], 'system');
   });
+
+  testWidgets(
+    'Preferences section searches, switches immediately, and persists font family',
+    (tester) async {
+      final router = RootStackRouter.build(
+        routes: [
+          NamedRouteDef(
+            name: 'SettingRoute',
+            path: '/',
+            builder: (_, _) => const Scaffold(
+              body: SettingPage(initialSection: SettingSection.preferences),
+            ),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      tester.view.physicalSize = const Size(1400, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(ShadApp.router(routerConfig: router.config()));
+      await tester.pumpAndSettle();
+
+      expect(find.text('界面字体'), findsOneWidget);
+      expect(find.text('默认字体'), findsOneWidget);
+
+      await tester.tap(find.text('默认字体'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(EditableText), 'pingfang');
+      await tester.pumpAndSettle();
+
+      expect(find.text('苹方-简'), findsOneWidget);
+      expect(find.text('Inter'), findsNothing);
+      final pingFangText = tester.widget<Text>(find.text('苹方-简'));
+      expect(pingFangText.style?.fontFamily, 'PingFang SC');
+      expect(pingFangText.style?.fontFamilyFallback, isNotEmpty);
+
+      await tester.tap(find.text('苹方-简'));
+      await tester.pumpAndSettle();
+
+      expect(stateVm.fontFamily.value, 'PingFang SC');
+      expect(config.data['font_family'], 'PingFang SC');
+
+      await tester.tap(find.text('苹方-简'));
+      await tester.pumpAndSettle();
+      final defaultOptionText = tester.widget<Text>(find.text('默认字体'));
+      expect(defaultOptionText.style?.fontFamily, FoxyTheme.defaultFontFamily);
+      await tester.tap(find.text('默认字体'));
+      await tester.pumpAndSettle();
+
+      expect(stateVm.fontFamily.value, isNull);
+      expect(config.data['font_family'], isNull);
+    },
+  );
+
+  testWidgets('Font selector handles uninstalled saved font gracefully', (
+    tester,
+  ) async {
+    stateVm.setFontFamily('Missing Custom Font');
+    final router = RootStackRouter.build(
+      routes: [
+        NamedRouteDef(
+          name: 'SettingRoute',
+          path: '/',
+          builder: (_, _) => const Scaffold(
+            body: SettingPage(initialSection: SettingSection.preferences),
+          ),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    tester.view.physicalSize = const Size(1400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(ShadApp.router(routerConfig: router.config()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Missing Custom Font（未安装）'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
 
 class _CombinedExportUseCase extends CombinedExportUseCase {
@@ -168,6 +261,17 @@ class _EmptyRegistry implements DbcExportRegistry {
 
   @override
   Future<List<Map<String, dynamic>>> loadRows(String tableName) async => [];
+}
+
+class _FakeSystemFontService extends SystemFontService {
+  final List<SystemFont> fonts;
+
+  _FakeSystemFontService(this.fonts);
+
+  @override
+  Future<List<SystemFont>> listFonts({bool forceRefresh = false}) async {
+    return fonts;
+  }
 }
 
 class _MemoryConfigUtil extends ConfigUtil {

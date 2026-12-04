@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/infrastructure/database/database.dart';
-import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -43,7 +42,7 @@ class Welcome extends StatelessWidget {
                 ),
                 child: Text(
                   config.database,
-                  style: FoxyTheme.monoStyle.copyWith(
+                  style: TextStyle(
                     color: colors.primary,
                     fontSize: FoxyFontSize.small,
                     fontWeight: FontWeight.w500,

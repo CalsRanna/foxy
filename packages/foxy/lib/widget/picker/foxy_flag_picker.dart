@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_dialog.dart';
@@ -133,7 +132,6 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
                     width: 120,
                     cell: (_, flag) => Text(
                       flag.value.toString(),
-                      style: FoxyTheme.monoStyle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

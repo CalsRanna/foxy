@@ -82,13 +82,11 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, script) => Text(script.entryOrGuid.toString()),
           ),
           FoxyTableColumn.fixed(
             label: 'ID',
             width: 120,
-            mono: true,
             cell: (_, script) => Text(script.id.toString()),
           ),
           FoxyTableColumn.fixed(

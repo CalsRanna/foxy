@@ -81,14 +81,12 @@ class _EmoteTextListPageState extends State<EmoteTextListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(label: '名称', cell: (_, item) => Text(item.name)),
           FoxyTableColumn.fixed(
             label: '表情编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.emoteId.toString()),
           ),
         ],

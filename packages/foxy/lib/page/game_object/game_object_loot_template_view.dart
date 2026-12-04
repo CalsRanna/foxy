@@ -116,7 +116,6 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
           FoxyTableColumn.fixed(
             label: '物品ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(
               item.reference != 0 ? '${item.item} (R)' : item.item.toString(),
             ),
@@ -162,7 +161,6 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
           FoxyTableColumn.fixed(
             label: '组',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.groupId.toString()),
           ),
         ],

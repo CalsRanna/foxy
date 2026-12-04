@@ -80,7 +80,6 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
           FoxyTableColumn.fixed(
             label: '插槽',
             width: 120,
-            mono: true,
             cell: (_, vendor) => Text(vendor.slot.toString()),
           ),
           FoxyTableColumn.flex(

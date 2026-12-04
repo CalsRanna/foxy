@@ -92,7 +92,6 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, o) => Text(o.optionId.toString()),
           ),
           FoxyTableColumn.fixed(

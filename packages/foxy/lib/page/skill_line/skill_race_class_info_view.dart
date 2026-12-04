@@ -175,7 +175,6 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
@@ -212,13 +211,11 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
           FoxyTableColumn.fixed(
             label: '技能等级 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.skillTierId.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '成本 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.skillCostIndex.toString()),
           ),
         ],

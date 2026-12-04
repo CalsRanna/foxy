@@ -97,7 +97,6 @@ class _GameEventCreatureViewState extends State<GameEventCreatureView>
           FoxyTableColumn.fixed(
             label: '生物 GUID',
             width: 130,
-            mono: true,
             cell: (_, item) => Text(item.guid.toString()),
           ),
           FoxyTableColumn.fixed(

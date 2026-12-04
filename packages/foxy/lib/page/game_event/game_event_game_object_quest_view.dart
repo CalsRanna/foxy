@@ -112,7 +112,6 @@ class _GameEventGameObjectQuestViewState
           FoxyTableColumn.fixed(
             label: '物体模板',
             width: 240,
-            mono: true,
             cell: (_, item) => Text(
               item.gameObjectName.isNotEmpty
                   ? '${item.gameObjectName} (#${item.id})'
@@ -124,7 +123,6 @@ class _GameEventGameObjectQuestViewState
           FoxyTableColumn.fixed(
             label: '任务 ID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.quest.toString()),
           ),
           FoxyTableColumn.flex(

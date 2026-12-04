@@ -129,13 +129,11 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
           FoxyTableColumn.fixed(
             label: '物体 GUID',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.guid.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '物体模板',
             width: 220,
-            mono: true,
             cell: (_, item) => Text(
               item.gameObjectId > 0
                   ? (item.gameObjectName.isNotEmpty

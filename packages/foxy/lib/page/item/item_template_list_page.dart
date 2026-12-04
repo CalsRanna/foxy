@@ -83,7 +83,6 @@ class _ItemTemplateListPageState extends State<ItemTemplateListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, item) => Text(item.entry.toString()),
           ),
           FoxyTableColumn.flex(

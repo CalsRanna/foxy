@@ -82,7 +82,6 @@ class _CreatureTemplateListPageState extends State<CreatureTemplateListPage>
           FoxyTableColumn.fixed(
             label: '编号',
             width: 120,
-            mono: true,
             cell: (_, template) => Text(template.entry.toString()),
           ),
           FoxyTableColumn.flex(
