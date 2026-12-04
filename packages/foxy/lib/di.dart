@@ -272,6 +272,7 @@ import 'package:foxy/view_model/glyph_property_detail_view_model.dart';
 import 'package:foxy/view_model/glyph_property_list_view_model.dart';
 import 'package:foxy/view_model/gossip_menu_detail_view_model.dart';
 import 'package:foxy/view_model/gossip_menu_list_view_model.dart';
+import 'package:foxy/view_model/gossip_menu_option_detail_view_model.dart';
 import 'package:foxy/view_model/gossip_menu_option_global_list_view_model.dart';
 import 'package:foxy/view_model/gossip_menu_option_linked_list_view_model.dart';
 import 'package:foxy/view_model/holiday_detail_view_model.dart';
@@ -298,6 +299,7 @@ import 'package:foxy/view_model/more_read_view_model.dart';
 import 'package:foxy/view_model/npc_text_detail_view_model.dart';
 import 'package:foxy/view_model/npc_text_list_view_model.dart';
 import 'package:foxy/view_model/npc_trainer_linked_list_view_model.dart';
+import 'package:foxy/view_model/npc_vendor_detail_view_model.dart';
 import 'package:foxy/view_model/npc_vendor_global_list_view_model.dart';
 import 'package:foxy/view_model/npc_vendor_linked_list_view_model.dart';
 import 'package:foxy/view_model/page_text_detail_view_model.dart';
@@ -336,6 +338,7 @@ import 'package:foxy/view_model/scaling_stat_distribution_list_view_model.dart';
 import 'package:foxy/view_model/scaling_stat_value_detail_view_model.dart';
 import 'package:foxy/view_model/scaling_stat_value_list_view_model.dart';
 import 'package:foxy/view_model/setup_status_view_model.dart';
+import 'package:foxy/view_model/shared_loot_detail_view_model.dart';
 import 'package:foxy/view_model/shared_loot_global_list_view_model.dart';
 import 'package:foxy/view_model/skill_line_ability_linked_list_view_model.dart';
 import 'package:foxy/view_model/skill_line_detail_view_model.dart';
@@ -570,12 +573,18 @@ class DI {
     _instance.registerFactory(() => EmoteTextDataDetailViewModel());
     _instance.registerFactory(() => EntityQuestRelationViewModel());
     _instance.registerFactory(() => NpcVendorGlobalListViewModel());
+    _instance.registerFactory(() => NpcVendorDetailViewModel());
     _instance.registerFactory(() => GossipMenuOptionGlobalListViewModel());
+    _instance.registerFactory(() => GossipMenuOptionDetailViewModel());
     _instance.registerFactoryParam<
       SharedLootGlobalListViewModel,
       SharedLootKind,
       void
     >((kind, _) => SharedLootGlobalListViewModel(kind: kind));
+    _instance
+        .registerFactoryParam<SharedLootDetailViewModel, SharedLootKind, void>(
+          (kind, _) => SharedLootDetailViewModel(kind: kind),
+        );
     _instance.registerFactory(() => QuestFactionRewardListViewModel());
     _instance.registerFactory(() => QuestFactionRewardDetailViewModel());
     _instance.registerFactory(() => QuestSortListViewModel());

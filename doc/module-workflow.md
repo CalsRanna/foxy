@@ -27,6 +27,9 @@
 判定要点:
 
 - 一张表能不能"独立列表展示"是形态 A/B 与 C/D 的分界线:能被用户按主键浏览就做 A/B,只能挂在父级下就做 C/D。
+- **双入口模块(单独存在 vs 作为子 Tab)**:一张表若既需要独立列表入口、又作为父模块详情页的子 Tab 存在(如 `npc_vendor`、`gossip_menu_option`、`creature_text`、4 张共享掉落模板表、`fishing_loot_template`、`dbc_faction_template`、`smart_script`),两个入口的交互形态**不一样**:
+  - **单独存在时**走完整独立模块规范:独立列表页的新增按钮、双击行、右键编辑一律通过 `RouterFacade.navigateToDetail` 进入专属详情页(`*_detail_page.dart` + `FoxyDetailFormScope`),**禁止**复用子 Tab 的 `FoxyFormDialog` 在列表页原地弹窗编辑。
+  - **作为子 Tab 时**嵌入父页 `FoxyTab`(`FoxyTableSection(card: false)`),常规使用 `FoxyFormDialog` 行内弹窗增改;仅复杂动态表单等需要复用详情页的场景才通过 `RouterFacade.pushDetail` 跳转并在返回后刷新。
 - 形态 F 不是独立维度,它叠加在 A/B 上(如 `skill_line` = B+F):决定 detail VM 要手写、要加 DBC 注册(见步骤 10)。
 - 子表是"复合键"(如 `game_event_battleground` 的 `(eventEntry, bg_map_id)`)?优先考虑是否能用 linkKey 表达(linkKey 支持单键;多键需要手写 link 查询,参考 `player_create_info_*` 的写法,它们保持了"主表+多个子 View"的结构,子集合查询手写)。
 - **拿不准时,选择"最近、最大、最全"的模块群做样板,并在任务描述里写明"以 X 为样板"。**
@@ -213,7 +216,7 @@ class XxxLinkedListViewModel
 - 结构:`FoxyListPageLayout(title: 'X列表', filters: _buildFilters(), onSearch: viewModel.search, onReset: viewModel.reset, child: SignalBuilder(builder: (_) => _buildTable()))`；`_buildTable()` 返回 `FoxyTableSection` 包 `FoxyDataTable<BriefXxxEntity>`。
 - 表格列:`FoxyTableColumn.fixed(label, width, cell)` / `.flex`;长内容列注意 `min_table_column_width` lint 规则(列宽给足)。
 - 交互三件套(照抄 `skill_line_list_page.dart` 171-210 行):
-  - 双击行 → `_navigateToDetail(key:)`;
+  - 点击「新增」按钮、双击行、右键「编辑」一律 → `_navigateToDetail(...)` 进入本模块详情页(**双入口模块作为独立列表页存在时同样如此,禁止弹 `FoxyFormDialog`**);
   - 右键 `FoxyContextMenu.showRecordActions(...)` → 编辑/复制/删除（删除项自动红色样式）；
   - 复制/删除前 `DialogUtil.instance.confirm(...)`（统一文案「确定要复制这条记录吗？」/「确定要删除这条记录吗？此操作不可撤销。」）,成功后 `DialogUtil.instance.success(...)`,失败 `DialogUtil.instance.error('失败类型：${FoxyExceptions.message(error)}')` —— **错误一律阻塞模态,禁止 toast**(UI 一致性约定)。
 - 导航:`GetIt.instance.get<RouterFacade>().navigateToDetail(route: XxxDetailRoute(key: key), parentMenu: RouterMenu.xxx)`。
@@ -259,7 +262,7 @@ class XxxDetailPage extends StatefulWidget {
 ### 4.5 子表视图(linked list tab)
 
 样板 `skill_line_ability_view.dart`:
-`initSignals(linkKey: parentId)`;`didUpdateWidget` 里 `setLinkKey`;列表 `FoxyDataTable<BriefXxxEntity>` + 新增按钮;编辑用 `FoxyFormDialog`(不要裸 ShadDialog);行编辑表单照抄样板(字段与 4.3 控件映射一致);成功 `DialogUtil.instance.success` / 失败 `DialogUtil.instance.error`。
+`initSignals(linkKey: parentId)`;`didUpdateWidget` 里 `setLinkKey`;列表 `FoxyDataTable<BriefXxxEntity>` + 新增按钮;编辑用 `FoxyFormDialog`(不要裸 ShadDialog);行编辑表单照抄样板(字段与 4.3 控件映射一致);成功 `DialogUtil.instance.success` / 失败 `DialogUtil.instance.error`。注意:双入口模块**仅作为父详情页子 Tab 时**使用 `FoxyFormDialog`(或 `RouterFacade.pushDetail`),作为独立模块存在时必须进入专属详情页(见 4.1–4.3)。
 
 ✅ **验证**:`flutter analyze` 通过;运行 `flutter run -d <device>` 手动冒烟(见步骤 15)。
 

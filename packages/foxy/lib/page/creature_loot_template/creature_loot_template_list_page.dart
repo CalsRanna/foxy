@@ -1,11 +1,14 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/entity/creature_loot_template_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/model/shared_loot_kind.dart';
-import 'package:foxy/page/loot_template/shared_loot_template_dialog_form.dart';
+import 'package:foxy/page/loot_template/shared_loot_template_detail_view.dart';
+import 'package:foxy/router/router.gr.dart';
+import 'package:foxy/router/router_facade.dart';
+import 'package:foxy/router/router_menu.dart';
 import 'package:foxy/view_model/shared_loot_global_list_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
-import 'package:foxy/widget/dialog/foxy_form_dialog.dart';
 import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
@@ -70,7 +73,7 @@ class _CreatureLootTemplateListPageState
 
   Widget _buildTable() {
     return FoxyTableSection(
-      onCreate: _showCreateDialog,
+      onCreate: _navigateToDetail,
       page: viewModel.page.value,
       total: viewModel.total.value,
       onPageChange: viewModel.paginate,
@@ -79,13 +82,13 @@ class _CreatureLootTemplateListPageState
         loading: viewModel.loading.value,
         pinnedRowCount: 1,
         rows: viewModel.items.value,
-        columns: SharedLootTemplateDialogForm.buildColumns(),
-        onRowDoubleTap: _openEditDialog,
+        columns: SharedLootTemplateDetailView.buildColumns(),
+        onRowDoubleTap: (row) => _navigateToDetail(key: _keyOf(row)),
         onRowSecondaryTapDownWithDetails: (row, details) {
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            onEdit: () => _openEditDialog(row),
+            onEdit: () => _navigateToDetail(key: _keyOf(row)),
             onCopy: () => _copy(row),
             onDelete: () => _destroy(row),
             busy: viewModel.submitting.value,
@@ -130,43 +133,19 @@ class _CreatureLootTemplateListPageState
     }
   }
 
-  Future<void> _openEditDialog(SharedLootBriefRow row) async {
-    try {
-      await viewModel.edit(row);
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
-      return;
-    }
-    if (!mounted) return;
-    DialogUtil.show(
-      context: context,
-      builder: (dialogContext) => FoxyFormDialog(
-        title: '编辑${SharedLootKind.creature.dialogLabel}',
-        actions: FoxyFormDialog.saveActions(
-          context: dialogContext,
-          submitting: viewModel.submitting,
-          onSubmit: viewModel.persist,
-          editing: true,
-        ),
-        child: SharedLootTemplateDialogForm(viewModel: viewModel),
-      ),
+  CreatureLootTemplateKey _keyOf(SharedLootBriefRow row) {
+    return CreatureLootTemplateKey(
+      entry: row.entry,
+      item: row.item,
+      reference: row.reference,
+      groupId: row.groupId,
     );
   }
 
-  void _showCreateDialog() {
-    viewModel.create();
-    DialogUtil.show(
-      context: context,
-      builder: (dialogContext) => FoxyFormDialog(
-        title: '新增${SharedLootKind.creature.dialogLabel}',
-        actions: FoxyFormDialog.saveActions(
-          context: dialogContext,
-          submitting: viewModel.submitting,
-          onSubmit: viewModel.persist,
-        ),
-        child: SharedLootTemplateDialogForm(viewModel: viewModel),
-      ),
+  void _navigateToDetail({CreatureLootTemplateKey? key}) {
+    GetIt.instance.get<RouterFacade>().navigateToDetail(
+      route: CreatureLootTemplateDetailRoute(creatureLootTemplateKey: key),
+      parentMenu: RouterMenu.creatureLootTemplate,
     );
   }
 }

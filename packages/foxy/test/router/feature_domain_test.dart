@@ -5,6 +5,7 @@ import 'package:foxy/page/area_table/area_table_detail_page.dart';
 import 'package:foxy/page/dbc_faction/dbc_faction_detail_page.dart';
 import 'package:foxy/page/emote_text/emote_text_detail_page.dart';
 import 'package:foxy/router/feature_domain.dart';
+import 'package:foxy/router/router.dart';
 import 'package:foxy/router/router_menu.dart';
 import 'package:foxy/view_model/more_read_view_model.dart';
 import 'package:foxy/widget/table/foxy_shared_warning_banner.dart';
@@ -150,5 +151,25 @@ void main() {
       ).roleLabel,
       '接取与交付',
     );
+  });
+
+  test('Every standalone list route has a matching detail route', () {
+    final scaffoldRoute = FoxyRouter.router.routes.last;
+    final routeNames = scaffoldRoute.children!
+        .map((route) => route.page.name)
+        .toSet();
+    final listRoutes = routeNames
+        .where((name) => name.endsWith('ListRoute'))
+        .toList();
+
+    expect(listRoutes, isNotEmpty);
+    for (final listRoute in listRoutes) {
+      final expectedDetail = listRoute.replaceFirst('ListRoute', 'DetailRoute');
+      expect(
+        routeNames,
+        contains(expectedDetail),
+        reason: '$listRoute must register matching $expectedDetail',
+      );
+    }
   });
 }

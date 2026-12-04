@@ -208,13 +208,19 @@ class FoxyRouter extends RootStackRouter {
       AutoRoute(page: GameEventListRoute.page),
       AutoRoute(page: GameEventDetailRoute.page),
 
-      /// Dual-entry global lookup pages
+      /// Dual-entry standalone modules
       AutoRoute(page: NpcVendorListRoute.page),
+      AutoRoute(page: NpcVendorDetailRoute.page),
       AutoRoute(page: GossipMenuOptionListRoute.page),
+      AutoRoute(page: GossipMenuOptionDetailRoute.page),
       AutoRoute(page: CreatureLootTemplateListRoute.page),
+      AutoRoute(page: CreatureLootTemplateDetailRoute.page),
       AutoRoute(page: PickpocketingLootTemplateListRoute.page),
+      AutoRoute(page: PickpocketingLootTemplateDetailRoute.page),
       AutoRoute(page: SkinningLootTemplateListRoute.page),
+      AutoRoute(page: SkinningLootTemplateDetailRoute.page),
       AutoRoute(page: GameObjectLootTemplateListRoute.page),
+      AutoRoute(page: GameObjectLootTemplateDetailRoute.page),
 
       /// More
       AutoRoute(page: MoreRoute.page),

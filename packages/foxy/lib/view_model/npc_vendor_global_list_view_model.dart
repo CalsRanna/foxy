@@ -8,7 +8,7 @@ import 'package:foxy/view_model/query_version_mixin.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 
-/// Global lookup & in-place editor ViewModel for `npc_vendor`.
+/// Global list ViewModel for standalone `npc_vendor` lookup.
 class NpcVendorGlobalListViewModel
     with FieldControllerMixin, QueryVersionMixin {
   final _repository = GetIt.instance.get<NpcVendorRepository>();
@@ -18,7 +18,6 @@ class NpcVendorGlobalListViewModel
   final loading = signal(false);
   final submitting = signal(false);
   final refreshError = signal<String?>(null);
-  final editingKey = signal<NpcVendorKey?>(null);
 
   @override
   final page = signal(1);
@@ -34,20 +33,7 @@ class NpcVendorGlobalListViewModel
     StringFieldController(),
   );
 
-  late final entryController = registerController(IntFieldController());
-  late final slotController = registerController(IntFieldController());
-  late final itemController = registerController(IntFieldController());
-  late final maxcountController = registerController(IntFieldController());
-  late final incrtimeController = registerController(IntFieldController());
-  late final extendedCostController = registerController(IntFieldController());
-  late final verifiedBuildController = registerController(IntFieldController());
-
   int _refreshToken = 0;
-
-  void create() {
-    editingKey.value = null;
-    _applyCandidate(const NpcVendorEntity());
-  }
 
   Future<void> destroy(NpcVendorKey key) =>
       EntityWrittenEvent.capture(() async {
@@ -70,15 +56,6 @@ class NpcVendorGlobalListViewModel
     disposeControllers();
   }
 
-  Future<void> edit(NpcVendorKey key) async {
-    final record = await _repository.getNpcVendor(key);
-    if (record == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    editingKey.value = key;
-    _applyCandidate(record);
-  }
-
   Future<void> initSignals() => _refresh();
 
   Future<void> paginate(int nextPage) async {
@@ -86,34 +63,6 @@ class NpcVendorGlobalListViewModel
     markQueryVersion();
     await _refresh();
   }
-
-  Future<void> persist() => EntityWrittenEvent.capture(() async {
-    if (submitting.value) {
-      throw BusyException('operation already in progress');
-    }
-    final candidate = _collectCandidate();
-    final originalKey = editingKey.value;
-    submitting.value = true;
-    try {
-      if (originalKey == null) {
-        await _repository.storeNpcVendor(candidate);
-        _logActivity(
-          ActivityActionType.create,
-          NpcVendorKey.fromEntity(candidate),
-        );
-      } else {
-        await _repository.updateNpcVendor(originalKey, candidate);
-        _logActivity(
-          ActivityActionType.update,
-          NpcVendorKey.fromEntity(candidate),
-        );
-      }
-      editingKey.value = NpcVendorKey.fromEntity(candidate);
-      await _refresh();
-    } finally {
-      submitting.value = false;
-    }
-  });
 
   Future<void> reset() async {
     filterEntryController.init('');
@@ -129,28 +78,6 @@ class NpcVendorGlobalListViewModel
     page.value = 1;
     markQueryVersion();
     await _refresh();
-  }
-
-  void _applyCandidate(NpcVendorEntity entity) {
-    entryController.init(entity.entry);
-    slotController.init(entity.slot);
-    itemController.init(entity.item);
-    maxcountController.init(entity.maxcount);
-    incrtimeController.init(entity.incrtime);
-    extendedCostController.init(entity.extendedCost);
-    verifiedBuildController.init(entity.verifiedBuild);
-  }
-
-  NpcVendorEntity _collectCandidate() {
-    return NpcVendorEntity(
-      entry: entryController.collect(),
-      slot: slotController.collect(),
-      item: itemController.collect(),
-      maxcount: maxcountController.collect(),
-      incrtime: incrtimeController.collect(),
-      extendedCost: extendedCostController.collect(),
-      verifiedBuild: verifiedBuildController.collect(),
-    );
   }
 
   void _logActivity(ActivityActionType action, NpcVendorKey key) {

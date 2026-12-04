@@ -15,8 +15,8 @@ import 'package:foxy/view_model/query_version_mixin.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 
-/// Shared global lookup & in-place editor ViewModel for the 4 shared loot
-/// tables (`creature`, `pickpocketing`, `skinning`, `gameobject`).
+/// Shared global list ViewModel for the 4 shared loot tables
+/// (`creature`, `pickpocketing`, `skinning`, `gameobject`).
 class SharedLootGlobalListViewModel
     with FieldControllerMixin, QueryVersionMixin {
   final SharedLootKind kind;
@@ -42,20 +42,6 @@ class SharedLootGlobalListViewModel
   );
   late final filterNameController = registerController(StringFieldController());
 
-  late final entryController = registerController(IntFieldController());
-  late final itemController = registerController(IntFieldController());
-  late final referenceController = registerController(IntFieldController());
-  late final chanceController = registerController(DoubleFieldController());
-  late final questRequiredController = registerController(
-    EnumFieldController<int>(fallback: 0),
-  );
-  late final lootModeController = registerController(FlagFieldController());
-  late final groupIdController = registerController(IntFieldController());
-  late final minCountController = registerController(IntFieldController());
-  late final maxCountController = registerController(IntFieldController());
-  late final commentController = registerController(StringFieldController());
-
-  Object? _editingKey;
   int _refreshToken = 0;
 
   SharedLootGlobalListViewModel({required this.kind});
@@ -96,22 +82,6 @@ class SharedLootGlobalListViewModel
           submitting.value = false;
         }
       });
-
-  void create() {
-    _editingKey = null;
-    _applyFields(
-      entry: 0,
-      item: 0,
-      reference: 0,
-      chance: 100,
-      questRequired: false,
-      lootMode: 1,
-      groupId: 0,
-      minCount: 1,
-      maxCount: 1,
-      comment: '',
-    );
-  }
 
   Future<void> destroy(SharedLootBriefRow row) =>
       EntityWrittenEvent.capture(() async {
@@ -156,87 +126,6 @@ class SharedLootGlobalListViewModel
     disposeControllers();
   }
 
-  Future<void> edit(SharedLootBriefRow row) async {
-    switch (kind) {
-      case SharedLootKind.creature:
-        final key = CreatureLootTemplateKey(
-          entry: row.entry,
-          item: row.item,
-          reference: row.reference,
-          groupId: row.groupId,
-        );
-        final record = await _creatureRepo.getCreatureLootTemplate(key);
-        if (record == null) throw RecordNotFoundException('record not found');
-        _editingKey = key;
-        _applyFields(
-          entry: record.entry,
-          item: record.item,
-          reference: record.reference,
-          chance: record.chance,
-          questRequired: record.questRequired,
-          lootMode: record.lootMode,
-          groupId: record.groupId,
-          minCount: record.minCount,
-          maxCount: record.maxCount,
-          comment: record.comment,
-        );
-      case SharedLootKind.pickpocketing:
-        final key = PickpocketingLootTemplateKey(
-          entry: row.entry,
-          item: row.item,
-        );
-        final record = await _pickpocketRepo.getPickpocketingLootTemplate(key);
-        if (record == null) throw RecordNotFoundException('record not found');
-        _editingKey = key;
-        _applyFields(
-          entry: record.entry,
-          item: record.item,
-          reference: record.reference,
-          chance: record.chance,
-          questRequired: record.questRequired,
-          lootMode: record.lootMode,
-          groupId: record.groupId,
-          minCount: record.minCount,
-          maxCount: record.maxCount,
-          comment: record.comment,
-        );
-      case SharedLootKind.skinning:
-        final key = SkinningLootTemplateKey(entry: row.entry, item: row.item);
-        final record = await _skinningRepo.getSkinningLootTemplate(key);
-        if (record == null) throw RecordNotFoundException('record not found');
-        _editingKey = key;
-        _applyFields(
-          entry: record.entry,
-          item: record.item,
-          reference: record.reference,
-          chance: record.chance,
-          questRequired: record.questRequired,
-          lootMode: record.lootMode,
-          groupId: record.groupId,
-          minCount: record.minCount,
-          maxCount: record.maxCount,
-          comment: record.comment,
-        );
-      case SharedLootKind.gameObject:
-        final key = GameObjectLootTemplateKey(entry: row.entry, item: row.item);
-        final record = await _gameObjectRepo.getGameObjectLootTemplate(key);
-        if (record == null) throw RecordNotFoundException('record not found');
-        _editingKey = key;
-        _applyFields(
-          entry: record.entry,
-          item: record.item,
-          reference: record.reference,
-          chance: record.chance,
-          questRequired: record.questRequired,
-          lootMode: record.lootMode,
-          groupId: record.groupId,
-          minCount: record.minCount,
-          maxCount: record.maxCount,
-          comment: record.comment,
-        );
-    }
-  }
-
   Future<void> initSignals() => _refresh();
 
   Future<void> paginate(int nextPage) async {
@@ -244,124 +133,6 @@ class SharedLootGlobalListViewModel
     markQueryVersion();
     await _refresh();
   }
-
-  Future<void> persist() => EntityWrittenEvent.capture(() async {
-    if (submitting.value) {
-      throw BusyException('operation already in progress');
-    }
-    final entry = entryController.collect();
-    final item = itemController.collect();
-    final reference = referenceController.collect();
-    final chance = chanceController.collect();
-    final questRequired = questRequiredController.collect() != 0;
-    final lootMode = lootModeController.collect();
-    final groupId = groupIdController.collect();
-    final minCount = minCountController.collect();
-    final maxCount = maxCountController.collect();
-    final comment = commentController.collect();
-    final originalKey = _editingKey;
-    final action = originalKey == null
-        ? ActivityActionType.create
-        : ActivityActionType.update;
-
-    submitting.value = true;
-    try {
-      switch (kind) {
-        case SharedLootKind.creature:
-          final entity = CreatureLootTemplateEntity(
-            entry: entry,
-            item: item,
-            reference: reference,
-            chance: chance,
-            questRequired: questRequired,
-            lootMode: lootMode,
-            groupId: groupId,
-            minCount: minCount,
-            maxCount: maxCount,
-            comment: comment,
-          );
-          if (originalKey == null) {
-            await _creatureRepo.storeCreatureLootTemplate(entity);
-          } else {
-            await _creatureRepo.updateCreatureLootTemplate(
-              originalKey as CreatureLootTemplateKey,
-              entity,
-            );
-          }
-          _editingKey = CreatureLootTemplateKey.fromEntity(entity);
-        case SharedLootKind.pickpocketing:
-          final entity = PickpocketingLootTemplateEntity(
-            entry: entry,
-            item: item,
-            reference: reference,
-            chance: chance,
-            questRequired: questRequired,
-            lootMode: lootMode,
-            groupId: groupId,
-            minCount: minCount,
-            maxCount: maxCount,
-            comment: comment,
-          );
-          if (originalKey == null) {
-            await _pickpocketRepo.storePickpocketingLootTemplate(entity);
-          } else {
-            await _pickpocketRepo.updatePickpocketingLootTemplate(
-              originalKey as PickpocketingLootTemplateKey,
-              entity,
-            );
-          }
-          _editingKey = PickpocketingLootTemplateKey.fromEntity(entity);
-        case SharedLootKind.skinning:
-          final entity = SkinningLootTemplateEntity(
-            entry: entry,
-            item: item,
-            reference: reference,
-            chance: chance,
-            questRequired: questRequired,
-            lootMode: lootMode,
-            groupId: groupId,
-            minCount: minCount,
-            maxCount: maxCount,
-            comment: comment,
-          );
-          if (originalKey == null) {
-            await _skinningRepo.storeSkinningLootTemplate(entity);
-          } else {
-            await _skinningRepo.updateSkinningLootTemplate(
-              originalKey as SkinningLootTemplateKey,
-              entity,
-            );
-          }
-          _editingKey = SkinningLootTemplateKey.fromEntity(entity);
-        case SharedLootKind.gameObject:
-          final entity = GameObjectLootTemplateEntity(
-            entry: entry,
-            item: item,
-            reference: reference,
-            chance: chance,
-            questRequired: questRequired,
-            lootMode: lootMode,
-            groupId: groupId,
-            minCount: minCount,
-            maxCount: maxCount,
-            comment: comment,
-          );
-          if (originalKey == null) {
-            await _gameObjectRepo.storeGameObjectLootTemplate(entity);
-          } else {
-            await _gameObjectRepo.updateGameObjectLootTemplate(
-              originalKey as GameObjectLootTemplateKey,
-              entity,
-            );
-          }
-          _editingKey = GameObjectLootTemplateKey.fromEntity(entity);
-      }
-      _logActivity(action, '$entry:$item');
-      await _refresh();
-    } finally {
-      submitting.value = false;
-    }
-  });
 
   Future<void> reset() async {
     filterEntryController.init('');
@@ -375,30 +146,6 @@ class SharedLootGlobalListViewModel
     page.value = 1;
     markQueryVersion();
     await _refresh();
-  }
-
-  void _applyFields({
-    required int entry,
-    required int item,
-    required int reference,
-    required double chance,
-    required bool questRequired,
-    required int lootMode,
-    required int groupId,
-    required int minCount,
-    required int maxCount,
-    required String comment,
-  }) {
-    entryController.init(entry);
-    itemController.init(item);
-    referenceController.init(reference);
-    chanceController.init(chance);
-    questRequiredController.init(questRequired ? 1 : 0);
-    lootModeController.init(lootMode);
-    groupIdController.init(groupId);
-    minCountController.init(minCount);
-    maxCountController.init(maxCount);
-    commentController.init(comment);
   }
 
   void _logActivity(ActivityActionType action, String entityName) {

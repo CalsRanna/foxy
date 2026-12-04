@@ -31,32 +31,32 @@ final class SharedLootBriefRow {
 enum SharedLootKind {
   creature(
     title: '击杀掉落列表',
+    detailTitle: '击杀掉落详情',
     module: 'creature_loot_template',
-    dialogLabel: '击杀掉落',
   ),
   pickpocketing(
     title: '偷窃掉落列表',
+    detailTitle: '偷窃掉落详情',
     module: 'pickpocketing_loot_template',
-    dialogLabel: '偷窃掉落',
   ),
   skinning(
     title: '剥皮掉落列表',
+    detailTitle: '剥皮掉落详情',
     module: 'skinning_loot_template',
-    dialogLabel: '剥皮掉落',
   ),
   gameObject(
     title: '物体掉落列表',
+    detailTitle: '物体掉落详情',
     module: 'gameobject_loot_template',
-    dialogLabel: '物体掉落',
   );
 
   final String title;
+  final String detailTitle;
   final String module;
-  final String dialogLabel;
 
   const SharedLootKind({
     required this.title,
+    required this.detailTitle,
     required this.module,
-    required this.dialogLabel,
   });
 }

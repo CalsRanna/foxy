@@ -1,0 +1,71 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:foxy/entity/gossip_menu_option_entity.dart';
+import 'package:foxy/exception/foxy_exceptions.dart';
+import 'package:foxy/page/gossip_menu_option/gossip_menu_option_detail_view.dart';
+import 'package:foxy/view_model/gossip_menu_option_detail_view_model.dart';
+import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/form/foxy_detail_page_layout.dart';
+import 'package:foxy_widget/foxy_widget.dart';
+import 'package:get_it/get_it.dart';
+import 'package:signals/signals_flutter.dart';
+
+@RoutePage()
+class GossipMenuOptionDetailPage extends StatefulWidget {
+  final GossipMenuOptionKey? gossipMenuOptionKey;
+
+  const GossipMenuOptionDetailPage({super.key, this.gossipMenuOptionKey});
+
+  @override
+  State<GossipMenuOptionDetailPage> createState() =>
+      _GossipMenuOptionDetailPageState();
+}
+
+class _GossipMenuOptionDetailPageState
+    extends State<GossipMenuOptionDetailPage> {
+  final viewModel = GetIt.instance.get<GossipMenuOptionDetailViewModel>();
+
+  @override
+  Widget build(BuildContext context) {
+    return SignalBuilder(
+      builder: (_) {
+        final key = viewModel.persistedKey.value;
+        final entity = viewModel.entity.value;
+        final recordName = entity != null && entity.optionText.isNotEmpty
+            ? entity.optionText
+            : null;
+        return FoxyDetailPageLayout(
+          title: '对话选项详情',
+          recordKey: key == null ? null : '#${key.menuId}:${key.optionId}',
+          recordName: recordName,
+          isNew: key == null,
+          child: FoxyTab(
+            tabs: const [Text('基本信息')],
+            contents: [GossipMenuOptionDetailView(viewModel: viewModel)],
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    viewModel.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    try {
+      await viewModel.initSignals(key: widget.gossipMenuOptionKey);
+    } catch (error) {
+      if (!mounted) return;
+      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+    }
+  }
+}

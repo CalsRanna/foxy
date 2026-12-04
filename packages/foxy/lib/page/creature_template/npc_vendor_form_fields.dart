@@ -5,8 +5,8 @@ import 'package:foxy/widget/picker/delegate/foxy_entity_picker_delegates.dart';
 import 'package:foxy/widget/picker/foxy_entity_picker.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 
-/// Shared form fields for `npc_vendor`, reused by both [NpcVendorView] (inside
-/// [CreatureTemplateDetailPage]) and [NpcVendorListPage] (global lookup).
+/// Dialog form fields for the `npc_vendor` sub-tab ([NpcVendorView] inside
+/// [CreatureTemplateDetailPage]).
 class NpcVendorFormFields extends StatelessWidget {
   final IntFieldController entryController;
   final IntFieldController slotController;

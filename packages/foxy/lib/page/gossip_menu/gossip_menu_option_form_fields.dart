@@ -12,9 +12,8 @@ import 'package:foxy/widget/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 
-/// Shared form fields for `gossip_menu_option`, reused by both
-/// [GossipMenuOptionView] (inside [GossipMenuDetailPage]) and
-/// [GossipMenuOptionListPage] (global lookup & orphan menu editor).
+/// Dialog form fields for the `gossip_menu_option` sub-tab
+/// ([GossipMenuOptionView] inside [GossipMenuDetailPage]).
 class GossipMenuOptionFormFields extends StatelessWidget {
   final GossipMenuOptionKey? selectedKey;
   final IntFieldController menuIdController;

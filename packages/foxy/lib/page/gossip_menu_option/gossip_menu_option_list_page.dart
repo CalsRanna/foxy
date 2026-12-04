@@ -2,17 +2,18 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/entity/gossip_menu_option_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
-import 'package:foxy/page/gossip_menu/gossip_menu_option_form_fields.dart';
+import 'package:foxy/router/router.gr.dart';
+import 'package:foxy/router/router_facade.dart';
+import 'package:foxy/router/router_menu.dart';
 import 'package:foxy/view_model/gossip_menu_option_global_list_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
-import 'package:foxy/widget/dialog/foxy_form_dialog.dart';
 import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
 
-/// Global lookup & in-place editor page for `gossip_menu_option`.
+/// Standalone global list page for `gossip_menu_option`.
 @RoutePage()
 class GossipMenuOptionListPage extends StatefulWidget {
   const GossipMenuOptionListPage({super.key});
@@ -52,27 +53,6 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
     viewModel.initSignals();
   }
 
-  Widget _buildDialogForm() {
-    return GossipMenuOptionFormFields(
-      selectedKey: viewModel.selectedKey.value,
-      menuIdController: viewModel.menuIdController,
-      optionIdController: viewModel.optionIdController,
-      optionIconController: viewModel.optionIconController,
-      optionTextController: viewModel.optionTextController,
-      optionBroadcastTextIdController:
-          viewModel.optionBroadcastTextIdController,
-      optionTypeController: viewModel.optionTypeController,
-      optionNpcFlagController: viewModel.optionNpcFlagController,
-      actionMenuIdController: viewModel.actionMenuIdController,
-      actionPoiIdController: viewModel.actionPoiIdController,
-      boxCodedController: viewModel.boxCodedController,
-      boxMoneyController: viewModel.boxMoneyController,
-      boxTextController: viewModel.boxTextController,
-      boxBroadcastTextIdController: viewModel.boxBroadcastTextIdController,
-      verifiedBuildController: viewModel.verifiedBuildController,
-    );
-  }
-
   List<Widget> _buildFilters() {
     return [
       FoxyStringInput(
@@ -95,7 +75,7 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
 
   Widget _buildTable() {
     return FoxyTableSection(
-      onCreate: _showCreateDialog,
+      onCreate: _navigateToDetail,
       page: viewModel.page.value,
       total: viewModel.total.value,
       onPageChange: viewModel.paginate,
@@ -147,12 +127,12 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
             ),
           ),
         ],
-        onRowDoubleTap: _openEditDialog,
+        onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
         onRowSecondaryTapDownWithDetails: (item, details) {
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            onEdit: () => _openEditDialog(item),
+            onEdit: () => _navigateToDetail(key: item.key),
             onCopy: () => _copy(item.key),
             onDelete: () => _destroy(item.key),
             busy: viewModel.submitting.value,
@@ -197,43 +177,10 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
     }
   }
 
-  Future<void> _openEditDialog(BriefGossipMenuOptionEntity item) async {
-    try {
-      await viewModel.edit(item.key);
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
-      return;
-    }
-    if (!mounted) return;
-    DialogUtil.show(
-      context: context,
-      builder: (dialogContext) => FoxyFormDialog(
-        title: '编辑对话选项',
-        actions: FoxyFormDialog.saveActions(
-          context: dialogContext,
-          submitting: viewModel.submitting,
-          onSubmit: viewModel.persist,
-          editing: true,
-        ),
-        child: _buildDialogForm(),
-      ),
-    );
-  }
-
-  void _showCreateDialog() {
-    viewModel.create();
-    DialogUtil.show(
-      context: context,
-      builder: (dialogContext) => FoxyFormDialog(
-        title: '新增对话选项',
-        actions: FoxyFormDialog.saveActions(
-          context: dialogContext,
-          submitting: viewModel.submitting,
-          onSubmit: viewModel.persist,
-        ),
-        child: _buildDialogForm(),
-      ),
+  void _navigateToDetail({GossipMenuOptionKey? key}) {
+    GetIt.instance.get<RouterFacade>().navigateToDetail(
+      route: GossipMenuOptionDetailRoute(gossipMenuOptionKey: key),
+      parentMenu: RouterMenu.gossipMenuOption,
     );
   }
 }

@@ -2,21 +2,19 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/entity/npc_vendor_entity.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
-import 'package:foxy/page/creature_template/npc_vendor_form_fields.dart';
 import 'package:foxy/router/router.gr.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/router/router_menu.dart';
 import 'package:foxy/theme/item_quality_color.dart';
 import 'package:foxy/view_model/npc_vendor_global_list_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
-import 'package:foxy/widget/dialog/foxy_form_dialog.dart';
 import 'package:foxy/widget/form/foxy_string_input.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
-/// Global lookup & in-place editor page for `npc_vendor`.
+/// Standalone global list page for `npc_vendor`.
 @RoutePage()
 class NpcVendorListPage extends StatefulWidget {
   const NpcVendorListPage({super.key});
@@ -55,19 +53,6 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
     viewModel.initSignals();
   }
 
-  Widget _buildDialogForm() {
-    return NpcVendorFormFields(
-      entryController: viewModel.entryController,
-      slotController: viewModel.slotController,
-      itemController: viewModel.itemController,
-      maxcountController: viewModel.maxcountController,
-      incrtimeController: viewModel.incrtimeController,
-      extendedCostController: viewModel.extendedCostController,
-      verifiedBuildController: viewModel.verifiedBuildController,
-      useCreaturePicker: true,
-    );
-  }
-
   List<Widget> _buildFilters() {
     return [
       FoxyStringInput(
@@ -95,7 +80,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
 
   Widget _buildTable() {
     return FoxyTableSection(
-      onCreate: _showCreateDialog,
+      onCreate: _navigateToDetail,
       page: viewModel.page.value,
       total: viewModel.total.value,
       onPageChange: viewModel.paginate,
@@ -153,12 +138,12 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
             ),
           ),
         ],
-        onRowDoubleTap: _openEditDialog,
+        onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
         onRowSecondaryTapDownWithDetails: (item, details) {
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            onEdit: () => _openEditDialog(item),
+            onEdit: () => _navigateToDetail(key: item.key),
             onDelete: () => _destroy(item.key),
             busy: viewModel.submitting.value,
             extraItems: [
@@ -195,50 +180,17 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
     }
   }
 
+  void _navigateToDetail({NpcVendorKey? key}) {
+    GetIt.instance.get<RouterFacade>().navigateToDetail(
+      route: NpcVendorDetailRoute(npcVendorKey: key),
+      parentMenu: RouterMenu.npcVendor,
+    );
+  }
+
   void _openCreature(int creatureId) {
     GetIt.instance.get<RouterFacade>().pushDetail(
       route: CreatureTemplateDetailRoute(creatureTemplateKey: creatureId),
       menu: RouterMenu.creatureTemplate,
-    );
-  }
-
-  Future<void> _openEditDialog(BriefNpcVendorEntity item) async {
-    try {
-      await viewModel.edit(item.key);
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
-      return;
-    }
-    if (!mounted) return;
-    DialogUtil.show(
-      context: context,
-      builder: (dialogContext) => FoxyFormDialog(
-        title: '编辑商人商品',
-        actions: FoxyFormDialog.saveActions(
-          context: dialogContext,
-          submitting: viewModel.submitting,
-          onSubmit: viewModel.persist,
-          editing: true,
-        ),
-        child: _buildDialogForm(),
-      ),
-    );
-  }
-
-  void _showCreateDialog() {
-    viewModel.create();
-    DialogUtil.show(
-      context: context,
-      builder: (dialogContext) => FoxyFormDialog(
-        title: '新增商人商品',
-        actions: FoxyFormDialog.saveActions(
-          context: dialogContext,
-          submitting: viewModel.submitting,
-          onSubmit: viewModel.persist,
-        ),
-        child: _buildDialogForm(),
-      ),
     );
   }
 }
