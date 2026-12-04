@@ -117,7 +117,9 @@ final class FoxyFeatureCatalogGenerator implements Generator {
     final detailTabs = <String, List<_RawTab>>{};
     final listPages = <_ListPageInfo>[];
 
-    await for (final asset in buildStep.findAssets(Glob('lib/page/**/*.dart'))) {
+    await for (final asset in buildStep.findAssets(
+      Glob('lib/page/**/*.dart'),
+    )) {
       final unit = await _parseAsset(buildStep, asset);
       _collectViewsFromUnit(unit, views);
       if (asset.path.endsWith('_detail_page.dart')) {
@@ -278,7 +280,9 @@ final class FoxyFeatureCatalogGenerator implements Generator {
       final module = modules[menu]!;
       buffer
         ..writeln('    ${dartStringLiteral(menu)}: FoxyFeatureModule(')
-        ..writeln('      primaryTable: ${dartStringLiteral(module.primaryTable)},');
+        ..writeln(
+          '      primaryTable: ${dartStringLiteral(module.primaryTable)},',
+        );
       if (module.filters.isNotEmpty) {
         final filters = module.filters.map(dartStringLiteral).join(', ');
         buffer.writeln('      filters: [$filters],');
@@ -469,7 +473,10 @@ final class _DetailTabVisitor extends RecursiveAstVisitor<void> {
 
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
-    _inspectInvocation(node.constructorName.type.name.lexeme, node.argumentList);
+    _inspectInvocation(
+      node.constructorName.type.name.lexeme,
+      node.argumentList,
+    );
     super.visitInstanceCreationExpression(node);
   }
 

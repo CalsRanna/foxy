@@ -98,10 +98,7 @@ class DupListPage {
       onLog: (record) => logs.add(record.toString()),
     );
 
-    expect(
-      logContains(logs, 'Duplicate RouterMenu.creatureTemplate'),
-      isTrue,
-    );
+    expect(logContains(logs, 'Duplicate RouterMenu.creatureTemplate'), isTrue);
   });
 }
 

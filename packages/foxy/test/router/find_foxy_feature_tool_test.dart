@@ -212,18 +212,21 @@ void main() {
       },
     );
 
-    test('uses generated list filter placeholders in lookup guidance', () async {
-      final quest = _module(RouterMenu.questTemplate, '任务');
-      final questTool = FindFoxyFeatureTool([quest]);
-      expect(await questTool.call({'query': 'quest_template'}), {
-        'features': [
-          containsPair(
-            'steps',
-            allOf(contains('编号（ID）'), contains('标题（LogTitle）')),
-          ),
-        ],
-      });
-    });
+    test(
+      'uses generated list filter placeholders in lookup guidance',
+      () async {
+        final quest = _module(RouterMenu.questTemplate, '任务');
+        final questTool = FindFoxyFeatureTool([quest]);
+        expect(await questTool.call({'query': 'quest_template'}), {
+          'features': [
+            containsPair(
+              'steps',
+              allOf(contains('编号（ID）'), contains('标题（LogTitle）')),
+            ),
+          ],
+        });
+      },
+    );
 
     test('returns no GUI path for an unsupported table', () async {
       expect(await tool.call({'query': 'acore_auth.account_banned'}), {
