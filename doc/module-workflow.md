@@ -257,7 +257,7 @@ class XxxDetailPage extends StatefulWidget {
 
 ### 4.4 FoxyLocalePicker(DBC 宽表)
 
-样板 `skill_line_view.dart` 64-107 行:`SignalBuilder(builder: (_) { FoxyLocalePicker(entry: persistedKey, controller: zhCN 字段, title: 'X本地化', placeholder: 'Name_lang_zhCN', delegate: FoxyLocalePickerDelegates.xxx, onSaved: viewModel.applyNameLocales) })`。`entry` 来自 `persistedKey`,未保存时(entry == null)locale 编辑不可用。
+样板 `skill_line_view.dart` 64-107 行:`SignalBuilder(builder: (_) { FoxyLocalePicker(entry: persistedKey, controller: zhCN 字段, title: 'X本地化', placeholder: 'Name_lang_zhCN', delegate: FoxyLocalePickerDelegates.xxx, onSaved: viewModel.applyNameLocales) })`。`entry` 来自 `persistedKey`,未保存时(entry == null)locale 编辑不可用。注意 `delegate` 必须集中声明在 `FoxyLocalePickerDelegates` 中,禁止在页面内直接实例化(由 lint `locale_picker_use_central_delegates` 守护,供功能目录生成器发现可编辑 locale 表)。
 
 ### 4.5 子表视图(linked list tab)
 
@@ -275,7 +275,7 @@ cd packages/foxy
 dart run build_runner build
 ```
 
-这一次生成:全部新增 `.g.dart`(entity/repository/view_model)+ **`router.gr.dart`**(auto_route 重生成)。不需要改 `build.yaml`(`generate_for` 通配已覆盖 `lib/entity/**_entity.dart` 等)。
+这一次生成:全部新增 `.g.dart`(entity/repository/view_model)、`constant/agent_field_semantics.g.dart`、`router/foxy_feature_catalog.g.dart` + **`router.gr.dart`**(auto_route 重生成)。不需要改 `build.yaml`(`generate_for` 通配已覆盖上述入口)。
 
 改动注解后必须重跑;`flutter analyze` 会把 `InvalidGenerationSourceError` 钉到出错元素(修复文案见 `doc/codegen/usage.md` 常见错误表)。
 
@@ -296,7 +296,7 @@ dart run build_runner build
    `_instance.registerFactory(() => XxxLinkedListViewModel());`(子表有才加)
 3. **`_registerRepositories`(registerLazySingleton)**:每个仓库一行:
    `_instance.registerLazySingleton(() => XxxRepository());`
-4. **UseCase(仅跨表事务才需要,见步骤 12)**:`_registerUseCases()` 里 `registerFactory(() => XxxUseCase(...))`。
+4. **UseCase(仅跨表事务才需要,见步骤 12)**:`_registerUseCases()` 里 `registerLazySingleton(() => XxxUseCase(...))`。
 
 ✅ **验证**:`flutter analyze` 通过(GetIt 编译期不校验,靠冒烟)。漏注册会在运行时 `GetIt` 抛 `TypeNotRegisteredError`。
 
@@ -323,11 +323,11 @@ AutoRoute(page: GameEventDetailRoute.page),
 
 注意 `RouterMenu` 是**非叶子模块(有独立列表页)**才需要;纯子表模块(C/D 形态)不注册菜单,只注册路由(供 detail page 跳转/子表导航用 —— 子表通常没有独立 route,不用加)。
 
-### 7.3 重新生成路由
+### 7.3 重新生成路由与功能目录
 
-`dart run build_runner build`(router.gr.dart 由 auto_route 生成,它就是步骤 5 那次一并生成的;若 7.1/7.2 是在步骤 5 之后改的,重跑一次)。
+`dart run build_runner build`（同时更新 `router.gr.dart` 与 `router/foxy_feature_catalog.g.dart`；若 7.1/7.2 是在步骤 5 之后改的,必须重跑一次，否则 `router_menu_in_feature_catalog` lint 会报错）。
 
-✅ **验证**:`router.gr.dart` 包含 `GameEventListRoute`;`RouterMenu.gameEvent.route` 可用;`flutter analyze` 无错误。
+✅ **验证**:`router.gr.dart` 包含 `GameEventListRoute`；`foxy_feature_catalog.g.dart` 包含 `gameEvent`；`RouterMenu.gameEvent.route` 可用；`flutter analyze` 无错误。
 
 ---
 
@@ -335,7 +335,7 @@ AutoRoute(page: GameEventDetailRoute.page),
 
 ### 8.1 新建迁移文件
 
-`lib/infrastructure/database/migration/migration_YYYYMMDDHHMM.dart`，时间戳**严格大于**现有最大。确认方式：`ls lib/infrastructure/database/migration/ | sort | tail -1`（当前最大 `migration_202611300005.dart`）；也用它确认迁移总数（当前 18）。样板 `migration_202608090000.dart`（features 种子，即下面的示例）：
+`lib/infrastructure/database/migration/migration_YYYYMMDDHHMM.dart`，时间戳**严格大于**现有最大。确认方式：`ls lib/infrastructure/database/migration/ | sort | tail -1`（当前最大 `migration_202612030000.dart`）；也用它确认迁移总数（当前 19）。样板 `migration_202608090000.dart`（features 种子，即下面的示例）：
 
 ```dart
 import 'package:foxy/infrastructure/database/migration_runner.dart';
@@ -356,7 +356,7 @@ class Migration202609030000 implements Migration {
         'category': 'database',        // 'database' 或 'dbc'(DBC 相关表用 'dbc')
         'is_pinned': 0,
         'is_favorite': 0,
-        'sort_order': 28,              // 取现有最大 sort_order +1(当前 27,一批内递增)
+        'sort_order': 55,              // 取现有最大 sort_order +1(当前 54,一批内递增)
       },
     ]);
   }
@@ -373,7 +373,7 @@ class Migration202609030000 implements Migration {
 ### 8.2 注册迁移
 
 - `lib/infrastructure/database/migration_runner.dart`:import + `migrations` 列表末尾追加实例(按时间序)。
-- `packages/foxy/test/infrastructure/database/migration_runner_test.dart`：**迁移总数断言必须更新**（`hasLength(<总数>)`，当前 18；共 3 处），`containsAll` 列表加新迁移名。
+- `packages/foxy/test/infrastructure/database/migration_runner_test.dart`：**迁移总数断言必须更新**（`hasLength(<总数>)`，当前 19；共 3 处），`containsAll` 列表加新迁移名。
 
 ### 8.3 图标注册（仅当使用新 icon）
 
@@ -390,7 +390,7 @@ class Migration202609030000 implements Migration {
 1. 新建 `packages/foxy_game_definition/lib/src/xxx_constants.dart` 并加入包的公开入口(样板 `skill_line_constants.dart` — 3.3.5a 的 AcquireMethod 枚举)。
 2. 新建 `packages/foxy_game_definition/test/xxx_test.dart`,通过公开入口验证**常量取值与 AzerothCore 3.3.5 服务端一致**(样板 `talent_test.dart`、`game_object_test.dart`)。实体、仓储或 DBC 注册表相关断言留在 `packages/foxy/test/game_data/`。
 
-判定:模块的 flag/enum 在页面或仓库中被解释(如 `SkillLineConstants.skillAcquireMethodOptions` 用于 `FoxyEnumPicker`)就必须进入游戏定义包并添加测试;若字段只是**原样透传**(`int` 显示/编辑,不做语义解释),不需要。
+判定:模块的 flag/enum 在页面或仓库中被解释(如 `SkillLineConstants.skillAcquireMethodOptions` 用于 `FoxyEnumPicker`)就必须进入游戏定义包并添加测试;若字段只是**原样透传**(`int` 显示/编辑,不做语义解释),不需要。若页面中的 `FoxyEnumPicker` / `FoxyFlagPicker` 未使用 `*_view.dart` 中的编译期常量 `options`/`flags`（或为动态条件列），须在对应 Entity 字段声明 `@FoxyFieldMeaning` 并重跑 `build_runner`（由 `picker_field_requires_meaning` lint 守护）。此外，新物理表应在 `lib/constant/table_display_names.dart` 登记中文显示名（供工作台活动日志与博学者目录共用）。
 
 ✅ **验证**:在 `packages/foxy_game_definition` 跑 `dart test`;在 `packages/foxy` 跑 `flutter test test/game_data/`。
 
@@ -433,7 +433,7 @@ class Migration202609030000 implements Migration {
 单表 CRUD 不需要。跨表事务(如"创建 gossip 同时建 option"、"保存物品同步 Item.dbc")才建 UseCase:
 
 1. `lib/use_case/<module>/xxx_use_case.dart`（按模块子目录归类，注入 `DatabaseTransaction`，`CONVENTIONS.md` 说 UseCase 手写、事务合并 zone marker）。
-2. `di.dart` `_registerUseCases()` 注册 `registerFactory`。
+2. `di.dart` `_registerUseCases()` 注册 `registerLazySingleton`。
 3. 页面/VM 里经 GetIt 取用。
 
 ✅ **验证**:`flutter analyze`;行为测试(use case 有 `test/use_case/*_test.dart` 先例时照抄)。
@@ -486,20 +486,20 @@ cd packages/foxy_generator && dart test -j 1    # 只动了注解/生成器时�
 ```bash
 ls lib/entity/*_entity.g.dart | wc -l          # 162
 ls lib/repository/*_repository.g.dart | wc -l  # 162
-ls lib/view_model/*_view_model.g.dart | wc -l  # 153
-grep -c "AutoRoute(" lib/router/router.dart    # 102
-grep -cE "^  [a-zA-Z]+\\(" lib/router/router_menu.dart  # 52 (enum 成员)
-grep -c "registerFactory(" lib/di.dart         # 174
-grep -c "registerLazySingleton(" lib/di.dart   # 179
-grep -c "registerSingleton(" lib/di.dart       # 10
+ls lib/view_model/*_view_model.g.dart | wc -l  # 152
+grep -c "AutoRoute(" lib/router/router.dart    # 112
+grep -cE "^  [a-zA-Z]+\\(" lib/router/router_menu.dart  # 57 (enum 成员)
+grep -c "registerFactory(" lib/di.dart         # 164
+grep -c "registerLazySingleton(" lib/di.dart   # 195
+grep -c "registerSingleton(" lib/di.dart       # 14
 ls lib/entity/*_entity.dart | wc -l            # 166 (含手写)
-ls lib/infrastructure/database/migration/*.dart | wc -l       # 18
-ls lib/constant/*.dart | wc -l                 # 6 (DBC 注册表 + Agent 字段语义)
+ls lib/infrastructure/database/migration/*.dart | wc -l       # 19
+ls lib/constant/*.dart | wc -l                 # 12 (DBC 注册表 + 表显示名 + Agent 字段语义)
 ls ../foxy_game_definition/lib/src/*.dart | wc -l # 37 (游戏定义与基础类型)
-rg --files lib/widget -g '*.dart' | wc -l      # 按职责分目录的共用组件
+rg --files lib/widget -g '*.dart' | wc -l      # 25 (按职责分目录的共用组件)
 ```
 
-以上计数是 README 各处数字的来源;CONVENTIONS.md **不含数字** —— 只有 foxy_lint 规则增删、或约定本身变化时才需要同步更新它。
+以上计数用于核对本清单与 `doc/architecture.md` 的模块地图；`README.md` 与 `CONVENTIONS.md` **不维护易过期的模块计数** —— 只有生成器、子包、测试分类、`foxy_lint` 规则增删或约定本身变化时才需要同步更新它们。
 
 ### CHANGELOG.md + 版本
 
@@ -549,9 +549,9 @@ git commit -m "feat(game-event): add game event management module"
 ## 附录 B:易漏点速查(排查"还以为做完了")
 
 1. `migration_runner_test.dart` 的数量断言(步骤 8.2)—— 改迁移必改测试,否则 CI 红。
-2. `router.gr.dart` 没重生成 —— 路由加了但导航崩(运行时)或编译错。
+2. `router.gr.dart` / `foxy_feature_catalog.g.dart` 没重生成 —— 路由导航崩或触发 `router_menu_in_feature_catalog` lint。
 3. `foxy_feature_card.dart` 图标 map 漏加 —— dashboard 卡片显示 `circleAlert` 占位图标。
-4. README 的计数没更新 —— 生成文件数量/路由数量/注册数量/迁移数量都在 README,diff 时先 `grep -n` 数字。
+4. `FoxyLocalePicker` 委托写在页面内而非 `FoxyLocalePickerDelegates` —— 触发 `locale_picker_use_central_delegates` lint，且功能目录无法发现该 locale 表。
 5. 实体 fromJson 委托 / with mixin / part 三件套 —— 缺一个,构建期报错提示到元素(修复表见 usage.md)。
 6. 新实体忘记 `@FoxyBriefEntity()` —— 生成器报 `must declare @FoxyBriefEntity`。
 7. `_logActivity` 名称链无命中 —— 复制/删除日志只有裸 key;给实体加名称字段或覆写 `_logActivity`。

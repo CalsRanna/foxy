@@ -18,19 +18,19 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 类名 ↔ 文件名 snake_case：`XxxEntity` ↔ `xxx_entity.dart`，`XxxRepository` ↔ `xxx_repository.dart`，`XxxViewModel` ↔ `xxx_view_model.dart`；列表行 DTO 为 `BriefXxxEntity`。
 - 生成的方法名固定：`getBriefXxx` / `countXxx` / `getXxx` / `storeXxx` / `updateXxx` / `destroyXxx` / `createXxx` / `copyXxx`；过滤器类为 `XxxFilter`。
 - 手写类必须 `part 'xxx.g.dart';` + `with _XxxMixin`，实体还需保留委托工厂 `factory Xxx.fromJson(...) => _XxxMixin.fromJson(...);`（三件套缺一，构建期报错定位到元素）。
-- 生成器在 `packages/foxy_generator/build.yaml` 声明（`auto_apply: dependents`），主应用在 `packages/foxy/build.yaml` 的 `generate_for` 中限定扫描范围：`lib/entity/**_entity.dart`、`lib/repository/**_repository.dart`、`lib/view_model/**_view_model.dart`、`lib/constant/agent_field_semantics.dart`。注解类统一通过 `package:foxy_annotation/foxy_annotation.dart` 导入，放到不匹配的文件里会被**静默跳过**。
+- 生成器在 `packages/foxy_generator/build.yaml` 声明（`auto_apply: dependents`），主应用在 `packages/foxy/build.yaml` 的 `generate_for` 中限定扫描范围：`lib/entity/**_entity.dart`、`lib/router/foxy_feature_catalog.dart`、`lib/repository/**_repository.dart`、`lib/view_model/**_view_model.dart`、`lib/constant/agent_field_semantics.dart`。注解类统一通过 `package:foxy_annotation/foxy_annotation.dart` 导入，放到不匹配的文件里会被**静默跳过**。
 - 物理列名只在 `@FoxyFullField('column')` 出现一次，其余从 Entity 派生。
 
 手写支撑代码按职责放置：
 
-- `entity/` 放数据库表实体、列表 DTO 与键；跨层数据协议放 `model/`，包括 DBC 本地化、字段配置、选择器数据、任务进度。`constant/` 保留应用的 DBC 表映射与多语言字段注册，`exception/` 放业务异常。
+- `entity/` 放数据库表实体、列表 DTO 与键；跨层数据协议放 `model/`，包括 DBC 本地化、字段配置、选择器数据、主题字体、任务进度。`constant/` 保留应用的 DBC 表映射、多语言字段注册、共享表中文显示名（`TableDisplayNames`）以及 Agent 字段语义注册表（含各模块条件字段语义），`exception/` 放业务异常。
 - `view_model/` 管理页面状态、输入校验和分页；字段控制器、数字解析与格式化放 `view_model/form/`，手写工作流、共用状态与展示模型放 `view_model/workflow/`。这些代码不依赖 `page/`、`widget/` 或路由。
 - `foxy_widget` 放项目共用的布局、表格、分页、表单布局、上下文菜单、错误提示与游戏图标显示，应用通过 `package:foxy_widget/foxy_widget.dart` 使用，禁止跨包导入其 `src/`。组件不引用应用实体、仓储、路由或全局状态；游戏图标通过 `foxy_game_file` 获取路径规则。`FoxyBlpDecoder` 及解码结果、异常类型属于图片 Provider 的内部实现，不从公共入口导出。
 - `foxy_widget` 的 Dart 文件名以 `foxy_` 开头，类名以 `Foxy` 开头；私有类使用 `_Foxy` 前缀，测试文件和测试辅助类遵守同样约定。
 - `foxy_game_definition` 是纯 Dart 游戏定义包，放枚举、标志位、数值范围和动态参数元数据，以及 `FlagItem`、`IntegerFieldSpec` 等基础类型；实现平铺在 `lib/src/`。不依赖 Flutter、其他 Foxy 包、数据库或应用状态。入口为 `package:foxy_game_definition/foxy_game_definition.dart`，禁止跨包导入 `src/`。组件渲染和引用对象查询由应用负责；DBC 表映射、多语言字段注册及本地化模型留在 `foxy`。
 - `foxy_game_file` 是纯 Dart 包，放 DBC 文件读取、写入、头校验、复制替换，MPQ 读取、打包、图标提取及路径规则；实现平铺在 `lib/src/`。不依赖 Flutter、`foxy_widget`、应用配置、数据库、仓储、路由或状态。入口为 `package:foxy_game_file/foxy_game_file.dart`，禁止跨包导入 `src/`。DBC 记录保留原文件行索引；数据库表映射、SQL、暂存表切换和任务编排由 `foxy` 负责。BLP 解码与显示由 `foxy_widget` 负责。
-- `foxy_agent` 是纯 Dart 包，放 Responses 流式客户端、会话状态与内置只读工具；入口为 `package:foxy_agent/foxy_agent.dart`，禁止跨包导入 `src/`。应用侧的 MySQL 只读数据源、表目录及语义查询放 `use_case/agent/`，会话存储放 `infrastructure/agent/`，对话界面放 `page/agent/`，字段语义注册表放 `constant/agent_field_semantics.dart`。
-- 应用的 `widget/` 保留依赖字段控制器、业务或平台服务的组件，按 `form/`、`picker/`、`dialog/`、`directory/`、`update/`、`window/`、`feature/` 归类；`widget/table/` 保留页面的 badge 折叠布局计算；业务仓储到选择器的适配集中在 `widget/picker/delegate/`（其中 `foxy_locale_picker_delegates.dart` 豁免调用 `use_case/locale/apply_database_locale_changes_use_case.dart` 协调事务与活动日志），选择器的数据协议放 `model/`。
+- `foxy_agent` 是纯 Dart 包，放 Responses 流式客户端、会话状态与内置只读工具；入口为 `package:foxy_agent/foxy_agent.dart`，禁止跨包导入 `src/`。应用侧的 MySQL 只读数据源与表目录放 `use_case/agent/`，会话存储放 `infrastructure/agent/`，对话界面放 `page/agent/`，字段语义注册表放 `constant/agent_field_semantics.dart`，生成式模块功能目录及界面指引/表覆盖工具（`find_foxy_feature`、`list_foxy_table_coverage`）放 `router/`。
+- 应用的 `widget/` 保留依赖字段控制器、业务或平台服务的组件，按 `form/`、`picker/`、`dialog/`、`directory/`、`update/`、`window/`、`feature/` 归类；`widget/table/` 保留共享提示横幅与 badge 折叠布局计算；业务仓储到选择器的适配集中在 `widget/picker/delegate/`（其中 `foxy_locale_picker_delegates.dart` 豁免调用 `use_case/locale/apply_database_locale_changes_use_case.dart` 协调事务与活动日志，且页面层 `FoxyLocalePicker` 必须统一引用该处委托以便功能目录生成器发现可编辑 locale 表），选择器的数据协议放 `model/`。
 - 只服务一个页面模块的组件和显示辅助函数放 `page/<module>/`；仪表盘卡片放 `page/dashboard/component/`，首次引导与启动提醒放 `page/scaffold/`。应用主题与路由外壳 `FoxyApp` 和 `main.dart` 同处 `lib/` 根目录，显示配色放 `theme/`。
 - `infrastructure/` 放数据库、文件与平台服务；数据库连接、事务和迁移统一放 `infrastructure/database/`，DBC 与 MPQ worker 分别放 `infrastructure/dbc/`、`infrastructure/mpq/`。
 - `infrastructure/` 不依赖仓储或业务流程；组合仓储的 DBC 导出注册表与查询偏好放 `repository/`，技术日志输出留在 `infrastructure/logging/`。
@@ -54,7 +54,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 规则同时由自身测试（`packages/foxy_lint/test/`，官方 `analyzer_testing` 框架）端到端保证。
 - 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 8 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。极少数合法例外在目标代码行就地使用 `// ignore: foxy_lint/<rule>` 并附英文原因说明。
 
-已启用的 41 条原子规则：
+已启用的 45 条原子规则：
 
 | 规则 | 含义 |
 | --- | --- |
@@ -73,6 +73,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `foxy_widget_naming` | `foxy_widget` 文件名须以 `foxy_` 开头，公开类以 `Foxy` 开头、私有类以 `_Foxy` 开头 |
 | `layer_dependency_boundary` | 强制 `foxy/lib/<layer>/` 13 层依赖边界（含 `entity/` 与 `model/` 禁 Flutter/UI、`use_case/` 禁 `signals`、`foxy_widget` 边界） |
 | `list_page_use_standard_layout` | `*_list_page.dart` 必须使用 `FoxyListPageLayout` 与 `FoxyTableSection`，`FoxyDataTable` 必传 `pinnedRowCount: 1`/`loading`/`queryVersion`，筛选栏均为带 `onSubmitted` 的 `FoxyStringInput` |
+| `locale_picker_use_central_delegates` | 页面层的 `FoxyLocalePicker` 必须使用 `FoxyLocalePickerDelegates` 集中注册的委托，禁止就地实例化（供功能目录生成器自动发现全部可编辑 locale 表） |
 | `max_form_item_label_width` | `FoxyFormItem` 的 `label` 宽度不超过 6 个汉字（12 单位） |
 | `min_table_column_width` | 表格列宽至少 120（含整数与浮点字面量） |
 | `no_bare_shad_dialog` | 业务代码禁止直接实例化裸 `ShadDialog`（统一使用 `FoxyDialog` / `FoxyFormDialog`） |
@@ -86,10 +87,13 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `no_readonly_in_view` | View 文件禁止 `readOnly: true`（字段一律可编辑） |
 | `no_redundant_dialog_width_constraint` | 含 `FoxyFormDialog` 的页面禁止再套冗余 `ConstrainedBox(maxWidth: ...)` |
 | `no_sized_box_spacing` | 禁止使用无 `child:` 的单轴数字 `SizedBox` 做元素间距（改用 `spacing:` / `runSpacing:`） |
+| `picker_field_requires_meaning` | 绑定到 Entity 字段的 `FoxyEnumPicker` / `FoxyFlagPicker` 若未在 `*_view.dart` 中使用编译期常量 `options`/`flags`，必须在 Entity 字段上声明 `@FoxyFieldMeaning` |
 | `repository_no_save` | Repository 不得暴露裸 `save*`，改用生成的 store/update/destroy |
 | `repository_no_transaction` | Repository 禁止引用 `DatabaseTransaction` 或调用 `.transaction(...)` |
+| `router_menu_in_feature_catalog` | `RouterMenu` 中除壳页面外的每个数据模块项必须存在于生成的 `FoxyFeatureCatalog.modules` 中 |
 | `router_menu_unique_icons` | `RouterMenu` 枚举各项的侧边栏 `icon` 必须互不重复 |
 | `shad_button_use_enabled` | `ShadButton` 禁用必须使用 `enabled:`，禁止 `onPressed: cond ? null : ...` |
+| `shortcut_use_registry` | `page/` 与 `widget/` 中的键盘快捷键必须统一登记在 `FoxyShortcut`，禁止直接实例化 `SingleActivator` |
 | `standard_input_placeholder` | 列表页筛选框 `placeholder` 必须为 `中文（column）` 格式，详情/子表表单 `placeholder` 必须为非空英文列名 |
 | `subtable_use_standard_section` | 含 `FoxyDataTable` 的子表视图必须使用 `FoxyTableSection(card: false)` + `pinnedRowCount: 1`/`loading`/`queryVersion` 且禁 `shrinkWrap: true` |
 | `table_standard_confirm_copy` | 列表/子表删除与复制确认框必须使用标准描述文案 |
@@ -127,7 +131,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
     - 圆角 2 档：`FoxyRadius.sm`（`4`，复选框、进度条、徽章、快捷键、分页格、图标裁剪）、`FoxyRadius.md`（`8`，输入框、按钮、表格、内嵌面板、侧栏项、卡片 `ShadCardTheme`；仅 `FoxyTab` 2px 下划线指示条就地豁免）。
     - 图标 2 档：`FoxyIconSize.sm`（`14`，紧凑/内嵌图标）、`FoxyIconSize.md`（`16`，标准图标）；Hero 装饰图标按需就地豁免。
     - 语义色统一归口 `FoxyTheme`（`successAccent` / `infoAccent` / `warningAccent` / `destructiveAccent` / `dbcAccent` / `neutralAccent` 及对应 `*Of(context)` / `*For(brightness)` 方法），页面不得手写亮暗色分支。
-    - 快捷键芯片统一使用 `FoxyKbd`（`foxy_widget`）。
+    - 快捷键芯片统一使用 `FoxyKbd`（`foxy_widget`）；应用键盘快捷键统一登记在 `lib/router/foxy_shortcut.dart` 的 `FoxyShortcut` 中（供实际绑定、工作台快捷键指南与博学者指引共享，由 lint `shortcut_use_registry` 守护）。
   - **空态文案**：列表/表格统一"暂无数据"（`FoxyDataTable` 内置）；其他场景按语境自定，不必强行统一。
   - **控件映射**：数字 → `FoxyNumberInput`；文本 → `FoxyStringInput`；可空 → `FoxyNullableStringInput`；枚举 → `FoxyEnumPicker`（title 必填，placeholder 传字符串）；位标志 → `FoxyFlagPicker`；引用 → `FoxyEntityPicker`；本地化 → `FoxyLocalePicker`。详情表单 `placeholder` 一律英文列名，列表页筛选框统一使用 `中文（column）` 格式（由 lint `standard_input_placeholder` 守护）。
   - **枚举字段**：控制器用 `EnumFieldController<T>`，生成器注解用 `enums`；动态整数枚举用 `IntegerEnumFieldSpec<R>`、`IntegerFieldEditor.enumValue` 和 `IntFieldControllerGroup.enumController`。Enum 表示有限候选值，支持 `int` / `String`，不要求 Dart `enum` 类型。选择器只在确认或双击时写回，取消保留原值；控制器的空值与 fallback 规则见 [字段控制器说明](doc/codegen/usage.md#枚举字段与动态编辑器)。
@@ -148,7 +152,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - **依赖装配全部显式**：`lib/di.dart` 用 get_it 显式注册（无服务定位器魔法），生命周期划分统一遵循：Repository 与 UseCase 一律 `registerLazySingleton`；跨页面共享状态与全部导入/导出/图标提取工作流 ViewModel 注册为 `registerSingleton`（页面 `dispose()` 不得销毁全局单例 VM）；页面级交互 ViewModel（列表/详情/子表/对话/仪表盘等）注册为 `registerFactory`。
 - **活动日志**：编辑入口按一次用户操作收集记录变更。在事务中锁定更新前的记录，写入后读回并比较实际变化的列。提交后经 `EventBus` 发布 `EntityWrittenEvent`，由 `ActivityLogListener` 尽力落库。`foxy.activity_log.details` 保存 JSON 文本，包括记录的完整主键与字段旧值、新值。没有实际变化的更新跳过日志。
 - **事务**：跨表用例用 `DatabaseTransaction.execute()`（`lib/infrastructure/database/database_transaction.dart`）；嵌套调用经 zone marker **合并**为同一事务（laconic_mysql 每次 `transaction()` 都新开连接，嵌套会独立提交）。Repository 从不协调事务。
-- **本地化**：`RepositoryMixin.localeEnabled` 控制 zhCN JOIN 开关；`@FoxyBriefField.text` 标记 locale 展示名列；DBC 宽表用 `DbcLocaleRepositoryMixin` + `DbcLocaleFields`（16 语言）。
+- **本地化**：`RepositoryMixin.localeEnabled` 控制 zhCN JOIN 开关；`@FoxyBriefField.text` 标记 locale 展示名列；DBC 宽表用 `DbcLocaleRepositoryMixin` + `DbcLocaleFields`（16 语言）。页面层 `FoxyLocalePicker` 的委托统一登记在 `FoxyLocalePickerDelegates`（由 lint `locale_picker_use_central_delegates` 守护）。
 - **游戏语义知识**（flags、enums、动态参数定义）集中在 `foxy_game_definition`；应用的 DBC schema 与数据库表映射、locale 字段注册集中在 `foxy/lib/constant/`，不得散落在页面里。
 
 ## 8. 测试

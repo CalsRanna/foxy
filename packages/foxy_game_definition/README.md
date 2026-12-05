@@ -7,7 +7,7 @@ Foxy 的纯 Dart 游戏定义包，集中维护 AzerothCore / 3.3.5a 游戏枚�
 统一通过 `package:foxy_game_definition/foxy_game_definition.dart` 使用，不跨包导入 `src/`。实现文件平铺在 `lib/src/`。
 
 - 物品、生物、任务、法术、角色初始数据等枚举、标志位与数值定义。
-- Condition、SmartScript、GameObject 参数的含义、选项和引用类型。
+- Condition、SmartScript、GameObject、Disable 参数的含义、选项和引用类型。
 - `FlagItem`：位值、标签、分组以及掩码标签展开。
 - `IntegerFieldSpec<R>` 及其子类型：数字、枚举、位掩码和引用参数的描述。
 

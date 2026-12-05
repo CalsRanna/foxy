@@ -12,6 +12,7 @@
 | `@FoxyBriefField` | Entity class / 字段 | class 上:声明 Brief 投影字段(带类型与默认值);字段上:无参形式标记该物理字段进 Brief |
 | `@FoxyFullEntity(~~table~~)` | Entity class | 声明全量实体;`table:` 省略时推导为 `snake_case(类名去 Entity)`(`CreatureLootTemplateEntity` → `creature_loot_template`)。DBC 表(`foxy.dbc_*`)、复数表名(`conditions`)、拼写差异表(`trainer_spell`)显式声明 |
 | `@FoxyFullField(name, key)` | Entity 字段 | 声明物理列名;`key: true` 标记主键(列名推导为阶段 2) |
+| `@FoxyFieldMeaning` | Entity 字段 | 声明物理列的机器可读语义（`.enumValues` / `.flags` / `.reference` / `.conditional`），由 `FoxySemanticsGenerator` 聚合供博学者解释字段含义；非编译期常量 picker 与动态条件列必须声明 |
 | `@FoxyRepository(~~entity~~, linkKey)` | Repository class | `entity:` 省略时推导为 `类名去 Repository + Entity`;`linkKey` 声明关联键后生成子表形态(不可推导,必须显式) |
 | `@FoxyFilter` | Repository class | 声明列表筛选字段(单事实来源) |
 | `@FoxyListViewModel(~~entity, repository~~)` | List ViewModel | entity/repository 都从类名推导(`XxxListViewModel` → `XxxEntity` / `XxxRepository`) |
@@ -206,7 +207,7 @@ class CreatureTemplateAddonLinkedDetailViewModel
   - `Form._logActivity` / `List._logActivity`(已有默认 EventBus 活动日志实现,可定制 entityName);
   - `List._refresh` 内部整体可覆写(不常见);
 - **别名列 / Brief 别名字段必须手写查询方法**:filter 用别名列(`@FoxyFilter.text('name', column: 'it.name')`)或实体有类级 `@FoxyBriefField.*` 别名字段时,count/getBrief 需要 JOIN,生成器无法表达——**必须**在 Repository 里手写 `countXxxs` / `getBriefXxxs`(否则构建期报错)。表名仍引用生成的 `_table`:`laconic.table('$_table as ct')`;
-- **给 Repository 混入 `DbcLocaleRepositoryMixin` 并声明 `dbcLocaleTableName`**:生成器检测到后生成 `get*Locales` / `save*Locales` 委托;
+- **给 Repository 混入 `DbcLocaleRepositoryMixin` 并声明 `dbcLocaleTableName`**:生成器检测到后生成 `get*Locales` / `update*Locales` 委托;
 - **保持手写方法不进生成范围**:Repository 里没被 `@FoxyRepository` 覆盖的私有方法照常可用(如 `CurrencyTypeRepository._applyLocaleFilter` / `_getNextId`)。
 
 ### 单整数主键写入结果

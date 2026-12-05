@@ -26,7 +26,7 @@
 
 以「新增 `@FoxyCalendarViewModel`」为例,四步:
 
-### a. 注解类(如 `form_annotations.dart` 或新建文件)
+### a. 注解类(如 `view_model_annotations.dart` 或新建文件)
 
 ```dart
 @Target({TargetKind.classType})
@@ -77,7 +77,7 @@ final class FoxyCalendarViewModelGenerator
   }) : super(inPackage: 'foxy_annotation');
   @override
   TypeChecker get typeChecker => const TypeChecker.fromUrl(
-    'package:foxy_annotation/form_annotations.dart#'
+    'package:foxy_annotation/src/view_model_annotations.dart#'
     'FoxyCalendarViewModel',
   );
   @override
@@ -96,6 +96,7 @@ Builder foxyViewModelBuilder(BuilderOptions options) {
   return SharedPartBuilder(
     [
       const FoxyCalendarViewModelGenerator(),  // 按类名排序插入
+      const FoxyDetailViewModelGenerator(),
       const FoxyLinkedDetailViewModelGenerator(),
       // ...
     ],

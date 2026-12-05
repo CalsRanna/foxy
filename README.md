@@ -5,14 +5,14 @@ Foxy 是面向 AzerothCore（WoW 3.3.5）的桌面数据库编辑器，支持编
 ## 功能特性
 
 - **数据表管理**。编辑生物、物品、任务、法术、游戏对象、对话菜单、SmartAI、掉落模板、条件及 DBC 数据。支持分页筛选、详情表单、关联子表、复制、删除和复合主键。
-- **博学者**。在世界库、角色库、认证库和 Foxy 库中执行只读查询，支持筛选、排序、分页、分组统计、字段语义查询和关联记录展开。
+- **博学者**。在世界库、角色库、认证库和 Foxy 库中执行只读查询，支持筛选、排序、分页、分组统计、字段语义查询（含动态条件列分支解释）、关联记录展开，以及 Foxy 界面入口指引（`find_foxy_feature`）和各库表覆盖统计（`list_foxy_table_coverage`）。
 - **中文本地化**。可在「设置 → 编辑偏好」启用「使用独立本地化表」，优先展示 `*_locale` 表中的文本，也可编辑 DBC 的 16 语言字段。
 - **DBC 同步与 MPQ 导出**。后台 isolate 执行 DBC 导入与导出，支持进度、取消和完整性校验。可把导出的 DBC 打包为 MPQ 补丁。
 - **图标提取**。从客户端 MPQ 归档提取 BLP 图标，支持 DXT1、DXT3、DXT5 解码、本地缓存和内存 LRU 缓存。
 - **活动日志**。创建、更新、删除和复制操作记录到 `foxy.activity_log`，可在工作台查看最近动态。
 - **Windows 便携版更新**。支持检查新版本、取消下载、SHA-256 校验和重启后替换程序。
 - **首次引导**。连接数据库后，可按需配置客户端和服务端目录。点击「进入应用」后，Foxy 会按已配置的目录检查并导入 DBC 或提取图标。跳过的项目可在设置中补做。
-- **桌面操作**。支持窗口尺寸记忆、右键菜单和面包屑导航。在应用内按 `⌘⇧E`（macOS）或 `Ctrl+Shift+E`（Windows/Linux）可打开一键导出 DBC + MPQ 对话框。
+- **桌面操作**。支持外观主题与系统界面字体切换、窗口尺寸记忆、右键菜单和面包屑导航。快捷键统一注册在 `FoxyShortcut`，常用包括快速跳转 `⌘K`/`Ctrl+K`、保存表单 `⌘S`/`Ctrl+S`、展开/收起侧栏 `⌘B`/`Ctrl+B`、打开设置 `⌘,`/`Ctrl+,`，以及一键导出 DBC + MPQ `⌘⇧E`/`Ctrl+Shift+E`。
 
 ## 技术栈
 
@@ -44,14 +44,15 @@ foxy/
 │   ├── foxy_generator/       # source_gen 代码生成器(读注解,产出 .g.dart)
 │   ├── foxy_lint/            # 项目专属 analyzer 插件
 │   └── foxy_widget/          # Flutter 共用组件、游戏图标显示及其测试
-├── doc/codegen/              # 代码生成系统文档
+├── doc/                      # 架构图、模块开发清单与代码生成系统文档
+├── check.sh                  # 本地全量检查脚本（排序成员、格式化、分析与测试）
 ├── compose.yaml              # 本地 MySQL、AzerothCore 数据与 DBC 初始化
 └── pubspec.yaml              # workspace 根
 ```
 
 ## 架构概览
 
-核心设计：**注解声明 + 代码生成**。手写代码只通过 `@Foxy*` 注解声明「表是什么」，机械样板（列表行 DTO、完整实体、仓库 CRUD、表单控制器、ViewModel 信号与 Agent 字段语义注册表）由四个 build_runner builder 生成到 `.g.dart` part 文件，手写类通过 `with` 混入生成的 mixin。
+核心设计：**注解声明 + 代码生成**。手写代码只通过 `@Foxy*` 注解声明「表是什么」，机械样板（列表行 DTO、完整实体、仓库 CRUD、表单控制器、ViewModel 信号、Agent 字段语义注册表与模块功能目录）由五个 build_runner builder 生成到 `.g.dart` part 文件，手写类通过 `with` 混入生成的 mixin 或直接消费生成的注册表。
 
 ```
 Page (SignalBuilder 订阅) ──► ViewModel (signals + 表单控制器) ──► UseCase / Repository ──► MySQL
@@ -67,13 +68,13 @@ Page (SignalBuilder 订阅) ──► ViewModel (signals + 表单控制器) ─�
 
 ```text
 packages/foxy/lib/
-├── constant/                # 应用的 DBC 表映射与多语言字段注册
+├── constant/                # DBC 表映射、多语言字段注册、表显示名与 Agent 字段语义
 ├── entity/                  # 表实体、列表 DTO 与键类型
-├── model/                   # 助手会话、DBC、本地化、选择器协议与工作进度
+├── model/                   # 助手会话、DBC、本地化、选择器协议、主题字体与工作进度
 ├── exception/               # 业务异常与错误文案映射
 ├── repository/              # 数据读写、查询偏好、DBC 导出仓储注册表
 ├── use_case/<module>/       # 跨表、活动日志及导入导出业务流程
-├── infrastructure/         # 数据库、文件、配置、平台服务
+├── infrastructure/         # 数据库、文件、配置、字体、更新、窗口等平台服务
 │   ├── agent/              # 助手会话存储
 │   ├── database/migration/ # 数据库迁移,与连接、事务、迁移 runner 放在同一层
 │   ├── dbc/                # DBC 数据库同步与导入导出 worker
@@ -89,8 +90,8 @@ packages/foxy/lib/
 │   ├── scaffold/           # 主外壳、首次引导与目录/DBC 提醒
 │   └── setting/            # 设置页面、导入导出弹窗及其表格组件
 ├── widget/                 # 依赖业务、应用状态或平台服务的跨页面组件
-│   ├── form/               # 依赖字段控制器的输入组件
-│   ├── table/              # 应用页面的 badge 折叠布局计算
+│   ├── form/               # 依赖字段控制器的输入组件、详情页壳与表单作用域
+│   ├── table/              # 表格共享提示横幅与 badge 折叠布局计算
 │   ├── picker/             # 通用选择器
 │   │   ├── delegate/       # 业务仓储到选择器的适配
 │   │   └── locale/         # 本地化选择器与编辑器
@@ -98,8 +99,8 @@ packages/foxy/lib/
 │   ├── directory/          # 设置页与首次引导共用的目录配置组件
 │   ├── update/             # 设置页与仪表盘共用的更新弹窗
 │   └── window|feature/      # 窗口按钮与模块卡片
-├── theme/                  # 显示配色
-├── router/                 # 路由与导航
+├── theme/                  # 显示配色与字体应用
+├── router/                 # 路由导航、快捷键注册表、生成式功能目录与 Agent 导航工具
 ├── di.dart                 # 依赖装配
 ├── foxy_app.dart           # 应用主题与路由外壳
 └── main.dart               # 应用入口
@@ -107,13 +108,13 @@ packages/foxy/lib/
 
 生成式 Entity、Repository、ViewModel 的文件路径由生成器推导,继续保留在各自层的根目录。页面专用组件随实际使用模块放置;跨页面组件按职责归入 `widget/`;共享数据协议归 `model/`。基础设施不依赖业务仓储或页面层,活动日志记录策略在 `use_case/activity_log/` 中装配。新增文件的具体规则见 `CONVENTIONS.md`。
 
-布局、表格、分页、表单布局、上下文菜单、错误提示和游戏图标显示位于 `packages/foxy_widget/lib/src/`,应用统一通过 `package:foxy_widget/foxy_widget.dart` 使用。该包依赖 Flutter、`shadcn_ui`、`path` 和 `foxy_game_file`,不引用 `foxy` 的实体、仓储、路由或应用状态;应用页面的 badge 折叠布局计算留在应用包。`FoxyBlpIconProvider`、`FoxyGameAssetIcon` 和 `FoxyIconText` 是公开显示接口;`FoxyBlpDecoder` 及解码结果、异常类型是包内实现,不从公共入口导出。
+布局、表格、分页、表单布局、上下文菜单、视觉设计 Token（字号/间距/圆角/图标尺寸）、快捷键芯片和游戏图标显示位于 `packages/foxy_widget/lib/src/`,应用统一通过 `package:foxy_widget/foxy_widget.dart` 使用。该包依赖 Flutter、`shadcn_ui`、`path` 和 `foxy_game_file`,不引用 `foxy` 的实体、仓储、路由或应用状态;应用页面的 badge 折叠布局计算与共享提示横幅留在应用包。`FoxyBlpIconProvider`、`FoxyGameAssetIcon` 和 `FoxyIconText` 是公开显示接口;`FoxyBlpDecoder` 及解码结果、异常类型是包内实现,不从公共入口导出。
 
-游戏枚举、标志位、数值范围,以及 Condition、SmartScript、GameObject 的参数定义位于纯 Dart 包 `packages/foxy_game_definition/`,通过 `package:foxy_game_definition/foxy_game_definition.dart` 使用。`FlagItem` 和 `IntegerFieldSpec` 随定义放在该包,不依赖 Flutter 或运行时第三方库。主应用负责组件渲染和引用对象查询;DBC 表映射 `DbcDefinitions`、多语言字段注册 `DbcLocaleFields` 及本地化模型留在应用包。
+游戏枚举、标志位、数值范围,以及 Condition、SmartScript、GameObject、Disable 的参数定义位于纯 Dart 包 `packages/foxy_game_definition/`,通过 `package:foxy_game_definition/foxy_game_definition.dart` 使用。`FlagItem` 和 `IntegerFieldSpec` 随定义放在该包,不依赖 Flutter 或运行时第三方库。主应用负责组件渲染和引用对象查询;DBC 表映射 `DbcDefinitions`、多语言字段注册 `DbcLocaleFields`、共享表显示名 `TableDisplayNames` 及本地化模型留在应用包。
 
 DBC 文件读取、写入、头校验、复制替换,以及 MPQ 读取、打包、图标提取和路径规则位于纯 Dart 包 `packages/foxy_game_file/`,通过 `package:foxy_game_file/foxy_game_file.dart` 使用。依赖方向为 `foxy → foxy_widget → foxy_game_file`,主应用也可直接使用文件包。`DbcFileReader` 返回字段值与原文件行索引,`DbcFileWriter` 接收 schema 与记录,`MpqFilePacker` 打包已有 DBC 文件。数据库查询、SQL 拼接、暂存表切换、表映射、配置和任务编排留在 `foxy`。文件包不依赖 Flutter 或数据库;提取的 BLP 原始文件由 `foxy_widget` 解码显示。
 
-`foxy_agent` 提供 Responses 流式客户端、会话状态和只读工具。应用在 `use_case/agent/` 实现 MySQL 查询、表和字段目录及字段语义，并在 `infrastructure/agent/` 保存会话。协议与工具接口见 [foxy_agent 文档](packages/foxy_agent/README.md)。
+`foxy_agent` 提供 Responses 流式客户端、会话状态和只读工具。应用在 `use_case/agent/` 实现 MySQL 查询、表和字段目录，在 `constant/` 维护字段语义注册表（含动态条件列语义），在 `router/` 提供生成式功能目录与 `find_foxy_feature` / `list_foxy_table_coverage` 工具，并在 `infrastructure/agent/` 保存会话。协议与工具接口见 [foxy_agent 文档](packages/foxy_agent/README.md)。
 
 ## 快速开始
 
@@ -214,7 +215,7 @@ client_setup_skipped: true
 
 ## 测试
 
-在 `packages/foxy` 中运行 `flutter analyze` 和 `flutter test`。应用测试按被测职责和跨模块行为组织。
+在仓库根目录可运行 `./check.sh` 一次性执行成员排序、格式化、工作区 `dart analyze` 与全部分包测试；也可在 `packages/foxy` 中单独运行 `flutter analyze` 和 `flutter test`。应用测试按被测职责和跨模块行为组织。
 
 - **game_data 测试**(`test/game_data/`):实体、仓储和 DBC 表映射对游戏定义的使用,纯内存运行。
 - **database_editing 测试**(`test/database_editing/`):复合主键值语义、编辑流程、查询构建行为,纯内存运行。
@@ -248,6 +249,7 @@ client_setup_skipped: true
 ## 文档
 
 - [CONVENTIONS.md](CONVENTIONS.md) — 项目硬性约定(命名、代码生成铁律、lint、错误处理、UI、数据库、测试)
+- [doc/architecture.md](doc/architecture.md) — 架构图（系统总览、包依赖、应用内分层、代码生成流水线、运行时数据流、模块地图与基础设施）
 - [doc/codegen/README.md](doc/codegen/README.md) — 代码生成系统架构
 - [doc/codegen/usage.md](doc/codegen/usage.md) — 模块开发指南
 - [doc/codegen/generators.md](doc/codegen/generators.md) — 生成器实现详解

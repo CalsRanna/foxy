@@ -1,6 +1,6 @@
 # Foxy 代码生成系统
 
-Foxy 用 **「注解声明 + 代码生成 + 显式覆写」** 支撑 160 余张数据库表的 CRUD 与字段语义层：手写层只声明「是什么」（注解），机械样板由生成器产出（Entity 值语义、Repository 查询层、ViewModel 表单控制器与行为骨架、Agent 字段语义注册表），生成默认覆盖不了的场景在业务类里显式 `@override`。
+Foxy 用 **「注解声明 + 代码生成 + 显式覆写」** 支撑 160 余张数据库表的 CRUD、字段语义层与模块功能目录：手写层只声明「是什么」（注解），机械样板由生成器产出（Entity 值语义、Repository 查询层、ViewModel 表单控制器与行为骨架、Agent 字段语义注册表、模块功能目录），生成默认覆盖不了的场景在业务类里显式 `@override`。
 
 本文档面向**想理解、扩展或维护生成器本身**的开发者,而不是使用生成器的业务开发者。业务侧使用方式见 [使用指南](usage.md)。
 
@@ -33,47 +33,54 @@ packages/foxy_annotation/lib/
     └── view_model_annotations.dart  # ViewModel 层注解（@FoxyDetailViewModel / @FoxyLinkedDetailViewModel / @FoxyLinkedListViewModel / @FoxyListViewModel）
 
 packages/foxy_generator/
-├── build.yaml                       # 4 个 Builder 声明（auto_apply: dependents）
+├── build.yaml                         # 5 个 Builder 声明（auto_apply: dependents）
 └── lib/
-    ├── builder.dart                 # build_runner Builder 入口（SharedPartBuilder）
+    ├── builder.dart                   # build_runner Builder 入口（SharedPartBuilder）
     └── src/
-    ├── entity_reader.dart       # 读取注解 + 校验 → EntityGenerationModel
-    ├── entity_model.dart        # Entity 生成模型
-    ├── entity_validator.dart    # Entity 模型级校验
-    ├── entity_emitter.dart      # Entity 生成器
-    ├── repository_reader.dart   # 读取注解 + 校验 → RepositoryGenerationModel
-    ├── repository_model.dart    # Repository 生成模型
-    ├── repository_emitter.dart  # Repository 生成器
-    ├── repository_filter_*.dart # Filter 类（reader/model/emitter/generator）
-    ├── form_reader.dart         # 读取注解 + 校验 → FormGenerationModel
-    ├── form_model.dart          # Form 生成模型
-    ├── form_emitter.dart        # Form 生成器
-    ├── list_*.dart              # List ViewModel（reader/model/emitter/generator）
-    ├── linked_list_*.dart       # Linked List ViewModel（reader/model/emitter/generator）
-    ├── linked_detail_*.dart     # Linked Detail ViewModel（reader/model/emitter/generator）
-    ├── semantics_generator.dart # Agent 字段语义注册表聚合生成器
-    ├── *_generator.dart         # source_gen Generator 子类（注解 → 生成）
-    ├── naming.dart              # toSnakeCase / pluralize 命名工具
-    └── dart_literal.dart        # 常量 → Dart 字面量工具
+        ├── convention.dart            # 命名与路径约定推导
+        ├── dart_literal.dart          # 常量 → Dart 字面量工具
+        ├── detail_view_model_generator.dart # Detail ViewModel 生成器入口
+        ├── entity_reader.dart         # 读取注解 + 校验 → EntityGenerationModel
+        ├── entity_model.dart          # Entity 生成模型
+        ├── entity_resolver.dart       # 按约定路径解析实体/仓库 ClassElement
+        ├── entity_validator.dart      # Entity 模型级校验
+        ├── entity_emitter.dart        # Entity 生成器
+        ├── feature_catalog_generator.dart # 模块功能目录聚合生成器（AST 语法扫描）
+        ├── repository_reader.dart     # 读取注解 + 校验 → RepositoryGenerationModel
+        ├── repository_model.dart      # Repository 生成模型
+        ├── repository_emitter.dart    # Repository 生成器
+        ├── repository_filter_*.dart   # Filter 类（reader/model/emitter/generator）
+        ├── form_reader.dart           # 读取注解 + 校验 → FormGenerationModel
+        ├── form_model.dart            # Form 生成模型
+        ├── form_emitter.dart          # Form 生成器
+        ├── list_*.dart                # List ViewModel（reader/model/emitter/generator）
+        ├── linked_list_*.dart         # Linked List ViewModel（reader/model/emitter/generator）
+        ├── linked_detail_*.dart       # Linked Detail ViewModel（reader/model/emitter/generator）
+        ├── log_activity_hook.dart     # 活动日志事件发布代码片段共享生成
+        ├── semantics_generator.dart   # Agent 字段语义注册表聚合生成器
+        ├── source_shape.dart          # 基于 AST 的手写源码结构校验助手
+        ├── *_generator.dart           # source_gen Generator 子类（注解 → 生成）
+        └── naming.dart                # toSnakeCase / pluralize 命名工具
 ```
 
 ## 核心架构
 
-### 四组 Builder，一条流水线
+### 五组 Builder，一条流水线
 
-`builder.dart` 用 `SharedPartBuilder` 注册 4 组 Builder，每组对应一个生成「part」文件（`.g.dart`），由 `build.yaml` 限定输入范围：
+`builder.dart` 用 `SharedPartBuilder` 注册 5 组 Builder，每组对应一个生成「part」文件（`.g.dart`），由 `build.yaml` 限定输入范围：
 
 | Builder | 生成器（按名排序） | 输入范围 | 输出 |
 | --- | --- | --- | --- |
 | `foxy_entity` | `FoxyEntityGenerator` | `lib/entity/**_entity.dart` | `*.g.dart`（Brief/Key/Full mixin） |
-| `foxy_repository` | `FoxyFilterGenerator`, `FoxyRepositoryGenerator` | `lib/repository/**_repository.dart` | `*.g.dart`（Filter 类 + Repository mixin） |
-| `foxy_view_model` | `FoxyLinkedDetailViewModelGenerator`, `FoxyLinkedListViewModelGenerator`, `FoxyListViewModelGenerator`, `FoxyViewModelGenerator` | `lib/view_model/**_view_model.dart` | `*.g.dart`（ViewModel mixin） |
+| `foxy_feature_catalog` | `FoxyFeatureCatalogGenerator` | `lib/router/foxy_feature_catalog.dart` | `foxy_feature_catalog.g.dart`（模块主表、筛选框、详情子 Tab 与可编辑 locale 表目录） |
+| `foxy_repository` | `FoxyRepositoryFilterGenerator`, `FoxyRepositoryGenerator` | `lib/repository/**_repository.dart` | `*.g.dart`（Filter 类 + Repository mixin） |
+| `foxy_view_model` | `FoxyDetailViewModelGenerator`, `FoxyLinkedDetailViewModelGenerator`, `FoxyLinkedListViewModelGenerator`, `FoxyListViewModelGenerator` | `lib/view_model/**_view_model.dart` | `*.g.dart`（ViewModel mixin） |
 | `foxy_semantics` | `FoxySemanticsGenerator` | `lib/constant/agent_field_semantics.dart` | `agent_field_semantics.g.dart`（全量表字段语义注册表） |
 
 要点:
 
-- **生成器按类名排序**写入同一个 part,以满足 Dart 顶层成员按名称排序的格式约定(`FoxyLinkedDetail...` < `FoxyLinkedList...` < `FoxyList...` < `FoxyViewModel`)。
-- **Repository 生成器拆两个**:`FoxyFilterGenerator` 生成公开 `Filter` 类(顶层,在前),`FoxyRepositoryGenerator` 生成私有 mixin(在后)——同样是「Sort Members」约定。
+- **生成器按类名排序**写入同一个 part,以满足 Dart 顶层成员按名称排序的格式约定(`FoxyDetail...` < `FoxyLinkedDetail...` < `FoxyLinkedList...` < `FoxyList...`)。
+- **Repository 生成器拆两个**:`FoxyRepositoryFilterGenerator` 生成公开 `Filter` 类(顶层,在前),`FoxyRepositoryGenerator` 生成私有 mixin(在后)——同样是「Sort Members」约定。
 - 所有生成器 `writeDescriptions: false`,不给生成文件加 banner。
 
 ### 注解 → 生成器 → part 的完整数据流
@@ -148,7 +155,7 @@ packages/foxy_generator/
 - `RepositoryMixin`(`lib/repository/repository_mixin.dart`):提供 `laconic` 访问、`localeEnabled`、`kPageSize`、`nextMaxPlusOne`、`prepareWriteJson` 等;
 - `FieldControllerMixin`(`lib/view_model/form/field_controller.dart`):提供 `registerController` / `disposeControllers`,生成代码在 `on FieldControllerMixin` 下可直接声明 controller;
 - `QueryVersionMixin`(`lib/view_model/query_version_mixin.dart`):List ViewModel 的分页浏览基线(`queryVersion` / `markQueryVersion` / `normalizePageAfterDelete`);
-- `DbcLocaleRepositoryMixin`(`lib/repository/dbc_locale_repository_mixin.dart`):DBC 宽表本地化字段的加载/保存,Repository 生成器检测到它出现时生成 `get*Locales` / `save*Locales` 委托;
+- `DbcLocaleRepositoryMixin`(`lib/repository/dbc_locale_repository_mixin.dart`):DBC 宽表本地化字段的加载/保存,Repository 生成器检测到它出现时生成 `get*Locales` / `update*Locales` 委托;
 - `FoxyException` 家族(`lib/exception/foxy_exceptions.dart`):生成代码抛的业务异常(`RecordNotFoundException` / `DuplicateKeyException` / `InvalidPrimaryKeyException` / `BusyException` / `LinkNotLoadedException` / `IdExhaustedException`);
 - `MysqlErrorUtil.isDuplicateEntry`(`lib/infrastructure/database/mysql_error_util.dart`):把 MySQL duplicate entry 翻译成 `DuplicateKeyException`。
 
