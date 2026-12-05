@@ -220,7 +220,6 @@ client_setup_skipped: true
 - **database_editing 测试**(`test/database_editing/`):复合主键值语义、编辑流程、查询构建行为,纯内存运行。
 - **identity 测试**(`test/identity/`):身份/状态保持语义(活动日志 ID、locale 草稿、路由面包屑)。
 - **分层测试**（`test/constant/`、`test/exception/`、`test/infrastructure/`、`test/repository/`、`test/router/`、`test/theme/`、`test/use_case/`、`test/view_model/`、`test/page/`、`test/widget/`）：目录与被测代码对应，覆盖常量、异常映射、更新服务、DBC 数据库同步与 MPQ 导出编排、表单控制器、业务流程及界面交互。
-- **依赖边界测试**(`test/architecture/`):检查基础设施、数据模型、仓储、业务流程和界面状态的依赖方向,避免文件再次进入错误的层。
 - **生成产物行为测试**(`test/codegen/`):真实生成代码的实体序列化、主键状态与列表刷新行为。
 - **集成测试**（`test/integration/`，标签 `integration`）。使用真实 MySQL 验证建库与迁移、仓储读写、DBC 导入导出往返，以及博学者的统计与引用展开。默认跳过。本地可先运行 `docker run -d --rm -p 127.0.0.1:3307:3306 -e MYSQL_ROOT_PASSWORD=foxy mysql:8.0` 创建一次性实例，待 MySQL 就绪后执行 `flutter test --tags integration --run-skipped -j 1`。重建 `foxy` 库和替换 `foxy.dbc_*` 表的用例分别通过 `FOXY_TEST_MYSQL_ALLOW_DROP=1`、`FOXY_TEST_MYSQL_ALLOW_DBC_WRITE=1` 在一次性实例上启用。
 - **助手核心测试**（`packages/foxy_agent/test/`）。在包目录运行 `dart analyze` 和 `dart test`，覆盖 Responses 流式协议、工具调用、统计和引用展开。应用侧的会话存储、只读查询适配和交互测试位于 `packages/foxy/test/`。

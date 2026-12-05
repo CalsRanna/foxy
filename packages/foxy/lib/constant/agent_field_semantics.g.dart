@@ -1086,6 +1086,16 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'disables': {
+      'entry': ColumnSemantics.conditional(
+        label: '目标编号',
+        dependsOn: ['sourceType'],
+        branches: DisableAgentFieldSemantics.entry,
+      ),
+      'flags': ColumnSemantics.conditional(
+        label: '禁用标志',
+        dependsOn: ['sourceType'],
+        branches: DisableAgentFieldSemantics.flags,
+      ),
       'sourceType': ColumnSemantics.enumValues(
         label: '禁用类型',
         values: {
@@ -3820,6 +3830,126 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'gameobject_template': {
+      'Data0': ColumnSemantics.conditional(
+        label: '数据槽位 0',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data0,
+      ),
+      'Data1': ColumnSemantics.conditional(
+        label: '数据槽位 1',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data1,
+      ),
+      'Data10': ColumnSemantics.conditional(
+        label: '数据槽位 10',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data10,
+      ),
+      'Data11': ColumnSemantics.conditional(
+        label: '数据槽位 11',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data11,
+      ),
+      'Data12': ColumnSemantics.conditional(
+        label: '数据槽位 12',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data12,
+      ),
+      'Data13': ColumnSemantics.conditional(
+        label: '数据槽位 13',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data13,
+      ),
+      'Data14': ColumnSemantics.conditional(
+        label: '数据槽位 14',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data14,
+      ),
+      'Data15': ColumnSemantics.conditional(
+        label: '数据槽位 15',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data15,
+      ),
+      'Data16': ColumnSemantics.conditional(
+        label: '数据槽位 16',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data16,
+      ),
+      'Data17': ColumnSemantics.conditional(
+        label: '数据槽位 17',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data17,
+      ),
+      'Data18': ColumnSemantics.conditional(
+        label: '数据槽位 18',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data18,
+      ),
+      'Data19': ColumnSemantics.conditional(
+        label: '数据槽位 19',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data19,
+      ),
+      'Data2': ColumnSemantics.conditional(
+        label: '数据槽位 2',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data2,
+      ),
+      'Data20': ColumnSemantics.conditional(
+        label: '数据槽位 20',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data20,
+      ),
+      'Data21': ColumnSemantics.conditional(
+        label: '数据槽位 21',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data21,
+      ),
+      'Data22': ColumnSemantics.conditional(
+        label: '数据槽位 22',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data22,
+      ),
+      'Data23': ColumnSemantics.conditional(
+        label: '数据槽位 23',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data23,
+      ),
+      'Data3': ColumnSemantics.conditional(
+        label: '数据槽位 3',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data3,
+      ),
+      'Data4': ColumnSemantics.conditional(
+        label: '数据槽位 4',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data4,
+      ),
+      'Data5': ColumnSemantics.conditional(
+        label: '数据槽位 5',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data5,
+      ),
+      'Data6': ColumnSemantics.conditional(
+        label: '数据槽位 6',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data6,
+      ),
+      'Data7': ColumnSemantics.conditional(
+        label: '数据槽位 7',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data7,
+      ),
+      'Data8': ColumnSemantics.conditional(
+        label: '数据槽位 8',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data8,
+      ),
+      'Data9': ColumnSemantics.conditional(
+        label: '数据槽位 9',
+        dependsOn: ['type'],
+        branches: GameObjectAgentFieldSemantics.data9,
+      ),
       'type': ColumnSemantics.enumValues(
         label: '类型',
         values: {
@@ -5367,6 +5497,36 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'smart_scripts': {
+      'action_param1': ColumnSemantics.conditional(
+        label: '动作参数 1',
+        dependsOn: ['action_type'],
+        branches: SmartScriptAgentFieldSemantics.actionParam1,
+      ),
+      'action_param2': ColumnSemantics.conditional(
+        label: '动作参数 2',
+        dependsOn: ['action_type'],
+        branches: SmartScriptAgentFieldSemantics.actionParam2,
+      ),
+      'action_param3': ColumnSemantics.conditional(
+        label: '动作参数 3',
+        dependsOn: ['action_type'],
+        branches: SmartScriptAgentFieldSemantics.actionParam3,
+      ),
+      'action_param4': ColumnSemantics.conditional(
+        label: '动作参数 4',
+        dependsOn: ['action_type'],
+        branches: SmartScriptAgentFieldSemantics.actionParam4,
+      ),
+      'action_param5': ColumnSemantics.conditional(
+        label: '动作参数 5',
+        dependsOn: ['action_type'],
+        branches: SmartScriptAgentFieldSemantics.actionParam5,
+      ),
+      'action_param6': ColumnSemantics.conditional(
+        label: '动作参数 6',
+        dependsOn: ['action_type'],
+        branches: SmartScriptAgentFieldSemantics.actionParam6,
+      ),
       'action_type': ColumnSemantics.enumValues(
         label: '动作类型',
         values: {
@@ -5557,6 +5717,36 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 512, label: 'WHILE_CHARMED'),
         ],
       ),
+      'event_param1': ColumnSemantics.conditional(
+        label: '事件参数 1',
+        dependsOn: ['event_type'],
+        branches: SmartScriptAgentFieldSemantics.eventParam1,
+      ),
+      'event_param2': ColumnSemantics.conditional(
+        label: '事件参数 2',
+        dependsOn: ['event_type'],
+        branches: SmartScriptAgentFieldSemantics.eventParam2,
+      ),
+      'event_param3': ColumnSemantics.conditional(
+        label: '事件参数 3',
+        dependsOn: ['event_type'],
+        branches: SmartScriptAgentFieldSemantics.eventParam3,
+      ),
+      'event_param4': ColumnSemantics.conditional(
+        label: '事件参数 4',
+        dependsOn: ['event_type'],
+        branches: SmartScriptAgentFieldSemantics.eventParam4,
+      ),
+      'event_param5': ColumnSemantics.conditional(
+        label: '事件参数 5',
+        dependsOn: ['event_type'],
+        branches: SmartScriptAgentFieldSemantics.eventParam5,
+      ),
+      'event_param6': ColumnSemantics.conditional(
+        label: '事件参数 6',
+        dependsOn: ['event_type'],
+        branches: SmartScriptAgentFieldSemantics.eventParam6,
+      ),
       'event_phase_mask': ColumnSemantics.flags(
         label: '事件阶段掩码',
         flags: [
@@ -5676,6 +5866,26 @@ abstract final class AgentFieldSemantics {
           2: 'AREATRIGGER',
           9: 'TIMED_ACTIONLIST',
         },
+      ),
+      'target_param1': ColumnSemantics.conditional(
+        label: '目标参数 1',
+        dependsOn: ['target_type'],
+        branches: SmartScriptAgentFieldSemantics.targetParam1,
+      ),
+      'target_param2': ColumnSemantics.conditional(
+        label: '目标参数 2',
+        dependsOn: ['target_type'],
+        branches: SmartScriptAgentFieldSemantics.targetParam2,
+      ),
+      'target_param3': ColumnSemantics.conditional(
+        label: '目标参数 3',
+        dependsOn: ['target_type'],
+        branches: SmartScriptAgentFieldSemantics.targetParam3,
+      ),
+      'target_param4': ColumnSemantics.conditional(
+        label: '目标参数 4',
+        dependsOn: ['target_type'],
+        branches: SmartScriptAgentFieldSemantics.targetParam4,
       ),
       'target_type': ColumnSemantics.enumValues(
         label: '目标类型',

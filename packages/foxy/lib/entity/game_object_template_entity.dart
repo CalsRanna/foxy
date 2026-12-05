@@ -1,3 +1,4 @@
+import 'package:foxy/constant/game_object_agent_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 
@@ -35,75 +36,195 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFullField('size')
   final double size;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 0',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data0,
+  )
   @FoxyFullField('Data0')
   final int data0;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 1',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data1,
+  )
   @FoxyFullField('Data1')
   final int data1;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 2',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data2,
+  )
   @FoxyFullField('Data2')
   final int data2;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 3',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data3,
+  )
   @FoxyFullField('Data3')
   final int data3;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 4',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data4,
+  )
   @FoxyFullField('Data4')
   final int data4;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 5',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data5,
+  )
   @FoxyFullField('Data5')
   final int data5;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 6',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data6,
+  )
   @FoxyFullField('Data6')
   final int data6;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 7',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data7,
+  )
   @FoxyFullField('Data7')
   final int data7;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 8',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data8,
+  )
   @FoxyFullField('Data8')
   final int data8;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 9',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data9,
+  )
   @FoxyFullField('Data9')
   final int data9;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 10',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data10,
+  )
   @FoxyFullField('Data10')
   final int data10;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 11',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data11,
+  )
   @FoxyFullField('Data11')
   final int data11;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 12',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data12,
+  )
   @FoxyFullField('Data12')
   final int data12;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 13',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data13,
+  )
   @FoxyFullField('Data13')
   final int data13;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 14',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data14,
+  )
   @FoxyFullField('Data14')
   final int data14;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 15',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data15,
+  )
   @FoxyFullField('Data15')
   final int data15;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 16',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data16,
+  )
   @FoxyFullField('Data16')
   final int data16;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 17',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data17,
+  )
   @FoxyFullField('Data17')
   final int data17;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 18',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data18,
+  )
   @FoxyFullField('Data18')
   final int data18;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 19',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data19,
+  )
   @FoxyFullField('Data19')
   final int data19;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 20',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data20,
+  )
   @FoxyFullField('Data20')
   final int data20;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 21',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data21,
+  )
   @FoxyFullField('Data21')
   final int data21;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 22',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data22,
+  )
   @FoxyFullField('Data22')
   final int data22;
 
+  @FoxyFieldMeaning.conditional(
+    '数据槽位 23',
+    dependsOn: ['type'],
+    branches: GameObjectAgentFieldSemantics.data23,
+  )
   @FoxyFullField('Data23')
   final int data23;
 

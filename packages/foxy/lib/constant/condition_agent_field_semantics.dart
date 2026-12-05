@@ -1,3 +1,4 @@
+import 'package:foxy/constant/integer_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 
@@ -98,27 +99,10 @@ abstract final class ConditionAgentFieldSemantics {
   static ColumnSemantics _meaning(
     IntegerFieldSpec<ConditionValueReference> spec, {
     Map<int, String> specialValues = const {},
-  }) => switch (spec) {
-    IntegerEnumFieldSpec(:final label, :final options) =>
-      ColumnSemantics.enumValues(label: label, values: options),
-    IntegerFlagsFieldSpec(:final label, :final flags) => ColumnSemantics.flags(
-      label: label,
-      flags: flags
-          .map((flag) => ColumnFlag(value: flag.value, label: flag.label))
-          .toList(),
-    ),
-    IntegerReferenceFieldSpec(:final label, :final reference) =>
-      ColumnSemantics.reference(
-        label: label,
-        reference: _references[reference]!,
-        specialValues: specialValues,
-      ),
-    IntegerNumberFieldSpec(:final label)
-        when ConditionValueConfig.isUnused(spec) =>
-      ColumnSemantics.unused(label: label),
-    IntegerNumberFieldSpec(:final label) => ColumnSemantics.number(
-      label: label,
-      specialValues: specialValues,
-    ),
-  };
+  }) => IntegerFieldSemantics.fromSpec(
+    spec,
+    resolveReference: (reference) => _references[reference],
+    isUnused: ConditionValueConfig.isUnused,
+    specialValues: specialValues,
+  );
 }

@@ -1,5 +1,8 @@
 import 'package:foxy/constant/condition_agent_field_semantics.dart';
+import 'package:foxy/constant/disable_agent_field_semantics.dart';
+import 'package:foxy/constant/game_object_agent_field_semantics.dart';
 import 'package:foxy/constant/item_agent_field_semantics.dart';
+import 'package:foxy/constant/smart_script_agent_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 
 // Generated from @FoxyFieldMeaning annotations on entity fields; see

@@ -1,3 +1,4 @@
+import 'package:foxy/constant/disable_agent_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 
@@ -12,10 +13,20 @@ class DisableEntity with _DisableEntityMixin {
   final int sourceType;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.conditional(
+    '目标编号',
+    dependsOn: ['sourceType'],
+    branches: DisableAgentFieldSemantics.entry,
+  )
   @FoxyFullField('entry', key: true)
   final int entry;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.conditional(
+    '禁用标志',
+    dependsOn: ['sourceType'],
+    branches: DisableAgentFieldSemantics.flags,
+  )
   @FoxyFullField('flags')
   final int flags;
 

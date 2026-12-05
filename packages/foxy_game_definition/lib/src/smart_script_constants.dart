@@ -54,6 +54,7 @@ enum SmartParameterReference {
 /// target type, event-type filter per source type.
 abstract final class SmartScriptConstants {
   static const _unused = IntegerNumberFieldSpec<SmartParameterReference>('未使用');
+
   static const _none = SmartParameterGroupConfig(
     _unused,
     _unused,
@@ -589,7 +590,6 @@ abstract final class SmartScriptConstants {
     241: 'SUMMON_GAMEOBJECT_GROUP',
     242: 'INC_DATA',
   };
-
   static SmartParameterGroupConfig actionParameterConfig(int type) {
     switch (type) {
       case 1:
@@ -1798,6 +1798,10 @@ abstract final class SmartScriptConstants {
       ),
     );
   }
+
+  /// Whether [spec] is the unused-slot sentinel.
+  static bool isUnused(IntegerFieldSpec<SmartParameterReference> spec) =>
+      identical(spec, _unused);
 
   static SmartParameterGroupConfig targetParameterConfig(int type) =>
       switch (type) {

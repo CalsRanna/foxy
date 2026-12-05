@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/constant/agent_field_semantics.dart';
 import 'package:foxy/infrastructure/config/config_util.dart';
 import 'package:foxy/use_case/agent/agent_read_only_data_source.dart';
 import 'package:foxy_agent/foxy_agent.dart';
@@ -392,6 +393,158 @@ void main() {
           }),
           'Context column "$type" must be an integer.',
         );
+      },
+    );
+
+    test(
+      'resolves conditional meanings for smart_scripts, gameobject_template, '
+      'disables, and item_template.subclass',
+      () async {
+        final catalog = AgentReadOnlyDataSource.buildCatalog(
+          [
+            _row('acore_world', 'smart_scripts', 'event_type', 'int', '', ''),
+            _row('acore_world', 'smart_scripts', 'event_param6', 'int', '', ''),
+            _row('acore_world', 'smart_scripts', 'action_type', 'int', '', ''),
+            _row(
+              'acore_world',
+              'smart_scripts',
+              'action_param1',
+              'int',
+              '',
+              '',
+            ),
+            _row('acore_world', 'smart_scripts', 'target_type', 'int', '', ''),
+            _row(
+              'acore_world',
+              'smart_scripts',
+              'target_param1',
+              'int',
+              '',
+              '',
+            ),
+            _row('acore_world', 'gameobject_template', 'type', 'int', '', ''),
+            _row('acore_world', 'gameobject_template', 'Data1', 'int', '', ''),
+            _row('acore_world', 'gameobject_template', 'Data23', 'int', '', ''),
+            _row('acore_world', 'disables', 'sourceType', 'int', 'PRI', ''),
+            _row('acore_world', 'disables', 'entry', 'int', 'PRI', ''),
+            _row('acore_world', 'disables', 'flags', 'int', '', ''),
+            _row('acore_world', 'item_template', 'class', 'int', '', ''),
+            _row('acore_world', 'item_template', 'subclass', 'int', '', ''),
+          ],
+          worldDatabase: 'acore_world',
+          semantics: AgentFieldSemantics.values,
+        );
+        final describeValues = createReadOnlyTools(
+          catalog: catalog,
+          dataSource: AgentReadOnlyDataSource(
+            _AgentConfig({'database': 'acore_world'}),
+            laconic: Laconic(_ReadOnlyDriver(const [])),
+          ),
+        ).firstWhere((item) => item.name == 'describe_field_values');
+
+        Future<Map<String, Object?>> resolve(
+          String table,
+          String column,
+          Map<String, Object?> context,
+        ) async {
+          final result = await describeValues.call({
+            'table': table,
+            'column': column,
+            'context': context,
+          }) as Map<String, Object?>;
+          return result['semantics']! as Map<String, Object?>;
+        }
+
+        final castSpell = await resolve('smart_scripts', 'action_param1', {
+          'action_type': 11,
+        });
+        expect(castSpell['status'], 'resolved');
+        expect(castSpell['branch'], {
+          'label': 'CAST',
+          'when': [
+            {'column': 'action_type', 'operator': 'equals', 'value': 11},
+          ],
+          'semantics': containsPair('reference', {
+            'table': 'foxy.dbc_spell',
+            'column': 'ID',
+          }),
+        });
+
+        final smartTarget = await resolve('smart_scripts', 'target_param1', {
+          'target_type': 9,
+        });
+        expect(smartTarget['status'], 'resolved');
+        expect(
+          (smartTarget['branch']! as Map<String, Object?>)['semantics'],
+          containsPair('reference', {
+            'table': 'creature_template',
+            'column': 'entry',
+          }),
+        );
+
+        final unusedEventParam = await resolve(
+          'smart_scripts',
+          'event_param6',
+          {'event_type': 0},
+        );
+        expect(
+          (unusedEventParam['branch']! as Map<String, Object?>)['semantics'],
+          containsPair('kind', 'unused'),
+        );
+
+        final chestLoot = await resolve('gameobject_template', 'Data1', {
+          'type': 3,
+        });
+        expect(chestLoot['status'], 'resolved');
+        expect(
+          (chestLoot['branch']! as Map<String, Object?>)['semantics'],
+          containsPair('reference', {
+            'table': 'gameobject_loot_template',
+            'column': 'Entry',
+          }),
+        );
+
+        final unusedGoData = await resolve('gameobject_template', 'Data23', {
+          'type': 0,
+        });
+        expect(
+          (unusedGoData['branch']! as Map<String, Object?>)['semantics'],
+          containsPair('kind', 'unused'),
+        );
+
+        final disableEntry = await resolve('disables', 'entry', {
+          'sourceType': 0,
+        });
+        expect(
+          (disableEntry['branch']! as Map<String, Object?>)['semantics'],
+          containsPair('reference', {
+            'table': 'foxy.dbc_spell',
+            'column': 'ID',
+          }),
+        );
+
+        final disableFlags = await resolve('disables', 'flags', {
+          'sourceType': 0,
+        });
+        expect(
+          (disableFlags['branch']! as Map<String, Object?>)['semantics'],
+          containsPair('kind', 'flags'),
+        );
+
+        final unusedDisableFlags = await resolve('disables', 'flags', {
+          'sourceType': 1,
+        });
+        expect(
+          (unusedDisableFlags['branch']! as Map<String, Object?>)['semantics'],
+          containsPair('kind', 'unused'),
+        );
+
+        final swordSubclass = await resolve('item_template', 'subclass', {
+          'class': 2,
+          'subclass': 7,
+        });
+        expect(swordSubclass['status'], 'resolved');
+        expect(swordSubclass['valueLabel'], '单手剑');
       },
     );
   });
