@@ -26,6 +26,7 @@ void main() {
     expect(creature, isNotNull);
     expect(creature!.database, '');
     expect(creature.qualifiedName, 'creature_template');
+    expect(creature.label, '生物模板');
     expect(creature.columns, hasLength(3));
     final entry = creature.findColumn('entry')!;
     expect(entry.primaryKey, isTrue);

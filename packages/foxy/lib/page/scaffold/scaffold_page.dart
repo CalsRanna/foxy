@@ -3,13 +3,13 @@ import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:foxy/infrastructure/config/config_util.dart';
 import 'package:foxy/page/scaffold/dbc_reminder_dialog.dart';
 import 'package:foxy/page/scaffold/quick_jump_dialog.dart';
 import 'package:foxy/page/scaffold/server_dir_reminder_dialog.dart';
 import 'package:foxy/page/scaffold/setup_wizard_dialog.dart';
 import 'package:foxy/page/setting/combined_export_dialog.dart';
+import 'package:foxy/router/foxy_shortcut.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/router/router_menu.dart';
 import 'package:foxy/theme/foxy_theme.dart';
@@ -598,44 +598,17 @@ class _ShortcutManager {
   }
 
   Map<ShortcutActivator, Intent> get shortcuts {
-    final comma = LogicalKeyboardKey.comma;
-    final keyQ = LogicalKeyboardKey.keyQ;
-    final control = Platform.isMacOS ? false : true;
-    final meta = Platform.isMacOS ? true : false;
-    final commaActivator = SingleActivator(comma, control: control, meta: meta);
-    final keyQActivator = SingleActivator(keyQ, control: control, meta: meta);
-    final exportActivator = SingleActivator(
-      LogicalKeyboardKey.keyE,
-      control: control,
-      meta: meta,
-      shift: true,
-      includeRepeats: false,
-    );
-    final quickJumpActivator = SingleActivator(
-      LogicalKeyboardKey.keyK,
-      control: control,
-      meta: meta,
-      includeRepeats: false,
-    );
-    final saveActivator = SingleActivator(
-      LogicalKeyboardKey.keyS,
-      control: control,
-      meta: meta,
-      includeRepeats: false,
-    );
-    final toggleSidebarActivator = SingleActivator(
-      LogicalKeyboardKey.keyB,
-      control: control,
-      meta: meta,
-      includeRepeats: false,
-    );
+    final isMac = Platform.isMacOS;
     return {
-      commaActivator: _NavigateSettingIntent(),
-      keyQActivator: _ExitAppIntent(),
-      exportActivator: _CombinedExportIntent(),
-      quickJumpActivator: _QuickJumpIntent(),
-      saveActivator: _SaveIntent(),
-      toggleSidebarActivator: _ToggleSidebarIntent(),
+      FoxyShortcut.openSettings.activator(isMac: isMac):
+          _NavigateSettingIntent(),
+      FoxyShortcut.exitApp.activator(isMac: isMac): _ExitAppIntent(),
+      FoxyShortcut.combinedExport.activator(isMac: isMac):
+          _CombinedExportIntent(),
+      FoxyShortcut.quickJump.activator(isMac: isMac): _QuickJumpIntent(),
+      FoxyShortcut.saveForm.activator(isMac: isMac): _SaveIntent(),
+      FoxyShortcut.toggleSidebar.activator(isMac: isMac):
+          _ToggleSidebarIntent(),
     };
   }
 }

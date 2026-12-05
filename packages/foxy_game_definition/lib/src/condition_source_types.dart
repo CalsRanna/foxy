@@ -27,6 +27,13 @@ abstract final class ConditionSourceTypes {
     30,
   };
 
+  /// ConditionTarget labels (`0..2`, available count varies by source type).
+  static const conditionTargetOptions = <int, String>{
+    0: '目标 0',
+    1: '目标 1',
+    2: '目标 2',
+  };
+
   /// SourceTypeOrReferenceId source-type labels
   /// Non-negative values map to source types; negative values reference
   /// another condition group

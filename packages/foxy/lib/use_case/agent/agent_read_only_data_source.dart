@@ -1,6 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:foxy/constant/agent_field_semantics.dart';
 import 'package:foxy/constant/character_agent_field_semantics.dart';
+import 'package:foxy/constant/table_display_names.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/infrastructure/config/config_util.dart';
 import 'package:foxy/infrastructure/database/database.dart';
@@ -146,6 +147,7 @@ select CAST(CURRENT_TIMESTAMP(6) AS CHAR) as `localTime`,
       return TableInfo(
         name: first.table,
         database: database,
+        label: TableDisplayNames.of(qualified) ?? '',
         isBaseTable: first.isBaseTable,
         columns: entry.value
             .map(

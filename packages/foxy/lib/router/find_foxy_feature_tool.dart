@@ -1,6 +1,8 @@
 import 'package:foxy/entity/feature_entity.dart';
 import 'package:foxy/model/directory_config_target.dart';
+import 'package:foxy/router/dashboard_feature.dart';
 import 'package:foxy/router/foxy_feature_catalog.dart';
+import 'package:foxy/router/foxy_shortcut.dart';
 import 'package:foxy/router/router_menu.dart';
 import 'package:foxy/router/setting_entry.dart';
 import 'package:foxy/router/setting_section.dart';
@@ -25,6 +27,13 @@ final class FindFoxyFeatureTool extends AgentTool {
     ),
     (RouterMenu.creatureTemplate, '击杀掉落'): _TabOverride(
       keywords: ['怪物掉落', 'loot', '掉率'],
+      precondition: '需先在「基本信息」配置大于 0 的掉落 ID（lootid），否则该标签处于禁用状态。',
+    ),
+    (RouterMenu.creatureTemplate, '偷窃掉落'): _TabOverride(
+      precondition: '需先在「基本信息」配置大于 0 的偷窃掉落 ID（pickpocketloot），否则该标签处于禁用状态。',
+    ),
+    (RouterMenu.creatureTemplate, '剥皮掉落'): _TabOverride(
+      precondition: '需先在「基本信息」配置大于 0 的剥皮掉落 ID（skinloot），否则该标签处于禁用状态。',
     ),
     (RouterMenu.creatureTemplate, '内建脚本'): _TabOverride(
       keywords: ['SmartAI', '生物脚本'],
@@ -32,6 +41,9 @@ final class FindFoxyFeatureTool extends AgentTool {
     (RouterMenu.creatureTemplate, '关联任务'): _TabOverride(
       tables: ['creature_queststarter', 'creature_questender'],
       keywords: ['NPC任务'],
+    ),
+    (RouterMenu.gameObjectTemplate, '物品掉落'): _TabOverride(
+      precondition: '仅在游戏对象类型为宝箱或鱼点且配置了大于 0 的 Data1 时启用。',
     ),
     (RouterMenu.gameObjectTemplate, '内建脚本'): _TabOverride(keywords: ['物体脚本']),
     (RouterMenu.gameObjectTemplate, '关联任务'): _TabOverride(
@@ -140,19 +152,51 @@ final class FindFoxyFeatureTool extends AgentTool {
           target.title,
         ], '点击「浏览目录」，选择目录后点击「保存」。'),
       ),
-      _FeatureEntry(
-        '动态',
-        [RouterMenu.dashboard.label, '动态'],
-        '在「${RouterMenu.dashboard.label}」的「动态」卡片查看最近的操作记录。',
-        keywords: const ['activity_log', '操作日志', '最近修改'],
+      ...DashboardFeature.values.map(_dashboardEntry),
+      ...FoxyShortcut.values.map(_shortcutEntry),
+    ];
+  }
+
+  static _FeatureEntry _dashboardEntry(DashboardFeature feature) {
+    final dashboard = RouterMenu.dashboard.label;
+    return switch (feature) {
+      DashboardFeature.frequentModules => _FeatureEntry(
+        feature.label,
+        [dashboard, feature.label],
+        '在「$dashboard」的「${feature.label}」卡片快速进入已收藏模块；在「${RouterMenu.more.label}」中悬浮卡片点击图标或右键菜单可「钉到侧边栏」或「收藏到首页」。',
+        keywords: const ['收藏', '常用模块', '钉到侧边栏', '置顶', '侧栏固定'],
       ),
-      _FeatureEntry(
-        '版本信息',
-        [RouterMenu.dashboard.label, '版本信息'],
-        '在「${RouterMenu.dashboard.label}」查看核心、数据库和软件版本。',
+      DashboardFeature.activityLog => _FeatureEntry(
+        feature.label,
+        [dashboard, feature.label],
+        '在「$dashboard」的「${feature.label}」卡片查看最近的操作记录，点击单条动态可展开字段级变更对比（Diff）、导出 SQL 或撤销变更。',
+        keywords: const ['activity_log', '操作日志', '最近修改', '变更对比', 'diff'],
+      ),
+      DashboardFeature.activityLogRollback => _FeatureEntry(
+        feature.label,
+        [dashboard, DashboardFeature.activityLog.label, feature.label],
+        '在「$dashboard」的「${DashboardFeature.activityLog.label}」卡片点击目标操作记录打开详情，再点击「${feature.label}」并确认，即可将该次修改回滚写回数据库。',
+        keywords: const ['回滚', '撤回', '恢复修改', 'rollback'],
+      ),
+      DashboardFeature.activityLogSqlExport => _FeatureEntry(
+        feature.label,
+        [dashboard, DashboardFeature.activityLog.label, feature.label],
+        '在「$dashboard」的「${DashboardFeature.activityLog.label}」卡片点击操作记录打开详情，点击「${feature.label}」可生成并复制/保存对应的 MySQL 补丁语句。',
+        keywords: const ['导出SQL', 'SQL补丁', '变更SQL', 'patch'],
+      ),
+      DashboardFeature.versionInfo => _FeatureEntry(
+        feature.label,
+        [dashboard, feature.label],
+        '在「$dashboard」查看核心、数据库和软件版本。',
         keywords: const ['核心版本', '数据库版本', '软件版本'],
       ),
-    ];
+      DashboardFeature.shortcutGuide => _FeatureEntry(
+        feature.label,
+        [dashboard, feature.label],
+        '在「$dashboard」的「${feature.label}」卡片查看全部常用键盘快捷键。',
+        keywords: const ['快捷键', '键盘快捷键', 'shortcuts'],
+      ),
+    };
   }
 
   static String _formatLookup(List<String> filters) {
@@ -267,11 +311,57 @@ final class FindFoxyFeatureTool extends AgentTool {
     );
   }
 
+  static _FeatureEntry _shortcutEntry(FoxyShortcut shortcut) {
+    final mac = shortcut.displayLabel(isMac: true);
+    final other = shortcut.displayLabel(isMac: false);
+    final combo = 'macOS 按 $mac，Windows/Linux 按 $other';
+    final (steps, keywords) = switch (shortcut) {
+      FoxyShortcut.quickJump => (
+        '$combo，打开快速跳转对话框，按模块名称或英文标识搜索并直达页面。',
+        const ['快速跳转', '命令面板', 'Ctrl+K', 'Cmd+K', '搜索模块'],
+      ),
+      FoxyShortcut.toggleSidebar => (
+        '$combo，展开或收起左侧导航栏。',
+        const ['侧边栏', '折叠侧栏', 'Ctrl+B', 'Cmd+B'],
+      ),
+      FoxyShortcut.saveForm => (
+        '$combo，保存当前详情页表单。',
+        const ['保存表单', 'Ctrl+S', 'Cmd+S'],
+      ),
+      FoxyShortcut.combinedExport => (
+        '$combo，在任意页面打开「一键导出 DBC 与 MPQ」对话框。',
+        const ['一键导出快捷键', 'Ctrl+Shift+E', 'Cmd+Shift+E'],
+      ),
+      FoxyShortcut.openSettings => (
+        '$combo，打开「${RouterMenu.setting.label}」页面。',
+        const ['设置快捷键', 'Ctrl+,', 'Cmd+,'],
+      ),
+      FoxyShortcut.newAgentSession => (
+        '在「${RouterMenu.agent.label}」页面中，$combo，新建一个空白对话会话。',
+        const ['新建会话', '新对话', 'Ctrl+N', 'Cmd+N'],
+      ),
+      FoxyShortcut.exitApp => (
+        '$combo，退出 Foxy 应用。',
+        const ['退出', '关闭应用', 'Ctrl+Q', 'Cmd+Q'],
+      ),
+    };
+    return _FeatureEntry(
+      shortcut.label,
+      [
+        RouterMenu.dashboard.label,
+        DashboardFeature.shortcutGuide.label,
+        shortcut.label,
+      ],
+      steps,
+      keywords: [mac, other, ...keywords],
+    );
+  }
+
   static _FeatureEntry _sidebarEntry(RouterMenu menu) => _FeatureEntry(
     menu.label,
     [menu.label],
     menu == RouterMenu.more
-        ? '在侧栏打开「${menu.label}」，使用「搜索模块名称」查找功能卡片。'
+        ? '在侧栏打开「${menu.label}」，使用「搜索模块名称或说明」或按「全部 / 世界库 / DBC」筛选查找功能卡片；悬浮卡片可钉到侧边栏或收藏到首页。'
         : '在侧栏打开「${menu.label}」。',
     keywords: [menu.name, menu.route.routeName],
   );
@@ -292,12 +382,14 @@ final class FindFoxyFeatureTool extends AgentTool {
         (tab.label.startsWith(menu.title)
             ? tab.label
             : '${menu.title}${tab.label}');
-    final steps = switch (tab.kind) {
+    final baseSteps = switch (tab.kind) {
       FoxyFeatureTabKind.table =>
         '$open$lookup 打开「${tab.label}」后，点击「新增」添加记录，或双击现有行编辑并点击「更新」。',
       FoxyFeatureTabKind.form =>
         '$open$lookup 打开「${menu.detailLabel}」后切换至「${tab.label}」编辑并保存。',
     };
+    final precondition = override?.precondition;
+    final steps = precondition == null ? baseSteps : '$baseSteps$precondition';
     final tabPath = [...path, menu.detailLabel, tab.label];
     final tables = tabTables(menu, tab);
     return [
@@ -354,10 +446,12 @@ final class _TabOverride {
   final String? name;
   final List<String> tables;
   final List<String> keywords;
+  final String? precondition;
 
   const _TabOverride({
     this.name,
     this.tables = const [],
     this.keywords = const [],
+    this.precondition,
   });
 }

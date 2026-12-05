@@ -99,6 +99,60 @@ abstract final class ItemEnums {
     7: '传家宝', // Heirloom
   };
 
+  /// Item class options (`item_template.class`)
+  static const itemClassOptions = <int, String>{
+    0: '消耗品',
+    1: '容器',
+    2: '武器',
+    3: '珠宝',
+    4: '护甲',
+    5: '药剂',
+    6: '弹药',
+    7: '贸易品',
+    8: '通用-弃用',
+    9: '配方',
+    10: '货币',
+    11: '箭袋',
+    12: '任务',
+    13: '钥匙',
+    14: '永久的-弃用',
+    15: '杂项',
+    16: '雕文',
+  };
+
+  /// Inventory-slot options (`item_template.InventoryType`)
+  static const itemInventoryTypeOptions = <int, String>{
+    0: '其他',
+    1: '头部',
+    2: '颈部',
+    3: '肩部',
+    4: '衬衣',
+    5: '胸部',
+    6: '腰部',
+    7: '腿部',
+    8: '脚',
+    9: '手腕',
+    10: '手',
+    11: '手指',
+    12: '饰品',
+    13: '单手',
+    14: '副手-盾',
+    15: '远程',
+    16: '背部',
+    17: '双手',
+    18: '背包',
+    19: '披风',
+    20: '长袍',
+    21: '主手',
+    22: '副手',
+    23: '副手物品',
+    24: '弹药',
+    25: '投掷',
+    26: '远程-右手',
+    27: '箭袋',
+    28: '圣物',
+  };
+
   /// Material options
   static const itemMaterialOptions = {
     -1: '消耗品', // Consumable

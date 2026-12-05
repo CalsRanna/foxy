@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/page/dashboard/component/foxy_card.dart';
+import 'package:foxy/router/foxy_shortcut.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -12,7 +13,6 @@ class ShortcutGuide extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isMac = !kIsWeb && Platform.isMacOS;
-    final mod = isMac ? '⌘' : 'Ctrl+';
 
     return FoxyCard(
       title: const Text('快捷操作'),
@@ -21,16 +21,15 @@ class ShortcutGuide extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: FoxySpacing.sm,
-          children: [
-            _ShortcutRow(label: '快速跳转模块', shortcut: '${mod}K'),
-            _ShortcutRow(label: '展开/收起侧栏', shortcut: '${mod}B'),
-            _ShortcutRow(label: '保存当前表单', shortcut: '${mod}S'),
-            _ShortcutRow(
-              label: '一键导出 DBC + MPQ',
-              shortcut: isMac ? '⌘⇧E' : 'Ctrl+Shift+E',
-            ),
-            _ShortcutRow(label: '打开设置', shortcut: '$mod,'),
-          ],
+          children: FoxyShortcut.values
+              .where((shortcut) => shortcut.showInGuide)
+              .map(
+                (shortcut) => _ShortcutRow(
+                  label: shortcut.label,
+                  shortcut: shortcut.displayLabel(isMac: isMac),
+                ),
+              )
+              .toList(),
         ),
       ),
     );

@@ -8,6 +8,10 @@ part 'condition_entity.g.dart';
 @FoxyFullEntity(table: 'conditions')
 class ConditionEntity with _ConditionEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '来源类型（负数表示引用条件模板）',
+    values: ConditionSourceTypes.conditionSourceTypeOptions,
+  )
   @FoxyFullField('SourceTypeOrReferenceId', key: true)
   final int sourceTypeOrReferenceId;
 
@@ -28,10 +32,18 @@ class ConditionEntity with _ConditionEntityMixin {
   final int elseGroup;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '条件类型（负数表示引用其他条件）',
+    values: ConditionTypes.conditionTypeOptions,
+  )
   @FoxyFullField('ConditionTypeOrReference', key: true)
   final int conditionTypeOrReference;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '条件目标',
+    values: ConditionSourceTypes.conditionTargetOptions,
+  )
   @FoxyFullField('ConditionTarget', key: true)
   final int conditionTarget;
 

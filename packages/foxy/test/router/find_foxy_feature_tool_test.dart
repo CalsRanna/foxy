@@ -2,8 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/entity/feature_entity.dart';
+import 'package:foxy/router/dashboard_feature.dart';
 import 'package:foxy/router/find_foxy_feature_tool.dart';
 import 'package:foxy/router/foxy_feature_catalog.dart';
+import 'package:foxy/router/foxy_shortcut.dart';
 import 'package:foxy/router/router.dart';
 import 'package:foxy/router/router_menu.dart';
 import 'package:foxy/router/setting_entry.dart';
@@ -255,6 +257,40 @@ void main() {
       },
     );
 
+    test('indexes dashboard capabilities and registered shortcuts', () async {
+      await Future.wait(
+        DashboardFeature.values.map((feature) async {
+          expect(await tool.call({'query': feature.label}), {
+            'features': [
+              containsPair('path', containsAllInOrder(['工作台', feature.label])),
+            ],
+          });
+        }),
+      );
+      await Future.wait(
+        FoxyShortcut.values.map((shortcut) async {
+          expect(
+            await tool.call({'query': shortcut.displayLabel(isMac: true)}),
+            {
+              'features': [containsPair('name', shortcut.label)],
+            },
+          );
+        }),
+      );
+      expect(await tool.call({'query': '导出 SQL'}), {
+        'features': [containsPair('steps', contains('MySQL 补丁'))],
+      });
+      expect(await tool.call({'query': '回滚'}), {
+        'features': [containsPair('name', '撤销变更')],
+      });
+    });
+
+    test('includes precondition guidance for conditional loot tabs', () async {
+      expect(await tool.call({'query': '怪物掉落'}), {
+        'features': [containsPair('steps', contains('lootid'))],
+      });
+    });
+
     test('returns no GUI path for an unsupported table', () async {
       expect(await tool.call({'query': 'acore_auth.account_banned'}), {
         'features': isEmpty,
@@ -314,6 +350,7 @@ void main() {
                 contains('所需的 DBC 表缺失或整表为空'),
                 contains('调用 find_foxy_feature 搜索「导入 DBC」'),
                 contains('先按工具结果说明自动开始的条件和整表替换范围'),
+                contains("locale = 'zhCN'"),
               ),
             );
             return _completedResponse([

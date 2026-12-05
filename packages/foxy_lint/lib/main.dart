@@ -15,6 +15,7 @@ import 'package:foxy_lint/src/rules/foxy_form_dialog_use_save_actions.dart';
 import 'package:foxy_lint/src/rules/foxy_widget_naming.dart';
 import 'package:foxy_lint/src/rules/layer_dependency_boundary.dart';
 import 'package:foxy_lint/src/rules/list_page_use_standard_layout.dart';
+import 'package:foxy_lint/src/rules/locale_picker_use_central_delegates.dart';
 import 'package:foxy_lint/src/rules/max_form_item_label_width.dart';
 import 'package:foxy_lint/src/rules/min_table_column_width.dart';
 import 'package:foxy_lint/src/rules/no_bare_shad_dialog.dart';
@@ -28,10 +29,13 @@ import 'package:foxy_lint/src/rules/no_package_src_import.dart';
 import 'package:foxy_lint/src/rules/no_readonly_in_view.dart';
 import 'package:foxy_lint/src/rules/no_redundant_dialog_width_constraint.dart';
 import 'package:foxy_lint/src/rules/no_sized_box_spacing.dart';
+import 'package:foxy_lint/src/rules/picker_field_requires_meaning.dart';
 import 'package:foxy_lint/src/rules/repository_no_save.dart';
 import 'package:foxy_lint/src/rules/repository_no_transaction.dart';
+import 'package:foxy_lint/src/rules/router_menu_in_feature_catalog.dart';
 import 'package:foxy_lint/src/rules/router_menu_unique_icons.dart';
 import 'package:foxy_lint/src/rules/shad_button_use_enabled.dart';
+import 'package:foxy_lint/src/rules/shortcut_use_registry.dart';
 import 'package:foxy_lint/src/rules/standard_input_placeholder.dart';
 import 'package:foxy_lint/src/rules/subtable_use_standard_section.dart';
 import 'package:foxy_lint/src/rules/table_standard_confirm_copy.dart';
@@ -69,6 +73,7 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(FoxyWidgetNaming())
       ..registerWarningRule(LayerDependencyBoundary())
       ..registerWarningRule(ListPageUseStandardLayout())
+      ..registerWarningRule(LocalePickerUseCentralDelegates())
       ..registerWarningRule(MaxFormItemLabelWidth())
       ..registerWarningRule(MinTableColumnWidth())
       ..registerWarningRule(NoBareShadDialog())
@@ -82,10 +87,13 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(NoReadOnlyInView())
       ..registerWarningRule(NoRedundantDialogWidthConstraint())
       ..registerWarningRule(NoSizedBoxSpacing())
+      ..registerWarningRule(PickerFieldRequiresMeaning())
       ..registerWarningRule(RepositoryNoSave())
       ..registerWarningRule(RepositoryNoTransaction())
+      ..registerWarningRule(RouterMenuInFeatureCatalog())
       ..registerWarningRule(RouterMenuUniqueIcons())
       ..registerWarningRule(ShadButtonUseEnabled())
+      ..registerWarningRule(ShortcutUseRegistry())
       ..registerWarningRule(StandardInputPlaceholder())
       ..registerWarningRule(SubtableUseStandardSection())
       ..registerWarningRule(TableStandardConfirmCopy())

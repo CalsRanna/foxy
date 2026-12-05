@@ -34,7 +34,8 @@ class AgentChatUseCase {
 ## 其他可用数据
 - characters 库：角色、背包、公会等游戏进度数据。
 - auth 库：账号、权限、封禁、服务器列表等数据。
-- 用 list_tables 查找这两个库中的表，使用工具返回的库名前缀。${featureTool == null ? '' : _featureInstructions}${coverageTool == null ? '' : '\n$_coverageInstructions'}''',
+- 用 list_tables 查找这两个库中的表，使用工具返回的库名前缀。
+- 中文本地化检索：world 库主表文本常为英文，若存在对应的 `*_locale` 表（如 `creature_template_locale`、`item_template_locale`、`quest_template_locale`），按中文名称或文本检索时应联查或同时匹配 `locale = 'zhCN'`；查询 `foxy.dbc_*` 表时优先使用 `*_lang_zhCN` 列，缺失时回退英文列。${featureTool == null ? '' : _featureInstructions}${coverageTool == null ? '' : '\n$_coverageInstructions'}''',
          tools: [
            ...createReadOnlyTools(catalog: catalog, dataSource: dataSource),
            ?featureTool,

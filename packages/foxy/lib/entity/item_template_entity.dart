@@ -1,3 +1,4 @@
+import 'package:foxy/constant/item_agent_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game_definition/foxy_game_definition.dart';
 
@@ -25,10 +26,16 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('Quality')
   final int quality;
 
+  @FoxyFieldMeaning.enumValues('物品类别', values: ItemEnums.itemClassOptions)
   @FoxyFullField('class')
   final int className;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.conditional(
+    '物品子类别',
+    dependsOn: ['className'],
+    branches: ItemAgentFieldSemantics.subclass,
+  )
   @FoxyFullField('subclass')
   final int subclass;
 
@@ -43,6 +50,10 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int displayId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '装备部位',
+    values: ItemEnums.itemInventoryTypeOptions,
+  )
   @FoxyFullField('InventoryType')
   final int inventoryType;
 

@@ -3,11 +3,11 @@ import 'dart:math' as math;
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/model/agent/agent_chat_session.dart';
 import 'package:foxy/page/agent/agent_composer.dart';
 import 'package:foxy/page/agent/agent_markdown.dart';
+import 'package:foxy/router/foxy_shortcut.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/router/setting_section.dart';
 import 'package:foxy/view_model/agent_view_model.dart';
@@ -58,12 +58,7 @@ class _AgentPageState extends State<AgentPage> {
     );
     return CallbackShortcuts(
       bindings: {
-        SingleActivator(
-          LogicalKeyboardKey.keyN,
-          meta: _isMac,
-          control: !_isMac,
-          includeRepeats: false,
-        ): _startNewSession,
+        FoxyShortcut.newAgentSession.activator(isMac: _isMac): _startNewSession,
       },
       child: FocusScope(
         autofocus: true,

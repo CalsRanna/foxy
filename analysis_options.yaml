@@ -47,6 +47,7 @@ plugins:
       foxy_widget_naming: true
       layer_dependency_boundary: true
       list_page_use_standard_layout: true
+      locale_picker_use_central_delegates: true
       max_form_item_label_width: true
       min_table_column_width: true
       no_bare_shad_dialog: true
@@ -60,10 +61,13 @@ plugins:
       no_readonly_in_view: true
       no_redundant_dialog_width_constraint: true
       no_sized_box_spacing: true
+      picker_field_requires_meaning: true
       repository_no_save: true
       repository_no_transaction: true
+      router_menu_in_feature_catalog: true
       router_menu_unique_icons: true
       shad_button_use_enabled: true
+      shortcut_use_registry: true
       standard_input_placeholder: true
       subtable_use_standard_section: true
       table_standard_confirm_copy: true

@@ -27,6 +27,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   final int link;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues('事件类型', values: SmartScriptConstants.eventTypes)
   @FoxyFullField('event_type')
   final int eventType;
 
