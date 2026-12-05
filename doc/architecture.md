@@ -14,62 +14,80 @@
 
 ## 1. 总览
 
+### 1.1 系统上下文
+
+只看「谁在用谁」：应用、workspace 包、外部资源。分层留到第 3 节，避免两种维度混在一张图里。
+
 ```mermaid
 flowchart TB
-  subgraph shell["外壳"]
-    APP["main · FoxyApp · ScaffoldPage"]
+  subgraph app["可运行应用 foxy（Flutter Desktop）"]
+    SHELL["外壳<br/>main · FoxyApp · ScaffoldPage"]
+    F_EDIT["数据表编辑"]
+    F_AGENT["博学者"]
+    F_TOOL["DBC / MPQ / 图标"]
+    F_SET["设置 · 工作台"]
   end
 
-  subgraph features["业务功能"]
-    EDIT["数据表编辑"]
-    AGENT["博学者"]
-    TOOLS["DBC / MPQ / 图标"]
-    SETTING["设置 · 工作台"]
+  subgraph an["注解与生成"]
+    W5["foxy_annotation"]
+    W6["foxy_generator"]
   end
 
-  subgraph layers["应用分层"]
-    VM["view_model"]
-    UC["use_case"]
-    REPO["repository"]
-    DATA["entity · model · constant"]
-    INFRA["infrastructure"]
-    EVENT["event"]
-  end
-
-  subgraph pkgs["workspace 包"]
-    WIDGET["foxy_widget"]
-    GAMEFILE["foxy_game_file"]
-    GAMEDEF["foxy_game_definition"]
-    AGENTPKG["foxy_agent"]
-    GEN["foxy_generator"]
+  subgraph lib["运行期库"]
+    W1["foxy_widget<br/>通用控件"]
+    W2["foxy_game_definition<br/>表定义"]
+    W3["foxy_game_file<br/>DBC · MPQ · BLP 读写"]
+    W4["foxy_agent<br/>Responses 客户端"]
+    W7["foxy_lint<br/>分层规则插件"]
   end
 
   subgraph ext["外部"]
     MYSQL[("MySQL")]
-    FILES[("DBC · MPQ · BLP")]
+    GAMEFILES[("DBC · MPQ · BLP 文件")]
     LLM[("Responses API")]
+    GH[("GitHub Releases")]
   end
 
-  APP --> features
-  features --> VM
-  VM --> UC
-  VM --> REPO
-  UC --> REPO
-  UC --> EVENT
-  EVENT --> UC
-  REPO --> DATA
-  REPO --> INFRA
-  UC --> DATA
-  INFRA --> DATA
-  INFRA --> MYSQL
-  INFRA --> FILES
-  features --> WIDGET
-  DATA --> GAMEDEF
-  AGENT --> AGENTPKG
-  AGENTPKG --> LLM
-  WIDGET --> GAMEFILE
-  GAMEFILE --> FILES
-  GEN -.->|生成 .g.dart| layers
+  SHELL --> F_EDIT
+  SHELL --> F_AGENT
+  SHELL --> F_TOOL
+  SHELL --> F_SET
+
+  F_EDIT ==>|laconic| MYSQL
+  F_TOOL ==>|整表替换| MYSQL
+  F_TOOL ==>|读写补丁| GAMEFILES
+  F_AGENT ==>|HTTPS / SSE| LLM
+  F_SET ==>|latest.yaml| GH
+
+  F_EDIT --> W1
+  W1 --> W3
+  F_EDIT --> W2
+  F_AGENT --> W4
+  W3 --> GAMEFILES
+  F_TOOL --> W3
+
+  F_EDIT -.->|注解| W5
+  W5 -.->|被生成器读取| W6
+  W6 -.->|build_runner 产出 .g.dart| app
+  W7 -.->|分析服务器拦截越界 import| app
+```
+
+### 1.2 竖切结构
+
+图看起来密，是因为它是**竖切**：166 张表每张都贯穿四层，任何横向视图都会出现几百条线。下图只走一张表，用来解释线的密度从哪来。
+
+```mermaid
+flowchart LR
+  subgraph one["单表竖切：creature_template"]
+    direction LR
+    A1["entity<br/>手写 + .g.dart"] --> A2["repository<br/>手写 + .g.dart"] --> A3["view_model<br/>手写 + .g.dart"] --> A4["page<br/>列表 · 详情 · N 个子表"]
+  end
+
+  A4 --> DB[("world.creature_template")]
+  A4 --> SUB["loot · quest · vendor<br/>… 子表模块"]
+
+  SCALE["全包合计（166 张表 × 四层）<br/>entity 167 · repository 171<br/>view_model 184 · page 256"]
+  SCALE -.-> one
 ```
 
 一句话：**Page 只订阅 signals，ViewModel 组织状态并调用 UseCase / Repository，Repository 经 laconic 访问 MySQL；写成功通过 EventBus 交给活动日志订阅者落库；DBC、MPQ、图标这类文件工具在独立 isolate 中跑。**
@@ -120,41 +138,103 @@ flowchart LR
 
 ## 3. 应用内分层
 
-`foxy/lib/` 分 13 个层，由 `foxy_lint` 的 `layer_dependency_boundary` 强制矩阵约束。
+`foxy/lib/` 分 13 个层，由 `foxy_lint` 的 `layer_dependency_boundary` 强制矩阵约束。下图只画**文件数 ≥ 3 的边**，线宽表示被左侧层多少文件引用；文件数为 import 该层的**文件数**，不是 import 行数。
 
 ```mermaid
 flowchart TB
-  PAGE["page"] --> ROUTER["router"]
-  PAGE --> WIDGET["widget"]
-  PAGE --> THEME["theme"]
-  PAGE --> VM["view_model"]
-  WIDGET --> VM
-  VM --> UC["use_case"]
-  VM --> REPO["repository"]
-  VM --> EVENT["event"]
-  UC --> REPO
-  UC --> EVENT
-  UC --> ENTITY
-  REPO --> INFRA["infrastructure"]
-  EVENT --> INFRA
-  INFRA --> MODEL
-  INFRA --> CONST
+  PAGE["page<br/>256 文件"]
+  WIDGET["widget<br/>25 文件"]
+  VM["view_model<br/>184 文件"]
+  UC["use_case<br/>27 文件"]
+  REPO["repository<br/>171 文件"]
+  INFRA["infrastructure<br/>42 文件"]
+  EVENT["event<br/>2 文件"]
 
   subgraph data["数据与常量"]
-    ENTITY["entity"]
-    MODEL["model"]
-    CONST["constant"]
-    EXC["exception"]
+    ENTITY["entity<br/>167 文件"]
+    MODEL["model<br/>13 文件"]
+    CONST["constant<br/>11 文件"]
+    EXC["exception<br/>1 文件"]
   end
 
-  ENTITY --> CONST
-  ENTITY --> MODEL
-  MODEL --> CONST
-  CONST --> MODEL
-  THEME --> MODEL
+  ROUTER["router<br/>13 文件"]
+  THEME["theme<br/>2 文件"]
+
+  PAGE ==>|247| WIDGET
+  PAGE ==>|239| VM
+  PAGE ==>|213| EXC
+  PAGE ==>|133| ENTITY
+  PAGE -->|75| PAGE
+  PAGE -->|68| ROUTER
+  PAGE -->|28| THEME
+  PAGE -->|16| MODEL
+  PAGE -->|4| INFRA
+  PAGE -->|4| UC
+
+  WIDGET -->|13| WIDGET
+  WIDGET -->|11| VM
+  WIDGET -->|4| THEME
+  WIDGET -->|4| ENTITY
+  WIDGET -->|4| EXC
+  WIDGET -->|4| INFRA
+  WIDGET -.->|3 豁免| REPO
+  WIDGET -.->|1 豁免| UC
+
+  VM ==>|168| INFRA
+  VM ==>|165| ENTITY
+  VM ==>|165| REPO
+  VM ==>|160| EVENT
+  VM -->|171| VM
+  VM -->|23| MODEL
+  VM -->|16| UC
+  VM -->|9| EXC
+
+  UC -->|19| INFRA
+  UC -->|16| REPO
+  UC -->|15| ENTITY
+  UC -->|14| UC
+  UC -->|13| EVENT
+  UC -->|10| MODEL
+  UC -->|9| EXC
+  UC -->|5| CONST
+
+  REPO ==>|166| ENTITY
+  REPO ==>|164| INFRA
+  REPO -->|170| REPO
+  REPO -->|29| MODEL
+  REPO -->|1| EXC
+
+  EVENT -->|1| ENTITY
+  EVENT -->|1| MODEL
+  EVENT -->|1| INFRA
+
+  INFRA ==>|31| INFRA
+  INFRA -->|6| CONST
+  INFRA -->|5| MODEL
+  INFRA -->|5| EXC
+
+  ENTITY -->|5| CONST
+  ENTITY -->|1| MODEL
+  MODEL -->|2| CONST
+  CONST -->|1| MODEL
+  THEME -->|1| MODEL
+  ROUTER -->|9| ROUTER
+  ROUTER -->|4| ENTITY
+  ROUTER -->|1| MODEL
+  ROUTER -.->|1 生成物| PAGE
 ```
 
-`constant/ ↔ model/` 是唯一的双向边：`dbc_locale_fields` 需要本地化模型，`dbc_definitions` 需要 locale 模型引用。
+线宽（`==>`）只表示量级，不代表合法性。**虚线只有两处，且都不是规则违例：**
+
+- `widget → repository` / `widget → use_case`：`widget/picker/delegate/` 整目录被 `isWidgetPickerDelegateFile()` 豁免，`foxy_locale_picker_delegates.dart` 另加 `// ignore: foxy_lint/layer_dependency_boundary`。
+- `router → page`：只来自 `router.gr.dart` 一个生成文件，规则对 `.g.dart` 直接跳过。
+
+`constant/ ↔ model/` 是唯一的双向环，但量极小（`model → constant` 2 个文件、`constant → model` 1 个文件），视觉上不应与主干线等重。
+
+**这张图会误导的两点，读图时请修正：**
+
+1. **`page → exception` 213 个文件看起来像重度依赖**，实际全部指向同一个 `foxy_exceptions.dart`（7181 字节，放异常类型）。它的量说明「异常类型被到处引用」，不说明耦合。
+2. **`view_model → infrastructure` 168 个文件、`repository → infrastructure` 164 个文件**，其中绝大多数是 `mysql_error_util` / `parse_util` 这类工具（161 / 72 条），只有 19 个 VM 真正调用 `LoggerUtil`。这是「工具函数放在 infrastructure」的必然结果，不是业务层穿透基础设施。
 
 ### 布局约束表
 
