@@ -30,11 +30,13 @@ final class FindFoxyFeatureTool extends AgentTool {
       keywords: ['SmartAI', '生物脚本'],
     ),
     (RouterMenu.creatureTemplate, '关联任务'): _TabOverride(
-      keywords: ['creature_queststarter', 'creature_questender', 'NPC任务'],
+      tables: ['creature_queststarter', 'creature_questender'],
+      keywords: ['NPC任务'],
     ),
     (RouterMenu.gameObjectTemplate, '内建脚本'): _TabOverride(keywords: ['物体脚本']),
     (RouterMenu.gameObjectTemplate, '关联任务'): _TabOverride(
-      keywords: ['gameobject_queststarter', 'gameobject_questender', '物体任务'],
+      tables: ['gameobject_queststarter', 'gameobject_questender'],
+      keywords: ['物体任务'],
     ),
     (RouterMenu.emoteText, '文本内容'): _TabOverride(
       name: '表情文本数据',
@@ -95,6 +97,17 @@ final class FindFoxyFeatureTool extends AgentTool {
         ? exact
         : _entries.where((entry) => keywords.every(entry.searchText.contains));
     return {'features': matches.map((entry) => entry.toJson()).toList()};
+  }
+
+  /// Returns all physical tables managed by [tab] under [menu], combining the
+  /// generated table with any multi-table override.
+  static List<String> tabTables(RouterMenu menu, FoxyFeatureTab tab) {
+    final override = _tabOverrides[(menu, tab.label)];
+    final result = <String>[
+      if (tab.table != null) tab.table!,
+      ...?override?.tables,
+    ];
+    return result;
   }
 
   static List<_FeatureEntry> _buildEntries(List<FeatureEntity> modules) {
@@ -177,8 +190,19 @@ final class FindFoxyFeatureTool extends AgentTool {
           ...?_moduleKeywords[menu],
         ],
       ),
-      ...(catalog?.tabs ?? const <FoxyFeatureTab>[]).map(
-        (tab) => _tabEntry(menu, path, open, lookup, tab),
+      if (catalog?.localeTable case final localeTable?)
+        _FeatureEntry(
+          '${module.name}本地化',
+          [...path, menu.detailLabel, '本地化'],
+          '$open$lookup 打开「${menu.detailLabel}」，点击文本字段旁的本地化按钮编辑并保存。',
+          keywords: [
+            _stripDatabasePrefix(localeTable),
+            '${menu.title}本地化',
+            '${module.name}翻译',
+          ],
+        ),
+      ...(catalog?.tabs ?? const <FoxyFeatureTab>[]).expand(
+        (tab) => _tabEntries(menu, path, open, lookup, tab),
       ),
     ];
   }
@@ -255,7 +279,7 @@ final class FindFoxyFeatureTool extends AgentTool {
   static String _stripDatabasePrefix(String value) =>
       value.replaceFirst(_databasePrefix, '');
 
-  static _FeatureEntry _tabEntry(
+  static List<_FeatureEntry> _tabEntries(
     RouterMenu menu,
     List<String> path,
     String open,
@@ -274,16 +298,28 @@ final class FindFoxyFeatureTool extends AgentTool {
       FoxyFeatureTabKind.form =>
         '$open$lookup 打开「${menu.detailLabel}」后切换至「${tab.label}」编辑并保存。',
     };
-    return _FeatureEntry(
-      name,
-      [...path, menu.detailLabel, tab.label],
-      steps,
-      keywords: [
-        if (tab.table != null) _stripDatabasePrefix(tab.table!),
-        tab.label,
-        ...?override?.keywords,
-      ],
-    );
+    final tabPath = [...path, menu.detailLabel, tab.label];
+    final tables = tabTables(menu, tab);
+    return [
+      _FeatureEntry(
+        name,
+        tabPath,
+        steps,
+        keywords: [
+          ...tables.map(_stripDatabasePrefix),
+          tab.label,
+          ...?override?.keywords,
+        ],
+      ),
+      if (tab.localeTable case final localeTable?)
+        _FeatureEntry(
+          '$name本地化',
+          [...tabPath, '本地化'],
+          '$open$lookup 打开「${menu.detailLabel}」后切换至「${tab.label}」，'
+              '点击文本字段旁的本地化按钮编辑并保存。',
+          keywords: [_stripDatabasePrefix(localeTable), '$name本地化'],
+        ),
+    ];
   }
 }
 
@@ -316,7 +352,12 @@ final class _FeatureEntry {
 
 final class _TabOverride {
   final String? name;
+  final List<String> tables;
   final List<String> keywords;
 
-  const _TabOverride({this.name, this.keywords = const []});
+  const _TabOverride({
+    this.name,
+    this.tables = const [],
+    this.keywords = const [],
+  });
 }

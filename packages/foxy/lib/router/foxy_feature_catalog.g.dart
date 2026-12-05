@@ -16,6 +16,7 @@ abstract final class FoxyFeatureCatalog {
         FoxyFeatureTab(
           label: '成就奖励',
           table: 'achievement_reward',
+          localeTable: 'achievement_reward_locale',
           kind: FoxyFeatureTabKind.form,
         ),
       ],
@@ -33,6 +34,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'broadcastText': FoxyFeatureModule(
       primaryTable: 'broadcast_text',
+      localeTable: 'broadcast_text_locale',
       filters: ['编号（ID）', '文本（MaleText / FemaleText）'],
     ),
     'condition': FoxyFeatureModule(
@@ -45,6 +47,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'creatureTemplate': FoxyFeatureModule(
       primaryTable: 'creature_template',
+      localeTable: 'creature_template_locale',
       filters: ['编号（entry）', '名称（name）'],
       tabs: [
         FoxyFeatureTab(
@@ -115,6 +118,7 @@ abstract final class FoxyFeatureCatalog {
         FoxyFeatureTab(
           label: '生物台词',
           table: 'creature_text',
+          localeTable: 'creature_text_locale',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
@@ -127,6 +131,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'creatureText': FoxyFeatureModule(
       primaryTable: 'creature_text',
+      localeTable: 'creature_text_locale',
       filters: ['生物编号（CreatureID）', '台词（Text）', '备注（comment）'],
     ),
     'currencyType': FoxyFeatureModule(
@@ -227,6 +232,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'gameObjectTemplate': FoxyFeatureModule(
       primaryTable: 'gameobject_template',
+      localeTable: 'gameobject_template_locale',
       filters: ['编号（entry）', '名称（name）'],
       tabs: [
         FoxyFeatureTab(
@@ -271,12 +277,14 @@ abstract final class FoxyFeatureCatalog {
         FoxyFeatureTab(
           label: '选项',
           table: 'gossip_menu_option',
+          localeTable: 'gossip_menu_option_locale',
           kind: FoxyFeatureTabKind.table,
         ),
       ],
     ),
     'gossipMenuOption': FoxyFeatureModule(
       primaryTable: 'gossip_menu_option',
+      localeTable: 'gossip_menu_option_locale',
       filters: ['菜单编号（MenuID）', '选项文本（OptionText）', '跳转菜单（ActionMenuID）'],
     ),
     'holiday': FoxyFeatureModule(
@@ -309,6 +317,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'itemTemplate': FoxyFeatureModule(
       primaryTable: 'item_template',
+      localeTable: 'item_template_locale',
       filters: ['编号（entry）', '名称（name）'],
       tabs: [
         FoxyFeatureTab(
@@ -334,6 +343,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'npcText': FoxyFeatureModule(
       primaryTable: 'npc_text',
+      localeTable: 'npc_text_locale',
       filters: ['编号（ID）', '文本（text0_0 / text0_1）'],
     ),
     'npcVendor': FoxyFeatureModule(
@@ -347,6 +357,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'pageText': FoxyFeatureModule(
       primaryTable: 'page_text',
+      localeTable: 'page_text_locale',
       filters: ['编号（ID）', '文本（Text）'],
     ),
     'pickpocketingLootTemplate': FoxyFeatureModule(
@@ -424,6 +435,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'questTemplate': FoxyFeatureModule(
       primaryTable: 'quest_template',
+      localeTable: 'quest_template_locale',
       filters: ['编号（ID）', '标题（LogTitle）'],
       tabs: [
         FoxyFeatureTab(
@@ -439,11 +451,13 @@ abstract final class FoxyFeatureCatalog {
         FoxyFeatureTab(
           label: '提交物品',
           table: 'quest_request_items',
+          localeTable: 'quest_request_items_locale',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
           label: '发放奖励',
           table: 'quest_offer_reward',
+          localeTable: 'quest_offer_reward_locale',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
@@ -573,6 +587,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'trainer': FoxyFeatureModule(
       primaryTable: 'trainer',
+      localeTable: 'trainer_locale',
       filters: ['编号（Id）', '问候语（Greeting）'],
       tabs: [
         FoxyFeatureTab(

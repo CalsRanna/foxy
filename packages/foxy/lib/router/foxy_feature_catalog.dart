@@ -6,11 +6,13 @@ part 'foxy_feature_catalog.g.dart';
 /// Generated static metadata for one data module registered on [RouterMenu].
 final class FoxyFeatureModule {
   final String primaryTable;
+  final String? localeTable;
   final List<String> filters;
   final List<FoxyFeatureTab> tabs;
 
   const FoxyFeatureModule({
     required this.primaryTable,
+    this.localeTable,
     this.filters = const [],
     this.tabs = const [],
   });
@@ -20,9 +22,15 @@ final class FoxyFeatureModule {
 final class FoxyFeatureTab {
   final String label;
   final String? table;
+  final String? localeTable;
   final FoxyFeatureTabKind kind;
 
-  const FoxyFeatureTab({required this.label, this.table, required this.kind});
+  const FoxyFeatureTab({
+    required this.label,
+    this.table,
+    this.localeTable,
+    required this.kind,
+  });
 }
 
 /// Whether a detail sub-tab edits a linked record form or a linked table.

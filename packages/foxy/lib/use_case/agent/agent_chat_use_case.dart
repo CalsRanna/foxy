@@ -15,6 +15,9 @@ class AgentChatUseCase {
 - 需要引导用户完成 DBC 导入时，调用 find_foxy_feature 搜索「导入 DBC」。先按工具结果说明自动开始的条件和整表替换范围，再给出入口和点击步骤。
 - 页面名称、标签页和操作以工具返回为准。找不到时，说明工具未查到已确认的入口；不要根据表名猜测菜单。工具仅提供指引，界面中的操作由用户执行。''';
 
+  static const _coverageInstructions = '''
+- 用户问 Foxy 覆盖了哪些表、覆盖率、模块/子标签与表的映射，或某库哪些表没有界面入口时，调用 list_foxy_table_coverage；不要通过查 foxy.features 或 foxy.activity_log 推算覆盖范围。''';
+
   final Agent _agent;
 
   AgentChatUseCase({
@@ -22,6 +25,7 @@ class AgentChatUseCase {
     required TableCatalog catalog,
     required ReadOnlyDataSource dataSource,
     AgentTool? featureTool,
+    AgentTool? coverageTool,
     http.Client? httpClient,
   }) : _agent = Agent(
          provider: provider,
@@ -30,10 +34,11 @@ class AgentChatUseCase {
 ## 其他可用数据
 - characters 库：角色、背包、公会等游戏进度数据。
 - auth 库：账号、权限、封禁、服务器列表等数据。
-- 用 list_tables 查找这两个库中的表，使用工具返回的库名前缀。${featureTool == null ? '' : _featureInstructions}''',
+- 用 list_tables 查找这两个库中的表，使用工具返回的库名前缀。${featureTool == null ? '' : _featureInstructions}${coverageTool == null ? '' : '\n$_coverageInstructions'}''',
          tools: [
            ...createReadOnlyTools(catalog: catalog, dataSource: dataSource),
            ?featureTool,
+           ?coverageTool,
          ],
          httpClient: httpClient,
        );

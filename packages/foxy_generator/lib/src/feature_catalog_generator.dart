@@ -20,6 +20,9 @@ import 'package:source_gen/source_gen.dart';
 final class FoxyFeatureCatalogGenerator implements Generator {
   static const _catalogInputPath = 'lib/router/foxy_feature_catalog.dart';
 
+  static const _localeDelegatesPath =
+      'lib/widget/picker/delegate/foxy_locale_picker_delegates.dart';
+
   static const _viewModelAnnotations = {
     'FoxyDetailViewModel',
     'FoxyLinkedDetailViewModel',
@@ -47,6 +50,10 @@ final class FoxyFeatureCatalogGenerator implements Generator {
     if (buildStep.inputId.path != _catalogInputPath) return null;
 
     final entityTables = await _collectEntityTables(buildStep);
+    final editableLocaleTables = await _collectEditableLocaleTables(
+      buildStep,
+      entityTables,
+    );
     final viewModels = await _collectViewModels(buildStep);
     final pages = await _collectPages(buildStep);
 
@@ -76,10 +83,17 @@ final class FoxyFeatureCatalogGenerator implements Generator {
       final rawTabs = pages.detailTabs[listPage.detailPageName] ?? const [];
       final tabs = [
         for (final rawTab in rawTabs)
-          _resolveTab(rawTab, pages.views, viewModels, entityTables),
+          _resolveTab(
+            rawTab,
+            pages.views,
+            viewModels,
+            entityTables,
+            editableLocaleTables,
+          ),
       ];
       modules[listPage.menuName] = _CatalogModule(
         primaryTable: primaryTable,
+        localeTable: _localeTableFor(primaryTable, editableLocaleTables),
         filters: listPage.filters,
         tabs: tabs,
       );
@@ -87,6 +101,40 @@ final class FoxyFeatureCatalogGenerator implements Generator {
 
     if (modules.isEmpty) return null;
     return _emit(modules);
+  }
+
+  void _collectDetailTabsFromUnit(
+    CompilationUnit unit,
+    Map<String, List<_RawTab>> detailTabs,
+  ) {
+    String? detailClassName;
+    for (final declaration in unit.declarations) {
+      if (declaration is! ClassDeclaration) continue;
+      final name = declaration.namePart.typeName.lexeme;
+      if (name.endsWith('DetailPage')) {
+        detailClassName = name;
+        break;
+      }
+    }
+    if (detailClassName == null) return;
+
+    final visitor = _DetailTabVisitor();
+    unit.accept(visitor);
+    if (visitor.tabs.isNotEmpty) {
+      detailTabs[detailClassName] = visitor.tabs;
+    }
+  }
+
+  Future<Set<String>> _collectEditableLocaleTables(
+    BuildStep buildStep,
+    Map<String, String> entityTables,
+  ) async {
+    final asset = AssetId(buildStep.inputId.package, _localeDelegatesPath);
+    if (!await buildStep.canRead(asset)) return const {};
+    final unit = await _parseAsset(buildStep, asset);
+    final inspector = _LocaleEntityReferenceInspector(entityTables);
+    unit.accept(inspector);
+    return inspector.localeTables;
   }
 
   Future<Map<String, String>> _collectEntityTables(BuildStep buildStep) async {
@@ -110,6 +158,33 @@ final class FoxyFeatureCatalogGenerator implements Generator {
       }
     }
     return tables;
+  }
+
+  _ListPageInfo? _collectListPageFromUnit(CompilationUnit unit) {
+    String? listClassName;
+    for (final declaration in unit.declarations) {
+      if (declaration is! ClassDeclaration) continue;
+      final name = declaration.namePart.typeName.lexeme;
+      if (name.endsWith('ListPage')) {
+        listClassName = name;
+        break;
+      }
+    }
+    if (listClassName == null) return null;
+
+    final visitor = _ListPageVisitor();
+    unit.accept(visitor);
+    final menuName = visitor.menuName;
+    final detailPageName = visitor.detailPageName;
+    if (menuName == null || detailPageName == null) return null;
+
+    return _ListPageInfo(
+      className: listClassName,
+      menuName: menuName,
+      detailPageName: detailPageName,
+      viewModelNames: visitor.viewModelNames,
+      filters: visitor.filters,
+    );
   }
 
   Future<_CollectedPages> _collectPages(BuildStep buildStep) async {
@@ -166,55 +241,6 @@ final class FoxyFeatureCatalogGenerator implements Generator {
       }
     }
     return viewModels;
-  }
-
-  void _collectDetailTabsFromUnit(
-    CompilationUnit unit,
-    Map<String, List<_RawTab>> detailTabs,
-  ) {
-    String? detailClassName;
-    for (final declaration in unit.declarations) {
-      if (declaration is! ClassDeclaration) continue;
-      final name = declaration.namePart.typeName.lexeme;
-      if (name.endsWith('DetailPage')) {
-        detailClassName = name;
-        break;
-      }
-    }
-    if (detailClassName == null) return;
-
-    final visitor = _DetailTabVisitor();
-    unit.accept(visitor);
-    if (visitor.tabs.isNotEmpty) {
-      detailTabs[detailClassName] = visitor.tabs;
-    }
-  }
-
-  _ListPageInfo? _collectListPageFromUnit(CompilationUnit unit) {
-    String? listClassName;
-    for (final declaration in unit.declarations) {
-      if (declaration is! ClassDeclaration) continue;
-      final name = declaration.namePart.typeName.lexeme;
-      if (name.endsWith('ListPage')) {
-        listClassName = name;
-        break;
-      }
-    }
-    if (listClassName == null) return null;
-
-    final visitor = _ListPageVisitor();
-    unit.accept(visitor);
-    final menuName = visitor.menuName;
-    final detailPageName = visitor.detailPageName;
-    if (menuName == null || detailPageName == null) return null;
-
-    return _ListPageInfo(
-      className: listClassName,
-      menuName: menuName,
-      detailPageName: detailPageName,
-      viewModelNames: visitor.viewModelNames,
-      filters: visitor.filters,
-    );
   }
 
   void _collectViewsFromUnit(CompilationUnit unit, Map<String, _ViewInfo> out) {
@@ -283,6 +309,11 @@ final class FoxyFeatureCatalogGenerator implements Generator {
         ..writeln(
           '      primaryTable: ${dartStringLiteral(module.primaryTable)},',
         );
+      if (module.localeTable != null) {
+        buffer.writeln(
+          '      localeTable: ${dartStringLiteral(module.localeTable!)},',
+        );
+      }
       if (module.filters.isNotEmpty) {
         final filters = module.filters.map(dartStringLiteral).join(', ');
         buffer.writeln('      filters: [$filters],');
@@ -296,10 +327,14 @@ final class FoxyFeatureCatalogGenerator implements Generator {
           final tablePart = tab.table == null
               ? ''
               : 'table: ${dartStringLiteral(tab.table!)}, ';
+          final localePart = tab.localeTable == null
+              ? ''
+              : 'localeTable: ${dartStringLiteral(tab.localeTable!)}, ';
           buffer.writeln(
             '        FoxyFeatureTab('
             'label: ${dartStringLiteral(tab.label)}, '
             '$tablePart'
+            '$localePart'
             'kind: $kind),',
           );
         }
@@ -312,6 +347,18 @@ final class FoxyFeatureCatalogGenerator implements Generator {
       ..writeln('  };')
       ..writeln('}');
     return buffer.toString();
+  }
+
+  Future<CompilationUnit> _parseAsset(
+    BuildStep buildStep,
+    AssetId asset,
+  ) async {
+    final source = await buildStep.readAsString(asset);
+    return parseString(
+      content: source,
+      path: asset.path,
+      throwIfDiagnostics: false,
+    ).unit;
   }
 
   String? _resolvePrimaryTable(
@@ -337,6 +384,7 @@ final class FoxyFeatureCatalogGenerator implements Generator {
     Map<String, _ViewInfo> views,
     Map<String, _VmInfo> viewModels,
     Map<String, String> entityTables,
+    Set<String> editableLocaleTables,
   ) {
     final view = views[rawTab.widgetName];
     if (view != null) {
@@ -344,9 +392,11 @@ final class FoxyFeatureCatalogGenerator implements Generator {
         final vm = viewModels[vmName];
         final entityName = vm?.entityName;
         if (entityName != null && entityTables.containsKey(entityName)) {
+          final table = entityTables[entityName];
           return _CatalogTab(
             label: rawTab.label,
-            table: entityTables[entityName],
+            table: table,
+            localeTable: _localeTableFor(table, editableLocaleTables),
             isTable: vm!.isTable || view.usesTableSection,
           );
         }
@@ -355,20 +405,9 @@ final class FoxyFeatureCatalogGenerator implements Generator {
     return _CatalogTab(
       label: rawTab.label,
       table: null,
+      localeTable: null,
       isTable: view?.usesTableSection ?? false,
     );
-  }
-
-  Future<CompilationUnit> _parseAsset(
-    BuildStep buildStep,
-    AssetId asset,
-  ) async {
-    final source = await buildStep.readAsString(asset);
-    return parseString(
-      content: source,
-      path: asset.path,
-      throwIfDiagnostics: false,
-    ).unit;
   }
 
   static String? _entityNameFromVm(String vmClassName) {
@@ -394,6 +433,28 @@ final class FoxyFeatureCatalogGenerator implements Generator {
     return null;
   }
 
+  static String? _localeTableFor(
+    String? table,
+    Set<String> editableLocaleTables,
+  ) {
+    if (table == null || table.isEmpty || table.contains('.')) return null;
+    final candidate = '${table}_locale';
+    return editableLocaleTables.contains(candidate) ? candidate : null;
+  }
+
+  static Expression? _namedArgument(
+    ArgumentList? argumentList,
+    String argumentName,
+  ) {
+    if (argumentList == null) return null;
+    for (final argument in argumentList.arguments) {
+      if (argument is NamedArgument && argument.name.lexeme == argumentName) {
+        return argument.argumentExpression;
+      }
+    }
+    return null;
+  }
+
   static String? _namedIdentifierArgument(
     Annotation annotation,
     String argumentName,
@@ -409,23 +470,12 @@ final class FoxyFeatureCatalogGenerator implements Generator {
     final value = _namedArgument(annotation.arguments, argumentName);
     return value is SimpleStringLiteral ? value.value : null;
   }
-
-  static Expression? _namedArgument(
-    ArgumentList? argumentList,
-    String argumentName,
-  ) {
-    if (argumentList == null) return null;
-    for (final argument in argumentList.arguments) {
-      if (argument is NamedArgument && argument.name.lexeme == argumentName) {
-        return argument.argumentExpression;
-      }
-    }
-    return null;
-  }
 }
 
 final class _CatalogModule {
   final String primaryTable;
+
+  final String? localeTable;
 
   final List<String> filters;
 
@@ -433,6 +483,7 @@ final class _CatalogModule {
 
   const _CatalogModule({
     required this.primaryTable,
+    required this.localeTable,
     required this.filters,
     required this.tabs,
   });
@@ -443,11 +494,14 @@ final class _CatalogTab {
 
   final String? table;
 
+  final String? localeTable;
+
   final bool isTable;
 
   const _CatalogTab({
     required this.label,
     required this.table,
+    required this.localeTable,
     required this.isTable,
   });
 }
@@ -675,6 +729,41 @@ final class _ListPageVisitor extends RecursiveAstVisitor<void> {
       return expression.methodName.name;
     }
     return null;
+  }
+}
+
+final class _LocaleEntityReferenceInspector extends RecursiveAstVisitor<void> {
+  final Map<String, String> entityTables;
+
+  final Set<String> localeTables = {};
+
+  _LocaleEntityReferenceInspector(this.entityTables);
+
+  @override
+  void visitInstanceCreationExpression(InstanceCreationExpression node) {
+    _record(node.constructorName.type.name.lexeme);
+    super.visitInstanceCreationExpression(node);
+  }
+
+  @override
+  void visitMethodInvocation(MethodInvocation node) {
+    if (node.target == null) {
+      _record(node.methodName.name);
+    }
+    super.visitMethodInvocation(node);
+  }
+
+  @override
+  void visitNamedType(NamedType node) {
+    _record(node.name.lexeme);
+    super.visitNamedType(node);
+  }
+
+  void _record(String className) {
+    final table = entityTables[className];
+    if (table != null && table.endsWith('_locale')) {
+      localeTables.add(table);
+    }
   }
 }
 

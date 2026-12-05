@@ -228,6 +228,33 @@ void main() {
       },
     );
 
+    test(
+      'finds inline locale tables for primary modules and sub-tabs',
+      () async {
+        final quest = _module(RouterMenu.questTemplate, '任务');
+        final combined = FindFoxyFeatureTool([creature, quest]);
+
+        expect(await combined.call({'query': 'creature_template_locale'}), {
+          'features': [
+            {
+              'name': '生物本地化',
+              'path': ['更多', '生物', '生物列表', '生物详情', '本地化'],
+              'steps': contains('本地化按钮'),
+            },
+          ],
+        });
+        expect(await combined.call({'query': 'quest_offer_reward_locale'}), {
+          'features': [
+            {
+              'name': '任务发放奖励本地化',
+              'path': ['更多', '任务', '任务列表', '任务详情', '发放奖励', '本地化'],
+              'steps': allOf(contains('发放奖励'), contains('本地化按钮')),
+            },
+          ],
+        });
+      },
+    );
+
     test('returns no GUI path for an unsupported table', () async {
       expect(await tool.call({'query': 'acore_auth.account_banned'}), {
         'features': isEmpty,

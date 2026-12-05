@@ -175,6 +175,7 @@ import 'package:foxy/repository/waypoint_data_repository.dart';
 import 'package:foxy/repository/zone_intro_music_repository.dart';
 import 'package:foxy/repository/zone_music_repository.dart';
 import 'package:foxy/router/find_foxy_feature_tool.dart';
+import 'package:foxy/router/list_foxy_table_coverage_tool.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/use_case/activity_log/activity_log_listener.dart';
 import 'package:foxy/use_case/activity_log/activity_log_service.dart';
@@ -435,15 +436,22 @@ class DI {
     _instance.registerFactory(
       () => AgentViewModel(
         chatFactory:
-            ({required provider, required catalog, required dataSource}) =>
-                AgentChatUseCase(
-                  provider: provider,
+            ({required provider, required catalog, required dataSource}) {
+              final features = _instance
+                  .get<FeatureStateViewModel>()
+                  .allFeatures
+                  .value;
+              return AgentChatUseCase(
+                provider: provider,
+                catalog: catalog,
+                dataSource: dataSource,
+                featureTool: FindFoxyFeatureTool(features),
+                coverageTool: ListFoxyTableCoverageTool(
+                  modules: features,
                   catalog: catalog,
-                  dataSource: dataSource,
-                  featureTool: FindFoxyFeatureTool(
-                    _instance.get<FeatureStateViewModel>().allFeatures.value,
-                  ),
                 ),
+              );
+            },
       ),
     );
     _instance.registerFactory(() => BootstrapWorkflowViewModel());

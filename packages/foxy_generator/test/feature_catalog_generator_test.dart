@@ -43,6 +43,49 @@ void main() {
     },
   );
 
+  test(
+    'attaches localeTable only for locale entities wired into delegates',
+    () async {
+      final assets = {
+        ..._assets(),
+        'foxy|lib/entity/creature_template_locale_entity.dart': '''
+@FoxyFullEntity(table: 'creature_template_locale')
+class CreatureTemplateLocaleEntity {}
+''',
+        'foxy|lib/entity/creature_template_addon_locale_entity.dart': '''
+@FoxyFullEntity(table: 'creature_template_addon_locale')
+class CreatureTemplateAddonLocaleEntity {}
+''',
+        'foxy|lib/entity/npc_vendor_locale_entity.dart': '''
+@FoxyFullEntity(table: 'npc_vendor_locale')
+class NpcVendorLocaleEntity {}
+''',
+        'foxy|lib/widget/picker/delegate/foxy_locale_picker_delegates.dart': '''
+class FoxyLocalePickerDelegates {
+  Object buildPrimary() => CreatureTemplateLocaleEntity();
+  Object buildTab() => CreatureTemplateAddonLocaleEntity();
+}
+''',
+      };
+
+      await testBuilder(
+        foxyFeatureCatalogBuilder(BuilderOptions.empty),
+        assets,
+        isInput: (assetId) => assetId == _catalogInputAsset,
+        outputs: {
+          'foxy|lib/router/foxy_feature_catalog.foxy_feature_catalog.g.part':
+              decodedMatches(
+                allOf(<Matcher>[
+                  contains("localeTable: 'creature_template_locale'"),
+                  contains("localeTable: 'creature_template_addon_locale'"),
+                  isNot(contains('npc_vendor_locale')),
+                ]),
+              ),
+        },
+      );
+    },
+  );
+
   test('fails when a list page primary table cannot be resolved', () async {
     final assets = {
       ..._assets(),
