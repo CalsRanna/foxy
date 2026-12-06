@@ -46,6 +46,20 @@ class _AgentComposerState extends State<AgentComposer> {
     final theme = ShadTheme.of(context);
     final colors = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
+    final inputStyle = theme.textTheme.p.copyWith(
+      fontSize: FoxyFontSize.body,
+      fontWeight: FontWeight.w400,
+      height: 1.5,
+      color: colors.foreground,
+    );
+    final hintText = widget.running
+        ? '正在生成回复，完成后可继续提问'
+        : widget.configured
+        ? '向博学者提问，如查询生物、物品、法术、任务或 Foxy 用法'
+        : '先在设置中配置 AI 模型，即可向博学者提问';
+    final hintAlpha = widget.running
+        ? (isDark ? 0.48 : 0.54)
+        : (isDark ? 0.58 : 0.64);
     final input = Focus(
       canRequestFocus: false,
       onKeyEvent: (_, event) => _handleKey(event),
@@ -57,18 +71,13 @@ class _AgentComposerState extends State<AgentComposer> {
         maxLines: 7,
         keyboardType: TextInputType.multiline,
         textInputAction: TextInputAction.newline,
-        style: TextStyle(
-          fontSize: FoxyFontSize.body,
-          height: 1.5,
-          color: colors.foreground,
-        ),
+        style: inputStyle,
         decoration: InputDecoration.collapsed(
-          hintText: widget.running ? '博学者正在查询与回复…' : '输入你的问题…',
-          hintStyle: theme.textTheme.muted.copyWith(
-            fontSize: FoxyFontSize.body,
-            height: 1.5,
+          hintText: hintText,
+          hintStyle: inputStyle.copyWith(
+            color: colors.mutedForeground.withValues(alpha: hintAlpha),
           ),
-        ),
+        ).copyWith(hintMaxLines: 2),
       ),
     );
 
@@ -95,7 +104,10 @@ class _AgentComposerState extends State<AgentComposer> {
               decoration: BoxDecoration(
                 color: colors.card,
                 border: Border.all(color: borderColor),
-                borderRadius: BorderRadius.circular(FoxyRadius.md),
+                // Floating composer card uses a softer 12px radius so inner 8px
+                // action controls sit concentrically inside it.
+                // ignore: foxy_lint/use_foxy_radius
+                borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   if (focused)
                     BoxShadow(
@@ -196,9 +208,9 @@ class _AgentComposerState extends State<AgentComposer> {
     final modelName = widget.modelName?.trim();
     final hasModel = modelName != null && modelName.isNotEmpty;
     final hint = !widget.configured && !widget.running
-        ? '配置 AI 模型后即可开始提问'
+        ? '尚未配置模型服务商'
         : widget.running
-        ? '生成中 · 可随时停止'
+        ? '点击右侧按钮可随时停止'
         : 'Enter 发送 · Shift+Enter 换行';
 
     return Row(
