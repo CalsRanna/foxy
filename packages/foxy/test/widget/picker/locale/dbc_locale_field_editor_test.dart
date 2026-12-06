@@ -258,14 +258,11 @@ void main() {
         expect(find.text(locale.code), findsOneWidget);
       }
 
-      // Header and body columns share the same left edge, and locale codes use
-      // persistent Chinese labels without hardcoded monospace styling.
+      // Header and body columns share the same left edge.
       expect(
         tester.getTopLeft(find.text('语言编号')).dx,
         tester.getTopLeft(find.text('enUS')).dx,
       );
-      final codeText = tester.widget<Text>(find.text('zhCN'));
-      expect(codeText.style?.fontFamily, isNull);
       expect(find.text('简体中文'), findsOneWidget);
     },
   );

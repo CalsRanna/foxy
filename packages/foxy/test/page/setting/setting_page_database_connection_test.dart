@@ -15,6 +15,7 @@ import 'package:foxy/repository/locale_query_settings.dart';
 import 'package:foxy/router/router.gr.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/router/router_menu.dart';
+import 'package:foxy/router/setting_section.dart';
 import 'package:foxy/use_case/agent/agent_provider_config_use_case.dart';
 import 'package:foxy/use_case/combined/combined_export_use_case.dart';
 import 'package:foxy/use_case/dbc/export_dbc_use_case.dart';
@@ -144,7 +145,8 @@ void main() {
             NamedRouteDef(
               name: 'SettingRoute',
               path: '',
-              builder: (_, _) => const SettingPage(),
+              builder: (_, _) =>
+                  const SettingPage(initialSection: SettingSection.environment),
             ),
           ],
         ),

@@ -155,7 +155,7 @@ class _AgentPageState extends State<AgentPage> {
             ),
             if (!configured)
               Text(
-                '在「设置 → 编辑偏好」配置模型服务商后即可开始对话。',
+                '在「设置 → ${SettingSection.preferences.label}」配置模型服务商后即可开始对话。',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.muted,
               )

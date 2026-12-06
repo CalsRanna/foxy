@@ -3455,7 +3455,7 @@ class ScalingStatValueListRoute extends _i113.PageRouteInfo<void> {
 class SettingRoute extends _i113.PageRouteInfo<SettingRouteArgs> {
   SettingRoute({
     _i114.Key? key,
-    _i130.SettingSection initialSection = _i130.SettingSection.environment,
+    _i130.SettingSection initialSection = _i130.SettingSection.appearance,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          SettingRoute.name,
@@ -3482,7 +3482,7 @@ class SettingRoute extends _i113.PageRouteInfo<SettingRouteArgs> {
 class SettingRouteArgs {
   const SettingRouteArgs({
     this.key,
-    this.initialSection = _i130.SettingSection.environment,
+    this.initialSection = _i130.SettingSection.appearance,
   });
 
   final _i114.Key? key;

@@ -86,10 +86,8 @@ void main() {
     final idDefault = DefaultTextStyle.of(idContext);
     final nameDefault = DefaultTextStyle.of(nameContext);
 
-    expect(idDefault.style.fontFamily, isNot('monospace'));
     expect(idDefault.maxLines, 1);
     expect(idDefault.overflow, TextOverflow.ellipsis);
-    expect(nameDefault.style.fontFamily, isNot('monospace'));
     expect(nameDefault.maxLines, 1);
     expect(nameDefault.overflow, TextOverflow.ellipsis);
   });

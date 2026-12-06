@@ -171,7 +171,13 @@ void main() {
   ) async {
     await tester.binding.setSurfaceSize(const Size(1215, 726));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(const ShadApp(home: Scaffold(body: SettingPage())));
+    await tester.pumpWidget(
+      const ShadApp(
+        home: Scaffold(
+          body: SettingPage(initialSection: SettingSection.environment),
+        ),
+      ),
+    );
     final setup = GetIt.instance.get<SetupStatusViewModel>();
     setup.serverDir.value = tempDir.path;
     setup.serverDirExists.value = true;
@@ -182,7 +188,7 @@ void main() {
     expect(find.text(tempDir.path), findsOneWidget);
     expect(find.byTooltip(tempDir.path), findsNothing);
     expect(find.textContaining('DBC 目录：'), findsNothing);
-    expect(find.text('提取游戏图标'), findsOneWidget);
+    expect(find.text('提取游戏图标'), findsNothing);
     expect(find.text('一键导出'), findsNothing);
     final environmentLabels = find.text('游戏环境');
     final sidebarTitle = find.text('设置');
@@ -203,6 +209,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('目录设置'), findsNothing);
     expect(combinedExportButton().hitTestable(), findsOneWidget);
+    expect(find.text('提取游戏图标'), findsOneWidget);
 
     final exportButton = dbcExportButton();
     final initialRight = tester.getTopRight(exportButton).dx;
@@ -234,7 +241,13 @@ void main() {
     });
     addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
-    await tester.pumpWidget(const ShadApp(home: Scaffold(body: SettingPage())));
+    await tester.pumpWidget(
+      const ShadApp(
+        home: Scaffold(
+          body: SettingPage(initialSection: SettingSection.environment),
+        ),
+      ),
+    );
     final configure = find.widgetWithText(ShadButton, '浏览目录');
     await tester.tap(configure.first);
     await tester.pumpAndSettle();
@@ -272,7 +285,11 @@ void main() {
 
   testWidgets('One click starts and completes icon extraction', (tester) async {
     cfg.data['client_dir'] = tempDir.path;
-    await tester.pumpWidget(const ShadApp(home: Scaffold(body: SettingPage())));
+    await tester.pumpWidget(
+      const ShadApp(
+        home: Scaffold(body: SettingPage(initialSection: SettingSection.data)),
+      ),
+    );
     final extract = find.widgetWithText(ShadButton, '提取');
     await tester.ensureVisible(extract);
     await tester.pumpAndSettle();
@@ -313,7 +330,7 @@ void main() {
           home: const Scaffold(body: SettingPage()),
         ),
       );
-      await tester.tap(find.widgetWithText(ShadButton, '编辑偏好'));
+      await tester.tap(find.widgetWithText(ShadButton, '功能与助手'));
       await tester.pumpAndSettle();
       final configure = find.widgetWithText(ShadButton, '配置');
       await tester.ensureVisible(configure);

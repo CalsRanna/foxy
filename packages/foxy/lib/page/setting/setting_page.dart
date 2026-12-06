@@ -45,7 +45,7 @@ class SettingPage extends StatefulWidget {
 
   const SettingPage({
     super.key,
-    this.initialSection = SettingSection.environment,
+    this.initialSection = SettingSection.appearance,
   });
 
   @override
@@ -218,6 +218,7 @@ class _SettingPageState extends State<SettingPage> {
                     switch (_section) {
                       SettingSection.environment => _buildEnvironmentSection(),
                       SettingSection.data => _buildDataSection(),
+                      SettingSection.appearance => _buildAppearanceSection(),
                       SettingSection.preferences => _buildPreferencesSection(),
                       SettingSection.about => _buildUpdateSection(),
                     },
@@ -236,7 +237,7 @@ class _SettingPageState extends State<SettingPage> {
     super.didUpdateWidget(oldWidget);
     if (widget.initialSection != oldWidget.initialSection) {
       _section = widget.initialSection;
-      if (_section == SettingSection.preferences) {
+      if (_section == SettingSection.appearance) {
         _ensureFontsLoaded();
       }
     }
@@ -247,9 +248,76 @@ class _SettingPageState extends State<SettingPage> {
     super.initState();
     setupViewModel.prepare();
     updateViewModel.prepare();
-    if (_section == SettingSection.preferences) {
+    if (_section == SettingSection.appearance) {
       _ensureFontsLoaded();
     }
+  }
+
+  Widget _buildAppearanceSection() {
+    return _SettingGroup(
+      children: [
+        SignalBuilder(
+          builder: (_) => _SettingItem(
+            title: SettingEntry.themeMode.title,
+            description: '选择界面深浅外观，或跟随系统设置自动切换。',
+            trailing: _ThemeModeSelector(
+              value: stateViewModel.themeMode.value,
+              enabled: !_savingThemeMode,
+              onChanged: _setThemeMode,
+            ),
+          ),
+        ),
+        SignalBuilder(
+          builder: (_) => _SettingItem(
+            title: SettingEntry.themePreset.title,
+            description: '选择艾泽拉斯风格配色主题，与明暗模式自由组合并立即生效。',
+            content: _ThemePresetSelector(
+              value: stateViewModel.themePreset.value,
+              enabled: !_savingThemePreset,
+              onChanged: _setThemePreset,
+            ),
+          ),
+        ),
+        SignalBuilder(
+          builder: (_) {
+            final colors = ShadTheme.of(context).colorScheme;
+            final label = FontFamilyPickerDialog.labelFor(
+              stateViewModel.fontFamily.value,
+              _systemFonts,
+              loading: _loadingFonts,
+            );
+            return _SettingItem(
+              title: SettingEntry.fontFamily.title,
+              description: '搜索并切换为本机已安装字体，选择后立即生效。',
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: FoxySpacing.sm,
+                children: [
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 200),
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: FoxyFontSize.small,
+                        color: colors.mutedForeground,
+                      ),
+                    ),
+                  ),
+                  ShadButton.outline(
+                    size: ShadButtonSize.sm,
+                    enabled: !_savingFontFamily,
+                    onPressed: _showFontFamilyPicker,
+                    child: const Text('选择'),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ],
+    );
   }
 
   Widget _buildDatabaseSection() {
@@ -352,6 +420,7 @@ class _SettingPageState extends State<SettingPage> {
                 ),
               ],
             ),
+            _buildIconSection(),
           ],
         );
       },
@@ -377,7 +446,6 @@ class _SettingPageState extends State<SettingPage> {
             ),
           ],
         ),
-        _buildIconSection(),
       ],
     );
   }
@@ -403,93 +471,45 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Widget _buildPreferencesSection() {
-    return _SettingGroup(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: FoxySpacing.md,
       children: [
-        SignalBuilder(
-          builder: (_) => _SettingItem(
-            title: SettingEntry.themeMode.title,
-            description: '选择界面外观，或跟随系统深浅色设置自动切换。',
-            trailing: _ThemeModeSelector(
-              value: stateViewModel.themeMode.value,
-              enabled: !_savingThemeMode,
-              onChanged: _setThemeMode,
-            ),
-          ),
-        ),
-        SignalBuilder(
-          builder: (_) => _SettingItem(
-            title: SettingEntry.themePreset.title,
-            description: '选择艾泽拉斯风格配色主题，与明暗模式自由组合并立即生效。',
-            content: _ThemePresetSelector(
-              value: stateViewModel.themePreset.value,
-              enabled: !_savingThemePreset,
-              onChanged: _setThemePreset,
-            ),
-          ),
-        ),
-        SignalBuilder(
-          builder: (_) {
-            final colors = ShadTheme.of(context).colorScheme;
-            final label = FontFamilyPickerDialog.labelFor(
-              stateViewModel.fontFamily.value,
-              _systemFonts,
-              loading: _loadingFonts,
-            );
-            return _SettingItem(
-              title: SettingEntry.fontFamily.title,
-              description: '搜索并切换为本机已安装字体，选择后立即生效。',
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: FoxySpacing.sm,
-                children: [
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 200),
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: FoxyFontSize.small,
-                        color: colors.mutedForeground,
-                      ),
-                    ),
+        _SettingGroup(
+          title: '数据编辑',
+          children: [
+            SignalBuilder(
+              builder: (_) {
+                final hasLocaleTables = stateViewModel.hasLocaleTables.value;
+                return _SettingItem(
+                  title: SettingEntry.localeTables.title,
+                  description: hasLocaleTables
+                      ? '优先显示本地化表中的文本，下次查询生效。'
+                      : '当前数据库未检测到本地化表。',
+                  trailing: ShadSwitch(
+                    value: stateViewModel.localeEnabled.value,
+                    enabled: hasLocaleTables && !_savingLocale,
+                    onChanged: _setLocaleEnabled,
                   ),
-                  ShadButton.outline(
-                    size: ShadButtonSize.sm,
-                    enabled: !_savingFontFamily,
-                    onPressed: _showFontFamilyPicker,
-                    child: const Text('选择'),
-                  ),
-                ],
-              ),
-            );
-          },
+                );
+              },
+            ),
+          ],
         ),
-        SignalBuilder(
-          builder: (_) {
-            final hasLocaleTables = stateViewModel.hasLocaleTables.value;
-            return _SettingItem(
-              title: SettingEntry.localeTables.title,
-              description: hasLocaleTables
-                  ? '优先显示本地化表中的文本，下次查询生效。'
-                  : '当前数据库未检测到本地化表。',
-              trailing: ShadSwitch(
-                value: stateViewModel.localeEnabled.value,
-                enabled: hasLocaleTables && !_savingLocale,
-                onChanged: _setLocaleEnabled,
+        _SettingGroup(
+          title: '博学者助手',
+          children: [
+            _SettingItem(
+              title: SettingEntry.aiModel.title,
+              description: '设置模型服务商的 Base URL、模型名称和 API Key。',
+              trailing: ShadButton.outline(
+                size: ShadButtonSize.sm,
+                enabled: !_editingAgentProvider,
+                onPressed: _showAgentProviderDialog,
+                child: Text(SettingEntry.aiModel.actionLabel),
               ),
-            );
-          },
-        ),
-        _SettingItem(
-          title: SettingEntry.aiModel.title,
-          description: '设置模型服务商的 Base URL、模型名称和 API Key。',
-          trailing: ShadButton.outline(
-            size: ShadButtonSize.sm,
-            enabled: !_editingAgentProvider,
-            onPressed: _showAgentProviderDialog,
-            child: Text(SettingEntry.aiModel.actionLabel),
-          ),
+            ),
+          ],
         ),
       ],
     );
@@ -514,7 +534,7 @@ class _SettingPageState extends State<SettingPage> {
         foregroundColor: selected ? colors.primary : colors.mutedForeground,
         onPressed: () {
           setState(() => _section = section);
-          if (section == SettingSection.preferences) {
+          if (section == SettingSection.appearance) {
             _ensureFontsLoaded();
           }
         },

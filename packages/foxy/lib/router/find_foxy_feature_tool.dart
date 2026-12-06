@@ -292,7 +292,14 @@ final class FindFoxyFeatureTool extends AgentTool {
       ],
       SettingEntry.iconExtract => const ['游戏图标', '图标提取'],
       SettingEntry.localeTables => const ['本地化表', '翻译', '中文显示'],
-      SettingEntry.themeMode => const ['深色模式', '浅色模式', '跟随系统', '主题', '暗色模式'],
+      SettingEntry.themeMode => const [
+        '外观主题',
+        '深色模式',
+        '浅色模式',
+        '跟随系统',
+        '主题',
+        '暗色模式',
+      ],
       SettingEntry.themePreset => const [
         '配色',
         '配色方案',
@@ -315,8 +322,9 @@ final class FindFoxyFeatureTool extends AgentTool {
       [
         RouterMenu.setting.label,
         entry.section.label,
-        if (entry.section != SettingSection.data &&
-            entry.title != entry.actionLabel)
+        if (entry.title != entry.actionLabel &&
+            (entry.section != SettingSection.data ||
+                entry == SettingEntry.iconExtract))
           entry.title,
         entry.actionLabel,
       ],

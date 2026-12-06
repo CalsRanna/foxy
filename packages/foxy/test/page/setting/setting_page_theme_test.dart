@@ -116,7 +116,7 @@ void main() {
     await GetIt.instance.reset();
   });
 
-  testWidgets('Preferences section switches and persists theme mode', (
+  testWidgets('Appearance section switches and persists theme mode', (
     tester,
   ) async {
     final router = RootStackRouter.build(
@@ -125,7 +125,7 @@ void main() {
           name: 'SettingRoute',
           path: '/',
           builder: (_, _) => const Scaffold(
-            body: SettingPage(initialSection: SettingSection.preferences),
+            body: SettingPage(initialSection: SettingSection.appearance),
           ),
         ),
       ],
@@ -139,7 +139,7 @@ void main() {
     await tester.pumpWidget(ShadApp.router(routerConfig: router.config()));
     await tester.pumpAndSettle();
 
-    expect(find.text('外观主题'), findsOneWidget);
+    expect(find.text('外观模式'), findsOneWidget);
     expect(find.text('跟随系统'), findsOneWidget);
     expect(find.text('浅色'), findsOneWidget);
     expect(find.text('深色'), findsOneWidget);
@@ -160,7 +160,7 @@ void main() {
     expect(config.data['theme_mode'], 'system');
   });
 
-  testWidgets('Preferences section switches and persists theme preset', (
+  testWidgets('Appearance section switches and persists theme preset', (
     tester,
   ) async {
     final router = RootStackRouter.build(
@@ -169,7 +169,7 @@ void main() {
           name: 'SettingRoute',
           path: '/',
           builder: (_, _) => const Scaffold(
-            body: SettingPage(initialSection: SettingSection.preferences),
+            body: SettingPage(initialSection: SettingSection.appearance),
           ),
         ),
       ],
@@ -224,7 +224,7 @@ void main() {
             name: 'SettingRoute',
             path: '/',
             builder: (_, _) => const Scaffold(
-              body: SettingPage(initialSection: SettingSection.preferences),
+              body: SettingPage(initialSection: SettingSection.appearance),
             ),
           ),
         ],
@@ -253,7 +253,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      const trackedLabels = ['跟随系统', '狐橙暖石', '暴风城', '选择', '配置'];
+      const trackedLabels = ['跟随系统', '狐橙暖石', '暴风城', '选择'];
 
       Map<String, (Offset, Size, String?, double?, FontWeight?, double?)>
       capture() {
@@ -292,7 +292,7 @@ void main() {
   );
 
   testWidgets(
-    'Preferences section opens FontFamilyPickerDialog, previews, switches, and persists font family',
+    'Appearance section opens FontFamilyPickerDialog, previews, switches, and persists font family',
     (tester) async {
       final router = RootStackRouter.build(
         routes: [
@@ -300,7 +300,7 @@ void main() {
             name: 'SettingRoute',
             path: '/',
             builder: (_, _) => const Scaffold(
-              body: SettingPage(initialSection: SettingSection.preferences),
+              body: SettingPage(initialSection: SettingSection.appearance),
             ),
           ),
         ],
@@ -380,7 +380,7 @@ void main() {
           name: 'SettingRoute',
           path: '/',
           builder: (_, _) => const Scaffold(
-            body: SettingPage(initialSection: SettingSection.preferences),
+            body: SettingPage(initialSection: SettingSection.appearance),
           ),
         ),
       ],
