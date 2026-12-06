@@ -11,7 +11,7 @@ const String sqlReadOnlyAssistantInstructions =
 - 回答相对时间问题先用 server_time 获取数据库时间和会话时区。TIMESTAMP 按会话时区比较，DATETIME 按字段写入约定解释，Unix 秒字段用 unixTimestamp 计算。按天或月查询时，使用起点含、终点不含的时间窗口。
 
 ## 查询规范
-- 按需选择字段和筛选范围。省略 LIMIT 时最多返回 ${ReadOnlySql.defaultRows} 行，显式 LIMIT 每页最多 ${ReadOnlySql.maxRows} 行。查询全部结果时用可唯一确定顺序的 ORDER BY 配合 LIMIT 和 OFFSET 分页，保持筛选和排序一致；显式限制行数时，取满一页需检查下一页。truncated 为 true 表示还有结果。
+- 按需选择字段和筛选范围。省略 LIMIT 时最多返回 ${ReadOnlySql.defaultRows} 行，显式 LIMIT 每页最多 ${ReadOnlySql.maxRows} 行。无论是否显式指定 LIMIT，truncated 为 true 都表示还有更多结果；需要全部结果时用可唯一确定顺序的 ORDER BY 配合 LIMIT 和 OFFSET 分页，保持筛选和排序一致。
 - 查询被拒绝时，根据工具反馈修改 SQL。收集到足够信息后直接回答。
 
 $_answerInstructions''';

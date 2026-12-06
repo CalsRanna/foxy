@@ -30,7 +30,9 @@ ORDER BY item_count DESC LIMIT 10 OFFSET 2''';
       });
       expect(
         source.executed.single,
-        sql.replaceFirst('SELECT', 'SELECT /*+ MAX_EXECUTION_TIME(5000) */'),
+        sql
+            .replaceFirst('SELECT', 'SELECT /*+ MAX_EXECUTION_TIME(5000) */')
+            .replaceFirst('LIMIT 10 OFFSET 2', 'LIMIT 11 OFFSET 2'),
       );
     });
 
@@ -46,18 +48,147 @@ ORDER BY item_count DESC LIMIT 10 OFFSET 2''';
       expect(source.executed.single, endsWith('ORDER BY entry LIMIT 51'));
     });
 
-    test('returns up to 200 rows with either explicit OFFSET syntax', () async {
-      source.rows = List.generate(200, (index) => {'entry': index + 250});
+    test('returns up to 200 rows and detects truncation with explicit LIMIT and OFFSET', () async {
       const select = 'SELECT entry FROM item_template ORDER BY entry';
       const clauses = ['LIMIT 200 OFFSET 250', 'LIMIT 250, 200'];
 
+      source.rows = List.generate(200, (index) => {'entry': index + 250});
       for (final clause in clauses) {
         expect(await tool.call({'sql': '$select $clause'}), {
           'rows': source.rows,
           'truncated': false,
         });
-        expect(source.executed.last, endsWith('ORDER BY entry $clause'));
+        expect(
+          source.executed.last,
+          endsWith('ORDER BY entry LIMIT 201 OFFSET 250'),
+        );
       }
+
+      source.rows = List.generate(201, (index) => {'entry': index + 250});
+      for (final clause in clauses) {
+        expect(await tool.call({'sql': '$select $clause'}), {
+          'rows': hasLength(200),
+          'truncated': true,
+        });
+        expect(
+          source.executed.last,
+          endsWith('ORDER BY entry LIMIT 201 OFFSET 250'),
+        );
+      }
+
+      source.rows = [
+        {'entry': 1},
+      ];
+      expect(await tool.call({'sql': '$select LIMIT 0'}), {
+        'rows': isEmpty,
+        'truncated': true,
+      });
+      expect(source.executed.last, endsWith('ORDER BY entry LIMIT 1'));
+    });
+
+    test(
+      'supports time, JSON, string, IF and GROUP_CONCAT functions',
+      () async {
+        const sql = '''SELECT i.entry,
+       IF(i.BuyPrice > 0, LEFT(TRIM(i.name), 10), SUBSTRING(i.name, 1, 5)) AS label,
+       CONCAT_WS(':', REPLACE(i.name, 'a', 'b'), RIGHT(i.name, 2)) AS summary,
+       INSTR(i.name, 'x') AS pos1,
+       LOCATE('x', i.name, 1) AS pos2,
+       FROM_UNIXTIME(i.BuyPrice) AS ts,
+       DATE_FORMAT(FROM_UNIXTIME(i.BuyPrice), '%Y-%m-%d') AS day_label,
+       UNIX_TIMESTAMP() AS now_ts,
+       JSON_UNQUOTE(JSON_EXTRACT(i.name, '\$.id')) AS json_id,
+       JSON_LENGTH(i.name) AS json_len,
+       JSON_TYPE(i.name) AS json_type,
+       JSON_VALID(i.name) AS json_valid,
+       JSON_CONTAINS(i.name, '1') AS json_has,
+       GROUP_CONCAT(DISTINCT v.entry ORDER BY v.entry DESC SEPARATOR ', ') AS vendors
+FROM item_template i
+LEFT JOIN npc_vendor v ON v.item = i.entry
+GROUP BY i.entry, i.name, i.BuyPrice
+LIMIT 5''';
+
+        expect(await tool.call({'sql': sql}), {
+          'rows': isEmpty,
+          'truncated': false,
+        });
+        expect(source.executed.single, endsWith('LIMIT 6'));
+      },
+    );
+
+    test('validates columns and separator inside GROUP_CONCAT', () async {
+      expect(
+        await tool.call({
+          'sql': 'SELECT GROUP_CONCAT(password ORDER BY id) FROM acore_auth.account',
+        }),
+        startsWith('SQL rejected:'),
+      );
+      expect(
+        await tool.call({
+          'sql': 'SELECT GROUP_CONCAT(username ORDER BY password) FROM acore_auth.account',
+        }),
+        startsWith('SQL rejected:'),
+      );
+      expect(
+        await tool.call({
+          'sql': 'SELECT GROUP_CONCAT(username SEPARATOR 123) FROM acore_auth.account',
+        }),
+        startsWith('SQL rejected:'),
+      );
+      expect(source.executed, isEmpty);
+    });
+
+    test(
+      'supports UNION and UNION ALL with scoped aliases and ORDER BY',
+      () async {
+        const sql = '''SELECT 'item' AS source, a.entry
+FROM item_template a
+WHERE a.BuyPrice > 0
+UNION ALL
+SELECT 'vendor' AS source, a.entry
+FROM npc_vendor a
+UNION DISTINCT
+SELECT 'account' AS source, a.id AS entry
+FROM acore_auth.account a
+ORDER BY source ASC, entry DESC
+LIMIT 20 OFFSET 5''';
+        source.rows = List.generate(
+          21,
+          (index) => {'source': 'item', 'entry': index},
+        );
+
+        expect(await tool.call({'sql': sql}), {
+          'rows': hasLength(20),
+          'truncated': true,
+        });
+        expect(
+          source.executed.single,
+          allOf(
+            contains('UNION ALL'),
+            contains('ORDER BY source ASC, entry DESC LIMIT 21 OFFSET 5'),
+          ),
+        );
+      },
+    );
+
+    test('rejects invalid UNION queries', () async {
+      const queries = [
+        'SELECT entry FROM item_template UNION SELECT entry, name FROM item_template',
+        'SELECT entry FROM item_template UNION ALL SELECT id FROM acore_auth.secret_digest',
+        'SELECT entry FROM item_template UNION ALL SELECT password FROM acore_auth.account',
+        'SELECT entry FROM item_template UNION ALL SELECT entry FROM npc_vendor ORDER BY BuyPrice',
+        'SELECT a.entry FROM item_template a UNION ALL SELECT a.entry FROM npc_vendor a ORDER BY a.entry',
+        'SELECT entry FROM item_template LIMIT 5 UNION ALL SELECT entry FROM npc_vendor',
+      ];
+
+      for (final sql in queries) {
+        expect(
+          await tool.call({'sql': sql}),
+          startsWith('SQL rejected:'),
+          reason: sql,
+        );
+      }
+      expect(source.executed, isEmpty);
     });
 
     test('rejects an explicit page size over 200 before executing', () async {
@@ -131,7 +262,6 @@ ORDER BY item_count DESC LIMIT 10 OFFSET 2''';
         'SELECT entry FROM item_template LIMIT -1',
         'SELECT entry FROM item_template ORDER BY',
         'SELECT (SELECT entry FROM item_template) FROM npc_vendor',
-        'SELECT entry FROM item_template UNION SELECT entry FROM npc_vendor',
         'SELECT entry FROM item_template /* comment */',
         'SELECT entry-- 1\nFROM item_template',
         'SELECT UNKNOWN_FUNCTION(entry) FROM item_template',

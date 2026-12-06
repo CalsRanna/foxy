@@ -16,10 +16,13 @@ final class QuerySqlTool extends AgentTool {
       'aggregation in one query. Use exact table names from list_tables '
       '(including any schema prefix) and columns from describe_table. '
       'Qualify columns in joins and use AS for result aliases. Supports '
-      'JOIN ... ON, WHERE, CASE, GROUP BY, HAVING, ORDER BY and LIMIT. '
-      'COUNT(*) is allowed; wildcard projections, subqueries, CTEs and '
-      'SQL comments are unsupported. Defaults to ${ReadOnlySql.defaultRows} rows. '
-      'An explicit LIMIT can request up to ${ReadOnlySql.maxRows} rows per page.';
+      'JOIN ... ON, WHERE, CASE, IF, GROUP BY, HAVING, UNION [ALL], '
+      'ORDER BY, LIMIT, GROUP_CONCAT, FROM_UNIXTIME, DATE_FORMAT and '
+      'JSON_* functions. COUNT(*) is allowed; wildcard projections, '
+      'subqueries, CTEs and SQL comments are unsupported. Defaults to '
+      '${ReadOnlySql.defaultRows} rows. An explicit LIMIT can request up to '
+      '${ReadOnlySql.maxRows} rows per page; truncated is true whenever more '
+      'rows exist beyond the page.';
 
   @override
   Map<String, Object?> get inputSchema => const {

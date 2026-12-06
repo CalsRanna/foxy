@@ -33,22 +33,41 @@ final class _SelectParser {
     'CHAR_LENGTH',
     'COALESCE',
     'CONCAT',
+    'CONCAT_WS',
     'COUNT',
     'DATE',
+    'DATE_FORMAT',
     'DATEDIFF',
+    'DAY',
     'FLOOR',
+    'FROM_UNIXTIME',
+    'GROUP_CONCAT',
+    'IF',
     'IFNULL',
+    'INSTR',
+    'JSON_CONTAINS',
+    'JSON_EXTRACT',
+    'JSON_LENGTH',
+    'JSON_TYPE',
+    'JSON_UNQUOTE',
+    'JSON_VALID',
+    'LEFT',
     'LENGTH',
+    'LOCATE',
     'LOWER',
     'MAX',
     'MIN',
+    'MONTH',
     'NULLIF',
+    'REPLACE',
+    'RIGHT',
     'ROUND',
+    'SUBSTRING',
     'SUM',
+    'TRIM',
+    'UNIX_TIMESTAMP',
     'UPPER',
     'YEAR',
-    'MONTH',
-    'DAY',
   };
   static const _literalWords = {'NULL', 'TRUE', 'FALSE'};
   static const _tableBoundaries = {
@@ -62,6 +81,7 @@ final class _SelectParser {
     'HAVING',
     'ORDER',
     'LIMIT',
+    'UNION',
   };
   static const _orderBoundaries = {',', ';', 'ASC', 'DESC', 'LIMIT'};
   static const _precedence = {
@@ -103,10 +123,106 @@ final class _SelectParser {
   _Token get _current => _tokens[_index];
 
   ReadOnlySql parse() {
+    final first = _selectBranch();
+    var isUnion = false;
+    while (_take('UNION')) {
+      isUnion = true;
+      if (!_take('ALL')) _take('DISTINCT');
+      final branch = _selectBranch();
+      if (branch.projectionCount != first.projectionCount) {
+        _fail(
+          'Every SELECT in a UNION must return the same number of columns.',
+        );
+      }
+    }
+
+    if (_take('ORDER')) {
+      _expect('BY');
+      if (isUnion) {
+        do {
+          if (!_current.isIdentifier ||
+              !first.aliases.contains(_current.identifier.toLowerCase()) ||
+              !_isOrderBoundary(_tokens[_index + 1])) {
+            _fail(
+              'UNION ORDER BY must reference an output column or AS alias '
+              'from the first SELECT.',
+            );
+          }
+          _index++;
+          if (!_take('ASC')) _take('DESC');
+        } while (_take(','));
+      } else {
+        _tables
+          ..clear()
+          ..addAll(first.tables);
+        _columns.clear();
+        _aliases
+          ..clear()
+          ..addAll(first.aliases);
+        do {
+          // MySQL gives SELECT aliases precedence for a bare ORDER BY name.
+          if (_current.isIdentifier &&
+              _aliases.contains(_current.identifier.toLowerCase()) &&
+              _isOrderBoundary(_tokens[_index + 1])) {
+            _index++;
+          } else {
+            _expression();
+          }
+          if (!_take('ASC')) _take('DESC');
+        } while (_take(','));
+        _checkColumns();
+      }
+    }
+
+    final limitStart = _current.start;
+    var rowLimit = ReadOnlySql.defaultRows;
+    int? offset;
+    if (_take('LIMIT')) {
+      final firstLimit = _limitInteger();
+      if (_take(',')) {
+        offset = firstLimit;
+        rowLimit = _limitInteger();
+      } else {
+        rowLimit = firstLimit;
+        if (_take('OFFSET')) {
+          offset = _limitInteger();
+        }
+      }
+      if (rowLimit > ReadOnlySql.maxRows) {
+        _fail('LIMIT must be at most ${ReadOnlySql.maxRows}.');
+      }
+    }
+    _take(';');
+    if (_current.kind != _TokenKind.end) {
+      _fail('Only one SELECT with the supported clauses is allowed.');
+    }
+
+    final body = _sql.substring(first.select.end, limitStart).trim();
+    final limit = offset == null
+        ? 'LIMIT ${rowLimit + 1}'
+        : 'LIMIT ${rowLimit + 1} OFFSET $offset';
+    return ReadOnlySql._(
+      '${first.select.text} /*+ MAX_EXECUTION_TIME(5000) */ $body $limit',
+      rowLimit,
+    );
+  }
+
+  ({
+    _Token select,
+    int projectionCount,
+    Set<String> aliases,
+    Map<String, TableInfo> tables,
+  })
+  _selectBranch() {
+    _tables.clear();
+    _columns.clear();
+    _aliases.clear();
     final select = _expect('SELECT');
     _take('DISTINCT');
+    var projectionCount = 0;
     do {
       _projection();
+      projectionCount++;
     } while (_take(','));
 
     _expect('FROM');
@@ -122,46 +238,12 @@ final class _SelectParser {
       _expressions();
     }
     if (_take('HAVING')) _expression();
-    if (_take('ORDER')) {
-      _expect('BY');
-      do {
-        // MySQL gives SELECT aliases precedence for a bare ORDER BY name.
-        if (_current.isIdentifier &&
-            _aliases.contains(_current.identifier.toLowerCase()) &&
-            _isOrderBoundary(_tokens[_index + 1])) {
-          _index++;
-        } else {
-          _expression();
-        }
-        if (!_take('ASC')) _take('DESC');
-      } while (_take(','));
-    }
-
-    final hasLimit = _take('LIMIT');
-    var rowLimit = ReadOnlySql.defaultRows;
-    if (hasLimit) {
-      rowLimit = _limitInteger();
-      if (_take(',')) {
-        rowLimit = _limitInteger();
-      } else if (_take('OFFSET')) {
-        _limitInteger();
-      }
-      if (rowLimit > ReadOnlySql.maxRows) {
-        _fail('LIMIT must be at most ${ReadOnlySql.maxRows}.');
-      }
-    }
-    final end = _current.start;
-    _take(';');
-    if (_current.kind != _TokenKind.end) {
-      _fail('Only one SELECT with the supported clauses is allowed.');
-    }
     _checkColumns();
-
-    final body = _sql.substring(select.end, end).trim();
-    final limit = hasLimit ? '' : ' LIMIT ${rowLimit + 1}';
-    return ReadOnlySql._(
-      '${select.text} /*+ MAX_EXECUTION_TIME(5000) */ $body$limit',
-      rowLimit,
+    return (
+      select: select,
+      projectionCount: projectionCount,
+      aliases: Set.of(_aliases),
+      tables: Map.of(_tables),
     );
   }
 
@@ -193,7 +275,27 @@ final class _SelectParser {
         _fail('Unsupported function or spacing: $name.');
       }
       _index++;
-      if (token.syntax != 'COUNT' || !_take('*')) {
+      if (token.syntax == 'COUNT' && _take('*')) {
+        // COUNT(*) takes no expression arguments.
+      } else if (token.syntax == 'UNIX_TIMESTAMP' && _current.syntax == ')') {
+        // UNIX_TIMESTAMP() accepts zero arguments.
+      } else if (token.syntax == 'GROUP_CONCAT') {
+        _take('DISTINCT');
+        _expressions();
+        if (_take('ORDER')) {
+          _expect('BY');
+          do {
+            _expression();
+            if (!_take('ASC')) _take('DESC');
+          } while (_take(','));
+        }
+        if (_take('SEPARATOR')) {
+          if (_current.kind != _TokenKind.string) {
+            _fail('Expected a string literal after SEPARATOR.');
+          }
+          _index++;
+        }
+      } else {
         if ({'COUNT', 'SUM', 'AVG'}.contains(token.syntax)) _take('DISTINCT');
         _expressions();
       }
