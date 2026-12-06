@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/model/agent/agent_chat_session.dart';
 import 'package:foxy/page/agent/agent_composer.dart';
@@ -232,10 +233,14 @@ class _AgentPageState extends State<AgentPage> {
           return _buildStepStatus('思考中', thinking: true);
         }
         final text = message.text.isEmpty ? '（无回复）' : message.text;
-        return Container(
-          width: double.infinity,
-          margin: const EdgeInsets.only(top: 4, bottom: 10),
-          child: FoxyMarkdown(text),
+        final isStreamingLast =
+            viewModel.running.value &&
+            viewModel.messages.value.isNotEmpty &&
+            identical(message, viewModel.messages.value.last);
+        return _AssistantReply(
+          key: ValueKey(('assistant', message)),
+          text: text,
+          canCopy: message.text.isNotEmpty && !isStreamingLast,
         );
       case AgentChatRole.reasoning:
         return FoxyMarkdown(message.text, muted: true);
@@ -950,6 +955,102 @@ final class _StepStorageId {
 
   @override
   bool operator ==(Object other) => other is _StepStorageId && other.key == key;
+}
+
+class _AssistantReply extends StatefulWidget {
+  final String text;
+  final bool canCopy;
+
+  const _AssistantReply({super.key, required this.text, required this.canCopy});
+
+  @override
+  State<_AssistantReply> createState() => _AssistantReplyState();
+}
+
+class _AssistantReplyState extends State<_AssistantReply> {
+  var _hovered = false;
+  var _copied = false;
+  Timer? _copyFeedback;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ShadTheme.of(context).colorScheme;
+    final visible = _hovered || _copied;
+    final label = _copied ? '已复制' : '复制回复';
+    return MouseRegion(
+      onEnter: (_) => _setHovered(true),
+      onExit: (_) => _setHovered(false),
+      child: Container(
+        width: double.infinity,
+        margin: EdgeInsets.only(top: 4, bottom: widget.canCopy ? 4 : 10),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FoxyMarkdown(widget.text),
+            if (widget.canCopy)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: AnimatedOpacity(
+                    opacity: visible ? 1 : 0,
+                    duration: const Duration(milliseconds: 140),
+                    child: IgnorePointer(
+                      ignoring: !visible,
+                      child: ShadTooltip(
+                        builder: (_) => Text(label),
+                        child: ShadButton.ghost(
+                          width: 26,
+                          height: 26,
+                          padding: EdgeInsets.zero,
+                          foregroundColor: colors.mutedForeground,
+                          hoverBackgroundColor: colors.foreground.withValues(
+                            alpha: 0.06,
+                          ),
+                          onPressed: _copy,
+                          child: Icon(
+                            _copied ? LucideIcons.check : LucideIcons.copy,
+                            size: FoxyIconSize.sm,
+                            semanticLabel: label,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _copyFeedback?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _copy() async {
+    try {
+      await Clipboard.setData(ClipboardData(text: widget.text));
+    } on PlatformException {
+      if (mounted) DialogUtil.instance.error('复制回复失败');
+      return;
+    }
+    if (!mounted) return;
+    _copyFeedback?.cancel();
+    setState(() => _copied = true);
+    _copyFeedback = Timer(const Duration(seconds: 2), () {
+      if (mounted) setState(() => _copied = false);
+    });
+  }
+
+  void _setHovered(bool value) {
+    if (_hovered == value) return;
+    setState(() => _hovered = value);
+  }
 }
 
 class _StepShimmer extends StatefulWidget {

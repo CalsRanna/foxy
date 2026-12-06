@@ -781,6 +781,71 @@ void main() {
     expect(find.text('已思考 4 秒'), findsOneWidget);
   });
 
+  testWidgets('Assistant replies reveal a copy button on hover and copy text', (
+    tester,
+  ) async {
+    String? copiedText;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+          if (call.method == 'Clipboard.setData') {
+            copiedText =
+                (call.arguments as Map<Object?, Object?>)['text'] as String?;
+          }
+          return null;
+        });
+    addTearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+
+    final viewModel = _TestAgentViewModel(ConfigUtil());
+    viewModel.messages.value = [
+      AgentChatMessage(role: AgentChatRole.user, text: '查一下'),
+      AgentChatMessage(role: AgentChatRole.assistant, text: '共找到 42 条记录。'),
+    ];
+    GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
+
+    await tester.pumpWidget(const ShadApp(home: Scaffold(body: AgentPage())));
+    await tester.pumpAndSettle();
+
+    final reply = find.text('共找到 42 条记录。', findRichText: true);
+    final copyIcon = find.byIcon(LucideIcons.copy);
+    expect(
+      tester
+          .widget<AnimatedOpacity>(
+            find.ancestor(of: copyIcon, matching: find.byType(AnimatedOpacity)),
+          )
+          .opacity,
+      0,
+    );
+
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: Offset.zero);
+    addTearDown(mouse.removePointer);
+    await mouse.moveTo(tester.getCenter(reply));
+    await tester.pumpAndSettle();
+
+    final copyButton = find.bySemanticsLabel('复制回复');
+    expect(copyButton, findsOneWidget);
+    expect(
+      tester
+          .widget<AnimatedOpacity>(
+            find.ancestor(of: copyIcon, matching: find.byType(AnimatedOpacity)),
+          )
+          .opacity,
+      1,
+    );
+
+    await tester.tap(copyButton);
+    await tester.pump();
+    expect(copiedText, '共找到 42 条记录。');
+    expect(find.byIcon(LucideIcons.check), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(copyIcon, findsOneWidget);
+  });
+
   testWidgets('Workspace adapts composer width to window size', (tester) async {
     final viewModel = _TestAgentViewModel(ConfigUtil());
     GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
