@@ -10,6 +10,7 @@ class AgentComposer extends StatefulWidget {
   final bool running;
   final bool configured;
   final bool ready;
+  final String? modelName;
   final VoidCallback onSend;
   final VoidCallback onStop;
   final VoidCallback onConfigure;
@@ -21,6 +22,7 @@ class AgentComposer extends StatefulWidget {
     required this.running,
     required this.configured,
     required this.ready,
+    this.modelName,
     required this.onSend,
     required this.onStop,
     required this.onConfigure,
@@ -31,6 +33,8 @@ class AgentComposer extends StatefulWidget {
 }
 
 class _AgentComposerState extends State<AgentComposer> {
+  var _hovered = false;
+
   bool get _canSend =>
       widget.configured &&
       widget.ready &&
@@ -41,6 +45,7 @@ class _AgentComposerState extends State<AgentComposer> {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final colors = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
     final input = Focus(
       canRequestFocus: false,
       onKeyEvent: (_, event) => _handleKey(event),
@@ -48,77 +53,214 @@ class _AgentComposerState extends State<AgentComposer> {
         controller: widget.controller,
         focusNode: widget.focusNode,
         readOnly: widget.running,
-        minLines: 1,
-        maxLines: 6,
+        minLines: 2,
+        maxLines: 7,
         keyboardType: TextInputType.multiline,
         textInputAction: TextInputAction.newline,
-        style: TextStyle(fontSize: FoxyFontSize.body, color: colors.foreground),
+        style: TextStyle(
+          fontSize: FoxyFontSize.body,
+          height: 1.5,
+          color: colors.foreground,
+        ),
         decoration: InputDecoration.collapsed(
-          hintText: '输入你的问题',
+          hintText: widget.running ? '博学者正在查询与回复…' : '输入你的问题…',
           hintStyle: theme.textTheme.muted.copyWith(
             fontSize: FoxyFontSize.body,
+            height: 1.5,
           ),
         ),
       ),
     );
 
-    return ListenableBuilder(
-      listenable: Listenable.merge([widget.focusNode, widget.controller]),
-      child: input,
-      builder: (context, child) => AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        margin: const EdgeInsetsDirectional.only(bottom: 16),
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: colors.card,
-          border: Border.all(
-            color: widget.focusNode.hasFocus ? colors.primary : colors.border,
-          ),
-          borderRadius: BorderRadius.circular(FoxyRadius.md),
-          boxShadow: [
-            BoxShadow(
-              color: FoxyTheme.cardShadowColorOf(context),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          spacing: FoxySpacing.sm,
-          children: [
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 7),
-                child: child!,
-              ),
-            ),
-            if (widget.configured || widget.running)
-              ShadTooltip(
-                builder: (_) => Text(widget.running ? '停止' : '发送（Enter）'),
-                child: ShadButton(
-                  width: 34,
-                  height: 34,
-                  padding: EdgeInsets.zero,
-                  enabled: widget.running || _canSend,
-                  onPressed: widget.running ? widget.onStop : widget.onSend,
-                  child: Icon(
-                    widget.running ? LucideIcons.square : LucideIcons.arrowUp,
-                    size: FoxyIconSize.md,
-                    semanticLabel: widget.running ? '停止' : '发送（Enter）',
+    return MouseRegion(
+      onEnter: (_) => _setHovered(true),
+      onExit: (_) => _setHovered(false),
+      child: ListenableBuilder(
+        listenable: Listenable.merge([widget.focusNode, widget.controller]),
+        child: input,
+        builder: (context, child) {
+          final focused = widget.focusNode.hasFocus;
+          final borderColor = focused
+              ? colors.primary.withValues(alpha: isDark ? 0.72 : 0.65)
+              : _hovered
+              ? colors.mutedForeground.withValues(alpha: isDark ? 0.42 : 0.35)
+              : colors.border;
+          return GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onTap: widget.running ? null : widget.focusNode.requestFocus,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 150),
+              curve: Curves.easeOut,
+              margin: const EdgeInsetsDirectional.only(top: 8, bottom: 20),
+              decoration: BoxDecoration(
+                color: colors.card,
+                border: Border.all(color: borderColor),
+                borderRadius: BorderRadius.circular(FoxyRadius.md),
+                boxShadow: [
+                  if (focused)
+                    BoxShadow(
+                      color: colors.primary.withValues(
+                        alpha: isDark ? 0.22 : 0.14,
+                      ),
+                      blurRadius: 0,
+                      spreadRadius: 3,
+                    )
+                  else
+                    BoxShadow(
+                      color: FoxyTheme.cardShadowColorOf(context),
+                      blurRadius: 4,
+                      offset: const Offset(0, 1),
+                    ),
+                  BoxShadow(
+                    color: FoxyTheme.hoverShadowColorOf(context),
+                    blurRadius: focused ? 16 : 12,
+                    offset: const Offset(0, 4),
                   ),
-                ),
-              )
-            else
-              ShadButton.outline(
-                size: ShadButtonSize.sm,
-                onPressed: widget.onConfigure,
-                child: const Text('前往设置'),
+                ],
               ),
-          ],
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+                    child: child!,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 4, 10, 10),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      spacing: FoxySpacing.sm,
+                      children: [
+                        Expanded(child: _buildFooterMeta(theme, isDark)),
+                        _buildActionButton(colors),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildActionButton(ShadColorScheme colors) {
+    if (!widget.configured && !widget.running) {
+      return ShadButton.outline(
+        size: ShadButtonSize.sm,
+        onPressed: widget.onConfigure,
+        leading: const Icon(LucideIcons.settings, size: FoxyIconSize.sm),
+        child: const Text('前往设置'),
+      );
+    }
+
+    final tooltip = widget.running ? '停止' : '发送（Enter）';
+    final backgroundColor = widget.running
+        ? colors.foreground
+        : _canSend
+        ? null
+        : colors.muted;
+    final hoverBackgroundColor = widget.running
+        ? colors.foreground.withValues(alpha: 0.88)
+        : null;
+    final foregroundColor = widget.running
+        ? colors.background
+        : _canSend
+        ? null
+        : colors.mutedForeground;
+
+    return ShadTooltip(
+      builder: (_) => Text(tooltip),
+      child: ShadButton(
+        width: 32,
+        height: 32,
+        padding: EdgeInsets.zero,
+        backgroundColor: backgroundColor,
+        hoverBackgroundColor: hoverBackgroundColor,
+        foregroundColor: foregroundColor,
+        enabled: widget.running || _canSend,
+        onPressed: widget.running ? widget.onStop : widget.onSend,
+        child: Icon(
+          widget.running ? LucideIcons.square : LucideIcons.arrowUp,
+          size: FoxyIconSize.md,
+          semanticLabel: tooltip,
         ),
       ),
     );
+  }
+
+  Widget _buildFooterMeta(ShadThemeData theme, bool isDark) {
+    final colors = theme.colorScheme;
+    final modelName = widget.modelName?.trim();
+    final hasModel = modelName != null && modelName.isNotEmpty;
+    final hint = !widget.configured && !widget.running
+        ? '配置 AI 模型后即可开始提问'
+        : widget.running
+        ? '生成中 · 可随时停止'
+        : 'Enter 发送 · Shift+Enter 换行';
+
+    return Row(
+      spacing: FoxySpacing.sm,
+      children: [
+        if (hasModel)
+          Flexible(
+            flex: 0,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 220),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: colors.muted.withValues(alpha: isDark ? 0.72 : 0.85),
+                  border: Border.all(
+                    color: colors.border.withValues(alpha: 0.75),
+                  ),
+                  borderRadius: BorderRadius.circular(FoxyRadius.sm),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: FoxySpacing.xs,
+                  children: [
+                    Icon(
+                      LucideIcons.sparkles,
+                      size: FoxyIconSize.sm,
+                      color: colors.mutedForeground,
+                    ),
+                    Flexible(
+                      child: Text(
+                        modelName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.muted.copyWith(
+                          fontSize: FoxyFontSize.small,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        Expanded(
+          child: Text(
+            hint,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.muted.copyWith(
+              fontSize: FoxyFontSize.small,
+              color: colors.mutedForeground.withValues(alpha: 0.75),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _setHovered(bool value) {
+    if (_hovered == value) return;
+    setState(() => _hovered = value);
   }
 
   KeyEventResult _handleKey(KeyEvent event) {

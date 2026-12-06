@@ -150,6 +150,39 @@ void main() {
     expect(sent, ['第一行\n', '再发一条']);
   });
 
+  testWidgets('The composer shows the active model badge and status hint', (
+    tester,
+  ) async {
+    final draft = TextEditingController();
+    final focusNode = FocusNode();
+    addTearDown(draft.dispose);
+    addTearDown(focusNode.dispose);
+
+    await tester.pumpWidget(
+      ShadApp(
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.bottomCenter,
+            child: AgentComposer(
+              controller: draft,
+              focusNode: focusNode,
+              running: false,
+              configured: true,
+              ready: true,
+              modelName: 'gpt-5.4-mini',
+              onSend: () {},
+              onStop: () {},
+              onConfigure: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('gpt-5.4-mini'), findsOneWidget);
+    expect(find.text('Enter 发送 · Shift+Enter 换行'), findsOneWidget);
+  });
+
   testWidgets(
     'The new-conversation entry shows its shortcut and focuses the draft',
     (tester) async {

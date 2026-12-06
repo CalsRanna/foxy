@@ -98,21 +98,25 @@ class _AgentPageState extends State<AgentPage> {
 
   Widget _buildComposer() {
     return SignalBuilder(
-      builder: (_) => AgentComposer(
-        controller: viewModel.draftController.controller,
-        focusNode: _composerFocus,
-        running: viewModel.running.value,
-        configured: viewModel.provider.value != null,
-        ready: viewModel.ready.value,
-        onSend: () {
-          _followBottom();
-          unawaited(viewModel.send());
-        },
-        onStop: viewModel.stop,
-        onConfigure: () => GetIt.instance
-            .get<RouterFacade>()
-            .navigateToSettings(SettingSection.preferences),
-      ),
+      builder: (_) {
+        final provider = viewModel.provider.value;
+        return AgentComposer(
+          controller: viewModel.draftController.controller,
+          focusNode: _composerFocus,
+          running: viewModel.running.value,
+          configured: provider != null,
+          ready: viewModel.ready.value,
+          modelName: provider?.model,
+          onSend: () {
+            _followBottom();
+            unawaited(viewModel.send());
+          },
+          onStop: viewModel.stop,
+          onConfigure: () => GetIt.instance
+              .get<RouterFacade>()
+              .navigateToSettings(SettingSection.preferences),
+        );
+      },
     );
   }
 
