@@ -824,6 +824,13 @@ class _AgentPageState extends State<AgentPage> {
     }
   }
 
+  void _finishSettlingScroll() {
+    _settleFrames = 0;
+    if (_settlingScroll.value) {
+      _settlingScroll.value = false;
+    }
+  }
+
   void _followBottom() {
     _followingBottom.value = true;
     _scrollToBottom();
@@ -832,45 +839,6 @@ class _AgentPageState extends State<AgentPage> {
   bool _isStep(AgentChatMessage message) =>
       message.role == AgentChatRole.reasoning ||
       message.role == AgentChatRole.tool;
-
-  static Set<AgentChatMessage> _copyableAssistantMessages(
-    List<AgentChatMessage> messages, {
-    required bool running,
-  }) {
-    final result = Set<AgentChatMessage>.identity();
-    AgentChatMessage? lastInTurn;
-    for (final message in messages) {
-      if (message.role == AgentChatRole.user) {
-        if (lastInTurn != null) result.add(lastInTurn);
-        lastInTurn = null;
-      } else if (message.role == AgentChatRole.assistant &&
-          message.text.isNotEmpty) {
-        lastInTurn = message;
-      } else if (message.role == AgentChatRole.error) {
-        lastInTurn = null;
-      }
-    }
-    if (!running && lastInTurn != null) {
-      result.add(lastInTurn);
-    }
-    return result;
-  }
-
-  static String _reasoningLabel(int durationMs) {
-    if (durationMs < 1000) return '已思考';
-    final seconds = (durationMs / 1000).round();
-    if (seconds < 60) return '已思考 $seconds 秒';
-    final minutes = seconds ~/ 60;
-    final remainder = seconds % 60;
-    return remainder == 0 ? '已思考 $minutes 分' : '已思考 $minutes 分 $remainder 秒';
-  }
-
-  void _finishSettlingScroll() {
-    _settleFrames = 0;
-    if (_settlingScroll.value) {
-      _settlingScroll.value = false;
-    }
-  }
 
   void _scrollToBottom() {
     if (!_followingBottom.value || _scrollScheduled) return;
@@ -912,6 +880,38 @@ class _AgentPageState extends State<AgentPage> {
   void _startNewSession() {
     viewModel.startNewSession();
     _composerFocus.requestFocus();
+  }
+
+  static Set<AgentChatMessage> _copyableAssistantMessages(
+    List<AgentChatMessage> messages, {
+    required bool running,
+  }) {
+    final result = Set<AgentChatMessage>.identity();
+    AgentChatMessage? lastInTurn;
+    for (final message in messages) {
+      if (message.role == AgentChatRole.user) {
+        if (lastInTurn != null) result.add(lastInTurn);
+        lastInTurn = null;
+      } else if (message.role == AgentChatRole.assistant &&
+          message.text.isNotEmpty) {
+        lastInTurn = message;
+      } else if (message.role == AgentChatRole.error) {
+        lastInTurn = null;
+      }
+    }
+    if (!running && lastInTurn != null) {
+      result.add(lastInTurn);
+    }
+    return result;
+  }
+
+  static String _reasoningLabel(int durationMs) {
+    if (durationMs < 1000) return '已思考';
+    final seconds = (durationMs / 1000).round();
+    if (seconds < 60) return '已思考 $seconds 秒';
+    final minutes = seconds ~/ 60;
+    final remainder = seconds % 60;
+    return remainder == 0 ? '已思考 $minutes 分' : '已思考 $minutes 分 $remainder 秒';
   }
 }
 
@@ -1079,18 +1079,6 @@ class _AgentStepDisclosureState extends State<_AgentStepDisclosure> {
   }
 }
 
-final class _StepStorageId {
-  final Object key;
-
-  const _StepStorageId(this.key);
-
-  @override
-  int get hashCode => Object.hash(_StepStorageId, key);
-
-  @override
-  bool operator ==(Object other) => other is _StepStorageId && other.key == key;
-}
-
 class _AssistantReply extends StatefulWidget {
   final String text;
   final bool canCopy;
@@ -1245,4 +1233,16 @@ class _StepShimmerState extends State<_StepShimmer>
     _animation.dispose();
     super.dispose();
   }
+}
+
+final class _StepStorageId {
+  final Object key;
+
+  const _StepStorageId(this.key);
+
+  @override
+  int get hashCode => Object.hash(_StepStorageId, key);
+
+  @override
+  bool operator ==(Object other) => other is _StepStorageId && other.key == key;
 }

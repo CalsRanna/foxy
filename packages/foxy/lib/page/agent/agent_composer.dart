@@ -270,11 +270,6 @@ class _AgentComposerState extends State<AgentComposer> {
     );
   }
 
-  void _setHovered(bool value) {
-    if (_hovered == value) return;
-    setState(() => _hovered = value);
-  }
-
   KeyEventResult _handleKey(KeyEvent event) {
     final key = event.logicalKey;
     final keyboard = HardwareKeyboard.instance;
@@ -305,5 +300,10 @@ class _AgentComposerState extends State<AgentComposer> {
       widget.onSend();
     }
     return KeyEventResult.handled;
+  }
+
+  void _setHovered(bool value) {
+    if (_hovered == value) return;
+    setState(() => _hovered = value);
   }
 }
