@@ -2,14 +2,18 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:foxy/model/theme/foxy_theme_mode.dart';
+import 'package:foxy/model/theme/foxy_theme_preset.dart';
+import 'package:foxy/theme/foxy_theme_palette.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Application-wide visual design tokens and theme builders.
 ///
-/// Palette derives from the Foxy brand mark: warm fox-orange accent paired
-/// with warm stone neutrals and a three-tier surface hierarchy (shell chrome,
-/// canvas background, and elevated content cards).
+/// The default [FoxyThemePreset.foxy] palette derives from the Foxy brand mark:
+/// warm fox-orange accent paired with warm stone neutrals and a three-tier
+/// surface hierarchy (shell chrome, canvas background, and elevated cards).
+/// Additional Azeroth-inspired presets preserve the same surface hierarchy and
+/// semantic accent contract across both light and dark modes.
 abstract final class FoxyTheme {
   /// Subtle warm tint for light navigation chrome (sidebar and header strip).
   static const shellBackground = Color(0xFFF3F1EF);
@@ -92,50 +96,314 @@ abstract final class FoxyTheme {
   /// Modal barrier for dialogs in dark mode.
   static const darkDialogBarrierColor = Color(0x8A000000);
 
-  static const _lightColorScheme = ShadColorScheme(
-    background: canvasBackground,
-    foreground: Color(0xFF1A1716),
-    card: cardSurface,
-    cardForeground: Color(0xFF1A1716),
-    popover: cardSurface,
-    popoverForeground: Color(0xFF1A1716),
-    primary: brandPrimary,
-    primaryForeground: Color(0xFFFFFFFF),
-    secondary: Color(0xFFF2F0EE),
-    secondaryForeground: Color(0xFF292524),
-    muted: Color(0xFFF2F0EE),
-    mutedForeground: Color(0xFF716B66),
-    accent: Color(0xFFEEECE9),
-    accentForeground: Color(0xFF1A1716),
-    destructive: destructiveAccent,
-    destructiveForeground: Color(0xFFFFFFFF),
-    border: borderColor,
-    input: Color(0xFFE2DDD8),
-    ring: brandPrimary,
-    selection: Color(0xFFFDD8C2),
+  static const _foxyLightPalette = FoxyThemePalette(
+    preset: FoxyThemePreset.foxy,
+    shellBackground: shellBackground,
+    cardShadowColor: lightShadowColor,
+    hoverShadowColor: lightHoverShadowColor,
+    dialogBarrierColor: lightDialogBarrierColor,
+    neutralAccent: lightNeutralAccent,
+    colorScheme: ShadColorScheme(
+      background: canvasBackground,
+      foreground: Color(0xFF1A1716),
+      card: cardSurface,
+      cardForeground: Color(0xFF1A1716),
+      popover: cardSurface,
+      popoverForeground: Color(0xFF1A1716),
+      primary: brandPrimary,
+      primaryForeground: Color(0xFFFFFFFF),
+      secondary: Color(0xFFF2F0EE),
+      secondaryForeground: Color(0xFF292524),
+      muted: Color(0xFFF2F0EE),
+      mutedForeground: Color(0xFF716B66),
+      accent: Color(0xFFEEECE9),
+      accentForeground: Color(0xFF1A1716),
+      destructive: destructiveAccent,
+      destructiveForeground: Color(0xFFFFFFFF),
+      border: borderColor,
+      input: Color(0xFFE2DDD8),
+      ring: brandPrimary,
+      selection: Color(0xFFFDD8C2),
+    ),
   );
 
-  static const _darkColorScheme = ShadColorScheme(
-    background: darkCanvasBackground,
-    foreground: Color(0xFFF5F3F1),
-    card: darkCardSurface,
-    cardForeground: Color(0xFFF5F3F1),
-    popover: Color(0xFF272321),
-    popoverForeground: Color(0xFFF5F3F1),
-    primary: darkBrandPrimary,
-    primaryForeground: Color(0xFFFFFFFF),
-    secondary: Color(0xFF2C2725),
-    secondaryForeground: Color(0xFFE7E3DF),
-    muted: Color(0xFF2C2725),
-    mutedForeground: Color(0xFFA69E98),
-    accent: Color(0xFF312C29),
-    accentForeground: Color(0xFFF5F3F1),
-    destructive: darkDestructiveAccent,
-    destructiveForeground: Color(0xFFFFFFFF),
-    border: darkBorderColor,
-    input: Color(0xFF3D3734),
-    ring: darkBrandPrimary,
-    selection: Color(0xFF5C2D14),
+  static const _foxyDarkPalette = FoxyThemePalette(
+    preset: FoxyThemePreset.foxy,
+    shellBackground: darkShellBackground,
+    cardShadowColor: darkShadowColor,
+    hoverShadowColor: darkHoverShadowColor,
+    dialogBarrierColor: darkDialogBarrierColor,
+    neutralAccent: Color(0xFFA69E98),
+    colorScheme: ShadColorScheme(
+      background: darkCanvasBackground,
+      foreground: Color(0xFFF5F3F1),
+      card: darkCardSurface,
+      cardForeground: Color(0xFFF5F3F1),
+      popover: Color(0xFF272321),
+      popoverForeground: Color(0xFFF5F3F1),
+      primary: darkBrandPrimary,
+      primaryForeground: Color(0xFFFFFFFF),
+      secondary: Color(0xFF2C2725),
+      secondaryForeground: Color(0xFFE7E3DF),
+      muted: Color(0xFF2C2725),
+      mutedForeground: Color(0xFFA69E98),
+      accent: Color(0xFF312C29),
+      accentForeground: Color(0xFFF5F3F1),
+      destructive: darkDestructiveAccent,
+      destructiveForeground: Color(0xFFFFFFFF),
+      border: darkBorderColor,
+      input: Color(0xFF3D3734),
+      ring: darkBrandPrimary,
+      selection: Color(0xFF5C2D14),
+    ),
+  );
+
+  static const _stormwindLightPalette = FoxyThemePalette(
+    preset: FoxyThemePreset.stormwind,
+    shellBackground: Color(0xFFEEF2F7),
+    cardShadowColor: Color(0x0A151C28),
+    hoverShadowColor: Color(0x14151C28),
+    dialogBarrierColor: Color(0x59151C28),
+    neutralAccent: Color(0xFF475569),
+    colorScheme: ShadColorScheme(
+      background: Color(0xFFF5F7FA),
+      foreground: Color(0xFF151C28),
+      card: cardSurface,
+      cardForeground: Color(0xFF151C28),
+      popover: cardSurface,
+      popoverForeground: Color(0xFF151C28),
+      primary: Color(0xFF1D4ED8),
+      primaryForeground: Color(0xFFFFFFFF),
+      secondary: Color(0xFFEAEEF5),
+      secondaryForeground: Color(0xFF1E293B),
+      muted: Color(0xFFEAEEF5),
+      mutedForeground: Color(0xFF5A687C),
+      accent: Color(0xFFE4EAF3),
+      accentForeground: Color(0xFF151C28),
+      destructive: destructiveAccent,
+      destructiveForeground: Color(0xFFFFFFFF),
+      border: Color(0xFFDCE3EE),
+      input: Color(0xFFCFD8E6),
+      ring: Color(0xFF1D4ED8),
+      selection: Color(0xFFBFDBFE),
+    ),
+  );
+
+  static const _stormwindDarkPalette = FoxyThemePalette(
+    preset: FoxyThemePreset.stormwind,
+    shellBackground: Color(0xFF0F141D),
+    cardShadowColor: darkShadowColor,
+    hoverShadowColor: darkHoverShadowColor,
+    dialogBarrierColor: darkDialogBarrierColor,
+    neutralAccent: Color(0xFF94A3B8),
+    colorScheme: ShadColorScheme(
+      background: Color(0xFF141B26),
+      foreground: Color(0xFFF1F5F9),
+      card: Color(0xFF1B2332),
+      cardForeground: Color(0xFFF1F5F9),
+      popover: Color(0xFF202A3B),
+      popoverForeground: Color(0xFFF1F5F9),
+      primary: Color(0xFF2D6DE6),
+      primaryForeground: Color(0xFFFFFFFF),
+      secondary: Color(0xFF232E40),
+      secondaryForeground: Color(0xFFE2E8F0),
+      muted: Color(0xFF232E40),
+      mutedForeground: Color(0xFF94A3B8),
+      accent: Color(0xFF283549),
+      accentForeground: Color(0xFFF1F5F9),
+      destructive: darkDestructiveAccent,
+      destructiveForeground: Color(0xFFFFFFFF),
+      border: Color(0xFF2C394E),
+      input: Color(0xFF36455E),
+      ring: Color(0xFF2D6DE6),
+      selection: Color(0xFF1E3A6D),
+    ),
+  );
+
+  static const _orgrimmarLightPalette = FoxyThemePalette(
+    preset: FoxyThemePreset.orgrimmar,
+    shellBackground: Color(0xFFF4EFEF),
+    cardShadowColor: Color(0x0A1E1717),
+    hoverShadowColor: Color(0x141E1717),
+    dialogBarrierColor: Color(0x591E1717),
+    neutralAccent: Color(0xFF5C4F4F),
+    colorScheme: ShadColorScheme(
+      background: Color(0xFFF9F6F6),
+      foreground: Color(0xFF1E1717),
+      card: cardSurface,
+      cardForeground: Color(0xFF1E1717),
+      popover: cardSurface,
+      popoverForeground: Color(0xFF1E1717),
+      primary: Color(0xFFB91C1C),
+      primaryForeground: Color(0xFFFFFFFF),
+      secondary: Color(0xFFF2EBEB),
+      secondaryForeground: Color(0xFF2D2323),
+      muted: Color(0xFFF2EBEB),
+      mutedForeground: Color(0xFF726363),
+      accent: Color(0xFFEDE4E4),
+      accentForeground: Color(0xFF1E1717),
+      destructive: destructiveAccent,
+      destructiveForeground: Color(0xFFFFFFFF),
+      border: Color(0xFFE7DCDC),
+      input: Color(0xFFDECFCF),
+      ring: Color(0xFFB91C1C),
+      selection: Color(0xFFFECACA),
+    ),
+  );
+
+  static const _orgrimmarDarkPalette = FoxyThemePalette(
+    preset: FoxyThemePreset.orgrimmar,
+    shellBackground: Color(0xFF151111),
+    cardShadowColor: darkShadowColor,
+    hoverShadowColor: darkHoverShadowColor,
+    dialogBarrierColor: darkDialogBarrierColor,
+    neutralAccent: Color(0xFFAC9B9B),
+    colorScheme: ShadColorScheme(
+      background: Color(0xFF1C1616),
+      foreground: Color(0xFFF6F2F2),
+      card: Color(0xFF241C1C),
+      cardForeground: Color(0xFFF6F2F2),
+      popover: Color(0xFF2A2121),
+      popoverForeground: Color(0xFFF6F2F2),
+      primary: Color(0xFFD12C2C),
+      primaryForeground: Color(0xFFFFFFFF),
+      secondary: Color(0xFF302525),
+      secondaryForeground: Color(0xFFEAE1E1),
+      muted: Color(0xFF302525),
+      mutedForeground: Color(0xFFAC9B9B),
+      accent: Color(0xFF382B2B),
+      accentForeground: Color(0xFFF6F2F2),
+      destructive: darkDestructiveAccent,
+      destructiveForeground: Color(0xFFFFFFFF),
+      border: Color(0xFF3D2F2F),
+      input: Color(0xFF493939),
+      ring: Color(0xFFD12C2C),
+      selection: Color(0xFF5F1D1D),
+    ),
+  );
+
+  static const _emeraldLightPalette = FoxyThemePalette(
+    preset: FoxyThemePreset.emerald,
+    shellBackground: Color(0xFFEEF3F0),
+    cardShadowColor: Color(0x0A15201B),
+    hoverShadowColor: Color(0x1415201B),
+    dialogBarrierColor: Color(0x5915201B),
+    neutralAccent: Color(0xFF475C51),
+    colorScheme: ShadColorScheme(
+      background: Color(0xFFF5F8F6),
+      foreground: Color(0xFF15201B),
+      card: cardSurface,
+      cardForeground: Color(0xFF15201B),
+      popover: cardSurface,
+      popoverForeground: Color(0xFF15201B),
+      primary: Color(0xFF047857),
+      primaryForeground: Color(0xFFFFFFFF),
+      secondary: Color(0xFFE9F0EC),
+      secondaryForeground: Color(0xFF1D2E25),
+      muted: Color(0xFFE9F0EC),
+      mutedForeground: Color(0xFF586D62),
+      accent: Color(0xFFE1EBE5),
+      accentForeground: Color(0xFF15201B),
+      destructive: destructiveAccent,
+      destructiveForeground: Color(0xFFFFFFFF),
+      border: Color(0xFFD8E4DD),
+      input: Color(0xFFC9D9D0),
+      ring: Color(0xFF047857),
+      selection: Color(0xFFBBF7D0),
+    ),
+  );
+
+  static const _emeraldDarkPalette = FoxyThemePalette(
+    preset: FoxyThemePreset.emerald,
+    shellBackground: Color(0xFF0F1613),
+    cardShadowColor: darkShadowColor,
+    hoverShadowColor: darkHoverShadowColor,
+    dialogBarrierColor: darkDialogBarrierColor,
+    neutralAccent: Color(0xFF93ACA0),
+    colorScheme: ShadColorScheme(
+      background: Color(0xFF141D19),
+      foreground: Color(0xFFF0F6F3),
+      card: Color(0xFF1A2620),
+      cardForeground: Color(0xFFF0F6F3),
+      popover: Color(0xFF202E27),
+      popoverForeground: Color(0xFFF0F6F3),
+      primary: Color(0xFF0B855B),
+      primaryForeground: Color(0xFFFFFFFF),
+      secondary: Color(0xFF23322B),
+      secondaryForeground: Color(0xFFDFEBE5),
+      muted: Color(0xFF23322B),
+      mutedForeground: Color(0xFF93ACA0),
+      accent: Color(0xFF293B32),
+      accentForeground: Color(0xFFF0F6F3),
+      destructive: darkDestructiveAccent,
+      destructiveForeground: Color(0xFFFFFFFF),
+      border: Color(0xFF2D4037),
+      input: Color(0xFF374E43),
+      ring: Color(0xFF0B855B),
+      selection: Color(0xFF134E3A),
+    ),
+  );
+
+  static const _dalaranLightPalette = FoxyThemePalette(
+    preset: FoxyThemePreset.dalaran,
+    shellBackground: Color(0xFFF1EFF6),
+    cardShadowColor: Color(0x0A1B1726),
+    hoverShadowColor: Color(0x141B1726),
+    dialogBarrierColor: Color(0x591B1726),
+    neutralAccent: Color(0xFF524B66),
+    colorScheme: ShadColorScheme(
+      background: Color(0xFFF7F6FA),
+      foreground: Color(0xFF1B1726),
+      card: cardSurface,
+      cardForeground: Color(0xFF1B1726),
+      popover: cardSurface,
+      popoverForeground: Color(0xFF1B1726),
+      primary: Color(0xFF6D28D9),
+      primaryForeground: Color(0xFFFFFFFF),
+      secondary: Color(0xFFECEAF4),
+      secondaryForeground: Color(0xFF272136),
+      muted: Color(0xFFECEAF4),
+      mutedForeground: Color(0xFF67607A),
+      accent: Color(0xFFE6E2F0),
+      accentForeground: Color(0xFF1B1726),
+      destructive: destructiveAccent,
+      destructiveForeground: Color(0xFFFFFFFF),
+      border: Color(0xFFDFDAEC),
+      input: Color(0xFFD3CCE4),
+      ring: Color(0xFF6D28D9),
+      selection: Color(0xFFDDD6FE),
+    ),
+  );
+
+  static const _dalaranDarkPalette = FoxyThemePalette(
+    preset: FoxyThemePreset.dalaran,
+    shellBackground: Color(0xFF13101A),
+    cardShadowColor: darkShadowColor,
+    hoverShadowColor: darkHoverShadowColor,
+    dialogBarrierColor: darkDialogBarrierColor,
+    neutralAccent: Color(0xFFA39BB8),
+    colorScheme: ShadColorScheme(
+      background: Color(0xFF191522),
+      foreground: Color(0xFFF3F1F9),
+      card: Color(0xFF221D2E),
+      cardForeground: Color(0xFFF3F1F9),
+      popover: Color(0xFF282236),
+      popoverForeground: Color(0xFFF3F1F9),
+      primary: Color(0xFF8344F0),
+      primaryForeground: Color(0xFFFFFFFF),
+      secondary: Color(0xFF2B253A),
+      secondaryForeground: Color(0xFFE6E2F2),
+      muted: Color(0xFF2B253A),
+      mutedForeground: Color(0xFFA39BB8),
+      accent: Color(0xFF332C44),
+      accentForeground: Color(0xFFF3F1F9),
+      destructive: darkDestructiveAccent,
+      destructiveForeground: Color(0xFFFFFFFF),
+      border: Color(0xFF372F4A),
+      input: Color(0xFF433A5A),
+      ring: Color(0xFF8344F0),
+      selection: Color(0xFF3B1E70),
+    ),
   );
 
   /// Default platform font family used when the user has not selected a custom
@@ -143,11 +411,9 @@ abstract final class FoxyTheme {
   static String get defaultFontFamily =>
       Platform.isWindows ? 'Microsoft YaHei UI' : ShadTextTheme().family;
 
-  /// Resolves the card shadow color for the active theme brightness.
+  /// Resolves the card shadow color for the active theme preset and brightness.
   static Color cardShadowColorOf(BuildContext context) {
-    return ShadTheme.of(context).brightness == Brightness.dark
-        ? darkShadowColor
-        : lightShadowColor;
+    return paletteOf(context).cardShadowColor;
   }
 
   /// Platform CJK fallback stack paired with custom font families so Chinese
@@ -161,11 +427,13 @@ abstract final class FoxyTheme {
     return null;
   }
 
-  /// Builds the dark [ShadThemeData].
-  static ShadThemeData dark({String? fontFamily}) => _buildTheme(
+  /// Builds the dark [ShadThemeData] for [preset].
+  static ShadThemeData dark({
+    FoxyThemePreset preset = FoxyThemePreset.foxy,
+    String? fontFamily,
+  }) => _buildTheme(
     brightness: Brightness.dark,
-    colorScheme: _darkColorScheme,
-    cardShadowColor: darkShadowColor,
+    palette: paletteFor(preset, Brightness.dark),
     fontFamily: fontFamily,
   );
 
@@ -183,18 +451,16 @@ abstract final class FoxyTheme {
         : destructiveAccent;
   }
 
-  /// Resolves the dialog modal barrier color for the active theme brightness.
+  /// Resolves the dialog modal barrier color for the active theme preset and
+  /// brightness.
   static Color dialogBarrierColorOf(BuildContext context) {
-    return ShadTheme.of(context).brightness == Brightness.dark
-        ? darkDialogBarrierColor
-        : lightDialogBarrierColor;
+    return paletteOf(context).dialogBarrierColor;
   }
 
-  /// Resolves the hovered card shadow color for the active theme brightness.
+  /// Resolves the hovered card shadow color for the active theme preset and
+  /// brightness.
   static Color hoverShadowColorOf(BuildContext context) {
-    return ShadTheme.of(context).brightness == Brightness.dark
-        ? darkHoverShadowColor
-        : lightHoverShadowColor;
+    return paletteOf(context).hoverShadowColor;
   }
 
   /// Resolves the blue informational accent for [brightness].
@@ -207,25 +473,38 @@ abstract final class FoxyTheme {
     return infoAccentFor(ShadTheme.of(context).brightness);
   }
 
-  /// Builds the primary light [ShadThemeData].
-  static ShadThemeData light({String? fontFamily}) => _buildTheme(
+  /// Builds the light [ShadThemeData] for [preset].
+  static ShadThemeData light({
+    FoxyThemePreset preset = FoxyThemePreset.foxy,
+    String? fontFamily,
+  }) => _buildTheme(
     brightness: Brightness.light,
-    colorScheme: _lightColorScheme,
-    cardShadowColor: lightShadowColor,
+    palette: paletteFor(preset, Brightness.light),
     fontFamily: fontFamily,
   );
 
   /// Aligns the underlying Material [ThemeData] with [FoxyTheme] tokens so
-  /// Material widgets (Scaffold, IconButton, Divider) match shadcn_ui.
-  static ThemeData materialTheme(BuildContext context, ThemeData base) {
-    final colors = base.brightness == Brightness.dark
-        ? _darkColorScheme
-        : _lightColorScheme;
-    final fallback = ShadTheme.maybeOf(context)?.textTheme.p.fontFamilyFallback;
+  /// Material widgets (Scaffold, IconButton, Divider) match shadcn_ui and
+  /// carry the active [FoxyThemePalette] extension.
+  static ThemeData materialTheme(
+    BuildContext context,
+    ThemeData base, {
+    FoxyThemePreset? preset,
+  }) {
+    final shadTheme = ShadTheme.maybeOf(context);
+    final palette = preset != null
+        ? paletteFor(preset, base.brightness)
+        : _resolvePaletteForTheme(shadTheme, base.brightness);
+    final colors = palette.colorScheme;
+    final fallback = shadTheme?.textTheme.p.fontFamilyFallback;
     return base.copyWith(
       scaffoldBackgroundColor: colors.background,
       canvasColor: colors.card,
       dividerColor: colors.border,
+      extensions: [
+        ...base.extensions.values.where((ext) => ext is! FoxyThemePalette),
+        palette,
+      ],
       textTheme: fallback != null && fallback.isNotEmpty
           ? base.textTheme.apply(fontFamilyFallback: fallback)
           : base.textTheme,
@@ -245,19 +524,45 @@ abstract final class FoxyTheme {
     );
   }
 
-  /// Resolves the neutral fallback accent for the active theme brightness.
+  /// Resolves the neutral fallback accent for the active theme preset and
+  /// brightness.
   static Color neutralAccentOf(BuildContext context) {
-    final theme = ShadTheme.of(context);
-    return theme.brightness == Brightness.dark
-        ? theme.colorScheme.mutedForeground
-        : lightNeutralAccent;
+    return paletteOf(context).neutralAccent;
   }
 
-  /// Resolves the navigation chrome background for the active theme brightness.
+  /// Returns the static [FoxyThemePalette] for [preset] at [brightness].
+  static FoxyThemePalette paletteFor(
+    FoxyThemePreset preset,
+    Brightness brightness,
+  ) {
+    final isDark = brightness == Brightness.dark;
+    return switch (preset) {
+      FoxyThemePreset.foxy => isDark ? _foxyDarkPalette : _foxyLightPalette,
+      FoxyThemePreset.stormwind =>
+        isDark ? _stormwindDarkPalette : _stormwindLightPalette,
+      FoxyThemePreset.orgrimmar =>
+        isDark ? _orgrimmarDarkPalette : _orgrimmarLightPalette,
+      FoxyThemePreset.emerald =>
+        isDark ? _emeraldDarkPalette : _emeraldLightPalette,
+      FoxyThemePreset.dalaran =>
+        isDark ? _dalaranDarkPalette : _dalaranLightPalette,
+    };
+  }
+
+  /// Resolves the active [FoxyThemePalette] from Material [ThemeExtension],
+  /// falling back to matching the nearest [ShadTheme] when `materialTheme` was
+  /// not wired in isolated widget tests.
+  static FoxyThemePalette paletteOf(BuildContext context) {
+    final extension = Theme.of(context).extension<FoxyThemePalette>();
+    if (extension != null) return extension;
+    final shadTheme = ShadTheme.of(context);
+    return _resolvePaletteForTheme(shadTheme, shadTheme.brightness);
+  }
+
+  /// Resolves the navigation chrome background for the active theme preset and
+  /// brightness.
   static Color shellBackgroundOf(BuildContext context) {
-    return ShadTheme.of(context).brightness == Brightness.dark
-        ? darkShellBackground
-        : shellBackground;
+    return paletteOf(context).shellBackground;
   }
 
   /// Resolves the green success accent for [brightness].
@@ -291,10 +596,10 @@ abstract final class FoxyTheme {
 
   static ShadThemeData _buildTheme({
     required Brightness brightness,
-    required ShadColorScheme colorScheme,
-    required Color cardShadowColor,
+    required FoxyThemePalette palette,
     String? fontFamily,
   }) {
+    final colorScheme = palette.colorScheme;
     final customFamily = fontFamily?.trim();
     final hasCustomFamily = customFamily != null && customFamily.isNotEmpty;
     final family = hasCustomFamily
@@ -318,7 +623,7 @@ abstract final class FoxyTheme {
         border: ShadBorder.all(color: colorScheme.border, width: 1),
         shadows: [
           BoxShadow(
-            color: cardShadowColor,
+            color: palette.cardShadowColor,
             blurRadius: 6,
             offset: const Offset(0, 1),
           ),
@@ -354,5 +659,24 @@ abstract final class FoxyTheme {
         ),
       ),
     );
+  }
+
+  static FoxyThemePalette _resolvePaletteForTheme(
+    ShadThemeData? shadTheme,
+    Brightness brightness,
+  ) {
+    if (shadTheme != null) {
+      final scheme = shadTheme.colorScheme;
+      final matched = FoxyThemePreset.values
+          .map((preset) => paletteFor(preset, brightness))
+          .where(
+            (candidate) =>
+                candidate.colorScheme.primary == scheme.primary &&
+                candidate.colorScheme.background == scheme.background,
+          )
+          .firstOrNull;
+      if (matched != null) return matched;
+    }
+    return paletteFor(FoxyThemePreset.foxy, brightness);
   }
 }

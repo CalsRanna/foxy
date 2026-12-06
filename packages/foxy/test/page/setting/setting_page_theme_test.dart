@@ -8,6 +8,7 @@ import 'package:foxy/infrastructure/dbc/dbc_sync_util.dart';
 import 'package:foxy/infrastructure/font/system_font_service.dart';
 import 'package:foxy/model/dbc/dbc_export_table.dart';
 import 'package:foxy/model/theme/foxy_theme_mode.dart';
+import 'package:foxy/model/theme/foxy_theme_preset.dart';
 import 'package:foxy/model/theme/system_font.dart';
 import 'package:foxy/page/setting/font_family_picker_dialog.dart';
 import 'package:foxy/page/setting/setting_page.dart';
@@ -157,6 +158,60 @@ void main() {
     expect(config.data['theme_mode'], 'system');
   });
 
+  testWidgets('Preferences section switches and persists theme preset', (
+    tester,
+  ) async {
+    final router = RootStackRouter.build(
+      routes: [
+        NamedRouteDef(
+          name: 'SettingRoute',
+          path: '/',
+          builder: (_, _) => const Scaffold(
+            body: SettingPage(initialSection: SettingSection.preferences),
+          ),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    tester.view.physicalSize = const Size(1400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(ShadApp.router(routerConfig: router.config()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('配色方案'), findsOneWidget);
+    expect(find.text('狐橙暖石'), findsOneWidget);
+    expect(find.text('暴风城'), findsOneWidget);
+    expect(find.text('奥格瑞玛'), findsOneWidget);
+    expect(find.text('翡翠梦境'), findsOneWidget);
+    expect(find.text('达拉然'), findsOneWidget);
+
+    await tester.tap(find.text('暴风城'));
+    await tester.pumpAndSettle();
+    expect(stateVm.themePreset.value, FoxyThemePreset.stormwind);
+    expect(config.data['theme_preset'], 'stormwind');
+
+    await tester.tap(find.text('翡翠梦境'));
+    await tester.pumpAndSettle();
+    expect(stateVm.themePreset.value, FoxyThemePreset.emerald);
+    expect(config.data['theme_preset'], 'emerald');
+
+    await tester.tap(find.text('狐橙暖石'));
+    await tester.pumpAndSettle();
+    expect(stateVm.themePreset.value, FoxyThemePreset.foxy);
+    expect(config.data['theme_preset'], 'foxy');
+
+    // Persistence failure rolls back the optimistic preset change.
+    config.throwOnUpdate = true;
+    await tester.tap(find.text('达拉然'));
+    await tester.pumpAndSettle();
+    expect(stateVm.themePreset.value, FoxyThemePreset.foxy);
+    expect(config.data['theme_preset'], 'foxy');
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'Preferences section opens FontFamilyPickerDialog, previews, switches, and persists font family',
     (tester) async {
@@ -300,12 +355,16 @@ class _FakeSystemFontService extends SystemFontService {
 
 class _MemoryConfigUtil extends ConfigUtil {
   final Map<String, dynamic> data = {};
+  var throwOnUpdate = false;
 
   @override
   Future<Map<String, dynamic>> load() async => Map.of(data);
 
   @override
   Future<void> update(Map<String, dynamic> values) async {
+    if (throwOnUpdate) {
+      throw StateError('Disk full');
+    }
     data.addAll(values);
   }
 }

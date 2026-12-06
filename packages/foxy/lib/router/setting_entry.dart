@@ -9,6 +9,7 @@ enum SettingEntry {
   iconExtract(SettingSection.environment, '提取游戏图标', '提取'),
   localeTables(SettingSection.preferences, '使用独立本地化表'),
   themeMode(SettingSection.preferences, '外观主题'),
+  themePreset(SettingSection.preferences, '配色方案'),
   fontFamily(SettingSection.preferences, '界面字体'),
   aiModel(SettingSection.preferences, 'AI 模型', '配置'),
   appUpdates(SettingSection.about, 'Foxy', '检查更新'),

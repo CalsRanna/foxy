@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foxy/model/theme/foxy_theme_preset.dart';
 import 'package:foxy/router/router.dart';
 import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
@@ -15,25 +16,31 @@ class FoxyApp extends StatelessWidget {
         ? GetIt.instance.get<FoxyStateViewModel>()
         : null;
     if (stateViewModel == null) {
-      return _buildApp(ThemeMode.system, null);
+      return _buildApp(ThemeMode.system, FoxyThemePreset.foxy, null);
     }
     return SignalBuilder(
       builder: (_) => _buildApp(
         FoxyTheme.toThemeMode(stateViewModel.themeMode.value),
+        stateViewModel.themePreset.value,
         stateViewModel.fontFamily.value,
       ),
     );
   }
 
-  Widget _buildApp(ThemeMode themeMode, String? fontFamily) {
+  Widget _buildApp(
+    ThemeMode themeMode,
+    FoxyThemePreset themePreset,
+    String? fontFamily,
+  ) {
     return ShadApp.router(
       debugShowCheckedModeBanner: false,
       routerConfig: FoxyRouter.router.config(),
-      theme: FoxyTheme.light(fontFamily: fontFamily),
-      darkTheme: FoxyTheme.dark(fontFamily: fontFamily),
+      theme: FoxyTheme.light(preset: themePreset, fontFamily: fontFamily),
+      darkTheme: FoxyTheme.dark(preset: themePreset, fontFamily: fontFamily),
       themeMode: themeMode,
       scrollBehavior: const FoxyScrollBehavior(),
-      materialThemeBuilder: FoxyTheme.materialTheme,
+      materialThemeBuilder: (context, base) =>
+          FoxyTheme.materialTheme(context, base, preset: themePreset),
     );
   }
 }

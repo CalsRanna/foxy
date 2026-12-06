@@ -6,6 +6,7 @@ import 'package:foxy/entity/activity_log_entity.dart';
 import 'package:foxy/foxy_app.dart';
 import 'package:foxy/infrastructure/config/config_util.dart';
 import 'package:foxy/model/theme/foxy_theme_mode.dart';
+import 'package:foxy/model/theme/foxy_theme_preset.dart';
 import 'package:foxy/page/dashboard/component/activity_log_presentation.dart';
 import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/theme/item_quality_color.dart';
@@ -20,6 +21,24 @@ void main() {
       expect(FoxyThemeMode.fromConfig('dark'), FoxyThemeMode.dark);
       expect(FoxyThemeMode.fromConfig(null), FoxyThemeMode.system);
       expect(FoxyThemeMode.fromConfig('invalid'), FoxyThemeMode.system);
+    });
+  });
+
+  group('FoxyThemePreset', () {
+    test('parses persisted config values and falls back to foxy', () {
+      expect(FoxyThemePreset.fromConfig('foxy'), FoxyThemePreset.foxy);
+      expect(
+        FoxyThemePreset.fromConfig('stormwind'),
+        FoxyThemePreset.stormwind,
+      );
+      expect(
+        FoxyThemePreset.fromConfig('orgrimmar'),
+        FoxyThemePreset.orgrimmar,
+      );
+      expect(FoxyThemePreset.fromConfig('emerald'), FoxyThemePreset.emerald);
+      expect(FoxyThemePreset.fromConfig('dalaran'), FoxyThemePreset.dalaran);
+      expect(FoxyThemePreset.fromConfig(null), FoxyThemePreset.foxy);
+      expect(FoxyThemePreset.fromConfig('unknown'), FoxyThemePreset.foxy);
     });
   });
 
@@ -215,6 +234,155 @@ void main() {
         expect(materialFallback, isNotEmpty);
       },
     );
+
+    testWidgets(
+      'resolves distinct surface tokens and Material theme per preset',
+      (tester) async {
+        late Color stormwindLightShell;
+        late Color stormwindLightScaffold;
+        late Color stormwindLightPrimary;
+        late Color dalaranDarkShell;
+        late Color dalaranDarkScaffold;
+        late Color dalaranDarkNeutral;
+        late FoxyThemePreset activePreset;
+
+        await tester.pumpWidget(
+          ShadApp(
+            theme: FoxyTheme.light(preset: FoxyThemePreset.stormwind),
+            darkTheme: FoxyTheme.dark(preset: FoxyThemePreset.stormwind),
+            themeMode: ThemeMode.light,
+            materialThemeBuilder: (context, base) => FoxyTheme.materialTheme(
+              context,
+              base,
+              preset: FoxyThemePreset.stormwind,
+            ),
+            home: Builder(
+              builder: (context) {
+                stormwindLightShell = FoxyTheme.shellBackgroundOf(context);
+                stormwindLightScaffold = Theme.of(context)
+                    .scaffoldBackgroundColor;
+                stormwindLightPrimary = Theme.of(context).colorScheme.primary;
+                activePreset = FoxyTheme.paletteOf(context).preset;
+                return const SizedBox.shrink();
+              },
+            ),
+          ),
+        );
+
+        final expectedStormwind = FoxyTheme.paletteFor(
+          FoxyThemePreset.stormwind,
+          Brightness.light,
+        );
+        expect(activePreset, FoxyThemePreset.stormwind);
+        expect(stormwindLightShell, expectedStormwind.shellBackground);
+        expect(
+          stormwindLightScaffold,
+          expectedStormwind.colorScheme.background,
+        );
+        expect(stormwindLightPrimary, expectedStormwind.colorScheme.primary);
+
+        // Also verify inference via bare FoxyTheme.materialTheme tear-off.
+        await tester.pumpWidget(
+          ShadApp(
+            theme: FoxyTheme.light(preset: FoxyThemePreset.dalaran),
+            darkTheme: FoxyTheme.dark(preset: FoxyThemePreset.dalaran),
+            themeMode: ThemeMode.dark,
+            materialThemeBuilder: FoxyTheme.materialTheme,
+            home: Builder(
+              builder: (context) {
+                dalaranDarkShell = FoxyTheme.shellBackgroundOf(context);
+                dalaranDarkScaffold = Theme.of(context).scaffoldBackgroundColor;
+                dalaranDarkNeutral = FoxyTheme.neutralAccentOf(context);
+                activePreset = FoxyTheme.paletteOf(context).preset;
+                return const SizedBox.shrink();
+              },
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final expectedDalaran = FoxyTheme.paletteFor(
+          FoxyThemePreset.dalaran,
+          Brightness.dark,
+        );
+        expect(activePreset, FoxyThemePreset.dalaran);
+        expect(dalaranDarkShell, expectedDalaran.shellBackground);
+        expect(dalaranDarkScaffold, expectedDalaran.colorScheme.background);
+        expect(dalaranDarkNeutral, expectedDalaran.neutralAccent);
+      },
+    );
+
+    test('maintains accessible contrast ratios across all presets', () {
+      double contrastRatio(Color a, Color b) {
+        final l1 = a.computeLuminance();
+        final l2 = b.computeLuminance();
+        final lighter = l1 > l2 ? l1 : l2;
+        final darker = l1 > l2 ? l2 : l1;
+        return (lighter + 0.05) / (darker + 0.05);
+      }
+
+      for (final preset in FoxyThemePreset.values) {
+        for (final brightness in Brightness.values) {
+          final palette = FoxyTheme.paletteFor(preset, brightness);
+          final colors = palette.colorScheme;
+          expect(
+            contrastRatio(colors.foreground, colors.background),
+            greaterThanOrEqualTo(10.0),
+            reason: '${preset.name} $brightness foreground/background contrast',
+          );
+          expect(
+            contrastRatio(colors.cardForeground, colors.card),
+            greaterThanOrEqualTo(10.0),
+            reason: '${preset.name} $brightness card text contrast',
+          );
+          expect(
+            contrastRatio(colors.mutedForeground, colors.card),
+            greaterThanOrEqualTo(4.5),
+            reason: '${preset.name} $brightness mutedForeground/card contrast',
+          );
+          expect(
+            contrastRatio(colors.mutedForeground, colors.background),
+            greaterThanOrEqualTo(4.5),
+            reason:
+                '${preset.name} $brightness mutedForeground/background contrast',
+          );
+          if (preset != FoxyThemePreset.foxy) {
+            expect(
+              contrastRatio(colors.primaryForeground, colors.primary),
+              greaterThanOrEqualTo(4.5),
+              reason: '${preset.name} $brightness primary button text contrast',
+            );
+            expect(
+              contrastRatio(colors.primary, colors.card),
+              greaterThanOrEqualTo(3.0),
+              reason: '${preset.name} $brightness primary on card contrast',
+            );
+          }
+        }
+      }
+    });
+
+    test('interpolates FoxyThemePalette surface colors smoothly', () {
+      final start = FoxyTheme.paletteFor(
+        FoxyThemePreset.foxy,
+        Brightness.light,
+      );
+      final end = FoxyTheme.paletteFor(
+        FoxyThemePreset.stormwind,
+        Brightness.light,
+      );
+      final mid = start.lerp(end, 0.5);
+      expect(
+        mid.shellBackground,
+        Color.lerp(start.shellBackground, end.shellBackground, 0.5),
+      );
+      expect(mid.preset, FoxyThemePreset.stormwind);
+      expect(start.lerp(null, 0.5), same(start));
+      expect(
+        start.copyWith(shellBackground: Colors.black).shellBackground,
+        Colors.black,
+      );
+    });
   });
 
   group('FoxyScrollBehavior', () {
@@ -387,23 +555,29 @@ void main() {
   });
 
   group('FoxyStateViewModel preferences', () {
-    test('loads theme, font, and sidebar preferences and preserves them on dispose', () async {
+    test('loads theme, preset, font, and sidebar preferences and preserves them on dispose', () async {
       final vm = FoxyStateViewModel();
       final config = _MemoryConfigUtil({
         'theme_mode': 'dark',
+        'theme_preset': 'emerald',
         'font_family': '  PingFang SC  ',
         'sidebar_expanded': true,
       });
 
       await vm.loadPreferences(config);
       expect(vm.themeMode.value, FoxyThemeMode.dark);
+      expect(vm.themePreset.value, FoxyThemePreset.emerald);
       expect(vm.fontFamily.value, 'PingFang SC');
       expect(vm.sidebarExpanded.value, isTrue);
 
       vm.dispose();
       expect(vm.themeMode.value, FoxyThemeMode.dark);
+      expect(vm.themePreset.value, FoxyThemePreset.emerald);
       expect(vm.fontFamily.value, 'PingFang SC');
       expect(vm.sidebarExpanded.value, isTrue);
+
+      vm.setThemePreset(FoxyThemePreset.dalaran);
+      expect(vm.themePreset.value, FoxyThemePreset.dalaran);
 
       vm.setFontFamily('   ');
       expect(vm.fontFamily.value, isNull);

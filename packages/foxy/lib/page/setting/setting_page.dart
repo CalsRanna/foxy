@@ -5,6 +5,7 @@ import 'package:foxy/infrastructure/config/config_util.dart';
 import 'package:foxy/infrastructure/database/database.dart';
 import 'package:foxy/infrastructure/font/system_font_service.dart';
 import 'package:foxy/model/theme/foxy_theme_mode.dart';
+import 'package:foxy/model/theme/foxy_theme_preset.dart';
 import 'package:foxy/model/theme/system_font.dart';
 import 'package:foxy/page/setting/agent_provider_dialog.dart';
 import 'package:foxy/page/setting/combined_export_dialog.dart';
@@ -17,6 +18,7 @@ import 'package:foxy/router/router.gr.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/router/setting_entry.dart';
 import 'package:foxy/router/setting_section.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/view_model/feature_state_view_model.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
@@ -100,18 +102,20 @@ class _SettingGroup extends StatelessWidget {
 class _SettingItem extends StatelessWidget {
   final String title;
   final String description;
-  final Widget trailing;
+  final Widget? trailing;
+  final Widget? content;
 
   const _SettingItem({
     required this.title,
     required this.description,
-    required this.trailing,
+    this.trailing,
+    this.content,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
-    return Row(
+    final header = Row(
       spacing: FoxySpacing.md,
       children: [
         Expanded(
@@ -130,8 +134,14 @@ class _SettingItem extends StatelessWidget {
             ],
           ),
         ),
-        trailing,
+        if (trailing case final trailing?) trailing,
       ],
+    );
+    if (content == null) return header;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: FoxySpacing.md,
+      children: [header, content!],
     );
   }
 }
@@ -153,6 +163,7 @@ class _SettingPageState extends State<SettingPage> {
   bool _savingFontFamily = false;
   bool _savingLocale = false;
   bool _savingThemeMode = false;
+  bool _savingThemePreset = false;
   List<SystemFont> _systemFonts = const [];
   final agentProviderState = GetIt.instance.get<AgentProviderStateViewModel>();
   final setupViewModel = GetIt.instance.get<SetupStatusViewModel>();
@@ -402,6 +413,17 @@ class _SettingPageState extends State<SettingPage> {
               value: stateViewModel.themeMode.value,
               enabled: !_savingThemeMode,
               onChanged: _setThemeMode,
+            ),
+          ),
+        ),
+        SignalBuilder(
+          builder: (_) => _SettingItem(
+            title: SettingEntry.themePreset.title,
+            description: '选择艾泽拉斯风格配色主题，与明暗模式自由组合并立即生效。',
+            content: _ThemePresetSelector(
+              value: stateViewModel.themePreset.value,
+              enabled: !_savingThemePreset,
+              onChanged: _setThemePreset,
             ),
           ),
         ),
@@ -669,6 +691,24 @@ class _SettingPageState extends State<SettingPage> {
     }
   }
 
+  Future<void> _setThemePreset(FoxyThemePreset preset) async {
+    final previous = stateViewModel.themePreset.value;
+    if (preset == previous) return;
+    stateViewModel.setThemePreset(preset);
+    setState(() => _savingThemePreset = true);
+    try {
+      await GetIt.instance.get<ConfigUtil>().update({
+        FoxyStateViewModel.themePresetConfigKey: preset.configValue,
+      });
+    } catch (error) {
+      stateViewModel.setThemePreset(previous);
+      if (!mounted) return;
+      DialogUtil.instance.error('保存配色设置失败：${FoxyExceptions.message(error)}');
+    } finally {
+      if (mounted) setState(() => _savingThemePreset = false);
+    }
+  }
+
   Future<void> _showAgentProviderDialog() async {
     setState(() => _editingAgentProvider = true);
     try {
@@ -809,6 +849,227 @@ class _ThemeModeSelector extends StatelessWidget {
           );
         }).toList(),
       ),
+    );
+  }
+}
+
+class _ThemePresetCard extends StatefulWidget {
+  final FoxyThemePreset preset;
+  final bool selected;
+  final bool enabled;
+  final VoidCallback onTap;
+
+  const _ThemePresetCard({
+    required this.preset,
+    required this.selected,
+    required this.enabled,
+    required this.onTap,
+  });
+
+  @override
+  State<_ThemePresetCard> createState() => _ThemePresetCardState();
+}
+
+class _ThemePresetCardState extends State<_ThemePresetCard> {
+  var _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final shadTheme = ShadTheme.of(context);
+    final colors = shadTheme.colorScheme;
+    final preview = FoxyTheme.paletteFor(widget.preset, shadTheme.brightness);
+    final previewColors = preview.colorScheme;
+
+    return MouseRegion(
+      cursor: widget.enabled
+          ? SystemMouseCursors.click
+          : SystemMouseCursors.basic,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: Semantics(
+        button: true,
+        selected: widget.selected,
+        enabled: widget.enabled,
+        label: widget.preset.label,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.enabled ? widget.onTap : null,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 120),
+            width: 140,
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: widget.selected
+                  ? colors.primary.withValues(alpha: 0.08)
+                  : (_hovered ? colors.accent : colors.card),
+              borderRadius: BorderRadius.circular(FoxyRadius.md),
+              border: Border.all(
+                color: widget.selected ? colors.primary : colors.border,
+                width: widget.selected ? 1.5 : 1,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: FoxySpacing.sm,
+              children: [
+                Container(
+                  height: 40,
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    color: previewColors.background,
+                    borderRadius: BorderRadius.circular(FoxyRadius.sm),
+                    border: Border.all(color: previewColors.border),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 24,
+                        decoration: BoxDecoration(
+                          color: preview.shellBackground,
+                          border: Border(
+                            right: BorderSide(color: previewColors.border),
+                          ),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 5,
+                          vertical: 7,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: FoxySpacing.xs,
+                          children: [
+                            Container(
+                              height: 4,
+                              decoration: BoxDecoration(
+                                color: previewColors.primary,
+                                borderRadius: BorderRadius.circular(
+                                  FoxyRadius.sm,
+                                ),
+                              ),
+                            ),
+                            Container(
+                              height: 3,
+                              decoration: BoxDecoration(
+                                color: previewColors.mutedForeground.withValues(
+                                  alpha: 0.45,
+                                ),
+                                borderRadius: BorderRadius.circular(
+                                  FoxyRadius.sm,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.all(5),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: previewColors.card,
+                              borderRadius: BorderRadius.circular(
+                                FoxyRadius.sm,
+                              ),
+                              border: Border.all(color: previewColors.border),
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 5,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              spacing: FoxySpacing.xs,
+                              children: [
+                                Container(
+                                  width: 28,
+                                  height: 5,
+                                  decoration: BoxDecoration(
+                                    color: previewColors.primary,
+                                    borderRadius: BorderRadius.circular(
+                                      FoxyRadius.sm,
+                                    ),
+                                  ),
+                                ),
+                                Container(
+                                  width: 44,
+                                  height: 4,
+                                  decoration: BoxDecoration(
+                                    color: previewColors.mutedForeground
+                                        .withValues(alpha: 0.35),
+                                    borderRadius: BorderRadius.circular(
+                                      FoxyRadius.sm,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Row(
+                  spacing: FoxySpacing.xs,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        widget.preset.label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: FoxyFontSize.small,
+                          fontWeight: widget.selected
+                              ? FontWeight.w600
+                              : FontWeight.w500,
+                          color: widget.selected
+                              ? colors.foreground
+                              : colors.mutedForeground,
+                        ),
+                      ),
+                    ),
+                    if (widget.selected)
+                      Icon(
+                        LucideIcons.check,
+                        size: FoxyIconSize.sm,
+                        color: colors.primary,
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ThemePresetSelector extends StatelessWidget {
+  final FoxyThemePreset value;
+  final bool enabled;
+  final ValueChanged<FoxyThemePreset> onChanged;
+
+  const _ThemePresetSelector({
+    required this.value,
+    required this.enabled,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: FoxySpacing.sm,
+      runSpacing: FoxySpacing.sm,
+      children: FoxyThemePreset.values.map((preset) {
+        return _ThemePresetCard(
+          preset: preset,
+          selected: preset == value,
+          enabled: enabled,
+          onTap: () => onChanged(preset),
+        );
+      }).toList(),
     );
   }
 }

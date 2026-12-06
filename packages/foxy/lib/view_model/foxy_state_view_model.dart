@@ -1,11 +1,13 @@
 import 'package:foxy/infrastructure/config/config_util.dart';
 import 'package:foxy/model/theme/foxy_theme_mode.dart';
+import 'package:foxy/model/theme/foxy_theme_preset.dart';
 import 'package:foxy/repository/locale_query_settings.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 
 class FoxyStateViewModel {
   static const themeModeConfigKey = 'theme_mode';
+  static const themePresetConfigKey = 'theme_preset';
   static const fontFamilyConfigKey = 'font_family';
   static const sidebarExpandedConfigKey = 'sidebar_expanded';
 
@@ -15,6 +17,7 @@ class FoxyStateViewModel {
   final hasLocaleTables = signal(false);
   final localeEnabled = signal(false);
   final themeMode = signal(FoxyThemeMode.system);
+  final themePreset = signal(FoxyThemePreset.foxy);
   final fontFamily = signal<String?>(null);
   final sidebarExpanded = signal(false);
 
@@ -41,6 +44,9 @@ class FoxyStateViewModel {
     try {
       final config = await configUtil.load();
       themeMode.value = FoxyThemeMode.fromConfig(config[themeModeConfigKey]);
+      themePreset.value = FoxyThemePreset.fromConfig(
+        config[themePresetConfigKey],
+      );
       fontFamily.value = parseFontFamily(config[fontFamilyConfigKey]);
       sidebarExpanded.value = config[sidebarExpandedConfigKey] == true;
     } catch (_) {
@@ -73,6 +79,10 @@ class FoxyStateViewModel {
 
   void setThemeMode(FoxyThemeMode mode) {
     themeMode.value = mode;
+  }
+
+  void setThemePreset(FoxyThemePreset preset) {
+    themePreset.value = preset;
   }
 
   /// Normalizes a persisted `font_family` config value; blank or non-string
