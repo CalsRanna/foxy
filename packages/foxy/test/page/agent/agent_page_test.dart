@@ -415,6 +415,48 @@ void main() {
   );
 
   testWidgets(
+    'Opening a long session hides intermediate scroll frames until settled at the bottom',
+    (tester) async {
+      final viewModel = _TestAgentViewModel(ConfigUtil());
+      viewModel.ready.value = false;
+      viewModel.activeSessionId.value = 'long-session';
+      viewModel.messages.value = [
+        for (var i = 0; i < 15; i++) ...[
+          AgentChatMessage(role: AgentChatRole.user, text: '提问 $i'),
+          AgentChatMessage(
+            role: AgentChatRole.assistant,
+            text: List.filled(i < 5 ? 1 : 8, '较长的回复内容 $i').join('\n\n'),
+          ),
+        ],
+      ];
+      GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
+
+      await tester.pumpWidget(
+        const ShadApp(
+          scrollBehavior: FoxyScrollBehavior(),
+          home: Scaffold(body: AgentPage()),
+        ),
+      );
+      viewModel.ready.value = true;
+      await tester.pump();
+
+      final list = find.byWidgetPredicate(
+        (widget) => widget is ListView && widget.controller != null,
+      );
+      final opacityFinder = find.ancestor(
+        of: list,
+        matching: find.byType(Opacity),
+      );
+      expect(tester.widget<Opacity>(opacityFinder).opacity, 0);
+
+      await tester.pumpAndSettle();
+      expect(tester.widget<Opacity>(opacityFinder).opacity, 1);
+      final position = tester.widget<ListView>(list).controller!.position;
+      expect(position.extentAfter, lessThanOrEqualTo(1));
+    },
+  );
+
+  testWidgets(
     'Reasoning starts collapsed, streams when expanded, and stops showing activity when complete',
     (tester) async {
       final reasoning = AgentChatMessage(

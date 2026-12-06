@@ -42,10 +42,13 @@ class _AgentPageState extends State<AgentPage> {
   final viewModel = GetIt.instance.get<AgentViewModel>();
   final scrollController = ScrollController(keepScrollOffset: false);
   late final _followingBottom = ValueNotifier(true);
+  late final _settlingScroll = ValueNotifier(false);
   late final _composerFocus = FocusNode();
 
   void Function()? _messageSubscription;
   String? _displayedSessionId;
+  var _hasDisplayedSession = false;
+  var _settleFrames = 0;
   late bool _scrollScheduled = false;
   var _programmaticScroll = false;
   var _newSessionHovered = false;
@@ -82,6 +85,7 @@ class _AgentPageState extends State<AgentPage> {
   void dispose() {
     _messageSubscription?.call();
     _followingBottom.dispose();
+    _settlingScroll.dispose();
     _composerFocus.dispose();
     scrollController.dispose();
     viewModel.dispose();
@@ -92,11 +96,21 @@ class _AgentPageState extends State<AgentPage> {
   void initState() {
     super.initState();
     unawaited(viewModel.initSignals());
-    _messageSubscription = viewModel.messages.subscribe((_) {
-      final sessionId = viewModel.activeSessionId.peek();
-      if (_displayedSessionId != sessionId) {
+    _messageSubscription = effect(() {
+      final ready = viewModel.ready.value;
+      final sessionId = viewModel.activeSessionId.value;
+      final messages = viewModel.messages.value;
+      if (!ready) return;
+      final switched =
+          !_hasDisplayedSession || _displayedSessionId != sessionId;
+      if (switched) {
+        _hasDisplayedSession = true;
         _displayedSessionId = sessionId;
         _followingBottom.value = true;
+        _settleFrames = 0;
+        _settlingScroll.value = messages.isNotEmpty;
+      } else if (messages.isEmpty) {
+        _finishSettlingScroll();
       }
       _scrollToBottom();
     });
@@ -439,17 +453,22 @@ class _AgentPageState extends State<AgentPage> {
                   }
                   return false;
                 },
-                child: ListView.builder(
-                  key: ValueKey(sessionId),
-                  controller: scrollController,
-                  itemCount: groups.length,
-                  itemBuilder: (context, index) => _buildMessageGroup(
-                    groups[index],
-                    copyableReplies: copyableReplies,
-                  ),
-                  padding: EdgeInsets.symmetric(
-                    horizontal: horizontalPadding,
-                    vertical: 16,
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: _settlingScroll,
+                  builder: (context, settling, child) =>
+                      Opacity(opacity: settling ? 0 : 1, child: child),
+                  child: ListView.builder(
+                    key: ValueKey(sessionId),
+                    controller: scrollController,
+                    itemCount: groups.length,
+                    itemBuilder: (context, index) => _buildMessageGroup(
+                      groups[index],
+                      copyableReplies: copyableReplies,
+                    ),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: horizontalPadding,
+                      vertical: 16,
+                    ),
                   ),
                 ),
               ),
@@ -846,21 +865,37 @@ class _AgentPageState extends State<AgentPage> {
     return remainder == 0 ? '已思考 $minutes 分' : '已思考 $minutes 分 $remainder 秒';
   }
 
+  void _finishSettlingScroll() {
+    _settleFrames = 0;
+    if (_settlingScroll.value) {
+      _settlingScroll.value = false;
+    }
+  }
+
   void _scrollToBottom() {
     if (!_followingBottom.value || _scrollScheduled) return;
     _scrollScheduled = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _scrollScheduled = false;
-      if (!mounted || !_followingBottom.value || !scrollController.hasClients) {
+      if (!mounted) return;
+      if (!_followingBottom.value || !scrollController.hasClients) {
+        _finishSettlingScroll();
         return;
       }
       final position = scrollController.position;
-      if (position.extentAfter <= 1) return;
+      if (position.extentAfter <= 1) {
+        _finishSettlingScroll();
+        return;
+      }
       _programmaticScroll = true;
       try {
         position.jumpTo(position.maxScrollExtent);
       } finally {
         _programmaticScroll = false;
+      }
+      if (_settlingScroll.value && ++_settleFrames >= 6) {
+        _finishSettlingScroll();
+        return;
       }
       // The lazy list can refine its scroll extent after the jump.
       _scrollToBottom();
