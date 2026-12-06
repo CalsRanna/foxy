@@ -119,7 +119,7 @@ class _FoxyTabItemState extends State<_FoxyTabItem> {
     final textStyle = TextStyle(
       color: color,
       fontSize: FoxyFontSize.body,
-      fontWeight: widget.active ? FontWeight.w600 : FontWeight.w500,
+      fontWeight: FontWeight.w500,
     );
     final container = Container(
       alignment: Alignment.center,

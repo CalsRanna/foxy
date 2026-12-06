@@ -441,7 +441,7 @@ class _StepChip extends StatelessWidget {
           style: theme.textTheme.muted.copyWith(
             fontSize: FoxyFontSize.small,
             color: active ? colors.foreground : colors.mutedForeground,
-            fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+            fontWeight: FontWeight.w500,
           ),
         ),
       ],

@@ -41,8 +41,11 @@ class _BootstrapPageState extends State<BootstrapPage> {
       Expanded(child: _buildCoverPanel()),
       Expanded(child: stack),
     ];
-    return Scaffold(
-      body: Stack(
+    final colors = ShadTheme.of(context).colorScheme;
+    return Material(
+      animationDuration: Duration.zero,
+      color: colors.background,
+      child: Stack(
         children: [
           Row(children: children),
           BootstrapWindowHeader(),

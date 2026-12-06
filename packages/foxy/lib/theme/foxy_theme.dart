@@ -411,6 +411,56 @@ abstract final class FoxyTheme {
   static String get defaultFontFamily =>
       Platform.isWindows ? 'Microsoft YaHei UI' : ShadTextTheme().family;
 
+  /// Builds a complete Material [ThemeData] directly from [shadTheme] without
+  /// waiting for [ShadApp]'s delayed [AnimatedTheme] interpolation.
+  static ThemeData buildMaterialTheme(
+    ShadThemeData shadTheme, {
+    FoxyThemePreset? preset,
+  }) {
+    final palette = preset != null
+        ? paletteFor(preset, shadTheme.brightness)
+        : _resolvePaletteForTheme(shadTheme, shadTheme.brightness);
+    final colors = palette.colorScheme;
+    final base = ThemeData(
+      fontFamily: shadTheme.textTheme.family,
+      brightness: shadTheme.brightness,
+      scaffoldBackgroundColor: colors.background,
+      colorScheme: ColorScheme(
+        brightness: shadTheme.brightness,
+        primary: colors.primary,
+        onPrimary: colors.primaryForeground,
+        secondary: colors.secondary,
+        onSecondary: colors.secondaryForeground,
+        error: colors.destructive,
+        onError: colors.destructiveForeground,
+        surface: colors.background,
+        onSurface: colors.foreground,
+      ),
+      dividerTheme: DividerThemeData(
+        color: shadTheme.separatorTheme.color ?? colors.border,
+        thickness: shadTheme.separatorTheme.thickness ?? 1,
+      ),
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: colors.primary,
+        selectionColor: colors.selection,
+        selectionHandleColor: colors.primary,
+      ),
+      iconTheme: IconThemeData(size: FoxyIconSize.md, color: colors.foreground),
+      scrollbarTheme: ScrollbarThemeData(
+        crossAxisMargin: 1,
+        mainAxisMargin: 1,
+        thickness: const WidgetStatePropertyAll(8),
+        radius: const Radius.circular(FoxyRadius.md),
+        thumbColor: WidgetStatePropertyAll(colors.border),
+      ),
+    );
+    return _applyMaterialTokens(
+      base: base,
+      palette: palette,
+      fallback: shadTheme.textTheme.p.fontFamilyFallback,
+    );
+  }
+
   /// Resolves the card shadow color for the active theme preset and brightness.
   static Color cardShadowColorOf(BuildContext context) {
     return paletteOf(context).cardShadowColor;
@@ -495,32 +545,10 @@ abstract final class FoxyTheme {
     final palette = preset != null
         ? paletteFor(preset, base.brightness)
         : _resolvePaletteForTheme(shadTheme, base.brightness);
-    final colors = palette.colorScheme;
-    final fallback = shadTheme?.textTheme.p.fontFamilyFallback;
-    return base.copyWith(
-      scaffoldBackgroundColor: colors.background,
-      canvasColor: colors.card,
-      dividerColor: colors.border,
-      extensions: [
-        ...base.extensions.values.where((ext) => ext is! FoxyThemePalette),
-        palette,
-      ],
-      textTheme: fallback != null && fallback.isNotEmpty
-          ? base.textTheme.apply(fontFamilyFallback: fallback)
-          : base.textTheme,
-      primaryTextTheme: fallback != null && fallback.isNotEmpty
-          ? base.primaryTextTheme.apply(fontFamilyFallback: fallback)
-          : base.primaryTextTheme,
-      colorScheme: base.colorScheme.copyWith(
-        primary: colors.primary,
-        onPrimary: colors.primaryForeground,
-        surface: colors.card,
-        onSurface: colors.foreground,
-        surfaceContainer: colors.accent,
-        outline: colors.border,
-        error: colors.destructive,
-        onError: colors.destructiveForeground,
-      ),
+    return _applyMaterialTokens(
+      base: base,
+      palette: palette,
+      fallback: shadTheme?.textTheme.p.fontFamilyFallback,
     );
   }
 
@@ -592,6 +620,39 @@ abstract final class FoxyTheme {
   /// Resolves the amber warning/favorite accent for the active theme brightness.
   static Color warningAccentOf(BuildContext context) {
     return warningAccentFor(ShadTheme.of(context).brightness);
+  }
+
+  static ThemeData _applyMaterialTokens({
+    required ThemeData base,
+    required FoxyThemePalette palette,
+    required List<String>? fallback,
+  }) {
+    final colors = palette.colorScheme;
+    return base.copyWith(
+      scaffoldBackgroundColor: colors.background,
+      canvasColor: colors.card,
+      dividerColor: colors.border,
+      extensions: [
+        ...base.extensions.values.where((ext) => ext is! FoxyThemePalette),
+        palette,
+      ],
+      textTheme: fallback != null && fallback.isNotEmpty
+          ? base.textTheme.apply(fontFamilyFallback: fallback)
+          : base.textTheme,
+      primaryTextTheme: fallback != null && fallback.isNotEmpty
+          ? base.primaryTextTheme.apply(fontFamilyFallback: fallback)
+          : base.primaryTextTheme,
+      colorScheme: base.colorScheme.copyWith(
+        primary: colors.primary,
+        onPrimary: colors.primaryForeground,
+        surface: colors.card,
+        onSurface: colors.foreground,
+        surfaceContainer: colors.accent,
+        outline: colors.border,
+        error: colors.destructive,
+        onError: colors.destructiveForeground,
+      ),
+    );
   }
 
   static ShadThemeData _buildTheme({

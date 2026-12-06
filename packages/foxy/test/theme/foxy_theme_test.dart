@@ -9,6 +9,7 @@ import 'package:foxy/model/theme/foxy_theme_mode.dart';
 import 'package:foxy/model/theme/foxy_theme_preset.dart';
 import 'package:foxy/page/dashboard/component/activity_log_presentation.dart';
 import 'package:foxy/theme/foxy_theme.dart';
+import 'package:foxy/theme/foxy_theme_transition.dart';
 import 'package:foxy/theme/item_quality_color.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -383,6 +384,158 @@ void main() {
         Colors.black,
       );
     });
+
+    testWidgets(
+      'switches light and dark themes atomically on the first frame without lagging text',
+      (tester) async {
+        final modeNotifier = ValueNotifier(ThemeMode.light);
+        addTearDown(modeNotifier.dispose);
+
+        await tester.pumpWidget(
+          ValueListenableBuilder<ThemeMode>(
+            valueListenable: modeNotifier,
+            builder: (context, mode, _) {
+              final light = FoxyTheme.light(preset: FoxyThemePreset.stormwind);
+              final dark = FoxyTheme.dark(preset: FoxyThemePreset.stormwind);
+              final active = mode == ThemeMode.dark ? dark : light;
+              return ShadApp(
+                theme: light,
+                darkTheme: dark,
+                themeMode: mode,
+                themeCurve: const Threshold(0),
+                backgroundColor: active.colorScheme.background,
+                builder: (context, child) {
+                  final activeMaterial = FoxyTheme.buildMaterialTheme(
+                    active,
+                    preset: FoxyThemePreset.stormwind,
+                  );
+                  return ShadTheme(
+                    data: active,
+                    child: Theme(data: activeMaterial, child: child!),
+                  );
+                },
+                home: Builder(
+                  builder: (context) => Material(
+                    animationDuration: Duration.zero,
+                    color: ShadTheme.of(context).colorScheme.background,
+                    child: const Center(child: Text('Theme Probe')),
+                  ),
+                ),
+              );
+            },
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final expectedDark = FoxyTheme.paletteFor(
+          FoxyThemePreset.stormwind,
+          Brightness.dark,
+        );
+        modeNotifier.value = ThemeMode.dark;
+        await tester.pump();
+
+        final probeContext = tester.element(find.text('Theme Probe'));
+        expect(ShadTheme.of(probeContext).brightness, Brightness.dark);
+        expect(
+          ShadTheme.of(probeContext).colorScheme.background,
+          expectedDark.colorScheme.background,
+        );
+        expect(
+          ShadTheme.of(probeContext).colorScheme.foreground,
+          expectedDark.colorScheme.foreground,
+        );
+        expect(Theme.of(probeContext).brightness, Brightness.dark);
+        expect(
+          Theme.of(probeContext).scaffoldBackgroundColor,
+          expectedDark.colorScheme.background,
+        );
+        expect(
+          FoxyTheme.shellBackgroundOf(probeContext),
+          expectedDark.shellBackground,
+        );
+        expect(
+          DefaultTextStyle.of(probeContext).style.color,
+          expectedDark.colorScheme.foreground,
+        );
+      },
+    );
+  });
+
+  group('FoxyThemeTransition', () {
+    testWidgets(
+      'captures snapshot on themeKey change, passes clicks through, and cleans up after fade',
+      (tester) async {
+        final keyNotifier = ValueNotifier<(bool, FoxyThemePreset)>((
+          false,
+          FoxyThemePreset.foxy,
+        ));
+        addTearDown(keyNotifier.dispose);
+        var tapCount = 0;
+
+        await tester.pumpWidget(
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: ValueListenableBuilder<(bool, FoxyThemePreset)>(
+              valueListenable: keyNotifier,
+              builder: (context, themeKey, _) {
+                final (isDark, preset) = themeKey;
+                final palette = FoxyTheme.paletteFor(
+                  preset,
+                  isDark ? Brightness.dark : Brightness.light,
+                );
+                return FoxyThemeTransition(
+                  themeKey: themeKey,
+                  child: ColoredBox(
+                    color: palette.colorScheme.background,
+                    child: Center(
+                      child: GestureDetector(
+                        onTap: () => tapCount++,
+                        child: Text(
+                          '${preset.label}-${isDark ? 'dark' : 'light'}',
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(RawImage), findsNothing);
+
+        // Switch light -> dark: snapshot overlay mounts immediately and fades.
+        keyNotifier.value = (true, FoxyThemePreset.foxy);
+        await tester.pump();
+        expect(find.byType(RawImage), findsOneWidget);
+        final fadeAtStart = tester.widget<FadeTransition>(
+          find.byType(FadeTransition),
+        );
+        expect(fadeAtStart.opacity.value, 1.0);
+
+        // Halfway through: partially faded and pointer events still hit child.
+        await tester.pump(const Duration(milliseconds: 90));
+        expect(find.byType(RawImage), findsOneWidget);
+        final midOpacity = tester
+            .widget<FadeTransition>(find.byType(FadeTransition))
+            .opacity
+            .value;
+        expect(midOpacity, greaterThan(0.0));
+        expect(midOpacity, lessThan(1.0));
+
+        await tester.tap(find.text('狐橙暖石-dark'));
+        expect(tapCount, 1);
+
+        // Rapid second switch mid-animation restarts fade without error.
+        keyNotifier.value = (true, FoxyThemePreset.stormwind);
+        await tester.pump();
+        expect(find.byType(RawImage), findsOneWidget);
+
+        await tester.pumpAndSettle();
+        expect(find.byType(RawImage), findsNothing);
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 
   group('FoxyScrollBehavior', () {

@@ -184,7 +184,7 @@ class _SettingPageState extends State<SettingPage> {
         ColoredBox(
           color: colors.card,
           child: SizedBox(
-            width: 208,
+            width: 240,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(14, 24, 14, 20),
               child: Column(
@@ -521,9 +521,7 @@ class _SettingPageState extends State<SettingPage> {
         child: Text(
           section.label,
           textAlign: TextAlign.start,
-          style: TextStyle(
-            fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.w500),
         ),
       ),
     );
@@ -676,14 +674,16 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Future<void> _setThemeMode(FoxyThemeMode mode) async {
-    if (mode == stateViewModel.themeMode.value) return;
+    final previous = stateViewModel.themeMode.value;
+    if (mode == previous) return;
+    stateViewModel.setThemeMode(mode);
     setState(() => _savingThemeMode = true);
     try {
       await GetIt.instance.get<ConfigUtil>().update({
         FoxyStateViewModel.themeModeConfigKey: mode.configValue,
       });
-      stateViewModel.setThemeMode(mode);
     } catch (error) {
+      stateViewModel.setThemeMode(previous);
       if (!mounted) return;
       DialogUtil.instance.error('保存主题设置失败：${FoxyExceptions.message(error)}');
     } finally {
@@ -840,9 +840,9 @@ class _ThemeModeSelector extends StatelessWidget {
               onPressed: () => onChanged(mode),
               child: Text(
                 mode.label,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: FoxyFontSize.small,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ),
@@ -894,8 +894,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: widget.enabled ? widget.onTap : null,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 120),
+          child: Container(
             width: 140,
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
@@ -905,8 +904,15 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
               borderRadius: BorderRadius.circular(FoxyRadius.md),
               border: Border.all(
                 color: widget.selected ? colors.primary : colors.border,
-                width: widget.selected ? 1.5 : 1,
               ),
+              boxShadow: widget.selected
+                  ? [
+                      BoxShadow(
+                        color: colors.primary.withValues(alpha: 0.25),
+                        spreadRadius: 1,
+                      ),
+                    ]
+                  : null,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1020,21 +1026,21 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: FoxyFontSize.small,
-                          fontWeight: widget.selected
-                              ? FontWeight.w600
-                              : FontWeight.w500,
+                          fontWeight: FontWeight.w500,
                           color: widget.selected
                               ? colors.foreground
                               : colors.mutedForeground,
                         ),
                       ),
                     ),
-                    if (widget.selected)
-                      Icon(
+                    Opacity(
+                      opacity: widget.selected ? 1 : 0,
+                      child: Icon(
                         LucideIcons.check,
                         size: FoxyIconSize.sm,
                         color: colors.primary,
                       ),
+                    ),
                   ],
                 ),
               ],

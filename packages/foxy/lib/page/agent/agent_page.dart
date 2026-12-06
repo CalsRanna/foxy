@@ -29,9 +29,7 @@ class _AgentPageState extends State<AgentPage> {
   static const _toolCallPrefix = '调用 ';
   static const _toolFailurePrefix = '工具失败：';
   static const _starterPrompts = ['统计各品质物品数量', '查询 80 级以上的精英生物', '查找包含传送效果的法术'];
-  static const _narrowBreakpoint = 900.0;
-  static const _narrowSessionListWidth = 220.0;
-  static const _sessionListWidth = 260.0;
+  static const _sessionListWidth = 240.0;
   static const _workspaceMaxWidth = 840.0;
   static const _workspaceMinPadding = 24.0;
 
@@ -62,20 +60,13 @@ class _AgentPageState extends State<AgentPage> {
       },
       child: FocusScope(
         autofocus: true,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final sessionListWidth = constraints.maxWidth < _narrowBreakpoint
-                ? _narrowSessionListWidth
-                : _sessionListWidth;
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(width: sessionListWidth, child: _buildSessionList()),
-                divider,
-                Expanded(child: _buildWorkspace()),
-              ],
-            );
-          },
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(width: _sessionListWidth, child: _buildSessionList()),
+            divider,
+            Expanded(child: _buildWorkspace()),
+          ],
         ),
       ),
     );
@@ -560,7 +551,7 @@ class _AgentPageState extends State<AgentPage> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: FoxyFontSize.body,
-                    fontWeight: active ? FontWeight.w500 : FontWeight.w400,
+                    fontWeight: FontWeight.w500,
                     color: foreground,
                   ),
                 ),

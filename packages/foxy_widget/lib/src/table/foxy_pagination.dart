@@ -423,7 +423,7 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
       style: TextStyle(
         color: color,
         fontSize: FoxyFontSize.small,
-        fontWeight: widget.active ? FontWeight.w600 : FontWeight.w500,
+        fontWeight: FontWeight.w500,
         fontFeatures: const [FontFeature.tabularFigures()],
       ),
       textAlign: TextAlign.center,

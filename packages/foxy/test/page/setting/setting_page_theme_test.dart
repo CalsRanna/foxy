@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/infrastructure/config/config_util.dart';
 import 'package:foxy/infrastructure/dbc/dbc_sync_util.dart';
@@ -33,6 +34,7 @@ import 'package:foxy/view_model/workflow/icon_extract_workflow_view_model.dart';
 import 'package:foxy/view_model/workflow/mpq_export_workflow_view_model.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:signals/signals_flutter.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -211,6 +213,83 @@ void main() {
     expect(config.data['theme_preset'], 'foxy');
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'Switching theme preset keeps card and button text geometry and font styles stable',
+    (tester) async {
+      stateVm.setFontFamily('Inter');
+      final router = RootStackRouter.build(
+        routes: [
+          NamedRouteDef(
+            name: 'SettingRoute',
+            path: '/',
+            builder: (_, _) => const Scaffold(
+              body: SettingPage(initialSection: SettingSection.preferences),
+            ),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      tester.view.physicalSize = const Size(1400, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        SignalBuilder(
+          builder: (_) {
+            final preset = stateVm.themePreset.value;
+            final font = stateVm.fontFamily.value;
+            return ShadApp.router(
+              routerConfig: router.config(),
+              theme: FoxyTheme.light(preset: preset, fontFamily: font),
+              darkTheme: FoxyTheme.dark(preset: preset, fontFamily: font),
+              themeMode: FoxyTheme.toThemeMode(stateVm.themeMode.value),
+              materialThemeBuilder: (context, base) =>
+                  FoxyTheme.materialTheme(context, base, preset: preset),
+            );
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      const trackedLabels = ['跟随系统', '狐橙暖石', '暴风城', '选择', '配置'];
+
+      Map<String, (Offset, Size, String?, double?, FontWeight?, double?)>
+      capture() {
+        return {
+          for (final label in trackedLabels)
+            label: () {
+              final ro = tester.renderObject<RenderParagraph>(find.text(label));
+              final style = ro.text.style;
+              return (
+                ro.localToGlobal(Offset.zero),
+                ro.size,
+                style?.fontFamily,
+                style?.fontSize,
+                style?.fontWeight,
+                style?.height,
+              );
+            }(),
+        };
+      }
+
+      final before = capture();
+      await tester.tap(find.text('暴风城'));
+
+      for (final step in const [0, 40, 40, 40, 40, 40, 100]) {
+        await tester.pump(Duration(milliseconds: step));
+        final current = capture();
+        for (final label in trackedLabels) {
+          expect(
+            current[label],
+            before[label],
+            reason: '$label shifted geometry or font style during transition',
+          );
+        }
+      }
+    },
+  );
 
   testWidgets(
     'Preferences section opens FontFamilyPickerDialog, previews, switches, and persists font family',

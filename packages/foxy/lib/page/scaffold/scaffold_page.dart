@@ -31,6 +31,8 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 import 'package:window_manager/window_manager.dart';
 
+const _sidebarLabelFadeDuration = Duration(milliseconds: 120);
+
 @RoutePage()
 class ScaffoldPage extends StatefulWidget {
   const ScaffoldPage({super.key});
@@ -91,8 +93,7 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: widget.onPressed,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 120),
+          child: Container(
             padding: const EdgeInsets.fromLTRB(10, 4, 6, 4),
             decoration: BoxDecoration(
               color: _hovered ? colors.accent : colors.card,
@@ -130,7 +131,7 @@ class _SaveIntent extends Intent {}
 class _ScaffoldPageState extends State<ScaffoldPage> {
   static const _headerHeight = 48.0;
   static const _collapsedSidebarWidth = 60.0;
-  static const _expandedSidebarWidth = 188.0;
+  static const _expandedSidebarWidth = 180.0;
 
   final featureState = GetIt.instance.get<FeatureStateViewModel>();
   final setupViewModel = GetIt.instance.get<SetupStatusViewModel>();
@@ -140,6 +141,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
       ? GetIt.instance.get<FoxyStateViewModel>()
       : null;
   var _localSidebarExpanded = false;
+  var _sidebarAnimating = false;
   Future<bool> Function()? _previousConfirmLeave;
 
   bool get _sidebarExpanded =>
@@ -161,7 +163,11 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: children,
     );
-    var scaffold = Scaffold(body: topWorkspace);
+    var scaffold = Material(
+      animationDuration: Duration.zero,
+      color: colors.background,
+      child: topWorkspace,
+    );
     if (kIsWeb) return scaffold;
     if (Platform.isAndroid || Platform.isIOS) return scaffold;
     return Actions(
@@ -270,9 +276,10 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
   Widget _buildLeftBar() {
     final colors = ShadTheme.of(context).colorScheme;
     final expanded = _sidebarExpanded;
-    // Read here rather than inside LayoutBuilder: SignalBuilder only tracks
-    // signals read during build, so a read during layout would never rebuild
-    // the sidebar when the active menu changes.
+    final showText = expanded || _sidebarAnimating;
+    // Read state here rather than inside a layout callback: SignalBuilder only
+    // tracks signals read during build, so a read during layout would never
+    // rebuild the sidebar when the active menu changes.
     final activeMenu = routerFacade.activeMenu;
     final pinnedFeatures = featureState.pinnedFeatures.value;
     final featureLabels = {
@@ -300,123 +307,116 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
       ),
     );
 
+    final brandHeader = Container(
+      height: _headerHeight,
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: colors.border)),
+      ),
+      child: Row(
+        children: [
+          brandMark,
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(left: FoxySpacing.sm),
+              child: AnimatedOpacity(
+                opacity: expanded ? 1 : 0,
+                duration: _sidebarLabelFadeDuration,
+                child: showText
+                    ? Text(
+                        'FOXY',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: colors.foreground,
+                          fontSize: FoxyFontSize.body,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1.2,
+                        ),
+                      )
+                    : const SizedBox(),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    final bottomWidgets = <Widget>[
+      if (bottomMenus.contains(RouterMenu.agent))
+        _buildLeftBarTile(
+          RouterMenu.agent,
+          showText,
+          activeMenu,
+          featureLabels,
+        ),
+      if (bottomMenus.contains(RouterMenu.setting))
+        _buildLeftBarTile(
+          RouterMenu.setting,
+          showText,
+          activeMenu,
+          featureLabels,
+        ),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+        child: Divider(height: 1, thickness: 1, color: colors.border),
+      ),
+      _SidebarToggleTile(
+        expanded: expanded,
+        showText: showText,
+        onPressed: _toggleSidebarExpanded,
+      ),
+    ];
+
     return ColoredBox(
       color: FoxyTheme.shellBackgroundOf(context),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         curve: Curves.easeOutCubic,
         width: expanded ? _expandedSidebarWidth : _collapsedSidebarWidth,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final showLabels = expanded && constraints.maxWidth >= 110;
-            final brandHeader = Container(
-              height: _headerHeight,
-              width: double.infinity,
-              alignment: showLabels ? Alignment.centerLeft : Alignment.center,
-              padding: showLabels
-                  ? const EdgeInsets.symmetric(horizontal: 14)
-                  : EdgeInsets.zero,
-              decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: colors.border)),
+        onEnd: _handleSidebarAnimationEnd,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: brandHeader,
               ),
-              child: showLabels
-                  ? Row(
-                      spacing: FoxySpacing.sm,
-                      children: [
-                        brandMark,
-                        Expanded(
-                          child: Text(
-                            'FOXY',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: colors.foreground,
-                              fontSize: FoxyFontSize.body,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 1.2,
-                            ),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: FoxySpacing.xs,
+                    children: topMenus
+                        .map(
+                          (menu) => _buildLeftBarTile(
+                            menu,
+                            showText,
+                            activeMenu,
+                            featureLabels,
                           ),
-                        ),
-                      ],
-                    )
-                  : brandMark,
-            );
-
-            final bottomWidgets = <Widget>[
-              if (bottomMenus.contains(RouterMenu.agent))
-                _buildLeftBarTile(
-                  RouterMenu.agent,
-                  showLabels,
-                  activeMenu,
-                  featureLabels,
+                        )
+                        .toList(),
+                  ),
                 ),
-              if (bottomMenus.contains(RouterMenu.setting))
-                _buildLeftBarTile(
-                  RouterMenu.setting,
-                  showLabels,
-                  activeMenu,
-                  featureLabels,
-                ),
+              ),
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 14,
-                  vertical: 4,
+                  vertical: 8,
                 ),
                 child: Divider(height: 1, thickness: 1, color: colors.border),
               ),
-              _SidebarToggleTile(
-                expanded: showLabels,
-                onPressed: _toggleSidebarExpanded,
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                spacing: FoxySpacing.xs,
+                children: bottomWidgets,
               ),
-            ];
-
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: brandHeader,
-                  ),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(vertical: 2),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        spacing: FoxySpacing.xs,
-                        children: topMenus
-                            .map(
-                              (menu) => _buildLeftBarTile(
-                                menu,
-                                showLabels,
-                                activeMenu,
-                                featureLabels,
-                              ),
-                            )
-                            .toList(),
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 8,
-                    ),
-                    child: Divider(
-                      height: 1,
-                      thickness: 1,
-                      color: colors.border,
-                    ),
-                  ),
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: FoxySpacing.xs,
-                    children: bottomWidgets,
-                  ),
-                ],
-              ),
-            );
-          },
+            ],
+          ),
         ),
       ),
     );
@@ -424,7 +424,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
 
   Widget _buildLeftBarTile(
     RouterMenu menu,
-    bool expanded,
+    bool showText,
     RouterMenu active,
     Map<String, String> featureLabels,
   ) {
@@ -436,7 +436,8 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
       menu: menu,
       label: label,
       active: active == menu,
-      expanded: expanded,
+      expanded: _sidebarExpanded,
+      showText: showText,
       onPressed: () => routerFacade.navigateToMenu(menu),
     );
   }
@@ -497,6 +498,11 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
       cancelText: '留下',
       destructive: true,
     );
+  }
+
+  void _handleSidebarAnimationEnd() {
+    if (!mounted || !_sidebarAnimating) return;
+    setState(() => _sidebarAnimating = false);
   }
 
   void _saveActiveForm() {
@@ -571,6 +577,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
 
   void _toggleSidebarExpanded() {
     final next = !_sidebarExpanded;
+    setState(() => _sidebarAnimating = true);
     if (_stateViewModel case final vm?) {
       vm.setSidebarExpanded(next);
     } else {
@@ -618,6 +625,7 @@ class _SidebarTile extends StatefulWidget {
   final String label;
   final bool active;
   final bool expanded;
+  final bool showText;
   final VoidCallback onPressed;
 
   const _SidebarTile({
@@ -625,6 +633,7 @@ class _SidebarTile extends StatefulWidget {
     required this.label,
     required this.active,
     required this.expanded,
+    required this.showText,
     required this.onPressed,
   });
 
@@ -683,59 +692,50 @@ class _SidebarTileState extends State<_SidebarTile> {
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: widget.onPressed,
-                child: expanded
-                    ? Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 120),
-                          height: 38,
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          decoration: BoxDecoration(
-                            color: backgroundColor,
-                            borderRadius: BorderRadius.circular(FoxyRadius.md),
-                          ),
-                          child: Row(
-                            spacing: FoxySpacing.sm,
-                            children: [
-                              Icon(
-                                widget.menu.icon,
-                                size: FoxyIconSize.md,
-                                color: foregroundColor,
-                              ),
-                              Expanded(
-                                child: Text(
-                                  widget.label,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: FoxyFontSize.body,
-                                    fontWeight: active
-                                        ? FontWeight.w600
-                                        : FontWeight.w500,
-                                    color: foregroundColor,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      )
-                    : AnimatedContainer(
-                        duration: const Duration(milliseconds: 120),
-                        width: 38,
-                        height: 38,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: backgroundColor,
-                          borderRadius: BorderRadius.circular(FoxyRadius.md),
-                        ),
-                        child: Icon(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Container(
+                    height: 38,
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    decoration: BoxDecoration(
+                      color: backgroundColor,
+                      borderRadius: BorderRadius.circular(FoxyRadius.md),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
                           widget.menu.icon,
                           size: FoxyIconSize.md,
                           color: foregroundColor,
-                          semanticLabel: widget.label,
+                          semanticLabel: expanded ? null : widget.label,
                         ),
-                      ),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                              left: FoxySpacing.sm,
+                            ),
+                            child: AnimatedOpacity(
+                              opacity: expanded ? 1 : 0,
+                              duration: _sidebarLabelFadeDuration,
+                              child: widget.showText
+                                  ? Text(
+                                      widget.label,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: FoxyFontSize.body,
+                                        fontWeight: FontWeight.w500,
+                                        color: foregroundColor,
+                                      ),
+                                    )
+                                  : const SizedBox(),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
@@ -759,9 +759,14 @@ class _SidebarTileState extends State<_SidebarTile> {
 
 class _SidebarToggleTile extends StatefulWidget {
   final bool expanded;
+  final bool showText;
   final VoidCallback onPressed;
 
-  const _SidebarToggleTile({required this.expanded, required this.onPressed});
+  const _SidebarToggleTile({
+    required this.expanded,
+    required this.showText,
+    required this.onPressed,
+  });
 
   @override
   State<_SidebarToggleTile> createState() => _SidebarToggleTileState();
@@ -790,68 +795,57 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
     final tile = SizedBox(
       width: double.infinity,
       height: 38,
-      child: Center(
-        child: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          onEnter: (_) => setState(() => _hovered = true),
-          onExit: (_) => setState(() => _hovered = false),
-          child: Semantics(
-            button: true,
-            label: tooltipLabel,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: widget.onPressed,
-              child: expanded
-                  ? Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 120),
-                        height: 38,
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        decoration: BoxDecoration(
-                          color: backgroundColor,
-                          borderRadius: BorderRadius.circular(FoxyRadius.md),
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: Semantics(
+          button: true,
+          label: tooltipLabel,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onPressed,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Container(
+                height: 38,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                decoration: BoxDecoration(
+                  color: backgroundColor,
+                  borderRadius: BorderRadius.circular(FoxyRadius.md),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      icon,
+                      size: FoxyIconSize.md,
+                      color: foregroundColor,
+                      semanticLabel: expanded ? null : tooltipLabel,
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: FoxySpacing.sm),
+                        child: AnimatedOpacity(
+                          opacity: expanded ? 1 : 0,
+                          duration: _sidebarLabelFadeDuration,
+                          child: widget.showText
+                              ? Text(
+                                  label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: FoxyFontSize.body,
+                                    fontWeight: FontWeight.w500,
+                                    color: foregroundColor,
+                                  ),
+                                )
+                              : const SizedBox(),
                         ),
-                        child: Row(
-                          spacing: FoxySpacing.sm,
-                          children: [
-                            Icon(
-                              icon,
-                              size: FoxyIconSize.md,
-                              color: foregroundColor,
-                            ),
-                            Expanded(
-                              child: Text(
-                                label,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: FoxyFontSize.body,
-                                  fontWeight: FontWeight.w500,
-                                  color: foregroundColor,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    )
-                  : AnimatedContainer(
-                      duration: const Duration(milliseconds: 120),
-                      width: 38,
-                      height: 38,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: backgroundColor,
-                        borderRadius: BorderRadius.circular(FoxyRadius.md),
-                      ),
-                      child: Icon(
-                        icon,
-                        size: FoxyIconSize.md,
-                        color: foregroundColor,
-                        semanticLabel: tooltipLabel,
                       ),
                     ),
+                  ],
+                ),
+              ),
             ),
           ),
         ),

@@ -172,9 +172,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: FoxyFontSize.body,
-                          fontWeight: selected
-                              ? FontWeight.w600
-                              : FontWeight.w500,
+                          fontWeight: FontWeight.w500,
                           color: colors.foreground,
                         ),
                       ),

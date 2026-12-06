@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:foxy/model/theme/foxy_theme_preset.dart';
 import 'package:foxy/router/router.dart';
 import 'package:foxy/theme/foxy_theme.dart';
+import 'package:foxy/theme/foxy_theme_transition.dart';
 import 'package:foxy/view_model/foxy_state_view_model.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class FoxyApp extends StatelessWidget {
+  static final _routerConfig = FoxyRouter.router.config();
+
   const FoxyApp({super.key});
 
   @override
@@ -16,10 +19,11 @@ class FoxyApp extends StatelessWidget {
         ? GetIt.instance.get<FoxyStateViewModel>()
         : null;
     if (stateViewModel == null) {
-      return _buildApp(ThemeMode.system, FoxyThemePreset.foxy, null);
+      return _buildApp(context, ThemeMode.system, FoxyThemePreset.foxy, null);
     }
     return SignalBuilder(
       builder: (_) => _buildApp(
+        context,
         FoxyTheme.toThemeMode(stateViewModel.themeMode.value),
         stateViewModel.themePreset.value,
         stateViewModel.fontFamily.value,
@@ -28,20 +32,72 @@ class FoxyApp extends StatelessWidget {
   }
 
   Widget _buildApp(
+    BuildContext context,
     ThemeMode themeMode,
     FoxyThemePreset themePreset,
     String? fontFamily,
   ) {
+    final lightTheme = FoxyTheme.light(
+      preset: themePreset,
+      fontFamily: fontFamily,
+    );
+    final darkTheme = FoxyTheme.dark(
+      preset: themePreset,
+      fontFamily: fontFamily,
+    );
+    final initialBrightness =
+        MediaQuery.maybePlatformBrightnessOf(context) ??
+        WidgetsBinding.instance.platformDispatcher.platformBrightness;
+    final initialDark = _isDark(themeMode, initialBrightness);
+    final initialTheme = initialDark ? darkTheme : lightTheme;
+
     return ShadApp.router(
       debugShowCheckedModeBanner: false,
-      routerConfig: FoxyRouter.router.config(),
-      theme: FoxyTheme.light(preset: themePreset, fontFamily: fontFamily),
-      darkTheme: FoxyTheme.dark(preset: themePreset, fontFamily: fontFamily),
+      routerConfig: _routerConfig,
+      theme: lightTheme,
+      darkTheme: darkTheme,
       themeMode: themeMode,
+      themeCurve: const Threshold(0),
+      backgroundColor: initialTheme.colorScheme.background,
       scrollBehavior: const FoxyScrollBehavior(),
       materialThemeBuilder: (context, base) =>
           FoxyTheme.materialTheme(context, base, preset: themePreset),
+      // Apply the target Shad and Material themes synchronously so light/dark
+      // switches happen atomically in one frame without mid-gray text fade or
+      // brightness-snap flashes from stacked AnimatedTheme transitions.
+      builder: (context, child) {
+        final useDark = _isDark(
+          themeMode,
+          MediaQuery.platformBrightnessOf(context),
+        );
+        final activeShadTheme = useDark ? darkTheme : lightTheme;
+        final activeMaterialTheme = FoxyTheme.buildMaterialTheme(
+          activeShadTheme,
+          preset: themePreset,
+        );
+        return FoxyThemeTransition(
+          themeKey: (useDark, themePreset),
+          child: ShadTheme(
+            data: activeShadTheme,
+            child: Theme(
+              data: activeMaterialTheme,
+              child: ColoredBox(
+                color: activeShadTheme.colorScheme.background,
+                child: child ?? const SizedBox.shrink(),
+              ),
+            ),
+          ),
+        );
+      },
     );
+  }
+
+  static bool _isDark(ThemeMode mode, Brightness platformBrightness) {
+    return switch (mode) {
+      ThemeMode.dark => true,
+      ThemeMode.light => false,
+      ThemeMode.system => platformBrightness == Brightness.dark,
+    };
   }
 }
 
