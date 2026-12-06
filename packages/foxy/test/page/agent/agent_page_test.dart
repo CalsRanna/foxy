@@ -801,6 +801,8 @@ void main() {
     final viewModel = _TestAgentViewModel(ConfigUtil());
     viewModel.messages.value = [
       AgentChatMessage(role: AgentChatRole.user, text: '查一下'),
+      AgentChatMessage(role: AgentChatRole.assistant, text: '我先查一下表结构。'),
+      AgentChatMessage(role: AgentChatRole.tool, text: '调用 list_tables {}'),
       AgentChatMessage(role: AgentChatRole.assistant, text: '共找到 42 条记录。'),
     ];
     GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
@@ -810,6 +812,7 @@ void main() {
 
     final reply = find.text('共找到 42 条记录。', findRichText: true);
     final copyIcon = find.byIcon(LucideIcons.copy);
+    expect(copyIcon, findsOneWidget);
     expect(
       tester
           .widget<AnimatedOpacity>(

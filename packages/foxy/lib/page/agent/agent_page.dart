@@ -10,6 +10,7 @@ import 'package:foxy/page/agent/agent_composer.dart';
 import 'package:foxy/router/foxy_shortcut.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/router/setting_section.dart';
+import 'package:foxy/theme/foxy_theme.dart';
 import 'package:foxy/view_model/agent_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/markdown/foxy_markdown.dart';
@@ -29,7 +30,11 @@ class AgentPage extends StatefulWidget {
 class _AgentPageState extends State<AgentPage> {
   static const _toolCallPrefix = '调用 ';
   static const _toolFailurePrefix = '工具失败：';
-  static const _starterPrompts = ['统计各品质物品数量', '查询 80 级以上的精英生物', '查找包含传送效果的法术'];
+  static const _starterPrompts = [
+    (icon: LucideIcons.package, label: '统计各品质物品数量'),
+    (icon: LucideIcons.swords, label: '查询 80 级以上的精英生物'),
+    (icon: LucideIcons.sparkles, label: '查找包含传送效果的法术'),
+  ];
   static const _sessionListWidth = 240.0;
   static const _workspaceMaxWidth = 840.0;
   static const _workspaceMinPadding = 24.0;
@@ -124,80 +129,133 @@ class _AgentPageState extends State<AgentPage> {
   Widget _buildEmptyState(bool configured) {
     final theme = ShadTheme.of(context);
     final colors = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: FoxySpacing.md,
-          children: [
-            Container(
-              width: 56,
-              height: 56,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: colors.primary.withValues(alpha: 0.10),
-                border: Border.all(
-                  color: colors.primary.withValues(alpha: 0.22),
-                ),
-                borderRadius: BorderRadius.circular(FoxyRadius.md),
-              ),
-              // Hero decorative emblem is intentionally larger than UI icons.
-              // ignore: foxy_lint/use_foxy_icon_size
-              child: Icon(LucideIcons.astroid, size: 24, color: colors.primary),
-            ),
-            Semantics(
-              header: true,
-              child: Text(
-                configured ? '冒险者，你想了解些什么？' : '配置 AI 模型',
-                textAlign: TextAlign.center,
-                style: theme.textTheme.h3.copyWith(
-                  color: colors.foreground,
-                  fontSize: FoxyFontSize.title,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-            if (!configured)
-              Text(
-                '在「设置 → ${SettingSection.preferences.label}」配置模型服务商后即可开始对话。',
-                textAlign: TextAlign.center,
-                style: theme.textTheme.muted,
-              )
-            else
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: FoxySpacing.sm,
-                runSpacing: FoxySpacing.sm,
-                children: _starterPrompts
-                    .map(
-                      (prompt) => ShadButton.outline(
-                        size: ShadButtonSize.sm,
-                        backgroundColor: colors.card,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 6,
-                        ),
-                        onPressed: () => _sendStarterPrompt(prompt),
-                        child: Text(
-                          prompt,
-                          style: theme.textTheme.small.copyWith(
-                            fontSize: FoxyFontSize.small,
-                            fontWeight: FontWeight.w400,
-                            color: colors.foreground,
-                          ),
-                        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 640),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: FoxySpacing.md,
+            children: [
+              Container(
+                width: 56,
+                height: 56,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      colors.primary.withValues(alpha: isDark ? 0.22 : 0.14),
+                      colors.primary.withValues(alpha: isDark ? 0.10 : 0.05),
+                    ],
+                  ),
+                  border: Border.all(
+                    color: colors.primary.withValues(
+                      alpha: isDark ? 0.30 : 0.20,
+                    ),
+                  ),
+                  // Hero decorative emblem matches the composer's softer 12px radius.
+                  // ignore: foxy_lint/use_foxy_radius
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: colors.primary.withValues(
+                        alpha: isDark ? 0.16 : 0.10,
                       ),
-                    )
-                    .toList(),
+                      blurRadius: 16,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                // Hero decorative emblem is intentionally larger than UI icons.
+                // ignore: foxy_lint/use_foxy_icon_size
+                child: Icon(
+                  LucideIcons.astroid,
+                  size: 24,
+                  color: colors.primary,
+                ),
               ),
-          ],
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                spacing: FoxySpacing.xs,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      configured ? '冒险者，你想了解些什么？' : '配置 AI 模型',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.h3.copyWith(
+                        color: colors.foreground,
+                        fontSize: FoxyFontSize.title,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 460),
+                    child: Text(
+                      configured
+                          ? '只读查询世界库、角色与账号库、DBC 数据及 Foxy 功能入口'
+                          : '在「设置 → ${SettingSection.preferences.label}」配置模型服务商后即可开始对话',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.muted.copyWith(
+                        fontSize: FoxyFontSize.body,
+                        height: 1.5,
+                        color: colors.mutedForeground,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              if (configured)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: FoxySpacing.sm,
+                    runSpacing: FoxySpacing.sm,
+                    children: _starterPrompts
+                        .map(
+                          (prompt) => ShadButton.outline(
+                            size: ShadButtonSize.sm,
+                            backgroundColor: colors.card,
+                            hoverBackgroundColor: colors.accent.withValues(
+                              alpha: 0.7,
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 7,
+                            ),
+                            leading: Icon(
+                              prompt.icon,
+                              size: FoxyIconSize.sm,
+                              color: colors.mutedForeground,
+                            ),
+                            onPressed: () => _sendStarterPrompt(prompt.label),
+                            child: Text(
+                              prompt.label,
+                              style: theme.textTheme.small.copyWith(
+                                fontSize: FoxyFontSize.small,
+                                fontWeight: FontWeight.w400,
+                                color: colors.foreground,
+                              ),
+                            ),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildMessage(AgentChatMessage message) {
+  Widget _buildMessage(AgentChatMessage message, {bool canCopy = false}) {
     final theme = ShadTheme.of(context);
     final colors = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
@@ -233,14 +291,10 @@ class _AgentPageState extends State<AgentPage> {
           return _buildStepStatus('思考中', thinking: true);
         }
         final text = message.text.isEmpty ? '（无回复）' : message.text;
-        final isStreamingLast =
-            viewModel.running.value &&
-            viewModel.messages.value.isNotEmpty &&
-            identical(message, viewModel.messages.value.last);
         return _AssistantReply(
           key: ValueKey(('assistant', message)),
           text: text,
-          canCopy: message.text.isNotEmpty && !isStreamingLast,
+          canCopy: canCopy,
         );
       case AgentChatRole.reasoning:
         return FoxyMarkdown(message.text, muted: true);
@@ -289,12 +343,15 @@ class _AgentPageState extends State<AgentPage> {
     }
   }
 
-  Widget _buildMessageGroup(List<AgentChatMessage> group) {
+  Widget _buildMessageGroup(
+    List<AgentChatMessage> group, {
+    required Set<AgentChatMessage> copyableReplies,
+  }) {
     if (group.length == 1) {
       final message = group.single;
       return message.role == AgentChatRole.reasoning
           ? _buildReasoningStep(message, nested: false)
-          : _buildMessage(message);
+          : _buildMessage(message, canCopy: copyableReplies.contains(message));
     }
 
     // Calls and failures share the same role in saved sessions.
@@ -357,6 +414,10 @@ class _AgentPageState extends State<AgentPage> {
         if (messages.isEmpty) {
           return _buildEmptyState(viewModel.provider.value != null);
         }
+        final copyableReplies = _copyableAssistantMessages(
+          messages,
+          running: viewModel.running.value,
+        );
         final groups = <List<AgentChatMessage>>[];
         for (final message in messages) {
           if (_isStep(message) &&
@@ -382,8 +443,10 @@ class _AgentPageState extends State<AgentPage> {
                   key: ValueKey(sessionId),
                   controller: scrollController,
                   itemCount: groups.length,
-                  itemBuilder: (context, index) =>
-                      _buildMessageGroup(groups[index]),
+                  itemBuilder: (context, index) => _buildMessageGroup(
+                    groups[index],
+                    copyableReplies: copyableReplies,
+                  ),
                   padding: EdgeInsets.symmetric(
                     horizontal: horizontalPadding,
                     vertical: 16,
@@ -392,29 +455,42 @@ class _AgentPageState extends State<AgentPage> {
               ),
             ),
             Positioned(
-              right: horizontalPadding + 8,
-              bottom: 8,
-              child: ValueListenableBuilder<bool>(
-                valueListenable: _followingBottom,
-                builder: (context, following, _) => following
-                    ? const SizedBox.shrink()
-                    : ShadTooltip(
-                        builder: (_) => const Text('回到底部'),
-                        child: ShadButton.outline(
-                          width: 34,
-                          height: 34,
-                          padding: EdgeInsets.zero,
-                          backgroundColor: ShadTheme.of(context)
-                              .colorScheme
-                              .card,
-                          onPressed: _followBottom,
-                          child: const Icon(
-                            LucideIcons.arrowDown,
-                            size: FoxyIconSize.md,
-                            semanticLabel: '回到底部',
+              left: 0,
+              right: 0,
+              bottom: 12,
+              child: Center(
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: _followingBottom,
+                  builder: (context, following, _) => following
+                      ? const SizedBox.shrink()
+                      : ShadTooltip(
+                          builder: (_) => const Text('回到底部'),
+                          child: ShadButton.outline(
+                            width: 34,
+                            height: 34,
+                            padding: EdgeInsets.zero,
+                            backgroundColor: ShadTheme.of(context)
+                                .colorScheme
+                                .card,
+                            decoration: const ShadDecoration(
+                              shape: BoxShape.circle,
+                            ),
+                            shadows: [
+                              BoxShadow(
+                                color: FoxyTheme.hoverShadowColorOf(context),
+                                blurRadius: 10,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
+                            onPressed: _followBottom,
+                            child: const Icon(
+                              LucideIcons.arrowDown,
+                              size: FoxyIconSize.md,
+                              semanticLabel: '回到底部',
+                            ),
                           ),
                         ),
-                      ),
+                ),
               ),
             ),
           ],
@@ -737,6 +813,29 @@ class _AgentPageState extends State<AgentPage> {
   bool _isStep(AgentChatMessage message) =>
       message.role == AgentChatRole.reasoning ||
       message.role == AgentChatRole.tool;
+
+  static Set<AgentChatMessage> _copyableAssistantMessages(
+    List<AgentChatMessage> messages, {
+    required bool running,
+  }) {
+    final result = Set<AgentChatMessage>.identity();
+    AgentChatMessage? lastInTurn;
+    for (final message in messages) {
+      if (message.role == AgentChatRole.user) {
+        if (lastInTurn != null) result.add(lastInTurn);
+        lastInTurn = null;
+      } else if (message.role == AgentChatRole.assistant &&
+          message.text.isNotEmpty) {
+        lastInTurn = message;
+      } else if (message.role == AgentChatRole.error) {
+        lastInTurn = null;
+      }
+    }
+    if (!running && lastInTurn != null) {
+      result.add(lastInTurn);
+    }
+    return result;
+  }
 
   static String _reasoningLabel(int durationMs) {
     if (durationMs < 1000) return '已思考';
