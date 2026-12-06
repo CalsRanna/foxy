@@ -130,7 +130,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
                       child: const Text('稍后再说'),
                     ),
                     ShadButton(
-                      onPressed: _confirmRestart,
+                      onPressed: _vm.restartToApply,
                       child: const Text('立即重启'),
                     ),
                   ],
@@ -139,7 +139,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
                 restartFailed
                     ? '未能启动自动更新程序，请稍后重试。'
                     : '新版本 ${update?.version ?? ''} 已下载并校验完毕。'
-                          '点击「立即重启」将关闭 Foxy 并自动完成更新，重启后即为新版本。',
+                          '点击「立即重启」将关闭 Foxy 并自动完成更新，请先保存正在编辑的内容。',
               ),
             ),
           );
@@ -210,16 +210,6 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
   void initState() {
     super.initState();
     _loadCurrentVersion();
-  }
-
-  Future<void> _confirmRestart() async {
-    final confirmed = await DialogUtil.instance.confirm(
-      title: '重启完成更新',
-      description: '更新会关闭并重启 Foxy，请先保存正在编辑的内容。',
-      confirmText: '立即重启',
-    );
-    if (!confirmed || !mounted) return;
-    await _vm.restartToApply();
   }
 
   Future<void> _download() async {

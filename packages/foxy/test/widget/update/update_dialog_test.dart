@@ -171,16 +171,23 @@ void main() {
   });
 
   testWidgets(
-    'An update ready to install shows the ready view and Restart Now',
+    'An update ready to install restarts directly without a second confirmation dialog',
     (tester) async {
-      final vm = UpdateViewModel();
+      final vm = _SpyRestartUpdateViewModel();
       vm.readyToRestart.value = true;
 
       await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
       await tester.pump();
 
       expect(find.text('更新已就绪'), findsOneWidget);
+      expect(find.textContaining('请先保存正在编辑的内容'), findsOneWidget);
       _expectRightAligned(tester, '立即重启');
+
+      await tester.tap(find.widgetWithText(ShadButton, '立即重启'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('重启完成更新'), findsNothing);
+      expect(vm.restartCalls, 1);
     },
   );
 
@@ -295,5 +302,14 @@ final class _PendingDownloadService extends UpdateService {
       throw const UpdateException(UpdateErrorKind.canceled, 'canceled by user');
     }
     return appDir;
+  }
+}
+
+final class _SpyRestartUpdateViewModel extends UpdateViewModel {
+  var restartCalls = 0;
+
+  @override
+  Future<void> restartToApply() async {
+    restartCalls++;
   }
 }
