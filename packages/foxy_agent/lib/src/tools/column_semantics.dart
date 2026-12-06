@@ -168,6 +168,10 @@ final class ColumnSemantics {
     this._specialValues = const {},
   });
 
+  /// Conditional branches, or an empty list for non-conditional semantics.
+  List<ColumnSemanticBranch> get branches =>
+      _buildBranches == null ? const [] : _buildBranches(dependsOn);
+
   ColumnSemanticKind get kind => _kind;
 
   Map<int, String> get values => _values;

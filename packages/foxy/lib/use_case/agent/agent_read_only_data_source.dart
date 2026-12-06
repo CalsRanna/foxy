@@ -147,7 +147,11 @@ select CAST(CURRENT_TIMESTAMP(6) AS CHAR) as `localTime`,
       return TableInfo(
         name: first.table,
         database: database,
-        label: TableDisplayNames.of(qualified) ?? '',
+        label:
+            TableDisplayNames.of(qualified) ??
+            (database.isEmpty && first.table.toLowerCase().endsWith('_dbc')
+                ? 'DBC 服务端覆写表（通常为空）'
+                : ''),
         isBaseTable: first.isBaseTable,
         columns: entry.value
             .map(

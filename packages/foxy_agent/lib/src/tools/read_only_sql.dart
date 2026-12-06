@@ -207,46 +207,6 @@ final class _SelectParser {
     );
   }
 
-  ({
-    _Token select,
-    int projectionCount,
-    Set<String> aliases,
-    Map<String, TableInfo> tables,
-  })
-  _selectBranch() {
-    _tables.clear();
-    _columns.clear();
-    _aliases.clear();
-    final select = _expect('SELECT');
-    _take('DISTINCT');
-    var projectionCount = 0;
-    do {
-      _projection();
-      projectionCount++;
-    } while (_take(','));
-
-    _expect('FROM');
-    _table();
-    while (_join()) {
-      _table();
-      _expect('ON');
-      _expression();
-    }
-    if (_take('WHERE')) _expression();
-    if (_take('GROUP')) {
-      _expect('BY');
-      _expressions();
-    }
-    if (_take('HAVING')) _expression();
-    _checkColumns();
-    return (
-      select: select,
-      projectionCount: projectionCount,
-      aliases: Set.of(_aliases),
-      tables: Map.of(_tables),
-    );
-  }
-
   void _checkColumns() {
     for (final column in _columns) {
       final qualifier = column.qualifier;
@@ -437,6 +397,46 @@ final class _SelectParser {
         'Duplicate output name: $name. Give the columns different AS aliases.',
       );
     }
+  }
+
+  ({
+    _Token select,
+    int projectionCount,
+    Set<String> aliases,
+    Map<String, TableInfo> tables,
+  })
+  _selectBranch() {
+    _tables.clear();
+    _columns.clear();
+    _aliases.clear();
+    final select = _expect('SELECT');
+    _take('DISTINCT');
+    var projectionCount = 0;
+    do {
+      _projection();
+      projectionCount++;
+    } while (_take(','));
+
+    _expect('FROM');
+    _table();
+    while (_join()) {
+      _table();
+      _expect('ON');
+      _expression();
+    }
+    if (_take('WHERE')) _expression();
+    if (_take('GROUP')) {
+      _expect('BY');
+      _expressions();
+    }
+    if (_take('HAVING')) _expression();
+    _checkColumns();
+    return (
+      select: select,
+      projectionCount: projectionCount,
+      aliases: Set.of(_aliases),
+      tables: Map.of(_tables),
+    );
   }
 
   void _table() {

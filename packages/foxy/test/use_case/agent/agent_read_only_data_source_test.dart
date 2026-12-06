@@ -41,6 +41,18 @@ void main() {
     expect(catalog.find('activity_log'), isNotNull);
   });
 
+  test('labels world *_dbc override tables separately from foxy.dbc_*', () {
+    final catalog = AgentReadOnlyDataSource.buildCatalog([
+      _row('acore_world', 'spell_dbc', 'ID', 'int', 'PRI', ''),
+      _row('foxy', 'dbc_spell', 'ID', 'int', 'PRI', ''),
+      _row('foxy', 'custom_dbc', 'id', 'int', 'PRI', ''),
+    ], worldDatabase: 'acore_world');
+
+    expect(catalog.find('spell_dbc')!.label, 'DBC 服务端覆写表（通常为空）');
+    expect(catalog.find('foxy.dbc_spell')!.label, '法术');
+    expect(catalog.find('foxy.custom_dbc')!.label, '');
+  });
+
   test(
     'uses default characters and auth schemas on the existing connection',
     () async {

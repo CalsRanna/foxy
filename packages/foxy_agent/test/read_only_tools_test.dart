@@ -208,6 +208,108 @@ void main() {
     expect(_asList(links['outgoing']), incoming);
   });
 
+  test(
+    'describe_references reports deduplicated conditional references',
+    () async {
+      final catalog = TableCatalog([
+        const TableInfo(
+          name: 'dbc_spell',
+          database: 'foxy',
+          columns: [ColumnInfo(name: 'ID', type: 'int', primaryKey: true)],
+        ),
+        const TableInfo(
+          name: 'quest_template',
+          columns: [ColumnInfo(name: 'ID', type: 'int', primaryKey: true)],
+        ),
+        TableInfo(
+          name: 'disables',
+          columns: [
+            const ColumnInfo(name: 'sourceType', type: 'int', primaryKey: true),
+            ColumnInfo(
+              name: 'entry',
+              type: 'int',
+              primaryKey: true,
+              semantics: ColumnSemantics.conditional(
+                label: '目标 ID',
+                dependsOn: const ['sourceType'],
+                branches: (_) => const [
+                  ColumnSemanticBranch(
+                    label: '法术',
+                    when: [ColumnSemanticCondition.equals('sourceType', 0)],
+                    semantics: ColumnSemantics.reference(
+                      label: '法术 ID',
+                      reference: ColumnReference(
+                        table: 'foxy.dbc_spell',
+                        column: 'ID',
+                      ),
+                    ),
+                  ),
+                  ColumnSemanticBranch(
+                    label: '法术（重复目标）',
+                    when: [ColumnSemanticCondition.equals('sourceType', 9)],
+                    semantics: ColumnSemantics.reference(
+                      label: '法术 ID',
+                      reference: ColumnReference(
+                        table: 'foxy.dbc_spell',
+                        column: 'ID',
+                      ),
+                    ),
+                  ),
+                  ColumnSemanticBranch(
+                    label: '任务',
+                    when: [ColumnSemanticCondition.equals('sourceType', 1)],
+                    semantics: ColumnSemantics.reference(
+                      label: '任务 ID',
+                      reference: ColumnReference(
+                        table: 'quest_template',
+                        column: 'ID',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ]);
+      final tool = DescribeReferencesTool(catalog);
+
+      final spellRefs = _asMap(await tool.call({'table': 'foxy.dbc_spell'}));
+      expect(spellRefs['incoming'], [
+        {
+          'sourceTable': 'disables',
+          'sourceColumn': 'entry',
+          'targetTable': 'foxy.dbc_spell',
+          'targetColumn': 'ID',
+          'conditional': true,
+          'dependsOn': ['sourceType'],
+        },
+      ]);
+      expect(_asList(spellRefs['outgoing']), isEmpty);
+
+      final disableRefs = _asMap(await tool.call({'table': 'disables'}));
+      expect(_asList(disableRefs['incoming']), isEmpty);
+      expect(disableRefs['outgoing'], [
+        {
+          'sourceTable': 'disables',
+          'sourceColumn': 'entry',
+          'targetTable': 'foxy.dbc_spell',
+          'targetColumn': 'ID',
+          'conditional': true,
+          'dependsOn': ['sourceType'],
+        },
+        {
+          'sourceTable': 'disables',
+          'sourceColumn': 'entry',
+          'targetTable': 'quest_template',
+          'targetColumn': 'ID',
+          'conditional': true,
+          'dependsOn': ['sourceType'],
+        },
+      ]);
+    },
+  );
+
   test('server_time returns the data source clock', () async {
     final source = _FakeDataSource([]);
     expect(await ServerTimeTool(source).call({}), {
