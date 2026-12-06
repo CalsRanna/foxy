@@ -287,26 +287,24 @@ class _SettingPageState extends State<SettingPage> {
         final mpqBusy = mpqViewModel.isRunning;
         final combinedBusy = combinedViewModel.isRunning;
         final busy = importBusy || exportBusy || mpqBusy || combinedBusy;
-        final theme = ShadTheme.of(context);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: FoxySpacing.md,
           children: [
-            ShadCard(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-              border: ShadBorder.all(
-                color: theme.colorScheme.primary.withValues(alpha: 0.30),
-                width: 1,
-              ),
-              child: _SettingItem(
-                title: SettingEntry.combinedExport.title,
-                description: '读取一次数据库，生成服务端 DBC 文件和客户端 MPQ 补丁。',
-                trailing: ShadButton(
-                  enabled: !busy,
-                  onPressed: _showCombinedExportDialog,
-                  child: Text(SettingEntry.combinedExport.actionLabel),
+            _SettingGroup(
+              title: '快捷导出',
+              children: [
+                _SettingItem(
+                  title: SettingEntry.combinedExport.title,
+                  description: '读取一次数据库，生成服务端 DBC 文件和客户端 MPQ 补丁。',
+                  trailing: ShadButton(
+                    size: ShadButtonSize.sm,
+                    enabled: !busy,
+                    onPressed: _showCombinedExportDialog,
+                    child: Text(SettingEntry.combinedExport.actionLabel),
+                  ),
                 ),
-              ),
+              ],
             ),
             _SettingGroup(
               title: '单独导入或导出',
