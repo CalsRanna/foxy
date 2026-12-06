@@ -345,13 +345,17 @@ void main() {
             expect(body['instructions'], contains('调用 find_foxy_feature'));
             expect(
               body['instructions'],
-              allOf(
-                contains('所有 DBC 数据只从 foxy.dbc_* 查询'),
-                contains('所需的 DBC 表缺失或整表为空'),
+              allOf([
+                contains('查询全量 DBC 数据一律查 `foxy.dbc_*`'),
+                contains('不是仅供查询的参考表'),
+                contains('导出为 `.dbc` 文件'),
+                contains('默认为空（0 行）属正常现象'),
+                contains('所需的 `foxy.dbc_*` 表缺失或整表为空'),
                 contains('调用 find_foxy_feature 搜索「导入 DBC」'),
                 contains('先按工具结果说明自动开始的条件和整表替换范围'),
+                contains('搜索「一键导出」「导出 DBC」或「导出 MPQ」'),
                 contains("locale = 'zhCN'"),
-              ),
+              ]),
             );
             return _completedResponse([
               {
