@@ -7,21 +7,30 @@ class AgentChatMessage {
   /// Mutable so streamed deltas can be appended without rebuilding objects.
   String text;
 
-  AgentChatMessage({required this.role, required this.text});
+  /// Elapsed milliseconds for a completed reasoning segment, if recorded.
+  int? durationMs;
+
+  AgentChatMessage({required this.role, required this.text, this.durationMs});
 
   factory AgentChatMessage.fromJson(Map<String, Object?> json) {
     final roleName = json['role'];
     final text = json['text'];
+    final rawDuration = json['durationMs'];
     return AgentChatMessage(
       role: AgentChatRole.values.firstWhere(
         (role) => role.name == roleName,
         orElse: () => AgentChatRole.tool,
       ),
       text: text is String ? text : '',
+      durationMs: rawDuration is int && rawDuration >= 0 ? rawDuration : null,
     );
   }
 
-  Map<String, Object?> toJson() => {'role': role.name, 'text': text};
+  Map<String, Object?> toJson() => {
+    'role': role.name,
+    'text': text,
+    'durationMs': ?durationMs,
+  };
 }
 
 /// Who produced a chat message.

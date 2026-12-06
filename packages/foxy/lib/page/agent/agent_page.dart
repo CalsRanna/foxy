@@ -273,6 +273,8 @@ class _AgentPageState extends State<AgentPage> {
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.muted.copyWith(
                     fontSize: FoxyFontSize.small,
+                    height: 1.5,
+                    color: colors.mutedForeground,
                   ),
                 ),
               ),
@@ -307,6 +309,9 @@ class _AgentPageState extends State<AgentPage> {
     final failureCount = tools
         .where((message) => message.text.startsWith(_toolFailurePrefix))
         .length;
+    final totalReasoningMs = group
+        .where((message) => message.role == AgentChatRole.reasoning)
+        .fold<int>(0, (sum, message) => sum + (message.durationMs ?? 0));
     final failureSummary = failureCount == 0 ? '' : '，$failureCount 次失败';
     final label = [
       if (thinking)
@@ -314,11 +319,12 @@ class _AgentPageState extends State<AgentPage> {
       else if (runningTool)
         '工具执行中'
       else if (hasReasoning)
-        '推理过程',
+        _reasoningLabel(totalReasoningMs),
       if (callCount > 0) '工具调用（$callCount 次$failureSummary）',
     ].join(' · ');
-    return _AgentStepAccordion(
-      key: PageStorageKey((group.first, true)),
+    return _AgentStepDisclosure(
+      key: ValueKey((group.first, true)),
+      storageId: ('group', group.first),
       maxHeight: callCount > 0 ? 320 : null,
       title: _buildStepStatus(
         label,
@@ -414,16 +420,18 @@ class _AgentPageState extends State<AgentPage> {
 
   Widget _buildReasoningStep(AgentChatMessage message, {required bool nested}) {
     final thinking = viewModel.isReasoningInProgress(message);
-    return _AgentStepAccordion(
-      key: PageStorageKey((message, false)),
+    return _AgentStepDisclosure(
+      key: ValueKey(('reasoning', message, nested)),
+      storageId: ('reasoning', message, nested),
+      nested: nested,
       title: _buildStepStatus(
-        thinking ? '思考中' : '推理过程',
+        thinking ? '思考中' : _reasoningLabel(message.durationMs ?? 0),
         thinking: thinking && !nested,
       ),
       children: [
         if (message.text.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.only(bottom: 4),
             child: _buildMessage(message),
           ),
       ],
@@ -600,27 +608,27 @@ class _AgentPageState extends State<AgentPage> {
     String label, {
     required bool thinking,
     bool runningTool = false,
+    bool isError = false,
     IconData icon = LucideIcons.brain,
   }) {
     final theme = ShadTheme.of(context);
     final colors = theme.colorScheme;
+    final foreground = isError ? colors.destructive : colors.mutedForeground;
     final text = Text(
       label,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: theme.textTheme.muted.copyWith(
         fontSize: FoxyFontSize.small,
-        color: colors.mutedForeground,
+        height: 1.5,
+        color: foreground,
       ),
     );
     return Row(
       mainAxisSize: MainAxisSize.min,
       spacing: FoxySpacing.xs,
       children: [
-        if (thinking)
-          const FoxyLoadingIndicator(size: 14, strokeWidth: 1.5)
-        else
-          Icon(icon, size: FoxyIconSize.sm, color: colors.mutedForeground),
+        Icon(icon, size: FoxyIconSize.sm, color: foreground),
         Flexible(
           child: thinking || runningTool
               ? _StepShimmer(colors: colors, child: text)
@@ -634,6 +642,7 @@ class _AgentPageState extends State<AgentPage> {
     final text = message.text;
     final String label;
     final String details;
+    var isError = false;
     if (text.startsWith(_toolCallPrefix)) {
       final argumentsStart = text.indexOf(' ', _toolCallPrefix.length);
       label = argumentsStart == -1 ? text : text.substring(0, argumentsStart);
@@ -643,21 +652,34 @@ class _AgentPageState extends State<AgentPage> {
     } else if (text.startsWith(_toolFailurePrefix)) {
       label = '工具失败';
       details = text.substring(_toolFailurePrefix.length);
+      isError = true;
     } else {
       return _buildMessage(message);
     }
 
-    return _AgentStepAccordion(
-      key: PageStorageKey(message),
-      title: _buildStepStatus(label, thinking: false, icon: LucideIcons.wrench),
+    final theme = ShadTheme.of(context);
+    final colors = theme.colorScheme;
+    return _AgentStepDisclosure(
+      key: ValueKey(('tool', message)),
+      storageId: ('tool', message),
+      nested: true,
+      title: _buildStepStatus(
+        label,
+        thinking: false,
+        isError: isError,
+        icon: isError ? LucideIcons.circleAlert : LucideIcons.wrench,
+      ),
       children: [
         Padding(
-          padding: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.only(bottom: 4),
           child: SelectionArea(
             child: Text(
               details,
-              style: ShadTheme.of(context).textTheme.muted
-                  .copyWith(fontSize: FoxyFontSize.small),
+              style: theme.textTheme.muted.copyWith(
+                fontSize: FoxyFontSize.small,
+                height: 1.5,
+                color: isError ? colors.destructive : colors.mutedForeground,
+              ),
             ),
           ),
         ),
@@ -711,6 +733,15 @@ class _AgentPageState extends State<AgentPage> {
       message.role == AgentChatRole.reasoning ||
       message.role == AgentChatRole.tool;
 
+  static String _reasoningLabel(int durationMs) {
+    if (durationMs < 1000) return '已思考';
+    final seconds = (durationMs / 1000).round();
+    if (seconds < 60) return '已思考 $seconds 秒';
+    final minutes = seconds ~/ 60;
+    final remainder = seconds % 60;
+    return remainder == 0 ? '已思考 $minutes 分' : '已思考 $minutes 分 $remainder 秒';
+  }
+
   void _scrollToBottom() {
     if (!_followingBottom.value || _scrollScheduled) return;
     _scrollScheduled = true;
@@ -745,115 +776,180 @@ class _AgentPageState extends State<AgentPage> {
   }
 }
 
-class _AgentStepAccordion extends StatefulWidget {
+class _AgentStepDisclosure extends StatefulWidget {
+  final Object storageId;
   final Widget title;
   final List<Widget> children;
   final double? maxHeight;
+  final bool nested;
 
-  const _AgentStepAccordion({
+  const _AgentStepDisclosure({
     required super.key,
+    required this.storageId,
     required this.title,
     required this.children,
     this.maxHeight,
+    this.nested = false,
   });
 
   @override
-  State<_AgentStepAccordion> createState() => _AgentStepAccordionState();
+  State<_AgentStepDisclosure> createState() => _AgentStepDisclosureState();
 }
 
-class _AgentStepAccordionState extends State<_AgentStepAccordion> {
-  late final ShadAccordionController<bool> _controller;
+class _AgentStepDisclosureState extends State<_AgentStepDisclosure> {
+  var _expanded = false;
+  var _hovered = false;
   ScrollController? _contentScrollController;
+
+  _StepStorageId get _storageIdentifier => _StepStorageId(widget.storageId);
 
   @override
   Widget build(BuildContext context) {
-    final content = Padding(
-      padding: const EdgeInsets.only(left: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: widget.children,
-      ),
-    );
-    final maxHeight = widget.maxHeight;
-    final accordion = ShadAccordion<bool>(
-      controller: _controller,
+    final colors = ShadTheme.of(context).colorScheme;
+    final header = _buildHeader(colors);
+    final body = _buildAnimatedBody();
+    final column = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ShadAccordionItem<bool>(
-          value: true,
-          title: widget.title,
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          underlineTitleOnHover: false,
-          separator: const SizedBox.shrink(),
-          icon: const SizedBox.shrink(),
-          effects: maxHeight == null ? null : const [],
-          child: maxHeight == null ? content : const SizedBox.shrink(),
-        ),
+        header,
+        if (widget.maxHeight != null) Flexible(child: body) else body,
       ],
     );
-    if (maxHeight == null) return accordion;
 
+    final maxHeight = widget.maxHeight;
+    if (maxHeight == null) return column;
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: maxHeight),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          accordion,
-          Flexible(
-            child: ValueListenableBuilder(
-              valueListenable: _controller,
-              builder: (context, expanded, child) => TweenAnimationBuilder(
-                tween: Tween<double>(begin: 0, end: expanded.isEmpty ? 0 : 1),
-                duration: const Duration(milliseconds: 300),
-                curve: const Cubic(0.87, 0, 0.13, 1),
-                builder: (context, factor, child) => factor == 0
-                    ? const SizedBox.shrink()
-                    : ClipRect(
-                        child: Align(
-                          alignment: Alignment.topCenter,
-                          heightFactor: factor,
-                          child: child,
-                        ),
-                      ),
-                child: child,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: SingleChildScrollView(
-                  primary: false,
-                  // The accordion's PageStorageKey stores its expanded state.
-                  controller: _contentScrollController ??= ScrollController(
-                    keepScrollOffset: false,
-                  ),
-                  child: content,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+      child: column,
     );
   }
 
   @override
   void dispose() {
     _contentScrollController?.dispose();
-    _controller.dispose();
     super.dispose();
   }
 
   @override
   void initState() {
     super.initState();
-    final expanded = PageStorage.maybeOf(context)?.readState(context) == true;
-    _controller = ShadAccordionController<bool>(expanded ? true : null)
-      ..addListener(_saveExpanded);
+    _expanded =
+        PageStorage.maybeOf(context)
+            ?.readState(context, identifier: _storageIdentifier) ==
+        true;
   }
 
-  void _saveExpanded() {
-    PageStorage.maybeOf(context)
-        ?.writeState(context, _controller.value.isNotEmpty);
+  Widget _buildAnimatedBody() {
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: widget.children,
+    );
+    final Widget bodyChild;
+    if (widget.nested) {
+      bodyChild = Padding(
+        padding: const EdgeInsets.only(top: 2, bottom: 6),
+        child: content,
+      );
+    } else if (widget.maxHeight != null) {
+      final controller = _contentScrollController ??= ScrollController(
+        keepScrollOffset: false,
+      );
+      bodyChild = Scrollbar(
+        controller: controller,
+        child: SingleChildScrollView(
+          primary: false,
+          controller: controller,
+          padding: const EdgeInsets.only(top: 2, bottom: 6),
+          child: content,
+        ),
+      );
+    } else {
+      bodyChild = Padding(
+        padding: const EdgeInsets.only(top: 4, bottom: 6),
+        child: content,
+      );
+    }
+
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: _expanded ? 1 : 0, end: _expanded ? 1 : 0),
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+      builder: (context, factor, child) => factor == 0
+          ? const SizedBox.shrink()
+          : ClipRect(
+              child: Align(
+                alignment: Alignment.topCenter,
+                heightFactor: factor,
+                child: child,
+              ),
+            ),
+      child: bodyChild,
+    );
   }
+
+  Widget _buildHeader(ShadColorScheme colors) {
+    final hoverColor = colors.foreground.withValues(alpha: 0.05);
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => _setHovered(true),
+      onExit: (_) => _setHovered(false),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: _toggle,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 120),
+          padding: widget.nested
+              ? const EdgeInsets.symmetric(horizontal: 6, vertical: 5)
+              : const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+          decoration: BoxDecoration(
+            color: _hovered ? hoverColor : hoverColor.withValues(alpha: 0),
+            borderRadius: BorderRadius.circular(FoxyRadius.sm),
+          ),
+          child: Row(
+            spacing: FoxySpacing.xs,
+            children: [
+              Flexible(child: widget.title),
+              AnimatedRotation(
+                turns: _expanded ? 0.25 : 0,
+                duration: const Duration(milliseconds: 180),
+                curve: Curves.easeOutCubic,
+                child: Icon(
+                  LucideIcons.chevronRight,
+                  size: FoxyIconSize.sm,
+                  color: colors.mutedForeground.withValues(alpha: 0.75),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _setHovered(bool value) {
+    if (_hovered == value) return;
+    setState(() => _hovered = value);
+  }
+
+  void _toggle() {
+    setState(() => _expanded = !_expanded);
+    PageStorage.maybeOf(context)
+        ?.writeState(context, _expanded, identifier: _storageIdentifier);
+  }
+}
+
+final class _StepStorageId {
+  final Object key;
+
+  const _StepStorageId(this.key);
+
+  @override
+  int get hashCode => Object.hash(_StepStorageId, key);
+
+  @override
+  bool operator ==(Object other) => other is _StepStorageId && other.key == key;
 }
 
 class _StepShimmer extends StatefulWidget {

@@ -38,12 +38,14 @@ class AgentSessionStore {
     String id,
     AgentChatRole role,
     String text, {
+    int? durationMs,
     Map<String, Object?>? inputItem,
   }) => _enqueue(
     () => _appendLine(id, {
       'type': 'message',
       'role': role.name,
       'text': text,
+      'durationMs': ?durationMs,
       'item': ?inputItem,
     }),
   );

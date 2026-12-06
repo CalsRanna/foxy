@@ -222,6 +222,40 @@ void main() {
   );
 
   test(
+    'records and persists reasoning duration across session reloads',
+    () async {
+      var currentTime = DateTime.utc(2026, 12, 6, 15, 0, 0);
+      final chat = _FakeChat();
+      final viewModel = _buildViewModel(chat, store, now: () => currentTime);
+      addTearDown(viewModel.dispose);
+      await viewModel.initSignals();
+
+      viewModel.draftController.init('查一下法术');
+      await viewModel.send();
+      chat.controller.add(const AgentReasoningStartedEvent());
+      chat.controller.add(const AgentReasoningDeltaEvent('先查表'));
+      await pumpEventQueue();
+      currentTime = currentTime.add(const Duration(milliseconds: 4200));
+      chat.controller.add(const AgentReasoningDoneEvent());
+      chat.controller.add(const AgentTextDeltaEvent('完成'));
+      chat.controller.add(const AgentCompletedEvent());
+      await chat.controller.close();
+      await pumpEventQueue();
+
+      final reasoning = viewModel.messages.value.singleWhere(
+        (message) => message.role == AgentChatRole.reasoning,
+      );
+      expect(reasoning.durationMs, 4200);
+
+      final restored = (await store.load(viewModel.activeSessionId.value!))!;
+      final restoredReasoning = restored.messages.singleWhere(
+        (message) => message.role == AgentChatRole.reasoning,
+      );
+      expect(restoredReasoning.durationMs, 4200);
+    },
+  );
+
+  test(
     'keeps streamed and completed reasoning separate from the answer',
     () async {
       final chat = _FakeChat();
@@ -615,6 +649,7 @@ AgentViewModel _buildViewModel(
   AgentProviderStateViewModel? providerState,
   AgentTitleGenerator? titleGenerator,
   _FakeDataSource? dataSource,
+  DateTime Function()? now,
 }) {
   final chats = [chat, ?nextChat].iterator;
   return AgentViewModel(
@@ -635,6 +670,7 @@ AgentViewModel _buildViewModel(
         },
     titleGenerator: titleGenerator ?? (_, _) async => null,
     sessionStore: store,
+    now: now,
   );
 }
 

@@ -46,6 +46,8 @@ class AgentViewModel with FieldControllerMixin {
 
   final AgentSessionStore _sessionStore;
 
+  final DateTime Function() _now;
+
   final sessions = signal<List<AgentChatSessionMeta>>([]);
 
   final activeSessionId = signal<String?>(null);
@@ -73,12 +75,14 @@ class AgentViewModel with FieldControllerMixin {
     AgentChatFactory? chatFactory,
     this._titleGenerator = AgentSessionTitleGenerator.generate,
     AgentSessionStore? sessionStore,
+    DateTime Function()? now,
   }) : _providerState =
            providerState ?? GetIt.instance.get<AgentProviderStateViewModel>(),
        _dataSource =
            dataSource ?? GetIt.instance.get<AgentReadOnlyDataSource>(),
        _chatFactory = chatFactory ?? _createChat,
-       _sessionStore = sessionStore ?? GetIt.instance.get<AgentSessionStore>();
+       _sessionStore = sessionStore ?? GetIt.instance.get<AgentSessionStore>(),
+       _now = now ?? DateTime.now;
 
   AgentChatSession? get activeSession {
     final id = activeSessionId.value;
@@ -262,6 +266,7 @@ class AgentViewModel with FieldControllerMixin {
       _persistAssistantSegment(run);
       messages.add(reasoning);
     }
+    run.reasoningStartedAt = _now();
     return reasoning;
   }
 
@@ -453,17 +458,26 @@ class AgentViewModel with FieldControllerMixin {
 
   void _persistReasoningSegment(_AgentRun run) {
     final reasoning = run.reasoning;
-    if (reasoning == null) return;
+    final startedAt = run.reasoningStartedAt;
     run.reasoning = null;
+    run.reasoningStartedAt = null;
+    if (reasoning == null) return;
     if (reasoning.text.isEmpty) {
       run.session.messages.remove(reasoning);
       return;
+    }
+    if (startedAt != null) {
+      final elapsedMs = _now().difference(startedAt).inMilliseconds;
+      if (elapsedMs > 0) {
+        reasoning.durationMs = elapsedMs;
+      }
     }
     unawaited(
       _sessionStore.appendMessage(
         run.session.id,
         reasoning.role,
         reasoning.text,
+        durationMs: reasoning.durationMs,
       ),
     );
   }
@@ -538,6 +552,8 @@ final class _AgentRun {
   AgentChatMessage? assistant;
 
   AgentChatMessage? reasoning;
+
+  DateTime? reasoningStartedAt;
 
   /// Whether any assistant answer text was rendered.
   var hasText = false;

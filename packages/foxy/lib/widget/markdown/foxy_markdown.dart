@@ -21,9 +21,9 @@ class FoxyMarkdown extends StatelessWidget {
     final theme = ShadTheme.of(context);
     final colors = theme.colorScheme;
     final foreground = muted ? colors.mutedForeground : colors.foreground;
-    final body = theme.textTheme.p.copyWith(
-      fontSize: FoxyFontSize.body,
-      height: 1.6,
+    final body = (muted ? theme.textTheme.muted : theme.textTheme.p).copyWith(
+      fontSize: muted ? FoxyFontSize.small : FoxyFontSize.body,
+      height: muted ? 1.5 : 1.6,
       color: foreground,
     );
     final heading = body.copyWith(
@@ -37,12 +37,14 @@ class FoxyMarkdown extends StatelessWidget {
         brightness: theme.brightness,
         // Markdown headings keep a dedicated h1-h3 typographic scale.
         // ignore: foxy_lint/use_foxy_font_size
-        h1: heading.copyWith(fontSize: 22),
+        h1: heading.copyWith(fontSize: muted ? FoxyFontSize.body : 22),
         // ignore: foxy_lint/use_foxy_font_size
-        h2: heading.copyWith(fontSize: 18),
+        h2: heading.copyWith(fontSize: muted ? FoxyFontSize.body : 18),
         // ignore: foxy_lint/use_foxy_font_size
-        h3: heading.copyWith(fontSize: 16),
-        h4: heading.copyWith(fontSize: FoxyFontSize.body),
+        h3: heading.copyWith(fontSize: muted ? FoxyFontSize.small : 16),
+        h4: heading.copyWith(
+          fontSize: muted ? FoxyFontSize.small : FoxyFontSize.body,
+        ),
         h5: heading,
         h6: heading,
         autoAddDividerLineAfterH1: false,
@@ -51,7 +53,7 @@ class FoxyMarkdown extends StatelessWidget {
         linkColor: colors.primary,
         linkHoverColor: colors.primary.withValues(alpha: 0.8),
         styleSheet: GptMarkdownStyleSheet(
-          blockSpacing: 8,
+          blockSpacing: muted ? 6 : 8,
           heading: const HeadingStyle(
             padding: EdgeInsets.symmetric(vertical: 2),
           ),

@@ -430,7 +430,6 @@ void main() {
       await tester.pump();
 
       final thinking = find.text('思考中');
-      final indicator = find.byType(CircularProgressIndicator);
       final details = find.text('检查表结构', findRichText: true);
       expect(thinking, findsOneWidget);
       final titleColor = ShadTheme.of(tester.element(thinking))
@@ -438,7 +437,8 @@ void main() {
           .mutedForeground;
       expect(tester.widget<Text>(thinking).style?.color, titleColor);
       expect(find.byIcon(LucideIcons.chevronDown), findsNothing);
-      expect(indicator, findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.byIcon(LucideIcons.brain), findsOneWidget);
       expect(
         find.ancestor(of: thinking, matching: find.byType(ShaderMask)),
         findsOneWidget,
@@ -460,13 +460,15 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(updatedDetails, findsNothing);
-      expect(indicator, findsOneWidget);
+      expect(
+        find.ancestor(of: thinking, matching: find.byType(ShaderMask)),
+        findsOneWidget,
+      );
 
       viewModel.activeReasoning = null;
       viewModel.messages.value = [reasoning];
       await tester.pumpAndSettle();
-      expect(indicator, findsNothing);
-      final completed = find.text('推理过程');
+      final completed = find.text('已思考');
       expect(completed, findsOneWidget);
       expect(tester.widget<Text>(completed).style?.color, titleColor);
       expect(
@@ -501,13 +503,13 @@ void main() {
       await tester.pumpWidget(const ShadApp(home: Scaffold(body: AgentPage())));
 
       final firstDetail = find.text(firstReasoning.text, findRichText: true);
-      await tester.tap(find.text('推理过程'));
+      await tester.tap(find.text('已思考'));
       await tester.pumpAndSettle();
       expect(firstDetail, findsOneWidget);
 
       viewModel.messages.value = [firstReasoning, call];
       await tester.pumpAndSettle();
-      final group = find.text('推理过程 · 工具调用（1 次）');
+      final group = find.text('已思考 · 工具调用（1 次）');
       final callTitle = find.text('调用 list_tables');
       final callDetail = find.text(arguments);
       expect(group, findsOneWidget);
@@ -516,11 +518,12 @@ void main() {
 
       await tester.tap(group);
       await tester.pumpAndSettle();
-      expect(find.byType(ShadAccordionItem<bool>), findsNWidgets(3));
+      expect(find.text('已思考'), findsOneWidget);
+      expect(callTitle, findsOneWidget);
       expect(firstDetail, findsNothing);
       expect(callDetail, findsNothing);
 
-      await tester.tap(find.text('推理过程'));
+      await tester.tap(find.text('已思考'));
       await tester.pumpAndSettle();
       expect(firstDetail, findsOneWidget);
       expect(callDetail, findsNothing);
@@ -539,8 +542,13 @@ void main() {
       viewModel.activeReasoning = nextReasoning;
       viewModel.messages.value = [firstReasoning, call, nextReasoning];
       await tester.pump();
-      expect(find.text('思考中 · 工具调用（1 次）'), findsOneWidget);
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      final thinkingGroup = find.text('思考中 · 工具调用（1 次）');
+      expect(thinkingGroup, findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(
+        find.ancestor(of: thinkingGroup, matching: find.byType(ShaderMask)),
+        findsOneWidget,
+      );
       expect(firstDetail, findsOneWidget);
       final nextDetail = find.text(nextReasoning.text, findRichText: true);
       expect(nextDetail, findsNothing);
@@ -656,7 +664,7 @@ void main() {
 
       final group = find.text('工具调用（70 次）');
       final groupFrame = find.byKey(
-        PageStorageKey((viewModel.messages.value.first, true)),
+        ValueKey((viewModel.messages.value.first, true)),
       );
       expect(tester.getSize(groupFrame).height, lessThan(320));
       await tester.tap(group);
@@ -701,6 +709,77 @@ void main() {
       expect(tester.getTopLeft(reply), replyOffset);
     },
   );
+
+  testWidgets(
+    'Expanding reasoning with a scrollable code block does not collide with PageStorage scroll offsets',
+    (tester) async {
+      final reasoning = AgentChatMessage(
+        role: AgentChatRole.reasoning,
+        text: '先验证查询：\n```sql\nSELECT entry, name FROM creature_template LIMIT 10\n```',
+      );
+      final call = AgentChatMessage(
+        role: AgentChatRole.tool,
+        text: '调用 query_sql {"sql":"SELECT 1"}',
+      );
+      final viewModel = _TestAgentViewModel(ConfigUtil());
+      viewModel.messages.value = [reasoning, call];
+      GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
+
+      await tester.pumpWidget(const ShadApp(home: Scaffold(body: AgentPage())));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('已思考 · 工具调用（1 次）'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('已思考'));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(
+        find.textContaining(
+          'SELECT entry, name FROM creature_template',
+          findRichText: true,
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets('Displays reasoning duration when at least one second elapsed', (
+    tester,
+  ) async {
+    final viewModel = _TestAgentViewModel(ConfigUtil());
+    viewModel.messages.value = [
+      AgentChatMessage(
+        role: AgentChatRole.reasoning,
+        text: '第一次思考',
+        durationMs: 2400,
+      ),
+      AgentChatMessage(role: AgentChatRole.tool, text: '调用 list_tables {}'),
+      AgentChatMessage(
+        role: AgentChatRole.reasoning,
+        text: '第二次思考',
+        durationMs: 3600,
+      ),
+      AgentChatMessage(role: AgentChatRole.assistant, text: '查询完成'),
+      AgentChatMessage(
+        role: AgentChatRole.reasoning,
+        text: '极快思考',
+        durationMs: 400,
+      ),
+    ];
+    GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
+
+    await tester.pumpWidget(const ShadApp(home: Scaffold(body: AgentPage())));
+    await tester.pumpAndSettle();
+
+    expect(find.text('已思考 6 秒 · 工具调用（1 次）'), findsOneWidget);
+    expect(find.text('已思考'), findsOneWidget);
+
+    await tester.tap(find.text('已思考 6 秒 · 工具调用（1 次）'));
+    await tester.pumpAndSettle();
+    expect(find.text('已思考 2 秒'), findsOneWidget);
+    expect(find.text('已思考 4 秒'), findsOneWidget);
+  });
 
   testWidgets('Workspace adapts composer width to window size', (tester) async {
     final viewModel = _TestAgentViewModel(ConfigUtil());
