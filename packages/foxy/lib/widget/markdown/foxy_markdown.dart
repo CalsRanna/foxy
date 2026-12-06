@@ -8,11 +8,13 @@ import 'package:gpt_markdown/custom_widgets/code_field.dart';
 import 'package:gpt_markdown/gpt_markdown.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-class AgentMarkdown extends StatelessWidget {
+/// Renders themed Markdown content with selectable text and copyable code
+/// blocks.
+class FoxyMarkdown extends StatelessWidget {
   final String text;
   final bool muted;
 
-  const AgentMarkdown(this.text, {super.key, this.muted = false});
+  const FoxyMarkdown(this.text, {super.key, this.muted = false});
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +94,7 @@ class AgentMarkdown extends StatelessWidget {
         child: GptMarkdown(
           text,
           style: body,
-          codeBuilder: (_, language, code, _) => _AgentCodeBlock(
+          codeBuilder: (_, language, code, _) => _FoxyMarkdownCodeBlock(
             language: language,
             code: code,
             color: foreground,
@@ -103,22 +105,22 @@ class AgentMarkdown extends StatelessWidget {
   }
 }
 
-class _AgentCodeBlock extends StatefulWidget {
+class _FoxyMarkdownCodeBlock extends StatefulWidget {
   final String language;
   final String code;
   final Color color;
 
-  const _AgentCodeBlock({
+  const _FoxyMarkdownCodeBlock({
     required this.language,
     required this.code,
     required this.color,
   });
 
   @override
-  State<_AgentCodeBlock> createState() => _AgentCodeBlockState();
+  State<_FoxyMarkdownCodeBlock> createState() => _FoxyMarkdownCodeBlockState();
 }
 
-class _AgentCodeBlockState extends State<_AgentCodeBlock> {
+class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
   String? _copiedCode;
   Timer? _copyFeedback;
 

@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:foxy/view_model/update_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_dialog.dart';
+import 'package:foxy/widget/markdown/foxy_markdown.dart';
+import 'package:foxy_widget/foxy_widget.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -22,7 +24,8 @@ class UpdateDialog extends StatefulWidget {
   State<UpdateDialog> createState() => _UpdateDialogState();
 }
 
-/// Update-notes display block: scrollable within a fixed-height area.
+/// Update-notes display block: renders Markdown inside a scrollable panel that
+/// grows with its content up to the dialog's max height.
 class _ReleaseNotes extends StatelessWidget {
   final String notes;
 
@@ -30,14 +33,17 @@ class _ReleaseNotes extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final trimmed = notes.trim();
     return FoxyDialog.panel(
       context,
       readOnly: true,
-      height: DialogContentHeight.medium,
-      child: SelectionArea(
+      child: SizedBox(
+        width: double.infinity,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(12),
-          child: FoxyDialog.body(notes.isEmpty ? '（本次更新没有说明）' : notes),
+          padding: const EdgeInsets.all(FoxySpacing.md),
+          child: trimmed.isEmpty
+              ? SelectionArea(child: FoxyDialog.body('（本次更新没有说明）'))
+              : FoxyMarkdown(trimmed),
         ),
       ),
     );
@@ -141,11 +147,12 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
 
         if (update != null) {
           return FoxyDialog(
-            size: DialogSize.medium,
+            size: DialogSize.large,
             title: '发现新版本 ${update.version}',
             description:
                 '当前版本 ${_currentVersion.value ?? '未知'} → '
                 '新版本 ${update.version}（${update.buildNumber}）',
+            scrollable: false,
             actions: [
               ShadButton.outline(
                 onPressed: () => Navigator.of(context).maybePop(),

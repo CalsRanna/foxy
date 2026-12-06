@@ -6,12 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/model/agent/agent_chat_session.dart';
 import 'package:foxy/page/agent/agent_composer.dart';
-import 'package:foxy/page/agent/agent_markdown.dart';
 import 'package:foxy/router/foxy_shortcut.dart';
 import 'package:foxy/router/router_facade.dart';
 import 'package:foxy/router/setting_section.dart';
 import 'package:foxy/view_model/agent_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/markdown/foxy_markdown.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -240,10 +240,10 @@ class _AgentPageState extends State<AgentPage> {
         return Container(
           width: double.infinity,
           margin: const EdgeInsets.only(top: 4, bottom: 10),
-          child: AgentMarkdown(text),
+          child: FoxyMarkdown(text),
         );
       case AgentChatRole.reasoning:
-        return AgentMarkdown(message.text, muted: true);
+        return FoxyMarkdown(message.text, muted: true);
       case AgentChatRole.error:
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),

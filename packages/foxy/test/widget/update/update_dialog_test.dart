@@ -15,6 +15,8 @@ import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/infrastructure/update/update_service.dart';
 import 'package:foxy/router/router.dart';
 import 'package:foxy/view_model/update_view_model.dart';
+import 'package:foxy/widget/dialog/dialog_util.dart';
+import 'package:foxy/widget/markdown/foxy_markdown.dart';
 import 'package:foxy/widget/update/update_dialog.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -27,7 +29,7 @@ void main() {
   }
 
   testWidgets(
-    'Update check and result dialogs share their width and have right-aligned actions',
+    'Status dialogs use medium width while release notes use large width with right-aligned actions',
     (tester) async {
       final vm = UpdateViewModel();
       vm.currentVersion.value = '1.0.0+628';
@@ -36,7 +38,7 @@ void main() {
       await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
       expect(find.text('正在检查更新'), findsOneWidget);
       final checkingFrame = _dialogFrame(tester);
-      expect(checkingFrame.width, 480);
+      expect(checkingFrame.width, DialogSize.medium.width);
 
       vm.upToDate.value = true;
       vm.checking.value = false;
@@ -55,12 +57,101 @@ void main() {
       );
       await tester.pump();
       expect(find.text('发现新版本 1.1.0'), findsOneWidget);
-      _expectRightAligned(tester, '下载并更新');
+      _expectRightAligned(
+        tester,
+        '下载并更新',
+        expectedWidth: DialogSize.large.width,
+      );
 
       vm.downloadProgress.value = 0.5;
       await tester.pump();
       expect(find.text('正在下载更新'), findsOneWidget);
       _expectRightAligned(tester, '取消下载');
+    },
+  );
+
+  testWidgets(
+    'Release notes render Markdown and show fallback text when empty',
+    (tester) async {
+      final vm = UpdateViewModel();
+      vm.currentVersion.value = '1.0.0+628';
+      vm.availableUpdate.value = UpdateManifestInfo(
+        version: '1.4.2',
+        buildNumber: '1016',
+        zipUrl: Uri.parse('https://example.com/foxy.zip'),
+        sizeBytes: 42,
+        sha256: 'a',
+        notes: '### 新增\n\n- 支持 **Markdown** 与 `data/error.log`',
+      );
+
+      await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
+      await tester.pump();
+
+      expect(find.byType(FoxyMarkdown), findsOneWidget);
+      expect(find.text('### 新增', findRichText: true), findsNothing);
+      expect(find.textContaining('新增', findRichText: true), findsOneWidget);
+      expect(
+        find.textContaining('Markdown', findRichText: true),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('**Markdown**', findRichText: true),
+        findsNothing,
+      );
+
+      vm.availableUpdate.value = UpdateManifestInfo(
+        version: '1.4.2',
+        buildNumber: '1016',
+        zipUrl: Uri.parse('https://example.com/foxy.zip'),
+        sizeBytes: 42,
+        sha256: 'a',
+        notes: '   ',
+      );
+      await tester.pump();
+
+      expect(find.byType(FoxyMarkdown), findsNothing);
+      expect(find.text('（本次更新没有说明）'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Long release notes expand up to dialog max height without double scrolling',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final longNotes = [
+        '### 新增',
+        ...List.filled(30, '- 新增一项详细的功能改进说明，用于测试长更新日志的自适应高度与滚动行为。'),
+      ].join('\n');
+
+      final vm = UpdateViewModel();
+      vm.currentVersion.value = '1.4.1+1000';
+      vm.availableUpdate.value = UpdateManifestInfo(
+        version: '1.4.2',
+        buildNumber: '1016',
+        zipUrl: Uri.parse('https://example.com/foxy.zip'),
+        sizeBytes: 42,
+        sha256: 'a',
+        notes: longNotes,
+      );
+
+      await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
+      await tester.pump();
+
+      final frame = _dialogFrame(tester);
+      expect(frame.width, DialogSize.large.width);
+      expect(frame.height, greaterThan(DialogContentHeight.large));
+      expect(frame.height, lessThanOrEqualTo(900 * DialogUtil.maxHeightRatio));
+      expect(
+        find.descendant(
+          of: find.byType(UpdateDialog),
+          matching: find.byType(SingleChildScrollView),
+        ),
+        findsOneWidget,
+      );
     },
   );
 
@@ -178,10 +269,14 @@ Rect _dialogFrame(WidgetTester tester) {
   );
 }
 
-void _expectRightAligned(WidgetTester tester, String buttonText) {
+void _expectRightAligned(
+  WidgetTester tester,
+  String buttonText, {
+  double expectedWidth = 480,
+}) {
   final frame = _dialogFrame(tester);
   final button = tester.getRect(find.widgetWithText(ShadButton, buttonText));
-  expect(frame.width, 480);
+  expect(frame.width, expectedWidth);
   expect(button.right, frame.right - 24);
 }
 

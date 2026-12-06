@@ -4,7 +4,7 @@ abstract final class DialogContentHeight {
   /// Loading and empty-state placeholder height.
   static const double small = 120;
 
-  /// Secondary scrollable panel inside medium dialogs (e.g. release notes).
+  /// Secondary scrollable panel inside medium dialogs.
   static const double medium = 240;
 
   /// Primary list or preview panel inside large dialogs.
