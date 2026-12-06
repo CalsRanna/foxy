@@ -1,9 +1,11 @@
 #include "flutter_window.h"
 
+#include <dwrite.h>
 #include <flutter/standard_method_codec.h>
+#include <wrl/client.h>
 
+#include <map>
 #include <optional>
-#include <set>
 #include <string>
 
 #include "flutter/generated_plugin_registrant.h"
@@ -11,43 +13,92 @@
 
 namespace {
 
-int CALLBACK EnumFontFamiliesCallback(const LOGFONTW* logical_font,
-                                      const TEXTMETRICW* /*metrics*/,
-                                      DWORD /*font_type*/,
-                                      LPARAM lparam) {
-  if (logical_font == nullptr || lparam == 0) {
-    return 1;
+std::string ReadLocalizedName(IDWriteLocalizedStrings* names, UINT32 index) {
+  UINT32 length = 0;
+  if (FAILED(names->GetStringLength(index, &length)) || length == 0) {
+    return {};
   }
-  const wchar_t* face_name = logical_font->lfFaceName;
-  if (face_name[0] == L'\0' || face_name[0] == L'@') {
-    return 1;
+  std::wstring buffer(length + 1, L'\0');
+  if (FAILED(names->GetString(index, buffer.data(), length + 1))) {
+    return {};
   }
-  auto* families = reinterpret_cast<std::set<std::string>*>(lparam);
-  std::string utf8 = Utf8FromUtf16(face_name);
-  if (!utf8.empty()) {
-    families->insert(std::move(utf8));
+  return Utf8FromUtf16(buffer.c_str());
+}
+
+std::string FindPreferredName(IDWriteLocalizedStrings* names,
+                              const wchar_t* preferred_locale) {
+  if (names == nullptr || names->GetCount() == 0) {
+    return {};
   }
-  return 1;
+  UINT32 index = 0;
+  BOOL exists = FALSE;
+  if (preferred_locale != nullptr && preferred_locale[0] != L'\0' &&
+      SUCCEEDED(names->FindLocaleName(preferred_locale, &index, &exists)) &&
+      exists) {
+    std::string value = ReadLocalizedName(names, index);
+    if (!value.empty()) {
+      return value;
+    }
+  }
+  if (SUCCEEDED(names->FindLocaleName(L"en-us", &index, &exists)) && exists) {
+    std::string value = ReadLocalizedName(names, index);
+    if (!value.empty()) {
+      return value;
+    }
+  }
+  return ReadLocalizedName(names, 0);
 }
 
 flutter::EncodableList ListSystemFontFamilies() {
-  std::set<std::string> families;
-  HDC hdc = GetDC(nullptr);
-  if (hdc != nullptr) {
-    LOGFONTW lf{};
-    lf.lfCharSet = DEFAULT_CHARSET;
-    EnumFontFamiliesExW(hdc, &lf, EnumFontFamiliesCallback,
-                        reinterpret_cast<LPARAM>(&families), 0);
-    ReleaseDC(nullptr, hdc);
+  Microsoft::WRL::ComPtr<IDWriteFactory> factory;
+  if (FAILED(DWriteCreateFactory(
+          DWRITE_FACTORY_TYPE_SHARED, __uuidof(IDWriteFactory),
+          reinterpret_cast<IUnknown**>(factory.GetAddressOf())))) {
+    return {};
+  }
+
+  Microsoft::WRL::ComPtr<IDWriteFontCollection> collection;
+  if (FAILED(factory->GetSystemFontCollection(collection.GetAddressOf(),
+                                              TRUE))) {
+    return {};
+  }
+
+  wchar_t user_locale[LOCALE_NAME_MAX_LENGTH] = {};
+  if (GetUserDefaultLocaleName(user_locale, LOCALE_NAME_MAX_LENGTH) == 0) {
+    user_locale[0] = L'\0';
+  }
+
+  // Group by DirectWrite typographic family so all weights share one entry,
+  // matching how Flutter's DirectWrite renderer resolves fontWeight.
+  std::map<std::string, std::string> families;
+  const UINT32 count = collection->GetFontFamilyCount();
+  for (UINT32 i = 0; i < count; ++i) {
+    Microsoft::WRL::ComPtr<IDWriteFontFamily> font_family;
+    if (FAILED(collection->GetFontFamily(i, font_family.GetAddressOf()))) {
+      continue;
+    }
+    Microsoft::WRL::ComPtr<IDWriteLocalizedStrings> names;
+    if (FAILED(font_family->GetFamilyNames(names.GetAddressOf()))) {
+      continue;
+    }
+    std::string family = FindPreferredName(names.Get(), L"en-us");
+    if (family.empty() || family[0] == '@') {
+      continue;
+    }
+    std::string display_name = FindPreferredName(names.Get(), user_locale);
+    if (display_name.empty()) {
+      display_name = family;
+    }
+    families.emplace(std::move(family), std::move(display_name));
   }
 
   flutter::EncodableList result;
   result.reserve(families.size());
-  for (const auto& family : families) {
+  for (const auto& [family, display_name] : families) {
     flutter::EncodableMap entry;
     entry[flutter::EncodableValue("family")] = flutter::EncodableValue(family);
     entry[flutter::EncodableValue("displayName")] =
-        flutter::EncodableValue(family);
+        flutter::EncodableValue(display_name);
     result.emplace_back(std::move(entry));
   }
   return result;

@@ -9,6 +9,7 @@ import 'package:foxy/infrastructure/font/system_font_service.dart';
 import 'package:foxy/model/dbc/dbc_export_table.dart';
 import 'package:foxy/model/theme/foxy_theme_mode.dart';
 import 'package:foxy/model/theme/system_font.dart';
+import 'package:foxy/page/setting/font_family_picker_dialog.dart';
 import 'package:foxy/page/setting/setting_page.dart';
 import 'package:foxy/repository/dbc_export_registry.dart';
 import 'package:foxy/repository/locale_query_settings.dart';
@@ -157,7 +158,7 @@ void main() {
   });
 
   testWidgets(
-    'Preferences section searches, switches immediately, and persists font family',
+    'Preferences section opens FontFamilyPickerDialog, previews, switches, and persists font family',
     (tester) async {
       final router = RootStackRouter.build(
         routes: [
@@ -182,28 +183,51 @@ void main() {
       expect(find.text('界面字体'), findsOneWidget);
       expect(find.text('默认字体'), findsOneWidget);
 
-      await tester.tap(find.text('默认字体'));
+      await tester.tap(find.widgetWithText(ShadButton, '选择'));
       await tester.pumpAndSettle();
 
+      expect(find.text('选择界面字体'), findsOneWidget);
+      expect(find.byType(FontFamilyPickerDialog), findsOneWidget);
+
       await tester.enterText(find.byType(EditableText), 'pingfang');
+      await tester.tap(find.widgetWithText(ShadButton, '查询'));
       await tester.pumpAndSettle();
 
       expect(find.text('苹方-简'), findsOneWidget);
       expect(find.text('Inter'), findsNothing);
-      final pingFangText = tester.widget<Text>(find.text('苹方-简'));
-      expect(pingFangText.style?.fontFamily, 'PingFang SC');
-      expect(pingFangText.style?.fontFamilyFallback, isNotEmpty);
+      final previewText = tester.widget<Text>(
+        find.text(FontFamilyPickerDialog.previewSample),
+      );
+      expect(previewText.style?.fontFamily, 'PingFang SC');
+      expect(previewText.style?.fontFamilyFallback, isNotEmpty);
 
       await tester.tap(find.text('苹方-简'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ShadButton, '确定'));
       await tester.pumpAndSettle();
 
       expect(stateVm.fontFamily.value, 'PingFang SC');
       expect(config.data['font_family'], 'PingFang SC');
+      expect(find.text('苹方-简'), findsOneWidget);
 
-      await tester.tap(find.text('苹方-简'));
+      // Reopen and cancel without modifying the current font.
+      await tester.tap(find.widgetWithText(ShadButton, '选择'));
       await tester.pumpAndSettle();
-      final defaultOptionText = tester.widget<Text>(find.text('默认字体'));
-      expect(defaultOptionText.style?.fontFamily, FoxyTheme.defaultFontFamily);
+      await tester.tap(find.text('Inter'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ShadButton, '取消'));
+      await tester.pumpAndSettle();
+      expect(stateVm.fontFamily.value, 'PingFang SC');
+
+      // Reopen and double-click Default Font to restore default.
+      await tester.tap(find.widgetWithText(ShadButton, '选择'));
+      await tester.pumpAndSettle();
+      final previews = tester
+          .widgetList<Text>(find.text(FontFamilyPickerDialog.previewSample))
+          .toList();
+      expect(previews.first.style?.fontFamily, FoxyTheme.defaultFontFamily);
+      await tester.tap(find.text('默认字体'));
+      await tester.pump(const Duration(milliseconds: 50));
       await tester.tap(find.text('默认字体'));
       await tester.pumpAndSettle();
 
