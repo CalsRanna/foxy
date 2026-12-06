@@ -31,8 +31,6 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 import 'package:window_manager/window_manager.dart';
 
-const _sidebarLabelFadeDuration = Duration(milliseconds: 120);
-
 @RoutePage()
 class ScaffoldPage extends StatefulWidget {
   const ScaffoldPage({super.key});
@@ -132,6 +130,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
   static const _headerHeight = 48.0;
   static const _collapsedSidebarWidth = 60.0;
   static const _expandedSidebarWidth = 180.0;
+  static const _sidebarLabelFadeDuration = Duration(milliseconds: 120);
 
   final featureState = GetIt.instance.get<FeatureStateViewModel>();
   final setupViewModel = GetIt.instance.get<SetupStatusViewModel>();
@@ -716,7 +715,8 @@ class _SidebarTileState extends State<_SidebarTile> {
                             ),
                             child: AnimatedOpacity(
                               opacity: expanded ? 1 : 0,
-                              duration: _sidebarLabelFadeDuration,
+                              duration:
+                                  _ScaffoldPageState._sidebarLabelFadeDuration,
                               child: widget.showText
                                   ? Text(
                                       widget.label,
@@ -827,7 +827,8 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
                         padding: const EdgeInsets.only(left: FoxySpacing.sm),
                         child: AnimatedOpacity(
                           opacity: expanded ? 1 : 0,
-                          duration: _sidebarLabelFadeDuration,
+                          duration:
+                              _ScaffoldPageState._sidebarLabelFadeDuration,
                           child: widget.showText
                               ? Text(
                                   label,

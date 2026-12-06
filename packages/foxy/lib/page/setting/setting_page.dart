@@ -134,7 +134,7 @@ class _SettingItem extends StatelessWidget {
             ],
           ),
         ),
-        if (trailing case final trailing?) trailing,
+        ?trailing,
       ],
     );
     if (content == null) return header;
