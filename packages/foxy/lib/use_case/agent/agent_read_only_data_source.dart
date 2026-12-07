@@ -91,6 +91,15 @@ order by c.TABLE_SCHEMA, c.TABLE_NAME, c.ORDINAL_POSITION
     return rows.map((row) => row.toMap()).toList();
   }
 
+  /// Runs a parameterized read-only SELECT for app-owned agent tools.
+  Future<List<Map<String, Object?>>> queryParameterized(
+    String sql, [
+    List<Object?> params = const [],
+  ]) async {
+    final rows = await _database.select(sql, params);
+    return rows.map((row) => row.toMap()).toList();
+  }
+
   @override
   Future<Map<String, Object?>> serverTime() async {
     final rows = await _database.select('''

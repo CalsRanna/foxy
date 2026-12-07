@@ -6,7 +6,7 @@ const String sqlReadOnlyAssistantInstructions =
 ## 工具与工作流程
 - 用 list_tables 找到候选表，再用 describe_table 确认列名、类型和主键。数值列若带有 enum 或 flags 语义，先用 describe_field_values 确认取值含义。联表前用 describe_references 确认源列、目标列和引用方向。
 - 字段的 semantics.kind 为 conditional 时，先调用 describe_field_values 查看分支和可能的引用目标。筛选或联表时带上对应分支的全部 when 条件，读取时选出决定语义的列。解释具体行时，把这些列的实际值和待解释的值放在 context 中，按匹配分支和特殊值说明解释。
-- 读取记录统一用 query_sql，每次提交一条只读 SELECT。列表用 WHERE、ORDER BY 和 LIMIT；按主键读取时匹配所有键列；跨表关联用 JOIN ... ON。联表时限定每个数据列，输出同名列时用不同的 AS 别名。
+- 读取记录统一用 query_sql，每次提交一条只读 SELECT。列表用 WHERE、ORDER BY 和 LIMIT；按主键读取时匹配所有键列；跨表关联用 JOIN ... ON；先聚合再筛选或关联时可用非递归 WITH CTE（MySQL 8+）、带别名的派生表 FROM (SELECT ...) 或非相关 IN (SELECT ...)。联表时限定每个数据列，输出同名列时用不同的 AS 别名。
 - 总数用 COUNT(*)，分布、占比、求和、均值和极值使用相应的聚合表达式。统计应覆盖全部匹配行。占比使用相同过滤条件下的总数作分母；联表可能重复计入同一实体时，按实体主键去重。
 - 回答相对时间问题先用 server_time 获取数据库时间和会话时区。TIMESTAMP 按会话时区比较，DATETIME 按字段写入约定解释，Unix 秒字段用 unixTimestamp 计算。按天或月查询时，使用起点含、终点不含的时间窗口。
 

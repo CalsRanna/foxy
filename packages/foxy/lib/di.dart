@@ -184,6 +184,8 @@ import 'package:foxy/use_case/activity_log/rollback_activity_log_use_case.dart';
 import 'package:foxy/use_case/agent/agent_chat_use_case.dart';
 import 'package:foxy/use_case/agent/agent_provider_config_use_case.dart';
 import 'package:foxy/use_case/agent/agent_read_only_data_source.dart';
+import 'package:foxy/use_case/agent/list_activity_changes_tool.dart';
+import 'package:foxy/use_case/agent/search_game_entities_tool.dart';
 import 'package:foxy/use_case/bootstrap/bootstrap_application_use_case.dart';
 import 'package:foxy/use_case/combined/combined_export_use_case.dart';
 import 'package:foxy/use_case/dbc/check_dbc_reminder_use_case.dart';
@@ -441,6 +443,9 @@ class DI {
                   .get<FeatureStateViewModel>()
                   .allFeatures
                   .value;
+              final query = dataSource is AgentReadOnlyDataSource
+                  ? dataSource.queryParameterized
+                  : null;
               return AgentChatUseCase(
                 provider: provider,
                 catalog: catalog,
@@ -450,6 +455,12 @@ class DI {
                   modules: features,
                   catalog: catalog,
                 ),
+                searchEntitiesTool: query == null
+                    ? null
+                    : SearchGameEntitiesTool(catalog: catalog, query: query),
+                activityChangesTool: query == null
+                    ? null
+                    : ListActivityChangesTool(catalog: catalog, query: query),
               );
             },
       ),

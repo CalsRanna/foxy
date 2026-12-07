@@ -19,6 +19,12 @@ class AgentChatUseCase {
   static const _coverageInstructions = '''
 - 用户问 Foxy 覆盖了哪些表、覆盖率、模块/子标签与表的映射，或某库哪些表没有界面入口时，调用 list_foxy_table_coverage；不要通过查 foxy.features 或 foxy.activity_log 推算覆盖范围。''';
 
+  static const _searchEntitiesInstructions = '''
+- 按中英文名称或 ID 定位生物、物品、任务、游戏对象、法术或其他命名实体时，优先调用 search_game_entities 一步拿到准确表名与主键，再视需要用 query_sql 查完整字段；核心 5 类未命中时可传 types=["all"] 扩展到成就、区域、阵营、套装、技能线、附魔、游戏事件和传送点。''';
+
+  static const _activityChangesInstructions = '''
+- 查看 Foxy 近期操作记录或字段修改前后值（before/after）时，优先调用 list_activity_changes，不要手动用 JSON 函数解析 foxy.activity_log.details；需要查看已删除记录的完整快照时，可传 logId 或 includeBeforeRow=true。''';
+
   final Agent _agent;
 
   AgentChatUseCase({
@@ -27,6 +33,8 @@ class AgentChatUseCase {
     required ReadOnlyDataSource dataSource,
     AgentTool? featureTool,
     AgentTool? coverageTool,
+    AgentTool? searchEntitiesTool,
+    AgentTool? activityChangesTool,
     http.Client? httpClient,
   }) : _agent = Agent(
          provider: provider,
@@ -36,9 +44,11 @@ class AgentChatUseCase {
 - characters 库：角色、背包、公会等游戏进度数据。
 - auth 库：账号、权限、封禁、服务器列表等数据。
 - 用 list_tables 查找这两个库中的表，使用工具返回的库名前缀。
-- 中文本地化检索：world 库主表文本常为英文，若存在对应的 `*_locale` 表（如 `creature_template_locale`、`item_template_locale`、`quest_template_locale`），按中文名称或文本检索时应联查或同时匹配 `locale = 'zhCN'`；查询 `foxy.dbc_*` 表时优先使用 `*_lang_zhCN` 列，缺失时回退英文列。${featureTool == null ? '' : _featureInstructions}${coverageTool == null ? '' : '\n$_coverageInstructions'}''',
+- 中文本地化检索：world 库主表文本常为英文，若存在对应的 `*_locale` 表（如 `creature_template_locale`、`item_template_locale`、`quest_template_locale`），按中文名称或文本检索时应联查或同时匹配 `locale = 'zhCN'`；查询 `foxy.dbc_*` 表时优先使用 `*_lang_zhCN` 列，缺失时回退英文列。${searchEntitiesTool == null ? '' : '\n$_searchEntitiesInstructions'}${activityChangesTool == null ? '' : '\n$_activityChangesInstructions'}${featureTool == null ? '' : _featureInstructions}${coverageTool == null ? '' : '\n$_coverageInstructions'}''',
          tools: [
            ...createReadOnlyTools(catalog: catalog, dataSource: dataSource),
+           ?searchEntitiesTool,
+           ?activityChangesTool,
            ?featureTool,
            ?coverageTool,
          ],

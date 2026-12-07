@@ -54,7 +54,7 @@ ORDER BY item_count DESC
 LIMIT 20
 ```
 
-省略 `LIMIT` 时最多返回 50 行，多读一行判断 `truncated`。显式 `LIMIT` 每页最多 200 行。需要读取超过 200 行时，使用可唯一确定顺序的 `ORDER BY` 和 `LIMIT ... OFFSET ...` 分页，取满一页后检查下一页。常用聚合函数及 `COUNT(*)` 可用，投影须显式列出字段。查询仅接受目录中的基础表。视图、SQL 注释、子查询、CTE 和多条语句会被拒绝。工具使用固定的 5 秒 MySQL 执行时间提示。Foxy 沿用当前数据库连接。
+省略 `LIMIT` 时最多返回 50 行，多读一行判断 `truncated`。显式 `LIMIT` 每页最多 200 行。需要读取超过 200 行时，使用可唯一确定顺序的 `ORDER BY` 和 `LIMIT ... OFFSET ...` 分页，取满一页后检查下一页。常用聚合函数及 `COUNT(*)` 可用，投影须显式列出字段。支持非递归 `WITH` CTE（MySQL 8+）、带别名的派生表 `FROM/JOIN (SELECT ...)` 以及非相关 `[NOT] IN (SELECT ...)` 子查询。查询仅接受目录中的基础表。视图、SQL 注释、递归 CTE、标量或相关子查询和多条语句会被拒绝。工具使用固定的 5 秒 MySQL 执行时间提示。Foxy 沿用当前数据库连接。
 
 `query_sql` 返回 `rows` 和 `truncated`。查询全部结果时用能唯一确定顺序的 `ORDER BY` 配合 `LIMIT ... OFFSET ...` 分页，分页期间保持筛选和排序一致。
 

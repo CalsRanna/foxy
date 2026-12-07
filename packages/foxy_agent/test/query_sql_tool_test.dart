@@ -279,6 +279,126 @@ LIMIT 20 OFFSET 5''';
       }
       expect(source.executed, isEmpty);
     });
+
+    test('supports non-recursive CTEs including chained references and column lists', () async {
+      const sql = '''WITH vendor_counts AS (
+  SELECT entry AS vendor_id, COUNT(*) AS item_count
+  FROM npc_vendor
+  GROUP BY entry
+),
+top_vendors (vid, cnt) AS (
+  SELECT vendor_id, item_count
+  FROM vendor_counts
+  WHERE item_count >= 2
+  ORDER BY item_count DESC
+  LIMIT 10
+)
+SELECT t.vid, t.cnt, i.name
+FROM top_vendors t
+JOIN npc_vendor v ON v.entry = t.vid
+JOIN item_template i ON i.entry = v.item
+ORDER BY t.cnt DESC
+LIMIT 5''';
+
+      expect(await tool.call({'sql': sql}), {
+        'rows': isEmpty,
+        'truncated': false,
+      });
+      expect(
+        source.executed.single,
+        allOf(
+          startsWith('WITH vendor_counts AS ('),
+          contains(')\nSELECT /*+ MAX_EXECUTION_TIME(5000) */ t.vid'),
+          endsWith('ORDER BY t.cnt DESC LIMIT 6'),
+        ),
+      );
+    });
+
+    test('supports derived tables in FROM and JOIN', () async {
+      const sql = '''SELECT i.entry, i.name, vc.vendor_count
+FROM item_template i
+JOIN (
+  SELECT item, COUNT(*) AS vendor_count
+  FROM npc_vendor
+  GROUP BY item
+) AS vc ON vc.item = i.entry
+WHERE vc.vendor_count > 1
+ORDER BY vc.vendor_count DESC
+LIMIT 10''';
+
+      expect(await tool.call({'sql': sql}), {
+        'rows': isEmpty,
+        'truncated': false,
+      });
+      expect(
+        source.executed.single,
+        allOf(
+          startsWith('SELECT /*+ MAX_EXECUTION_TIME(5000) */ i.entry'),
+          contains('JOIN ('),
+          endsWith('ORDER BY vc.vendor_count DESC LIMIT 11'),
+        ),
+      );
+    });
+
+    test('supports non-correlated IN and NOT IN subqueries', () async {
+      const sql = '''SELECT entry, name
+FROM item_template
+WHERE entry IN (
+  SELECT item FROM npc_vendor WHERE entry = 10
+) AND entry NOT IN (
+  SELECT item FROM npc_vendor WHERE entry = 20
+)
+ORDER BY entry
+LIMIT 5''';
+
+      expect(await tool.call({'sql': sql}), {
+        'rows': isEmpty,
+        'truncated': false,
+      });
+      expect(source.executed.single, endsWith('ORDER BY entry LIMIT 6'));
+    });
+
+    test('rejects invalid CTEs, derived tables and subqueries', () async {
+      const queries = [
+        // Recursive CTE
+        'WITH RECURSIVE r AS (SELECT entry FROM item_template) SELECT entry FROM r',
+        // Duplicate CTE name
+        'WITH a AS (SELECT entry FROM item_template), A AS (SELECT entry FROM npc_vendor) SELECT entry FROM a',
+        // Missing alias in CTE expression
+        'WITH a AS (SELECT COUNT(*) FROM item_template) SELECT entry FROM a',
+        // Mismatched CTE column list count
+        'WITH a (x, y) AS (SELECT entry FROM item_template) SELECT x FROM a',
+        // CTE accessing non-catalog column
+        'WITH a AS (SELECT password FROM acore_auth.account) SELECT password FROM a',
+        // Query accessing non-existent column on CTE
+        'WITH a AS (SELECT entry FROM item_template) SELECT name FROM a',
+        // Forward reference to later CTE
+        'WITH a AS (SELECT entry FROM b), b AS (SELECT entry FROM item_template) SELECT entry FROM a',
+        // Too many CTEs (> 5)
+        'WITH c1 AS (SELECT entry FROM item_template), c2 AS (SELECT entry FROM item_template), c3 AS (SELECT entry FROM item_template), c4 AS (SELECT entry FROM item_template), c5 AS (SELECT entry FROM item_template), c6 AS (SELECT entry FROM item_template) SELECT entry FROM c6',
+        // Derived table missing alias
+        'SELECT entry FROM (SELECT entry FROM item_template)',
+        // Derived table missing column alias on expression
+        'SELECT entry FROM (SELECT COUNT(*) FROM item_template) t',
+        // Derived table accessing non-catalog column
+        'SELECT t.password FROM (SELECT password FROM acore_auth.account) t',
+        // IN subquery returning multiple columns
+        'SELECT entry FROM item_template WHERE entry IN (SELECT entry, item FROM npc_vendor)',
+        // Correlated IN subquery referencing outer table alias
+        'SELECT i.entry FROM item_template i WHERE i.entry IN (SELECT v.item FROM npc_vendor v WHERE v.entry = i.BuyPrice)',
+        // Subquery nested deeper than maxSubqueryDepth (2)
+        'SELECT entry FROM (SELECT entry FROM (SELECT entry FROM (SELECT entry FROM item_template) t3) t2) t1',
+      ];
+
+      for (final sql in queries) {
+        expect(
+          await tool.call({'sql': sql}),
+          startsWith('SQL rejected:'),
+          reason: sql,
+        );
+      }
+      expect(source.executed, isEmpty);
+    });
   });
 }
 

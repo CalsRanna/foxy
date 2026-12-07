@@ -4,6 +4,8 @@ import 'package:foxy_agent/src/tools/table_catalog.dart';
 final class ReadOnlySql {
   static const defaultRows = 50;
   static const maxRows = 200;
+  static const maxCtes = 5;
+  static const maxSubqueryDepth = 2;
 
   final String statement;
   final int rowLimit;
@@ -16,6 +18,12 @@ final class ReadOnlySql {
   }
 
   const ReadOnlySql._(this.statement, this.rowLimit);
+}
+
+final class _QueryScope {
+  final tables = <String, TableInfo>{};
+  final columns = <({String? qualifier, String name})>[];
+  final aliases = <String>{};
 }
 
 final class _SelectParser {
@@ -83,7 +91,7 @@ final class _SelectParser {
     'LIMIT',
     'UNION',
   };
-  static const _orderBoundaries = {',', ';', 'ASC', 'DESC', 'LIMIT'};
+  static const _orderBoundaries = {',', ';', ')', 'ASC', 'DESC', 'LIMIT'};
   static const _precedence = {
     'OR': 1,
     'AND': 2,
@@ -112,111 +120,49 @@ final class _SelectParser {
   final String _sql;
   final TableCatalog _catalog;
   final List<_Token> _tokens;
-  final _tables = <String, TableInfo>{};
-  final _columns = <({String? qualifier, String name})>[];
-  final _aliases = <String>{};
+  final _ctes = <String, TableInfo>{};
+  var _scope = _QueryScope();
   var _index = 0;
   var _depth = 0;
+  var _subqueryDepth = 0;
 
   _SelectParser(this._sql, this._catalog) : _tokens = _tokenize(_sql);
 
   _Token get _current => _tokens[_index];
 
   ReadOnlySql parse() {
-    final first = _selectBranch();
-    var isUnion = false;
-    while (_take('UNION')) {
-      isUnion = true;
-      if (!_take('ALL')) _take('DISTINCT');
-      final branch = _selectBranch();
-      if (branch.projectionCount != first.projectionCount) {
-        _fail(
-          'Every SELECT in a UNION must return the same number of columns.',
-        );
-      }
+    final firstTokenStart = _tokens.first.start;
+    if (_take('WITH')) {
+      _parseWithClause();
     }
 
-    if (_take('ORDER')) {
-      _expect('BY');
-      if (isUnion) {
-        do {
-          if (!_current.isIdentifier ||
-              !first.aliases.contains(_current.identifier.toLowerCase()) ||
-              !_isOrderBoundary(_tokens[_index + 1])) {
-            _fail(
-              'UNION ORDER BY must reference an output column or AS alias '
-              'from the first SELECT.',
-            );
-          }
-          _index++;
-          if (!_take('ASC')) _take('DESC');
-        } while (_take(','));
-      } else {
-        _tables
-          ..clear()
-          ..addAll(first.tables);
-        _columns.clear();
-        _aliases
-          ..clear()
-          ..addAll(first.aliases);
-        do {
-          // MySQL gives SELECT aliases precedence for a bare ORDER BY name.
-          if (_current.isIdentifier &&
-              _aliases.contains(_current.identifier.toLowerCase()) &&
-              _isOrderBoundary(_tokens[_index + 1])) {
-            _index++;
-          } else {
-            _expression();
-          }
-          if (!_take('ASC')) _take('DESC');
-        } while (_take(','));
-        _checkColumns();
-      }
-    }
-
-    final limitStart = _current.start;
-    var rowLimit = ReadOnlySql.defaultRows;
-    int? offset;
-    if (_take('LIMIT')) {
-      final firstLimit = _limitInteger();
-      if (_take(',')) {
-        offset = firstLimit;
-        rowLimit = _limitInteger();
-      } else {
-        rowLimit = firstLimit;
-        if (_take('OFFSET')) {
-          offset = _limitInteger();
-        }
-      }
-      if (rowLimit > ReadOnlySql.maxRows) {
-        _fail('LIMIT must be at most ${ReadOnlySql.maxRows}.');
-      }
-    }
+    final main = _parseQuery(isTopLevel: true);
     _take(';');
     if (_current.kind != _TokenKind.end) {
       _fail('Only one SELECT with the supported clauses is allowed.');
     }
 
-    final body = _sql.substring(first.select.end, limitStart).trim();
-    final limit = offset == null
-        ? 'LIMIT ${rowLimit + 1}'
-        : 'LIMIT ${rowLimit + 1} OFFSET $offset';
+    final prefix = _sql.substring(firstTokenStart, main.select.end);
+    final body = _sql.substring(main.select.end, main.limitStart).trim();
+    final limit = main.offset == null
+        ? 'LIMIT ${main.rowLimit + 1}'
+        : 'LIMIT ${main.rowLimit + 1} OFFSET ${main.offset}';
     return ReadOnlySql._(
-      '${first.select.text} /*+ MAX_EXECUTION_TIME(5000) */ $body $limit',
-      rowLimit,
+      '$prefix /*+ MAX_EXECUTION_TIME(5000) */ $body $limit',
+      main.rowLimit,
     );
   }
 
   void _checkColumns() {
-    for (final column in _columns) {
+    for (final column in _scope.columns) {
       final qualifier = column.qualifier;
       final name = column.name;
-      if (qualifier == null && _tables.length != 1) {
+      if (qualifier == null && _scope.tables.length != 1) {
         _fail('Qualify column "$name" with its table alias in a JOIN.');
       }
       final table = qualifier == null
-          ? _tables.values.single
-          : _tables[qualifier];
+          ? _scope.tables.values.single
+          : _scope.tables[qualifier];
       if (table == null ||
           !table.columns.any(
             (column) => column.name.toLowerCase() == name.toLowerCase(),
@@ -261,9 +207,9 @@ final class _SelectParser {
       }
       _expect(')');
     } else if (_take('.')) {
-      _columns.add((qualifier: name, name: _identifier()));
+      _scope.columns.add((qualifier: name, name: _identifier()));
     } else {
-      _columns.add((qualifier: null, name: name));
+      _scope.columns.add((qualifier: null, name: name));
     }
   }
 
@@ -295,7 +241,14 @@ final class _SelectParser {
             _index++;
           case 'IN':
             _expect('(');
-            _expressions();
+            if (_current.syntax == 'SELECT') {
+              final subquery = _parseSubquery();
+              if (subquery.projectionCount != 1) {
+                _fail('IN subquery must return exactly one column.');
+              }
+            } else {
+              _expressions();
+            }
             _expect(')');
           case 'BETWEEN':
             _expression(precedence + 1);
@@ -381,7 +334,169 @@ final class _SelectParser {
     }
   }
 
-  void _projection() {
+  ({
+    _Token select,
+    int projectionCount,
+    List<String?> columnNames,
+    int limitStart,
+    int rowLimit,
+    int? offset,
+  })
+  _parseQuery({required bool isTopLevel}) {
+    final first = _selectBranch();
+    var isUnion = false;
+    while (_take('UNION')) {
+      isUnion = true;
+      if (!_take('ALL')) _take('DISTINCT');
+      final branch = _selectBranch();
+      if (branch.projectionCount != first.projectionCount) {
+        _fail(
+          'Every SELECT in a UNION must return the same number of columns.',
+        );
+      }
+    }
+
+    if (_take('ORDER')) {
+      _expect('BY');
+      if (isUnion) {
+        do {
+          if (!_current.isIdentifier ||
+              !first.aliases.contains(_current.identifier.toLowerCase()) ||
+              !_isOrderBoundary(_tokens[_index + 1])) {
+            _fail(
+              'UNION ORDER BY must reference an output column or AS alias '
+              'from the first SELECT.',
+            );
+          }
+          _index++;
+          if (!_take('ASC')) _take('DESC');
+        } while (_take(','));
+      } else {
+        _scope = _QueryScope()
+          ..tables.addAll(first.tables)
+          ..aliases.addAll(first.aliases);
+        do {
+          // MySQL gives SELECT aliases precedence for a bare ORDER BY name.
+          if (_current.isIdentifier &&
+              _scope.aliases.contains(_current.identifier.toLowerCase()) &&
+              _isOrderBoundary(_tokens[_index + 1])) {
+            _index++;
+          } else {
+            _expression();
+          }
+          if (!_take('ASC')) _take('DESC');
+        } while (_take(','));
+        _checkColumns();
+      }
+    }
+
+    final limitStart = _current.start;
+    var rowLimit = ReadOnlySql.defaultRows;
+    int? offset;
+    if (_take('LIMIT')) {
+      final firstLimit = _limitInteger();
+      if (_take(',')) {
+        offset = firstLimit;
+        rowLimit = _limitInteger();
+      } else {
+        rowLimit = firstLimit;
+        if (_take('OFFSET')) {
+          offset = _limitInteger();
+        }
+      }
+      if (isTopLevel && rowLimit > ReadOnlySql.maxRows) {
+        _fail('LIMIT must be at most ${ReadOnlySql.maxRows}.');
+      }
+    }
+
+    return (
+      select: first.select,
+      projectionCount: first.projectionCount,
+      columnNames: first.columnNames,
+      limitStart: limitStart,
+      rowLimit: rowLimit,
+      offset: offset,
+    );
+  }
+
+  ({int projectionCount, List<String?> columnNames}) _parseSubquery() {
+    if (_subqueryDepth >= ReadOnlySql.maxSubqueryDepth) {
+      _fail(
+        'Subqueries and CTEs can be nested at most '
+        '${ReadOnlySql.maxSubqueryDepth} levels deep.',
+      );
+    }
+    final savedScope = _scope;
+    _subqueryDepth++;
+    try {
+      final result = _parseQuery(isTopLevel: false);
+      return (
+        projectionCount: result.projectionCount,
+        columnNames: result.columnNames,
+      );
+    } finally {
+      _subqueryDepth--;
+      _scope = savedScope;
+    }
+  }
+
+  void _parseWithClause() {
+    if (_take('RECURSIVE')) {
+      _fail('Recursive CTEs are not allowed.');
+    }
+    do {
+      if (_ctes.length >= ReadOnlySql.maxCtes) {
+        _fail('At most ${ReadOnlySql.maxCtes} CTEs are allowed.');
+      }
+      final cteName = _identifier();
+      final cteKey = cteName.toLowerCase();
+      if (_ctes.containsKey(cteKey)) {
+        _fail('Duplicate CTE name: $cteName.');
+      }
+      List<String>? explicitColumns;
+      if (_take('(')) {
+        explicitColumns = <String>[];
+        final seen = <String>{};
+        do {
+          final columnName = _identifier();
+          if (!seen.add(columnName.toLowerCase())) {
+            _fail('Duplicate column name in CTE "$cteName": $columnName.');
+          }
+          explicitColumns.add(columnName);
+        } while (_take(','));
+        _expect(')');
+      }
+      _expect('AS');
+      _expect('(');
+      final body = _parseSubquery();
+      _expect(')');
+
+      final List<String> resolvedColumns;
+      if (explicitColumns != null) {
+        if (explicitColumns.length != body.projectionCount) {
+          _fail(
+            'CTE "$cteName" column count does not match its SELECT columns.',
+          );
+        }
+        resolvedColumns = explicitColumns;
+      } else {
+        if (body.columnNames.any((name) => name == null)) {
+          _fail(
+            'Give every column in CTE "$cteName" an explicit AS alias '
+            'or a CTE column list.',
+          );
+        }
+        resolvedColumns = body.columnNames.cast<String>();
+      }
+
+      _ctes[cteKey] = TableInfo(
+        name: cteName,
+        columns: resolvedColumns.map((name) => ColumnInfo(name: name)).toList(),
+      );
+    } while (_take(','));
+  }
+
+  String? _projection() {
     final start = _index;
     _expression();
     final last = _tokens[_index - 1];
@@ -392,29 +507,28 @@ final class _SelectParser {
     final name = _take('AS')
         ? _identifier()
         : (plainColumn ? last.identifier : null);
-    if (name != null && !_aliases.add(name.toLowerCase())) {
+    if (name != null && !_scope.aliases.add(name.toLowerCase())) {
       _fail(
         'Duplicate output name: $name. Give the columns different AS aliases.',
       );
     }
+    return name;
   }
 
   ({
     _Token select,
     int projectionCount,
+    List<String?> columnNames,
     Set<String> aliases,
     Map<String, TableInfo> tables,
   })
   _selectBranch() {
-    _tables.clear();
-    _columns.clear();
-    _aliases.clear();
+    _scope = _QueryScope();
     final select = _expect('SELECT');
     _take('DISTINCT');
-    var projectionCount = 0;
+    final columnNames = <String?>[];
     do {
-      _projection();
-      projectionCount++;
+      columnNames.add(_projection());
     } while (_take(','));
 
     _expect('FROM');
@@ -433,23 +547,59 @@ final class _SelectParser {
     _checkColumns();
     return (
       select: select,
-      projectionCount: projectionCount,
-      aliases: Set.of(_aliases),
-      tables: Map.of(_tables),
+      projectionCount: columnNames.length,
+      columnNames: columnNames,
+      aliases: Set.of(_scope.aliases),
+      tables: Map.of(_scope.tables),
     );
   }
 
   void _table() {
+    if (_take('(')) {
+      final subquery = _parseSubquery();
+      _expect(')');
+      if (subquery.columnNames.any((name) => name == null)) {
+        _fail('Give every derived table column an explicit AS alias.');
+      }
+      final hasExplicitAs = _take('AS');
+      if (!hasExplicitAs &&
+          (!_current.isIdentifier ||
+              _tableBoundaries.contains(_current.syntax))) {
+        _fail('Derived tables must have an alias.');
+      }
+      final alias = _identifier();
+      if (_scope.tables.containsKey(alias)) {
+        _fail('Duplicate table alias: $alias.');
+      }
+      _scope.tables[alias] = TableInfo(
+        name: alias,
+        columns: subquery.columnNames
+            .cast<String>()
+            .map((name) => ColumnInfo(name: name))
+            .toList(),
+      );
+      return;
+    }
+
     var name = _identifier();
     var database = '';
     if (_take('.')) {
       database = name;
       name = _identifier();
     }
-    // A bare table resolves to the connection's default world schema.
-    final table = _catalog.tables
-        .where((table) => table.database == database && table.name == name)
-        .firstOrNull;
+    // Unqualified names resolve against visible CTEs before the world schema.
+    final TableInfo? table = database.isEmpty
+        ? (_ctes[name.toLowerCase()] ??
+              _catalog.tables
+                  .where(
+                    (table) => table.database.isEmpty && table.name == name,
+                  )
+                  .firstOrNull)
+        : _catalog.tables
+              .where(
+                (table) => table.database == database && table.name == name,
+              )
+              .firstOrNull;
     if (table == null) {
       final qualified = database.isEmpty ? name : '$database.$name';
       _fail(
@@ -465,8 +615,10 @@ final class _SelectParser {
     if (!table.isBaseTable) {
       _fail('Only catalog base tables are allowed in SQL.');
     }
-    if (_tables.containsKey(alias)) _fail('Duplicate table alias: $alias.');
-    _tables[alias] = table;
+    if (_scope.tables.containsKey(alias)) {
+      _fail('Duplicate table alias: $alias.');
+    }
+    _scope.tables[alias] = table;
   }
 
   bool _take(String syntax) {
