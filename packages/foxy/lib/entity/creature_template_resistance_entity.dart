@@ -9,6 +9,7 @@ part 'creature_template_resistance_entity.g.dart';
 class CreatureTemplateResistanceEntity
     with _CreatureTemplateResistanceEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('生物', table: 'creature_template', column: 'entry')
   @FoxyFullField('CreatureID', key: true)
   final int creatureID;
 

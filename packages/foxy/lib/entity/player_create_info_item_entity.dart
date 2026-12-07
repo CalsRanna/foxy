@@ -27,6 +27,7 @@ class PlayerCreateInfoItemEntity with _PlayerCreateInfoItemEntityMixin {
   final int class_;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('物品', table: 'item_template', column: 'entry')
   @FoxyFullField('itemid', key: true)
   final int itemId;
 

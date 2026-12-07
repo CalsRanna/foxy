@@ -14,6 +14,7 @@ part 'npc_trainer_entity.g.dart';
 @FoxyFullEntity(table: 'trainer_spell')
 class NpcTrainerEntity with _NpcTrainerEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('训练师', table: 'trainer', column: 'Id')
   @FoxyFullField('TrainerId', key: true)
   final int trainerId;
 

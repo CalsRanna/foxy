@@ -9,6 +9,7 @@ part 'spell_custom_attr_entity.g.dart';
 @FoxyFullEntity()
 class SpellCustomAttrEntity with _SpellCustomAttrEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('spell_id', key: true)
   final int spellId;
 

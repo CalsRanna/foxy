@@ -6,14 +6,17 @@ part 'creature_on_kill_reputation_entity.g.dart';
 @FoxyFullEntity(table: 'creature_onkill_reputation')
 class CreatureOnKillReputationEntity with _CreatureOnKillReputationEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('生物', table: 'creature_template', column: 'entry')
   @FoxyFullField('creature_id', key: true)
   final int creatureID;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('阵营1', table: 'foxy.dbc_faction', column: 'ID')
   @FoxyFullField('RewOnKillRepFaction1')
   final int rewOnKillRepFaction1;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('阵营2', table: 'foxy.dbc_faction', column: 'ID')
   @FoxyFullField('RewOnKillRepFaction2')
   final int rewOnKillRepFaction2;
 

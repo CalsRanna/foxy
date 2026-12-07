@@ -7,6 +7,7 @@ part 'creature_default_trainer_entity.g.dart';
 
 @FoxyFullEntity()
 class CreatureDefaultTrainerEntity with _CreatureDefaultTrainerEntityMixin {
+  @FoxyFieldMeaning.reference('生物', table: 'creature_template', column: 'entry')
   @FoxyFullField('CreatureId', key: true)
   final int creatureId;
 

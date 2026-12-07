@@ -485,6 +485,10 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'creature_default_trainer': {
+      'CreatureId': ColumnSemantics.reference(
+        label: '生物',
+        reference: ColumnReference(table: 'creature_template', column: 'entry'),
+      ),
       'TrainerId': ColumnSemantics.reference(
         label: '训练师',
         reference: ColumnReference(table: 'trainer', column: 'Id'),
@@ -631,9 +635,21 @@ abstract final class AgentFieldSemantics {
           7: '崇拜',
         },
       ),
+      'RewOnKillRepFaction1': ColumnSemantics.reference(
+        label: '阵营1',
+        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
+      'RewOnKillRepFaction2': ColumnSemantics.reference(
+        label: '阵营2',
+        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
       'TeamDependent': ColumnSemantics.enumValues(
         label: '区分阵营',
         values: {0: '否', 1: '是'},
+      ),
+      'creature_id': ColumnSemantics.reference(
+        label: '生物',
+        reference: ColumnReference(table: 'creature_template', column: 'entry'),
       ),
     },
     'creature_questender': {
@@ -1017,6 +1033,10 @@ abstract final class AgentFieldSemantics {
       'Swim': ColumnSemantics.enumValues(label: '游泳', values: {0: '否', 1: '是'}),
     },
     'creature_template_resistance': {
+      'CreatureID': ColumnSemantics.reference(
+        label: '生物',
+        reference: ColumnReference(table: 'creature_template', column: 'entry'),
+      ),
       'School': ColumnSemantics.enumValues(
         label: '抗性类型',
         values: {0: '物理', 1: '神圣', 2: '火焰', 3: '自然', 4: '冰霜', 5: '暗影', 6: '奥术'},
@@ -2659,6 +2679,18 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 512, label: '血精灵'),
           ColumnFlag(value: 1024, label: '德莱尼'),
         ],
+      ),
+      'SkillLine': ColumnSemantics.reference(
+        label: '技能线',
+        reference: ColumnReference(table: 'foxy.dbc_skill_line', column: 'ID'),
+      ),
+      'Spell': ColumnSemantics.reference(
+        label: '法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'SupercededBySpell': ColumnSemantics.reference(
+        label: '替代法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
     },
     'foxy.dbc_skill_race_class_info': {
@@ -5141,6 +5173,10 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 1024, label: '德莱尼'),
         ],
       ),
+      'spell': ColumnSemantics.reference(
+        label: '法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
     },
     'playercreateinfo_item': {
       'class': ColumnSemantics.enumValues(
@@ -5157,6 +5193,10 @@ abstract final class AgentFieldSemantics {
           9: '术士',
           11: '德鲁伊',
         },
+      ),
+      'itemid': ColumnSemantics.reference(
+        label: '物品',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'race': ColumnSemantics.enumValues(
         label: '种族',
@@ -5205,8 +5245,16 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 1024, label: '德莱尼'),
         ],
       ),
+      'skill': ColumnSemantics.reference(
+        label: '技能',
+        reference: ColumnReference(table: 'foxy.dbc_skill_line', column: 'ID'),
+      ),
     },
     'playercreateinfo_spell_custom': {
+      'Spell': ColumnSemantics.reference(
+        label: '法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
       'classmask': ColumnSemantics.flags(
         label: '职业掩码',
         flags: [
@@ -5929,6 +5977,10 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'spell_area': {
+      'area': ColumnSemantics.reference(
+        label: '区域',
+        reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
+      ),
       'autocast': ColumnSemantics.enumValues(
         label: '自动施放',
         values: {0: '否', 1: '是'},
@@ -5936,6 +5988,10 @@ abstract final class AgentFieldSemantics {
       'gender': ColumnSemantics.enumValues(
         label: '性别',
         values: {0: '男性', 1: '女性', 2: '不限'},
+      ),
+      'quest_end': ColumnSemantics.reference(
+        label: '结束任务',
+        reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
       'quest_end_status': ColumnSemantics.flags(
         label: '任务结束状态',
@@ -5946,6 +6002,10 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 32, label: '失败'),
           ColumnFlag(value: 64, label: '已奖励'),
         ],
+      ),
+      'quest_start': ColumnSemantics.reference(
+        label: '起始任务',
+        reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
       'quest_start_status': ColumnSemantics.flags(
         label: '任务开始状态',
@@ -5971,6 +6031,10 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 512, label: '血精灵'),
           ColumnFlag(value: 1024, label: '德莱尼'),
         ],
+      ),
+      'spell': ColumnSemantics.reference(
+        label: '法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
     },
     'spell_custom_attr': {
@@ -6010,6 +6074,10 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 1073741824, label: '遭遇奖励'),
           ColumnFlag(value: 2147483648, label: '绕过机制免疫'),
         ],
+      ),
+      'spell_id': ColumnSemantics.reference(
+        label: '法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
     },
     'spell_enchant_proc_data': {
@@ -6350,6 +6418,10 @@ abstract final class AgentFieldSemantics {
       'SpellId': ColumnSemantics.reference(
         label: '法术',
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'TrainerId': ColumnSemantics.reference(
+        label: '训练师',
+        reference: ColumnReference(table: 'trainer', column: 'Id'),
       ),
     },
     'waypoint_data': {

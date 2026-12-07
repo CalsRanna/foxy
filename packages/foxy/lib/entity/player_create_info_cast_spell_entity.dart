@@ -18,6 +18,7 @@ class PlayerCreateInfoCastSpellEntity
   final int classMask;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('spell', key: true)
   final int spell;
 

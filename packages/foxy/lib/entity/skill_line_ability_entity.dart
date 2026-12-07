@@ -17,10 +17,12 @@ class SkillLineAbilityEntity with _SkillLineAbilityEntityMixin {
   final int id;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('技能线', table: 'foxy.dbc_skill_line', column: 'ID')
   @FoxyFullField('SkillLine', key: true)
   final int skillLine;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('Spell')
   final int spell;
 
@@ -56,6 +58,7 @@ class SkillLineAbilityEntity with _SkillLineAbilityEntityMixin {
   @FoxyFullField('MinSkillLineRank')
   final int minSkillLineRank;
 
+  @FoxyFieldMeaning.reference('替代法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('SupercededBySpell')
   final int supercededBySpell;
 

@@ -11,18 +11,22 @@ part 'spell_area_entity.g.dart';
 @FoxyFullEntity()
 class SpellAreaEntity with _SpellAreaEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('spell', key: true)
   final int spell;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('区域', table: 'foxy.dbc_area_table', column: 'ID')
   @FoxyFullField('area', key: true)
   final int area;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('起始任务', table: 'quest_template', column: 'ID')
   @FoxyFullField('quest_start', key: true)
   final int questStart;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('结束任务', table: 'quest_template', column: 'ID')
   @FoxyFullField('quest_end')
   final int questEnd;
 

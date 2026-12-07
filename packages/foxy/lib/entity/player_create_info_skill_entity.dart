@@ -17,6 +17,7 @@ class PlayerCreateInfoSkillEntity with _PlayerCreateInfoSkillEntityMixin {
   final int classMask;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('技能', table: 'foxy.dbc_skill_line', column: 'ID')
   @FoxyFullField('skill', key: true)
   final int skill;
 
