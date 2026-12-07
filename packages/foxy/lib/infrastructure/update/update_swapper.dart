@@ -13,7 +13,7 @@
 /// - `config.yaml`: database connection and directory config
 ///   (`lib/infrastructure/config/config_util.dart`);
 /// - `data/icon/`: the extracted game-icon cache
-///   (`GameIconPaths` in `package:foxy_game_file/foxy_game_file.dart`);
+///   (`GameIconPaths` in `package:foxy_game/asset.dart`);
 /// - `data/cover/`: the user-supplied login-page cover images
 ///   (`lib/infrastructure/cover/cover_selector.dart`);
 /// - `data/azerothcore/`: the DBC files prepared by Docker Compose;

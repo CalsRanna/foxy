@@ -1,6 +1,0 @@
-analyzer:
-  exclude:
-    - build/**
-include:
-  - ../../analysis_options.yaml
-  - package:lints/recommended.yaml

@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:foxy/view_model/form/field_parser.dart';
 import 'package:foxy/view_model/form/format_util.dart';
-import 'package:foxy_game_definition/foxy_game_definition.dart';
+import 'package:foxy_game/definition.dart';
 
 // Exported for generated parts: the view-model .g.dart is `part of` the
 // parent library and cannot import on its own; the generated code's

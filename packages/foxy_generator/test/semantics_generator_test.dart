@@ -84,7 +84,7 @@ const _meaningEntityAsset = 'foxy|lib/entity/codegen_meaning_entity.dart';
 const _meaningEntitySource = r'''
 import 'package:foxy_annotation/src/entity_annotations.dart';
 import 'package:foxy_annotation/src/semantic_annotations.dart';
-import 'package:foxy_game_definition/foxy_game_definition.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'codegen_meaning_entity.g.dart';
 
@@ -188,20 +188,24 @@ Map<String, String> _assets(String entitySource) => {
   ..._gameDefinitionAssets(),
 };
 
-/// Provides the real `foxy_game_definition` sources so `FlagItem` resolves in
+/// Provides the real `foxy_game` definition sources so `FlagItem` resolves in
 /// the hermetic test build (build_test defaults to the root package only).
 Map<String, String> _gameDefinitionAssets() {
-  final lib = Directory('../foxy_game_definition/lib');
-  final files = lib
+  final lib = Directory('../foxy_game/lib');
+  final definitionDir = Directory('../foxy_game/lib/src/definition');
+  final files = definitionDir
       .listSync(recursive: true)
       .whereType<File>()
       .where((file) => file.path.endsWith('.dart'));
-  final assets = <String, String>{};
+  final assets = <String, String>{
+    'foxy_game|lib/definition.dart': File('${lib.path}/definition.dart')
+        .readAsStringSync(),
+  };
   for (final file in files) {
     final relativePath = file.path
         .substring(lib.path.length + 1)
         .replaceAll(Platform.pathSeparator, '/');
-    assets['foxy_game_definition|lib/$relativePath'] = file.readAsStringSync();
+    assets['foxy_game|lib/$relativePath'] = file.readAsStringSync();
   }
   return assets;
 }

@@ -35,8 +35,7 @@ flowchart TB
 
   subgraph lib["运行期库"]
     W1["foxy_widget<br/>通用控件"]
-    W2["foxy_game_definition<br/>表定义"]
-    W3["foxy_game_file<br/>DBC · MPQ · BLP 读写"]
+    W2["foxy_game<br/>definition · asset（DBC/MPQ/BLP）"]
     W4["foxy_agent<br/>Responses 客户端"]
     W7["foxy_lint<br/>分层规则插件"]
   end
@@ -60,11 +59,11 @@ flowchart TB
   F_SET ==>|latest.yaml| GH
 
   F_EDIT --> W1
-  W1 --> W3
-  F_EDIT --> W2
+  W1 -->|asset| W2
+  F_EDIT -->|definition| W2
   F_AGENT --> W4
-  W3 --> GAMEFILES
-  F_TOOL --> W3
+  W2 --> GAMEFILES
+  F_TOOL -->|asset| W2
 
   F_EDIT -.->|注解| W5
   W5 -.->|被生成器读取| W6
@@ -96,26 +95,24 @@ flowchart LR
 
 ## 2. 包依赖
 
-八个成员包，只有 `foxy` 是可运行应用。实线是编译期依赖，虚线是构建期或工具期依赖。
+七个成员包，只有 `foxy` 是可运行应用。实线是编译期依赖，虚线是构建期或工具期依赖。
 
 ```mermaid
 flowchart LR
   F["foxy"]
   W["foxy_widget"]
-  GF["foxy_game_file"]
-  GD["foxy_game_definition"]
+  G["foxy_game"]
   AG["foxy_agent"]
   AN["foxy_annotation"]
   GEN["foxy_generator"]
   LINT["foxy_lint"]
 
   F --> W
-  F --> GF
-  F --> GD
+  F --> G
   F --> AG
   F --> AN
-  W --> GF
-  AN --> GD
+  W -->|asset.dart| G
+  AN -->|definition.dart| G
   GEN --> AN
   F -.->|build_runner| GEN
   LINT -.->|分析服务器| F
@@ -123,16 +120,15 @@ flowchart LR
 
 | 包 | 允许依赖 | 禁止 |
 | --- | --- | --- |
-| `foxy` | 其余 5 个 Foxy 包 + Flutter 全套 | — |
-| `foxy_widget` | 只 `foxy_game_file` | 不引用应用实体、仓储、路由、全局状态 |
-| `foxy_game_file` | `warcrafty`、`path`、`meta` | 不依赖 Flutter、数据库、应用配置 |
+| `foxy` | 其余 4 个运行期/注解包 + Flutter 全套 | — |
+| `foxy_widget` | 只 `foxy_game`（`asset.dart`） | 不引用应用实体、仓储、路由、全局状态 |
+| `foxy_game` | `warcrafty`、`path`、`meta`（`definition.dart` 零第三方依赖） | 不依赖 Flutter、数据库、应用配置 |
 | `foxy_agent` | `http` | 不依赖 Flutter、数据库、应用状态 |
-| `foxy_game_definition` | 无 | 纯 Dart，无运行时第三方库 |
-| `foxy_annotation` | `foxy_game_definition`、`meta` | 只放注解定义，不依赖 Flutter 或数据库 |
+| `foxy_annotation` | `foxy_game`（`definition.dart`）、`meta` | 只放注解定义，不依赖 Flutter 或数据库 |
 | `foxy_generator` | `foxy_annotation`、`build`、`source_gen`、`analyzer` | 不依赖 Flutter |
 | `foxy_lint` | `analysis_server_plugin`、`analyzer`、`path` | 独立插件，不被依赖 |
 
-跨包只允许走各自 `lib/<包名>.dart` 公共入口，禁止导入其他包的 `src/`。
+跨包只允许走各自 `lib/` 下的公开入口（`foxy_game` 为 `definition.dart` 与 `asset.dart`，其余为 `<包名>.dart`），禁止导入其他包的 `src/`。
 
 ---
 
@@ -378,7 +374,7 @@ flowchart LR
     MPW["mpq_export worker"]
     IW["game_icon_extract worker"]
   end
-  subgraph file["foxy_game_file"]
+  subgraph file["foxy_game（asset.dart）"]
     R2["DbcFileReader / Writer"]
     PK2["MpqFilePacker"]
     EX["GameIconExtractor"]

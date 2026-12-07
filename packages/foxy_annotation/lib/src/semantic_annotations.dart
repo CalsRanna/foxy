@@ -1,4 +1,4 @@
-import 'package:foxy_game_definition/foxy_game_definition.dart';
+import 'package:foxy_game/definition.dart';
 import 'package:meta/meta_meta.dart';
 
 /// Declares the machine-readable meaning of a physical column.
@@ -6,7 +6,7 @@ import 'package:meta/meta_meta.dart';
 /// The semantics generator aggregates these declarations into the runtime
 /// table consumed by non-UI consumers (the agent catalog). UI editors keep
 /// their own wiring; the label data itself stays defined in
-/// `foxy_game_definition`.
+/// `foxy_game` (`definition.dart`).
 @Target({TargetKind.field})
 final class FoxyFieldMeaning {
   /// Human-readable label, such as `Creature type`.

@@ -10,8 +10,8 @@ resolution: workspace
 dependencies:
   flutter:
     sdk: flutter
-  foxy_game_file:
-    path: ../foxy_game_file
+  foxy_game:
+    path: ../foxy_game
   path: ^1.9.1
   shadcn_ui: ^0.57.3
 

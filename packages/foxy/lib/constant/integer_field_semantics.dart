@@ -1,5 +1,5 @@
 import 'package:foxy_agent/foxy_agent.dart';
-import 'package:foxy_game_definition/foxy_game_definition.dart';
+import 'package:foxy_game/definition.dart';
 
 /// Shared converter from `IntegerFieldSpec<R>` UI definitions to agent
 /// [ColumnSemantics], keeping dynamic editors and `describe_field_values`

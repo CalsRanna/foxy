@@ -13,8 +13,7 @@ class NoPackageSrcImport extends AnalysisRule {
     'no_package_src_import',
     "Do not import private 'src/' API from package '{0}'.",
     correctionMessage:
-        "Import the package's public entrypoint "
-        "'package:{0}/{0}.dart' instead.",
+        "Import a public entrypoint of package '{0}' instead of 'src/'.",
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -45,8 +44,7 @@ class _Visitor extends SimpleAstVisitor<void> {
   static const _encapsulatedPackages = {
     'foxy_agent',
     'foxy_annotation',
-    'foxy_game_definition',
-    'foxy_game_file',
+    'foxy_game',
     'foxy_widget',
   };
 

@@ -9,7 +9,7 @@ import 'package:foxy/model/dbc/dbc_export_table.dart';
 import 'package:foxy/model/dbc/dbc_sync_progress.dart';
 import 'package:foxy/repository/dbc_export_registry.dart';
 import 'package:foxy/use_case/dbc/dbc_export_shared.dart';
-import 'package:foxy_game_file/foxy_game_file.dart';
+import 'package:foxy_game/asset.dart';
 
 final class ExportDbcInput {
   final List<DbcDefinition> definitions;

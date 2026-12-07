@@ -4,7 +4,7 @@ import 'dart:isolate';
 
 import 'package:foxy/exception/foxy_exceptions.dart';
 import 'package:foxy/infrastructure/config/config_util.dart';
-import 'package:foxy_game_file/foxy_game_file.dart';
+import 'package:foxy_game/asset.dart';
 
 /// Isolate entry point for [ExtractGameIconsUseCase]; defaults to the real
 /// [runGameIconExtractWorker]. Injectable for deterministic tests.

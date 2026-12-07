@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
-import 'package:foxy_game_file/foxy_game_file.dart';
+import 'package:foxy_game/asset.dart';
 import 'package:foxy_widget/src/game_asset/foxy_blp_decoder.dart';
 import 'package:path/path.dart' as p;
 

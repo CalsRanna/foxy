@@ -385,14 +385,14 @@ class Migration202609030000 implements Migration {
 
 ## 步骤 9:游戏数据常量与 game_data 测试(仅当模块引入游戏语义)
 
-`packages/foxy_game_definition/` 存放游戏语义常量、标志位、枚举值与动态参数定义。应用的 DBC 表映射和多语言字段注册保留在 `lib/constant/`。**新增有游戏语义的常量时**:
+`packages/foxy_game/` 的 `definition.dart` 入口（实现位于 `lib/src/definition/`）存放游戏语义常量、标志位、枚举值与动态参数定义。应用的 DBC 表映射和多语言字段注册保留在 `lib/constant/`。**新增有游戏语义的常量时**:
 
-1. 新建 `packages/foxy_game_definition/lib/src/xxx_constants.dart` 并加入包的公开入口(样板 `skill_line_constants.dart` — 3.3.5a 的 AcquireMethod 枚举)。
-2. 新建 `packages/foxy_game_definition/test/xxx_test.dart`,通过公开入口验证**常量取值与 AzerothCore 3.3.5 服务端一致**(样板 `talent_test.dart`、`game_object_test.dart`)。实体、仓储或 DBC 注册表相关断言留在 `packages/foxy/test/game_data/`。
+1. 新建 `packages/foxy_game/lib/src/definition/xxx_constants.dart` 并加入 `packages/foxy_game/lib/definition.dart` 公开入口(样板 `skill_line_constants.dart` — 3.3.5a 的 AcquireMethod 枚举)。
+2. 新建 `packages/foxy_game/test/definition/xxx_test.dart`,通过 `package:foxy_game/definition.dart` 验证**常量取值与 AzerothCore 3.3.5 服务端一致**(样板 `talent_test.dart`、`game_object_test.dart`)。实体、仓储或 DBC 注册表相关断言留在 `packages/foxy/test/game_data/`。
 
-判定:模块的 flag/enum 在页面或仓库中被解释(如 `SkillLineConstants.skillAcquireMethodOptions` 用于 `FoxyEnumPicker`)就必须进入游戏定义包并添加测试;若字段只是**原样透传**(`int` 显示/编辑,不做语义解释),不需要。若页面中的 `FoxyEnumPicker` / `FoxyFlagPicker` 未使用 `*_view.dart` 中的编译期常量 `options`/`flags`（或为动态条件列），须在对应 Entity 字段声明 `@FoxyFieldMeaning` 并重跑 `build_runner`（由 `picker_field_requires_meaning` lint 守护）。此外，新物理表应在 `lib/constant/table_display_names.dart` 登记中文显示名（供工作台活动日志与博学者目录共用）。
+判定:模块的 flag/enum 在页面或仓库中被解释(如 `SkillLineConstants.skillAcquireMethodOptions` 用于 `FoxyEnumPicker`)就必须进入 `foxy_game` 并添加测试;若字段只是**原样透传**(`int` 显示/编辑,不做语义解释),不需要。若页面中的 `FoxyEnumPicker` / `FoxyFlagPicker` 未使用 `*_view.dart` 中的编译期常量 `options`/`flags`（或为动态条件列），须在对应 Entity 字段声明 `@FoxyFieldMeaning` 并重跑 `build_runner`（由 `picker_field_requires_meaning` lint 守护）。此外，新物理表应在 `lib/constant/table_display_names.dart` 登记中文显示名（供工作台活动日志与博学者目录共用）。
 
-✅ **验证**:在 `packages/foxy_game_definition` 跑 `dart test`;在 `packages/foxy` 跑 `flutter test test/game_data/`。
+✅ **验证**:在 `packages/foxy_game` 跑 `dart test`;在 `packages/foxy` 跑 `flutter test test/game_data/`。
 
 ---
 
@@ -454,7 +454,7 @@ class Migration202609030000 implements Migration {
 
 | 场景 | 新增 |
 | --- | --- |
-| 有游戏语义常量(步骤 9) | `packages/foxy_game_definition/test/xxx_test.dart`;应用使用行为在 `test/game_data/` |
+| 有游戏语义常量(步骤 9) | `packages/foxy_game/test/definition/xxx_test.dart`;应用使用行为在 `test/game_data/` |
 | 复合键/特殊编辑语义(键值语义、编辑流程、查询构建) | `test/database_editing/xxx_database_editing_test.dart`(纯内存,不连库) |
 | DBC 表 | 步骤 10 的三个测试 |
 | 无以上特殊点 | **不强制**;但改动生成器/注解时必须加生成器套件测试(`packages/foxy_generator/test/`,见 `doc/codegen/extending.md`) |
@@ -495,7 +495,7 @@ grep -c "registerSingleton(" lib/di.dart       # 14
 ls lib/entity/*_entity.dart | wc -l            # 166 (含手写)
 ls lib/infrastructure/database/migration/*.dart | wc -l       # 19
 ls lib/constant/*.dart | wc -l                 # 12 (DBC 注册表 + 表显示名 + Agent 字段语义)
-ls ../foxy_game_definition/lib/src/*.dart | wc -l # 37 (游戏定义与基础类型)
+ls ../foxy_game/lib/src/definition/*.dart | wc -l # 37 (游戏定义与基础类型)
 rg --files lib/widget -g '*.dart' | wc -l      # 25 (按职责分目录的共用组件)
 ```
 

@@ -52,12 +52,8 @@ jobs:
         working-directory: packages/foxy_agent
         run: dart test
 
-      - name: Test game definition package
-        working-directory: packages/foxy_game_definition
-        run: dart test
-
-      - name: Test game file package
-        working-directory: packages/foxy_game_file
+      - name: Test game package
+        working-directory: packages/foxy_game
         run: dart test
 
       # Workspace members: generator and lint plugin tests run as plain

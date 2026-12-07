@@ -27,7 +27,7 @@ Foxy 是面向 AzerothCore（WoW 3.3.5）的桌面数据库编辑器，支持编
 
 ## 仓库结构
 
-本仓库使用 Dart pub workspace，包含八个包。
+本仓库使用 Dart pub workspace，包含七个包。
 
 ```
 foxy/
@@ -39,8 +39,7 @@ foxy/
 │   │   └── windows|linux|macos/  # 平台工程
 │   ├── foxy_agent/           # 纯 Dart 的 Responses 客户端、会话与只读工具
 │   ├── foxy_annotation/      # 代码生成注解定义(Entity/Repository/ViewModel)
-│   ├── foxy_game_definition/ # 纯 Dart 的游戏枚举、标志位与参数定义
-│   ├── foxy_game_file/       # 纯 Dart 的 DBC 读写、MPQ 读取与打包、图标提取
+│   ├── foxy_game/            # 纯 Dart 游戏定义（definition.dart）与客户端资产读写（asset.dart）
 │   ├── foxy_generator/       # source_gen 代码生成器(读注解,产出 .g.dart)
 │   ├── foxy_lint/            # 项目专属 analyzer 插件
 │   └── foxy_widget/          # Flutter 共用组件、游戏图标显示及其测试
@@ -108,11 +107,9 @@ packages/foxy/lib/
 
 生成式 Entity、Repository、ViewModel 的文件路径由生成器推导,继续保留在各自层的根目录。页面专用组件随实际使用模块放置;跨页面组件按职责归入 `widget/`;共享数据协议归 `model/`。基础设施不依赖业务仓储或页面层,活动日志记录策略在 `use_case/activity_log/` 中装配。新增文件的具体规则见 `CONVENTIONS.md`。
 
-布局、表格、分页、表单布局、上下文菜单、视觉设计 Token（字号/间距/圆角/图标尺寸）、快捷键芯片和游戏图标显示位于 `packages/foxy_widget/lib/src/`,应用统一通过 `package:foxy_widget/foxy_widget.dart` 使用。该包依赖 Flutter、`shadcn_ui`、`path` 和 `foxy_game_file`,不引用 `foxy` 的实体、仓储、路由或应用状态;应用页面的 badge 折叠布局计算与共享提示横幅留在应用包。`FoxyBlpIconProvider`、`FoxyGameAssetIcon` 和 `FoxyIconText` 是公开显示接口;`FoxyBlpDecoder` 及解码结果、异常类型是包内实现,不从公共入口导出。
+布局、表格、分页、表单布局、上下文菜单、视觉设计 Token（字号/间距/圆角/图标尺寸）、快捷键芯片和游戏图标显示位于 `packages/foxy_widget/lib/src/`,应用统一通过 `package:foxy_widget/foxy_widget.dart` 使用。该包依赖 Flutter、`shadcn_ui`、`path` 和 `foxy_game`（仅导入 `asset.dart`）,不引用 `foxy` 的实体、仓储、路由或应用状态;应用页面的 badge 折叠布局计算与共享提示横幅留在应用包。`FoxyBlpIconProvider`、`FoxyGameAssetIcon` 和 `FoxyIconText` 是公开显示接口;`FoxyBlpDecoder` 及解码结果、异常类型是包内实现,不从公共入口导出。
 
-游戏枚举、标志位、数值范围,以及 Condition、SmartScript、GameObject、Disable 的参数定义位于纯 Dart 包 `packages/foxy_game_definition/`,通过 `package:foxy_game_definition/foxy_game_definition.dart` 使用。`FlagItem` 和 `IntegerFieldSpec` 随定义放在该包,不依赖 Flutter 或运行时第三方库。主应用负责组件渲染和引用对象查询;DBC 表映射 `DbcDefinitions`、多语言字段注册 `DbcLocaleFields`、共享表显示名 `TableDisplayNames` 及本地化模型留在应用包。
-
-DBC 文件读取、写入、头校验、复制替换,以及 MPQ 读取、打包、图标提取和路径规则位于纯 Dart 包 `packages/foxy_game_file/`,通过 `package:foxy_game_file/foxy_game_file.dart` 使用。依赖方向为 `foxy → foxy_widget → foxy_game_file`,主应用也可直接使用文件包。`DbcFileReader` 返回字段值与原文件行索引,`DbcFileWriter` 接收 schema 与记录,`MpqFilePacker` 打包已有 DBC 文件。数据库查询、SQL 拼接、暂存表切换、表映射、配置和任务编排留在 `foxy`。文件包不依赖 Flutter 或数据库;提取的 BLP 原始文件由 `foxy_widget` 解码显示。
+游戏枚举、标志位、数值范围、Condition/SmartScript/GameObject/Disable 参数定义以及 `FlagItem`、`IntegerFieldSpec` 位于纯 Dart 包 `packages/foxy_game/` 的 `package:foxy_game/definition.dart` 入口（零第三方运行时依赖）;DBC 文件读写与头校验、MPQ 读取与打包、图标提取和路径规则位于同包的 `package:foxy_game/asset.dart` 入口。依赖方向为 `foxy → foxy_widget → foxy_game` 与 `foxy → foxy_annotation → foxy_game`，主应用也可按需分别导入两个入口。组件渲染、引用对象查询、DBC 表映射 `DbcDefinitions`、多语言字段注册 `DbcLocaleFields`、共享表显示名 `TableDisplayNames`、SQL 拼接、暂存表切换与任务编排留在应用包;提取的 BLP 原始文件由 `foxy_widget` 解码显示。
 
 `foxy_agent` 提供 Responses 流式客户端、会话状态和只读工具。应用在 `use_case/agent/` 实现 MySQL 查询、表和字段目录，在 `constant/` 维护字段语义注册表（含动态条件列语义），在 `router/` 提供生成式功能目录与 `find_foxy_feature` / `list_foxy_table_coverage` 工具，并在 `infrastructure/agent/` 保存会话。协议与工具接口见 [foxy_agent 文档](packages/foxy_agent/README.md)。
 
@@ -227,8 +224,7 @@ client_setup_skipped: true
 - **生成器测试**(`packages/foxy_generator/test/`):`dart test` 纯 Dart 运行。
 - **lint 测试**(`packages/foxy_lint/test/`):analyzer 官方测试框架。
 - **组件测试**(`packages/foxy_widget/test/`):在该包目录运行 `flutter test`,覆盖表单布局、动态 Tab、表格滚动保持、BLP 像素解码、图片缓存和显示。BLP/PNG 样本随测试保存在该包中。
-- **游戏文件测试**(`packages/foxy_game_file/test/`):在该包目录运行 `dart test`,覆盖 DBC 读取、写入与往返、头校验、文件替换、MPQ 打包读取与图标提取。数据库同步、任务取消与工作流测试仍留在 `foxy`。
-- **游戏定义测试**(`packages/foxy_game_definition/test/`):在该包目录运行 `dart test`,覆盖枚举、标志位、动态参数含义和标签展开,验证与 AzerothCore 服务端取值的一致性。
+- **游戏定义与资产测试**(`packages/foxy_game/test/`):在该包目录运行 `dart test`,`test/definition/` 覆盖枚举、标志位、动态参数含义和标签展开（验证与 AzerothCore 服务端取值的一致性），`test/asset/` 覆盖 DBC 读取、写入与往返、头校验、文件替换、MPQ 打包读取与图标提取。数据库同步、任务取消与工作流测试仍留在 `foxy`。
 
 ## 构建与发布
 
@@ -240,7 +236,7 @@ client_setup_skipped: true
 
 如需重跑发布，可删除该 tag 后重新推送。同一 tag 的新任务会取消仍在进行的发布任务。
 
-`.github/workflows/ci.yml` 在推送到 `main` 或发起指向 `main` 的 PR 时运行。Windows 作业对整个工作区运行格式检查与 `dart analyze`，对应用、组件、助手核心、游戏定义和游戏文件包运行测试，并以 `dart test -j 1` 执行生成器和 lint 测试。Linux 作业在 MySQL 8 容器上运行数据库集成测试。
+`.github/workflows/ci.yml` 在推送到 `main` 或发起指向 `main` 的 PR 时运行。Windows 作业对整个工作区运行格式检查与 `dart analyze`，对应用、组件、助手核心和游戏包运行测试，并以 `dart test -j 1` 执行生成器和 lint 测试。Linux 作业在 MySQL 8 容器上运行数据库集成测试。
 
 更新入口为 `releases/latest/download/latest.yaml`。进入工作台时会自动检查，检查成功后至少间隔 24 小时。也可在「设置 → 关于 Foxy」手动检查。
 

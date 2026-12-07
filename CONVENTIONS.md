@@ -8,7 +8,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - UI 文案、文档（README / AGENTS / CONVENTIONS / doc）用中文。
 - 技术日志和内部诊断消息一律英文，包括代码生成的日志、测试断言诊断消息与命令行工具的诊断输出。
 - 异常消息一律英文 —— 由 lint `no_chinese_throw` 强制。
-- `lib/` 导入统一 `package:` 绝对路径，禁止相对导入（`always_use_package_imports`，在工作区根 `analysis_options.yaml` 开启并由全部 8 个成员包继承；`test/` 目录下引入同目录私有测试辅助文件不受此限）。
+- `lib/` 导入统一 `package:` 绝对路径，禁止相对导入（`always_use_package_imports`，在工作区根 `analysis_options.yaml` 开启并由全部 7 个成员包继承；`test/` 目录下引入同目录私有测试辅助文件不受此限）。
 - 提交信息 `type(scope): description`，描述用英文，如 `feat(codegen): add parent-key query layer`；主干分支 `main`。
 
 ## 2. 命名与结构
@@ -25,10 +25,9 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 
 - `entity/` 放数据库表实体、列表 DTO 与键；跨层数据协议放 `model/`，包括 DBC 本地化、字段配置、选择器数据、主题字体、任务进度。`constant/` 保留应用的 DBC 表映射、多语言字段注册、共享表中文显示名（`TableDisplayNames`）以及 Agent 字段语义注册表（含各模块条件字段语义），`exception/` 放业务异常。
 - `view_model/` 管理页面状态、输入校验和分页；字段控制器、数字解析与格式化放 `view_model/form/`，手写工作流、共用状态与展示模型放 `view_model/workflow/`。这些代码不依赖 `page/`、`widget/` 或路由。
-- `foxy_widget` 放项目共用的布局、表格、分页、表单布局、上下文菜单、错误提示与游戏图标显示，应用通过 `package:foxy_widget/foxy_widget.dart` 使用，禁止跨包导入其 `src/`。组件不引用应用实体、仓储、路由或全局状态；游戏图标通过 `foxy_game_file` 获取路径规则。`FoxyBlpDecoder` 及解码结果、异常类型属于图片 Provider 的内部实现，不从公共入口导出。
+- `foxy_widget` 放项目共用的布局、表格、分页、表单布局、上下文菜单、错误提示与游戏图标显示，应用通过 `package:foxy_widget/foxy_widget.dart` 使用，禁止跨包导入其 `src/`。组件不引用应用实体、仓储、路由或全局状态；游戏图标通过 `package:foxy_game/asset.dart` 获取路径规则。`FoxyBlpDecoder` 及解码结果、异常类型属于图片 Provider 的内部实现，不从公共入口导出。
 - `foxy_widget` 的 Dart 文件名以 `foxy_` 开头，类名以 `Foxy` 开头；私有类使用 `_Foxy` 前缀，测试文件和测试辅助类遵守同样约定。
-- `foxy_game_definition` 是纯 Dart 游戏定义包，放枚举、标志位、数值范围和动态参数元数据，以及 `FlagItem`、`IntegerFieldSpec` 等基础类型；实现平铺在 `lib/src/`。不依赖 Flutter、其他 Foxy 包、数据库或应用状态。入口为 `package:foxy_game_definition/foxy_game_definition.dart`，禁止跨包导入 `src/`。组件渲染和引用对象查询由应用负责；DBC 表映射、多语言字段注册及本地化模型留在 `foxy`。
-- `foxy_game_file` 是纯 Dart 包，放 DBC 文件读取、写入、头校验、复制替换，MPQ 读取、打包、图标提取及路径规则；实现平铺在 `lib/src/`。不依赖 Flutter、`foxy_widget`、应用配置、数据库、仓储、路由或状态。入口为 `package:foxy_game_file/foxy_game_file.dart`，禁止跨包导入 `src/`。DBC 记录保留原文件行索引；数据库表映射、SQL、暂存表切换和任务编排由 `foxy` 负责。BLP 解码与显示由 `foxy_widget` 负责。
+- `foxy_game` 是纯 Dart 游戏领域包，按双公开入口划分为 `package:foxy_game/definition.dart`（枚举、标志位、数值范围、动态参数元数据、`FlagItem`、`IntegerFieldSpec`，零第三方运行时依赖，实现位于 `lib/src/definition/`）与 `package:foxy_game/asset.dart`（DBC 文件读写与头校验、MPQ 读取与打包、图标提取及路径规则，依赖 `warcrafty`、`path`、`meta`，实现位于 `lib/src/asset/`）；不设合并总入口，禁止跨包导入 `src/`。不依赖 Flutter、其他 Foxy 包、数据库或应用状态。组件渲染、引用对象查询、DBC 表映射、SQL 拼接、暂存表切换、任务编排与本地化模型由 `foxy` 负责；BLP 解码与显示由 `foxy_widget` 负责。
 - `foxy_agent` 是纯 Dart 包，放 Responses 流式客户端、会话状态与内置只读工具；入口为 `package:foxy_agent/foxy_agent.dart`，禁止跨包导入 `src/`。应用侧的 MySQL 只读数据源与表目录放 `use_case/agent/`，会话存储放 `infrastructure/agent/`，对话界面放 `page/agent/`，字段语义注册表放 `constant/agent_field_semantics.dart`，生成式模块功能目录及界面指引/表覆盖工具（`find_foxy_feature`、`list_foxy_table_coverage`）放 `router/`。
 - 应用的 `widget/` 保留依赖字段控制器、业务或平台服务的组件，按 `form/`、`picker/`、`dialog/`、`directory/`、`markdown/`、`update/`、`window/`、`feature/` 归类；`widget/table/` 保留共享提示横幅与 badge 折叠布局计算；业务仓储到选择器的适配集中在 `widget/picker/delegate/`（其中 `foxy_locale_picker_delegates.dart` 豁免调用 `use_case/locale/apply_database_locale_changes_use_case.dart` 协调事务与活动日志，且页面层 `FoxyLocalePicker` 必须统一引用该处委托以便功能目录生成器发现可编辑 locale 表），选择器的数据协议放 `model/`。
 - 只服务一个页面模块的组件和显示辅助函数放 `page/<module>/`；仪表盘卡片放 `page/dashboard/component/`，首次引导与启动提醒放 `page/scaffold/`。应用主题与路由外壳 `FoxyApp` 和 `main.dart` 同处 `lib/` 根目录，显示配色放 `theme/`。
@@ -52,7 +51,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 插件由**分析服务器**加载：从 Dart 3.10 / Flutter 3.38 起，`flutter analyze` / `dart analyze` CLI 也会执行插件（CLI 内部会启动分析服务器），因此 CI 的 analyze 关卡同样覆盖这些规则；`check.sh` 与 CI 同时校验 `dart analyze` 输出，防止插件解析失败时静默跳过。
 - 每次分析服务器启动时，插件管理器都会在 `~/.dartServer/.plugin_manager/<hash>/` 的合成包里执行 `dart pub upgrade` 解析插件依赖，这需要能访问 pub；解析失败时 CLI 会打印 `An error occurred while executing an analyzer plugin ...` 并跳过插件继续分析。
 - 规则同时由自身测试（`packages/foxy_lint/test/`，官方 `analyzer_testing` 框架）端到端保证。
-- 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 8 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。极少数合法例外在目标代码行就地使用 `// ignore: foxy_lint/<rule>` 并附英文原因说明。
+- 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 7 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。极少数合法例外在目标代码行就地使用 `// ignore: foxy_lint/<rule>` 并附英文原因说明。
 
 已启用的 45 条原子规则：
 
@@ -153,7 +152,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - **活动日志**：编辑入口按一次用户操作收集记录变更。在事务中锁定更新前的记录，写入后读回并比较实际变化的列。提交后经 `EventBus` 发布 `EntityWrittenEvent`，由 `ActivityLogListener` 尽力落库。`foxy.activity_log.details` 保存 JSON 文本，包括记录的完整主键与字段旧值、新值。没有实际变化的更新跳过日志。
 - **事务**：跨表用例用 `DatabaseTransaction.execute()`（`lib/infrastructure/database/database_transaction.dart`）；嵌套调用经 zone marker **合并**为同一事务（laconic_mysql 每次 `transaction()` 都新开连接，嵌套会独立提交）。Repository 从不协调事务。
 - **本地化**：`RepositoryMixin.localeEnabled` 控制 zhCN JOIN 开关；`@FoxyBriefField.text` 标记 locale 展示名列；DBC 宽表用 `DbcLocaleRepositoryMixin` + `DbcLocaleFields`（16 语言）。页面层 `FoxyLocalePicker` 的委托统一登记在 `FoxyLocalePickerDelegates`（由 lint `locale_picker_use_central_delegates` 守护）。
-- **游戏语义知识**（flags、enums、动态参数定义）集中在 `foxy_game_definition`；应用的 DBC schema 与数据库表映射、locale 字段注册集中在 `foxy/lib/constant/`，不得散落在页面里。
+- **游戏语义知识**（flags、enums、动态参数定义）集中在 `foxy_game`（`definition.dart`）；应用的 DBC schema 与数据库表映射、locale 字段注册集中在 `foxy/lib/constant/`，不得散落在页面里。
 
 ## 8. 测试
 
@@ -166,8 +165,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
   - 助手核心测试（`packages/foxy_agent/test/`）：通过公开入口及协议单测验证 Responses 流式协议、只读工具、统计与引用展开，使用纯 Dart 的 `dart test` 运行。
   - Lint 规则测试（`packages/foxy_lint/test/`）：通过 `analyzer_testing` 框架验证全部自定义规则与 YAML 注释语言约束，使用 `dart test -j 1` 运行。
   - 组件测试（`packages/foxy_widget/test/`）：使用公开入口测试组件、图片缓存与显示；内部 BLP 解码器在同包测试中直接导入，BLP/PNG fixture 随包放置。应用工作流测试保留自身所需的 fixture。
-  - 游戏文件测试（`packages/foxy_game_file/test/`）：通过公开入口测试 DBC 读写与文件校验、MPQ 打包读取和图标提取，使用纯 Dart 的 `dart test` 运行。
-  - 游戏定义测试（`packages/foxy_game_definition/test/`）：通过公开入口验证枚举、标志位、参数定义和标签展开，使用纯 Dart 的 `dart test` 运行。
+  - 游戏定义与资产测试（`packages/foxy_game/test/`）：`test/definition/` 验证枚举、标志位、参数定义和标签展开，`test/asset/` 测试 DBC 读写与文件校验、MPQ 打包读取和图标提取，使用纯 Dart 的 `dart test` 运行。
   - 集成测试（`test/integration/`，标签 `integration`）：对真实 MySQL 跑应用启动链路与仓储读写。
 - 集成测试默认跳过（见 `dart_test.yaml`），普通 `flutter test` 不需要数据库；本地用 `flutter test --tags integration --run-skipped -j 1` 运行，DBC 用例还需 `FOXY_TEST_MYSQL_ALLOW_DBC_WRITE=1`。必须串行（`-j 1`），且绝不能指向 `foxy` schema 有意义的库。
 - 新增注解 / 生成器**必须**加生成器测试（`packages/foxy_generator/test/`，`dart test` 纯 Dart 运行）。

@@ -6,7 +6,7 @@ import 'package:foxy/infrastructure/logging/logger_util.dart';
 import 'package:foxy/repository/disable_repository.dart';
 import 'package:foxy/view_model/form/field_controller.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
-import 'package:foxy_game_definition/foxy_game_definition.dart';
+import 'package:foxy_game/definition.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 

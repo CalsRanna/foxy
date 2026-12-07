@@ -5,7 +5,7 @@ import 'package:foxy/page/gossip_menu/gossip_menu_option_form_fields.dart';
 import 'package:foxy/view_model/gossip_menu_option_linked_list_view_model.dart';
 import 'package:foxy/widget/dialog/dialog_util.dart';
 import 'package:foxy/widget/dialog/foxy_form_dialog.dart';
-import 'package:foxy_game_definition/foxy_game_definition.dart';
+import 'package:foxy_game/definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';

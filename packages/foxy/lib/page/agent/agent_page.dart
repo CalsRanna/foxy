@@ -184,10 +184,10 @@ class _AgentPageState extends State<AgentPage> {
                     ),
                   ],
                 ),
-                // Hero decorative emblem is intentionally larger than UI icons.
-                // ignore: foxy_lint/use_foxy_icon_size
                 child: Icon(
                   LucideIcons.astroid,
+                  // Hero decorative emblem is intentionally larger than UI icons.
+                  // ignore: foxy_lint/use_foxy_icon_size
                   size: 24,
                   color: colors.primary,
                 ),

@@ -3,7 +3,7 @@ import 'package:foxy/entity/achievement_reward_entity.dart';
 import 'package:foxy/entity/achievement_reward_locale_entity.dart';
 import 'package:foxy/page/achievement/achievement_detail_page.dart';
 import 'package:foxy/page/skill_line/skill_line_detail_page.dart';
-import 'package:foxy_game_definition/foxy_game_definition.dart';
+import 'package:foxy_game/definition.dart';
 
 void main() {
   test('AchievementRewardEntity serializes all 8 AzerothCore columns', () {

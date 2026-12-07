@@ -10,7 +10,7 @@ import 'package:foxy/infrastructure/dbc/dbc_sync_util.dart';
 import 'package:foxy/infrastructure/mpq/mpq_export_worker.dart';
 import 'package:foxy/repository/dbc_export_registry.dart';
 import 'package:foxy/use_case/combined/combined_export_use_case.dart';
-import 'package:foxy_game_file/foxy_game_file.dart';
+import 'package:foxy_game/asset.dart';
 import 'package:path/path.dart' as p;
 
 /// End-to-end tests of the combined DBC+MPQ export: a real [DbcSyncUtil]

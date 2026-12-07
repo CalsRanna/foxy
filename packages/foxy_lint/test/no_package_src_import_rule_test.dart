@@ -31,18 +31,24 @@ class NoPackageSrcImportExternalTest extends AnalysisRuleTest {
   void test_publicEntrypoint_doesNotReport() async {
     await assertDiagnostics(
       r'''
+import 'package:foxy_game/asset.dart';
+import 'package:foxy_game/definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 ''',
-      [error(_uriDoesNotExist(), 7, 38)],
+      [
+        error(_uriDoesNotExist(), 7, 30),
+        error(_uriDoesNotExist(), 46, 35),
+        error(_uriDoesNotExist(), 90, 38),
+      ],
     );
   }
 
   void test_srcExport_reports() async {
     await assertDiagnostics(
       r'''
-export 'package:foxy_game_file/src/dbc.dart';
+export 'package:foxy_game/src/asset/dbc.dart';
 ''',
-      [lint(0, 45), error(_uriDoesNotExist(), 7, 37)],
+      [lint(0, 46), error(_uriDoesNotExist(), 7, 38)],
     );
   }
 
@@ -70,9 +76,9 @@ class NoPackageSrcImportSamePackageTest extends AnalysisRuleTest {
   void test_otherPackageSrcImport_reports() async {
     await assertDiagnostics(
       r'''
-import 'package:foxy_game_file/src/dbc.dart';
+import 'package:foxy_game/src/asset/dbc.dart';
 ''',
-      [lint(0, 45), error(_uriDoesNotExist(), 7, 37)],
+      [lint(0, 46), error(_uriDoesNotExist(), 7, 38)],
     );
   }
 

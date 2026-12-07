@@ -1,6 +1,6 @@
 import 'package:foxy/constant/game_object_agent_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
-import 'package:foxy_game_definition/foxy_game_definition.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'game_object_template_entity.g.dart';
 

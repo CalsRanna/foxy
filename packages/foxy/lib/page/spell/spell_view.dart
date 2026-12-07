@@ -11,7 +11,7 @@ import 'package:foxy/widget/picker/foxy_entity_picker.dart';
 import 'package:foxy/widget/picker/foxy_enum_picker.dart';
 import 'package:foxy/widget/picker/foxy_flag_picker.dart';
 import 'package:foxy/widget/picker/locale/foxy_locale_picker.dart';
-import 'package:foxy_game_definition/foxy_game_definition.dart';
+import 'package:foxy_game/definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:signals/signals_flutter.dart';
 

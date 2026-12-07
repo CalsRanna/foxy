@@ -2,7 +2,7 @@ import 'package:foxy/entity/player_create_info_skill_entity.dart';
 import 'package:foxy/infrastructure/database/mysql_error_util.dart';
 import 'package:foxy/repository/repository_mixin.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
-import 'package:foxy_game_definition/foxy_game_definition.dart';
+import 'package:foxy_game/definition.dart';
 import 'package:laconic/laconic.dart';
 
 part 'player_create_info_skill_repository.g.dart';

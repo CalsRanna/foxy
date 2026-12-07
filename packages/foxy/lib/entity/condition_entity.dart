@@ -1,6 +1,6 @@
 import 'package:foxy/constant/condition_agent_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
-import 'package:foxy_game_definition/foxy_game_definition.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'condition_entity.g.dart';
 

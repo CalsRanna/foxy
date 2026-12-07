@@ -8,8 +8,8 @@ environment:
 resolution: workspace
 
 dependencies:
-  foxy_game_definition:
-    path: ../foxy_game_definition
+  foxy_game:
+    path: ../foxy_game
   meta: ^1.17.0
 
 dev_dependencies:
