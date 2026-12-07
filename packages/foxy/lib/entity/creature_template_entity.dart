@@ -23,12 +23,27 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFullField('DamageModifier')
   final double damageModifier;
 
+  @FoxyFieldMeaning.reference(
+    '难度生物1',
+    table: 'creature_template',
+    column: 'entry',
+  )
   @FoxyFullField('difficulty_entry_1')
   final int difficultyEntry1;
 
+  @FoxyFieldMeaning.reference(
+    '难度生物2',
+    table: 'creature_template',
+    column: 'entry',
+  )
   @FoxyFullField('difficulty_entry_2')
   final int difficultyEntry2;
 
+  @FoxyFieldMeaning.reference(
+    '难度生物3',
+    table: 'creature_template',
+    column: 'entry',
+  )
   @FoxyFullField('difficulty_entry_3')
   final int difficultyEntry3;
 
@@ -56,6 +71,11 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFullField('ExperienceModifier')
   final double experienceModifier;
 
+  @FoxyFieldMeaning.reference(
+    '阵营模板',
+    table: 'foxy.dbc_faction_template',
+    column: 'ID',
+  )
   @FoxyFullField('faction')
   final int faction;
 
@@ -70,6 +90,7 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFullField('flags_extra')
   final int flagsExtra;
 
+  @FoxyFieldMeaning.reference('对话菜单', table: 'gossip_menu', column: 'MenuID')
   @FoxyFullField('gossip_menu_id')
   final int gossipMenuId;
 
@@ -101,7 +122,7 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFieldMeaning.reference(
     '生物掉落模板',
     table: 'creature_loot_template',
-    column: 'entry',
+    column: 'Entry',
   )
   @FoxyFullField('lootid')
   final int lootId;
@@ -143,7 +164,7 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFieldMeaning.reference(
     '偷窃掉落模板',
     table: 'pickpocketing_loot_template',
-    column: 'entry',
+    column: 'Entry',
   )
   @FoxyFullField('pickpocketloot')
   final int pickpocketLoot;
@@ -170,7 +191,7 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFieldMeaning.reference(
     '剥皮掉落模板',
     table: 'skinning_loot_template',
-    column: 'entry',
+    column: 'Entry',
   )
   @FoxyFullField('skinloot')
   final int skinLoot;

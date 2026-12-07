@@ -1,3 +1,4 @@
+import 'package:foxy/constant/loot_agent_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 
 part 'fishing_loot_template_entity.g.dart';
@@ -16,10 +17,20 @@ class FishingLootTemplateEntity with _FishingLootTemplateEntityMixin {
   final int entry;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.conditional(
+    '掉落物品或引用槽位',
+    dependsOn: ['reference'],
+    branches: LootAgentFieldSemantics.item,
+  )
   @FoxyFullField('Item', key: true)
   final int item;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '引用掉落模板',
+    table: 'reference_loot_template',
+    column: 'Entry',
+  )
   @FoxyFullField('Reference')
   final int reference;
 

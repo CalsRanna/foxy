@@ -55,12 +55,17 @@ final class ColumnSemanticCondition {
   const ColumnSemanticCondition.lessThan(this.column, this.value)
     : operator = FilterOperator.lessThan;
 
+  const ColumnSemanticCondition.greaterThan(this.column, this.value)
+    : operator = FilterOperator.greaterThan;
+
   bool matches(Map<String, Object?> context) {
     if (!context.containsKey(column)) return true;
     final actual = context[column];
-    return operator == FilterOperator.equals
-        ? actual == value
-        : actual is num && actual < value;
+    return switch (operator) {
+      FilterOperator.equals => actual == value,
+      FilterOperator.lessThan => actual is num && actual < value,
+      FilterOperator.greaterThan => actual is num && actual > value,
+    };
   }
 
   Map<String, Object?> toJson() => {
@@ -269,7 +274,8 @@ final class ColumnSemantics {
 /// Comparison used by a conditional semantic branch.
 enum FilterOperator {
   equals('equals'),
-  lessThan('lessThan');
+  lessThan('lessThan'),
+  greaterThan('greaterThan');
 
   /// Name used in tool output.
   final String wireName;

@@ -65,11 +65,11 @@ final class DescribeReferencesTool extends AgentTool {
           final branchReference = branch.semantics.reference;
           if (branchReference == null) continue;
           final target = catalog.find(branchReference.table);
-          if (target == null ||
-              target.findColumn(branchReference.column) == null) {
+          final targetColumn = target?.findColumn(branchReference.column);
+          if (target == null || targetColumn == null) {
             continue;
           }
-          if (!seen.add((target.qualifiedName, branchReference.column))) {
+          if (!seen.add((target.qualifiedName, targetColumn.name))) {
             continue;
           }
           _addEdge(
@@ -103,7 +103,8 @@ final class DescribeReferencesTool extends AgentTool {
     List<String> dependsOn = const [],
   }) {
     final target = catalog.find(reference.table);
-    if (target == null || target.findColumn(reference.column) == null) {
+    final targetColumn = target?.findColumn(reference.column);
+    if (target == null || targetColumn == null) {
       return;
     }
     if (source != table && target != table) return;
@@ -111,7 +112,7 @@ final class DescribeReferencesTool extends AgentTool {
       'sourceTable': source.qualifiedName,
       'sourceColumn': column.name,
       'targetTable': target.qualifiedName,
-      'targetColumn': reference.column,
+      'targetColumn': targetColumn.name,
       if (conditional) 'conditional': true,
       if (conditional && dependsOn.isNotEmpty) 'dependsOn': dependsOn,
     };

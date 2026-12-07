@@ -563,6 +563,11 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'creature_loot_template': {
+      'Item': ColumnSemantics.conditional(
+        label: '掉落物品或引用槽位',
+        dependsOn: ['Reference'],
+        branches: LootAgentFieldSemantics.item,
+      ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
         flags: [
@@ -578,6 +583,13 @@ abstract final class AgentFieldSemantics {
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+      ),
+      'Reference': ColumnSemantics.reference(
+        label: '引用掉落模板',
+        reference: ColumnReference(
+          table: 'reference_loot_template',
+          column: 'Entry',
+        ),
       ),
     },
     'creature_model_info': {
@@ -703,6 +715,18 @@ abstract final class AgentFieldSemantics {
         label: '自动回复生命',
         values: {0: '否', 1: '是'},
       ),
+      'difficulty_entry_1': ColumnSemantics.reference(
+        label: '难度生物1',
+        reference: ColumnReference(table: 'creature_template', column: 'entry'),
+      ),
+      'difficulty_entry_2': ColumnSemantics.reference(
+        label: '难度生物2',
+        reference: ColumnReference(table: 'creature_template', column: 'entry'),
+      ),
+      'difficulty_entry_3': ColumnSemantics.reference(
+        label: '难度生物3',
+        reference: ColumnReference(table: 'creature_template', column: 'entry'),
+      ),
       'dmgschool': ColumnSemantics.enumValues(
         label: '伤害学派',
         values: {0: '物理', 1: '神圣', 2: '火焰', 3: '自然', 4: '冰霜', 5: '暗影', 6: '奥术'},
@@ -723,6 +747,13 @@ abstract final class AgentFieldSemantics {
       'exp': ColumnSemantics.enumValues(
         label: '属性资料片',
         values: {0: '经典旧世', 1: '燃烧的远征', 2: '巫妖王之怒'},
+      ),
+      'faction': ColumnSemantics.reference(
+        label: '阵营模板',
+        reference: ColumnReference(
+          table: 'foxy.dbc_faction_template',
+          column: 'ID',
+        ),
       ),
       'family': ColumnSemantics.enumValues(
         label: '生物科',
@@ -807,11 +838,15 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 2147483648, label: '强制完全重置'),
         ],
       ),
+      'gossip_menu_id': ColumnSemantics.reference(
+        label: '对话菜单',
+        reference: ColumnReference(table: 'gossip_menu', column: 'MenuID'),
+      ),
       'lootid': ColumnSemantics.reference(
         label: '生物掉落模板',
         reference: ColumnReference(
           table: 'creature_loot_template',
-          column: 'entry',
+          column: 'Entry',
         ),
       ),
       'npcflag': ColumnSemantics.flags(
@@ -850,7 +885,7 @@ abstract final class AgentFieldSemantics {
         label: '偷窃掉落模板',
         reference: ColumnReference(
           table: 'pickpocketing_loot_template',
-          column: 'entry',
+          column: 'Entry',
         ),
       ),
       'rank': ColumnSemantics.enumValues(
@@ -861,7 +896,7 @@ abstract final class AgentFieldSemantics {
         label: '剥皮掉落模板',
         reference: ColumnReference(
           table: 'skinning_loot_template',
-          column: 'entry',
+          column: 'Entry',
         ),
       ),
       'type': ColumnSemantics.enumValues(
@@ -1132,6 +1167,11 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'disenchant_loot_template': {
+      'Item': ColumnSemantics.conditional(
+        label: '掉落物品或引用槽位',
+        dependsOn: ['Reference'],
+        branches: LootAgentFieldSemantics.item,
+      ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
         flags: [
@@ -1147,6 +1187,13 @@ abstract final class AgentFieldSemantics {
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+      ),
+      'Reference': ColumnSemantics.reference(
+        label: '引用掉落模板',
+        reference: ColumnReference(
+          table: 'reference_loot_template',
+          column: 'Entry',
+        ),
       ),
     },
     'fishing_loot_template': {
@@ -1154,6 +1201,11 @@ abstract final class AgentFieldSemantics {
         label: '区域',
         reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
       ),
+      'Item': ColumnSemantics.conditional(
+        label: '掉落物品或引用槽位',
+        dependsOn: ['Reference'],
+        branches: LootAgentFieldSemantics.item,
+      ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
         flags: [
@@ -1169,6 +1221,13 @@ abstract final class AgentFieldSemantics {
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+      ),
+      'Reference': ColumnSemantics.reference(
+        label: '引用掉落模板',
+        reference: ColumnReference(
+          table: 'reference_loot_template',
+          column: 'Entry',
+        ),
       ),
     },
     'foxy.dbc_achievement': {
@@ -3805,6 +3864,11 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'gameobject_loot_template': {
+      'Item': ColumnSemantics.conditional(
+        label: '掉落物品或引用槽位',
+        dependsOn: ['Reference'],
+        branches: LootAgentFieldSemantics.item,
+      ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
         flags: [
@@ -3820,6 +3884,13 @@ abstract final class AgentFieldSemantics {
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+      ),
+      'Reference': ColumnSemantics.reference(
+        label: '引用掉落模板',
+        reference: ColumnReference(
+          table: 'reference_loot_template',
+          column: 'Entry',
+        ),
       ),
     },
     'gameobject_questender': {
@@ -4135,6 +4206,11 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'item_loot_template': {
+      'Item': ColumnSemantics.conditional(
+        label: '掉落物品或引用槽位',
+        dependsOn: ['Reference'],
+        branches: LootAgentFieldSemantics.item,
+      ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
         flags: [
@@ -4592,6 +4668,11 @@ abstract final class AgentFieldSemantics {
           column: 'ID',
         ),
       ),
+      'Item': ColumnSemantics.conditional(
+        label: '掉落物品或引用槽位',
+        dependsOn: ['Reference'],
+        branches: LootAgentFieldSemantics.item,
+      ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
         flags: [
@@ -4607,9 +4688,21 @@ abstract final class AgentFieldSemantics {
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+      ),
+      'Reference': ColumnSemantics.reference(
+        label: '引用掉落模板',
+        reference: ColumnReference(
+          table: 'reference_loot_template',
+          column: 'Entry',
+        ),
       ),
     },
     'milling_loot_template': {
+      'Item': ColumnSemantics.conditional(
+        label: '掉落物品或引用槽位',
+        dependsOn: ['Reference'],
+        branches: LootAgentFieldSemantics.item,
+      ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
         flags: [
@@ -4625,6 +4718,13 @@ abstract final class AgentFieldSemantics {
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+      ),
+      'Reference': ColumnSemantics.reference(
+        label: '引用掉落模板',
+        reference: ColumnReference(
+          table: 'reference_loot_template',
+          column: 'Entry',
+        ),
       ),
     },
     'npc_text': {
@@ -5057,6 +5157,11 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'pickpocketing_loot_template': {
+      'Item': ColumnSemantics.conditional(
+        label: '掉落物品或引用槽位',
+        dependsOn: ['Reference'],
+        branches: LootAgentFieldSemantics.item,
+      ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
         flags: [
@@ -5072,6 +5177,13 @@ abstract final class AgentFieldSemantics {
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+      ),
+      'Reference': ColumnSemantics.reference(
+        label: '引用掉落模板',
+        reference: ColumnReference(
+          table: 'reference_loot_template',
+          column: 'Entry',
+        ),
       ),
     },
     'playercreateinfo': {
@@ -5319,6 +5431,11 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'prospecting_loot_template': {
+      'Item': ColumnSemantics.conditional(
+        label: '掉落物品或引用槽位',
+        dependsOn: ['Reference'],
+        branches: LootAgentFieldSemantics.item,
+      ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
         flags: [
@@ -5334,6 +5451,13 @@ abstract final class AgentFieldSemantics {
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+      ),
+      'Reference': ColumnSemantics.reference(
+        label: '引用掉落模板',
+        reference: ColumnReference(
+          table: 'reference_loot_template',
+          column: 'Entry',
+        ),
       ),
     },
     'quest_details': {
@@ -5502,6 +5626,11 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'reference_loot_template': {
+      'Item': ColumnSemantics.conditional(
+        label: '掉落物品或引用槽位',
+        dependsOn: ['Reference'],
+        branches: LootAgentFieldSemantics.item,
+      ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
         flags: [
@@ -5527,6 +5656,11 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'skinning_loot_template': {
+      'Item': ColumnSemantics.conditional(
+        label: '掉落物品或引用槽位',
+        dependsOn: ['Reference'],
+        branches: LootAgentFieldSemantics.item,
+      ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
         flags: [
@@ -5542,6 +5676,13 @@ abstract final class AgentFieldSemantics {
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+      ),
+      'Reference': ColumnSemantics.reference(
+        label: '引用掉落模板',
+        reference: ColumnReference(
+          table: 'reference_loot_template',
+          column: 'Entry',
+        ),
       ),
     },
     'smart_scripts': {
@@ -6143,6 +6284,11 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'spell_loot_template': {
+      'Item': ColumnSemantics.conditional(
+        label: '掉落物品或引用槽位',
+        dependsOn: ['Reference'],
+        branches: LootAgentFieldSemantics.item,
+      ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
         flags: [
@@ -6158,6 +6304,13 @@ abstract final class AgentFieldSemantics {
       'QuestRequired': ColumnSemantics.enumValues(
         label: '需要任务',
         values: {0: '否', 1: '是'},
+      ),
+      'Reference': ColumnSemantics.reference(
+        label: '引用掉落模板',
+        reference: ColumnReference(
+          table: 'reference_loot_template',
+          column: 'Entry',
+        ),
       ),
     },
     'spell_proc': {

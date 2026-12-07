@@ -217,7 +217,9 @@ final class ServerTimeTool extends AgentTool {
   String get description =>
       'Read the connected MySQL server clock: localTime, utcTime, '
       'sessionTimeZone, utcOffsetSeconds and unixTimestamp (seconds). '
-      'Use before calculating relative date or time filters.';
+      'Use before calculating relative date or time filters. Note that '
+      'utcOffsetSeconds reflects the current instant only; handle historical '
+      'or future DST windows separately when applicable.';
 
   @override
   Map<String, Object?> get inputSchema => const {

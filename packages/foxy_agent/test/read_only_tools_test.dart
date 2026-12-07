@@ -310,6 +310,107 @@ void main() {
     },
   );
 
+  test('describe_references resolves target column case-insensitively and emits canonical column name', () async {
+    const catalog = TableCatalog([
+      TableInfo(
+        name: 'creature_template',
+        columns: [
+          ColumnInfo(
+            name: 'lootid',
+            type: 'int',
+            semantics: ColumnSemantics.reference(
+              label: '击杀掉落',
+              reference: ColumnReference(
+                table: 'creature_loot_template',
+                column: 'entry',
+              ),
+            ),
+          ),
+        ],
+      ),
+      TableInfo(
+        name: 'creature_loot_template',
+        columns: [ColumnInfo(name: 'Entry', type: 'int', primaryKey: true)],
+      ),
+    ]);
+    final tool = DescribeReferencesTool(catalog);
+
+    final creatureRefs = _asMap(
+      await tool.call({'table': 'creature_template'}),
+    );
+    expect(creatureRefs['outgoing'], [
+      {
+        'sourceTable': 'creature_template',
+        'sourceColumn': 'lootid',
+        'targetTable': 'creature_loot_template',
+        'targetColumn': 'Entry',
+      },
+    ]);
+
+    final lootRefs = _asMap(
+      await tool.call({'table': 'creature_loot_template'}),
+    );
+    expect(lootRefs['incoming'], [
+      {
+        'sourceTable': 'creature_template',
+        'sourceColumn': 'lootid',
+        'targetTable': 'creature_loot_template',
+        'targetColumn': 'Entry',
+      },
+    ]);
+  });
+
+  test(
+    'describe_field_values evaluates greaterThan conditional branches',
+    () async {
+      final catalog = TableCatalog([
+        TableInfo(
+          name: 'creature_loot_template',
+          columns: [
+            const ColumnInfo(name: 'Reference', type: 'int'),
+            ColumnInfo(
+              name: 'Item',
+              type: 'int',
+              semantics: ColumnSemantics.conditional(
+                label: '掉落物品或引用槽位',
+                dependsOn: const ['Reference'],
+                branches: (deps) => [
+                  ColumnSemanticBranch(
+                    label: '直接掉落',
+                    when: [ColumnSemanticCondition.equals(deps.single, 0)],
+                    semantics: const ColumnSemantics.reference(
+                      label: '物品',
+                      reference: ColumnReference(
+                        table: 'item_template',
+                        column: 'entry',
+                      ),
+                    ),
+                  ),
+                  ColumnSemanticBranch(
+                    label: '引用槽位',
+                    when: [ColumnSemanticCondition.greaterThan(deps.single, 0)],
+                    semantics: const ColumnSemantics.number(label: '槽位标识'),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ]);
+      final tool = DescribeFieldValuesTool(catalog);
+
+      final refRow = _asMap(
+        await tool.call({
+          'table': 'creature_loot_template',
+          'column': 'Item',
+          'context': {'Reference': 10001},
+        }),
+      );
+      final semantics = _asMap(refRow['semantics']);
+      expect(_asMap(semantics['branch'])['label'], '引用槽位');
+    },
+  );
+
   test('server_time returns the data source clock', () async {
     final source = _FakeDataSource([]);
     expect(await ServerTimeTool(source).call({}), {

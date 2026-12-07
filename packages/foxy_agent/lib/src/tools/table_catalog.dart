@@ -100,13 +100,21 @@ final class TableInfo {
   String get qualifiedName => database.isEmpty ? name : '$database.$name';
 
   /// The column named [name], or `null` when it is unknown.
+  ///
+  /// Matches exact case first, then falls back to case-insensitive matching
+  /// (matching MySQL's case-insensitive column identifiers).
   ColumnInfo? findColumn(String name) {
+    ColumnInfo? caseInsensitiveMatch;
+    final lower = name.toLowerCase();
     for (final column in columns) {
       if (column.name == name) {
         return column;
       }
+      if (caseInsensitiveMatch == null && column.name.toLowerCase() == lower) {
+        caseInsensitiveMatch = column;
+      }
     }
-    return null;
+    return caseInsensitiveMatch;
   }
 
   Map<String, Object?> toJson() => {
