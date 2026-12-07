@@ -25,6 +25,18 @@ void main() {
       expect(questMask, QuestFlags.questFlagsAllowedMask);
       expect(specialMask, QuestFlags.questSpecialFlagsAllowedMask);
       expect(specialMask & 0x3E00, 0);
+      expect(
+        QuestFlags.questFlagOptions
+            .firstWhere((item) => item.value == 0x00000002)
+            .label,
+        isNot(contains('未使用')),
+      );
+      expect(
+        QuestFlags.questFlagOptions
+            .firstWhere((item) => item.value == 0x00000100)
+            .label,
+        isNot(contains('未使用')),
+      );
     },
   );
 }

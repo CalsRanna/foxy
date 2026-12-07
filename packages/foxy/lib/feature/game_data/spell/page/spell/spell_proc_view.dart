@@ -191,7 +191,19 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                             ),
                           ),
                         ),
-                        const Expanded(child: SizedBox()),
+                        Expanded(
+                          child: FoxyFormItem(
+                            label: '禁用效果掩码',
+                            child: FoxyFlagPicker(
+                              controller:
+                                  viewModel.disableEffectsMaskController,
+                              flags:
+                                  SpellFlags.spellProcDisableEffectsMaskOptions,
+                              title: '禁用效果掩码',
+                              placeholder: 'DisableEffectsMask',
+                            ),
+                          ),
+                        ),
                         const Expanded(child: SizedBox()),
                         const Expanded(child: SizedBox()),
                       ],

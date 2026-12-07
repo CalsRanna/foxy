@@ -21,14 +21,14 @@ abstract final class QuestFlags {
   /// AzerothCore `QuestFlags` for the 3.3.5a client.
   static const questFlagOptions = [
     FlagItem(0x00000001, '保持存活（未使用）'),
-    FlagItem(0x00000002, '队伍接受（未使用）'),
+    FlagItem(0x00000002, '队伍接受'),
     FlagItem(0x00000004, '探索（未使用）'),
     FlagItem(0x00000008, '可共享'),
     FlagItem(0x00000010, '有条件（未使用）'),
     FlagItem(0x00000020, '隐藏奖励 POI（未使用）'),
     FlagItem(0x00000040, '团队（未使用）'),
     FlagItem(0x00000080, 'TBC（未使用）'),
-    FlagItem(0x00000100, '满级经验不转金币（未使用）'),
+    FlagItem(0x00000100, '满级经验不转金币'),
     FlagItem(0x00000200, '隐藏奖励'),
     FlagItem(0x00000400, '追踪任务'),
     FlagItem(0x00000800, '废弃声望（未使用）'),

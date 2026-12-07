@@ -43,6 +43,8 @@ void main() {
     expect(PlayerCreateInfoConstants.classBit(11), 1024);
     expect(PlayerCreateInfoConstants.playerCreatePlayableRaceMask, 1791);
     expect(PlayerCreateInfoConstants.playerCreatePlayableClassMask, 1535);
+    expect(PlayerCreateInfoConstants.playerCreateItemRaceOptions[0], '全部种族');
+    expect(PlayerCreateInfoConstants.playerCreateItemClassOptions[0], '全部职业');
   });
 
   test('Action types contain only Player ActionButtonType values', () {

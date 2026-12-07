@@ -69,6 +69,14 @@ abstract final class DisableAgentFieldSemantics {
             column: 'entry',
           ),
         ),
+        9 => const ColumnSemantics.reference(
+          label: '游戏事件 ID',
+          reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
+        ),
+        10 => const ColumnSemantics.reference(
+          label: '物品 Entry',
+          reference: ColumnReference(table: 'item_template', column: 'entry'),
+        ),
         _ => const ColumnSemantics.number(label: '目标 ID'),
       };
 }

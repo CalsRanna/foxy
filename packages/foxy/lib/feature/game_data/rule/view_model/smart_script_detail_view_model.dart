@@ -38,6 +38,7 @@ class SmartScriptDetailViewModel
   final selectedSourceType = signal(0);
   final selectedEventType = signal(0);
   final selectedActionType = signal(0);
+  final selectedActionParam2 = signal(0);
   final selectedTargetType = signal(0);
 
   bool _listenersWired = false;
@@ -48,6 +49,7 @@ class SmartScriptDetailViewModel
       sourceTypeController.removeListener(_onSourceTypeChange);
       eventTypeController.removeListener(_onEventTypeChange);
       actionTypeController.removeListener(_onActionTypeChange);
+      actionParam2Controller.removeListener(_onActionParam2Change);
       targetTypeController.removeListener(_onTargetTypeChange);
       _listenersWired = false;
     }
@@ -66,6 +68,7 @@ class SmartScriptDetailViewModel
       sourceTypeController.addListener(_onSourceTypeChange);
       eventTypeController.addListener(_onEventTypeChange);
       actionTypeController.addListener(_onActionTypeChange);
+      actionParam2Controller.addListener(_onActionParam2Change);
       targetTypeController.addListener(_onTargetTypeChange);
       _listenersWired = true;
     }
@@ -109,6 +112,17 @@ class SmartScriptDetailViewModel
     _refreshParamEditors();
   }
 
+  void _onActionParam2Change() {
+    try {
+      final value = actionParam2Controller.collect();
+      if (selectedActionParam2.value == value) return;
+      selectedActionParam2.value = value;
+      _refreshActionEditors();
+    } on FormatException {
+      return;
+    }
+  }
+
   void _onActionTypeChange() {
     selectedActionType.value = actionTypeController.collect();
     _refreshActionEditors();
@@ -132,8 +146,14 @@ class SmartScriptDetailViewModel
   }
 
   void _refreshActionEditors() {
+    try {
+      selectedActionParam2.value = actionParam2Controller.collect();
+    } on FormatException {
+      // Keep the last valid param2 while typing in numeric actions.
+    }
     final config = SmartScriptConstants.actionParameterConfig(
       selectedActionType.value,
+      param2: selectedActionParam2.value,
     );
     actionParam1Controller.configure(config.param1.editor);
     actionParam2Controller.configure(config.param2.editor);

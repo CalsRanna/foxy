@@ -49,6 +49,19 @@ void main() {
     expect(ItemEnums.itemInventoryTypeOptions[19], '战袍');
     expect(ItemEnums.itemSheathOptions.keys.toSet(), {0, 1, 2, 3, 4, 5, 6, 7});
     expect(ItemEnums.itemSheathOptions[7], contains('拳套'));
+    expect(ItemConstants.itemClasses[5], '施法材料');
+    expect(ItemEnums.itemClassOptions[5], '施法材料');
+    expect(ItemConstants.itemSubclasses[6][1], '弩箭-弃用');
+    expect(
+      ItemConstants.itemSubclassOptions(16).keys.toSet(),
+      equals({1, 2, 3, 4, 5, 6, 7, 8, 9, 11}),
+    );
+    expect(
+      ItemFlags.itemFlagsCustomOptions
+          .firstWhere((item) => item.value == 4)
+          .label,
+      '遵循队伍/需求优先拾取规则',
+    );
   });
 }
 

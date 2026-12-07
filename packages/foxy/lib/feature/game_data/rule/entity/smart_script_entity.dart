@@ -101,7 +101,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
 
   @FoxyFieldMeaning.conditional(
     '动作参数 1',
-    dependsOn: ['actionType'],
+    dependsOn: ['actionType', 'actionParam2'],
     branches: SmartScriptAgentFieldSemantics.actionParam1,
   )
   @FoxyFullField('action_param1')

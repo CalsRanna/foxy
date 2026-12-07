@@ -163,6 +163,7 @@ abstract final class CreatureFlags {
     FlagItem(0x01, '地面'), // Ground
     FlagItem(0x02, '水中'), // Water
     FlagItem(0x04, '飞行'), // Flying
+    FlagItem(0x08, '定身'), // Root
   ];
 
   /// Extra-flag options

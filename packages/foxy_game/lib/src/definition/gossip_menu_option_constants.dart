@@ -15,7 +15,7 @@ abstract final class GossipMenuOptionConstants {
     9: '泰坦语',
     10: '萨拉斯语',
     11: '龙语',
-    12: '卡利姆多语',
+    12: '元素语（上古语）',
     13: '侏儒语',
     14: '巨魔语',
     33: '亡灵语',

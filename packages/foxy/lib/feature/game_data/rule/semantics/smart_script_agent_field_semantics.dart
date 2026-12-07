@@ -5,8 +5,48 @@ import 'package:foxy_game/definition.dart';
 /// Adapts `SmartScriptConstants` dynamic event/action/target parameter specs
 /// to conditional agent semantics.
 abstract final class SmartScriptAgentFieldSemantics {
-  static List<ColumnSemanticBranch> actionParam1(List<String> dependsOn) =>
-      _actionParam(dependsOn.single, 1);
+  static List<ColumnSemanticBranch> actionParam1(List<String> dependsOn) {
+    final typeColumn = dependsOn[0];
+    final param2Column = dependsOn[1];
+    final branches = <ColumnSemanticBranch>[];
+    for (final entry in SmartScriptConstants.actionTypes.entries) {
+      if (entry.key == 18 || entry.key == 19) {
+        for (final param2 in const [0, 1]) {
+          branches.add(
+            ColumnSemanticBranch(
+              label:
+                  '${entry.value} (${param2 == 0 ? 'UNIT_FIELD_FLAGS' : 'UNIT_FIELD_FLAGS_2'})',
+              when: [
+                ColumnSemanticCondition.equals(typeColumn, entry.key),
+                ColumnSemanticCondition.equals(param2Column, param2),
+              ],
+              semantics: IntegerFieldSemantics.fromSpec(
+                SmartScriptConstants.actionParameterConfig(
+                  entry.key,
+                  param2: param2,
+                ).param1,
+                resolveReference: _resolveReference,
+                isUnused: SmartScriptConstants.isUnused,
+              ),
+            ),
+          );
+        }
+        continue;
+      }
+      branches.add(
+        ColumnSemanticBranch(
+          label: entry.value,
+          when: [ColumnSemanticCondition.equals(typeColumn, entry.key)],
+          semantics: IntegerFieldSemantics.fromSpec(
+            SmartScriptConstants.actionParameterConfig(entry.key).param1,
+            resolveReference: _resolveReference,
+            isUnused: SmartScriptConstants.isUnused,
+          ),
+        ),
+      );
+    }
+    return branches;
+  }
 
   static List<ColumnSemanticBranch> actionParam2(List<String> dependsOn) =>
       _actionParam(dependsOn.single, 2);

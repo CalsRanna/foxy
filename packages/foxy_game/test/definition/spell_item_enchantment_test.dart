@@ -29,6 +29,18 @@ void main() {
     );
     expect(
       SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
+      containsPair(41, '法术治疗加成'),
+    );
+    expect(
+      SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
+      containsPair(42, '法术伤害加成'),
+    );
+    expect(
+      SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
+      containsPair(45, '法术强度'),
+    );
+    expect(
+      SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
       containsPair(48, '格挡值'),
     );
     expect(

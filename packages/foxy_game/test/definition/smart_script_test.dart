@@ -41,7 +41,7 @@ void main() {
     expect(SmartScriptConstants.targetTypes.keys.toSet(), {
       for (var value = 0; value <= 29; value++)
         if (value != 27) value,
-      for (var value = 201; value <= 206; value++) value,
+      for (var value = 201; value <= 207; value++) value,
     });
   });
 
@@ -129,6 +129,40 @@ void main() {
     expect(
       SmartScriptConstants.eventParameterConfig(32).param5.label,
       '生命百分比阈值',
+    );
+    expect(
+      SmartScriptConstants.actionParameterConfig(18, param2: 0).param1,
+      isA<IntegerFlagsFieldSpec<SmartParameterReference>>().having(
+        (spec) => spec.flags,
+        'flags',
+        CreatureFlags.unitFlagOptions,
+      ),
+    );
+    expect(
+      SmartScriptConstants.actionParameterConfig(18, param2: 1).param1,
+      isA<IntegerFlagsFieldSpec<SmartParameterReference>>().having(
+        (spec) => spec.flags,
+        'flags',
+        CreatureFlags.unitFlag2Options,
+      ),
+    );
+    expect(
+      SmartScriptConstants.actionParameterConfig(132).param2.label,
+      '删除重生计时',
+    );
+    expect(SmartScriptConstants.actionParameterConfig(132).param3.label, '未使用');
+    expect(
+      SmartScriptConstants.actionParameterConfig(86).param3.label,
+      '施法者目标类型',
+    );
+    expect(SmartScriptConstants.targetParameterConfig(29).param1.label, '座位编号');
+    expect(
+      SmartScriptConstants.targetParameterConfig(207).param1,
+      isA<IntegerEnumFieldSpec<SmartParameterReference>>().having(
+        (spec) => spec.options,
+        'options',
+        equals({1: '生物', 2: '游戏对象'}),
+      ),
     );
   });
 }

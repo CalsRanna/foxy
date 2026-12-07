@@ -88,6 +88,13 @@ abstract final class SpellFlags {
     FlagItem(0x00000100, '不可由物品施法触发'),
   ];
 
+  /// Disabled spell-effect index bitmask (`spell_proc.DisableEffectsMask`).
+  static const spellProcDisableEffectsMaskOptions = [
+    FlagItem(0x01, '禁用效果 0'),
+    FlagItem(0x02, '禁用效果 1'),
+    FlagItem(0x04, '禁用效果 2'),
+  ];
+
   /// Enchantment proc attribute mask (SpellMgr.h EnchantProcAttributes)
   static const enchantProcAttributeMaskOptions = [
     FlagItem(0x00000001, '光环独占'),
@@ -254,7 +261,7 @@ abstract final class SpellFlags {
     FlagItem(0x00000100, '仅部落'),
     FlagItem(0x00000200, '仅联盟'),
     FlagItem(0x00000400, '驱散移除次数'),
-    FlagItem(0x00000800, '可造成打断'),
+    FlagItem(0x00000800, '仅打断非玩家施法'),
     FlagItem(0x00001000, '可造成沉默'),
     FlagItem(0x00002000, 'UI不显示不可打断'),
     FlagItem(0x00004000, '重新召唤时重新施放'),
@@ -281,7 +288,7 @@ abstract final class SpellFlags {
   static const spellAttr6Options = [
     FlagItem(0x00000001, '不显示冷却', '客户端'),
     FlagItem(0x00000002, '竞技场不重置冷却'),
-    FlagItem(0x00000004, '不是攻击'),
+    FlagItem(0x00000004, '忽略阻止施法的施法者光环'),
     FlagItem(0x00000008, '可协助免疫PC'),
     FlagItem(0x00000010, '忽略时间速率修正'),
     FlagItem(0x00000020, '不消耗Proc次数'),
@@ -292,7 +299,7 @@ abstract final class SpellFlags {
     FlagItem(0x00000400, '不记录光环'),
     FlagItem(0x00000800, '团本不可用'),
     FlagItem(0x00001000, '载具上可用'),
-    FlagItem(0x00002000, '无视相位'),
+    FlagItem(0x00002000, '可目标隐形单位'),
     FlagItem(0x00004000, 'AI主远程攻击'),
     FlagItem(0x00008000, '不退条'),
     FlagItem(0x00010000, '无跳跃路径'),
@@ -316,7 +323,7 @@ abstract final class SpellFlags {
   /// AttributesExE (SpellAttr5)
   static const spellAttr5Options = [
     FlagItem(0x00000001, '引导中可行动'),
-    FlagItem(0x00000002, '光环激活时无材料消耗'),
+    FlagItem(0x00000002, '竞技场准备阶段免材料'),
     FlagItem(0x00000004, '进入竞技场移除'),
     FlagItem(0x00000008, '昏迷时可用'),
     FlagItem(0x00000010, '触发引导'),
@@ -355,7 +362,7 @@ abstract final class SpellFlags {
     FlagItem(0x00000002, '仅自身施放触发'),
     FlagItem(0x00000004, '离线时光环过期'),
     FlagItem(0x00000008, '无助益威胁'),
-    FlagItem(0x00000010, '无害威胁'),
+    FlagItem(0x00000010, '无有害威胁'),
     FlagItem(0x00000020, '允许客户端目标选择'),
     FlagItem(0x00000040, '不可被偷取'),
     FlagItem(0x00000080, '施法中也可施放'),

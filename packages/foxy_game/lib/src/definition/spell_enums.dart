@@ -85,6 +85,7 @@ abstract final class SpellEnums {
     26: '每分钟触发',
     27: '数值倍率',
     28: '驱散抵抗几率',
+    29: '暴击伤害加成2',
     30: '失败退还消耗',
   };
 
@@ -156,8 +157,9 @@ abstract final class SpellEnums {
   };
 
   /// Targets implicit-target options (source: SharedDefines.h enum Targets,
-  /// 1-110)
+  /// 0-110)
   static const spellImplicitTargetOptions = {
+    0: '无',
     1: '施法者',
     2: '附近敌人',
     3: '附近友方',
@@ -642,7 +644,7 @@ abstract final class SpellEnums {
     167: '修改远程攻击强度百分比',
     168: '修改对特定造成伤害',
     169: '修改对特定暴击百分比',
-    170: '侦测护甲',
+    170: '侦测爱情',
     171: '修改速度(不叠加)',
     172: '修改坐骑速度(不叠加)',
     173: '旧版允许冠军法术',
@@ -860,6 +862,7 @@ abstract final class SpellEnums {
     16: '致命毒药',
     17: '激怒',
     18: '流血',
+    19: '未知19',
     22: '未知22',
     23: '生命高于75%',
   };

@@ -169,13 +169,13 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
             ),
           ],
         ),
-        FoxyDialog.sectionTitle(context, '事件与计时'),
+        FoxyDialog.sectionTitle(context, '附加条件与计时'),
         Row(
           spacing: FoxySpacing.sm,
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '开始事件',
+                label: '附加条件 1 类型',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.startEventController,
                   placeholder: 'Start_event',
@@ -184,7 +184,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '开始资源',
+                label: '附加条件 1 值',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.startAssetController,
                   placeholder: 'Start_asset',
@@ -199,7 +199,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '失败事件',
+                label: '附加条件 2 类型',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.failEventController,
                   placeholder: 'Fail_event',
@@ -208,7 +208,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '失败资源',
+                label: '附加条件 2 值',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.failAssetController,
                   placeholder: 'Fail_asset',
@@ -223,7 +223,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '计时事件',
+                label: '计时触发类型',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.timerStartEventController,
                   placeholder: 'Timer_start_event',
@@ -232,7 +232,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '计时资源',
+                label: '计时触发源 ID',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.timerAssetIdController,
                   placeholder: 'Timer_asset_ID',

@@ -13,7 +13,7 @@ class PlayerCreateInfoItemEntity with _PlayerCreateInfoItemEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
     '种族',
-    values: PlayerCreateInfoConstants.playerRaceOptions,
+    values: PlayerCreateInfoConstants.playerCreateItemRaceOptions,
   )
   @FoxyFullField('race', key: true)
   final int race;
@@ -21,7 +21,7 @@ class PlayerCreateInfoItemEntity with _PlayerCreateInfoItemEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.enumValues(
     '职业',
-    values: PlayerCreateInfoConstants.playerClassOptions,
+    values: PlayerCreateInfoConstants.playerCreateItemClassOptions,
   )
   @FoxyFullField('class', key: true)
   final int class_;
@@ -61,9 +61,11 @@ extension BriefPlayerCreateInfoItemEntityLabel
     on BriefPlayerCreateInfoItemEntity {
   /// Class label, with the numeric value as a fallback.
   String get classLabel =>
-      PlayerCreateInfoConstants.playerClassOptions[class_] ?? class_.toString();
+      PlayerCreateInfoConstants.playerCreateItemClassOptions[class_] ??
+      class_.toString();
 
   /// Race label, with the numeric value as a fallback.
   String get raceLabel =>
-      PlayerCreateInfoConstants.playerRaceOptions[race] ?? race.toString();
+      PlayerCreateInfoConstants.playerCreateItemRaceOptions[race] ??
+      race.toString();
 }

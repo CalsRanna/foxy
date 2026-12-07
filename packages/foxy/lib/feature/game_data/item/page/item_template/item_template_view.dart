@@ -30,14 +30,10 @@ class ItemTemplateView extends StatelessWidget {
   const ItemTemplateView({super.key, required this.viewModel});
 
   // Get subclass options based on selected class
-  Map<int, String> get _currentSubclassOptions {
-    final classId = viewModel.classNameController.collect();
-    if (classId < 0 || classId >= ItemConstants.itemSubclasses.length) {
-      return {};
-    }
-    final subclasses = ItemConstants.itemSubclasses[classId];
-    return subclasses.asMap().map((k, v) => MapEntry(k, v));
-  }
+  Map<int, String> get _currentSubclassOptions =>
+      ItemConstants.itemSubclassOptions(
+        viewModel.classNameController.collect(),
+      );
 
   @override
   Widget build(BuildContext context) {

@@ -20,6 +20,7 @@ part 'spell_proc_linked_detail_view_model.g.dart';
     'spellPhaseMask',
     'hitMask',
     'attributesMask',
+    'disableEffectsMask',
   },
 )
 class SpellProcLinkedDetailViewModel

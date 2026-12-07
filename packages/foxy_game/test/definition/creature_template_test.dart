@@ -144,6 +144,7 @@ void main() {
           .label,
       '嘲讽',
     );
+    expect(_valuesOf(CreatureFlags.inhabitTypeOptions), {1, 2, 4, 8});
   });
 }
 

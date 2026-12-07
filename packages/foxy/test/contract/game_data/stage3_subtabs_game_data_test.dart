@@ -5,7 +5,7 @@ import 'package:foxy/feature/game_data/spell/entity/spell_proc_entity.dart';
 import 'package:foxy/feature/game_data/spell/page/spell_item_enchantment/spell_item_enchantment_detail_page.dart';
 
 void main() {
-  test('SpellProcEntity serializes all 15 AzerothCore spell_proc columns', () {
+  test('SpellProcEntity serializes all 16 AzerothCore spell_proc columns', () {
     expect(const SpellProcEntity().toJson().keys.toSet(), {
       'SpellId',
       'SchoolMask',
@@ -18,6 +18,7 @@ void main() {
       'SpellPhaseMask',
       'HitMask',
       'AttributesMask',
+      'DisableEffectsMask',
       'ProcsPerMinute',
       'Chance',
       'Cooldown',

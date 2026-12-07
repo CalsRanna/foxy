@@ -225,6 +225,7 @@ abstract final class SmartScriptConstants {
     204: 'SUMMONED_CREATURES',
     205: 'INSTANCE_STORAGE',
     206: 'FORMATION',
+    207: 'SHARED_OWNER_ENTITIES',
   };
   static const targetRoleFlagItems = <FlagItem>[
     FlagItem(0x1, 'TANKS'),
@@ -590,7 +591,10 @@ abstract final class SmartScriptConstants {
     241: 'SUMMON_GAMEOBJECT_GROUP',
     242: 'INC_DATA',
   };
-  static SmartParameterGroupConfig actionParameterConfig(int type) {
+  static SmartParameterGroupConfig actionParameterConfig(
+    int type, {
+    int param2 = 0,
+  }) {
     switch (type) {
       case 1:
         return _g(
@@ -733,10 +737,15 @@ abstract final class SmartScriptConstants {
       case 19:
         return _g(
           IntegerFlagsFieldSpec(
-            'UnitFlags',
-            flags: CreatureFlags.unitFlagOptions,
+            param2 == 0 ? 'UnitFlags' : 'UnitFlags2',
+            flags: param2 == 0
+                ? CreatureFlags.unitFlagOptions
+                : CreatureFlags.unitFlag2Options,
           ),
-          IntegerNumberFieldSpec('字段索引'),
+          IntegerEnumFieldSpec(
+            '标志字段',
+            options: const {0: 'UNIT_FIELD_FLAGS', 1: 'UNIT_FIELD_FLAGS_2'},
+          ),
         );
       case 20:
         return _g(
@@ -1075,7 +1084,7 @@ abstract final class SmartScriptConstants {
             flags: SmartScriptConstants.smartCastFlagItems,
           ),
           IntegerEnumFieldSpec(
-            '施法目标类型',
+            '施法者目标类型',
             options: SmartScriptConstants.targetTypes,
           ),
           IntegerNumberFieldSpec('施法参数 1'),
@@ -1238,7 +1247,6 @@ abstract final class SmartScriptConstants {
           IntegerNumberFieldSpec('最大定时 ID'),
         );
       case 131:
-      case 132:
         return _g(
           IntegerNumberFieldSpec('SpawnGroup ID'),
           IntegerEnumFieldSpec(
@@ -1247,6 +1255,14 @@ abstract final class SmartScriptConstants {
           ),
           IntegerEnumFieldSpec(
             '强制',
+            options: SmartScriptConstants.smartBooleanOptions,
+          ),
+        );
+      case 132:
+        return _g(
+          IntegerNumberFieldSpec('SpawnGroup ID'),
+          IntegerEnumFieldSpec(
+            '删除重生计时',
             options: SmartScriptConstants.smartBooleanOptions,
           ),
         );
@@ -1925,7 +1941,7 @@ abstract final class SmartScriptConstants {
           ),
           IntegerNumberFieldSpec('最小距离'),
         ),
-        29 => _g(IntegerNumberFieldSpec('座位掩码')),
+        29 => _g(IntegerNumberFieldSpec('座位编号')),
         201 => _g(
           IntegerReferenceFieldSpec(
             '法术 ID',
@@ -1980,6 +1996,11 @@ abstract final class SmartScriptConstants {
             '排除自身',
             options: SmartScriptConstants.smartBooleanOptions,
           ),
+        ),
+        207 => _g(
+          IntegerEnumFieldSpec('实体类型', options: const {1: '生物', 2: '游戏对象'}),
+          IntegerNumberFieldSpec('条目 ID'),
+          IntegerNumberFieldSpec('最大距离'),
         ),
         _ => _none,
       };

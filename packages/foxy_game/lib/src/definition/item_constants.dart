@@ -78,11 +78,11 @@ abstract final class ItemConstants {
       '魔印', // Sigil
     ],
     // 5: Reagent
-    ['药剂'], // Reagent
+    ['施法材料'], // Reagent
     // 6: Projectile
     [
       '魔杖-弃用', // Wand
-      '闪电-弃用', // Bolt
+      '弩箭-弃用', // Bolt
       '箭', // Arrow
       '子弹', // Bullet
       '投掷-弃用', // Thrown
@@ -206,7 +206,7 @@ abstract final class ItemConstants {
     '武器', // Weapon
     '珠宝', // Gem
     '护甲', // Armor
-    '药剂', // Reagent
+    '施法材料', // Reagent
     '弹药', // Ammo
     '贸易品', // Trade Goods
     '通用-弃用', // Generic
@@ -219,6 +219,24 @@ abstract final class ItemConstants {
     '杂项', // Miscellaneous
     '雕文', // Glyph
   ];
+
+  /// Valid `item_template.subclass` options for [itemClass].
+  ///
+  /// Excludes the unused placeholder slots `0` and `10` for `ITEM_CLASS_GLYPH`
+  /// (`ItemTemplate.h::ItemSubclassGlyph` only defines `1..9, 11`).
+  static Map<int, String> itemSubclassOptions(int itemClass) {
+    if (itemClass < 0 || itemClass >= itemSubclasses.length) {
+      return const {};
+    }
+    final list = itemSubclasses[itemClass];
+    if (itemClass == 16) {
+      return {
+        for (var i = 0; i < list.length; i++)
+          if (i != 0 && i != 10) i: list[i],
+      };
+    }
+    return list.asMap();
+  }
 }
 
 // Source: AzerothCore SharedDefines.h, ItemDefines.h

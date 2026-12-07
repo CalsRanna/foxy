@@ -1,6 +1,15 @@
 import 'package:foxy_game/src/definition/flag_item.dart';
 
 abstract final class PlayerCreateInfoConstants {
+  /// `playercreateinfo_item.race` options (0 expands to all playable races).
+  static const playerCreateItemRaceOptions = {0: '全部种族', ...playerRaceOptions};
+
+  /// `playercreateinfo_item.class` options (0 expands to all playable classes).
+  static const playerCreateItemClassOptions = {
+    0: '全部职业',
+    ...playerClassOptions,
+  };
+
   /// `playercreateinfo.race` uses ChrRaces.dbc IDs accepted by ObjectMgr.
   static const playerRaceOptions = {
     1: '人类',

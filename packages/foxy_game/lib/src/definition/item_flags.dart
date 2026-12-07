@@ -79,7 +79,7 @@ abstract final class ItemFlags {
   static const itemFlagsCustomOptions = [
     FlagItem(1, '玩家下线也计时'), // Duration Real Time
     FlagItem(2, '掉落时不检测任务状态'), // Ignore Quest Status
-    FlagItem(4, '点贪婪前遵守掉落规则'), // No Loot Animation
+    FlagItem(4, '遵循队伍/需求优先拾取规则'), // ITEM_FLAGS_CU_FOLLOW_LOOT_RULES
   ];
 
   /// Item Flags options

@@ -85,6 +85,7 @@ mixin _SpellProcEntityMixin {
       self.spellPhaseMask,
       self.hitMask,
       self.attributesMask,
+      self.disableEffectsMask,
       self.procsPerMinute,
       self.chance,
       self.cooldown,
@@ -109,6 +110,7 @@ mixin _SpellProcEntityMixin {
             self.spellPhaseMask == other.spellPhaseMask &&
             self.hitMask == other.hitMask &&
             self.attributesMask == other.attributesMask &&
+            self.disableEffectsMask == other.disableEffectsMask &&
             self.procsPerMinute == other.procsPerMinute &&
             self.chance == other.chance &&
             self.cooldown == other.cooldown &&
@@ -127,6 +129,7 @@ mixin _SpellProcEntityMixin {
     int? spellPhaseMask,
     int? hitMask,
     int? attributesMask,
+    int? disableEffectsMask,
     double? procsPerMinute,
     double? chance,
     int? cooldown,
@@ -145,6 +148,7 @@ mixin _SpellProcEntityMixin {
       spellPhaseMask: spellPhaseMask ?? self.spellPhaseMask,
       hitMask: hitMask ?? self.hitMask,
       attributesMask: attributesMask ?? self.attributesMask,
+      disableEffectsMask: disableEffectsMask ?? self.disableEffectsMask,
       procsPerMinute: procsPerMinute ?? self.procsPerMinute,
       chance: chance ?? self.chance,
       cooldown: cooldown ?? self.cooldown,
@@ -166,6 +170,7 @@ mixin _SpellProcEntityMixin {
       'SpellPhaseMask': self.spellPhaseMask,
       'HitMask': self.hitMask,
       'AttributesMask': self.attributesMask,
+      'DisableEffectsMask': self.disableEffectsMask,
       'ProcsPerMinute': self.procsPerMinute,
       'Chance': self.chance,
       'Cooldown': self.cooldown,
@@ -188,6 +193,7 @@ mixin _SpellProcEntityMixin {
         'spellPhaseMask: ${self.spellPhaseMask}, '
         'hitMask: ${self.hitMask}, '
         'attributesMask: ${self.attributesMask}, '
+        'disableEffectsMask: ${self.disableEffectsMask}, '
         'procsPerMinute: ${self.procsPerMinute}, '
         'chance: ${self.chance}, '
         'cooldown: ${self.cooldown}, '
@@ -252,6 +258,11 @@ mixin _SpellProcEntityMixin {
           : json['AttributesMask'] == false
           ? 0
           : (json['AttributesMask'] as num?)?.toInt() ?? 0,
+      disableEffectsMask: json['DisableEffectsMask'] == true
+          ? 1
+          : json['DisableEffectsMask'] == false
+          ? 0
+          : (json['DisableEffectsMask'] as num?)?.toInt() ?? 0,
       procsPerMinute: (json['ProcsPerMinute'] as num?)?.toDouble() ?? 0.0,
       chance: (json['Chance'] as num?)?.toDouble() ?? 0.0,
       cooldown: json['Cooldown'] == true

@@ -54,6 +54,13 @@ class SpellProcEntity with _SpellProcEntityMixin {
   @FoxyFullField('AttributesMask')
   final int attributesMask;
 
+  @FoxyFieldMeaning.flags(
+    '禁用效果掩码',
+    flags: SpellFlags.spellProcDisableEffectsMaskOptions,
+  )
+  @FoxyFullField('DisableEffectsMask')
+  final int disableEffectsMask;
+
   @FoxyBriefField()
   @FoxyFullField('ProcsPerMinute')
   final double procsPerMinute;
@@ -82,6 +89,7 @@ class SpellProcEntity with _SpellProcEntityMixin {
     this.spellPhaseMask = 0,
     this.hitMask = 0,
     this.attributesMask = 0,
+    this.disableEffectsMask = 0,
     this.procsPerMinute = 0,
     this.chance = 0,
     this.cooldown = 0,

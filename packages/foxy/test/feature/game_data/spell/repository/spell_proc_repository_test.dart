@@ -120,7 +120,11 @@ class _SpellProcDriver extends Fake implements DatabaseDriver {
     final lower = sql.toLowerCase();
     if (lower.startsWith('insert into') && lower.contains('spell_proc')) {
       final spellId = params.first! as int;
-      procs[spellId] = {'SpellId': spellId, 'Chance': params[12]};
+      procs[spellId] = {
+        'SpellId': spellId,
+        'DisableEffectsMask': params[11],
+        'Chance': params[13],
+      };
       return;
     }
     throw UnimplementedError('Unexpected statement: $sql ($params)');

@@ -3,8 +3,20 @@ import 'package:test/test.dart';
 
 void main() {
   group('DisableConstants', () {
-    test('sourceTypes cover AzerothCore DisableType 0..8', () {
-      expect(DisableConstants.sourceTypes.keys, [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+    test('sourceTypes cover AzerothCore DisableType 0..10', () {
+      expect(DisableConstants.sourceTypes.keys, [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+      ]);
       expect(DisableConstants.sourceTypes[7], contains('GO_LOS'));
     });
 
@@ -19,6 +31,12 @@ void main() {
         0x40,
       ]);
       expect(DisableConstants.flagsForSourceType(2).map((f) => f.value), [
+        0x01,
+        0x02,
+        0x04,
+        0x08,
+      ]);
+      expect(DisableConstants.flagsForSourceType(8).map((f) => f.value), [
         0x01,
         0x02,
         0x04,

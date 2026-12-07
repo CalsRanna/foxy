@@ -39,6 +39,7 @@ class SmartScriptView extends StatelessWidget {
           );
           final actionConfig = SmartScriptConstants.actionParameterConfig(
             viewModel.selectedActionType.value,
+            param2: viewModel.selectedActionParam2.value,
           );
           final targetConfig = SmartScriptConstants.targetParameterConfig(
             viewModel.selectedTargetType.value,

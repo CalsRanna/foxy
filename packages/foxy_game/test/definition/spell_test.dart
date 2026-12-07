@@ -90,6 +90,20 @@ void main() {
         SkillLineConstants.skillAcquireMethodOptions,
         equals({0: '普通学习', 1: '随技能等级习得', 2: '习得技能时自动学会'}),
       );
+      expect(SpellEnums.spellImplicitTargetOptions[0], '无');
+      expect(SpellEnums.spellModOpOptions[29], isNotNull);
+      expect(SpellEnums.auraStateTypeOptions[19], isNotNull);
+      expect(SpellEnums.spellAuraTypeOptions[170], '侦测爱情');
+      expect(
+        SpellFlags.spellProcDisableEffectsMaskOptions.map((item) => item.value),
+        orderedEquals([0x01, 0x02, 0x04]),
+      );
+      expect(
+        SpellFlags.spellAttr6Options
+            .firstWhere((item) => item.value == 0x00002000)
+            .label,
+        '可目标隐形单位',
+      );
     },
   );
 }

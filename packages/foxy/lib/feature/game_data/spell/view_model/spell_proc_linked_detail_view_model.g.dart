@@ -43,6 +43,9 @@ mixin _SpellProcLinkedDetailViewModelMixin on FieldControllerMixin {
   late final attributesMaskController = registerController(
     FlagFieldController(),
   );
+  late final disableEffectsMaskController = registerController(
+    FlagFieldController(),
+  );
   late final procsPerMinuteController = registerController(
     DoubleFieldController(),
   );
@@ -64,6 +67,7 @@ mixin _SpellProcLinkedDetailViewModelMixin on FieldControllerMixin {
     spellPhaseMaskController.init(spellProc.spellPhaseMask);
     hitMaskController.init(spellProc.hitMask);
     attributesMaskController.init(spellProc.attributesMask);
+    disableEffectsMaskController.init(spellProc.disableEffectsMask);
     procsPerMinuteController.init(spellProc.procsPerMinute);
     chanceController.init(spellProc.chance);
     cooldownController.init(spellProc.cooldown);
@@ -84,6 +88,7 @@ mixin _SpellProcLinkedDetailViewModelMixin on FieldControllerMixin {
       spellPhaseMask: spellPhaseMaskController.collect(),
       hitMask: hitMaskController.collect(),
       attributesMask: attributesMaskController.collect(),
+      disableEffectsMask: disableEffectsMaskController.collect(),
       procsPerMinute: procsPerMinuteController.collect(),
       chance: chanceController.collect(),
       cooldown: cooldownController.collect(),

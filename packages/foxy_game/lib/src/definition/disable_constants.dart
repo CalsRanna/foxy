@@ -16,6 +16,8 @@ abstract final class DisableConstants {
     6: 'VMAP',
     7: '游戏对象视线（GO_LOS）',
     8: '随机副本（LFG 地图）',
+    9: '游戏事件',
+    10: '掉落物品',
   };
 
   /// Bitmask options for `disables.flags` when `sourceType == 0` (Spell).
@@ -50,7 +52,7 @@ abstract final class DisableConstants {
   static List<FlagItem> flagsForSourceType(int sourceType) =>
       switch (sourceType) {
         0 => spellFlagOptions,
-        2 => mapFlagOptions,
+        2 || 8 => mapFlagOptions,
         6 => vmapFlagOptions,
         _ => const [],
       };

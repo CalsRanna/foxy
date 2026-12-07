@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/quest/picker/quest_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/reference/picker/reference_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/rule/view_model/disable_detail_view_model.dart';
@@ -150,6 +151,16 @@ class DisableView extends StatelessWidget {
         controller: viewModel.entryController,
         placeholder: 'entry',
       ),
+      9 => FoxyEntityPicker(
+        delegate: WorldEntityPickerDelegates.gameEvent,
+        controller: viewModel.entryController,
+        placeholder: 'entry',
+      ),
+      10 => FoxyEntityPicker(
+        delegate: ItemEntityPickerDelegates.itemTemplate,
+        controller: viewModel.entryController,
+        placeholder: 'entry',
+      ),
       _ => FoxyNumberInput<int>(
         controller: viewModel.entryController,
         placeholder: 'entry',
@@ -165,6 +176,8 @@ class DisableView extends StatelessWidget {
     4 => '成就条件 ID',
     5 => '户外 PVP ID',
     7 => '游戏对象 Entry',
+    9 => '游戏事件 ID',
+    10 => '物品 Entry',
     _ => '目标 ID',
   };
 

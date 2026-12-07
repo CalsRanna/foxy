@@ -196,7 +196,8 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
                     child: FoxyEnumPicker<int>(
                       title: '种族',
                       controller: viewModel.raceController,
-                      options: PlayerCreateInfoConstants.playerRaceOptions,
+                      options:
+                          PlayerCreateInfoConstants.playerCreateItemRaceOptions,
                       placeholder: 'race',
                     ),
                   ),
@@ -207,7 +208,8 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
                     child: FoxyEnumPicker<int>(
                       title: '职业',
                       controller: viewModel.classController,
-                      options: PlayerCreateInfoConstants.playerClassOptions,
+                      options: PlayerCreateInfoConstants
+                          .playerCreateItemClassOptions,
                       placeholder: 'class',
                     ),
                   ),

@@ -17,7 +17,7 @@ abstract final class ItemAgentFieldSemantics {
           when: [ColumnSemanticCondition.equals(classColumn, classId)],
           semantics: ColumnSemantics.enumValues(
             label: '${ItemConstants.itemClasses[classId]}子类别',
-            values: ItemConstants.itemSubclasses[classId].asMap(),
+            values: ItemConstants.itemSubclassOptions(classId),
           ),
         ),
     ];
