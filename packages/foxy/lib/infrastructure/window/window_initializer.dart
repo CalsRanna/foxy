@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -9,6 +10,7 @@ import 'package:window_manager/window_manager.dart';
 class WindowInitializer with WindowListener {
   static const _defaultWidth = 1296.0;
   static const _defaultHeight = 783.0;
+  static const _firstFrameTimeout = Duration(milliseconds: 500);
 
   static WindowInitializer? _instance;
 
@@ -41,18 +43,25 @@ class WindowInitializer with WindowListener {
       windowButtonVisibility: false,
     );
 
-    windowManager.waitUntilReadyToShow(options, () async {
-      await windowManager.show();
-      await windowManager.focus();
-    });
-
-    windowManager.addListener(this);
+    await windowManager.waitUntilReadyToShow(options);
   }
 
   Future<void> _saveWindowSize(Size size) async {
     final instance = SharedPreferencesUtil.instance;
     await instance.setWindowWidth(size.width);
     await instance.setWindowHeight(size.height);
+  }
+
+  Future<void> _showWhenReady() async {
+    final firstFrame = Completer<void>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!firstFrame.isCompleted) firstFrame.complete();
+    });
+    await firstFrame.future.timeout(_firstFrameTimeout, onTimeout: () {});
+
+    await windowManager.show();
+    await windowManager.focus();
+    windowManager.addListener(this);
   }
 
   static Future<void> ensureInitialized() async {
@@ -67,5 +76,11 @@ class WindowInitializer with WindowListener {
     if (kIsWeb) return;
     if (Platform.isAndroid || Platform.isFuchsia || Platform.isIOS) return;
     await windowManager.setOpacity(1);
+  }
+
+  static Future<void> showWhenReady() async {
+    if (kIsWeb) return;
+    if (Platform.isAndroid || Platform.isFuchsia || Platform.isIOS) return;
+    await _instance?._showWhenReady();
   }
 }

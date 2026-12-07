@@ -1,5 +1,6 @@
 import Cocoa
 import FlutterMacOS
+import window_manager
 
 class MainFlutterWindow: NSWindow {
   private var systemFontsChannel: FlutterMethodChannel?
@@ -8,7 +9,7 @@ class MainFlutterWindow: NSWindow {
     let flutterViewController = FlutterViewController()
     let windowFrame = self.frame
     self.contentViewController = flutterViewController
-    self.setFrame(windowFrame, display: true)
+    self.setFrame(windowFrame, display: false)
 
     RegisterGeneratedPlugins(registry: flutterViewController)
     registerSystemFontsChannel(
@@ -16,6 +17,14 @@ class MainFlutterWindow: NSWindow {
     )
 
     super.awakeFromNib()
+  }
+
+  override public func order(
+    _ place: NSWindow.OrderingMode,
+    relativeTo otherWin: Int
+  ) {
+    super.order(place, relativeTo: otherWin)
+    hiddenWindowAtLaunch()
   }
 
   private func registerSystemFontsChannel(

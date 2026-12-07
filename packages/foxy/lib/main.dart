@@ -31,12 +31,13 @@ void main() async {
     );
     return true;
   };
-  await WindowInitializer.ensureInitialized();
   DI.ensureInitialized();
   SignalsObserver.instance = null;
   UpdateSwapper.cleanupStaleTemp();
   await GetIt.instance.get<FoxyStateViewModel>().loadPreferences(
     GetIt.instance.get<ConfigUtil>(),
   );
+  await WindowInitializer.ensureInitialized();
   runApp(FoxyApp());
+  await WindowInitializer.showWhenReady();
 }
