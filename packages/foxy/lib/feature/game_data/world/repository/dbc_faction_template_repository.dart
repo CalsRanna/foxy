@@ -1,0 +1,91 @@
+import 'package:foxy/feature/game_data/world/entity/dbc_faction_template_entity.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:laconic/laconic.dart';
+
+part 'dbc_faction_template_repository.g.dart';
+
+@FoxyRepository()
+@FoxyFilter.text('id')
+@FoxyFilter.text('faction')
+@FoxyFilter.text('name', column: 'Name_lang_zhCN')
+class DbcFactionTemplateRepository
+    with RepositoryMixin, _DbcFactionTemplateRepositoryMixin {
+  static const _factionTable = 'foxy.dbc_faction';
+
+  @override
+  Future<int> countDbcFactionTemplates({
+    DbcFactionTemplateFilter? filter,
+  }) async {
+    var builder = laconic.table('$_table as dft');
+    if (filter != null && filter.name.isNotEmpty) {
+      builder = _joinFaction(builder);
+    }
+    builder = _applyFilter(builder, filter);
+    return builder.count();
+  }
+
+  @override
+  Future<List<BriefDbcFactionTemplateEntity>> getBriefDbcFactionTemplates({
+    int page = 1,
+    DbcFactionTemplateFilter? filter,
+  }) async {
+    final offset = (page - 1) * kPageSize;
+    var builder = laconic.table('$_table as dft');
+    builder = builder.select([
+      'dft.ID',
+      'dft.Faction',
+      'dft.Flags',
+      'dft.FactionGroup',
+      'dft.FriendGroup',
+      'dft.EnemyGroup',
+      'df.Name_lang_zhCN as factionNameZhCN',
+      'df.Name_lang_enUS as factionNameEnUS',
+    ]);
+    builder = _joinFaction(builder);
+    builder = _applyFilter(builder, filter);
+    builder = builder.orderBy('dft.ID');
+    builder = builder.limit(kPageSize).offset(offset);
+    final results = await builder.get();
+    return results
+        .map((row) => BriefDbcFactionTemplateEntity.fromJson(row.toMap()))
+        .toList();
+  }
+
+  @override
+  Future<List<DbcFactionTemplateEntity>> getDbcFactionTemplates() async {
+    final results = await laconic.table(_table).get();
+    return results
+        .map((row) => DbcFactionTemplateEntity.fromJson(row.toMap()))
+        .toList();
+  }
+
+  @override
+  QueryBuilder _applyFilter(
+    QueryBuilder builder,
+    DbcFactionTemplateFilter? filter,
+  ) {
+    if (filter == null) return builder;
+    if (filter.id.isNotEmpty) {
+      builder = builder.where('dft.ID', int.tryParse(filter.id) ?? 0);
+    }
+    if (filter.faction.isNotEmpty) {
+      builder = builder.where('dft.Faction', int.tryParse(filter.faction) ?? 0);
+    }
+    if (filter.name.isNotEmpty) {
+      builder = builder.whereAny(
+        ['df.Name_lang_zhCN', 'df.Name_lang_enUS'],
+        '%${ParseUtil.escapeLike(filter.name)}%',
+        comparator: 'like',
+      );
+    }
+    return builder;
+  }
+
+  QueryBuilder _joinFaction(QueryBuilder builder) {
+    return builder.leftJoin(
+      '$_factionTable as df',
+      (join) => join.on('dft.Faction', 'df.ID'),
+    );
+  }
+}

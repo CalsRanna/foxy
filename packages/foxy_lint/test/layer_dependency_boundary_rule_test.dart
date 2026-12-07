@@ -14,6 +14,8 @@ void main() {
     defineReflectiveTests(LayerDependencyThemeTest);
     defineReflectiveTests(LayerDependencyPickerDelegateTest);
     defineReflectiveTests(LayerDependencyInfrastructureTest);
+    defineReflectiveTests(LayerDependencyNewZoneSharedTest);
+    defineReflectiveTests(LayerDependencyNewZoneGameDataTest);
   });
 }
 
@@ -157,9 +159,10 @@ import 'package:flutter/widgets.dart';
 }
 
 @reflectiveTest
-class LayerDependencyPickerDelegateTest extends AnalysisRuleTest {
+class LayerDependencyNewZoneGameDataTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'widget/picker/delegate/sample_delegate.dart';
+  String get testFileName =>
+      'feature/game_data/creature/page/creature_template/creature_view.dart';
 
   @override
   void setUp() {
@@ -167,21 +170,91 @@ class LayerDependencyPickerDelegateTest extends AnalysisRuleTest {
     super.setUp();
   }
 
-  void test_repositoryImport_doesNotReport() async {
+  void test_agentImport_reports() async {
     await assertDiagnostics(
       r'''
-import 'package:foxy/repository/foo_repository.dart';
+import 'package:foxy/feature/agent/view_model/agent_view_model.dart';
 ''',
-      [error(_uriDoesNotExist(), 7, 45)],
+      [lint(0, 69), error(_uriDoesNotExist(), 7, 61)],
     );
   }
 
-  void test_useCaseImport_reports() async {
+  void test_allowedPickerImport_doesNotReport() async {
     await assertDiagnostics(
       r'''
-import 'package:foxy/use_case/foo_use_case.dart';
+import 'package:foxy/feature/game_data/creature/picker/creature_entity_picker_delegates.dart';
 ''',
-      [lint(0, 49), error(_uriDoesNotExist(), 7, 41)],
+      [error(_uriDoesNotExist(), 7, 86)],
+    );
+  }
+}
+
+@reflectiveTest
+class LayerDependencyNewZoneSharedTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'shared/ui/dialog/foxy_dialog.dart';
+
+  @override
+  void setUp() {
+    rule = LayerDependencyBoundary();
+    super.setUp();
+  }
+
+  void test_allowedSharedStateImport_doesNotReport() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/shared/state/foxy_state_view_model.dart';
+''',
+      [error(_uriDoesNotExist(), 7, 54)],
+    );
+  }
+
+  void test_featureImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/feature/shell/view_model/update_view_model.dart';
+''',
+      [lint(0, 70), error(_uriDoesNotExist(), 7, 62)],
+    );
+  }
+
+  void test_repositoryImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/feature/game_data/creature/repository/creature_template_repository.dart';
+''',
+      [lint(0, 94), error(_uriDoesNotExist(), 7, 86)],
+    );
+  }
+}
+
+@reflectiveTest
+class LayerDependencyPickerDelegateTest extends AnalysisRuleTest {
+  @override
+  String get testFileName =>
+      'feature/game_data/creature/picker/creature_entity_picker_delegates.dart';
+
+  @override
+  void setUp() {
+    rule = LayerDependencyBoundary();
+    super.setUp();
+  }
+
+  void test_pageImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/feature/game_data/creature/page/creature_template/creature_template_view.dart';
+''',
+      [lint(0, 100), error(_uriDoesNotExist(), 7, 92)],
+    );
+  }
+
+  void test_repositoryImport_doesNotReport() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/feature/game_data/creature/repository/creature_template_repository.dart';
+''',
+      [error(_uriDoesNotExist(), 7, 86)],
     );
   }
 }

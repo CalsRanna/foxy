@@ -22,7 +22,7 @@ library;
 
 import 'dart:io';
 
-import 'package:foxy/infrastructure/update/update_swapper.dart';
+import 'package:foxy/shared/platform/update_swapper.dart';
 import 'package:path/path.dart' as p;
 
 Future<void> main(List<String> args) => UpdaterMain.run(args);

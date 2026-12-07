@@ -3,16 +3,16 @@ targets:
     builders:
       foxy_generator:foxy_entity:
         generate_for:
-          - lib/entity/**_entity.dart
+          - lib/**_entity.dart
       foxy_generator:foxy_feature_catalog:
         generate_for:
-          - lib/router/foxy_feature_catalog.dart
+          - lib/app/catalog/foxy_feature_catalog.dart
       foxy_generator:foxy_repository:
         generate_for:
-          - lib/repository/**_repository.dart
+          - lib/**_repository.dart
       foxy_generator:foxy_view_model:
         generate_for:
-          - lib/view_model/**_view_model.dart
+          - lib/**_view_model.dart
       foxy_generator:foxy_semantics:
         generate_for:
-          - lib/constant/agent_field_semantics.dart
+          - lib/feature/agent/semantics/agent_field_semantics.dart

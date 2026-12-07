@@ -1,0 +1,56 @@
+import 'package:foxy/feature/game_data/quest/entity/quest_request_items_entity.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:laconic/laconic.dart';
+
+part 'quest_request_items_repository.g.dart';
+
+@FoxyRepository()
+class QuestRequestItemsRepository
+    with RepositoryMixin, _QuestRequestItemsRepositoryMixin {
+  Future<int> copyQuestRequestItems(int key) async {
+    final source = await getQuestRequestItems(key);
+    if (source == null) {
+      throw RecordNotFoundException('record not found');
+    }
+    final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
+    return storeQuestRequestItems(copied);
+  }
+
+  Future<int> countQuestRequestItems() {
+    return laconic.table(_table).count();
+  }
+
+  Future<QuestRequestItemsEntity> createQuestRequestItems([int? id]) async {
+    return QuestRequestItemsEntity(
+      id: id ?? await nextMaxPlusOne(_table, 'ID'),
+    );
+  }
+
+  Future<List<BriefQuestRequestItemsEntity>> getBriefQuestRequestItems({
+    int page = 1,
+  }) async {
+    final results = await laconic
+        .table(_table)
+        .select([
+          'ID',
+          'EmoteOnComplete',
+          'EmoteOnIncomplete',
+          'CompletionText',
+        ])
+        .orderBy('ID')
+        .limit(kPageSize)
+        .offset((page - 1) * kPageSize)
+        .get();
+    return results
+        .map((row) => BriefQuestRequestItemsEntity.fromJson(row.toMap()))
+        .toList();
+  }
+
+  Future<List<QuestRequestItemsEntity>> getQuestRequestItemsList() async {
+    final results = await laconic.table(_table).get();
+    return results
+        .map((row) => QuestRequestItemsEntity.fromJson(row.toMap()))
+        .toList();
+  }
+}

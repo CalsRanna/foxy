@@ -94,13 +94,10 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
       _checkFieldsExpression(fieldsArg.argumentExpression);
     }
 
-    // Custom picker dialogs under widget/picker/ that render a FoxyDataTable
-    // inside FoxyDialog must wire their search bar through FoxyDialog.filterBar.
-    final isPickerWidget =
-        path.contains('/lib/widget/picker/') &&
-        !path.contains('/lib/widget/picker/delegate/') &&
-        !path.contains('/lib/widget/picker/locale/');
-    if (isPickerWidget &&
+    // Custom picker dialogs under widget/picker/ or shared/ui/picker/ that
+    // render a FoxyDataTable inside FoxyDialog must wire their search bar
+    // through FoxyDialog.filterBar.
+    if (isPickerWidgetFile(path) &&
         collector.dialogCreations.isNotEmpty &&
         collector.hasDataTable &&
         collector.filterBarCalls.isEmpty) {

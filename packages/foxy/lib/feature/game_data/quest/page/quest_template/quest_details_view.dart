@@ -1,0 +1,214 @@
+import 'package:flutter/material.dart';
+import 'package:foxy/feature/game_data/dialogue/picker/dialogue_entity_picker_delegates.dart';
+import 'package:foxy/feature/game_data/quest/view_model/quest_details_linked_detail_view_model.dart';
+import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
+import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_widget/foxy_widget.dart';
+import 'package:get_it/get_it.dart';
+import 'package:signals/signals_flutter.dart';
+
+/// Quest accept emotes and delays sub-tab (`quest_details`).
+class QuestDetailsView extends StatefulWidget {
+  final int questId;
+
+  const QuestDetailsView({super.key, required this.questId});
+
+  @override
+  State<QuestDetailsView> createState() => _QuestDetailsViewState();
+}
+
+class _QuestDetailsViewState extends State<QuestDetailsView>
+    with DialogErrorState {
+  final viewModel = GetIt.instance.get<QuestDetailsLinkedDetailViewModel>();
+
+  @override
+  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = viewModel;
+    final basicRows = [
+      Row(
+        spacing: FoxySpacing.sm,
+        children: [
+          Expanded(
+            child: FoxyFormItem(
+              label: '编号',
+              child: FoxyNumberInput<int>(
+                controller: vm.idController,
+                placeholder: 'ID',
+              ),
+            ),
+          ),
+          Expanded(
+            child: FoxyFormItem(
+              label: '验证版本',
+              child: FoxyNumberInput<int>(
+                controller: vm.verifiedBuildController,
+                placeholder: 'VerifiedBuild',
+              ),
+            ),
+          ),
+          const Expanded(child: SizedBox()),
+          const Expanded(child: SizedBox()),
+        ],
+      ),
+    ];
+
+    final emoteRows = [
+      Row(
+        spacing: FoxySpacing.sm,
+        children: [
+          Expanded(
+            child: FoxyFormItem(
+              label: '表情 1',
+              child: FoxyEntityPicker(
+                delegate: DialogueEntityPickerDelegates.dbcEmote,
+                controller: vm.emote1Controller,
+                placeholder: 'Emote1',
+              ),
+            ),
+          ),
+          Expanded(
+            child: FoxyFormItem(
+              label: '表情延迟 1',
+              child: FoxyNumberInput<int>(
+                controller: vm.emoteDelay1Controller,
+                placeholder: 'EmoteDelay1',
+              ),
+            ),
+          ),
+          Expanded(
+            child: FoxyFormItem(
+              label: '表情 2',
+              child: FoxyEntityPicker(
+                delegate: DialogueEntityPickerDelegates.dbcEmote,
+                controller: vm.emote2Controller,
+                placeholder: 'Emote2',
+              ),
+            ),
+          ),
+          Expanded(
+            child: FoxyFormItem(
+              label: '表情延迟 2',
+              child: FoxyNumberInput<int>(
+                controller: vm.emoteDelay2Controller,
+                placeholder: 'EmoteDelay2',
+              ),
+            ),
+          ),
+        ],
+      ),
+      Row(
+        spacing: FoxySpacing.sm,
+        children: [
+          Expanded(
+            child: FoxyFormItem(
+              label: '表情 3',
+              child: FoxyEntityPicker(
+                delegate: DialogueEntityPickerDelegates.dbcEmote,
+                controller: vm.emote3Controller,
+                placeholder: 'Emote3',
+              ),
+            ),
+          ),
+          Expanded(
+            child: FoxyFormItem(
+              label: '表情延迟 3',
+              child: FoxyNumberInput<int>(
+                controller: vm.emoteDelay3Controller,
+                placeholder: 'EmoteDelay3',
+              ),
+            ),
+          ),
+          Expanded(
+            child: FoxyFormItem(
+              label: '表情 4',
+              child: FoxyEntityPicker(
+                delegate: DialogueEntityPickerDelegates.dbcEmote,
+                controller: vm.emote4Controller,
+                placeholder: 'Emote4',
+              ),
+            ),
+          ),
+          Expanded(
+            child: FoxyFormItem(
+              label: '表情延迟 4',
+              child: FoxyNumberInput<int>(
+                controller: vm.emoteDelay4Controller,
+                placeholder: 'EmoteDelay4',
+              ),
+            ),
+          ),
+        ],
+      ),
+    ];
+
+    return FoxyDetailFormScope(
+      viewModel: viewModel,
+      loading: viewModel.loading,
+      submitting: viewModel.submitting,
+      errorMessage: viewModel.errorMessage,
+      onSave: _persist,
+      child: SignalBuilder(
+        builder: (_) {
+          viewModel.entity.value;
+          return SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: FoxySpacing.md,
+              children: [
+                FoxyFormSection(title: '基本信息', children: basicRows),
+                FoxyFormSection(title: '接取表情', children: emoteRows),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant QuestDetailsView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.questId != widget.questId) {
+      _initialize();
+    }
+  }
+
+  @override
+  void dispose() {
+    viewModel.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    try {
+      await viewModel.initSignals(linkKey: widget.questId);
+    } catch (error) {
+      if (!mounted) return;
+      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+    }
+  }
+
+  Future<void> _persist() async {
+    try {
+      await viewModel.persist();
+      if (!mounted) return;
+      DialogUtil.instance.success('保存成功');
+    } catch (error) {
+      if (!mounted) return;
+      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
+    }
+  }
+}

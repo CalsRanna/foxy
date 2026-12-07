@@ -1,0 +1,549 @@
+import 'package:foxy/feature/game_data/spell/entity/skill_costs_data_entity.dart';
+import 'package:foxy/feature/game_data/spell/entity/skill_line_category_entity.dart';
+import 'package:foxy/feature/game_data/spell/entity/skill_line_entity.dart';
+import 'package:foxy/feature/game_data/spell/entity/skill_tiers_entity.dart';
+import 'package:foxy/feature/game_data/spell/entity/spell_duration_entity.dart';
+import 'package:foxy/feature/game_data/spell/entity/spell_entity.dart';
+import 'package:foxy/feature/game_data/spell/entity/spell_focus_object_entity.dart';
+import 'package:foxy/feature/game_data/spell/entity/spell_icon_entity.dart';
+import 'package:foxy/feature/game_data/spell/entity/spell_item_enchantment_condition_entity.dart';
+import 'package:foxy/feature/game_data/spell/entity/spell_item_enchantment_entity.dart';
+import 'package:foxy/feature/game_data/spell/entity/spell_range_entity.dart';
+import 'package:foxy/feature/game_data/spell/entity/talent_entity.dart';
+import 'package:foxy/feature/game_data/spell/entity/talent_tab_entity.dart';
+import 'package:foxy/feature/game_data/spell/repository/skill_costs_data_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/skill_line_category_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/skill_line_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/skill_tiers_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/spell_duration_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/spell_focus_object_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/spell_icon_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/spell_item_enchantment_condition_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/spell_item_enchantment_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/spell_range_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/spell_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/talent_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/talent_tab_repository.dart';
+import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_widget/foxy_widget.dart';
+import 'package:get_it/get_it.dart';
+
+/// Entity picker delegates for the `spell` game-data domain.
+class SpellEntityPickerDelegates {
+  static final instance = SpellEntityPickerDelegates._();
+
+  static FoxyEntityPickerDelegate<BriefSkillCostsDataEntity>
+  get skillCostsData => instance._skillCostsData;
+
+  static FoxyEntityPickerDelegate<BriefSkillLineEntity> get skillLine =>
+      instance._skillLine;
+
+  static FoxyEntityPickerDelegate<BriefSkillLineCategoryEntity>
+  get skillLineCategory => instance._skillLineCategory;
+
+  static FoxyEntityPickerDelegate<BriefSkillTiersEntity> get skillTiers =>
+      instance._skillTiers;
+
+  static FoxyEntityPickerDelegate<BriefSpellEntity> get spell =>
+      instance._spell;
+
+  static FoxyEntityPickerDelegate<BriefSpellDurationEntity> get spellDuration =>
+      instance._spellDuration;
+
+  static FoxyEntityPickerDelegate<BriefSpellFocusObjectEntity>
+  get spellFocusObject => instance._spellFocusObject;
+
+  static FoxyEntityPickerDelegate<BriefSpellIconEntity> get spellIcon =>
+      instance._spellIcon;
+
+  static FoxyEntityPickerDelegate<BriefSpellItemEnchantmentEntity>
+  get spellItemEnchantment => instance._spellItemEnchantment;
+
+  static FoxyEntityPickerDelegate<BriefSpellItemEnchantmentConditionEntity>
+  get spellItemEnchantmentCondition => instance._spellItemEnchantmentCondition;
+
+  static FoxyEntityPickerDelegate<BriefSpellRangeEntity> get spellRange =>
+      instance._spellRange;
+
+  static FoxyEntityPickerDelegate<BriefTalentEntity> get talent =>
+      instance._talent;
+
+  static FoxyEntityPickerDelegate<BriefTalentTabEntity> get talentTab =>
+      instance._talentTab;
+
+  late final _skillCostsData =
+      FoxyEntityPickerDelegate<BriefSkillCostsDataEntity>(
+        title: '技能成本',
+        errorLabel: '搜索技能成本失败',
+        filters: const [FoxyEntityPickerFilter('编号')],
+        columns: [
+          FoxyEntityPickerColumn(
+            header: '编号',
+            width: 120,
+            text: (BriefSkillCostsDataEntity t) => t.id.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '成本 ID',
+            width: 120,
+            text: (BriefSkillCostsDataEntity t) => t.skillCostsId.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '成本 0 / 1 / 2',
+            text: (BriefSkillCostsDataEntity t) =>
+                '${t.cost0} / ${t.cost1} / ${t.cost2}',
+          ),
+        ],
+        idOf: (BriefSkillCostsDataEntity t) => t.id,
+        fetch: (page, v) => GetIt.instance
+            .get<SkillCostsDataRepository>()
+            .getBriefSkillCostsDatas(
+              filter: SkillCostsDataFilter(id: v[0]),
+              page: page,
+            ),
+        count: (v) => GetIt.instance
+            .get<SkillCostsDataRepository>()
+            .countSkillCostsDatas(filter: SkillCostsDataFilter(id: v[0])),
+      );
+
+  late final _skillLine = FoxyEntityPickerDelegate<BriefSkillLineEntity>(
+    title: '专业技能',
+    errorLabel: '搜索专业技能失败',
+    filters: const [
+      FoxyEntityPickerFilter('专业技能 ID'),
+      FoxyEntityPickerFilter('专业技能名称'),
+    ],
+    columns: [
+      FoxyEntityPickerColumn(
+        header: '编号',
+        width: 120,
+        text: (BriefSkillLineEntity t) => t.id.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '名称',
+        cell: (BriefSkillLineEntity t) =>
+            FoxyIconText(iconPath: t.textureFilename, name: t.displayNameZhCN),
+      ),
+      FoxyEntityPickerColumn(
+        header: '分类 ID',
+        width: 120,
+        text: (BriefSkillLineEntity t) => t.categoryId.toString(),
+      ),
+    ],
+    idOf: (BriefSkillLineEntity t) => t.id,
+    fetch: (page, v) =>
+        GetIt.instance.get<SkillLineRepository>().getBriefSkillLines(
+          page: page,
+          filter: SkillLineFilter(id: v[0], name: v[1]),
+        ),
+    count: (v) => GetIt.instance.get<SkillLineRepository>().countSkillLines(
+      filter: SkillLineFilter(id: v[0], name: v[1]),
+    ),
+  );
+
+  late final _skillLineCategory =
+      FoxyEntityPickerDelegate<BriefSkillLineCategoryEntity>(
+        title: '专业技能分类',
+        errorLabel: '搜索专业技能分类失败',
+        filters: const [
+          FoxyEntityPickerFilter('分类 ID'),
+          FoxyEntityPickerFilter('分类名称'),
+        ],
+        columns: [
+          FoxyEntityPickerColumn(
+            header: '编号',
+            width: 120,
+            text: (BriefSkillLineCategoryEntity t) => t.id.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '名称',
+            text: (BriefSkillLineCategoryEntity t) => t.nameLangZhCN,
+          ),
+        ],
+        idOf: (BriefSkillLineCategoryEntity t) => t.id,
+        fetch: (page, v) => GetIt.instance
+            .get<SkillLineCategoryRepository>()
+            .getBriefSkillLineCategories(
+              page: page,
+              filter: SkillLineCategoryFilter(id: v[0], name: v[1]),
+            ),
+        count: (v) => GetIt.instance
+            .get<SkillLineCategoryRepository>()
+            .countSkillLineCategories(
+              filter: SkillLineCategoryFilter(id: v[0], name: v[1]),
+            ),
+      );
+
+  late final _skillTiers = FoxyEntityPickerDelegate<BriefSkillTiersEntity>(
+    title: '技能等级',
+    errorLabel: '搜索技能等级失败',
+    filters: const [FoxyEntityPickerFilter('编号')],
+    columns: [
+      FoxyEntityPickerColumn(
+        header: '编号',
+        width: 120,
+        text: (BriefSkillTiersEntity t) => t.id.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '等级上限 (0–3)',
+        text: (BriefSkillTiersEntity t) =>
+            '${t.value0} / ${t.value1} / ${t.value2} / ${t.value3}',
+      ),
+    ],
+    idOf: (BriefSkillTiersEntity t) => t.id,
+    fetch: (page, v) =>
+        GetIt.instance.get<SkillTiersRepository>().getBriefSkillTiers(
+          filter: SkillTiersFilter(id: v[0]),
+          page: page,
+        ),
+    count: (v) => GetIt.instance.get<SkillTiersRepository>().countAllSkillTiers(
+      filter: SkillTiersFilter(id: v[0]),
+    ),
+  );
+
+  late final _spell = FoxyEntityPickerDelegate<BriefSpellEntity>(
+    title: '技能',
+    errorLabel: '搜索技能失败',
+    filters: const [FoxyEntityPickerFilter('编号'), FoxyEntityPickerFilter('名称')],
+    columns: [
+      FoxyEntityPickerColumn(
+        header: '编号',
+        width: 120,
+        text: (BriefSpellEntity t) => t.id.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '名称',
+        width: 200,
+        cell: (BriefSpellEntity t) =>
+            FoxyIconText(iconPath: t.textureFilename, name: t.displayName),
+      ),
+      FoxyEntityPickerColumn(
+        header: '子名称',
+        width: 120,
+        text: (BriefSpellEntity t) => t.displaySubtext,
+      ),
+      FoxyEntityPickerColumn(
+        header: '描述',
+        text: (BriefSpellEntity t) => t.displayDescription,
+      ),
+    ],
+    idOf: (BriefSpellEntity t) => t.id,
+    fetch: (page, v) async {
+      final repo = GetIt.instance.get<SpellRepository>();
+      final filter = SpellFilter(
+        id: v[0].isEmpty ? '' : v[0],
+        name: v[1].isEmpty ? '' : v[1],
+      );
+      return repo.getBriefSpells(page: page, filter: filter);
+    },
+    count: (v) {
+      final repo = GetIt.instance.get<SpellRepository>();
+      final filter = SpellFilter(
+        id: v[0].isEmpty ? '' : v[0],
+        name: v[1].isEmpty ? '' : v[1],
+      );
+      return repo.countSpells(filter: filter);
+    },
+  );
+
+  late final _spellDuration =
+      FoxyEntityPickerDelegate<BriefSpellDurationEntity>(
+        title: '施法时间',
+        errorLabel: '搜索持续时间失败',
+        filters: const [FoxyEntityPickerFilter('持续时间ID')],
+        columns: [
+          FoxyEntityPickerColumn(
+            header: '编号',
+            width: 120,
+            text: (BriefSpellDurationEntity t) => t.id.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '持续时间',
+            width: 120,
+            text: (BriefSpellDurationEntity t) => t.duration.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '每级增加值',
+            width: 120,
+            text: (BriefSpellDurationEntity t) => t.durationPerLevel.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '最大持续时间',
+            text: (BriefSpellDurationEntity t) => t.maxDuration.toString(),
+          ),
+        ],
+        idOf: (BriefSpellDurationEntity t) => t.id,
+        fetch: (page, v) => GetIt.instance
+            .get<SpellDurationRepository>()
+            .getBriefSpellDurations(
+              filter: SpellDurationFilter(id: v[0]),
+              page: page,
+            ),
+        count: (v) => GetIt.instance
+            .get<SpellDurationRepository>()
+            .countSpellDurations(filter: SpellDurationFilter(id: v[0])),
+      );
+
+  late final _spellFocusObject =
+      FoxyEntityPickerDelegate<BriefSpellFocusObjectEntity>(
+        title: '法术焦点对象',
+        errorLabel: '搜索 SpellFocusObject.dbc 失败',
+        filters: const [
+          FoxyEntityPickerFilter('焦点 ID'),
+          FoxyEntityPickerFilter('名称'),
+        ],
+        columns: [
+          FoxyEntityPickerColumn(
+            header: 'ID',
+            width: 120,
+            text: (BriefSpellFocusObjectEntity row) => row.id.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '名称',
+            text: (BriefSpellFocusObjectEntity row) => row.displayName,
+          ),
+        ],
+        idOf: (BriefSpellFocusObjectEntity row) => row.id,
+        fetch: (page, values) => GetIt.instance
+            .get<SpellFocusObjectRepository>()
+            .getBriefSpellFocusObjects(
+              page: page,
+              filter: SpellFocusObjectFilter(id: values[0], name: values[1]),
+            ),
+        count: (values) => GetIt.instance
+            .get<SpellFocusObjectRepository>()
+            .countSpellFocusObjects(
+              filter: SpellFocusObjectFilter(id: values[0], name: values[1]),
+            ),
+      );
+
+  late final _spellIcon = FoxyEntityPickerDelegate<BriefSpellIconEntity>(
+    title: '技能图标',
+    errorLabel: '搜索图标失败',
+    filters: const [
+      FoxyEntityPickerFilter('图标ID'),
+      FoxyEntityPickerFilter('文件名'),
+    ],
+    columns: [
+      FoxyEntityPickerColumn(
+        header: '编号',
+        width: 120,
+        text: (BriefSpellIconEntity t) => t.id.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '图标文件',
+        cell: (entity) => FoxyIconText(
+          iconPath: entity.textureFilename,
+          name: entity.textureFilename,
+        ),
+      ),
+    ],
+    idOf: (BriefSpellIconEntity t) => t.id,
+    fetch: (page, v) =>
+        GetIt.instance.get<SpellIconRepository>().getBriefSpellIcons(
+          filter: SpellIconFilter(id: v[0], name: v[1]),
+          page: page,
+        ),
+    count: (v) => GetIt.instance.get<SpellIconRepository>().countSpellIcons(
+      filter: SpellIconFilter(id: v[0], name: v[1]),
+    ),
+  );
+
+  late final _spellItemEnchantment =
+      FoxyEntityPickerDelegate<BriefSpellItemEnchantmentEntity>(
+        title: '法术物品附魔',
+        errorLabel: '搜索法术物品附魔失败',
+        filters: const [
+          FoxyEntityPickerFilter('ID'),
+          FoxyEntityPickerFilter('名称'),
+        ],
+        columns: [
+          FoxyEntityPickerColumn(
+            header: 'ID',
+            width: 120,
+            text: (BriefSpellItemEnchantmentEntity row) => row.id.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '名称',
+            text: (BriefSpellItemEnchantmentEntity row) => row.nameLangZhCN,
+          ),
+        ],
+        idOf: (BriefSpellItemEnchantmentEntity row) => row.id,
+        fetch: (page, values) => GetIt.instance
+            .get<SpellItemEnchantmentRepository>()
+            .getBriefSpellItemEnchantments(
+              page: page,
+              filter: SpellItemEnchantmentFilter(
+                id: values[0],
+                name: values[1],
+              ),
+            ),
+        count: (values) => GetIt.instance
+            .get<SpellItemEnchantmentRepository>()
+            .countSpellItemEnchantments(
+              filter: SpellItemEnchantmentFilter(
+                id: values[0],
+                name: values[1],
+              ),
+            ),
+      );
+
+  late final _spellItemEnchantmentCondition =
+      FoxyEntityPickerDelegate<BriefSpellItemEnchantmentConditionEntity>(
+        title: '附魔条件',
+        errorLabel: '搜索 SpellItemEnchantmentCondition.dbc 失败',
+        filters: const [FoxyEntityPickerFilter('ID')],
+        columns: [
+          FoxyEntityPickerColumn(
+            header: 'ID',
+            text: (BriefSpellItemEnchantmentConditionEntity row) =>
+                row.id.toString(),
+          ),
+        ],
+        idOf: (BriefSpellItemEnchantmentConditionEntity row) => row.id,
+        fetch: (page, values) => GetIt.instance
+            .get<SpellItemEnchantmentConditionRepository>()
+            .getBriefSpellItemEnchantmentConditions(
+              page: page,
+              filter: SpellItemEnchantmentConditionFilter(id: values[0]),
+            ),
+        count: (values) => GetIt.instance
+            .get<SpellItemEnchantmentConditionRepository>()
+            .countSpellItemEnchantmentConditions(
+              filter: SpellItemEnchantmentConditionFilter(id: values[0]),
+            ),
+      );
+
+  late final _spellRange = FoxyEntityPickerDelegate<BriefSpellRangeEntity>(
+    title: '技能射程',
+    errorLabel: '搜索射程失败',
+    filters: const [
+      FoxyEntityPickerFilter('射程ID'),
+      FoxyEntityPickerFilter('射程名称'),
+    ],
+    columns: [
+      FoxyEntityPickerColumn(
+        header: '编号',
+        width: 120,
+        text: (BriefSpellRangeEntity t) => t.id.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '名称',
+        text: (BriefSpellRangeEntity t) => t.displayNameLangZhCN,
+      ),
+      FoxyEntityPickerColumn(
+        header: '最小射程',
+        width: 120,
+        text: (BriefSpellRangeEntity t) => t.rangeMin0.toStringAsFixed(1),
+      ),
+      FoxyEntityPickerColumn(
+        header: '最大射程',
+        width: 120,
+        text: (BriefSpellRangeEntity t) => t.rangeMax0.toStringAsFixed(1),
+      ),
+    ],
+    idOf: (BriefSpellRangeEntity t) => t.id,
+    fetch: (page, v) =>
+        GetIt.instance.get<SpellRangeRepository>().getBriefSpellRanges(
+          filter: SpellRangeFilter(id: v[0], name: v[1]),
+          page: page,
+        ),
+    count: (v) => GetIt.instance.get<SpellRangeRepository>().countSpellRanges(
+      filter: SpellRangeFilter(id: v[0], name: v[1]),
+    ),
+  );
+
+  late final _talent = FoxyEntityPickerDelegate<BriefTalentEntity>(
+    title: '天赋',
+    errorLabel: '搜索 Talent.dbc 天赋失败',
+    filters: const [
+      FoxyEntityPickerFilter('天赋 ID'),
+      FoxyEntityPickerFilter('法术 ID'),
+    ],
+    columns: [
+      FoxyEntityPickerColumn(
+        header: '编号',
+        width: 120,
+        text: (BriefTalentEntity row) => row.id.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '法术名称',
+        cell: (BriefTalentEntity row) => FoxyIconText(
+          iconPath: row.textureFilename,
+          name: row.displaySpellName,
+        ),
+      ),
+      FoxyEntityPickerColumn(
+        header: '天赋页',
+        width: 120,
+        text: (BriefTalentEntity row) => row.tabId.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '层 / 列',
+        width: 120,
+        text: (BriefTalentEntity row) => '${row.tierId} / ${row.columnIndex}',
+      ),
+      FoxyEntityPickerColumn(
+        header: '法术等级 0',
+        width: 120,
+        text: (BriefTalentEntity row) => row.spellRank0.toString(),
+      ),
+    ],
+    idOf: (BriefTalentEntity row) => row.id,
+    fetch: (page, values) =>
+        GetIt.instance.get<TalentRepository>().getBriefTalents(
+          page: page,
+          filter: TalentFilter(id: values[0], spell: values[1]),
+        ),
+    count: (values) => GetIt.instance.get<TalentRepository>().countTalents(
+      filter: TalentFilter(id: values[0], spell: values[1]),
+    ),
+  );
+
+  late final _talentTab = FoxyEntityPickerDelegate<BriefTalentTabEntity>(
+    title: '天赋页',
+    errorLabel: '搜索 TalentTab.dbc 天赋页失败',
+    filters: const [
+      FoxyEntityPickerFilter('天赋页 ID'),
+      FoxyEntityPickerFilter('天赋页名称'),
+    ],
+    columns: [
+      FoxyEntityPickerColumn(
+        header: '编号',
+        width: 120,
+        text: (BriefTalentTabEntity row) => row.id.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '名称',
+        cell: (BriefTalentTabEntity row) =>
+            FoxyIconText(iconPath: row.textureFilename, name: row.nameLangZhCN),
+      ),
+      FoxyEntityPickerColumn(
+        header: '职业掩码',
+        width: 120,
+        text: (BriefTalentTabEntity row) => row.classMask.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '分类',
+        width: 120,
+        text: (BriefTalentTabEntity row) => row.categoryEnumId.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '页序',
+        width: 120,
+        text: (BriefTalentTabEntity row) => row.orderIndex.toString(),
+      ),
+    ],
+    idOf: (BriefTalentTabEntity row) => row.id,
+    fetch: (page, values) =>
+        GetIt.instance.get<TalentTabRepository>().getBriefTalentTabs(
+          page: page,
+          filter: TalentTabFilter(id: values[0], name: values[1]),
+        ),
+    count: (values) =>
+        GetIt.instance.get<TalentTabRepository>().countTalentTabs(
+          filter: TalentTabFilter(id: values[0], name: values[1]),
+        ),
+  );
+
+  SpellEntityPickerDelegates._();
+}

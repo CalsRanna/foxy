@@ -2,9 +2,8 @@
 library;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:foxy/infrastructure/database/database.dart';
-import 'package:foxy/repository/creature_template_repository.dart';
-import 'package:foxy/repository/locale_query_settings.dart';
+import 'package:foxy/feature/game_data/creature/repository/creature_template_repository.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 
 import 'integration_mysql.dart';

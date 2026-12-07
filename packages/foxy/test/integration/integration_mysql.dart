@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:foxy/infrastructure/database/database.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 
 /// Schema the CRUD suite creates for world-like tables.

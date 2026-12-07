@@ -1,0 +1,230 @@
+import 'package:flutter/material.dart';
+import 'package:foxy/feature/game_data/quest/picker/quest_entity_picker_delegates.dart';
+import 'package:foxy/feature/game_data/world/entity/pool_quest_entity.dart';
+import 'package:foxy/feature/game_data/world/view_model/pool_quest_linked_list_view_model.dart';
+import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
+import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_widget/foxy_widget.dart';
+import 'package:get_it/get_it.dart';
+import 'package:signals/signals_flutter.dart';
+
+/// Pool quest members tab (`pool_quest`).
+class PoolQuestView extends StatefulWidget {
+  final int poolEntry;
+
+  const PoolQuestView({super.key, required this.poolEntry});
+
+  @override
+  State<PoolQuestView> createState() => _PoolQuestViewState();
+}
+
+class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
+  final viewModel = GetIt.instance.get<PoolQuestLinkedListViewModel>();
+
+  @override
+  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+
+  @override
+  Widget build(BuildContext context) {
+    return SignalBuilder(builder: (_) => _buildTable());
+  }
+
+  @override
+  void didUpdateWidget(covariant PoolQuestView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.poolEntry != widget.poolEntry && widget.poolEntry > 0) {
+      viewModel.setLinkKey(widget.poolEntry);
+    }
+  }
+
+  @override
+  void dispose() {
+    viewModel.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.poolEntry > 0) {
+      viewModel.initSignals(linkKey: widget.poolEntry);
+    }
+  }
+
+  Widget _buildDialogForm() {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: FoxySpacing.md,
+      children: [
+        Row(
+          spacing: FoxySpacing.sm,
+          children: [
+            Expanded(
+              child: FoxyFormItem(
+                label: '任务',
+                child: FoxyEntityPicker(
+                  delegate: QuestEntityPickerDelegates.questTemplate,
+                  controller: viewModel.entryController,
+                  placeholder: 'entry',
+                ),
+              ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '刷新池 ID',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.poolEntryController,
+                  placeholder: 'pool_entry',
+                ),
+              ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '描述',
+                child: FoxyStringInput(
+                  controller: viewModel.descriptionController,
+                  placeholder: 'description',
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildTable() {
+    final items = viewModel.items.value;
+    return FoxyTableSection(
+      card: false,
+      onCreate: _showCreateDialog,
+      page: viewModel.page.value,
+      total: viewModel.total.value,
+      onPageChange: viewModel.paginate,
+      table: FoxyDataTable<BriefPoolQuestEntity>(
+        queryVersion: viewModel.queryVersion.value,
+        loading: viewModel.loading.value,
+        pinnedRowCount: 1,
+        rows: items,
+        columns: [
+          FoxyTableColumn.fixed(
+            label: '任务 ID',
+            width: 120,
+            cell: (_, item) => Text(item.entry.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '任务名称',
+            width: 260,
+            cell: (_, item) => Text(
+              item.questTitle.isEmpty ? '-' : item.questTitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          FoxyTableColumn.flex(
+            label: '描述',
+            cell: (_, item) => Text(
+              item.description.isEmpty ? '-' : item.description,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+        onRowDoubleTap: (item) async {
+          viewModel.selectedKey.value = item.key;
+          if (!await _load(item.key)) return;
+          if (!mounted) return;
+          _showEditDialog();
+        },
+        onRowSecondaryTapDownWithDetails: (item, details) {
+          viewModel.selectedKey.value = item.key;
+          FoxyContextMenu.showRecordActions(
+            context: context,
+            position: details.globalPosition,
+            onEdit: () async {
+              if (!await _load(item.key)) return;
+              if (!mounted) return;
+              _showEditDialog();
+            },
+            onDelete: () => _destroy(item.key),
+            busy: viewModel.submitting.value,
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _destroy(PoolQuestKey key) async {
+    final confirmed = await DialogUtil.instance.confirm(
+      title: '确认删除',
+      description: '确定要删除这条记录吗？此操作不可撤销。',
+      confirmText: '删除',
+      destructive: true,
+    );
+    if (!confirmed) return;
+    try {
+      await viewModel.destroy(key);
+      if (!mounted) return;
+      DialogUtil.instance.success('删除成功');
+    } catch (error) {
+      if (!mounted) return;
+      DialogUtil.instance.error('删除失败：${FoxyExceptions.message(error)}');
+    }
+  }
+
+  Future<bool> _load(PoolQuestKey key) async {
+    try {
+      await viewModel.edit(key);
+      return true;
+    } catch (error) {
+      if (mounted) {
+        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      }
+      return false;
+    }
+  }
+
+  Future<void> _showCreateDialog() async {
+    try {
+      await viewModel.create();
+    } catch (error) {
+      if (!mounted) return;
+      DialogUtil.instance.error('创建失败：${FoxyExceptions.message(error)}');
+      return;
+    }
+    if (!mounted) return;
+    DialogUtil.show(
+      context: context,
+      builder: (dialogContext) => FoxyFormDialog(
+        title: '新增任务成员',
+        actions: FoxyFormDialog.saveActions(
+          context: dialogContext,
+          submitting: viewModel.submitting,
+          onSubmit: viewModel.persist,
+        ),
+        child: _buildDialogForm(),
+      ),
+    );
+  }
+
+  void _showEditDialog() {
+    DialogUtil.show(
+      context: context,
+      builder: (dialogContext) => FoxyFormDialog(
+        title: '编辑任务成员',
+        actions: FoxyFormDialog.saveActions(
+          context: dialogContext,
+          submitting: viewModel.submitting,
+          onSubmit: viewModel.persist,
+          editing: true,
+        ),
+        child: _buildDialogForm(),
+      ),
+    );
+  }
+}

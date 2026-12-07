@@ -1,0 +1,15 @@
+import 'dart:math';
+
+import 'package:foxy/feature/game_data/spell/entity/spell_group_entity.dart';
+import 'package:foxy/feature/game_data/spell/repository/spell_group_repository.dart';
+import 'package:foxy/shared/form/field_controller.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:get_it/get_it.dart';
+import 'package:signals/signals.dart';
+
+part 'spell_group_linked_list_view_model.g.dart';
+
+@FoxyLinkedListViewModel()
+class SpellGroupLinkedListViewModel
+    with FieldControllerMixin, _SpellGroupLinkedListViewModelMixin {}

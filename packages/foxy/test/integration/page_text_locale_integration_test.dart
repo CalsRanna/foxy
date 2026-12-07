@@ -2,15 +2,11 @@
 library;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:foxy/entity/page_text_entity.dart';
-import 'package:foxy/entity/page_text_locale_entity.dart';
-import 'package:foxy/exception/foxy_exceptions.dart';
-import 'package:foxy/infrastructure/database/database.dart';
-import 'package:foxy/infrastructure/database/database_transaction.dart';
-import 'package:foxy/repository/locale_query_settings.dart';
-import 'package:foxy/repository/page_text_locale_repository.dart';
-import 'package:foxy/repository/page_text_repository.dart';
-import 'package:foxy/use_case/locale/apply_database_locale_changes_use_case.dart';
+import 'package:foxy/feature/game_data/dialogue/entity/page_text_entity.dart';
+import 'package:foxy/feature/game_data/dialogue/entity/page_text_locale_entity.dart';
+import 'package:foxy/feature/game_data/dialogue/repository/page_text_locale_repository.dart';
+import 'package:foxy/feature/game_data/dialogue/repository/page_text_repository.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 
 import 'integration_mysql.dart';

@@ -1,0 +1,99 @@
+import 'package:foxy_core/src/activity/activity_action_type.dart';
+import 'package:foxy_core/src/activity/activity_log_details.dart';
+import 'package:foxy_core/src/activity/activity_log_entity.dart';
+import 'package:foxy_core/src/database/database_transaction.dart';
+import 'package:foxy_core/src/event/entity_written_event.dart';
+import 'package:foxy_core/src/event/event_bus.dart';
+
+final class ApplyDatabaseLocaleChangesUseCase {
+  final DatabaseTransaction _transaction;
+  final EventBus? _eventBus;
+
+  const ApplyDatabaseLocaleChangesUseCase({
+    required this._transaction,
+    this._eventBus,
+  });
+
+  Future<void> execute<K, E>({
+    required List<E> creations,
+    required List<K> deletions,
+    required Map<K, E> updates,
+    required Future<void> Function(K key) destroy,
+    required Future<void> Function(K key, E entity) update,
+    required Future<void> Function(E entity) store,
+  }) => EntityWrittenEvent.capture(
+    () => _transaction.execute(() async {
+      // Deletions free keys that updates or creations may reuse.
+      for (final key in deletions) {
+        await destroy(key);
+      }
+      for (final change in updates.entries) {
+        await update(change.key, change.value);
+      }
+      for (final entity in creations) {
+        await store(entity);
+      }
+      final eventBus = _eventBus;
+      final rows = ActivityLogCapture.current?.details?.rows;
+      if (eventBus == null || rows == null || rows.isEmpty) return;
+      final action = _inferAction(
+        creations: creations.length,
+        deletions: deletions.length,
+        updates: updates.length,
+      );
+      EntityWrittenEvent.publish(
+        eventBus,
+        ActivityLogEntity(
+          module: _stripFoxyPrefix(rows.first.table),
+          actionType: action,
+          entityName: _describeKey(rows.first.afterKey ?? rows.first.beforeKey),
+          createdAt: DateTime.now(),
+        ),
+      );
+    }),
+  );
+
+  Future<void> saveDbcLocale({
+    required String tableName,
+    required int id,
+    required String fieldLabel,
+    required Future<void> Function() save,
+  }) => EntityWrittenEvent.capture(
+    () => _transaction.execute(() async {
+      await save();
+      final eventBus = _eventBus;
+      if (eventBus == null) return;
+      EntityWrittenEvent.publish(
+        eventBus,
+        ActivityLogEntity(
+          module: _stripFoxyPrefix(tableName),
+          actionType: ActivityActionType.update,
+          entityName: '#$id ($fieldLabel)',
+          createdAt: DateTime.now(),
+        ),
+      );
+    }),
+  );
+
+  static String _describeKey(Map<String, Object?>? key) {
+    if (key == null || key.isEmpty) return '';
+    return key.entries.map((entry) => '${entry.key}=${entry.value}').join(', ');
+  }
+
+  static ActivityActionType _inferAction({
+    required int creations,
+    required int deletions,
+    required int updates,
+  }) {
+    if (creations > 0 && deletions == 0 && updates == 0) {
+      return ActivityActionType.create;
+    }
+    if (deletions > 0 && creations == 0 && updates == 0) {
+      return ActivityActionType.delete;
+    }
+    return ActivityActionType.update;
+  }
+
+  static String _stripFoxyPrefix(String table) =>
+      table.startsWith('foxy.') ? table.substring('foxy.'.length) : table;
+}

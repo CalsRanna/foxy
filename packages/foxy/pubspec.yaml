@@ -22,6 +22,8 @@ dependencies:
     path: ../foxy_agent
   foxy_annotation:
     path: ../foxy_annotation
+  foxy_core:
+    path: ../foxy_core
   foxy_game:
     path: ../foxy_game
   foxy_widget:

@@ -1,0 +1,47 @@
+import 'package:foxy/feature/game_data/quest/entity/quest_offer_reward_locale_entity.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:laconic/laconic.dart';
+
+part 'quest_offer_reward_locale_repository.g.dart';
+
+@FoxyRepository()
+class QuestOfferRewardLocaleRepository
+    with RepositoryMixin, _QuestOfferRewardLocaleRepositoryMixin {
+  static const primaryKeyColumns = {'ID', 'locale'};
+
+  Future<int> countQuestOfferRewardLocales({required int id}) async {
+    return laconic.table(_table).where('ID', id).count();
+  }
+
+  Future<QuestOfferRewardLocaleEntity> createQuestOfferRewardLocale({
+    required int id,
+    String locale = 'zhCN',
+  }) async {
+    return QuestOfferRewardLocaleEntity(id: id, locale: locale);
+  }
+
+  Future<List<BriefQuestOfferRewardLocaleEntity>>
+  getBriefQuestOfferRewardLocales({required int id, int page = 1}) async {
+    final offset = (page - 1) * kPageSize;
+    final results = await laconic
+        .table(_table)
+        .select(['ID', 'locale', 'RewardText'])
+        .where('ID', id)
+        .orderBy('locale')
+        .limit(kPageSize)
+        .offset(offset)
+        .get();
+    return results
+        .map((e) => BriefQuestOfferRewardLocaleEntity.fromJson(e.toMap()))
+        .toList();
+  }
+
+  Future<List<QuestOfferRewardLocaleEntity>>
+  getQuestOfferRewardLocaleEntities() async {
+    final results = await laconic.table(_table).get();
+    return results
+        .map((e) => QuestOfferRewardLocaleEntity.fromJson(e.toMap()))
+        .toList();
+  }
+}

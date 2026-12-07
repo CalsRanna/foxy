@@ -1,0 +1,63 @@
+import 'package:foxy/feature/game_data/item/entity/item_limit_category_entity.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:laconic/laconic.dart';
+
+part 'item_limit_category_repository.g.dart';
+
+@FoxyRepository()
+@FoxyFilter.text('id')
+@FoxyFilter.text('name')
+class ItemLimitCategoryRepository
+    with
+        RepositoryMixin,
+        DbcLocaleRepositoryMixin,
+        _ItemLimitCategoryRepositoryMixin {
+  @override
+  String get dbcLocaleTableName => _table;
+
+  Future<int> countItemLimitCategories({ItemLimitCategoryFilter? filter}) {
+    return _applyFilter(laconic.table(_table), filter).count();
+  }
+
+  Future<List<BriefItemLimitCategoryEntity>> getBriefItemLimitCategories({
+    int page = 1,
+    ItemLimitCategoryFilter? filter,
+  }) async {
+    var builder = _applyFilter(laconic.table(_table), filter);
+    builder = builder
+        .select(['ID', 'Name_lang_zhCN as name', 'Quantity', 'Flags'])
+        .orderBy('ID')
+        .limit(kPageSize)
+        .offset((page - 1) * kPageSize);
+    final rows = await builder.get();
+    return rows
+        .map((row) => BriefItemLimitCategoryEntity.fromJson(row.toMap()))
+        .toList();
+  }
+
+  Future<List<ItemLimitCategoryEntity>> getItemLimitCategories() async {
+    final rows = await laconic.table(_table).get();
+    return rows
+        .map((row) => ItemLimitCategoryEntity.fromJson(row.toMap()))
+        .toList();
+  }
+
+  QueryBuilder _applyFilter(
+    QueryBuilder builder,
+    ItemLimitCategoryFilter? filter,
+  ) {
+    if (filter == null) return builder;
+    if (filter.id.isNotEmpty) {
+      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    }
+    if (filter.name.isNotEmpty) {
+      builder = builder.where(
+        'Name_lang_zhCN',
+        '%${ParseUtil.escapeLike(filter.name)}%',
+        comparator: 'like',
+      );
+    }
+    return builder;
+  }
+}

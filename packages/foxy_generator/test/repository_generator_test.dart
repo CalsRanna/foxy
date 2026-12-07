@@ -814,8 +814,8 @@ part 'sample_repository.g.dart';
 class SampleRepository with _SampleRepositoryMixin {}
 ''';
 
-final dbcLocaleMixinSource = foxyAppSource(
-  'repository/dbc_locale_repository_mixin.dart',
+final dbcLocaleMixinSource = foxyCoreSource(
+  'src/database/dbc_locale_repository_mixin.dart',
 );
 
 final entityAnnotationSource = foxyAnnotationSource(
@@ -832,4 +832,6 @@ final repositoryAnnotationSource = foxyAnnotationSource(
   'src/repository_annotations.dart',
 );
 
-final repositoryMixinSource = foxyAppSource('repository/repository_mixin.dart');
+final repositoryMixinSource = foxyCoreSource(
+  'src/database/repository_mixin.dart',
+);

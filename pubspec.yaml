@@ -12,6 +12,7 @@ workspace:
   - packages/foxy
   - packages/foxy_agent
   - packages/foxy_annotation
+  - packages/foxy_core
   - packages/foxy_game
   - packages/foxy_generator
   - packages/foxy_lint

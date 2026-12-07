@@ -1,0 +1,49 @@
+import 'package:foxy/feature/game_data/quest/entity/quest_offer_reward_entity.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:laconic/laconic.dart';
+
+part 'quest_offer_reward_repository.g.dart';
+
+@FoxyRepository()
+class QuestOfferRewardRepository
+    with RepositoryMixin, _QuestOfferRewardRepositoryMixin {
+  Future<int> copyQuestOfferReward(int key) async {
+    final source = await getQuestOfferReward(key);
+    if (source == null) {
+      throw RecordNotFoundException('record not found');
+    }
+    final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
+    return storeQuestOfferReward(copied);
+  }
+
+  Future<int> countQuestOfferRewards() {
+    return laconic.table(_table).count();
+  }
+
+  Future<QuestOfferRewardEntity> createQuestOfferReward([int? id]) async {
+    return QuestOfferRewardEntity(id: id ?? await nextMaxPlusOne(_table, 'ID'));
+  }
+
+  Future<List<BriefQuestOfferRewardEntity>> getBriefQuestOfferRewards({
+    int page = 1,
+  }) async {
+    final results = await laconic
+        .table(_table)
+        .select(['ID', 'Emote1', 'RewardText'])
+        .orderBy('ID')
+        .limit(kPageSize)
+        .offset((page - 1) * kPageSize)
+        .get();
+    return results
+        .map((row) => BriefQuestOfferRewardEntity.fromJson(row.toMap()))
+        .toList();
+  }
+
+  Future<List<QuestOfferRewardEntity>> getQuestOfferRewards() async {
+    final results = await laconic.table(_table).get();
+    return results
+        .map((row) => QuestOfferRewardEntity.fromJson(row.toMap()))
+        .toList();
+  }
+}

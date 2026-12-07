@@ -1,0 +1,180 @@
+import 'package:foxy/feature/game_data/loot/entity/reference_loot_template_entity.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:laconic/laconic.dart';
+
+part 'reference_loot_template_repository.g.dart';
+
+@FoxyRepository(autoIncrementKey: 'item', autoIncrementScope: ['entry'])
+@FoxyFilter.text('entry')
+@FoxyFilter.text('name', column: 'it.name')
+class ReferenceLootTemplateRepository
+    with RepositoryMixin, _ReferenceLootTemplateRepositoryMixin {
+  static const primaryKeyColumns = {'Entry', 'Item'};
+
+  @override
+  Future<ReferenceLootTemplateKey> copyReferenceLootTemplate(
+    ReferenceLootTemplateKey key,
+  ) async {
+    final source = await getReferenceLootTemplate(key);
+    if (source == null) {
+      throw RecordNotFoundException('record not found');
+    }
+    final copied = source.copyWith(
+      entry: await nextMaxPlusOne(_table, 'Entry'),
+    );
+    await storeReferenceLootTemplate(copied);
+    return ReferenceLootTemplateKey.fromEntity(copied);
+  }
+
+  Future<int> countLootTemplatesForEntry(int entry) {
+    return laconic.table(_table).where('Entry', entry).count();
+  }
+
+  @override
+  Future<int> countReferenceLootTemplates({
+    ReferenceLootTemplateFilter? filter,
+  }) async {
+    final needsNameJoin = filter != null && filter.name.isNotEmpty;
+    if (!needsNameJoin) {
+      var builder = laconic.table(_table);
+      if (filter != null && filter.entry.isNotEmpty) {
+        builder = builder.where('Entry', int.tryParse(filter.entry) ?? 0);
+      }
+      return builder.count();
+    }
+    var builder = laconic.table('$_table as lt');
+    builder = builder.leftJoin(
+      'item_template as it',
+      (join) => join.on('lt.Item', 'it.entry'),
+    );
+    if (localeEnabled) {
+      builder = builder.leftJoin(
+        'item_template_locale as itl',
+        (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
+      );
+    }
+    builder = _applyFilter(builder, filter);
+    return builder.count();
+  }
+
+  Future<ReferenceLootTemplateEntity> createLootTemplate(int entry) async {
+    return ReferenceLootTemplateEntity(entry: entry);
+  }
+
+  Future<List<BriefReferenceLootTemplateEntity>> getBriefLootTemplates(
+    int entry, {
+    int page = 1,
+  }) async {
+    var builder = laconic.table('$_table as lt');
+    final fields = <String>[
+      ..._briefFields('lt'),
+      'it.name as itemName',
+      if (localeEnabled) 'itl.Name as itemLocaleName',
+      'it.Quality as itemQuality',
+      'didi.InventoryIcon0 as itemIcon',
+    ];
+    builder = builder.select(fields);
+    builder = builder.leftJoin(
+      'item_template as it',
+      (join) => join.on('lt.Item', 'it.entry'),
+    );
+    if (localeEnabled) {
+      builder = builder.leftJoin(
+        'item_template_locale as itl',
+        (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
+      );
+    }
+    builder = builder.leftJoin(
+      'foxy.dbc_item_display_info as didi',
+      (join) => join.on('it.displayid', 'didi.ID'),
+    );
+    builder = builder.where('lt.Entry', entry);
+    builder = builder.orderBy('lt.Item');
+    builder = builder.limit(kPageSize).offset((page - 1) * kPageSize);
+    var results = await builder.get();
+    return results
+        .map((e) => BriefReferenceLootTemplateEntity.fromJson(e.toMap()))
+        .toList();
+  }
+
+  @override
+  Future<List<BriefReferenceLootTemplateEntity>>
+  getBriefReferenceLootTemplates({
+    ReferenceLootTemplateFilter? filter,
+    int page = 1,
+  }) async {
+    var offset = (page - 1) * kPageSize;
+    var builder = laconic.table('$_table as lt');
+    final fields = <String>[
+      ..._briefFields('lt'),
+      'it.name as itemName',
+      if (localeEnabled) 'itl.Name as itemLocaleName',
+      'it.Quality as itemQuality',
+      'didi.InventoryIcon0 as itemIcon',
+    ];
+    builder = builder.select(fields);
+    builder = builder.leftJoin(
+      'item_template as it',
+      (join) => join.on('lt.Item', 'it.entry'),
+    );
+    if (localeEnabled) {
+      builder = builder.leftJoin(
+        'item_template_locale as itl',
+        (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
+      );
+    }
+    builder = builder.leftJoin(
+      'foxy.dbc_item_display_info as didi',
+      (join) => join.on('it.displayid', 'didi.ID'),
+    );
+    builder = _applyFilter(builder, filter);
+    builder = builder.orderBy('lt.Entry').orderBy('lt.Item');
+    builder = builder.limit(kPageSize).offset(offset);
+    var results = await builder.get();
+    return results
+        .map((e) => BriefReferenceLootTemplateEntity.fromJson(e.toMap()))
+        .toList();
+  }
+
+  Future<int> getNextItemId(int entry) =>
+      nextMaxPlusOne(_table, 'Item', where: {'Entry': entry});
+
+  @override
+  QueryBuilder _applyFilter(
+    QueryBuilder builder,
+    ReferenceLootTemplateFilter? filter,
+  ) {
+    if (filter == null) return builder;
+    if (filter.entry.isNotEmpty) {
+      builder = builder.where('lt.Entry', int.tryParse(filter.entry) ?? 0);
+    }
+    if (filter.name.isNotEmpty) {
+      if (localeEnabled) {
+        builder = builder.whereAny(
+          ['it.name', 'itl.Name'],
+          '%${ParseUtil.escapeLike(filter.name)}%',
+          comparator: 'like',
+        );
+      } else {
+        builder = builder.where(
+          'it.name',
+          '%${ParseUtil.escapeLike(filter.name)}%',
+          comparator: 'like',
+        );
+      }
+    }
+    return builder;
+  }
+
+  List<String> _briefFields(String alias) => [
+    '$alias.Entry',
+    '$alias.Item',
+    '$alias.Reference',
+    '$alias.Chance',
+    '$alias.QuestRequired',
+    '$alias.GroupId',
+    '$alias.MinCount',
+    '$alias.MaxCount',
+  ];
+}

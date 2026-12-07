@@ -52,11 +52,11 @@ final class ColumnSemanticCondition {
   const ColumnSemanticCondition.equals(this.column, this.value)
     : operator = FilterOperator.equals;
 
-  const ColumnSemanticCondition.lessThan(this.column, this.value)
-    : operator = FilterOperator.lessThan;
-
   const ColumnSemanticCondition.greaterThan(this.column, this.value)
     : operator = FilterOperator.greaterThan;
+
+  const ColumnSemanticCondition.lessThan(this.column, this.value)
+    : operator = FilterOperator.lessThan;
 
   bool matches(Map<String, Object?> context) {
     if (!context.containsKey(column)) return true;

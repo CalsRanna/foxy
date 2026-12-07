@@ -1,0 +1,17 @@
+import 'package:foxy/feature/game_data/spell/entity/skill_line_entity.dart';
+import 'package:foxy/feature/game_data/spell/repository/skill_line_repository.dart';
+import 'package:foxy/shared/form/field_controller.dart';
+import 'package:foxy/shared/form/query_version_mixin.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:get_it/get_it.dart';
+import 'package:signals/signals.dart';
+
+part 'skill_line_list_view_model.g.dart';
+
+@FoxyListViewModel()
+class SkillLineListViewModel
+    with
+        FieldControllerMixin,
+        QueryVersionMixin,
+        _SkillLineListViewModelMixin {}

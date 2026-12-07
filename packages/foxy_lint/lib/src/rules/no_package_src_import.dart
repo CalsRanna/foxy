@@ -44,6 +44,7 @@ class _Visitor extends SimpleAstVisitor<void> {
   static const _encapsulatedPackages = {
     'foxy_agent',
     'foxy_annotation',
+    'foxy_core',
     'foxy_game',
     'foxy_widget',
   };

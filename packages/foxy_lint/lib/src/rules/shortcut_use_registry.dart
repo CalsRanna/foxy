@@ -49,9 +49,7 @@ class _Visitor extends SimpleAstVisitor<void> {
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
     final path = currentFilePath(context);
-    if (isGeneratedFile(path) || isTestFile(path)) return;
-    final layer = foxyLayerOf(path);
-    if (layer != null && layer != 'page' && layer != 'widget') return;
+    if (!isShortcutUiFile(path)) return;
     if (node.constructorName.type.name.lexeme != 'SingleActivator') return;
 
     rule.reportAtNode(node.constructorName);

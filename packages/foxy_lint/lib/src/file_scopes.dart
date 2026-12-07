@@ -1,6 +1,10 @@
 import 'package:analyzer/analysis_rule/rule_context.dart';
 import 'package:path/path.dart' as p;
 
+/// Legacy 13-layer directory names under `packages/foxy/lib/<layer>/`.
+///
+/// Retained during the incremental migration to `app/` + `shared/` +
+/// `feature/`; removed once all files have moved.
 const foxyLayers = {
   'constant',
   'entity',
@@ -15,6 +19,24 @@ const foxyLayers = {
   'use_case',
   'view_model',
   'widget',
+};
+
+/// Top-level zones of the target architecture under `packages/foxy/lib/`.
+const foxyZones = {'app', 'shared', 'feature'};
+
+const _featureRoles = {
+  'definition',
+  'entity',
+  'model',
+  'page',
+  'picker',
+  'repository',
+  'semantics',
+  'storage',
+  'tool',
+  'use_case',
+  'view_model',
+  'worker',
 };
 
 final _packagePattern = RegExp(
@@ -35,20 +57,81 @@ String currentFilePath(RuleContext context) {
   return context.currentUnit?.file.path ?? context.definingUnit.file.path;
 }
 
-/// Returns the layer name under `foxy/lib/<layer>/...`, or `null` if the file
-/// is outside the app's layer directories (e.g., another package or `lib/`
-/// root entrypoints).
+/// Returns the semantic feature identifier for files under
+/// `packages/foxy/lib/feature/...`:
+/// - `lib/feature/game_data/<domain>/...` -> `'game_data/<domain>'`
+/// - `lib/feature/<name>/...` -> `'<name>'`
+String? foxyFeatureOf(String path) {
+  final segments = _foxyLibSegments(path);
+  if (segments == null || segments.length < 3 || segments[0] != 'feature') {
+    return null;
+  }
+  if (segments[1] == 'game_data') {
+    return segments.length >= 4 ? 'game_data/${segments[2]}' : 'game_data';
+  }
+  return segments[1];
+}
+
+/// Returns the legacy layer name under `foxy/lib/<layer>/...`, or `null` if
+/// the file is outside the legacy layer directories.
 String? foxyLayerOf(String path) {
-  final pkg = packageNameOf(path);
-  if (pkg != null && pkg != 'foxy') return null;
-  final normalized = normalizePath(path);
-  final libIndex = normalized.lastIndexOf('/lib/');
-  if (libIndex < 0) return null;
-  final relative = normalized.substring(libIndex + 5);
-  final slashIndex = relative.indexOf('/');
-  if (slashIndex < 0) return null;
-  final layer = relative.substring(0, slashIndex);
+  final segments = _foxyLibSegments(path);
+  if (segments == null || segments.length < 2) return null;
+  final layer = segments.first;
   return foxyLayers.contains(layer) ? layer : null;
+}
+
+/// Returns the logical role for a file under the new `app/` / `shared/` /
+/// `feature/` layout, or `null` for legacy paths or root files.
+String? foxyRoleOf(String path) {
+  final segments = _foxyLibSegments(path);
+  if (segments == null || segments.length < 2) return null;
+  final zone = segments[0];
+  if (zone == 'app') {
+    if (segments.length >= 3) {
+      return switch (segments[1]) {
+        'di' => 'app/di',
+        'router' => 'app/router',
+        'catalog' => 'app/catalog',
+        'theme' => 'app/theme',
+        _ => 'app',
+      };
+    }
+    return 'app';
+  }
+  if (zone == 'shared') {
+    if (segments.length >= 3) {
+      return switch (segments[1]) {
+        'form' => 'shared/form',
+        'platform' => 'shared/platform',
+        'state' => 'shared/state',
+        'ui' => 'shared/ui',
+        _ => 'shared',
+      };
+    }
+    return 'shared';
+  }
+  if (zone == 'feature') {
+    if (segments.length >= 5 && segments[1] == 'game_data') {
+      final role = segments[3];
+      if (_featureRoles.contains(role)) return role;
+      if (segments[3].endsWith('_di.dart')) return 'di';
+    } else if (segments.length >= 4) {
+      final role = segments[2];
+      if (_featureRoles.contains(role)) return role;
+    }
+    return 'feature';
+  }
+  return null;
+}
+
+/// Returns the new top-level zone (`app`, `shared`, `feature`) under
+/// `packages/foxy/lib/<zone>/...`, or `null`.
+String? foxyZoneOf(String path) {
+  final segments = _foxyLibSegments(path);
+  if (segments == null || segments.length < 2) return null;
+  final zone = segments.first;
+  return foxyZones.contains(zone) ? zone : null;
 }
 
 bool isDetailPageFile(String path) {
@@ -57,6 +140,8 @@ bool isDetailPageFile(String path) {
 
 bool isEntityFile(String path) {
   if (!path.endsWith('.dart')) return false;
+  final pkg = packageNameOf(path);
+  if (pkg != null && pkg != 'foxy') return false;
   return path.contains(RegExp(r'[/\\]entity[/\\]')) ||
       p.basename(path).endsWith('_entity.dart');
 }
@@ -80,15 +165,42 @@ bool isListPageFile(String path) {
 
 bool isPageFile(String path) {
   if (isGeneratedFile(path)) return false;
-  return foxyLayerOf(path) == 'page';
+  return foxyLayerOf(path) == 'page' || foxyRoleOf(path) == 'page';
 }
 
 bool isPageViewFile(String path) {
   return isPageFile(path) && p.basename(path).endsWith('_view.dart');
 }
 
+/// Whether [path] is a custom picker dialog widget file (not a delegate or
+/// locale sub-editor) under either `lib/widget/picker/` or
+/// `lib/shared/ui/picker/`.
+bool isPickerWidgetFile(String path) {
+  final normalized = normalizePath(path);
+  final inLegacy =
+      normalized.contains('/lib/widget/picker/') &&
+      !normalized.contains('/lib/widget/picker/delegate/') &&
+      !normalized.contains('/lib/widget/picker/locale/');
+  final inShared =
+      normalized.contains('/lib/shared/ui/picker/') &&
+      !normalized.contains('/lib/shared/ui/picker/locale/');
+  return inLegacy || inShared;
+}
+
 bool isRepositoryFile(String path) {
-  return p.basename(path).endsWith('_repository.dart');
+  return p.basename(path).endsWith('_repository.dart') ||
+      foxyRoleOf(path) == 'repository';
+}
+
+/// Whether [path] is a UI file where keyboard shortcuts must use
+/// `FoxyShortcut` (pages and shared/widget UI).
+bool isShortcutUiFile(String path) {
+  if (isGeneratedFile(path) || isTestFile(path)) return false;
+  final layer = foxyLayerOf(path);
+  if (layer != null) return layer == 'page' || layer == 'widget';
+  final role = foxyRoleOf(path);
+  if (role != null) return role == 'page' || role == 'shared/ui';
+  return true;
 }
 
 bool isTestFile(String path) {
@@ -121,10 +233,6 @@ bool isViewModelFile(String path) {
       name.contains('state_view_model.dart');
 }
 
-bool isWidgetPickerDelegateFile(String path) {
-  return normalizePath(path).contains('/lib/widget/picker/delegate/');
-}
-
 String normalizePath(String path) => path.replaceAll('\\', '/');
 
 /// Extracts the workspace package name (e.g. `foxy`, `foxy_widget`) from
@@ -133,4 +241,15 @@ String normalizePath(String path) => path.replaceAll('\\', '/');
 String? packageNameOf(String path) {
   final match = _packagePattern.firstMatch(normalizePath(path));
   return match?.group(1);
+}
+
+List<String>? _foxyLibSegments(String path) {
+  final pkg = packageNameOf(path);
+  if (pkg != null && pkg != 'foxy') return null;
+  final normalized = normalizePath(path);
+  final libIndex = normalized.lastIndexOf('/lib/');
+  if (libIndex < 0) return null;
+  final relative = normalized.substring(libIndex + 5);
+  if (relative.isEmpty) return null;
+  return relative.split('/');
 }

@@ -1,13 +1,13 @@
 import 'package:build/build.dart';
-import 'package:foxy_generator/src/detail_view_model_generator.dart';
-import 'package:foxy_generator/src/entity_generator.dart';
-import 'package:foxy_generator/src/feature_catalog_generator.dart';
-import 'package:foxy_generator/src/linked_detail_generator.dart';
-import 'package:foxy_generator/src/linked_list_generator.dart';
-import 'package:foxy_generator/src/list_generator.dart';
-import 'package:foxy_generator/src/repository_filter_generator.dart';
-import 'package:foxy_generator/src/repository_generator.dart';
-import 'package:foxy_generator/src/semantics_generator.dart';
+import 'package:foxy_generator/src/catalog/feature_catalog_generator.dart';
+import 'package:foxy_generator/src/entity/entity_generator.dart';
+import 'package:foxy_generator/src/repository/repository_filter_generator.dart';
+import 'package:foxy_generator/src/repository/repository_generator.dart';
+import 'package:foxy_generator/src/semantics/semantics_generator.dart';
+import 'package:foxy_generator/src/view_model/detail_view_model_generator.dart';
+import 'package:foxy_generator/src/view_model/linked_detail_generator.dart';
+import 'package:foxy_generator/src/view_model/linked_list_generator.dart';
+import 'package:foxy_generator/src/view_model/list_generator.dart';
 import 'package:source_gen/source_gen.dart';
 
 Builder foxyEntityBuilder(BuilderOptions options) {

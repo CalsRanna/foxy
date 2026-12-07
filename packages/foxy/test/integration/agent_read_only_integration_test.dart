@@ -2,10 +2,9 @@
 library;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:foxy/infrastructure/config/config_util.dart';
-import 'package:foxy/infrastructure/database/database.dart';
-import 'package:foxy/use_case/agent/agent_read_only_data_source.dart';
+import 'package:foxy/feature/agent/use_case/agent_read_only_data_source.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 import 'integration_mysql.dart';
 

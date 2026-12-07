@@ -88,9 +88,13 @@ final annotationSource = foxyAnnotationSource('src/entity_annotations.dart');
 String foxyAnnotationSource(String file) =>
     File('../foxy_annotation/lib/$file').readAsStringSync();
 
-/// Reads live app source, such as repository mixin implementations.
+/// Reads live app source.
 String foxyAppSource(String file) =>
     File('../foxy/lib/$file').readAsStringSync();
+
+/// Reads live core-package source, such as repository mixin implementations.
+String foxyCoreSource(String file) =>
+    File('../foxy_core/lib/$file').readAsStringSync();
 
 bool logContains(List<String> logs, String message) =>
     logs.any((log) => log.contains(message));

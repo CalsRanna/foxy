@@ -1,0 +1,48 @@
+import 'package:foxy/feature/game_data/world/entity/pool_template_entity.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:laconic/laconic.dart';
+
+part 'pool_template_repository.g.dart';
+
+@FoxyRepository()
+@FoxyFilter.text('entry')
+@FoxyFilter.text('description')
+class PoolTemplateRepository
+    with RepositoryMixin, _PoolTemplateRepositoryMixin {
+  @override
+  Future<int> copyPoolTemplate(int key) async {
+    final source = await getPoolTemplate(key);
+    if (source == null) {
+      throw const RecordNotFoundException('record not found');
+    }
+    final copied = source.copyWith(
+      entry: await nextMaxPlusOne(_table, 'entry'),
+    );
+    return storePoolTemplate(copied);
+  }
+
+  @override
+  Future<PoolTemplateEntity> createPoolTemplate() async {
+    return PoolTemplateEntity(
+      entry: await nextMaxPlusOne(_table, 'entry'),
+      maxLimit: 1,
+    );
+  }
+
+  @override
+  QueryBuilder _applyFilter(QueryBuilder builder, PoolTemplateFilter? filter) {
+    if (filter == null) return builder;
+    if (filter.entry.isNotEmpty) {
+      builder = builder.where('entry', int.tryParse(filter.entry) ?? 0);
+    }
+    if (filter.description.isNotEmpty) {
+      builder = builder.where(
+        'description',
+        '%${ParseUtil.escapeLike(filter.description)}%',
+        comparator: 'like',
+      );
+    }
+    return builder;
+  }
+}

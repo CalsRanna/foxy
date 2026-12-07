@@ -95,11 +95,12 @@ flowchart LR
 
 ## 2. 包依赖
 
-七个成员包，只有 `foxy` 是可运行应用。实线是编译期依赖，虚线是构建期或工具期依赖。
+八个成员包，只有 `foxy` 是可运行应用，构成「底层独立领域库 → 中层运行时底座与设计系统 → 顶层应用」金字塔。实线是编译期依赖，虚线是构建期或工具期依赖。
 
 ```mermaid
 flowchart LR
   F["foxy"]
+  C["foxy_core"]
   W["foxy_widget"]
   G["foxy_game"]
   AG["foxy_agent"]
@@ -107,21 +108,27 @@ flowchart LR
   GEN["foxy_generator"]
   LINT["foxy_lint"]
 
+  F --> C
   F --> W
   F --> G
   F --> AG
   F --> AN
+  C --> G
+  C --> AG
   W -->|asset.dart| G
   AN -->|definition.dart| G
   GEN --> AN
   F -.->|build_runner| GEN
   LINT -.->|分析服务器| F
+  LINT -.->|分析服务器| C
+  LINT -.->|分析服务器| W
 ```
 
 | 包 | 允许依赖 | 禁止 |
 | --- | --- | --- |
-| `foxy` | 其余 4 个运行期/注解包 + Flutter 全套 | — |
-| `foxy_widget` | 只 `foxy_game`（`asset.dart`） | 不引用应用实体、仓储、路由、全局状态 |
+| `foxy` | 其余 5 个运行期/注解包 + Flutter 全套 | — |
+| `foxy_core` | `foxy_game`、`foxy_agent`、`laconic`/`laconic_mysql`、`get_it`、`logger`、`yaml`、`warcrafty` | 不依赖 Flutter、桌面插件或业务表实体 |
+| `foxy_widget` | 只 `foxy_game`（`asset.dart`） | 不引用应用实体、仓储、路由、桌面插件或全局状态 |
 | `foxy_game` | `warcrafty`、`path`、`meta`（`definition.dart` 零第三方依赖） | 不依赖 Flutter、数据库、应用配置 |
 | `foxy_agent` | `http` | 不依赖 Flutter、数据库、应用状态 |
 | `foxy_annotation` | `foxy_game`（`definition.dart`）、`meta` | 只放注解定义，不依赖 Flutter 或数据库 |
@@ -132,125 +139,60 @@ flowchart LR
 
 ---
 
-## 3. 应用内分层
+## 3. 应用内分区与分层
 
-`foxy/lib/` 分 13 个层，由 `foxy_lint` 的 `layer_dependency_boundary` 强制矩阵约束。下图只画**文件数 ≥ 3 的边**，线宽表示被左侧层多少文件引用；文件数为 import 该层的**文件数**，不是 import 行数。
+`packages/foxy/lib/` 分为 `main.dart` 与 3 个顶层分区，由 `foxy_lint` 的 `layer_dependency_boundary` 强制守护：
 
 ```mermaid
 flowchart TB
-  PAGE["page<br/>256 文件"]
-  WIDGET["widget<br/>25 文件"]
-  VM["view_model<br/>184 文件"]
-  UC["use_case<br/>27 文件"]
-  REPO["repository<br/>171 文件"]
-  INFRA["infrastructure<br/>42 文件"]
-  EVENT["event<br/>2 文件"]
+  APP["app/<br/>foxy_app · di · router · catalog · theme"]
+  SHELL["feature/shell/<br/>bootstrap · scaffold · dashboard · more · setting"]
+  AGENT["feature/agent/<br/>model · storage · semantics · tool · use_case · view_model · page"]
+  SYNC["feature/data_sync/<br/>repository · model · worker · use_case · view_model · page"]
+  ACT["feature/activity_log/<br/>use_case · page"]
+  GD["feature/game_data/&lt;domain&gt;/（9 业务域）<br/>&lt;domain&gt;_di · entity · repository · view_model · use_case · semantics · picker · page"]
+  SHARED["shared/<br/>form · state · platform · ui"]
+  CORE["packages/foxy_core（纯 Dart 底座）"]
 
-  subgraph data["数据与常量"]
-    ENTITY["entity<br/>167 文件"]
-    MODEL["model<br/>13 文件"]
-    CONST["constant<br/>11 文件"]
-    EXC["exception<br/>1 文件"]
-  end
+  APP --> SHELL
+  APP --> AGENT
+  APP --> SYNC
+  APP --> ACT
+  APP --> GD
+  APP --> SHARED
+  APP --> CORE
 
-  ROUTER["router<br/>13 文件"]
-  THEME["theme<br/>2 文件"]
+  SHELL --> APP
+  SHELL --> SYNC
+  SHELL --> ACT
+  SHELL --> GD
+  SHELL --> SHARED
+  SHELL --> CORE
 
-  PAGE ==>|247| WIDGET
-  PAGE ==>|239| VM
-  PAGE ==>|213| EXC
-  PAGE ==>|133| ENTITY
-  PAGE -->|75| PAGE
-  PAGE -->|68| ROUTER
-  PAGE -->|28| THEME
-  PAGE -->|16| MODEL
-  PAGE -->|4| INFRA
-  PAGE -->|4| UC
+  AGENT --> APP
+  AGENT --> ACT
+  AGENT --> GD
+  AGENT --> SHARED
+  AGENT --> CORE
 
-  WIDGET -->|13| WIDGET
-  WIDGET -->|11| VM
-  WIDGET -->|4| THEME
-  WIDGET -->|4| ENTITY
-  WIDGET -->|4| EXC
-  WIDGET -->|4| INFRA
-  WIDGET -.->|3 豁免| REPO
-  WIDGET -.->|1 豁免| UC
+  SYNC --> GD
+  SYNC --> SHARED
+  SYNC --> CORE
 
-  VM ==>|168| INFRA
-  VM ==>|165| ENTITY
-  VM ==>|165| REPO
-  VM ==>|160| EVENT
-  VM -->|171| VM
-  VM -->|23| MODEL
-  VM -->|16| UC
-  VM -->|9| EXC
+  ACT --> SHARED
+  ACT --> CORE
 
-  UC -->|19| INFRA
-  UC -->|16| REPO
-  UC -->|15| ENTITY
-  UC -->|14| UC
-  UC -->|13| EVENT
-  UC -->|10| MODEL
-  UC -->|9| EXC
-  UC -->|5| CONST
+  GD --> APP
+  GD --> SHARED
+  GD --> CORE
 
-  REPO ==>|166| ENTITY
-  REPO ==>|164| INFRA
-  REPO -->|170| REPO
-  REPO -->|29| MODEL
-  REPO -->|1| EXC
-
-  EVENT -->|1| ENTITY
-  EVENT -->|1| MODEL
-  EVENT -->|1| INFRA
-
-  INFRA ==>|31| INFRA
-  INFRA -->|6| CONST
-  INFRA -->|5| MODEL
-  INFRA -->|5| EXC
-
-  ENTITY -->|5| CONST
-  ENTITY -->|1| MODEL
-  MODEL -->|2| CONST
-  CONST -->|1| MODEL
-  THEME -->|1| MODEL
-  ROUTER -->|9| ROUTER
-  ROUTER -->|4| ENTITY
-  ROUTER -->|1| MODEL
-  ROUTER -.->|1 生成物| PAGE
+  SHARED --> CORE
 ```
 
-线宽（`==>`）只表示量级，不代表合法性。**虚线只有两处，且都不是规则违例：**
-
-- `widget → repository` / `widget → use_case`：`widget/picker/delegate/` 整目录被 `isWidgetPickerDelegateFile()` 豁免，`foxy_locale_picker_delegates.dart` 另加 `// ignore: foxy_lint/layer_dependency_boundary`。
-- `router → page`：只来自 `router.gr.dart` 一个生成文件，规则对 `.g.dart` 直接跳过。
-
-`constant/ ↔ model/` 是唯一的双向环，但量极小（`model → constant` 2 个文件、`constant → model` 1 个文件），视觉上不应与主干线等重。
-
-**这张图会误导的两点，读图时请修正：**
-
-1. **`page → exception` 213 个文件看起来像重度依赖**，实际全部指向同一个 `foxy_exceptions.dart`（7181 字节，放异常类型）。它的量说明「异常类型被到处引用」，不说明耦合。
-2. **`view_model → infrastructure` 168 个文件、`repository → infrastructure` 164 个文件**，其中绝大多数是 `mysql_error_util` / `parse_util` 这类工具（161 / 72 条），只有 19 个 VM 真正调用 `LoggerUtil`。这是「工具函数放在 infrastructure」的必然结果，不是业务层穿透基础设施。
-
-### 布局约束表
-
-| 层 | 可依赖 |
-| --- | --- |
-| `page` | constant, entity, exception, infrastructure, model, page, router, theme, use_case, view_model, widget |
-| `widget` | constant, entity, exception, infrastructure, model, theme, router, view_model, widget |
-| `view_model` | constant, entity, event, exception, infrastructure, model, repository, use_case, view_model |
-| `use_case` | constant, entity, event, exception, infrastructure, model, repository, use_case |
-| `repository` | constant, entity, exception, infrastructure, model, repository |
-| `event` | entity, infrastructure, model, event |
-| `infrastructure` | constant, exception, model, infrastructure |
-| `entity` | constant, entity, model |
-| `model` | constant, model |
-| `constant` | constant, model |
-| `theme` | model, theme |
-| `router` | entity, model, page, router |
-| `exception` | exception |
-
-额外硬约束：`entity/`、`model/` 禁止 Flutter / shadcn / signals_flutter 等 UI 包；`use_case/` 禁止 `signals`；`package:foxy_widget` 只允许出现在 `page/`、`widget/`、`theme/`；`widget/picker/delegate/` 是唯一被豁免可依赖 `repository/` 的 `widget/` 子目录（其中 `foxy_locale_picker_delegates.dart` 还豁免调用 `use_case/locale/apply_database_locale_changes_use_case.dart`）。
+核心约束：
+- **底座隔离**：`packages/foxy_core` 纯 Dart 编译期隔离；`shared/` 严禁依赖 `feature/` 或业务 `repository`/`use_case`（无架构豁免）。
+- **域内角色方向**：`entity`/`model`/`definition`/`semantics`/`storage`/`worker` 禁 Flutter/UI；`repository` 禁 `use_case`/`view_model`/`page`/`DatabaseTransaction`；`use_case`/`tool` 禁 `signals`/`page`；`view_model` 禁 `page`/`router`/`foxy_widget`；`picker` 合法适配 `repository`/`use_case` 且禁依赖 `page`。
+- **垂直域隔离**：`feature/game_data/*` 严禁依赖 `feature/agent`、`feature/data_sync`、`feature/shell`、`feature/activity_log`。
 
 ---
 

@@ -1,0 +1,15 @@
+import 'dart:math';
+
+import 'package:foxy/feature/game_data/creature/entity/npc_trainer_entity.dart';
+import 'package:foxy/feature/game_data/creature/repository/npc_trainer_repository.dart';
+import 'package:foxy/shared/form/field_controller.dart';
+import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:get_it/get_it.dart';
+import 'package:signals/signals.dart';
+
+part 'npc_trainer_linked_list_view_model.g.dart';
+
+@FoxyLinkedListViewModel()
+class NpcTrainerLinkedListViewModel
+    with FieldControllerMixin, _NpcTrainerLinkedListViewModelMixin {}

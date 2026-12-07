@@ -1,0 +1,281 @@
+import 'package:flutter/material.dart';
+import 'package:foxy/app/theme/item_quality_color.dart';
+import 'package:foxy/feature/game_data/loot/entity/creature_loot_template_entity.dart';
+import 'package:foxy/feature/game_data/loot/entity/disenchant_loot_template_entity.dart';
+import 'package:foxy/feature/game_data/loot/entity/game_object_loot_template_entity.dart';
+import 'package:foxy/feature/game_data/loot/entity/pickpocketing_loot_template_entity.dart';
+import 'package:foxy/feature/game_data/loot/entity/reference_loot_template_entity.dart';
+import 'package:foxy/feature/game_data/loot/entity/skinning_loot_template_entity.dart';
+import 'package:foxy/feature/game_data/loot/repository/creature_loot_template_repository.dart';
+import 'package:foxy/feature/game_data/loot/repository/disenchant_loot_template_repository.dart';
+import 'package:foxy/feature/game_data/loot/repository/game_object_loot_template_repository.dart';
+import 'package:foxy/feature/game_data/loot/repository/pickpocketing_loot_template_repository.dart';
+import 'package:foxy/feature/game_data/loot/repository/reference_loot_template_repository.dart';
+import 'package:foxy/feature/game_data/loot/repository/skinning_loot_template_repository.dart';
+import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_widget/foxy_widget.dart';
+import 'package:get_it/get_it.dart';
+
+/// Entity picker delegates for the `loot` game-data domain.
+class LootEntityPickerDelegates {
+  static final instance = LootEntityPickerDelegates._();
+
+  static FoxyEntityPickerDelegate<BriefCreatureLootTemplateEntity>
+  get creatureLoot => instance._creatureLoot;
+
+  static FoxyEntityPickerDelegate<BriefDisenchantLootTemplateEntity>
+  get disenchantLoot => instance._disenchantLoot;
+
+  static FoxyEntityPickerDelegate<BriefGameObjectLootTemplateEntity>
+  get gameObjectLoot => instance._gameObjectLoot;
+
+  static FoxyEntityPickerDelegate<BriefPickpocketingLootTemplateEntity>
+  get pickpocketLoot => instance._pickpocketLoot;
+
+  static FoxyEntityPickerDelegate<BriefReferenceLootTemplateEntity>
+  get referenceLoot => instance._referenceLoot;
+
+  static FoxyEntityPickerDelegate<BriefSkinningLootTemplateEntity>
+  get skinningLoot => instance._skinningLoot;
+
+  late final _creatureLoot =
+      FoxyEntityPickerDelegate<BriefCreatureLootTemplateEntity>(
+        title: '击杀掉落',
+        errorLabel: '搜索掉落模板失败',
+        filters: const [FoxyEntityPickerFilter('掉落编号')],
+        columns: [
+          FoxyEntityPickerColumn(
+            header: '掉落编号',
+            width: 120,
+            text: (BriefCreatureLootTemplateEntity t) => t.entry.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '物品名',
+            cell: (BriefCreatureLootTemplateEntity t) {
+              if (t.reference != 0) return Text('引用 #${t.reference}');
+              return Builder(
+                builder: (context) => FoxyIconText(
+                  iconPath: t.itemIcon,
+                  name: t.displayName,
+                  nameColor: ItemQualityColor.ofContext(context, t.itemQuality),
+                ),
+              );
+            },
+          ),
+        ],
+        idOf: (BriefCreatureLootTemplateEntity t) => t.entry,
+        fetch: (page, v) => GetIt.instance
+            .get<CreatureLootTemplateRepository>()
+            .getBriefLootTemplateRows(
+              filter: CreatureLootTemplateFilter(entry: v[0]),
+              page: page,
+            ),
+        count: (v) => GetIt.instance
+            .get<CreatureLootTemplateRepository>()
+            .countLootTemplateRows(
+              filter: CreatureLootTemplateFilter(entry: v[0]),
+            ),
+      );
+
+  late final _disenchantLoot =
+      FoxyEntityPickerDelegate<BriefDisenchantLootTemplateEntity>(
+        title: '分解掉落模板',
+        errorLabel: '搜索分解掉落模板失败',
+        filters: const [FoxyEntityPickerFilter('模板 ID')],
+        columns: [
+          FoxyEntityPickerColumn(
+            header: '模板 ID',
+            width: 160,
+            text: (BriefDisenchantLootTemplateEntity row) =>
+                row.entry.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '物品名',
+            cell: (BriefDisenchantLootTemplateEntity row) {
+              if (row.reference != 0) return Text('引用 #${row.reference}');
+              return Builder(
+                builder: (context) => FoxyIconText(
+                  iconPath: row.itemIcon,
+                  name: row.displayName,
+                  nameColor: ItemQualityColor.ofContext(
+                    context,
+                    row.itemQuality,
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
+        idOf: (BriefDisenchantLootTemplateEntity row) => row.entry,
+        fetch: (page, values) =>
+            _disenchantLootRepository.getBriefLootTemplateRows(
+              page: page,
+              filter: DisenchantLootTemplateFilter(entry: values[0]),
+            ),
+        count: (values) => _disenchantLootRepository.countLootTemplateRows(
+          filter: DisenchantLootTemplateFilter(entry: values[0]),
+        ),
+      );
+
+  late final _gameObjectLoot =
+      FoxyEntityPickerDelegate<BriefGameObjectLootTemplateEntity>(
+        title: '游戏对象掉落模板',
+        errorLabel: '搜索掉落模板失败',
+        filters: const [FoxyEntityPickerFilter('掉落编号')],
+        columns: [
+          FoxyEntityPickerColumn(
+            header: '掉落编号',
+            width: 120,
+            text: (BriefGameObjectLootTemplateEntity t) => t.entry.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '物品名',
+            cell: (BriefGameObjectLootTemplateEntity t) {
+              if (t.reference != 0) return Text('引用 #${t.reference}');
+              return Builder(
+                builder: (context) => FoxyIconText(
+                  iconPath: t.itemIcon,
+                  name: t.displayName,
+                  nameColor: ItemQualityColor.ofContext(context, t.itemQuality),
+                ),
+              );
+            },
+          ),
+        ],
+        idOf: (BriefGameObjectLootTemplateEntity t) => t.entry,
+        fetch: (page, v) => GetIt.instance
+            .get<GameObjectLootTemplateRepository>()
+            .getBriefLootTemplateRows(
+              filter: GameObjectLootTemplateFilter(entry: v[0]),
+              page: page,
+            ),
+        count: (v) => GetIt.instance
+            .get<GameObjectLootTemplateRepository>()
+            .countLootTemplateRows(
+              filter: GameObjectLootTemplateFilter(entry: v[0]),
+            ),
+      );
+
+  late final _pickpocketLoot =
+      FoxyEntityPickerDelegate<BriefPickpocketingLootTemplateEntity>(
+        title: '偷窃掉落',
+        errorLabel: '搜索掉落模板失败',
+        filters: const [FoxyEntityPickerFilter('掉落编号')],
+        columns: [
+          FoxyEntityPickerColumn(
+            header: '掉落编号',
+            width: 120,
+            text: (BriefPickpocketingLootTemplateEntity t) =>
+                t.entry.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '物品名',
+            cell: (BriefPickpocketingLootTemplateEntity t) {
+              if (t.reference != 0) return Text('引用 #${t.reference}');
+              return Builder(
+                builder: (context) => FoxyIconText(
+                  iconPath: t.itemIcon,
+                  name: t.displayName,
+                  nameColor: ItemQualityColor.ofContext(context, t.itemQuality),
+                ),
+              );
+            },
+          ),
+        ],
+        idOf: (BriefPickpocketingLootTemplateEntity t) => t.entry,
+        fetch: (page, v) => GetIt.instance
+            .get<PickpocketingLootTemplateRepository>()
+            .getBriefLootTemplateRows(
+              filter: PickpocketingLootTemplateFilter(entry: v[0]),
+              page: page,
+            ),
+        count: (v) => GetIt.instance
+            .get<PickpocketingLootTemplateRepository>()
+            .countLootTemplateRows(
+              filter: PickpocketingLootTemplateFilter(entry: v[0]),
+            ),
+      );
+
+  late final _referenceLoot =
+      FoxyEntityPickerDelegate<BriefReferenceLootTemplateEntity>(
+        title: '关联掉落模板',
+        errorLabel: '搜索关联掉落模板失败',
+        filters: const [FoxyEntityPickerFilter('模板 ID')],
+        columns: [
+          FoxyEntityPickerColumn(
+            header: '模板 ID',
+            width: 160,
+            text: (BriefReferenceLootTemplateEntity t) => t.entry.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '物品名',
+            cell: (BriefReferenceLootTemplateEntity t) {
+              if (t.reference != 0) return Text('引用 #${t.reference}');
+              return Builder(
+                builder: (context) => FoxyIconText(
+                  iconPath: t.itemIcon,
+                  name: t.displayName,
+                  nameColor: ItemQualityColor.ofContext(context, t.itemQuality),
+                ),
+              );
+            },
+          ),
+        ],
+        idOf: (BriefReferenceLootTemplateEntity t) => t.entry,
+        fetch: (page, v) =>
+            _referenceLootRepository.getBriefReferenceLootTemplates(
+              page: page,
+              filter: ReferenceLootTemplateFilter(entry: v[0]),
+            ),
+        count: (v) => _referenceLootRepository.countReferenceLootTemplates(
+          filter: ReferenceLootTemplateFilter(entry: v[0]),
+        ),
+      );
+
+  late final _skinningLoot =
+      FoxyEntityPickerDelegate<BriefSkinningLootTemplateEntity>(
+        title: '剥皮掉落',
+        errorLabel: '搜索掉落模板失败',
+        filters: const [FoxyEntityPickerFilter('掉落编号')],
+        columns: [
+          FoxyEntityPickerColumn(
+            header: '掉落编号',
+            width: 120,
+            text: (BriefSkinningLootTemplateEntity t) => t.entry.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '物品名',
+            cell: (BriefSkinningLootTemplateEntity t) {
+              if (t.reference != 0) return Text('引用 #${t.reference}');
+              return Builder(
+                builder: (context) => FoxyIconText(
+                  iconPath: t.itemIcon,
+                  name: t.displayName,
+                  nameColor: ItemQualityColor.ofContext(context, t.itemQuality),
+                ),
+              );
+            },
+          ),
+        ],
+        idOf: (BriefSkinningLootTemplateEntity t) => t.entry,
+        fetch: (page, v) => GetIt.instance
+            .get<SkinningLootTemplateRepository>()
+            .getBriefLootTemplateRows(
+              filter: SkinningLootTemplateFilter(entry: v[0]),
+              page: page,
+            ),
+        count: (v) => GetIt.instance
+            .get<SkinningLootTemplateRepository>()
+            .countLootTemplateRows(
+              filter: SkinningLootTemplateFilter(entry: v[0]),
+            ),
+      );
+
+  late final _referenceLootRepository = GetIt.instance
+      .get<ReferenceLootTemplateRepository>();
+
+  late final _disenchantLootRepository = GetIt.instance
+      .get<DisenchantLootTemplateRepository>();
+
+  LootEntityPickerDelegates._();
+}

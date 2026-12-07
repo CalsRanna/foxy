@@ -1,0 +1,300 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:collection/collection.dart';
+import 'package:foxy/feature/agent/model/agent_chat_session.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:path/path.dart' as p;
+
+/// JSONL-backed persistence for agent chat sessions.
+///
+/// One append-only file per session under `<app dir>/data/session/<id>.jsonl`.
+/// Line kinds:
+/// - `{"type":"session", ...}`: session header;
+/// - `{"type":"message", "role": ..., "text": ...}`: UI transcript row,
+///   optionally carrying an `item` to replay with it;
+/// - `{"type":"item", "item": {...}}`: protocol `input` item, replayed on load
+///   to continue the conversation.
+/// Generated titles use a `.title` file so listing does not scan the transcript.
+///
+/// Appends are serialized through [_pending]; a partially written trailing
+/// line (hard kill during a write) is ignored on load. User messages and
+/// tool calls whose corresponding protocol items were lost are repaired on load.
+class AgentSessionStore {
+  static const _fileExtension = '.jsonl';
+
+  static const _defaultTitle = '新会话';
+  final Directory _root;
+
+  Future<void> _pending = Future.value();
+
+  AgentSessionStore({Directory? root}) : _root = root ?? _resolveDefaultRoot();
+
+  Future<void> appendItem(String id, Map<String, Object?> item) =>
+      _enqueue(() => _appendLine(id, {'type': 'item', 'item': item}));
+
+  Future<void> appendMessage(
+    String id,
+    AgentChatRole role,
+    String text, {
+    int? durationMs,
+    Map<String, Object?>? inputItem,
+  }) => _enqueue(
+    () => _appendLine(id, {
+      'type': 'message',
+      'role': role.name,
+      'text': text,
+      'durationMs': ?durationMs,
+      'item': ?inputItem,
+    }),
+  );
+
+  Future<void> createSession(String id) => _enqueue(
+    () => _appendLine(id, {
+      'type': 'session',
+      'id': id,
+      'createdAt': DateTime.now().toIso8601String(),
+    }),
+  );
+
+  /// Deletes the session and its title. Unlike appends this rethrows so the
+  /// UI can surface it.
+  Future<void> deleteSession(String id) => _enqueue(() async {
+    final file = _fileOf(id);
+    if (await file.exists()) await file.delete();
+    final titleFile = _titleFileOf(id);
+    if (await titleFile.exists()) await titleFile.delete();
+  }, propagateError: true);
+
+  /// Lists session metadata, newest first. Reads only the file head needed to
+  /// derive the title; full content loads on demand via [load].
+  Future<List<AgentChatSessionMeta>> list() async {
+    await _pending;
+    if (!await _root.exists()) return const [];
+    final files = (await _root.list().toList())
+        .whereType<File>()
+        .where((file) => file.path.endsWith(_fileExtension))
+        .toList();
+    final metas = await Future.wait(files.map(_readMeta));
+    final present = metas.whereType<AgentChatSessionMeta>().toList()
+      ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    return present;
+  }
+
+  /// Loads one session, or `null` when the file does not exist.
+  Future<AgentChatSession?> load(String id) async {
+    await _pending;
+    final file = _fileOf(id);
+    if (!await file.exists()) return null;
+    final List<String> lines;
+    try {
+      lines = await file.readAsLines();
+    } catch (error) {
+      LoggerUtil.instance.e('read agent session failed: $error');
+      return null;
+    }
+    final entries = lines
+        .map(_decodeLine)
+        .whereType<Map<String, Object?>>()
+        .toList();
+    final messages = entries
+        .where((entry) => entry['type'] == 'message')
+        .map(AgentChatMessage.fromJson)
+        .toList();
+    final items = entries
+        .map((entry) => entry['item'])
+        .whereType<Map<String, Object?>>()
+        .map((item) => Map<String, Object?>.from(item))
+        .toList();
+    _repairTrailingUserItem(entries, items);
+    final firstUser = messages.firstWhereOrNull(
+      (message) =>
+          message.role == AgentChatRole.user && message.text.trim().isNotEmpty,
+    );
+    final session = AgentChatSession(
+      id: id,
+      title:
+          await _readSavedTitle(id) ??
+          (firstUser == null
+              ? _defaultTitle
+              : AgentChatSession.titleFrom(firstUser.text)),
+    );
+    session.messages.addAll(messages);
+    session.session.addItems(_repairInterruptedToolCalls(id, items));
+    return session;
+  }
+
+  Future<void> saveTitle(String id, String title) => _enqueue(() async {
+    if (!await _fileOf(id).exists()) return;
+    final file = _titleFileOf(id);
+    final temporaryFile = File('${file.path}.tmp');
+    await temporaryFile.writeAsString(title, flush: true);
+    await temporaryFile.rename(file.path);
+  });
+
+  Future<void> _appendLine(String id, Map<String, Object?> line) async {
+    if (!await _root.exists()) {
+      await _root.create(recursive: true);
+    }
+    await _fileOf(id).writeAsString(
+      '${jsonEncode(line)}\n',
+      mode: FileMode.append,
+      flush: true,
+    );
+  }
+
+  Future<void> _enqueue(
+    Future<void> Function() task, {
+    bool propagateError = false,
+  }) {
+    final next = _pending.then((_) => task());
+    _pending = next.catchError((Object error) {
+      LoggerUtil.instance.e('agent session persistence failed: $error');
+    });
+    return propagateError ? next : _pending;
+  }
+
+  File _fileOf(String id) => File(p.join(_root.path, '$id$_fileExtension'));
+
+  Future<AgentChatSessionMeta?> _readMeta(File file) async {
+    try {
+      final stat = await file.stat();
+      final id = p.basenameWithoutExtension(file.path);
+      return AgentChatSessionMeta(
+        id: id,
+        title: await _readSavedTitle(id) ?? await _readTitle(file),
+        updatedAt: stat.modified,
+      );
+    } catch (error) {
+      LoggerUtil.instance.w('read agent session meta failed: $error');
+      return null;
+    }
+  }
+
+  Future<String?> _readSavedTitle(String id) async {
+    try {
+      final file = _titleFileOf(id);
+      if (!await file.exists()) return null;
+      final title = (await file.readAsString()).trim();
+      return title.isEmpty ? null : title;
+    } catch (error) {
+      LoggerUtil.instance.w('read saved agent session title failed: $error');
+      return null;
+    }
+  }
+
+  Future<String> _readTitle(File file) async {
+    try {
+      await for (final line
+          in file
+              .openRead()
+              .transform(utf8.decoder)
+              .transform(const LineSplitter())) {
+        final entry = _decodeLine(line);
+        if (entry == null) continue;
+        if (entry['type'] != 'message' ||
+            entry['role'] != AgentChatRole.user.name) {
+          continue;
+        }
+        final text = entry['text'];
+        if (text is String && text.trim().isNotEmpty) {
+          return AgentChatSession.titleFrom(text);
+        }
+      }
+    } catch (error) {
+      LoggerUtil.instance.w('read agent session title failed: $error');
+    }
+    return _defaultTitle;
+  }
+
+  List<Map<String, Object?>> _repairInterruptedToolCalls(
+    String id,
+    List<Map<String, Object?>> items,
+  ) {
+    final outputIds = {
+      for (final item in items)
+        if (item['type'] == 'function_call_output') item['call_id'],
+    };
+    final replay = <Map<String, Object?>>[];
+    final interrupted = <Map<String, Object?>>[];
+    var repairedCount = 0;
+    for (final item in items) {
+      // A later user message or a Foxy run diagnostic ends the tool round.
+      if (item['role'] == 'user' ||
+          (item['role'] == 'assistant' && item['type'] == null)) {
+        replay.addAll(interrupted);
+        interrupted.clear();
+      }
+      replay.add(item);
+      final callId = item['call_id'];
+      if (item['type'] == 'function_call' &&
+          callId is String &&
+          !outputIds.contains(callId)) {
+        interrupted.add({
+          'type': 'function_call_output',
+          'call_id': callId,
+          'output': 'Tool execution was interrupted before a result was saved.',
+        });
+        repairedCount++;
+      }
+    }
+    replay.addAll(interrupted);
+    if (repairedCount > 0) {
+      LoggerUtil.instance.w(
+        'recovered $repairedCount interrupted tool calls in agent session $id',
+      );
+    }
+    return replay;
+  }
+
+  /// Synthesizes the protocol user item for a trailing user message that was
+  /// persisted before the run could append its item (crash between send and
+  /// the first model round).
+  void _repairTrailingUserItem(
+    List<Map<String, Object?>> entries,
+    List<Map<String, Object?>> items,
+  ) {
+    for (final entry in entries.reversed) {
+      // The protocol item is stored on or after its transcript row.
+      final item = entry['item'];
+      if (item is Map<String, Object?> && item['role'] == 'user') return;
+      if (entry['type'] == 'message' &&
+          entry['role'] == AgentChatRole.user.name) {
+        final message = AgentChatMessage.fromJson(entry);
+        items.add({'role': 'user', 'content': message.text});
+        return;
+      }
+    }
+  }
+
+  File _titleFileOf(String id) => File(p.join(_root.path, '$id.title'));
+
+  static Map<String, Object?>? _decodeLine(String line) {
+    final trimmed = line.trim();
+    if (trimmed.isEmpty) return null;
+    try {
+      final decoded = jsonDecode(trimmed);
+      if (decoded is Map<String, Object?>) return decoded;
+    } on FormatException {
+      // A partially written trailing line is expected after a hard kill.
+    }
+    return null;
+  }
+
+  static Directory _resolveDefaultRoot() {
+    final appPath = Directory.current.path;
+    final root = Directory(p.join(appPath, 'data', 'session'));
+    final legacyRoot = Directory(p.join(appPath, 'session'));
+    if (root.existsSync() || !legacyRoot.existsSync()) return root;
+
+    try {
+      root.parent.createSync(recursive: true);
+      return legacyRoot.renameSync(root.path);
+    } on FileSystemException catch (error) {
+      if (root.existsSync()) return root;
+      LoggerUtil.instance.w('move agent session directory failed: $error');
+      return legacyRoot;
+    }
+  }
+}
