@@ -187,7 +187,7 @@ abstract final class ItemConstants {
     '背部', // Back
     '双手', // Two-Hand
     '背包', // Bag
-    '披风', // Tabard
+    '战袍', // Tabard
     '长袍', // Robe
     '主手', // Main Hand
     '副手', // Off Hand

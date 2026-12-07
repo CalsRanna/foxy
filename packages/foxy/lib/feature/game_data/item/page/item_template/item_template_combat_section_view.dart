@@ -19,32 +19,16 @@ import 'package:foxy_widget/foxy_widget.dart';
 class ItemTemplateCombatSectionView extends StatelessWidget {
   static const Map<int, String> _ammoTypeOptions = {0: '无', 2: '箭', 3: '子弹'};
 
-  static const Map<int, String> _languageOptions = {
-    0: '通用语',
-    1: '兽人语',
-    2: '矮人语',
-    3: '达纳苏斯语',
-    6: '亡灵语',
-    7: '牛头人语',
-    8: '侏儒语',
-    10: '血精灵语',
-    11: '德莱尼语',
-    12: '龙语',
-    13: '恶魔语',
-    14: '泰坦语',
-    33: '纳迦语',
-    35: '亡灵语',
-  };
-
+  /// PageTextMaterial.dbc IDs (`0` = none).
   static const Map<int, String> _pageMaterialOptions = {
-    0: '纸质',
-    1: '石头',
-    2: '大理石',
-    3: '银质',
-    4: '青铜',
-    5: '铁质',
-    6: '铜质',
-    7: '未知',
+    0: '无',
+    1: '羊皮纸',
+    2: '石板',
+    3: '大理石',
+    4: '银质',
+    5: '青铜',
+    6: '情人节',
+    7: '伊利丹',
   };
 
   final ItemTemplateDetailViewModel viewModel;
@@ -565,7 +549,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
       child: FoxyEnumPicker<int>(
         title: '语言',
         controller: viewModel.languageIdController,
-        options: _languageOptions,
+        options: GossipMenuOptionConstants.npcTextLanguages,
         placeholder: 'LanguageID',
       ),
     );

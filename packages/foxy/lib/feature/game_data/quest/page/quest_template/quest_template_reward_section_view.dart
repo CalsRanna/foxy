@@ -554,7 +554,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
               child: FoxyLocalePicker(
                 entry: viewModel.persistedKey.value,
                 controller: vm.logDescriptionController,
-                delegate: QuestLocalePickerDelegates.questTemplateDetails,
+                delegate: QuestLocalePickerDelegates.questTemplateObjectives,
                 placeholder: 'LogDescription',
                 title: '日志描述',
               ),
@@ -566,7 +566,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
               child: FoxyLocalePicker(
                 entry: viewModel.persistedKey.value,
                 controller: vm.questDescriptionController,
-                delegate: QuestLocalePickerDelegates.questTemplateObjectives,
+                delegate: QuestLocalePickerDelegates.questTemplateDetails,
                 placeholder: 'QuestDescription',
                 title: '任务描述',
               ),

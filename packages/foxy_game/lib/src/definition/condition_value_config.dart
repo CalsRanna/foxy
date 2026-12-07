@@ -508,7 +508,7 @@ class ConditionValueConfig {
               8: '跪下',
               9: '浸没',
             }
-          : ConditionValueConfig.conditionBooleanOptions,
+          : const {0: '任意站立状态', 1: '任意坐下状态'},
     ),
   );
 }

@@ -14,7 +14,7 @@ abstract final class DisableConstants {
     4: '成就条件',
     5: '户外 PVP',
     6: 'VMAP',
-    7: 'MMAP',
+    7: '游戏对象视线（GO_LOS）',
     8: '随机副本（LFG 地图）',
   };
 

@@ -5,6 +5,7 @@ void main() {
   group('DisableConstants', () {
     test('sourceTypes cover AzerothCore DisableType 0..8', () {
       expect(DisableConstants.sourceTypes.keys, [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+      expect(DisableConstants.sourceTypes[7], contains('GO_LOS'));
     });
 
     test('flagsForSourceType maps spell, map, and vmap bitmasks', () {

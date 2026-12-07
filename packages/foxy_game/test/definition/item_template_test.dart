@@ -27,6 +27,28 @@ void main() {
     expect(_valuesOf(ItemFlags.itemFlagsCustomOptions), {1, 2, 4});
     expect(_valuesOf(ItemFlags.itemBagFamilyOptions), _bits(0, 14));
     expect(_valuesOf(ItemFlags.itemSocketColorFlagOptions), {1, 2, 4, 8});
+    expect(
+      {
+        for (final flag in ItemFlags.allowableRaceOptions)
+          flag.value: flag.label,
+      },
+      equals({
+        1: '人类',
+        2: '兽人',
+        4: '矮人',
+        8: '暗夜精灵',
+        16: '亡灵',
+        32: '牛头人',
+        64: '侏儒',
+        128: '巨魔',
+        512: '血精灵',
+        1024: '德莱尼',
+      }),
+    );
+    expect(ItemConstants.itemInventoryTypes[19], '战袍');
+    expect(ItemEnums.itemInventoryTypeOptions[19], '战袍');
+    expect(ItemEnums.itemSheathOptions.keys.toSet(), {0, 1, 2, 3, 4, 5, 6, 7});
+    expect(ItemEnums.itemSheathOptions[7], contains('拳套'));
   });
 }
 

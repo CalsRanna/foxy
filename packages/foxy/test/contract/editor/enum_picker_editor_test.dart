@@ -17,6 +17,7 @@ import 'package:foxy/feature/game_data/spell/repository/spell_repository.dart';
 import 'package:foxy/feature/game_data/spell/view_model/spell_detail_view_model.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
+import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_widget/foxy_widget.dart';
 import 'package:get_it/get_it.dart';
@@ -119,7 +120,57 @@ void main() {
       vm.dispose();
     },
   );
+
+  testWidgets(
+    'Spell aura MiscValue and MiscValueB pickers match AzerothCore stat and school-mask semantics',
+    (tester) async {
+      GetIt.instance.registerSingleton<SpellRepository>(_SpellRepository());
+      final vm = SpellDetailViewModel();
+      await vm.initSignals();
+      await _pumpEditor(tester, SpellView(viewModel: vm));
+
+      // Aura 268 (MOD_ATTACK_POWER_OF_STAT_PERCENT): MiscValue uses Stats enum (0..4).
+      await _pick(tester, '效果 0 · 类型', 6);
+      await _pick(tester, '效果 0 · 光环', 268);
+      final statPicker = tester.widget<FoxyEnumPicker<int>>(
+        _picker('效果 0 · 属性ID'),
+      );
+      expect(statPicker.options, SpellEnums.statsEnumOptions);
+      await _pick(tester, '效果 0 · 属性ID', 1);
+      expect(vm.effectMiscValue0Controller.collect(), 1);
+      await _pick(tester, '效果 0 · 属性ID', 2);
+      expect(vm.effectMiscValue0Controller.collect(), 2);
+
+      // Aura 137 (MOD_TOTAL_STAT_PERCENTAGE): MiscValue includes -1 wildcard.
+      await _pick(tester, '效果 0 · 光环', 137);
+      final allStatPicker = tester.widget<FoxyEnumPicker<int>>(
+        _picker('效果 0 · 属性ID'),
+      );
+      expect(allStatPicker.options, SpellEnums.statTypeOptions);
+      await _pick(tester, '效果 0 · 属性ID', -1);
+      expect(vm.effectMiscValue0Controller.collect(), -1);
+
+      // Aura 182 (MOD_RESISTANCE_OF_STAT_PERCENT): MiscValue is school mask, MiscValueB is Stats.
+      await _pick(tester, '效果 0 · 光环', 182);
+      expect(_flagPicker('效果 0 · 法术类型掩码'), findsOneWidget);
+      final miscBPicker = tester.widget<FoxyEnumPicker<int>>(
+        _picker('效果 0 · 属性ID'),
+      );
+      expect(miscBPicker.options, SpellEnums.statsEnumOptions);
+
+      // Aura 22 (MOD_RESISTANCE): MiscValue is school mask, not single school index.
+      await _pick(tester, '效果 0 · 光环', 22);
+      expect(_flagPicker('效果 0 · 抗性掩码'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox());
+      vm.dispose();
+    },
+  );
 }
+
+Finder _flagPicker(String title) => find.byWidgetPredicate(
+  (widget) => widget is FoxyFlagPicker && widget.title == title,
+);
 
 Future<void> _pick(
   WidgetTester tester,

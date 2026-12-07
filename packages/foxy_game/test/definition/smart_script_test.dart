@@ -91,5 +91,44 @@ void main() {
     );
     expect(SmartScriptConstants.eventParameterConfig(4).param1.label, '未使用');
     expect(SmartScriptConstants.targetParameterConfig(8).param1.label, '未使用');
+    expect(
+      SmartScriptConstants.actionParameterConfig(53).param2,
+      isA<IntegerNumberFieldSpec<SmartParameterReference>>(),
+    );
+    expect(
+      SmartScriptConstants.eventParameterConfig(40).param2,
+      isA<IntegerNumberFieldSpec<SmartParameterReference>>(),
+    );
+    expect(
+      referenceOf(SmartScriptConstants.eventParameterConfig(108).param2),
+      SmartParameterReference.waypointPath,
+    );
+    expect(SmartScriptConstants.actionParameterConfig(38).param1.label, '未使用');
+    expect(
+      SmartScriptConstants.actionParameterConfig(29).param6,
+      isA<IntegerEnumFieldSpec<SmartParameterReference>>().having(
+        (spec) => spec.options,
+        'options',
+        equals({0: '必须存活', 1: '允许死亡'}),
+      ),
+    );
+    expect(
+      SmartScriptConstants.actionParameterConfig(63).param4,
+      isA<IntegerEnumFieldSpec<SmartParameterReference>>(),
+    );
+    expect(
+      SmartScriptConstants.actionParameterConfig(226).param1,
+      isA<IntegerEnumFieldSpec<SmartParameterReference>>().having(
+        (spec) => spec.options.keys.toSet(),
+        'keys',
+        equals({0, 1, 2}),
+      ),
+    );
+    expect(SmartScriptConstants.eventParameterConfig(74).param1.label, '最小值');
+    expect(SmartScriptConstants.eventParameterConfig(110).param6.label, '反向');
+    expect(
+      SmartScriptConstants.eventParameterConfig(32).param5.label,
+      '生命百分比阈值',
+    );
   });
 }

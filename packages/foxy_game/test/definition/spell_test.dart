@@ -28,10 +28,8 @@ void main() {
         SpellFlags.spellAreaQuestStatusOptions.map((item) => item.value),
         orderedEquals([0x01, 0x02, 0x08, 0x20, 0x40]),
       );
-      expect(
-        SpellEnums.spellPowerTypeOptions.keys,
-        containsAll([127, 0xFFFFFFFE]),
-      );
+      expect(SpellEnums.spellPowerTypeOptions.keys, containsAll([127, -2]));
+      expect(SpellEnums.spellPowerTypeOptions[-2], '生命值');
       expect(
         SpellFlags.spellProcTypeMaskOptions.map((item) => item.value),
         orderedEquals([0x01, 0x02, 0x04]),
@@ -53,6 +51,44 @@ void main() {
       expect(
         SpellFlags.enchantProcAttributeMaskOptions.map((item) => item.value),
         orderedEquals([0x01, 0x02]),
+      );
+      expect(
+        SpellEnums.statsEnumOptions,
+        equals({0: '力量', 1: '敏捷', 2: '耐力', 3: '智力', 4: '精神'}),
+      );
+      expect(
+        SpellEnums.statTypeOptions,
+        equals({-1: '全部属性', 0: '力量', 1: '敏捷', 2: '耐力', 3: '智力', 4: '精神'}),
+      );
+      expect(SpellEnums.shapeshiftFormOptions[0], '无形态');
+      expect(SpellEnums.shapeshiftFormOptions[1], '猎豹形态');
+      expect(SpellEnums.shapeshiftFormOptions[2], '生命之树形态');
+      expect(SpellEnums.shapeshiftFormOptions[5], '熊形态');
+      expect(SpellEnums.shapeshiftFormOptions[8], '巨熊形态');
+      expect(SpellEnums.shapeshiftFormOptions[27], '迅捷飞行形态');
+      expect(SpellEnums.shapeshiftFormOptions[29], '飞行形态');
+      expect(SpellEnums.shapeshiftFormOptions[31], '枭兽形态');
+      expect(
+        SpellFlags.inventoryTypeOptions.first.value,
+        1 << 1, // INVTYPE_HEAD
+      );
+      expect(
+        SpellFlags.inventoryTypeOptions.last.value,
+        1 << 28, // INVTYPE_RELIC
+      );
+      expect(
+        SpellFlags.targetCreatureTypeMaskOptions.map((item) => item.value),
+        orderedEquals([for (var i = 0; i < 13; i++) 1 << i]),
+      );
+      expect(
+        SpellFlags.spellAttr5Options
+            .firstWhere((item) => item.value == 0x04000000)
+            .label,
+        '忽略视线检查',
+      );
+      expect(
+        SkillLineConstants.skillAcquireMethodOptions,
+        equals({0: '普通学习', 1: '随技能等级习得', 2: '习得技能时自动学会'}),
       );
     },
   );

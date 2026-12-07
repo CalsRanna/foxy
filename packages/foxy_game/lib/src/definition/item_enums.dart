@@ -64,7 +64,7 @@ abstract final class ItemEnums {
     6: '学习法术', // Learn Spell
   };
 
-  /// Sheath options
+  /// Sheath options (SharedDefines.h `MAX_SHEATHETYPE = 8`, 0..7)
   static const itemSheathOptions = {
     0: '无', // None
     1: '双手武器，背在后面尖向下', // Two-Hand
@@ -72,7 +72,8 @@ abstract final class ItemEnums {
     3: '单手武器', // One-Hand
     4: '盾牌', // Shield
     5: '附魔棒', // Enchanting Rod
-    6: '拳套/火把/锄头等', // Fist Weapon
+    6: '单手武器（保留）', // Deprecated one-hand sheath
+    7: '拳套/火把/副手物品', // Fist weapon / held in off-hand / tools
   };
 
   /// AzerothCore reputation rank, where `MAX_REPUTATION_RANK` is 8.
@@ -141,7 +142,7 @@ abstract final class ItemEnums {
     16: '背部',
     17: '双手',
     18: '背包',
-    19: '披风',
+    19: '战袍',
     20: '长袍',
     21: '主手',
     22: '副手',

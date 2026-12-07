@@ -308,10 +308,10 @@ class SpellView extends StatelessWidget {
     // === Targets ===
     final targetCreatureTypeInput = FoxyFormItem(
       label: '目标生物类型',
-      child: FoxyEnumPicker<int>(
-        title: '目标生物类型',
+      child: FoxyFlagPicker(
         controller: vm.targetCreatureTypeController,
-        options: CreatureEnums.creatureTypeOptions,
+        flags: SpellFlags.targetCreatureTypeMaskOptions,
+        title: '目标生物类型',
         placeholder: 'TargetCreatureType',
       ),
     );

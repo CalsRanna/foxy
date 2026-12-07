@@ -98,5 +98,11 @@ void main() {
       ConditionValueConfig.conditionQuestStatusFlags,
     );
     expect(ConditionValueConfig.forType(103).value1.label, '世界脚本 ID');
+    expect(
+      (ConditionValueConfig.forType(42, value1: 1).value2
+              as IntegerEnumFieldSpec)
+          .options,
+      equals({0: '任意站立状态', 1: '任意坐下状态'}),
+    );
   });
 }

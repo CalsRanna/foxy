@@ -125,6 +125,27 @@ void main() {
       GameObjectConstants.dataFieldSpec(6, 3),
       isA<IntegerReferenceFieldSpec<GameObjectDataReference>>(),
     );
+    expect(
+      GameObjectConstants.gameObjectTrapTypeOptions,
+      equals({0: '触发后不消失', 1: '触发后消失', 2: '炸弹（生成即施法并消失）'}),
+    );
+    expect(
+      GameObjectConstants.gameObjectFlagItems
+          .firstWhere((item) => item.value == 0x00000020)
+          .label,
+      '永不消失',
+    );
+    for (final (type, index) in [(1, 8), (2, 7), (3, 10), (10, 16), (24, 7)]) {
+      expect(
+        GameObjectConstants.dataFieldSpec(type, index),
+        isA<IntegerEnumFieldSpec<GameObjectDataReference>>().having(
+          (spec) => spec.options,
+          'options',
+          equals({0: '忽略视线', 1: '检查视线'}),
+        ),
+      );
+    }
+    expect(GameObjectConstants.dataFieldSpec(3, 12).label, '禁止战斗中开启');
   });
 }
 

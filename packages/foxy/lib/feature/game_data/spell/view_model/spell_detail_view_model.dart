@@ -105,7 +105,7 @@ class SpellDetailViewModel with FieldControllerMixin {
   );
   // === Targets ===
   late final targetCreatureTypeController = registerController(
-    EnumFieldController<int>(fallback: 0),
+    FlagFieldController(),
   );
   late final targetsController = registerController(FlagFieldController());
   late final maxTargetsController = registerController(IntFieldController());

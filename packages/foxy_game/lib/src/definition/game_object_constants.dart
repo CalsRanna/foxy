@@ -45,9 +45,9 @@ abstract final class GameObjectConstants {
     35: '活板门',
   };
   static const gameObjectTrapTypeOptions = <int, String>{
-    0: '非炸弹陷阱',
-    1: '炸弹陷阱',
-    2: '自动关闭陷阱',
+    0: '触发后不消失',
+    1: '触发后消失',
+    2: '炸弹（生成即施法并消失）',
   };
 
   /// Bits of `GameObjectFlags` actually used by AzerothCore.
@@ -57,7 +57,7 @@ abstract final class GameObjectConstants {
     FlagItem(0x00000004, '受交互条件限制'),
     FlagItem(0x00000008, '运输对象'),
     FlagItem(0x00000010, '不可选中'),
-    FlagItem(0x00000020, '不自动生成'),
+    FlagItem(0x00000020, '永不消失'),
     FlagItem(0x00000040, '已触发'),
     FlagItem(0x00000200, '已损坏'),
     FlagItem(0x00000400, '已摧毁'),
@@ -113,10 +113,7 @@ abstract final class GameObjectConstants {
       ),
       6: IntegerNumberFieldSpec('开启文本 ID'),
       7: IntegerNumberFieldSpec('关闭文本 ID'),
-      8: IntegerEnumFieldSpec(
-        '忽略视线',
-        options: GameObjectConstants.gameObjectBooleanOptions,
-      ),
+      8: IntegerEnumFieldSpec('视线检查', options: {0: '忽略视线', 1: '检查视线'}),
     }),
     // GameObjectQuestGiver
     2: GameObjectDataSchema({
@@ -136,10 +133,7 @@ abstract final class GameObjectConstants {
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       6: IntegerNumberFieldSpec('开启文本 ID'),
-      7: IntegerEnumFieldSpec(
-        '忽略视线',
-        options: GameObjectConstants.gameObjectBooleanOptions,
-      ),
+      7: IntegerEnumFieldSpec('视线检查', options: {0: '忽略视线', 1: '检查视线'}),
       8: IntegerEnumFieldSpec(
         '允许骑乘使用',
         options: GameObjectConstants.gameObjectBooleanOptions,
@@ -176,16 +170,13 @@ abstract final class GameObjectConstants {
         reference: GameObjectDataReference.questTemplate,
       ),
       9: IntegerNumberFieldSpec('等级'),
-      10: IntegerEnumFieldSpec(
-        '忽略视线',
-        options: GameObjectConstants.gameObjectBooleanOptions,
-      ),
+      10: IntegerEnumFieldSpec('视线检查', options: {0: '忽略视线', 1: '检查视线'}),
       11: IntegerEnumFieldSpec(
         '离开保留掉落',
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       12: IntegerEnumFieldSpec(
-        '不受战斗限制',
+        '禁止战斗中开启',
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       13: IntegerEnumFieldSpec(
@@ -367,10 +358,7 @@ abstract final class GameObjectConstants {
       ),
       14: IntegerNumberFieldSpec('开启文本 ID'),
       15: IntegerNumberFieldSpec('关闭文本 ID'),
-      16: IntegerEnumFieldSpec(
-        '忽略视线',
-        options: GameObjectConstants.gameObjectBooleanOptions,
-      ),
+      16: IntegerEnumFieldSpec('视线检查', options: {0: '忽略视线', 1: '检查视线'}),
       17: IntegerEnumFieldSpec(
         '允许骑乘使用',
         options: GameObjectConstants.gameObjectBooleanOptions,
@@ -537,10 +525,7 @@ abstract final class GameObjectConstants {
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       6: IntegerNumberFieldSpec('开启文本 ID'),
-      7: IntegerEnumFieldSpec(
-        '忽略视线',
-        options: GameObjectConstants.gameObjectBooleanOptions,
-      ),
+      7: IntegerEnumFieldSpec('视线检查', options: {0: '忽略视线', 1: '检查视线'}),
     }),
     // GameObjectFishingHole
     25: GameObjectDataSchema({

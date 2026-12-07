@@ -1,8 +1,8 @@
 abstract final class SkillLineConstants {
-  /// SkillLineAbility.dbc `AcquireMethod` values for 3.3.5a.
+  /// SkillLineAbility.dbc `AcquireMethod` values (DBCEnums.h `AbilytyLearnType`).
   static const skillAcquireMethodOptions = <int, String>{
-    0: '未知',
-    1: '学习',
-    2: '研究',
+    0: '普通学习',
+    1: '随技能等级习得',
+    2: '习得技能时自动学会',
   };
 }

@@ -137,18 +137,18 @@ abstract final class ItemFlags {
     FlagItem(16384, '任务物品'), // Quest
   ];
 
-  /// AllowableRace race-mask options
+  /// AllowableRace race-mask options (`1 << (race - 1)` from SharedDefines.h)
   static const allowableRaceOptions = [
-    FlagItem(1, '人类'), // Human
-    FlagItem(2, '矮人'), // Dwarf
-    FlagItem(4, '暗夜精灵'), // Night Elf
-    FlagItem(8, '亡灵'), // Undead
-    FlagItem(16, '牛头人'), // Tauren
-    FlagItem(32, '巨魔'), // Troll
-    FlagItem(64, '侏儒'), // Gnome
-    FlagItem(128, '兽人'), // Orc
-    FlagItem(512, '血精灵'), // Blood Elf
-    FlagItem(1024, '德莱尼'), // Draenei
+    FlagItem(1, '人类'), // RACE_HUMAN = 1
+    FlagItem(2, '兽人'), // RACE_ORC = 2
+    FlagItem(4, '矮人'), // RACE_DWARF = 3
+    FlagItem(8, '暗夜精灵'), // RACE_NIGHTELF = 4
+    FlagItem(16, '亡灵'), // RACE_UNDEAD_PLAYER = 5
+    FlagItem(32, '牛头人'), // RACE_TAUREN = 6
+    FlagItem(64, '侏儒'), // RACE_GNOME = 7
+    FlagItem(128, '巨魔'), // RACE_TROLL = 8
+    FlagItem(512, '血精灵'), // RACE_BLOODELF = 10
+    FlagItem(1024, '德莱尼'), // RACE_DRAENEI = 11
   ];
 
   /// AllowableClass class-mask options

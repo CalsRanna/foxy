@@ -49,7 +49,7 @@ abstract final class DisableAgentFieldSemantics {
           label: '任务 ID',
           reference: ColumnReference(table: 'quest_template', column: 'ID'),
         ),
-        2 || 6 || 7 || 8 => const ColumnSemantics.reference(
+        2 || 6 || 8 => const ColumnSemantics.reference(
           label: '地图 ID',
           reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
         ),
@@ -62,6 +62,13 @@ abstract final class DisableAgentFieldSemantics {
           ),
         ),
         5 => const ColumnSemantics.number(label: '户外 PVP ID'),
+        7 => const ColumnSemantics.reference(
+          label: '游戏对象 Entry',
+          reference: ColumnReference(
+            table: 'gameobject_template',
+            column: 'entry',
+          ),
+        ),
         _ => const ColumnSemantics.number(label: '目标 ID'),
       };
 }

@@ -456,99 +456,79 @@ class SpellEffectSectionView extends StatelessWidget {
   /// Dynamic label for MiscValueB
   String _miscValueBLabel(int effect, int aura) {
     if (effect == 0) return '杂项值B';
-    return switch (effect) {
-      6 => switch (aura) {
-        30 => '技能步进值',
-        174 => '属性ID',
+    if (_isAuraEffect(effect)) {
+      return switch (aura) {
+        174 || 182 || 220 => '属性ID',
         _ => '杂项值B',
-      },
-      _ => '杂项值B',
-    };
+      };
+    }
+    return '杂项值B';
   }
 
   /// Returns the enum options for MiscValueB
   _MiscValueOptions? _miscValueBOptions(int effect, int aura) {
     if (effect == 0) return null;
-    return switch (effect) {
-      6 => switch (aura) {
-        174 => _MiscValueEnumPicker(
-          SpellEnums.statsEnumOptions,
-        ), // MOD_SPELL_DAMAGE_OF_STAT_PERCENT — uses the Stats enum!
+    if (_isAuraEffect(effect)) {
+      return switch (aura) {
+        174 || 182 || 220 => _MiscValueEnumPicker(SpellEnums.statsEnumOptions),
         _ => null,
-      },
-      _ => null,
-    };
+      };
+    }
+    return null;
   }
 
   /// Returns the dynamic MiscValue label for the Effect/EffectAura pair
   String _miscValueLabel(int effect, int aura) {
     if (effect == 0) return '杂项值';
-    switch (effect) {
-      case 6: // APPLY_AURA - decided by Aura
-        return switch (aura) {
-          13 || 87 || 174 || 237 || 238 => '法术类型掩码',
-          22 || 83 => '抗性类型',
-          29 || 137 || 175 || 182 || 212 || 268 => '属性ID',
-          30 || 98 => '技能ID',
-          31 => '速度类型',
-          36 => '变形形态',
-          75 => '语言ID',
-          78 => '坐骑显示ID',
-          82 => '水下呼吸类型',
-          99 => '攻击强度类型',
-          107 || 108 => 'SpellModOp',
-          287 => '偏转几率%',
-          _ => '杂项值',
-        };
-      case 24:
-        return '物品ID';
-      case 28:
-        return '生物ID';
-      case 30:
-        return '能量类型';
-      case 36:
-        return '法术ID';
-      case 38:
-        return '驱散掩码';
-      case 44:
-        return '技能ID';
-      case 56:
-        return '宠物ID';
-      case 64:
-        return '触发法术ID';
-      case 74:
-        return '雕文ID';
-      case 77:
-        return '脚本参数';
-      case 80:
-        return '连击点数';
-      case 83:
-        return '决斗类型';
-      case 118:
-        return '技能ID';
-      default:
-        return '杂项值';
+    if (_isAuraEffect(effect)) {
+      return switch (aura) {
+        13 || 87 || 174 || 182 || 237 || 238 => '法术类型掩码',
+        22 || 83 || 101 || 142 || 143 => '抗性掩码',
+        29 || 80 || 137 || 175 || 212 || 219 || 268 => '属性ID',
+        30 || 98 => '技能ID',
+        36 => '变形形态',
+        75 => '语言ID',
+        78 => '坐骑生物ID',
+        107 || 108 => 'SpellModOp',
+        _ => '杂项值',
+      };
     }
+    return switch (effect) {
+      28 => '生物ID',
+      30 => '能量类型',
+      38 => '驱散类型',
+      44 => '技能ID',
+      56 => '宠物ID',
+      74 => '雕文ID',
+      77 => '脚本参数',
+      83 => '决斗旗帜对象ID',
+      118 => '技能ID',
+      _ => '杂项值',
+    };
   }
 
   /// Returns the enum options for MiscValue.
   _MiscValueOptions? _miscValueOptions(int effect, int aura) {
     if (effect == 0) return null;
-    if (effect == 6) {
+    if (_isAuraEffect(effect)) {
       return switch (aura) {
-        13 || 87 || 174 || 237 || 238 => _MiscValueFlagPicker(
-          SpellFlags.spellSchoolMaskOptions,
-        ), // school mask → FlagPicker!
-        22 || 83 => _MiscValueEnumPicker(
-          CreatureEnums.damageSchoolOptions,
-        ), // single resistance → enum picker
-        29 || 137 || 175 || 182 || 212 || 268 => _MiscValueEnumPicker(
-          SpellEnums.statTypeOptions,
-        ), // single stat → enum picker
-        30 || 98 => null, // spell ID → number
-        31 => _MiscValueEnumPicker(SpellEnums.speedTypeOptions),
+        13 ||
+        22 ||
+        83 ||
+        87 ||
+        101 ||
+        142 ||
+        143 ||
+        174 ||
+        182 ||
+        237 ||
+        238 => _MiscValueFlagPicker(SpellFlags.spellSchoolMaskOptions),
+        29 || 80 || 137 => _MiscValueEnumPicker(SpellEnums.statTypeOptions),
+        175 ||
+        212 ||
+        219 ||
+        268 => _MiscValueEnumPicker(SpellEnums.statsEnumOptions),
         36 => _MiscValueEnumPicker(SpellEnums.shapeshiftFormOptions),
-        99 => _MiscValueEnumPicker(SpellEnums.attackPowerTypeOptions),
         107 || 108 => _MiscValueEnumPicker(SpellEnums.spellModOpOptions),
         _ => null,
       };
@@ -557,6 +537,7 @@ class SpellEffectSectionView extends StatelessWidget {
       30 => _MiscValueEnumPicker(
         SpellEnums.energizePowerTypeOptions,
       ), // ENERGIZE
+      38 => _MiscValueEnumPicker(SpellEnums.spellDispelTypeOptions), // DISPEL
       74 => _MiscValueEntityPicker(
         // APPLY_GLYPH — GlyphProperties.dbc ID
         ItemEntityPickerDelegates.glyphProperty,
@@ -564,6 +545,12 @@ class SpellEffectSectionView extends StatelessWidget {
       _ => null,
     };
   }
+
+  /// Whether [effect] applies an aura (`SpellEffectInfo::IsAura()` in AC).
+  static bool _isAuraEffect(int effect) => switch (effect) {
+    6 || 27 || 35 || 65 || 119 || 128 || 129 || 143 => true,
+    _ => false,
+  };
 }
 
 class _MiscValueEntityPicker extends _MiscValueOptions {
@@ -618,7 +605,7 @@ class _MiscValueInputState extends State<_MiscValueInput> {
       return FoxyFlagPicker(
         controller: _flagController!,
         flags: (widget.options! as _MiscValueFlagPicker).flags,
-        title: '杂项值',
+        title: widget.title,
         placeholder: widget.placeholder,
       );
     }

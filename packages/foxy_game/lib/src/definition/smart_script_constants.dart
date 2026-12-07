@@ -784,10 +784,7 @@ abstract final class SmartScriptConstants {
           ),
           IntegerNumberFieldSpec('Credit ID'),
           IntegerNumberFieldSpec('Credit 类型'),
-          IntegerEnumFieldSpec(
-            '存活状态',
-            options: SmartScriptConstants.livingStateOptions,
-          ),
+          IntegerEnumFieldSpec('目标存活要求', options: const {0: '必须存活', 1: '允许死亡'}),
         );
       case 30:
         return _g(
@@ -831,8 +828,6 @@ abstract final class SmartScriptConstants {
         );
       case 37:
         return _g(IntegerNumberFieldSpec('延迟毫秒'));
-      case 38:
-        return _g(IntegerNumberFieldSpec('范围'));
       case 39:
         return _g(
           IntegerNumberFieldSpec('半径'),
@@ -904,10 +899,7 @@ abstract final class SmartScriptConstants {
       case 53:
         return _g(
           IntegerNumberFieldSpec('强制移动'),
-          IntegerReferenceFieldSpec(
-            '路径 ID',
-            reference: SmartParameterReference.waypointPath,
-          ),
+          IntegerNumberFieldSpec('护送路径 ID（waypoints）'),
           IntegerEnumFieldSpec(
             '重复',
             options: SmartScriptConstants.smartBooleanOptions,
@@ -978,7 +970,10 @@ abstract final class SmartScriptConstants {
             '重置',
             options: SmartScriptConstants.smartBooleanOptions,
           ),
-          IntegerNumberFieldSpec('减法值'),
+          IntegerEnumFieldSpec(
+            '执行减法',
+            options: SmartScriptConstants.smartBooleanOptions,
+          ),
         );
       case 64:
       case 100:
@@ -1391,7 +1386,7 @@ abstract final class SmartScriptConstants {
         return _g(
           IntegerEnumFieldSpec(
             '状态',
-            options: SmartScriptConstants.smartBooleanOptions,
+            options: const {0: '禁用重生', 1: '立即重生一次', 2: '启用重生'},
           ),
           IntegerNumberFieldSpec('生成最短时间'),
           IntegerNumberFieldSpec('生成最长时间'),
@@ -1504,7 +1499,7 @@ abstract final class SmartScriptConstants {
 
   static SmartParameterGroupConfig eventParameterConfig(int type) {
     if (_minMaxRepeatEvents.contains(type)) {
-      final percent = const {2, 3, 12, 18, 74}.contains(type);
+      final percent = const {2, 3, 12, 18}.contains(type);
       final hasParam5 = const {9, 32, 67, 74, 105, 106, 110}.contains(type);
       final hasParam6 = const {9, 67, 74, 105, 106, 110}.contains(type);
       return _g(
@@ -1514,7 +1509,9 @@ abstract final class SmartScriptConstants {
         IntegerNumberFieldSpec('重复最长时间'),
         hasParam5
             ? IntegerNumberFieldSpec(
-                type == 74
+                type == 32
+                    ? '生命百分比阈值'
+                    : type == 74
                     ? '生命百分比'
                     : type == 110
                     ? '距离'
@@ -1524,16 +1521,10 @@ abstract final class SmartScriptConstants {
         hasParam6
             ? type == 110
                   ? IntegerEnumFieldSpec(
-                      '范围最大值',
+                      '反向',
                       options: SmartScriptConstants.smartBooleanOptions,
                     )
-                  : IntegerNumberFieldSpec(
-                      type == 74
-                          ? '半径'
-                          : type == 110
-                          ? '反向'
-                          : '范围最大值',
-                    )
+                  : IntegerNumberFieldSpec(type == 74 ? '半径' : '范围最大值')
             : _unused,
       );
     }
@@ -1675,7 +1666,11 @@ abstract final class SmartScriptConstants {
         IntegerNumberFieldSpec('冷却最短时间'),
         IntegerNumberFieldSpec('冷却最长时间'),
       ),
-      39 || 40 || 55 || 56 || 57 || 58 || 108 || 109 => _g(
+      39 || 40 || 55 || 56 || 57 || 58 => _g(
+        IntegerNumberFieldSpec('点 ID'),
+        IntegerNumberFieldSpec('护送路径 ID（waypoints）'),
+      ),
+      108 || 109 => _g(
         IntegerNumberFieldSpec('点 ID'),
         IntegerReferenceFieldSpec(
           '路径 ID',

@@ -1,21 +1,20 @@
 // Spell enum constant definitions
 
 abstract final class SpellEnums {
-  /// Attribute type (MiscValue when Effect=6, Aura=29 MOD_STAT — note: this
-  /// is the MOD_STAT-specific mapping, different from the Stats enum!)
+  /// Stats enum with `-1` wildcard for all stats (SharedDefines.h `enum Stats`).
+  /// Used by Aura 29 (MOD_STAT), 80 (MOD_PERCENT_STAT), and
+  /// 137 (MOD_TOTAL_STAT_PERCENTAGE).
   static const statTypeOptions = {
     -1: '全部属性',
-    0: '法力值',
-    1: '生命值',
-    3: '敏捷',
-    4: '力量',
-    5: '智力',
-    6: '精神',
-    7: '耐力',
+    0: '力量',
+    1: '敏捷',
+    2: '耐力',
+    3: '智力',
+    4: '精神',
   };
 
-  /// Stats enum (MiscValue when Effect=6, Aura=174/175 uses the AC Stats enum
-  /// values directly)
+  /// Stats enum (SharedDefines.h `enum Stats`).
+  /// Used by Aura 174/182/220 (MiscValueB) and 175/212/219/268 (MiscValue).
   static const statsEnumOptions = {0: '力量', 1: '敏捷', 2: '耐力', 3: '智力', 4: '精神'};
 
   /// ReputationRank options (source: SharedDefines.h ReputationRank)
@@ -53,7 +52,7 @@ abstract final class SpellEnums {
     5: '符文',
     6: '符能',
     127: '全部能量',
-    0xFFFFFFFE: '生命值',
+    -2: '生命值',
   };
 
   /// Spell modifier operation in `MiscValue` for effect 6 and aura 107 or 108.
@@ -795,21 +794,40 @@ abstract final class SpellEnums {
   /// SharedDefines.h Gender; spell_area.gender only accepts 0, 1, 2.
   static const spellAreaGenderOptions = {0: '男性', 1: '女性', 2: '不限'};
 
-  /// Speed type (MiscValue when Effect=6, Aura=31 MOD_INCREASE_SPEED)
-  static const speedTypeOptions = {0: '步行', 1: '跑步', 2: '游泳', 3: '飞行'};
-
-  /// Shapeshift form (MiscValue when Effect=6, Aura=36 MOD_SHAPESHIFT)
+  /// Shapeshift form (UnitDefines.h `enum ShapeshiftForm`, MiscValue when
+  /// Aura=36 MOD_SHAPESHIFT).
   static const shapeshiftFormOptions = {
-    0: '人形态',
-    1: '熊形态',
-    2: '水栖形态',
-    3: '猫形态',
-    4: '旅行形态',
-    5: '枭兽形态/食尸鬼',
-    6: '飞行形态',
-    7: '树人形态',
-    8: '迅捷飞行形态',
-    31: '树人形态(带技能)',
+    0: '无形态',
+    1: '猎豹形态',
+    2: '生命之树形态',
+    3: '旅行形态',
+    4: '水栖形态',
+    5: '熊形态',
+    6: '环境生物',
+    7: '食尸鬼',
+    8: '巨熊形态',
+    9: '史蒂夫的食尸鬼',
+    10: '萨隆邪铁骷髅',
+    11: '力量试炼',
+    12: 'BLB玩家',
+    13: '暗影之舞',
+    14: '生物熊形态',
+    15: '生物猫形态',
+    16: '幽魂之狼',
+    17: '战斗姿态',
+    18: '防御姿态',
+    19: '狂暴姿态',
+    20: '测试形态',
+    21: '僵尸',
+    22: '恶魔变形',
+    25: '亡灵',
+    26: '钓鱼大师',
+    27: '迅捷飞行形态',
+    28: '暗影形态',
+    29: '飞行形态',
+    30: '潜行',
+    31: '枭兽形态',
+    32: '救赎之魂',
   };
 
   /// Power type (MiscValue when Effect=30 ENERGIZE)
@@ -845,9 +863,7 @@ abstract final class SpellEnums {
     22: '未知22',
     23: '生命高于75%',
   };
-
-  /// Attack-power type (MiscValue when Effect=6, Aura=99 MOD_ATTACK_POWER)
-  static const attackPowerTypeOptions = {1: '远程攻击强度', 2: '近战攻击强度'};
 }
 
-// Source: AzerothCore SharedDefines.h, SpellDefines.h, SpellAuraDefines.h
+// Source: AzerothCore SharedDefines.h, SpellDefines.h, SpellAuraDefines.h,
+// UnitDefines.h

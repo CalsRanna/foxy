@@ -57,9 +57,9 @@ abstract final class CreatureEnums {
     11: '德鲁伊', // Druid
   };
 
-  /// resistance school options
+  /// Resistance school options for `creature_template_resistance.School`
+  /// (ObjectMgr.cpp rejects `SPELL_SCHOOL_NORMAL = 0`; valid range is 1..6).
   static const resistanceSchoolOptions = {
-    0: '物理', // Physical
     1: '神圣', // Holy
     2: '火焰', // Fire
     3: '自然', // Nature

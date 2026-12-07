@@ -58,9 +58,9 @@ void main() {
     await tester.pump();
 
     expect(tester.takeException(), isNull);
-    // Data4 = trap type (select); value 0 shows "not a bomb trap".
+    // Data4 = trap type (select); value 0 shows "no despawn after cast".
     expect(find.text('陷阱类型'), findsOneWidget);
-    expect(find.text('非炸弹陷阱'), findsOneWidget);
+    expect(find.text('触发后不消失'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 
@@ -139,9 +139,9 @@ void main() {
       await tester.pump();
 
       expect(tester.takeException(), isNull);
-      // param6 = alive state (select); value 0 shows "ANY".
-      expect(find.text('存活状态'), findsOneWidget);
-      expect(find.text('ANY'), findsOneWidget);
+      // param6 = alive state (select); value 0 requires target alive.
+      expect(find.text('目标存活要求'), findsOneWidget);
+      expect(find.text('必须存活'), findsOneWidget);
       // The event-phase mask and event flags remain FlagPickers.
       expect(find.byType(FoxyFlagPicker), findsWidgets);
 

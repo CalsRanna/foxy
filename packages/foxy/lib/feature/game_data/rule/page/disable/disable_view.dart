@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/quest/picker/quest_entity_picker_delegate
 import 'package:foxy/feature/game_data/reference/picker/reference_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/rule/view_model/disable_detail_view_model.dart';
 import 'package:foxy/feature/game_data/spell/picker/spell_entity_picker_delegates.dart';
+import 'package:foxy/feature/game_data/world/picker/world_entity_picker_delegates.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
@@ -139,8 +140,13 @@ class DisableView extends StatelessWidget {
         controller: viewModel.entryController,
         placeholder: 'entry',
       ),
-      2 || 6 || 7 || 8 => FoxyEntityPicker(
+      2 || 6 || 8 => FoxyEntityPicker(
         delegate: ReferenceEntityPickerDelegates.map,
+        controller: viewModel.entryController,
+        placeholder: 'entry',
+      ),
+      7 => FoxyEntityPicker(
+        delegate: WorldEntityPickerDelegates.gameObjectTemplate,
         controller: viewModel.entryController,
         placeholder: 'entry',
       ),
@@ -154,10 +160,11 @@ class DisableView extends StatelessWidget {
   String _entryLabel(int sourceType) => switch (sourceType) {
     0 => '法术 ID',
     1 => '任务 ID',
-    2 || 6 || 7 || 8 => '地图 ID',
+    2 || 6 || 8 => '地图 ID',
     3 => '战场 ID',
     4 => '成就条件 ID',
     5 => '户外 PVP ID',
+    7 => '游戏对象 Entry',
     _ => '目标 ID',
   };
 

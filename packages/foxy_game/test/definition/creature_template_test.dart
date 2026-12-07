@@ -117,6 +117,33 @@ void main() {
       _valuesOf(CreatureFlags.flagsExtraOptions),
       isNot(contains(1 << 28)),
     );
+    expect(CreatureEnums.resistanceSchoolOptions.keys.toSet(), {
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+    });
+    expect(_valuesOf(CreatureFlags.mechanicImmuneMaskOptions), _bits(1, 36));
+    expect(
+      CreatureFlags.mechanicImmuneMaskOptions
+          .firstWhere((item) => item.value == (1 << 16))
+          .label,
+      '绷带',
+    );
+    expect(
+      CreatureFlags.mechanicImmuneMaskOptions
+          .firstWhere((item) => item.value == (1 << 30))
+          .label,
+      '闷棍',
+    );
+    expect(
+      CreatureFlags.mechanicImmuneMaskOptions
+          .firstWhere((item) => item.value == (1 << 36))
+          .label,
+      '嘲讽',
+    );
   });
 }
 

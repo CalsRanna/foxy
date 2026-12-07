@@ -105,39 +105,45 @@ abstract final class CreatureFlags {
     FlagItem(0x04000000, '邮箱', '服务'), // Mailbox
   ];
 
-  /// Immunity-mechanic options
+  /// Immunity-mechanic mask options for `creature_immunities.MechanicsMask`
+  /// (`1 << mechanic` from SharedDefines.h `enum Mechanics`, 1..36).
   static const mechanicImmuneMaskOptions = [
-    FlagItem(0x00000001, '魅惑'), // Charm
-    FlagItem(0x00000002, '迷惑'), // Disoriented
-    FlagItem(0x00000004, '缴械'), // Disarm
-    FlagItem(0x00000008, '分心'), // Distract
-    FlagItem(0x00000010, '恐惧'), // Fear
-    FlagItem(0x00000020, '抓取'), // Grip
-    FlagItem(0x00000040, '定身'), // Root
-    FlagItem(0x00000080, '减速'), // Slow Attack
-    FlagItem(0x00000100, '沉默'), // Silence
-    FlagItem(0x00000200, '睡眠'), // Sleep
-    FlagItem(0x00000400, '减速'), // Snare
-    FlagItem(0x00000800, '昏迷'), // Stun
-    FlagItem(0x00001000, '冰冻'), // Freeze
-    FlagItem(0x00002000, '击倒'), // Knockout
-    FlagItem(0x00004000, '流血'), // Bleed
-    FlagItem(0x00008000, '变形'), // Bandage
-    FlagItem(0x00010000, '变形'), // Polymorph
-    FlagItem(0x00020000, '驱逐'), // Banish
-    FlagItem(0x00040000, '护盾'), // Shield
-    FlagItem(0x00080000, '束缚'), // Shackle
-    FlagItem(0x00100000, '坐骑'), // Mount
-    FlagItem(0x00200000, '感染'), // Infected
-    FlagItem(0x00400000, '转向'), // Turn
-    FlagItem(0x00800000, '恐慌'), // Horror
-    FlagItem(0x01000000, '无敌'), // Invulnerability
-    FlagItem(0x02000000, '打断'), // Interrupt
-    FlagItem(0x04000000, '眩晕'), // Daze
-    FlagItem(0x08000000, '发现'), // Discovery
-    FlagItem(0x10000000, '免疫护盾'), // Immune Shield
-    FlagItem(0x20000000, '疲劳'), // Sapped
-    FlagItem(0x40000000, '狂怒'), // Enraged
+    FlagItem(0x0000000002, '魅惑'), // MECHANIC_CHARM = 1
+    FlagItem(0x0000000004, '迷惑'), // MECHANIC_DISORIENTED = 2
+    FlagItem(0x0000000008, '缴械'), // MECHANIC_DISARM = 3
+    FlagItem(0x0000000010, '扰乱'), // MECHANIC_DISTRACT = 4
+    FlagItem(0x0000000020, '恐惧'), // MECHANIC_FEAR = 5
+    FlagItem(0x0000000040, '抓取'), // MECHANIC_GRIP = 6
+    FlagItem(0x0000000080, '定身'), // MECHANIC_ROOT = 7
+    FlagItem(0x0000000100, '减速攻击'), // MECHANIC_SLOW_ATTACK = 8
+    FlagItem(0x0000000200, '沉默'), // MECHANIC_SILENCE = 9
+    FlagItem(0x0000000400, '睡眠'), // MECHANIC_SLEEP = 10
+    FlagItem(0x0000000800, '减速'), // MECHANIC_SNARE = 11
+    FlagItem(0x0000001000, '昏迷'), // MECHANIC_STUN = 12
+    FlagItem(0x0000002000, '冰冻'), // MECHANIC_FREEZE = 13
+    FlagItem(0x0000004000, '击倒'), // MECHANIC_KNOCKOUT = 14
+    FlagItem(0x0000008000, '流血'), // MECHANIC_BLEED = 15
+    FlagItem(0x0000010000, '绷带'), // MECHANIC_BANDAGE = 16
+    FlagItem(0x0000020000, '变形'), // MECHANIC_POLYMORPH = 17
+    FlagItem(0x0000040000, '放逐'), // MECHANIC_BANISH = 18
+    FlagItem(0x0000080000, '护盾'), // MECHANIC_SHIELD = 19
+    FlagItem(0x0000100000, '束缚'), // MECHANIC_SHACKLE = 20
+    FlagItem(0x0000200000, '坐骑'), // MECHANIC_MOUNT = 21
+    FlagItem(0x0000400000, '感染'), // MECHANIC_INFECTED = 22
+    FlagItem(0x0000800000, '转向'), // MECHANIC_TURN = 23
+    FlagItem(0x0001000000, '惊骇'), // MECHANIC_HORROR = 24
+    FlagItem(0x0002000000, '无敌'), // MECHANIC_INVULNERABILITY = 25
+    FlagItem(0x0004000000, '打断'), // MECHANIC_INTERRUPT = 26
+    FlagItem(0x0008000000, '眩晕'), // MECHANIC_DAZE = 27
+    FlagItem(0x0010000000, '发现'), // MECHANIC_DISCOVERY = 28
+    FlagItem(0x0020000000, '免疫护盾'), // MECHANIC_IMMUNE_SHIELD = 29
+    FlagItem(0x0040000000, '闷棍'), // MECHANIC_SAPPED = 30
+    FlagItem(0x0080000000, '狂怒'), // MECHANIC_ENRAGED = 31
+    FlagItem(0x0100000000, '重伤'), // MECHANIC_WOUNDED = 32
+    FlagItem(0x0200000000, '感染2'), // MECHANIC_INFECTED_2 = 33
+    FlagItem(0x0400000000, '感染3'), // MECHANIC_INFECTED_3 = 34
+    FlagItem(0x0800000000, '感染4'), // MECHANIC_INFECTED_4 = 35
+    FlagItem(0x1000000000, '嘲讽'), // MECHANIC_TAUNTED = 36
   ];
 
   static const lootModeFlagOptions = [

@@ -333,7 +333,7 @@ class ConditionView extends StatelessWidget {
       14 => '对话菜单 ID',
       15 => '对话菜单 ID',
       18 || 21 => '生物 Entry',
-      20 => '对话菜单 ID',
+      20 => '来源组（须为 0）',
       22 => 'SmartAI 事件',
       23 => '商人生物',
       _ => '来源组',

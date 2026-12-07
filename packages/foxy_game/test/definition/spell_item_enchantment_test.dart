@@ -13,7 +13,19 @@ void main() {
     );
     expect(
       SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
-      containsPair(29, '近战急速等级'),
+      containsPair(29, '远程急速等级'),
+    );
+    expect(
+      SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
+      containsPair(30, '法术急速等级'),
+    );
+    expect(
+      SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
+      containsPair(31, '命中等级'),
+    );
+    expect(
+      SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
+      containsPair(32, '暴击等级'),
     );
     expect(
       SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
