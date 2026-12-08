@@ -38,6 +38,17 @@ const b = ShadButton.ghost(width: 28, height: 28);
     );
   }
 
+  void test_zeroSentinel_doesNotReport() async {
+    await assertNoDiagnostics(r'''
+class ShadButton {
+  const ShadButton({double? width, double? height});
+  const ShadButton.ghost({double? width, double? height});
+}
+const a = ShadButton(width: double.infinity, height: 0);
+const b = ShadButton.ghost(height: 0.0);
+''');
+  }
+
   void test_themeTokensAndInfinity_doesNotReport() async {
     await assertNoDiagnostics(r'''
 class FoxyTheme {

@@ -448,7 +448,7 @@ class _Visitor extends SimpleAstVisitor<void> {
     }
 
     if (targetPackage == 'foxy_ui') {
-      if (rawUri == 'package:foxy_ui/theme_model.dart') {
+      if (rawUri == 'package:foxy_ui/foxy_theme_model.dart') {
         if (!_foxyUiThemeModelAllowedRoles.contains(role)) {
           rule.reportAtNode(node, arguments: [role, rawUri]);
         }

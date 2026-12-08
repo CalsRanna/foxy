@@ -65,6 +65,10 @@ class _Visitor extends SimpleAstVisitor<void> {
     switch (expression) {
       case ParenthesizedExpression(:final expression):
         _checkExpression(expression);
+      case IntegerLiteral(:final value) when value == 0:
+        break;
+      case DoubleLiteral(:final value) when value == 0:
+        break;
       case IntegerLiteral() || DoubleLiteral():
         rule.reportAtNode(expression);
       case ConditionalExpression(:final thenExpression, :final elseExpression):
