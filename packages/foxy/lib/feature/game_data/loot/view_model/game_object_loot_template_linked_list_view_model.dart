@@ -12,4 +12,6 @@ part 'game_object_loot_template_linked_list_view_model.g.dart';
 
 @FoxyLinkedListViewModel(flags: {'lootMode'})
 class GameObjectLootTemplateLinkedListViewModel
-    with FieldControllerMixin, _GameObjectLootTemplateLinkedListViewModelMixin {}
+    with
+        FieldControllerMixin,
+        _GameObjectLootTemplateLinkedListViewModelMixin {}
