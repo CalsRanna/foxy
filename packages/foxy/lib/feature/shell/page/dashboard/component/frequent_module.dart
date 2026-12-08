@@ -3,7 +3,7 @@ import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/shell/page/component/foxy_feature_card.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/foxy_card.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Dashboard "frequent modules" grid. Receives only the already-filtered

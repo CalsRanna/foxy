@@ -45,7 +45,7 @@ jobs:
         run: flutter test
 
       - name: Test widget package
-        working-directory: packages/foxy_widget
+        working-directory: packages/foxy_ui
         run: flutter test
 
       - name: Test agent package

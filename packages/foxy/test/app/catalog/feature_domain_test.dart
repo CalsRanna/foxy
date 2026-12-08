@@ -8,7 +8,7 @@ import 'package:foxy/feature/game_data/quest/model/entity_quest_relation.dart';
 import 'package:foxy/feature/game_data/world/page/area_table/area_table_detail_page.dart';
 import 'package:foxy/feature/game_data/world/page/dbc_faction/dbc_faction_detail_page.dart';
 import 'package:foxy/feature/shell/view_model/more_read_view_model.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 
 void main() {
   final timestamp = DateTime(2026);

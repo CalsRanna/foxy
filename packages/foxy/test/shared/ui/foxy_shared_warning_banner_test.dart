@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 
 void main() {
   test('isSharedBitmask detects zero and multi-bit masks', () {

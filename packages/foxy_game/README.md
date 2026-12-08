@@ -30,7 +30,7 @@ Foxy 的纯 Dart 游戏领域包，按两个独立公开入口划分：
 
 `DbcHeaderGuard`、`GameMpqSource` 与 `WarcraftyMpqSource` 属于包内实现细节，不从公共入口导出（仅包内测试直接引用）。
 
-`GameIconExtractor` 和提取 worker 由调用者传入客户端目录与输出目录，保存原始 BLP 文件。`GameIconPaths` 定义运行目录下的 `data/icon/<归一化名称>.blp` 缓存布局与图标名称归一化规则；BLP 解码、图片缓存适配与图标显示位于 `foxy_widget`（该包仅导入 `asset.dart`）。
+`GameIconExtractor` 和提取 worker 由调用者传入客户端目录与输出目录，保存原始 BLP 文件。`GameIconPaths` 定义运行目录下的 `data/icon/<归一化名称>.blp` 缓存布局与图标名称归一化规则；BLP 解码、图片缓存适配与图标显示位于 `foxy_ui`（该包仅导入 `asset.dart`）。
 
 DBC 接口接收 `warcrafty` 的 `DbcSchema`，不接收应用的数据库表定义。读取结果携带 `index` 和字段名到值的 `values`，写入器按传入记录顺序写文件。SQL 拼接、表映射、隐藏行序列列、暂存表切换、配置保存和任务编排留在主应用。MPQ 打包按文件名排序，返回已打包文件数；空目录不创建归档，取消时保留原目标并清理临时文件。
 
@@ -46,4 +46,4 @@ dart test
 - `test/definition/`：通过公开入口验证游戏取值、位掩码、动态参数定义和标签展开。
 - `test/asset/`：覆盖 DBC 文件往返、行顺序、字符串和字段类型、头部容量校验、文件替换、MPQ 打包读取及取消。
 
-测试全部纯 Dart 运行，无需 Flutter、游戏客户端或数据库。实体、仓储、DBC 表映射与真实数据库导入导出测试保留在 `foxy/test/`；BLP 解码和图片显示测试保留在 `foxy_widget/test/`。
+测试全部纯 Dart 运行，无需 Flutter、游戏客户端或数据库。实体、仓储、DBC 表映射与真实数据库导入导出测试保留在 `foxy/test/`；BLP 解码和图片显示测试保留在 `foxy_ui/test/`。

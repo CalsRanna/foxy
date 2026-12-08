@@ -61,12 +61,12 @@ import 'package:flutter/material.dart';
     );
   }
 
-  void test_foxyWidgetImport_reports() async {
+  void test_foxyUiImport_reports() async {
     await assertDiagnostics(
       r'''
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 ''',
-      [lint(0, 46), error(_uriDoesNotExist(), 7, 38)],
+      [lint(0, 38), error(_uriDoesNotExist(), 7, 30)],
     );
   }
 
@@ -270,12 +270,12 @@ class LayerDependencyThemeTest extends AnalysisRuleTest {
     super.setUp();
   }
 
-  void test_foxyWidgetImport_doesNotReport() async {
+  void test_foxyUiImport_doesNotReport() async {
     await assertDiagnostics(
       r'''
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 ''',
-      [error(_uriDoesNotExist(), 7, 38)],
+      [error(_uriDoesNotExist(), 7, 30)],
     );
   }
 

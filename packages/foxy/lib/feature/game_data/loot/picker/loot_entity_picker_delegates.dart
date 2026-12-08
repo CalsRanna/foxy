@@ -13,7 +13,7 @@ import 'package:foxy/feature/game_data/loot/repository/pickpocketing_loot_templa
 import 'package:foxy/feature/game_data/loot/repository/reference_loot_template_repository.dart';
 import 'package:foxy/feature/game_data/loot/repository/skinning_loot_template_repository.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 
 /// Entity picker delegates for the `loot` game-data domain.

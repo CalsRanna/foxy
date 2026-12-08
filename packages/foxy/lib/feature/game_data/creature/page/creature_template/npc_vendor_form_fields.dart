@@ -4,7 +4,7 @@ import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 
 /// Dialog form fields for the `npc_vendor` sub-tab ([NpcVendorView] inside
 /// [CreatureTemplateDetailPage]).

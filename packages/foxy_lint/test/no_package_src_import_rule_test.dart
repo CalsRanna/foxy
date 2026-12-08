@@ -33,12 +33,12 @@ class NoPackageSrcImportExternalTest extends AnalysisRuleTest {
       r'''
 import 'package:foxy_game/asset.dart';
 import 'package:foxy_game/definition.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 ''',
       [
         error(_uriDoesNotExist(), 7, 30),
         error(_uriDoesNotExist(), 46, 35),
-        error(_uriDoesNotExist(), 90, 38),
+        error(_uriDoesNotExist(), 90, 30),
       ],
     );
   }
@@ -55,9 +55,9 @@ export 'package:foxy_game/src/asset/dbc.dart';
   void test_srcImport_reports() async {
     await assertDiagnostics(
       r'''
-import 'package:foxy_widget/src/layout/foxy_tab.dart';
+import 'package:foxy_ui/src/layout/foxy_tab.dart';
 ''',
-      [lint(0, 54), error(_uriDoesNotExist(), 7, 46)],
+      [lint(0, 50), error(_uriDoesNotExist(), 7, 42)],
     );
   }
 }
@@ -65,7 +65,7 @@ import 'package:foxy_widget/src/layout/foxy_tab.dart';
 @reflectiveTest
 class NoPackageSrcImportSamePackageTest extends AnalysisRuleTest {
   @override
-  String get testPackageRootPath => '$workspaceRootPath/packages/foxy_widget';
+  String get testPackageRootPath => '$workspaceRootPath/packages/foxy_ui';
 
   @override
   void setUp() {
@@ -85,9 +85,9 @@ import 'package:foxy_game/src/asset/dbc.dart';
   void test_ownSrcImport_doesNotReport() async {
     await assertDiagnostics(
       r'''
-import 'package:foxy_widget/src/layout/foxy_tab.dart';
+import 'package:foxy_ui/src/layout/foxy_tab.dart';
 ''',
-      [error(_uriDoesNotExist(), 7, 46)],
+      [error(_uriDoesNotExist(), 7, 42)],
     );
   }
 }

@@ -7,7 +7,7 @@ import 'package:foxy/feature/game_data/loot/entity/fishing_loot_template_entity.
 import 'package:foxy/feature/game_data/loot/view_model/fishing_loot_template_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
 

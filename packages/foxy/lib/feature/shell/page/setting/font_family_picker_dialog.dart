@@ -3,7 +3,7 @@ import 'package:foxy/app/theme/foxy_theme.dart';
 import 'package:foxy/app/theme/system_font.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Searchable dialog for choosing the application UI font family.

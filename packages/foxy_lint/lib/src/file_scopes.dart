@@ -153,8 +153,8 @@ bool isFoxyPackageLibFile(String path) {
   return normalizePath(path).contains('/lib/');
 }
 
-bool isFoxyWidgetPackageFile(String path) {
-  return packageNameOf(path) == 'foxy_widget';
+bool isFoxyUiPackageFile(String path) {
+  return packageNameOf(path) == 'foxy_ui';
 }
 
 bool isGeneratedFile(String path) => path.endsWith('.g.dart');
@@ -213,7 +213,7 @@ bool isTestFile(String path) {
 bool isUiSourceFile(String path) {
   if (isGeneratedFile(path)) return false;
   final pkg = packageNameOf(path);
-  if (pkg != null && pkg != 'foxy' && pkg != 'foxy_widget') return false;
+  if (pkg != null && pkg != 'foxy' && pkg != 'foxy_ui') return false;
   return normalizePath(path).contains('/lib/');
 }
 
@@ -235,7 +235,7 @@ bool isViewModelFile(String path) {
 
 String normalizePath(String path) => path.replaceAll('\\', '/');
 
-/// Extracts the workspace package name (e.g. `foxy`, `foxy_widget`) from
+/// Extracts the workspace package name (e.g. `foxy`, `foxy_ui`) from
 /// [path], or returns `null` if the path does not carry a workspace package
 /// segment (such as default `analyzer_testing` virtual paths).
 String? packageNameOf(String path) {

@@ -46,7 +46,7 @@ class _Visitor extends SimpleAstVisitor<void> {
     'foxy_annotation',
     'foxy_core',
     'foxy_game',
-    'foxy_widget',
+    'foxy_ui',
   };
 
   final NoPackageSrcImport rule;

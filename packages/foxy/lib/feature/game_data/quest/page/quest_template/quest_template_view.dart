@@ -16,7 +16,7 @@ import 'package:foxy/shared/ui/picker/foxy_signed_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 
 class QuestTemplateView extends StatelessWidget {
   final QuestTemplateDetailViewModel viewModel;

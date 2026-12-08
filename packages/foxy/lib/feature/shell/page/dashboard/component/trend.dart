@@ -4,7 +4,7 @@ import 'package:foxy/feature/activity_log/page/activity_log_presentation.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/foxy_card.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class Trend extends StatelessWidget {

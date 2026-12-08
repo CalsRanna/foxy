@@ -6,7 +6,7 @@ import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 
 class ScalingStatDistributionView extends StatelessWidget {
   final ScalingStatDistributionDetailViewModel viewModel;

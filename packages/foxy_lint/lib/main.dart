@@ -12,7 +12,7 @@ import 'package:foxy_lint/src/rules/english_comments.dart';
 import 'package:foxy_lint/src/rules/english_test_descriptions.dart';
 import 'package:foxy_lint/src/rules/entity_scalar_only.dart';
 import 'package:foxy_lint/src/rules/foxy_form_dialog_use_save_actions.dart';
-import 'package:foxy_lint/src/rules/foxy_widget_naming.dart';
+import 'package:foxy_lint/src/rules/foxy_ui_naming.dart';
 import 'package:foxy_lint/src/rules/layer_dependency_boundary.dart';
 import 'package:foxy_lint/src/rules/list_page_use_standard_layout.dart';
 import 'package:foxy_lint/src/rules/locale_picker_use_central_delegates.dart';
@@ -70,7 +70,7 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(EnglishTestDescriptions())
       ..registerWarningRule(EntityScalarOnly())
       ..registerWarningRule(FoxyFormDialogUseSaveActions())
-      ..registerWarningRule(FoxyWidgetNaming())
+      ..registerWarningRule(FoxyUiNaming())
       ..registerWarningRule(LayerDependencyBoundary())
       ..registerWarningRule(ListPageUseStandardLayout())
       ..registerWarningRule(LocalePickerUseCentralDelegates())

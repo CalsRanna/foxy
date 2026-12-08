@@ -4,7 +4,7 @@ import 'package:foxy/feature/game_data/creature/page/creature_template/creature_
 import 'package:foxy/feature/game_data/loot/entity/creature_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/loot/repository/creature_loot_template_repository.dart';
 import 'package:foxy/feature/game_data/loot/view_model/creature_loot_template_linked_list_view_model.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 

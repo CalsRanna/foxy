@@ -4,7 +4,7 @@ import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/picker/locale/database_locale_editor.dart';
 import 'package:foxy/shared/ui/picker/locale/dbc_locale_field_editor.dart';
 import 'package:foxy_core/foxy_core.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';

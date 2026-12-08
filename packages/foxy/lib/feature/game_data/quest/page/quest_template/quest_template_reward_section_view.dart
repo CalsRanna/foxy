@@ -11,7 +11,7 @@ import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_game/definition.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 
 /// Reward, faction, text, and miscellaneous sections of [QuestTemplateView].
 class QuestTemplateRewardSectionView extends StatelessWidget {

@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/data_sync/use_case/extract_game_icons_use_case.dart';
 import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:warcrafty/warcrafty.dart';
 

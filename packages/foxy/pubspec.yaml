@@ -26,8 +26,8 @@ dependencies:
     path: ../foxy_core
   foxy_game:
     path: ../foxy_game
-  foxy_widget:
-    path: ../foxy_widget
+  foxy_ui:
+    path: ../foxy_ui
   get_it: ^9.0.5
   gpt_markdown: ^1.4.1
   http: ^1.6.0

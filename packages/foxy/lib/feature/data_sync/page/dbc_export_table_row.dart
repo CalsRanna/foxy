@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/data_sync/model/dbc_export_item.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class DbcExportTableRow extends StatefulWidget {

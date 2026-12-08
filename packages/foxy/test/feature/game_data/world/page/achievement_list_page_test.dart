@@ -4,7 +4,7 @@ import 'package:foxy/feature/game_data/world/entity/achievement_entity.dart';
 import 'package:foxy/feature/game_data/world/page/achievement/achievement_list_page.dart';
 import 'package:foxy/feature/game_data/world/repository/achievement_repository.dart';
 import 'package:foxy/feature/game_data/world/view_model/achievement_list_view_model.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 

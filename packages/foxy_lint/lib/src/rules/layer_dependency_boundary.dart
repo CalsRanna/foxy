@@ -17,7 +17,7 @@ import 'package:foxy_lint/src/file_scopes.dart';
 ///   and vertical isolation of `feature/game_data/*`).
 /// - Banning UI/Flutter imports in data/model/entity/definition/worker roles.
 /// - Banning reactive `signals` imports in `use_case/` and `tool/`.
-/// - Limiting `package:foxy_widget/` to UI/theme/picker layers.
+/// - Limiting `package:foxy_ui/` to UI/theme/picker layers.
 class LayerDependencyBoundary extends AnalysisRule {
   static const LintCode code = LintCode(
     'layer_dependency_boundary',
@@ -278,7 +278,7 @@ class _Visitor extends SimpleAstVisitor<void> {
 
   static const _signalPackages = {'signals', 'signals_flutter'};
 
-  static const _foxyWidgetAllowedRoles = {
+  static const _foxyUiAllowedRoles = {
     'app',
     'app/theme',
     'shared/ui',
@@ -359,10 +359,9 @@ class _Visitor extends SimpleAstVisitor<void> {
       return;
     }
 
-    if (targetPackage == 'foxy_widget') {
-      final allowsFoxyWidget =
-          baseAllowed.contains('widget') || layer == 'theme';
-      if (!allowsFoxyWidget) {
+    if (targetPackage == 'foxy_ui') {
+      final allowsFoxyUi = baseAllowed.contains('widget') || layer == 'theme';
+      if (!allowsFoxyUi) {
         rule.reportAtNode(node, arguments: [layer, rawUri]);
       }
       return;
@@ -434,8 +433,8 @@ class _Visitor extends SimpleAstVisitor<void> {
       return;
     }
 
-    if (targetPackage == 'foxy_widget') {
-      if (!_foxyWidgetAllowedRoles.contains(role)) {
+    if (targetPackage == 'foxy_ui') {
+      if (!_foxyUiAllowedRoles.contains(role)) {
         rule.reportAtNode(node, arguments: [role, rawUri]);
       }
       return;

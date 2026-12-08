@@ -34,7 +34,7 @@ flowchart TB
   end
 
   subgraph lib["运行期库"]
-    W1["foxy_widget<br/>通用控件"]
+    W1["foxy_ui<br/>通用控件"]
     W2["foxy_game<br/>definition · asset（DBC/MPQ/BLP）"]
     W4["foxy_agent<br/>Responses 客户端"]
     W7["foxy_lint<br/>分层规则插件"]
@@ -101,7 +101,7 @@ flowchart LR
 flowchart LR
   F["foxy"]
   C["foxy_core"]
-  W["foxy_widget"]
+  W["foxy_ui"]
   G["foxy_game"]
   AG["foxy_agent"]
   AN["foxy_annotation"]
@@ -128,7 +128,7 @@ flowchart LR
 | --- | --- | --- |
 | `foxy` | 其余 5 个运行期/注解包 + Flutter 全套 | — |
 | `foxy_core` | `foxy_game`、`foxy_agent`、`laconic`/`laconic_mysql`、`get_it`、`logger`、`yaml`、`warcrafty` | 不依赖 Flutter、桌面插件或业务表实体 |
-| `foxy_widget` | 只 `foxy_game`（`asset.dart`） | 不引用应用实体、仓储、路由、桌面插件或全局状态 |
+| `foxy_ui` | 只 `foxy_game`（`asset.dart`） | 不引用应用实体、仓储、路由、桌面插件或全局状态 |
 | `foxy_game` | `warcrafty`、`path`、`meta`（`definition.dart` 零第三方依赖） | 不依赖 Flutter、数据库、应用配置 |
 | `foxy_agent` | `http` | 不依赖 Flutter、数据库、应用状态 |
 | `foxy_annotation` | `foxy_game`（`definition.dart`）、`meta` | 只放注解定义，不依赖 Flutter 或数据库 |
@@ -191,7 +191,7 @@ flowchart TB
 
 核心约束：
 - **底座隔离**：`packages/foxy_core` 纯 Dart 编译期隔离；`shared/` 严禁依赖 `feature/` 或业务 `repository`/`use_case`（无架构豁免）。
-- **域内角色方向**：`entity`/`model`/`definition`/`semantics`/`storage`/`worker` 禁 Flutter/UI；`repository` 禁 `use_case`/`view_model`/`page`/`DatabaseTransaction`；`use_case`/`tool` 禁 `signals`/`page`；`view_model` 禁 `page`/`router`/`foxy_widget`；`picker` 合法适配 `repository`/`use_case` 且禁依赖 `page`。
+- **域内角色方向**：`entity`/`model`/`definition`/`semantics`/`storage`/`worker` 禁 Flutter/UI；`repository` 禁 `use_case`/`view_model`/`page`/`DatabaseTransaction`；`use_case`/`tool` 禁 `signals`/`page`；`view_model` 禁 `page`/`router`/`foxy_ui`；`picker` 合法适配 `repository`/`use_case` 且禁依赖 `page`。
 - **垂直域隔离**：`feature/game_data/*` 严禁依赖 `feature/agent`、`feature/data_sync`、`feature/shell`、`feature/activity_log`。
 
 ---

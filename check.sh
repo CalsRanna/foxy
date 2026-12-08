@@ -16,7 +16,7 @@ if grep -q "An error occurred while executing an analyzer plugin" <<< "$analyze_
   exit 1
 fi
 
-for package in foxy foxy_widget; do
+for package in foxy foxy_ui; do
   (cd "packages/$package" && flutter test --dart-define=FOXY_LOG_STACK_TRACES=false)
 done
 

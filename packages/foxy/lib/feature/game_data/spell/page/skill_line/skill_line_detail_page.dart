@@ -6,7 +6,7 @@ import 'package:foxy/feature/game_data/spell/page/skill_line/skill_race_class_in
 import 'package:foxy/feature/game_data/spell/view_model/skill_line_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 

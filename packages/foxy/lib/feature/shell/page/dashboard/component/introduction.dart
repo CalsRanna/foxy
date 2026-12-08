@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/foxy_card.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 
 class Introduction extends StatelessWidget {
   const Introduction({super.key});

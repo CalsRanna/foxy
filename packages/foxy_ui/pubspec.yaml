@@ -1,0 +1,21 @@
+name: foxy_ui
+description: "Foxy 共用 UI 组件与游戏图标显示，不依赖业务实体、仓储、路由或应用状态。"
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  foxy_game:
+    path: ../foxy_game
+  path: ^1.9.1
+  shadcn_ui: ^0.57.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

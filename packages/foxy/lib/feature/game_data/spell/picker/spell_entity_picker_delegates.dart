@@ -25,7 +25,7 @@ import 'package:foxy/feature/game_data/spell/repository/spell_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/talent_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/talent_tab_repository.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 
 /// Entity picker delegates for the `spell` game-data domain.

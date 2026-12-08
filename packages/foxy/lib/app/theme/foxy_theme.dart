@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/app/theme/foxy_theme_mode.dart';
 import 'package:foxy/app/theme/foxy_theme_palette.dart';
 import 'package:foxy/app/theme/foxy_theme_preset.dart';
-import 'package:foxy_widget/foxy_widget.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Application-wide visual design tokens and theme builders.
