@@ -86,7 +86,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '金钱花费（铜）',
+                label: '铜币花费',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.moneyCostController,
                   placeholder: 'MoneyCost',
@@ -216,7 +216,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
             },
           ),
           FoxyTableColumn.fixed(
-            label: '金钱花费（铜）',
+            label: '铜币花费',
             width: 120,
             cell: (_, trainer) => Text(trainer.moneyCost.toString()),
           ),

@@ -501,7 +501,7 @@ class SpellEffectSectionView extends StatelessWidget {
       56 => '宠物ID',
       74 => '雕文ID',
       77 => '脚本参数',
-      83 => '决斗旗帜对象ID',
+      83 => '决斗旗帜ID',
       118 => '技能ID',
       _ => '杂项值',
     };

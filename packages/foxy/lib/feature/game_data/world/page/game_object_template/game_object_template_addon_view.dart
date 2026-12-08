@@ -96,7 +96,7 @@ class _GameObjectTemplateAddonViewState
                     children: [
                       Expanded(
                         child: FoxyFormItem(
-                          label: '最小金钱（铜）',
+                          label: '最小铜币',
                           child: FoxyNumberInput<int>(
                             placeholder: 'mingold',
                             controller: viewModel.minGoldController,
@@ -105,7 +105,7 @@ class _GameObjectTemplateAddonViewState
                       ),
                       Expanded(
                         child: FoxyFormItem(
-                          label: '最大金钱（铜）',
+                          label: '最大铜币',
                           child: FoxyNumberInput<int>(
                             placeholder: 'maxgold',
                             controller: viewModel.maxGoldController,

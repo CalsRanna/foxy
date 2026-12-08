@@ -175,7 +175,7 @@ class DisableView extends StatelessWidget {
     3 => '战场 ID',
     4 => '成就条件 ID',
     5 => '户外 PVP ID',
-    7 => '游戏对象 Entry',
+    7 => '游戏对象 ID',
     9 => '游戏事件 ID',
     10 => '物品 Entry',
     _ => '目标 ID',

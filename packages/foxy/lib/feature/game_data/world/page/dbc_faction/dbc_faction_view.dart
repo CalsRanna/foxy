@@ -154,7 +154,7 @@ class DbcFactionView extends StatelessWidget {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '转入最高声望等级',
+                label: '转入声望上限',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.parentFactionCap0Controller,
                   placeholder: 'ParentFactionCap0',
@@ -163,7 +163,7 @@ class DbcFactionView extends StatelessWidget {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '转出上限（未使用）',
+                label: '转出声望上限',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.parentFactionCap1Controller,
                   placeholder: 'ParentFactionCap1',

@@ -175,7 +175,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '附加条件 1 类型',
+                label: '条件 1 类型',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.startEventController,
                   placeholder: 'Start_event',
@@ -184,7 +184,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '附加条件 1 值',
+                label: '条件 1 值',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.startAssetController,
                   placeholder: 'Start_asset',
@@ -199,7 +199,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '附加条件 2 类型',
+                label: '条件 2 类型',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.failEventController,
                   placeholder: 'Fail_event',
@@ -208,7 +208,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '附加条件 2 值',
+                label: '条件 2 值',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.failAssetController,
                   placeholder: 'Fail_asset',
