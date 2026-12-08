@@ -68,7 +68,7 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
       ],
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           FoxyDialog.filterBar(
             fields: [
@@ -185,7 +185,7 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: ShadInput(
@@ -203,7 +203,7 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
           onPressed: _openDialog,
           child: Icon(
             LucideIcons.chevronsUpDown,
-            size: FoxyIconSize.sm,
+            size: FoxyTheme.iconSizeSm,
             color: colors.mutedForeground,
           ),
         ),

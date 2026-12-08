@@ -52,7 +52,7 @@ class FoxyStringInput extends StatelessWidget {
     return ValueListenableBuilder<TextEditingValue>(
       valueListenable: textController,
       builder: (context, value, _) {
-        final colors = ShadTheme.of(context).colorScheme;
+        final colors = FoxyTheme.colorsOf(context);
         return ShadInput(
           controller: textController,
           placeholder: Text(placeholder ?? ''),
@@ -73,7 +73,7 @@ class FoxyStringInput extends StatelessWidget {
                   },
                   child: Icon(
                     LucideIcons.x,
-                    size: FoxyIconSize.sm,
+                    size: FoxyTheme.iconSizeSm,
                     color: colors.mutedForeground,
                   ),
                 ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/game_data/creature/entity/npc_vendor_entity.dart';
 import 'package:foxy/feature/game_data/creature/page/creature_template/npc_vendor_form_fields.dart';
 import 'package:foxy/feature/game_data/creature/view_model/npc_vendor_linked_list_view_model.dart';
@@ -85,7 +84,7 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
           FoxyTableColumn.flex(
             label: '物品名称',
             cell: (context, vendor) {
-              final qualityColor = ItemQualityColor.ofContext(
+              final qualityColor = FoxyTheme.itemQualityColorOf(
                 context,
                 vendor.itemQuality,
               );

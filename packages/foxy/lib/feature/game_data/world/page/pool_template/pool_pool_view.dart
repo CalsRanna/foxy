@@ -59,10 +59,10 @@ class _PoolPoolViewState extends State<PoolPoolView> with DialogErrorState {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -95,7 +95,7 @@ class _PoolPoolViewState extends State<PoolPoolView> with DialogErrorState {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(

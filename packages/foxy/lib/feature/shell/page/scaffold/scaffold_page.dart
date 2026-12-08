@@ -7,7 +7,6 @@ import 'package:foxy/app/catalog/feature_state_view_model.dart';
 import 'package:foxy/app/catalog/foxy_shortcut.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
-import 'package:foxy/app/theme/foxy_theme.dart';
 import 'package:foxy/feature/data_sync/page/combined_export_dialog.dart';
 import 'package:foxy/feature/data_sync/use_case/check_dbc_reminder_use_case.dart';
 import 'package:foxy/feature/data_sync/view_model/combined_export_workflow_view_model.dart';
@@ -78,7 +77,7 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     final shortcutLabel = !kIsWeb && Platform.isMacOS ? '⌘K' : 'Ctrl+K';
 
     return MouseRegion(
@@ -95,22 +94,22 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
             padding: const EdgeInsets.fromLTRB(10, 4, 6, 4),
             decoration: BoxDecoration(
               color: _hovered ? colors.accent : colors.card,
-              borderRadius: BorderRadius.circular(FoxyRadius.md),
+              borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
               border: Border.all(color: colors.border),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Icon(
                   LucideIcons.search,
-                  size: FoxyIconSize.sm,
+                  size: FoxyTheme.iconSizeSm,
                   color: colors.mutedForeground,
                 ),
                 Text(
                   '快速跳转',
                   style: TextStyle(
-                    fontSize: FoxyFontSize.small,
+                    fontSize: FoxyTheme.fontSizeSmall,
                     color: colors.mutedForeground,
                   ),
                 ),
@@ -148,7 +147,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     var rightColumnChildren = [
       SignalBuilder(builder: (_) => _buildBreadcrumb()),
       Expanded(child: AutoRouter()),
@@ -219,7 +218,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
   }
 
   Widget _buildBreadcrumb() {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     final nodes = routerFacade.path.value;
     var children = <Widget>[];
     for (var i = 0; i < nodes.length; i++) {
@@ -228,7 +227,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
       var text = Text(
         node.label,
         style: TextStyle(
-          fontSize: FoxyFontSize.body,
+          fontSize: FoxyTheme.fontSizeBody,
           fontWeight: isLast ? FontWeight.w500 : FontWeight.w400,
           color: isLast ? colors.foreground : colors.mutedForeground,
         ),
@@ -254,13 +253,13 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
       child: Container(
         height: _headerHeight,
         decoration: BoxDecoration(
-          color: FoxyTheme.shellBackgroundOf(context),
+          color: colors.shellBackground,
           border: Border(bottom: borderSide),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 16),
         width: double.infinity,
         child: Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             ShadBreadcrumb(children: children),
             const Spacer(),
@@ -273,7 +272,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
   }
 
   Widget _buildLeftBar() {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     final expanded = _sidebarExpanded;
     final showText = expanded || _sidebarAnimating;
     // Read state here rather than inside a layout callback: SignalBuilder only
@@ -318,7 +317,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
           brandMark,
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(left: FoxySpacing.sm),
+              padding: const EdgeInsets.only(left: FoxyTheme.spacingSm),
               child: AnimatedOpacity(
                 opacity: expanded ? 1 : 0,
                 duration: _sidebarLabelFadeDuration,
@@ -329,7 +328,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: colors.foreground,
-                          fontSize: FoxyFontSize.body,
+                          fontSize: FoxyTheme.fontSizeBody,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 1.2,
                         ),
@@ -369,7 +368,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     ];
 
     return ColoredBox(
-      color: FoxyTheme.shellBackgroundOf(context),
+      color: colors.shellBackground,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         curve: Curves.easeOutCubic,
@@ -388,7 +387,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                   padding: const EdgeInsets.symmetric(vertical: 2),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
-                    spacing: FoxySpacing.xs,
+                    spacing: FoxyTheme.spacingXs,
                     children: topMenus
                         .map(
                           (menu) => _buildLeftBarTile(
@@ -411,7 +410,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
               ),
               Column(
                 mainAxisSize: MainAxisSize.min,
-                spacing: FoxySpacing.xs,
+                spacing: FoxyTheme.spacingXs,
                 children: bottomWidgets,
               ),
             ],
@@ -645,7 +644,7 @@ class _SidebarTileState extends State<_SidebarTile> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     final active = widget.active;
     final expanded = widget.expanded;
     final hoverBackground = colors.foreground.withValues(alpha: 0.08);
@@ -675,7 +674,7 @@ class _SidebarTileState extends State<_SidebarTile> {
                 decoration: BoxDecoration(
                   color: colors.primary,
                   borderRadius: const BorderRadius.horizontal(
-                    right: Radius.circular(FoxyRadius.sm),
+                    right: Radius.circular(FoxyTheme.radiusSm),
                   ),
                 ),
               ),
@@ -698,20 +697,20 @@ class _SidebarTileState extends State<_SidebarTile> {
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     decoration: BoxDecoration(
                       color: backgroundColor,
-                      borderRadius: BorderRadius.circular(FoxyRadius.md),
+                      borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
                     ),
                     child: Row(
                       children: [
                         Icon(
                           widget.menu.icon,
-                          size: FoxyIconSize.md,
+                          size: FoxyTheme.iconSizeMd,
                           color: foregroundColor,
                           semanticLabel: expanded ? null : widget.label,
                         ),
                         Expanded(
                           child: Padding(
                             padding: const EdgeInsets.only(
-                              left: FoxySpacing.sm,
+                              left: FoxyTheme.spacingSm,
                             ),
                             child: AnimatedOpacity(
                               opacity: expanded ? 1 : 0,
@@ -723,7 +722,7 @@ class _SidebarTileState extends State<_SidebarTile> {
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
-                                        fontSize: FoxyFontSize.body,
+                                        fontSize: FoxyTheme.fontSizeBody,
                                         fontWeight: FontWeight.w500,
                                         color: foregroundColor,
                                       ),
@@ -777,7 +776,7 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     final expanded = widget.expanded;
     final label = expanded ? '收起' : '展开';
     final tooltipLabel = expanded ? '收起侧栏' : '展开侧栏';
@@ -812,19 +811,21 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 decoration: BoxDecoration(
                   color: backgroundColor,
-                  borderRadius: BorderRadius.circular(FoxyRadius.md),
+                  borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
                 ),
                 child: Row(
                   children: [
                     Icon(
                       icon,
-                      size: FoxyIconSize.md,
+                      size: FoxyTheme.iconSizeMd,
                       color: foregroundColor,
                       semanticLabel: expanded ? null : tooltipLabel,
                     ),
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsets.only(left: FoxySpacing.sm),
+                        padding: const EdgeInsets.only(
+                          left: FoxyTheme.spacingSm,
+                        ),
                         child: AnimatedOpacity(
                           opacity: expanded ? 1 : 0,
                           duration:
@@ -835,7 +836,7 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: FoxyFontSize.body,
+                                    fontSize: FoxyTheme.fontSizeBody,
                                     fontWeight: FontWeight.w500,
                                     color: foregroundColor,
                                   ),

@@ -45,13 +45,13 @@ class _CreatureTemplateMovementViewState
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: FoxySpacing.md,
+              spacing: FoxyTheme.spacingMd,
               children: [
                 FoxyFormSection(
                   title: '移动方式',
                   children: [
                     Row(
-                      spacing: FoxySpacing.sm,
+                      spacing: FoxyTheme.spacingSm,
                       children: [
                         Expanded(
                           child: FoxyFormItem(
@@ -100,7 +100,7 @@ class _CreatureTemplateMovementViewState
                       ],
                     ),
                     Row(
-                      spacing: FoxySpacing.sm,
+                      spacing: FoxyTheme.spacingSm,
                       children: [
                         Expanded(
                           child: FoxyFormItem(

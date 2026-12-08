@@ -27,7 +27,7 @@ class DbcFactionTemplateView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [
             _buildBasicSection(),
             _buildGroupSection(),
@@ -44,7 +44,7 @@ class DbcFactionTemplateView extends StatelessWidget {
       title: '基本信息',
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -88,7 +88,7 @@ class DbcFactionTemplateView extends StatelessWidget {
       title: '显式敌对阵营',
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -141,7 +141,7 @@ class DbcFactionTemplateView extends StatelessWidget {
       title: '显式友好阵营',
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -194,7 +194,7 @@ class DbcFactionTemplateView extends StatelessWidget {
       title: '阵营分组掩码',
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_quest_item_entity.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_quest_item_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
@@ -63,10 +62,10 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -99,7 +98,7 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -142,7 +141,7 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
             cell: (context, questItem) => FoxyIconText(
               iconPath: questItem.itemIcon,
               name: questItem.displayName,
-              nameColor: ItemQualityColor.ofContext(
+              nameColor: FoxyTheme.itemQualityColorOf(
                 context,
                 questItem.itemQuality,
               ),

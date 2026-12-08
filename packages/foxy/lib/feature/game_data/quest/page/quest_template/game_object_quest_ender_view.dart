@@ -61,7 +61,7 @@ class _GameObjectQuestEnderViewState extends State<GameObjectQuestEnderView>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(

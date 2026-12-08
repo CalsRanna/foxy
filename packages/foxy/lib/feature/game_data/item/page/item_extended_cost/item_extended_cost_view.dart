@@ -146,7 +146,7 @@ class ItemExtendedCostView extends StatelessWidget {
     /// 1. Basic info
     final basicRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: idInput),
           Expanded(child: honorPointsInput),
@@ -159,7 +159,7 @@ class ItemExtendedCostView extends StatelessWidget {
     /// 2. Required items
     final itemRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: itemID0Input),
           Expanded(child: itemCount0Input),
@@ -168,7 +168,7 @@ class ItemExtendedCostView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: itemID2Input),
           Expanded(child: itemCount2Input),
@@ -177,7 +177,7 @@ class ItemExtendedCostView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: itemID4Input),
           Expanded(child: itemCount4Input),
@@ -190,7 +190,7 @@ class ItemExtendedCostView extends StatelessWidget {
     /// 3. Arena requirements & purchase group
     final requirementRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: requiredArenaRatingInput),
           Expanded(child: itemPurchaseGroupInput),
@@ -210,7 +210,7 @@ class ItemExtendedCostView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [
             FoxyFormSection(title: '基本信息', children: basicRows),
             FoxyFormSection(title: '所需物品', children: itemRows),

@@ -76,7 +76,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
+    final theme = FoxyTheme.of(context);
     return FoxyDialog(
       title: widget.title,
       scrollable: false,
@@ -125,11 +125,11 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
     ];
   }
 
-  Widget _buildHeader(ShadThemeData theme) {
-    final colors = theme.colorScheme;
+  Widget _buildHeader(FoxyThemeData theme) {
+    final colors = theme.colors;
     final headerStyle = TextStyle(
       color: colors.mutedForeground,
-      fontSize: FoxyFontSize.small,
+      fontSize: FoxyTheme.fontSizeSmall,
       fontWeight: FontWeight.w600,
     );
     return Container(
@@ -139,7 +139,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
         border: Border(bottom: BorderSide(color: colors.border)),
       ),
       child: Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           SizedBox(
             width: _localeColumnWidth,
@@ -158,15 +158,15 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
     );
   }
 
-  Widget _buildTable(ShadThemeData theme) {
-    final colors = theme.colorScheme;
+  Widget _buildTable(FoxyThemeData theme) {
+    final colors = theme.colors;
     final codeStyle = TextStyle(
-      fontSize: FoxyFontSize.body,
+      fontSize: FoxyTheme.fontSizeBody,
       fontWeight: FontWeight.w500,
       color: colors.foreground,
     );
     final labelStyle = TextStyle(
-      fontSize: FoxyFontSize.small,
+      fontSize: FoxyTheme.fontSizeSmall,
       color: colors.mutedForeground,
     );
     return ListView.builder(
@@ -178,7 +178,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: Row(
-            spacing: FoxySpacing.sm,
+            spacing: FoxyTheme.spacingSm,
             children: [
               SizedBox(
                 width: _localeColumnWidth,

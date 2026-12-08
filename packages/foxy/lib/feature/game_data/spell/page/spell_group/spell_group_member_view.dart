@@ -57,7 +57,7 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
 
   Widget _buildDialogForm() {
     return Row(
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         Expanded(
           child: FoxyFormItem(

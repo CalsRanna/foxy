@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/game_data/loot/entity/creature_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/loot/entity/disenchant_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/loot/entity/game_object_loot_template_entity.dart';
@@ -57,7 +56,10 @@ class LootEntityPickerDelegates {
                 builder: (context) => FoxyIconText(
                   iconPath: t.itemIcon,
                   name: t.displayName,
-                  nameColor: ItemQualityColor.ofContext(context, t.itemQuality),
+                  nameColor: FoxyTheme.itemQualityColorOf(
+                    context,
+                    t.itemQuality,
+                  ),
                 ),
               );
             },
@@ -97,7 +99,7 @@ class LootEntityPickerDelegates {
                 builder: (context) => FoxyIconText(
                   iconPath: row.itemIcon,
                   name: row.displayName,
-                  nameColor: ItemQualityColor.ofContext(
+                  nameColor: FoxyTheme.itemQualityColorOf(
                     context,
                     row.itemQuality,
                   ),
@@ -136,7 +138,10 @@ class LootEntityPickerDelegates {
                 builder: (context) => FoxyIconText(
                   iconPath: t.itemIcon,
                   name: t.displayName,
-                  nameColor: ItemQualityColor.ofContext(context, t.itemQuality),
+                  nameColor: FoxyTheme.itemQualityColorOf(
+                    context,
+                    t.itemQuality,
+                  ),
                 ),
               );
             },
@@ -176,7 +181,10 @@ class LootEntityPickerDelegates {
                 builder: (context) => FoxyIconText(
                   iconPath: t.itemIcon,
                   name: t.displayName,
-                  nameColor: ItemQualityColor.ofContext(context, t.itemQuality),
+                  nameColor: FoxyTheme.itemQualityColorOf(
+                    context,
+                    t.itemQuality,
+                  ),
                 ),
               );
             },
@@ -215,7 +223,10 @@ class LootEntityPickerDelegates {
                 builder: (context) => FoxyIconText(
                   iconPath: t.itemIcon,
                   name: t.displayName,
-                  nameColor: ItemQualityColor.ofContext(context, t.itemQuality),
+                  nameColor: FoxyTheme.itemQualityColorOf(
+                    context,
+                    t.itemQuality,
+                  ),
                 ),
               );
             },
@@ -251,7 +262,10 @@ class LootEntityPickerDelegates {
                 builder: (context) => FoxyIconText(
                   iconPath: t.itemIcon,
                   name: t.displayName,
-                  nameColor: ItemQualityColor.ofContext(context, t.itemQuality),
+                  nameColor: FoxyTheme.itemQualityColorOf(
+                    context,
+                    t.itemQuality,
+                  ),
                 ),
               );
             },

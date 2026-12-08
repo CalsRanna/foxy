@@ -7,14 +7,14 @@ import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 
 /// Requires `BorderRadius.circular(...)` and `Radius.circular(...)` in UI
-/// source files to use `FoxyRadius.*` tokens instead of raw numeric literals.
+/// source files to use `FoxyTheme.radius*` tokens instead of raw numeric literals.
 class UseFoxyRadius extends AnalysisRule {
   static const LintCode code = LintCode(
     'use_foxy_radius',
-    'Use a FoxyRadius token instead of a numeric literal for corner radius.',
+    'Use a FoxyTheme radius token instead of a numeric literal for corner radius.',
     correctionMessage:
-        'Replace the numeric literal with FoxyRadius.sm (4) or '
-        'FoxyRadius.md (8).',
+        'Replace the numeric literal with FoxyTheme.radiusSm (4) or '
+        'FoxyTheme.radiusMd (8).',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -22,7 +22,7 @@ class UseFoxyRadius extends AnalysisRule {
     : super(
         name: 'use_foxy_radius',
         description:
-            'Requires FoxyRadius tokens instead of numeric literals in '
+            'Requires FoxyTheme.radius* tokens instead of numeric literals in '
             'BorderRadius.circular and Radius.circular.',
       );
 

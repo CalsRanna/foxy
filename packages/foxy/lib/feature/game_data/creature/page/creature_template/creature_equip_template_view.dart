@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_equip_template_entity.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_equip_template_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
@@ -65,10 +64,10 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -100,7 +99,7 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -164,7 +163,10 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
               return FoxyIconText(
                 iconPath: equip.icon1,
                 name: equip.displayName1,
-                nameColor: ItemQualityColor.ofContext(context, equip.quality1),
+                nameColor: FoxyTheme.itemQualityColorOf(
+                  context,
+                  equip.quality1,
+                ),
               );
             },
           ),
@@ -175,7 +177,10 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
               return FoxyIconText(
                 iconPath: equip.icon2,
                 name: equip.displayName2,
-                nameColor: ItemQualityColor.ofContext(context, equip.quality2),
+                nameColor: FoxyTheme.itemQualityColorOf(
+                  context,
+                  equip.quality2,
+                ),
               );
             },
           ),
@@ -186,7 +191,10 @@ class _CreatureEquipTemplateViewState extends State<CreatureEquipTemplateView>
               return FoxyIconText(
                 iconPath: equip.icon3,
                 name: equip.displayName3,
-                nameColor: ItemQualityColor.ofContext(context, equip.quality3),
+                nameColor: FoxyTheme.itemQualityColorOf(
+                  context,
+                  equip.quality3,
+                ),
               );
             },
           ),

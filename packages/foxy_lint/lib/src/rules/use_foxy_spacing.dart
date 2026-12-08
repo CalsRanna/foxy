@@ -7,14 +7,14 @@ import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 
 /// Requires `spacing:` and `runSpacing:` arguments in UI source files to use
-/// `FoxySpacing.*` tokens instead of raw numeric literals.
+/// `FoxyTheme.spacing*` tokens instead of raw numeric literals.
 class UseFoxySpacing extends AnalysisRule {
   static const LintCode code = LintCode(
     'use_foxy_spacing',
-    'Use a FoxySpacing token instead of a numeric literal for spacing.',
+    'Use a FoxyTheme spacing token instead of a numeric literal for spacing.',
     correctionMessage:
-        'Replace the numeric literal with FoxySpacing.xs (4), '
-        'FoxySpacing.sm (8), or FoxySpacing.md (16).',
+        'Replace the numeric literal with FoxyTheme.spacingXs (4), '
+        'FoxyTheme.spacingSm (8), or FoxyTheme.spacingMd (16).',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -22,8 +22,8 @@ class UseFoxySpacing extends AnalysisRule {
     : super(
         name: 'use_foxy_spacing',
         description:
-            'Requires FoxySpacing tokens instead of numeric literals for '
-            'spacing and runSpacing arguments.',
+            'Requires FoxyTheme.spacing* tokens instead of numeric literals '
+            'for spacing and runSpacing arguments.',
       );
 
   @override

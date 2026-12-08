@@ -35,7 +35,7 @@ class FoxySignedEntityPicker extends StatefulWidget {
 class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     return ShadInput(
       controller: widget.controller.controller,
       placeholder: Text(widget.placeholder ?? ''),
@@ -46,7 +46,7 @@ class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
         onPressed: _openDialog,
         child: Icon(
           LucideIcons.search,
-          size: FoxyIconSize.sm,
+          size: FoxyTheme.iconSizeSm,
           color: colors.mutedForeground,
         ),
       ),
@@ -151,7 +151,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
       ],
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           _buildFilter(),
           Flexible(

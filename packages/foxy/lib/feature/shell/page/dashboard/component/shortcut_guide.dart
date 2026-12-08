@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:foxy/app/catalog/foxy_shortcut.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/foxy_card.dart';
 import 'package:foxy_ui/foxy_ui.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 
 class ShortcutGuide extends StatelessWidget {
   const ShortcutGuide({super.key});
@@ -20,7 +19,7 @@ class ShortcutGuide extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: FoxyShortcut.values
               .where((shortcut) => shortcut.showInGuide)
               .map(
@@ -44,15 +43,15 @@ class _ShortcutRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     return Row(
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         Expanded(
           child: Text(
             label,
             style: TextStyle(
-              fontSize: FoxyFontSize.body,
+              fontSize: FoxyTheme.fontSizeBody,
               color: colors.foreground,
             ),
           ),

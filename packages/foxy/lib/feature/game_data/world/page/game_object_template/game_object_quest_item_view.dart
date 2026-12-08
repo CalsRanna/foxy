@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/world/entity/game_object_quest_item_entity.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_object_quest_item_linked_list_view_model.dart';
@@ -97,7 +96,10 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
             cell: (context, item) => FoxyIconText(
               iconPath: item.itemIcon,
               name: item.displayName,
-              nameColor: ItemQualityColor.ofContext(context, item.itemQuality),
+              nameColor: FoxyTheme.itemQualityColorOf(
+                context,
+                item.itemQuality,
+              ),
             ),
           ),
           FoxyTableColumn.fixed(
@@ -114,10 +116,10 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -150,7 +152,7 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(

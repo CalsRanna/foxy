@@ -31,7 +31,7 @@ class NpcTextView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [
             _buildMetaSection(),
             _buildEntrySection(
@@ -188,7 +188,7 @@ class NpcTextView extends StatelessWidget {
       title: '组 $index',
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
@@ -225,7 +225,7 @@ class NpcTextView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
@@ -261,7 +261,7 @@ class NpcTextView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: _delayField('延迟 1', 'em${index}_0', delay0Controller),
@@ -278,7 +278,7 @@ class NpcTextView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: _delayField('延迟 3', 'em${index}_4', delay2Controller),
@@ -299,7 +299,7 @@ class NpcTextView extends StatelessWidget {
       title: '基本信息',
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(

@@ -38,13 +38,13 @@ class _SpellCustomAttrViewState extends State<SpellCustomAttrView> {
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: FoxySpacing.md,
+              spacing: FoxyTheme.spacingMd,
               children: [
                 FoxyFormSection(
                   title: '自定义属性',
                   children: [
                     Row(
-                      spacing: FoxySpacing.sm,
+                      spacing: FoxyTheme.spacingSm,
                       children: [
                         Expanded(
                           child: FoxyFormItem(

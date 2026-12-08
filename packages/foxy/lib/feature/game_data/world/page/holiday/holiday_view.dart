@@ -24,7 +24,7 @@ class HolidayView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [
             _buildBasicSection(),
             _buildDurationSection(),
@@ -41,7 +41,7 @@ class HolidayView extends StatelessWidget {
       title: '基本信息',
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -82,7 +82,7 @@ class HolidayView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -123,7 +123,7 @@ class HolidayView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -256,7 +256,7 @@ class HolidayView extends StatelessWidget {
     while (children.length < 4) {
       children.add(const Expanded(child: SizedBox()));
     }
-    return Row(spacing: FoxySpacing.sm, children: children);
+    return Row(spacing: FoxyTheme.spacingSm, children: children);
   }
 
   Future<void> _persist(BuildContext context) async {

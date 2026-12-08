@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foxy_ui/src/token/foxy_icon_size.dart';
+import 'package:foxy_ui/src/theme/foxy_theme.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Context-menu toolkit, showing a ShadContextMenu at a given position.
@@ -40,7 +40,7 @@ abstract final class FoxyContextMenu {
             child: GestureDetector(
               onTap: () => controller.hide(),
               onSecondaryTap: () => controller.hide(),
-              child: Container(color: Colors.transparent),
+              child: Container(color: FoxyTheme.transparent),
             ),
           ),
           Positioned(
@@ -73,22 +73,23 @@ abstract final class FoxyContextMenu {
     bool busy = false,
     List<ShadContextMenuItem> extraItems = const [],
   }) {
-    final destructive =
-        ShadTheme.maybeOf(context)?.colorScheme.destructive ??
-        Theme.of(context).colorScheme.error;
+    final destructive = FoxyTheme.colorsOf(context).destructive;
     show(
       context: context,
       position: position,
       items: [
         ShadContextMenuItem(
-          leading: const Icon(LucideIcons.squarePen, size: FoxyIconSize.md),
+          leading: const Icon(
+            LucideIcons.squarePen,
+            size: FoxyTheme.iconSizeMd,
+          ),
           onPressed: onEdit,
           child: const Text('编辑'),
         ),
         if (onCopy != null)
           ShadContextMenuItem(
             enabled: !busy,
-            leading: const Icon(LucideIcons.copy, size: FoxyIconSize.md),
+            leading: const Icon(LucideIcons.copy, size: FoxyTheme.iconSizeMd),
             onPressed: onCopy,
             child: const Text('复制'),
           ),
@@ -98,7 +99,7 @@ abstract final class FoxyContextMenu {
             enabled: !busy,
             leading: Icon(
               LucideIcons.trash,
-              size: FoxyIconSize.md,
+              size: FoxyTheme.iconSizeMd,
               color: destructive,
             ),
             onPressed: onDelete,

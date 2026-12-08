@@ -40,7 +40,7 @@ class _ReleaseNotes extends StatelessWidget {
       child: SizedBox(
         width: double.infinity,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(FoxySpacing.md),
+          padding: const EdgeInsets.all(FoxyTheme.spacingMd),
           child: trimmed.isEmpty
               ? SelectionArea(child: FoxyDialog.body('（本次更新没有说明）'))
               : FoxyMarkdown(trimmed),

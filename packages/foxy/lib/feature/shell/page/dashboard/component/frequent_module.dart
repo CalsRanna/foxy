@@ -22,7 +22,7 @@ class FrequentModuleComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const totalColumns = 3;
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
 
     if (features.isEmpty) {
       return FoxyCard(
@@ -32,17 +32,17 @@ class FrequentModuleComponent extends StatelessWidget {
           child: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Icon(
                   LucideIcons.star,
-                  size: FoxyIconSize.md,
+                  size: FoxyTheme.iconSizeMd,
                   color: colors.mutedForeground.withValues(alpha: 0.7),
                 ),
                 Text(
                   '还没有收藏的功能，在「更多功能」中点击星标或右键即可收藏。',
                   style: TextStyle(
-                    fontSize: FoxyFontSize.body,
+                    fontSize: FoxyTheme.fontSizeBody,
                     color: colors.mutedForeground,
                   ),
                 ),
@@ -79,7 +79,7 @@ class FrequentModuleComponent extends StatelessWidget {
       while (rowWidgets.length < totalColumns) {
         rowWidgets.add(const Expanded(child: SizedBox()));
       }
-      rows.add(Row(spacing: FoxySpacing.sm, children: rowWidgets));
+      rows.add(Row(spacing: FoxyTheme.spacingSm, children: rowWidgets));
     }
 
     return FoxyCard(
@@ -88,7 +88,7 @@ class FrequentModuleComponent extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: rows,
         ),
       ),

@@ -158,7 +158,7 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
           onSubmit: viewModel.storeRelation,
         ),
         child: Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(

@@ -14,21 +14,21 @@ class Welcome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     final config = Database.instance.config;
     final support = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.xs,
+      spacing: FoxyTheme.spacingXs,
       children: [
         Row(
           mainAxisSize: MainAxisSize.min,
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Text(
               '欢迎使用 Foxy',
               style: TextStyle(
                 color: colors.foreground,
-                fontSize: FoxyFontSize.title,
+                fontSize: FoxyTheme.fontSizeTitle,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.2,
               ),
@@ -38,13 +38,13 @@ class Welcome extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                 decoration: BoxDecoration(
                   color: colors.primary.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(FoxyRadius.sm),
+                  borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
                 ),
                 child: Text(
                   config.database,
                   style: TextStyle(
                     color: colors.primary,
-                    fontSize: FoxyFontSize.small,
+                    fontSize: FoxyTheme.fontSizeSmall,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -55,7 +55,7 @@ class Welcome extends StatelessWidget {
           'AzerothCore · 3.3.5 (12340) · MySQL 8.x',
           style: TextStyle(
             color: colors.mutedForeground,
-            fontSize: FoxyFontSize.small,
+            fontSize: FoxyTheme.fontSizeSmall,
           ),
         ),
       ],
@@ -64,7 +64,7 @@ class Welcome extends StatelessWidget {
     return ShadCard(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       child: Row(
-        spacing: FoxySpacing.md,
+        spacing: FoxyTheme.spacingMd,
         children: [
           Image.asset(
             'asset/image/logo.png',
@@ -94,23 +94,23 @@ class _StatBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
-      spacing: FoxySpacing.xs,
+      spacing: FoxyTheme.spacingXs,
       children: [
         Text(
           label,
           style: TextStyle(
             color: colors.mutedForeground,
-            fontSize: FoxyFontSize.small,
+            fontSize: FoxyTheme.fontSizeSmall,
           ),
         ),
         Text(
           value,
           style: TextStyle(
             color: colors.foreground,
-            fontSize: FoxyFontSize.title,
+            fontSize: FoxyTheme.fontSizeTitle,
             fontWeight: FontWeight.w600,
             fontFeatures: const [FontFeature.tabularFigures()],
           ),

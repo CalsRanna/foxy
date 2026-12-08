@@ -64,10 +64,10 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -102,7 +102,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -138,7 +138,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -176,7 +176,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
         ),
         FoxyDialog.sectionTitle(context, '等级上限与点数'),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -200,7 +200,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(

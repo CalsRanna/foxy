@@ -42,13 +42,13 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: FoxySpacing.md,
+              spacing: FoxyTheme.spacingMd,
               children: [
                 FoxyFormSection(
                   title: '基础过滤',
                   children: [
                     Row(
-                      spacing: FoxySpacing.sm,
+                      spacing: FoxyTheme.spacingSm,
                       children: [
                         Expanded(
                           child: FoxyFormItem(
@@ -85,7 +85,7 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                       ],
                     ),
                     Row(
-                      spacing: FoxySpacing.sm,
+                      spacing: FoxyTheme.spacingSm,
                       children: [
                         Expanded(
                           child: FoxyFormItem(
@@ -129,7 +129,7 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                   title: '触发条件',
                   children: [
                     Row(
-                      spacing: FoxySpacing.sm,
+                      spacing: FoxyTheme.spacingSm,
                       children: [
                         Expanded(
                           child: FoxyFormItem(
@@ -178,7 +178,7 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                       ],
                     ),
                     Row(
-                      spacing: FoxySpacing.sm,
+                      spacing: FoxyTheme.spacingSm,
                       children: [
                         Expanded(
                           child: FoxyFormItem(
@@ -214,7 +214,7 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                   title: '几率与冷却',
                   children: [
                     Row(
-                      spacing: FoxySpacing.sm,
+                      spacing: FoxyTheme.spacingSm,
                       children: [
                         Expanded(
                           child: FoxyFormItem(

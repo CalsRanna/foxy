@@ -627,7 +627,7 @@ class SpellView extends StatelessWidget {
 
     final basicRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: idInput),
           Expanded(child: nameInput),
@@ -636,7 +636,7 @@ class SpellView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: descriptionInput),
           Expanded(child: auraDescriptionInput),
@@ -645,7 +645,7 @@ class SpellView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: nameLangFlagsInput),
           Expanded(child: nameSubtextLangFlagsInput),
@@ -657,7 +657,7 @@ class SpellView extends StatelessWidget {
 
     final visualRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: spellIconIDInput),
           Expanded(child: activeIconIDInput),
@@ -669,7 +669,7 @@ class SpellView extends StatelessWidget {
 
     final categoryRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: categoryInput),
           Expanded(child: schoolMaskInput),
@@ -678,7 +678,7 @@ class SpellView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: dispelTypeInput),
           Expanded(child: preventionTypeInput),
@@ -687,7 +687,7 @@ class SpellView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -729,7 +729,7 @@ class SpellView extends StatelessWidget {
 
     final castingRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: castingTimeIndexInput),
           Expanded(child: durationIndexInput),
@@ -738,7 +738,7 @@ class SpellView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: baseLevelInput),
           Expanded(child: spellLevelInput),
@@ -750,7 +750,7 @@ class SpellView extends StatelessWidget {
 
     final recoveryRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: startRecoveryCategoryInput),
           Expanded(child: startRecoveryTimeInput),
@@ -762,7 +762,7 @@ class SpellView extends StatelessWidget {
 
     final targetRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: targetCreatureTypeInput),
           Expanded(child: targetsInput),
@@ -774,7 +774,7 @@ class SpellView extends StatelessWidget {
 
     final stateRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: casterAuraStateInput),
           Expanded(child: targetAuraStateInput),
@@ -786,7 +786,7 @@ class SpellView extends StatelessWidget {
 
     final requiredRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: requiredAreasIDInput),
           Expanded(child: requiresSpellFocusInput),
@@ -798,7 +798,7 @@ class SpellView extends StatelessWidget {
 
     final powerRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: powerDisplayIDInput),
           Expanded(child: powerTypeInput),
@@ -807,7 +807,7 @@ class SpellView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: manaCostPctInput),
           Expanded(child: manaCostPerLevelInput),
@@ -819,7 +819,7 @@ class SpellView extends StatelessWidget {
 
     final attributeFlagRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: interruptFlagsInput),
           Expanded(child: auraInterruptFlagsInput),
@@ -828,7 +828,7 @@ class SpellView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: attributesInput),
           Expanded(child: attributesExInput),
@@ -837,7 +837,7 @@ class SpellView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: attributesExDInput),
           Expanded(child: attributesExEInput),
@@ -849,7 +849,7 @@ class SpellView extends StatelessWidget {
 
     final procRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: procTypeMaskInput),
           Expanded(child: procChanceInput),
@@ -861,7 +861,7 @@ class SpellView extends StatelessWidget {
 
     final equipRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: equippedItemClassInput),
           Expanded(child: equippedItemSubclassInput),
@@ -881,7 +881,7 @@ class SpellView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [
             FoxyFormSection(title: '基本信息', children: basicRows),
             FoxyFormSection(title: '图标视觉', children: visualRows),

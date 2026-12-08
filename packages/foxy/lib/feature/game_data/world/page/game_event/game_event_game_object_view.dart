@@ -57,7 +57,7 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
 
   Widget _buildDialogForm() {
     return Row(
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         Expanded(
           child: FoxyFormItem(

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/game_data/item/entity/currency_type_entity.dart';
 import 'package:foxy/feature/game_data/item/view_model/currency_type_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -94,7 +93,10 @@ class _CurrencyTypeListPageState extends State<CurrencyTypeListPage>
             cell: (context, item) => FoxyIconText(
               iconPath: item.itemIcon,
               name: item.displayItemName,
-              nameColor: ItemQualityColor.ofContext(context, item.itemQuality),
+              nameColor: FoxyTheme.itemQualityColorOf(
+                context,
+                item.itemQuality,
+              ),
             ),
           ),
           FoxyTableColumn.fixed(

@@ -40,6 +40,7 @@ import 'package:foxy_lint/src/rules/standard_input_placeholder.dart';
 import 'package:foxy_lint/src/rules/subtable_use_standard_section.dart';
 import 'package:foxy_lint/src/rules/table_standard_confirm_copy.dart';
 import 'package:foxy_lint/src/rules/table_use_record_actions_menu.dart';
+import 'package:foxy_lint/src/rules/use_foxy_color.dart';
 import 'package:foxy_lint/src/rules/use_foxy_font_size.dart';
 import 'package:foxy_lint/src/rules/use_foxy_icon_size.dart';
 import 'package:foxy_lint/src/rules/use_foxy_radius.dart';
@@ -98,6 +99,7 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(SubtableUseStandardSection())
       ..registerWarningRule(TableStandardConfirmCopy())
       ..registerWarningRule(TableUseRecordActionsMenu())
+      ..registerWarningRule(UseFoxyColor())
       ..registerWarningRule(UseFoxyFontSize())
       ..registerWarningRule(UseFoxyIconSize())
       ..registerWarningRule(UseFoxyRadius())

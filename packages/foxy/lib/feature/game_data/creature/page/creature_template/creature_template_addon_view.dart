@@ -46,13 +46,13 @@ class _CreatureTemplateAddonViewState extends State<CreatureTemplateAddonView>
           padding: const EdgeInsets.symmetric(vertical: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: FoxySpacing.md,
+            spacing: FoxyTheme.spacingMd,
             children: [
               FoxyFormSection(
                 title: '基本信息',
                 children: [
                   Row(
-                    spacing: FoxySpacing.sm,
+                    spacing: FoxyTheme.spacingSm,
                     children: [
                       Expanded(
                         child: FoxyFormItem(
@@ -98,7 +98,7 @@ class _CreatureTemplateAddonViewState extends State<CreatureTemplateAddonView>
                     ],
                   ),
                   Row(
-                    spacing: FoxySpacing.sm,
+                    spacing: FoxyTheme.spacingSm,
                     children: [
                       Expanded(
                         child: FoxyFormItem(
@@ -124,7 +124,7 @@ class _CreatureTemplateAddonViewState extends State<CreatureTemplateAddonView>
                 title: '覆盖数据',
                 children: [
                   Row(
-                    spacing: FoxySpacing.sm,
+                    spacing: FoxyTheme.spacingSm,
                     children: [
                       Expanded(
                         child: FoxyFormItem(

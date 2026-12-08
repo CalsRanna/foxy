@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/game_data/creature/entity/npc_vendor_entity.dart';
 import 'package:foxy/feature/game_data/creature/view_model/npc_vendor_global_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -103,7 +102,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
           FoxyTableColumn.flex(
             label: '物品',
             cell: (context, item) {
-              final color = ItemQualityColor.ofContext(
+              final color = FoxyTheme.itemQualityColorOf(
                 context,
                 item.itemQuality,
               );
@@ -146,7 +145,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
               ShadContextMenuItem(
                 leading: const Icon(
                   LucideIcons.externalLink,
-                  size: FoxyIconSize.md,
+                  size: FoxyTheme.iconSizeMd,
                 ),
                 onPressed: () => _openCreature(item.entry),
                 child: const Text('打开所属生物'),

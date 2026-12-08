@@ -60,9 +60,10 @@ class _ScalingStatDistributionListPageState
 
   /// Fixed badge text style used by shadcn Badge (small, 12 px, weight 600).
   /// Width measurement uses the same weight because it affects glyph widths.
-  TextStyle _badgeTextStyle(BuildContext context) =>
-      ShadTheme.of(context).textTheme.small
-          .copyWith(fontSize: FoxyFontSize.small, fontWeight: FontWeight.w600);
+  TextStyle _badgeTextStyle(BuildContext context) => FoxyTheme.of(context)
+      .textTheme
+      .small
+      .copyWith(fontSize: FoxyTheme.fontSizeSmall, fontWeight: FontWeight.w600);
 
   /// Total badge width, including text and horizontal padding.
   /// Measurement matches the rendered font style and padding.
@@ -136,7 +137,7 @@ class _ScalingStatDistributionListPageState
     final hidden = entries.length - count;
     return Wrap(
       spacing: _badgeSpacing,
-      runSpacing: FoxySpacing.xs,
+      runSpacing: FoxyTheme.spacingXs,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         for (final (statId, bonus) in entries.take(count))

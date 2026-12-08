@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/game_data/item/entity/item_extended_cost_entity.dart';
 import 'package:foxy/feature/game_data/item/view_model/item_extended_cost_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -75,7 +74,7 @@ class _ItemExtendedCostListPageState extends State<ItemExtendedCostListPage>
         if (itemId == 0) {
           return Text(item.displayItemName(index));
         }
-        final qualityColor = ItemQualityColor.ofContext(
+        final qualityColor = FoxyTheme.itemQualityColorOf(
           context,
           item.displayItemQuality(index),
         );

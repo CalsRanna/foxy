@@ -62,10 +62,10 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -97,7 +97,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -129,7 +129,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -171,7 +171,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
         ),
         FoxyDialog.sectionTitle(context, '附加条件与计时'),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -195,7 +195,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -219,7 +219,7 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(

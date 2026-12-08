@@ -95,7 +95,7 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
       ],
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           FoxyDialog.filterBar(
             fields: [
@@ -210,7 +210,7 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     // Look matches the editable input; the outer MouseRegion guarantees the
     // hand cursor (with readOnly, ShadInput's internal AbsorbPointer kills
     // mouseCursor).
@@ -231,7 +231,7 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
           onPressed: _openDialog,
           child: Icon(
             LucideIcons.settings2,
-            size: FoxyIconSize.sm,
+            size: FoxyTheme.iconSizeSm,
             color: colors.mutedForeground,
           ),
         ),

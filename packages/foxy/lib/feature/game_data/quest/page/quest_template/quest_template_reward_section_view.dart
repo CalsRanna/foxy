@@ -26,7 +26,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
     /// 3. Base rewards
     final basicRewardRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -72,7 +72,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -115,7 +115,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -153,7 +153,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
     /// 4. Reward items
     final rewardItemRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -196,7 +196,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -239,7 +239,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -282,7 +282,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -325,7 +325,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -372,7 +372,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
     /// 5. Reward reputation
     final rewardFactionRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -406,7 +406,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -440,7 +440,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -474,7 +474,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -508,7 +508,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -546,7 +546,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
     /// 6. Quest text
     final textRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -577,7 +577,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -608,7 +608,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -669,7 +669,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
     /// 7. Location & misc
     final miscRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -711,7 +711,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -739,7 +739,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [
         FoxyFormSection(title: '基础奖励', children: basicRewardRows),
         FoxyFormSection(title: '奖励物品', children: rewardItemRows),

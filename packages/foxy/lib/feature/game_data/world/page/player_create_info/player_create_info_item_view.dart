@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/world/entity/player_create_info_entity.dart';
 import 'package:foxy/feature/game_data/world/entity/player_create_info_item_entity.dart';
@@ -107,7 +106,7 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
           cell: (context, item) => FoxyIconText(
             iconPath: item.itemIcon,
             name: item.displayName,
-            nameColor: ItemQualityColor.ofContext(context, item.itemQuality),
+            nameColor: FoxyTheme.itemQualityColorOf(context, item.itemQuality),
           ),
         ),
         FoxyTableColumn.fixed(
@@ -185,10 +184,10 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [
             Row(
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Expanded(
                   child: FoxyFormItem(
@@ -227,7 +226,7 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
               ],
             ),
             Row(
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Expanded(
                   child: FoxyFormItem(

@@ -139,13 +139,13 @@ class SkillLineView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [
             FoxyFormSection(
               title: '基本信息',
               children: [
                 Row(
-                  spacing: FoxySpacing.sm,
+                  spacing: FoxyTheme.spacingSm,
                   children: [
                     Expanded(child: idInput),
                     Expanded(child: displayNameInput),
@@ -154,7 +154,7 @@ class SkillLineView extends StatelessWidget {
                   ],
                 ),
                 Row(
-                  spacing: FoxySpacing.sm,
+                  spacing: FoxyTheme.spacingSm,
                   children: [
                     Expanded(child: skillCostsIdInput),
                     Expanded(child: canLinkInput),
@@ -168,7 +168,7 @@ class SkillLineView extends StatelessWidget {
               title: '本地化文本',
               children: [
                 Row(
-                  spacing: FoxySpacing.sm,
+                  spacing: FoxyTheme.spacingSm,
                   children: [
                     Expanded(child: descriptionInput),
                     Expanded(child: alternateVerbInput),
@@ -177,7 +177,7 @@ class SkillLineView extends StatelessWidget {
                   ],
                 ),
                 Row(
-                  spacing: FoxySpacing.sm,
+                  spacing: FoxyTheme.spacingSm,
                   children: [
                     Expanded(child: displayNameLangFlagsInput),
                     Expanded(child: descriptionLangFlagsInput),

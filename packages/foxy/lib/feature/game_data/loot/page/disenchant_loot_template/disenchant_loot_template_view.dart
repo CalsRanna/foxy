@@ -118,13 +118,13 @@ class DisenchantLootTemplateView extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: FoxySpacing.md,
+        spacing: FoxyTheme.spacingMd,
         children: [
           FoxyFormSection(
             title: '基本信息',
             children: [
               Row(
-                spacing: FoxySpacing.sm,
+                spacing: FoxyTheme.spacingSm,
                 children: [
                   Expanded(child: entryInput),
                   Expanded(child: itemInput),
@@ -133,7 +133,7 @@ class DisenchantLootTemplateView extends StatelessWidget {
                 ],
               ),
               Row(
-                spacing: FoxySpacing.sm,
+                spacing: FoxyTheme.spacingSm,
                 children: [
                   Expanded(child: questRequiredInput),
                   Expanded(child: lootModeInput),
@@ -142,7 +142,7 @@ class DisenchantLootTemplateView extends StatelessWidget {
                 ],
               ),
               Row(
-                spacing: FoxySpacing.sm,
+                spacing: FoxyTheme.spacingSm,
                 children: [
                   Expanded(child: minCountInput),
                   Expanded(child: maxCountInput),

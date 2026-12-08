@@ -6,15 +6,15 @@ import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 
-/// Requires `Icon(..., size: ...)` in UI source files to use `FoxyIconSize.*`
+/// Requires `Icon(..., size: ...)` in UI source files to use `FoxyTheme.iconSize*`
 /// tokens instead of raw numeric literals.
 class UseFoxyIconSize extends AnalysisRule {
   static const LintCode code = LintCode(
     'use_foxy_icon_size',
-    'Use a FoxyIconSize token instead of a numeric literal for Icon size.',
+    'Use a FoxyTheme iconSize token instead of a numeric literal for Icon size.',
     correctionMessage:
-        'Replace the numeric literal with FoxyIconSize.sm (14) or '
-        'FoxyIconSize.md (16).',
+        'Replace the numeric literal with FoxyTheme.iconSizeSm (14) or '
+        'FoxyTheme.iconSizeMd (16).',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -22,8 +22,8 @@ class UseFoxyIconSize extends AnalysisRule {
     : super(
         name: 'use_foxy_icon_size',
         description:
-            'Requires FoxyIconSize tokens instead of numeric literals for '
-            'Icon.size.',
+            'Requires FoxyTheme.iconSize* tokens instead of numeric literals '
+            'for Icon.size.',
       );
 
   @override

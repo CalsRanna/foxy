@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/app/theme/foxy_theme.dart';
-import 'package:foxy/app/theme/foxy_theme_mode.dart';
-import 'package:foxy/app/theme/foxy_theme_preset.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -19,17 +16,17 @@ class SettingThemeModeSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     return Container(
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         color: colors.muted,
-        borderRadius: BorderRadius.circular(FoxyRadius.md),
+        borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
         border: Border.all(color: colors.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: FoxySpacing.xs,
+        spacing: FoxyTheme.spacingXs,
         children: FoxyThemeMode.values.map((mode) {
           final selected = mode == value;
           return Semantics(
@@ -40,7 +37,7 @@ class SettingThemeModeSelector extends StatelessWidget {
               size: ShadButtonSize.sm,
               height: 28,
               padding: const EdgeInsets.symmetric(horizontal: 10),
-              backgroundColor: selected ? colors.card : Colors.transparent,
+              backgroundColor: selected ? colors.card : FoxyTheme.transparent,
               hoverBackgroundColor: selected
                   ? colors.card
                   : colors.foreground.withValues(alpha: 0.06),
@@ -52,7 +49,7 @@ class SettingThemeModeSelector extends StatelessWidget {
               child: Text(
                 mode.label,
                 style: const TextStyle(
-                  fontSize: FoxyFontSize.small,
+                  fontSize: FoxyTheme.fontSizeSmall,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -79,8 +76,8 @@ class SettingThemePresetSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Wrap(
-      spacing: FoxySpacing.sm,
-      runSpacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
+      runSpacing: FoxyTheme.spacingSm,
       children: FoxyThemePreset.values.map((preset) {
         return _ThemePresetCard(
           preset: preset,
@@ -115,10 +112,9 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
 
   @override
   Widget build(BuildContext context) {
-    final shadTheme = ShadTheme.of(context);
-    final colors = shadTheme.colorScheme;
-    final preview = FoxyTheme.paletteFor(widget.preset, shadTheme.brightness);
-    final previewColors = preview.colorScheme;
+    final theme = FoxyTheme.of(context);
+    final colors = theme.colors;
+    final previewColors = FoxyTheme.colorsFor(widget.preset, theme.brightness);
 
     return MouseRegion(
       cursor: widget.enabled
@@ -141,7 +137,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
               color: widget.selected
                   ? colors.primary.withValues(alpha: 0.08)
                   : (_hovered ? colors.accent : colors.card),
-              borderRadius: BorderRadius.circular(FoxyRadius.md),
+              borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
               border: Border.all(
                 color: widget.selected ? colors.primary : colors.border,
               ),
@@ -156,14 +152,14 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Container(
                   height: 40,
                   clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
                     color: previewColors.background,
-                    borderRadius: BorderRadius.circular(FoxyRadius.sm),
+                    borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
                     border: Border.all(color: previewColors.border),
                   ),
                   child: Row(
@@ -171,7 +167,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                       Container(
                         width: 24,
                         decoration: BoxDecoration(
-                          color: preview.shellBackground,
+                          color: previewColors.shellBackground,
                           border: Border(
                             right: BorderSide(color: previewColors.border),
                           ),
@@ -182,14 +178,14 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          spacing: FoxySpacing.xs,
+                          spacing: FoxyTheme.spacingXs,
                           children: [
                             Container(
                               height: 4,
                               decoration: BoxDecoration(
                                 color: previewColors.primary,
                                 borderRadius: BorderRadius.circular(
-                                  FoxyRadius.sm,
+                                  FoxyTheme.radiusSm,
                                 ),
                               ),
                             ),
@@ -200,7 +196,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                                   alpha: 0.45,
                                 ),
                                 borderRadius: BorderRadius.circular(
-                                  FoxyRadius.sm,
+                                  FoxyTheme.radiusSm,
                                 ),
                               ),
                             ),
@@ -214,7 +210,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                             decoration: BoxDecoration(
                               color: previewColors.card,
                               borderRadius: BorderRadius.circular(
-                                FoxyRadius.sm,
+                                FoxyTheme.radiusSm,
                               ),
                               border: Border.all(color: previewColors.border),
                             ),
@@ -225,7 +221,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.center,
-                              spacing: FoxySpacing.xs,
+                              spacing: FoxyTheme.spacingXs,
                               children: [
                                 Container(
                                   width: 28,
@@ -233,7 +229,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                                   decoration: BoxDecoration(
                                     color: previewColors.primary,
                                     borderRadius: BorderRadius.circular(
-                                      FoxyRadius.sm,
+                                      FoxyTheme.radiusSm,
                                     ),
                                   ),
                                 ),
@@ -244,7 +240,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                                     color: previewColors.mutedForeground
                                         .withValues(alpha: 0.35),
                                     borderRadius: BorderRadius.circular(
-                                      FoxyRadius.sm,
+                                      FoxyTheme.radiusSm,
                                     ),
                                   ),
                                 ),
@@ -257,7 +253,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                   ),
                 ),
                 Row(
-                  spacing: FoxySpacing.xs,
+                  spacing: FoxyTheme.spacingXs,
                   children: [
                     Expanded(
                       child: Text(
@@ -265,7 +261,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: FoxyFontSize.small,
+                          fontSize: FoxyTheme.fontSizeSmall,
                           fontWeight: FontWeight.w500,
                           color: widget.selected
                               ? colors.foreground
@@ -277,7 +273,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                       opacity: widget.selected ? 1 : 0,
                       child: Icon(
                         LucideIcons.check,
-                        size: FoxyIconSize.sm,
+                        size: FoxyTheme.iconSizeSm,
                         color: colors.primary,
                       ),
                     ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/loot/model/shared_loot_kind.dart';
 import 'package:foxy/feature/game_data/loot/picker/loot_entity_picker_delegates.dart';
@@ -123,13 +122,13 @@ class SharedLootTemplateDetailView extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: FoxySpacing.md,
+        spacing: FoxyTheme.spacingMd,
         children: [
           FoxyFormSection(
             title: '基本信息',
             children: [
               Row(
-                spacing: FoxySpacing.sm,
+                spacing: FoxyTheme.spacingSm,
                 children: [
                   Expanded(child: entryInput),
                   Expanded(child: itemInput),
@@ -138,7 +137,7 @@ class SharedLootTemplateDetailView extends StatelessWidget {
                 ],
               ),
               Row(
-                spacing: FoxySpacing.sm,
+                spacing: FoxyTheme.spacingSm,
                 children: [
                   Expanded(child: questRequiredInput),
                   Expanded(child: lootModeInput),
@@ -147,7 +146,7 @@ class SharedLootTemplateDetailView extends StatelessWidget {
                 ],
               ),
               Row(
-                spacing: FoxySpacing.sm,
+                spacing: FoxyTheme.spacingSm,
                 children: [
                   Expanded(child: minCountInput),
                   Expanded(child: maxCountInput),
@@ -183,7 +182,7 @@ class SharedLootTemplateDetailView extends StatelessWidget {
       FoxyTableColumn.flex(
         label: '物品/行标识',
         cell: (context, row) {
-          final color = ItemQualityColor.ofContext(context, row.itemQuality);
+          final color = FoxyTheme.itemQualityColorOf(context, row.itemQuality);
           if (row.reference != 0 || row.displayName.isEmpty) {
             return Text(row.item.toString(), style: TextStyle(color: color));
           }

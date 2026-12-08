@@ -2,9 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:foxy_ui/src/token/foxy_font_size.dart';
-import 'package:foxy_ui/src/token/foxy_radius.dart';
-import 'package:foxy_ui/src/token/foxy_spacing.dart';
+import 'package:foxy_ui/src/theme/foxy_theme.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class FoxyPagination extends StatelessWidget {
@@ -40,9 +38,7 @@ class FoxyPagination extends StatelessWidget {
       child: const Icon(LucideIcons.chevronRight),
     );
 
-    final mutedColor =
-        ShadTheme.maybeOf(context)?.colorScheme.mutedForeground ??
-        Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6);
+    final mutedColor = FoxyTheme.colorsOf(context).mutedForeground;
 
     if (compact) {
       return Row(
@@ -53,7 +49,7 @@ class FoxyPagination extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: FoxySpacing.xs,
+              spacing: FoxyTheme.spacingXs,
               children: [
                 _FoxyCompactPageInput(
                   page: page,
@@ -64,7 +60,7 @@ class FoxyPagination extends StatelessWidget {
                   '/ $count',
                   style: TextStyle(
                     color: mutedColor,
-                    fontSize: FoxyFontSize.small,
+                    fontSize: FoxyTheme.fontSizeSmall,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
@@ -144,7 +140,7 @@ class FoxyPagination extends StatelessWidget {
                 '共 $total 条',
                 style: TextStyle(
                   color: mutedColor,
-                  fontSize: FoxyFontSize.small,
+                  fontSize: FoxyTheme.fontSizeSmall,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
@@ -197,13 +193,11 @@ class _FoxyCompactPageInputState extends State<_FoxyCompactPageInput> {
 
   @override
   Widget build(BuildContext context) {
-    final shadColors = ShadTheme.maybeOf(context)?.colorScheme;
-    final materialColors = Theme.of(context).colorScheme;
-    final foreground = shadColors?.foreground ?? materialColors.onSurface;
-    final borderColor =
-        shadColors?.input ?? materialColors.outline.withValues(alpha: 0.35);
-    final primary = shadColors?.primary ?? materialColors.primary;
-    final background = shadColors?.card ?? materialColors.surface;
+    final colors = FoxyTheme.colorsOf(context);
+    final foreground = colors.foreground;
+    final borderColor = colors.input;
+    final primary = colors.primary;
+    final background = colors.card;
 
     return ListenableBuilder(
       listenable: _focusNode,
@@ -214,7 +208,7 @@ class _FoxyCompactPageInputState extends State<_FoxyCompactPageInput> {
         padding: const EdgeInsets.symmetric(horizontal: 6),
         decoration: BoxDecoration(
           color: background,
-          borderRadius: BorderRadius.circular(FoxyRadius.sm),
+          borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
           border: Border.all(
             color: _focusNode.hasFocus ? primary : borderColor,
           ),
@@ -232,7 +226,7 @@ class _FoxyCompactPageInputState extends State<_FoxyCompactPageInput> {
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           style: TextStyle(
             color: foreground,
-            fontSize: FoxyFontSize.small,
+            fontSize: FoxyTheme.fontSizeSmall,
             fontFeatures: const [FontFeature.tabularFigures()],
           ),
           decoration: const InputDecoration.collapsed(hintText: ''),
@@ -306,22 +300,21 @@ class _FoxyPaginationJumperState extends State<_FoxyPaginationJumper> {
 
   @override
   Widget build(BuildContext context) {
-    final shadColors = ShadTheme.maybeOf(context)?.colorScheme;
-    final materialColors = Theme.of(context).colorScheme;
-    final muted =
-        shadColors?.mutedForeground ??
-        materialColors.onSurface.withValues(alpha: 0.6);
-    final foreground = shadColors?.foreground ?? materialColors.onSurface;
-    final borderColor =
-        shadColors?.input ?? materialColors.outline.withValues(alpha: 0.35);
-    final primary = shadColors?.primary ?? materialColors.primary;
-    final background = shadColors?.card ?? materialColors.surface;
+    final colors = FoxyTheme.colorsOf(context);
+    final muted = colors.mutedForeground;
+    final foreground = colors.foreground;
+    final borderColor = colors.input;
+    final primary = colors.primary;
+    final background = colors.card;
 
-    final labelStyle = TextStyle(color: muted, fontSize: FoxyFontSize.small);
+    final labelStyle = TextStyle(
+      color: muted,
+      fontSize: FoxyTheme.fontSizeSmall,
+    );
 
     return Row(
       mainAxisSize: MainAxisSize.min,
-      spacing: FoxySpacing.xs,
+      spacing: FoxyTheme.spacingXs,
       children: [
         Text('跳至', style: labelStyle),
         ListenableBuilder(
@@ -333,7 +326,7 @@ class _FoxyPaginationJumperState extends State<_FoxyPaginationJumper> {
             padding: const EdgeInsets.symmetric(horizontal: 6),
             decoration: BoxDecoration(
               color: background,
-              borderRadius: BorderRadius.circular(FoxyRadius.sm),
+              borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
               border: Border.all(
                 color: _focusNode.hasFocus ? primary : borderColor,
               ),
@@ -351,7 +344,7 @@ class _FoxyPaginationJumperState extends State<_FoxyPaginationJumper> {
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               style: TextStyle(
                 color: foreground,
-                fontSize: FoxyFontSize.small,
+                fontSize: FoxyTheme.fontSizeSmall,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
               decoration: const InputDecoration.collapsed(hintText: ''),
@@ -400,20 +393,17 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
 
   @override
   Widget build(BuildContext context) {
-    final shadColors = ShadTheme.maybeOf(context)?.colorScheme;
-    final materialColors = Theme.of(context).colorScheme;
-    final primary = shadColors?.primary ?? materialColors.primary;
-    final hoverBg = shadColors?.accent ?? materialColors.surfaceContainer;
-    final disabledColor =
-        shadColors?.mutedForeground.withValues(alpha: 0.4) ??
-        materialColors.onSurface.withValues(alpha: 0.38);
+    final colors = FoxyTheme.colorsOf(context);
+    final primary = colors.primary;
+    final hoverBg = colors.accent;
+    final disabledColor = colors.mutedForeground.withValues(alpha: 0.4);
 
     final isDisabled = widget.disabled;
     final color = isDisabled
         ? disabledColor
         : (widget.active || hovered)
         ? primary
-        : shadColors?.foreground;
+        : colors.foreground;
 
     var iconTheme = IconTheme.merge(
       data: IconThemeData(color: color, size: 14),
@@ -422,7 +412,7 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
     var merge = DefaultTextStyle.merge(
       style: TextStyle(
         color: color,
-        fontSize: FoxyFontSize.small,
+        fontSize: FoxyTheme.fontSizeSmall,
         fontWeight: FontWeight.w500,
         fontFeatures: const [FontFeature.tabularFigures()],
       ),
@@ -438,9 +428,9 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
       border: Border.all(
         color: widget.active
             ? primary.withValues(alpha: 0.6)
-            : Colors.transparent,
+            : FoxyTheme.transparent,
       ),
-      borderRadius: BorderRadius.circular(FoxyRadius.sm),
+      borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
       color: backgroundColor,
     );
     var container = Container(

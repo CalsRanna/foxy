@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/game_data/item/entity/item_template_entity.dart';
 import 'package:foxy/feature/game_data/item/page/item_template/item_helpers.dart';
 import 'package:foxy/feature/game_data/item/view_model/item_template_list_view_model.dart';
@@ -88,7 +87,7 @@ class _ItemTemplateListPageState extends State<ItemTemplateListPage>
           FoxyTableColumn.flex(
             label: '名称',
             cell: (context, item) {
-              final qualityColor = ItemQualityColor.ofContext(
+              final qualityColor = FoxyTheme.itemQualityColorOf(
                 context,
                 item.quality,
               );

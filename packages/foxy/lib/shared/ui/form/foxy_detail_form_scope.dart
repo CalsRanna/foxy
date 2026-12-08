@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:foxy/app/router/router_facade.dart';
-import 'package:foxy/app/theme/foxy_theme.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -145,26 +144,26 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
   }
 
   Widget _buildActionBar(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
-    final dirtyAccent = FoxyTheme.warningAccentOf(context);
+    final colors = FoxyTheme.colorsOf(context);
+    final dirtyAccent = colors.warningAccent;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
         color: colors.card,
-        borderRadius: BorderRadius.circular(FoxyRadius.md),
+        borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
         border: Border.all(color: colors.border),
         boxShadow: [
           BoxShadow(
-            color: FoxyTheme.cardShadowColorOf(context),
+            color: colors.cardShadowColor,
             blurRadius: 8,
             offset: const Offset(0, -1),
           ),
         ],
       ),
       child: Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           SignalBuilder(
             builder: (_) {
@@ -195,11 +194,11 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: dirtyAccent.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(FoxyRadius.sm),
+                  borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  spacing: FoxySpacing.xs,
+                  spacing: FoxyTheme.spacingXs,
                   children: [
                     Container(
                       width: 6,
@@ -213,7 +212,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
                       '未保存',
                       style: TextStyle(
                         color: dirtyAccent,
-                        fontSize: FoxyFontSize.small,
+                        fontSize: FoxyTheme.fontSizeSmall,
                         fontWeight: FontWeight.w500,
                       ),
                     ),

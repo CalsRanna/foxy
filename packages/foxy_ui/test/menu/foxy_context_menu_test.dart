@@ -14,12 +14,12 @@ void main() {
 
       await tester.pumpWidget(
         ShadApp(
+          theme: FoxyTheme.light(),
+          materialThemeBuilder: FoxyTheme.materialTheme,
           home: Scaffold(
             body: Builder(
               builder: (context) {
-                destructiveColor = ShadTheme.of(context)
-                    .colorScheme
-                    .destructive;
+                destructiveColor = FoxyTheme.colorsOf(context).destructive;
                 return Center(
                   child: ShadButton(
                     onPressed: () => FoxyContextMenu.showRecordActions(

@@ -12,7 +12,6 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 @RoutePage()
@@ -39,7 +38,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
       Expanded(child: _buildCoverPanel()),
       Expanded(child: stack),
     ];
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     return Material(
       animationDuration: Duration.zero,
       color: colors.background,
@@ -85,7 +84,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
   }
 
   Widget _buildCoverPanel() {
-    final surfaceColor = ShadTheme.of(context).colorScheme.card;
+    final surfaceColor = FoxyTheme.colorsOf(context).card;
     var image = _coverFile == null
         ? _buildAssetCover()
         : Image.file(
@@ -118,7 +117,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
   }
 
   Widget _buildInformationPanel() {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     var column = Column(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
@@ -126,7 +125,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
           builder: (_) => Text(
             viewModel.version.value,
             style: TextStyle(
-              fontSize: FoxyFontSize.small,
+              fontSize: FoxyTheme.fontSizeSmall,
               color: colors.mutedForeground,
             ),
           ),

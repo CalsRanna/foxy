@@ -34,7 +34,7 @@ class _QuestRequestItemsViewState extends State<QuestRequestItemsView>
 
     final basicRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -62,7 +62,7 @@ class _QuestRequestItemsViewState extends State<QuestRequestItemsView>
 
     final emoteTextRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -114,7 +114,7 @@ class _QuestRequestItemsViewState extends State<QuestRequestItemsView>
           padding: const EdgeInsets.symmetric(vertical: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: FoxySpacing.md,
+            spacing: FoxyTheme.spacingMd,
             children: [
               FoxyFormSection(title: '基本信息', children: basicRows),
               FoxyFormSection(title: '表情与完成文本', children: emoteTextRows),

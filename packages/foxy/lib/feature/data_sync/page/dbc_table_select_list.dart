@@ -4,7 +4,6 @@ import 'package:foxy/feature/data_sync/page/dbc_export_table_row.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_ui/foxy_ui.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Table-picker list shared by the DBC-export and MPQ-export dialogs:
 /// file and record-count headers, an empty state, and one row per item.
@@ -29,10 +28,10 @@ class DbcTableSelectList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
+    final theme = FoxyTheme.of(context);
     final headerStyle = TextStyle(
-      color: theme.colorScheme.mutedForeground,
-      fontSize: FoxyFontSize.small,
+      color: theme.colors.mutedForeground,
+      fontSize: FoxyTheme.fontSizeSmall,
       fontWeight: FontWeight.w600,
     );
     return FoxyDialog.panel(
@@ -47,10 +46,8 @@ class DbcTableSelectList extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: theme.colorScheme.muted.withValues(alpha: 0.72),
-              border: Border(
-                bottom: BorderSide(color: theme.colorScheme.border),
-              ),
+              color: theme.colors.muted.withValues(alpha: 0.72),
+              border: Border(bottom: BorderSide(color: theme.colors.border)),
             ),
             child: Row(
               children: [
@@ -76,7 +73,7 @@ class DbcTableSelectList extends StatelessWidget {
                     itemCount: items.length,
                     separatorBuilder: (_, _) => Divider(
                       height: 1,
-                      color: theme.colorScheme.border.withValues(alpha: 0.6),
+                      color: theme.colors.border.withValues(alpha: 0.6),
                     ),
                     itemBuilder: (context, index) {
                       final item = items[index];

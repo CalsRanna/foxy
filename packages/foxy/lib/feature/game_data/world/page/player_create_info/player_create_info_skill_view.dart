@@ -53,7 +53,7 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
       );
       if (!hasSharedMask) return section;
       return Column(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           const FoxySharedWarningBanner(
             message: '当前列表中包含跨种族或跨职业共享的初始技能（掩码为 0 或多选），修改将同时影响所有匹配的出生角色。',
@@ -203,10 +203,10 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [
             Row(
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Expanded(
                   child: FoxyFormItem(
@@ -245,7 +245,7 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
               ],
             ),
             Row(
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Expanded(
                   child: FoxyFormItem(

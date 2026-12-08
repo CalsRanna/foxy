@@ -18,11 +18,11 @@ class FoxyMarkdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
-    final colors = theme.colorScheme;
+    final theme = FoxyTheme.of(context);
+    final colors = theme.colors;
     final foreground = muted ? colors.mutedForeground : colors.foreground;
     final body = (muted ? theme.textTheme.muted : theme.textTheme.p).copyWith(
-      fontSize: muted ? FoxyFontSize.small : FoxyFontSize.body,
+      fontSize: muted ? FoxyTheme.fontSizeSmall : FoxyTheme.fontSizeBody,
       height: muted ? 1.5 : 1.6,
       color: foreground,
     );
@@ -37,13 +37,13 @@ class FoxyMarkdown extends StatelessWidget {
         brightness: theme.brightness,
         // Markdown headings keep a dedicated h1-h3 typographic scale.
         // ignore: foxy_lint/use_foxy_font_size
-        h1: heading.copyWith(fontSize: muted ? FoxyFontSize.body : 22),
+        h1: heading.copyWith(fontSize: muted ? FoxyTheme.fontSizeBody : 22),
         // ignore: foxy_lint/use_foxy_font_size
-        h2: heading.copyWith(fontSize: muted ? FoxyFontSize.body : 18),
+        h2: heading.copyWith(fontSize: muted ? FoxyTheme.fontSizeBody : 18),
         // ignore: foxy_lint/use_foxy_font_size
-        h3: heading.copyWith(fontSize: muted ? FoxyFontSize.small : 16),
+        h3: heading.copyWith(fontSize: muted ? FoxyTheme.fontSizeSmall : 16),
         h4: heading.copyWith(
-          fontSize: muted ? FoxyFontSize.small : FoxyFontSize.body,
+          fontSize: muted ? FoxyTheme.fontSizeSmall : FoxyTheme.fontSizeBody,
         ),
         h5: heading,
         h6: heading,
@@ -62,7 +62,7 @@ class FoxyMarkdown extends StatelessWidget {
             color: foreground,
             backgroundColor: colors.muted,
             borderWidth: 0,
-            borderRadius: const Radius.circular(FoxyRadius.sm),
+            borderRadius: const Radius.circular(FoxyTheme.radiusSm),
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
           ),
           table: TableStyle(
@@ -128,8 +128,8 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
-    final colors = theme.colorScheme;
+    final theme = FoxyTheme.of(context);
+    final colors = theme.colors;
     final copied = _copiedCode == widget.code;
     final copyLabel = copied ? '已复制' : '复制代码';
     final language = widget.language.trim();
@@ -151,7 +151,7 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
               border: Border(bottom: BorderSide(color: colors.border)),
             ),
             child: Row(
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Expanded(
                   child: Text(
@@ -159,7 +159,7 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: FoxyFontSize.small,
+                      fontSize: FoxyTheme.fontSizeSmall,
                       color: colors.mutedForeground,
                     ),
                   ),
@@ -174,7 +174,7 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
                     onPressed: _copyCode,
                     child: Icon(
                       copied ? LucideIcons.check : LucideIcons.copy,
-                      size: FoxyIconSize.sm,
+                      size: FoxyTheme.iconSizeSm,
                       semanticLabel: copyLabel,
                     ),
                   ),
@@ -187,10 +187,10 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
             codes: widget.code,
             scalesItsOwnText: true,
             style: CodeBlockStyle(
-              backgroundColor: Colors.transparent,
+              backgroundColor: FoxyTheme.transparent,
               borderRadius: Radius.zero,
               padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-              fontSize: FoxyFontSize.small,
+              fontSize: FoxyTheme.fontSizeSmall,
               textColor: widget.color,
               showLanguageLabel: false,
               showCopyButton: false,

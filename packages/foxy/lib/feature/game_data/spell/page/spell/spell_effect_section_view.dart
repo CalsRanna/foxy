@@ -185,7 +185,7 @@ class SpellEffectSectionView extends StatelessWidget {
           title: title,
           children: [
             Row(
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Expanded(
                   child: FoxyFormItem(
@@ -228,7 +228,7 @@ class SpellEffectSectionView extends StatelessWidget {
               ],
             ),
             Row(
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Expanded(
                   child: FoxyFormItem(
@@ -273,7 +273,7 @@ class SpellEffectSectionView extends StatelessWidget {
               ],
             ),
             Row(
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Expanded(
                   child: FoxyFormItem(
@@ -310,7 +310,7 @@ class SpellEffectSectionView extends StatelessWidget {
               ],
             ),
             Row(
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Expanded(
                   child: FoxyFormItem(
@@ -341,7 +341,7 @@ class SpellEffectSectionView extends StatelessWidget {
               ],
             ),
             Row(
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Expanded(
                   child: FoxyFormItem(
@@ -382,7 +382,7 @@ class SpellEffectSectionView extends StatelessWidget {
               ],
             ),
             Row(
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Expanded(
                   child: FoxyFormItem(
@@ -409,7 +409,7 @@ class SpellEffectSectionView extends StatelessWidget {
               ],
             ),
             Row(
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Expanded(
                   child: FoxyFormItem(

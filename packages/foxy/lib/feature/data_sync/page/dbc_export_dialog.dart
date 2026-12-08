@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/app/theme/foxy_theme.dart';
 import 'package:foxy/feature/data_sync/model/dbc_export_item.dart';
 import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/page/dbc_table_select_list.dart';
@@ -71,7 +70,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: FoxySpacing.md,
+                spacing: FoxyTheme.spacingMd,
                 children: [
                   FoxyDialog.body(
                     '成功导出 ${result?.completed ?? 0} 个文件'
@@ -80,12 +79,12 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                   if (warnings.isNotEmpty)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: FoxySpacing.sm,
+                      spacing: FoxyTheme.spacingSm,
                       children: [
                         Icon(
                           LucideIcons.alertTriangle,
-                          size: FoxyIconSize.md,
-                          color: FoxyTheme.warningAccentOf(context),
+                          size: FoxyTheme.iconSizeMd,
+                          color: FoxyTheme.colorsOf(context).warningAccent,
                         ),
                         Expanded(
                           child: FoxyDialog.body(
@@ -179,7 +178,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: FoxySpacing.md,
+            spacing: FoxyTheme.spacingMd,
             children: [
               if (!hasOutputDirectory)
                 FoxyDialog.hint(context, '请在「设置 → 游戏环境」中配置服务端目录。'),
@@ -187,7 +186,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: FoxySpacing.sm,
+                  spacing: FoxyTheme.spacingSm,
                   children: [
                     FoxyDialog.filterBar(
                       fields: [

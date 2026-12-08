@@ -1,8 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy_ui/src/layout/foxy_lazy_indexed_stack.dart';
-import 'package:foxy_ui/src/token/foxy_font_size.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:foxy_ui/src/theme/foxy_theme.dart';
 
 class FoxyTab extends StatefulWidget {
   final List<Widget> tabs;
@@ -57,9 +56,7 @@ class _FoxyTabIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primary =
-        ShadTheme.maybeOf(context)?.colorScheme.primary ??
-        Theme.of(context).colorScheme.primary;
+    final primary = FoxyTheme.colorsOf(context).primary;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeOutCubic,
@@ -97,16 +94,11 @@ class _FoxyTabItemState extends State<_FoxyTabItem> {
 
   @override
   Widget build(BuildContext context) {
-    final shadColors = ShadTheme.maybeOf(context)?.colorScheme;
-    final materialColors = Theme.of(context).colorScheme;
-    final primary = shadColors?.primary ?? materialColors.primary;
-    final foreground = shadColors?.foreground ?? materialColors.onSurface;
-    final mutedForeground =
-        shadColors?.mutedForeground ??
-        materialColors.onSurface.withValues(alpha: 0.65);
-    final disabledColor =
-        shadColors?.mutedForeground.withValues(alpha: 0.4) ??
-        materialColors.outline.withValues(alpha: 0.5);
+    final colors = FoxyTheme.colorsOf(context);
+    final primary = colors.primary;
+    final foreground = colors.foreground;
+    final mutedForeground = colors.mutedForeground;
+    final disabledColor = colors.mutedForeground.withValues(alpha: 0.4);
 
     final color = widget.disabled
         ? disabledColor
@@ -118,7 +110,7 @@ class _FoxyTabItemState extends State<_FoxyTabItem> {
 
     final textStyle = TextStyle(
       color: color,
-      fontSize: FoxyFontSize.body,
+      fontSize: FoxyTheme.fontSizeBody,
       fontWeight: FontWeight.w500,
     );
     final container = Container(
@@ -153,16 +145,11 @@ class _FoxyTabState extends State<FoxyTab> {
 
   @override
   Widget build(BuildContext context) {
-    final shadColors = ShadTheme.maybeOf(context)?.colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     final tabStyle = FoxyTabStyle.maybeOf(context);
     final barBackground = tabStyle?.barBackgroundColor;
-    final borderColor =
-        shadColors?.border ??
-        Theme.of(context).colorScheme.outline.withValues(alpha: 0.2);
-    final fadeBase =
-        barBackground ??
-        shadColors?.background ??
-        Theme.of(context).scaffoldBackgroundColor;
+    final borderColor = colors.border;
+    final fadeBase = barBackground ?? colors.background;
 
     final tabChildren = widget.tabs.indexed
         .map((entry) => _buildItem(entry.$1))

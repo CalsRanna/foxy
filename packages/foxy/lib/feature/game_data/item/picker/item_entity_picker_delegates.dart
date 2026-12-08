@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/game_data/item/entity/currency_category_entity.dart';
 import 'package:foxy/feature/game_data/item/entity/dbc_item_entity.dart';
 import 'package:foxy/feature/game_data/item/entity/gem_property_entity.dart';
@@ -504,7 +503,7 @@ class ItemEntityPickerDelegates {
           builder: (context) => FoxyIconText(
             iconPath: t.inventoryIcon,
             name: t.displayName,
-            nameColor: ItemQualityColor.ofContext(context, t.quality),
+            nameColor: FoxyTheme.itemQualityColorOf(context, t.quality),
           ),
         ),
       ),

@@ -1,5 +1,5 @@
 import 'package:flutter/services.dart';
-import 'package:foxy/app/theme/system_font.dart';
+import 'package:foxy/shared/platform/system_font.dart';
 
 /// Queries installed desktop font families from the host platform via a
 /// lightweight [MethodChannel] and caches the normalized list in memory.

@@ -3,7 +3,6 @@ import 'dart:collection';
 
 import 'package:flutter/material.dart';
 import 'package:foxy/app/router/router.dart';
-import 'package:foxy/app/theme/foxy_theme.dart';
 import 'package:foxy/shared/ui/dialog/dialog_content_height.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -169,7 +168,7 @@ class DialogUtil {
       barrierDismissible: false,
       context: context,
       builder: (context) {
-        final colors = ShadTheme.of(context).colorScheme;
+        final colors = FoxyTheme.colorsOf(context);
         return PopScope(
           canPop: false,
           // Lightweight loading capsule intentionally bypasses FoxyDialog.
@@ -180,14 +179,14 @@ class DialogUtil {
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 const FoxyLoadingIndicator(size: 18, strokeWidth: 2),
                 Flexible(
                   child: Text(
                     message,
                     style: TextStyle(
-                      fontSize: FoxyFontSize.body,
+                      fontSize: FoxyTheme.fontSizeBody,
                       color: colors.foreground,
                     ),
                   ),
@@ -334,7 +333,8 @@ class DialogUtil {
       context: context,
       builder: builder,
       barrierDismissible: barrierDismissible,
-      barrierColor: barrierColor ?? FoxyTheme.dialogBarrierColorOf(context),
+      barrierColor:
+          barrierColor ?? FoxyTheme.colorsOf(context).dialogBarrierColor,
       barrierLabel: barrierLabel,
       useRootNavigator: useRootNavigator,
       routeSettings: routeSettings,

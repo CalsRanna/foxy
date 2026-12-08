@@ -4,10 +4,7 @@ import 'dart:math';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy_ui/src/layout/foxy_loading_indicator.dart';
-import 'package:foxy_ui/src/token/foxy_font_size.dart';
-import 'package:foxy_ui/src/token/foxy_icon_size.dart';
-import 'package:foxy_ui/src/token/foxy_radius.dart';
-import 'package:foxy_ui/src/token/foxy_spacing.dart';
+import 'package:foxy_ui/src/theme/foxy_theme.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// A typed column-declaration table built directly on shadcn's [ShadTable].
@@ -196,10 +193,10 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
         final remaining = max(120.0, innerWidth - fixedTotal);
         final rows = widget.rows;
 
-        final colorScheme = ShadTheme.of(context).colorScheme;
+        final colorScheme = FoxyTheme.colorsOf(context);
         final headerTextStyle = TextStyle(
           color: colorScheme.mutedForeground,
-          fontSize: FoxyFontSize.small,
+          fontSize: FoxyTheme.fontSizeSmall,
           fontWeight: FontWeight.w600,
         );
 
@@ -309,7 +306,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
           return Container(
             decoration: BoxDecoration(
               color: colorScheme.card,
-              borderRadius: BorderRadius.circular(FoxyRadius.md),
+              borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
               border: Border.all(color: colorScheme.border),
             ),
             clipBehavior: Clip.antiAlias,
@@ -323,11 +320,11 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
                 ? const FoxyLoadingIndicator(size: 20, strokeWidth: 2)
                 : Row(
                     mainAxisSize: MainAxisSize.min,
-                    spacing: FoxySpacing.sm,
+                    spacing: FoxyTheme.spacingSm,
                     children: [
                       Icon(
                         LucideIcons.inbox,
-                        size: FoxyIconSize.md,
+                        size: FoxyTheme.iconSizeMd,
                         color: colorScheme.mutedForeground.withValues(
                           alpha: 0.75,
                         ),
@@ -336,7 +333,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
                         widget.emptyText,
                         style: TextStyle(
                           color: colorScheme.mutedForeground,
-                          fontSize: FoxyFontSize.body,
+                          fontSize: FoxyTheme.fontSizeBody,
                         ),
                       ),
                     ],

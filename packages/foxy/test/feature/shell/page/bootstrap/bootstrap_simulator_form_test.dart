@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:foxy/app/theme/foxy_theme.dart';
 import 'package:foxy/feature/shell/page/bootstrap/bootstrap_simulator_form.dart';
 import 'package:foxy/shared/form/field_controller.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {

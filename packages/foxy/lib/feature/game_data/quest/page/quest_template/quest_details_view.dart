@@ -32,7 +32,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView>
     final vm = viewModel;
     final basicRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -60,7 +60,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView>
 
     final emoteRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -103,7 +103,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView>
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -160,7 +160,7 @@ class _QuestDetailsViewState extends State<QuestDetailsView>
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: FoxySpacing.md,
+              spacing: FoxyTheme.spacingMd,
               children: [
                 FoxyFormSection(title: '基本信息', children: basicRows),
                 FoxyFormSection(title: '接取表情', children: emoteRows),

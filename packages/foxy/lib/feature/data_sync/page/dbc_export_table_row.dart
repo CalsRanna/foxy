@@ -23,7 +23,7 @@ class _DbcExportTableRowState extends State<DbcExportTableRow> {
   @override
   Widget build(BuildContext context) {
     final item = widget.item;
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     final failed = item.countFailed;
     final countColor = colors.mutedForeground;
     final nameColor = failed
@@ -40,18 +40,21 @@ class _DbcExportTableRowState extends State<DbcExportTableRow> {
     final row = ColoredBox(
       color: _hovered && item.canSelect
           ? colors.accent.withValues(alpha: 0.85)
-          : Colors.transparent,
+          : FoxyTheme.transparent,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             checkbox,
             Expanded(
               child: Text(
                 item.dbcFileName,
                 textAlign: TextAlign.start,
-                style: TextStyle(fontSize: FoxyFontSize.body, color: nameColor),
+                style: TextStyle(
+                  fontSize: FoxyTheme.fontSizeBody,
+                  color: nameColor,
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -61,7 +64,7 @@ class _DbcExportTableRowState extends State<DbcExportTableRow> {
                 failed ? '—' : item.recordCountLabel,
                 textAlign: TextAlign.end,
                 style: TextStyle(
-                  fontSize: FoxyFontSize.small,
+                  fontSize: FoxyTheme.fontSizeSmall,
                   color: countColor,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),

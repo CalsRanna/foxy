@@ -25,7 +25,7 @@ class FoxyNullableStringInput extends StatelessWidget {
     return ValueListenableBuilder<bool>(
       valueListenable: controller.isNull,
       builder: (context, isNull, _) => Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: ShadInput(

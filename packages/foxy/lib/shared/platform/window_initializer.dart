@@ -35,6 +35,8 @@ class WindowInitializer with WindowListener {
     final savedSize = await _getSavedWindowSize();
     LoggerUtil.instance.d(savedSize);
     final options = WindowOptions(
+      // Native desktop window chrome requires transparent surface before first frame.
+      // ignore: foxy_lint/use_foxy_color
       backgroundColor: Colors.transparent,
       center: true,
       minimumSize: const Size(_defaultWidth, _defaultHeight),

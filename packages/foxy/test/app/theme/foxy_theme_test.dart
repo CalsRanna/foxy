@@ -3,14 +3,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/foxy_app.dart';
-import 'package:foxy/app/theme/foxy_theme.dart';
-import 'package:foxy/app/theme/foxy_theme_mode.dart';
-import 'package:foxy/app/theme/foxy_theme_preset.dart';
-import 'package:foxy/app/theme/foxy_theme_transition.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/activity_log/page/activity_log_presentation.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -46,25 +42,36 @@ void main() {
     test('builds light and dark themes with matching MaterialTheme tokens', () {
       final light = FoxyTheme.light();
       final dark = FoxyTheme.dark();
+      final lightColors = FoxyTheme.colorsFor(
+        FoxyThemePreset.foxy,
+        Brightness.light,
+      );
+      final darkColors = FoxyTheme.colorsFor(
+        FoxyThemePreset.foxy,
+        Brightness.dark,
+      );
 
       expect(light.brightness, Brightness.light);
       expect(dark.brightness, Brightness.dark);
-      expect(light.colorScheme.background, FoxyTheme.canvasBackground);
-      expect(dark.colorScheme.background, FoxyTheme.darkCanvasBackground);
-      expect(light.colorScheme.card, FoxyTheme.cardSurface);
-      expect(dark.colorScheme.card, FoxyTheme.darkCardSurface);
+      expect(light.colorScheme.background, lightColors.background);
+      expect(dark.colorScheme.background, darkColors.background);
+      expect(light.colorScheme.card, lightColors.card);
+      expect(dark.colorScheme.card, darkColors.card);
       expect(
         light.cardTheme.radius,
-        const BorderRadius.all(Radius.circular(8)),
+        const BorderRadius.all(Radius.circular(FoxyTheme.radiusMd)),
       );
-      expect(dark.cardTheme.radius, const BorderRadius.all(Radius.circular(8)));
+      expect(
+        dark.cardTheme.radius,
+        const BorderRadius.all(Radius.circular(FoxyTheme.radiusMd)),
+      );
       expect(
         light.checkboxTheme.decoration?.border?.radius,
-        const BorderRadius.all(Radius.circular(4)),
+        const BorderRadius.all(Radius.circular(FoxyTheme.radiusSm)),
       );
       expect(
         dark.checkboxTheme.decoration?.border?.radius,
-        const BorderRadius.all(Radius.circular(4)),
+        const BorderRadius.all(Radius.circular(FoxyTheme.radiusSm)),
       );
       expect(FoxyTheme.toThemeMode(FoxyThemeMode.system), ThemeMode.system);
       expect(FoxyTheme.toThemeMode(FoxyThemeMode.light), ThemeMode.light);
@@ -74,26 +81,12 @@ void main() {
     testWidgets('brightness helpers and materialTheme adapt to brightness', (
       tester,
     ) async {
-      late Color lightShell;
-      late Color darkShell;
+      late FoxyColorScheme lightResolved;
+      late FoxyColorScheme darkResolved;
       late Color lightScaffoldBg;
       late Color darkScaffoldBg;
-      late Color lightWarning;
-      late Color darkWarning;
-      late Color lightSuccess;
-      late Color darkSuccess;
-      late Color lightInfo;
-      late Color darkInfo;
-      late Color lightDbc;
-      late Color darkDbc;
-      late Color lightNeutral;
-      late Color darkNeutral;
-      late Color lightShadow;
-      late Color darkShadow;
-      late Color lightHoverShadow;
-      late Color darkHoverShadow;
-      late Color lightBarrier;
-      late Color darkBarrier;
+      late Color lightSecondaryContainer;
+      late Color darkSecondaryContainer;
 
       await tester.pumpWidget(
         ShadApp(
@@ -103,16 +96,11 @@ void main() {
           materialThemeBuilder: FoxyTheme.materialTheme,
           home: Builder(
             builder: (context) {
-              lightShell = FoxyTheme.shellBackgroundOf(context);
+              lightResolved = FoxyTheme.colorsOf(context);
               lightScaffoldBg = Theme.of(context).scaffoldBackgroundColor;
-              lightWarning = FoxyTheme.warningAccentOf(context);
-              lightSuccess = FoxyTheme.successAccentOf(context);
-              lightInfo = FoxyTheme.infoAccentOf(context);
-              lightDbc = FoxyTheme.dbcAccentOf(context);
-              lightNeutral = FoxyTheme.neutralAccentOf(context);
-              lightShadow = FoxyTheme.cardShadowColorOf(context);
-              lightHoverShadow = FoxyTheme.hoverShadowColorOf(context);
-              lightBarrier = FoxyTheme.dialogBarrierColorOf(context);
+              lightSecondaryContainer = Theme.of(context)
+                  .colorScheme
+                  .secondaryContainer;
               return const SizedBox.shrink();
             },
           ),
@@ -127,16 +115,11 @@ void main() {
           materialThemeBuilder: FoxyTheme.materialTheme,
           home: Builder(
             builder: (context) {
-              darkShell = FoxyTheme.shellBackgroundOf(context);
+              darkResolved = FoxyTheme.colorsOf(context);
               darkScaffoldBg = Theme.of(context).scaffoldBackgroundColor;
-              darkWarning = FoxyTheme.warningAccentOf(context);
-              darkSuccess = FoxyTheme.successAccentOf(context);
-              darkInfo = FoxyTheme.infoAccentOf(context);
-              darkDbc = FoxyTheme.dbcAccentOf(context);
-              darkNeutral = FoxyTheme.neutralAccentOf(context);
-              darkShadow = FoxyTheme.cardShadowColorOf(context);
-              darkHoverShadow = FoxyTheme.hoverShadowColorOf(context);
-              darkBarrier = FoxyTheme.dialogBarrierColorOf(context);
+              darkSecondaryContainer = Theme.of(context)
+                  .colorScheme
+                  .secondaryContainer;
               return const SizedBox.shrink();
             },
           ),
@@ -144,26 +127,40 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(lightShell, FoxyTheme.shellBackground);
-      expect(darkShell, FoxyTheme.darkShellBackground);
-      expect(lightScaffoldBg, FoxyTheme.canvasBackground);
-      expect(darkScaffoldBg, FoxyTheme.darkCanvasBackground);
-      expect(lightWarning, FoxyTheme.warningAccent);
-      expect(darkWarning, FoxyTheme.darkWarningAccent);
-      expect(lightSuccess, FoxyTheme.successAccent);
-      expect(darkSuccess, FoxyTheme.darkSuccessAccent);
-      expect(lightInfo, FoxyTheme.infoAccent);
-      expect(darkInfo, FoxyTheme.darkInfoAccent);
-      expect(lightDbc, FoxyTheme.lightDbcAccent);
-      expect(darkDbc, FoxyTheme.darkDbcAccent);
-      expect(lightNeutral, FoxyTheme.lightNeutralAccent);
-      expect(darkNeutral, FoxyTheme.dark().colorScheme.mutedForeground);
-      expect(lightShadow, FoxyTheme.lightShadowColor);
-      expect(darkShadow, FoxyTheme.darkShadowColor);
-      expect(lightHoverShadow, FoxyTheme.lightHoverShadowColor);
-      expect(darkHoverShadow, FoxyTheme.darkHoverShadowColor);
-      expect(lightBarrier, FoxyTheme.lightDialogBarrierColor);
-      expect(darkBarrier, FoxyTheme.darkDialogBarrierColor);
+      final expectedLight = FoxyTheme.colorsFor(
+        FoxyThemePreset.foxy,
+        Brightness.light,
+      );
+      final expectedDark = FoxyTheme.colorsFor(
+        FoxyThemePreset.foxy,
+        Brightness.dark,
+      );
+
+      expect(lightResolved.shellBackground, expectedLight.shellBackground);
+      expect(darkResolved.shellBackground, expectedDark.shellBackground);
+      expect(lightScaffoldBg, expectedLight.background);
+      expect(darkScaffoldBg, expectedDark.background);
+      expect(lightSecondaryContainer, expectedLight.secondary);
+      expect(darkSecondaryContainer, expectedDark.secondary);
+      expect(lightResolved.warningAccent, expectedLight.warningAccent);
+      expect(darkResolved.warningAccent, expectedDark.warningAccent);
+      expect(lightResolved.successAccent, expectedLight.successAccent);
+      expect(darkResolved.successAccent, expectedDark.successAccent);
+      expect(lightResolved.infoAccent, expectedLight.infoAccent);
+      expect(darkResolved.infoAccent, expectedDark.infoAccent);
+      expect(lightResolved.secondaryAccent, expectedLight.secondaryAccent);
+      expect(darkResolved.secondaryAccent, expectedDark.secondaryAccent);
+      expect(lightResolved.neutralAccent, expectedLight.neutralAccent);
+      expect(darkResolved.neutralAccent, expectedDark.neutralAccent);
+      expect(lightResolved.cardShadowColor, expectedLight.cardShadowColor);
+      expect(darkResolved.cardShadowColor, expectedDark.cardShadowColor);
+      expect(lightResolved.hoverShadowColor, expectedLight.hoverShadowColor);
+      expect(darkResolved.hoverShadowColor, expectedDark.hoverShadowColor);
+      expect(
+        lightResolved.dialogBarrierColor,
+        expectedLight.dialogBarrierColor,
+      );
+      expect(darkResolved.dialogBarrierColor, expectedDark.dialogBarrierColor);
     });
 
     testWidgets(
@@ -258,28 +255,26 @@ void main() {
             ),
             home: Builder(
               builder: (context) {
-                stormwindLightShell = FoxyTheme.shellBackgroundOf(context);
+                final theme = FoxyTheme.of(context);
+                stormwindLightShell = theme.colors.shellBackground;
                 stormwindLightScaffold = Theme.of(context)
                     .scaffoldBackgroundColor;
                 stormwindLightPrimary = Theme.of(context).colorScheme.primary;
-                activePreset = FoxyTheme.paletteOf(context).preset;
+                activePreset = theme.preset;
                 return const SizedBox.shrink();
               },
             ),
           ),
         );
 
-        final expectedStormwind = FoxyTheme.paletteFor(
+        final expectedStormwind = FoxyTheme.colorsFor(
           FoxyThemePreset.stormwind,
           Brightness.light,
         );
         expect(activePreset, FoxyThemePreset.stormwind);
         expect(stormwindLightShell, expectedStormwind.shellBackground);
-        expect(
-          stormwindLightScaffold,
-          expectedStormwind.colorScheme.background,
-        );
-        expect(stormwindLightPrimary, expectedStormwind.colorScheme.primary);
+        expect(stormwindLightScaffold, expectedStormwind.background);
+        expect(stormwindLightPrimary, expectedStormwind.primary);
 
         // Also verify inference via bare FoxyTheme.materialTheme tear-off.
         await tester.pumpWidget(
@@ -290,10 +285,11 @@ void main() {
             materialThemeBuilder: FoxyTheme.materialTheme,
             home: Builder(
               builder: (context) {
-                dalaranDarkShell = FoxyTheme.shellBackgroundOf(context);
+                final theme = FoxyTheme.of(context);
+                dalaranDarkShell = theme.colors.shellBackground;
                 dalaranDarkScaffold = Theme.of(context).scaffoldBackgroundColor;
-                dalaranDarkNeutral = FoxyTheme.neutralAccentOf(context);
-                activePreset = FoxyTheme.paletteOf(context).preset;
+                dalaranDarkNeutral = theme.colors.neutralAccent;
+                activePreset = theme.preset;
                 return const SizedBox.shrink();
               },
             ),
@@ -301,18 +297,18 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        final expectedDalaran = FoxyTheme.paletteFor(
+        final expectedDalaran = FoxyTheme.colorsFor(
           FoxyThemePreset.dalaran,
           Brightness.dark,
         );
         expect(activePreset, FoxyThemePreset.dalaran);
         expect(dalaranDarkShell, expectedDalaran.shellBackground);
-        expect(dalaranDarkScaffold, expectedDalaran.colorScheme.background);
+        expect(dalaranDarkScaffold, expectedDalaran.background);
         expect(dalaranDarkNeutral, expectedDalaran.neutralAccent);
       },
     );
 
-    test('maintains accessible contrast ratios across all presets', () {
+    test('maintains accessible contrast ratios and distinct secondary accents across all presets', () {
       double contrastRatio(Color a, Color b) {
         final l1 = a.computeLuminance();
         final l2 = b.computeLuminance();
@@ -321,10 +317,22 @@ void main() {
         return (lighter + 0.05) / (darker + 0.05);
       }
 
-      for (final preset in FoxyThemePreset.values) {
-        for (final brightness in Brightness.values) {
-          final palette = FoxyTheme.paletteFor(preset, brightness);
-          final colors = palette.colorScheme;
+      for (final brightness in Brightness.values) {
+        final secondaryAccents = <Color>{};
+        for (final preset in FoxyThemePreset.values) {
+          final colors = FoxyTheme.colorsFor(preset, brightness);
+          secondaryAccents.add(colors.secondaryAccent);
+          expect(
+            colors.secondaryAccent,
+            isNot(colors.primary),
+            reason:
+                '${preset.name} $brightness secondaryAccent distinct from primary',
+          );
+          expect(
+            contrastRatio(colors.secondaryAccent, colors.card),
+            greaterThanOrEqualTo(4.5),
+            reason: '${preset.name} $brightness secondaryAccent/card contrast',
+          );
           expect(
             contrastRatio(colors.foreground, colors.background),
             greaterThanOrEqualTo(10.0),
@@ -359,27 +367,42 @@ void main() {
             );
           }
         }
+        expect(secondaryAccents.length, FoxyThemePreset.values.length);
       }
     });
 
-    test('interpolates FoxyThemePalette surface colors smoothly', () {
-      final start = FoxyTheme.paletteFor(
-        FoxyThemePreset.foxy,
-        Brightness.light,
-      );
-      final end = FoxyTheme.paletteFor(
+    test('interpolates FoxyThemeData surface colors smoothly', () {
+      final start = FoxyTheme.dataFor(FoxyThemePreset.foxy, Brightness.light);
+      final end = FoxyTheme.dataFor(
         FoxyThemePreset.stormwind,
         Brightness.light,
       );
       final mid = start.lerp(end, 0.5);
       expect(
-        mid.shellBackground,
-        Color.lerp(start.shellBackground, end.shellBackground, 0.5),
+        mid.colors.shellBackground,
+        Color.lerp(
+          start.colors.shellBackground,
+          end.colors.shellBackground,
+          0.5,
+        ),
+      );
+      expect(
+        mid.colors.secondaryAccent,
+        Color.lerp(
+          start.colors.secondaryAccent,
+          end.colors.secondaryAccent,
+          0.5,
+        ),
       );
       expect(mid.preset, FoxyThemePreset.stormwind);
       expect(start.lerp(null, 0.5), same(start));
       expect(
-        start.copyWith(shellBackground: Colors.black).shellBackground,
+        start
+            .copyWith(
+              colors: start.colors.copyWith(shellBackground: Colors.black),
+            )
+            .colors
+            .shellBackground,
         Colors.black,
       );
     });
@@ -426,7 +449,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        final expectedDark = FoxyTheme.paletteFor(
+        final expectedDark = FoxyTheme.colorsFor(
           FoxyThemePreset.stormwind,
           Brightness.dark,
         );
@@ -434,27 +457,27 @@ void main() {
         await tester.pump();
 
         final probeContext = tester.element(find.text('Theme Probe'));
-        expect(ShadTheme.of(probeContext).brightness, Brightness.dark);
+        expect(FoxyTheme.of(probeContext).brightness, Brightness.dark);
         expect(
-          ShadTheme.of(probeContext).colorScheme.background,
-          expectedDark.colorScheme.background,
+          FoxyTheme.colorsOf(probeContext).background,
+          expectedDark.background,
         );
         expect(
-          ShadTheme.of(probeContext).colorScheme.foreground,
-          expectedDark.colorScheme.foreground,
+          FoxyTheme.colorsOf(probeContext).foreground,
+          expectedDark.foreground,
         );
         expect(Theme.of(probeContext).brightness, Brightness.dark);
         expect(
           Theme.of(probeContext).scaffoldBackgroundColor,
-          expectedDark.colorScheme.background,
+          expectedDark.background,
         );
         expect(
-          FoxyTheme.shellBackgroundOf(probeContext),
+          FoxyTheme.colorsOf(probeContext).shellBackground,
           expectedDark.shellBackground,
         );
         expect(
           DefaultTextStyle.of(probeContext).style.color,
-          expectedDark.colorScheme.foreground,
+          expectedDark.foreground,
         );
       },
     );
@@ -478,14 +501,14 @@ void main() {
               valueListenable: keyNotifier,
               builder: (context, themeKey, _) {
                 final (isDark, preset) = themeKey;
-                final palette = FoxyTheme.paletteFor(
+                final colors = FoxyTheme.colorsFor(
                   preset,
                   isDark ? Brightness.dark : Brightness.light,
                 );
                 return FoxyThemeTransition(
                   themeKey: themeKey,
                   child: ColoredBox(
-                    color: palette.colorScheme.background,
+                    color: colors.background,
                     child: Center(
                       child: GestureDetector(
                         onTap: () => tapCount++,
@@ -607,52 +630,48 @@ void main() {
     );
   });
 
-  group('ItemQualityColor', () {
-    test('uses high-saturation native WoW colors in dark mode', () {
-      expect(
-        ItemQualityColor.of(1, brightness: Brightness.light),
-        const Color(0xFF1A1716),
-      );
-      expect(
-        ItemQualityColor.of(1, brightness: Brightness.dark),
-        const Color(0xFFFFFFFF),
-      );
-      expect(
-        ItemQualityColor.of(2, brightness: Brightness.dark),
-        const Color(0xFF1EFF00),
-      );
-      expect(
-        ItemQualityColor.of(4, brightness: Brightness.dark),
-        const Color(0xFFA335EE),
-      );
-      expect(
-        ItemQualityColor.of(5, brightness: Brightness.dark),
-        const Color(0xFFFF8000),
-      );
-      expect(
-        ItemQualityColor.of(6, brightness: Brightness.dark),
-        const Color(0xFFE6CC80),
-      );
-      expect(
-        ItemQualityColor.of(99, brightness: Brightness.dark),
-        const Color(0xFFFFFFFF),
-      );
-    });
+  group('FoxyColorScheme itemQuality', () {
+    test(
+      'uses active foreground for common quality and WoW hues for rarity tiers',
+      () {
+        final foxyLight = FoxyTheme.colorsFor(
+          FoxyThemePreset.foxy,
+          Brightness.light,
+        );
+        final stormwindDark = FoxyTheme.colorsFor(
+          FoxyThemePreset.stormwind,
+          Brightness.dark,
+        );
+        expect(foxyLight.itemQuality(1), foxyLight.foreground);
+        expect(stormwindDark.itemQuality(1), stormwindDark.foreground);
+        expect(stormwindDark.itemQuality(99), stormwindDark.foreground);
+        expect(stormwindDark.itemQuality(2), const Color(0xFF1EFF00));
+        expect(stormwindDark.itemQuality(4), const Color(0xFFA335EE));
+        expect(stormwindDark.itemQuality(5), const Color(0xFFFF8000));
+        expect(stormwindDark.itemQuality(6), const Color(0xFFE6CC80));
+      },
+    );
 
-    testWidgets('ofContext resolves palette from ShadTheme brightness', (
+    testWidgets('itemQualityColorOf resolves colors from active FoxyTheme', (
       tester,
     ) async {
       late Color lightUncommon;
       late Color darkUncommon;
+      late Color darkCommon;
 
       await tester.pumpWidget(
         ShadApp(
-          theme: FoxyTheme.light(),
-          darkTheme: FoxyTheme.dark(),
+          theme: FoxyTheme.light(preset: FoxyThemePreset.stormwind),
+          darkTheme: FoxyTheme.dark(preset: FoxyThemePreset.stormwind),
           themeMode: ThemeMode.light,
+          materialThemeBuilder: (context, base) => FoxyTheme.materialTheme(
+            context,
+            base,
+            preset: FoxyThemePreset.stormwind,
+          ),
           home: Builder(
             builder: (context) {
-              lightUncommon = ItemQualityColor.ofContext(context, 2);
+              lightUncommon = FoxyTheme.itemQualityColorOf(context, 2);
               return const SizedBox.shrink();
             },
           ),
@@ -661,12 +680,18 @@ void main() {
 
       await tester.pumpWidget(
         ShadApp(
-          theme: FoxyTheme.light(),
-          darkTheme: FoxyTheme.dark(),
+          theme: FoxyTheme.light(preset: FoxyThemePreset.stormwind),
+          darkTheme: FoxyTheme.dark(preset: FoxyThemePreset.stormwind),
           themeMode: ThemeMode.dark,
+          materialThemeBuilder: (context, base) => FoxyTheme.materialTheme(
+            context,
+            base,
+            preset: FoxyThemePreset.stormwind,
+          ),
           home: Builder(
             builder: (context) {
-              darkUncommon = ItemQualityColor.ofContext(context, 2);
+              darkUncommon = FoxyTheme.itemQualityColorOf(context, 2);
+              darkCommon = FoxyTheme.itemQualityColorOf(context, 1);
               return const SizedBox.shrink();
             },
           ),
@@ -676,32 +701,43 @@ void main() {
 
       expect(lightUncommon, const Color(0xFF15803D));
       expect(darkUncommon, const Color(0xFF1EFF00));
+      expect(
+        darkCommon,
+        FoxyTheme.colorsFor(
+          FoxyThemePreset.stormwind,
+          Brightness.dark,
+        ).foreground,
+      );
     });
   });
 
   group('ActivityLogPresentation semantic colors', () {
     test('provides dark-mode semantic colors distinct from light mode', () {
+      final darkColors = FoxyTheme.colorsFor(
+        FoxyThemePreset.foxy,
+        Brightness.dark,
+      );
       expect(
         ActivityLogPresentation.actionColor(
           ActivityActionType.create,
           brightness: Brightness.dark,
         ),
-        FoxyTheme.darkSuccessAccent,
+        darkColors.successAccent,
       );
       expect(
         ActivityLogPresentation.actionColor(
           ActivityActionType.update,
           brightness: Brightness.dark,
         ),
-        FoxyTheme.darkInfoAccent,
+        darkColors.infoAccent,
       );
       expect(
         ActivityLogPresentation.removedColorFor(Brightness.dark),
-        FoxyTheme.darkDestructiveAccent,
+        darkColors.destructive,
       );
       expect(
         ActivityLogPresentation.warningColorFor(Brightness.dark),
-        FoxyTheme.darkWarningAccent,
+        darkColors.warningAccent,
       );
     });
   });

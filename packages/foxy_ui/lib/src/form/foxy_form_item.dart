@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foxy_ui/src/token/foxy_font_size.dart';
-import 'package:foxy_ui/src/token/foxy_spacing.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:foxy_ui/src/theme/foxy_theme.dart';
 
 /// Form row: label on the left + input widget on the right.
 ///
@@ -28,12 +26,10 @@ class FoxyFormItem extends StatelessWidget {
     final hasLabel = label != null && label!.isNotEmpty;
     if (!hasLabel) return child;
 
-    final labelColor =
-        ShadTheme.maybeOf(context)?.colorScheme.mutedForeground ??
-        Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.72);
+    final labelColor = FoxyTheme.colorsOf(context).mutedForeground;
     final labelStyle = TextStyle(
       color: labelColor,
-      fontSize: FoxyFontSize.small,
+      fontSize: FoxyTheme.fontSizeSmall,
     );
 
     return LayoutBuilder(
@@ -42,7 +38,7 @@ class FoxyFormItem extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
-            spacing: FoxySpacing.xs,
+            spacing: FoxyTheme.spacingXs,
             children: [
               Text(label!, style: labelStyle),
               child,
@@ -50,7 +46,7 @@ class FoxyFormItem extends StatelessWidget {
           );
         }
         return Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             SizedBox(
               width: 80,

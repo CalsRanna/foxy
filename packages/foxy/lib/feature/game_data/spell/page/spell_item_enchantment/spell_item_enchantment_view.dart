@@ -174,13 +174,13 @@ class SpellItemEnchantmentView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [
             FoxyFormSection(
               title: '基本信息',
               children: [
                 Row(
-                  spacing: FoxySpacing.sm,
+                  spacing: FoxyTheme.spacingSm,
                   children: [
                     Expanded(child: idInput),
                     Expanded(child: nameInput),
@@ -194,7 +194,7 @@ class SpellItemEnchantmentView extends StatelessWidget {
               title: '效果信息',
               children: [
                 Row(
-                  spacing: FoxySpacing.sm,
+                  spacing: FoxyTheme.spacingSm,
                   children: [
                     Expanded(child: effect0Input),
                     Expanded(child: effectPointsMin0Input),
@@ -203,7 +203,7 @@ class SpellItemEnchantmentView extends StatelessWidget {
                   ],
                 ),
                 Row(
-                  spacing: FoxySpacing.sm,
+                  spacing: FoxyTheme.spacingSm,
                   children: [
                     Expanded(child: effect1Input),
                     Expanded(child: effectPointsMin1Input),
@@ -212,7 +212,7 @@ class SpellItemEnchantmentView extends StatelessWidget {
                   ],
                 ),
                 Row(
-                  spacing: FoxySpacing.sm,
+                  spacing: FoxyTheme.spacingSm,
                   children: [
                     Expanded(child: effect2Input),
                     Expanded(child: effectPointsMin2Input),
@@ -226,7 +226,7 @@ class SpellItemEnchantmentView extends StatelessWidget {
               title: '其他',
               children: [
                 Row(
-                  spacing: FoxySpacing.sm,
+                  spacing: FoxyTheme.spacingSm,
                   children: [
                     Expanded(child: itemVisualInput),
                     Expanded(child: flagsInput),
@@ -235,7 +235,7 @@ class SpellItemEnchantmentView extends StatelessWidget {
                   ],
                 ),
                 Row(
-                  spacing: FoxySpacing.sm,
+                  spacing: FoxyTheme.spacingSm,
                   children: [
                     Expanded(child: requiredSkillIdInput),
                     Expanded(child: requiredSkillRankInput),

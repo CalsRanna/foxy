@@ -64,10 +64,10 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -99,7 +99,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -136,7 +136,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
         ),
         FoxyDialog.sectionTitle(context, '文本与表现'),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -179,7 +179,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -213,7 +213,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(

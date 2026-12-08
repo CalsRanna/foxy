@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/app/router/router.dart';
-import 'package:foxy/app/theme/foxy_theme.dart';
-import 'package:foxy/app/theme/foxy_theme_preset.dart';
-import 'package:foxy/app/theme/foxy_theme_transition.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -49,7 +47,10 @@ class FoxyApp extends StatelessWidget {
         MediaQuery.maybePlatformBrightnessOf(context) ??
         WidgetsBinding.instance.platformDispatcher.platformBrightness;
     final initialDark = _isDark(themeMode, initialBrightness);
-    final initialTheme = initialDark ? darkTheme : lightTheme;
+    final initialColors = FoxyTheme.colorsFor(
+      themePreset,
+      initialDark ? Brightness.dark : Brightness.light,
+    );
 
     return ShadApp.router(
       debugShowCheckedModeBanner: false,
@@ -58,7 +59,7 @@ class FoxyApp extends StatelessWidget {
       darkTheme: darkTheme,
       themeMode: themeMode,
       themeCurve: const Threshold(0),
-      backgroundColor: initialTheme.colorScheme.background,
+      backgroundColor: initialColors.background,
       scrollBehavior: const FoxyScrollBehavior(),
       materialThemeBuilder: (context, base) =>
           FoxyTheme.materialTheme(context, base, preset: themePreset),
@@ -71,6 +72,10 @@ class FoxyApp extends StatelessWidget {
           MediaQuery.platformBrightnessOf(context),
         );
         final activeShadTheme = useDark ? darkTheme : lightTheme;
+        final activeColors = FoxyTheme.colorsFor(
+          themePreset,
+          useDark ? Brightness.dark : Brightness.light,
+        );
         final activeMaterialTheme = FoxyTheme.buildMaterialTheme(
           activeShadTheme,
           preset: themePreset,
@@ -82,7 +87,7 @@ class FoxyApp extends StatelessWidget {
             child: Theme(
               data: activeMaterialTheme,
               child: ColoredBox(
-                color: activeShadTheme.colorScheme.background,
+                color: activeColors.background,
                 child: child ?? const SizedBox.shrink(),
               ),
             ),

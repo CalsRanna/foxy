@@ -37,7 +37,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
 
     final basicRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -84,7 +84,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
 
     final chainRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -130,7 +130,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
 
     final requirementRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -173,7 +173,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -202,7 +202,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
 
     final rewardRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -258,7 +258,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
           padding: const EdgeInsets.symmetric(vertical: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: FoxySpacing.md,
+            spacing: FoxyTheme.spacingMd,
             children: [
               FoxyFormSection(title: '基本信息', children: basicRows),
               FoxyFormSection(title: '任务链', children: chainRows),

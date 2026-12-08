@@ -131,7 +131,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
 
     final damageArmorRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: dmgType1Input),
           Expanded(child: dmgMin1Input),
@@ -140,7 +140,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: dmgType2Input),
           Expanded(child: dmgMin2Input),
@@ -149,7 +149,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: delayInput),
           Expanded(child: ammoTypeInput),
@@ -158,7 +158,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: armorInput),
           Expanded(child: blockInput),
@@ -189,7 +189,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
 
     final scalingRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: scalingStatDistributionInput),
           Expanded(child: scalingStatValueInput),
@@ -245,7 +245,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
 
     final resistanceRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: holyResInput),
           Expanded(child: fireResInput),
@@ -254,7 +254,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: shadowResInput),
           Expanded(child: frostResInput),
@@ -393,7 +393,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
 
     final requirementRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: allowableClassInput),
           Expanded(child: allowableRaceInput),
@@ -402,7 +402,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: requiredSkillInput),
           Expanded(child: requiredSkillRankInput),
@@ -411,7 +411,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: requiredCityRankInput),
           Expanded(child: requiredReputationFactionInput),
@@ -420,7 +420,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: mapIdInput),
           Expanded(child: areaInput),
@@ -498,7 +498,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
 
     final socketGemRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: gemPropertiesInput),
           Expanded(child: socketBonusInput),
@@ -507,7 +507,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: socketColor1Input),
           Expanded(child: socketColor2Input),
@@ -516,7 +516,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: socketContent1Input),
           Expanded(child: socketContent2Input),
@@ -570,7 +570,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
 
     final pageScriptRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: pageTextInput),
           Expanded(child: pageMaterialInput),
@@ -579,7 +579,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: scriptNameInput),
           Expanded(child: verifiedBuildInput),
@@ -591,7 +591,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [
         FoxyFormSection(title: '伤害与护甲', children: damageArmorRows),
         FoxyFormSection(
@@ -720,7 +720,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
   }) {
     return [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -764,7 +764,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(
             child: FoxyFormItem(
@@ -808,7 +808,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
     required IntFieldController secondValueController,
   }) {
     return Row(
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         Expanded(
           child: FoxyFormItem(

@@ -1,6 +1,5 @@
-import 'package:foxy/app/theme/foxy_theme_mode.dart';
-import 'package:foxy/app/theme/foxy_theme_preset.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_ui/theme_model.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 

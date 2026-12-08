@@ -108,7 +108,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
+    final theme = FoxyTheme.of(context);
     return FoxyDialog(
       title: widget.title,
       scrollable: false,
@@ -182,11 +182,11 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
     });
   }
 
-  Widget _buildHeader(ShadThemeData theme) {
-    final colors = theme.colorScheme;
+  Widget _buildHeader(FoxyThemeData theme) {
+    final colors = theme.colors;
     final headerStyle = TextStyle(
       color: colors.mutedForeground,
-      fontSize: FoxyFontSize.small,
+      fontSize: FoxyTheme.fontSizeSmall,
       fontWeight: FontWeight.w600,
     );
     return Container(
@@ -196,7 +196,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         border: Border(bottom: BorderSide(color: colors.border)),
       ),
       child: Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           SizedBox(
             width: _localeColumnWidth,
@@ -216,26 +216,26 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
     );
   }
 
-  Widget _buildTable(ShadThemeData theme) {
-    final colors = theme.colorScheme;
+  Widget _buildTable(FoxyThemeData theme) {
+    final colors = theme.colors;
     if (_rows.isEmpty) {
       return SizedBox(
         height: DialogContentHeight.small,
         child: Center(
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: FoxySpacing.sm,
+            spacing: FoxyTheme.spacingSm,
             children: [
               Icon(
                 LucideIcons.inbox,
-                size: FoxyIconSize.md,
+                size: FoxyTheme.iconSizeMd,
                 color: colors.mutedForeground.withValues(alpha: 0.75),
               ),
               Text(
                 '暂无多语言数据，点击添加按钮新增',
                 style: TextStyle(
                   color: colors.mutedForeground,
-                  fontSize: FoxyFontSize.body,
+                  fontSize: FoxyTheme.fontSizeBody,
                 ),
               ),
             ],
@@ -252,7 +252,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: Row(
-            spacing: FoxySpacing.sm,
+            spacing: FoxyTheme.spacingSm,
             children: [
               SizedBox(
                 width: _localeColumnWidth,
@@ -273,7 +273,10 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
                   foregroundColor: colors.mutedForeground,
                   hoverForegroundColor: colors.destructive,
                   onPressed: () => _removeRow(index),
-                  child: const Icon(LucideIcons.trash, size: FoxyIconSize.sm),
+                  child: const Icon(
+                    LucideIcons.trash,
+                    size: FoxyTheme.iconSizeSm,
+                  ),
                 ),
               ),
             ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_ui/src/game_asset/foxy_blp_icon_provider.dart';
+import 'package:foxy_ui/src/theme/foxy_theme.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Unified rendering component for game icons (items/spells).
@@ -27,12 +28,9 @@ class FoxyGameAssetIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shadColors = ShadTheme.maybeOf(context)?.colorScheme;
-    final placeholderBg =
-        shadColors?.muted ?? Theme.of(context).colorScheme.surfaceContainer;
-    final placeholderIconColor =
-        shadColors?.mutedForeground.withValues(alpha: 0.6) ??
-        Theme.of(context).disabledColor;
+    final colors = FoxyTheme.colorsOf(context);
+    final placeholderBg = colors.muted;
+    final placeholderIconColor = colors.mutedForeground.withValues(alpha: 0.6);
 
     return Image(
       image: FoxyBlpIconProvider(rawPath: rawPath),

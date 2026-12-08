@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/game_data/loot/entity/fishing_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/loot/view_model/fishing_loot_template_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -52,7 +51,7 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
             FoxyTableColumn.flex(
               label: '物品/行标识',
               cell: (context, item) {
-                final color = ItemQualityColor.ofContext(
+                final color = FoxyTheme.itemQualityColorOf(
                   context,
                   item.itemQuality,
                 );

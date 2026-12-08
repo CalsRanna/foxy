@@ -474,8 +474,7 @@ void main() {
       final thinking = find.text('思考中');
       final details = find.text('检查表结构', findRichText: true);
       expect(thinking, findsOneWidget);
-      final titleColor = ShadTheme.of(tester.element(thinking))
-          .colorScheme
+      final titleColor = FoxyTheme.colorsOf(tester.element(thinking))
           .mutedForeground;
       expect(tester.widget<Text>(thinking).style?.color, titleColor);
       expect(find.byIcon(LucideIcons.chevronDown), findsNothing);

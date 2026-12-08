@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/app/theme/foxy_theme.dart';
-import 'package:foxy/app/theme/system_font.dart';
+import 'package:foxy/shared/platform/system_font.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -112,7 +111,7 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
       ],
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           FoxyDialog.filterBar(
             fields: [

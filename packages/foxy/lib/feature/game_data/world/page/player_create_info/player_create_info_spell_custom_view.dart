@@ -185,10 +185,10 @@ class _PlayerCreateInfoSpellCustomViewState
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [
             Row(
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Expanded(
                   child: FoxyFormItem(
@@ -227,7 +227,7 @@ class _PlayerCreateInfoSpellCustomViewState
               ],
             ),
             Row(
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Expanded(
                   child: FoxyFormItem(

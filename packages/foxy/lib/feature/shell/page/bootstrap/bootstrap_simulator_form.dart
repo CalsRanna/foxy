@@ -24,7 +24,7 @@ class BootstrapSimulatorForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 48),
@@ -33,10 +33,10 @@ class BootstrapSimulatorForm extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
-            spacing: FoxySpacing.md,
+            spacing: FoxyTheme.spacingMd,
             children: [
               Row(
-                spacing: FoxySpacing.sm,
+                spacing: FoxyTheme.spacingSm,
                 children: [
                   Image.asset(
                     'asset/image/logo.png',
@@ -47,12 +47,12 @@ class BootstrapSimulatorForm extends StatelessWidget {
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: FoxySpacing.xs,
+                      spacing: FoxyTheme.spacingXs,
                       children: [
                         Text(
                           '欢迎使用 Foxy',
                           style: TextStyle(
-                            fontSize: FoxyFontSize.title,
+                            fontSize: FoxyTheme.fontSizeTitle,
                             fontWeight: FontWeight.w600,
                             letterSpacing: -0.3,
                             color: colors.foreground,
@@ -61,7 +61,7 @@ class BootstrapSimulatorForm extends StatelessWidget {
                         Text(
                           '连接到 AzerothCore MySQL 数据库',
                           style: TextStyle(
-                            fontSize: FoxyFontSize.small,
+                            fontSize: FoxyTheme.fontSizeSmall,
                             color: colors.mutedForeground,
                           ),
                         ),
@@ -72,11 +72,11 @@ class BootstrapSimulatorForm extends StatelessWidget {
               ),
               Column(
                 mainAxisSize: MainAxisSize.min,
-                spacing: FoxySpacing.md,
+                spacing: FoxyTheme.spacingMd,
                 children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: FoxySpacing.sm,
+                    spacing: FoxyTheme.spacingSm,
                     children: [
                       Expanded(
                         child: _BootstrapField(
@@ -146,16 +146,16 @@ class _BootstrapField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
-      spacing: FoxySpacing.xs,
+      spacing: FoxyTheme.spacingXs,
       children: [
         Text(
           label,
           style: TextStyle(
-            fontSize: FoxyFontSize.small,
+            fontSize: FoxyTheme.fontSizeSmall,
             fontWeight: FontWeight.w500,
             color: colors.foreground,
           ),

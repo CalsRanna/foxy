@@ -72,6 +72,7 @@ plugins:
       subtable_use_standard_section: true
       table_standard_confirm_copy: true
       table_use_record_actions_menu: true
+      use_foxy_color: true
       use_foxy_font_size: true
       use_foxy_icon_size: true
       use_foxy_radius: true

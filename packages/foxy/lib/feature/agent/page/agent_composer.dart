@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:foxy/app/theme/foxy_theme.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -43,11 +42,11 @@ class _AgentComposerState extends State<AgentComposer> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
-    final colors = theme.colorScheme;
-    final isDark = theme.brightness == Brightness.dark;
+    final theme = FoxyTheme.of(context);
+    final colors = theme.colors;
+    final isDark = theme.isDark;
     final inputStyle = theme.textTheme.p.copyWith(
-      fontSize: FoxyFontSize.body,
+      fontSize: FoxyTheme.fontSizeBody,
       fontWeight: FontWeight.w400,
       height: 1.5,
       color: colors.foreground,
@@ -119,12 +118,12 @@ class _AgentComposerState extends State<AgentComposer> {
                     )
                   else
                     BoxShadow(
-                      color: FoxyTheme.cardShadowColorOf(context),
+                      color: colors.cardShadowColor,
                       blurRadius: 4,
                       offset: const Offset(0, 1),
                     ),
                   BoxShadow(
-                    color: FoxyTheme.hoverShadowColorOf(context),
+                    color: colors.hoverShadowColor,
                     blurRadius: focused ? 16 : 12,
                     offset: const Offset(0, 4),
                   ),
@@ -142,7 +141,7 @@ class _AgentComposerState extends State<AgentComposer> {
                     padding: const EdgeInsets.fromLTRB(12, 4, 10, 10),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
-                      spacing: FoxySpacing.sm,
+                      spacing: FoxyTheme.spacingSm,
                       children: [
                         Expanded(child: _buildFooterMeta(theme, isDark)),
                         _buildActionButton(colors),
@@ -158,30 +157,20 @@ class _AgentComposerState extends State<AgentComposer> {
     );
   }
 
-  Widget _buildActionButton(ShadColorScheme colors) {
+  Widget _buildActionButton(FoxyColorScheme colors) {
     if (!widget.configured && !widget.running) {
       return ShadButton.outline(
         size: ShadButtonSize.sm,
         onPressed: widget.onConfigure,
-        leading: const Icon(LucideIcons.settings, size: FoxyIconSize.sm),
+        leading: const Icon(LucideIcons.settings, size: FoxyTheme.iconSizeSm),
         child: const Text('前往设置'),
       );
     }
 
     final tooltip = widget.running ? '停止' : '发送（Enter）';
-    final backgroundColor = widget.running
-        ? colors.foreground
-        : _canSend
-        ? null
-        : colors.muted;
-    final hoverBackgroundColor = widget.running
-        ? colors.foreground.withValues(alpha: 0.88)
-        : null;
-    final foregroundColor = widget.running
-        ? colors.background
-        : _canSend
-        ? null
-        : colors.mutedForeground;
+    final isPrimary = widget.running || _canSend;
+    final backgroundColor = isPrimary ? null : colors.muted;
+    final foregroundColor = isPrimary ? null : colors.mutedForeground;
 
     return ShadTooltip(
       builder: (_) => Text(tooltip),
@@ -190,21 +179,20 @@ class _AgentComposerState extends State<AgentComposer> {
         height: 32,
         padding: EdgeInsets.zero,
         backgroundColor: backgroundColor,
-        hoverBackgroundColor: hoverBackgroundColor,
         foregroundColor: foregroundColor,
-        enabled: widget.running || _canSend,
+        enabled: isPrimary,
         onPressed: widget.running ? widget.onStop : widget.onSend,
         child: Icon(
           widget.running ? LucideIcons.square : LucideIcons.arrowUp,
-          size: FoxyIconSize.md,
+          size: FoxyTheme.iconSizeMd,
           semanticLabel: tooltip,
         ),
       ),
     );
   }
 
-  Widget _buildFooterMeta(ShadThemeData theme, bool isDark) {
-    final colors = theme.colorScheme;
+  Widget _buildFooterMeta(FoxyThemeData theme, bool isDark) {
+    final colors = theme.colors;
     final modelName = widget.modelName?.trim();
     final hasModel = modelName != null && modelName.isNotEmpty;
     final hint = !widget.configured && !widget.running
@@ -214,7 +202,7 @@ class _AgentComposerState extends State<AgentComposer> {
         : 'Enter 发送 · Shift+Enter 换行';
 
     return Row(
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         if (hasModel)
           Flexible(
@@ -228,15 +216,15 @@ class _AgentComposerState extends State<AgentComposer> {
                   border: Border.all(
                     color: colors.border.withValues(alpha: 0.75),
                   ),
-                  borderRadius: BorderRadius.circular(FoxyRadius.sm),
+                  borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  spacing: FoxySpacing.xs,
+                  spacing: FoxyTheme.spacingXs,
                   children: [
                     Icon(
                       LucideIcons.sparkles,
-                      size: FoxyIconSize.sm,
+                      size: FoxyTheme.iconSizeSm,
                       color: colors.mutedForeground,
                     ),
                     Flexible(
@@ -245,7 +233,7 @@ class _AgentComposerState extends State<AgentComposer> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.muted.copyWith(
-                          fontSize: FoxyFontSize.small,
+                          fontSize: FoxyTheme.fontSizeSmall,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -261,7 +249,7 @@ class _AgentComposerState extends State<AgentComposer> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.muted.copyWith(
-              fontSize: FoxyFontSize.small,
+              fontSize: FoxyTheme.fontSizeSmall,
               color: colors.mutedForeground.withValues(alpha: 0.75),
             ),
           ),

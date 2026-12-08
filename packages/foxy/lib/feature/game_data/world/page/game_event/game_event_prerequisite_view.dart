@@ -59,7 +59,7 @@ class _GameEventPrerequisiteViewState extends State<GameEventPrerequisiteView>
 
   Widget _buildDialogForm() {
     return Row(
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         Expanded(
           child: FoxyFormItem(

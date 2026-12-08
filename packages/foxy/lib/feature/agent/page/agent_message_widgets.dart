@@ -42,7 +42,7 @@ class AgentStepDisclosure extends StatefulWidget {
 }
 
 class AgentStepShimmer extends StatefulWidget {
-  final ShadColorScheme colors;
+  final FoxyColorScheme colors;
   final Widget child;
 
   const AgentStepShimmer({
@@ -62,7 +62,7 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     final visible = _hovered || _copied;
     final label = _copied ? '已复制' : '复制回复';
     return MouseRegion(
@@ -99,7 +99,7 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
                           onPressed: _copy,
                           child: Icon(
                             _copied ? LucideIcons.check : LucideIcons.copy,
-                            size: FoxyIconSize.sm,
+                            size: FoxyTheme.iconSizeSm,
                             semanticLabel: label,
                           ),
                         ),
@@ -151,7 +151,7 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     final header = _buildHeader(colors);
     final body = _buildAnimatedBody();
     final column = Column(
@@ -235,7 +235,7 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
     );
   }
 
-  Widget _buildHeader(ShadColorScheme colors) {
+  Widget _buildHeader(FoxyColorScheme colors) {
     final hoverColor = colors.foreground.withValues(alpha: 0.05);
     return MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -251,10 +251,10 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
               : const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
           decoration: BoxDecoration(
             color: _hovered ? hoverColor : hoverColor.withValues(alpha: 0),
-            borderRadius: BorderRadius.circular(FoxyRadius.sm),
+            borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
           ),
           child: Row(
-            spacing: FoxySpacing.xs,
+            spacing: FoxyTheme.spacingXs,
             children: [
               Flexible(child: widget.title),
               AnimatedRotation(
@@ -263,7 +263,7 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
                 curve: Curves.easeOutCubic,
                 child: Icon(
                   LucideIcons.chevronRight,
-                  size: FoxyIconSize.sm,
+                  size: FoxyTheme.iconSizeSm,
                   color: colors.mutedForeground.withValues(alpha: 0.75),
                 ),
               ),

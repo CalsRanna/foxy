@@ -153,6 +153,11 @@ bool isFoxyPackageLibFile(String path) {
   return normalizePath(path).contains('/lib/');
 }
 
+bool isFoxyThemeImplementationFile(String path) {
+  return isFoxyUiPackageFile(path) &&
+      normalizePath(path).contains('/lib/src/theme/');
+}
+
 bool isFoxyUiPackageFile(String path) {
   return packageNameOf(path) == 'foxy_ui';
 }

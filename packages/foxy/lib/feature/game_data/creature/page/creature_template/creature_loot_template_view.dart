@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/loot/entity/creature_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/loot/picker/loot_entity_picker_delegates.dart';
@@ -15,7 +14,6 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
 /// Kill-loot tab
@@ -44,7 +42,7 @@ class _CreatureLootTemplateViewState extends State<CreatureLootTemplateView>
         final sharedCount = viewModel.sharedOwnerCount.value;
         if (sharedCount <= 1) return _buildTable();
         return Column(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             FoxySharedWarningBanner(
               message: FoxySharedWarningBanner.sharedLootMessage(
@@ -88,10 +86,10 @@ class _CreatureLootTemplateViewState extends State<CreatureLootTemplateView>
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -137,7 +135,7 @@ class _CreatureLootTemplateViewState extends State<CreatureLootTemplateView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -173,7 +171,7 @@ class _CreatureLootTemplateViewState extends State<CreatureLootTemplateView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -205,7 +203,7 @@ class _CreatureLootTemplateViewState extends State<CreatureLootTemplateView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -248,7 +246,7 @@ class _CreatureLootTemplateViewState extends State<CreatureLootTemplateView>
           FoxyTableColumn.flex(
             label: '物品名称',
             cell: (context, loot) {
-              final qualityColor = ItemQualityColor.ofContext(
+              final qualityColor = FoxyTheme.itemQualityColorOf(
                 context,
                 loot.itemQuality,
               );
@@ -256,9 +254,7 @@ class _CreatureLootTemplateViewState extends State<CreatureLootTemplateView>
                   ? Text(
                       '关联掉落',
                       style: TextStyle(
-                        color: ShadTheme.of(context)
-                            .colorScheme
-                            .mutedForeground,
+                        color: FoxyTheme.colorsOf(context).mutedForeground,
                       ),
                     )
                   : FoxyIconText(

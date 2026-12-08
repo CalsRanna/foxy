@@ -33,7 +33,7 @@ class AchievementView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [
             _buildBasicInfoCard(),
             _buildLocaleTextCard(),
@@ -82,7 +82,7 @@ class AchievementView extends StatelessWidget {
       title: '基本信息',
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(child: idInput),
             Expanded(child: factionInput),
@@ -99,7 +99,7 @@ class AchievementView extends StatelessWidget {
       title: '本地化文本',
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -223,7 +223,7 @@ class AchievementView extends StatelessWidget {
       title: '其他',
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(child: categoryInput),
             Expanded(child: pointsInput),
@@ -232,7 +232,7 @@ class AchievementView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(child: iconIdInput),
             Expanded(child: minimumCriteriaInput),

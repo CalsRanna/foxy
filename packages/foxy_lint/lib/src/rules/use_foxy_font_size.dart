@@ -6,15 +6,15 @@ import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 
-/// Requires `fontSize:` arguments in UI source files to use `FoxyFontSize.*`
+/// Requires `fontSize:` arguments in UI source files to use `FoxyTheme.fontSize*`
 /// tokens instead of raw numeric literals.
 class UseFoxyFontSize extends AnalysisRule {
   static const LintCode code = LintCode(
     'use_foxy_font_size',
-    'Use a FoxyFontSize token instead of a numeric literal for fontSize.',
+    'Use a FoxyTheme fontSize token instead of a numeric literal for fontSize.',
     correctionMessage:
-        'Replace the numeric literal with FoxyFontSize.small (12), '
-        'FoxyFontSize.body (14), or FoxyFontSize.title (20).',
+        'Replace the numeric literal with FoxyTheme.fontSizeSmall (12), '
+        'FoxyTheme.fontSizeBody (14), or FoxyTheme.fontSizeTitle (20).',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -22,8 +22,8 @@ class UseFoxyFontSize extends AnalysisRule {
     : super(
         name: 'use_foxy_font_size',
         description:
-            'Requires FoxyFontSize tokens instead of numeric literals for '
-            'fontSize arguments.',
+            'Requires FoxyTheme.fontSize* tokens instead of numeric literals '
+            'for fontSize arguments.',
       );
 
   @override

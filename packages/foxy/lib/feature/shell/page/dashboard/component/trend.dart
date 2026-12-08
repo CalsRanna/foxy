@@ -14,7 +14,7 @@ class Trend extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
+    final theme = FoxyTheme.of(context);
 
     if (activities.isEmpty) {
       return FoxyCard(
@@ -24,28 +24,24 @@ class Trend extends StatelessWidget {
           child: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              spacing: FoxySpacing.sm,
+              spacing: FoxyTheme.spacingSm,
               children: [
                 Icon(
                   LucideIcons.activity,
-                  size: FoxyIconSize.md,
-                  color: theme.colorScheme.mutedForeground.withValues(
-                    alpha: 0.7,
-                  ),
+                  size: FoxyTheme.iconSizeMd,
+                  color: theme.colors.mutedForeground.withValues(alpha: 0.7),
                 ),
                 Text(
                   '暂无动态',
                   style: theme.textTheme.small.copyWith(
-                    color: theme.colorScheme.mutedForeground,
+                    color: theme.colors.mutedForeground,
                   ),
                 ),
                 Text(
                   '编辑、复制或删除数据后的变更记录将显示在这里',
                   style: theme.textTheme.muted.copyWith(
-                    fontSize: FoxyFontSize.small,
-                    color: theme.colorScheme.mutedForeground.withValues(
-                      alpha: 0.8,
-                    ),
+                    fontSize: FoxyTheme.fontSizeSmall,
+                    color: theme.colors.mutedForeground.withValues(alpha: 0.8),
                   ),
                 ),
               ],
@@ -75,7 +71,7 @@ class _Divider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final border = ShadTheme.of(context).colorScheme.border;
+    final border = FoxyTheme.colorsOf(context).border;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Divider(
@@ -102,8 +98,8 @@ class _TrendItemState extends State<_TrendItem> {
   @override
   Widget build(BuildContext context) {
     final activity = widget.activity;
-    final theme = ShadTheme.of(context);
-    final colors = theme.colorScheme;
+    final theme = FoxyTheme.of(context);
+    final colors = theme.colors;
     final actionColor = ActivityLogPresentation.actionColor(
       activity.actionType,
       brightness: theme.brightness,
@@ -133,7 +129,7 @@ class _TrendItemState extends State<_TrendItem> {
           color: _hovered ? hoverBg : hoverBg.withValues(alpha: 0),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: Row(
-            spacing: FoxySpacing.sm,
+            spacing: FoxyTheme.spacingSm,
             children: [
               Container(
                 width: 28,
@@ -141,11 +137,11 @@ class _TrendItemState extends State<_TrendItem> {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: actionColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(FoxyRadius.sm),
+                  borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
                 ),
                 child: Icon(
                   ActivityLogPresentation.actionIcon(activity.actionType),
-                  size: FoxyIconSize.sm,
+                  size: FoxyTheme.iconSizeSm,
                   color: actionColor,
                 ),
               ),
@@ -160,13 +156,13 @@ class _TrendItemState extends State<_TrendItem> {
                 ActivityLogPresentation.timeAgo(activity.createdAt),
                 style: theme.textTheme.muted.copyWith(
                   color: colors.mutedForeground,
-                  fontSize: FoxyFontSize.small,
+                  fontSize: FoxyTheme.fontSizeSmall,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
               Icon(
                 LucideIcons.chevronRight,
-                size: FoxyIconSize.sm,
+                size: FoxyTheme.iconSizeSm,
                 color: colors.mutedForeground,
               ),
             ],

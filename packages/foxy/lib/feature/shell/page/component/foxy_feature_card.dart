@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/app/catalog/feature_entity.dart';
-import 'package:foxy/app/theme/foxy_theme.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -109,7 +108,7 @@ class _CardActionIconState extends State<_CardActionIcon> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     final iconWidget = AnimatedContainer(
       duration: const Duration(milliseconds: 100),
       width: 24,
@@ -119,9 +118,9 @@ class _CardActionIconState extends State<_CardActionIcon> {
         color: _hovered && widget.onTap != null
             ? colors.accent
             : colors.accent.withValues(alpha: 0),
-        borderRadius: BorderRadius.circular(FoxyRadius.sm),
+        borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
       ),
-      child: Icon(widget.icon, size: FoxyIconSize.sm, color: widget.color),
+      child: Icon(widget.icon, size: FoxyTheme.iconSizeSm, color: widget.color),
     );
     if (widget.onTap == null) return iconWidget;
 
@@ -150,8 +149,8 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
-    final favoriteColor = FoxyTheme.warningAccentOf(context);
+    final colors = FoxyTheme.colorsOf(context);
+    final favoriteColor = colors.warningAccent;
     final hoverSurface = colors.muted.withValues(alpha: 0.55);
 
     final child = GestureDetector(
@@ -181,7 +180,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
               shadows: _hovered
                   ? [
                       BoxShadow(
-                        color: FoxyTheme.hoverShadowColorOf(context),
+                        color: colors.hoverShadowColor,
                         blurRadius: 12,
                         offset: const Offset(0, 3),
                       ),
@@ -202,13 +201,13 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
 
   Widget _buildContent(
     BuildContext context,
-    ShadColorScheme colors,
+    FoxyColorScheme colors,
     Color favoriteColor,
   ) {
     final iconData =
         FoxyFeatureCard._featureIconMap[widget.feature.icon] ??
         LucideIcons.circleAlert;
-    final accent = _categoryAccent(context, widget.feature.category, colors);
+    final accent = _categoryAccent(widget.feature.category, colors);
 
     final iconBadge = Container(
       width: 36,
@@ -216,22 +215,22 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: accent.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(FoxyRadius.md),
+        borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
       ),
-      child: Icon(iconData, size: FoxyIconSize.md, color: accent),
+      child: Icon(iconData, size: FoxyTheme.iconSizeMd, color: accent),
     );
 
     final tag = Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
       decoration: BoxDecoration(
         color: colors.muted,
-        borderRadius: BorderRadius.circular(FoxyRadius.sm),
+        borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
       ),
       child: Text(
         widget.feature.category.toUpperCase(),
         style: TextStyle(
           color: colors.mutedForeground,
-          fontSize: FoxyFontSize.small,
+          fontSize: FoxyTheme.fontSizeSmall,
           fontWeight: FontWeight.w500,
           height: 1.4,
         ),
@@ -240,7 +239,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
 
     final titleColumn = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.xs,
+      spacing: FoxyTheme.spacingXs,
       children: [
         Text(
           widget.feature.name,
@@ -248,7 +247,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
             color: colors.foreground,
-            fontSize: FoxyFontSize.body,
+            fontSize: FoxyTheme.fontSizeBody,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -269,14 +268,14 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
 
     final title = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         iconBadge,
         Expanded(child: titleColumn),
         if (showPin || showFavorite)
           Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: FoxySpacing.xs,
+            spacing: FoxyTheme.spacingXs,
             children: [
               if (showPin)
                 _CardActionIcon(
@@ -302,7 +301,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
     );
 
     final descriptionStyle = TextStyle(
-      fontSize: FoxyFontSize.small,
+      fontSize: FoxyTheme.fontSizeSmall,
       height: 1.5,
       color: colors.mutedForeground,
     );
@@ -310,7 +309,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         title,
         Expanded(
@@ -332,15 +331,11 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
     );
   }
 
-  Color _categoryAccent(
-    BuildContext context,
-    String category,
-    ShadColorScheme colors,
-  ) {
+  Color _categoryAccent(String category, FoxyColorScheme colors) {
     return switch (category.toLowerCase()) {
       'database' => colors.primary,
-      'dbc' => FoxyTheme.dbcAccentOf(context),
-      _ => FoxyTheme.neutralAccentOf(context),
+      'dbc' => colors.secondaryAccent,
+      _ => colors.neutralAccent,
     };
   }
 

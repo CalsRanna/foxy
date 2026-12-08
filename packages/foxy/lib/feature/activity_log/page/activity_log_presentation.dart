@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:foxy/app/catalog/table_display_names.dart';
-import 'package:foxy/app/theme/foxy_theme.dart';
 import 'package:foxy/feature/agent/semantics/agent_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// A single diff line with its gutter marker (`' '`, `'-'`, or `'+'`).
@@ -57,12 +57,15 @@ abstract final class ActivityLogPresentation {
   static Color actionColor(
     ActivityActionType type, {
     Brightness brightness = Brightness.light,
-  }) => switch (type) {
-    ActivityActionType.create => FoxyTheme.successAccentFor(brightness),
-    ActivityActionType.update => FoxyTheme.infoAccentFor(brightness),
-    ActivityActionType.delete => FoxyTheme.destructiveAccentFor(brightness),
-    ActivityActionType.copy => FoxyTheme.warningAccentFor(brightness),
-  };
+  }) {
+    final colors = FoxyTheme.colorsFor(FoxyThemePreset.foxy, brightness);
+    return switch (type) {
+      ActivityActionType.create => colors.successAccent,
+      ActivityActionType.update => colors.infoAccent,
+      ActivityActionType.delete => colors.destructive,
+      ActivityActionType.copy => colors.warningAccent,
+    };
+  }
 
   static IconData actionIcon(ActivityActionType type) {
     return switch (type) {

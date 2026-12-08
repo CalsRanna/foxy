@@ -34,13 +34,13 @@ class DirectoryPathFormState extends State<DirectoryPathForm> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         FoxyDialog.hint(context, target.description),
         FoxyFormItem(
           label: '目录路径',
           child: Row(
-            spacing: FoxySpacing.sm,
+            spacing: FoxyTheme.spacingSm,
             children: [
               Expanded(
                 child: FoxyStringInput(
@@ -116,11 +116,11 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
   Widget build(BuildContext context) {
     final vm = widget.vm;
     final target = widget.target;
-    final theme = ShadTheme.of(context);
-    final colors = theme.colorScheme;
+    final theme = FoxyTheme.of(context);
+    final colors = theme.colors;
     final detailStyle = theme.textTheme.muted.copyWith(
       color: colors.mutedForeground,
-      fontSize: FoxyFontSize.small,
+      fontSize: FoxyTheme.fontSizeSmall,
     );
     return SignalBuilder(
       builder: (_) {
@@ -128,12 +128,12 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
         final configured = target.configuredOf(vm);
         final missing = path != null && !configured;
         return Row(
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: FoxySpacing.xs,
+                spacing: FoxyTheme.spacingXs,
                 children: [
                   Text(
                     target.title,

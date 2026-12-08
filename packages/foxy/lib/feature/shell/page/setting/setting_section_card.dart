@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_ui/foxy_ui.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 
 class SettingGroup extends StatelessWidget {
   final String? title;
@@ -10,11 +9,11 @@ class SettingGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
+    final theme = FoxyTheme.of(context);
     final divider = Divider(
       height: 1,
       thickness: 1,
-      color: theme.colorScheme.border,
+      color: theme.colors.border,
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -27,9 +26,9 @@ class SettingGroup extends StatelessWidget {
               child: Text(
                 title,
                 style: TextStyle(
-                  fontSize: FoxyFontSize.body,
+                  fontSize: FoxyTheme.fontSizeBody,
                   fontWeight: FontWeight.w600,
-                  color: theme.colorScheme.foreground,
+                  color: theme.colors.foreground,
                 ),
               ),
             ),
@@ -65,21 +64,21 @@ class SettingItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
+    final theme = FoxyTheme.of(context);
     final header = Row(
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: FoxySpacing.xs,
+            spacing: FoxyTheme.spacingXs,
             children: [
               Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
               Text(
                 description,
                 style: theme.textTheme.muted.copyWith(
-                  color: theme.colorScheme.mutedForeground,
-                  fontSize: FoxyFontSize.small,
+                  color: theme.colors.mutedForeground,
+                  fontSize: FoxyTheme.fontSizeSmall,
                 ),
               ),
             ],
@@ -91,7 +90,7 @@ class SettingItem extends StatelessWidget {
     if (content == null) return header;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [header, content!],
     );
   }

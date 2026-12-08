@@ -29,7 +29,7 @@ class ItemRandomSuffixView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [_buildBasicSection(), _buildEnchantmentSection()],
         ),
       ),
@@ -57,7 +57,7 @@ class ItemRandomSuffixView extends StatelessWidget {
       title: '基本信息',
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -108,7 +108,7 @@ class ItemRandomSuffixView extends StatelessWidget {
       title: '附魔与权重',
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             _enchantmentField(
               '附魔 0',
@@ -133,7 +133,7 @@ class ItemRandomSuffixView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             _enchantmentField(
               '附魔 2',
@@ -158,7 +158,7 @@ class ItemRandomSuffixView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             _enchantmentField(
               '附魔 4',

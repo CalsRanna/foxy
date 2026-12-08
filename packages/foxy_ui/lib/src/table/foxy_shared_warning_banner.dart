@@ -12,28 +12,28 @@ class FoxySharedWarningBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final theme = FoxyTheme.of(context);
+    final colors = theme.colors;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: colors.muted.withValues(alpha: 0.6),
         border: Border.all(color: colors.border),
-        borderRadius: BorderRadius.circular(FoxyRadius.md),
+        borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
       ),
       child: Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Icon(
             LucideIcons.triangleAlert,
-            size: FoxyIconSize.md,
+            size: FoxyTheme.iconSizeMd,
             color: colors.primary,
           ),
           Expanded(
             child: Text(
               message,
-              style: ShadTheme.of(context).textTheme.small
-                  .copyWith(color: colors.foreground),
+              style: theme.textTheme.small.copyWith(color: colors.foreground),
             ),
           ),
         ],

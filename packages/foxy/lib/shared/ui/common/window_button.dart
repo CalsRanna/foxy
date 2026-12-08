@@ -32,7 +32,7 @@ class _WindowActionButtonState extends State<_WindowActionButton> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     final hoverBackground = widget.destructive
         ? colors.destructive
         : colors.accent;
@@ -66,11 +66,11 @@ class _WindowActionButtonState extends State<_WindowActionButton> {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: background,
-                borderRadius: BorderRadius.circular(FoxyRadius.sm),
+                borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
               ),
               child: Icon(
                 widget.icon,
-                size: FoxyIconSize.sm,
+                size: FoxyTheme.iconSizeSm,
                 color: foreground,
               ),
             ),
@@ -88,7 +88,7 @@ class _WindowButtonState extends State<WindowButton> with WindowListener {
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
-      spacing: FoxySpacing.xs,
+      spacing: FoxyTheme.spacingXs,
       children: [
         _WindowActionButton(
           icon: LucideIcons.minus,

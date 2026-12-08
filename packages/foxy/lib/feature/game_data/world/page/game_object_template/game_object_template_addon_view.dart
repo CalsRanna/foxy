@@ -44,13 +44,13 @@ class _GameObjectTemplateAddonViewState
           padding: const EdgeInsets.symmetric(vertical: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: FoxySpacing.md,
+            spacing: FoxyTheme.spacingMd,
             children: [
               FoxyFormSection(
                 title: '基本信息',
                 children: [
                   Row(
-                    spacing: FoxySpacing.sm,
+                    spacing: FoxyTheme.spacingSm,
                     children: [
                       Expanded(
                         child: FoxyFormItem(
@@ -92,7 +92,7 @@ class _GameObjectTemplateAddonViewState
                 title: '金钱与装饰',
                 children: [
                   Row(
-                    spacing: FoxySpacing.sm,
+                    spacing: FoxyTheme.spacingSm,
                     children: [
                       Expanded(
                         child: FoxyFormItem(
@@ -117,7 +117,7 @@ class _GameObjectTemplateAddonViewState
                     ],
                   ),
                   Row(
-                    spacing: FoxySpacing.sm,
+                    spacing: FoxyTheme.spacingSm,
                     children: [
                       Expanded(
                         child: _artKitInput(0, viewModel.artkit0Controller),

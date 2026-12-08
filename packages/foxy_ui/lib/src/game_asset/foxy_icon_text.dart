@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_ui/src/game_asset/foxy_game_asset_icon.dart';
-import 'package:foxy_ui/src/token/foxy_spacing.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:foxy_ui/src/theme/foxy_theme.dart';
 
 /// Single-line "game icon + name" row, used for name columns in list pages
 /// and entity pickers.
@@ -38,11 +37,10 @@ class FoxyIconText extends StatelessWidget {
   Widget build(BuildContext context) {
     final borderColor =
         nameColor?.withValues(alpha: 0.45) ??
-        ShadTheme.maybeOf(context)?.colorScheme.border ??
-        Theme.of(context).colorScheme.outline.withValues(alpha: 0.25);
+        FoxyTheme.colorsOf(context).border;
 
     return Row(
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         DecoratedBox(
           decoration: BoxDecoration(

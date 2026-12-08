@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/foxy_card.dart';
 import 'package:foxy_ui/foxy_ui.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 
 class Version extends StatelessWidget {
   final String coreVersion;
@@ -31,7 +30,7 @@ class Version extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: rows,
         ),
       ),
@@ -47,23 +46,23 @@ class _VersionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.xs,
+      spacing: FoxyTheme.spacingXs,
       children: [
         Text(
           label,
           style: TextStyle(
             color: colors.mutedForeground,
-            fontSize: FoxyFontSize.small,
+            fontSize: FoxyTheme.fontSizeSmall,
           ),
         ),
         SelectableText(
           value.isEmpty ? '—' : value,
           style: TextStyle(
             color: colors.foreground,
-            fontSize: FoxyFontSize.small,
+            fontSize: FoxyTheme.fontSizeSmall,
           ),
         ),
       ],

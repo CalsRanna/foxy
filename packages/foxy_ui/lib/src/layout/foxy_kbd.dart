@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foxy_ui/src/token/foxy_font_size.dart';
-import 'package:foxy_ui/src/token/foxy_radius.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:foxy_ui/src/theme/foxy_theme.dart';
 
 /// Compact keyboard-shortcut badge.
 class FoxyKbd extends StatelessWidget {
@@ -11,26 +9,22 @@ class FoxyKbd extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shadColors = ShadTheme.maybeOf(context)?.colorScheme;
-    final materialColors = Theme.of(context).colorScheme;
-    final background = shadColors?.muted ?? materialColors.surfaceContainer;
-    final border =
-        shadColors?.border ?? materialColors.outline.withValues(alpha: 0.35);
-    final foreground =
-        shadColors?.mutedForeground ??
-        materialColors.onSurface.withValues(alpha: 0.65);
+    final colors = FoxyTheme.colorsOf(context);
+    final background = colors.muted;
+    final border = colors.border;
+    final foreground = colors.mutedForeground;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(FoxyRadius.sm),
+        borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
         border: Border.all(color: border),
       ),
       child: Text(
         label,
         style: TextStyle(
-          fontSize: FoxyFontSize.small,
+          fontSize: FoxyTheme.fontSizeSmall,
           fontWeight: FontWeight.w500,
           color: foreground,
           height: 1.2,

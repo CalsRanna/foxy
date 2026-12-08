@@ -144,7 +144,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
       ],
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           _buildFilter(),
           Flexible(
@@ -307,7 +307,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
 class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     return ShadInput(
       controller: widget.controller.controller,
       placeholder: Text(widget.placeholder ?? ''),
@@ -318,7 +318,7 @@ class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
         onPressed: _openDialog,
         child: Icon(
           LucideIcons.search,
-          size: FoxyIconSize.sm,
+          size: FoxyTheme.iconSizeSm,
           color: colors.mutedForeground,
         ),
       ),

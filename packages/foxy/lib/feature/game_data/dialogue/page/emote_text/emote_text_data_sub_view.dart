@@ -34,7 +34,7 @@ class _EmoteTextDataDialogForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         Expanded(
           child: FoxyFormItem(

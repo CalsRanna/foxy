@@ -5,9 +5,6 @@ import 'package:foxy/app/catalog/setting_entry.dart';
 import 'package:foxy/app/catalog/setting_section.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
-import 'package:foxy/app/theme/foxy_theme_mode.dart';
-import 'package:foxy/app/theme/foxy_theme_preset.dart';
-import 'package:foxy/app/theme/system_font.dart';
 import 'package:foxy/feature/agent/page/agent_provider_dialog.dart';
 import 'package:foxy/feature/agent/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/feature/data_sync/page/combined_export_dialog.dart';
@@ -27,6 +24,7 @@ import 'package:foxy/feature/shell/page/setting/setting_section_card.dart';
 import 'package:foxy/feature/shell/page/setting/setting_theme_controls.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
+import 'package:foxy/shared/platform/system_font.dart';
 import 'package:foxy/shared/platform/system_font_service.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -82,7 +80,7 @@ class _SettingPageState extends State<SettingPage> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -94,7 +92,7 @@ class _SettingPageState extends State<SettingPage> {
               padding: const EdgeInsets.fromLTRB(14, 24, 14, 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: FoxySpacing.xs,
+                spacing: FoxyTheme.spacingXs,
                 children: [
                   const Padding(
                     padding: EdgeInsets.fromLTRB(10, 0, 10, 16),
@@ -117,7 +115,7 @@ class _SettingPageState extends State<SettingPage> {
                 constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: FoxySpacing.md,
+                  spacing: FoxyTheme.spacingMd,
                   children: [
                     FoxyHeader(_section.label),
                     switch (_section) {
@@ -185,7 +183,7 @@ class _SettingPageState extends State<SettingPage> {
         ),
         SignalBuilder(
           builder: (_) {
-            final colors = ShadTheme.of(context).colorScheme;
+            final colors = FoxyTheme.colorsOf(context);
             final label = FontFamilyPickerDialog.labelFor(
               stateViewModel.fontFamily.value,
               _systemFonts,
@@ -196,7 +194,7 @@ class _SettingPageState extends State<SettingPage> {
               description: '搜索并切换为本机已安装字体，选择后立即生效。',
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
-                spacing: FoxySpacing.sm,
+                spacing: FoxyTheme.spacingSm,
                 children: [
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 200),
@@ -205,7 +203,7 @@ class _SettingPageState extends State<SettingPage> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: FoxyFontSize.small,
+                        fontSize: FoxyTheme.fontSizeSmall,
                         color: colors.mutedForeground,
                       ),
                     ),
@@ -273,7 +271,7 @@ class _SettingPageState extends State<SettingPage> {
         final busy = importBusy || exportBusy || mpqBusy || combinedBusy;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [
             SettingGroup(
               title: '快捷导出',
@@ -335,7 +333,7 @@ class _SettingPageState extends State<SettingPage> {
   Widget _buildEnvironmentSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [
         _buildDatabaseSection(),
         SettingGroup(
@@ -378,7 +376,7 @@ class _SettingPageState extends State<SettingPage> {
   Widget _buildPreferencesSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [
         SettingGroup(
           title: '数据编辑',
@@ -421,7 +419,7 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Widget _buildSectionButton(SettingSection section) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     final selected = section == _section;
     return Semantics(
       selected: selected,

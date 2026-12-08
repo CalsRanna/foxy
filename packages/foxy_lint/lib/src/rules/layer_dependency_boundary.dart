@@ -278,6 +278,20 @@ class _Visitor extends SimpleAstVisitor<void> {
 
   static const _signalPackages = {'signals', 'signals_flutter'};
 
+  static const _foxyUiThemeModelAllowedRoles = {
+    'app',
+    'app/theme',
+    'model',
+    'page',
+    'picker',
+    'repository',
+    'shared/platform',
+    'shared/state',
+    'shared/ui',
+    'use_case',
+    'view_model',
+  };
+
   static const _foxyUiAllowedRoles = {
     'app',
     'app/theme',
@@ -434,6 +448,12 @@ class _Visitor extends SimpleAstVisitor<void> {
     }
 
     if (targetPackage == 'foxy_ui') {
+      if (rawUri == 'package:foxy_ui/theme_model.dart') {
+        if (!_foxyUiThemeModelAllowedRoles.contains(role)) {
+          rule.reportAtNode(node, arguments: [role, rawUri]);
+        }
+        return;
+      }
       if (!_foxyUiAllowedRoles.contains(role)) {
         rule.reportAtNode(node, arguments: [role, rawUri]);
       }

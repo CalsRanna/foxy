@@ -63,7 +63,7 @@ class _CreatureQuestStarterViewState extends State<CreatureQuestStarterView>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(

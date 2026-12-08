@@ -61,7 +61,7 @@ class _CreatureQuestEnderViewState extends State<CreatureQuestEnderView>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(

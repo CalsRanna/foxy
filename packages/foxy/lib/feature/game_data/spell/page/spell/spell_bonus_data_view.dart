@@ -37,13 +37,13 @@ class _SpellBonusDataViewState extends State<SpellBonusDataView> {
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: FoxySpacing.md,
+              spacing: FoxyTheme.spacingMd,
               children: [
                 FoxyFormSection(
                   title: '法术加成',
                   children: [
                     Row(
-                      spacing: FoxySpacing.sm,
+                      spacing: FoxyTheme.spacingSm,
                       children: [
                         Expanded(
                           child: FoxyFormItem(
@@ -68,7 +68,7 @@ class _SpellBonusDataViewState extends State<SpellBonusDataView> {
                       ],
                     ),
                     Row(
-                      spacing: FoxySpacing.sm,
+                      spacing: FoxyTheme.spacingSm,
                       children: [
                         Expanded(
                           child: FoxyFormItem(

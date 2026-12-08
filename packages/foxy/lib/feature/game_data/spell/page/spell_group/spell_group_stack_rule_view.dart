@@ -8,7 +8,6 @@ import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class SpellGroupStackRuleView extends StatelessWidget {
@@ -52,13 +51,13 @@ class SpellGroupStackRuleView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [
             FoxyFormSection(
               title: '基本信息',
               children: [
                 Row(
-                  spacing: FoxySpacing.sm,
+                  spacing: FoxyTheme.spacingSm,
                   children: [
                     Expanded(child: groupIdInput),
                     Expanded(child: stackRuleInput),
@@ -74,7 +73,7 @@ class SpellGroupStackRuleView extends StatelessWidget {
                     }
                     return Text(
                       '该法术组当前未配置叠加规则（仅存在于 spell_group），点击保存后将写入 spell_group_stack_rules。',
-                      style: ShadTheme.of(context).textTheme.muted,
+                      style: FoxyTheme.of(context).textTheme.muted,
                     );
                   },
                 ),

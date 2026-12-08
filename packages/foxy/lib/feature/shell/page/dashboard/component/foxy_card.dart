@@ -21,10 +21,10 @@ class FoxyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     final textStyle = TextStyle(
       color: colors.foreground,
-      fontSize: FoxyFontSize.body,
+      fontSize: FoxyTheme.fontSizeBody,
       fontWeight: FontWeight.w600,
     );
     return ShadCard(

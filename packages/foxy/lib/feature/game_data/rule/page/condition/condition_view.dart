@@ -48,7 +48,7 @@ class ConditionView extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: FoxySpacing.md,
+              spacing: FoxyTheme.spacingMd,
               children: [
                 FoxyFormSection(
                   title: '来源信息',
@@ -255,7 +255,7 @@ class ConditionView extends StatelessWidget {
 
   Widget _row(Widget first, Widget second, Widget third, Widget fourth) {
     return Row(
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         Expanded(child: first),
         Expanded(child: second),

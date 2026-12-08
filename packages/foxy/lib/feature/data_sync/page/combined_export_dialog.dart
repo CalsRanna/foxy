@@ -165,7 +165,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: FoxySpacing.md,
+            spacing: FoxyTheme.spacingMd,
             children: [
               if (!hasOutputDirectories)
                 FoxyDialog.hint(context, '请在「设置 → 游戏环境」中配置服务端和客户端目录。'),
@@ -185,7 +185,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: FoxySpacing.sm,
+                  spacing: FoxyTheme.spacingSm,
                   children: [
                     FoxyDialog.filterBar(
                       fields: [

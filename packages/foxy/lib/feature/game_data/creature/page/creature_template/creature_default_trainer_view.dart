@@ -57,13 +57,13 @@ class _CreatureDefaultTrainerViewState extends State<CreatureDefaultTrainerView>
           padding: const EdgeInsets.symmetric(vertical: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: FoxySpacing.md,
+            spacing: FoxyTheme.spacingMd,
             children: [
               FoxyFormSection(
                 title: '默认训练师绑定',
                 children: [
                   Row(
-                    spacing: FoxySpacing.sm,
+                    spacing: FoxyTheme.spacingSm,
                     children: [
                       Expanded(
                         child: FoxyFormItem(

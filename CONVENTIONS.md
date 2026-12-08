@@ -26,10 +26,10 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - `foxy_game` 是纯 Dart 游戏领域包，按双公开入口划分为 `package:foxy_game/definition.dart`（枚举、标志位、数值范围、动态参数元数据、`FlagItem`、`IntegerFieldSpec`，零第三方运行时依赖）与 `package:foxy_game/asset.dart`（DBC 文件读写与头校验、MPQ 读取与打包、图标提取及路径规则）；不设合并总入口，禁止跨包导入 `src/`。
 - `foxy_agent` 是纯 Dart 包，放 Responses 流式客户端、会话状态与内置只读工具；入口为 `package:foxy_agent/foxy_agent.dart`，禁止跨包导入 `src/`。
 - `foxy_core` 是纯 Dart 运行时底座包（零 Flutter/桌面插件依赖），统一入口为 `package:foxy_core/foxy_core.dart`，禁止跨包导入 `src/`。集中放置数据库连接、事务、Schema 迁移（`src/database/migration/`）、`RepositoryMixin` / `DbcLocaleRepositoryMixin`、活动日志核心记录与事件（`ActivityLogEntity` / `ActivityActionType` / `ActivityLogDetails` / `ActivityLogRepository` / `ActivityLogService` / `ActivityLogListener` / `EventBus` / `EntityWrittenEvent`）、业务异常（`FoxyException`）、配置与目录解析（`ConfigUtil` / `ServerDirResolver` / `CoverSelector`）、技术日志（`LoggerUtil`）、纯 Dart 表单解析/格式化、DBC schema 与多语言字段注册表（`DbcDefinitions` / `DbcLocaleFields` / `DbcLocale`）、数据库多语言事务用例（`ApplyDatabaseLocaleChangesUseCase`）及字段语义转换器（`IntegerFieldSemantics`）。
-- `foxy_ui` 放项目共用的无业务依赖 UI 组件（Token、布局含 `FoxyDetailPageLayout` 与 `FoxyListPageLayout`、表格含 `FoxySharedWarningBanner` 与 `FoxyTableLayoutUtil`、分页、表单布局、上下文菜单与游戏图标显示），通过 `package:foxy_ui/foxy_ui.dart` 使用，禁止跨包导入其 `src/`。文件名以 `foxy_` 开头，公开类以 `Foxy` 开头、私有类以 `_Foxy` 开头。
+- `foxy_ui` 放项目共用的无业务依赖视觉主题与 UI 组件（统一入口 `FoxyTheme`、`FoxyThemeData`、`FoxyColorScheme`、`FoxyThemeTransition`、布局含 `FoxyDetailPageLayout` 与 `FoxyListPageLayout`、表格含 `FoxySharedWarningBanner` 与 `FoxyTableLayoutUtil`、分页、表单布局、上下文菜单与游戏图标显示），UI 层通过 `package:foxy_ui/foxy_ui.dart` 使用，非 UI 配置/状态层通过纯 Dart 入口 `package:foxy_ui/theme_model.dart` 导入 `FoxyThemeMode` / `FoxyThemePreset`，禁止跨包导入其 `src/`。文件名以 `foxy_` 开头，公开类以 `Foxy` 开头、私有类以 `_Foxy` 开头。
 - `foxy_annotation` / `foxy_generator` / `foxy_lint` 为纯 Dart 注解、代码生成与静态分析插件包（`foxy_generator/lib/src/` 按 `shared/`、`entity/`、`repository/`、`view_model/`、`catalog/`、`semantics/` 分组）。
 - 主应用 `packages/foxy/lib/` 分为 `main.dart` 与 3 个顶层分区：
-  - `app/`：应用外壳 `foxy_app.dart`、模块化装配 `app/di/`（`di.dart`、`shared_di.dart`、`feature_di.dart`、`game_data_di.dart`）、纯路由 `app/router/`、全局功能目录与元信息 `app/catalog/`（`FoxyFeatureCatalog`、`FeatureDomain`、`FoxyShortcut`、`SettingSection`、`TableDisplayNames` 等）、以及主题配色 `app/theme/`。
+  - `app/`：应用外壳 `foxy_app.dart`、模块化装配 `app/di/`（`di.dart`、`shared_di.dart`、`feature_di.dart`、`game_data_di.dart`）、纯路由 `app/router/`、全局功能目录与元信息 `app/catalog/`（`FoxyFeatureCatalog`、`FeatureDomain`、`FoxyShortcut`、`SettingSection`、`TableDisplayNames` 等）。
   - `shared/`：绑定 Flutter / Signals / 桌面插件的应用共享层，严禁依赖 `feature/` 或业务 `repository`/`use_case`。细分为 `shared/form/`（`FieldController`、`QueryVersionMixin`）、`shared/state/`（`FoxyStateViewModel`）、`shared/platform/`（`SharedPreferencesUtil`、`SystemFontService`、`UpdateService`、`UpdateSwapper`、`WindowInitializer`）、`shared/ui/`（`dialog/`、`form/`、`picker/`、`common/`）。
   - `feature/`：所有垂直业务模块：
     - `feature/shell/`：壳页面与全局视图（`bootstrap`、`scaffold`、`dashboard`、`more`、`setting` 及壳页专用组件）。
@@ -55,7 +55,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 规则同时由自身测试（`packages/foxy_lint/test/`，官方 `analyzer_testing` 框架）端到端保证。
 - 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 8 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。极少数合法例外在目标代码行就地使用 `// ignore: foxy_lint/<rule>` 并附英文原因说明。
 
-已启用的 45 条原子规则：
+已启用的 46 条原子规则：
 
 | 规则 | 含义 |
 | --- | --- |
@@ -99,10 +99,11 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `subtable_use_standard_section` | 含 `FoxyDataTable` 的子表视图必须使用 `FoxyTableSection(card: false)` + `pinnedRowCount: 1`/`loading`/`queryVersion` 且禁 `shrinkWrap: true` |
 | `table_standard_confirm_copy` | 列表/子表删除与复制确认框必须使用标准描述文案 |
 | `table_use_record_actions_menu` | 列表/子表右键菜单必须调用 `FoxyContextMenu.showRecordActions` 并传入 `busy` |
-| `use_foxy_font_size` | UI 源码 `fontSize:` 禁止数字字面量，必须使用 `FoxyFontSize.*`（`small`/`body`/`title`） |
-| `use_foxy_icon_size` | UI 源码 `Icon(..., size:)` 禁止数字字面量，必须使用 `FoxyIconSize.*`（`sm`/`md`） |
-| `use_foxy_radius` | UI 源码 `BorderRadius.circular` / `Radius.circular` 禁止数字字面量，必须使用 `FoxyRadius.*`（`sm`/`md`） |
-| `use_foxy_spacing` | UI 源码 `spacing:` / `runSpacing:` 禁止数字字面量，必须使用 `FoxySpacing.*`（`xs`/`sm`/`md`） |
+| `use_foxy_color` | UI 源码禁止硬编码 `Color(...)`、`Colors.*`、`CupertinoColors.*` 或直接读取 `ShadTheme`/`Theme` 颜色方案，必须统一通过 `FoxyTheme` 获取 |
+| `use_foxy_font_size` | UI 源码 `fontSize:` 禁止数字字面量，必须使用 `FoxyTheme.fontSize*`（`Small`/`Body`/`Title`） |
+| `use_foxy_icon_size` | UI 源码 `Icon(..., size:)` 禁止数字字面量，必须使用 `FoxyTheme.iconSize*`（`Sm`/`Md`） |
+| `use_foxy_radius` | UI 源码 `BorderRadius.circular` / `Radius.circular` 禁止数字字面量，必须使用 `FoxyTheme.radius*`（`Sm`/`Md`） |
+| `use_foxy_spacing` | UI 源码 `spacing:` / `runSpacing:` 禁止数字字面量，必须使用 `FoxyTheme.spacing*`（`Xs`/`Sm`/`Md`） |
 | `view_model_no_router_facade` | ViewModel 不得触碰路由 |
 
 规则一律以 warning 规则注册（`registerWarningRule`），**默认开启**；要关闭某条规则需在根 `analysis_options.yaml` 的 `diagnostics:` 中显式写 `<rule>: false`。
@@ -126,7 +127,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
   - **对话框内容与搜索**：内容区遵循 8px 网格两档间距——组内紧凑 `8`（筛选行 ↔ 表格、小节标题 ↔ 内容、横排控件、`loadingPanel`/`progressPanel` 内部）、区块标准 `16`（正文顶层区块、表单行距、段落/步骤/分节之间）。文字层级对齐 `foxy_ui`：小节标题用 `FoxyDialog.sectionTitle`（14px w600 + `Semantics(header: true)`，对齐 `FoxyFormSection`）、正文用 `FoxyDialog.body`（行高 1.5）、局部辅助说明用 `FoxyDialog.hint`（muted 12px）、内嵌表头对齐 `FoxyDataTable`（muted 12px w600，`padding: 12×8`）；展示/结果/错误正文一律包 `SelectionArea` 可复制。内嵌圆角容器用 `FoxyDialog.panel`（圆角 8、1px `border`，交互表格用 `card` 底色、只读预览设 `readOnly: true` 用 `muted(0.28)` 底色）；加载占位与进度流统一用 `FoxyDialog.loadingPanel` / `FoxyDialog.progressPanel`。所有带列表搜索的弹窗（选择器、导出表选择）统一用 `FoxyDialog.filterBar` + `FoxyDialog.filterInput`：固定 3 列等宽网格（1～2 个输入框 + `[查询, 重置]` 按钮组，空列占位），无左侧放大镜、回车/点击查询触发、右侧清除 `×` 仅清当前框、`placeholder` 直接写简短字段名。单列设置弹窗文本输入框用 `FoxyFormItem`；子表表单不得再包冗余 `ConstrainedBox(maxWidth: ...)`。由 lint `no_bare_shad_dialog`、`no_redundant_dialog_width_constraint` 与 `dialog_filter_bar_use_filter_input` 强制守护。
   - **对话框 footer**：按钮一律放 `ShadDialog.actions`（含进度态的「取消 XX」与失败态的「重试」），不要写在 `child` 内部。对齐与排布统一为横向占满右对齐（`actionsAxis: Axis.horizontal`、`actionsMainAxisSize: MainAxisSize.max`、`expandActionsWhenTiny: false`）：常规 1～2 按钮全部右对齐（取消/次要在左、主操作在右）；含辅助/导航动作或紧凑分页条（`FoxyPagination(compact: true)`）时用 `Spacer()` 分为左右两组（左侧放辅助/导航/分页，右侧放 `[取消/关闭, 主操作]`）。按钮统一默认尺寸；主操作与单按钮提示框用 `ShadButton`（单按钮文案「确定」），破坏性操作用 `ShadButton.destructive`，取消/关闭/辅助用 `ShadButton.outline`。提交中不得隐藏按钮；子表增删改用 `FoxyFormDialog.saveActions(...)`，文案新增态「保存 / 保存中」、编辑态「更新 / 更新中」，保存失败走阻塞错误模态、成功 toast 后关闭（由 lint `foxy_form_dialog_use_save_actions` 守护）。
   - **按钮禁用**：全项目所有 `ShadButton` 禁用一律使用 `enabled:`，禁止通过 `onPressed: condition ? null : ...` 禁用（`shadcn_ui` 仅依据 `enabled:` 切换禁用视觉与鼠标手势，由 lint `shad_button_use_enabled` 守护）。收起的侧栏图标配 `ShadTooltip`。
-  - **视觉基础档位与原子组件**（Token 统一定义在 `foxy_ui`：`FoxyFontSize` / `FoxySpacing` / `FoxyRadius` / `FoxyIconSize`，由 lint `use_foxy_font_size` / `use_foxy_spacing` / `use_foxy_radius` / `use_foxy_icon_size` / `no_sized_box_spacing` 强制禁止数字字面量）：
+  - **视觉基础档位与原子组件**（全部视觉 Token 与主题色统一收口在 `foxy_ui` 的 `FoxyTheme` 中：颜色通过 `FoxyTheme.of(context).colors` / `FoxyTheme.colorsOf(context)`，静态档位通过 `FoxyTheme.fontSize*` / `spacing*` / `radius*` / `iconSize*` / `transparent`，由 lint `use_foxy_color` / `use_foxy_font_size` / `use_foxy_spacing` / `use_foxy_radius` / `use_foxy_icon_size` / `no_sized_box_spacing` 强制守护）：
     - 字号 3 档：`FoxyFontSize.small`（`12`，辅助说明、表头、表单标签、徽章、快捷键、分页、时间戳）、`FoxyFontSize.body`（`14`，正文与控件 `w400/w500`；小节与卡片标题 `w600` 靠字重区分）、`FoxyFontSize.title`（`20`，页面主标题 `FoxyHeader` 及独立页标题；仅 `FoxyMarkdown` 文档 h1~h3 就地豁免）。
     - 间距 3 档：`FoxySpacing.xs`（`4`，微元素紧贴）、`FoxySpacing.sm`（`8`，组内紧凑与表单行距）、`FoxySpacing.md`（`16`，区块标准与页面/卡片边距）；统一用 Row/Column/Wrap 的 `spacing:` / `runSpacing:`，`SizedBox` 只做固定尺寸，不做元素间距。
     - 圆角 2 档：`FoxyRadius.sm`（`4`，复选框、进度条、徽章、快捷键、分页格、图标裁剪）、`FoxyRadius.md`（`8`，输入框、按钮、表格、内嵌面板、侧栏项、卡片 `ShadCardTheme`；仅 `FoxyTab` 2px 下划线指示条就地豁免）。

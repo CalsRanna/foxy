@@ -73,7 +73,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: FoxySpacing.md,
+            spacing: FoxyTheme.spacingMd,
             children: [
               _buildStepIndicator(),
               switch (_step.value) {
@@ -147,7 +147,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         FoxyDialog.sectionTitle(
           context,
@@ -218,7 +218,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         FoxyDialog.sectionTitle(context, '第 3 步：完成设置'),
         if (importsDbc)
@@ -231,7 +231,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
   }
 
   Widget _buildStepIndicator() {
-    final theme = ShadTheme.of(context);
+    final theme = FoxyTheme.of(context);
     final labels = ['客户端目录', '服务端目录', '完成设置'];
     return Row(
       children: [
@@ -241,7 +241,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
               child: Container(
                 height: 1,
                 margin: const EdgeInsets.symmetric(horizontal: 8),
-                color: theme.colorScheme.border,
+                color: theme.colors.border,
               ),
             ),
           _StepChip(
@@ -398,8 +398,8 @@ class _StepChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
-    final colors = theme.colorScheme;
+    final theme = FoxyTheme.of(context);
+    final colors = theme.colors;
     final Color badgeColor;
     final Color badgeForeground;
     if (done) {
@@ -414,7 +414,7 @@ class _StepChip extends StatelessWidget {
     }
     return Column(
       mainAxisSize: MainAxisSize.min,
-      spacing: FoxySpacing.xs,
+      spacing: FoxyTheme.spacingXs,
       children: [
         Container(
           width: 24,
@@ -424,13 +424,13 @@ class _StepChip extends StatelessWidget {
           child: done
               ? Icon(
                   LucideIcons.check,
-                  size: FoxyIconSize.sm,
+                  size: FoxyTheme.iconSizeSm,
                   color: badgeForeground,
                 )
               : Text(
                   '${index + 1}',
                   style: TextStyle(
-                    fontSize: FoxyFontSize.small,
+                    fontSize: FoxyTheme.fontSizeSmall,
                     fontWeight: FontWeight.w600,
                     color: badgeForeground,
                   ),
@@ -439,7 +439,7 @@ class _StepChip extends StatelessWidget {
         Text(
           label,
           style: theme.textTheme.muted.copyWith(
-            fontSize: FoxyFontSize.small,
+            fontSize: FoxyTheme.fontSizeSmall,
             color: active ? colors.foreground : colors.mutedForeground,
             fontWeight: FontWeight.w500,
           ),

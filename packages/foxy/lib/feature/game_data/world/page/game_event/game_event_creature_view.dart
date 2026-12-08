@@ -55,7 +55,7 @@ class _GameEventCreatureViewState extends State<GameEventCreatureView>
 
   Widget _buildDialogForm() {
     return Row(
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         Expanded(
           child: FoxyFormItem(

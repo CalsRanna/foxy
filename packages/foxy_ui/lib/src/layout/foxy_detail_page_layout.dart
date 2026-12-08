@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_ui/foxy_ui.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Shared detail-page shell: pinned record header (title + record context
 /// badge) above a bounded tab/content viewport so headers and tabs never
@@ -35,7 +34,7 @@ class FoxyDetailPageLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -43,7 +42,7 @@ class FoxyDetailPageLayout extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
           color: colors.card,
           child: Row(
-            spacing: FoxySpacing.sm,
+            spacing: FoxyTheme.spacingSm,
             children: [
               FoxyHeader(title),
               if (recordKey != null)
@@ -71,18 +70,18 @@ class _FoxyNewRecordBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color: colors.primary.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(FoxyRadius.sm),
+        borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
       ),
       child: Text(
         '新建',
         style: TextStyle(
           color: colors.primary,
-          fontSize: FoxyFontSize.small,
+          fontSize: FoxyTheme.fontSizeSmall,
           fontWeight: FontWeight.w500,
         ),
       ),
@@ -98,24 +97,24 @@ class _FoxyRecordBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     final trimmedName = recordName?.trim();
     return Flexible(
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
               color: colors.muted,
-              borderRadius: BorderRadius.circular(FoxyRadius.sm),
+              borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
             ),
             child: Text(
               recordKey,
               style: TextStyle(
                 color: colors.mutedForeground,
-                fontSize: FoxyFontSize.small,
+                fontSize: FoxyTheme.fontSizeSmall,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -128,7 +127,7 @@ class _FoxyRecordBadge extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: colors.mutedForeground,
-                  fontSize: FoxyFontSize.body,
+                  fontSize: FoxyTheme.fontSizeBody,
                   fontWeight: FontWeight.w500,
                 ),
               ),

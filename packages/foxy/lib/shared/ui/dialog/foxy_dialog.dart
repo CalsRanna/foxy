@@ -68,7 +68,7 @@ class FoxyDialog extends StatelessWidget {
       'FoxyDialog.filterBar accepts 1 or 2 fields.',
     );
     final actionGroup = Row(
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         ShadButton(
           onPressed: onSearch,
@@ -85,7 +85,7 @@ class FoxyDialog extends StatelessWidget {
       ],
     );
     return Row(
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         ...fields.map((field) => Expanded(child: field)),
         Expanded(child: actionGroup),
@@ -105,7 +105,7 @@ class FoxyDialog extends StatelessWidget {
     return ValueListenableBuilder<TextEditingValue>(
       valueListenable: controller,
       builder: (context, value, _) {
-        final colors = ShadTheme.of(context).colorScheme;
+        final colors = FoxyTheme.colorsOf(context);
         return ShadInput(
           controller: controller,
           autofocus: autofocus,
@@ -121,7 +121,7 @@ class FoxyDialog extends StatelessWidget {
                   onPressed: controller.clear,
                   child: Icon(
                     LucideIcons.x,
-                    size: FoxyIconSize.sm,
+                    size: FoxyTheme.iconSizeSm,
                     color: colors.mutedForeground,
                   ),
                 ),
@@ -132,10 +132,10 @@ class FoxyDialog extends StatelessWidget {
 
   /// Secondary hint text inside dialog content (not for dialog descriptions).
   static Widget hint(BuildContext context, String text) {
-    final theme = ShadTheme.of(context);
+    final theme = FoxyTheme.of(context);
     return Text(
       text,
-      style: theme.textTheme.muted.copyWith(fontSize: FoxyFontSize.small),
+      style: theme.textTheme.muted.copyWith(fontSize: FoxyTheme.fontSizeSmall),
     );
   }
 
@@ -150,7 +150,7 @@ class FoxyDialog extends StatelessWidget {
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             const FoxyLoadingIndicator(),
             if (label != null && label.isNotEmpty) Text(label),
@@ -163,7 +163,7 @@ class FoxyDialog extends StatelessWidget {
 
   /// Standard bordered inset container for tables, lists, and preview panels.
   ///
-  /// Interactive tables/lists use [ShadColorScheme.card]; read-only previews
+  /// Interactive tables/lists use [FoxyColorScheme.card]; read-only previews
   /// (e.g. SQL output, release notes) set [readOnly] to use a muted tint.
   static Widget panel(
     BuildContext context, {
@@ -172,13 +172,13 @@ class FoxyDialog extends StatelessWidget {
     double? height,
     EdgeInsetsGeometry? padding,
   }) {
-    final colors = ShadTheme.of(context).colorScheme;
+    final colors = FoxyTheme.colorsOf(context);
     return Container(
       height: height,
       padding: padding,
       decoration: BoxDecoration(
         color: readOnly ? colors.muted.withValues(alpha: 0.28) : colors.card,
-        borderRadius: BorderRadius.circular(FoxyRadius.md),
+        borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
         border: Border.all(color: colors.border),
       ),
       clipBehavior: Clip.antiAlias,
@@ -197,7 +197,7 @@ class FoxyDialog extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: FoxySpacing.sm,
+      spacing: FoxyTheme.spacingSm,
       children: [
         if (ratio != null) ...[
           Row(
@@ -211,7 +211,7 @@ class FoxyDialog extends StatelessWidget {
             ],
           ),
           ClipRRect(
-            borderRadius: BorderRadius.circular(FoxyRadius.sm),
+            borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
             child: LinearProgressIndicator(value: ratio, minHeight: 8),
           ),
         ] else
@@ -226,14 +226,14 @@ class FoxyDialog extends StatelessWidget {
 
   /// Section title aligned with [FoxyFormSection] (14px semi-bold header).
   static Widget sectionTitle(BuildContext context, String text) {
-    final foreground = ShadTheme.of(context).colorScheme.foreground;
+    final foreground = FoxyTheme.colorsOf(context).foreground;
     return Semantics(
       header: true,
       child: Text(
         text,
         style: TextStyle(
           color: foreground,
-          fontSize: FoxyFontSize.body,
+          fontSize: FoxyTheme.fontSizeBody,
           fontWeight: FontWeight.w600,
         ),
       ),

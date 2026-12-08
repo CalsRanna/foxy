@@ -69,7 +69,7 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
             widget.delegate is DbcLocaleFieldEditorDelegate ||
             GetIt.instance.get<FoxyStateViewModel>().localeEnabled.value;
         final canOpen = widget.entry != null || widget.ownerKey != null;
-        final colors = ShadTheme.of(context).colorScheme;
+        final colors = FoxyTheme.colorsOf(context);
         Widget? trailing;
         if (showLocaleButton) {
           final button = ShadButton.ghost(
@@ -80,7 +80,7 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
             onPressed: _openLocaleDialog,
             child: Icon(
               LucideIcons.globe,
-              size: FoxyIconSize.sm,
+              size: FoxyTheme.iconSizeSm,
               color: canOpen
                   ? colors.mutedForeground
                   : colors.mutedForeground.withValues(alpha: 0.4),

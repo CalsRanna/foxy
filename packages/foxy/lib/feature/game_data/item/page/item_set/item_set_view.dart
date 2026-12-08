@@ -29,7 +29,7 @@ class ItemSetView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [_buildBasicInfo(), _buildItemIds(), _buildSetEffects()],
         ),
       ),
@@ -41,7 +41,7 @@ class ItemSetView extends StatelessWidget {
       title: '基本信息',
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -100,7 +100,7 @@ class ItemSetView extends StatelessWidget {
       title: '套装物品',
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             _itemField('物品 0', 'ItemID0', viewModel.itemId0Controller),
             _itemField('物品 1', 'ItemID1', viewModel.itemId1Controller),
@@ -109,7 +109,7 @@ class ItemSetView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             _itemField('物品 4', 'ItemID4', viewModel.itemId4Controller),
             _itemField('物品 5', 'ItemID5', viewModel.itemId5Controller),
@@ -118,7 +118,7 @@ class ItemSetView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             _itemField('物品 8', 'ItemID8', viewModel.itemId8Controller),
             _itemField('物品 9', 'ItemID9', viewModel.itemId9Controller),
@@ -127,7 +127,7 @@ class ItemSetView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             _itemField('物品 12', 'ItemID12', viewModel.itemId12Controller),
             _itemField('物品 13', 'ItemID13', viewModel.itemId13Controller),
@@ -136,7 +136,7 @@ class ItemSetView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             _itemField('物品 16', 'ItemID16', viewModel.itemId16Controller),
             const Expanded(child: SizedBox()),
@@ -153,7 +153,7 @@ class ItemSetView extends StatelessWidget {
       title: '套装效果',
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             _spellField('法术 0', 'SetSpellID0', viewModel.setSpellId0Controller),
             _thresholdField(
@@ -170,7 +170,7 @@ class ItemSetView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             _spellField('法术 2', 'SetSpellID2', viewModel.setSpellId2Controller),
             _thresholdField(
@@ -187,7 +187,7 @@ class ItemSetView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             _spellField('法术 4', 'SetSpellID4', viewModel.setSpellId4Controller),
             _thresholdField(
@@ -204,7 +204,7 @@ class ItemSetView extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             _spellField('法术 6', 'SetSpellID6', viewModel.setSpellId6Controller),
             _thresholdField(

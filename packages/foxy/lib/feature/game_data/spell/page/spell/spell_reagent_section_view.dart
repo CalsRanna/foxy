@@ -305,7 +305,7 @@ class SpellReagentSectionView extends StatelessWidget {
 
     final totemRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: requiredTotemCategoryID0Input),
           Expanded(child: totem0Input),
@@ -317,7 +317,7 @@ class SpellReagentSectionView extends StatelessWidget {
 
     final reagentRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: reagent0Input),
           Expanded(child: reagentCount0Input),
@@ -326,7 +326,7 @@ class SpellReagentSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: reagent2Input),
           Expanded(child: reagentCount2Input),
@@ -335,7 +335,7 @@ class SpellReagentSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: reagent4Input),
           Expanded(child: reagentCount4Input),
@@ -344,7 +344,7 @@ class SpellReagentSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: reagent6Input),
           Expanded(child: reagentCount6Input),
@@ -356,7 +356,7 @@ class SpellReagentSectionView extends StatelessWidget {
 
     final otherRows = [
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: casterAuraSpellInput),
           Expanded(child: targetAuraSpellInput),
@@ -365,7 +365,7 @@ class SpellReagentSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: excludeCasterAuraStateInput),
           Expanded(child: excludeTargetAuraStateInput),
@@ -374,7 +374,7 @@ class SpellReagentSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: shapeshiftMask0Input),
           Expanded(child: shapeshiftMask1Input),
@@ -383,7 +383,7 @@ class SpellReagentSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: minFactionIDInput),
           Expanded(child: minReputationInput),
@@ -392,7 +392,7 @@ class SpellReagentSectionView extends StatelessWidget {
         ],
       ),
       Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           Expanded(child: spellPriorityInput),
           Expanded(child: modalNextSpellInput),
@@ -404,7 +404,7 @@ class SpellReagentSectionView extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [
         FoxyFormSection(
           title: '图腾与材料',

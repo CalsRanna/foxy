@@ -48,13 +48,13 @@ class ItemEnchantmentTemplateView extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: FoxySpacing.md,
+        spacing: FoxyTheme.spacingMd,
         children: [
           FoxyFormSection(
             title: '基本信息',
             children: [
               Row(
-                spacing: FoxySpacing.sm,
+                spacing: FoxyTheme.spacingSm,
                 children: [
                   Expanded(child: entryInput),
                   Expanded(child: enchInput),

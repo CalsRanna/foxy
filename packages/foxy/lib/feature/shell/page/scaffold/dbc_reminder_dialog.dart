@@ -46,7 +46,7 @@ class DbcReminderDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: FoxySpacing.md,
+          spacing: FoxyTheme.spacingMd,
           children: [
             FoxyDialog.body(
               '检测到 ${result.missingTables.length} 张 DBC 表尚未导入数据库，'

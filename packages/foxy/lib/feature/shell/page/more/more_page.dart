@@ -38,7 +38,7 @@ class _MorePageState extends State<MorePage> {
     ];
     final column = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: children,
     );
     return Padding(padding: const EdgeInsets.all(16.0), child: column);
@@ -82,7 +82,7 @@ class _MorePageState extends State<MorePage> {
       builder: (_) {
         final selected = viewModel.selectedCategory.value;
         return Row(
-          spacing: FoxySpacing.xs,
+          spacing: FoxyTheme.spacingXs,
           children: [
             _buildCategoryButton('全部', null, selected),
             _buildCategoryButton('世界库', 'database', selected),
@@ -103,11 +103,11 @@ class _MorePageState extends State<MorePage> {
           return Center(
             child: Text(
               '没有匹配的模块',
-              style: ShadTheme.of(context).textTheme.muted,
+              style: FoxyTheme.of(context).textTheme.muted,
             ),
           );
         }
-        final theme = ShadTheme.of(context);
+        final theme = FoxyTheme.of(context);
         return CustomScrollView(
           slivers: [
             for (var i = 0; i < groups.length; i++) ...[
@@ -119,12 +119,12 @@ class _MorePageState extends State<MorePage> {
                     left: 2,
                   ),
                   child: Row(
-                    spacing: FoxySpacing.sm,
+                    spacing: FoxyTheme.spacingSm,
                     children: [
                       Text(
                         groups[i].domain.label,
                         style: theme.textTheme.h4.copyWith(
-                          fontSize: FoxyFontSize.body,
+                          fontSize: FoxyTheme.fontSizeBody,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -186,7 +186,7 @@ class _MorePageState extends State<MorePage> {
     return ShadCard(
       padding: const EdgeInsets.all(16),
       child: Row(
-        spacing: FoxySpacing.sm,
+        spacing: FoxyTheme.spacingSm,
         children: [
           SizedBox(width: 300, child: searchInput),
           searchButton,
@@ -217,7 +217,7 @@ class _MorePageState extends State<MorePage> {
         ShadContextMenuItem(
           leading: Icon(
             feature.isPinned ? LucideIcons.pinOff : LucideIcons.pin,
-            size: FoxyIconSize.md,
+            size: FoxyTheme.iconSizeMd,
           ),
           onPressed: () => _togglePinned(feature),
           child: Text(feature.isPinned ? '取消固定' : '钉到侧边栏'),
@@ -225,7 +225,7 @@ class _MorePageState extends State<MorePage> {
         ShadContextMenuItem(
           leading: Icon(
             feature.isFavorite ? LucideIcons.starOff : LucideIcons.star,
-            size: FoxyIconSize.md,
+            size: FoxyTheme.iconSizeMd,
           ),
           onPressed: () => _toggleFavorite(feature),
           child: Text(feature.isFavorite ? '取消收藏' : '收藏到首页'),

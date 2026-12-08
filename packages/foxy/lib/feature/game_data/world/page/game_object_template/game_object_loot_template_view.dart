@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/app/theme/item_quality_color.dart';
 import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/loot/entity/game_object_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/loot/picker/loot_entity_picker_delegates.dart';
@@ -15,7 +14,6 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class GameObjectLootTemplateView extends StatefulWidget {
@@ -43,7 +41,7 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
         final sharedCount = viewModel.sharedOwnerCount.value;
         if (sharedCount <= 1) return _buildContent(context);
         return Column(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             FoxySharedWarningBanner(
               message: FoxySharedWarningBanner.sharedLootMessage(
@@ -123,7 +121,7 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
           FoxyTableColumn.flex(
             label: '物品名称',
             cell: (context, item) {
-              final qualityColor = ItemQualityColor.ofContext(
+              final qualityColor = FoxyTheme.itemQualityColorOf(
                 context,
                 item.itemQuality,
               );
@@ -131,9 +129,7 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
                   ? Text(
                       '关联掉落',
                       style: TextStyle(
-                        color: ShadTheme.of(context)
-                            .colorScheme
-                            .mutedForeground,
+                        color: FoxyTheme.colorsOf(context).mutedForeground,
                       ),
                     )
                   : FoxyIconText(
@@ -172,10 +168,10 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxySpacing.md,
+      spacing: FoxyTheme.spacingMd,
       children: [
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -221,7 +217,7 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -257,7 +253,7 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
@@ -289,7 +285,7 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
           ],
         ),
         Row(
-          spacing: FoxySpacing.sm,
+          spacing: FoxyTheme.spacingSm,
           children: [
             Expanded(
               child: FoxyFormItem(
