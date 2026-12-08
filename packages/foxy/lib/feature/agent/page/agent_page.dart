@@ -484,8 +484,8 @@ class _AgentPageState extends State<AgentPage> {
                       : ShadTooltip(
                           builder: (_) => const Text('回到底部'),
                           child: ShadButton.outline(
-                            width: 34,
-                            height: 34,
+                            width: FoxyTheme.buttonSizeMd,
+                            height: FoxyTheme.buttonSizeMd,
                             padding: EdgeInsets.zero,
                             backgroundColor: FoxyTheme.colorsOf(context).card,
                             decoration: const ShadDecoration(

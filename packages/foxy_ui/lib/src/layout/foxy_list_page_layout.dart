@@ -32,13 +32,13 @@ class FoxyListPageLayout extends StatelessWidget {
         ShadButton(
           onPressed: onSearch,
           size: ShadButtonSize.sm,
-          height: 38,
+          height: FoxyTheme.buttonSizeLg,
           child: const Text('查询'),
         ),
         ShadButton.ghost(
           onPressed: onReset,
           size: ShadButtonSize.sm,
-          height: 38,
+          height: FoxyTheme.buttonSizeLg,
           child: const Text('重置'),
         ),
       ],

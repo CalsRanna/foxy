@@ -100,7 +100,7 @@ final class _DatabaseLocaleEditingRow {
 
 class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
   static const _localeColumnWidth = 120.0;
-  static const _actionColumnWidth = 38.0;
+  static const _actionColumnWidth = FoxyTheme.buttonSizeLg;
 
   late List<_DatabaseLocaleEditingRow> _rows;
   late Set<String> _initialLocales;

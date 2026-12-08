@@ -35,7 +35,7 @@ class SettingThemeModeSelector extends StatelessWidget {
             label: mode.label,
             child: ShadButton.ghost(
               size: ShadButtonSize.sm,
-              height: 28,
+              height: FoxyTheme.buttonSizeSm,
               padding: const EdgeInsets.symmetric(horizontal: 10),
               backgroundColor: selected ? colors.card : FoxyTheme.transparent,
               hoverBackgroundColor: selected

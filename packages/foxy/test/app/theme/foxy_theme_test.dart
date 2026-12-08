@@ -73,6 +73,10 @@ void main() {
         dark.checkboxTheme.decoration?.border?.radius,
         const BorderRadius.all(Radius.circular(FoxyTheme.radiusSm)),
       );
+      expect(light.buttonSizesTheme.regular?.height, FoxyTheme.buttonSizeLg);
+      expect(light.buttonSizesTheme.sm?.height, FoxyTheme.buttonSizeMd);
+      expect(light.buttonSizesTheme.lg?.height, FoxyTheme.buttonSizeLg);
+      expect(light.buttonSizesTheme.icon?.height, FoxyTheme.buttonSizeMd);
       expect(FoxyTheme.toThemeMode(FoxyThemeMode.system), ThemeMode.system);
       expect(FoxyTheme.toThemeMode(FoxyThemeMode.light), ThemeMode.light);
       expect(FoxyTheme.toThemeMode(FoxyThemeMode.dark), ThemeMode.dark);

@@ -64,8 +64,8 @@ class FoxyStringInput extends StatelessWidget {
           trailing: value.text.isEmpty || !enabled
               ? null
               : ShadButton.ghost(
-                  height: 20,
-                  width: 20,
+                  height: FoxyTheme.buttonSizeXs,
+                  width: FoxyTheme.buttonSizeXs,
                   padding: EdgeInsets.zero,
                   onPressed: () {
                     textController.clear();

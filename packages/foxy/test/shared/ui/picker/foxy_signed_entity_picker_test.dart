@@ -211,7 +211,11 @@ void main() {
 }
 
 Widget _wrap(Widget child) {
-  return ShadApp(home: Scaffold(body: child));
+  return ShadApp(
+    theme: FoxyTheme.light(),
+    materialThemeBuilder: FoxyTheme.materialTheme,
+    home: Scaffold(body: child),
+  );
 }
 
 class _FakeCreatureRepository extends CreatureTemplateRepository {

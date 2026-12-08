@@ -175,8 +175,8 @@ class _AgentComposerState extends State<AgentComposer> {
     return ShadTooltip(
       builder: (_) => Text(tooltip),
       child: ShadButton(
-        width: 32,
-        height: 32,
+        width: FoxyTheme.buttonSizeMd,
+        height: FoxyTheme.buttonSizeMd,
         padding: EdgeInsets.zero,
         backgroundColor: backgroundColor,
         foregroundColor: foregroundColor,

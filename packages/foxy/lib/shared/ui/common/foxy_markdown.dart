@@ -167,8 +167,8 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
                 ShadTooltip(
                   builder: (_) => Text(copyLabel),
                   child: ShadButton.ghost(
-                    width: 28,
-                    height: 28,
+                    width: FoxyTheme.buttonSizeSm,
+                    height: FoxyTheme.buttonSizeSm,
                     padding: EdgeInsets.zero,
                     foregroundColor: colors.mutedForeground,
                     onPressed: _copyCode,

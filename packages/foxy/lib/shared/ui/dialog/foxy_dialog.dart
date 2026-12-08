@@ -73,13 +73,13 @@ class FoxyDialog extends StatelessWidget {
         ShadButton(
           onPressed: onSearch,
           size: ShadButtonSize.sm,
-          height: 38,
+          height: FoxyTheme.buttonSizeLg,
           child: const Text('查询'),
         ),
         ShadButton.ghost(
           onPressed: onReset,
           size: ShadButtonSize.sm,
-          height: 38,
+          height: FoxyTheme.buttonSizeLg,
           child: const Text('重置'),
         ),
       ],
@@ -115,8 +115,8 @@ class FoxyDialog extends StatelessWidget {
           trailing: value.text.isEmpty
               ? null
               : ShadButton.ghost(
-                  height: 20,
-                  width: 20,
+                  height: FoxyTheme.buttonSizeXs,
+                  width: FoxyTheme.buttonSizeXs,
                   padding: EdgeInsets.zero,
                   onPressed: controller.clear,
                   child: Icon(

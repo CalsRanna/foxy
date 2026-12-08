@@ -40,8 +40,8 @@ class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
       controller: widget.controller.controller,
       placeholder: Text(widget.placeholder ?? ''),
       trailing: ShadButton.ghost(
-        height: 20,
-        width: 20,
+        height: FoxyTheme.buttonSizeXs,
+        width: FoxyTheme.buttonSizeXs,
         padding: EdgeInsets.zero,
         onPressed: _openDialog,
         child: Icon(

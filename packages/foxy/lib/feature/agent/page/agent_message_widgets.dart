@@ -89,8 +89,8 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
                       child: ShadTooltip(
                         builder: (_) => Text(label),
                         child: ShadButton.ghost(
-                          width: 26,
-                          height: 26,
+                          width: FoxyTheme.buttonSizeSm,
+                          height: FoxyTheme.buttonSizeSm,
                           padding: EdgeInsets.zero,
                           foregroundColor: colors.mutedForeground,
                           hoverBackgroundColor: colors.foreground.withValues(

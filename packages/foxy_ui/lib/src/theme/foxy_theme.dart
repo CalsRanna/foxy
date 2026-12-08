@@ -13,6 +13,19 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// radii, spacing tiers, and transparent sentinel) and runtime theme builders
 /// for all [FoxyThemePreset] palettes across light and dark modes.
 abstract final class FoxyTheme {
+  /// Extra-small inline icon button size inside input trailing slots.
+  static const double buttonSizeXs = 20;
+
+  /// Small compact icon or segmented button size.
+  static const double buttonSizeSm = 28;
+
+  /// Medium button size for `ShadButtonSize.sm` and standalone icon buttons.
+  static const double buttonSizeMd = 32;
+
+  /// Large (default desktop control) button height for `ShadButtonSize.regular`,
+  /// aligned with `ShadInput`.
+  static const double buttonSizeLg = 36;
+
   /// Secondary captions, table headers, form labels, badges, and timestamps.
   static const double fontSizeSmall = 12;
 
@@ -636,6 +649,31 @@ abstract final class FoxyTheme {
       brightness: brightness,
       colorScheme: colorScheme,
       radius: _defaultRadius,
+      buttonSizesTheme: const ShadButtonSizesTheme(
+        regular: ShadButtonSizeTheme(
+          height: buttonSizeLg,
+          padding: EdgeInsets.symmetric(
+            horizontal: spacingMd,
+            vertical: spacingSm,
+          ),
+        ),
+        sm: ShadButtonSizeTheme(
+          height: buttonSizeMd,
+          padding: EdgeInsets.symmetric(horizontal: 12),
+        ),
+        lg: ShadButtonSizeTheme(
+          height: buttonSizeLg,
+          padding: EdgeInsets.symmetric(horizontal: 24, vertical: spacingSm),
+        ),
+        icon: ShadButtonSizeTheme(
+          height: buttonSizeMd,
+          width: buttonSizeMd,
+          padding: EdgeInsets.zero,
+        ),
+      ),
+      inputTheme: const ShadInputTheme(
+        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+      ),
       sonnerTheme: const ShadSonnerTheme(alignment: Alignment.topCenter),
       textTheme: textTheme,
       cardTheme: ShadCardTheme(
