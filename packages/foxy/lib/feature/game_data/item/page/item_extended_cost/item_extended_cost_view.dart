@@ -40,9 +40,9 @@ class ItemExtendedCostView extends StatelessWidget {
       ),
     );
     final arenaBracketInput = FoxyFormItem(
-      label: '最低竞技槽位',
+      label: '竞技场赛制',
       child: FoxyEnumPicker<int>(
-        title: '最低竞技槽位',
+        title: '竞技场赛制',
         controller: viewModel.arenaBracketController,
         options: ItemExtendedCostConstants.arenaSlotOptions,
         placeholder: 'ArenaBracket',

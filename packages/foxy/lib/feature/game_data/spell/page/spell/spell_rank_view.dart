@@ -85,7 +85,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '排行',
+                label: '法术等级',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.rankController,
                   placeholder: 'rank',
@@ -137,7 +137,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
             },
           ),
           FoxyTableColumn.fixed(
-            label: '排行',
+            label: '法术等级',
             width: 120,
             cell: (_, item) => Text(item.rank.toString()),
           ),

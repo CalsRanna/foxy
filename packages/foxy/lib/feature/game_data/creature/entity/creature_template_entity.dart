@@ -178,7 +178,7 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFullField('RangeVariance')
   final double rangeVariance;
 
-  @FoxyFieldMeaning.enumValues('生物等级', values: CreatureEnums.rankOptions)
+  @FoxyFieldMeaning.enumValues('稀有等级', values: CreatureEnums.rankOptions)
   @FoxyFullField('rank')
   final int rank;
 

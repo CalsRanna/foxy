@@ -86,7 +86,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '金币花费',
+                label: '金钱花费（铜）',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.moneyCostController,
                   placeholder: 'MoneyCost',
@@ -216,17 +216,17 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
             },
           ),
           FoxyTableColumn.fixed(
-            label: '金币花费',
+            label: '金钱花费（铜）',
             width: 120,
             cell: (_, trainer) => Text(trainer.moneyCost.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '专业技能',
+            label: '专业技能 ID',
             width: 120,
             cell: (_, trainer) => Text(trainer.reqSkillLine.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '技能名称',
+            label: '专业技能名称',
             width: 160,
             cell: (_, trainer) => trainer.reqSkillLine <= 0
                 ? const Text('-')

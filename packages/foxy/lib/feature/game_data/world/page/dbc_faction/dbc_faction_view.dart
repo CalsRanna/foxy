@@ -136,7 +136,7 @@ class DbcFactionView extends StatelessWidget {
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '父系数 0',
+                label: '声望转入系数',
                 child: FoxyNumberInput<double>(
                   controller: viewModel.parentFactionMod0Controller,
                   placeholder: 'ParentFactionMod0',
@@ -145,7 +145,7 @@ class DbcFactionView extends StatelessWidget {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '父系数 1',
+                label: '声望转出系数',
                 child: FoxyNumberInput<double>(
                   controller: viewModel.parentFactionMod1Controller,
                   placeholder: 'ParentFactionMod1',
@@ -154,7 +154,7 @@ class DbcFactionView extends StatelessWidget {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '父上限 0',
+                label: '转入最高声望等级',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.parentFactionCap0Controller,
                   placeholder: 'ParentFactionCap0',
@@ -163,7 +163,7 @@ class DbcFactionView extends StatelessWidget {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '父上限 1',
+                label: '转出上限（未使用）',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.parentFactionCap1Controller,
                   placeholder: 'ParentFactionCap1',

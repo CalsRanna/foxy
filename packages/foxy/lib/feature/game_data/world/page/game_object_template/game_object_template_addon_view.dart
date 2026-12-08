@@ -89,14 +89,14 @@ class _GameObjectTemplateAddonViewState
                 ],
               ),
               FoxyFormSection(
-                title: '金币与装饰',
+                title: '金钱与装饰',
                 children: [
                   Row(
                     spacing: FoxySpacing.sm,
                     children: [
                       Expanded(
                         child: FoxyFormItem(
-                          label: '最小金币',
+                          label: '最小金钱（铜）',
                           child: FoxyNumberInput<int>(
                             placeholder: 'mingold',
                             controller: viewModel.minGoldController,
@@ -105,7 +105,7 @@ class _GameObjectTemplateAddonViewState
                       ),
                       Expanded(
                         child: FoxyFormItem(
-                          label: '最大金币',
+                          label: '最大金钱（铜）',
                           child: FoxyNumberInput<int>(
                             placeholder: 'maxgold',
                             controller: viewModel.maxGoldController,

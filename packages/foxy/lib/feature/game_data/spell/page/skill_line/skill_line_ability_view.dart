@@ -180,7 +180,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '低等级上限',
+                label: '变绿技能等级',
                 child: FoxyNumberInput<int>(
                   placeholder: 'TrivialSkillLineRankLow',
                   controller: viewModel.trivialSkillLineRankLowController,
@@ -189,7 +189,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '高等级上限',
+                label: '变灰技能等级',
                 child: FoxyNumberInput<int>(
                   placeholder: 'TrivialSkillLineRankHigh',
                   controller: viewModel.trivialSkillLineRankHighController,

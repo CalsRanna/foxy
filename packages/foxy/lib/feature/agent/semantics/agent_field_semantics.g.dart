@@ -894,7 +894,7 @@ abstract final class AgentFieldSemantics {
         ),
       ),
       'rank': ColumnSemantics.enumValues(
-        label: '生物等级',
+        label: '稀有等级',
         values: {0: '普通', 1: '精英', 2: '稀有精英', 3: '世界BOSS', 4: '稀有', 5: '未知'},
       ),
       'skinloot': ColumnSemantics.reference(
@@ -1807,7 +1807,7 @@ abstract final class AgentFieldSemantics {
     },
     'foxy.dbc_item_extended_cost': {
       'ArenaBracket': ColumnSemantics.enumValues(
-        label: '最低竞技槽位',
+        label: '竞技场赛制',
         values: {0: '0 - 2v2 起', 1: '1 - 3v3 起', 2: '2 - 5v5'},
       ),
     },
@@ -2116,48 +2116,6 @@ abstract final class AgentFieldSemantics {
       'ExpansionID': ColumnSemantics.enumValues(
         label: '资料片',
         values: {0: '经典旧世', 1: '燃烧的远征', 2: '巫妖王之怒'},
-      ),
-    },
-    'foxy.dbc_quest_faction_reward': {
-      'Difficulty0': ColumnSemantics.reference(
-        label: '难度0阵营',
-        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
-      ),
-      'Difficulty1': ColumnSemantics.reference(
-        label: '难度1阵营',
-        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
-      ),
-      'Difficulty2': ColumnSemantics.reference(
-        label: '难度2阵营',
-        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
-      ),
-      'Difficulty3': ColumnSemantics.reference(
-        label: '难度3阵营',
-        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
-      ),
-      'Difficulty4': ColumnSemantics.reference(
-        label: '难度4阵营',
-        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
-      ),
-      'Difficulty5': ColumnSemantics.reference(
-        label: '难度5阵营',
-        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
-      ),
-      'Difficulty6': ColumnSemantics.reference(
-        label: '难度6阵营',
-        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
-      ),
-      'Difficulty7': ColumnSemantics.reference(
-        label: '难度7阵营',
-        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
-      ),
-      'Difficulty8': ColumnSemantics.reference(
-        label: '难度8阵营',
-        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
-      ),
-      'Difficulty9': ColumnSemantics.reference(
-        label: '难度9阵营',
-        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
       ),
     },
     'foxy.dbc_scaling_stat_distribution': {
@@ -3376,7 +3334,7 @@ abstract final class AgentFieldSemantics {
         values: {0: '无', 1: '沉默', 2: '平静'},
       ),
       'ProcTypeMask': ColumnSemantics.flags(
-        label: '触发类型掩码',
+        label: '触发标志',
         flags: [
           ColumnFlag(value: 1, label: '击杀目标(被杀)'),
           ColumnFlag(value: 2, label: '击杀目标(获得荣誉/经验)'),
@@ -4504,7 +4462,7 @@ abstract final class AgentFieldSemantics {
         },
       ),
       'ScalingStatValue': ColumnSemantics.flags(
-        label: '缩放值',
+        label: '缩放标志',
         flags: [
           ColumnFlag(value: 1, label: '肩部预算'),
           ColumnFlag(value: 2, label: '饰品预算'),
@@ -4783,196 +4741,100 @@ abstract final class AgentFieldSemantics {
         label: '广播文本7',
         reference: ColumnReference(table: 'broadcast_text', column: 'ID'),
       ),
-      'em0_0': ColumnSemantics.reference(
-        label: '表情0-0',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
       'em0_1': ColumnSemantics.reference(
         label: '表情0-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em0_2': ColumnSemantics.reference(
+      'em0_3': ColumnSemantics.reference(
         label: '表情0-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em0_3': ColumnSemantics.reference(
-        label: '表情0-3',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
-      'em0_4': ColumnSemantics.reference(
-        label: '表情0-4',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
       'em0_5': ColumnSemantics.reference(
-        label: '表情0-5',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
-      'em1_0': ColumnSemantics.reference(
-        label: '表情1-0',
+        label: '表情0-3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em1_1': ColumnSemantics.reference(
         label: '表情1-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em1_2': ColumnSemantics.reference(
+      'em1_3': ColumnSemantics.reference(
         label: '表情1-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em1_3': ColumnSemantics.reference(
-        label: '表情1-3',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
-      'em1_4': ColumnSemantics.reference(
-        label: '表情1-4',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
       'em1_5': ColumnSemantics.reference(
-        label: '表情1-5',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
-      'em2_0': ColumnSemantics.reference(
-        label: '表情2-0',
+        label: '表情1-3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em2_1': ColumnSemantics.reference(
         label: '表情2-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em2_2': ColumnSemantics.reference(
+      'em2_3': ColumnSemantics.reference(
         label: '表情2-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em2_3': ColumnSemantics.reference(
-        label: '表情2-3',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
-      'em2_4': ColumnSemantics.reference(
-        label: '表情2-4',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
       'em2_5': ColumnSemantics.reference(
-        label: '表情2-5',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
-      'em3_0': ColumnSemantics.reference(
-        label: '表情3-0',
+        label: '表情2-3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em3_1': ColumnSemantics.reference(
         label: '表情3-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em3_2': ColumnSemantics.reference(
+      'em3_3': ColumnSemantics.reference(
         label: '表情3-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em3_3': ColumnSemantics.reference(
-        label: '表情3-3',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
-      'em3_4': ColumnSemantics.reference(
-        label: '表情3-4',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
       'em3_5': ColumnSemantics.reference(
-        label: '表情3-5',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
-      'em4_0': ColumnSemantics.reference(
-        label: '表情4-0',
+        label: '表情3-3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em4_1': ColumnSemantics.reference(
         label: '表情4-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em4_2': ColumnSemantics.reference(
+      'em4_3': ColumnSemantics.reference(
         label: '表情4-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em4_3': ColumnSemantics.reference(
-        label: '表情4-3',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
-      'em4_4': ColumnSemantics.reference(
-        label: '表情4-4',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
       'em4_5': ColumnSemantics.reference(
-        label: '表情4-5',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
-      'em5_0': ColumnSemantics.reference(
-        label: '表情5-0',
+        label: '表情4-3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em5_1': ColumnSemantics.reference(
         label: '表情5-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em5_2': ColumnSemantics.reference(
+      'em5_3': ColumnSemantics.reference(
         label: '表情5-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em5_3': ColumnSemantics.reference(
-        label: '表情5-3',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
-      'em5_4': ColumnSemantics.reference(
-        label: '表情5-4',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
       'em5_5': ColumnSemantics.reference(
-        label: '表情5-5',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
-      'em6_0': ColumnSemantics.reference(
-        label: '表情6-0',
+        label: '表情5-3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em6_1': ColumnSemantics.reference(
         label: '表情6-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em6_2': ColumnSemantics.reference(
+      'em6_3': ColumnSemantics.reference(
         label: '表情6-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em6_3': ColumnSemantics.reference(
-        label: '表情6-3',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
-      'em6_4': ColumnSemantics.reference(
-        label: '表情6-4',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
       'em6_5': ColumnSemantics.reference(
-        label: '表情6-5',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
-      'em7_0': ColumnSemantics.reference(
-        label: '表情7-0',
+        label: '表情6-3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'em7_1': ColumnSemantics.reference(
         label: '表情7-1',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em7_2': ColumnSemantics.reference(
+      'em7_3': ColumnSemantics.reference(
         label: '表情7-2',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
-      'em7_3': ColumnSemantics.reference(
-        label: '表情7-3',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
-      'em7_4': ColumnSemantics.reference(
-        label: '表情7-4',
-        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
-      ),
       'em7_5': ColumnSemantics.reference(
-        label: '表情7-5',
+        label: '表情7-3',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
       'lang0': ColumnSemantics.enumValues(
@@ -5589,7 +5451,7 @@ abstract final class AgentFieldSemantics {
         values: {0: '0（自动完成）', 1: '1', 2: '2（默认）'},
       ),
       'RewardMoneyDifficulty': ColumnSemantics.enumValues(
-        label: '金币难度',
+        label: '金钱奖励难度',
         values: {
           0: '0',
           1: '1',

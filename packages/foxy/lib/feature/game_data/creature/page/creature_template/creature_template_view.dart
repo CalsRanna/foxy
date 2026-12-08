@@ -313,7 +313,7 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final baseVarianceInput = FoxyFormItem(
-      label: '近战伤害系数',
+      label: '近战伤害浮动',
       child: FoxyNumberInput<double>(
         controller: viewModel.baseVarianceController,
         placeholder: 'BaseVariance',
@@ -327,7 +327,7 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final rangeVarianceInput = FoxyFormItem(
-      label: '远程伤害系数',
+      label: '远程伤害浮动',
       child: FoxyNumberInput<double>(
         controller: viewModel.rangeVarianceController,
         placeholder: 'RangeVariance',

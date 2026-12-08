@@ -277,14 +277,14 @@ class SpellView extends StatelessWidget {
 
     // === Cooldown/recovery ===
     final startRecoveryCategoryInput = FoxyFormItem(
-      label: '冷却分类',
+      label: '公共冷却分类',
       child: FoxyNumberInput<int>(
         placeholder: 'StartRecoveryCategory',
         controller: vm.startRecoveryCategoryController,
       ),
     );
     final startRecoveryTimeInput = FoxyFormItem(
-      label: '冷却开始时间',
+      label: '公共冷却时间',
       child: FoxyNumberInput<int>(
         placeholder: 'StartRecoveryTime',
         controller: vm.startRecoveryTimeController,
@@ -561,11 +561,11 @@ class SpellView extends StatelessWidget {
 
     // === Procs ===
     final procTypeMaskInput = FoxyFormItem(
-      label: '触发类型掩码',
+      label: '触发标志',
       child: FoxyFlagPicker(
         controller: vm.procTypeMaskController,
         flags: SpellFlags.spellProcFlagsOptions,
-        title: '触发类型掩码',
+        title: '触发标志',
         placeholder: 'ProcTypeMask',
       ),
     );

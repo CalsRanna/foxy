@@ -46,14 +46,14 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
       ),
     );
     final rangedModRangeInput = FoxyFormItem(
-      label: '远程修正',
+      label: '远程射程修正',
       child: FoxyNumberInput<double>(
         placeholder: 'RangedModRange',
         controller: viewModel.rangedModRangeController,
       ),
     );
     final armorDamageModifierInput = FoxyFormItem(
-      label: '护甲修正',
+      label: '额外护甲',
       child: FoxyNumberInput<double>(
         placeholder: 'ArmorDamageModifier',
         controller: viewModel.armorDamageModifierController,
@@ -178,11 +178,11 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
       ),
     );
     final scalingStatValueInput = FoxyFormItem(
-      label: '缩放值',
+      label: '缩放标志',
       child: FoxyFlagPicker(
         controller: viewModel.scalingStatValueController,
         flags: ItemFlags.itemScalingStatValueOptions,
-        title: '缩放值',
+        title: '缩放标志',
         placeholder: 'ScalingStatValue',
       ),
     );
@@ -352,7 +352,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
       ),
     );
     final requiredDisenchantSkillInput = FoxyFormItem(
-      label: '分解技能',
+      label: '分解附魔等级',
       child: FoxyNumberInput<int>(
         placeholder: 'RequiredDisenchantSkill',
         controller: viewModel.requiredDisenchantSkillController,

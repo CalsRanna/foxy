@@ -451,7 +451,7 @@ class QuestTemplateView extends StatelessWidget {
         children: [
           Expanded(
             child: FoxyFormItem(
-              label: '需要击杀',
+              label: '需击杀玩家数',
               child: FoxyNumberInput<int>(
                 placeholder: 'RequiredPlayerKills',
                 controller: vm.requiredPlayerKillsController,

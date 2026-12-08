@@ -116,7 +116,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '面包屑任务',
+              label: '指引目标任务',
               child: FoxyEntityPicker(
                 delegate: QuestEntityPickerDelegates.questTemplate,
                 controller: vm.breadcrumbForQuestIdController,

@@ -75,14 +75,14 @@ class GameObjectTemplateView extends StatelessWidget {
                         ),
                         Expanded(
                           child: FoxyFormItem(
-                            label: '使用说明',
+                            label: '读条显示文本',
                             child: FoxyLocalePicker(
                               entry: savedEntry,
                               controller: viewModel.castBarCaptionController,
                               delegate:
                                   WorldLocalePickerDelegates.gameObjectCaption,
                               placeholder: 'castBarCaption',
-                              title: '使用说明',
+                              title: '读条显示文本',
                             ),
                           ),
                         ),

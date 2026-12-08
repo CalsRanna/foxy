@@ -83,13 +83,25 @@ class _ItemLootTemplateViewState extends State<ItemLootTemplateView>
               ),
             ),
             Expanded(
-              child: FoxyFormItem(
-                label: '掉落物品',
-                child: FoxyEntityPicker(
-                  delegate: ItemEntityPickerDelegates.itemTemplate,
-                  controller: viewModel.itemController,
-                  placeholder: 'Item',
-                ),
+              child: ValueListenableBuilder<TextEditingValue>(
+                valueListenable: viewModel.referenceController.controller,
+                builder: (_, value, _) {
+                  final hasReference =
+                      (int.tryParse(value.text.trim()) ?? 0) > 0;
+                  return FoxyFormItem(
+                    label: hasReference ? '引用行标识' : '掉落物品',
+                    child: hasReference
+                        ? FoxyNumberInput<int>(
+                            controller: viewModel.itemController,
+                            placeholder: 'Item',
+                          )
+                        : FoxyEntityPicker(
+                            delegate: ItemEntityPickerDelegates.itemTemplate,
+                            controller: viewModel.itemController,
+                            placeholder: 'Item',
+                          ),
+                  );
+                },
               ),
             ),
             Expanded(

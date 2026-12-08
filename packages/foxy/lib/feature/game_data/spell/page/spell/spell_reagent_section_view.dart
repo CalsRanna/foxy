@@ -174,7 +174,7 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final cumulativeAuraInput = FoxyFormItem(
-      label: '累积光环',
+      label: '最大叠加层数',
       child: FoxyNumberInput<int>(
         placeholder: 'CumulativeAura',
         controller: vm.cumulativeAuraController,
@@ -204,7 +204,7 @@ class SpellReagentSectionView extends StatelessWidget {
       ),
     );
     final modalNextSpellInput = FoxyFormItem(
-      label: '下个模态法术',
+      label: '后续关联法术',
       child: FoxyNumberInput<int>(
         placeholder: 'ModalNextSpell',
         controller: vm.modalNextSpellController,

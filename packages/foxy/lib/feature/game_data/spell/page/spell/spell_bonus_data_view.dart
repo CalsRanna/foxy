@@ -72,7 +72,7 @@ class _SpellBonusDataViewState extends State<SpellBonusDataView> {
                       children: [
                         Expanded(
                           child: FoxyFormItem(
-                            label: '法术强度',
+                            label: '直接法强系数',
                             child: FoxyNumberInput<double>(
                               controller: viewModel.directBonusController,
                               placeholder: 'direct_bonus',
@@ -81,7 +81,7 @@ class _SpellBonusDataViewState extends State<SpellBonusDataView> {
                         ),
                         Expanded(
                           child: FoxyFormItem(
-                            label: '法强（DOT）',
+                            label: 'DOT 法强系数',
                             child: FoxyNumberInput<double>(
                               controller: viewModel.dotBonusController,
                               placeholder: 'dot_bonus',
@@ -90,7 +90,7 @@ class _SpellBonusDataViewState extends State<SpellBonusDataView> {
                         ),
                         Expanded(
                           child: FoxyFormItem(
-                            label: '攻击强度',
+                            label: '直接攻强系数',
                             child: FoxyNumberInput<double>(
                               controller: viewModel.apBonusController,
                               placeholder: 'ap_bonus',
@@ -99,7 +99,7 @@ class _SpellBonusDataViewState extends State<SpellBonusDataView> {
                         ),
                         Expanded(
                           child: FoxyFormItem(
-                            label: '攻强（DOT）',
+                            label: 'DOT 攻强系数',
                             child: FoxyNumberInput<double>(
                               controller: viewModel.apDotBonusController,
                               placeholder: 'ap_dot_bonus',

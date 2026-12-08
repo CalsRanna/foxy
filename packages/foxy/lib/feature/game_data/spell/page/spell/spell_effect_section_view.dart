@@ -372,7 +372,7 @@ class SpellEffectSectionView extends StatelessWidget {
                 ),
                 Expanded(
                   child: FoxyFormItem(
-                    label: '连击点数',
+                    label: '每连击点加成',
                     child: FoxyNumberInput<double>(
                       placeholder: 'EffectPointsPerCombo$i',
                       controller: comboCtrl,
@@ -386,7 +386,7 @@ class SpellEffectSectionView extends StatelessWidget {
               children: [
                 Expanded(
                   child: FoxyFormItem(
-                    label: '物品类型',
+                    label: '制造物品',
                     child: FoxyEntityPicker(
                       delegate: ItemEntityPickerDelegates.itemTemplate,
                       controller: itemTypeCtrl,

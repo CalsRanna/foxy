@@ -51,7 +51,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '金币奖励',
+              label: '金钱奖励（铜）',
               child: FoxyNumberInput<int>(
                 placeholder: 'RewardMoney',
                 controller: vm.rewardMoneyController,
@@ -60,9 +60,9 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '金币难度',
+              label: '金钱奖励难度',
               child: FoxyEnumPicker<int>(
-                title: '金币难度',
+                title: '金钱奖励难度',
                 controller: vm.rewardMoneyDifficultyController,
                 options: QuestEnums.questRewardDifficultyOptions,
                 placeholder: 'RewardMoneyDifficulty',
@@ -105,7 +105,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '杀敌荣誉',
+              label: '荣誉倍率',
               child: FoxyNumberInput<double>(
                 placeholder: 'RewardKillHonor',
                 controller: vm.rewardKillHonorController,
@@ -386,7 +386,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '声望值 1',
+              label: '声望档位 1 (-9~9)',
               child: FoxyNumberInput<int>(
                 placeholder: 'RewardFactionValue1',
                 controller: vm.rewardFactionValue1Controller,
@@ -395,7 +395,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '声望覆盖 1',
+              label: '声望覆盖 1 (×100)',
               child: FoxyNumberInput<int>(
                 placeholder: 'RewardFactionOverride1',
                 controller: vm.rewardFactionOverride1Controller,
@@ -420,7 +420,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '声望值 2',
+              label: '声望档位 2 (-9~9)',
               child: FoxyNumberInput<int>(
                 placeholder: 'RewardFactionValue2',
                 controller: vm.rewardFactionValue2Controller,
@@ -429,7 +429,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '声望覆盖 2',
+              label: '声望覆盖 2 (×100)',
               child: FoxyNumberInput<int>(
                 placeholder: 'RewardFactionOverride2',
                 controller: vm.rewardFactionOverride2Controller,
@@ -454,7 +454,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '声望值 3',
+              label: '声望档位 3 (-9~9)',
               child: FoxyNumberInput<int>(
                 placeholder: 'RewardFactionValue3',
                 controller: vm.rewardFactionValue3Controller,
@@ -463,7 +463,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '声望覆盖 3',
+              label: '声望覆盖 3 (×100)',
               child: FoxyNumberInput<int>(
                 placeholder: 'RewardFactionOverride3',
                 controller: vm.rewardFactionOverride3Controller,
@@ -488,7 +488,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '声望值 4',
+              label: '声望档位 4 (-9~9)',
               child: FoxyNumberInput<int>(
                 placeholder: 'RewardFactionValue4',
                 controller: vm.rewardFactionValue4Controller,
@@ -497,7 +497,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '声望覆盖 4',
+              label: '声望覆盖 4 (×100)',
               child: FoxyNumberInput<int>(
                 placeholder: 'RewardFactionOverride4',
                 controller: vm.rewardFactionOverride4Controller,
@@ -522,7 +522,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '声望值 5',
+              label: '声望档位 5 (-9~9)',
               child: FoxyNumberInput<int>(
                 placeholder: 'RewardFactionValue5',
                 controller: vm.rewardFactionValue5Controller,
@@ -531,7 +531,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '声望覆盖 5',
+              label: '声望覆盖 5 (×100)',
               child: FoxyNumberInput<int>(
                 placeholder: 'RewardFactionOverride5',
                 controller: vm.rewardFactionOverride5Controller,
