@@ -24,6 +24,18 @@ class UpdateViewModel {
   final UpdateService _service;
 
   final SharedPreferencesUtil _preferences;
+
+  final Directory Function() _resolveAppDir;
+
+  final Future<void> Function(
+    String executable,
+    List<String> arguments, {
+    ProcessStartMode mode,
+  })
+  _startProcess;
+
+  final void Function(int code) _exitProcess;
+
   UpdateCancelToken _cancelToken = UpdateCancelToken();
 
   /// Currently installed version (format `1.0.0+628`, loaded from
@@ -53,9 +65,22 @@ class UpdateViewModel {
   /// restart).
   Directory? _payloadRoot;
 
-  UpdateViewModel({UpdateService? service, SharedPreferencesUtil? preferences})
-    : _service = service ?? UpdateService(),
-      _preferences = preferences ?? SharedPreferencesUtil.instance;
+  UpdateViewModel({
+    UpdateService? service,
+    SharedPreferencesUtil? preferences,
+    Directory Function()? resolveAppDir,
+    Future<void> Function(
+      String executable,
+      List<String> arguments, {
+      ProcessStartMode mode,
+    })?
+    startProcess,
+    void Function(int code)? exitProcess,
+  }) : _service = service ?? UpdateService(),
+       _preferences = preferences ?? SharedPreferencesUtil.instance,
+       _resolveAppDir = resolveAppDir ?? _defaultResolveAppDir,
+       _startProcess = startProcess ?? _defaultStartProcess,
+       _exitProcess = exitProcess ?? exit;
 
   /// Cancels an in-progress download.
   void cancelDownload() => _cancelToken.cancel();
@@ -86,7 +111,7 @@ class UpdateViewModel {
       downloadProgress.value = 0;
       _payloadRoot = await _service.prepareUpdate(
         update,
-        appDir: Directory.current,
+        appDir: _resolveAppDir(),
         onProgress: (fraction) => downloadProgress.value = fraction,
         cancelToken: _cancelToken,
       );
@@ -115,31 +140,44 @@ class UpdateViewModel {
     }
   }
 
-  /// Launches the update helper and exits the app; the helper completes
-  /// the file swap and restarts.
+  /// Launches the update helper detached and exits the app; the helper
+  /// completes the file swap and restarts.
   ///
-  /// When the helper is missing or fails to launch, writes
-  /// [errorMessage] and keeps the app running.
+  /// Prefers the newly extracted helper inside the staged payload so newly
+  /// added preserve rules and updater fixes take effect on the current update,
+  /// falling back to the installed helper in the app directory. When neither
+  /// exists or launching fails, writes [errorMessage] and keeps the app open.
   Future<void> restartToApply() async {
-    final appDir = Directory.current;
-    final updaterExe = File(p.join(appDir.path, UpdateSwapper.updaterExeName));
+    final appDir = _resolveAppDir();
+    final updateDir =
+        _payloadRoot?.path ?? p.join(appDir.path, UpdateSwapper.tempDirName);
+    final stagedUpdater = File(p.join(updateDir, UpdateSwapper.updaterExeName));
+    final installedUpdater = File(
+      p.join(appDir.path, UpdateSwapper.updaterExeName),
+    );
+    final updaterExe = await stagedUpdater.exists()
+        ? stagedUpdater
+        : installedUpdater;
     if (!await updaterExe.exists()) {
       errorMessage.value = '更新程序文件缺失，请重新下载完整版本';
-      LoggerUtil.instance.e('Update helper is missing: ${updaterExe.path}');
+      LoggerUtil.instance.e(
+        'Update helper is missing: ${stagedUpdater.path} and '
+        '${installedUpdater.path}',
+      );
       return;
     }
     try {
-      await Process.start(updaterExe.path, [
+      await _startProcess(updaterExe.path, [
         '--app-dir',
         appDir.path,
         '--update-dir',
-        _payloadRoot?.path ?? p.join(appDir.path, UpdateSwapper.tempDirName),
+        updateDir,
         '--wait-pid',
         '$pid',
         '--app-exe',
         UpdateSwapper.appExeName,
-      ]);
-      exit(0);
+      ], mode: ProcessStartMode.detached);
+      _exitProcess(0);
     } catch (error) {
       errorMessage.value = '启动更新程序失败，请重试';
       LoggerUtil.instance.e('Failed to launch update helper: $error');
@@ -174,5 +212,15 @@ class UpdateViewModel {
     } finally {
       checking.value = false;
     }
+  }
+
+  static Directory _defaultResolveAppDir() => Directory.current;
+
+  static Future<void> _defaultStartProcess(
+    String executable,
+    List<String> arguments, {
+    ProcessStartMode mode = ProcessStartMode.normal,
+  }) async {
+    await Process.start(executable, arguments, mode: mode);
   }
 }

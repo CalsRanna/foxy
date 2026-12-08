@@ -5,16 +5,17 @@
 ///
 /// Execution flow:
 /// 1. If not already under `%TEMP%`, self-copy to `%TEMP%` and restart
-///    with the same arguments; the old instance exits (so the running
-///    binary is never replaced in place);
+///    detached with `--wait-updater-pid <pid>`; the old instance exits
+///    immediately (so the running binary is never locked during replacement);
 /// 2. Clean up historical helper copies under `%TEMP%`;
-/// 3. Poll-wait for the main process to exit (`--wait-pid`, up to 10
-///    minutes; on timeout, skip the swap and restart the app directly);
+/// 3. Poll-wait for the main process (`--wait-pid`, up to 10 minutes; on
+///    timeout, skip the swap and restart the app directly) and the launcher
+///    updater (`--wait-updater-pid`, up to 30 seconds) to exit;
 /// 4. Use [UpdateSwapper.applyUpdate] to mirror the new version onto the
 ///    app directory, retaining the paths in [UpdateSwapper.preservedRelPaths];
 /// 5. Delete the update temp directory;
-/// 6. Restart the main program with the app directory as its working
-///    directory.
+/// 6. Restart the main program detached with the app directory as its working
+///    directory so the helper exits immediately.
 ///
 /// Diagnostic logs throughout are written to `%TEMP%\foxy_updater.log`
 /// (English).
@@ -37,43 +38,83 @@ abstract final class UpdaterMain {
   /// Cap on waiting for the main process to exit.
   static const waitTimeout = Duration(minutes: 10);
 
-  static Future<void> run(List<String> args) async {
+  /// Cap on waiting for the launcher updater process to exit.
+  static const launcherWaitTimeout = Duration(seconds: 30);
+
+  static Future<void> run(
+    List<String> args, {
+    String? resolvedExecutable,
+    Directory? tempDir,
+    int? currentPid,
+    String? logPath,
+    Future<void> Function(
+      String executable,
+      List<String> arguments, {
+      String? workingDirectory,
+      ProcessStartMode mode,
+    })?
+    startProcess,
+    Future<bool> Function(int pid, Duration timeout)? waitForProcessExit,
+    void Function(int code)? exitProcess,
+  }) async {
     final options = _parseArgs(args);
-    final log = _Logger(updaterLogPath);
+    final log = _Logger(logPath ?? updaterLogPath);
+    final executable = resolvedExecutable ?? Platform.resolvedExecutable;
+    final workTempDir = tempDir ?? Directory.systemTemp;
+    final activePid = currentPid ?? pid;
+    final launcher = startProcess ?? _defaultStartProcess;
+    final waitExit = waitForProcessExit ?? _waitForProcessExit;
+    final terminate = exitProcess ?? exit;
 
     final appDir = options['--app-dir'];
     final updateDir = options['--update-dir'];
     final waitPid = int.tryParse(options['--wait-pid'] ?? '');
+    final waitUpdaterPid = int.tryParse(options['--wait-updater-pid'] ?? '');
     final appExe = options['--app-exe'] ?? UpdateSwapper.appExeName;
     if (appDir == null || updateDir == null || waitPid == null) {
       log.e(
         'Usage: foxy_updater --app-dir <dir> --update-dir <dir> '
-        '--wait-pid <pid> [--app-exe <name>]',
+        '--wait-pid <pid> [--app-exe <name>] [--wait-updater-pid <pid>]',
       );
-      exit(2);
+      terminate(2);
+      return;
     }
 
-    // 1. Self-copy to %TEMP% and restart, avoiding replacement of the
-    //    running binary.
-    final tempDir = Directory.systemTemp;
-    if (!_isInDir(Platform.resolvedExecutable, tempDir.path)) {
-      final copyPath = p.join(tempDir.path, 'foxy_updater_$pid.exe');
+    // 1. Self-copy to %TEMP% and restart detached so this process exits
+    //    immediately and does not lock its own binary during the swap.
+    if (!_isInDir(executable, workTempDir.path)) {
+      final copyPath = p.join(workTempDir.path, 'foxy_updater_$activePid.exe');
       log.i('Self-copy to $copyPath');
-      await File(Platform.resolvedExecutable).copy(copyPath);
-      await Process.start(copyPath, args);
+      await File(executable).copy(copyPath);
+      await launcher(copyPath, [
+        ...args,
+        '--wait-updater-pid',
+        '$activePid',
+      ], mode: ProcessStartMode.detached);
       return;
     }
 
     // 2. Clean up historical copies (keeping itself).
-    await _cleanupStaleCopies(log);
+    await _cleanupStaleCopies(log, workTempDir, executable);
 
-    // 3. Wait for the main process to exit.
+    // 3. Wait for the main process and launcher updater to exit.
     log.i('Waiting for main process (pid=$waitPid) to exit');
-    final exited = await _waitForProcessExit(waitPid, waitTimeout);
+    final exited = await waitExit(waitPid, waitTimeout);
     if (!exited) {
       log.e('Timed out waiting for main process; skipping swap');
-      await _relaunchApp(log, appDir, appExe);
-      exit(3);
+      await _relaunchApp(log, appDir, appExe, launcher);
+      terminate(3);
+      return;
+    }
+    if (waitUpdaterPid != null) {
+      log.i('Waiting for launcher updater (pid=$waitUpdaterPid) to exit');
+      final launcherExited = await waitExit(
+        waitUpdaterPid,
+        launcherWaitTimeout,
+      );
+      if (!launcherExited) {
+        log.e('Timed out waiting for launcher updater; continuing swap');
+      }
     }
 
     // 4. Mirror-replace.
@@ -97,21 +138,26 @@ abstract final class UpdaterMain {
       log,
     );
 
-    // 6. Restart the main program.
-    await _relaunchApp(log, appDir, appExe);
+    // 6. Restart the main program detached so the helper exits immediately.
+    await _relaunchApp(log, appDir, appExe, launcher);
     log.i('Updater finished');
   }
 
-  /// Cleans up historical `foxy_updater_*.exe` copies under `%TEMP%`
-  /// (keeping itself).
-  static Future<void> _cleanupStaleCopies(_Logger log) async {
-    final current = Platform.resolvedExecutable;
+  /// Cleans up historical `foxy_updater_*.exe` copies under [tempDir]
+  /// (keeping [currentExecutable]).
+  static Future<void> _cleanupStaleCopies(
+    _Logger log,
+    Directory tempDir,
+    String currentExecutable,
+  ) async {
+    final current = p.normalize(currentExecutable).toLowerCase();
     try {
-      final entities = await Directory.systemTemp.list().toList();
+      final entities = await tempDir.list().toList();
       for (final entity in entities) {
         if (entity is! File) continue;
         final name = p.basename(entity.path);
-        if (name.startsWith('foxy_updater_') && entity.path != current) {
+        final entityPath = p.normalize(entity.path).toLowerCase();
+        if (name.startsWith('foxy_updater_') && entityPath != current) {
           try {
             await entity.delete();
             log.i('Cleaned up stale copy $name');
@@ -123,6 +169,20 @@ abstract final class UpdaterMain {
     } catch (error) {
       log.e('Failed to list temp dir: $error');
     }
+  }
+
+  static Future<void> _defaultStartProcess(
+    String executable,
+    List<String> arguments, {
+    String? workingDirectory,
+    ProcessStartMode mode = ProcessStartMode.normal,
+  }) async {
+    await Process.start(
+      executable,
+      arguments,
+      workingDirectory: workingDirectory,
+      mode: mode,
+    );
   }
 
   /// Deletes a directory (3 retries, 300ms apart).
@@ -161,17 +221,29 @@ abstract final class UpdaterMain {
     return options;
   }
 
-  /// Restarts the main program with the app directory as its working
+  /// Restarts the main program detached with the app directory as its working
   /// directory.
   static Future<void> _relaunchApp(
     _Logger log,
     String appDir,
     String appExe,
+    Future<void> Function(
+      String executable,
+      List<String> arguments, {
+      String? workingDirectory,
+      ProcessStartMode mode,
+    })
+    startProcess,
   ) async {
     final exePath = p.join(appDir, appExe);
     log.i('Relaunching $exePath');
     try {
-      await Process.start(exePath, const [], workingDirectory: appDir);
+      await startProcess(
+        exePath,
+        const [],
+        workingDirectory: appDir,
+        mode: ProcessStartMode.detached,
+      );
     } catch (error) {
       log.e('Failed to relaunch $exePath: $error');
     }

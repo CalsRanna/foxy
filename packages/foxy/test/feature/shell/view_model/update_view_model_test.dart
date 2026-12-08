@@ -199,16 +199,144 @@ void main() {
     test(
       'A missing helper sets errorMessage and keeps the application open',
       () async {
+        final tempAppDir = Directory.systemTemp.createTempSync('foxy_vm_test_');
+        addTearDown(() => tempAppDir.deleteSync(recursive: true));
+        int? exitCode;
         final service = _StubUpdateService(
           onCheck: () async => UpdateAvailable(_update()),
         );
-        final vm = UpdateViewModel(service: service);
+        final vm = UpdateViewModel(
+          service: service,
+          resolveAppDir: () => tempAppDir,
+          exitProcess: (code) => exitCode = code,
+        );
         await vm.checkManually();
         await vm.downloadAndPrepare();
 
         await vm.restartToApply();
-        // The test working directory (repo root) has no foxy_updater.exe.
         expect(vm.errorMessage.value, '更新程序文件缺失，请重新下载完整版本');
+        expect(exitCode, isNull);
+      },
+    );
+
+    test('Prefers the staged updater in payload over the installed copy and launches detached', () async {
+      final tempAppDir = Directory.systemTemp.createTempSync('foxy_vm_test_');
+      addTearDown(() => tempAppDir.deleteSync(recursive: true));
+      File(p.join(tempAppDir.path, UpdateSwapper.updaterExeName))
+          .writeAsStringSync('old-updater');
+
+      String? startedExe;
+      List<String>? startedArgs;
+      ProcessStartMode? startedMode;
+      int? exitCode;
+
+      final service = _StubUpdateService(
+        onCheck: () async => UpdateAvailable(_update()),
+        includeStagedUpdater: true,
+      );
+      final vm = UpdateViewModel(
+        service: service,
+        resolveAppDir: () => tempAppDir,
+        startProcess: (exe, args, {mode = ProcessStartMode.normal}) async {
+          startedExe = exe;
+          startedArgs = args;
+          startedMode = mode;
+        },
+        exitProcess: (code) => exitCode = code,
+      );
+      await vm.checkManually();
+      await vm.downloadAndPrepare();
+
+      await vm.restartToApply();
+
+      final expectedUpdateDir = p.join(
+        tempAppDir.path,
+        UpdateSwapper.tempDirName,
+      );
+      expect(
+        startedExe,
+        p.join(expectedUpdateDir, UpdateSwapper.updaterExeName),
+      );
+      expect(startedMode, ProcessStartMode.detached);
+      expect(
+        startedArgs,
+        containsAllInOrder([
+          '--app-dir',
+          tempAppDir.path,
+          '--update-dir',
+          expectedUpdateDir,
+          '--wait-pid',
+          '$pid',
+          '--app-exe',
+          UpdateSwapper.appExeName,
+        ]),
+      );
+      expect(exitCode, 0);
+      expect(vm.errorMessage.value, isNull);
+    });
+
+    test(
+      'Falls back to the installed updater when the staged payload has none',
+      () async {
+        final tempAppDir = Directory.systemTemp.createTempSync('foxy_vm_test_');
+        addTearDown(() => tempAppDir.deleteSync(recursive: true));
+        final installedUpdater = File(
+          p.join(tempAppDir.path, UpdateSwapper.updaterExeName),
+        )..writeAsStringSync('installed-updater');
+
+        String? startedExe;
+        ProcessStartMode? startedMode;
+        int? exitCode;
+
+        final service = _StubUpdateService(
+          onCheck: () async => UpdateAvailable(_update()),
+        );
+        final vm = UpdateViewModel(
+          service: service,
+          resolveAppDir: () => tempAppDir,
+          startProcess: (exe, args, {mode = ProcessStartMode.normal}) async {
+            startedExe = exe;
+            startedMode = mode;
+          },
+          exitProcess: (code) => exitCode = code,
+        );
+        await vm.checkManually();
+        await vm.downloadAndPrepare();
+
+        await vm.restartToApply();
+
+        expect(startedExe, installedUpdater.path);
+        expect(startedMode, ProcessStartMode.detached);
+        expect(exitCode, 0);
+      },
+    );
+
+    test(
+      'A launch failure sets errorMessage and keeps the application open',
+      () async {
+        final tempAppDir = Directory.systemTemp.createTempSync('foxy_vm_test_');
+        addTearDown(() => tempAppDir.deleteSync(recursive: true));
+        int? exitCode;
+
+        final service = _StubUpdateService(
+          onCheck: () async => UpdateAvailable(_update()),
+          includeStagedUpdater: true,
+        );
+        final vm = UpdateViewModel(
+          service: service,
+          resolveAppDir: () => tempAppDir,
+          startProcess: (exe, args, {mode = ProcessStartMode.normal}) async {
+            throw const ProcessException('foxy_updater.exe', [], 'failed');
+          },
+          exitProcess: (code) => exitCode = code,
+        );
+        await vm.checkManually();
+        await vm.downloadAndPrepare();
+
+        await vm.restartToApply();
+
+        expect(vm.errorMessage.value, '启动更新程序失败，请重试');
+        expect(exitCode, isNull);
       },
     );
   });
@@ -275,7 +403,12 @@ class _StubUpdateService extends UpdateService {
 
   int checkCalls = 0;
   final bool prepareShouldFail;
-  _StubUpdateService({this.onCheck, this.prepareShouldFail = false});
+  final bool includeStagedUpdater;
+  _StubUpdateService({
+    this.onCheck,
+    this.prepareShouldFail = false,
+    this.includeStagedUpdater = false,
+  });
 
   @override
   Future<UpdateCheckResult> checkForUpdates({
@@ -310,6 +443,10 @@ class _StubUpdateService extends UpdateService {
     }
     final dir = Directory(p.join(appDir.path, UpdateSwapper.tempDirName))
       ..createSync(recursive: true);
+    if (includeStagedUpdater) {
+      File(p.join(dir.path, UpdateSwapper.updaterExeName))
+          .writeAsStringSync('new-updater');
+    }
     return dir;
   }
 }
