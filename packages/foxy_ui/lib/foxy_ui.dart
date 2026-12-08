@@ -13,7 +13,6 @@ export 'package:foxy_ui/src/layout/foxy_tab.dart';
 export 'package:foxy_ui/src/menu/foxy_context_menu.dart';
 export 'package:foxy_ui/src/table/foxy_data_table.dart';
 export 'package:foxy_ui/src/table/foxy_pagination.dart';
-export 'package:foxy_ui/src/table/foxy_shared_warning_banner.dart';
 export 'package:foxy_ui/src/table/foxy_table_layout_util.dart';
 export 'package:foxy_ui/src/table/foxy_table_section.dart';
 export 'package:foxy_ui/src/theme/foxy_color_scheme.dart';

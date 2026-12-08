@@ -36,26 +36,7 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
 
   @override
   Widget build(BuildContext context) {
-    return SignalBuilder(
-      builder: (_) {
-        final sharedCount = viewModel.sharedOwnerCount.value;
-        if (sharedCount <= 1) return _buildContent(context);
-        return Column(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            FoxySharedWarningBanner(
-              message: FoxySharedWarningBanner.sharedLootMessage(
-                lootId: widget.linkKey,
-                ownerCount: sharedCount,
-                lootLabel: '物品掉落',
-                ownerLabel: '游戏对象',
-              ),
-            ),
-            Expanded(child: _buildContent(context)),
-          ],
-        );
-      },
-    );
+    return SignalBuilder(builder: _buildContent);
   }
 
   @override

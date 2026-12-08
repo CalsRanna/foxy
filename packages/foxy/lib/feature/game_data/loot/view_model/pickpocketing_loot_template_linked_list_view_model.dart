@@ -14,24 +14,4 @@ part 'pickpocketing_loot_template_linked_list_view_model.g.dart';
 class PickpocketingLootTemplateLinkedListViewModel
     with
         FieldControllerMixin,
-        _PickpocketingLootTemplateLinkedListViewModelMixin {
-  final sharedOwnerCount = signal(0);
-  int _sharedCountToken = 0;
-
-  @override
-  Future<void> setLinkKey(int linkKey) async {
-    await super.setLinkKey(linkKey);
-    await _refreshSharedOwnerCount(linkKey);
-  }
-
-  Future<void> _refreshSharedOwnerCount(int lootId) async {
-    final token = ++_sharedCountToken;
-    try {
-      final count = await _repository.countSharedOwners(lootId);
-      if (token != _sharedCountToken || isDisposed) return;
-      sharedOwnerCount.value = count;
-    } catch (_) {
-      // Warning banner is best-effort; do not block editing on failure.
-    }
-  }
-}
+        _PickpocketingLootTemplateLinkedListViewModelMixin {}

@@ -51,11 +51,6 @@ class SkinningLootTemplateRepository
     return builder.count();
   }
 
-  Future<int> countSharedOwners(int lootId) {
-    if (lootId <= 0) return Future.value(0);
-    return laconic.table('creature_template').where('skinloot', lootId).count();
-  }
-
   @override
   Future<int> countSkinningLootTemplates(int entry) {
     return laconic.table(_table).where('Entry', entry).count();

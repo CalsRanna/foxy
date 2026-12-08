@@ -38,26 +38,7 @@ class _PickpocketingLootTemplateViewState
 
   @override
   Widget build(BuildContext context) {
-    return SignalBuilder(
-      builder: (context) {
-        final sharedCount = viewModel.sharedOwnerCount.value;
-        if (sharedCount <= 1) return _buildTable();
-        return Column(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            FoxySharedWarningBanner(
-              message: FoxySharedWarningBanner.sharedLootMessage(
-                lootId: widget.linkKey,
-                ownerCount: sharedCount,
-                lootLabel: '偷窃掉落',
-                ownerLabel: '生物',
-              ),
-            ),
-            Expanded(child: _buildTable()),
-          ],
-        );
-      },
-    );
+    return SignalBuilder(builder: (context) => _buildTable());
   }
 
   @override

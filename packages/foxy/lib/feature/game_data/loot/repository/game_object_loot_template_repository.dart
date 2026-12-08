@@ -56,15 +56,6 @@ class GameObjectLootTemplateRepository
     return builder.count();
   }
 
-  Future<int> countSharedOwners(int lootId) {
-    if (lootId <= 0) return Future.value(0);
-    return laconic
-        .table('gameobject_template')
-        .whereIn('type', [3, 25])
-        .where('Data1', lootId)
-        .count();
-  }
-
   @override
   Future<GameObjectLootTemplateEntity> createGameObjectLootTemplate(
     int entry,

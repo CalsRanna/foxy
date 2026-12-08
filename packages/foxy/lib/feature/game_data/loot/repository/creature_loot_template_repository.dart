@@ -56,11 +56,6 @@ class CreatureLootTemplateRepository
     return builder.count();
   }
 
-  Future<int> countSharedOwners(int lootId) {
-    if (lootId <= 0) return Future.value(0);
-    return laconic.table('creature_template').where('lootid', lootId).count();
-  }
-
   @override
   Future<CreatureLootTemplateEntity> createCreatureLootTemplate(
     int entry,

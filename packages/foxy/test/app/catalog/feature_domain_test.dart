@@ -8,7 +8,6 @@ import 'package:foxy/feature/game_data/quest/model/entity_quest_relation.dart';
 import 'package:foxy/feature/game_data/world/page/area_table/area_table_detail_page.dart';
 import 'package:foxy/feature/game_data/world/page/dbc_faction/dbc_faction_detail_page.dart';
 import 'package:foxy/feature/shell/view_model/more_read_view_model.dart';
-import 'package:foxy_ui/foxy_ui.dart';
 
 void main() {
   final timestamp = DateTime(2026);
@@ -96,18 +95,6 @@ void main() {
       await viewModel.refresh();
       expect(viewModel.selectedCategory.value, isNull);
       expect(viewModel.filteredModules.value, hasLength(3));
-    },
-  );
-
-  test(
-    'FoxySharedWarningBanner.isSharedBitmask detects zero and multi-bit masks',
-    () {
-      expect(FoxySharedWarningBanner.isSharedBitmask(0), isTrue);
-      expect(FoxySharedWarningBanner.isSharedBitmask(1), isFalse);
-      expect(FoxySharedWarningBanner.isSharedBitmask(2), isFalse);
-      expect(FoxySharedWarningBanner.isSharedBitmask(16), isFalse);
-      expect(FoxySharedWarningBanner.isSharedBitmask(3), isTrue);
-      expect(FoxySharedWarningBanner.isSharedBitmask(1791), isTrue);
     },
   );
 
