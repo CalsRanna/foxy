@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'scaling_stat_distribution_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 class ScalingStatDistributionRepository
     with RepositoryMixin, _ScalingStatDistributionRepositoryMixin {
   @override

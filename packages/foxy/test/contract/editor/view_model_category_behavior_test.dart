@@ -43,8 +43,8 @@ void main() {
       viewModel.sourceEntryController.init('42');
       await viewModel.search();
 
-      expect(repository.listFilter?.sourceTypeOrReferenceId, '17');
-      expect(repository.countFilter?.sourceEntry, '42');
+      expect(repository.listFilter?.sourceTypeOrReferenceId, 17);
+      expect(repository.countFilter?.sourceEntry, 42);
       expect(viewModel.loading.value, isFalse);
 
       final first = viewModel.destroy(_conditionKey);

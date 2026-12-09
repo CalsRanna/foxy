@@ -192,13 +192,25 @@ mixin _DbcFactionTemplateRepositoryMixin on RepositoryMixin {
   ) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {
-      builder = builder.where('`ID`', filter.id);
+      builder = builder.where(
+        '`ID`',
+        '%${ParseUtil.escapeLike(filter.id)}%',
+        comparator: 'like',
+      );
     }
     if (filter.faction.isNotEmpty) {
-      builder = builder.where('`Faction`', filter.faction);
+      builder = builder.where(
+        '`Faction`',
+        '%${ParseUtil.escapeLike(filter.faction)}%',
+        comparator: 'like',
+      );
     }
     if (filter.name.isNotEmpty) {
-      builder = builder.where('`Name_lang_zhCN`', filter.name);
+      builder = builder.where(
+        '`Name_lang_zhCN`',
+        '%${ParseUtil.escapeLike(filter.name)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

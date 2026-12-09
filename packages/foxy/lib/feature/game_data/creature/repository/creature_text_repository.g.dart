@@ -193,13 +193,25 @@ mixin _CreatureTextRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, CreatureTextFilter? filter) {
     if (filter == null) return builder;
     if (filter.creatureId.isNotEmpty) {
-      builder = builder.where('`ct`.`CreatureID`', filter.creatureId);
+      builder = builder.where(
+        '`ct`.`CreatureID`',
+        '%${ParseUtil.escapeLike(filter.creatureId)}%',
+        comparator: 'like',
+      );
     }
     if (filter.text.isNotEmpty) {
-      builder = builder.where('`ct`.`Text`', filter.text);
+      builder = builder.where(
+        '`ct`.`Text`',
+        '%${ParseUtil.escapeLike(filter.text)}%',
+        comparator: 'like',
+      );
     }
     if (filter.comment.isNotEmpty) {
-      builder = builder.where('`ct`.`comment`', filter.comment);
+      builder = builder.where(
+        '`ct`.`comment`',
+        '%${ParseUtil.escapeLike(filter.comment)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

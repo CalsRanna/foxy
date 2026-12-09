@@ -3,15 +3,15 @@
 part of 'quest_faction_reward_repository.dart';
 
 final class QuestFactionRewardFilter {
-  final String id;
+  final int id;
 
-  const QuestFactionRewardFilter({this.id = ''});
+  const QuestFactionRewardFilter({this.id = 0});
 
   factory QuestFactionRewardFilter.fromJson(Map<String, dynamic> json) {
-    return QuestFactionRewardFilter(id: json['id']?.toString() ?? '');
+    return QuestFactionRewardFilter(id: (json['id'] as num?)?.toInt() ?? 0);
   }
 
-  QuestFactionRewardFilter copyWith({String? id}) {
+  QuestFactionRewardFilter copyWith({int? id}) {
     return QuestFactionRewardFilter(id: id ?? this.id);
   }
 
@@ -178,7 +178,7 @@ mixin _QuestFactionRewardRepositoryMixin on RepositoryMixin {
     QuestFactionRewardFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
+    if (filter.id != 0) {
       builder = builder.where('`ID`', filter.id);
     }
     return builder;

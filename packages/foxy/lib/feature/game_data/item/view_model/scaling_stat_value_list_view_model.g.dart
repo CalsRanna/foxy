@@ -93,8 +93,8 @@ mixin _ScalingStatValueListViewModelMixin
 
   ScalingStatValueFilter _collectFilter() {
     return ScalingStatValueFilter(
-      id: idController.collect(),
-      charlevel: charlevelController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
+      charlevel: int.tryParse(charlevelController.collect()) ?? 0,
     );
   }
 

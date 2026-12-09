@@ -3,19 +3,19 @@
 part of 'player_create_info_repository.dart';
 
 final class PlayerCreateInfoFilter {
-  final String race;
-  final String class_;
+  final int race;
+  final int class_;
 
-  const PlayerCreateInfoFilter({this.race = '', this.class_ = ''});
+  const PlayerCreateInfoFilter({this.race = 0, this.class_ = 0});
 
   factory PlayerCreateInfoFilter.fromJson(Map<String, dynamic> json) {
     return PlayerCreateInfoFilter(
-      race: json['race']?.toString() ?? '',
-      class_: json['class_']?.toString() ?? '',
+      race: (json['race'] as num?)?.toInt() ?? 0,
+      class_: (json['class_'] as num?)?.toInt() ?? 0,
     );
   }
 
-  PlayerCreateInfoFilter copyWith({String? race, String? class_}) {
+  PlayerCreateInfoFilter copyWith({int? race, int? class_}) {
     return PlayerCreateInfoFilter(
       race: race ?? this.race,
       class_: class_ ?? this.class_,
@@ -155,10 +155,10 @@ mixin _PlayerCreateInfoRepositoryMixin on RepositoryMixin {
     PlayerCreateInfoFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.race.isNotEmpty) {
+    if (filter.race != 0) {
       builder = builder.where('`race`', filter.race);
     }
-    if (filter.class_.isNotEmpty) {
+    if (filter.class_ != 0) {
       builder = builder.where('`class`', filter.class_);
     }
     return builder;

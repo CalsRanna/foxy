@@ -166,10 +166,18 @@ mixin _QuestInfoRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, QuestInfoFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {
-      builder = builder.where('`ID`', filter.id);
+      builder = builder.where(
+        '`ID`',
+        '%${ParseUtil.escapeLike(filter.id)}%',
+        comparator: 'like',
+      );
     }
     if (filter.name.isNotEmpty) {
-      builder = builder.where('`InfoName_lang_zhCN`', filter.name);
+      builder = builder.where(
+        '`InfoName_lang_zhCN`',
+        '%${ParseUtil.escapeLike(filter.name)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

@@ -151,10 +151,18 @@ mixin _TalentRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, TalentFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {
-      builder = builder.where('`ID`', filter.id);
+      builder = builder.where(
+        '`ID`',
+        '%${ParseUtil.escapeLike(filter.id)}%',
+        comparator: 'like',
+      );
     }
     if (filter.spell.isNotEmpty) {
-      builder = builder.where('`SpellRank0`', filter.spell);
+      builder = builder.where(
+        '`SpellRank0`',
+        '%${ParseUtil.escapeLike(filter.spell)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

@@ -89,7 +89,9 @@ mixin _ScalingStatDistributionListViewModelMixin
   }
 
   ScalingStatDistributionFilter _collectFilter() {
-    return ScalingStatDistributionFilter(id: idController.collect());
+    return ScalingStatDistributionFilter(
+      id: int.tryParse(idController.collect()) ?? 0,
+    );
   }
 
   /// Fires the activity-log event after a write; persistence is handled by

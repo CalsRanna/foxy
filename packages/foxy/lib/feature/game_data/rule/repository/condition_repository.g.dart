@@ -3,26 +3,23 @@
 part of 'condition_repository.dart';
 
 final class ConditionFilter {
-  final String sourceTypeOrReferenceId;
-  final String sourceEntry;
+  final int sourceTypeOrReferenceId;
+  final int sourceEntry;
 
   const ConditionFilter({
-    this.sourceTypeOrReferenceId = '',
-    this.sourceEntry = '',
+    this.sourceTypeOrReferenceId = 0,
+    this.sourceEntry = 0,
   });
 
   factory ConditionFilter.fromJson(Map<String, dynamic> json) {
     return ConditionFilter(
       sourceTypeOrReferenceId:
-          json['sourceTypeOrReferenceId']?.toString() ?? '',
-      sourceEntry: json['sourceEntry']?.toString() ?? '',
+          (json['sourceTypeOrReferenceId'] as num?)?.toInt() ?? 0,
+      sourceEntry: (json['sourceEntry'] as num?)?.toInt() ?? 0,
     );
   }
 
-  ConditionFilter copyWith({
-    String? sourceTypeOrReferenceId,
-    String? sourceEntry,
-  }) {
+  ConditionFilter copyWith({int? sourceTypeOrReferenceId, int? sourceEntry}) {
     return ConditionFilter(
       sourceTypeOrReferenceId:
           sourceTypeOrReferenceId ?? this.sourceTypeOrReferenceId,
@@ -204,13 +201,13 @@ mixin _ConditionRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, ConditionFilter? filter) {
     if (filter == null) return builder;
-    if (filter.sourceTypeOrReferenceId.isNotEmpty) {
+    if (filter.sourceTypeOrReferenceId != 0) {
       builder = builder.where(
         '`SourceTypeOrReferenceId`',
         filter.sourceTypeOrReferenceId,
       );
     }
-    if (filter.sourceEntry.isNotEmpty) {
+    if (filter.sourceEntry != 0) {
       builder = builder.where('`SourceEntry`', filter.sourceEntry);
     }
     return builder;

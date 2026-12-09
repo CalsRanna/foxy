@@ -169,10 +169,18 @@ mixin _ItemEnchantmentTemplateRepositoryMixin on RepositoryMixin {
   ) {
     if (filter == null) return builder;
     if (filter.entry.isNotEmpty) {
-      builder = builder.where('`entry`', filter.entry);
+      builder = builder.where(
+        '`entry`',
+        '%${ParseUtil.escapeLike(filter.entry)}%',
+        comparator: 'like',
+      );
     }
     if (filter.ench.isNotEmpty) {
-      builder = builder.where('`ench`', filter.ench);
+      builder = builder.where(
+        '`ench`',
+        '%${ParseUtil.escapeLike(filter.ench)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

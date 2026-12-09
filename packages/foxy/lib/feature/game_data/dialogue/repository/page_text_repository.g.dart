@@ -151,10 +151,18 @@ mixin _PageTextRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, PageTextFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {
-      builder = builder.where('`ID`', filter.id);
+      builder = builder.where(
+        '`ID`',
+        '%${ParseUtil.escapeLike(filter.id)}%',
+        comparator: 'like',
+      );
     }
     if (filter.text.isNotEmpty) {
-      builder = builder.where('`Text`', filter.text);
+      builder = builder.where(
+        '`Text`',
+        '%${ParseUtil.escapeLike(filter.text)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

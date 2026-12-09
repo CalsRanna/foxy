@@ -89,7 +89,9 @@ mixin _QuestFactionRewardListViewModelMixin
   }
 
   QuestFactionRewardFilter _collectFilter() {
-    return QuestFactionRewardFilter(id: idController.collect());
+    return QuestFactionRewardFilter(
+      id: int.tryParse(idController.collect()) ?? 0,
+    );
   }
 
   /// Fires the activity-log event after a write; persistence is handled by

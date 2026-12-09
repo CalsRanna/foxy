@@ -170,10 +170,18 @@ mixin _GlyphPropertyRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, GlyphPropertyFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {
-      builder = builder.where('`ID`', filter.id);
+      builder = builder.where(
+        '`ID`',
+        '%${ParseUtil.escapeLike(filter.id)}%',
+        comparator: 'like',
+      );
     }
     if (filter.spellName.isNotEmpty) {
-      builder = builder.where('`sp`.`Name_lang_zhCN`', filter.spellName);
+      builder = builder.where(
+        '`sp`.`Name_lang_zhCN`',
+        '%${ParseUtil.escapeLike(filter.spellName)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

@@ -181,13 +181,25 @@ mixin _GameEventRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, GameEventFilter? filter) {
     if (filter == null) return builder;
     if (filter.eventEntry.isNotEmpty) {
-      builder = builder.where('`eventEntry`', filter.eventEntry);
+      builder = builder.where(
+        '`eventEntry`',
+        '%${ParseUtil.escapeLike(filter.eventEntry)}%',
+        comparator: 'like',
+      );
     }
     if (filter.description.isNotEmpty) {
-      builder = builder.where('`description`', filter.description);
+      builder = builder.where(
+        '`description`',
+        '%${ParseUtil.escapeLike(filter.description)}%',
+        comparator: 'like',
+      );
     }
     if (filter.holiday.isNotEmpty) {
-      builder = builder.where('`holiday`', filter.holiday);
+      builder = builder.where(
+        '`holiday`',
+        '%${ParseUtil.escapeLike(filter.holiday)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

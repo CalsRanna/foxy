@@ -161,13 +161,25 @@ mixin _GameTeleRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, GameTeleFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {
-      builder = builder.where('`gt`.`id`', filter.id);
+      builder = builder.where(
+        '`gt`.`id`',
+        '%${ParseUtil.escapeLike(filter.id)}%',
+        comparator: 'like',
+      );
     }
     if (filter.name.isNotEmpty) {
-      builder = builder.where('`gt`.`name`', filter.name);
+      builder = builder.where(
+        '`gt`.`name`',
+        '%${ParseUtil.escapeLike(filter.name)}%',
+        comparator: 'like',
+      );
     }
     if (filter.map.isNotEmpty) {
-      builder = builder.where('`gt`.`map`', filter.map);
+      builder = builder.where(
+        '`gt`.`map`',
+        '%${ParseUtil.escapeLike(filter.map)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

@@ -172,10 +172,18 @@ mixin _SpellGroupStackRuleRepositoryMixin on RepositoryMixin {
   ) {
     if (filter == null) return builder;
     if (filter.groupId.isNotEmpty) {
-      builder = builder.where('`group_id`', filter.groupId);
+      builder = builder.where(
+        '`group_id`',
+        '%${ParseUtil.escapeLike(filter.groupId)}%',
+        comparator: 'like',
+      );
     }
     if (filter.description.isNotEmpty) {
-      builder = builder.where('`description`', filter.description);
+      builder = builder.where(
+        '`description`',
+        '%${ParseUtil.escapeLike(filter.description)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

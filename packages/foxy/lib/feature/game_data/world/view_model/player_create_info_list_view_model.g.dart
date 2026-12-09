@@ -95,8 +95,8 @@ mixin _PlayerCreateInfoListViewModelMixin
 
   PlayerCreateInfoFilter _collectFilter() {
     return PlayerCreateInfoFilter(
-      race: raceController.collect(),
-      class_: classController.collect(),
+      race: int.tryParse(raceController.collect()) ?? 0,
+      class_: int.tryParse(classController.collect()) ?? 0,
     );
   }
 

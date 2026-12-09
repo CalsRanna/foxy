@@ -81,7 +81,7 @@ class CurrencyTypeRepository
   }
 
   // Filter implementation carrying the joinLocale parameter; the generated
-  // _applyFilter (exact match only) comes from the generator, while this
+  // _applyFilter (no locale join) comes from the generator, while this
   // method serves hand-written list/count queries that join items.
   QueryBuilder _applyLocaleFilter(
     QueryBuilder builder,

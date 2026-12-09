@@ -147,10 +147,18 @@ mixin _NpcTextRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, NpcTextFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {
-      builder = builder.where('`ID`', filter.id);
+      builder = builder.where(
+        '`ID`',
+        '%${ParseUtil.escapeLike(filter.id)}%',
+        comparator: 'like',
+      );
     }
     if (filter.text.isNotEmpty) {
-      builder = builder.where('`text0_0`', filter.text);
+      builder = builder.where(
+        '`text0_0`',
+        '%${ParseUtil.escapeLike(filter.text)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

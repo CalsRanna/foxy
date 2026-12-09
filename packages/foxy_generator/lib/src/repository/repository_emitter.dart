@@ -83,13 +83,26 @@ final class RepositoryEmitter {
               '${dartLiteral(field.defaultValue, asType: 'int')}',
         FoxyFilterType.text => 'filter.${field.name}.isNotEmpty',
       };
-      buffer
-        ..writeln('    if ($active) {')
-        ..writeln('      builder = builder.where(')
-        ..writeln('        ${_column(field.column)},')
-        ..writeln('        filter.${field.name},')
-        ..writeln('      );')
-        ..writeln('    }');
+      buffer.writeln('    if ($active) {');
+      if (field.type == FoxyFilterType.text) {
+        // Text filters are substring searches: the UI's search box expects
+        // partial input to match.
+        buffer
+          ..writeln('      builder = builder.where(')
+          ..writeln('        ${_column(field.column)},')
+          ..writeln(
+            "        '%\${ParseUtil.escapeLike(filter.${field.name})}%',",
+          )
+          ..writeln("        comparator: 'like',")
+          ..writeln('      );');
+      } else {
+        buffer
+          ..writeln('      builder = builder.where(')
+          ..writeln('        ${_column(field.column)},')
+          ..writeln('        filter.${field.name},')
+          ..writeln('      );');
+      }
+      buffer.writeln('    }');
     }
     buffer.writeln('    return builder;');
     buffer.writeln('  }');

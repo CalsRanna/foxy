@@ -155,10 +155,18 @@ mixin _TrainerRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, TrainerFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {
-      builder = builder.where('`Id`', filter.id);
+      builder = builder.where(
+        '`Id`',
+        '%${ParseUtil.escapeLike(filter.id)}%',
+        comparator: 'like',
+      );
     }
     if (filter.greeting.isNotEmpty) {
-      builder = builder.where('`Greeting`', filter.greeting);
+      builder = builder.where(
+        '`Greeting`',
+        '%${ParseUtil.escapeLike(filter.greeting)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

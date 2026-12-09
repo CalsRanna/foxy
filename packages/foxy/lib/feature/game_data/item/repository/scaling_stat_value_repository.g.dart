@@ -3,19 +3,19 @@
 part of 'scaling_stat_value_repository.dart';
 
 final class ScalingStatValueFilter {
-  final String id;
-  final String charlevel;
+  final int id;
+  final int charlevel;
 
-  const ScalingStatValueFilter({this.id = '', this.charlevel = ''});
+  const ScalingStatValueFilter({this.id = 0, this.charlevel = 0});
 
   factory ScalingStatValueFilter.fromJson(Map<String, dynamic> json) {
     return ScalingStatValueFilter(
-      id: json['id']?.toString() ?? '',
-      charlevel: json['charlevel']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      charlevel: (json['charlevel'] as num?)?.toInt() ?? 0,
     );
   }
 
-  ScalingStatValueFilter copyWith({String? id, String? charlevel}) {
+  ScalingStatValueFilter copyWith({int? id, int? charlevel}) {
     return ScalingStatValueFilter(
       id: id ?? this.id,
       charlevel: charlevel ?? this.charlevel,
@@ -180,10 +180,10 @@ mixin _ScalingStatValueRepositoryMixin on RepositoryMixin {
     ScalingStatValueFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
+    if (filter.id != 0) {
       builder = builder.where('`ID`', filter.id);
     }
-    if (filter.charlevel.isNotEmpty) {
+    if (filter.charlevel != 0) {
       builder = builder.where('`Charlevel`', filter.charlevel);
     }
     return builder;

@@ -200,13 +200,25 @@ mixin _SmartScriptRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, SmartScriptFilter? filter) {
     if (filter == null) return builder;
     if (filter.entryOrGuid.isNotEmpty) {
-      builder = builder.where('`entryorguid`', filter.entryOrGuid);
+      builder = builder.where(
+        '`entryorguid`',
+        '%${ParseUtil.escapeLike(filter.entryOrGuid)}%',
+        comparator: 'like',
+      );
     }
     if (filter.sourceType.isNotEmpty) {
-      builder = builder.where('`source_type`', filter.sourceType);
+      builder = builder.where(
+        '`source_type`',
+        '%${ParseUtil.escapeLike(filter.sourceType)}%',
+        comparator: 'like',
+      );
     }
     if (filter.comment.isNotEmpty) {
-      builder = builder.where('`comment`', filter.comment);
+      builder = builder.where(
+        '`comment`',
+        '%${ParseUtil.escapeLike(filter.comment)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

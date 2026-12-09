@@ -158,10 +158,18 @@ mixin _QuestTemplateRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, QuestTemplateFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {
-      builder = builder.where('`ID`', filter.id);
+      builder = builder.where(
+        '`ID`',
+        '%${ParseUtil.escapeLike(filter.id)}%',
+        comparator: 'like',
+      );
     }
     if (filter.title.isNotEmpty) {
-      builder = builder.where('`qt`.`LogTitle`', filter.title);
+      builder = builder.where(
+        '`qt`.`LogTitle`',
+        '%${ParseUtil.escapeLike(filter.title)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

@@ -188,10 +188,18 @@ mixin _ReferenceLootTemplateRepositoryMixin on RepositoryMixin {
   ) {
     if (filter == null) return builder;
     if (filter.entry.isNotEmpty) {
-      builder = builder.where('`Entry`', filter.entry);
+      builder = builder.where(
+        '`Entry`',
+        '%${ParseUtil.escapeLike(filter.entry)}%',
+        comparator: 'like',
+      );
     }
     if (filter.name.isNotEmpty) {
-      builder = builder.where('`it`.`name`', filter.name);
+      builder = builder.where(
+        '`it`.`name`',
+        '%${ParseUtil.escapeLike(filter.name)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

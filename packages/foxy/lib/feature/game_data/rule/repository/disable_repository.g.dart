@@ -175,13 +175,25 @@ mixin _DisableRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, DisableFilter? filter) {
     if (filter == null) return builder;
     if (filter.sourceType.isNotEmpty) {
-      builder = builder.where('`sourceType`', filter.sourceType);
+      builder = builder.where(
+        '`sourceType`',
+        '%${ParseUtil.escapeLike(filter.sourceType)}%',
+        comparator: 'like',
+      );
     }
     if (filter.entry.isNotEmpty) {
-      builder = builder.where('`entry`', filter.entry);
+      builder = builder.where(
+        '`entry`',
+        '%${ParseUtil.escapeLike(filter.entry)}%',
+        comparator: 'like',
+      );
     }
     if (filter.comment.isNotEmpty) {
-      builder = builder.where('`comment`', filter.comment);
+      builder = builder.where(
+        '`comment`',
+        '%${ParseUtil.escapeLike(filter.comment)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

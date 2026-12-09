@@ -159,10 +159,18 @@ mixin _PoolTemplateRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, PoolTemplateFilter? filter) {
     if (filter == null) return builder;
     if (filter.entry.isNotEmpty) {
-      builder = builder.where('`entry`', filter.entry);
+      builder = builder.where(
+        '`entry`',
+        '%${ParseUtil.escapeLike(filter.entry)}%',
+        comparator: 'like',
+      );
     }
     if (filter.description.isNotEmpty) {
-      builder = builder.where('`description`', filter.description);
+      builder = builder.where(
+        '`description`',
+        '%${ParseUtil.escapeLike(filter.description)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

@@ -6,8 +6,8 @@ import 'package:laconic/laconic.dart';
 part 'scaling_stat_value_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
-@FoxyFilter.text('charlevel')
+@FoxyFilter.integer('id')
+@FoxyFilter.integer('charlevel')
 class ScalingStatValueRepository
     with RepositoryMixin, _ScalingStatValueRepositoryMixin {
   @override

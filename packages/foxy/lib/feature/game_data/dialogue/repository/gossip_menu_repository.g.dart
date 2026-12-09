@@ -136,10 +136,18 @@ mixin _GossipMenuRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, GossipMenuFilter? filter) {
     if (filter == null) return builder;
     if (filter.menuId.isNotEmpty) {
-      builder = builder.where('`MenuID`', filter.menuId);
+      builder = builder.where(
+        '`MenuID`',
+        '%${ParseUtil.escapeLike(filter.menuId)}%',
+        comparator: 'like',
+      );
     }
     if (filter.text.isNotEmpty) {
-      builder = builder.where('`nt`.`text0_0`', filter.text);
+      builder = builder.where(
+        '`nt`.`text0_0`',
+        '%${ParseUtil.escapeLike(filter.text)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

@@ -3,15 +3,17 @@
 part of 'scaling_stat_distribution_repository.dart';
 
 final class ScalingStatDistributionFilter {
-  final String id;
+  final int id;
 
-  const ScalingStatDistributionFilter({this.id = ''});
+  const ScalingStatDistributionFilter({this.id = 0});
 
   factory ScalingStatDistributionFilter.fromJson(Map<String, dynamic> json) {
-    return ScalingStatDistributionFilter(id: json['id']?.toString() ?? '');
+    return ScalingStatDistributionFilter(
+      id: (json['id'] as num?)?.toInt() ?? 0,
+    );
   }
 
-  ScalingStatDistributionFilter copyWith({String? id}) {
+  ScalingStatDistributionFilter copyWith({int? id}) {
     return ScalingStatDistributionFilter(id: id ?? this.id);
   }
 
@@ -195,7 +197,7 @@ mixin _ScalingStatDistributionRepositoryMixin on RepositoryMixin {
     ScalingStatDistributionFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
+    if (filter.id != 0) {
       builder = builder.where('`ID`', filter.id);
     }
     return builder;

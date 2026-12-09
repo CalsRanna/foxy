@@ -602,13 +602,17 @@ class ItemEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<ScalingStatDistributionRepository>()
             .getBriefScalingStatDistributions(
-              filter: ScalingStatDistributionFilter(id: v[0]),
+              filter: ScalingStatDistributionFilter(
+                id: int.tryParse(v[0]) ?? 0,
+              ),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<ScalingStatDistributionRepository>()
             .countScalingStatDistributions(
-              filter: ScalingStatDistributionFilter(id: v[0]),
+              filter: ScalingStatDistributionFilter(
+                id: int.tryParse(v[0]) ?? 0,
+              ),
             ),
       );
 

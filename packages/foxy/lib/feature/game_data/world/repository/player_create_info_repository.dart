@@ -6,8 +6,8 @@ import 'package:laconic/laconic.dart';
 part 'player_create_info_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('race')
-@FoxyFilter.text('class_')
+@FoxyFilter.integer('race')
+@FoxyFilter.integer('class_')
 class PlayerCreateInfoRepository
     with RepositoryMixin, _PlayerCreateInfoRepositoryMixin {
   // The generated query layer inlines the table-name literal (mixins cannot

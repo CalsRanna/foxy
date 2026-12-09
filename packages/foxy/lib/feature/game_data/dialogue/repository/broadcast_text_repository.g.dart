@@ -157,10 +157,18 @@ mixin _BroadcastTextRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, BroadcastTextFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {
-      builder = builder.where('`bt`.`ID`', filter.id);
+      builder = builder.where(
+        '`bt`.`ID`',
+        '%${ParseUtil.escapeLike(filter.id)}%',
+        comparator: 'like',
+      );
     }
     if (filter.text.isNotEmpty) {
-      builder = builder.where('`bt`.`MaleText`', filter.text);
+      builder = builder.where(
+        '`bt`.`MaleText`',
+        '%${ParseUtil.escapeLike(filter.text)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

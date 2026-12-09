@@ -152,10 +152,18 @@ mixin _EmoteTextRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, EmoteTextFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {
-      builder = builder.where('`ID`', filter.id);
+      builder = builder.where(
+        '`ID`',
+        '%${ParseUtil.escapeLike(filter.id)}%',
+        comparator: 'like',
+      );
     }
     if (filter.name.isNotEmpty) {
-      builder = builder.where('`Name`', filter.name);
+      builder = builder.where(
+        '`Name`',
+        '%${ParseUtil.escapeLike(filter.name)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

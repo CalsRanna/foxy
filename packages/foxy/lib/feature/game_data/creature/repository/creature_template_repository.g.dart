@@ -170,10 +170,18 @@ mixin _CreatureTemplateRepositoryMixin on RepositoryMixin {
   ) {
     if (filter == null) return builder;
     if (filter.entry.isNotEmpty) {
-      builder = builder.where('`entry`', filter.entry);
+      builder = builder.where(
+        '`entry`',
+        '%${ParseUtil.escapeLike(filter.entry)}%',
+        comparator: 'like',
+      );
     }
     if (filter.name.isNotEmpty) {
-      builder = builder.where('`name`', filter.name);
+      builder = builder.where(
+        '`name`',
+        '%${ParseUtil.escapeLike(filter.name)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

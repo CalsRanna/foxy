@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'quest_faction_reward_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 class QuestFactionRewardRepository
     with RepositoryMixin, _QuestFactionRewardRepositoryMixin {
   // The generated query layer inlines the table-name literal (mixins cannot

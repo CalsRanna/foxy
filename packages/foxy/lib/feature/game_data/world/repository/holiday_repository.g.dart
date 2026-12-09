@@ -154,10 +154,18 @@ mixin _HolidayRepositoryMixin on RepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, HolidayFilter? filter) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {
-      builder = builder.where('`ID`', filter.id);
+      builder = builder.where(
+        '`ID`',
+        '%${ParseUtil.escapeLike(filter.id)}%',
+        comparator: 'like',
+      );
     }
     if (filter.textureFileName.isNotEmpty) {
-      builder = builder.where('`TextureFileName`', filter.textureFileName);
+      builder = builder.where(
+        '`TextureFileName`',
+        '%${ParseUtil.escapeLike(filter.textureFileName)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

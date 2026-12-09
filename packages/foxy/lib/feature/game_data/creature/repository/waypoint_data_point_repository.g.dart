@@ -192,13 +192,25 @@ mixin _WaypointDataPointRepositoryMixin on RepositoryMixin {
   ) {
     if (filter == null) return builder;
     if (filter.id.isNotEmpty) {
-      builder = builder.where('`id`', filter.id);
+      builder = builder.where(
+        '`id`',
+        '%${ParseUtil.escapeLike(filter.id)}%',
+        comparator: 'like',
+      );
     }
     if (filter.point.isNotEmpty) {
-      builder = builder.where('`point`', filter.point);
+      builder = builder.where(
+        '`point`',
+        '%${ParseUtil.escapeLike(filter.point)}%',
+        comparator: 'like',
+      );
     }
     if (filter.moveType.isNotEmpty) {
-      builder = builder.where('`move_type`', filter.moveType);
+      builder = builder.where(
+        '`move_type`',
+        '%${ParseUtil.escapeLike(filter.moveType)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

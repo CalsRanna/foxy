@@ -108,14 +108,45 @@ class SampleRepository with _SampleRepositoryMixin {
                 contains('builder = builder.limit(kPageSize).offset(offset);'),
                 // getXxxs: full list
                 contains('Future<List<SampleEntity>> getSamples() async {'),
-                // _applyFilter: text exact match + explicit column names
+                // _applyFilter: text substring match + explicit column names
                 contains(
                   'QueryBuilder _applyFilter('
                   'QueryBuilder builder, SampleFilter? filter)',
                 ),
                 contains('filter.id'),
                 contains("'`Name_lang_zhCN`',"),
-                contains('filter.name'),
+                contains('%\${ParseUtil.escapeLike(filter.name)}%'),
+                contains("comparator: 'like',"),
+              ]),
+            ),
+      },
+    );
+  });
+
+  test('Integer filters compare for equality, not LIKE', () async {
+    final repository = filterRepositorySource.replaceFirst(
+      "@FoxyFilter.text('id')",
+      "@FoxyFilter.integer('id', defaultValue: -1)",
+    );
+
+    await testBuilder(
+      foxyRepositoryBuilder(BuilderOptions.empty),
+      {
+        repositoryAnnotationAsset: repositoryAnnotationSource,
+        entityAnnotationAsset: entityAnnotationSource,
+        entityAsset: briefEntitySource,
+        repositoryAsset: repository,
+        listViewModelAsset: listViewModelSource,
+        listAnnotationAsset: foxyAnnotationSource(
+          'src/view_model_annotations.dart',
+        ),
+      },
+      outputs: {
+        'foxy|lib/repository/sample_repository.foxy_repository.g.part':
+            decodedMatches(
+              allOf(<Matcher>[
+                contains('if (filter.id != -1) {'),
+                isNot(contains('escapeLike(filter.id)')),
               ]),
             ),
       },
