@@ -1,5 +1,6 @@
 import 'package:foxy_core/src/activity/activity_action_type.dart';
 import 'package:foxy_core/src/activity/activity_log_details.dart';
+import 'package:foxy_core/src/logging/logger_util.dart';
 
 class ActivityLogEntity {
   final int id;
@@ -26,7 +27,7 @@ class ActivityLogEntity {
       entityName: (json['entity_name'] as String?) ?? '',
       createdAt: DateTime.parse(json['created_at'] as String),
       details: switch (json['details']) {
-        final String details => ActivityLogDetails.fromJson(details),
+        final String details => _parseDetails(details),
         _ => null,
       },
     );
@@ -57,5 +58,16 @@ class ActivityLogEntity {
       'entity_name': entityName,
       if (details != null) 'details': details!.toJson(),
     };
+  }
+
+  /// Parses [value] leniently: one corrupted payload must not fail a whole
+  /// activity log query, so malformed details degrade to no details.
+  static ActivityLogDetails? _parseDetails(String value) {
+    try {
+      return ActivityLogDetails.fromJson(value);
+    } catch (e) {
+      LoggerUtil.instance.e('Failed to parse activity log details: $e');
+      return null;
+    }
   }
 }
