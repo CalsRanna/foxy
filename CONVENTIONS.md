@@ -55,7 +55,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 规则同时由自身测试（`packages/foxy_lint/test/`，官方 `analyzer_testing` 框架）端到端保证。
 - 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 8 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。极少数合法例外在目标代码行就地使用 `// ignore: foxy_lint/<rule>` 并附英文原因说明。
 
-已启用的 47 条原子规则：
+已启用的 48 条原子规则：
 
 | 规则 | 含义 |
 | --- | --- |
@@ -70,6 +70,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `english_comments` | Dart 代码注释（`//`、`///`、`/* ... */`）必须英文 |
 | `english_test_descriptions` | 测试与分组描述（`test`/`testWidgets`/`testGoldens`/`group`）必须英文 |
 | `entity_scalar_only` | Entity 只含标量字段（无 `List`/`Map`/`Set`） |
+| `foxy_filter_type_match` | `@FoxyFilter` 的构造器必须与目标列的 Dart 类型一致（`text`→`String`、`integer`→`int`、`decimal`→`double`、`boolean`→`bool`） |
 | `foxy_form_dialog_use_save_actions` | 含 `FoxyFormDialog` 的页面禁止手写取消弹窗与 `viewModel.persist()`，统一走 `FoxyFormDialog.saveActions` |
 | `foxy_ui_naming` | `foxy_ui` 文件名须以 `foxy_` 开头，公开类以 `Foxy` 开头、私有类以 `_Foxy` 开头 |
 | `layer_dependency_boundary` | 强制 `foxy/lib/` 三元分区（`app`/`shared`/`feature`）、域内角色方向与 `feature/game_data/*` 垂直隔离（含 `entity`/`model`/`definition`/`worker` 禁 Flutter/UI、`use_case`/`tool` 禁 `signals`、`shared` 禁 `feature`、`foxy_ui` 边界） |

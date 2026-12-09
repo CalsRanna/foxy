@@ -11,6 +11,7 @@ import 'package:foxy_lint/src/rules/dialog_filter_bar_use_filter_input.dart';
 import 'package:foxy_lint/src/rules/english_comments.dart';
 import 'package:foxy_lint/src/rules/english_test_descriptions.dart';
 import 'package:foxy_lint/src/rules/entity_scalar_only.dart';
+import 'package:foxy_lint/src/rules/foxy_filter_type_match.dart';
 import 'package:foxy_lint/src/rules/foxy_form_dialog_use_save_actions.dart';
 import 'package:foxy_lint/src/rules/foxy_ui_naming.dart';
 import 'package:foxy_lint/src/rules/layer_dependency_boundary.dart';
@@ -72,6 +73,7 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(EnglishComments())
       ..registerWarningRule(EnglishTestDescriptions())
       ..registerWarningRule(EntityScalarOnly())
+      ..registerWarningRule(FoxyFilterTypeMatch())
       ..registerWarningRule(FoxyFormDialogUseSaveActions())
       ..registerWarningRule(FoxyUiNaming())
       ..registerWarningRule(LayerDependencyBoundary())

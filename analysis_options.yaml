@@ -43,6 +43,7 @@ plugins:
       english_comments: true
       english_test_descriptions: true
       entity_scalar_only: true
+      foxy_filter_type_match: true
       foxy_form_dialog_use_save_actions: true
       foxy_ui_naming: true
       layer_dependency_boundary: true

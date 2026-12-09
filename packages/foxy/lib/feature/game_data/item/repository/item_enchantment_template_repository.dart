@@ -7,6 +7,9 @@ part 'item_enchantment_template_repository.g.dart';
 
 @FoxyRepository()
 @FoxyFilter.integer('entry')
+// Dual-mode search: numeric input matches the enchant ID, anything else
+// searches the property/suffix name (see _applyListFilter).
+// ignore: foxy_lint/foxy_filter_type_match
 @FoxyFilter.text('ench')
 class ItemEnchantmentTemplateRepository
     with RepositoryMixin, _ItemEnchantmentTemplateRepositoryMixin {
