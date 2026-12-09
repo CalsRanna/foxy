@@ -75,7 +75,7 @@ class SpellEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefSkillCostsDataEntity>(
         title: '技能成本',
         errorLabel: '搜索技能成本失败',
-        filters: const [FoxyEntityPickerFilter('编号')],
+        filters: const [FoxyEntityPickerFilter.integer('编号')],
         columns: [
           FoxyEntityPickerColumn(
             header: '编号',
@@ -97,12 +97,12 @@ class SpellEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<SkillCostsDataRepository>()
             .getBriefSkillCostsDatas(
-              filter: SkillCostsDataFilter(id: int.tryParse(v[0]) ?? 0),
+              filter: SkillCostsDataFilter(id: v.integer(0)),
               page: page,
             ),
         count: (v) =>
             GetIt.instance.get<SkillCostsDataRepository>().countSkillCostsDatas(
-              filter: SkillCostsDataFilter(id: int.tryParse(v[0]) ?? 0),
+              filter: SkillCostsDataFilter(id: v.integer(0)),
             ),
       );
 
@@ -110,7 +110,7 @@ class SpellEntityPickerDelegates {
     title: '专业技能',
     errorLabel: '搜索专业技能失败',
     filters: const [
-      FoxyEntityPickerFilter('专业技能 ID'),
+      FoxyEntityPickerFilter.integer('专业技能 ID'),
       FoxyEntityPickerFilter('专业技能名称'),
     ],
     columns: [
@@ -134,10 +134,10 @@ class SpellEntityPickerDelegates {
     fetch: (page, v) =>
         GetIt.instance.get<SkillLineRepository>().getBriefSkillLines(
           page: page,
-          filter: SkillLineFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+          filter: SkillLineFilter(id: v.integer(0), name: v.text(1)),
         ),
     count: (v) => GetIt.instance.get<SkillLineRepository>().countSkillLines(
-      filter: SkillLineFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+      filter: SkillLineFilter(id: v.integer(0), name: v.text(1)),
     ),
   );
 
@@ -146,7 +146,7 @@ class SpellEntityPickerDelegates {
         title: '专业技能分类',
         errorLabel: '搜索专业技能分类失败',
         filters: const [
-          FoxyEntityPickerFilter('分类 ID'),
+          FoxyEntityPickerFilter.integer('分类 ID'),
           FoxyEntityPickerFilter('分类名称'),
         ],
         columns: [
@@ -166,16 +166,16 @@ class SpellEntityPickerDelegates {
             .getBriefSkillLineCategories(
               page: page,
               filter: SkillLineCategoryFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                name: v[1],
+                id: v.integer(0),
+                name: v.text(1),
               ),
             ),
         count: (v) => GetIt.instance
             .get<SkillLineCategoryRepository>()
             .countSkillLineCategories(
               filter: SkillLineCategoryFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                name: v[1],
+                id: v.integer(0),
+                name: v.text(1),
               ),
             ),
       );
@@ -183,7 +183,7 @@ class SpellEntityPickerDelegates {
   late final _skillTiers = FoxyEntityPickerDelegate<BriefSkillTiersEntity>(
     title: '技能等级',
     errorLabel: '搜索技能等级失败',
-    filters: const [FoxyEntityPickerFilter('编号')],
+    filters: const [FoxyEntityPickerFilter.integer('编号')],
     columns: [
       FoxyEntityPickerColumn(
         header: '编号',
@@ -199,18 +199,21 @@ class SpellEntityPickerDelegates {
     idOf: (BriefSkillTiersEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<SkillTiersRepository>().getBriefSkillTiers(
-          filter: SkillTiersFilter(id: int.tryParse(v[0]) ?? 0),
+          filter: SkillTiersFilter(id: v.integer(0)),
           page: page,
         ),
     count: (v) => GetIt.instance.get<SkillTiersRepository>().countAllSkillTiers(
-      filter: SkillTiersFilter(id: int.tryParse(v[0]) ?? 0),
+      filter: SkillTiersFilter(id: v.integer(0)),
     ),
   );
 
   late final _spell = FoxyEntityPickerDelegate<BriefSpellEntity>(
     title: '技能',
     errorLabel: '搜索技能失败',
-    filters: const [FoxyEntityPickerFilter('编号'), FoxyEntityPickerFilter('名称')],
+    filters: const [
+      FoxyEntityPickerFilter.integer('编号'),
+      FoxyEntityPickerFilter('名称'),
+    ],
     columns: [
       FoxyEntityPickerColumn(
         header: '编号',
@@ -237,16 +240,16 @@ class SpellEntityPickerDelegates {
     fetch: (page, v) async {
       final repo = GetIt.instance.get<SpellRepository>();
       final filter = SpellFilter(
-        id: int.tryParse(v[0]) ?? 0,
-        name: v[1].isEmpty ? '' : v[1],
+        id: v.integer(0),
+        name: v.text(1).isEmpty ? '' : v.text(1),
       );
       return repo.getBriefSpells(page: page, filter: filter);
     },
     count: (v) {
       final repo = GetIt.instance.get<SpellRepository>();
       final filter = SpellFilter(
-        id: int.tryParse(v[0]) ?? 0,
-        name: v[1].isEmpty ? '' : v[1],
+        id: v.integer(0),
+        name: v.text(1).isEmpty ? '' : v.text(1),
       );
       return repo.countSpells(filter: filter);
     },
@@ -256,7 +259,7 @@ class SpellEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefSpellDurationEntity>(
         title: '施法时间',
         errorLabel: '搜索持续时间失败',
-        filters: const [FoxyEntityPickerFilter('持续时间ID')],
+        filters: const [FoxyEntityPickerFilter.integer('持续时间ID')],
         columns: [
           FoxyEntityPickerColumn(
             header: '编号',
@@ -282,13 +285,12 @@ class SpellEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<SpellDurationRepository>()
             .getBriefSpellDurations(
-              filter: SpellDurationFilter(id: int.tryParse(v[0]) ?? 0),
+              filter: SpellDurationFilter(id: v.integer(0)),
               page: page,
             ),
-        count: (v) =>
-            GetIt.instance.get<SpellDurationRepository>().countSpellDurations(
-              filter: SpellDurationFilter(id: int.tryParse(v[0]) ?? 0),
-            ),
+        count: (v) => GetIt.instance
+            .get<SpellDurationRepository>()
+            .countSpellDurations(filter: SpellDurationFilter(id: v.integer(0))),
       );
 
   late final _spellFocusObject =
@@ -296,7 +298,7 @@ class SpellEntityPickerDelegates {
         title: '法术焦点对象',
         errorLabel: '搜索 SpellFocusObject.dbc 失败',
         filters: const [
-          FoxyEntityPickerFilter('焦点 ID'),
+          FoxyEntityPickerFilter.integer('焦点 ID'),
           FoxyEntityPickerFilter('名称'),
         ],
         columns: [
@@ -316,16 +318,16 @@ class SpellEntityPickerDelegates {
             .getBriefSpellFocusObjects(
               page: page,
               filter: SpellFocusObjectFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
         count: (values) => GetIt.instance
             .get<SpellFocusObjectRepository>()
             .countSpellFocusObjects(
               filter: SpellFocusObjectFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
       );
@@ -334,7 +336,7 @@ class SpellEntityPickerDelegates {
     title: '技能图标',
     errorLabel: '搜索图标失败',
     filters: const [
-      FoxyEntityPickerFilter('图标ID'),
+      FoxyEntityPickerFilter.integer('图标ID'),
       FoxyEntityPickerFilter('文件名'),
     ],
     columns: [
@@ -354,11 +356,11 @@ class SpellEntityPickerDelegates {
     idOf: (BriefSpellIconEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<SpellIconRepository>().getBriefSpellIcons(
-          filter: SpellIconFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+          filter: SpellIconFilter(id: v.integer(0), name: v.text(1)),
           page: page,
         ),
     count: (v) => GetIt.instance.get<SpellIconRepository>().countSpellIcons(
-      filter: SpellIconFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+      filter: SpellIconFilter(id: v.integer(0), name: v.text(1)),
     ),
   );
 
@@ -367,7 +369,7 @@ class SpellEntityPickerDelegates {
         title: '法术物品附魔',
         errorLabel: '搜索法术物品附魔失败',
         filters: const [
-          FoxyEntityPickerFilter('ID'),
+          FoxyEntityPickerFilter.integer('ID'),
           FoxyEntityPickerFilter('名称'),
         ],
         columns: [
@@ -387,16 +389,16 @@ class SpellEntityPickerDelegates {
             .getBriefSpellItemEnchantments(
               page: page,
               filter: SpellItemEnchantmentFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
         count: (values) => GetIt.instance
             .get<SpellItemEnchantmentRepository>()
             .countSpellItemEnchantments(
               filter: SpellItemEnchantmentFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
       );
@@ -405,7 +407,7 @@ class SpellEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefSpellItemEnchantmentConditionEntity>(
         title: '附魔条件',
         errorLabel: '搜索 SpellItemEnchantmentCondition.dbc 失败',
-        filters: const [FoxyEntityPickerFilter('ID')],
+        filters: const [FoxyEntityPickerFilter.integer('ID')],
         columns: [
           FoxyEntityPickerColumn(
             header: 'ID',
@@ -419,14 +421,14 @@ class SpellEntityPickerDelegates {
             .getBriefSpellItemEnchantmentConditions(
               page: page,
               filter: SpellItemEnchantmentConditionFilter(
-                id: int.tryParse(values[0]) ?? 0,
+                id: values.integer(0),
               ),
             ),
         count: (values) => GetIt.instance
             .get<SpellItemEnchantmentConditionRepository>()
             .countSpellItemEnchantmentConditions(
               filter: SpellItemEnchantmentConditionFilter(
-                id: int.tryParse(values[0]) ?? 0,
+                id: values.integer(0),
               ),
             ),
       );
@@ -435,7 +437,7 @@ class SpellEntityPickerDelegates {
     title: '技能射程',
     errorLabel: '搜索射程失败',
     filters: const [
-      FoxyEntityPickerFilter('射程ID'),
+      FoxyEntityPickerFilter.integer('射程ID'),
       FoxyEntityPickerFilter('射程名称'),
     ],
     columns: [
@@ -462,11 +464,11 @@ class SpellEntityPickerDelegates {
     idOf: (BriefSpellRangeEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<SpellRangeRepository>().getBriefSpellRanges(
-          filter: SpellRangeFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+          filter: SpellRangeFilter(id: v.integer(0), name: v.text(1)),
           page: page,
         ),
     count: (v) => GetIt.instance.get<SpellRangeRepository>().countSpellRanges(
-      filter: SpellRangeFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+      filter: SpellRangeFilter(id: v.integer(0), name: v.text(1)),
     ),
   );
 
@@ -474,8 +476,8 @@ class SpellEntityPickerDelegates {
     title: '天赋',
     errorLabel: '搜索 Talent.dbc 天赋失败',
     filters: const [
-      FoxyEntityPickerFilter('天赋 ID'),
-      FoxyEntityPickerFilter('法术 ID'),
+      FoxyEntityPickerFilter.integer('天赋 ID'),
+      FoxyEntityPickerFilter.integer('法术 ID'),
     ],
     columns: [
       FoxyEntityPickerColumn(
@@ -510,16 +512,10 @@ class SpellEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<TalentRepository>().getBriefTalents(
           page: page,
-          filter: TalentFilter(
-            id: int.tryParse(values[0]) ?? 0,
-            spell: int.tryParse(values[1]) ?? 0,
-          ),
+          filter: TalentFilter(id: values.integer(0), spell: values.integer(1)),
         ),
     count: (values) => GetIt.instance.get<TalentRepository>().countTalents(
-      filter: TalentFilter(
-        id: int.tryParse(values[0]) ?? 0,
-        spell: int.tryParse(values[1]) ?? 0,
-      ),
+      filter: TalentFilter(id: values.integer(0), spell: values.integer(1)),
     ),
   );
 
@@ -527,7 +523,7 @@ class SpellEntityPickerDelegates {
     title: '天赋页',
     errorLabel: '搜索 TalentTab.dbc 天赋页失败',
     filters: const [
-      FoxyEntityPickerFilter('天赋页 ID'),
+      FoxyEntityPickerFilter.integer('天赋页 ID'),
       FoxyEntityPickerFilter('天赋页名称'),
     ],
     columns: [
@@ -561,17 +557,11 @@ class SpellEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<TalentTabRepository>().getBriefTalentTabs(
           page: page,
-          filter: TalentTabFilter(
-            id: int.tryParse(values[0]) ?? 0,
-            name: values[1],
-          ),
+          filter: TalentTabFilter(id: values.integer(0), name: values.text(1)),
         ),
     count: (values) =>
         GetIt.instance.get<TalentTabRepository>().countTalentTabs(
-          filter: TalentTabFilter(
-            id: int.tryParse(values[0]) ?? 0,
-            name: values[1],
-          ),
+          filter: TalentTabFilter(id: values.integer(0), name: values.text(1)),
         ),
   );
 

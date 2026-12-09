@@ -55,8 +55,8 @@ class FoxyEntityPickerDelegate<T> {
   final List<FoxyEntityPickerFilter> filters;
   final List<FoxyEntityPickerColumn<T>> columns;
   final int Function(T) idOf;
-  final Future<List<T>> Function(int page, List<String> values) fetch;
-  final Future<int> Function(List<String> values) count;
+  final Future<List<T>> Function(int page, FoxyEntityPickerValues values) fetch;
+  final Future<int> Function(FoxyEntityPickerValues values) count;
   final String? emptyText;
 
   const FoxyEntityPickerDelegate({
@@ -71,10 +71,48 @@ class FoxyEntityPickerDelegate<T> {
   });
 }
 
-/// A filter input (for the ID).
+/// A filter input in the picker dialog.
+///
+/// The default constructor is a text filter. [FoxyEntityPickerFilter.integer]
+/// declares an integer filter: [FoxyEntityPickerValues.integer] parses its
+/// text and falls back to [fallback] for empty or unparsable input.
 class FoxyEntityPickerFilter {
   final String placeholder;
-  const FoxyEntityPickerFilter(this.placeholder);
+  final bool _isInteger;
+  final int fallback;
+
+  const FoxyEntityPickerFilter(this.placeholder)
+    : _isInteger = false,
+      fallback = 0;
+
+  const FoxyEntityPickerFilter.integer(this.placeholder, {this.fallback = 0})
+    : _isInteger = true;
+}
+
+/// Filter values submitted to [FoxyEntityPickerDelegate.fetch] and
+/// [FoxyEntityPickerDelegate.count].
+///
+/// Parsing lives here so delegates never repeat `int.tryParse(...) ?? default`:
+/// [integer] falls back to the descriptor's declared fallback for empty,
+/// whitespace-only or unparsable text.
+class FoxyEntityPickerValues {
+  final List<FoxyEntityPickerFilter> _filters;
+  final List<String> _raw;
+
+  const FoxyEntityPickerValues(this._filters, this._raw);
+
+  /// Parsed integer at [index], or the filter's fallback when the text is
+  /// empty, whitespace-only or unparsable.
+  int integer(int index) {
+    assert(
+      _filters[index]._isInteger,
+      'filter $index is not declared as FoxyEntityPickerFilter.integer',
+    );
+    return int.tryParse(_raw[index].trim()) ?? _filters[index].fallback;
+  }
+
+  /// Raw text at [index]; the repository treats an empty value as unset.
+  String text(int index) => _raw[index];
 }
 
 class _EntityPickerDialog<T> extends StatefulWidget {
@@ -109,8 +147,10 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
   /// accepted, so a slow request never overwrites a fast one.
   int _searchSeq = 0;
 
-  List<String> get _filterValues =>
-      _filterControllers.map((c) => c.text).toList();
+  FoxyEntityPickerValues get _filterValues => FoxyEntityPickerValues(
+    widget.delegate.filters,
+    _filterControllers.map((c) => c.text).toList(),
+  );
 
   bool get _hasSelection =>
       !_loading &&

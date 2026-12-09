@@ -70,7 +70,7 @@ class WorldEntityPickerDelegates {
     title: '成就',
     errorLabel: '搜索 Achievement.dbc 成就失败',
     filters: const [
-      FoxyEntityPickerFilter('成就 ID'),
+      FoxyEntityPickerFilter.integer('成就 ID'),
       FoxyEntityPickerFilter('成就名称'),
     ],
     columns: [
@@ -96,15 +96,15 @@ class WorldEntityPickerDelegates {
         GetIt.instance.get<AchievementRepository>().getBriefAchievements(
           page: page,
           filter: AchievementFilter(
-            id: int.tryParse(values[0]) ?? 0,
-            title: values[1],
+            id: values.integer(0),
+            title: values.text(1),
           ),
         ),
     count: (values) =>
         GetIt.instance.get<AchievementRepository>().countAchievements(
           filter: AchievementFilter(
-            id: int.tryParse(values[0]) ?? 0,
-            title: values[1],
+            id: values.integer(0),
+            title: values.text(1),
           ),
         ),
   );
@@ -114,7 +114,7 @@ class WorldEntityPickerDelegates {
         title: '成就分类',
         errorLabel: '搜索 Achievement_Category.dbc 分类失败',
         filters: const [
-          FoxyEntityPickerFilter('分类 ID'),
+          FoxyEntityPickerFilter.integer('分类 ID'),
           FoxyEntityPickerFilter('分类名称'),
         ],
         columns: [
@@ -140,16 +140,16 @@ class WorldEntityPickerDelegates {
             .getBriefAchievementCategories(
               page: page,
               filter: AchievementCategoryFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
         count: (values) => GetIt.instance
             .get<AchievementCategoryRepository>()
             .countAchievementCategories(
               filter: AchievementCategoryFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
       );
@@ -158,7 +158,7 @@ class WorldEntityPickerDelegates {
     title: '区域',
     errorLabel: '搜索区域失败',
     filters: const [
-      FoxyEntityPickerFilter('区域ID'),
+      FoxyEntityPickerFilter.integer('区域ID'),
       FoxyEntityPickerFilter('区域名称'),
     ],
     columns: [
@@ -180,11 +180,11 @@ class WorldEntityPickerDelegates {
     idOf: (BriefAreaTableEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<AreaTableRepository>().getBriefAreaTables(
-          filter: AreaTableFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+          filter: AreaTableFilter(id: v.integer(0), name: v.text(1)),
           page: page,
         ),
     count: (v) => GetIt.instance.get<AreaTableRepository>().countAreaTables(
-      filter: AreaTableFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+      filter: AreaTableFilter(id: v.integer(0), name: v.text(1)),
     ),
   );
 
@@ -192,7 +192,7 @@ class WorldEntityPickerDelegates {
     title: '阵营',
     errorLabel: '搜索阵营失败',
     filters: const [
-      FoxyEntityPickerFilter('阵营ID'),
+      FoxyEntityPickerFilter.integer('阵营ID'),
       FoxyEntityPickerFilter('阵营名称'),
     ],
     columns: [
@@ -213,11 +213,11 @@ class WorldEntityPickerDelegates {
     idOf: (BriefDbcFactionEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<DbcFactionRepository>().getBriefDbcFactions(
-          filter: DbcFactionFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+          filter: DbcFactionFilter(id: v.integer(0), name: v.text(1)),
           page: page,
         ),
     count: (v) => GetIt.instance.get<DbcFactionRepository>().countDbcFactions(
-      filter: DbcFactionFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+      filter: DbcFactionFilter(id: v.integer(0), name: v.text(1)),
     ),
   );
 
@@ -226,7 +226,7 @@ class WorldEntityPickerDelegates {
         title: '阵营模板',
         errorLabel: '搜索阵营模板失败',
         filters: const [
-          FoxyEntityPickerFilter('模板 ID'),
+          FoxyEntityPickerFilter.integer('模板 ID'),
           FoxyEntityPickerFilter('阵营名称'),
         ],
         columns: [
@@ -257,16 +257,16 @@ class WorldEntityPickerDelegates {
             .getBriefDbcFactionTemplates(
               page: page,
               filter: DbcFactionTemplateFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                name: v[1],
+                id: v.integer(0),
+                name: v.text(1),
               ),
             ),
         count: (v) => GetIt.instance
             .get<DbcFactionTemplateRepository>()
             .countDbcFactionTemplates(
               filter: DbcFactionTemplateFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                name: v[1],
+                id: v.integer(0),
+                name: v.text(1),
               ),
             ),
       );
@@ -275,7 +275,7 @@ class WorldEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefDestructibleModelDataEntity>(
         title: '可破坏模型数据',
         errorLabel: '搜索 DestructibleModelData.dbc 失败',
-        filters: const [FoxyEntityPickerFilter('模型数据 ID')],
+        filters: const [FoxyEntityPickerFilter.integer('模型数据 ID')],
         columns: [
           FoxyEntityPickerColumn(
             header: 'ID',
@@ -303,16 +303,12 @@ class WorldEntityPickerDelegates {
             .get<DestructibleModelDataRepository>()
             .getBriefDestructibleModelDatas(
               page: page,
-              filter: DestructibleModelDataFilter(
-                id: int.tryParse(values[0]) ?? 0,
-              ),
+              filter: DestructibleModelDataFilter(id: values.integer(0)),
             ),
         count: (values) => GetIt.instance
             .get<DestructibleModelDataRepository>()
             .countDestructibleModelDatas(
-              filter: DestructibleModelDataFilter(
-                id: int.tryParse(values[0]) ?? 0,
-              ),
+              filter: DestructibleModelDataFilter(id: values.integer(0)),
             ),
       );
 
@@ -320,7 +316,7 @@ class WorldEntityPickerDelegates {
     title: '世界事件',
     errorLabel: '搜索世界事件失败',
     filters: const [
-      FoxyEntityPickerFilter('事件编号'),
+      FoxyEntityPickerFilter.integer('事件编号'),
       FoxyEntityPickerFilter('事件描述'),
     ],
     columns: [
@@ -344,16 +340,13 @@ class WorldEntityPickerDelegates {
     fetch: (page, v) =>
         GetIt.instance.get<GameEventRepository>().getBriefGameEvents(
           filter: GameEventFilter(
-            eventEntry: int.tryParse(v[0]) ?? 0,
-            description: v[1],
+            eventEntry: v.integer(0),
+            description: v.text(1),
           ),
           page: page,
         ),
     count: (v) => GetIt.instance.get<GameEventRepository>().countGameEvents(
-      filter: GameEventFilter(
-        eventEntry: int.tryParse(v[0]) ?? 0,
-        description: v[1],
-      ),
+      filter: GameEventFilter(eventEntry: v.integer(0), description: v.text(1)),
     ),
   );
 
@@ -362,7 +355,7 @@ class WorldEntityPickerDelegates {
         title: '游戏对象 ArtKit',
         errorLabel: '搜索 GameObjectArtKit.dbc 失败',
         filters: const [
-          FoxyEntityPickerFilter('ArtKit ID'),
+          FoxyEntityPickerFilter.integer('ArtKit ID'),
           FoxyEntityPickerFilter('资源路径'),
         ],
         columns: [
@@ -386,16 +379,16 @@ class WorldEntityPickerDelegates {
             .getBriefGameObjectArtKits(
               page: page,
               filter: GameObjectArtKitFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                path: values[1],
+                id: values.integer(0),
+                path: values.text(1),
               ),
             ),
         count: (values) => GetIt.instance
             .get<GameObjectArtKitRepository>()
             .countGameObjectArtKits(
               filter: GameObjectArtKitFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                path: values[1],
+                id: values.integer(0),
+                path: values.text(1),
               ),
             ),
       );
@@ -405,7 +398,7 @@ class WorldEntityPickerDelegates {
         title: '游戏对象显示信息',
         errorLabel: '搜索 GameObjectDisplayInfo.dbc 失败',
         filters: const [
-          FoxyEntityPickerFilter('显示 ID'),
+          FoxyEntityPickerFilter.integer('显示 ID'),
           FoxyEntityPickerFilter('模型名称'),
         ],
         columns: [
@@ -425,16 +418,16 @@ class WorldEntityPickerDelegates {
             .getBriefGameObjectDisplayInfos(
               page: page,
               filter: GameObjectDisplayInfoFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                modelName: values[1],
+                id: values.integer(0),
+                modelName: values.text(1),
               ),
             ),
         count: (values) => GetIt.instance
             .get<GameObjectDisplayInfoRepository>()
             .countGameObjectDisplayInfos(
               filter: GameObjectDisplayInfoFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                modelName: values[1],
+                id: values.integer(0),
+                modelName: values.text(1),
               ),
             ),
       );
@@ -444,7 +437,7 @@ class WorldEntityPickerDelegates {
         title: '游戏对象模板',
         errorLabel: '搜索游戏对象模板失败',
         filters: const [
-          FoxyEntityPickerFilter('游戏对象 ID'),
+          FoxyEntityPickerFilter.integer('游戏对象 ID'),
           FoxyEntityPickerFilter('名称'),
         ],
         columns: [
@@ -468,8 +461,8 @@ class WorldEntityPickerDelegates {
             .get<GameObjectTemplateRepository>()
             .getBriefGameObjectTemplates(
               filter: GameObjectTemplateFilter(
-                entry: int.tryParse(v[0]) ?? 0,
-                name: v[1],
+                entry: v.integer(0),
+                name: v.text(1),
               ),
               page: page,
             ),
@@ -477,8 +470,8 @@ class WorldEntityPickerDelegates {
             .get<GameObjectTemplateRepository>()
             .countGameObjectTemplates(
               filter: GameObjectTemplateFilter(
-                entry: int.tryParse(v[0]) ?? 0,
-                name: v[1],
+                entry: v.integer(0),
+                name: v.text(1),
               ),
             ),
       );
@@ -486,7 +479,7 @@ class WorldEntityPickerDelegates {
   late final _holiday = FoxyEntityPickerDelegate<BriefHolidayEntity>(
     title: '节日',
     errorLabel: '搜索节日失败',
-    filters: const [FoxyEntityPickerFilter('ID')],
+    filters: const [FoxyEntityPickerFilter.integer('ID')],
     columns: [
       FoxyEntityPickerColumn(
         header: 'ID',
@@ -507,10 +500,10 @@ class WorldEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<HolidayRepository>().getBriefHolidays(
           page: page,
-          filter: HolidayFilter(id: int.tryParse(values[0]) ?? 0),
+          filter: HolidayFilter(id: values.integer(0)),
         ),
     count: (values) => GetIt.instance.get<HolidayRepository>().countHolidays(
-      filter: HolidayFilter(id: int.tryParse(values[0]) ?? 0),
+      filter: HolidayFilter(id: values.integer(0)),
     ),
   );
 
@@ -518,7 +511,7 @@ class WorldEntityPickerDelegates {
     title: '刷新池',
     errorLabel: '搜索刷新池失败',
     filters: const [
-      FoxyEntityPickerFilter('刷新池 ID'),
+      FoxyEntityPickerFilter.integer('刷新池 ID'),
       FoxyEntityPickerFilter('描述'),
     ],
     columns: [
@@ -541,16 +534,16 @@ class WorldEntityPickerDelegates {
     fetch: (page, v) =>
         GetIt.instance.get<PoolTemplateRepository>().getBriefPoolTemplates(
           filter: PoolTemplateFilter(
-            entry: int.tryParse(v[0]) ?? 0,
-            description: v[1],
+            entry: v.integer(0),
+            description: v.text(1),
           ),
           page: page,
         ),
     count: (v) =>
         GetIt.instance.get<PoolTemplateRepository>().countPoolTemplates(
           filter: PoolTemplateFilter(
-            entry: int.tryParse(v[0]) ?? 0,
-            description: v[1],
+            entry: v.integer(0),
+            description: v.text(1),
           ),
         ),
   );

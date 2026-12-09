@@ -41,7 +41,7 @@ class LootEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefCreatureLootTemplateEntity>(
         title: '击杀掉落',
         errorLabel: '搜索掉落模板失败',
-        filters: const [FoxyEntityPickerFilter('掉落编号')],
+        filters: const [FoxyEntityPickerFilter.integer('掉落编号')],
         columns: [
           FoxyEntityPickerColumn(
             header: '掉落编号',
@@ -69,17 +69,13 @@ class LootEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<CreatureLootTemplateRepository>()
             .getBriefLootTemplateRows(
-              filter: CreatureLootTemplateFilter(
-                entry: int.tryParse(v[0]) ?? 0,
-              ),
+              filter: CreatureLootTemplateFilter(entry: v.integer(0)),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<CreatureLootTemplateRepository>()
             .countLootTemplateRows(
-              filter: CreatureLootTemplateFilter(
-                entry: int.tryParse(v[0]) ?? 0,
-              ),
+              filter: CreatureLootTemplateFilter(entry: v.integer(0)),
             ),
       );
 
@@ -87,7 +83,7 @@ class LootEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefDisenchantLootTemplateEntity>(
         title: '分解掉落模板',
         errorLabel: '搜索分解掉落模板失败',
-        filters: const [FoxyEntityPickerFilter('模板 ID')],
+        filters: const [FoxyEntityPickerFilter.integer('模板 ID')],
         columns: [
           FoxyEntityPickerColumn(
             header: '模板 ID',
@@ -116,14 +112,10 @@ class LootEntityPickerDelegates {
         fetch: (page, values) =>
             _disenchantLootRepository.getBriefLootTemplateRows(
               page: page,
-              filter: DisenchantLootTemplateFilter(
-                entry: int.tryParse(values[0]) ?? 0,
-              ),
+              filter: DisenchantLootTemplateFilter(entry: values.integer(0)),
             ),
         count: (values) => _disenchantLootRepository.countLootTemplateRows(
-          filter: DisenchantLootTemplateFilter(
-            entry: int.tryParse(values[0]) ?? 0,
-          ),
+          filter: DisenchantLootTemplateFilter(entry: values.integer(0)),
         ),
       );
 
@@ -131,7 +123,7 @@ class LootEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefGameObjectLootTemplateEntity>(
         title: '游戏对象掉落模板',
         errorLabel: '搜索掉落模板失败',
-        filters: const [FoxyEntityPickerFilter('掉落编号')],
+        filters: const [FoxyEntityPickerFilter.integer('掉落编号')],
         columns: [
           FoxyEntityPickerColumn(
             header: '掉落编号',
@@ -159,17 +151,13 @@ class LootEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<GameObjectLootTemplateRepository>()
             .getBriefLootTemplateRows(
-              filter: GameObjectLootTemplateFilter(
-                entry: int.tryParse(v[0]) ?? 0,
-              ),
+              filter: GameObjectLootTemplateFilter(entry: v.integer(0)),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<GameObjectLootTemplateRepository>()
             .countLootTemplateRows(
-              filter: GameObjectLootTemplateFilter(
-                entry: int.tryParse(v[0]) ?? 0,
-              ),
+              filter: GameObjectLootTemplateFilter(entry: v.integer(0)),
             ),
       );
 
@@ -177,7 +165,7 @@ class LootEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefPickpocketingLootTemplateEntity>(
         title: '偷窃掉落',
         errorLabel: '搜索掉落模板失败',
-        filters: const [FoxyEntityPickerFilter('掉落编号')],
+        filters: const [FoxyEntityPickerFilter.integer('掉落编号')],
         columns: [
           FoxyEntityPickerColumn(
             header: '掉落编号',
@@ -206,17 +194,13 @@ class LootEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<PickpocketingLootTemplateRepository>()
             .getBriefLootTemplateRows(
-              filter: PickpocketingLootTemplateFilter(
-                entry: int.tryParse(v[0]) ?? 0,
-              ),
+              filter: PickpocketingLootTemplateFilter(entry: v.integer(0)),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<PickpocketingLootTemplateRepository>()
             .countLootTemplateRows(
-              filter: PickpocketingLootTemplateFilter(
-                entry: int.tryParse(v[0]) ?? 0,
-              ),
+              filter: PickpocketingLootTemplateFilter(entry: v.integer(0)),
             ),
       );
 
@@ -224,7 +208,7 @@ class LootEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefReferenceLootTemplateEntity>(
         title: '关联掉落模板',
         errorLabel: '搜索关联掉落模板失败',
-        filters: const [FoxyEntityPickerFilter('模板 ID')],
+        filters: const [FoxyEntityPickerFilter.integer('模板 ID')],
         columns: [
           FoxyEntityPickerColumn(
             header: '模板 ID',
@@ -252,12 +236,10 @@ class LootEntityPickerDelegates {
         fetch: (page, v) =>
             _referenceLootRepository.getBriefReferenceLootTemplates(
               page: page,
-              filter: ReferenceLootTemplateFilter(
-                entry: int.tryParse(v[0]) ?? 0,
-              ),
+              filter: ReferenceLootTemplateFilter(entry: v.integer(0)),
             ),
         count: (v) => _referenceLootRepository.countReferenceLootTemplates(
-          filter: ReferenceLootTemplateFilter(entry: int.tryParse(v[0]) ?? 0),
+          filter: ReferenceLootTemplateFilter(entry: v.integer(0)),
         ),
       );
 
@@ -265,7 +247,7 @@ class LootEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefSkinningLootTemplateEntity>(
         title: '剥皮掉落',
         errorLabel: '搜索掉落模板失败',
-        filters: const [FoxyEntityPickerFilter('掉落编号')],
+        filters: const [FoxyEntityPickerFilter.integer('掉落编号')],
         columns: [
           FoxyEntityPickerColumn(
             header: '掉落编号',
@@ -293,17 +275,13 @@ class LootEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<SkinningLootTemplateRepository>()
             .getBriefLootTemplateRows(
-              filter: SkinningLootTemplateFilter(
-                entry: int.tryParse(v[0]) ?? 0,
-              ),
+              filter: SkinningLootTemplateFilter(entry: v.integer(0)),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<SkinningLootTemplateRepository>()
             .countLootTemplateRows(
-              filter: SkinningLootTemplateFilter(
-                entry: int.tryParse(v[0]) ?? 0,
-              ),
+              filter: SkinningLootTemplateFilter(entry: v.integer(0)),
             ),
       );
 

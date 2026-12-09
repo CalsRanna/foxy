@@ -11,13 +11,11 @@ class SignedEntityBrief {
 class SignedEntitySource {
   final String title;
   final String errorLabel;
-  final Future<List<SignedEntityBrief>> Function(
-    int page,
-    String id,
-    String name,
-  )
+
+  /// [id] is parsed by the dialog (0 = unset); [name] is raw filter text.
+  final Future<List<SignedEntityBrief>> Function(int page, int id, String name)
   fetch;
-  final Future<int> Function(String id, String name) count;
+  final Future<int> Function(int id, String name) count;
 
   const SignedEntitySource({
     required this.title,

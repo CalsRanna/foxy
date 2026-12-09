@@ -34,8 +34,8 @@ void main() {
       final controller = IntFieldController()..init(123);
       final pending = <Completer<List<SignedEntityBrief>>>[];
       final pendingCounts = <Completer<int>>[];
-      final listQueries = <(String, String)>[];
-      final countQueries = <(String, String)>[];
+      final listQueries = <(int, String)>[];
+      final countQueries = <(int, String)>[];
       final source = SignedEntitySource(
         title: '选择实体',
         errorLabel: '查询失败',
@@ -68,7 +68,7 @@ void main() {
       await tester.tap(find.byIcon(LucideIcons.search));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
-      expect(listQueries, [('123', '')]);
+      expect(listQueries, [(123, '')]);
       expect(countQueries, listQueries);
       final filters = find.descendant(
         of: find.byType(ShadDialog),
@@ -82,13 +82,13 @@ void main() {
       pending[0].complete(const [SignedEntityBrief(id: 123, name: '第一条')]);
       await tester.pumpAndSettle();
 
-      expect(listQueries, [('123', '')]);
-      expect(countQueries, [('123', '')]);
+      expect(listQueries, [(123, '')]);
+      expect(countQueries, [(123, '')]);
       expect(find.text('第一条'), findsOneWidget);
 
       await tester.tap(find.text('查询'));
       await tester.pump();
-      expect(listQueries, [('123', ''), ('456', '第二次条件')]);
+      expect(listQueries, [(123, ''), (456, '第二次条件')]);
       expect(countQueries, listQueries);
       await tester.enterText(filters.at(0), '789');
       await tester.enterText(filters.at(1), '尚未查询的草稿');
@@ -98,7 +98,7 @@ void main() {
       pendingCounts[1].complete(1);
       await tester.pumpAndSettle();
 
-      expect(listQueries, [('123', ''), ('456', '第二次条件')]);
+      expect(listQueries, [(123, ''), (456, '第二次条件')]);
       expect(countQueries, listQueries);
       expect(find.text('第二条'), findsOneWidget);
       expect(find.text('第一条'), findsNothing);

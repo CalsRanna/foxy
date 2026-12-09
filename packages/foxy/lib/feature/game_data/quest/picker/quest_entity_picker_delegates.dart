@@ -19,7 +19,7 @@ class QuestEntityPickerDelegates {
     title: '任务信息',
     errorLabel: '搜索任务信息失败',
     filters: const [
-      FoxyEntityPickerFilter('任务信息ID'),
+      FoxyEntityPickerFilter.integer('任务信息ID'),
       FoxyEntityPickerFilter('信息名称'),
     ],
     columns: [
@@ -36,11 +36,11 @@ class QuestEntityPickerDelegates {
     idOf: (BriefQuestInfoEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<QuestInfoRepository>().getBriefQuestInfos(
-          filter: QuestInfoFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+          filter: QuestInfoFilter(id: v.integer(0), name: v.text(1)),
           page: page,
         ),
     count: (v) => GetIt.instance.get<QuestInfoRepository>().countQuestInfos(
-      filter: QuestInfoFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+      filter: QuestInfoFilter(id: v.integer(0), name: v.text(1)),
     ),
   );
 
@@ -49,7 +49,7 @@ class QuestEntityPickerDelegates {
         title: '任务',
         errorLabel: '搜索任务失败',
         filters: const [
-          FoxyEntityPickerFilter('编号'),
+          FoxyEntityPickerFilter.integer('编号'),
           FoxyEntityPickerFilter('名称'),
         ],
         columns: [
@@ -67,18 +67,12 @@ class QuestEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<QuestTemplateRepository>()
             .getBriefQuestTemplates(
-              filter: QuestTemplateFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                title: v[1],
-              ),
+              filter: QuestTemplateFilter(id: v.integer(0), title: v.text(1)),
               page: page,
             ),
         count: (v) =>
             GetIt.instance.get<QuestTemplateRepository>().countQuestTemplates(
-              filter: QuestTemplateFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                title: v[1],
-              ),
+              filter: QuestTemplateFilter(id: v.integer(0), title: v.text(1)),
             ),
       );
 

@@ -277,7 +277,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
   }
 
   Future<void> _search() async {
-    final id = _idController.text;
+    final id = int.tryParse(_idController.text.trim()) ?? 0;
     final name = _nameController.text;
     final seq = ++_searchSeq;
     setState(() => _loading = true);

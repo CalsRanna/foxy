@@ -96,7 +96,7 @@ class ItemEntityPickerDelegates {
         title: '货币分类',
         errorLabel: '搜索 CurrencyCategory.dbc 货币分类失败',
         filters: const [
-          FoxyEntityPickerFilter('分类 ID'),
+          FoxyEntityPickerFilter.integer('分类 ID'),
           FoxyEntityPickerFilter('分类名称'),
         ],
         columns: [
@@ -121,16 +121,16 @@ class ItemEntityPickerDelegates {
             .getBriefCurrencyCategories(
               page: page,
               filter: CurrencyCategoryFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
         count: (values) => GetIt.instance
             .get<CurrencyCategoryRepository>()
             .countCurrencyCategories(
               filter: CurrencyCategoryFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
       );
@@ -138,7 +138,7 @@ class ItemEntityPickerDelegates {
   late final _gemProperty = FoxyEntityPickerDelegate<BriefGemPropertyEntity>(
     title: '宝石属性',
     errorLabel: '搜索宝石属性失败',
-    filters: const [FoxyEntityPickerFilter('ID')],
+    filters: const [FoxyEntityPickerFilter.integer('ID')],
     columns: [
       FoxyEntityPickerColumn(
         header: 'ID',
@@ -156,19 +156,18 @@ class ItemEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<GemPropertyRepository>().getBriefGemProperties(
           page: page,
-          filter: GemPropertyFilter(id: int.tryParse(values[0]) ?? 0),
+          filter: GemPropertyFilter(id: values.integer(0)),
         ),
-    count: (values) =>
-        GetIt.instance.get<GemPropertyRepository>().countGemProperties(
-          filter: GemPropertyFilter(id: int.tryParse(values[0]) ?? 0),
-        ),
+    count: (values) => GetIt.instance
+        .get<GemPropertyRepository>()
+        .countGemProperties(filter: GemPropertyFilter(id: values.integer(0))),
   );
 
   late final _glyphProperty =
       FoxyEntityPickerDelegate<BriefGlyphPropertyEntity>(
         title: '雕文属性',
         errorLabel: '搜索雕文属性失败',
-        filters: const [FoxyEntityPickerFilter('雕文 ID')],
+        filters: const [FoxyEntityPickerFilter.integer('雕文 ID')],
         columns: [
           FoxyEntityPickerColumn(
             header: '编号',
@@ -201,11 +200,11 @@ class ItemEntityPickerDelegates {
             .get<GlyphPropertyRepository>()
             .getBriefGlyphProperties(
               page: page,
-              filter: GlyphPropertyFilter(id: int.tryParse(v[0]) ?? 0),
+              filter: GlyphPropertyFilter(id: v.integer(0)),
             ),
         count: (v) =>
             GetIt.instance.get<GlyphPropertyRepository>().countGlyphProperties(
-              filter: GlyphPropertyFilter(id: int.tryParse(v[0]) ?? 0),
+              filter: GlyphPropertyFilter(id: v.integer(0)),
             ),
       );
 
@@ -213,7 +212,7 @@ class ItemEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefDbcItemEntity>(
         title: '可持握物品',
         errorLabel: '搜索 Item.dbc 物品失败',
-        filters: const [FoxyEntityPickerFilter('物品 ID')],
+        filters: const [FoxyEntityPickerFilter.integer('物品 ID')],
         columns: [
           FoxyEntityPickerColumn(
             header: '物品 ID',
@@ -239,16 +238,10 @@ class ItemEntityPickerDelegates {
         fetch: (page, v) =>
             GetIt.instance.get<DbcItemRepository>().getBriefDbcItems(
               page: page,
-              filter: DbcItemFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                handEquippableOnly: true,
-              ),
+              filter: DbcItemFilter(id: v.integer(0), handEquippableOnly: true),
             ),
         count: (v) => GetIt.instance.get<DbcItemRepository>().countDbcItems(
-          filter: DbcItemFilter(
-            id: int.tryParse(v[0]) ?? 0,
-            handEquippableOnly: true,
-          ),
+          filter: DbcItemFilter(id: v.integer(0), handEquippableOnly: true),
         ),
       );
 
@@ -257,7 +250,7 @@ class ItemEntityPickerDelegates {
         title: '物品显示信息',
         errorLabel: '搜索显示信息失败',
         filters: const [
-          FoxyEntityPickerFilter('显示信息ID'),
+          FoxyEntityPickerFilter.integer('显示信息ID'),
           FoxyEntityPickerFilter('模型名称'),
         ],
         columns: [
@@ -282,19 +275,13 @@ class ItemEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<ItemDisplayInfoRepository>()
             .getBriefItemDisplayInfos(
-              filter: ItemDisplayInfoFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                name: v[1],
-              ),
+              filter: ItemDisplayInfoFilter(id: v.integer(0), name: v.text(1)),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<ItemDisplayInfoRepository>()
             .countItemDisplayInfos(
-              filter: ItemDisplayInfoFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                name: v[1],
-              ),
+              filter: ItemDisplayInfoFilter(id: v.integer(0), name: v.text(1)),
             ),
       );
 
@@ -302,7 +289,7 @@ class ItemEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefItemExtendedCostEntity>(
         title: '扩展价格',
         errorLabel: '搜索扩展价格失败',
-        filters: const [FoxyEntityPickerFilter('编号')],
+        filters: const [FoxyEntityPickerFilter.integer('编号')],
         columns: [
           FoxyEntityPickerColumn(
             header: '编号',
@@ -328,13 +315,13 @@ class ItemEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<ItemExtendedCostRepository>()
             .getBriefItemExtendedCosts(
-              filter: ItemExtendedCostFilter(id: int.tryParse(v[0]) ?? 0),
+              filter: ItemExtendedCostFilter(id: v.integer(0)),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<ItemExtendedCostRepository>()
             .countItemExtendedCosts(
-              filter: ItemExtendedCostFilter(id: int.tryParse(v[0]) ?? 0),
+              filter: ItemExtendedCostFilter(id: v.integer(0)),
             ),
       );
 
@@ -343,7 +330,7 @@ class ItemEntityPickerDelegates {
         title: '物品限制类别',
         errorLabel: '搜索物品限制类别失败',
         filters: const [
-          FoxyEntityPickerFilter('ID'),
+          FoxyEntityPickerFilter.integer('ID'),
           FoxyEntityPickerFilter('名称'),
         ],
         columns: [
@@ -368,16 +355,16 @@ class ItemEntityPickerDelegates {
             .getBriefItemLimitCategories(
               page: page,
               filter: ItemLimitCategoryFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
         count: (values) => GetIt.instance
             .get<ItemLimitCategoryRepository>()
             .countItemLimitCategories(
               filter: ItemLimitCategoryFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
       );
@@ -387,7 +374,7 @@ class ItemEntityPickerDelegates {
         title: '物品购买组',
         errorLabel: '搜索物品购买组失败',
         filters: const [
-          FoxyEntityPickerFilter('编号'),
+          FoxyEntityPickerFilter.integer('编号'),
           FoxyEntityPickerFilter('名称'),
         ],
         columns: [
@@ -407,16 +394,16 @@ class ItemEntityPickerDelegates {
             .getBriefItemPurchaseGroups(
               page: page,
               filter: ItemPurchaseGroupFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
         count: (values) => GetIt.instance
             .get<ItemPurchaseGroupRepository>()
             .countItemPurchaseGroups(
               filter: ItemPurchaseGroupFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
       );
@@ -426,7 +413,7 @@ class ItemEntityPickerDelegates {
         title: '随机属性',
         errorLabel: '搜索随机属性失败',
         filters: const [
-          FoxyEntityPickerFilter('属性ID'),
+          FoxyEntityPickerFilter.integer('属性ID'),
           FoxyEntityPickerFilter('属性名称'),
         ],
         columns: [
@@ -446,8 +433,8 @@ class ItemEntityPickerDelegates {
             .get<ItemRandomPropertiesRepository>()
             .getBriefItemRandomProperties(
               filter: ItemRandomPropertiesFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                name: v[1],
+                id: v.integer(0),
+                name: v.text(1),
               ),
               page: page,
             ),
@@ -455,8 +442,8 @@ class ItemEntityPickerDelegates {
             .get<ItemRandomPropertiesRepository>()
             .countItemRandomProperties(
               filter: ItemRandomPropertiesFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                name: v[1],
+                id: v.integer(0),
+                name: v.text(1),
               ),
             ),
       );
@@ -466,7 +453,7 @@ class ItemEntityPickerDelegates {
         title: '随机后缀',
         errorLabel: '搜索随机后缀失败',
         filters: const [
-          FoxyEntityPickerFilter('后缀ID'),
+          FoxyEntityPickerFilter.integer('后缀ID'),
           FoxyEntityPickerFilter('后缀名称'),
         ],
         columns: [
@@ -488,19 +475,13 @@ class ItemEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<ItemRandomSuffixRepository>()
             .getBriefItemRandomSuffixes(
-              filter: ItemRandomSuffixFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                name: v[1],
-              ),
+              filter: ItemRandomSuffixFilter(id: v.integer(0), name: v.text(1)),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<ItemRandomSuffixRepository>()
             .countItemRandomSuffixes(
-              filter: ItemRandomSuffixFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                name: v[1],
-              ),
+              filter: ItemRandomSuffixFilter(id: v.integer(0), name: v.text(1)),
             ),
       );
 
@@ -508,7 +489,7 @@ class ItemEntityPickerDelegates {
     title: '物品套装',
     errorLabel: '搜索物品套装失败',
     filters: const [
-      FoxyEntityPickerFilter('套装 ID'),
+      FoxyEntityPickerFilter.integer('套装 ID'),
       FoxyEntityPickerFilter('名称'),
     ],
     columns: [
@@ -526,20 +507,20 @@ class ItemEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<ItemSetRepository>().getBriefItemSets(
           page: page,
-          filter: ItemSetFilter(
-            id: int.tryParse(values[0]) ?? 0,
-            name: values[1],
-          ),
+          filter: ItemSetFilter(id: values.integer(0), name: values.text(1)),
         ),
     count: (values) => GetIt.instance.get<ItemSetRepository>().countItemSets(
-      filter: ItemSetFilter(id: int.tryParse(values[0]) ?? 0, name: values[1]),
+      filter: ItemSetFilter(id: values.integer(0), name: values.text(1)),
     ),
   );
 
   late final _itemTemplate = FoxyEntityPickerDelegate<BriefItemTemplateEntity>(
     title: '物品',
     errorLabel: '搜索失败',
-    filters: const [FoxyEntityPickerFilter('编号'), FoxyEntityPickerFilter('名称')],
+    filters: const [
+      FoxyEntityPickerFilter.integer('编号'),
+      FoxyEntityPickerFilter('名称'),
+    ],
     columns: [
       FoxyEntityPickerColumn(
         header: '编号',
@@ -570,25 +551,19 @@ class ItemEntityPickerDelegates {
     idOf: (BriefItemTemplateEntity t) => t.entry,
     fetch: (page, v) =>
         GetIt.instance.get<ItemTemplateRepository>().getBriefItemTemplates(
-          filter: ItemTemplateFilter(
-            entry: int.tryParse(v[0]) ?? 0,
-            name: v[1],
-          ),
+          filter: ItemTemplateFilter(entry: v.integer(0), name: v.text(1)),
           page: page,
         ),
     count: (v) =>
         GetIt.instance.get<ItemTemplateRepository>().countItemTemplates(
-          filter: ItemTemplateFilter(
-            entry: int.tryParse(v[0]) ?? 0,
-            name: v[1],
-          ),
+          filter: ItemTemplateFilter(entry: v.integer(0), name: v.text(1)),
         ),
   );
 
   late final _itemVisuals = FoxyEntityPickerDelegate<BriefItemVisualsEntity>(
     title: '物品视觉',
     errorLabel: '搜索 ItemVisuals.dbc 失败',
-    filters: const [FoxyEntityPickerFilter('ID')],
+    filters: const [FoxyEntityPickerFilter.integer('ID')],
     columns: [
       FoxyEntityPickerColumn(
         header: 'ID',
@@ -620,12 +595,11 @@ class ItemEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<ItemVisualsRepository>().getBriefItemVisuals(
           page: page,
-          filter: ItemVisualsFilter(id: int.tryParse(values[0]) ?? 0),
+          filter: ItemVisualsFilter(id: values.integer(0)),
         ),
-    count: (values) =>
-        GetIt.instance.get<ItemVisualsRepository>().countItemVisuals(
-          filter: ItemVisualsFilter(id: int.tryParse(values[0]) ?? 0),
-        ),
+    count: (values) => GetIt.instance
+        .get<ItemVisualsRepository>()
+        .countItemVisuals(filter: ItemVisualsFilter(id: values.integer(0))),
   );
 
   late final _randomPropertyGroup = _itemEnchantmentGroupDelegate(
@@ -642,7 +616,7 @@ class ItemEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefScalingStatDistributionEntity>(
         title: '属性缩放分布',
         errorLabel: '搜索缩放分布失败',
-        filters: const [FoxyEntityPickerFilter('编号')],
+        filters: const [FoxyEntityPickerFilter.integer('编号')],
         columns: [
           FoxyEntityPickerColumn(
             header: '编号',
@@ -658,17 +632,13 @@ class ItemEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<ScalingStatDistributionRepository>()
             .getBriefScalingStatDistributions(
-              filter: ScalingStatDistributionFilter(
-                id: int.tryParse(v[0]) ?? 0,
-              ),
+              filter: ScalingStatDistributionFilter(id: v.integer(0)),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<ScalingStatDistributionRepository>()
             .countScalingStatDistributions(
-              filter: ScalingStatDistributionFilter(
-                id: int.tryParse(v[0]) ?? 0,
-              ),
+              filter: ScalingStatDistributionFilter(id: v.integer(0)),
             ),
       );
 
@@ -677,7 +647,7 @@ class ItemEntityPickerDelegates {
         title: '图腾类别',
         errorLabel: '搜索图腾类别失败',
         filters: const [
-          FoxyEntityPickerFilter('ID'),
+          FoxyEntityPickerFilter.integer('ID'),
           FoxyEntityPickerFilter('名称'),
         ],
         columns: [
@@ -697,15 +667,15 @@ class ItemEntityPickerDelegates {
             .getBriefTotemCategories(
               page: page,
               filter: TotemCategoryFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
         count: (values) =>
             GetIt.instance.get<TotemCategoryRepository>().countTotemCategories(
               filter: TotemCategoryFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
       );
@@ -719,7 +689,7 @@ class ItemEntityPickerDelegates {
   }) => FoxyEntityPickerDelegate<BriefItemEnchantmentTemplateEntity>(
     title: title,
     errorLabel: '搜索$title失败',
-    filters: const [FoxyEntityPickerFilter('组 ID')],
+    filters: const [FoxyEntityPickerFilter.integer('组 ID')],
     columns: [
       FoxyEntityPickerColumn(
         header: '组 ID',
@@ -738,17 +708,13 @@ class ItemEntityPickerDelegates {
         .getBriefItemEnchantmentGroups(
           kind: kind,
           page: page,
-          filter: ItemEnchantmentTemplateFilter(
-            entry: int.tryParse(values[0]) ?? 0,
-          ),
+          filter: ItemEnchantmentTemplateFilter(entry: values.integer(0)),
         ),
     count: (values) => GetIt.instance
         .get<ItemEnchantmentTemplateRepository>()
         .countItemEnchantmentGroups(
           kind: kind,
-          filter: ItemEnchantmentTemplateFilter(
-            entry: int.tryParse(values[0]) ?? 0,
-          ),
+          filter: ItemEnchantmentTemplateFilter(entry: values.integer(0)),
         ),
   );
 }

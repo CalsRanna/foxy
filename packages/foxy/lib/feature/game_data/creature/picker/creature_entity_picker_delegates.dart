@@ -46,7 +46,7 @@ class CreatureEntityPickerDelegates {
         title: '生物显示信息',
         errorLabel: '搜索生物显示信息失败',
         filters: const [
-          FoxyEntityPickerFilter('显示信息 ID'),
+          FoxyEntityPickerFilter.integer('显示信息 ID'),
           FoxyEntityPickerFilter('模型名称'),
         ],
         columns: [
@@ -71,16 +71,16 @@ class CreatureEntityPickerDelegates {
             .getBriefCreatureDisplayInfos(
               page: page,
               filter: CreatureDisplayInfoFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                modelName: v[1],
+                id: v.integer(0),
+                modelName: v.text(1),
               ),
             ),
         count: (v) => GetIt.instance
             .get<CreatureDisplayInfoRepository>()
             .countCreatureDisplayInfos(
               filter: CreatureDisplayInfoFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                modelName: v[1],
+                id: v.integer(0),
+                modelName: v.text(1),
               ),
             ),
       );
@@ -90,7 +90,7 @@ class CreatureEntityPickerDelegates {
         title: '生物免疫配置',
         errorLabel: '搜索生物免疫配置失败',
         filters: const [
-          FoxyEntityPickerFilter('配置 ID'),
+          FoxyEntityPickerFilter.integer('配置 ID'),
           FoxyEntityPickerFilter('注释'),
         ],
         columns: [
@@ -126,16 +126,16 @@ class CreatureEntityPickerDelegates {
             .getBriefCreatureImmunities(
               page: page,
               filter: CreatureImmunityFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                comment: v[1],
+                id: v.integer(0),
+                comment: v.text(1),
               ),
             ),
         count: (v) => GetIt.instance
             .get<CreatureImmunityRepository>()
             .countCreatureImmunities(
               filter: CreatureImmunityFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                comment: v[1],
+                id: v.integer(0),
+                comment: v.text(1),
               ),
             ),
       );
@@ -144,7 +144,7 @@ class CreatureEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefCreatureMovementInfoEntity>(
         title: '生物移动信息',
         errorLabel: '搜索生物移动信息失败',
-        filters: const [FoxyEntityPickerFilter('编号')],
+        filters: const [FoxyEntityPickerFilter.integer('编号')],
         columns: [
           FoxyEntityPickerColumn(
             header: '编号',
@@ -162,12 +162,12 @@ class CreatureEntityPickerDelegates {
             .get<CreatureMovementInfoRepository>()
             .getBriefCreatureMovementInfos(
               page: page,
-              filter: CreatureMovementInfoFilter(id: int.tryParse(v[0]) ?? 0),
+              filter: CreatureMovementInfoFilter(id: v.integer(0)),
             ),
         count: (v) => GetIt.instance
             .get<CreatureMovementInfoRepository>()
             .countCreatureMovementInfos(
-              filter: CreatureMovementInfoFilter(id: int.tryParse(v[0]) ?? 0),
+              filter: CreatureMovementInfoFilter(id: v.integer(0)),
             ),
       );
 
@@ -176,7 +176,7 @@ class CreatureEntityPickerDelegates {
         title: '宠物技能',
         errorLabel: '搜索宠物技能失败',
         filters: const [
-          FoxyEntityPickerFilter('编号'),
+          FoxyEntityPickerFilter.integer('编号'),
           FoxyEntityPickerFilter('技能名称'),
         ],
         columns: [
@@ -211,8 +211,8 @@ class CreatureEntityPickerDelegates {
             .get<CreatureSpellDataRepository>()
             .getBriefCreatureSpellDatas(
               filter: CreatureSpellDataFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                spell: v[1],
+                id: v.integer(0),
+                spell: v.text(1),
               ),
               page: page,
             ),
@@ -220,8 +220,8 @@ class CreatureEntityPickerDelegates {
             .get<CreatureSpellDataRepository>()
             .countCreatureSpellDatas(
               filter: CreatureSpellDataFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                spell: v[1],
+                id: v.integer(0),
+                spell: v.text(1),
               ),
             ),
       );
@@ -231,7 +231,7 @@ class CreatureEntityPickerDelegates {
         title: '生物模板',
         errorLabel: '搜索生物模板失败',
         filters: const [
-          FoxyEntityPickerFilter('编号'),
+          FoxyEntityPickerFilter.integer('编号'),
           FoxyEntityPickerFilter('名称'),
         ],
         columns: [
@@ -257,16 +257,16 @@ class CreatureEntityPickerDelegates {
             .getBriefCreatureTemplates(
               page: page,
               filter: CreatureTemplateFilter(
-                entry: int.tryParse(v[0]) ?? 0,
-                name: v[1],
+                entry: v.integer(0),
+                name: v.text(1),
               ),
             ),
         count: (v) => GetIt.instance
             .get<CreatureTemplateRepository>()
             .countCreatureTemplates(
               filter: CreatureTemplateFilter(
-                entry: int.tryParse(v[0]) ?? 0,
-                name: v[1],
+                entry: v.integer(0),
+                name: v.text(1),
               ),
             ),
       );
@@ -275,7 +275,7 @@ class CreatureEntityPickerDelegates {
     title: '训练师',
     errorLabel: '搜索训练师失败',
     filters: const [
-      FoxyEntityPickerFilter('编号'),
+      FoxyEntityPickerFilter.integer('编号'),
       FoxyEntityPickerFilter('问候语'),
     ],
     columns: [
@@ -297,18 +297,18 @@ class CreatureEntityPickerDelegates {
     idOf: (BriefTrainerEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<TrainerRepository>().getBriefTrainers(
-          filter: TrainerFilter(id: int.tryParse(v[0]) ?? 0, greeting: v[1]),
+          filter: TrainerFilter(id: v.integer(0), greeting: v.text(1)),
           page: page,
         ),
     count: (v) => GetIt.instance.get<TrainerRepository>().countTrainers(
-      filter: TrainerFilter(id: int.tryParse(v[0]) ?? 0, greeting: v[1]),
+      filter: TrainerFilter(id: v.integer(0), greeting: v.text(1)),
     ),
   );
 
   late final _waypointData = FoxyEntityPickerDelegate<BriefWaypointDataEntity>(
     title: '路径',
     errorLabel: '搜索路径失败',
-    filters: const [FoxyEntityPickerFilter('路径 ID')],
+    filters: const [FoxyEntityPickerFilter.integer('路径 ID')],
     columns: [
       FoxyEntityPickerColumn(
         header: '路径 ID',
@@ -324,12 +324,11 @@ class CreatureEntityPickerDelegates {
     fetch: (page, v) =>
         GetIt.instance.get<WaypointDataRepository>().getBriefWaypointDatas(
           page: page,
-          filter: WaypointDataFilter(id: int.tryParse(v[0]) ?? 0),
+          filter: WaypointDataFilter(id: v.integer(0)),
         ),
-    count: (v) =>
-        GetIt.instance.get<WaypointDataRepository>().countWaypointDatas(
-          filter: WaypointDataFilter(id: int.tryParse(v[0]) ?? 0),
-        ),
+    count: (v) => GetIt.instance
+        .get<WaypointDataRepository>()
+        .countWaypointDatas(filter: WaypointDataFilter(id: v.integer(0))),
   );
 
   CreatureEntityPickerDelegates._();

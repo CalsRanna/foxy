@@ -80,7 +80,7 @@ class ReferenceEntityPickerDelegates {
     title: '称号',
     errorLabel: '搜索称号失败',
     filters: const [
-      FoxyEntityPickerFilter('称号ID'),
+      FoxyEntityPickerFilter.integer('称号ID'),
       FoxyEntityPickerFilter('称号名称'),
     ],
     columns: [
@@ -97,11 +97,11 @@ class ReferenceEntityPickerDelegates {
     idOf: (BriefCharTitleEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<CharTitleRepository>().getBriefCharTitles(
-          filter: CharTitleFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+          filter: CharTitleFilter(id: v.integer(0), name: v.text(1)),
           page: page,
         ),
     count: (v) => GetIt.instance.get<CharTitleRepository>().countCharTitles(
-      filter: CharTitleFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+      filter: CharTitleFilter(id: v.integer(0), name: v.text(1)),
     ),
   );
 
@@ -109,7 +109,7 @@ class ReferenceEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefCinematicSequenceEntity>(
         title: '过场动画序列',
         errorLabel: '搜索 CinematicSequences.dbc 失败',
-        filters: const [FoxyEntityPickerFilter('序列 ID')],
+        filters: const [FoxyEntityPickerFilter.integer('序列 ID')],
         columns: [
           FoxyEntityPickerColumn(
             header: 'ID',
@@ -131,12 +131,12 @@ class ReferenceEntityPickerDelegates {
             .get<CinematicSequenceRepository>()
             .getBriefCinematicSequences(
               page: page,
-              filter: CinematicSequenceFilter(id: int.tryParse(values[0]) ?? 0),
+              filter: CinematicSequenceFilter(id: values.integer(0)),
             ),
         count: (values) => GetIt.instance
             .get<CinematicSequenceRepository>()
             .countCinematicSequences(
-              filter: CinematicSequenceFilter(id: int.tryParse(values[0]) ?? 0),
+              filter: CinematicSequenceFilter(id: values.integer(0)),
             ),
       );
 
@@ -144,8 +144,8 @@ class ReferenceEntityPickerDelegates {
     title: '光照',
     errorLabel: '搜索 Light.dbc 失败',
     filters: const [
-      FoxyEntityPickerFilter('光照 ID'),
-      FoxyEntityPickerFilter('地图 ID'),
+      FoxyEntityPickerFilter.integer('光照 ID'),
+      FoxyEntityPickerFilter.integer('地图 ID', fallback: -1),
     ],
     columns: [
       FoxyEntityPickerColumn(
@@ -176,14 +176,14 @@ class ReferenceEntityPickerDelegates {
         GetIt.instance.get<LightRepository>().getBriefLights(
           page: page,
           filter: LightFilter(
-            id: int.tryParse(values[0]) ?? 0,
-            continentId: int.tryParse(values[1]) ?? -1,
+            id: values.integer(0),
+            continentId: values.integer(1),
           ),
         ),
     count: (values) => GetIt.instance.get<LightRepository>().countLights(
       filter: LightFilter(
-        id: int.tryParse(values[0]) ?? 0,
-        continentId: int.tryParse(values[1]) ?? -1,
+        id: values.integer(0),
+        continentId: values.integer(1),
       ),
     ),
   );
@@ -192,7 +192,7 @@ class ReferenceEntityPickerDelegates {
     title: '液体类型',
     errorLabel: '搜索 LiquidType.dbc 失败',
     filters: const [
-      FoxyEntityPickerFilter('液体类型 ID'),
+      FoxyEntityPickerFilter.integer('液体类型 ID'),
       FoxyEntityPickerFilter('名称'),
     ],
     columns: [
@@ -220,24 +220,18 @@ class ReferenceEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<LiquidTypeRepository>().getBriefLiquidTypes(
           page: page,
-          filter: LiquidTypeFilter(
-            id: int.tryParse(values[0]) ?? 0,
-            name: values[1],
-          ),
+          filter: LiquidTypeFilter(id: values.integer(0), name: values.text(1)),
         ),
     count: (values) =>
         GetIt.instance.get<LiquidTypeRepository>().countLiquidTypes(
-          filter: LiquidTypeFilter(
-            id: int.tryParse(values[0]) ?? 0,
-            name: values[1],
-          ),
+          filter: LiquidTypeFilter(id: values.integer(0), name: values.text(1)),
         ),
   );
 
   late final _lock = FoxyEntityPickerDelegate<BriefLockEntity>(
     title: '锁',
     errorLabel: '搜索锁失败',
-    filters: const [FoxyEntityPickerFilter('锁ID')],
+    filters: const [FoxyEntityPickerFilter.integer('锁ID')],
     columns: [
       FoxyEntityPickerColumn(
         header: '编号',
@@ -261,11 +255,11 @@ class ReferenceEntityPickerDelegates {
     ],
     idOf: (BriefLockEntity t) => t.id,
     fetch: (page, v) => GetIt.instance.get<LockRepository>().getBriefLocks(
-      filter: LockFilter(id: int.tryParse(v[0]) ?? 0),
+      filter: LockFilter(id: v.integer(0)),
       page: page,
     ),
     count: (v) => GetIt.instance.get<LockRepository>().countLocks(
-      filter: LockFilter(id: int.tryParse(v[0]) ?? 0),
+      filter: LockFilter(id: v.integer(0)),
     ),
   );
 
@@ -273,7 +267,7 @@ class ReferenceEntityPickerDelegates {
     title: '邮件模板',
     errorLabel: '搜索邮件模板失败',
     filters: const [
-      FoxyEntityPickerFilter('邮件模板 ID'),
+      FoxyEntityPickerFilter.integer('邮件模板 ID'),
       FoxyEntityPickerFilter('邮件主题'),
     ],
     columns: [
@@ -294,18 +288,12 @@ class ReferenceEntityPickerDelegates {
     idOf: (BriefMailTemplateEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<MailTemplateRepository>().getBriefMailTemplates(
-          filter: MailTemplateFilter(
-            id: int.tryParse(v[0]) ?? 0,
-            subject: v[1],
-          ),
+          filter: MailTemplateFilter(id: v.integer(0), subject: v.text(1)),
           page: page,
         ),
     count: (v) =>
         GetIt.instance.get<MailTemplateRepository>().countMailTemplates(
-          filter: MailTemplateFilter(
-            id: int.tryParse(v[0]) ?? 0,
-            subject: v[1],
-          ),
+          filter: MailTemplateFilter(id: v.integer(0), subject: v.text(1)),
         ),
   );
 
@@ -313,7 +301,7 @@ class ReferenceEntityPickerDelegates {
     title: '地图',
     errorLabel: '搜索地图失败',
     filters: const [
-      FoxyEntityPickerFilter('地图ID'),
+      FoxyEntityPickerFilter.integer('地图ID'),
       FoxyEntityPickerFilter('地图名称'),
     ],
     columns: [
@@ -340,11 +328,11 @@ class ReferenceEntityPickerDelegates {
     idOf: (BriefMapInfoEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<MapInfoRepository>().getBriefMapInfos(
-          filter: MapInfoFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+          filter: MapInfoFilter(id: v.integer(0), name: v.text(1)),
           page: page,
         ),
     count: (v) => GetIt.instance.get<MapInfoRepository>().countMapInfos(
-      filter: MapInfoFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+      filter: MapInfoFilter(id: v.integer(0), name: v.text(1)),
     ),
   );
 
@@ -352,7 +340,7 @@ class ReferenceEntityPickerDelegates {
     title: '出生地图',
     errorLabel: '搜索出生地图失败',
     filters: const [
-      FoxyEntityPickerFilter('地图ID'),
+      FoxyEntityPickerFilter.integer('地图ID'),
       FoxyEntityPickerFilter('地图名称'),
     ],
     columns: [
@@ -374,12 +362,12 @@ class ReferenceEntityPickerDelegates {
     idOf: (BriefMapInfoEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<MapInfoRepository>().getBriefMapInfos(
-          filter: MapInfoFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+          filter: MapInfoFilter(id: v.integer(0), name: v.text(1)),
           page: page,
           nonInstanceableOnly: true,
         ),
     count: (v) => GetIt.instance.get<MapInfoRepository>().countMapInfos(
-      filter: MapInfoFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+      filter: MapInfoFilter(id: v.integer(0), name: v.text(1)),
       nonInstanceableOnly: true,
     ),
   );
@@ -389,7 +377,7 @@ class ReferenceEntityPickerDelegates {
         title: '兴趣点',
         errorLabel: '搜索兴趣点失败',
         filters: const [
-          FoxyEntityPickerFilter('兴趣点 ID'),
+          FoxyEntityPickerFilter.integer('兴趣点 ID'),
           FoxyEntityPickerFilter('名称'),
         ],
         columns: [
@@ -409,16 +397,16 @@ class ReferenceEntityPickerDelegates {
             .getBriefPointsOfInterest(
               page: page,
               filter: PointOfInterestFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
         count: (values) => GetIt.instance
             .get<PointOfInterestRepository>()
             .countPointsOfInterest(
               filter: PointOfInterestFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
       );
@@ -427,7 +415,7 @@ class ReferenceEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefSoundAmbienceEntity>(
         title: '环境声音',
         errorLabel: '搜索 SoundAmbience.dbc 失败',
-        filters: const [FoxyEntityPickerFilter('环境声音 ID')],
+        filters: const [FoxyEntityPickerFilter.integer('环境声音 ID')],
         columns: [
           FoxyEntityPickerColumn(
             header: '编号',
@@ -450,11 +438,11 @@ class ReferenceEntityPickerDelegates {
             .get<SoundAmbienceRepository>()
             .getBriefSoundAmbiences(
               page: page,
-              filter: SoundAmbienceFilter(id: int.tryParse(values[0]) ?? 0),
+              filter: SoundAmbienceFilter(id: values.integer(0)),
             ),
         count: (values) =>
             GetIt.instance.get<SoundAmbienceRepository>().countSoundAmbiences(
-              filter: SoundAmbienceFilter(id: int.tryParse(values[0]) ?? 0),
+              filter: SoundAmbienceFilter(id: values.integer(0)),
             ),
       );
 
@@ -463,7 +451,7 @@ class ReferenceEntityPickerDelegates {
         title: '声音提供器偏好',
         errorLabel: '搜索 SoundProviderPreferences.dbc 失败',
         filters: const [
-          FoxyEntityPickerFilter('偏好 ID'),
+          FoxyEntityPickerFilter.integer('偏好 ID'),
           FoxyEntityPickerFilter('描述'),
         ],
         columns: [
@@ -491,16 +479,16 @@ class ReferenceEntityPickerDelegates {
             .getBriefSoundProviderPreferences(
               page: page,
               filter: SoundProviderPreferencesFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                description: values[1],
+                id: values.integer(0),
+                description: values.text(1),
               ),
             ),
         count: (values) => GetIt.instance
             .get<SoundProviderPreferencesRepository>()
             .countSoundProviderPreferences(
               filter: SoundProviderPreferencesFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                description: values[1],
+                id: values.integer(0),
+                description: values.text(1),
               ),
             ),
       );
@@ -508,7 +496,7 @@ class ReferenceEntityPickerDelegates {
   late final _taxiPath = FoxyEntityPickerDelegate<BriefTaxiPathEntity>(
     title: '飞行路径',
     errorLabel: '搜索 TaxiPath.dbc 失败',
-    filters: const [FoxyEntityPickerFilter('路径 ID')],
+    filters: const [FoxyEntityPickerFilter.integer('路径 ID')],
     columns: [
       FoxyEntityPickerColumn(
         header: 'ID',
@@ -532,17 +520,17 @@ class ReferenceEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<TaxiPathRepository>().getBriefTaxiPaths(
           page: page,
-          filter: TaxiPathFilter(id: int.tryParse(values[0]) ?? 0),
+          filter: TaxiPathFilter(id: values.integer(0)),
         ),
     count: (values) => GetIt.instance.get<TaxiPathRepository>().countTaxiPaths(
-      filter: TaxiPathFilter(id: int.tryParse(values[0]) ?? 0),
+      filter: TaxiPathFilter(id: values.integer(0)),
     ),
   );
 
   late final _vehicle = FoxyEntityPickerDelegate<BriefVehicleEntity>(
     title: '载具',
     errorLabel: '搜索载具失败',
-    filters: const [FoxyEntityPickerFilter('载具ID')],
+    filters: const [FoxyEntityPickerFilter.integer('载具ID')],
     columns: [
       FoxyEntityPickerColumn(
         header: '编号',
@@ -562,11 +550,11 @@ class ReferenceEntityPickerDelegates {
     idOf: (BriefVehicleEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<VehicleRepository>().getBriefVehicles(
-          filter: VehicleFilter(id: int.tryParse(v[0]) ?? 0),
+          filter: VehicleFilter(id: v.integer(0)),
           page: page,
         ),
     count: (v) => GetIt.instance.get<VehicleRepository>().countVehicles(
-      filter: VehicleFilter(id: int.tryParse(v[0]) ?? 0),
+      filter: VehicleFilter(id: v.integer(0)),
     ),
   );
 
@@ -575,7 +563,7 @@ class ReferenceEntityPickerDelegates {
         title: '区域进入音乐',
         errorLabel: '搜索 ZoneIntroMusicTable.dbc 失败',
         filters: const [
-          FoxyEntityPickerFilter('进入音乐 ID'),
+          FoxyEntityPickerFilter.integer('进入音乐 ID'),
           FoxyEntityPickerFilter('名称'),
         ],
         columns: [
@@ -600,15 +588,15 @@ class ReferenceEntityPickerDelegates {
             .getBriefZoneIntroMusics(
               page: page,
               filter: ZoneIntroMusicFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
         count: (values) =>
             GetIt.instance.get<ZoneIntroMusicRepository>().countZoneIntroMusics(
               filter: ZoneIntroMusicFilter(
-                id: int.tryParse(values[0]) ?? 0,
-                name: values[1],
+                id: values.integer(0),
+                name: values.text(1),
               ),
             ),
       );
@@ -617,7 +605,7 @@ class ReferenceEntityPickerDelegates {
     title: '区域音乐',
     errorLabel: '搜索 ZoneMusic.dbc 失败',
     filters: const [
-      FoxyEntityPickerFilter('音乐 ID'),
+      FoxyEntityPickerFilter.integer('音乐 ID'),
       FoxyEntityPickerFilter('集合名称'),
     ],
     columns: [
@@ -645,17 +633,11 @@ class ReferenceEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<ZoneMusicRepository>().getBriefZoneMusics(
           page: page,
-          filter: ZoneMusicFilter(
-            id: int.tryParse(values[0]) ?? 0,
-            name: values[1],
-          ),
+          filter: ZoneMusicFilter(id: values.integer(0), name: values.text(1)),
         ),
     count: (values) =>
         GetIt.instance.get<ZoneMusicRepository>().countZoneMusics(
-          filter: ZoneMusicFilter(
-            id: int.tryParse(values[0]) ?? 0,
-            name: values[1],
-          ),
+          filter: ZoneMusicFilter(id: values.integer(0), name: values.text(1)),
         ),
   );
 

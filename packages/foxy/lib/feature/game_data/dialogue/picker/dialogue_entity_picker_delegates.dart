@@ -46,7 +46,7 @@ class DialogueEntityPickerDelegates {
         title: '广播文本',
         errorLabel: '搜索广播文本失败',
         filters: const [
-          FoxyEntityPickerFilter('广播文本ID'),
+          FoxyEntityPickerFilter.integer('广播文本ID'),
           FoxyEntityPickerFilter('文本内容'),
         ],
         columns: [
@@ -71,18 +71,12 @@ class DialogueEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<BroadcastTextRepository>()
             .getBriefBroadcastTexts(
-              filter: BroadcastTextFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                text: v[1],
-              ),
+              filter: BroadcastTextFilter(id: v.integer(0), text: v.text(1)),
               page: page,
             ),
         count: (v) =>
             GetIt.instance.get<BroadcastTextRepository>().countBroadcastTexts(
-              filter: BroadcastTextFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                text: v[1],
-              ),
+              filter: BroadcastTextFilter(id: v.integer(0), text: v.text(1)),
             ),
       );
 
@@ -90,7 +84,7 @@ class DialogueEntityPickerDelegates {
     title: '生物表情',
     errorLabel: '搜索生物表情失败',
     filters: const [
-      FoxyEntityPickerFilter('表情 ID'),
+      FoxyEntityPickerFilter.integer('表情 ID'),
       FoxyEntityPickerFilter('斜杠命令'),
     ],
     columns: [
@@ -113,10 +107,10 @@ class DialogueEntityPickerDelegates {
     fetch: (page, v) =>
         GetIt.instance.get<DbcEmoteRepository>().getBriefDbcEmotes(
           page: page,
-          filter: DbcEmoteFilter(id: int.tryParse(v[0]) ?? 0, command: v[1]),
+          filter: DbcEmoteFilter(id: v.integer(0), command: v.text(1)),
         ),
     count: (v) => GetIt.instance.get<DbcEmoteRepository>().countDbcEmotes(
-      filter: DbcEmoteFilter(id: int.tryParse(v[0]) ?? 0, command: v[1]),
+      filter: DbcEmoteFilter(id: v.integer(0), command: v.text(1)),
     ),
   );
 
@@ -124,7 +118,7 @@ class DialogueEntityPickerDelegates {
     title: '表情',
     errorLabel: '搜索表情失败',
     filters: const [
-      FoxyEntityPickerFilter('表情ID'),
+      FoxyEntityPickerFilter.integer('表情ID'),
       FoxyEntityPickerFilter('表情名称'),
     ],
     columns: [
@@ -146,11 +140,11 @@ class DialogueEntityPickerDelegates {
     idOf: (BriefEmoteTextEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<EmoteTextRepository>().getBriefEmoteTexts(
-          filter: EmoteTextFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+          filter: EmoteTextFilter(id: v.integer(0), name: v.text(1)),
           page: page,
         ),
     count: (v) => GetIt.instance.get<EmoteTextRepository>().countEmoteTexts(
-      filter: EmoteTextFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
+      filter: EmoteTextFilter(id: v.integer(0), name: v.text(1)),
     ),
   );
 
@@ -159,7 +153,7 @@ class DialogueEntityPickerDelegates {
         title: '表情文本内容',
         errorLabel: '搜索表情文本内容失败',
         filters: const [
-          FoxyEntityPickerFilter('文本 ID'),
+          FoxyEntityPickerFilter.integer('文本 ID'),
           FoxyEntityPickerFilter('文本内容'),
         ],
         columns: [
@@ -178,17 +172,11 @@ class DialogueEntityPickerDelegates {
             .get<EmoteTextDataRepository>()
             .getBriefEmoteTextDatas(
               page: page,
-              filter: EmoteTextDataFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                text: v[1],
-              ),
+              filter: EmoteTextDataFilter(id: v.integer(0), text: v.text(1)),
             ),
         count: (v) =>
             GetIt.instance.get<EmoteTextDataRepository>().countEmoteTextDatas(
-              filter: EmoteTextDataFilter(
-                id: int.tryParse(v[0]) ?? 0,
-                text: v[1],
-              ),
+              filter: EmoteTextDataFilter(id: v.integer(0), text: v.text(1)),
             ),
       );
 
@@ -196,7 +184,7 @@ class DialogueEntityPickerDelegates {
     title: '对话菜单',
     errorLabel: '搜索对话菜单失败',
     filters: const [
-      FoxyEntityPickerFilter('菜单ID'),
+      FoxyEntityPickerFilter.integer('菜单ID'),
       FoxyEntityPickerFilter('文本内容'),
     ],
     columns: [
@@ -218,11 +206,11 @@ class DialogueEntityPickerDelegates {
     idOf: (BriefGossipMenuEntity t) => t.menuId,
     fetch: (page, v) =>
         GetIt.instance.get<GossipMenuRepository>().getBriefGossipMenus(
-          filter: GossipMenuFilter(menuId: int.tryParse(v[0]) ?? 0, text: v[1]),
+          filter: GossipMenuFilter(menuId: v.integer(0), text: v.text(1)),
           page: page,
         ),
     count: (v) => GetIt.instance.get<GossipMenuRepository>().countGossipMenus(
-      filter: GossipMenuFilter(menuId: int.tryParse(v[0]) ?? 0, text: v[1]),
+      filter: GossipMenuFilter(menuId: v.integer(0), text: v.text(1)),
     ),
   );
 
@@ -230,7 +218,7 @@ class DialogueEntityPickerDelegates {
     title: 'NPC 文本',
     errorLabel: '搜索NPC文本失败',
     filters: const [
-      FoxyEntityPickerFilter('ID'),
+      FoxyEntityPickerFilter.integer('ID'),
       FoxyEntityPickerFilter('文本内容'),
     ],
     columns: [
@@ -247,18 +235,21 @@ class DialogueEntityPickerDelegates {
     idOf: (BriefNpcTextEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<NpcTextRepository>().getBriefNpcTexts(
-          filter: NpcTextFilter(id: int.tryParse(v[0]) ?? 0, text: v[1]),
+          filter: NpcTextFilter(id: v.integer(0), text: v.text(1)),
           page: page,
         ),
     count: (v) => GetIt.instance.get<NpcTextRepository>().countNpcTexts(
-      filter: NpcTextFilter(id: int.tryParse(v[0]) ?? 0, text: v[1]),
+      filter: NpcTextFilter(id: v.integer(0), text: v.text(1)),
     ),
   );
 
   late final _pageText = FoxyEntityPickerDelegate<BriefPageTextEntity>(
     title: '页面文本',
     errorLabel: '搜索页面文本失败',
-    filters: const [FoxyEntityPickerFilter('编号'), FoxyEntityPickerFilter('文本')],
+    filters: const [
+      FoxyEntityPickerFilter.integer('编号'),
+      FoxyEntityPickerFilter('文本'),
+    ],
     columns: [
       FoxyEntityPickerColumn(
         header: '编号',
@@ -273,11 +264,11 @@ class DialogueEntityPickerDelegates {
     idOf: (BriefPageTextEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<PageTextRepository>().getBriefPageTexts(
-          filter: PageTextFilter(id: int.tryParse(v[0]) ?? 0, text: v[1]),
+          filter: PageTextFilter(id: v.integer(0), text: v.text(1)),
           page: page,
         ),
     count: (v) => GetIt.instance.get<PageTextRepository>().countPageTexts(
-      filter: PageTextFilter(id: int.tryParse(v[0]) ?? 0, text: v[1]),
+      filter: PageTextFilter(id: v.integer(0), text: v.text(1)),
     ),
   );
 
