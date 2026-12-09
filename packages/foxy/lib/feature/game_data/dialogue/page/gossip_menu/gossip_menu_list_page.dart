@@ -6,6 +6,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_entity.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/gossip_menu_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -52,7 +53,7 @@ class _GossipMenuListPageState extends State<GossipMenuListPage>
 
   List<Widget> _buildFilters() {
     return [
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.menuIdController,
         placeholder: '编号（MenuID）',
         onSubmitted: (_) => viewModel.search(),

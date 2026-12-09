@@ -20,7 +20,9 @@ mixin _AchievementListViewModelMixin
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final idController = registerController(StringFieldController());
+  late final idController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final titleController = registerController(StringFieldController());
 
@@ -79,7 +81,7 @@ mixin _AchievementListViewModelMixin
   }
 
   Future<void> reset() async {
-    idController.init('');
+    idController.clear();
     titleController.init('');
     page.value = 1;
     markQueryVersion();
@@ -94,7 +96,7 @@ mixin _AchievementListViewModelMixin
 
   AchievementFilter _collectFilter() {
     return AchievementFilter(
-      id: int.tryParse(idController.collect()) ?? 0,
+      id: idController.collect(),
       title: titleController.collect(),
     );
   }

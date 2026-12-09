@@ -6,6 +6,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/world/entity/game_event_entity.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_event_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
@@ -53,7 +54,7 @@ class _GameEventListPageState extends State<GameEventListPage>
 
   List<Widget> _buildFilters() {
     return [
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.eventEntryController,
         placeholder: '事件编号（eventEntry）',
         onSubmitted: (_) => viewModel.search(),
@@ -63,7 +64,7 @@ class _GameEventListPageState extends State<GameEventListPage>
         placeholder: '描述（description）',
         onSubmitted: (_) => viewModel.search(),
       ),
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.holidayController,
         placeholder: '节日编号（holiday）',
         onSubmitted: (_) => viewModel.search(),

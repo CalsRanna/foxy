@@ -6,6 +6,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/rule/entity/disable_entity.dart';
 import 'package:foxy/feature/game_data/rule/view_model/disable_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
@@ -53,12 +54,12 @@ class _DisableListPageState extends State<DisableListPage>
 
   List<Widget> _buildFilters() {
     return [
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.sourceTypeController,
         placeholder: '来源类型（sourceType）',
         onSubmitted: (_) => viewModel.search(),
       ),
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.entryController,
         placeholder: '编号（entry）',
         onSubmitted: (_) => viewModel.search(),

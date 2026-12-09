@@ -19,9 +19,13 @@ mixin _DisableListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final sourceTypeController = registerController(StringFieldController());
+  late final sourceTypeController = registerController(
+    IntFilterFieldController(fallback: -1),
+  );
 
-  late final entryController = registerController(StringFieldController());
+  late final entryController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final commentController = registerController(StringFieldController());
 
@@ -80,8 +84,8 @@ mixin _DisableListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   }
 
   Future<void> reset() async {
-    sourceTypeController.init('');
-    entryController.init('');
+    sourceTypeController.clear();
+    entryController.clear();
     commentController.init('');
     page.value = 1;
     markQueryVersion();
@@ -96,8 +100,8 @@ mixin _DisableListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   DisableFilter _collectFilter() {
     return DisableFilter(
-      sourceType: int.tryParse(sourceTypeController.collect()) ?? -1,
-      entry: int.tryParse(entryController.collect()) ?? 0,
+      sourceType: sourceTypeController.collect(),
+      entry: entryController.collect(),
       comment: commentController.collect(),
     );
   }

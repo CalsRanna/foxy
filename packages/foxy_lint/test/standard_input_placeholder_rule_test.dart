@@ -43,6 +43,23 @@ Object build() => const FoxyListPageLayout(
     ]);
   }
 
+  void test_intFilterInputPlaceholder_reports() async {
+    const source = r'''
+class FoxyListPageLayout {
+  const FoxyListPageLayout({List<Object>? filters});
+}
+class FoxyIntFilterInput {
+  const FoxyIntFilterInput({String? placeholder});
+}
+Object build() => const FoxyListPageLayout(
+  filters: [FoxyIntFilterInput(placeholder: '编号(entry)')],
+);
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf("placeholder: '编号(entry)'"), 24),
+    ]);
+  }
+
   void test_standardListPlaceholders_doesNotReport() async {
     await assertNoDiagnostics(r'''
 class FoxyListPageLayout {

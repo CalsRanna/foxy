@@ -20,7 +20,9 @@ mixin _CurrencyTypeListViewModelMixin
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final idController = registerController(StringFieldController());
+  late final idController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final nameController = registerController(StringFieldController());
 
@@ -78,7 +80,7 @@ mixin _CurrencyTypeListViewModelMixin
   }
 
   Future<void> reset() async {
-    idController.init('');
+    idController.clear();
     nameController.init('');
     page.value = 1;
     markQueryVersion();
@@ -93,7 +95,7 @@ mixin _CurrencyTypeListViewModelMixin
 
   CurrencyTypeFilter _collectFilter() {
     return CurrencyTypeFilter(
-      id: int.tryParse(idController.collect()) ?? 0,
+      id: idController.collect(),
       name: nameController.collect(),
     );
   }

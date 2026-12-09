@@ -6,7 +6,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/creature/entity/waypoint_data_point_entity.dart';
 import 'package:foxy/feature/game_data/creature/view_model/waypoint_data_point_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
-import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -53,17 +53,17 @@ class _WaypointDataListPageState extends State<WaypointDataListPage>
 
   List<Widget> _buildFilters() {
     return [
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.idController,
         placeholder: '路径编号（id）',
         onSubmitted: (_) => viewModel.search(),
       ),
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.pointController,
         placeholder: '点序号（point）',
         onSubmitted: (_) => viewModel.search(),
       ),
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.moveTypeController,
         placeholder: '移动类型（move_type）',
         onSubmitted: (_) => viewModel.search(),

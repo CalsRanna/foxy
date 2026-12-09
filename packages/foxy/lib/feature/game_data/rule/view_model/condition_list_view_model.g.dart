@@ -20,11 +20,11 @@ mixin _ConditionListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   final refreshError = signal<String?>(null);
 
   late final sourceTypeOrReferenceIdController = registerController(
-    StringFieldController(),
+    IntFilterFieldController(fallback: -1),
   );
 
   late final sourceEntryController = registerController(
-    StringFieldController(),
+    IntFilterFieldController(fallback: -1),
   );
 
   int _refreshToken = 0;
@@ -83,8 +83,8 @@ mixin _ConditionListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   }
 
   Future<void> reset() async {
-    sourceTypeOrReferenceIdController.init('');
-    sourceEntryController.init('');
+    sourceTypeOrReferenceIdController.clear();
+    sourceEntryController.clear();
     page.value = 1;
     markQueryVersion();
     await _refresh();
@@ -98,9 +98,8 @@ mixin _ConditionListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   ConditionFilter _collectFilter() {
     return ConditionFilter(
-      sourceTypeOrReferenceId:
-          int.tryParse(sourceTypeOrReferenceIdController.collect()) ?? -1,
-      sourceEntry: int.tryParse(sourceEntryController.collect()) ?? -1,
+      sourceTypeOrReferenceId: sourceTypeOrReferenceIdController.collect(),
+      sourceEntry: sourceEntryController.collect(),
     );
   }
 

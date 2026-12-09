@@ -20,7 +20,9 @@ mixin _PoolTemplateListViewModelMixin
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final entryController = registerController(StringFieldController());
+  late final entryController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final descriptionController = registerController(
     StringFieldController(),
@@ -80,7 +82,7 @@ mixin _PoolTemplateListViewModelMixin
   }
 
   Future<void> reset() async {
-    entryController.init('');
+    entryController.clear();
     descriptionController.init('');
     page.value = 1;
     markQueryVersion();
@@ -95,7 +97,7 @@ mixin _PoolTemplateListViewModelMixin
 
   PoolTemplateFilter _collectFilter() {
     return PoolTemplateFilter(
-      entry: int.tryParse(entryController.collect()) ?? 0,
+      entry: entryController.collect(),
       description: descriptionController.collect(),
     );
   }

@@ -19,7 +19,9 @@ mixin _HolidayListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final idController = registerController(StringFieldController());
+  late final idController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final textureFileNameController = registerController(
     StringFieldController(),
@@ -79,7 +81,7 @@ mixin _HolidayListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   }
 
   Future<void> reset() async {
-    idController.init('');
+    idController.clear();
     textureFileNameController.init('');
     page.value = 1;
     markQueryVersion();
@@ -94,7 +96,7 @@ mixin _HolidayListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   HolidayFilter _collectFilter() {
     return HolidayFilter(
-      id: int.tryParse(idController.collect()) ?? 0,
+      id: idController.collect(),
       textureFileName: textureFileNameController.collect(),
     );
   }

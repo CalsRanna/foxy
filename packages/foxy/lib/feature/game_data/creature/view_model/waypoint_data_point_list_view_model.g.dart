@@ -20,11 +20,17 @@ mixin _WaypointDataPointListViewModelMixin
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final idController = registerController(StringFieldController());
+  late final idController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
-  late final pointController = registerController(StringFieldController());
+  late final pointController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
-  late final moveTypeController = registerController(StringFieldController());
+  late final moveTypeController = registerController(
+    IntFilterFieldController(fallback: -1),
+  );
 
   int _refreshToken = 0;
 
@@ -82,9 +88,9 @@ mixin _WaypointDataPointListViewModelMixin
   }
 
   Future<void> reset() async {
-    idController.init('');
-    pointController.init('');
-    moveTypeController.init('');
+    idController.clear();
+    pointController.clear();
+    moveTypeController.clear();
     page.value = 1;
     markQueryVersion();
     await _refresh();
@@ -98,9 +104,9 @@ mixin _WaypointDataPointListViewModelMixin
 
   WaypointDataPointFilter _collectFilter() {
     return WaypointDataPointFilter(
-      id: int.tryParse(idController.collect()) ?? 0,
-      point: int.tryParse(pointController.collect()) ?? 0,
-      moveType: int.tryParse(moveTypeController.collect()) ?? -1,
+      id: idController.collect(),
+      point: pointController.collect(),
+      moveType: moveTypeController.collect(),
     );
   }
 

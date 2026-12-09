@@ -20,7 +20,9 @@ mixin _ItemRandomSuffixListViewModelMixin
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final idController = registerController(StringFieldController());
+  late final idController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final nameController = registerController(StringFieldController());
 
@@ -79,7 +81,7 @@ mixin _ItemRandomSuffixListViewModelMixin
   }
 
   Future<void> reset() async {
-    idController.init('');
+    idController.clear();
     nameController.init('');
     page.value = 1;
     markQueryVersion();
@@ -94,7 +96,7 @@ mixin _ItemRandomSuffixListViewModelMixin
 
   ItemRandomSuffixFilter _collectFilter() {
     return ItemRandomSuffixFilter(
-      id: int.tryParse(idController.collect()) ?? 0,
+      id: idController.collect(),
       name: nameController.collect(),
     );
   }

@@ -74,7 +74,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `foxy_form_dialog_use_save_actions` | 含 `FoxyFormDialog` 的页面禁止手写取消弹窗与 `viewModel.persist()`，统一走 `FoxyFormDialog.saveActions` |
 | `foxy_ui_naming` | `foxy_ui` 文件名须以 `foxy_` 开头，公开类以 `Foxy` 开头、私有类以 `_Foxy` 开头 |
 | `layer_dependency_boundary` | 强制 `foxy/lib/` 三元分区（`app`/`shared`/`feature`）、域内角色方向与 `feature/game_data/*` 垂直隔离（含 `entity`/`model`/`definition`/`worker` 禁 Flutter/UI、`use_case`/`tool` 禁 `signals`、`shared` 禁 `feature`、`foxy_ui` 边界） |
-| `list_page_use_standard_layout` | `*_list_page.dart` 必须使用 `FoxyListPageLayout` 与 `FoxyTableSection`，`FoxyDataTable` 必传 `pinnedRowCount: 1`/`loading`/`queryVersion`，筛选栏均为带 `onSubmitted` 的 `FoxyStringInput` |
+| `list_page_use_standard_layout` | `*_list_page.dart` 必须使用 `FoxyListPageLayout` 与 `FoxyTableSection`，`FoxyDataTable` 必传 `pinnedRowCount: 1`/`loading`/`queryVersion`，筛选栏均为带 `onSubmitted` 的 `FoxyStringInput`（文本）/`FoxyIntFilterInput`（整数） |
 | `locale_picker_use_central_delegates` | 页面层的 `FoxyLocalePicker` 必须使用 `FoxyLocalePickerDelegates` 集中注册的委托，禁止就地实例化（供功能目录生成器自动发现全部可编辑 locale 表） |
 | `max_form_item_label_width` | `FoxyFormItem` 的 `label` 宽度不超过 6 个汉字（12 单位） |
 | `min_table_column_width` | 表格列宽至少 120（含整数与浮点字面量） |
@@ -138,7 +138,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
     - 语义色统一归口 `FoxyTheme`（`successAccent` / `infoAccent` / `warningAccent` / `destructiveAccent` / `dbcAccent` / `neutralAccent` 及对应 `*Of(context)` / `*For(brightness)` 方法），页面不得手写亮暗色分支。
     - 快捷键芯片统一使用 `FoxyKbd`（`foxy_ui`）；应用键盘快捷键统一登记在 `lib/router/foxy_shortcut.dart` 的 `FoxyShortcut` 中（供实际绑定、工作台快捷键指南与博学者指引共享，由 lint `shortcut_use_registry` 守护）。
   - **空态文案**：列表/表格统一"暂无数据"（`FoxyDataTable` 内置）；其他场景按语境自定，不必强行统一。
-  - **控件映射**：数字 → `FoxyNumberInput`；文本 → `FoxyStringInput`；可空 → `FoxyNullableStringInput`；枚举 → `FoxyEnumPicker`（title 必填，placeholder 传字符串）；位标志 → `FoxyFlagPicker`；引用 → `FoxyEntityPicker`；本地化 → `FoxyLocalePicker`。详情表单 `placeholder` 一律英文列名，列表页筛选框统一使用 `中文（column）` 格式（由 lint `standard_input_placeholder` 守护）。
+  - **控件映射**：数字 → `FoxyNumberInput`；文本 → `FoxyStringInput`；可空 → `FoxyNullableStringInput`；枚举 → `FoxyEnumPicker`（title 必填，placeholder 传字符串）；位标志 → `FoxyFlagPicker`；引用 → `FoxyEntityPicker`；本地化 → `FoxyLocalePicker`。详情表单 `placeholder` 一律英文列名，列表页筛选框统一使用 `中文（column）` 格式（由 lint `standard_input_placeholder` 守护）；列表页文本筛选用 `FoxyStringInput`、整数筛选用 `FoxyIntFilterInput`。
   - **枚举字段**：控制器用 `EnumFieldController<T>`，生成器注解用 `enums`；动态整数枚举用 `IntegerEnumFieldSpec<R>`、`IntegerFieldEditor.enumValue` 和 `IntFieldControllerGroup.enumController`。Enum 表示有限候选值，支持 `int` / `String`，不要求 Dart `enum` 类型。选择器只在确认或双击时写回，取消保留原值；控制器的空值与 fallback 规则见 [字段控制器说明](doc/codegen/usage.md#枚举字段与动态编辑器)。
   - **列表页与子表页外壳**（由 lint `list_page_use_standard_layout` / `subtable_use_standard_section` / `detail_page_no_scroll_wrapper` / `table_use_record_actions_menu` / `table_standard_confirm_copy` 守护）：列表页统一使用 `FoxyListPageLayout`（画布底 `FoxyHeader` + 4 列等宽筛选卡 + `[查询, 重置]` 按钮 `sm / height: 38`、`spacing: FoxySpacing.sm`）与 `FoxyTableSection`（卡片内固定工具栏 `[新增, Spacer, FoxyPagination]` + `Expanded` 表格）。子表页统一使用 `FoxyTableSection(card: false, ...)` 且表体设 `pinnedRowCount: 1`、不设 `shrinkWrap: true`，详情页直接把子表视图传给 `FoxyTab`，不套外层 `SingleChildScrollView`，保证长子表的工具栏与表头常驻。
   - **表格展示与行操作**：`FoxyDataTable` 默认给数据单元格注入单行 `TextOverflow.ellipsis`；ID / 编号 / GUID / 索引列统一设 `FoxyTableColumn.fixed(...)` 固定列宽；空值统一 `'-'`，无限值统一 `'无限'`；掉落子表统一 `(R)` + `mutedForeground` `'关联掉落'` + 两位小数 `%`。列表/子表右键菜单一律调用 `FoxyContextMenu.showRecordActions(...)`（删除项自动 destructive 红色），删除/复制确认文案统一为「确定要删除这条记录吗？此操作不可撤销。」/「确定要复制这条记录吗？」。

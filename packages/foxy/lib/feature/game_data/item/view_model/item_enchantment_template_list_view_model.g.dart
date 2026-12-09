@@ -20,7 +20,9 @@ mixin _ItemEnchantmentTemplateListViewModelMixin
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final entryController = registerController(StringFieldController());
+  late final entryController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final enchController = registerController(StringFieldController());
 
@@ -80,7 +82,7 @@ mixin _ItemEnchantmentTemplateListViewModelMixin
   }
 
   Future<void> reset() async {
-    entryController.init('');
+    entryController.clear();
     enchController.init('');
     page.value = 1;
     markQueryVersion();
@@ -95,7 +97,7 @@ mixin _ItemEnchantmentTemplateListViewModelMixin
 
   ItemEnchantmentTemplateFilter _collectFilter() {
     return ItemEnchantmentTemplateFilter(
-      entry: int.tryParse(entryController.collect()) ?? 0,
+      entry: entryController.collect(),
       ench: enchController.collect(),
     );
   }

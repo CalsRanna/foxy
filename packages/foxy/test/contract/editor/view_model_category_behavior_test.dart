@@ -39,8 +39,8 @@ void main() {
     test('Count and list use a filter snapshot and a pending write rejects another submission', () async {
       final viewModel = ConditionListViewModel();
       addTearDown(viewModel.dispose);
-      viewModel.sourceTypeOrReferenceIdController.init('17');
-      viewModel.sourceEntryController.init('42');
+      viewModel.sourceTypeOrReferenceIdController.init(17);
+      viewModel.sourceEntryController.init(42);
       await viewModel.search();
 
       expect(repository.listFilter?.sourceTypeOrReferenceId, 17);

@@ -20,7 +20,9 @@ mixin _ItemTemplateListViewModelMixin
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final entryController = registerController(StringFieldController());
+  late final entryController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final nameController = registerController(StringFieldController());
 
@@ -79,7 +81,7 @@ mixin _ItemTemplateListViewModelMixin
   }
 
   Future<void> reset() async {
-    entryController.init('');
+    entryController.clear();
     nameController.init('');
     page.value = 1;
     markQueryVersion();
@@ -94,7 +96,7 @@ mixin _ItemTemplateListViewModelMixin
 
   ItemTemplateFilter _collectFilter() {
     return ItemTemplateFilter(
-      entry: int.tryParse(entryController.collect()) ?? 0,
+      entry: entryController.collect(),
       name: nameController.collect(),
     );
   }

@@ -65,6 +65,81 @@ class SampleListPage {
     ]);
   }
 
+  void test_intFilterInputMissingOnSubmitted_reports() async {
+    const source = r'''
+class FoxyListPageLayout {
+  const FoxyListPageLayout({List<Object>? filters, Object? child});
+}
+class FoxyTableSection {
+  const FoxyTableSection({Object? table});
+}
+class FoxyDataTable<T> {
+  const FoxyDataTable({
+    int pinnedRowCount = 0,
+    bool loading = false,
+    int queryVersion = 0,
+  });
+}
+class FoxyIntFilterInput {
+  const FoxyIntFilterInput({void Function(String)? onSubmitted});
+}
+class SampleListPage {
+  List<Object> _buildFilters() => [const FoxyIntFilterInput()];
+
+  Object build() => FoxyListPageLayout(
+    filters: _buildFilters(),
+    child: const FoxyTableSection(
+      table: FoxyDataTable<int>(
+        pinnedRowCount: 1,
+        loading: false,
+        queryVersion: 0,
+      ),
+    ),
+  );
+}
+''';
+    await assertDiagnostics(source, [
+      lint(source.lastIndexOf('const FoxyIntFilterInput()'), 26),
+    ]);
+  }
+
+  void test_intFilterInputWithOnSubmitted_doesNotReport() async {
+    await assertNoDiagnostics(r'''
+class FoxyListPageLayout {
+  const FoxyListPageLayout({List<Object>? filters, Object? child});
+}
+class FoxyTableSection {
+  const FoxyTableSection({Object? table});
+}
+class FoxyDataTable<T> {
+  const FoxyDataTable({
+    int pinnedRowCount = 0,
+    bool loading = false,
+    int queryVersion = 0,
+  });
+}
+class FoxyIntFilterInput {
+  const FoxyIntFilterInput({void Function(String)? onSubmitted});
+}
+class SampleListPage {
+  List<Object> _buildFilters() {
+    return [FoxyIntFilterInput(onSubmitted: (_) {})];
+  }
+
+  Object build() => FoxyListPageLayout(
+    filters: _buildFilters(),
+    child: const FoxyTableSection(
+      table: FoxyDataTable<int>(
+        pinnedRowCount: 1,
+        loading: false,
+        queryVersion: 0,
+      ),
+    ),
+  );
+}
+''');
+  }
+
   void test_missingDataTableStandardArgs_reports() async {
     const source = r'''
 class FoxyListPageLayout {

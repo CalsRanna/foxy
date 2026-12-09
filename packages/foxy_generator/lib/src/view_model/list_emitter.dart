@@ -68,7 +68,11 @@ final class ListEmitter {
       ..writeln()
       ..writeln('  Future<void> reset() async {');
     for (final field in model.fields) {
-      buffer.writeln("    ${field.controllerName}Controller.init('');");
+      buffer.writeln(
+        field.isInteger
+            ? '    ${field.controllerName}Controller.clear();'
+            : "    ${field.controllerName}Controller.init('');",
+      );
     }
     buffer
       ..writeln('    page.value = 1;')
@@ -86,11 +90,9 @@ final class ListEmitter {
       ..writeln('  ${model.filterClassName} _collectFilter() {')
       ..writeln('    return ${model.filterClassName}(');
     for (final field in model.fields) {
-      final value = field.isInteger
-          ? 'int.tryParse(${field.controllerName}Controller.collect()) ?? '
-                '${field.integerDefault}'
-          : '${field.controllerName}Controller.collect()';
-      buffer.writeln('      ${field.name}: $value,');
+      buffer.writeln(
+        '      ${field.name}: ${field.controllerName}Controller.collect(),',
+      );
     }
     buffer
       ..writeln('    );')
@@ -199,9 +201,12 @@ final class ListEmitter {
       ..writeln('  final refreshError = signal<String?>(null);')
       ..writeln();
     for (final field in model.fields) {
+      final controller = field.isInteger
+          ? 'IntFilterFieldController(fallback: ${field.integerDefault})'
+          : 'StringFieldController()';
       buffer.writeln(
         '  late final ${field.controllerName}Controller = '
-        'registerController(StringFieldController());',
+        'registerController($controller);',
       );
       buffer.writeln();
     }

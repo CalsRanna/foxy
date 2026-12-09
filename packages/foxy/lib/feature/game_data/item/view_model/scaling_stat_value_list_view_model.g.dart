@@ -20,9 +20,13 @@ mixin _ScalingStatValueListViewModelMixin
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final idController = registerController(StringFieldController());
+  late final idController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
-  late final charlevelController = registerController(StringFieldController());
+  late final charlevelController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   int _refreshToken = 0;
 
@@ -78,8 +82,8 @@ mixin _ScalingStatValueListViewModelMixin
   }
 
   Future<void> reset() async {
-    idController.init('');
-    charlevelController.init('');
+    idController.clear();
+    charlevelController.clear();
     page.value = 1;
     markQueryVersion();
     await _refresh();
@@ -93,8 +97,8 @@ mixin _ScalingStatValueListViewModelMixin
 
   ScalingStatValueFilter _collectFilter() {
     return ScalingStatValueFilter(
-      id: int.tryParse(idController.collect()) ?? 0,
-      charlevel: int.tryParse(charlevelController.collect()) ?? 0,
+      id: idController.collect(),
+      charlevel: charlevelController.collect(),
     );
   }
 

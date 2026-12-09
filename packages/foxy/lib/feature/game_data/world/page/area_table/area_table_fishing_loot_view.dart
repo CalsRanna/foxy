@@ -110,7 +110,7 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
   void didUpdateWidget(covariant AreaTableFishingLootView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.areaId != widget.areaId && widget.areaId > 0) {
-      viewModel.entryController.init(widget.areaId.toString());
+      viewModel.entryController.init(widget.areaId);
       viewModel.search();
     }
   }
@@ -125,7 +125,7 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
   void initState() {
     super.initState();
     if (widget.areaId > 0) {
-      viewModel.entryController.init(widget.areaId.toString());
+      viewModel.entryController.init(widget.areaId);
       viewModel.initSignals();
     }
   }

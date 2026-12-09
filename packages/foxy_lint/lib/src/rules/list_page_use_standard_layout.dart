@@ -8,17 +8,20 @@ import 'package:foxy_lint/src/file_scopes.dart';
 
 /// Every `*_list_page.dart` must use `FoxyListPageLayout` and
 /// `FoxyTableSection`, wire `pinnedRowCount: 1`, `loading:`, and
-/// `queryVersion:` on its `FoxyDataTable`, and use `FoxyStringInput` with
-/// `onSubmitted:` for every filter input.
+/// `queryVersion:` on its `FoxyDataTable`, and use `FoxyStringInput` (text)
+/// or `FoxyIntFilterInput` (integer) with `onSubmitted:` for every filter
+/// input.
 class ListPageUseStandardLayout extends AnalysisRule {
   static const LintCode code = LintCode(
     'list_page_use_standard_layout',
     'List pages must use FoxyListPageLayout, FoxyTableSection, standard '
-        'FoxyDataTable wiring, and FoxyStringInput filters with onSubmitted.',
+        'FoxyDataTable wiring, and FoxyStringInput/FoxyIntFilterInput '
+        'filters with onSubmitted.',
     correctionMessage:
         'Use FoxyListPageLayout and FoxyTableSection, pass pinnedRowCount: 1, '
         'loading, and queryVersion to FoxyDataTable, and provide '
-        'FoxyStringInput with onSubmitted for every filter.',
+        'FoxyStringInput (text) or FoxyIntFilterInput (integer) with '
+        'onSubmitted for every filter.',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -28,7 +31,7 @@ class ListPageUseStandardLayout extends AnalysisRule {
         description:
             'Requires every *_list_page.dart to use FoxyListPageLayout, '
             'FoxyTableSection, standard FoxyDataTable props, and '
-            'FoxyStringInput filters with onSubmitted.',
+            'FoxyStringInput/FoxyIntFilterInput filters with onSubmitted.',
       );
 
   @override
@@ -135,7 +138,8 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
 
   static bool _isValidFilterElement(CollectionElement element) {
     if (element is! InstanceCreationExpression) return false;
-    if (element.constructorName.type.name.lexeme != 'FoxyStringInput') {
+    final typeName = element.constructorName.type.name.lexeme;
+    if (typeName != 'FoxyStringInput' && typeName != 'FoxyIntFilterInput') {
       return false;
     }
     return _hasNamedArg(element.argumentList, 'onSubmitted');

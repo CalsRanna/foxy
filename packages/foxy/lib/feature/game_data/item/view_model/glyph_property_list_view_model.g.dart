@@ -20,7 +20,9 @@ mixin _GlyphPropertyListViewModelMixin
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final idController = registerController(StringFieldController());
+  late final idController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final spellNameController = registerController(StringFieldController());
 
@@ -78,7 +80,7 @@ mixin _GlyphPropertyListViewModelMixin
   }
 
   Future<void> reset() async {
-    idController.init('');
+    idController.clear();
     spellNameController.init('');
     page.value = 1;
     markQueryVersion();
@@ -93,7 +95,7 @@ mixin _GlyphPropertyListViewModelMixin
 
   GlyphPropertyFilter _collectFilter() {
     return GlyphPropertyFilter(
-      id: int.tryParse(idController.collect()) ?? 0,
+      id: idController.collect(),
       spellName: spellNameController.collect(),
     );
   }

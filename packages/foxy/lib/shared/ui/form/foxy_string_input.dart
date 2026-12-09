@@ -3,12 +3,14 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-/// String input.
+/// Text-backed input: displays the controller's text.
 ///
-/// Shows a subtle trailing clear button when configured as a search/filter
-/// input ([onSubmitted] provided) and its text is non-empty.
+/// The value type lives in the controller ([StringFieldController],
+/// [IntFilterFieldController], ...); this widget only renders text. Shows a
+/// subtle trailing clear button when configured as a search/filter input
+/// ([onSubmitted] provided) and its text is non-empty.
 class FoxyStringInput extends StatelessWidget {
-  final StringFieldController controller;
+  final TextBackedFieldController<Object?> controller;
   final String? placeholder;
   final bool obscureText;
   final bool enabled;

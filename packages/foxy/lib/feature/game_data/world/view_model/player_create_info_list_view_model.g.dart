@@ -20,9 +20,13 @@ mixin _PlayerCreateInfoListViewModelMixin
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final raceController = registerController(StringFieldController());
+  late final raceController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
-  late final classController = registerController(StringFieldController());
+  late final classController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   int _refreshToken = 0;
 
@@ -80,8 +84,8 @@ mixin _PlayerCreateInfoListViewModelMixin
   }
 
   Future<void> reset() async {
-    raceController.init('');
-    classController.init('');
+    raceController.clear();
+    classController.clear();
     page.value = 1;
     markQueryVersion();
     await _refresh();
@@ -95,8 +99,8 @@ mixin _PlayerCreateInfoListViewModelMixin
 
   PlayerCreateInfoFilter _collectFilter() {
     return PlayerCreateInfoFilter(
-      race: int.tryParse(raceController.collect()) ?? 0,
-      class_: int.tryParse(classController.collect()) ?? 0,
+      race: raceController.collect(),
+      class_: classController.collect(),
     );
   }
 

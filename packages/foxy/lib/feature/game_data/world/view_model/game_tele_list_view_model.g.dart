@@ -19,11 +19,15 @@ mixin _GameTeleListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final idController = registerController(StringFieldController());
+  late final idController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final nameController = registerController(StringFieldController());
 
-  late final mapController = registerController(StringFieldController());
+  late final mapController = registerController(
+    IntFilterFieldController(fallback: -1),
+  );
 
   int _refreshToken = 0;
 
@@ -80,9 +84,9 @@ mixin _GameTeleListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   }
 
   Future<void> reset() async {
-    idController.init('');
+    idController.clear();
     nameController.init('');
-    mapController.init('');
+    mapController.clear();
     page.value = 1;
     markQueryVersion();
     await _refresh();
@@ -96,9 +100,9 @@ mixin _GameTeleListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   GameTeleFilter _collectFilter() {
     return GameTeleFilter(
-      id: int.tryParse(idController.collect()) ?? 0,
+      id: idController.collect(),
       name: nameController.collect(),
-      map: int.tryParse(mapController.collect()) ?? -1,
+      map: mapController.collect(),
     );
   }
 

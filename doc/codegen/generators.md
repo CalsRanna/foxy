@@ -221,19 +221,19 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 
 - 只能标注 `XxxListViewModel`;文件位置;`part`;必须混入 `_XxxListViewModelMixin`,且 `FieldControllerMixin` 与 `QueryVersionMixin` 都必须位于它**之前**。
 - **绑定实体/仓库**:`entity:` / `repository:` 省略时都从类名推导;推导出的仓库经 `resolveClass` 解析并校验 `@FoxyRepository` 唯一(显式传入时保留一对一命名安全网)。
-- **筛选字段**:从仓库 `@FoxyFilter` 读取(不在 List 注解里重复,单一事实来源);**只支持 `@FoxyFilter.text`**(其它类型构建期报错)。
+- **筛选字段**:从仓库 `@FoxyFilter` 读取(不在 List 注解里重复,单一事实来源);只支持 `@FoxyFilter.text` 与 `@FoxyFilter.integer`(decimal/boolean 构建期报错)。
 - Key 类型:单 key → 字段类型;复合 key → `XxxKey`。
 - 方法名按命名约定直接取:`getBrief<Base>s` / `count<Base>s` / `copy<Base>` / `destroy<Base>`(手写 `@override` 顶掉生成版,签名不匹配由编译器报错)。
 
 ### Emitter([list_emitter.dart])→ `_XxxListViewModelMixin on FieldControllerMixin, QueryVersionMixin`
 
-字段:`_repository` → `items`(Brief 列表信号)→ `page`(`@override`,QueryVersionMixin 的抽象 `page` getter 由它满足)→ `total` → `loading` / `submitting` / `errorMessage` → 每个 text 筛选字段一个 `StringFieldController` → `_refreshToken`。
+字段:`_repository` → `items`(Brief 列表信号)→ `page`(`@override`,QueryVersionMixin 的抽象 `page` getter 由它满足)→ `total` → `loading` / `submitting` / `errorMessage` → 文本筛选字段一个 `StringFieldController`、整数筛选字段一个 `IntFilterFieldController(fallback: defaultValue)` → `_refreshToken`。
 
 方法(copy → destroy → dispose → initSignals → paginate → reset → search → _collectFilter → _logActivity → _refresh):
 
 - `copy(key)` / `destroy(key)`:`submitting` 防重入 → 调仓库 → `_logActivity` → (destroy 额外 `normalizePageAfterDelete`)→ `_refresh`;错误写 `errorMessage` + rethrow。
 - `initSignals()` → `_refresh()`;`paginate(page)` / `reset()` / `search()` 都会 `markQueryVersion()`(表格回顶)。
-- `_collectFilter()` 逐 controller `collect` 构 `XxxFilter`。
+- `_collectFilter()` 逐 controller `collect` 构 `XxxFilter`;整数筛选的“空值→defaultValue”由 `IntFilterFieldController` 负责,生成代码不再出现 `int.tryParse`。
 - `_refresh()`:竞态 token(`++_refreshToken`)→ `getBriefXxxs` 与 `countXxxs` **并行**(`.wait`)→ token 不匹配直接丢弃;`items` / `total` 写入;`loading` 由 token 守卫;错误 `FoxyExceptions.message`(token 不匹配则静默)。
 
 ---

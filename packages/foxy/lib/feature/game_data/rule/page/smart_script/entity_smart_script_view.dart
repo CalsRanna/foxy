@@ -188,7 +188,7 @@ class _EntitySmartScriptViewState extends State<EntitySmartScriptView>
   }
 
   void _syncFilters() {
-    viewModel.entryOrGuidController.init(widget.entryOrGuid.toString());
-    viewModel.sourceTypeController.init(widget.sourceType.toString());
+    viewModel.entryOrGuidController.init(widget.entryOrGuid);
+    viewModel.sourceTypeController.init(widget.sourceType);
   }
 }

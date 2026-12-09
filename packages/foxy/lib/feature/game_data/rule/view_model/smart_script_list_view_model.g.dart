@@ -21,10 +21,12 @@ mixin _SmartScriptListViewModelMixin
   final refreshError = signal<String?>(null);
 
   late final entryOrGuidController = registerController(
-    StringFieldController(),
+    IntFilterFieldController(fallback: 0),
   );
 
-  late final sourceTypeController = registerController(StringFieldController());
+  late final sourceTypeController = registerController(
+    IntFilterFieldController(fallback: -1),
+  );
 
   late final commentController = registerController(StringFieldController());
 
@@ -84,8 +86,8 @@ mixin _SmartScriptListViewModelMixin
   }
 
   Future<void> reset() async {
-    entryOrGuidController.init('');
-    sourceTypeController.init('');
+    entryOrGuidController.clear();
+    sourceTypeController.clear();
     commentController.init('');
     page.value = 1;
     markQueryVersion();
@@ -100,8 +102,8 @@ mixin _SmartScriptListViewModelMixin
 
   SmartScriptFilter _collectFilter() {
     return SmartScriptFilter(
-      entryOrGuid: int.tryParse(entryOrGuidController.collect()) ?? 0,
-      sourceType: int.tryParse(sourceTypeController.collect()) ?? -1,
+      entryOrGuid: entryOrGuidController.collect(),
+      sourceType: sourceTypeController.collect(),
       comment: commentController.collect(),
     );
   }

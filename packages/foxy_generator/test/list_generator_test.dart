@@ -230,7 +230,7 @@ class BriefSampleEntity {
   });
 
   test(
-    'An integer filter parses the input and falls back to its default',
+    'An integer filter uses a fallback controller without parsing',
     () async {
       final repository = sampleRepositorySource.replaceFirst(
         "@FoxyFilter.text('entry')",
@@ -251,11 +251,12 @@ class BriefSampleEntity {
           'foxy|lib/view_model/sample_list_view_model.foxy_view_model.g.part':
               decodedMatches(
                 allOf(<Matcher>[
-                  contains(
-                    'entry: int.tryParse(entryController.collect()) ?? -1,',
-                  ),
-                  contains("entryController.init('');"),
+                  contains('late final entryController = registerController('),
+                  contains('IntFilterFieldController(fallback: -1),'),
+                  contains('entry: entryController.collect(),'),
+                  contains('entryController.clear();'),
                   contains('name: nameController.collect(),'),
+                  isNot(contains('int.tryParse')),
                 ]),
               ),
         },

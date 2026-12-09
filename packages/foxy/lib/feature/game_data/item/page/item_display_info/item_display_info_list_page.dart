@@ -6,6 +6,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/item/entity/item_display_info_entity.dart';
 import 'package:foxy/feature/game_data/item/view_model/item_display_info_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -53,7 +54,7 @@ class _ItemDisplayInfoListPageState extends State<ItemDisplayInfoListPage>
 
   List<Widget> _buildFilters() {
     return [
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.idController,
         placeholder: '编号（ID）',
         onSubmitted: (_) => viewModel.search(),

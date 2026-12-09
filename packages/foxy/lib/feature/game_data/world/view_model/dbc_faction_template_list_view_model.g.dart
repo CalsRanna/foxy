@@ -20,9 +20,13 @@ mixin _DbcFactionTemplateListViewModelMixin
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final idController = registerController(StringFieldController());
+  late final idController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
-  late final factionController = registerController(StringFieldController());
+  late final factionController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final nameController = registerController(StringFieldController());
 
@@ -80,8 +84,8 @@ mixin _DbcFactionTemplateListViewModelMixin
   }
 
   Future<void> reset() async {
-    idController.init('');
-    factionController.init('');
+    idController.clear();
+    factionController.clear();
     nameController.init('');
     page.value = 1;
     markQueryVersion();
@@ -96,8 +100,8 @@ mixin _DbcFactionTemplateListViewModelMixin
 
   DbcFactionTemplateFilter _collectFilter() {
     return DbcFactionTemplateFilter(
-      id: int.tryParse(idController.collect()) ?? 0,
-      faction: int.tryParse(factionController.collect()) ?? 0,
+      id: idController.collect(),
+      faction: factionController.collect(),
       name: nameController.collect(),
     );
   }

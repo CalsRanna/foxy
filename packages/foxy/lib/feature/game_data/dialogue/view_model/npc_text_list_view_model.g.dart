@@ -19,7 +19,9 @@ mixin _NpcTextListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final idController = registerController(StringFieldController());
+  late final idController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final textController = registerController(StringFieldController());
 
@@ -77,7 +79,7 @@ mixin _NpcTextListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   }
 
   Future<void> reset() async {
-    idController.init('');
+    idController.clear();
     textController.init('');
     page.value = 1;
     markQueryVersion();
@@ -92,7 +94,7 @@ mixin _NpcTextListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   NpcTextFilter _collectFilter() {
     return NpcTextFilter(
-      id: int.tryParse(idController.collect()) ?? 0,
+      id: idController.collect(),
       text: textController.collect(),
     );
   }

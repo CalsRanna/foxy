@@ -20,7 +20,9 @@ mixin _DisenchantLootTemplateListViewModelMixin
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final entryController = registerController(StringFieldController());
+  late final entryController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final nameController = registerController(StringFieldController());
 
@@ -81,7 +83,7 @@ mixin _DisenchantLootTemplateListViewModelMixin
   }
 
   Future<void> reset() async {
-    entryController.init('');
+    entryController.clear();
     nameController.init('');
     page.value = 1;
     markQueryVersion();
@@ -96,7 +98,7 @@ mixin _DisenchantLootTemplateListViewModelMixin
 
   DisenchantLootTemplateFilter _collectFilter() {
     return DisenchantLootTemplateFilter(
-      entry: int.tryParse(entryController.collect()) ?? 0,
+      entry: entryController.collect(),
       name: nameController.collect(),
     );
   }

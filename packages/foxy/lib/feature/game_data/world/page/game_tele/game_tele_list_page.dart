@@ -6,6 +6,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/world/entity/game_tele_entity.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_tele_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -52,7 +53,7 @@ class _GameTeleListPageState extends State<GameTeleListPage>
 
   List<Widget> _buildFilters() {
     return [
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.idController,
         placeholder: '编号（id）',
         onSubmitted: (_) => viewModel.search(),
@@ -62,7 +63,7 @@ class _GameTeleListPageState extends State<GameTeleListPage>
         placeholder: '名称（name）',
         onSubmitted: (_) => viewModel.search(),
       ),
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.mapController,
         placeholder: '地图编号（map）',
         onSubmitted: (_) => viewModel.search(),

@@ -20,7 +20,9 @@ mixin _GemPropertyListViewModelMixin
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final idController = registerController(StringFieldController());
+  late final idController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   int _refreshToken = 0;
 
@@ -76,7 +78,7 @@ mixin _GemPropertyListViewModelMixin
   }
 
   Future<void> reset() async {
-    idController.init('');
+    idController.clear();
     page.value = 1;
     markQueryVersion();
     await _refresh();
@@ -89,7 +91,7 @@ mixin _GemPropertyListViewModelMixin
   }
 
   GemPropertyFilter _collectFilter() {
-    return GemPropertyFilter(id: int.tryParse(idController.collect()) ?? 0);
+    return GemPropertyFilter(id: idController.collect());
   }
 
   /// Fires the activity-log event after a write; persistence is handled by

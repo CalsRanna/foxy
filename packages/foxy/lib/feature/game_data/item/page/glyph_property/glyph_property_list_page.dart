@@ -6,6 +6,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/item/entity/glyph_property_entity.dart';
 import 'package:foxy/feature/game_data/item/view_model/glyph_property_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
@@ -53,7 +54,7 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
 
   List<Widget> _buildFilters() {
     return [
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.idController,
         placeholder: '编号（ID）',
         onSubmitted: (_) => viewModel.search(),

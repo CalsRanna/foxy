@@ -19,13 +19,17 @@ mixin _GameEventListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final eventEntryController = registerController(StringFieldController());
+  late final eventEntryController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final descriptionController = registerController(
     StringFieldController(),
   );
 
-  late final holidayController = registerController(StringFieldController());
+  late final holidayController = registerController(
+    IntFilterFieldController(fallback: -1),
+  );
 
   int _refreshToken = 0;
 
@@ -81,9 +85,9 @@ mixin _GameEventListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   }
 
   Future<void> reset() async {
-    eventEntryController.init('');
+    eventEntryController.clear();
     descriptionController.init('');
-    holidayController.init('');
+    holidayController.clear();
     page.value = 1;
     markQueryVersion();
     await _refresh();
@@ -97,9 +101,9 @@ mixin _GameEventListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   GameEventFilter _collectFilter() {
     return GameEventFilter(
-      eventEntry: int.tryParse(eventEntryController.collect()) ?? 0,
+      eventEntry: eventEntryController.collect(),
       description: descriptionController.collect(),
-      holiday: int.tryParse(holidayController.collect()) ?? -1,
+      holiday: holidayController.collect(),
     );
   }
 

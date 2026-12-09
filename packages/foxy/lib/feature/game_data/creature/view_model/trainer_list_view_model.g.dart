@@ -19,7 +19,9 @@ mixin _TrainerListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final idController = registerController(StringFieldController());
+  late final idController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final greetingController = registerController(StringFieldController());
 
@@ -77,7 +79,7 @@ mixin _TrainerListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   }
 
   Future<void> reset() async {
-    idController.init('');
+    idController.clear();
     greetingController.init('');
     page.value = 1;
     markQueryVersion();
@@ -92,7 +94,7 @@ mixin _TrainerListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   TrainerFilter _collectFilter() {
     return TrainerFilter(
-      id: int.tryParse(idController.collect()) ?? 0,
+      id: idController.collect(),
       greeting: greetingController.collect(),
     );
   }

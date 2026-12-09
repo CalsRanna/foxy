@@ -20,7 +20,9 @@ mixin _SpellGroupStackRuleListViewModelMixin
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final groupIdController = registerController(StringFieldController());
+  late final groupIdController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final descriptionController = registerController(
     StringFieldController(),
@@ -80,7 +82,7 @@ mixin _SpellGroupStackRuleListViewModelMixin
   }
 
   Future<void> reset() async {
-    groupIdController.init('');
+    groupIdController.clear();
     descriptionController.init('');
     page.value = 1;
     markQueryVersion();
@@ -95,7 +97,7 @@ mixin _SpellGroupStackRuleListViewModelMixin
 
   SpellGroupStackRuleFilter _collectFilter() {
     return SpellGroupStackRuleFilter(
-      groupId: int.tryParse(groupIdController.collect()) ?? 0,
+      groupId: groupIdController.collect(),
       description: descriptionController.collect(),
     );
   }

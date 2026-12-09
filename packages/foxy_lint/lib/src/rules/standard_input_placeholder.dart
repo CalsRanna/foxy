@@ -99,7 +99,11 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
       for (final element in filterList.elements) {
         if (element is! InstanceCreationExpression) continue;
         final typeName = element.constructorName.type.name.lexeme;
-        if (typeName != 'FoxyStringInput' && typeName != 'ShadInput') continue;
+        if (typeName != 'FoxyStringInput' &&
+            typeName != 'FoxyIntFilterInput' &&
+            typeName != 'ShadInput') {
+          continue;
+        }
         final placeholderArg = _namedArg(element.argumentList, 'placeholder');
         if (placeholderArg == null) {
           rule.reportAtNode(element.constructorName);
@@ -193,6 +197,7 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
 class _ViewCollector extends RecursiveAstVisitor<void> {
   static const _formInputTypes = {
     'FoxyStringInput',
+    'FoxyIntFilterInput',
     'FoxyNumberInput',
     'FoxyNullableStringInput',
     'FoxyEnumPicker',

@@ -6,7 +6,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/item/entity/item_extended_cost_entity.dart';
 import 'package:foxy/feature/game_data/item/view_model/item_extended_cost_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
-import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -53,7 +53,7 @@ class _ItemExtendedCostListPageState extends State<ItemExtendedCostListPage>
 
   List<Widget> _buildFilters() {
     return [
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.idController,
         placeholder: '编号（ID）',
         onSubmitted: (_) => viewModel.search(),

@@ -122,7 +122,7 @@ void main() {
         expect(viewModel.page.value, 2);
         expect(viewModel.items.value, [lastRow]);
 
-        viewModel.entryController.init('10');
+        viewModel.entryController.init(10);
         viewModel.enchController.init('灵猴');
         await viewModel.search();
 

@@ -4,13 +4,13 @@ import 'package:foxy_generator/src/shared/naming.dart';
 final class ListFilterFieldModel {
   final String name;
 
-  /// Integer filters collect `int.tryParse(text) ?? <default>` from the text
-  /// field (the UI stays a text input: users type digits, invalid text means
-  /// "no filter").
+  /// Integer filters use an `IntFilterFieldController`, which collects its
+  /// fallback for empty or unparsable text; the UI stays a text input.
   final bool isInteger;
 
-  /// `@FoxyFilter.integer`'s `defaultValue`, the "no filter" sentinel used
-  /// when the input is empty or unparsable. Null for text filters.
+  /// `@FoxyFilter.integer`'s `defaultValue`, the "no filter" sentinel the
+  /// generated `IntFilterFieldController` falls back to. Null for text
+  /// filters.
   final int? integerDefault;
 
   const ListFilterFieldModel({

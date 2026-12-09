@@ -383,6 +383,29 @@ class IntFieldControllerGroup extends FieldController<int> {
   }
 }
 
+/// Integer filter field: empty, whitespace-only or unparsable text collects
+/// as [fallback] instead of throwing, so searching never fails on a
+/// half-typed value.
+///
+/// [fallback] mirrors the filter's `@FoxyFilter.integer(defaultValue:)`
+/// sentinel: the repository compares the field against it to mean
+/// "no filter".
+class IntFilterFieldController extends TextBackedFieldController<int> {
+  /// Value collected for empty or unparsable text.
+  final int fallback;
+
+  IntFilterFieldController({required this.fallback});
+
+  /// Clears the visible text; the next [collect] returns [fallback].
+  void clear() => controller.text = '';
+
+  @override
+  String format(int value) => value.toString();
+
+  @override
+  int parse(String text) => int.tryParse(text.trim()) ?? fallback;
+}
+
 /// Nullable text field: an explicit NULL state preserves the difference
 /// between database `NULL` and an empty string.
 class NullableStringFieldController extends TextBackedFieldController<String?> {

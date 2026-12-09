@@ -105,7 +105,7 @@ class _DbcFactionTemplateSubViewState extends State<DbcFactionTemplateSubView>
   void didUpdateWidget(covariant DbcFactionTemplateSubView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.factionId != widget.factionId && widget.factionId > 0) {
-      viewModel.factionController.init(widget.factionId.toString());
+      viewModel.factionController.init(widget.factionId);
       viewModel.search();
     }
   }
@@ -120,7 +120,7 @@ class _DbcFactionTemplateSubViewState extends State<DbcFactionTemplateSubView>
   void initState() {
     super.initState();
     if (widget.factionId > 0) {
-      viewModel.factionController.init(widget.factionId.toString());
+      viewModel.factionController.init(widget.factionId);
       viewModel.initSignals();
     }
   }

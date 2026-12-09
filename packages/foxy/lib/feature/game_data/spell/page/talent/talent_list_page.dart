@@ -6,7 +6,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/spell/entity/talent_entity.dart';
 import 'package:foxy/feature/game_data/spell/view_model/talent_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
-import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -51,12 +51,12 @@ class _TalentListPageState extends State<TalentListPage> with DialogErrorState {
 
   List<Widget> _buildFilters() {
     return [
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.idController,
         placeholder: '编号（ID）',
         onSubmitted: (_) => viewModel.search(),
       ),
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.spellController,
         placeholder: '法术编号（SpellRank0..8）',
         onSubmitted: (_) => viewModel.search(),

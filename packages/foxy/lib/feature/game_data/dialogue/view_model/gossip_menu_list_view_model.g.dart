@@ -19,7 +19,9 @@ mixin _GossipMenuListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final menuIdController = registerController(StringFieldController());
+  late final menuIdController = registerController(
+    IntFilterFieldController(fallback: 0),
+  );
 
   late final textController = registerController(StringFieldController());
 
@@ -78,7 +80,7 @@ mixin _GossipMenuListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   }
 
   Future<void> reset() async {
-    menuIdController.init('');
+    menuIdController.clear();
     textController.init('');
     page.value = 1;
     markQueryVersion();
@@ -93,7 +95,7 @@ mixin _GossipMenuListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   GossipMenuFilter _collectFilter() {
     return GossipMenuFilter(
-      menuId: int.tryParse(menuIdController.collect()) ?? 0,
+      menuId: menuIdController.collect(),
       text: textController.collect(),
     );
   }
