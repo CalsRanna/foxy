@@ -64,10 +64,17 @@ final class BootstrapApplicationUseCase {
     // verification, and users who want encryption opt in via config.
     final savedConfig = await _configUtil.load();
     final useSsl = input.useSsl ?? savedConfig['use_ssl'] == true;
+    // A blank name would connect with no default schema, so unqualified
+    // queries (the dashboard's `version` table, locale checks) fail with
+    // MySQL 1046 instead of the connection being rejected.
+    final trimmedDatabase = input.database.trim();
+    final database = trimmedDatabase.isEmpty
+        ? SavedMysqlConfig.defaultDatabase
+        : trimmedDatabase;
     final config = MysqlConfig(
       host: input.host,
       port: input.port,
-      database: input.database,
+      database: database,
       username: input.username,
       password: input.password,
       useSsl: useSsl,
@@ -103,7 +110,7 @@ final class BootstrapApplicationUseCase {
       await _configUtil.update({
         'host': input.host,
         'port': input.port.toString(),
-        'database': input.database,
+        'database': database,
         'username': input.username,
         'password': input.password,
         'use_ssl': useSsl,

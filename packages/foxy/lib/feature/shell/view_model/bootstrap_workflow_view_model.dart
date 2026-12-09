@@ -55,7 +55,10 @@ class BootstrapWorkflowViewModel with FieldControllerMixin {
       if (token != _attemptToken) return;
       hostController.init(config['host']?.toString() ?? '127.0.0.1');
       portController.init(config['port']?.toString() ?? '3306');
-      databaseController.init(config['database']?.toString() ?? '');
+      final database = config['database']?.toString().trim() ?? '';
+      databaseController.init(
+        database.isEmpty ? SavedMysqlConfig.defaultDatabase : database,
+      );
       usernameController.init(config['username']?.toString() ?? '');
       passwordController.init(config['password']?.toString() ?? '');
       final packageInfo = await PackageInfo.fromPlatform();
