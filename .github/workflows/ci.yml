@@ -30,6 +30,12 @@ jobs:
       - name: Check formatting
         run: dart format --output=none --set-exit-if-changed packages
 
+      # `dart format` does not reorder class members; sort_members does.
+      # Run it in check mode so the rule enforced by check.sh locally is
+      # also enforced here (write mode would silently pass).
+      - name: Check member sorting
+        run: dart run sort_members --check
+
       - name: Analyze workspace
         run: |
           $output = dart analyze 2>&1 | Out-String

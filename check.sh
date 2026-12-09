@@ -3,8 +3,8 @@ set -e
 
 cd "$(dirname "$0")"
 
-dart run sort_members
-dart format packages
+dart run sort_members --check
+dart format --output=none --set-exit-if-changed packages
 analyze_status=0
 analyze_output="$(dart analyze 2>&1)" || analyze_status=$?
 printf '%s\n' "$analyze_output"
