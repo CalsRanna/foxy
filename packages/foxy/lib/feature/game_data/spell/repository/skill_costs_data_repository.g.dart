@@ -3,15 +3,15 @@
 part of 'skill_costs_data_repository.dart';
 
 final class SkillCostsDataFilter {
-  final String id;
+  final int id;
 
-  const SkillCostsDataFilter({this.id = ''});
+  const SkillCostsDataFilter({this.id = 0});
 
   factory SkillCostsDataFilter.fromJson(Map<String, dynamic> json) {
-    return SkillCostsDataFilter(id: json['id']?.toString() ?? '');
+    return SkillCostsDataFilter(id: (json['id'] as num?)?.toInt() ?? 0);
   }
 
-  SkillCostsDataFilter copyWith({String? id}) {
+  SkillCostsDataFilter copyWith({int? id}) {
     return SkillCostsDataFilter(id: id ?? this.id);
   }
 

@@ -99,8 +99,8 @@ mixin _ConditionListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   ConditionFilter _collectFilter() {
     return ConditionFilter(
       sourceTypeOrReferenceId:
-          int.tryParse(sourceTypeOrReferenceIdController.collect()) ?? 0,
-      sourceEntry: int.tryParse(sourceEntryController.collect()) ?? 0,
+          int.tryParse(sourceTypeOrReferenceIdController.collect()) ?? -1,
+      sourceEntry: int.tryParse(sourceEntryController.collect()) ?? -1,
     );
   }
 

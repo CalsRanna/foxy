@@ -120,12 +120,18 @@ class ItemEntityPickerDelegates {
             .get<CurrencyCategoryRepository>()
             .getBriefCurrencyCategories(
               page: page,
-              filter: CurrencyCategoryFilter(id: values[0], name: values[1]),
+              filter: CurrencyCategoryFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
         count: (values) => GetIt.instance
             .get<CurrencyCategoryRepository>()
             .countCurrencyCategories(
-              filter: CurrencyCategoryFilter(id: values[0], name: values[1]),
+              filter: CurrencyCategoryFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
       );
 
@@ -150,11 +156,12 @@ class ItemEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<GemPropertyRepository>().getBriefGemProperties(
           page: page,
-          filter: GemPropertyFilter(id: values[0]),
+          filter: GemPropertyFilter(id: int.tryParse(values[0]) ?? 0),
         ),
-    count: (values) => GetIt.instance
-        .get<GemPropertyRepository>()
-        .countGemProperties(filter: GemPropertyFilter(id: values[0])),
+    count: (values) =>
+        GetIt.instance.get<GemPropertyRepository>().countGemProperties(
+          filter: GemPropertyFilter(id: int.tryParse(values[0]) ?? 0),
+        ),
   );
 
   late final _glyphProperty =
@@ -194,11 +201,12 @@ class ItemEntityPickerDelegates {
             .get<GlyphPropertyRepository>()
             .getBriefGlyphProperties(
               page: page,
-              filter: GlyphPropertyFilter(id: v[0]),
+              filter: GlyphPropertyFilter(id: int.tryParse(v[0]) ?? 0),
             ),
-        count: (v) => GetIt.instance
-            .get<GlyphPropertyRepository>()
-            .countGlyphProperties(filter: GlyphPropertyFilter(id: v[0])),
+        count: (v) =>
+            GetIt.instance.get<GlyphPropertyRepository>().countGlyphProperties(
+              filter: GlyphPropertyFilter(id: int.tryParse(v[0]) ?? 0),
+            ),
       );
 
   late final _handEquippableDbcItem =
@@ -231,10 +239,16 @@ class ItemEntityPickerDelegates {
         fetch: (page, v) =>
             GetIt.instance.get<DbcItemRepository>().getBriefDbcItems(
               page: page,
-              filter: DbcItemFilter(id: v[0], handEquippableOnly: true),
+              filter: DbcItemFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                handEquippableOnly: true,
+              ),
             ),
         count: (v) => GetIt.instance.get<DbcItemRepository>().countDbcItems(
-          filter: DbcItemFilter(id: v[0], handEquippableOnly: true),
+          filter: DbcItemFilter(
+            id: int.tryParse(v[0]) ?? 0,
+            handEquippableOnly: true,
+          ),
         ),
       );
 
@@ -268,13 +282,19 @@ class ItemEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<ItemDisplayInfoRepository>()
             .getBriefItemDisplayInfos(
-              filter: ItemDisplayInfoFilter(id: v[0], name: v[1]),
+              filter: ItemDisplayInfoFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                name: v[1],
+              ),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<ItemDisplayInfoRepository>()
             .countItemDisplayInfos(
-              filter: ItemDisplayInfoFilter(id: v[0], name: v[1]),
+              filter: ItemDisplayInfoFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                name: v[1],
+              ),
             ),
       );
 
@@ -308,12 +328,14 @@ class ItemEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<ItemExtendedCostRepository>()
             .getBriefItemExtendedCosts(
-              filter: ItemExtendedCostFilter(id: v[0]),
+              filter: ItemExtendedCostFilter(id: int.tryParse(v[0]) ?? 0),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<ItemExtendedCostRepository>()
-            .countItemExtendedCosts(filter: ItemExtendedCostFilter(id: v[0])),
+            .countItemExtendedCosts(
+              filter: ItemExtendedCostFilter(id: int.tryParse(v[0]) ?? 0),
+            ),
       );
 
   late final _itemLimitCategory =
@@ -345,12 +367,18 @@ class ItemEntityPickerDelegates {
             .get<ItemLimitCategoryRepository>()
             .getBriefItemLimitCategories(
               page: page,
-              filter: ItemLimitCategoryFilter(id: values[0], name: values[1]),
+              filter: ItemLimitCategoryFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
         count: (values) => GetIt.instance
             .get<ItemLimitCategoryRepository>()
             .countItemLimitCategories(
-              filter: ItemLimitCategoryFilter(id: values[0], name: values[1]),
+              filter: ItemLimitCategoryFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
       );
 
@@ -378,12 +406,18 @@ class ItemEntityPickerDelegates {
             .get<ItemPurchaseGroupRepository>()
             .getBriefItemPurchaseGroups(
               page: page,
-              filter: ItemPurchaseGroupFilter(id: values[0], name: values[1]),
+              filter: ItemPurchaseGroupFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
         count: (values) => GetIt.instance
             .get<ItemPurchaseGroupRepository>()
             .countItemPurchaseGroups(
-              filter: ItemPurchaseGroupFilter(id: values[0], name: values[1]),
+              filter: ItemPurchaseGroupFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
       );
 
@@ -411,13 +445,19 @@ class ItemEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<ItemRandomPropertiesRepository>()
             .getBriefItemRandomProperties(
-              filter: ItemRandomPropertiesFilter(id: v[0], name: v[1]),
+              filter: ItemRandomPropertiesFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                name: v[1],
+              ),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<ItemRandomPropertiesRepository>()
             .countItemRandomProperties(
-              filter: ItemRandomPropertiesFilter(id: v[0], name: v[1]),
+              filter: ItemRandomPropertiesFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                name: v[1],
+              ),
             ),
       );
 
@@ -448,13 +488,19 @@ class ItemEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<ItemRandomSuffixRepository>()
             .getBriefItemRandomSuffixes(
-              filter: ItemRandomSuffixFilter(id: v[0], name: v[1]),
+              filter: ItemRandomSuffixFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                name: v[1],
+              ),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<ItemRandomSuffixRepository>()
             .countItemRandomSuffixes(
-              filter: ItemRandomSuffixFilter(id: v[0], name: v[1]),
+              filter: ItemRandomSuffixFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                name: v[1],
+              ),
             ),
       );
 
@@ -480,10 +526,13 @@ class ItemEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<ItemSetRepository>().getBriefItemSets(
           page: page,
-          filter: ItemSetFilter(id: values[0], name: values[1]),
+          filter: ItemSetFilter(
+            id: int.tryParse(values[0]) ?? 0,
+            name: values[1],
+          ),
         ),
     count: (values) => GetIt.instance.get<ItemSetRepository>().countItemSets(
-      filter: ItemSetFilter(id: values[0], name: values[1]),
+      filter: ItemSetFilter(id: int.tryParse(values[0]) ?? 0, name: values[1]),
     ),
   );
 
@@ -521,12 +570,18 @@ class ItemEntityPickerDelegates {
     idOf: (BriefItemTemplateEntity t) => t.entry,
     fetch: (page, v) =>
         GetIt.instance.get<ItemTemplateRepository>().getBriefItemTemplates(
-          filter: ItemTemplateFilter(entry: v[0], name: v[1]),
+          filter: ItemTemplateFilter(
+            entry: int.tryParse(v[0]) ?? 0,
+            name: v[1],
+          ),
           page: page,
         ),
     count: (v) =>
         GetIt.instance.get<ItemTemplateRepository>().countItemTemplates(
-          filter: ItemTemplateFilter(entry: v[0], name: v[1]),
+          filter: ItemTemplateFilter(
+            entry: int.tryParse(v[0]) ?? 0,
+            name: v[1],
+          ),
         ),
   );
 
@@ -565,11 +620,12 @@ class ItemEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<ItemVisualsRepository>().getBriefItemVisuals(
           page: page,
-          filter: ItemVisualsFilter(id: values[0]),
+          filter: ItemVisualsFilter(id: int.tryParse(values[0]) ?? 0),
         ),
-    count: (values) => GetIt.instance
-        .get<ItemVisualsRepository>()
-        .countItemVisuals(filter: ItemVisualsFilter(id: values[0])),
+    count: (values) =>
+        GetIt.instance.get<ItemVisualsRepository>().countItemVisuals(
+          filter: ItemVisualsFilter(id: int.tryParse(values[0]) ?? 0),
+        ),
   );
 
   late final _randomPropertyGroup = _itemEnchantmentGroupDelegate(
@@ -640,11 +696,17 @@ class ItemEntityPickerDelegates {
             .get<TotemCategoryRepository>()
             .getBriefTotemCategories(
               page: page,
-              filter: TotemCategoryFilter(id: values[0], name: values[1]),
+              filter: TotemCategoryFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
         count: (values) =>
             GetIt.instance.get<TotemCategoryRepository>().countTotemCategories(
-              filter: TotemCategoryFilter(id: values[0], name: values[1]),
+              filter: TotemCategoryFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
       );
 
@@ -676,13 +738,17 @@ class ItemEntityPickerDelegates {
         .getBriefItemEnchantmentGroups(
           kind: kind,
           page: page,
-          filter: ItemEnchantmentTemplateFilter(entry: values[0]),
+          filter: ItemEnchantmentTemplateFilter(
+            entry: int.tryParse(values[0]) ?? 0,
+          ),
         ),
     count: (values) => GetIt.instance
         .get<ItemEnchantmentTemplateRepository>()
         .countItemEnchantmentGroups(
           kind: kind,
-          filter: ItemEnchantmentTemplateFilter(entry: values[0]),
+          filter: ItemEnchantmentTemplateFilter(
+            entry: int.tryParse(values[0]) ?? 0,
+          ),
         ),
   );
 }

@@ -6,9 +6,9 @@ import 'package:laconic/laconic.dart';
 part 'game_event_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('eventEntry', column: 'eventEntry')
+@FoxyFilter.integer('eventEntry', column: 'eventEntry')
 @FoxyFilter.text('description')
-@FoxyFilter.text('holiday')
+@FoxyFilter.integer('holiday', defaultValue: -1)
 class GameEventRepository with RepositoryMixin, _GameEventRepositoryMixin {
   static const _maxEventEntry = 255;
 
@@ -44,11 +44,8 @@ class GameEventRepository with RepositoryMixin, _GameEventRepositoryMixin {
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, GameEventFilter? filter) {
     if (filter == null) return builder;
-    if (filter.eventEntry.isNotEmpty) {
-      builder = builder.where(
-        'eventEntry',
-        int.tryParse(filter.eventEntry) ?? 0,
-      );
+    if (filter.eventEntry != 0) {
+      builder = builder.where('eventEntry', filter.eventEntry);
     }
     if (filter.description.isNotEmpty) {
       builder = builder.where(
@@ -57,8 +54,8 @@ class GameEventRepository with RepositoryMixin, _GameEventRepositoryMixin {
         comparator: 'like',
       );
     }
-    if (filter.holiday.isNotEmpty) {
-      builder = builder.where('holiday', int.tryParse(filter.holiday) ?? 0);
+    if (filter.holiday != -1) {
+      builder = builder.where('holiday', filter.holiday);
     }
     return builder;
   }

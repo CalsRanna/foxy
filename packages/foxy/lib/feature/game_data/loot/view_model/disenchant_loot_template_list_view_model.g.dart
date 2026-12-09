@@ -96,7 +96,7 @@ mixin _DisenchantLootTemplateListViewModelMixin
 
   DisenchantLootTemplateFilter _collectFilter() {
     return DisenchantLootTemplateFilter(
-      entry: entryController.collect(),
+      entry: int.tryParse(entryController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

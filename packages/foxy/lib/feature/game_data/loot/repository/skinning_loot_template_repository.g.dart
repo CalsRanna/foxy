@@ -3,19 +3,19 @@
 part of 'skinning_loot_template_repository.dart';
 
 final class SkinningLootTemplateFilter {
-  final String entry;
+  final int entry;
   final String name;
 
-  const SkinningLootTemplateFilter({this.entry = '', this.name = ''});
+  const SkinningLootTemplateFilter({this.entry = 0, this.name = ''});
 
   factory SkinningLootTemplateFilter.fromJson(Map<String, dynamic> json) {
     return SkinningLootTemplateFilter(
-      entry: json['entry']?.toString() ?? '',
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  SkinningLootTemplateFilter copyWith({String? entry, String? name}) {
+  SkinningLootTemplateFilter copyWith({int? entry, String? name}) {
     return SkinningLootTemplateFilter(
       entry: entry ?? this.entry,
       name: name ?? this.name,

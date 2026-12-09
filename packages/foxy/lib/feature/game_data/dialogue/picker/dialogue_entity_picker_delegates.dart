@@ -71,12 +71,18 @@ class DialogueEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<BroadcastTextRepository>()
             .getBriefBroadcastTexts(
-              filter: BroadcastTextFilter(id: v[0], text: v[1]),
+              filter: BroadcastTextFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                text: v[1],
+              ),
               page: page,
             ),
         count: (v) =>
             GetIt.instance.get<BroadcastTextRepository>().countBroadcastTexts(
-              filter: BroadcastTextFilter(id: v[0], text: v[1]),
+              filter: BroadcastTextFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                text: v[1],
+              ),
             ),
       );
 
@@ -107,10 +113,10 @@ class DialogueEntityPickerDelegates {
     fetch: (page, v) =>
         GetIt.instance.get<DbcEmoteRepository>().getBriefDbcEmotes(
           page: page,
-          filter: DbcEmoteFilter(id: v[0], command: v[1]),
+          filter: DbcEmoteFilter(id: int.tryParse(v[0]) ?? 0, command: v[1]),
         ),
     count: (v) => GetIt.instance.get<DbcEmoteRepository>().countDbcEmotes(
-      filter: DbcEmoteFilter(id: v[0], command: v[1]),
+      filter: DbcEmoteFilter(id: int.tryParse(v[0]) ?? 0, command: v[1]),
     ),
   );
 
@@ -140,11 +146,11 @@ class DialogueEntityPickerDelegates {
     idOf: (BriefEmoteTextEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<EmoteTextRepository>().getBriefEmoteTexts(
-          filter: EmoteTextFilter(id: v[0], name: v[1]),
+          filter: EmoteTextFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
           page: page,
         ),
     count: (v) => GetIt.instance.get<EmoteTextRepository>().countEmoteTexts(
-      filter: EmoteTextFilter(id: v[0], name: v[1]),
+      filter: EmoteTextFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
     ),
   );
 
@@ -172,11 +178,17 @@ class DialogueEntityPickerDelegates {
             .get<EmoteTextDataRepository>()
             .getBriefEmoteTextDatas(
               page: page,
-              filter: EmoteTextDataFilter(id: v[0], text: v[1]),
+              filter: EmoteTextDataFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                text: v[1],
+              ),
             ),
         count: (v) =>
             GetIt.instance.get<EmoteTextDataRepository>().countEmoteTextDatas(
-              filter: EmoteTextDataFilter(id: v[0], text: v[1]),
+              filter: EmoteTextDataFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                text: v[1],
+              ),
             ),
       );
 
@@ -206,11 +218,11 @@ class DialogueEntityPickerDelegates {
     idOf: (BriefGossipMenuEntity t) => t.menuId,
     fetch: (page, v) =>
         GetIt.instance.get<GossipMenuRepository>().getBriefGossipMenus(
-          filter: GossipMenuFilter(menuId: v[0], text: v[1]),
+          filter: GossipMenuFilter(menuId: int.tryParse(v[0]) ?? 0, text: v[1]),
           page: page,
         ),
     count: (v) => GetIt.instance.get<GossipMenuRepository>().countGossipMenus(
-      filter: GossipMenuFilter(menuId: v[0], text: v[1]),
+      filter: GossipMenuFilter(menuId: int.tryParse(v[0]) ?? 0, text: v[1]),
     ),
   );
 
@@ -235,11 +247,11 @@ class DialogueEntityPickerDelegates {
     idOf: (BriefNpcTextEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<NpcTextRepository>().getBriefNpcTexts(
-          filter: NpcTextFilter(id: v[0], text: v[1]),
+          filter: NpcTextFilter(id: int.tryParse(v[0]) ?? 0, text: v[1]),
           page: page,
         ),
     count: (v) => GetIt.instance.get<NpcTextRepository>().countNpcTexts(
-      filter: NpcTextFilter(id: v[0], text: v[1]),
+      filter: NpcTextFilter(id: int.tryParse(v[0]) ?? 0, text: v[1]),
     ),
   );
 
@@ -261,11 +273,11 @@ class DialogueEntityPickerDelegates {
     idOf: (BriefPageTextEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<PageTextRepository>().getBriefPageTexts(
-          filter: PageTextFilter(id: v[0], text: v[1]),
+          filter: PageTextFilter(id: int.tryParse(v[0]) ?? 0, text: v[1]),
           page: page,
         ),
     count: (v) => GetIt.instance.get<PageTextRepository>().countPageTexts(
-      filter: PageTextFilter(id: v[0], text: v[1]),
+      filter: PageTextFilter(id: int.tryParse(v[0]) ?? 0, text: v[1]),
     ),
   );
 

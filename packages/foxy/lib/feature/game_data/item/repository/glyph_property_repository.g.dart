@@ -3,19 +3,19 @@
 part of 'glyph_property_repository.dart';
 
 final class GlyphPropertyFilter {
-  final String id;
+  final int id;
   final String spellName;
 
-  const GlyphPropertyFilter({this.id = '', this.spellName = ''});
+  const GlyphPropertyFilter({this.id = 0, this.spellName = ''});
 
   factory GlyphPropertyFilter.fromJson(Map<String, dynamic> json) {
     return GlyphPropertyFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       spellName: json['spellName']?.toString() ?? '',
     );
   }
 
-  GlyphPropertyFilter copyWith({String? id, String? spellName}) {
+  GlyphPropertyFilter copyWith({int? id, String? spellName}) {
     return GlyphPropertyFilter(
       id: id ?? this.id,
       spellName: spellName ?? this.spellName,
@@ -169,12 +169,8 @@ mixin _GlyphPropertyRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, GlyphPropertyFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.spellName.isNotEmpty) {
       builder = builder.where(

@@ -3,15 +3,15 @@
 part of 'item_visuals_repository.dart';
 
 final class ItemVisualsFilter {
-  final String id;
+  final int id;
 
-  const ItemVisualsFilter({this.id = ''});
+  const ItemVisualsFilter({this.id = 0});
 
   factory ItemVisualsFilter.fromJson(Map<String, dynamic> json) {
-    return ItemVisualsFilter(id: json['id']?.toString() ?? '');
+    return ItemVisualsFilter(id: (json['id'] as num?)?.toInt() ?? 0);
   }
 
-  ItemVisualsFilter copyWith({String? id}) {
+  ItemVisualsFilter copyWith({int? id}) {
     return ItemVisualsFilter(id: id ?? this.id);
   }
 

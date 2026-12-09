@@ -92,8 +92,8 @@ mixin _TalentListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   TalentFilter _collectFilter() {
     return TalentFilter(
-      id: idController.collect(),
-      spell: spellController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
+      spell: int.tryParse(spellController.collect()) ?? 0,
     );
   }
 

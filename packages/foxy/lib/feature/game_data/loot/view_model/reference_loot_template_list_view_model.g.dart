@@ -96,7 +96,7 @@ mixin _ReferenceLootTemplateListViewModelMixin
 
   ReferenceLootTemplateFilter _collectFilter() {
     return ReferenceLootTemplateFilter(
-      entry: entryController.collect(),
+      entry: int.tryParse(entryController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'spell_group_stack_rule_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('groupId')
+@FoxyFilter.integer('groupId')
 @FoxyFilter.text('description')
 class SpellGroupStackRuleRepository
     with RepositoryMixin, _SpellGroupStackRuleRepositoryMixin {
@@ -136,9 +136,9 @@ class SpellGroupStackRuleRepository
     if (filter == null) return ('', const []);
     final conditions = <String>[];
     final params = <Object?>[];
-    if (filter.groupId.isNotEmpty) {
+    if (filter.groupId != 0) {
       conditions.add('g.group_id = ?');
-      params.add(int.tryParse(filter.groupId) ?? 0);
+      params.add(filter.groupId);
     }
     if (filter.description.isNotEmpty) {
       conditions.add('sr.`description` LIKE ?');

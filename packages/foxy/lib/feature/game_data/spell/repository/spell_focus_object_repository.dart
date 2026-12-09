@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'spell_focus_object_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('name')
 class SpellFocusObjectRepository
     with
@@ -59,8 +59,8 @@ class SpellFocusObjectRepository
     SpellFocusObjectFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.whereAny(

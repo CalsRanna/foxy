@@ -94,7 +94,7 @@ mixin _ItemTemplateListViewModelMixin
 
   ItemTemplateFilter _collectFilter() {
     return ItemTemplateFilter(
-      entry: entryController.collect(),
+      entry: int.tryParse(entryController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

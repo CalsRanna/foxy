@@ -30,7 +30,7 @@ void main() {
   });
 
   test('id filter stays an exact match on the numeric column', () async {
-    await repository.countDbcFactions(filter: const DbcFactionFilter(id: '72'));
+    await repository.countDbcFactions(filter: const DbcFactionFilter(id: 72));
 
     final sql = driver.queries.single;
     expect(sql.toLowerCase(), isNot(contains('like')));

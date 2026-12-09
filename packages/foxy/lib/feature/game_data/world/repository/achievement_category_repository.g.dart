@@ -3,19 +3,19 @@
 part of 'achievement_category_repository.dart';
 
 final class AchievementCategoryFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const AchievementCategoryFilter({this.id = '', this.name = ''});
+  const AchievementCategoryFilter({this.id = 0, this.name = ''});
 
   factory AchievementCategoryFilter.fromJson(Map<String, dynamic> json) {
     return AchievementCategoryFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  AchievementCategoryFilter copyWith({String? id, String? name}) {
+  AchievementCategoryFilter copyWith({int? id, String? name}) {
     return AchievementCategoryFilter(
       id: id ?? this.id,
       name: name ?? this.name,

@@ -3,15 +3,15 @@
 part of 'skill_tiers_repository.dart';
 
 final class SkillTiersFilter {
-  final String id;
+  final int id;
 
-  const SkillTiersFilter({this.id = ''});
+  const SkillTiersFilter({this.id = 0});
 
   factory SkillTiersFilter.fromJson(Map<String, dynamic> json) {
-    return SkillTiersFilter(id: json['id']?.toString() ?? '');
+    return SkillTiersFilter(id: (json['id'] as num?)?.toInt() ?? 0);
   }
 
-  SkillTiersFilter copyWith({String? id}) {
+  SkillTiersFilter copyWith({int? id}) {
     return SkillTiersFilter(id: id ?? this.id);
   }
 

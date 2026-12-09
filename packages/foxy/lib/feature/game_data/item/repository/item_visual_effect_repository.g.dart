@@ -3,19 +3,19 @@
 part of 'item_visual_effect_repository.dart';
 
 final class ItemVisualEffectFilter {
-  final String id;
+  final int id;
   final String model;
 
-  const ItemVisualEffectFilter({this.id = '', this.model = ''});
+  const ItemVisualEffectFilter({this.id = 0, this.model = ''});
 
   factory ItemVisualEffectFilter.fromJson(Map<String, dynamic> json) {
     return ItemVisualEffectFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       model: json['model']?.toString() ?? '',
     );
   }
 
-  ItemVisualEffectFilter copyWith({String? id, String? model}) {
+  ItemVisualEffectFilter copyWith({int? id, String? model}) {
     return ItemVisualEffectFilter(
       id: id ?? this.id,
       model: model ?? this.model,

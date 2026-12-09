@@ -3,15 +3,15 @@
 part of 'creature_model_info_repository.dart';
 
 final class CreatureModelInfoFilter {
-  final String id;
+  final int id;
 
-  const CreatureModelInfoFilter({this.id = ''});
+  const CreatureModelInfoFilter({this.id = 0});
 
   factory CreatureModelInfoFilter.fromJson(Map<String, dynamic> json) {
-    return CreatureModelInfoFilter(id: json['id']?.toString() ?? '');
+    return CreatureModelInfoFilter(id: (json['id'] as num?)?.toInt() ?? 0);
   }
 
-  CreatureModelInfoFilter copyWith({String? id}) {
+  CreatureModelInfoFilter copyWith({int? id}) {
     return CreatureModelInfoFilter(id: id ?? this.id);
   }
 

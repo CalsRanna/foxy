@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'spell_duration_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 class SpellDurationRepository
     with RepositoryMixin, _SpellDurationRepositoryMixin {
   Future<int> copySpellDuration(int key) async {
@@ -56,8 +56,8 @@ class SpellDurationRepository
 
   QueryBuilder _applyFilter(QueryBuilder builder, SpellDurationFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     return builder;
   }

@@ -30,7 +30,7 @@ void main() {
   });
 
   test('id filter stays an exact match on the numeric column', () async {
-    await repository.countHolidays(filter: const HolidayFilter(id: '42'));
+    await repository.countHolidays(filter: const HolidayFilter(id: 42));
 
     final sql = driver.queries.single;
     expect(sql.toLowerCase(), isNot(contains('like')));

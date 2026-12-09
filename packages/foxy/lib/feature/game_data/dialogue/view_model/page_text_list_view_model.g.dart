@@ -92,7 +92,7 @@ mixin _PageTextListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   PageTextFilter _collectFilter() {
     return PageTextFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       text: textController.collect(),
     );
   }

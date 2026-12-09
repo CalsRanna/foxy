@@ -94,7 +94,7 @@ mixin _SpellItemEnchantmentListViewModelMixin
 
   SpellItemEnchantmentFilter _collectFilter() {
     return SpellItemEnchantmentFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

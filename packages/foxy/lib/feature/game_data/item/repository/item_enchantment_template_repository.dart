@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'item_enchantment_template_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('entry')
+@FoxyFilter.integer('entry')
 @FoxyFilter.text('ench')
 class ItemEnchantmentTemplateRepository
     with RepositoryMixin, _ItemEnchantmentTemplateRepositoryMixin {
@@ -146,8 +146,8 @@ class ItemEnchantmentTemplateRepository
     ItemEnchantmentTemplateFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where('iet.entry', int.tryParse(filter.entry) ?? 0);
+    if (filter.entry != 0) {
+      builder = builder.where('iet.entry', filter.entry);
     }
     return builder;
   }
@@ -157,8 +157,8 @@ class ItemEnchantmentTemplateRepository
     ItemEnchantmentTemplateFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where('iet.entry', int.tryParse(filter.entry) ?? 0);
+    if (filter.entry != 0) {
+      builder = builder.where('iet.entry', filter.entry);
     }
     if (filter.ench.isNotEmpty) {
       final parsedEnch = int.tryParse(filter.ench);

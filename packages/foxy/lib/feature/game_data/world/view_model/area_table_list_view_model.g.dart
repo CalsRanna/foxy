@@ -93,7 +93,7 @@ mixin _AreaTableListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   AreaTableFilter _collectFilter() {
     return AreaTableFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

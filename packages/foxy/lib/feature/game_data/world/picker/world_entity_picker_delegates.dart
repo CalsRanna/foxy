@@ -95,11 +95,17 @@ class WorldEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<AchievementRepository>().getBriefAchievements(
           page: page,
-          filter: AchievementFilter(id: values[0], title: values[1]),
+          filter: AchievementFilter(
+            id: int.tryParse(values[0]) ?? 0,
+            title: values[1],
+          ),
         ),
     count: (values) =>
         GetIt.instance.get<AchievementRepository>().countAchievements(
-          filter: AchievementFilter(id: values[0], title: values[1]),
+          filter: AchievementFilter(
+            id: int.tryParse(values[0]) ?? 0,
+            title: values[1],
+          ),
         ),
   );
 
@@ -133,12 +139,18 @@ class WorldEntityPickerDelegates {
             .get<AchievementCategoryRepository>()
             .getBriefAchievementCategories(
               page: page,
-              filter: AchievementCategoryFilter(id: values[0], name: values[1]),
+              filter: AchievementCategoryFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
         count: (values) => GetIt.instance
             .get<AchievementCategoryRepository>()
             .countAchievementCategories(
-              filter: AchievementCategoryFilter(id: values[0], name: values[1]),
+              filter: AchievementCategoryFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
       );
 
@@ -168,11 +180,11 @@ class WorldEntityPickerDelegates {
     idOf: (BriefAreaTableEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<AreaTableRepository>().getBriefAreaTables(
-          filter: AreaTableFilter(id: v[0], name: v[1]),
+          filter: AreaTableFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
           page: page,
         ),
     count: (v) => GetIt.instance.get<AreaTableRepository>().countAreaTables(
-      filter: AreaTableFilter(id: v[0], name: v[1]),
+      filter: AreaTableFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
     ),
   );
 
@@ -201,11 +213,11 @@ class WorldEntityPickerDelegates {
     idOf: (BriefDbcFactionEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<DbcFactionRepository>().getBriefDbcFactions(
-          filter: DbcFactionFilter(id: v[0], name: v[1]),
+          filter: DbcFactionFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
           page: page,
         ),
     count: (v) => GetIt.instance.get<DbcFactionRepository>().countDbcFactions(
-      filter: DbcFactionFilter(id: v[0], name: v[1]),
+      filter: DbcFactionFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
     ),
   );
 
@@ -244,12 +256,18 @@ class WorldEntityPickerDelegates {
             .get<DbcFactionTemplateRepository>()
             .getBriefDbcFactionTemplates(
               page: page,
-              filter: DbcFactionTemplateFilter(id: v[0], name: v[1]),
+              filter: DbcFactionTemplateFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                name: v[1],
+              ),
             ),
         count: (v) => GetIt.instance
             .get<DbcFactionTemplateRepository>()
             .countDbcFactionTemplates(
-              filter: DbcFactionTemplateFilter(id: v[0], name: v[1]),
+              filter: DbcFactionTemplateFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                name: v[1],
+              ),
             ),
       );
 
@@ -285,12 +303,16 @@ class WorldEntityPickerDelegates {
             .get<DestructibleModelDataRepository>()
             .getBriefDestructibleModelDatas(
               page: page,
-              filter: DestructibleModelDataFilter(id: values[0]),
+              filter: DestructibleModelDataFilter(
+                id: int.tryParse(values[0]) ?? 0,
+              ),
             ),
         count: (values) => GetIt.instance
             .get<DestructibleModelDataRepository>()
             .countDestructibleModelDatas(
-              filter: DestructibleModelDataFilter(id: values[0]),
+              filter: DestructibleModelDataFilter(
+                id: int.tryParse(values[0]) ?? 0,
+              ),
             ),
       );
 
@@ -321,11 +343,17 @@ class WorldEntityPickerDelegates {
     idOf: (BriefGameEventEntity t) => t.eventEntry,
     fetch: (page, v) =>
         GetIt.instance.get<GameEventRepository>().getBriefGameEvents(
-          filter: GameEventFilter(eventEntry: v[0], description: v[1]),
+          filter: GameEventFilter(
+            eventEntry: int.tryParse(v[0]) ?? 0,
+            description: v[1],
+          ),
           page: page,
         ),
     count: (v) => GetIt.instance.get<GameEventRepository>().countGameEvents(
-      filter: GameEventFilter(eventEntry: v[0], description: v[1]),
+      filter: GameEventFilter(
+        eventEntry: int.tryParse(v[0]) ?? 0,
+        description: v[1],
+      ),
     ),
   );
 
@@ -357,12 +385,18 @@ class WorldEntityPickerDelegates {
             .get<GameObjectArtKitRepository>()
             .getBriefGameObjectArtKits(
               page: page,
-              filter: GameObjectArtKitFilter(id: values[0], path: values[1]),
+              filter: GameObjectArtKitFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                path: values[1],
+              ),
             ),
         count: (values) => GetIt.instance
             .get<GameObjectArtKitRepository>()
             .countGameObjectArtKits(
-              filter: GameObjectArtKitFilter(id: values[0], path: values[1]),
+              filter: GameObjectArtKitFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                path: values[1],
+              ),
             ),
       );
 
@@ -391,7 +425,7 @@ class WorldEntityPickerDelegates {
             .getBriefGameObjectDisplayInfos(
               page: page,
               filter: GameObjectDisplayInfoFilter(
-                id: values[0],
+                id: int.tryParse(values[0]) ?? 0,
                 modelName: values[1],
               ),
             ),
@@ -399,7 +433,7 @@ class WorldEntityPickerDelegates {
             .get<GameObjectDisplayInfoRepository>()
             .countGameObjectDisplayInfos(
               filter: GameObjectDisplayInfoFilter(
-                id: values[0],
+                id: int.tryParse(values[0]) ?? 0,
                 modelName: values[1],
               ),
             ),
@@ -433,13 +467,19 @@ class WorldEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<GameObjectTemplateRepository>()
             .getBriefGameObjectTemplates(
-              filter: GameObjectTemplateFilter(entry: v[0], name: v[1]),
+              filter: GameObjectTemplateFilter(
+                entry: int.tryParse(v[0]) ?? 0,
+                name: v[1],
+              ),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<GameObjectTemplateRepository>()
             .countGameObjectTemplates(
-              filter: GameObjectTemplateFilter(entry: v[0], name: v[1]),
+              filter: GameObjectTemplateFilter(
+                entry: int.tryParse(v[0]) ?? 0,
+                name: v[1],
+              ),
             ),
       );
 
@@ -467,10 +507,10 @@ class WorldEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<HolidayRepository>().getBriefHolidays(
           page: page,
-          filter: HolidayFilter(id: values[0]),
+          filter: HolidayFilter(id: int.tryParse(values[0]) ?? 0),
         ),
     count: (values) => GetIt.instance.get<HolidayRepository>().countHolidays(
-      filter: HolidayFilter(id: values[0]),
+      filter: HolidayFilter(id: int.tryParse(values[0]) ?? 0),
     ),
   );
 
@@ -500,12 +540,18 @@ class WorldEntityPickerDelegates {
     idOf: (BriefPoolTemplateEntity t) => t.entry,
     fetch: (page, v) =>
         GetIt.instance.get<PoolTemplateRepository>().getBriefPoolTemplates(
-          filter: PoolTemplateFilter(entry: v[0], description: v[1]),
+          filter: PoolTemplateFilter(
+            entry: int.tryParse(v[0]) ?? 0,
+            description: v[1],
+          ),
           page: page,
         ),
     count: (v) =>
         GetIt.instance.get<PoolTemplateRepository>().countPoolTemplates(
-          filter: PoolTemplateFilter(entry: v[0], description: v[1]),
+          filter: PoolTemplateFilter(
+            entry: int.tryParse(v[0]) ?? 0,
+            description: v[1],
+          ),
         ),
   );
 

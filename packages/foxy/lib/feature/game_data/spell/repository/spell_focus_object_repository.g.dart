@@ -3,19 +3,19 @@
 part of 'spell_focus_object_repository.dart';
 
 final class SpellFocusObjectFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const SpellFocusObjectFilter({this.id = '', this.name = ''});
+  const SpellFocusObjectFilter({this.id = 0, this.name = ''});
 
   factory SpellFocusObjectFilter.fromJson(Map<String, dynamic> json) {
     return SpellFocusObjectFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  SpellFocusObjectFilter copyWith({String? id, String? name}) {
+  SpellFocusObjectFilter copyWith({int? id, String? name}) {
     return SpellFocusObjectFilter(id: id ?? this.id, name: name ?? this.name);
   }
 

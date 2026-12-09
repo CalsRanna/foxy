@@ -69,13 +69,17 @@ class LootEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<CreatureLootTemplateRepository>()
             .getBriefLootTemplateRows(
-              filter: CreatureLootTemplateFilter(entry: v[0]),
+              filter: CreatureLootTemplateFilter(
+                entry: int.tryParse(v[0]) ?? 0,
+              ),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<CreatureLootTemplateRepository>()
             .countLootTemplateRows(
-              filter: CreatureLootTemplateFilter(entry: v[0]),
+              filter: CreatureLootTemplateFilter(
+                entry: int.tryParse(v[0]) ?? 0,
+              ),
             ),
       );
 
@@ -112,10 +116,14 @@ class LootEntityPickerDelegates {
         fetch: (page, values) =>
             _disenchantLootRepository.getBriefLootTemplateRows(
               page: page,
-              filter: DisenchantLootTemplateFilter(entry: values[0]),
+              filter: DisenchantLootTemplateFilter(
+                entry: int.tryParse(values[0]) ?? 0,
+              ),
             ),
         count: (values) => _disenchantLootRepository.countLootTemplateRows(
-          filter: DisenchantLootTemplateFilter(entry: values[0]),
+          filter: DisenchantLootTemplateFilter(
+            entry: int.tryParse(values[0]) ?? 0,
+          ),
         ),
       );
 
@@ -151,13 +159,17 @@ class LootEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<GameObjectLootTemplateRepository>()
             .getBriefLootTemplateRows(
-              filter: GameObjectLootTemplateFilter(entry: v[0]),
+              filter: GameObjectLootTemplateFilter(
+                entry: int.tryParse(v[0]) ?? 0,
+              ),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<GameObjectLootTemplateRepository>()
             .countLootTemplateRows(
-              filter: GameObjectLootTemplateFilter(entry: v[0]),
+              filter: GameObjectLootTemplateFilter(
+                entry: int.tryParse(v[0]) ?? 0,
+              ),
             ),
       );
 
@@ -194,13 +206,17 @@ class LootEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<PickpocketingLootTemplateRepository>()
             .getBriefLootTemplateRows(
-              filter: PickpocketingLootTemplateFilter(entry: v[0]),
+              filter: PickpocketingLootTemplateFilter(
+                entry: int.tryParse(v[0]) ?? 0,
+              ),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<PickpocketingLootTemplateRepository>()
             .countLootTemplateRows(
-              filter: PickpocketingLootTemplateFilter(entry: v[0]),
+              filter: PickpocketingLootTemplateFilter(
+                entry: int.tryParse(v[0]) ?? 0,
+              ),
             ),
       );
 
@@ -236,10 +252,12 @@ class LootEntityPickerDelegates {
         fetch: (page, v) =>
             _referenceLootRepository.getBriefReferenceLootTemplates(
               page: page,
-              filter: ReferenceLootTemplateFilter(entry: v[0]),
+              filter: ReferenceLootTemplateFilter(
+                entry: int.tryParse(v[0]) ?? 0,
+              ),
             ),
         count: (v) => _referenceLootRepository.countReferenceLootTemplates(
-          filter: ReferenceLootTemplateFilter(entry: v[0]),
+          filter: ReferenceLootTemplateFilter(entry: int.tryParse(v[0]) ?? 0),
         ),
       );
 
@@ -275,13 +293,17 @@ class LootEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<SkinningLootTemplateRepository>()
             .getBriefLootTemplateRows(
-              filter: SkinningLootTemplateFilter(entry: v[0]),
+              filter: SkinningLootTemplateFilter(
+                entry: int.tryParse(v[0]) ?? 0,
+              ),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<SkinningLootTemplateRepository>()
             .countLootTemplateRows(
-              filter: SkinningLootTemplateFilter(entry: v[0]),
+              filter: SkinningLootTemplateFilter(
+                entry: int.tryParse(v[0]) ?? 0,
+              ),
             ),
       );
 

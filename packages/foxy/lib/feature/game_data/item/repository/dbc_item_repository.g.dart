@@ -3,19 +3,19 @@
 part of 'dbc_item_repository.dart';
 
 final class DbcItemFilter {
-  final String id;
+  final int id;
   final bool handEquippableOnly;
 
-  const DbcItemFilter({this.id = '', this.handEquippableOnly = false});
+  const DbcItemFilter({this.id = 0, this.handEquippableOnly = false});
 
   factory DbcItemFilter.fromJson(Map<String, dynamic> json) {
     return DbcItemFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       handEquippableOnly: json['handEquippableOnly'] as bool? ?? false,
     );
   }
 
-  DbcItemFilter copyWith({String? id, bool? handEquippableOnly}) {
+  DbcItemFilter copyWith({int? id, bool? handEquippableOnly}) {
     return DbcItemFilter(
       id: id ?? this.id,
       handEquippableOnly: handEquippableOnly ?? this.handEquippableOnly,

@@ -3,19 +3,19 @@
 part of 'game_object_display_info_repository.dart';
 
 final class GameObjectDisplayInfoFilter {
-  final String id;
+  final int id;
   final String modelName;
 
-  const GameObjectDisplayInfoFilter({this.id = '', this.modelName = ''});
+  const GameObjectDisplayInfoFilter({this.id = 0, this.modelName = ''});
 
   factory GameObjectDisplayInfoFilter.fromJson(Map<String, dynamic> json) {
     return GameObjectDisplayInfoFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       modelName: json['modelName']?.toString() ?? '',
     );
   }
 
-  GameObjectDisplayInfoFilter copyWith({String? id, String? modelName}) {
+  GameObjectDisplayInfoFilter copyWith({int? id, String? modelName}) {
     return GameObjectDisplayInfoFilter(
       id: id ?? this.id,
       modelName: modelName ?? this.modelName,

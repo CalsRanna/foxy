@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'lock_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 class LockRepository with RepositoryMixin, _LockRepositoryMixin {
   Future<int> copyLock(int key) async {
     final source = await getLock(key);
@@ -48,8 +48,8 @@ class LockRepository with RepositoryMixin, _LockRepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, LockFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     return builder;
   }

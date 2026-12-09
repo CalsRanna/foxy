@@ -70,12 +70,18 @@ class CreatureEntityPickerDelegates {
             .get<CreatureDisplayInfoRepository>()
             .getBriefCreatureDisplayInfos(
               page: page,
-              filter: CreatureDisplayInfoFilter(id: v[0], modelName: v[1]),
+              filter: CreatureDisplayInfoFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                modelName: v[1],
+              ),
             ),
         count: (v) => GetIt.instance
             .get<CreatureDisplayInfoRepository>()
             .countCreatureDisplayInfos(
-              filter: CreatureDisplayInfoFilter(id: v[0], modelName: v[1]),
+              filter: CreatureDisplayInfoFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                modelName: v[1],
+              ),
             ),
       );
 
@@ -119,12 +125,18 @@ class CreatureEntityPickerDelegates {
             .get<CreatureImmunityRepository>()
             .getBriefCreatureImmunities(
               page: page,
-              filter: CreatureImmunityFilter(id: v[0], comment: v[1]),
+              filter: CreatureImmunityFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                comment: v[1],
+              ),
             ),
         count: (v) => GetIt.instance
             .get<CreatureImmunityRepository>()
             .countCreatureImmunities(
-              filter: CreatureImmunityFilter(id: v[0], comment: v[1]),
+              filter: CreatureImmunityFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                comment: v[1],
+              ),
             ),
       );
 
@@ -150,12 +162,12 @@ class CreatureEntityPickerDelegates {
             .get<CreatureMovementInfoRepository>()
             .getBriefCreatureMovementInfos(
               page: page,
-              filter: CreatureMovementInfoFilter(id: v[0]),
+              filter: CreatureMovementInfoFilter(id: int.tryParse(v[0]) ?? 0),
             ),
         count: (v) => GetIt.instance
             .get<CreatureMovementInfoRepository>()
             .countCreatureMovementInfos(
-              filter: CreatureMovementInfoFilter(id: v[0]),
+              filter: CreatureMovementInfoFilter(id: int.tryParse(v[0]) ?? 0),
             ),
       );
 
@@ -198,13 +210,19 @@ class CreatureEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<CreatureSpellDataRepository>()
             .getBriefCreatureSpellDatas(
-              filter: CreatureSpellDataFilter(id: v[0], spell: v[1]),
+              filter: CreatureSpellDataFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                spell: v[1],
+              ),
               page: page,
             ),
         count: (v) => GetIt.instance
             .get<CreatureSpellDataRepository>()
             .countCreatureSpellDatas(
-              filter: CreatureSpellDataFilter(id: v[0], spell: v[1]),
+              filter: CreatureSpellDataFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                spell: v[1],
+              ),
             ),
       );
 
@@ -238,12 +256,18 @@ class CreatureEntityPickerDelegates {
             .get<CreatureTemplateRepository>()
             .getBriefCreatureTemplates(
               page: page,
-              filter: CreatureTemplateFilter(entry: v[0], name: v[1]),
+              filter: CreatureTemplateFilter(
+                entry: int.tryParse(v[0]) ?? 0,
+                name: v[1],
+              ),
             ),
         count: (v) => GetIt.instance
             .get<CreatureTemplateRepository>()
             .countCreatureTemplates(
-              filter: CreatureTemplateFilter(entry: v[0], name: v[1]),
+              filter: CreatureTemplateFilter(
+                entry: int.tryParse(v[0]) ?? 0,
+                name: v[1],
+              ),
             ),
       );
 
@@ -273,11 +297,11 @@ class CreatureEntityPickerDelegates {
     idOf: (BriefTrainerEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<TrainerRepository>().getBriefTrainers(
-          filter: TrainerFilter(id: v[0], greeting: v[1]),
+          filter: TrainerFilter(id: int.tryParse(v[0]) ?? 0, greeting: v[1]),
           page: page,
         ),
     count: (v) => GetIt.instance.get<TrainerRepository>().countTrainers(
-      filter: TrainerFilter(id: v[0], greeting: v[1]),
+      filter: TrainerFilter(id: int.tryParse(v[0]) ?? 0, greeting: v[1]),
     ),
   );
 
@@ -300,11 +324,12 @@ class CreatureEntityPickerDelegates {
     fetch: (page, v) =>
         GetIt.instance.get<WaypointDataRepository>().getBriefWaypointDatas(
           page: page,
-          filter: WaypointDataFilter(id: v[0]),
+          filter: WaypointDataFilter(id: int.tryParse(v[0]) ?? 0),
         ),
-    count: (v) => GetIt.instance
-        .get<WaypointDataRepository>()
-        .countWaypointDatas(filter: WaypointDataFilter(id: v[0])),
+    count: (v) =>
+        GetIt.instance.get<WaypointDataRepository>().countWaypointDatas(
+          filter: WaypointDataFilter(id: int.tryParse(v[0]) ?? 0),
+        ),
   );
 
   CreatureEntityPickerDelegates._();

@@ -3,19 +3,19 @@
 part of 'milling_loot_template_repository.dart';
 
 final class MillingLootTemplateFilter {
-  final String entry;
+  final int entry;
   final String name;
 
-  const MillingLootTemplateFilter({this.entry = '', this.name = ''});
+  const MillingLootTemplateFilter({this.entry = 0, this.name = ''});
 
   factory MillingLootTemplateFilter.fromJson(Map<String, dynamic> json) {
     return MillingLootTemplateFilter(
-      entry: json['entry']?.toString() ?? '',
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  MillingLootTemplateFilter copyWith({String? entry, String? name}) {
+  MillingLootTemplateFilter copyWith({int? entry, String? name}) {
     return MillingLootTemplateFilter(
       entry: entry ?? this.entry,
       name: name ?? this.name,

@@ -3,19 +3,19 @@
 part of 'reference_loot_template_repository.dart';
 
 final class ReferenceLootTemplateFilter {
-  final String entry;
+  final int entry;
   final String name;
 
-  const ReferenceLootTemplateFilter({this.entry = '', this.name = ''});
+  const ReferenceLootTemplateFilter({this.entry = 0, this.name = ''});
 
   factory ReferenceLootTemplateFilter.fromJson(Map<String, dynamic> json) {
     return ReferenceLootTemplateFilter(
-      entry: json['entry']?.toString() ?? '',
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  ReferenceLootTemplateFilter copyWith({String? entry, String? name}) {
+  ReferenceLootTemplateFilter copyWith({int? entry, String? name}) {
     return ReferenceLootTemplateFilter(
       entry: entry ?? this.entry,
       name: name ?? this.name,
@@ -187,12 +187,8 @@ mixin _ReferenceLootTemplateRepositoryMixin on RepositoryMixin {
     ReferenceLootTemplateFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where(
-        '`Entry`',
-        '%${ParseUtil.escapeLike(filter.entry)}%',
-        comparator: 'like',
-      );
+    if (filter.entry != 0) {
+      builder = builder.where('`Entry`', filter.entry);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

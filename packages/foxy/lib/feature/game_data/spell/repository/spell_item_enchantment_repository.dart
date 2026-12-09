@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'spell_item_enchantment_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('name', column: 'Name_lang_zhCN')
 class SpellItemEnchantmentRepository
     with
@@ -15,23 +15,4 @@ class SpellItemEnchantmentRepository
         _SpellItemEnchantmentRepositoryMixin {
   @override
   String get dbcLocaleTableName => _table;
-
-  @override
-  QueryBuilder _applyFilter(
-    QueryBuilder builder,
-    SpellItemEnchantmentFilter? filter,
-  ) {
-    if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
-    }
-    if (filter.name.isNotEmpty) {
-      builder = builder.where(
-        'Name_lang_zhCN',
-        '%${ParseUtil.escapeLike(filter.name)}%',
-        comparator: 'like',
-      );
-    }
-    return builder;
-  }
 }

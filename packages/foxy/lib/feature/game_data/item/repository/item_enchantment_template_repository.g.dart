@@ -3,19 +3,19 @@
 part of 'item_enchantment_template_repository.dart';
 
 final class ItemEnchantmentTemplateFilter {
-  final String entry;
+  final int entry;
   final String ench;
 
-  const ItemEnchantmentTemplateFilter({this.entry = '', this.ench = ''});
+  const ItemEnchantmentTemplateFilter({this.entry = 0, this.ench = ''});
 
   factory ItemEnchantmentTemplateFilter.fromJson(Map<String, dynamic> json) {
     return ItemEnchantmentTemplateFilter(
-      entry: json['entry']?.toString() ?? '',
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       ench: json['ench']?.toString() ?? '',
     );
   }
 
-  ItemEnchantmentTemplateFilter copyWith({String? entry, String? ench}) {
+  ItemEnchantmentTemplateFilter copyWith({int? entry, String? ench}) {
     return ItemEnchantmentTemplateFilter(
       entry: entry ?? this.entry,
       ench: ench ?? this.ench,
@@ -168,12 +168,8 @@ mixin _ItemEnchantmentTemplateRepositoryMixin on RepositoryMixin {
     ItemEnchantmentTemplateFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where(
-        '`entry`',
-        '%${ParseUtil.escapeLike(filter.entry)}%',
-        comparator: 'like',
-      );
+    if (filter.entry != 0) {
+      builder = builder.where('`entry`', filter.entry);
     }
     if (filter.ench.isNotEmpty) {
       builder = builder.where(

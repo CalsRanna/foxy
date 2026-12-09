@@ -3,19 +3,19 @@
 part of 'gossip_menu_repository.dart';
 
 final class GossipMenuFilter {
-  final String menuId;
+  final int menuId;
   final String text;
 
-  const GossipMenuFilter({this.menuId = '', this.text = ''});
+  const GossipMenuFilter({this.menuId = 0, this.text = ''});
 
   factory GossipMenuFilter.fromJson(Map<String, dynamic> json) {
     return GossipMenuFilter(
-      menuId: json['menuId']?.toString() ?? '',
+      menuId: (json['menuId'] as num?)?.toInt() ?? 0,
       text: json['text']?.toString() ?? '',
     );
   }
 
-  GossipMenuFilter copyWith({String? menuId, String? text}) {
+  GossipMenuFilter copyWith({int? menuId, String? text}) {
     return GossipMenuFilter(
       menuId: menuId ?? this.menuId,
       text: text ?? this.text,
@@ -135,12 +135,8 @@ mixin _GossipMenuRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, GossipMenuFilter? filter) {
     if (filter == null) return builder;
-    if (filter.menuId.isNotEmpty) {
-      builder = builder.where(
-        '`MenuID`',
-        '%${ParseUtil.escapeLike(filter.menuId)}%',
-        comparator: 'like',
-      );
+    if (filter.menuId != 0) {
+      builder = builder.where('`MenuID`', filter.menuId);
     }
     if (filter.text.isNotEmpty) {
       builder = builder.where(

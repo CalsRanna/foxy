@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'trainer_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('greeting')
 class TrainerRepository with RepositoryMixin, _TrainerRepositoryMixin {
   static const _localeTable = 'trainer_locale';
@@ -27,8 +27,8 @@ class TrainerRepository with RepositoryMixin, _TrainerRepositoryMixin {
         localeEnabled && filter != null && filter.greeting.isNotEmpty;
     if (!needsLocaleJoin) {
       var builder = laconic.table(_table);
-      if (filter != null && filter.id.isNotEmpty) {
-        builder = builder.where('Id', int.tryParse(filter.id) ?? 0);
+      if (filter != null && filter.id != 0) {
+        builder = builder.where('Id', filter.id);
       }
       if (filter != null && filter.greeting.isNotEmpty) {
         builder = builder.where(
@@ -89,8 +89,8 @@ class TrainerRepository with RepositoryMixin, _TrainerRepositoryMixin {
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, TrainerFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('t.Id', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('t.Id', filter.id);
     }
     if (filter.greeting.isNotEmpty) {
       if (localeEnabled) {

@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'item_random_suffix_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('name', column: 'Name_lang_zhCN')
 class ItemRandomSuffixRepository
     with
@@ -66,8 +66,8 @@ class ItemRandomSuffixRepository
     ItemRandomSuffixFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.whereAny(

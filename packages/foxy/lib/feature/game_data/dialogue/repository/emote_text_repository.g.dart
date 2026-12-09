@@ -3,19 +3,19 @@
 part of 'emote_text_repository.dart';
 
 final class EmoteTextFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const EmoteTextFilter({this.id = '', this.name = ''});
+  const EmoteTextFilter({this.id = 0, this.name = ''});
 
   factory EmoteTextFilter.fromJson(Map<String, dynamic> json) {
     return EmoteTextFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  EmoteTextFilter copyWith({String? id, String? name}) {
+  EmoteTextFilter copyWith({int? id, String? name}) {
     return EmoteTextFilter(id: id ?? this.id, name: name ?? this.name);
   }
 
@@ -151,12 +151,8 @@ mixin _EmoteTextRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, EmoteTextFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

@@ -3,19 +3,19 @@
 part of 'broadcast_text_repository.dart';
 
 final class BroadcastTextFilter {
-  final String id;
+  final int id;
   final String text;
 
-  const BroadcastTextFilter({this.id = '', this.text = ''});
+  const BroadcastTextFilter({this.id = 0, this.text = ''});
 
   factory BroadcastTextFilter.fromJson(Map<String, dynamic> json) {
     return BroadcastTextFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       text: json['text']?.toString() ?? '',
     );
   }
 
-  BroadcastTextFilter copyWith({String? id, String? text}) {
+  BroadcastTextFilter copyWith({int? id, String? text}) {
     return BroadcastTextFilter(id: id ?? this.id, text: text ?? this.text);
   }
 
@@ -156,12 +156,8 @@ mixin _BroadcastTextRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, BroadcastTextFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`bt`.`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`bt`.`ID`', filter.id);
     }
     if (filter.text.isNotEmpty) {
       builder = builder.where(

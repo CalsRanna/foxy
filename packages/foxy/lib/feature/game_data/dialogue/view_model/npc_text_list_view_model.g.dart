@@ -92,7 +92,7 @@ mixin _NpcTextListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   NpcTextFilter _collectFilter() {
     return NpcTextFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       text: textController.collect(),
     );
   }

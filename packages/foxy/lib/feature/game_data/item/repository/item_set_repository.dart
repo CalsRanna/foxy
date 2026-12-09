@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'item_set_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('name', column: 'Name_lang_zhCN')
 class ItemSetRepository
     with RepositoryMixin, DbcLocaleRepositoryMixin, _ItemSetRepositoryMixin {
@@ -26,22 +26,6 @@ class ItemSetRepository
   @override
   Future<ItemSetEntity> createItemSet() async {
     return ItemSetEntity(id: await _getNextId());
-  }
-
-  @override
-  QueryBuilder _applyFilter(QueryBuilder builder, ItemSetFilter? filter) {
-    if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
-    }
-    if (filter.name.isNotEmpty) {
-      builder = builder.where(
-        'Name_lang_zhCN',
-        '%${ParseUtil.escapeLike(filter.name)}%',
-        comparator: 'like',
-      );
-    }
-    return builder;
   }
 
   Future<int> _getNextId() async {

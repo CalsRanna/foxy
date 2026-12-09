@@ -6,9 +6,9 @@ import 'package:laconic/laconic.dart';
 part 'waypoint_data_point_repository.g.dart';
 
 @FoxyRepository(autoIncrementKey: 'point', autoIncrementScope: ['id'])
-@FoxyFilter.text('id')
-@FoxyFilter.text('point')
-@FoxyFilter.text('moveType', column: 'move_type')
+@FoxyFilter.integer('id')
+@FoxyFilter.integer('point')
+@FoxyFilter.integer('moveType', column: 'move_type', defaultValue: -1)
 class WaypointDataPointRepository
     with RepositoryMixin, _WaypointDataPointRepositoryMixin {
   @override
@@ -57,23 +57,5 @@ class WaypointDataPointRepository
       }
     }
     return super.prepareWriteJson(normalized);
-  }
-
-  @override
-  QueryBuilder _applyFilter(
-    QueryBuilder builder,
-    WaypointDataPointFilter? filter,
-  ) {
-    if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('id', int.tryParse(filter.id) ?? 0);
-    }
-    if (filter.point.isNotEmpty) {
-      builder = builder.where('point', int.tryParse(filter.point) ?? 0);
-    }
-    if (filter.moveType.isNotEmpty) {
-      builder = builder.where('move_type', int.tryParse(filter.moveType) ?? 0);
-    }
-    return builder;
   }
 }

@@ -93,7 +93,7 @@ mixin _GossipMenuListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   GossipMenuFilter _collectFilter() {
     return GossipMenuFilter(
-      menuId: menuIdController.collect(),
+      menuId: int.tryParse(menuIdController.collect()) ?? 0,
       text: textController.collect(),
     );
   }

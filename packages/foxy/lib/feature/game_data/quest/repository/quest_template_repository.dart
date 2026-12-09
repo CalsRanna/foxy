@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'quest_template_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('title', column: 'qt.LogTitle')
 class QuestTemplateRepository
     with RepositoryMixin, _QuestTemplateRepositoryMixin {
@@ -26,8 +26,8 @@ class QuestTemplateRepository
         localeEnabled && filter != null && filter.title.isNotEmpty;
     if (!needsLocaleJoin) {
       var builder = laconic.table(_table);
-      if (filter != null && filter.id.isNotEmpty) {
-        var idValue = int.tryParse(filter.id) ?? 0;
+      if (filter != null && filter.id != 0) {
+        var idValue = filter.id;
         builder = builder.where('ID', idValue);
       }
       if (filter != null && filter.title.isNotEmpty) {
@@ -94,8 +94,8 @@ class QuestTemplateRepository
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, QuestTemplateFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      var idValue = int.tryParse(filter.id) ?? 0;
+    if (filter.id != 0) {
+      var idValue = filter.id;
       builder = builder.where('qt.ID', idValue);
     }
     if (filter.title.isNotEmpty) {

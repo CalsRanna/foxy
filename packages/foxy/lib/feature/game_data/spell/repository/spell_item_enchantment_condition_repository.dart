@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'spell_item_enchantment_condition_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 class SpellItemEnchantmentConditionRepository
     with RepositoryMixin, _SpellItemEnchantmentConditionRepositoryMixin {
   Future<int> copySpellItemEnchantmentCondition(int key) async {
@@ -65,8 +65,8 @@ class SpellItemEnchantmentConditionRepository
     QueryBuilder builder,
     SpellItemEnchantmentConditionFilter? filter,
   ) {
-    if (filter != null && filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter != null && filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     return builder;
   }

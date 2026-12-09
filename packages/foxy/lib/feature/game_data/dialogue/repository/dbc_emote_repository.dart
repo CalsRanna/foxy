@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'dbc_emote_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('command')
 class DbcEmoteRepository with RepositoryMixin, _DbcEmoteRepositoryMixin {
   Future<int> copyDbcEmote(int key) async {
@@ -53,8 +53,8 @@ class DbcEmoteRepository with RepositoryMixin, _DbcEmoteRepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, DbcEmoteFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     if (filter.command.isNotEmpty) {
       builder = builder.where(

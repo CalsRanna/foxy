@@ -3,19 +3,19 @@
 part of 'skill_line_repository.dart';
 
 final class SkillLineFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const SkillLineFilter({this.id = '', this.name = ''});
+  const SkillLineFilter({this.id = 0, this.name = ''});
 
   factory SkillLineFilter.fromJson(Map<String, dynamic> json) {
     return SkillLineFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  SkillLineFilter copyWith({String? id, String? name}) {
+  SkillLineFilter copyWith({int? id, String? name}) {
     return SkillLineFilter(id: id ?? this.id, name: name ?? this.name);
   }
 
@@ -162,12 +162,8 @@ mixin _SkillLineRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, SkillLineFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

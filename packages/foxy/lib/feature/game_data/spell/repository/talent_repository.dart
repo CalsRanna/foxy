@@ -6,8 +6,8 @@ import 'package:laconic/laconic.dart';
 part 'talent_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
-@FoxyFilter.text('spell', column: 'SpellRank0')
+@FoxyFilter.integer('id')
+@FoxyFilter.integer('spell', column: 'SpellRank0')
 class TalentRepository with RepositoryMixin, _TalentRepositoryMixin {
   @override
   Future<int> copyTalent(int key) async {
@@ -80,13 +80,13 @@ class TalentRepository with RepositoryMixin, _TalentRepositoryMixin {
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, TalentFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('dt.ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('dt.ID', filter.id);
     }
-    if (filter.spell.isNotEmpty) {
+    if (filter.spell != 0) {
       builder = builder.whereNested(
         (query) => query
-            .where('dt.SpellRank0', int.tryParse(filter.spell) ?? 0)
+            .where('dt.SpellRank0', filter.spell)
             .orWhere('dt.SpellRank1', filter.spell)
             .orWhere('dt.SpellRank2', filter.spell)
             .orWhere('dt.SpellRank3', filter.spell)

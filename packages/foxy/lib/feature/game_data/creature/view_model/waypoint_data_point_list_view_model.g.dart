@@ -98,9 +98,9 @@ mixin _WaypointDataPointListViewModelMixin
 
   WaypointDataPointFilter _collectFilter() {
     return WaypointDataPointFilter(
-      id: idController.collect(),
-      point: pointController.collect(),
-      moveType: moveTypeController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
+      point: int.tryParse(pointController.collect()) ?? 0,
+      moveType: int.tryParse(moveTypeController.collect()) ?? -1,
     );
   }
 

@@ -94,7 +94,7 @@ mixin _CreatureTemplateListViewModelMixin
 
   CreatureTemplateFilter _collectFilter() {
     return CreatureTemplateFilter(
-      entry: entryController.collect(),
+      entry: int.tryParse(entryController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

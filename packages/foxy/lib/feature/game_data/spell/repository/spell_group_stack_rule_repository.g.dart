@@ -3,19 +3,19 @@
 part of 'spell_group_stack_rule_repository.dart';
 
 final class SpellGroupStackRuleFilter {
-  final String groupId;
+  final int groupId;
   final String description;
 
-  const SpellGroupStackRuleFilter({this.groupId = '', this.description = ''});
+  const SpellGroupStackRuleFilter({this.groupId = 0, this.description = ''});
 
   factory SpellGroupStackRuleFilter.fromJson(Map<String, dynamic> json) {
     return SpellGroupStackRuleFilter(
-      groupId: json['groupId']?.toString() ?? '',
+      groupId: (json['groupId'] as num?)?.toInt() ?? 0,
       description: json['description']?.toString() ?? '',
     );
   }
 
-  SpellGroupStackRuleFilter copyWith({String? groupId, String? description}) {
+  SpellGroupStackRuleFilter copyWith({int? groupId, String? description}) {
     return SpellGroupStackRuleFilter(
       groupId: groupId ?? this.groupId,
       description: description ?? this.description,
@@ -171,12 +171,8 @@ mixin _SpellGroupStackRuleRepositoryMixin on RepositoryMixin {
     SpellGroupStackRuleFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.groupId.isNotEmpty) {
-      builder = builder.where(
-        '`group_id`',
-        '%${ParseUtil.escapeLike(filter.groupId)}%',
-        comparator: 'like',
-      );
+    if (filter.groupId != 0) {
+      builder = builder.where('`group_id`', filter.groupId);
     }
     if (filter.description.isNotEmpty) {
       builder = builder.where(

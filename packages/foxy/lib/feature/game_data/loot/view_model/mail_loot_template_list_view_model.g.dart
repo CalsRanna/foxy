@@ -96,7 +96,7 @@ mixin _MailLootTemplateListViewModelMixin
 
   MailLootTemplateFilter _collectFilter() {
     return MailLootTemplateFilter(
-      entry: entryController.collect(),
+      entry: int.tryParse(entryController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

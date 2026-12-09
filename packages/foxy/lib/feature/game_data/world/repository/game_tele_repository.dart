@@ -6,9 +6,9 @@ import 'package:laconic/laconic.dart';
 part 'game_tele_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id', column: 'gt.id')
+@FoxyFilter.integer('id', column: 'gt.id')
 @FoxyFilter.text('name', column: 'gt.name')
-@FoxyFilter.text('map', column: 'gt.map')
+@FoxyFilter.integer('map', column: 'gt.map', defaultValue: -1)
 class GameTeleRepository with RepositoryMixin, _GameTeleRepositoryMixin {
   @override
   Future<int> copyGameTele(int key) async {
@@ -60,24 +60,5 @@ class GameTeleRepository with RepositoryMixin, _GameTeleRepositoryMixin {
     return results
         .map((row) => BriefGameTeleEntity.fromJson(row.toMap()))
         .toList();
-  }
-
-  @override
-  QueryBuilder _applyFilter(QueryBuilder builder, GameTeleFilter? filter) {
-    if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('gt.id', int.tryParse(filter.id) ?? 0);
-    }
-    if (filter.name.isNotEmpty) {
-      builder = builder.where(
-        'gt.name',
-        '%${ParseUtil.escapeLike(filter.name)}%',
-        comparator: 'like',
-      );
-    }
-    if (filter.map.isNotEmpty) {
-      builder = builder.where('gt.map', int.tryParse(filter.map) ?? 0);
-    }
-    return builder;
   }
 }

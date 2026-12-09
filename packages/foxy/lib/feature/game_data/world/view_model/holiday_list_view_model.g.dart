@@ -94,7 +94,7 @@ mixin _HolidayListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   HolidayFilter _collectFilter() {
     return HolidayFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       textureFileName: textureFileNameController.collect(),
     );
   }

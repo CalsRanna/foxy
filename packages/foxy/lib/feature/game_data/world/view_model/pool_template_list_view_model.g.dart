@@ -95,7 +95,7 @@ mixin _PoolTemplateListViewModelMixin
 
   PoolTemplateFilter _collectFilter() {
     return PoolTemplateFilter(
-      entry: entryController.collect(),
+      entry: int.tryParse(entryController.collect()) ?? 0,
       description: descriptionController.collect(),
     );
   }

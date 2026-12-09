@@ -27,7 +27,10 @@ class SignedEntitySources {
       final repo = GetIt.instance.get<CreatureTemplateRepository>();
       final items = await repo.getBriefCreatureTemplates(
         page: page,
-        filter: CreatureTemplateFilter(entry: id, name: name),
+        filter: CreatureTemplateFilter(
+          entry: int.tryParse(id) ?? 0,
+          name: name,
+        ),
       );
       return items
           .map((e) => SignedEntityBrief(id: e.entry, name: e.displayName))
@@ -35,7 +38,10 @@ class SignedEntitySources {
     },
     count: (id, name) =>
         GetIt.instance.get<CreatureTemplateRepository>().countCreatureTemplates(
-          filter: CreatureTemplateFilter(entry: id, name: name),
+          filter: CreatureTemplateFilter(
+            entry: int.tryParse(id) ?? 0,
+            name: name,
+          ),
         ),
   );
 
@@ -46,7 +52,10 @@ class SignedEntitySources {
       final repo = GetIt.instance.get<GameObjectTemplateRepository>();
       final items = await repo.getBriefGameObjectTemplates(
         page: page,
-        filter: GameObjectTemplateFilter(entry: id, name: name),
+        filter: GameObjectTemplateFilter(
+          entry: int.tryParse(id) ?? 0,
+          name: name,
+        ),
       );
       return items
           .map((e) => SignedEntityBrief(id: e.entry, name: e.displayName))
@@ -55,7 +64,10 @@ class SignedEntitySources {
     count: (id, name) => GetIt.instance
         .get<GameObjectTemplateRepository>()
         .countGameObjectTemplates(
-          filter: GameObjectTemplateFilter(entry: id, name: name),
+          filter: GameObjectTemplateFilter(
+            entry: int.tryParse(id) ?? 0,
+            name: name,
+          ),
         ),
   );
 
@@ -65,7 +77,7 @@ class SignedEntitySources {
     fetch: (page, id, name) async {
       final repo = GetIt.instance.get<QuestSortRepository>();
       final items = await repo.getBriefQuestSorts(
-        filter: QuestSortFilter(id: id, name: name),
+        filter: QuestSortFilter(id: int.tryParse(id) ?? 0, name: name),
         page: page,
       );
       return items
@@ -74,7 +86,7 @@ class SignedEntitySources {
     },
     count: (id, name) =>
         GetIt.instance.get<QuestSortRepository>().countQuestSorts(
-          filter: QuestSortFilter(id: id, name: name),
+          filter: QuestSortFilter(id: int.tryParse(id) ?? 0, name: name),
         ),
   );
 
@@ -84,7 +96,7 @@ class SignedEntitySources {
     fetch: (page, id, name) async {
       final repo = GetIt.instance.get<AreaTableRepository>();
       final items = await repo.getBriefAreaTables(
-        filter: AreaTableFilter(id: id, name: name),
+        filter: AreaTableFilter(id: int.tryParse(id) ?? 0, name: name),
         page: page,
       );
       return items
@@ -93,7 +105,7 @@ class SignedEntitySources {
     },
     count: (id, name) =>
         GetIt.instance.get<AreaTableRepository>().countAreaTables(
-          filter: AreaTableFilter(id: id, name: name),
+          filter: AreaTableFilter(id: int.tryParse(id) ?? 0, name: name),
         ),
   );
 

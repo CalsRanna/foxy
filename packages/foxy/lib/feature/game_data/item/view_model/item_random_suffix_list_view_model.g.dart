@@ -94,7 +94,7 @@ mixin _ItemRandomSuffixListViewModelMixin
 
   ItemRandomSuffixFilter _collectFilter() {
     return ItemRandomSuffixFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

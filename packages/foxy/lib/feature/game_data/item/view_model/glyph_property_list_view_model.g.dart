@@ -93,7 +93,7 @@ mixin _GlyphPropertyListViewModelMixin
 
   GlyphPropertyFilter _collectFilter() {
     return GlyphPropertyFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       spellName: spellNameController.collect(),
     );
   }

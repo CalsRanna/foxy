@@ -3,15 +3,15 @@
 part of 'destructible_model_data_repository.dart';
 
 final class DestructibleModelDataFilter {
-  final String id;
+  final int id;
 
-  const DestructibleModelDataFilter({this.id = ''});
+  const DestructibleModelDataFilter({this.id = 0});
 
   factory DestructibleModelDataFilter.fromJson(Map<String, dynamic> json) {
-    return DestructibleModelDataFilter(id: json['id']?.toString() ?? '');
+    return DestructibleModelDataFilter(id: (json['id'] as num?)?.toInt() ?? 0);
   }
 
-  DestructibleModelDataFilter copyWith({String? id}) {
+  DestructibleModelDataFilter copyWith({int? id}) {
     return DestructibleModelDataFilter(id: id ?? this.id);
   }
 

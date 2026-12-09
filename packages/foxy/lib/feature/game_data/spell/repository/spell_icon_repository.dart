@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'spell_icon_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('name')
 class SpellIconRepository with RepositoryMixin, _SpellIconRepositoryMixin {
   Future<int> copySpellIcon(int key) async {
@@ -51,8 +51,8 @@ class SpellIconRepository with RepositoryMixin, _SpellIconRepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, SpellIconFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

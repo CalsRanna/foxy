@@ -171,7 +171,10 @@ class SharedLootGlobalListViewModel
       final List<SharedLootBriefRow> rows;
       switch (kind) {
         case SharedLootKind.creature:
-          final filter = CreatureLootTemplateFilter(entry: entry, name: name);
+          final filter = CreatureLootTemplateFilter(
+            entry: int.tryParse(entry) ?? 0,
+            name: name,
+          );
           count = await _creatureRepo.countLootTemplateRows(filter: filter);
           final list = await _creatureRepo.getBriefLootTemplateRows(
             filter: filter,
@@ -196,7 +199,7 @@ class SharedLootGlobalListViewModel
               .toList();
         case SharedLootKind.pickpocketing:
           final filter = PickpocketingLootTemplateFilter(
-            entry: entry,
+            entry: int.tryParse(entry) ?? 0,
             name: name,
           );
           count = await _pickpocketRepo.countLootTemplateRows(filter: filter);
@@ -222,7 +225,10 @@ class SharedLootGlobalListViewModel
               )
               .toList();
         case SharedLootKind.skinning:
-          final filter = SkinningLootTemplateFilter(entry: entry, name: name);
+          final filter = SkinningLootTemplateFilter(
+            entry: int.tryParse(entry) ?? 0,
+            name: name,
+          );
           count = await _skinningRepo.countLootTemplateRows(filter: filter);
           final list = await _skinningRepo.getBriefLootTemplateRows(
             filter: filter,
@@ -246,7 +252,10 @@ class SharedLootGlobalListViewModel
               )
               .toList();
         case SharedLootKind.gameObject:
-          final filter = GameObjectLootTemplateFilter(entry: entry, name: name);
+          final filter = GameObjectLootTemplateFilter(
+            entry: int.tryParse(entry) ?? 0,
+            name: name,
+          );
           count = await _gameObjectRepo.countLootTemplateRows(filter: filter);
           final list = await _gameObjectRepo.getBriefLootTemplateRows(
             filter: filter,

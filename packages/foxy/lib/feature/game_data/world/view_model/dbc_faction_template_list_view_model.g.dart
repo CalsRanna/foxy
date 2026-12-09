@@ -96,8 +96,8 @@ mixin _DbcFactionTemplateListViewModelMixin
 
   DbcFactionTemplateFilter _collectFilter() {
     return DbcFactionTemplateFilter(
-      id: idController.collect(),
-      faction: factionController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
+      faction: int.tryParse(factionController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

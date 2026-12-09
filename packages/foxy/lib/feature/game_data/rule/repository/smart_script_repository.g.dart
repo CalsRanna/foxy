@@ -3,27 +3,27 @@
 part of 'smart_script_repository.dart';
 
 final class SmartScriptFilter {
-  final String entryOrGuid;
-  final String sourceType;
+  final int entryOrGuid;
+  final int sourceType;
   final String comment;
 
   const SmartScriptFilter({
-    this.entryOrGuid = '',
-    this.sourceType = '',
+    this.entryOrGuid = 0,
+    this.sourceType = -1,
     this.comment = '',
   });
 
   factory SmartScriptFilter.fromJson(Map<String, dynamic> json) {
     return SmartScriptFilter(
-      entryOrGuid: json['entryOrGuid']?.toString() ?? '',
-      sourceType: json['sourceType']?.toString() ?? '',
+      entryOrGuid: (json['entryOrGuid'] as num?)?.toInt() ?? 0,
+      sourceType: (json['sourceType'] as num?)?.toInt() ?? -1,
       comment: json['comment']?.toString() ?? '',
     );
   }
 
   SmartScriptFilter copyWith({
-    String? entryOrGuid,
-    String? sourceType,
+    int? entryOrGuid,
+    int? sourceType,
     String? comment,
   }) {
     return SmartScriptFilter(
@@ -199,19 +199,11 @@ mixin _SmartScriptRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, SmartScriptFilter? filter) {
     if (filter == null) return builder;
-    if (filter.entryOrGuid.isNotEmpty) {
-      builder = builder.where(
-        '`entryorguid`',
-        '%${ParseUtil.escapeLike(filter.entryOrGuid)}%',
-        comparator: 'like',
-      );
+    if (filter.entryOrGuid != 0) {
+      builder = builder.where('`entryorguid`', filter.entryOrGuid);
     }
-    if (filter.sourceType.isNotEmpty) {
-      builder = builder.where(
-        '`source_type`',
-        '%${ParseUtil.escapeLike(filter.sourceType)}%',
-        comparator: 'like',
-      );
+    if (filter.sourceType != -1) {
+      builder = builder.where('`source_type`', filter.sourceType);
     }
     if (filter.comment.isNotEmpty) {
       builder = builder.where(

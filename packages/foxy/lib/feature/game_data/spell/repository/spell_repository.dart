@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'spell_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('name', column: 'ds.Name_lang_zhCN')
 class SpellRepository
     with RepositoryMixin, DbcLocaleRepositoryMixin, _SpellRepositoryMixin {
@@ -75,8 +75,8 @@ class SpellRepository
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, SpellFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ds.ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ds.ID', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.whereAny(

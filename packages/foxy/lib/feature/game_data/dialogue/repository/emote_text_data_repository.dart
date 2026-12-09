@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'emote_text_data_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('text', column: 'Text_lang_zhCN')
 class EmoteTextDataRepository
     with
@@ -75,8 +75,8 @@ class EmoteTextDataRepository
 
   QueryBuilder _applyFilter(QueryBuilder builder, EmoteTextDataFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     if (filter.text.isNotEmpty) {
       builder = builder.where(

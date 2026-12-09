@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'liquid_type_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('name')
 class LiquidTypeRepository with RepositoryMixin, _LiquidTypeRepositoryMixin {
   Future<int> copyLiquidType(int key) async {
@@ -53,8 +53,8 @@ class LiquidTypeRepository with RepositoryMixin, _LiquidTypeRepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, LiquidTypeFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

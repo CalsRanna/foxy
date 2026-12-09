@@ -92,7 +92,7 @@ mixin _TrainerListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   TrainerFilter _collectFilter() {
     return TrainerFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       greeting: greetingController.collect(),
     );
   }

@@ -3,15 +3,15 @@
 part of 'waypoint_data_repository.dart';
 
 final class WaypointDataFilter {
-  final String id;
+  final int id;
 
-  const WaypointDataFilter({this.id = ''});
+  const WaypointDataFilter({this.id = 0});
 
   factory WaypointDataFilter.fromJson(Map<String, dynamic> json) {
-    return WaypointDataFilter(id: json['id']?.toString() ?? '');
+    return WaypointDataFilter(id: (json['id'] as num?)?.toInt() ?? 0);
   }
 
-  WaypointDataFilter copyWith({String? id}) {
+  WaypointDataFilter copyWith({int? id}) {
     return WaypointDataFilter(id: id ?? this.id);
   }
 

@@ -3,29 +3,25 @@
 part of 'waypoint_data_point_repository.dart';
 
 final class WaypointDataPointFilter {
-  final String id;
-  final String point;
-  final String moveType;
+  final int id;
+  final int point;
+  final int moveType;
 
   const WaypointDataPointFilter({
-    this.id = '',
-    this.point = '',
-    this.moveType = '',
+    this.id = 0,
+    this.point = 0,
+    this.moveType = -1,
   });
 
   factory WaypointDataPointFilter.fromJson(Map<String, dynamic> json) {
     return WaypointDataPointFilter(
-      id: json['id']?.toString() ?? '',
-      point: json['point']?.toString() ?? '',
-      moveType: json['moveType']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      point: (json['point'] as num?)?.toInt() ?? 0,
+      moveType: (json['moveType'] as num?)?.toInt() ?? -1,
     );
   }
 
-  WaypointDataPointFilter copyWith({
-    String? id,
-    String? point,
-    String? moveType,
-  }) {
+  WaypointDataPointFilter copyWith({int? id, int? point, int? moveType}) {
     return WaypointDataPointFilter(
       id: id ?? this.id,
       point: point ?? this.point,
@@ -191,26 +187,14 @@ mixin _WaypointDataPointRepositoryMixin on RepositoryMixin {
     WaypointDataPointFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`id`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`id`', filter.id);
     }
-    if (filter.point.isNotEmpty) {
-      builder = builder.where(
-        '`point`',
-        '%${ParseUtil.escapeLike(filter.point)}%',
-        comparator: 'like',
-      );
+    if (filter.point != 0) {
+      builder = builder.where('`point`', filter.point);
     }
-    if (filter.moveType.isNotEmpty) {
-      builder = builder.where(
-        '`move_type`',
-        '%${ParseUtil.escapeLike(filter.moveType)}%',
-        comparator: 'like',
-      );
+    if (filter.moveType != -1) {
+      builder = builder.where('`move_type`', filter.moveType);
     }
     return builder;
   }

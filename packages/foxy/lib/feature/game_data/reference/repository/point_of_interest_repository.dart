@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'point_of_interest_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('name')
 class PointOfInterestRepository
     with RepositoryMixin, _PointOfInterestRepositoryMixin {
@@ -69,8 +69,8 @@ class PointOfInterestRepository
     PointOfInterestFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('poi.ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('poi.ID', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

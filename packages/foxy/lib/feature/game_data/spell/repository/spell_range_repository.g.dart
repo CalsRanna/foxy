@@ -3,19 +3,19 @@
 part of 'spell_range_repository.dart';
 
 final class SpellRangeFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const SpellRangeFilter({this.id = '', this.name = ''});
+  const SpellRangeFilter({this.id = 0, this.name = ''});
 
   factory SpellRangeFilter.fromJson(Map<String, dynamic> json) {
     return SpellRangeFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  SpellRangeFilter copyWith({String? id, String? name}) {
+  SpellRangeFilter copyWith({int? id, String? name}) {
     return SpellRangeFilter(id: id ?? this.id, name: name ?? this.name);
   }
 

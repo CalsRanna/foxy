@@ -3,19 +3,19 @@
 part of 'item_set_repository.dart';
 
 final class ItemSetFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const ItemSetFilter({this.id = '', this.name = ''});
+  const ItemSetFilter({this.id = 0, this.name = ''});
 
   factory ItemSetFilter.fromJson(Map<String, dynamic> json) {
     return ItemSetFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  ItemSetFilter copyWith({String? id, String? name}) {
+  ItemSetFilter copyWith({int? id, String? name}) {
     return ItemSetFilter(id: id ?? this.id, name: name ?? this.name);
   }
 
@@ -162,12 +162,8 @@ mixin _ItemSetRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, ItemSetFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

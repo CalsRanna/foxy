@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'item_extended_cost_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 class ItemExtendedCostRepository
     with RepositoryMixin, _ItemExtendedCostRepositoryMixin {
   @override
@@ -111,7 +111,7 @@ class ItemExtendedCostRepository
     ItemExtendedCostFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
+    if (filter.id != 0) {
       builder = builder.where('iec.ID', filter.id);
     }
     return builder;

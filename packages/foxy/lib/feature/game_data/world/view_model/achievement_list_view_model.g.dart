@@ -94,7 +94,7 @@ mixin _AchievementListViewModelMixin
 
   AchievementFilter _collectFilter() {
     return AchievementFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       title: titleController.collect(),
     );
   }

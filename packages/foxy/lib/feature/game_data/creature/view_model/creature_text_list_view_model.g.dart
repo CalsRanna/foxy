@@ -99,7 +99,7 @@ mixin _CreatureTextListViewModelMixin
 
   CreatureTextFilter _collectFilter() {
     return CreatureTextFilter(
-      creatureId: creatureIdController.collect(),
+      creatureId: int.tryParse(creatureIdController.collect()) ?? 0,
       text: textController.collect(),
       comment: commentController.collect(),
     );

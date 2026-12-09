@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'gem_property_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 class GemPropertyRepository with RepositoryMixin, _GemPropertyRepositoryMixin {
   @override
   Future<int> copyGemProperty(int key) async {
@@ -61,7 +61,7 @@ class GemPropertyRepository with RepositoryMixin, _GemPropertyRepositoryMixin {
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, GemPropertyFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
+    if (filter.id != 0) {
       builder = builder.where('gp.ID', filter.id);
     }
     return builder;

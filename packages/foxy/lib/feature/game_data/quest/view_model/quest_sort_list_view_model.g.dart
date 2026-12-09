@@ -93,7 +93,7 @@ mixin _QuestSortListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   QuestSortFilter _collectFilter() {
     return QuestSortFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

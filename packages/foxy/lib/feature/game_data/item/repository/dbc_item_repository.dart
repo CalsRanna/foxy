@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'dbc_item_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.boolean('handEquippableOnly')
 class DbcItemRepository with RepositoryMixin, _DbcItemRepositoryMixin {
   static const handEquippableInventoryTypes = [
@@ -62,8 +62,8 @@ class DbcItemRepository with RepositoryMixin, _DbcItemRepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, DbcItemFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     if (filter.handEquippableOnly) {
       builder = builder.whereIn('InventoryType', handEquippableInventoryTypes);

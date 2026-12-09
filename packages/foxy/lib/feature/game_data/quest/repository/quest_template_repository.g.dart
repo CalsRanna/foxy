@@ -3,19 +3,19 @@
 part of 'quest_template_repository.dart';
 
 final class QuestTemplateFilter {
-  final String id;
+  final int id;
   final String title;
 
-  const QuestTemplateFilter({this.id = '', this.title = ''});
+  const QuestTemplateFilter({this.id = 0, this.title = ''});
 
   factory QuestTemplateFilter.fromJson(Map<String, dynamic> json) {
     return QuestTemplateFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       title: json['title']?.toString() ?? '',
     );
   }
 
-  QuestTemplateFilter copyWith({String? id, String? title}) {
+  QuestTemplateFilter copyWith({int? id, String? title}) {
     return QuestTemplateFilter(id: id ?? this.id, title: title ?? this.title);
   }
 
@@ -157,12 +157,8 @@ mixin _QuestTemplateRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, QuestTemplateFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.title.isNotEmpty) {
       builder = builder.where(

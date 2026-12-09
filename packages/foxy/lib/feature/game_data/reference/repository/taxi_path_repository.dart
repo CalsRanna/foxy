@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'taxi_path_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 class TaxiPathRepository with RepositoryMixin, _TaxiPathRepositoryMixin {
   Future<int> copyTaxiPath(int key) async {
     final source = await getTaxiPath(key);
@@ -50,8 +50,8 @@ class TaxiPathRepository with RepositoryMixin, _TaxiPathRepositoryMixin {
   }
 
   QueryBuilder _applyFilter(QueryBuilder builder, TaxiPathFilter? filter) {
-    if (filter != null && filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter != null && filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     return builder;
   }

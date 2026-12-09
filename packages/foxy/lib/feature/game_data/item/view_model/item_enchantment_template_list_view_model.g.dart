@@ -95,7 +95,7 @@ mixin _ItemEnchantmentTemplateListViewModelMixin
 
   ItemEnchantmentTemplateFilter _collectFilter() {
     return ItemEnchantmentTemplateFilter(
-      entry: entryController.collect(),
+      entry: int.tryParse(entryController.collect()) ?? 0,
       ench: enchController.collect(),
     );
   }

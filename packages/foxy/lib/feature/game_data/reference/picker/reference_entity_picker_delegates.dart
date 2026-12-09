@@ -97,11 +97,11 @@ class ReferenceEntityPickerDelegates {
     idOf: (BriefCharTitleEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<CharTitleRepository>().getBriefCharTitles(
-          filter: CharTitleFilter(id: v[0], name: v[1]),
+          filter: CharTitleFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
           page: page,
         ),
     count: (v) => GetIt.instance.get<CharTitleRepository>().countCharTitles(
-      filter: CharTitleFilter(id: v[0], name: v[1]),
+      filter: CharTitleFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
     ),
   );
 
@@ -131,12 +131,12 @@ class ReferenceEntityPickerDelegates {
             .get<CinematicSequenceRepository>()
             .getBriefCinematicSequences(
               page: page,
-              filter: CinematicSequenceFilter(id: values[0]),
+              filter: CinematicSequenceFilter(id: int.tryParse(values[0]) ?? 0),
             ),
         count: (values) => GetIt.instance
             .get<CinematicSequenceRepository>()
             .countCinematicSequences(
-              filter: CinematicSequenceFilter(id: values[0]),
+              filter: CinematicSequenceFilter(id: int.tryParse(values[0]) ?? 0),
             ),
       );
 
@@ -175,10 +175,16 @@ class ReferenceEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<LightRepository>().getBriefLights(
           page: page,
-          filter: LightFilter(id: values[0], continentId: values[1]),
+          filter: LightFilter(
+            id: int.tryParse(values[0]) ?? 0,
+            continentId: int.tryParse(values[1]) ?? -1,
+          ),
         ),
     count: (values) => GetIt.instance.get<LightRepository>().countLights(
-      filter: LightFilter(id: values[0], continentId: values[1]),
+      filter: LightFilter(
+        id: int.tryParse(values[0]) ?? 0,
+        continentId: int.tryParse(values[1]) ?? -1,
+      ),
     ),
   );
 
@@ -214,11 +220,17 @@ class ReferenceEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<LiquidTypeRepository>().getBriefLiquidTypes(
           page: page,
-          filter: LiquidTypeFilter(id: values[0], name: values[1]),
+          filter: LiquidTypeFilter(
+            id: int.tryParse(values[0]) ?? 0,
+            name: values[1],
+          ),
         ),
     count: (values) =>
         GetIt.instance.get<LiquidTypeRepository>().countLiquidTypes(
-          filter: LiquidTypeFilter(id: values[0], name: values[1]),
+          filter: LiquidTypeFilter(
+            id: int.tryParse(values[0]) ?? 0,
+            name: values[1],
+          ),
         ),
   );
 
@@ -249,11 +261,11 @@ class ReferenceEntityPickerDelegates {
     ],
     idOf: (BriefLockEntity t) => t.id,
     fetch: (page, v) => GetIt.instance.get<LockRepository>().getBriefLocks(
-      filter: LockFilter(id: v[0]),
+      filter: LockFilter(id: int.tryParse(v[0]) ?? 0),
       page: page,
     ),
     count: (v) => GetIt.instance.get<LockRepository>().countLocks(
-      filter: LockFilter(id: v[0]),
+      filter: LockFilter(id: int.tryParse(v[0]) ?? 0),
     ),
   );
 
@@ -282,12 +294,18 @@ class ReferenceEntityPickerDelegates {
     idOf: (BriefMailTemplateEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<MailTemplateRepository>().getBriefMailTemplates(
-          filter: MailTemplateFilter(id: v[0], subject: v[1]),
+          filter: MailTemplateFilter(
+            id: int.tryParse(v[0]) ?? 0,
+            subject: v[1],
+          ),
           page: page,
         ),
     count: (v) =>
         GetIt.instance.get<MailTemplateRepository>().countMailTemplates(
-          filter: MailTemplateFilter(id: v[0], subject: v[1]),
+          filter: MailTemplateFilter(
+            id: int.tryParse(v[0]) ?? 0,
+            subject: v[1],
+          ),
         ),
   );
 
@@ -322,11 +340,11 @@ class ReferenceEntityPickerDelegates {
     idOf: (BriefMapInfoEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<MapInfoRepository>().getBriefMapInfos(
-          filter: MapInfoFilter(id: v[0], name: v[1]),
+          filter: MapInfoFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
           page: page,
         ),
     count: (v) => GetIt.instance.get<MapInfoRepository>().countMapInfos(
-      filter: MapInfoFilter(id: v[0], name: v[1]),
+      filter: MapInfoFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
     ),
   );
 
@@ -356,12 +374,12 @@ class ReferenceEntityPickerDelegates {
     idOf: (BriefMapInfoEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<MapInfoRepository>().getBriefMapInfos(
-          filter: MapInfoFilter(id: v[0], name: v[1]),
+          filter: MapInfoFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
           page: page,
           nonInstanceableOnly: true,
         ),
     count: (v) => GetIt.instance.get<MapInfoRepository>().countMapInfos(
-      filter: MapInfoFilter(id: v[0], name: v[1]),
+      filter: MapInfoFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
       nonInstanceableOnly: true,
     ),
   );
@@ -390,12 +408,18 @@ class ReferenceEntityPickerDelegates {
             .get<PointOfInterestRepository>()
             .getBriefPointsOfInterest(
               page: page,
-              filter: PointOfInterestFilter(id: values[0], name: values[1]),
+              filter: PointOfInterestFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
         count: (values) => GetIt.instance
             .get<PointOfInterestRepository>()
             .countPointsOfInterest(
-              filter: PointOfInterestFilter(id: values[0], name: values[1]),
+              filter: PointOfInterestFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
       );
 
@@ -426,11 +450,12 @@ class ReferenceEntityPickerDelegates {
             .get<SoundAmbienceRepository>()
             .getBriefSoundAmbiences(
               page: page,
-              filter: SoundAmbienceFilter(id: values[0]),
+              filter: SoundAmbienceFilter(id: int.tryParse(values[0]) ?? 0),
             ),
-        count: (values) => GetIt.instance
-            .get<SoundAmbienceRepository>()
-            .countSoundAmbiences(filter: SoundAmbienceFilter(id: values[0])),
+        count: (values) =>
+            GetIt.instance.get<SoundAmbienceRepository>().countSoundAmbiences(
+              filter: SoundAmbienceFilter(id: int.tryParse(values[0]) ?? 0),
+            ),
       );
 
   late final _soundProviderPreferences =
@@ -466,7 +491,7 @@ class ReferenceEntityPickerDelegates {
             .getBriefSoundProviderPreferences(
               page: page,
               filter: SoundProviderPreferencesFilter(
-                id: values[0],
+                id: int.tryParse(values[0]) ?? 0,
                 description: values[1],
               ),
             ),
@@ -474,7 +499,7 @@ class ReferenceEntityPickerDelegates {
             .get<SoundProviderPreferencesRepository>()
             .countSoundProviderPreferences(
               filter: SoundProviderPreferencesFilter(
-                id: values[0],
+                id: int.tryParse(values[0]) ?? 0,
                 description: values[1],
               ),
             ),
@@ -507,10 +532,10 @@ class ReferenceEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<TaxiPathRepository>().getBriefTaxiPaths(
           page: page,
-          filter: TaxiPathFilter(id: values[0]),
+          filter: TaxiPathFilter(id: int.tryParse(values[0]) ?? 0),
         ),
     count: (values) => GetIt.instance.get<TaxiPathRepository>().countTaxiPaths(
-      filter: TaxiPathFilter(id: values[0]),
+      filter: TaxiPathFilter(id: int.tryParse(values[0]) ?? 0),
     ),
   );
 
@@ -537,11 +562,11 @@ class ReferenceEntityPickerDelegates {
     idOf: (BriefVehicleEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<VehicleRepository>().getBriefVehicles(
-          filter: VehicleFilter(id: v[0]),
+          filter: VehicleFilter(id: int.tryParse(v[0]) ?? 0),
           page: page,
         ),
     count: (v) => GetIt.instance.get<VehicleRepository>().countVehicles(
-      filter: VehicleFilter(id: v[0]),
+      filter: VehicleFilter(id: int.tryParse(v[0]) ?? 0),
     ),
   );
 
@@ -574,11 +599,17 @@ class ReferenceEntityPickerDelegates {
             .get<ZoneIntroMusicRepository>()
             .getBriefZoneIntroMusics(
               page: page,
-              filter: ZoneIntroMusicFilter(id: values[0], name: values[1]),
+              filter: ZoneIntroMusicFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
         count: (values) =>
             GetIt.instance.get<ZoneIntroMusicRepository>().countZoneIntroMusics(
-              filter: ZoneIntroMusicFilter(id: values[0], name: values[1]),
+              filter: ZoneIntroMusicFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
       );
 
@@ -614,11 +645,17 @@ class ReferenceEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<ZoneMusicRepository>().getBriefZoneMusics(
           page: page,
-          filter: ZoneMusicFilter(id: values[0], name: values[1]),
+          filter: ZoneMusicFilter(
+            id: int.tryParse(values[0]) ?? 0,
+            name: values[1],
+          ),
         ),
     count: (values) =>
         GetIt.instance.get<ZoneMusicRepository>().countZoneMusics(
-          filter: ZoneMusicFilter(id: values[0], name: values[1]),
+          filter: ZoneMusicFilter(
+            id: int.tryParse(values[0]) ?? 0,
+            name: values[1],
+          ),
         ),
   );
 

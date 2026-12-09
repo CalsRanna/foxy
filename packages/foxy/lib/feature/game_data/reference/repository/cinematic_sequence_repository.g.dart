@@ -3,15 +3,15 @@
 part of 'cinematic_sequence_repository.dart';
 
 final class CinematicSequenceFilter {
-  final String id;
+  final int id;
 
-  const CinematicSequenceFilter({this.id = ''});
+  const CinematicSequenceFilter({this.id = 0});
 
   factory CinematicSequenceFilter.fromJson(Map<String, dynamic> json) {
-    return CinematicSequenceFilter(id: json['id']?.toString() ?? '');
+    return CinematicSequenceFilter(id: (json['id'] as num?)?.toInt() ?? 0);
   }
 
-  CinematicSequenceFilter copyWith({String? id}) {
+  CinematicSequenceFilter copyWith({int? id}) {
     return CinematicSequenceFilter(id: id ?? this.id);
   }
 

@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'gossip_menu_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('menuId')
+@FoxyFilter.integer('menuId')
 @FoxyFilter.text('text', column: 'nt.text0_0')
 class GossipMenuRepository with RepositoryMixin, _GossipMenuRepositoryMixin {
   @override
@@ -25,8 +25,8 @@ class GossipMenuRepository with RepositoryMixin, _GossipMenuRepositoryMixin {
     final needsTextJoin = filter != null && filter.text.isNotEmpty;
     if (!needsTextJoin) {
       var builder = laconic.table(_table);
-      if (filter != null && filter.menuId.isNotEmpty) {
-        builder = builder.where('MenuID', int.tryParse(filter.menuId) ?? 0);
+      if (filter != null && filter.menuId != 0) {
+        builder = builder.where('MenuID', filter.menuId);
       }
       return builder.count();
     }
@@ -101,8 +101,8 @@ class GossipMenuRepository with RepositoryMixin, _GossipMenuRepositoryMixin {
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, GossipMenuFilter? filter) {
     if (filter == null) return builder;
-    if (filter.menuId.isNotEmpty) {
-      builder = builder.where('gm.MenuID', int.tryParse(filter.menuId) ?? 0);
+    if (filter.menuId != 0) {
+      builder = builder.where('gm.MenuID', filter.menuId);
     }
     if (filter.text.isNotEmpty) {
       final textColumns = localeEnabled

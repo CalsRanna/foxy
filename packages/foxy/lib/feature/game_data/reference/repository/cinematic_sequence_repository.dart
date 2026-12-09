@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'cinematic_sequence_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 class CinematicSequenceRepository
     with RepositoryMixin, _CinematicSequenceRepositoryMixin {
   Future<int> copyCinematicSequence(int key) async {
@@ -51,8 +51,8 @@ class CinematicSequenceRepository
     QueryBuilder builder,
     CinematicSequenceFilter? filter,
   ) {
-    if (filter != null && filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter != null && filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     return builder;
   }

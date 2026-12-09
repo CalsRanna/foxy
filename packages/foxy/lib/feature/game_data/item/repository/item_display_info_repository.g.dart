@@ -3,19 +3,19 @@
 part of 'item_display_info_repository.dart';
 
 final class ItemDisplayInfoFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const ItemDisplayInfoFilter({this.id = '', this.name = ''});
+  const ItemDisplayInfoFilter({this.id = 0, this.name = ''});
 
   factory ItemDisplayInfoFilter.fromJson(Map<String, dynamic> json) {
     return ItemDisplayInfoFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  ItemDisplayInfoFilter copyWith({String? id, String? name}) {
+  ItemDisplayInfoFilter copyWith({int? id, String? name}) {
     return ItemDisplayInfoFilter(id: id ?? this.id, name: name ?? this.name);
   }
 
@@ -172,12 +172,8 @@ mixin _ItemDisplayInfoRepositoryMixin on RepositoryMixin {
     ItemDisplayInfoFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

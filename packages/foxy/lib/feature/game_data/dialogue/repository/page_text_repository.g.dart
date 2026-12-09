@@ -3,19 +3,19 @@
 part of 'page_text_repository.dart';
 
 final class PageTextFilter {
-  final String id;
+  final int id;
   final String text;
 
-  const PageTextFilter({this.id = '', this.text = ''});
+  const PageTextFilter({this.id = 0, this.text = ''});
 
   factory PageTextFilter.fromJson(Map<String, dynamic> json) {
     return PageTextFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       text: json['text']?.toString() ?? '',
     );
   }
 
-  PageTextFilter copyWith({String? id, String? text}) {
+  PageTextFilter copyWith({int? id, String? text}) {
     return PageTextFilter(id: id ?? this.id, text: text ?? this.text);
   }
 
@@ -150,12 +150,8 @@ mixin _PageTextRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, PageTextFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.text.isNotEmpty) {
       builder = builder.where(

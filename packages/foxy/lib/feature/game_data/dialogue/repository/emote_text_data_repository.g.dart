@@ -3,19 +3,19 @@
 part of 'emote_text_data_repository.dart';
 
 final class EmoteTextDataFilter {
-  final String id;
+  final int id;
   final String text;
 
-  const EmoteTextDataFilter({this.id = '', this.text = ''});
+  const EmoteTextDataFilter({this.id = 0, this.text = ''});
 
   factory EmoteTextDataFilter.fromJson(Map<String, dynamic> json) {
     return EmoteTextDataFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       text: json['text']?.toString() ?? '',
     );
   }
 
-  EmoteTextDataFilter copyWith({String? id, String? text}) {
+  EmoteTextDataFilter copyWith({int? id, String? text}) {
     return EmoteTextDataFilter(id: id ?? this.id, text: text ?? this.text);
   }
 

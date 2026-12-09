@@ -93,7 +93,7 @@ mixin _DbcFactionListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   DbcFactionFilter _collectFilter() {
     return DbcFactionFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

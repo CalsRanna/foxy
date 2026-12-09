@@ -3,19 +3,19 @@
 part of 'skill_line_category_repository.dart';
 
 final class SkillLineCategoryFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const SkillLineCategoryFilter({this.id = '', this.name = ''});
+  const SkillLineCategoryFilter({this.id = 0, this.name = ''});
 
   factory SkillLineCategoryFilter.fromJson(Map<String, dynamic> json) {
     return SkillLineCategoryFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  SkillLineCategoryFilter copyWith({String? id, String? name}) {
+  SkillLineCategoryFilter copyWith({int? id, String? name}) {
     return SkillLineCategoryFilter(id: id ?? this.id, name: name ?? this.name);
   }
 

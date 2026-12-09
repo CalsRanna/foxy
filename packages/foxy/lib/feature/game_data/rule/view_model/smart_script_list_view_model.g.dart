@@ -100,8 +100,8 @@ mixin _SmartScriptListViewModelMixin
 
   SmartScriptFilter _collectFilter() {
     return SmartScriptFilter(
-      entryOrGuid: entryOrGuidController.collect(),
-      sourceType: sourceTypeController.collect(),
+      entryOrGuid: int.tryParse(entryOrGuidController.collect()) ?? 0,
+      sourceType: int.tryParse(sourceTypeController.collect()) ?? -1,
       comment: commentController.collect(),
     );
   }

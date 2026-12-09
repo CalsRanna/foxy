@@ -3,19 +3,19 @@
 part of 'game_object_loot_template_repository.dart';
 
 final class GameObjectLootTemplateFilter {
-  final String entry;
+  final int entry;
   final String name;
 
-  const GameObjectLootTemplateFilter({this.entry = '', this.name = ''});
+  const GameObjectLootTemplateFilter({this.entry = 0, this.name = ''});
 
   factory GameObjectLootTemplateFilter.fromJson(Map<String, dynamic> json) {
     return GameObjectLootTemplateFilter(
-      entry: json['entry']?.toString() ?? '',
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  GameObjectLootTemplateFilter copyWith({String? entry, String? name}) {
+  GameObjectLootTemplateFilter copyWith({int? entry, String? name}) {
     return GameObjectLootTemplateFilter(
       entry: entry ?? this.entry,
       name: name ?? this.name,

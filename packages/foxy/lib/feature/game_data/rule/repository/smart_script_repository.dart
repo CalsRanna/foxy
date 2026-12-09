@@ -9,8 +9,8 @@ part 'smart_script_repository.g.dart';
   autoIncrementKey: 'id',
   autoIncrementScope: ['entryOrGuid', 'sourceType'],
 )
-@FoxyFilter.text('entryOrGuid')
-@FoxyFilter.text('sourceType')
+@FoxyFilter.integer('entryOrGuid')
+@FoxyFilter.integer('sourceType', defaultValue: -1)
 @FoxyFilter.text('comment')
 class SmartScriptRepository with RepositoryMixin, _SmartScriptRepositoryMixin {
   static const primaryKeyColumns = {'entryorguid', 'source_type', 'id', 'link'};
@@ -54,17 +54,11 @@ class SmartScriptRepository with RepositoryMixin, _SmartScriptRepositoryMixin {
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, SmartScriptFilter? filter) {
     if (filter == null) return builder;
-    if (filter.entryOrGuid.isNotEmpty) {
-      builder = builder.where(
-        'entryorguid',
-        int.tryParse(filter.entryOrGuid) ?? 0,
-      );
+    if (filter.entryOrGuid != 0) {
+      builder = builder.where('entryorguid', filter.entryOrGuid);
     }
-    if (filter.sourceType.isNotEmpty) {
-      builder = builder.where(
-        'source_type',
-        int.tryParse(filter.sourceType) ?? 0,
-      );
+    if (filter.sourceType != -1) {
+      builder = builder.where('source_type', filter.sourceType);
     }
     if (filter.comment.isNotEmpty) {
       builder = builder.where(

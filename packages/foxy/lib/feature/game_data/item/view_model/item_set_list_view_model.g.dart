@@ -93,7 +93,7 @@ mixin _ItemSetListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   ItemSetFilter _collectFilter() {
     return ItemSetFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

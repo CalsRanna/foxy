@@ -127,7 +127,7 @@ void main() {
         await viewModel.search();
 
         expect(viewModel.page.value, 1);
-        expect(repository.lastFilter?.entry, '10');
+        expect(repository.lastFilter?.entry, 10);
         expect(repository.lastFilter?.ench, '灵猴');
       },
     );

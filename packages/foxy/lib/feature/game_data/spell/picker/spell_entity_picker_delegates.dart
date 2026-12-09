@@ -97,12 +97,13 @@ class SpellEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<SkillCostsDataRepository>()
             .getBriefSkillCostsDatas(
-              filter: SkillCostsDataFilter(id: v[0]),
+              filter: SkillCostsDataFilter(id: int.tryParse(v[0]) ?? 0),
               page: page,
             ),
-        count: (v) => GetIt.instance
-            .get<SkillCostsDataRepository>()
-            .countSkillCostsDatas(filter: SkillCostsDataFilter(id: v[0])),
+        count: (v) =>
+            GetIt.instance.get<SkillCostsDataRepository>().countSkillCostsDatas(
+              filter: SkillCostsDataFilter(id: int.tryParse(v[0]) ?? 0),
+            ),
       );
 
   late final _skillLine = FoxyEntityPickerDelegate<BriefSkillLineEntity>(
@@ -133,10 +134,10 @@ class SpellEntityPickerDelegates {
     fetch: (page, v) =>
         GetIt.instance.get<SkillLineRepository>().getBriefSkillLines(
           page: page,
-          filter: SkillLineFilter(id: v[0], name: v[1]),
+          filter: SkillLineFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
         ),
     count: (v) => GetIt.instance.get<SkillLineRepository>().countSkillLines(
-      filter: SkillLineFilter(id: v[0], name: v[1]),
+      filter: SkillLineFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
     ),
   );
 
@@ -164,12 +165,18 @@ class SpellEntityPickerDelegates {
             .get<SkillLineCategoryRepository>()
             .getBriefSkillLineCategories(
               page: page,
-              filter: SkillLineCategoryFilter(id: v[0], name: v[1]),
+              filter: SkillLineCategoryFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                name: v[1],
+              ),
             ),
         count: (v) => GetIt.instance
             .get<SkillLineCategoryRepository>()
             .countSkillLineCategories(
-              filter: SkillLineCategoryFilter(id: v[0], name: v[1]),
+              filter: SkillLineCategoryFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                name: v[1],
+              ),
             ),
       );
 
@@ -192,11 +199,11 @@ class SpellEntityPickerDelegates {
     idOf: (BriefSkillTiersEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<SkillTiersRepository>().getBriefSkillTiers(
-          filter: SkillTiersFilter(id: v[0]),
+          filter: SkillTiersFilter(id: int.tryParse(v[0]) ?? 0),
           page: page,
         ),
     count: (v) => GetIt.instance.get<SkillTiersRepository>().countAllSkillTiers(
-      filter: SkillTiersFilter(id: v[0]),
+      filter: SkillTiersFilter(id: int.tryParse(v[0]) ?? 0),
     ),
   );
 
@@ -230,7 +237,7 @@ class SpellEntityPickerDelegates {
     fetch: (page, v) async {
       final repo = GetIt.instance.get<SpellRepository>();
       final filter = SpellFilter(
-        id: v[0].isEmpty ? '' : v[0],
+        id: int.tryParse(v[0]) ?? 0,
         name: v[1].isEmpty ? '' : v[1],
       );
       return repo.getBriefSpells(page: page, filter: filter);
@@ -238,7 +245,7 @@ class SpellEntityPickerDelegates {
     count: (v) {
       final repo = GetIt.instance.get<SpellRepository>();
       final filter = SpellFilter(
-        id: v[0].isEmpty ? '' : v[0],
+        id: int.tryParse(v[0]) ?? 0,
         name: v[1].isEmpty ? '' : v[1],
       );
       return repo.countSpells(filter: filter);
@@ -275,12 +282,13 @@ class SpellEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<SpellDurationRepository>()
             .getBriefSpellDurations(
-              filter: SpellDurationFilter(id: v[0]),
+              filter: SpellDurationFilter(id: int.tryParse(v[0]) ?? 0),
               page: page,
             ),
-        count: (v) => GetIt.instance
-            .get<SpellDurationRepository>()
-            .countSpellDurations(filter: SpellDurationFilter(id: v[0])),
+        count: (v) =>
+            GetIt.instance.get<SpellDurationRepository>().countSpellDurations(
+              filter: SpellDurationFilter(id: int.tryParse(v[0]) ?? 0),
+            ),
       );
 
   late final _spellFocusObject =
@@ -307,12 +315,18 @@ class SpellEntityPickerDelegates {
             .get<SpellFocusObjectRepository>()
             .getBriefSpellFocusObjects(
               page: page,
-              filter: SpellFocusObjectFilter(id: values[0], name: values[1]),
+              filter: SpellFocusObjectFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
         count: (values) => GetIt.instance
             .get<SpellFocusObjectRepository>()
             .countSpellFocusObjects(
-              filter: SpellFocusObjectFilter(id: values[0], name: values[1]),
+              filter: SpellFocusObjectFilter(
+                id: int.tryParse(values[0]) ?? 0,
+                name: values[1],
+              ),
             ),
       );
 
@@ -340,11 +354,11 @@ class SpellEntityPickerDelegates {
     idOf: (BriefSpellIconEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<SpellIconRepository>().getBriefSpellIcons(
-          filter: SpellIconFilter(id: v[0], name: v[1]),
+          filter: SpellIconFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
           page: page,
         ),
     count: (v) => GetIt.instance.get<SpellIconRepository>().countSpellIcons(
-      filter: SpellIconFilter(id: v[0], name: v[1]),
+      filter: SpellIconFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
     ),
   );
 
@@ -373,7 +387,7 @@ class SpellEntityPickerDelegates {
             .getBriefSpellItemEnchantments(
               page: page,
               filter: SpellItemEnchantmentFilter(
-                id: values[0],
+                id: int.tryParse(values[0]) ?? 0,
                 name: values[1],
               ),
             ),
@@ -381,7 +395,7 @@ class SpellEntityPickerDelegates {
             .get<SpellItemEnchantmentRepository>()
             .countSpellItemEnchantments(
               filter: SpellItemEnchantmentFilter(
-                id: values[0],
+                id: int.tryParse(values[0]) ?? 0,
                 name: values[1],
               ),
             ),
@@ -404,12 +418,16 @@ class SpellEntityPickerDelegates {
             .get<SpellItemEnchantmentConditionRepository>()
             .getBriefSpellItemEnchantmentConditions(
               page: page,
-              filter: SpellItemEnchantmentConditionFilter(id: values[0]),
+              filter: SpellItemEnchantmentConditionFilter(
+                id: int.tryParse(values[0]) ?? 0,
+              ),
             ),
         count: (values) => GetIt.instance
             .get<SpellItemEnchantmentConditionRepository>()
             .countSpellItemEnchantmentConditions(
-              filter: SpellItemEnchantmentConditionFilter(id: values[0]),
+              filter: SpellItemEnchantmentConditionFilter(
+                id: int.tryParse(values[0]) ?? 0,
+              ),
             ),
       );
 
@@ -444,11 +462,11 @@ class SpellEntityPickerDelegates {
     idOf: (BriefSpellRangeEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<SpellRangeRepository>().getBriefSpellRanges(
-          filter: SpellRangeFilter(id: v[0], name: v[1]),
+          filter: SpellRangeFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
           page: page,
         ),
     count: (v) => GetIt.instance.get<SpellRangeRepository>().countSpellRanges(
-      filter: SpellRangeFilter(id: v[0], name: v[1]),
+      filter: SpellRangeFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
     ),
   );
 
@@ -492,10 +510,16 @@ class SpellEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<TalentRepository>().getBriefTalents(
           page: page,
-          filter: TalentFilter(id: values[0], spell: values[1]),
+          filter: TalentFilter(
+            id: int.tryParse(values[0]) ?? 0,
+            spell: int.tryParse(values[1]) ?? 0,
+          ),
         ),
     count: (values) => GetIt.instance.get<TalentRepository>().countTalents(
-      filter: TalentFilter(id: values[0], spell: values[1]),
+      filter: TalentFilter(
+        id: int.tryParse(values[0]) ?? 0,
+        spell: int.tryParse(values[1]) ?? 0,
+      ),
     ),
   );
 
@@ -537,11 +561,17 @@ class SpellEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<TalentTabRepository>().getBriefTalentTabs(
           page: page,
-          filter: TalentTabFilter(id: values[0], name: values[1]),
+          filter: TalentTabFilter(
+            id: int.tryParse(values[0]) ?? 0,
+            name: values[1],
+          ),
         ),
     count: (values) =>
         GetIt.instance.get<TalentTabRepository>().countTalentTabs(
-          filter: TalentTabFilter(id: values[0], name: values[1]),
+          filter: TalentTabFilter(
+            id: int.tryParse(values[0]) ?? 0,
+            name: values[1],
+          ),
         ),
   );
 

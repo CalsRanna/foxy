@@ -3,19 +3,19 @@
 part of 'spell_item_enchantment_condition_repository.dart';
 
 final class SpellItemEnchantmentConditionFilter {
-  final String id;
+  final int id;
 
-  const SpellItemEnchantmentConditionFilter({this.id = ''});
+  const SpellItemEnchantmentConditionFilter({this.id = 0});
 
   factory SpellItemEnchantmentConditionFilter.fromJson(
     Map<String, dynamic> json,
   ) {
     return SpellItemEnchantmentConditionFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
     );
   }
 
-  SpellItemEnchantmentConditionFilter copyWith({String? id}) {
+  SpellItemEnchantmentConditionFilter copyWith({int? id}) {
     return SpellItemEnchantmentConditionFilter(id: id ?? this.id);
   }
 

@@ -7,15 +7,15 @@ final class ConditionFilter {
   final int sourceEntry;
 
   const ConditionFilter({
-    this.sourceTypeOrReferenceId = 0,
-    this.sourceEntry = 0,
+    this.sourceTypeOrReferenceId = -1,
+    this.sourceEntry = -1,
   });
 
   factory ConditionFilter.fromJson(Map<String, dynamic> json) {
     return ConditionFilter(
       sourceTypeOrReferenceId:
-          (json['sourceTypeOrReferenceId'] as num?)?.toInt() ?? 0,
-      sourceEntry: (json['sourceEntry'] as num?)?.toInt() ?? 0,
+          (json['sourceTypeOrReferenceId'] as num?)?.toInt() ?? -1,
+      sourceEntry: (json['sourceEntry'] as num?)?.toInt() ?? -1,
     );
   }
 
@@ -201,13 +201,13 @@ mixin _ConditionRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, ConditionFilter? filter) {
     if (filter == null) return builder;
-    if (filter.sourceTypeOrReferenceId != 0) {
+    if (filter.sourceTypeOrReferenceId != -1) {
       builder = builder.where(
         '`SourceTypeOrReferenceId`',
         filter.sourceTypeOrReferenceId,
       );
     }
-    if (filter.sourceEntry != 0) {
+    if (filter.sourceEntry != -1) {
       builder = builder.where('`SourceEntry`', filter.sourceEntry);
     }
     return builder;

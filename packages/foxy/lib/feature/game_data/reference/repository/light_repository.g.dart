@@ -3,19 +3,19 @@
 part of 'light_repository.dart';
 
 final class LightFilter {
-  final String id;
-  final String continentId;
+  final int id;
+  final int continentId;
 
-  const LightFilter({this.id = '', this.continentId = ''});
+  const LightFilter({this.id = 0, this.continentId = -1});
 
   factory LightFilter.fromJson(Map<String, dynamic> json) {
     return LightFilter(
-      id: json['id']?.toString() ?? '',
-      continentId: json['continentId']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      continentId: (json['continentId'] as num?)?.toInt() ?? -1,
     );
   }
 
-  LightFilter copyWith({String? id, String? continentId}) {
+  LightFilter copyWith({int? id, int? continentId}) {
     return LightFilter(
       id: id ?? this.id,
       continentId: continentId ?? this.continentId,

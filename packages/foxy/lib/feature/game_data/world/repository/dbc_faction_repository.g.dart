@@ -3,19 +3,19 @@
 part of 'dbc_faction_repository.dart';
 
 final class DbcFactionFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const DbcFactionFilter({this.id = '', this.name = ''});
+  const DbcFactionFilter({this.id = 0, this.name = ''});
 
   factory DbcFactionFilter.fromJson(Map<String, dynamic> json) {
     return DbcFactionFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  DbcFactionFilter copyWith({String? id, String? name}) {
+  DbcFactionFilter copyWith({int? id, String? name}) {
     return DbcFactionFilter(id: id ?? this.id, name: name ?? this.name);
   }
 
@@ -166,12 +166,8 @@ mixin _DbcFactionRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, DbcFactionFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

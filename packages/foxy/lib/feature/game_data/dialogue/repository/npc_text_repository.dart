@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'npc_text_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('text', column: 'text0_0')
 class NpcTextRepository with RepositoryMixin, _NpcTextRepositoryMixin {
   static const _localeTable = 'npc_text_locale';
@@ -88,8 +88,8 @@ class NpcTextRepository with RepositoryMixin, _NpcTextRepositoryMixin {
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, NpcTextFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('nt.ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('nt.ID', filter.id);
     }
     if (filter.text.isNotEmpty) {
       final textColumns = localeEnabled

@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'creature_model_data_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('modelName')
 class CreatureModelDataRepository
     with RepositoryMixin, _CreatureModelDataRepositoryMixin {
@@ -66,8 +66,8 @@ class CreatureModelDataRepository
     CreatureModelDataFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     if (filter.modelName.isNotEmpty) {
       builder = builder.where(

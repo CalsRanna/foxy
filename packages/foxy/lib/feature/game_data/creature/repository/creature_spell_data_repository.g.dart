@@ -3,19 +3,19 @@
 part of 'creature_spell_data_repository.dart';
 
 final class CreatureSpellDataFilter {
-  final String id;
+  final int id;
   final String spell;
 
-  const CreatureSpellDataFilter({this.id = '', this.spell = ''});
+  const CreatureSpellDataFilter({this.id = 0, this.spell = ''});
 
   factory CreatureSpellDataFilter.fromJson(Map<String, dynamic> json) {
     return CreatureSpellDataFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       spell: json['spell']?.toString() ?? '',
     );
   }
 
-  CreatureSpellDataFilter copyWith({String? id, String? spell}) {
+  CreatureSpellDataFilter copyWith({int? id, String? spell}) {
     return CreatureSpellDataFilter(
       id: id ?? this.id,
       spell: spell ?? this.spell,

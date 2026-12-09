@@ -3,19 +3,19 @@
 part of 'item_template_repository.dart';
 
 final class ItemTemplateFilter {
-  final String entry;
+  final int entry;
   final String name;
 
-  const ItemTemplateFilter({this.entry = '', this.name = ''});
+  const ItemTemplateFilter({this.entry = 0, this.name = ''});
 
   factory ItemTemplateFilter.fromJson(Map<String, dynamic> json) {
     return ItemTemplateFilter(
-      entry: json['entry']?.toString() ?? '',
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  ItemTemplateFilter copyWith({String? entry, String? name}) {
+  ItemTemplateFilter copyWith({int? entry, String? name}) {
     return ItemTemplateFilter(
       entry: entry ?? this.entry,
       name: name ?? this.name,
@@ -162,12 +162,8 @@ mixin _ItemTemplateRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, ItemTemplateFilter? filter) {
     if (filter == null) return builder;
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where(
-        '`entry`',
-        '%${ParseUtil.escapeLike(filter.entry)}%',
-        comparator: 'like',
-      );
+    if (filter.entry != 0) {
+      builder = builder.where('`entry`', filter.entry);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

@@ -93,7 +93,7 @@ mixin _SkillLineListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   SkillLineFilter _collectFilter() {
     return SkillLineFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

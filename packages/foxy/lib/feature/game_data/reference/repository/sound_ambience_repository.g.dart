@@ -3,15 +3,15 @@
 part of 'sound_ambience_repository.dart';
 
 final class SoundAmbienceFilter {
-  final String id;
+  final int id;
 
-  const SoundAmbienceFilter({this.id = ''});
+  const SoundAmbienceFilter({this.id = 0});
 
   factory SoundAmbienceFilter.fromJson(Map<String, dynamic> json) {
-    return SoundAmbienceFilter(id: json['id']?.toString() ?? '');
+    return SoundAmbienceFilter(id: (json['id'] as num?)?.toInt() ?? 0);
   }
 
-  SoundAmbienceFilter copyWith({String? id}) {
+  SoundAmbienceFilter copyWith({int? id}) {
     return SoundAmbienceFilter(id: id ?? this.id);
   }
 

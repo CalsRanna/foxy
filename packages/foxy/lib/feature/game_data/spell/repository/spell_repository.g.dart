@@ -3,19 +3,19 @@
 part of 'spell_repository.dart';
 
 final class SpellFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const SpellFilter({this.id = '', this.name = ''});
+  const SpellFilter({this.id = 0, this.name = ''});
 
   factory SpellFilter.fromJson(Map<String, dynamic> json) {
     return SpellFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  SpellFilter copyWith({String? id, String? name}) {
+  SpellFilter copyWith({int? id, String? name}) {
     return SpellFilter(id: id ?? this.id, name: name ?? this.name);
   }
 
@@ -155,12 +155,8 @@ mixin _SpellRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, SpellFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

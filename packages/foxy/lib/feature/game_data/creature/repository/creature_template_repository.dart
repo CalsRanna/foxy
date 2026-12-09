@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'creature_template_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('entry')
+@FoxyFilter.integer('entry')
 @FoxyFilter.text('name')
 class CreatureTemplateRepository
     with RepositoryMixin, _CreatureTemplateRepositoryMixin {
@@ -28,8 +28,8 @@ class CreatureTemplateRepository
         localeEnabled && filter != null && filter.name.isNotEmpty;
     if (!needsLocaleJoin) {
       var builder = laconic.table(_table);
-      if (filter != null && filter.entry.isNotEmpty) {
-        builder = builder.where('entry', int.tryParse(filter.entry) ?? 0);
+      if (filter != null && filter.entry != 0) {
+        builder = builder.where('entry', filter.entry);
       }
       if (filter != null && filter.name.isNotEmpty) {
         builder = builder.where(
@@ -102,8 +102,8 @@ class CreatureTemplateRepository
     CreatureTemplateFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where('ct.entry', int.tryParse(filter.entry) ?? 0);
+    if (filter.entry != 0) {
+      builder = builder.where('ct.entry', filter.entry);
     }
     if (filter.name.isNotEmpty) {
       if (localeEnabled) {

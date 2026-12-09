@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'item_display_info_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('name', column: 'ModelName0')
 class ItemDisplayInfoRepository
     with RepositoryMixin, _ItemDisplayInfoRepositoryMixin {
@@ -66,8 +66,8 @@ class ItemDisplayInfoRepository
     ItemDisplayInfoFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.whereAny(

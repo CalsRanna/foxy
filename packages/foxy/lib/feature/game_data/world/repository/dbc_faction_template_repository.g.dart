@@ -3,29 +3,25 @@
 part of 'dbc_faction_template_repository.dart';
 
 final class DbcFactionTemplateFilter {
-  final String id;
-  final String faction;
+  final int id;
+  final int faction;
   final String name;
 
   const DbcFactionTemplateFilter({
-    this.id = '',
-    this.faction = '',
+    this.id = 0,
+    this.faction = 0,
     this.name = '',
   });
 
   factory DbcFactionTemplateFilter.fromJson(Map<String, dynamic> json) {
     return DbcFactionTemplateFilter(
-      id: json['id']?.toString() ?? '',
-      faction: json['faction']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      faction: (json['faction'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  DbcFactionTemplateFilter copyWith({
-    String? id,
-    String? faction,
-    String? name,
-  }) {
+  DbcFactionTemplateFilter copyWith({int? id, int? faction, String? name}) {
     return DbcFactionTemplateFilter(
       id: id ?? this.id,
       faction: faction ?? this.faction,
@@ -191,19 +187,11 @@ mixin _DbcFactionTemplateRepositoryMixin on RepositoryMixin {
     DbcFactionTemplateFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
-    if (filter.faction.isNotEmpty) {
-      builder = builder.where(
-        '`Faction`',
-        '%${ParseUtil.escapeLike(filter.faction)}%',
-        comparator: 'like',
-      );
+    if (filter.faction != 0) {
+      builder = builder.where('`Faction`', filter.faction);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

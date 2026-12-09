@@ -89,7 +89,9 @@ mixin _ItemExtendedCostListViewModelMixin
   }
 
   ItemExtendedCostFilter _collectFilter() {
-    return ItemExtendedCostFilter(id: idController.collect());
+    return ItemExtendedCostFilter(
+      id: int.tryParse(idController.collect()) ?? 0,
+    );
   }
 
   /// Fires the activity-log event after a write; persistence is handled by

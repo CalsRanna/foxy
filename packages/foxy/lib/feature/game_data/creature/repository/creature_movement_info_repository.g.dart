@@ -3,15 +3,15 @@
 part of 'creature_movement_info_repository.dart';
 
 final class CreatureMovementInfoFilter {
-  final String id;
+  final int id;
 
-  const CreatureMovementInfoFilter({this.id = ''});
+  const CreatureMovementInfoFilter({this.id = 0});
 
   factory CreatureMovementInfoFilter.fromJson(Map<String, dynamic> json) {
-    return CreatureMovementInfoFilter(id: json['id']?.toString() ?? '');
+    return CreatureMovementInfoFilter(id: (json['id'] as num?)?.toInt() ?? 0);
   }
 
-  CreatureMovementInfoFilter copyWith({String? id}) {
+  CreatureMovementInfoFilter copyWith({int? id}) {
     return CreatureMovementInfoFilter(id: id ?? this.id);
   }
 

@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'item_visual_effect_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('model')
 class ItemVisualEffectRepository
     with RepositoryMixin, _ItemVisualEffectRepositoryMixin {
@@ -57,8 +57,8 @@ class ItemVisualEffectRepository
     ItemVisualEffectFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     if (filter.model.isNotEmpty) {
       builder = builder.where(

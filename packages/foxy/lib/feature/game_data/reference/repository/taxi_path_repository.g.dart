@@ -3,15 +3,15 @@
 part of 'taxi_path_repository.dart';
 
 final class TaxiPathFilter {
-  final String id;
+  final int id;
 
-  const TaxiPathFilter({this.id = ''});
+  const TaxiPathFilter({this.id = 0});
 
   factory TaxiPathFilter.fromJson(Map<String, dynamic> json) {
-    return TaxiPathFilter(id: json['id']?.toString() ?? '');
+    return TaxiPathFilter(id: (json['id'] as num?)?.toInt() ?? 0);
   }
 
-  TaxiPathFilter copyWith({String? id}) {
+  TaxiPathFilter copyWith({int? id}) {
     return TaxiPathFilter(id: id ?? this.id);
   }
 

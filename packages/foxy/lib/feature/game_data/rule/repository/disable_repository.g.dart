@@ -3,25 +3,25 @@
 part of 'disable_repository.dart';
 
 final class DisableFilter {
-  final String sourceType;
-  final String entry;
+  final int sourceType;
+  final int entry;
   final String comment;
 
   const DisableFilter({
-    this.sourceType = '',
-    this.entry = '',
+    this.sourceType = -1,
+    this.entry = 0,
     this.comment = '',
   });
 
   factory DisableFilter.fromJson(Map<String, dynamic> json) {
     return DisableFilter(
-      sourceType: json['sourceType']?.toString() ?? '',
-      entry: json['entry']?.toString() ?? '',
+      sourceType: (json['sourceType'] as num?)?.toInt() ?? -1,
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       comment: json['comment']?.toString() ?? '',
     );
   }
 
-  DisableFilter copyWith({String? sourceType, String? entry, String? comment}) {
+  DisableFilter copyWith({int? sourceType, int? entry, String? comment}) {
     return DisableFilter(
       sourceType: sourceType ?? this.sourceType,
       entry: entry ?? this.entry,
@@ -174,19 +174,11 @@ mixin _DisableRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, DisableFilter? filter) {
     if (filter == null) return builder;
-    if (filter.sourceType.isNotEmpty) {
-      builder = builder.where(
-        '`sourceType`',
-        '%${ParseUtil.escapeLike(filter.sourceType)}%',
-        comparator: 'like',
-      );
+    if (filter.sourceType != -1) {
+      builder = builder.where('`sourceType`', filter.sourceType);
     }
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where(
-        '`entry`',
-        '%${ParseUtil.escapeLike(filter.entry)}%',
-        comparator: 'like',
-      );
+    if (filter.entry != 0) {
+      builder = builder.where('`entry`', filter.entry);
     }
     if (filter.comment.isNotEmpty) {
       builder = builder.where(

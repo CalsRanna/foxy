@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'skill_costs_data_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 class SkillCostsDataRepository
     with RepositoryMixin, _SkillCostsDataRepositoryMixin {
   Future<int> countSkillCostsDatas({SkillCostsDataFilter? filter}) async {
@@ -40,8 +40,8 @@ class SkillCostsDataRepository
     SkillCostsDataFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     return builder;
   }

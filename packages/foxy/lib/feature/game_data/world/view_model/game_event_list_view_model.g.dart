@@ -97,9 +97,9 @@ mixin _GameEventListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   GameEventFilter _collectFilter() {
     return GameEventFilter(
-      eventEntry: eventEntryController.collect(),
+      eventEntry: int.tryParse(eventEntryController.collect()) ?? 0,
       description: descriptionController.collect(),
-      holiday: holidayController.collect(),
+      holiday: int.tryParse(holidayController.collect()) ?? -1,
     );
   }
 

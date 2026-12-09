@@ -95,7 +95,7 @@ mixin _SpellGroupStackRuleListViewModelMixin
 
   SpellGroupStackRuleFilter _collectFilter() {
     return SpellGroupStackRuleFilter(
-      groupId: groupIdController.collect(),
+      groupId: int.tryParse(groupIdController.collect()) ?? 0,
       description: descriptionController.collect(),
     );
   }

@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'broadcast_text_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id', column: 'bt.ID')
+@FoxyFilter.integer('id', column: 'bt.ID')
 @FoxyFilter.text('text', column: 'bt.MaleText')
 class BroadcastTextRepository
     with RepositoryMixin, _BroadcastTextRepositoryMixin {
@@ -88,8 +88,8 @@ class BroadcastTextRepository
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, BroadcastTextFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('bt.ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('bt.ID', filter.id);
     }
     if (filter.text.isNotEmpty) {
       final textColumns = localeEnabled

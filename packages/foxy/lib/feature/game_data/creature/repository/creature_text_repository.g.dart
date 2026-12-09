@@ -3,26 +3,26 @@
 part of 'creature_text_repository.dart';
 
 final class CreatureTextFilter {
-  final String creatureId;
+  final int creatureId;
   final String text;
   final String comment;
 
   const CreatureTextFilter({
-    this.creatureId = '',
+    this.creatureId = 0,
     this.text = '',
     this.comment = '',
   });
 
   factory CreatureTextFilter.fromJson(Map<String, dynamic> json) {
     return CreatureTextFilter(
-      creatureId: json['creatureId']?.toString() ?? '',
+      creatureId: (json['creatureId'] as num?)?.toInt() ?? 0,
       text: json['text']?.toString() ?? '',
       comment: json['comment']?.toString() ?? '',
     );
   }
 
   CreatureTextFilter copyWith({
-    String? creatureId,
+    int? creatureId,
     String? text,
     String? comment,
   }) {
@@ -192,12 +192,8 @@ mixin _CreatureTextRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, CreatureTextFilter? filter) {
     if (filter == null) return builder;
-    if (filter.creatureId.isNotEmpty) {
-      builder = builder.where(
-        '`ct`.`CreatureID`',
-        '%${ParseUtil.escapeLike(filter.creatureId)}%',
-        comparator: 'like',
-      );
+    if (filter.creatureId != 0) {
+      builder = builder.where('`ct`.`CreatureID`', filter.creatureId);
     }
     if (filter.text.isNotEmpty) {
       builder = builder.where(

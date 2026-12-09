@@ -3,19 +3,19 @@
 part of 'item_random_suffix_repository.dart';
 
 final class ItemRandomSuffixFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const ItemRandomSuffixFilter({this.id = '', this.name = ''});
+  const ItemRandomSuffixFilter({this.id = 0, this.name = ''});
 
   factory ItemRandomSuffixFilter.fromJson(Map<String, dynamic> json) {
     return ItemRandomSuffixFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  ItemRandomSuffixFilter copyWith({String? id, String? name}) {
+  ItemRandomSuffixFilter copyWith({int? id, String? name}) {
     return ItemRandomSuffixFilter(id: id ?? this.id, name: name ?? this.name);
   }
 
@@ -184,12 +184,8 @@ mixin _ItemRandomSuffixRepositoryMixin
     ItemRandomSuffixFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

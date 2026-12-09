@@ -3,19 +3,19 @@
 part of 'area_table_repository.dart';
 
 final class AreaTableFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const AreaTableFilter({this.id = '', this.name = ''});
+  const AreaTableFilter({this.id = 0, this.name = ''});
 
   factory AreaTableFilter.fromJson(Map<String, dynamic> json) {
     return AreaTableFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  AreaTableFilter copyWith({String? id, String? name}) {
+  AreaTableFilter copyWith({int? id, String? name}) {
     return AreaTableFilter(id: id ?? this.id, name: name ?? this.name);
   }
 
@@ -169,12 +169,8 @@ mixin _AreaTableRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, AreaTableFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

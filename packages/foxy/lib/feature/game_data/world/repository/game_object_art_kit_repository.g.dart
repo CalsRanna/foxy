@@ -3,19 +3,19 @@
 part of 'game_object_art_kit_repository.dart';
 
 final class GameObjectArtKitFilter {
-  final String id;
+  final int id;
   final String path;
 
-  const GameObjectArtKitFilter({this.id = '', this.path = ''});
+  const GameObjectArtKitFilter({this.id = 0, this.path = ''});
 
   factory GameObjectArtKitFilter.fromJson(Map<String, dynamic> json) {
     return GameObjectArtKitFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       path: json['path']?.toString() ?? '',
     );
   }
 
-  GameObjectArtKitFilter copyWith({String? id, String? path}) {
+  GameObjectArtKitFilter copyWith({int? id, String? path}) {
     return GameObjectArtKitFilter(id: id ?? this.id, path: path ?? this.path);
   }
 

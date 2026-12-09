@@ -3,21 +3,21 @@
 part of 'game_tele_repository.dart';
 
 final class GameTeleFilter {
-  final String id;
+  final int id;
   final String name;
-  final String map;
+  final int map;
 
-  const GameTeleFilter({this.id = '', this.name = '', this.map = ''});
+  const GameTeleFilter({this.id = 0, this.name = '', this.map = -1});
 
   factory GameTeleFilter.fromJson(Map<String, dynamic> json) {
     return GameTeleFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
-      map: json['map']?.toString() ?? '',
+      map: (json['map'] as num?)?.toInt() ?? -1,
     );
   }
 
-  GameTeleFilter copyWith({String? id, String? name, String? map}) {
+  GameTeleFilter copyWith({int? id, String? name, int? map}) {
     return GameTeleFilter(
       id: id ?? this.id,
       name: name ?? this.name,
@@ -160,12 +160,8 @@ mixin _GameTeleRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, GameTeleFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`gt`.`id`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`gt`.`id`', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(
@@ -174,12 +170,8 @@ mixin _GameTeleRepositoryMixin on RepositoryMixin {
         comparator: 'like',
       );
     }
-    if (filter.map.isNotEmpty) {
-      builder = builder.where(
-        '`gt`.`map`',
-        '%${ParseUtil.escapeLike(filter.map)}%',
-        comparator: 'like',
-      );
+    if (filter.map != -1) {
+      builder = builder.where('`gt`.`map`', filter.map);
     }
     return builder;
   }

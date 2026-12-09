@@ -3,19 +3,19 @@
 part of 'spell_item_enchantment_repository.dart';
 
 final class SpellItemEnchantmentFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const SpellItemEnchantmentFilter({this.id = '', this.name = ''});
+  const SpellItemEnchantmentFilter({this.id = 0, this.name = ''});
 
   factory SpellItemEnchantmentFilter.fromJson(Map<String, dynamic> json) {
     return SpellItemEnchantmentFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  SpellItemEnchantmentFilter copyWith({String? id, String? name}) {
+  SpellItemEnchantmentFilter copyWith({int? id, String? name}) {
     return SpellItemEnchantmentFilter(
       id: id ?? this.id,
       name: name ?? this.name,
@@ -190,12 +190,8 @@ mixin _SpellItemEnchantmentRepositoryMixin
     SpellItemEnchantmentFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

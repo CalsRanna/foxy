@@ -36,11 +36,11 @@ class QuestEntityPickerDelegates {
     idOf: (BriefQuestInfoEntity t) => t.id,
     fetch: (page, v) =>
         GetIt.instance.get<QuestInfoRepository>().getBriefQuestInfos(
-          filter: QuestInfoFilter(id: v[0], name: v[1]),
+          filter: QuestInfoFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
           page: page,
         ),
     count: (v) => GetIt.instance.get<QuestInfoRepository>().countQuestInfos(
-      filter: QuestInfoFilter(id: v[0], name: v[1]),
+      filter: QuestInfoFilter(id: int.tryParse(v[0]) ?? 0, name: v[1]),
     ),
   );
 
@@ -67,12 +67,18 @@ class QuestEntityPickerDelegates {
         fetch: (page, v) => GetIt.instance
             .get<QuestTemplateRepository>()
             .getBriefQuestTemplates(
-              filter: QuestTemplateFilter(id: v[0], title: v[1]),
+              filter: QuestTemplateFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                title: v[1],
+              ),
               page: page,
             ),
         count: (v) =>
             GetIt.instance.get<QuestTemplateRepository>().countQuestTemplates(
-              filter: QuestTemplateFilter(id: v[0], title: v[1]),
+              filter: QuestTemplateFilter(
+                id: int.tryParse(v[0]) ?? 0,
+                title: v[1],
+              ),
             ),
       );
 

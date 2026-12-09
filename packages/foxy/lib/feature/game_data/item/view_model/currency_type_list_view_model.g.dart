@@ -93,7 +93,7 @@ mixin _CurrencyTypeListViewModelMixin
 
   CurrencyTypeFilter _collectFilter() {
     return CurrencyTypeFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

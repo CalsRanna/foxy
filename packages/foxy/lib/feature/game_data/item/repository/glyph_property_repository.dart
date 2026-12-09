@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'glyph_property_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('spellName', column: 'sp.Name_lang_zhCN')
 class GlyphPropertyRepository
     with RepositoryMixin, _GlyphPropertyRepositoryMixin {
@@ -76,7 +76,7 @@ class GlyphPropertyRepository
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, GlyphPropertyFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
+    if (filter.id != 0) {
       builder = builder.where('gp.ID', filter.id);
     }
     if (filter.spellName.isNotEmpty) {

@@ -158,13 +158,13 @@ create table `creature_template` (
 
     expect(
       await repository.countCreatureTemplates(
-        filter: const CreatureTemplateFilter(entry: '2'),
+        filter: const CreatureTemplateFilter(entry: 2),
       ),
       1,
     );
 
     final miss = await repository.getBriefCreatureTemplates(
-      filter: const CreatureTemplateFilter(entry: '1', name: '不存在的名字'),
+      filter: const CreatureTemplateFilter(entry: 1, name: '不存在的名字'),
     );
     expect(miss, isEmpty, reason: 'whereAny 的 OR 必须被括号包住');
   });

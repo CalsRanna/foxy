@@ -3,19 +3,19 @@
 part of 'map_info_repository.dart';
 
 final class MapInfoFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const MapInfoFilter({this.id = '', this.name = ''});
+  const MapInfoFilter({this.id = 0, this.name = ''});
 
   factory MapInfoFilter.fromJson(Map<String, dynamic> json) {
     return MapInfoFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  MapInfoFilter copyWith({String? id, String? name}) {
+  MapInfoFilter copyWith({int? id, String? name}) {
     return MapInfoFilter(id: id ?? this.id, name: name ?? this.name);
   }
 

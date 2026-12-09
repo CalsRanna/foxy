@@ -3,19 +3,19 @@
 part of 'game_object_template_repository.dart';
 
 final class GameObjectTemplateFilter {
-  final String entry;
+  final int entry;
   final String name;
 
-  const GameObjectTemplateFilter({this.entry = '', this.name = ''});
+  const GameObjectTemplateFilter({this.entry = 0, this.name = ''});
 
   factory GameObjectTemplateFilter.fromJson(Map<String, dynamic> json) {
     return GameObjectTemplateFilter(
-      entry: json['entry']?.toString() ?? '',
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  GameObjectTemplateFilter copyWith({String? entry, String? name}) {
+  GameObjectTemplateFilter copyWith({int? entry, String? name}) {
     return GameObjectTemplateFilter(
       entry: entry ?? this.entry,
       name: name ?? this.name,
@@ -170,12 +170,8 @@ mixin _GameObjectTemplateRepositoryMixin on RepositoryMixin {
     GameObjectTemplateFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where(
-        '`entry`',
-        '%${ParseUtil.escapeLike(filter.entry)}%',
-        comparator: 'like',
-      );
+    if (filter.entry != 0) {
+      builder = builder.where('`entry`', filter.entry);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

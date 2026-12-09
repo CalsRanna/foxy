@@ -3,19 +3,19 @@
 part of 'prospecting_loot_template_repository.dart';
 
 final class ProspectingLootTemplateFilter {
-  final String entry;
+  final int entry;
   final String name;
 
-  const ProspectingLootTemplateFilter({this.entry = '', this.name = ''});
+  const ProspectingLootTemplateFilter({this.entry = 0, this.name = ''});
 
   factory ProspectingLootTemplateFilter.fromJson(Map<String, dynamic> json) {
     return ProspectingLootTemplateFilter(
-      entry: json['entry']?.toString() ?? '',
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  ProspectingLootTemplateFilter copyWith({String? entry, String? name}) {
+  ProspectingLootTemplateFilter copyWith({int? entry, String? name}) {
     return ProspectingLootTemplateFilter(
       entry: entry ?? this.entry,
       name: name ?? this.name,

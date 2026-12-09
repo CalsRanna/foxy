@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'quest_info_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('name', column: 'InfoName_lang_zhCN')
 class QuestInfoRepository
     with RepositoryMixin, DbcLocaleRepositoryMixin, _QuestInfoRepositoryMixin {
@@ -32,21 +32,5 @@ class QuestInfoRepository
       );
     }
     return id;
-  }
-
-  @override
-  QueryBuilder _applyFilter(QueryBuilder builder, QuestInfoFilter? filter) {
-    if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
-    }
-    if (filter.name.isNotEmpty) {
-      builder = builder.where(
-        'InfoName_lang_zhCN',
-        '%${ParseUtil.escapeLike(filter.name)}%',
-        comparator: 'like',
-      );
-    }
-    return builder;
   }
 }

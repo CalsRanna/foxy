@@ -93,7 +93,7 @@ mixin _BroadcastTextListViewModelMixin
 
   BroadcastTextFilter _collectFilter() {
     return BroadcastTextFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       text: textController.collect(),
     );
   }

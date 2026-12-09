@@ -3,19 +3,19 @@
 part of 'spell_icon_repository.dart';
 
 final class SpellIconFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const SpellIconFilter({this.id = '', this.name = ''});
+  const SpellIconFilter({this.id = 0, this.name = ''});
 
   factory SpellIconFilter.fromJson(Map<String, dynamic> json) {
     return SpellIconFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  SpellIconFilter copyWith({String? id, String? name}) {
+  SpellIconFilter copyWith({int? id, String? name}) {
     return SpellIconFilter(id: id ?? this.id, name: name ?? this.name);
   }
 

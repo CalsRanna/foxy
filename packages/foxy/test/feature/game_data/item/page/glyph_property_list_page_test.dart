@@ -49,7 +49,7 @@ void main() {
         expect(query.sql, contains(spellJoin));
         expect(query.sql, contains(zhCondition));
         expect(query.sql, contains(enCondition));
-        expect(query.bindings.take(3), ['7', '%火球术%', '%火球术%']);
+        expect(query.bindings.take(3), [7, '%火球术%', '%火球术%']);
       }
 
       queries.clear();

@@ -3,19 +3,19 @@
 part of 'pickpocketing_loot_template_repository.dart';
 
 final class PickpocketingLootTemplateFilter {
-  final String entry;
+  final int entry;
   final String name;
 
-  const PickpocketingLootTemplateFilter({this.entry = '', this.name = ''});
+  const PickpocketingLootTemplateFilter({this.entry = 0, this.name = ''});
 
   factory PickpocketingLootTemplateFilter.fromJson(Map<String, dynamic> json) {
     return PickpocketingLootTemplateFilter(
-      entry: json['entry']?.toString() ?? '',
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  PickpocketingLootTemplateFilter copyWith({String? entry, String? name}) {
+  PickpocketingLootTemplateFilter copyWith({int? entry, String? name}) {
     return PickpocketingLootTemplateFilter(
       entry: entry ?? this.entry,
       name: name ?? this.name,

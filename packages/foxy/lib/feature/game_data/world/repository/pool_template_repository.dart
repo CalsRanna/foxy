@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'pool_template_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('entry')
+@FoxyFilter.integer('entry')
 @FoxyFilter.text('description')
 class PoolTemplateRepository
     with RepositoryMixin, _PoolTemplateRepositoryMixin {
@@ -28,21 +28,5 @@ class PoolTemplateRepository
       entry: await nextMaxPlusOne(_table, 'entry'),
       maxLimit: 1,
     );
-  }
-
-  @override
-  QueryBuilder _applyFilter(QueryBuilder builder, PoolTemplateFilter? filter) {
-    if (filter == null) return builder;
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where('entry', int.tryParse(filter.entry) ?? 0);
-    }
-    if (filter.description.isNotEmpty) {
-      builder = builder.where(
-        'description',
-        '%${ParseUtil.escapeLike(filter.description)}%',
-        comparator: 'like',
-      );
-    }
-    return builder;
   }
 }

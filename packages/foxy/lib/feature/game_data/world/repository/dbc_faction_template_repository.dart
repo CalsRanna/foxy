@@ -6,8 +6,8 @@ import 'package:laconic/laconic.dart';
 part 'dbc_faction_template_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
-@FoxyFilter.text('faction')
+@FoxyFilter.integer('id')
+@FoxyFilter.integer('faction')
 @FoxyFilter.text('name', column: 'Name_lang_zhCN')
 class DbcFactionTemplateRepository
     with RepositoryMixin, _DbcFactionTemplateRepositoryMixin {
@@ -66,11 +66,11 @@ class DbcFactionTemplateRepository
     DbcFactionTemplateFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('dft.ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('dft.ID', filter.id);
     }
-    if (filter.faction.isNotEmpty) {
-      builder = builder.where('dft.Faction', int.tryParse(filter.faction) ?? 0);
+    if (filter.faction != 0) {
+      builder = builder.where('dft.Faction', filter.faction);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.whereAny(

@@ -3,19 +3,19 @@
 part of 'currency_type_repository.dart';
 
 final class CurrencyTypeFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const CurrencyTypeFilter({this.id = '', this.name = ''});
+  const CurrencyTypeFilter({this.id = 0, this.name = ''});
 
   factory CurrencyTypeFilter.fromJson(Map<String, dynamic> json) {
     return CurrencyTypeFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  CurrencyTypeFilter copyWith({String? id, String? name}) {
+  CurrencyTypeFilter copyWith({int? id, String? name}) {
     return CurrencyTypeFilter(id: id ?? this.id, name: name ?? this.name);
   }
 
@@ -158,12 +158,8 @@ mixin _CurrencyTypeRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, CurrencyTypeFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

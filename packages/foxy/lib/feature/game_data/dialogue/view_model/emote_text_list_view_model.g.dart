@@ -93,7 +93,7 @@ mixin _EmoteTextListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   EmoteTextFilter _collectFilter() {
     return EmoteTextFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

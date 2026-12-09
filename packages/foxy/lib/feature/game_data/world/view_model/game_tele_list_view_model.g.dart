@@ -96,9 +96,9 @@ mixin _GameTeleListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   GameTeleFilter _collectFilter() {
     return GameTeleFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       name: nameController.collect(),
-      map: mapController.collect(),
+      map: int.tryParse(mapController.collect()) ?? -1,
     );
   }
 

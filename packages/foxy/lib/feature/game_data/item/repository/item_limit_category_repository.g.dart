@@ -3,19 +3,19 @@
 part of 'item_limit_category_repository.dart';
 
 final class ItemLimitCategoryFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const ItemLimitCategoryFilter({this.id = '', this.name = ''});
+  const ItemLimitCategoryFilter({this.id = 0, this.name = ''});
 
   factory ItemLimitCategoryFilter.fromJson(Map<String, dynamic> json) {
     return ItemLimitCategoryFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  ItemLimitCategoryFilter copyWith({String? id, String? name}) {
+  ItemLimitCategoryFilter copyWith({int? id, String? name}) {
     return ItemLimitCategoryFilter(id: id ?? this.id, name: name ?? this.name);
   }
 

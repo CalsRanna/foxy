@@ -93,7 +93,7 @@ mixin _SpellListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   SpellFilter _collectFilter() {
     return SpellFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

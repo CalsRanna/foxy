@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'creature_model_info_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 class CreatureModelInfoRepository
     with RepositoryMixin, _CreatureModelInfoRepositoryMixin {
   Future<int> copyCreatureModelInfo(int key) async {
@@ -67,8 +67,8 @@ class CreatureModelInfoRepository
     CreatureModelInfoFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('DisplayID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('DisplayID', filter.id);
     }
     return builder;
   }

@@ -10,7 +10,7 @@ part 'waypoint_data_repository.g.dart';
 ///
 /// Aggregate results are not physical `waypoint_data` rows, so no
 /// pseudo-CRUD is offered here.
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 class WaypointDataRepository with RepositoryMixin {
   static const _table = 'waypoint_data';
 
@@ -41,8 +41,8 @@ class WaypointDataRepository with RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, WaypointDataFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('id', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('id', filter.id);
     }
     return builder;
   }

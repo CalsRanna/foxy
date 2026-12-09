@@ -3,28 +3,28 @@
 part of 'game_event_repository.dart';
 
 final class GameEventFilter {
-  final String eventEntry;
+  final int eventEntry;
   final String description;
-  final String holiday;
+  final int holiday;
 
   const GameEventFilter({
-    this.eventEntry = '',
+    this.eventEntry = 0,
     this.description = '',
-    this.holiday = '',
+    this.holiday = -1,
   });
 
   factory GameEventFilter.fromJson(Map<String, dynamic> json) {
     return GameEventFilter(
-      eventEntry: json['eventEntry']?.toString() ?? '',
+      eventEntry: (json['eventEntry'] as num?)?.toInt() ?? 0,
       description: json['description']?.toString() ?? '',
-      holiday: json['holiday']?.toString() ?? '',
+      holiday: (json['holiday'] as num?)?.toInt() ?? -1,
     );
   }
 
   GameEventFilter copyWith({
-    String? eventEntry,
+    int? eventEntry,
     String? description,
-    String? holiday,
+    int? holiday,
   }) {
     return GameEventFilter(
       eventEntry: eventEntry ?? this.eventEntry,
@@ -180,12 +180,8 @@ mixin _GameEventRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, GameEventFilter? filter) {
     if (filter == null) return builder;
-    if (filter.eventEntry.isNotEmpty) {
-      builder = builder.where(
-        '`eventEntry`',
-        '%${ParseUtil.escapeLike(filter.eventEntry)}%',
-        comparator: 'like',
-      );
+    if (filter.eventEntry != 0) {
+      builder = builder.where('`eventEntry`', filter.eventEntry);
     }
     if (filter.description.isNotEmpty) {
       builder = builder.where(
@@ -194,12 +190,8 @@ mixin _GameEventRepositoryMixin on RepositoryMixin {
         comparator: 'like',
       );
     }
-    if (filter.holiday.isNotEmpty) {
-      builder = builder.where(
-        '`holiday`',
-        '%${ParseUtil.escapeLike(filter.holiday)}%',
-        comparator: 'like',
-      );
+    if (filter.holiday != -1) {
+      builder = builder.where('`holiday`', filter.holiday);
     }
     return builder;
   }

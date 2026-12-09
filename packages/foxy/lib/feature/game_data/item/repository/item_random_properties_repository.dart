@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'item_random_properties_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('name')
 class ItemRandomPropertiesRepository
     with
@@ -68,8 +68,8 @@ class ItemRandomPropertiesRepository
     ItemRandomPropertiesFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.whereAny(

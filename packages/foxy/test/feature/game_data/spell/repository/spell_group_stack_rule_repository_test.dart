@@ -45,12 +45,12 @@ void main() {
 
   test('Filters unified groups by groupId and description', () async {
     final byId = await repository.getBriefSpellGroupStackRules(
-      filter: const SpellGroupStackRuleFilter(groupId: '1012'),
+      filter: const SpellGroupStackRuleFilter(groupId: 1012),
     );
     expect(byId.map((r) => r.groupId), [1012]);
     expect(
       await repository.countSpellGroupStackRules(
-        filter: const SpellGroupStackRuleFilter(groupId: '1012'),
+        filter: const SpellGroupStackRuleFilter(groupId: 1012),
       ),
       1,
     );

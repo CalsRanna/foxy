@@ -93,7 +93,7 @@ mixin _QuestInfoListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   QuestInfoFilter _collectFilter() {
     return QuestInfoFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

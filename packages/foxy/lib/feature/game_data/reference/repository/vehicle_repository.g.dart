@@ -3,15 +3,15 @@
 part of 'vehicle_repository.dart';
 
 final class VehicleFilter {
-  final String id;
+  final int id;
 
-  const VehicleFilter({this.id = ''});
+  const VehicleFilter({this.id = 0});
 
   factory VehicleFilter.fromJson(Map<String, dynamic> json) {
-    return VehicleFilter(id: json['id']?.toString() ?? '');
+    return VehicleFilter(id: (json['id'] as num?)?.toInt() ?? 0);
   }
 
-  VehicleFilter copyWith({String? id}) {
+  VehicleFilter copyWith({int? id}) {
     return VehicleFilter(id: id ?? this.id);
   }
 

@@ -3,19 +3,19 @@
 part of 'zone_intro_music_repository.dart';
 
 final class ZoneIntroMusicFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const ZoneIntroMusicFilter({this.id = '', this.name = ''});
+  const ZoneIntroMusicFilter({this.id = 0, this.name = ''});
 
   factory ZoneIntroMusicFilter.fromJson(Map<String, dynamic> json) {
     return ZoneIntroMusicFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  ZoneIntroMusicFilter copyWith({String? id, String? name}) {
+  ZoneIntroMusicFilter copyWith({int? id, String? name}) {
     return ZoneIntroMusicFilter(id: id ?? this.id, name: name ?? this.name);
   }
 

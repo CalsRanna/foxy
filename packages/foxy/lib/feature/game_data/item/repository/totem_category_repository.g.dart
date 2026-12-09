@@ -3,19 +3,19 @@
 part of 'totem_category_repository.dart';
 
 final class TotemCategoryFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const TotemCategoryFilter({this.id = '', this.name = ''});
+  const TotemCategoryFilter({this.id = 0, this.name = ''});
 
   factory TotemCategoryFilter.fromJson(Map<String, dynamic> json) {
     return TotemCategoryFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  TotemCategoryFilter copyWith({String? id, String? name}) {
+  TotemCategoryFilter copyWith({int? id, String? name}) {
     return TotemCategoryFilter(id: id ?? this.id, name: name ?? this.name);
   }
 

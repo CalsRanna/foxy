@@ -6,8 +6,8 @@ import 'package:laconic/laconic.dart';
 part 'condition_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.integer('sourceTypeOrReferenceId')
-@FoxyFilter.integer('sourceEntry')
+@FoxyFilter.integer('sourceTypeOrReferenceId', defaultValue: -1)
+@FoxyFilter.integer('sourceEntry', defaultValue: -1)
 class ConditionRepository with RepositoryMixin, _ConditionRepositoryMixin {
   // The generated query layer inlines the table-name literal (mixins cannot
   // access class statics); this only serves as a contract check.

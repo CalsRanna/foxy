@@ -3,19 +3,19 @@
 part of 'char_title_repository.dart';
 
 final class CharTitleFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const CharTitleFilter({this.id = '', this.name = ''});
+  const CharTitleFilter({this.id = 0, this.name = ''});
 
   factory CharTitleFilter.fromJson(Map<String, dynamic> json) {
     return CharTitleFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  CharTitleFilter copyWith({String? id, String? name}) {
+  CharTitleFilter copyWith({int? id, String? name}) {
     return CharTitleFilter(id: id ?? this.id, name: name ?? this.name);
   }
 

@@ -3,19 +3,19 @@
 part of 'creature_model_data_repository.dart';
 
 final class CreatureModelDataFilter {
-  final String id;
+  final int id;
   final String modelName;
 
-  const CreatureModelDataFilter({this.id = '', this.modelName = ''});
+  const CreatureModelDataFilter({this.id = 0, this.modelName = ''});
 
   factory CreatureModelDataFilter.fromJson(Map<String, dynamic> json) {
     return CreatureModelDataFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       modelName: json['modelName']?.toString() ?? '',
     );
   }
 
-  CreatureModelDataFilter copyWith({String? id, String? modelName}) {
+  CreatureModelDataFilter copyWith({int? id, String? modelName}) {
     return CreatureModelDataFilter(
       id: id ?? this.id,
       modelName: modelName ?? this.modelName,

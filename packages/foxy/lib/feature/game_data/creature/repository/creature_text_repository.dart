@@ -9,7 +9,7 @@ part 'creature_text_repository.g.dart';
   autoIncrementKey: 'id',
   autoIncrementScope: ['creatureId', 'groupId'],
 )
-@FoxyFilter.text('creatureId', column: 'ct.CreatureID')
+@FoxyFilter.integer('creatureId', column: 'ct.CreatureID')
 @FoxyFilter.text('text', column: 'ct.Text')
 @FoxyFilter.text('comment', column: 'ct.comment')
 class CreatureTextRepository
@@ -113,11 +113,8 @@ class CreatureTextRepository
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, CreatureTextFilter? filter) {
     if (filter == null) return builder;
-    if (filter.creatureId.isNotEmpty) {
-      builder = builder.where(
-        'ct.CreatureID',
-        int.tryParse(filter.creatureId) ?? 0,
-      );
+    if (filter.creatureId != 0) {
+      builder = builder.where('ct.CreatureID', filter.creatureId);
     }
     if (filter.text.isNotEmpty) {
       final textColumns = localeEnabled ? ['ct.Text', 'ctl.Text'] : ['ct.Text'];

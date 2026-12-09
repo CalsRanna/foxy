@@ -3,19 +3,19 @@
 part of 'disenchant_loot_template_repository.dart';
 
 final class DisenchantLootTemplateFilter {
-  final String entry;
+  final int entry;
   final String name;
 
-  const DisenchantLootTemplateFilter({this.entry = '', this.name = ''});
+  const DisenchantLootTemplateFilter({this.entry = 0, this.name = ''});
 
   factory DisenchantLootTemplateFilter.fromJson(Map<String, dynamic> json) {
     return DisenchantLootTemplateFilter(
-      entry: json['entry']?.toString() ?? '',
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  DisenchantLootTemplateFilter copyWith({String? entry, String? name}) {
+  DisenchantLootTemplateFilter copyWith({int? entry, String? name}) {
     return DisenchantLootTemplateFilter(
       entry: entry ?? this.entry,
       name: name ?? this.name,
@@ -196,12 +196,8 @@ mixin _DisenchantLootTemplateRepositoryMixin on RepositoryMixin {
     DisenchantLootTemplateFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where(
-        '`Entry`',
-        '%${ParseUtil.escapeLike(filter.entry)}%',
-        comparator: 'like',
-      );
+    if (filter.entry != 0) {
+      builder = builder.where('`Entry`', filter.entry);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

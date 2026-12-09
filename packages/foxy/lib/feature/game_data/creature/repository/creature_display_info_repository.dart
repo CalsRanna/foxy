@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'creature_display_info_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('modelName')
 class CreatureDisplayInfoRepository
     with RepositoryMixin, _CreatureDisplayInfoRepositoryMixin {
@@ -27,8 +27,8 @@ class CreatureDisplayInfoRepository
     final needsModelJoin = filter != null && filter.modelName.isNotEmpty;
     if (!needsModelJoin) {
       var builder = laconic.table(_table);
-      if (filter != null && filter.id.isNotEmpty) {
-        builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+      if (filter != null && filter.id != 0) {
+        builder = builder.where('ID', filter.id);
       }
       return builder.count();
     }
@@ -78,8 +78,8 @@ class CreatureDisplayInfoRepository
     CreatureDisplayInfoFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('cdi.ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('cdi.ID', filter.id);
     }
     if (filter.modelName.isNotEmpty) {
       builder = builder.where(

@@ -3,19 +3,19 @@
 part of 'npc_text_repository.dart';
 
 final class NpcTextFilter {
-  final String id;
+  final int id;
   final String text;
 
-  const NpcTextFilter({this.id = '', this.text = ''});
+  const NpcTextFilter({this.id = 0, this.text = ''});
 
   factory NpcTextFilter.fromJson(Map<String, dynamic> json) {
     return NpcTextFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       text: json['text']?.toString() ?? '',
     );
   }
 
-  NpcTextFilter copyWith({String? id, String? text}) {
+  NpcTextFilter copyWith({int? id, String? text}) {
     return NpcTextFilter(id: id ?? this.id, text: text ?? this.text);
   }
 
@@ -146,12 +146,8 @@ mixin _NpcTextRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, NpcTextFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.text.isNotEmpty) {
       builder = builder.where(

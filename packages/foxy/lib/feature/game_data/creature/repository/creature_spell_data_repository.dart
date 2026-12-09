@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'creature_spell_data_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('spell')
 class CreatureSpellDataRepository
     with RepositoryMixin, _CreatureSpellDataRepositoryMixin {
@@ -26,8 +26,8 @@ class CreatureSpellDataRepository
     final needsSpellJoin = filter != null && filter.spell.isNotEmpty;
     if (!needsSpellJoin) {
       var builder = laconic.table(_table);
-      if (filter != null && filter.id.isNotEmpty) {
-        builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+      if (filter != null && filter.id != 0) {
+        builder = builder.where('ID', filter.id);
       }
       return builder.count();
     }
@@ -89,8 +89,8 @@ class CreatureSpellDataRepository
     CreatureSpellDataFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('dcsd.ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('dcsd.ID', filter.id);
     }
     if (filter.spell.isNotEmpty) {
       builder = builder.whereAny(

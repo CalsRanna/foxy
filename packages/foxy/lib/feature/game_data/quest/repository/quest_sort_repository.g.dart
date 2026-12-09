@@ -3,19 +3,19 @@
 part of 'quest_sort_repository.dart';
 
 final class QuestSortFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const QuestSortFilter({this.id = '', this.name = ''});
+  const QuestSortFilter({this.id = 0, this.name = ''});
 
   factory QuestSortFilter.fromJson(Map<String, dynamic> json) {
     return QuestSortFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  QuestSortFilter copyWith({String? id, String? name}) {
+  QuestSortFilter copyWith({int? id, String? name}) {
     return QuestSortFilter(id: id ?? this.id, name: name ?? this.name);
   }
 
@@ -165,12 +165,8 @@ mixin _QuestSortRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, QuestSortFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

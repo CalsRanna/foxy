@@ -94,7 +94,7 @@ mixin _GameObjectTemplateListViewModelMixin
 
   GameObjectTemplateFilter _collectFilter() {
     return GameObjectTemplateFilter(
-      entry: entryController.collect(),
+      entry: int.tryParse(entryController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

@@ -3,15 +3,15 @@
 part of 'spell_duration_repository.dart';
 
 final class SpellDurationFilter {
-  final String id;
+  final int id;
 
-  const SpellDurationFilter({this.id = ''});
+  const SpellDurationFilter({this.id = 0});
 
   factory SpellDurationFilter.fromJson(Map<String, dynamic> json) {
-    return SpellDurationFilter(id: json['id']?.toString() ?? '');
+    return SpellDurationFilter(id: (json['id'] as num?)?.toInt() ?? 0);
   }
 
-  SpellDurationFilter copyWith({String? id}) {
+  SpellDurationFilter copyWith({int? id}) {
     return SpellDurationFilter(id: id ?? this.id);
   }
 

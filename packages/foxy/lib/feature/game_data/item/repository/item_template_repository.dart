@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'item_template_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('entry')
+@FoxyFilter.integer('entry')
 @FoxyFilter.text('name')
 class ItemTemplateRepository
     with RepositoryMixin, _ItemTemplateRepositoryMixin {
@@ -19,8 +19,8 @@ class ItemTemplateRepository
     if (!needsLocaleJoin) {
       var builder = laconic.table(_table);
       if (filter != null) {
-        if (filter.entry.isNotEmpty) {
-          builder = builder.where('entry', int.tryParse(filter.entry) ?? 0);
+        if (filter.entry != 0) {
+          builder = builder.where('entry', filter.entry);
         }
         if (filter.name.isNotEmpty) {
           builder = builder.where(
@@ -83,8 +83,8 @@ class ItemTemplateRepository
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, ItemTemplateFilter? filter) {
     if (filter == null) return builder;
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where('it.entry', int.tryParse(filter.entry) ?? 0);
+    if (filter.entry != 0) {
+      builder = builder.where('it.entry', filter.entry);
     }
     if (filter.name.isNotEmpty) {
       if (localeEnabled) {

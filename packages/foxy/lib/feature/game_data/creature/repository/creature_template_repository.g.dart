@@ -3,19 +3,19 @@
 part of 'creature_template_repository.dart';
 
 final class CreatureTemplateFilter {
-  final String entry;
+  final int entry;
   final String name;
 
-  const CreatureTemplateFilter({this.entry = '', this.name = ''});
+  const CreatureTemplateFilter({this.entry = 0, this.name = ''});
 
   factory CreatureTemplateFilter.fromJson(Map<String, dynamic> json) {
     return CreatureTemplateFilter(
-      entry: json['entry']?.toString() ?? '',
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  CreatureTemplateFilter copyWith({String? entry, String? name}) {
+  CreatureTemplateFilter copyWith({int? entry, String? name}) {
     return CreatureTemplateFilter(
       entry: entry ?? this.entry,
       name: name ?? this.name,
@@ -169,12 +169,8 @@ mixin _CreatureTemplateRepositoryMixin on RepositoryMixin {
     CreatureTemplateFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where(
-        '`entry`',
-        '%${ParseUtil.escapeLike(filter.entry)}%',
-        comparator: 'like',
-      );
+    if (filter.entry != 0) {
+      builder = builder.where('`entry`', filter.entry);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

@@ -3,19 +3,19 @@
 part of 'currency_category_repository.dart';
 
 final class CurrencyCategoryFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const CurrencyCategoryFilter({this.id = '', this.name = ''});
+  const CurrencyCategoryFilter({this.id = 0, this.name = ''});
 
   factory CurrencyCategoryFilter.fromJson(Map<String, dynamic> json) {
     return CurrencyCategoryFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  CurrencyCategoryFilter copyWith({String? id, String? name}) {
+  CurrencyCategoryFilter copyWith({int? id, String? name}) {
     return CurrencyCategoryFilter(id: id ?? this.id, name: name ?? this.name);
   }
 

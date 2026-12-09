@@ -96,7 +96,7 @@ mixin _FishingLootTemplateListViewModelMixin
 
   FishingLootTemplateFilter _collectFilter() {
     return FishingLootTemplateFilter(
-      entry: entryController.collect(),
+      entry: int.tryParse(entryController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

@@ -3,19 +3,19 @@
 part of 'pool_template_repository.dart';
 
 final class PoolTemplateFilter {
-  final String entry;
+  final int entry;
   final String description;
 
-  const PoolTemplateFilter({this.entry = '', this.description = ''});
+  const PoolTemplateFilter({this.entry = 0, this.description = ''});
 
   factory PoolTemplateFilter.fromJson(Map<String, dynamic> json) {
     return PoolTemplateFilter(
-      entry: json['entry']?.toString() ?? '',
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       description: json['description']?.toString() ?? '',
     );
   }
 
-  PoolTemplateFilter copyWith({String? entry, String? description}) {
+  PoolTemplateFilter copyWith({int? entry, String? description}) {
     return PoolTemplateFilter(
       entry: entry ?? this.entry,
       description: description ?? this.description,
@@ -158,12 +158,8 @@ mixin _PoolTemplateRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, PoolTemplateFilter? filter) {
     if (filter == null) return builder;
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where(
-        '`entry`',
-        '%${ParseUtil.escapeLike(filter.entry)}%',
-        comparator: 'like',
-      );
+    if (filter.entry != 0) {
+      builder = builder.where('`entry`', filter.entry);
     }
     if (filter.description.isNotEmpty) {
       builder = builder.where(

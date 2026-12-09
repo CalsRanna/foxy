@@ -3,19 +3,19 @@
 part of 'mail_template_repository.dart';
 
 final class MailTemplateFilter {
-  final String id;
+  final int id;
   final String subject;
 
-  const MailTemplateFilter({this.id = '', this.subject = ''});
+  const MailTemplateFilter({this.id = 0, this.subject = ''});
 
   factory MailTemplateFilter.fromJson(Map<String, dynamic> json) {
     return MailTemplateFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       subject: json['subject']?.toString() ?? '',
     );
   }
 
-  MailTemplateFilter copyWith({String? id, String? subject}) {
+  MailTemplateFilter copyWith({int? id, String? subject}) {
     return MailTemplateFilter(
       id: id ?? this.id,
       subject: subject ?? this.subject,

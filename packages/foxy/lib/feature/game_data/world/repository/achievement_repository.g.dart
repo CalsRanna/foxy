@@ -3,19 +3,19 @@
 part of 'achievement_repository.dart';
 
 final class AchievementFilter {
-  final String id;
+  final int id;
   final String title;
 
-  const AchievementFilter({this.id = '', this.title = ''});
+  const AchievementFilter({this.id = 0, this.title = ''});
 
   factory AchievementFilter.fromJson(Map<String, dynamic> json) {
     return AchievementFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       title: json['title']?.toString() ?? '',
     );
   }
 
-  AchievementFilter copyWith({String? id, String? title}) {
+  AchievementFilter copyWith({int? id, String? title}) {
     return AchievementFilter(id: id ?? this.id, title: title ?? this.title);
   }
 
@@ -167,12 +167,8 @@ mixin _AchievementRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, AchievementFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.title.isNotEmpty) {
       builder = builder.where(

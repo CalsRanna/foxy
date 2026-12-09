@@ -3,19 +3,19 @@
 part of 'talent_tab_repository.dart';
 
 final class TalentTabFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const TalentTabFilter({this.id = '', this.name = ''});
+  const TalentTabFilter({this.id = 0, this.name = ''});
 
   factory TalentTabFilter.fromJson(Map<String, dynamic> json) {
     return TalentTabFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  TalentTabFilter copyWith({String? id, String? name}) {
+  TalentTabFilter copyWith({int? id, String? name}) {
     return TalentTabFilter(id: id ?? this.id, name: name ?? this.name);
   }
 

@@ -3,19 +3,19 @@
 part of 'item_random_properties_repository.dart';
 
 final class ItemRandomPropertiesFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const ItemRandomPropertiesFilter({this.id = '', this.name = ''});
+  const ItemRandomPropertiesFilter({this.id = 0, this.name = ''});
 
   factory ItemRandomPropertiesFilter.fromJson(Map<String, dynamic> json) {
     return ItemRandomPropertiesFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  ItemRandomPropertiesFilter copyWith({String? id, String? name}) {
+  ItemRandomPropertiesFilter copyWith({int? id, String? name}) {
     return ItemRandomPropertiesFilter(
       id: id ?? this.id,
       name: name ?? this.name,
@@ -189,12 +189,8 @@ mixin _ItemRandomPropertiesRepositoryMixin
     ItemRandomPropertiesFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

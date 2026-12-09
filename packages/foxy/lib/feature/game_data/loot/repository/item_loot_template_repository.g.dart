@@ -3,19 +3,19 @@
 part of 'item_loot_template_repository.dart';
 
 final class ItemLootTemplateFilter {
-  final String entry;
+  final int entry;
   final String name;
 
-  const ItemLootTemplateFilter({this.entry = '', this.name = ''});
+  const ItemLootTemplateFilter({this.entry = 0, this.name = ''});
 
   factory ItemLootTemplateFilter.fromJson(Map<String, dynamic> json) {
     return ItemLootTemplateFilter(
-      entry: json['entry']?.toString() ?? '',
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  ItemLootTemplateFilter copyWith({String? entry, String? name}) {
+  ItemLootTemplateFilter copyWith({int? entry, String? name}) {
     return ItemLootTemplateFilter(
       entry: entry ?? this.entry,
       name: name ?? this.name,

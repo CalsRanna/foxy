@@ -122,12 +122,12 @@ create table `page_text` (
         await pageText.storePageText(const PageTextEntity(id: 1, text: '原始一'));
 
         final miss = await pageText.getBriefPageTexts(
-          filter: const PageTextFilter(id: '1', text: '不存在的文本'),
+          filter: const PageTextFilter(id: 1, text: '不存在的文本'),
         );
         expect(miss, isEmpty, reason: 'whereAny 的 OR 必须被括号包住');
 
         final hit = await pageText.getBriefPageTexts(
-          filter: const PageTextFilter(id: '1', text: '原始'),
+          filter: const PageTextFilter(id: 1, text: '原始'),
         );
         expect(hit.map((row) => row.id).toList(), [1]);
       },
@@ -151,7 +151,7 @@ create table `page_text` (
         );
         expect(await pageText.countPageTexts(), 3);
         expect(
-          await pageText.countPageTexts(filter: const PageTextFilter(id: '2')),
+          await pageText.countPageTexts(filter: const PageTextFilter(id: 2)),
           1,
         );
       },

@@ -6,8 +6,8 @@ import 'package:laconic/laconic.dart';
 part 'disable_repository.g.dart';
 
 @FoxyRepository(autoIncrementKey: 'entry', autoIncrementScope: ['sourceType'])
-@FoxyFilter.text('sourceType')
-@FoxyFilter.text('entry')
+@FoxyFilter.integer('sourceType', defaultValue: -1)
+@FoxyFilter.integer('entry')
 @FoxyFilter.text('comment')
 class DisableRepository with RepositoryMixin, _DisableRepositoryMixin {
   static const primaryKeyColumns = {'sourceType', 'entry'};
@@ -36,14 +36,11 @@ class DisableRepository with RepositoryMixin, _DisableRepositoryMixin {
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, DisableFilter? filter) {
     if (filter == null) return builder;
-    if (filter.sourceType.isNotEmpty) {
-      builder = builder.where(
-        'sourceType',
-        int.tryParse(filter.sourceType) ?? 0,
-      );
+    if (filter.sourceType != -1) {
+      builder = builder.where('sourceType', filter.sourceType);
     }
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where('entry', int.tryParse(filter.entry) ?? 0);
+    if (filter.entry != 0) {
+      builder = builder.where('entry', filter.entry);
     }
     if (filter.comment.isNotEmpty) {
       builder = builder.whereAny(

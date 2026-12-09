@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'skill_line_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('name', column: 'DisplayName_lang_zhCN')
 class SkillLineRepository
     with RepositoryMixin, DbcLocaleRepositoryMixin, _SkillLineRepositoryMixin {
@@ -62,8 +62,8 @@ class SkillLineRepository
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, SkillLineFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('sl.ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('sl.ID', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

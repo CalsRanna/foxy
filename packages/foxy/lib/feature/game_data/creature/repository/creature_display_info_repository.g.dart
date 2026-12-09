@@ -3,19 +3,19 @@
 part of 'creature_display_info_repository.dart';
 
 final class CreatureDisplayInfoFilter {
-  final String id;
+  final int id;
   final String modelName;
 
-  const CreatureDisplayInfoFilter({this.id = '', this.modelName = ''});
+  const CreatureDisplayInfoFilter({this.id = 0, this.modelName = ''});
 
   factory CreatureDisplayInfoFilter.fromJson(Map<String, dynamic> json) {
     return CreatureDisplayInfoFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       modelName: json['modelName']?.toString() ?? '',
     );
   }
 
-  CreatureDisplayInfoFilter copyWith({String? id, String? modelName}) {
+  CreatureDisplayInfoFilter copyWith({int? id, String? modelName}) {
     return CreatureDisplayInfoFilter(
       id: id ?? this.id,
       modelName: modelName ?? this.modelName,

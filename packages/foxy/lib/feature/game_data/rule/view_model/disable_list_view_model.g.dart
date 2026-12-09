@@ -96,8 +96,8 @@ mixin _DisableListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   DisableFilter _collectFilter() {
     return DisableFilter(
-      sourceType: sourceTypeController.collect(),
-      entry: entryController.collect(),
+      sourceType: int.tryParse(sourceTypeController.collect()) ?? -1,
+      entry: int.tryParse(entryController.collect()) ?? 0,
       comment: commentController.collect(),
     );
   }

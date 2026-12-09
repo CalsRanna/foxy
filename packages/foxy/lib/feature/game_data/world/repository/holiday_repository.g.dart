@@ -3,19 +3,19 @@
 part of 'holiday_repository.dart';
 
 final class HolidayFilter {
-  final String id;
+  final int id;
   final String textureFileName;
 
-  const HolidayFilter({this.id = '', this.textureFileName = ''});
+  const HolidayFilter({this.id = 0, this.textureFileName = ''});
 
   factory HolidayFilter.fromJson(Map<String, dynamic> json) {
     return HolidayFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       textureFileName: json['textureFileName']?.toString() ?? '',
     );
   }
 
-  HolidayFilter copyWith({String? id, String? textureFileName}) {
+  HolidayFilter copyWith({int? id, String? textureFileName}) {
     return HolidayFilter(
       id: id ?? this.id,
       textureFileName: textureFileName ?? this.textureFileName,
@@ -153,12 +153,8 @@ mixin _HolidayRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, HolidayFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     if (filter.textureFileName.isNotEmpty) {
       builder = builder.where(

@@ -3,19 +3,19 @@
 part of 'talent_repository.dart';
 
 final class TalentFilter {
-  final String id;
-  final String spell;
+  final int id;
+  final int spell;
 
-  const TalentFilter({this.id = '', this.spell = ''});
+  const TalentFilter({this.id = 0, this.spell = 0});
 
   factory TalentFilter.fromJson(Map<String, dynamic> json) {
     return TalentFilter(
-      id: json['id']?.toString() ?? '',
-      spell: json['spell']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      spell: (json['spell'] as num?)?.toInt() ?? 0,
     );
   }
 
-  TalentFilter copyWith({String? id, String? spell}) {
+  TalentFilter copyWith({int? id, int? spell}) {
     return TalentFilter(id: id ?? this.id, spell: spell ?? this.spell);
   }
 
@@ -150,19 +150,11 @@ mixin _TalentRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, TalentFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
-    if (filter.spell.isNotEmpty) {
-      builder = builder.where(
-        '`SpellRank0`',
-        '%${ParseUtil.escapeLike(filter.spell)}%',
-        comparator: 'like',
-      );
+    if (filter.spell != 0) {
+      builder = builder.where('`SpellRank0`', filter.spell);
     }
     return builder;
   }

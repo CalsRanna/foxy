@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'area_table_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('name', column: 'AreaName_lang_zhCN')
 class AreaTableRepository
     with RepositoryMixin, DbcLocaleRepositoryMixin, _AreaTableRepositoryMixin {
@@ -41,22 +41,6 @@ class AreaTableRepository
     }
     final count = await builder.count();
     return count == 0;
-  }
-
-  @override
-  QueryBuilder _applyFilter(QueryBuilder builder, AreaTableFilter? filter) {
-    if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
-    }
-    if (filter.name.isNotEmpty) {
-      builder = builder.where(
-        'AreaName_lang_zhCN',
-        '%${ParseUtil.escapeLike(filter.name)}%',
-        comparator: 'like',
-      );
-    }
-    return builder;
   }
 
   @override

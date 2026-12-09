@@ -94,7 +94,7 @@ mixin _QuestTemplateListViewModelMixin
 
   QuestTemplateFilter _collectFilter() {
     return QuestTemplateFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       title: titleController.collect(),
     );
   }

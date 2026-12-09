@@ -3,19 +3,19 @@
 part of 'mail_loot_template_repository.dart';
 
 final class MailLootTemplateFilter {
-  final String entry;
+  final int entry;
   final String name;
 
-  const MailLootTemplateFilter({this.entry = '', this.name = ''});
+  const MailLootTemplateFilter({this.entry = 0, this.name = ''});
 
   factory MailLootTemplateFilter.fromJson(Map<String, dynamic> json) {
     return MailLootTemplateFilter(
-      entry: json['entry']?.toString() ?? '',
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  MailLootTemplateFilter copyWith({String? entry, String? name}) {
+  MailLootTemplateFilter copyWith({int? entry, String? name}) {
     return MailLootTemplateFilter(
       entry: entry ?? this.entry,
       name: name ?? this.name,
@@ -176,12 +176,8 @@ mixin _MailLootTemplateRepositoryMixin on RepositoryMixin {
     MailLootTemplateFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where(
-        '`lt`.`Entry`',
-        '%${ParseUtil.escapeLike(filter.entry)}%',
-        comparator: 'like',
-      );
+    if (filter.entry != 0) {
+      builder = builder.where('`lt`.`Entry`', filter.entry);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

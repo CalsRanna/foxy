@@ -3,19 +3,19 @@
 part of 'item_purchase_group_repository.dart';
 
 final class ItemPurchaseGroupFilter {
-  final String id;
+  final int id;
   final String name;
 
-  const ItemPurchaseGroupFilter({this.id = '', this.name = ''});
+  const ItemPurchaseGroupFilter({this.id = 0, this.name = ''});
 
   factory ItemPurchaseGroupFilter.fromJson(Map<String, dynamic> json) {
     return ItemPurchaseGroupFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  ItemPurchaseGroupFilter copyWith({String? id, String? name}) {
+  ItemPurchaseGroupFilter copyWith({int? id, String? name}) {
     return ItemPurchaseGroupFilter(id: id ?? this.id, name: name ?? this.name);
   }
 

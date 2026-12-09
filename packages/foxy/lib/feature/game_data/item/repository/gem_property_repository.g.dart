@@ -3,15 +3,15 @@
 part of 'gem_property_repository.dart';
 
 final class GemPropertyFilter {
-  final String id;
+  final int id;
 
-  const GemPropertyFilter({this.id = ''});
+  const GemPropertyFilter({this.id = 0});
 
   factory GemPropertyFilter.fromJson(Map<String, dynamic> json) {
-    return GemPropertyFilter(id: json['id']?.toString() ?? '');
+    return GemPropertyFilter(id: (json['id'] as num?)?.toInt() ?? 0);
   }
 
-  GemPropertyFilter copyWith({String? id}) {
+  GemPropertyFilter copyWith({int? id}) {
     return GemPropertyFilter(id: id ?? this.id);
   }
 
@@ -155,12 +155,8 @@ mixin _GemPropertyRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, GemPropertyFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     return builder;
   }

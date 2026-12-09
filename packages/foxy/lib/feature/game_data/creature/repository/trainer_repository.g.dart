@@ -3,19 +3,19 @@
 part of 'trainer_repository.dart';
 
 final class TrainerFilter {
-  final String id;
+  final int id;
   final String greeting;
 
-  const TrainerFilter({this.id = '', this.greeting = ''});
+  const TrainerFilter({this.id = 0, this.greeting = ''});
 
   factory TrainerFilter.fromJson(Map<String, dynamic> json) {
     return TrainerFilter(
-      id: json['id']?.toString() ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
       greeting: json['greeting']?.toString() ?? '',
     );
   }
 
-  TrainerFilter copyWith({String? id, String? greeting}) {
+  TrainerFilter copyWith({int? id, String? greeting}) {
     return TrainerFilter(
       id: id ?? this.id,
       greeting: greeting ?? this.greeting,
@@ -154,12 +154,8 @@ mixin _TrainerRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, TrainerFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`Id`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`Id`', filter.id);
     }
     if (filter.greeting.isNotEmpty) {
       builder = builder.where(

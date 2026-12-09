@@ -3,19 +3,19 @@
 part of 'fishing_loot_template_repository.dart';
 
 final class FishingLootTemplateFilter {
-  final String entry;
+  final int entry;
   final String name;
 
-  const FishingLootTemplateFilter({this.entry = '', this.name = ''});
+  const FishingLootTemplateFilter({this.entry = 0, this.name = ''});
 
   factory FishingLootTemplateFilter.fromJson(Map<String, dynamic> json) {
     return FishingLootTemplateFilter(
-      entry: json['entry']?.toString() ?? '',
+      entry: (json['entry'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
     );
   }
 
-  FishingLootTemplateFilter copyWith({String? entry, String? name}) {
+  FishingLootTemplateFilter copyWith({int? entry, String? name}) {
     return FishingLootTemplateFilter(
       entry: entry ?? this.entry,
       name: name ?? this.name,
@@ -182,12 +182,8 @@ mixin _FishingLootTemplateRepositoryMixin on RepositoryMixin {
     FishingLootTemplateFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where(
-        '`lt`.`Entry`',
-        '%${ParseUtil.escapeLike(filter.entry)}%',
-        comparator: 'like',
-      );
+    if (filter.entry != 0) {
+      builder = builder.where('`lt`.`Entry`', filter.entry);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

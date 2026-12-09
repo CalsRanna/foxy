@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'achievement_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('title', column: 'Title_lang_zhCN')
 class AchievementRepository
     with
@@ -75,28 +75,12 @@ class AchievementRepository
     AchievementFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('da.ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('da.ID', filter.id);
     }
     if (filter.title.isNotEmpty) {
       builder = builder.where(
         'da.Title_lang_zhCN',
-        '%${ParseUtil.escapeLike(filter.title)}%',
-        comparator: 'like',
-      );
-    }
-    return builder;
-  }
-
-  @override
-  QueryBuilder _applyFilter(QueryBuilder builder, AchievementFilter? filter) {
-    if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
-    }
-    if (filter.title.isNotEmpty) {
-      builder = builder.where(
-        'Title_lang_zhCN',
         '%${ParseUtil.escapeLike(filter.title)}%',
         comparator: 'like',
       );

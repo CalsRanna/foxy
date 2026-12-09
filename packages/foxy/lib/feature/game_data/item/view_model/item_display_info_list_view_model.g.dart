@@ -93,7 +93,7 @@ mixin _ItemDisplayInfoListViewModelMixin
 
   ItemDisplayInfoFilter _collectFilter() {
     return ItemDisplayInfoFilter(
-      id: idController.collect(),
+      id: int.tryParse(idController.collect()) ?? 0,
       name: nameController.collect(),
     );
   }

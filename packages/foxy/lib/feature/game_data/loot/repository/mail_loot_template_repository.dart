@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'mail_loot_template_repository.g.dart';
 
 @FoxyRepository(autoIncrementKey: 'item', autoIncrementScope: ['entry'])
-@FoxyFilter.text('entry', column: 'lt.Entry')
+@FoxyFilter.integer('entry', column: 'lt.Entry')
 @FoxyFilter.text('name', column: 'it.name')
 class MailLootTemplateRepository
     with RepositoryMixin, _MailLootTemplateRepositoryMixin {
@@ -30,8 +30,8 @@ class MailLootTemplateRepository
     final needsNameJoin = filter != null && filter.name.isNotEmpty;
     if (!needsNameJoin) {
       var builder = laconic.table(_table);
-      if (filter != null && filter.entry.isNotEmpty) {
-        builder = builder.where('Entry', int.tryParse(filter.entry) ?? 0);
+      if (filter != null && filter.entry != 0) {
+        builder = builder.where('Entry', filter.entry);
       }
       return builder.count();
     }
@@ -102,8 +102,8 @@ class MailLootTemplateRepository
     MailLootTemplateFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.entry.isNotEmpty) {
-      builder = builder.where('lt.Entry', int.tryParse(filter.entry) ?? 0);
+    if (filter.entry != 0) {
+      builder = builder.where('lt.Entry', filter.entry);
     }
     if (filter.name.isNotEmpty) {
       if (localeEnabled) {

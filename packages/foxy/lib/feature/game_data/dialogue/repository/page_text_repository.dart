@@ -7,7 +7,7 @@ import 'package:laconic/laconic.dart';
 part 'page_text_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('text')
 class PageTextRepository with RepositoryMixin, _PageTextRepositoryMixin {
   static const _localeTable = 'page_text_locale';
@@ -30,8 +30,8 @@ class PageTextRepository with RepositoryMixin, _PageTextRepositoryMixin {
         localeEnabled && filter != null && filter.text.isNotEmpty;
     if (!needsLocaleJoin) {
       var builder = laconic.table(_table);
-      if (filter != null && filter.id.isNotEmpty) {
-        builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+      if (filter != null && filter.id != 0) {
+        builder = builder.where('ID', filter.id);
       }
       if (filter != null && filter.text.isNotEmpty) {
         builder = builder.where(
@@ -92,8 +92,8 @@ class PageTextRepository with RepositoryMixin, _PageTextRepositoryMixin {
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, PageTextFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('pt.ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('pt.ID', filter.id);
     }
     if (filter.text.isNotEmpty) {
       if (localeEnabled) {

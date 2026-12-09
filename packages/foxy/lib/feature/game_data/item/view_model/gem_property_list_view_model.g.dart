@@ -89,7 +89,7 @@ mixin _GemPropertyListViewModelMixin
   }
 
   GemPropertyFilter _collectFilter() {
-    return GemPropertyFilter(id: idController.collect());
+    return GemPropertyFilter(id: int.tryParse(idController.collect()) ?? 0);
   }
 
   /// Fires the activity-log event after a write; persistence is handled by

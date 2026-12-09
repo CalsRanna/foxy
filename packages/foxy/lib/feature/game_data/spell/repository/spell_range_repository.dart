@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'spell_range_repository.g.dart';
 
 @FoxyRepository()
-@FoxyFilter.text('id')
+@FoxyFilter.integer('id')
 @FoxyFilter.text('name')
 class SpellRangeRepository
     with RepositoryMixin, DbcLocaleRepositoryMixin, _SpellRangeRepositoryMixin {
@@ -63,8 +63,8 @@ class SpellRangeRepository
 
   QueryBuilder _applyFilter(QueryBuilder builder, SpellRangeFilter? filter) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where('ID', int.tryParse(filter.id) ?? 0);
+    if (filter.id != 0) {
+      builder = builder.where('ID', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

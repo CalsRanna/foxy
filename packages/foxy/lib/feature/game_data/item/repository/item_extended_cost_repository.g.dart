@@ -3,15 +3,15 @@
 part of 'item_extended_cost_repository.dart';
 
 final class ItemExtendedCostFilter {
-  final String id;
+  final int id;
 
-  const ItemExtendedCostFilter({this.id = ''});
+  const ItemExtendedCostFilter({this.id = 0});
 
   factory ItemExtendedCostFilter.fromJson(Map<String, dynamic> json) {
-    return ItemExtendedCostFilter(id: json['id']?.toString() ?? '');
+    return ItemExtendedCostFilter(id: (json['id'] as num?)?.toInt() ?? 0);
   }
 
-  ItemExtendedCostFilter copyWith({String? id}) {
+  ItemExtendedCostFilter copyWith({int? id}) {
     return ItemExtendedCostFilter(id: id ?? this.id);
   }
 
@@ -179,12 +179,8 @@ mixin _ItemExtendedCostRepositoryMixin on RepositoryMixin {
     ItemExtendedCostFilter? filter,
   ) {
     if (filter == null) return builder;
-    if (filter.id.isNotEmpty) {
-      builder = builder.where(
-        '`ID`',
-        '%${ParseUtil.escapeLike(filter.id)}%',
-        comparator: 'like',
-      );
+    if (filter.id != 0) {
+      builder = builder.where('`ID`', filter.id);
     }
     return builder;
   }
