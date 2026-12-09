@@ -68,12 +68,12 @@ class ItemExtendedCostRepository
     ];
     builder = builder.select(fields);
     builder = builder.leftJoin(
-      'acore_world.item_template as it',
+      'item_template as it',
       (join) => join.on('iec.ItemID0', 'it.entry'),
     );
     if (localeEnabled) {
       builder = builder.leftJoin(
-        'acore_world.item_template_locale as itl',
+        'item_template_locale as itl',
         (join) => join.on('iec.ItemID0', 'itl.ID').where('itl.locale', 'zhCN'),
       );
     }
@@ -82,12 +82,12 @@ class ItemExtendedCostRepository
       (join) => join.on('it.displayid', 'didi.ID'),
     );
     builder = builder.leftJoin(
-      'acore_world.item_template as it2',
+      'item_template as it2',
       (join) => join.on('iec.ItemID1', 'it2.entry'),
     );
     if (localeEnabled) {
       builder = builder.leftJoin(
-        'acore_world.item_template_locale as itl2',
+        'item_template_locale as itl2',
         (join) =>
             join.on('iec.ItemID1', 'itl2.ID').where('itl2.locale', 'zhCN'),
       );
