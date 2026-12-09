@@ -149,6 +149,53 @@ void main() {
     },
   );
 
+  test(
+    'drops credential columns from every auth table, not just account',
+    () async {
+      final driver = _ReadOnlyDriver([
+        _row('login', 'account', 'id', 'int', 'PRI', ''),
+        _row('login', 'account', 'salt', 'binary', '', ''),
+        _row('login', 'battlenet_accounts', 'id', 'int', 'PRI', ''),
+        _row('login', 'battlenet_accounts', 'email', 'varchar', '', ''),
+        _row('login', 'battlenet_accounts', 'salt', 'binary', '', ''),
+        _row('login', 'battlenet_accounts', 'verifier', 'binary', '', ''),
+        _row(
+          'login',
+          'rbac_account_permissions',
+          'accountId',
+          'int',
+          'PRI',
+          '',
+        ),
+        _row('login', 'rbac_account_permissions', 'granted', 'tinyint', '', ''),
+        _row('login', 'realmlist', 'id', 'int', 'PRI', ''),
+        _row('login', 'realmlist', 'address', 'varchar', '', ''),
+      ]);
+      final source = AgentReadOnlyDataSource(
+        _AgentConfig({'database': 'world', 'auth_database': 'login'}),
+        laconic: Laconic(driver),
+      );
+
+      final catalog = await source.getCatalog();
+      expect(
+        catalog.find('login.battlenet_accounts')!.columns.map((c) => c.name),
+        ['id', 'email'],
+      );
+      // Unrelated auth tables stay intact.
+      expect(
+        catalog
+            .find('login.rbac_account_permissions')!
+            .columns
+            .map((c) => c.name),
+        ['accountId', 'granted'],
+      );
+      expect(catalog.find('login.realmlist')!.columns.map((c) => c.name), [
+        'id',
+        'address',
+      ]);
+    },
+  );
+
   test('maps common MySQL types to logical types', () {
     final catalog = AgentReadOnlyDataSource.buildCatalog([
       _row('acore_world', 't', 'a', 'bigint', '', ''),

@@ -39,6 +39,25 @@ class AgentReadOnlyDataSource implements ReadOnlyDataSource {
     'totaltime',
   };
 
+  /// Credential-like columns hidden from the catalog wherever they appear in
+  /// the auth schema.
+  ///
+  /// `account` is allow-listed by name (it predates the other auth tables),
+  /// but its sibling rows — `battlenet_accounts`, `secret_digest`, and any
+  /// table an AzerothCore fork adds — are not. Hiding these names globally
+  /// avoids leaking password hashes, salts and session keys there too,
+  /// without over-restricting harmless tables such as `realmlist` or
+  /// `rbac_*`.
+  static const _authCredentialColumns = {
+    'salt',
+    'verifier',
+    'session_key',
+    'totp_secret',
+    'secret',
+    'password',
+    'pass_hash',
+  };
+
   final ConfigUtil _configUtil;
   final Laconic? _laconic;
 
@@ -127,13 +146,12 @@ select CAST(CURRENT_TIMESTAMP(6) AS CHAR) as `localTime`,
       row,
     ) {
       if (row.schema.toLowerCase() != authSchema) return true;
-      return switch (row.table.toLowerCase()) {
-        'account' => _authAccountColumns.contains(
-          row.column.name.toLowerCase(),
-        ),
-        'secret_digest' => false,
-        _ => true,
-      };
+      final table = row.table.toLowerCase();
+      final column = row.column.name.toLowerCase();
+      if (table == 'secret_digest') return false;
+      if (_authCredentialColumns.contains(column)) return false;
+      if (table == 'account') return _authAccountColumns.contains(column);
+      return true;
     });
     final grouped = groupBy(
       parsed,
