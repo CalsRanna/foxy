@@ -229,11 +229,45 @@ class BriefSampleEntity {
     );
   });
 
-  test('Generation rejects non-text filters', () async {
+  test(
+    'An integer filter parses the input and falls back to its default',
+    () async {
+      final repository = sampleRepositorySource.replaceFirst(
+        "@FoxyFilter.text('entry')",
+        "@FoxyFilter.integer('entry', defaultValue: -1)",
+      );
+
+      await testBuilder(
+        foxyViewModelBuilder(BuilderOptions.empty),
+        {
+          listAnnotationAsset: listAnnotationSource,
+          entityAnnotationAsset: entityAnnotationSource,
+          repositoryAnnotationAsset: repositoryAnnotationSource,
+          entityAsset: sampleEntitySource,
+          repositoryAsset: repository,
+          viewModelAsset: sampleViewModelSource,
+        },
+        outputs: {
+          'foxy|lib/view_model/sample_list_view_model.foxy_view_model.g.part':
+              decodedMatches(
+                allOf(<Matcher>[
+                  contains(
+                    'entry: int.tryParse(entryController.collect()) ?? -1,',
+                  ),
+                  contains("entryController.init('');"),
+                  contains('name: nameController.collect(),'),
+                ]),
+              ),
+        },
+      );
+    },
+  );
+
+  test('Generation rejects decimal and boolean filters', () async {
     final repository = sampleRepositorySource.replaceFirst(
       "@FoxyFilter.text('entry')",
       "@FoxyFilter.text('entry')\n"
-          "@FoxyFilter.integer('classId', defaultValue: -1)",
+          "@FoxyFilter.decimal('classId', defaultValue: -1)",
     );
 
     final logs = <String>[];
@@ -251,7 +285,12 @@ class BriefSampleEntity {
       onLog: (record) => logs.add(record.toString()),
     );
     expect(
-      logs.any((log) => log.contains('supports only @FoxyFilter.text')),
+      logs.any(
+        (log) => log.contains(
+          'supports only @FoxyFilter.text and '
+          '@FoxyFilter.integer',
+        ),
+      ),
       isTrue,
     );
   });

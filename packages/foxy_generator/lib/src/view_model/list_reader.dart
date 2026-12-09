@@ -280,16 +280,25 @@ final class ListReader {
               typeIndex < FoxyFilterType.values.length
           ? FoxyFilterType.values[typeIndex]
           : null;
-      if (type != FoxyFilterType.text) {
+      if (type != FoxyFilterType.text && type != FoxyFilterType.integer) {
         _fail(
           'The filter type of $filterClassName.$name is '
               "${type?.name ?? 'unknown'}.",
           element,
-          'List ViewModel currently supports only @FoxyFilter.text text '
-              'filter fields; remove this filter or switch it to text.',
+          'List ViewModel supports only @FoxyFilter.text and '
+              '@FoxyFilter.integer filter fields; remove this filter or '
+              'switch it to text/integer.',
         );
       }
-      fields.add(ListFilterFieldModel(name: name));
+      fields.add(
+        ListFilterFieldModel(
+          name: name,
+          isInteger: type == FoxyFilterType.integer,
+          integerDefault: type == FoxyFilterType.integer
+              ? reader.read('defaultValue').objectValue.toIntValue() ?? 0
+              : null,
+        ),
+      );
     }
     return fields;
   }

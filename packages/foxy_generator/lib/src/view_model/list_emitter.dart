@@ -86,9 +86,11 @@ final class ListEmitter {
       ..writeln('  ${model.filterClassName} _collectFilter() {')
       ..writeln('    return ${model.filterClassName}(');
     for (final field in model.fields) {
-      buffer.writeln(
-        '      ${field.name}: ${field.controllerName}Controller.collect(),',
-      );
+      final value = field.isInteger
+          ? 'int.tryParse(${field.controllerName}Controller.collect()) ?? '
+                '${field.integerDefault}'
+          : '${field.controllerName}Controller.collect()';
+      buffer.writeln('      ${field.name}: $value,');
     }
     buffer
       ..writeln('    );')

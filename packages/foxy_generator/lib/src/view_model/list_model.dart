@@ -1,10 +1,23 @@
 import 'package:foxy_generator/src/shared/naming.dart';
 
-/// List filter fields (all from the repository's `@FoxyFilter.text`).
+/// List filter fields (from the repository's `@FoxyFilter.text` / `.integer`).
 final class ListFilterFieldModel {
   final String name;
 
-  const ListFilterFieldModel({required this.name});
+  /// Integer filters collect `int.tryParse(text) ?? <default>` from the text
+  /// field (the UI stays a text input: users type digits, invalid text means
+  /// "no filter").
+  final bool isInteger;
+
+  /// `@FoxyFilter.integer`'s `defaultValue`, the "no filter" sentinel used
+  /// when the input is empty or unparsable. Null for text filters.
+  final int? integerDefault;
+
+  const ListFilterFieldModel({
+    required this.name,
+    this.isInteger = false,
+    this.integerDefault,
+  });
 
   /// Controller identifier: `class_` → `class` (reserved-word escape,
   /// matching FormEmitter).
