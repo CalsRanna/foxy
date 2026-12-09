@@ -59,17 +59,17 @@ class MigrationRunner {
   /// ALTER DATABASE (no DDL); table scanning pushes the filter into SQL,
   /// so zero round-trips when no non-mb4 tables remain.
   Future<void> _ensureUtf8mb4() async {
+    // Aliased keys: MySQL labels information_schema columns in uppercase
+    // (DEFAULT_COLLATION_NAME) while MariaDB keeps them lowercase, so the
+    // alias is the only stable name to read from the result row.
     final schemaRows = await laconic
         .table('information_schema.schemata')
-        .select(['default_collation_name'])
+        .select(['default_collation_name as collation'])
         .where('schema_name', 'foxy')
         .get();
-    // Result map keys use the casing the server returns (uppercase for
-    // information_schema), unrelated to the lowercase identifiers in the
-    // query.
     final dbCollation = schemaRows.isEmpty
         ? null
-        : schemaRows.first.toMap()['DEFAULT_COLLATION_NAME'] as String?;
+        : schemaRows.first.toMap()['collation'] as String?;
     if (dbCollation == null || !dbCollation.startsWith('utf8mb4')) {
       await laconic.statement(
         'alter database foxy character set utf8mb4 collate utf8mb4_unicode_ci',
@@ -77,12 +77,12 @@ class MigrationRunner {
     }
     final rows = await laconic
         .table('information_schema.tables')
-        .select(['table_name'])
+        .select(['table_name as name'])
         .where('table_schema', 'foxy')
         .whereRaw('table_collation not like ?', ['utf8mb4%'])
         .get();
     for (final row in rows) {
-      final tableName = row.toMap()['TABLE_NAME'] as String;
+      final tableName = row.toMap()['name'] as String;
       await laconic.statement(
         'alter table foxy.`$tableName` '
         'convert to character set utf8mb4 collate utf8mb4_unicode_ci',

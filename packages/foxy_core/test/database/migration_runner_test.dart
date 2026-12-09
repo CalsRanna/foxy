@@ -207,10 +207,11 @@ final class _FakeDriver implements DatabaseDriver {
       if (sql.contains('schemata')) {
         // SCHEMATA probe: legacy non-utf8mb4 tables mean the database still
         // defaults to latin1; otherwise it is already utf8mb4. Result keys
-        // use declared casing (uppercase from information_schema).
+        // follow the query aliases, not the server's information_schema
+        // casing.
         return [
           LaconicResult.fromMap({
-            'DEFAULT_COLLATION_NAME': latin1Tables.isEmpty
+            'collation': latin1Tables.isEmpty
                 ? 'utf8mb4_unicode_ci'
                 : 'latin1_swedish_ci',
           }),
@@ -221,7 +222,7 @@ final class _FakeDriver implements DatabaseDriver {
         // only legacy non-utf8mb4 tables are returned.
         return [
           for (final table in latin1Tables)
-            LaconicResult.fromMap({'TABLE_NAME': table}),
+            LaconicResult.fromMap({'name': table}),
         ];
       }
       // The columns probe (202607190000) follows config; the tables probe

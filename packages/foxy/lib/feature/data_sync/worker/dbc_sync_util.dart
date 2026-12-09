@@ -133,11 +133,13 @@ class DbcSyncUtil {
     final existing = <String>{};
 
     try {
+      // Aliased: MySQL labels information_schema columns in uppercase while
+      // MariaDB keeps them lowercase, so only the alias is stable.
       final rows = await laconic.select(
-        "select table_name from information_schema.tables "
+        "select table_name as name from information_schema.tables "
         "where table_schema = 'foxy' and table_name like 'dbc_%'",
       );
-      existing.addAll(rows.map((row) => row['TABLE_NAME'] as String));
+      existing.addAll(rows.map((row) => row['name'] as String));
     } catch (error) {
       return [
         for (final definition in DbcDefinitions.all)
@@ -169,13 +171,14 @@ class DbcSyncUtil {
     final compatible = <String>[];
     try {
       final columnRows = await laconic.select(
-        "select table_name, column_name from information_schema.columns "
+        "select table_name as tbl, column_name as col "
+        "from information_schema.columns "
         "where table_schema = 'foxy' and table_name like 'dbc_%'",
       );
       final columnsByTable = <String, Set<String>>{};
       for (final row in columnRows) {
-        final table = row['TABLE_NAME'] as String;
-        final column = (row['COLUMN_NAME'] as String).toLowerCase();
+        final table = row['tbl'] as String;
+        final column = (row['col'] as String).toLowerCase();
         columnsByTable.putIfAbsent(table, () => <String>{}).add(column);
       }
       for (final table in present) {

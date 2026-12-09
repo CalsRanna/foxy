@@ -75,12 +75,14 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
     var connection = createConnection();
     laconic = connection;
 
+    // Aliased: MySQL labels information_schema columns in uppercase while
+    // MariaDB keeps them lowercase, so only the alias is stable.
     final existingRows = await connection.select(
-      "select table_name from information_schema.tables "
+      "select table_name as name from information_schema.tables "
       "where table_schema = 'foxy' and table_name like 'dbc_%'",
     );
     final existingTables = {
-      for (final row in existingRows) row['TABLE_NAME'] as String,
+      for (final row in existingRows) row['name'] as String,
     };
     for (var index = 0; index < files.length; index++) {
       DbcImportWorker._throwIfCancelled(cancelled);
@@ -556,11 +558,11 @@ abstract final class DbcImportWorker {
     List<_FieldDef> fields,
   ) async {
     final rows = await connection.select(
-      "select column_name from information_schema.columns "
+      "select column_name as col from information_schema.columns "
       "where table_schema = 'foxy' and table_name = '$tableShort'",
     );
     final actual = {
-      for (final row in rows) (row['COLUMN_NAME'] as String).toLowerCase(),
+      for (final row in rows) (row['col'] as String).toLowerCase(),
     };
     for (final field in fields) {
       if (!actual.contains(field.name.toLowerCase())) {
