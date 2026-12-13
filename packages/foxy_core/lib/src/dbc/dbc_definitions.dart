@@ -156,6 +156,10 @@ abstract final class DbcDefinitions {
     ),
     DbcDefinition(tableName: 'dbc_spell', schema: Definitions.spell),
     DbcDefinition(
+      tableName: 'dbc_spell_cast_times',
+      schema: Definitions.spellCastTimes,
+    ),
+    DbcDefinition(
       tableName: 'dbc_spell_focus_object',
       schema: Definitions.spellFocusObject,
     ),

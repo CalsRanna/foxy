@@ -216,9 +216,10 @@ class SpellView extends StatelessWidget {
     // === Casting params ===
     final castingTimeIndexInput = FoxyFormItem(
       label: '施法时间',
-      child: FoxyNumberInput<int>(
-        placeholder: 'CastingTimeIndex',
+      child: FoxyEntityPicker(
+        delegate: SpellEntityPickerDelegates.spellCastTime,
         controller: vm.castingTimeIndexController,
+        placeholder: 'CastingTimeIndex',
       ),
     );
     final durationIndexInput = FoxyFormItem(

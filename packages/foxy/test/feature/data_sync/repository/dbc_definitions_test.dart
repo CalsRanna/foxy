@@ -28,6 +28,10 @@ void main() {
     expect(spell!.fileName, 'Spell.dbc');
     expect(DbcDefinitions.byFileName['spell.dbc'], same(spell));
     expect(spell.qualifiedTableName, 'foxy.dbc_spell');
+    expect(
+      DbcDefinitions.byTable['dbc_spell_cast_times']?.fileName,
+      'SpellCastTimes.dbc',
+    );
     expect(DbcDefinitions.byTable['dbc_emotes']?.fileName, 'Emotes.dbc');
     expect(
       DbcDefinitions.byTable['dbc_emotes_text_data']?.fileName,

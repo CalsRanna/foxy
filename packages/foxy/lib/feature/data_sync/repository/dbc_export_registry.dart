@@ -45,6 +45,7 @@ import 'package:foxy/feature/game_data/spell/repository/skill_line_category_repo
 import 'package:foxy/feature/game_data/spell/repository/skill_line_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/skill_race_class_info_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/skill_tiers_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/spell_cast_time_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_duration_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_focus_object_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_icon_repository.dart';
@@ -195,6 +196,7 @@ class DbcExportRegistry {
     final soundAmbience = getIt.get<SoundAmbienceRepository>();
     final soundProviderPreferences = getIt
         .get<SoundProviderPreferencesRepository>();
+    final spellCastTime = getIt.get<SpellCastTimeRepository>();
     final spellDuration = getIt.get<SpellDurationRepository>();
     final spellFocusObject = getIt.get<SpellFocusObjectRepository>();
     final spellIcon = getIt.get<SpellIconRepository>();
@@ -479,6 +481,11 @@ class DbcExportRegistry {
       'dbc_sound_provider_preferences': DbcExportDelegate.typed(
         load: soundProviderPreferences.getAllSoundProviderPreferences,
         count: () => soundProviderPreferences.countSoundProviderPreferences(),
+        toJson: (entity) => entity.toJson(),
+      ),
+      'dbc_spell_cast_times': DbcExportDelegate.typed(
+        load: spellCastTime.getSpellCastTimes,
+        count: () => spellCastTime.countSpellCastTimes(),
         toJson: (entity) => entity.toJson(),
       ),
       'dbc_spell_duration': DbcExportDelegate.typed(

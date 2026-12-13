@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/spell/repository/skill_race_class_info_re
 import 'package:foxy/feature/game_data/spell/repository/skill_tiers_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_area_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_bonus_data_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/spell_cast_time_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_custom_attr_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_duration_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_enchant_proc_data_repository.dart';
@@ -68,6 +69,7 @@ abstract final class SpellDi {
     getIt.registerFactory(() => SkillRaceClassInfoLinkedListViewModel());
     getIt.registerLazySingleton(() => SpellAreaRepository());
     getIt.registerLazySingleton(() => SpellBonusDataRepository());
+    getIt.registerLazySingleton(() => SpellCastTimeRepository());
     getIt.registerLazySingleton(() => SpellCustomAttrRepository());
     getIt.registerLazySingleton(() => SpellDurationRepository());
     getIt.registerLazySingleton(() => SpellEnchantProcDataRepository());

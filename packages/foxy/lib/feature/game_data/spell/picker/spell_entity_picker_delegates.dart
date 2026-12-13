@@ -2,6 +2,7 @@ import 'package:foxy/feature/game_data/spell/entity/skill_costs_data_entity.dart
 import 'package:foxy/feature/game_data/spell/entity/skill_line_category_entity.dart';
 import 'package:foxy/feature/game_data/spell/entity/skill_line_entity.dart';
 import 'package:foxy/feature/game_data/spell/entity/skill_tiers_entity.dart';
+import 'package:foxy/feature/game_data/spell/entity/spell_cast_time_entity.dart';
 import 'package:foxy/feature/game_data/spell/entity/spell_duration_entity.dart';
 import 'package:foxy/feature/game_data/spell/entity/spell_entity.dart';
 import 'package:foxy/feature/game_data/spell/entity/spell_focus_object_entity.dart';
@@ -15,6 +16,7 @@ import 'package:foxy/feature/game_data/spell/repository/skill_costs_data_reposit
 import 'package:foxy/feature/game_data/spell/repository/skill_line_category_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/skill_line_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/skill_tiers_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/spell_cast_time_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_duration_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_focus_object_repository.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_icon_repository.dart';
@@ -46,6 +48,9 @@ class SpellEntityPickerDelegates {
 
   static FoxyEntityPickerDelegate<BriefSpellEntity> get spell =>
       instance._spell;
+
+  static FoxyEntityPickerDelegate<BriefSpellCastTimeEntity> get spellCastTime =>
+      instance._spellCastTime;
 
   static FoxyEntityPickerDelegate<BriefSpellDurationEntity> get spellDuration =>
       instance._spellDuration;
@@ -255,9 +260,47 @@ class SpellEntityPickerDelegates {
     },
   );
 
+  late final _spellCastTime =
+      FoxyEntityPickerDelegate<BriefSpellCastTimeEntity>(
+        title: '施法时间',
+        errorLabel: '搜索施法时间失败',
+        filters: const [FoxyEntityPickerFilter.integer('施法时间 ID')],
+        columns: [
+          FoxyEntityPickerColumn(
+            header: '编号',
+            width: 120,
+            text: (BriefSpellCastTimeEntity t) => t.id.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '基础时间',
+            width: 120,
+            text: (BriefSpellCastTimeEntity t) => t.base.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '每级变化',
+            width: 120,
+            text: (BriefSpellCastTimeEntity t) => t.perLevel.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '最短时间',
+            text: (BriefSpellCastTimeEntity t) => t.minimum.toString(),
+          ),
+        ],
+        idOf: (BriefSpellCastTimeEntity t) => t.id,
+        fetch: (page, v) => GetIt.instance
+            .get<SpellCastTimeRepository>()
+            .getBriefSpellCastTimes(
+              filter: SpellCastTimeFilter(id: v.integer(0)),
+              page: page,
+            ),
+        count: (v) => GetIt.instance
+            .get<SpellCastTimeRepository>()
+            .countSpellCastTimes(filter: SpellCastTimeFilter(id: v.integer(0))),
+      );
+
   late final _spellDuration =
       FoxyEntityPickerDelegate<BriefSpellDurationEntity>(
-        title: '施法时间',
+        title: '持续时间',
         errorLabel: '搜索持续时间失败',
         filters: const [FoxyEntityPickerFilter.integer('持续时间ID')],
         columns: [

@@ -46,6 +46,7 @@ import 'package:foxy/feature/game_data/spell/entity/skill_line_category_entity.d
 import 'package:foxy/feature/game_data/spell/entity/skill_line_entity.dart';
 import 'package:foxy/feature/game_data/spell/entity/skill_race_class_info_entity.dart';
 import 'package:foxy/feature/game_data/spell/entity/skill_tiers_entity.dart';
+import 'package:foxy/feature/game_data/spell/entity/spell_cast_time_entity.dart';
 import 'package:foxy/feature/game_data/spell/entity/spell_duration_entity.dart';
 import 'package:foxy/feature/game_data/spell/entity/spell_entity.dart';
 import 'package:foxy/feature/game_data/spell/entity/spell_focus_object_entity.dart';
@@ -72,7 +73,7 @@ void main() {
   test(
     'Default serialization covers all required fields for every DBC table',
     () {
-      expect(DbcDefinitions.all, hasLength(66));
+      expect(DbcDefinitions.all, hasLength(67));
 
       for (final definition in DbcDefinitions.all) {
         final json = _emptyEntityJson(definition.tableName);
@@ -162,6 +163,7 @@ Map<String, dynamic> _emptyEntityJson(String tableName) {
       const ScalingStatDistributionEntity().toJson(),
     'dbc_scaling_stat_values' => const ScalingStatValueEntity().toJson(),
     'dbc_spell' => const SpellEntity().toJson(),
+    'dbc_spell_cast_times' => const SpellCastTimeEntity().toJson(),
     'dbc_spell_focus_object' => const SpellFocusObjectEntity().toJson(),
     'dbc_spell_duration' => const SpellDurationEntity().toJson(),
     'dbc_spell_icon' => const SpellIconEntity().toJson(),
@@ -256,6 +258,7 @@ Map<String, dynamic> _roundTrip(String tableName, Map<String, dynamic> row) {
     ).toJson(),
     'dbc_scaling_stat_values' => ScalingStatValueEntity.fromJson(row).toJson(),
     'dbc_spell' => SpellEntity.fromJson(row).toJson(),
+    'dbc_spell_cast_times' => SpellCastTimeEntity.fromJson(row).toJson(),
     'dbc_spell_focus_object' => SpellFocusObjectEntity.fromJson(row).toJson(),
     'dbc_spell_duration' => SpellDurationEntity.fromJson(row).toJson(),
     'dbc_spell_icon' => SpellIconEntity.fromJson(row).toJson(),
