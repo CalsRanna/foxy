@@ -62,7 +62,7 @@ void main() {
   });
 
   testWidgets(
-    'elastic indicator stretches toward the selected segment then settles',
+    'indicator slides smoothly and interpolates width between segments',
     (tester) async {
       var current = 'a';
       await tester.pumpWidget(
@@ -72,8 +72,8 @@ void main() {
               value: current,
               options: const [
                 FoxySegmentedOption(value: 'a', label: 'A'),
-                FoxySegmentedOption(value: 'b', label: 'B'),
-                FoxySegmentedOption(value: 'c', label: 'C'),
+                FoxySegmentedOption(value: 'b', label: 'BB'),
+                FoxySegmentedOption(value: 'c', label: 'CCC'),
               ],
               onChanged: (next) => setState(() => current = next),
             ),
@@ -86,33 +86,39 @@ void main() {
         find.byKey(const ValueKey('foxy-segmented-indicator')),
       );
       Rect labelRect(String label) => tester.getRect(find.text(label));
+      double labelWidth(String label) => labelRect(label).width + 24;
 
       final initial = indicatorRect();
       expect(initial.center.dx, closeTo(labelRect('A').center.dx, 0.1));
-      expect(initial.width, closeTo(labelRect('A').width + 24, 0.1));
+      expect(initial.width, closeTo(labelWidth('A'), 0.1));
 
-      await tester.tap(find.text('C'));
+      await tester.tap(find.text('CCC'));
       await tester.pump();
       final start = indicatorRect();
       expect(start.center.dx, closeTo(initial.center.dx, 0.1));
 
-      await tester.pump(const Duration(milliseconds: 110));
+      await tester.pump(const Duration(milliseconds: 100));
       final mid = indicatorRect();
-      expect(mid.width, greaterThan(initial.width * 1.5));
+      expect(mid.width, greaterThan(initial.width));
+      expect(mid.width, lessThan(labelWidth('CCC') + 0.1));
+      expect(mid.left, greaterThan(initial.left));
+      expect(mid.left, lessThan(labelRect('CCC').left - 12 + 0.1));
 
-      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 200));
       final settled = indicatorRect();
-      expect(settled.width, lessThan(mid.width));
-      expect(settled.width, closeTo(labelRect('C').width + 24, 0.1));
-      expect(settled.center.dx, closeTo(labelRect('C').center.dx, 0.1));
+      expect(settled.width, closeTo(labelWidth('CCC'), 0.1));
+      expect(settled.center.dx, closeTo(labelRect('CCC').center.dx, 0.1));
 
       await tester.tap(find.text('A'));
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 110));
+      await tester.pump(const Duration(milliseconds: 100));
       final backMid = indicatorRect();
-      expect(backMid.width, greaterThan(settled.width * 1.5));
+      expect(backMid.width, lessThan(settled.width));
+      expect(backMid.width, greaterThan(initial.width - 0.1));
+      expect(backMid.left, lessThan(settled.left));
+      expect(backMid.left, greaterThan(initial.left - 0.1));
 
-      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 200));
       final backSettled = indicatorRect();
       expect(backSettled.width, closeTo(initial.width, 0.1));
       expect(backSettled.center.dx, closeTo(labelRect('A').center.dx, 0.1));

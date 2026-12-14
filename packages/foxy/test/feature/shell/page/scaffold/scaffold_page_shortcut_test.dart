@@ -412,6 +412,57 @@ void main() {
     expect(iconColor(RouterMenu.dashboard), inactiveColor);
   });
 
+  testWidgets(
+    'Sidebar indicator moves as one unit with the pill and accent bar',
+    (tester) async {
+      await pumpApp(tester);
+
+      Rect pillRect() => tester.getRect(
+        find.byKey(const ValueKey('foxy-sidebar-indicator')),
+      );
+      Rect barRect() => tester.getRect(
+        find.byKey(const ValueKey('foxy-sidebar-bar')),
+      );
+      Rect iconRect(RouterMenu menu) =>
+          tester.getRect(find.byIcon(menu.icon));
+
+      final initialPill = pillRect();
+      final initialBar = barRect();
+      expect(initialPill.width, closeTo(40, 0.1));
+      expect(initialPill.height, closeTo(FoxyTheme.buttonSizeLg, 0.1));
+      expect(
+        initialPill.center.dy,
+        closeTo(iconRect(RouterMenu.dashboard).center.dy, 0.1),
+      );
+      expect(initialBar.height, closeTo(18, 0.1));
+      expect(initialBar.center.dy, closeTo(initialPill.center.dy, 0.1));
+
+      final targetCenterY = iconRect(RouterMenu.more).center.dy;
+      await tester.tap(find.byIcon(RouterMenu.more.icon));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(pillRect().center.dy, closeTo(initialPill.center.dy, 0.1));
+      expect(barRect().center.dy, closeTo(initialPill.center.dy, 0.1));
+
+      await tester.pump(const Duration(milliseconds: 100));
+      final midPill = pillRect();
+      final midBar = barRect();
+      expect(midPill.height, closeTo(FoxyTheme.buttonSizeLg, 0.1));
+      expect(midPill.center.dy, greaterThan(initialPill.center.dy));
+      expect(midPill.center.dy, lessThan(targetCenterY));
+      expect(midBar.height, closeTo(18, 0.1));
+      expect(midBar.center.dy, closeTo(midPill.center.dy, 0.1));
+
+      await tester.pump(const Duration(milliseconds: 200));
+      final settledPill = pillRect();
+      final settledBar = barRect();
+      expect(settledPill.height, closeTo(FoxyTheme.buttonSizeLg, 0.1));
+      expect(settledPill.center.dy, closeTo(targetCenterY, 0.1));
+      expect(settledBar.height, closeTo(18, 0.1));
+      expect(settledBar.center.dy, closeTo(targetCenterY, 0.1));
+    },
+  );
+
   testWidgets('Sidebar rebuilds its menu list when pinned features change', (
     tester,
   ) async {

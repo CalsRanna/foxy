@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy_ui/src/layout/foxy_elastic_span.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
 
 /// Single-choice segmented control with a recessed track and elevated active
@@ -36,12 +35,10 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
   List<GlobalKey> _keys = [];
   List<double> _widths = [];
   late final AnimationController _indicatorController;
-  FoxyElasticSpan _indicatorSpan = const FoxyElasticSpan(
-    fromLeft: 0,
-    fromWidth: 0,
-    toLeft: 0,
-    toWidth: 0,
-  );
+  double _indicatorFromLeft = 0;
+  double _indicatorFromWidth = 0;
+  double _indicatorToLeft = 0;
+  double _indicatorToWidth = 0;
   int _selectedIndex = -1;
   int _indicatorTargetIndex = -1;
   bool _indicatorReady = false;
@@ -51,6 +48,20 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
 
   double _widthAt(int index) =>
       index >= 0 && index < _widths.length ? _widths[index] : 0.0;
+
+  ({double left, double width}) _currentIndicatorGeometry() {
+    final progress = FoxyTheme.motionCurve.transform(
+      _indicatorController.value,
+    );
+    return (
+      left:
+          _indicatorFromLeft +
+          (_indicatorToLeft - _indicatorFromLeft) * progress,
+      width:
+          _indicatorFromWidth +
+          (_indicatorToWidth - _indicatorFromWidth) * progress,
+    );
+  }
 
   double _offsetFor(int targetIndex) {
     var offset = 0.0;
@@ -84,9 +95,7 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
                 child: AnimatedBuilder(
                   animation: _indicatorController,
                   builder: (context, _) {
-                    final geometry = _indicatorSpan.at(
-                      _indicatorController.value,
-                    );
+                    final geometry = _currentIndicatorGeometry();
                     if (geometry.width <= 0) return const SizedBox.shrink();
                     return Transform.translate(
                       offset: Offset(geometry.left, 0),
@@ -142,12 +151,10 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
       _indicatorReady = false;
       _selectedIndex = _indexOfValue();
       _indicatorTargetIndex = _selectedIndex;
-      _indicatorSpan = const FoxyElasticSpan(
-        fromLeft: 0,
-        fromWidth: 0,
-        toLeft: 0,
-        toWidth: 0,
-      );
+      _indicatorFromLeft = 0;
+      _indicatorFromWidth = 0;
+      _indicatorToLeft = 0;
+      _indicatorToWidth = 0;
       _scheduleMeasure();
       return;
     }
@@ -174,7 +181,7 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
     super.initState();
     _indicatorController = AnimationController(
       vsync: this,
-      duration: FoxyTheme.motionElastic,
+      duration: FoxyTheme.motionNormal,
     );
     _keys = List.generate(widget.options.length, (_) => GlobalKey());
     _widths = List.filled(widget.options.length, 0);
@@ -187,24 +194,18 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
     if (!mounted) return;
     final targetLeft = _offsetFor(targetIndex);
     final targetWidth = _widthAt(targetIndex);
-    final current = _indicatorSpan.at(_indicatorController.value);
+    final current = _currentIndicatorGeometry();
     setState(() {
       _indicatorTargetIndex = targetIndex;
       if (_indicatorReady && targetWidth > 0) {
-        _indicatorSpan = FoxyElasticSpan(
-          fromLeft: current.left,
-          fromWidth: current.width,
-          toLeft: targetLeft,
-          toWidth: targetWidth,
-        );
+        _indicatorFromLeft = current.left;
+        _indicatorFromWidth = current.width;
+        _indicatorToLeft = targetLeft;
+        _indicatorToWidth = targetWidth;
         _indicatorController.forward(from: 0);
       } else {
-        _indicatorSpan = FoxyElasticSpan(
-          fromLeft: targetLeft,
-          fromWidth: targetWidth,
-          toLeft: targetLeft,
-          toWidth: targetWidth,
-        );
+        _indicatorFromLeft = _indicatorToLeft = targetLeft;
+        _indicatorFromWidth = _indicatorToWidth = targetWidth;
         _indicatorReady = targetWidth > 0;
         _indicatorController.value = 0;
       }
@@ -234,12 +235,8 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
       if (!_indicatorController.isAnimating) {
         final currentLeft = _offsetFor(_selectedIndex);
         final currentWidth = _widthAt(_selectedIndex);
-        _indicatorSpan = FoxyElasticSpan(
-          fromLeft: currentLeft,
-          fromWidth: currentWidth,
-          toLeft: currentLeft,
-          toWidth: currentWidth,
-        );
+        _indicatorFromLeft = _indicatorToLeft = currentLeft;
+        _indicatorFromWidth = _indicatorToWidth = currentWidth;
         _indicatorReady = currentWidth > 0;
         _indicatorController.value = 0;
       }

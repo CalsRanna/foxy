@@ -139,10 +139,13 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
 
 class _SaveIntent extends Intent {}
 
-class _ScaffoldPageState extends State<ScaffoldPage> {
+class _ScaffoldPageState extends State<ScaffoldPage>
+    with SingleTickerProviderStateMixin {
   static const _headerHeight = 48.0;
   static const _collapsedSidebarWidth = 64.0;
   static const _expandedSidebarWidth = 180.0;
+  static const _indicatorBarWidth = 3.0;
+  static const _indicatorBarHeight = 18.0;
 
   final featureState = GetIt.instance.get<FeatureStateViewModel>();
   final setupViewModel = GetIt.instance.get<SetupStatusViewModel>();
@@ -151,6 +154,18 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
       GetIt.instance.isRegistered<FoxyStateViewModel>()
       ? GetIt.instance.get<FoxyStateViewModel>()
       : null;
+  final GlobalKey _sidebarStackKey = GlobalKey();
+  final Map<RouterMenu, GlobalKey> _sidebarTileKeys = {};
+  final ScrollController _topMenuScrollController = ScrollController();
+  late final AnimationController _sidebarIndicatorController;
+  double _sidebarPillFromTop = 0;
+  double _sidebarPillFromHeight = 0;
+  double _sidebarPillToTop = 0;
+  double _sidebarPillToHeight = 0;
+  RouterMenu? _sidebarIndicatorMenu;
+  bool _sidebarIndicatorReady = false;
+  bool _sidebarMeasureScheduled = false;
+  bool _sidebarMeasureSyncOnly = false;
   var _localSidebarExpanded = false;
   var _sidebarAnimating = false;
   Future<bool> Function()? _previousConfirmLeave;
@@ -236,6 +251,8 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
   @override
   void dispose() {
     routerFacade.confirmLeave = _previousConfirmLeave;
+    _sidebarIndicatorController.dispose();
+    _topMenuScrollController.dispose();
     super.dispose();
   }
 
@@ -244,6 +261,11 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     super.initState();
     _previousConfirmLeave = routerFacade.confirmLeave;
     routerFacade.confirmLeave = _confirmLeave;
+    _sidebarIndicatorController = AnimationController(
+      vsync: this,
+      duration: FoxyTheme.motionNormal,
+    );
+    _topMenuScrollController.addListener(_handleTopMenuScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) => _checkSetup());
   }
 
@@ -384,6 +406,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     final bottomSet = const {RouterMenu.agent, RouterMenu.setting};
     final topMenus = menus.where((m) => !bottomSet.contains(m)).toList();
     final bottomMenus = menus.where(bottomSet.contains).toList();
+    _scheduleSidebarMeasure();
 
     final brandMark = SizedBox(
       width: 32,
@@ -469,51 +492,213 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
         curve: FoxyTheme.motionCurve,
         width: expanded ? _expandedSidebarWidth : _collapsedSidebarWidth,
         onEnd: _handleSidebarAnimationEnd,
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: FoxyTheme.spacingSm),
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(bottom: FoxyTheme.spacingSm),
-                child: brandHeader,
-              ),
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: FoxyTheme.spacingXs,
+        child: Stack(
+          key: _sidebarStackKey,
+          children: [
+            _buildSidebarIndicator(colors.primary),
+            Padding(
+              padding: const EdgeInsets.only(bottom: FoxyTheme.spacingSm),
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: FoxyTheme.spacingSm),
+                    child: brandHeader,
                   ),
-                  child: Column(
+                  Expanded(
+                    child: SingleChildScrollView(
+                      controller: _topMenuScrollController,
+                      padding: const EdgeInsets.symmetric(
+                        vertical: FoxyTheme.spacingXs,
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: FoxyTheme.spacingXs,
+                        children: topMenus
+                            .map(
+                              (menu) => _buildLeftBarTile(
+                                menu,
+                                showText,
+                                activeMenu,
+                                featureLabels,
+                              ),
+                            )
+                            .toList(),
+                      ),
+                    ),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: FoxyTheme.spacingMd,
+                      vertical: FoxyTheme.spacingSm,
+                    ),
+                    child: Divider(height: 1),
+                  ),
+                  Column(
                     mainAxisSize: MainAxisSize.min,
                     spacing: FoxyTheme.spacingXs,
-                    children: topMenus
-                        .map(
-                          (menu) => _buildLeftBarTile(
-                            menu,
-                            showText,
-                            activeMenu,
-                            featureLabels,
-                          ),
-                        )
-                        .toList(),
+                    children: bottomWidgets,
                   ),
-                ),
+                ],
               ),
-              const Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: FoxyTheme.spacingMd,
-                  vertical: FoxyTheme.spacingSm,
-                ),
-                child: Divider(height: 1),
-              ),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                spacing: FoxyTheme.spacingXs,
-                children: bottomWidgets,
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
+    );
+  }
+
+  Widget _buildSidebarIndicator(Color primary) {
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: AnimatedBuilder(
+          animation: _sidebarIndicatorController,
+          builder: (context, _) {
+            final indicator = _currentSidebarIndicator();
+            if (indicator.height <= 0) return const SizedBox.shrink();
+            return Stack(
+              children: [
+                Positioned(
+                  left: FoxyTheme.spacingMd,
+                  right: FoxyTheme.spacingMd,
+                  top: indicator.top,
+                  height: indicator.height,
+                  child: DecoratedBox(
+                    key: const ValueKey('foxy-sidebar-indicator'),
+                    decoration: BoxDecoration(
+                      color: primary.withValues(alpha: FoxyTheme.alphaSubtle),
+                      borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: 0,
+                  top:
+                      indicator.top +
+                      indicator.height / 2 -
+                      _indicatorBarHeight / 2,
+                  width: _indicatorBarWidth,
+                  height: _indicatorBarHeight,
+                  child: DecoratedBox(
+                    key: const ValueKey('foxy-sidebar-bar'),
+                    decoration: BoxDecoration(
+                      color: primary,
+                      borderRadius: const BorderRadius.horizontal(
+                        right: Radius.circular(FoxyTheme.radiusSm),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  void _scheduleSidebarMeasure({bool animate = true}) {
+    if (!animate) _sidebarMeasureSyncOnly = true;
+    if (_sidebarMeasureScheduled) return;
+    _sidebarMeasureScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _sidebarMeasureScheduled = false;
+      if (!mounted) return;
+      final syncOnly = _sidebarMeasureSyncOnly;
+      _sidebarMeasureSyncOnly = false;
+      _measureSidebarIndicator(syncOnly: syncOnly);
+    });
+  }
+
+  void _handleTopMenuScroll() {
+    _scheduleSidebarMeasure(animate: false);
+  }
+
+  void _measureSidebarIndicator({required bool syncOnly}) {
+    final stackBox =
+        _sidebarStackKey.currentContext?.findRenderObject() as RenderBox?;
+    if (stackBox == null || !stackBox.hasSize) return;
+    final rects = <RouterMenu, ({double top, double height})>{};
+    for (final entry in _sidebarTileKeys.entries) {
+      final tileContext = entry.value.currentContext;
+      if (tileContext == null) continue;
+      final box = tileContext.findRenderObject() as RenderBox?;
+      if (box == null || !box.hasSize) continue;
+      final offset = box.localToGlobal(Offset.zero, ancestor: stackBox);
+      rects[entry.key] = (top: offset.dy, height: box.size.height);
+    }
+    _sidebarTileKeys.removeWhere((menu, _) => !rects.containsKey(menu));
+
+    final active = routerFacade.activeMenu;
+    final rect = rects[active];
+    final targetWidth = rect?.height ?? 0;
+    if (rect == null || targetWidth <= 0) {
+      if (_sidebarIndicatorMenu == null && _sidebarPillToHeight == 0) {
+        return;
+      }
+      setState(() {
+        _sidebarIndicatorMenu = null;
+        _sidebarPillFromTop = 0;
+        _sidebarPillFromHeight = 0;
+        _sidebarPillToTop = 0;
+        _sidebarPillToHeight = 0;
+        _sidebarIndicatorReady = false;
+        _sidebarIndicatorController.stop();
+        _sidebarIndicatorController.value = 0;
+      });
+      return;
+    }
+
+    final targetLeft = rect.top;
+    if (_sidebarIndicatorMenu != active) {
+      final current = _currentSidebarIndicator();
+      final canAnimate =
+          _sidebarIndicatorReady && !syncOnly && current.height > 0;
+      setState(() {
+        _sidebarIndicatorMenu = active;
+        if (canAnimate) {
+          _sidebarPillFromTop = current.top;
+          _sidebarPillFromHeight = current.height;
+          _sidebarPillToTop = targetLeft;
+          _sidebarPillToHeight = targetWidth;
+          _sidebarIndicatorController.forward(from: 0);
+        } else {
+          _sidebarPillFromTop = _sidebarPillToTop = targetLeft;
+          _sidebarPillFromHeight = _sidebarPillToHeight = targetWidth;
+          _sidebarIndicatorReady = true;
+          _sidebarIndicatorController.stop();
+          _sidebarIndicatorController.value = 0;
+        }
+      });
+      return;
+    }
+
+    if (_sidebarIndicatorController.isAnimating) return;
+    final current = _currentSidebarIndicator();
+    final needsSync =
+        !_sidebarIndicatorReady ||
+        current.top != targetLeft ||
+        current.height != targetWidth;
+    if (needsSync) {
+      setState(() {
+        _sidebarPillFromTop = _sidebarPillToTop = targetLeft;
+        _sidebarPillFromHeight = _sidebarPillToHeight = targetWidth;
+        _sidebarIndicatorReady = true;
+        _sidebarIndicatorController.value = 0;
+      });
+    }
+  }
+
+  ({double top, double height}) _currentSidebarIndicator() {
+    final progress = FoxyTheme.motionCurve.transform(
+      _sidebarIndicatorController.value,
+    );
+    return (
+      top:
+          _sidebarPillFromTop +
+          (_sidebarPillToTop - _sidebarPillFromTop) * progress,
+      height:
+          _sidebarPillFromHeight +
+          (_sidebarPillToHeight - _sidebarPillFromHeight) * progress,
     );
   }
 
@@ -528,6 +713,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
         ? featureName
         : menu.title;
     return _SidebarTile(
+      key: _sidebarTileKeys.putIfAbsent(menu, () => GlobalKey()),
       menu: menu,
       label: label,
       active: active == menu,
@@ -736,6 +922,7 @@ class _SidebarTile extends StatefulWidget {
   final VoidCallback onPressed;
 
   const _SidebarTile({
+    super.key,
     required this.menu,
     required this.label,
     required this.active,
@@ -757,11 +944,9 @@ class _SidebarTileState extends State<_SidebarTile> {
     final active = widget.active;
     final expanded = widget.expanded;
     final hoverBackground = colors.accent;
-    final backgroundColor = active
-        ? colors.primary.withValues(alpha: FoxyTheme.alphaSubtle)
-        : _hovered
+    final backgroundColor = !active && _hovered
         ? hoverBackground
-        : hoverBackground.withValues(alpha: 0);
+        : FoxyTheme.transparent;
     final foregroundColor = active
         ? colors.primary
         : _hovered
@@ -771,86 +956,67 @@ class _SidebarTileState extends State<_SidebarTile> {
     final tile = SizedBox(
       width: double.infinity,
       height: FoxyTheme.buttonSizeLg,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          if (active)
-            Positioned(
-              left: 0,
-              child: Container(
-                width: 3,
-                height: 18,
-                decoration: BoxDecoration(
-                  color: colors.primary,
-                  borderRadius: const BorderRadius.horizontal(
-                    right: Radius.circular(FoxyTheme.radiusSm),
-                  ),
-                ),
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: Semantics(
+          button: true,
+          selected: active,
+          label: widget.label,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onPressed,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: FoxyTheme.spacingMd,
               ),
-            ),
-          MouseRegion(
-            cursor: SystemMouseCursors.click,
-            onEnter: (_) => setState(() => _hovered = true),
-            onExit: (_) => setState(() => _hovered = false),
-            child: Semantics(
-              button: true,
-              selected: active,
-              label: widget.label,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: widget.onPressed,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: FoxyTheme.spacingMd,
-                  ),
-                  child: Container(
-                    height: FoxyTheme.buttonSizeLg,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: FoxyTheme.spacingMd,
+              child: Container(
+                height: FoxyTheme.buttonSizeLg,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: FoxyTheme.spacingMd,
+                ),
+                decoration: BoxDecoration(
+                  color: backgroundColor,
+                  borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      widget.menu.icon,
+                      size: FoxyTheme.iconSizeMd,
+                      color: foregroundColor,
+                      semanticLabel: expanded ? null : widget.label,
                     ),
-                    decoration: BoxDecoration(
-                      color: backgroundColor,
-                      borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          widget.menu.icon,
-                          size: FoxyTheme.iconSizeMd,
-                          color: foregroundColor,
-                          semanticLabel: expanded ? null : widget.label,
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                          left: FoxyTheme.spacingSm,
                         ),
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.only(
-                              left: FoxyTheme.spacingSm,
-                            ),
-                            child: AnimatedOpacity(
-                              opacity: expanded ? 1 : 0,
-                              duration: FoxyTheme.motionFast,
-                              child: widget.showText
-                                  ? Text(
-                                      widget.label,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: FoxyTheme.fontSizeBody,
-                                        fontWeight: FoxyTheme.fontWeightMedium,
-                                        color: foregroundColor,
-                                      ),
-                                    )
-                                  : const SizedBox(),
-                            ),
-                          ),
+                        child: AnimatedOpacity(
+                          opacity: expanded ? 1 : 0,
+                          duration: FoxyTheme.motionFast,
+                          child: widget.showText
+                              ? Text(
+                                  widget.label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: FoxyTheme.fontSizeBody,
+                                    fontWeight: FoxyTheme.fontWeightMedium,
+                                    color: foregroundColor,
+                                  ),
+                                )
+                              : const SizedBox(),
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ),
             ),
           ),
-        ],
+        ),
       ),
     );
 
