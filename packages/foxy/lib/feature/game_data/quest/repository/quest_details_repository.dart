@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'quest_details_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(linkKey: ['id'])
 class QuestDetailsRepository
     with RepositoryMixin, _QuestDetailsRepositoryMixin {
   Future<QuestDetailsEntity> createQuestDetails([int? id]) async {

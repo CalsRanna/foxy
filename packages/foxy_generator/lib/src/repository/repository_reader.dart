@@ -168,9 +168,6 @@ final class RepositoryReader {
       }
       declaredLinkKeys.addAll(list.map((value) => value.toStringValue()!));
     }
-    final queryLayerEnabled =
-        listViewModelPresent || declaredLinkKeys.isNotEmpty;
-
     final keyFields = <RepositoryKeyFieldModel>[];
     final briefProjectionColumns = <String>[];
     // Filter name → physical column name of the entity field with the same
@@ -238,6 +235,11 @@ final class RepositoryReader {
       }
       linkKeyFields.add(matched);
     }
+    // A one-to-one child uses the parent ID as its entire key. Keep its
+    // scalar CRUD methods, without generating child-list queries.
+    final queryLayerEnabled =
+        listViewModelPresent ||
+        (linkKeyFields.isNotEmpty && keyFields.length > 1);
     if (queryLayerEnabled) {
       final briefAnnotations = _briefEntityChecker
           .annotationsOf(entityElement)
@@ -397,6 +399,13 @@ final class RepositoryReader {
     final autoIncrementKey = annotation.peek('autoIncrementKey')?.stringValue;
     String? resolvedAutoIncrementKey;
     if (autoIncrementKey != null && autoIncrementKey.isNotEmpty) {
+      if (declaredLinkKeys.contains(autoIncrementKey)) {
+        _fail(
+          '$repositoryClassName cannot reallocate a parent linkKey.',
+          element,
+          'Remove autoIncrementKey or select a non-link sequence field.',
+        );
+      }
       final matched = keyFields.where(
         (field) => field.dartName == autoIncrementKey,
       );

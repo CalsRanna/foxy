@@ -33,7 +33,8 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final hasSql = _result != null && !_result!.isEmpty;
+    final hasSql =
+        _result != null && !_result!.isEmpty && _result!.skippedCount == 0;
 
     return FoxyDialog(
       title: '导出 SQL',
@@ -129,7 +130,10 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
 
   Future<void> _regenerateSql() async {
     final token = ++_generationToken;
-    setState(() => _generating = true);
+    setState(() {
+      _generating = true;
+      _result = null;
+    });
     try {
       final useCase = GetIt.instance.get<ExportActivitySqlUseCase>();
       final result = await useCase.execute(

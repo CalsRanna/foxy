@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'creature_template_movement_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(linkKey: ['creatureId'])
 class CreatureTemplateMovementRepository
     with RepositoryMixin, _CreatureTemplateMovementRepositoryMixin {
   Future<CreatureTemplateMovementEntity> createCreatureTemplateMovement([

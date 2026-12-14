@@ -146,6 +146,10 @@ mixin _QuestOfferRewardLinkedDetailViewModelMixin on FieldControllerMixin {
       if (linkToken != _linkToken || linkKey.value != linkSnapshot) {
         return;
       }
+      if (originalKey == null && error is DuplicateKeyException) {
+        await _refresh();
+        if (linkToken != _linkToken || isDisposed) rethrow;
+      }
       errorMessage.value = FoxyExceptions.message(error);
       rethrow;
     } finally {

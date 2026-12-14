@@ -28,7 +28,7 @@ void main() {
       );
       expect(driver.sqlLog, contains(contains('create table if not exists')));
       // All migrations run and are recorded in foxy.migrations.
-      expect(driver.appliedMigrations, hasLength(19));
+      expect(driver.appliedMigrations, hasLength(20));
       expect(
         driver.appliedMigrations,
         containsAll([
@@ -48,6 +48,7 @@ void main() {
           'migration_202611300004',
           'migration_202611300005',
           'migration_202612030000',
+          'migration_202612140000',
         ]),
       );
       // With an empty information_schema driver, 202607190000 takes the
@@ -59,7 +60,10 @@ void main() {
       );
       expect(
         driver.sqlLog.where((sql) => sql.contains('alter table')).toList(),
-        ['alter table foxy.activity_log add column details longtext null'],
+        [
+          'alter table foxy.activity_log add column details longtext null',
+          'alter table foxy.activity_log add column world_database varchar(64) collate utf8mb4_bin null',
+        ],
       );
       // Record order = create database → create table → migrations.
       final createDatabaseIndex = driver.sqlLog.indexWhere(
@@ -86,7 +90,7 @@ void main() {
           .length;
       // A second run produces no INSERTs (all skipped).
       expect(insertCountAfterSecondRun, insertCountAfterFirstRun);
-      expect(driver.appliedMigrations, hasLength(19));
+      expect(driver.appliedMigrations, hasLength(20));
     });
 
     test('Bootstrap converts existing non-utf8mb4 tables and completes the migrations', () async {
@@ -106,7 +110,7 @@ void main() {
       expect(converts.first, contains('`features`'));
       expect(converts.last, contains('`activity_log`'));
       // Existing legacy tables do not affect migration execution.
-      expect(driver.appliedMigrations, hasLength(19));
+      expect(driver.appliedMigrations, hasLength(20));
     });
 
     test('A failed migration leaves its version unrecorded and stops subsequent migrations', () async {

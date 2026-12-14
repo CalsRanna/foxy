@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'spell_enchant_proc_data_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(linkKey: ['entry'])
 class SpellEnchantProcDataRepository
     with RepositoryMixin, _SpellEnchantProcDataRepositoryMixin {
   Future<SpellEnchantProcDataEntity> createSpellEnchantProcData([

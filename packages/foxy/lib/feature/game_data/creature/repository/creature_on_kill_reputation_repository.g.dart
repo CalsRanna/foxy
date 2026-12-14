@@ -45,26 +45,9 @@ mixin _CreatureOnKillReputationRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = creatureOnKillReputation.copyWith(
-        creatureID: await nextMaxPlusOne(_table, '`creature_id`'),
+      throw DuplicateKeyException(
+        'duplicate key in creature_onkill_reputation',
       );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(retried.creatureID),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return retried.creatureID;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in creature_onkill_reputation',
-          );
-        }
-        rethrow;
-      }
     }
     return creatureOnKillReputation.creatureID;
   }

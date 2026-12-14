@@ -29,6 +29,7 @@ void main() {
     'migration_202608090000',
     'migration_202608090001',
     'migration_202608090002',
+    'migration_202612140000',
   ];
 
   setUpAll(() async {

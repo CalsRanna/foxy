@@ -39,24 +39,7 @@ mixin _SpellProcRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = spellProc.copyWith(
-        spellId: await nextMaxPlusOne(_table, '`SpellId`'),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(retried.spellId),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return retried.spellId;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException('duplicate key in spell_proc');
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in spell_proc');
     }
     return spellProc.spellId;
   }

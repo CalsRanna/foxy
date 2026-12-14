@@ -45,6 +45,7 @@ class DashboardReadViewModel {
   /// (matching the DB's id-desc order), so the dashboard's "Activity"
   /// module updates instantly without a reload.
   void _onActivityLogged(ActivityLogEntity log) {
+    if (log.worldDatabase != Database.instance.config?.database) return;
     final updated = [log, ...recentActivities.value];
     if (updated.length > 20) updated.removeRange(20, updated.length);
     recentActivities.value = updated;

@@ -145,7 +145,10 @@ final class ListActivityChangesTool extends AgentTool {
     final includeBeforeRow = (rawIncludeBeforeRow as bool?) ?? (logId != null);
 
     final hasDetailsColumn = table.findColumn('details') != null;
-    final where = <String>[];
+    final where = <String>[
+      if (table.findColumn('world_database') != null)
+        '`world_database` = DATABASE()',
+    ];
     final params = <Object?>[];
 
     if (logId != null) {

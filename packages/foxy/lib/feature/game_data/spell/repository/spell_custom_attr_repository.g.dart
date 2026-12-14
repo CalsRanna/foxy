@@ -41,24 +41,7 @@ mixin _SpellCustomAttrRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = spellCustomAttr.copyWith(
-        spellId: await nextMaxPlusOne(_table, '`spell_id`'),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(retried.spellId),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return retried.spellId;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException('duplicate key in spell_custom_attr');
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in spell_custom_attr');
     }
     return spellCustomAttr.spellId;
   }

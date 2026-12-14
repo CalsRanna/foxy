@@ -45,26 +45,9 @@ mixin _CreatureTemplateMovementRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = creatureTemplateMovement.copyWith(
-        creatureId: await nextMaxPlusOne(_table, '`CreatureId`'),
+      throw DuplicateKeyException(
+        'duplicate key in creature_template_movement',
       );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(retried.creatureId),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return retried.creatureId;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in creature_template_movement',
-          );
-        }
-        rethrow;
-      }
     }
     return creatureTemplateMovement.creatureId;
   }

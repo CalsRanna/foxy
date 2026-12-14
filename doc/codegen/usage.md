@@ -111,7 +111,7 @@ class CreatureTemplateDetailViewModel
 
 ### 形态 2:子表 Repository(linkKey)
 
-详情页的每个 Tab 对应一个子表仓库,`linkKey` 声明后生成「按关联键查子集合」的查询层:
+一对多子表的复合主键包含父级关联键。通过 `linkKey` 声明后，生成器会按关联键查询子集合。
 
 ```dart
 @FoxyRepository(linkKey: ['entry'])   // entity 推导；linkKey 必须显式
@@ -151,7 +151,7 @@ class CreatureTemplateAddonLinkedDetailViewModel
     with FieldControllerMixin, _CreatureTemplateAddonLinkedDetailViewModelMixin {}
 ```
 
-要求实体**恰好一个物理 Key(关联键即主键)**;`_refresh` 用 get-or-create(无记录时用 `create*` 预建默认行)。
+实体的唯一主键由父记录决定。仓储必须显式标记关联键，例如 `@FoxyRepository(linkKey: ['entry'])`。生成器保留单行读写方法，重复新增时抛出 `DuplicateKeyException`。关联键不能同时声明为 `autoIncrementKey`。没有记录时，`_refresh` 调用手写的 `create*` 预建默认行。
 
 ### 形态 5:复合键子表(手写,不走生成)
 

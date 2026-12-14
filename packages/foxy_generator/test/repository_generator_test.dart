@@ -6,6 +6,56 @@ import 'package:test/test.dart';
 import 'generator_test_support.dart';
 
 void main() {
+  test('The sequence field cannot also be a parent key', () async {
+    final logs = <String>[];
+    await testBuilder(
+      foxyRepositoryBuilder(BuilderOptions.empty),
+      {
+        repositoryAnnotationAsset: repositoryAnnotationSource,
+        entityAnnotationAsset: entityAnnotationSource,
+        entityAsset: scalarEntitySource,
+        repositoryAsset: scalarRepositorySource.replaceFirst(
+          'entity: SampleEntity',
+          "entity: SampleEntity, linkKey: ['id'], autoIncrementKey: 'id'",
+        ),
+      },
+      outputs: {},
+      onLog: (record) => logs.add(record.toString()),
+    );
+    expect(
+      logs.any((log) => log.contains('cannot reallocate a parent linkKey')),
+      isTrue,
+    );
+  });
+
+  test(
+    'A scalar parent key cannot be reassigned on duplicate insert',
+    () async {
+      await testBuilder(
+        foxyRepositoryBuilder(BuilderOptions.empty),
+        {
+          repositoryAnnotationAsset: repositoryAnnotationSource,
+          entityAnnotationAsset: entityAnnotationSource,
+          entityAsset: scalarEntitySource,
+          repositoryAsset: scalarRepositorySource.replaceFirst(
+            'entity: SampleEntity',
+            "entity: SampleEntity, linkKey: ['id']",
+          ),
+        },
+        outputs: {
+          'foxy|lib/repository/sample_repository.foxy_repository.g.part':
+              decodedMatches(
+                allOf(
+                  contains('throw DuplicateKeyException('),
+                  isNot(contains('nextMaxPlusOne')),
+                  isNot(contains('getBriefSamples')),
+                ),
+              ),
+        },
+      );
+    },
+  );
+
   test('FoxyRepository generates public CRUD and uses the physical scalar key to locate rows', () async {
     await testBuilder(
       foxyRepositoryBuilder(BuilderOptions.empty),

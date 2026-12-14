@@ -117,6 +117,7 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
         activity.module;
     final parts = <String>[
       moduleLabel,
+      activity.worldDatabase ?? '来源世界库未知',
       ActivityLogPresentation.timestamp(activity.createdAt),
       if (fieldCount > 0)
         '$fieldCount 个字段'

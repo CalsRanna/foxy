@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'spell_custom_attr_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(linkKey: ['spellId'])
 class SpellCustomAttrRepository
     with RepositoryMixin, _SpellCustomAttrRepositoryMixin {
   Future<void> copySpellCustomAttr(int key) async {

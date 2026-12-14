@@ -106,7 +106,6 @@ class _FakeExportActivitySqlUseCase extends ExportActivitySqlUseCase {
       logs,
       options: options,
       exportedAt: exportedAt,
-      fetchRow: (_, _) async => null,
     );
   }
 }

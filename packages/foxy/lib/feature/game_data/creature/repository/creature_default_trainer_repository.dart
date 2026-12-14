@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'creature_default_trainer_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(linkKey: ['creatureId'])
 class CreatureDefaultTrainerRepository
     with RepositoryMixin, _CreatureDefaultTrainerRepositoryMixin {
   static const primaryKeyColumns = {'CreatureId'};

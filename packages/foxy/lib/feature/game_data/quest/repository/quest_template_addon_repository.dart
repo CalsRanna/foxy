@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'quest_template_addon_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(linkKey: ['id'])
 class QuestTemplateAddonRepository
     with RepositoryMixin, _QuestTemplateAddonRepositoryMixin {
   Future<int> copyQuestTemplateAddon(int key) async {

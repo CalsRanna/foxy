@@ -1,11 +1,5 @@
 import 'package:collection/collection.dart';
 import 'package:foxy_core/foxy_core.dart';
-import 'package:laconic/laconic.dart';
-
-typedef ActivityRowFetcher = Future<Map<String, Object?>?> Function(
-  String table,
-  Map<String, Object?> key,
-);
 
 /// Converts [ActivityLogEntity] entries into MySQL patch statements ordered
 /// chronologically so repeated edits to the same row replay deterministically.
@@ -15,7 +9,6 @@ abstract final class ActivitySqlExporter {
 
   static Future<ActivitySqlExportResult> export(
     Iterable<ActivityLogEntity> logs, {
-    required ActivityRowFetcher fetchRow,
     ActivitySqlExportOptions options = const ActivitySqlExportOptions(),
     DateTime? exportedAt,
   }) async {
@@ -39,20 +32,16 @@ abstract final class ActivitySqlExporter {
         if (options.excludeDbc && isDbcTable(row.table)) {
           continue;
         }
-        final generated = await _formatRowStatements(
+        final generated = _formatRowStatements(
           row,
-          fetchRow: fetchRow,
           idempotent: options.idempotent,
         );
         if (generated == null) {
           skippedCount++;
           final keyDesc = _formatKeySummary(row.afterKey ?? row.beforeKey);
-          warnings.add(
-            'Skipped ${row.table} ($keyDesc): row no longer exists in database',
-          );
-          logStatements.add(
-            '-- Skipped: row no longer exists in ${row.table} ($keyDesc)',
-          );
+          final warning = '已跳过 ${row.table} ($keyDesc)，缺少新增时的快照，无法还原原始数据';
+          warnings.add(warning);
+          logStatements.add('-- $warning');
           continue;
         }
         if (generated.isEmpty) continue;
@@ -151,20 +140,19 @@ abstract final class ActivitySqlExporter {
     return key.entries.map((e) => '${e.key}=${e.value}').join(', ');
   }
 
-  static Future<List<String>?> _formatRowStatements(
+  static List<String>? _formatRowStatements(
     ActivityRowChange row, {
-    required ActivityRowFetcher fetchRow,
     required bool idempotent,
-  }) async {
+  }) {
     final tableSql = quoteTable(row.table);
     final beforeKey = row.beforeKey;
     final afterKey = row.afterKey;
 
     if (beforeKey == null && afterKey != null) {
-      final current = await fetchRow(row.table, afterKey);
-      if (current == null || current.isEmpty) return null;
-      final columns = current.keys.map(quoteColumn).join(', ');
-      final values = current.values.map(formatSqlLiteral).join(', ');
+      final snapshot = row.afterRow;
+      if (snapshot == null || snapshot.isEmpty) return null;
+      final columns = snapshot.keys.map(quoteColumn).join(', ');
+      final values = snapshot.values.map(formatSqlLiteral).join(', ');
       return [
         if (idempotent)
           'DELETE FROM $tableSql WHERE ${_formatWhere(afterKey)};',
@@ -250,39 +238,25 @@ final class ActivitySqlExportResult {
   bool get isEmpty => statementCount == 0;
 }
 
-/// Exports selected activity logs against the active MySQL database.
+/// Exports captured data only, without looking up the current row.
 class ExportActivitySqlUseCase {
-  final Laconic? _laconic;
-
-  const ExportActivitySqlUseCase({this._laconic});
-
-  Laconic get _database => _laconic ?? Database.instance.laconic;
+  const ExportActivitySqlUseCase();
 
   Future<ActivitySqlExportResult> execute(
     Iterable<ActivityLogEntity> logs, {
     ActivitySqlExportOptions options = const ActivitySqlExportOptions(),
     DateTime? exportedAt,
-  }) {
+  }) async {
+    final world = Database.instance.config?.database;
+    if (logs.any(
+      (log) => log.worldDatabase != null && log.worldDatabase != world,
+    )) {
+      throw const ActivityDatabaseException('cannot export a different world');
+    }
     return ActivitySqlExporter.export(
       logs,
-      fetchRow: _fetchRow,
       options: options,
       exportedAt: exportedAt,
     );
-  }
-
-  Future<Map<String, Object?>?> _fetchRow(
-    String table,
-    Map<String, Object?> key,
-  ) async {
-    final tableSql = ActivitySqlExporter.quoteTable(table);
-    final where = key.keys
-        .map((column) => '${ActivitySqlExporter.quoteColumn(column)} <=> ?')
-        .join(' and ');
-    final rows = await _database.select(
-      'select * from $tableSql where $where limit 1',
-      key.values.toList(),
-    );
-    return rows.firstOrNull?.toMap();
   }
 }

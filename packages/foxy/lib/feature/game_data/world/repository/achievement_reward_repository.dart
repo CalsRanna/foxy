@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'achievement_reward_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(linkKey: ['id'])
 class AchievementRewardRepository
     with RepositoryMixin, _AchievementRewardRepositoryMixin {
   Future<AchievementRewardEntity> createAchievementReward([int? id]) async {

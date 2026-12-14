@@ -1,6 +1,7 @@
 import 'package:foxy_core/src/activity/activity_action_type.dart';
 import 'package:foxy_core/src/activity/activity_log_details.dart';
 import 'package:foxy_core/src/activity/activity_log_entity.dart';
+import 'package:foxy_core/src/database/database.dart';
 import 'package:foxy_core/src/database/database_transaction.dart';
 import 'package:foxy_core/src/event/event_bus.dart';
 import 'package:foxy_core/src/logging/logger_util.dart';
@@ -19,20 +20,33 @@ class EntityWrittenEvent {
   static Future<T> capture<T>(
     Future<T> Function() action, {
     Map<String, Object?>? sourceKey,
-  }) => ActivityLogCapture.run(action, sourceKey: sourceKey);
+  }) => ActivityLogCapture.run(
+    action,
+    sourceKey: sourceKey,
+    worldDatabase: Database.instance.config?.database,
+  );
 
   static void dispatch(
     ActivityLogEntity log,
     void Function(ActivityLogEntity) deliver,
   ) {
     final capture = ActivityLogCapture.current;
+    final world =
+        log.worldDatabase ??
+        capture?.worldDatabase ??
+        Database.instance.config?.database;
     DatabaseTransaction.afterCommit(() {
       try {
         if (log.actionType == ActivityActionType.update &&
             capture?.isUnchanged == true) {
           return;
         }
-        deliver(log.copyWith(details: log.details ?? capture?.details));
+        deliver(
+          log.copyWith(
+            worldDatabase: world,
+            details: log.details ?? capture?.details,
+          ),
+        );
       } catch (error) {
         LoggerUtil.instance.e('Failed to publish activity log', error: error);
       }

@@ -18,16 +18,24 @@ class RollbackActivityLogUseCase {
   Laconic get _database => _laconic ?? Database.instance.laconic;
 
   Future<void> execute(ActivityLogEntity activity) async {
+    if (activity.worldDatabase == null || activity.worldDatabase!.isEmpty) {
+      throw const ActivityDatabaseException('missing activity world database');
+    }
     final eligibility = checkEligibility(activity);
     if (!eligibility.canRollback) {
       throw ValidationException('activity log cannot be rolled back');
     }
 
     final rows = activity.details!.rows;
+    final database = _database;
     await EntityWrittenEvent.capture(() async {
-      await DatabaseTransaction(_database).execute(() async {
+      await DatabaseTransaction(database).execute(() async {
+        final world = await database.select('select database() as world_db');
+        if (world.single['world_db'] != activity.worldDatabase) {
+          throw const ActivityDatabaseException('different world database');
+        }
         for (final row in rows.reversed) {
-          await _revertRow(row);
+          await _revertRow(database, row);
         }
       });
 
@@ -39,6 +47,7 @@ class RollbackActivityLogUseCase {
         EntityWrittenEvent.publish(
           _bus,
           ActivityLogEntity(
+            worldDatabase: activity.worldDatabase,
             module: activity.module,
             actionType: _inverseActionType(activity.actionType),
             entityName: '撤销 $suffix',
@@ -59,7 +68,7 @@ class RollbackActivityLogUseCase {
         ActivityActionType.update => ActivityActionType.update,
       };
 
-  Future<void> _revertDelete(ActivityRowChange row) async {
+  Future<void> _revertDelete(Laconic database, ActivityRowChange row) async {
     final beforeKey = row.beforeKey!;
     final snapshot = row.beforeRow;
     if (snapshot == null || snapshot.isEmpty) {
@@ -71,13 +80,13 @@ class RollbackActivityLogUseCase {
     final values = snapshot.values.toList();
 
     await ActivityRowWrite.capture(
-      _database,
+      database,
       row.table,
       beforeKey: null,
       afterKey: beforeKey,
       write: () async {
         try {
-          await _database.statement(
+          await database.statement(
             'insert into $tableSql (${columns.join(', ')}) '
             'values ($placeholders)',
             values,
@@ -93,7 +102,7 @@ class RollbackActivityLogUseCase {
     );
   }
 
-  Future<void> _revertInsert(ActivityRowChange row) async {
+  Future<void> _revertInsert(Laconic database, ActivityRowChange row) async {
     final afterKey = row.afterKey!;
     final tableSql = ActivitySqlExporter.quoteTable(row.table);
     final where = afterKey.keys
@@ -102,11 +111,12 @@ class RollbackActivityLogUseCase {
     final params = afterKey.values.toList();
 
     final deleted = await ActivityRowWrite.capture<int>(
-      _database,
+      database,
       row.table,
       beforeKey: afterKey,
       afterKey: null,
-      write: () => _database.affectingStatement(
+      validateBefore: (current) => _verifyCurrent(row, current),
+      write: () => database.affectingStatement(
         'delete from $tableSql where $where',
         params,
       ),
@@ -116,25 +126,25 @@ class RollbackActivityLogUseCase {
     }
   }
 
-  Future<void> _revertRow(ActivityRowChange row) async {
+  Future<void> _revertRow(Laconic database, ActivityRowChange row) async {
     final beforeKey = row.beforeKey;
     final afterKey = row.afterKey;
     if (beforeKey == null && afterKey != null) {
-      await _revertInsert(row);
+      await _revertInsert(database, row);
       return;
     }
     if (beforeKey != null && afterKey == null) {
-      await _revertDelete(row);
+      await _revertDelete(database, row);
       return;
     }
     if (beforeKey != null && afterKey != null) {
-      await _revertUpdate(row);
+      await _revertUpdate(database, row);
       return;
     }
     throw ValidationException('invalid activity row change');
   }
 
-  Future<void> _revertUpdate(ActivityRowChange row) async {
+  Future<void> _revertUpdate(Laconic database, ActivityRowChange row) async {
     final beforeKey = row.beforeKey!;
     final afterKey = row.afterKey!;
     final revertValues = <String, Object?>{
@@ -163,14 +173,15 @@ class RollbackActivityLogUseCase {
     final params = [...revertValues.values, ...afterKey.values];
 
     final updated = await ActivityRowWrite.capture<int>(
-      _database,
+      database,
       row.table,
       beforeKey: afterKey,
       afterKey: beforeKey,
       columns: revertValues.keys,
+      validateBefore: (current) => _verifyCurrent(row, current),
       write: () async {
         try {
-          return await _database.affectingStatement(
+          return await database.affectingStatement(
             'update $tableSql set $setClause where $whereClause',
             params,
           );
@@ -187,16 +198,51 @@ class RollbackActivityLogUseCase {
     }
   }
 
+  // Called while ActivityRowWrite holds the row lock. Deleting a creation
+  // affects the entire row. Undoing an update only touches its changed fields.
+  void _verifyCurrent(ActivityRowChange row, Map<String, Object?>? current) {
+    if (current == null) {
+      throw const RecordNotFoundException('rollback target unavailable');
+    }
+    final actual = current.map(
+      (key, value) => MapEntry(key.toLowerCase(), value),
+    );
+    final expected = row.beforeKey == null
+        ? row.afterRow!
+        : <String, Object?>{
+            ...row.afterKey!,
+            for (final field in row.changes.entries)
+              field.key: field.value.after,
+          };
+    if ((row.beforeKey == null && current.length != expected.length) ||
+        expected.entries.any((field) {
+          final key = field.key.toLowerCase();
+          return !actual.containsKey(key) ||
+              !_equality.equals(actual[key], field.value);
+        })) {
+      throw ActivityConflictException('changed rollback target: ${row.table}');
+    }
+  }
+
   static RollbackEligibility checkEligibility(ActivityLogEntity activity) {
     final rows = activity.details?.rows ?? const <ActivityRowChange>[];
     if (rows.isEmpty) {
       return const RollbackEligibility.ineligible('该条动态未记录变更明细，无法撤销');
     }
+    if (activity.worldDatabase == null || activity.worldDatabase!.isEmpty) {
+      return const RollbackEligibility.ineligible('历史动态未记录来源世界库，无法撤销');
+    }
     for (final row in rows) {
       final beforeKey = row.beforeKey;
       final afterKey = row.afterKey;
-      if (beforeKey == null && afterKey == null) {
+      if ((beforeKey == null && afterKey == null) ||
+          beforeKey?.isEmpty == true ||
+          afterKey?.isEmpty == true) {
         return const RollbackEligibility.ineligible('该条动态缺少主键信息，无法撤销');
+      }
+      if (beforeKey == null &&
+          (row.afterRow == null || row.afterRow!.isEmpty)) {
+        return const RollbackEligibility.ineligible('该条动态缺少新增时的快照，无法安全撤销');
       }
       if (beforeKey != null && afterKey == null) {
         if (row.beforeRow == null || row.beforeRow!.isEmpty) {

@@ -135,6 +135,7 @@ void main() {
         'update',
         'select',
         'insert',
+        'select',
         'commit',
       ]);
       final rows = events.single.details!.rows;
@@ -142,6 +143,14 @@ void main() {
       expect(rows.first.changes['Comment']!.after, 'changed');
       expect(rows.last.beforeKey, isNull);
       expect(rows.last.afterKey!['ElseGroup'], 2);
+      expect(rows.last.afterRow, newRecord.toJson());
+      expect(
+        ActivityLogDetails.fromJson(events.single.details!.toJson())
+            .rows
+            .last
+            .afterRow,
+        newRecord.toJson(),
+      );
     },
   );
 
@@ -222,6 +231,12 @@ final class _RecordingDriver implements DatabaseDriver {
   Future<void> statement(String sql, [List<Object?> params = const []]) async {
     expect(inTransaction, isTrue);
     expect(sql, startsWith('insert'));
+    after = const ConditionEntity(
+      sourceTypeOrReferenceId: 17,
+      conditionTypeOrReference: 8,
+      conditionValue1: 10,
+      elseGroup: 2,
+    ).toJson();
     operations.add('insert');
   }
 

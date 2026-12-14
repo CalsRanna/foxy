@@ -4,6 +4,7 @@ import 'package:foxy_core/src/logging/logger_util.dart';
 
 class ActivityLogEntity {
   final int id;
+  final String? worldDatabase;
   final String module;
   final ActivityActionType actionType;
   final String entityName;
@@ -12,6 +13,7 @@ class ActivityLogEntity {
 
   const ActivityLogEntity({
     this.id = 0,
+    this.worldDatabase,
     required this.module,
     required this.actionType,
     required this.entityName,
@@ -22,6 +24,7 @@ class ActivityLogEntity {
   factory ActivityLogEntity.fromJson(Map<String, dynamic> json) {
     return ActivityLogEntity(
       id: json['id'] as int,
+      worldDatabase: json['world_database'] as String?,
       module: json['module'] as String,
       actionType: ActivityActionType.fromString(json['action_type'] as String),
       entityName: (json['entity_name'] as String?) ?? '',
@@ -35,6 +38,7 @@ class ActivityLogEntity {
 
   ActivityLogEntity copyWith({
     int? id,
+    String? worldDatabase,
     String? module,
     ActivityActionType? actionType,
     String? entityName,
@@ -43,6 +47,7 @@ class ActivityLogEntity {
   }) {
     return ActivityLogEntity(
       id: id ?? this.id,
+      worldDatabase: worldDatabase ?? this.worldDatabase,
       module: module ?? this.module,
       actionType: actionType ?? this.actionType,
       entityName: entityName ?? this.entityName,
@@ -53,6 +58,7 @@ class ActivityLogEntity {
 
   Map<String, dynamic> toJson() {
     return {
+      if (worldDatabase != null) 'world_database': worldDatabase,
       'module': module,
       'action_type': actionType.name,
       'entity_name': entityName,

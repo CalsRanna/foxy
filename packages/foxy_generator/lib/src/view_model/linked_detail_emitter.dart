@@ -180,6 +180,12 @@ final class LinkedDetailEmitter {
       )
       ..writeln('        return;')
       ..writeln('      }')
+      ..writeln(
+        '      if (originalKey == null && error is DuplicateKeyException) {',
+      )
+      ..writeln('        await _refresh();')
+      ..writeln('        if (linkToken != _linkToken || isDisposed) rethrow;')
+      ..writeln('      }')
       ..writeln('      errorMessage.value = FoxyExceptions.message(error);')
       ..writeln('      rethrow;')
       ..writeln('    } finally {')
