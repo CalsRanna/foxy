@@ -16,10 +16,20 @@ class ConditionEntity with _ConditionEntityMixin {
   final int sourceTypeOrReferenceId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.conditional(
+    '来源分组',
+    dependsOn: ['sourceTypeOrReferenceId'],
+    branches: ConditionAgentFieldSemantics.sourceGroup,
+  )
   @FoxyFullField('SourceGroup', key: true)
   final int sourceGroup;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.conditional(
+    '来源条目',
+    dependsOn: ['sourceTypeOrReferenceId', 'sourceId', 'sourceEntry'],
+    branches: ConditionAgentFieldSemantics.sourceEntry,
+  )
   @FoxyFullField('SourceEntry', key: true)
   final int sourceEntry;
 

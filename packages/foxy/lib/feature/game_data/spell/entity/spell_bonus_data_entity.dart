@@ -8,6 +8,7 @@ part 'spell_bonus_data_entity.g.dart';
 @FoxyFullEntity()
 class SpellBonusDataEntity with _SpellBonusDataEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('entry', key: true)
   final int entry;
 

@@ -1,5 +1,6 @@
 import 'package:build/build.dart';
 import 'package:foxy_generator/src/catalog/feature_catalog_generator.dart';
+import 'package:foxy_generator/src/catalog/route_registry_generator.dart';
 import 'package:foxy_generator/src/entity/entity_generator.dart';
 import 'package:foxy_generator/src/repository/repository_filter_generator.dart';
 import 'package:foxy_generator/src/repository/repository_generator.dart';
@@ -35,6 +36,15 @@ Builder foxyRepositoryBuilder(BuilderOptions options) {
     [const FoxyRepositoryFilterGenerator(), const FoxyRepositoryGenerator()],
     'foxy_repository',
     writeDescriptions: false,
+  );
+}
+
+/// Generates `RouteRegistry` mapping physical tables and primary keys
+/// to Foxy routes and menus from entities, repositories, and pages.
+Builder foxyRoutesBuilder(BuilderOptions options) {
+  return LibraryBuilder(
+    const FoxyRouteRegistryGenerator(),
+    generatedExtension: '.routes.g.dart',
   );
 }
 

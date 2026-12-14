@@ -11,10 +11,20 @@ part 'spell_linked_spell_entity.g.dart';
 @FoxyFullEntity()
 class SpellLinkedSpellEntity with _SpellLinkedSpellEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '触发法术（负数表示移除时触发）',
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('spell_trigger', key: true)
   final int spellTrigger;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '效果法术（负数表示移除该法术）',
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('spell_effect', key: true)
   final int spellEffect;
 

@@ -63,6 +63,43 @@ abstract final class SmartScriptAgentFieldSemantics {
   static List<ColumnSemanticBranch> actionParam6(List<String> dependsOn) =>
       _actionParam(dependsOn.single, 6);
 
+  /// Positive `entryorguid` references a creature/gameobject template entry when
+  /// `source_type` is `0` (CREATURE) or `1` (GAMEOBJECT).
+  static List<ColumnSemanticBranch> entryOrGuid(List<String> dependsOn) {
+    final sourceTypeColumn = dependsOn[0];
+    final entryColumn = dependsOn[1];
+    return [
+      ColumnSemanticBranch(
+        label: 'CREATURE 模板脚本',
+        when: [
+          ColumnSemanticCondition.equals(sourceTypeColumn, 0),
+          ColumnSemanticCondition.greaterThan(entryColumn, 0),
+        ],
+        semantics: const ColumnSemantics.reference(
+          label: '所属生物模板',
+          reference: ColumnReference(
+            table: 'creature_template',
+            column: 'entry',
+          ),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: 'GAMEOBJECT 模板脚本',
+        when: [
+          ColumnSemanticCondition.equals(sourceTypeColumn, 1),
+          ColumnSemanticCondition.greaterThan(entryColumn, 0),
+        ],
+        semantics: const ColumnSemantics.reference(
+          label: '所属游戏对象模板',
+          reference: ColumnReference(
+            table: 'gameobject_template',
+            column: 'entry',
+          ),
+        ),
+      ),
+    ];
+  }
+
   static List<ColumnSemanticBranch> eventParam1(List<String> dependsOn) =>
       _eventParam(dependsOn.single, 1);
 

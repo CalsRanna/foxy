@@ -38,7 +38,7 @@ flowchart LR
 | 组件 | 建议落点 | 职责与复用关系 |
 | --- | --- | --- |
 | `ReferenceGraph` | `packages/foxy/lib/app/catalog/` 或 `feature/integrity/` | 消费 `packages/foxy/lib/feature/agent/semantics/agent_field_semantics.g.dart` 中的静态与条件引用边，按目标 `(table, column)` 构建只读反向索引，并补充 `conditions`、`smart_scripts` 与带符号外键（如 `game_event_creature.eventEntry`、`spell_group.spell_id`）的显式规则。 |
-| `EntityRouteResolver` | `packages/foxy/lib/app/router/` | 建立「物理表名 + 主键值 → `PageRouteInfo` + `RouterMenu`」映射，复用 `TableDisplayNames` 展示中文表名，统一服务 **Where Used 跳转**、**体检前往修复** 与 **博学者回复直达**。 |
+| `RouteResolver` | `packages/foxy/lib/app/router/` | 建立「物理表名 + 主键值 → `PageRouteInfo` + `RouterMenu`」映射，复用 `TableDisplayNames` 展示中文表名，统一服务 **Where Used 跳转**、**体检前往修复** 与 **博学者回复直达**。 |
 
 ### 2.2 核心能力
 
@@ -51,7 +51,7 @@ flowchart LR
    - 首批覆盖 9 类核心规则：掉落物品缺失、商人物品/扩展价格缺失、任务关联断链、生物配置断链、刷新池/事件断链与成环、掉落组概率越界（> 100%）、引用掉落断链或嵌套成环、`item_template` 与 `dbc_item` 失步、世界库 ↔ 已导入 DBC 引用缺失。
    - 支持**增量体检模式**（仅扫描近期 `foxy.activity_log` 涉及的记录，避开原版库历史噪音），以及流式进度、中途取消和 Markdown / CSV 报告导出。
 3. **「博学者」与编辑界面双向打通**
-   - **回复实体可点击直达**：在 `foxy_markdown.dart` 与 `agent_message_widgets.dart` 中支持实体/模块引用链接，点击后通过 `EntityRouteResolver` 直接跳转至对应 Foxy 详情页。
+   - **回复实体可点击直达**：在 `foxy_markdown.dart` 与 `agent_message_widgets.dart` 中支持实体/模块引用链接，点击后通过 `RouteResolver` 直接跳转至对应 Foxy 详情页。
    - **详情页一键「问博学者」**：在生物、物品、任务、法术、SmartAI 等详情页提供快捷入口；点击后自动新建独立会话，并在输入框上方挂载「当前记录上下文」标签（携带当前表名、主键与关键字段摘要，可清除），等待用户补充问题后再发送。
 
 ### 2.3 断点补表组 A（世界刷新实例与副本入口闭环）

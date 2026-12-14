@@ -51,6 +51,229 @@ abstract final class ConditionAgentFieldSemantics {
     ),
   };
 
+  static const _lootSourceTables = <(int, String, String)>[
+    (1, '生物掉落', 'creature_loot_template'),
+    (2, '分解掉落', 'disenchant_loot_template'),
+    (3, '钓鱼掉落', 'fishing_loot_template'),
+    (4, '游戏对象掉落', 'gameobject_loot_template'),
+    (5, '物品掉落', 'item_loot_template'),
+    (6, '邮件掉落', 'mail_loot_template'),
+    (7, '研磨掉落', 'milling_loot_template'),
+    (8, '偷窃掉落', 'pickpocketing_loot_template'),
+    (9, '选矿掉落', 'prospecting_loot_template'),
+    (10, '引用掉落', 'reference_loot_template'),
+    (11, '剥皮掉落', 'skinning_loot_template'),
+    (12, '法术掉落', 'spell_loot_template'),
+  ];
+
+  static List<ColumnSemanticBranch> sourceEntry(List<String> dependsOn) {
+    final typeColumn = dependsOn[0];
+    final sourceIdColumn = dependsOn[1];
+    final entryColumn = dependsOn[2];
+    return [
+      for (final (type, label, _) in _lootSourceTables)
+        ColumnSemanticBranch(
+          label: label,
+          when: [ColumnSemanticCondition.equals(typeColumn, type)],
+          semantics: const ColumnSemantics.reference(
+            label: '来源掉落物品',
+            reference: ColumnReference(table: 'item_template', column: 'entry'),
+          ),
+        ),
+      ColumnSemanticBranch(
+        label: '法术隐式目标',
+        when: [ColumnSemanticCondition.equals(typeColumn, 13)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源法术',
+          reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: '对话菜单',
+        when: [ColumnSemanticCondition.equals(typeColumn, 14)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源 NPC 文本',
+          reference: ColumnReference(table: 'npc_text', column: 'ID'),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: '生物载具',
+        when: [ColumnSemanticCondition.equals(typeColumn, 16)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源载具生物',
+          reference: ColumnReference(
+            table: 'creature_template',
+            column: 'entry',
+          ),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: '法术',
+        when: [ColumnSemanticCondition.equals(typeColumn, 17)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源法术',
+          reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: '法术点击',
+        when: [ColumnSemanticCondition.equals(typeColumn, 18)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源法术',
+          reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: '任务可用',
+        when: [ColumnSemanticCondition.equals(typeColumn, 19)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源任务',
+          reference: ColumnReference(table: 'quest_template', column: 'ID'),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: '载具法术',
+        when: [ColumnSemanticCondition.equals(typeColumn, 21)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源法术',
+          reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: '智能事件（生物）',
+        when: [
+          ColumnSemanticCondition.equals(typeColumn, 22),
+          ColumnSemanticCondition.equals(sourceIdColumn, 0),
+          ColumnSemanticCondition.greaterThan(entryColumn, 0),
+        ],
+        semantics: const ColumnSemantics.reference(
+          label: '来源生物模板',
+          reference: ColumnReference(
+            table: 'creature_template',
+            column: 'entry',
+          ),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: '智能事件（游戏对象）',
+        when: [
+          ColumnSemanticCondition.equals(typeColumn, 22),
+          ColumnSemanticCondition.equals(sourceIdColumn, 1),
+          ColumnSemanticCondition.greaterThan(entryColumn, 0),
+        ],
+        semantics: const ColumnSemantics.reference(
+          label: '来源游戏对象模板',
+          reference: ColumnReference(
+            table: 'gameobject_template',
+            column: 'entry',
+          ),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: 'NPC 商人',
+        when: [ColumnSemanticCondition.equals(typeColumn, 23)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源出售物品',
+          reference: ColumnReference(table: 'item_template', column: 'entry'),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: '法术触发',
+        when: [ColumnSemanticCondition.equals(typeColumn, 24)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源法术',
+          reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: '生物重生',
+        when: [ColumnSemanticCondition.equals(typeColumn, 29)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源生物',
+          reference: ColumnReference(
+            table: 'creature_template',
+            column: 'entry',
+          ),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: '对象可见性',
+        when: [ColumnSemanticCondition.equals(typeColumn, 30)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源游戏对象',
+          reference: ColumnReference(
+            table: 'gameobject_template',
+            column: 'entry',
+          ),
+        ),
+      ),
+    ];
+  }
+
+  static List<ColumnSemanticBranch> sourceGroup(List<String> dependsOn) {
+    final typeColumn = dependsOn.single;
+    return [
+      for (final (type, label, table) in _lootSourceTables)
+        ColumnSemanticBranch(
+          label: label,
+          when: [ColumnSemanticCondition.equals(typeColumn, type)],
+          semantics: ColumnSemantics.reference(
+            label: '来源$label模板',
+            reference: ColumnReference(table: table, column: 'Entry'),
+          ),
+        ),
+      ColumnSemanticBranch(
+        label: '对话菜单',
+        when: [ColumnSemanticCondition.equals(typeColumn, 14)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源对话菜单',
+          reference: ColumnReference(table: 'gossip_menu', column: 'MenuID'),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: '对话选项',
+        when: [ColumnSemanticCondition.equals(typeColumn, 15)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源对话菜单',
+          reference: ColumnReference(table: 'gossip_menu', column: 'MenuID'),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: '法术点击',
+        when: [ColumnSemanticCondition.equals(typeColumn, 18)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源生物',
+          reference: ColumnReference(
+            table: 'creature_template',
+            column: 'entry',
+          ),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: '载具法术',
+        when: [ColumnSemanticCondition.equals(typeColumn, 21)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源载具生物',
+          reference: ColumnReference(
+            table: 'creature_template',
+            column: 'entry',
+          ),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: 'NPC 商人',
+        when: [ColumnSemanticCondition.equals(typeColumn, 23)],
+        semantics: const ColumnSemantics.reference(
+          label: '来源商人生物',
+          reference: ColumnReference(
+            table: 'creature_template',
+            column: 'entry',
+          ),
+        ),
+      ),
+    ];
+  }
+
   static List<ColumnSemanticBranch> value1(List<String> dependsOn) =>
       _branches(dependsOn.single, (config) => config.value1);
 

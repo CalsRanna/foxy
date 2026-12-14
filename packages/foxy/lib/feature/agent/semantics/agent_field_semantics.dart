@@ -1,8 +1,10 @@
 import 'package:foxy/feature/game_data/item/semantics/item_agent_field_semantics.dart';
 import 'package:foxy/feature/game_data/loot/semantics/loot_agent_field_semantics.dart';
+import 'package:foxy/feature/game_data/quest/semantics/quest_agent_field_semantics.dart';
 import 'package:foxy/feature/game_data/rule/semantics/condition_agent_field_semantics.dart';
 import 'package:foxy/feature/game_data/rule/semantics/disable_agent_field_semantics.dart';
 import 'package:foxy/feature/game_data/rule/semantics/smart_script_agent_field_semantics.dart';
+import 'package:foxy/feature/game_data/spell/semantics/spell_group_agent_field_semantics.dart';
 import 'package:foxy/feature/game_data/world/semantics/game_object_agent_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 

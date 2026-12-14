@@ -4,6 +4,9 @@ targets:
       foxy_generator:foxy_entity:
         generate_for:
           - lib/**_entity.dart
+      foxy_generator:foxy_routes:
+        generate_for:
+          - lib/app/router/route_resolver.dart
       foxy_generator:foxy_feature_catalog:
         generate_for:
           - lib/app/catalog/foxy_feature_catalog.dart

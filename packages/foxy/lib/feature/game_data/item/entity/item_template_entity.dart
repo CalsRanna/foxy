@@ -46,6 +46,11 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('Material')
   final int material;
 
+  @FoxyFieldMeaning.reference(
+    '物品外观',
+    table: 'foxy.dbc_item_display_info',
+    column: 'ID',
+  )
   @FoxyFullField('displayid')
   final int displayId;
 
@@ -65,12 +70,23 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('bonding')
   final int bonding;
 
+  @FoxyFieldMeaning.reference('套装', table: 'foxy.dbc_item_set', column: 'ID')
   @FoxyFullField('itemset')
   final int itemset;
 
+  @FoxyFieldMeaning.reference(
+    '随机属性',
+    table: 'foxy.dbc_item_random_properties',
+    column: 'ID',
+  )
   @FoxyFullField('RandomProperty')
   final int randomProperty;
 
+  @FoxyFieldMeaning.reference(
+    '随机后缀',
+    table: 'foxy.dbc_item_random_suffix',
+    column: 'ID',
+  )
   @FoxyFullField('RandomSuffix')
   final int randomSuffix;
 
@@ -92,6 +108,11 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('stackable')
   final int stackable;
 
+  @FoxyFieldMeaning.reference(
+    '图腾类别',
+    table: 'foxy.dbc_totem_category',
+    column: 'ID',
+  )
   @FoxyFullField('TotemCategory')
   final int totemCategory;
 
@@ -104,15 +125,26 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('ContainerSlots')
   final int containerSlots;
 
+  @FoxyFieldMeaning.reference(
+    '物品限制类别',
+    table: 'foxy.dbc_item_limit_category',
+    column: 'ID',
+  )
   @FoxyFullField('ItemLimitCategory')
   final int itemLimitCategory;
 
+  @FoxyFieldMeaning.reference('触发任务', table: 'quest_template', column: 'ID')
   @FoxyFullField('startquest')
   final int startquest;
 
   @FoxyFullField('duration')
   final int duration;
 
+  @FoxyFieldMeaning.reference(
+    '分解掉落模板',
+    table: 'disenchant_loot_template',
+    column: 'Entry',
+  )
   @FoxyFullField('DisenchantID')
   final int disenchantId;
 
@@ -175,6 +207,11 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('block')
   final int block;
 
+  @FoxyFieldMeaning.reference(
+    '属性缩放分布',
+    table: 'foxy.dbc_scaling_stat_distribution',
+    column: 'ID',
+  )
   @FoxyFullField('ScalingStatDistribution')
   final int scalingStatDistribution;
 
@@ -260,6 +297,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('arcane_res')
   final int arcaneRes;
 
+  @FoxyFieldMeaning.reference('附带法术 1', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('spellid_1')
   final int spellId1;
 
@@ -281,6 +319,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('spellcategorycooldown_1')
   final int spellCategoryCooldown1;
 
+  @FoxyFieldMeaning.reference('附带法术 2', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('spellid_2')
   final int spellId2;
 
@@ -302,6 +341,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('spellcategorycooldown_2')
   final int spellCategoryCooldown2;
 
+  @FoxyFieldMeaning.reference('附带法术 3', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('spellid_3')
   final int spellId3;
 
@@ -323,6 +363,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('spellcategorycooldown_3')
   final int spellCategoryCooldown3;
 
+  @FoxyFieldMeaning.reference('附带法术 4', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('spellid_4')
   final int spellId4;
 
@@ -344,6 +385,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('spellcategorycooldown_4')
   final int spellCategoryCooldown4;
 
+  @FoxyFieldMeaning.reference('附带法术 5', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('spellid_5')
   final int spellId5;
 
@@ -379,12 +421,18 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('RequiredLevel')
   final int requiredLevel;
 
+  @FoxyFieldMeaning.reference(
+    '需求技能',
+    table: 'foxy.dbc_skill_line',
+    column: 'ID',
+  )
   @FoxyFullField('RequiredSkill')
   final int requiredSkill;
 
   @FoxyFullField('RequiredSkillRank')
   final int requiredSkillRank;
 
+  @FoxyFieldMeaning.reference('需求法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('requiredspell')
   final int requiredSpell;
 
@@ -394,6 +442,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('RequiredCityRank')
   final int requiredCityRank;
 
+  @FoxyFieldMeaning.reference('需求声望阵营', table: 'foxy.dbc_faction', column: 'ID')
   @FoxyFullField('RequiredReputationFaction')
   final int requiredReputationFaction;
 
@@ -403,21 +452,39 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('RequiredDisenchantSkill')
   final int requiredDisenchantSkill;
 
+  @FoxyFieldMeaning.reference('限定地图', table: 'foxy.dbc_map', column: 'ID')
   @FoxyFullField('Map')
   final int mapId;
 
+  @FoxyFieldMeaning.reference(
+    '限定区域',
+    table: 'foxy.dbc_area_table',
+    column: 'ID',
+  )
   @FoxyFullField('area')
   final int area;
 
+  @FoxyFieldMeaning.reference('限定节日', table: 'foxy.dbc_holidays', column: 'ID')
   @FoxyFullField('HolidayId')
   final int holidayId;
 
+  @FoxyFieldMeaning.reference('锁类型', table: 'foxy.dbc_lock', column: 'ID')
   @FoxyFullField('lockid')
   final int lockid;
 
+  @FoxyFieldMeaning.reference(
+    '宝石属性',
+    table: 'foxy.dbc_gem_properties',
+    column: 'ID',
+  )
   @FoxyFullField('GemProperties')
   final int gemProperties;
 
+  @FoxyFieldMeaning.reference(
+    '插槽奖励附魔',
+    table: 'foxy.dbc_spell_item_enchantment',
+    column: 'ID',
+  )
   @FoxyFullField('socketBonus')
   final int socketBonus;
 
@@ -442,6 +509,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('socketContent_3')
   final int socketContent3;
 
+  @FoxyFieldMeaning.reference('页面文本', table: 'page_text', column: 'ID')
   @FoxyFullField('PageText')
   final int pageText;
 

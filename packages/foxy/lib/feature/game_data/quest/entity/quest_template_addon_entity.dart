@@ -10,6 +10,7 @@ part 'quest_template_addon_entity.g.dart';
 @FoxyFullEntity()
 class QuestTemplateAddonEntity with _QuestTemplateAddonEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('任务', table: 'quest_template', column: 'ID')
   @FoxyFullField('ID', key: true)
   final int id;
 
@@ -20,38 +21,54 @@ class QuestTemplateAddonEntity with _QuestTemplateAddonEntityMixin {
   @FoxyFullField('AllowableClasses')
   final int allowableClasses;
 
+  @FoxyFieldMeaning.reference('接取法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('SourceSpellID')
   final int sourceSpellId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('前置任务', table: 'quest_template', column: 'ID')
   @FoxyFullField('PrevQuestID')
   final int prevQuestId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('后续任务', table: 'quest_template', column: 'ID')
   @FoxyFullField('NextQuestID')
   final int nextQuestId;
 
   @FoxyFullField('ExclusiveGroup')
   final int exclusiveGroup;
 
+  @FoxyFieldMeaning.reference('引导任务', table: 'quest_template', column: 'ID')
   @FoxyFullField('BreadcrumbForQuestId')
   final int breadcrumbForQuestId;
 
+  @FoxyFieldMeaning.reference(
+    '奖励邮件模板',
+    table: 'foxy.dbc_mail_template',
+    column: 'ID',
+  )
   @FoxyFullField('RewardMailTemplateID')
   final int rewardMailTemplateId;
 
   @FoxyFullField('RewardMailDelay')
   final int rewardMailDelay;
 
+  @FoxyFieldMeaning.reference(
+    '需求专业技能',
+    table: 'foxy.dbc_skill_line',
+    column: 'ID',
+  )
   @FoxyFullField('RequiredSkillID')
   final int requiredSkillId;
 
   @FoxyFullField('RequiredSkillPoints')
   final int requiredSkillPoints;
 
+  @FoxyFieldMeaning.reference('最低声望阵营', table: 'foxy.dbc_faction', column: 'ID')
   @FoxyFullField('RequiredMinRepFaction')
   final int requiredMinRepFaction;
 
+  @FoxyFieldMeaning.reference('最高声望阵营', table: 'foxy.dbc_faction', column: 'ID')
   @FoxyFullField('RequiredMaxRepFaction')
   final int requiredMaxRepFaction;
 

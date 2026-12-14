@@ -451,6 +451,16 @@ abstract final class AgentFieldSemantics {
         label: '否定条件',
         values: {0: '否', 1: '是'},
       ),
+      'SourceEntry': ColumnSemantics.conditional(
+        label: '来源条目',
+        dependsOn: ['SourceTypeOrReferenceId', 'SourceId', 'SourceEntry'],
+        branches: ConditionAgentFieldSemantics.sourceEntry,
+      ),
+      'SourceGroup': ColumnSemantics.conditional(
+        label: '来源分组',
+        dependsOn: ['SourceTypeOrReferenceId'],
+        branches: ConditionAgentFieldSemantics.sourceGroup,
+      ),
       'SourceTypeOrReferenceId': ColumnSemantics.enumValues(
         label: '来源类型（负数表示引用条件模板）',
         values: {
@@ -2766,6 +2776,10 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'foxy.dbc_spell': {
+      'ActiveIconID': ColumnSemantics.reference(
+        label: '激活图标',
+        reference: ColumnReference(table: 'foxy.dbc_spell_icon', column: 'ID'),
+      ),
       'Attributes': ColumnSemantics.flags(
         label: '属性 (Attributes)',
         flags: [
@@ -3090,6 +3104,10 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 2147483648, label: '离开战斗'),
         ],
       ),
+      'CasterAuraSpell': ColumnSemantics.reference(
+        label: '施法者光环法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
       'CasterAuraState': ColumnSemantics.enumValues(
         label: '施法者状态',
         values: {
@@ -3113,6 +3131,13 @@ abstract final class AgentFieldSemantics {
           22: '未知22',
           23: '生命高于75%',
         },
+      ),
+      'CastingTimeIndex': ColumnSemantics.reference(
+        label: '施法时间',
+        reference: ColumnReference(
+          table: 'foxy.dbc_spell_cast_times',
+          column: 'ID',
+        ),
       ),
       'ChannelInterruptFlags': ColumnSemantics.flags(
         label: '引导打断标志',
@@ -3140,6 +3165,37 @@ abstract final class AgentFieldSemantics {
           9: '激怒',
           10: 'ZG硬币',
         },
+      ),
+      'DurationIndex': ColumnSemantics.reference(
+        label: '持续时间',
+        reference: ColumnReference(
+          table: 'foxy.dbc_spell_duration',
+          column: 'ID',
+        ),
+      ),
+      'EffectItemType0': ColumnSemantics.reference(
+        label: '效果制造物品 1',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'EffectItemType1': ColumnSemantics.reference(
+        label: '效果制造物品 2',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'EffectItemType2': ColumnSemantics.reference(
+        label: '效果制造物品 3',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'EffectTriggerSpell0': ColumnSemantics.reference(
+        label: '效果触发法术 1',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'EffectTriggerSpell1': ColumnSemantics.reference(
+        label: '效果触发法术 2',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'EffectTriggerSpell2': ColumnSemantics.reference(
+        label: '效果触发法术 3',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'EquippedItemClass': ColumnSemantics.enumValues(
         label: '装备类型',
@@ -3197,6 +3253,10 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 268435456, label: '圣物'),
         ],
       ),
+      'ExcludeCasterAuraSpell': ColumnSemantics.reference(
+        label: '排除施法者光环法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
       'ExcludeCasterAuraState': ColumnSemantics.enumValues(
         label: '排除自身状态',
         values: {
@@ -3220,6 +3280,10 @@ abstract final class AgentFieldSemantics {
           22: '未知22',
           23: '生命高于75%',
         },
+      ),
+      'ExcludeTargetAuraSpell': ColumnSemantics.reference(
+        label: '排除目标光环法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'ExcludeTargetAuraState': ColumnSemantics.enumValues(
         label: '排除目标状态',
@@ -3302,6 +3366,10 @@ abstract final class AgentFieldSemantics {
           36: '嘲讽',
         },
       ),
+      'MinFactionID': ColumnSemantics.reference(
+        label: '最低声望阵营',
+        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
       'MinReputation': ColumnSemantics.enumValues(
         label: '最低声望等级',
         values: {
@@ -3314,6 +3382,10 @@ abstract final class AgentFieldSemantics {
           6: '崇敬',
           7: '崇拜',
         },
+      ),
+      'ModalNextSpell': ColumnSemantics.reference(
+        label: '后续模态法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'PowerType': ColumnSemantics.enumValues(
         label: '能量类型',
@@ -3362,6 +3434,63 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 8388608, label: '造成副手攻击'),
           ColumnFlag(value: 16777216, label: '死亡'),
         ],
+      ),
+      'RangeIndex': ColumnSemantics.reference(
+        label: '施法范围',
+        reference: ColumnReference(table: 'foxy.dbc_spell_range', column: 'ID'),
+      ),
+      'Reagent0': ColumnSemantics.reference(
+        label: '施法材料 1',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'Reagent1': ColumnSemantics.reference(
+        label: '施法材料 2',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'Reagent2': ColumnSemantics.reference(
+        label: '施法材料 3',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'Reagent3': ColumnSemantics.reference(
+        label: '施法材料 4',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'Reagent4': ColumnSemantics.reference(
+        label: '施法材料 5',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'Reagent5': ColumnSemantics.reference(
+        label: '施法材料 6',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'Reagent6': ColumnSemantics.reference(
+        label: '施法材料 7',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'Reagent7': ColumnSemantics.reference(
+        label: '施法材料 8',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RequiredTotemCategoryID0': ColumnSemantics.reference(
+        label: '需求图腾类别 1',
+        reference: ColumnReference(
+          table: 'foxy.dbc_totem_category',
+          column: 'ID',
+        ),
+      ),
+      'RequiredTotemCategoryID1': ColumnSemantics.reference(
+        label: '需求图腾类别 2',
+        reference: ColumnReference(
+          table: 'foxy.dbc_totem_category',
+          column: 'ID',
+        ),
+      ),
+      'RequiresSpellFocus': ColumnSemantics.reference(
+        label: '需求法术焦点',
+        reference: ColumnReference(
+          table: 'foxy.dbc_spell_focus_object',
+          column: 'ID',
+        ),
       ),
       'ShapeshiftExclude0': ColumnSemantics.flags(
         label: '变形排除',
@@ -3638,6 +3767,14 @@ abstract final class AgentFieldSemantics {
           17: '宠物',
         },
       ),
+      'SpellIconID': ColumnSemantics.reference(
+        label: '法术图标',
+        reference: ColumnReference(table: 'foxy.dbc_spell_icon', column: 'ID'),
+      ),
+      'TargetAuraSpell': ColumnSemantics.reference(
+        label: '目标光环法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
       'TargetAuraState': ColumnSemantics.enumValues(
         label: '目标状态',
         values: {
@@ -3703,6 +3840,14 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 262144, label: '目标点'),
           ColumnFlag(value: 1048576, label: '载具乘客'),
         ],
+      ),
+      'Totem0': ColumnSemantics.reference(
+        label: '需求图腾物品 1',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'Totem1': ColumnSemantics.reference(
+        label: '需求图腾物品 2',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
     },
     'foxy.dbc_spell_item_enchantment': {
@@ -4262,6 +4407,13 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 16384, label: '任务物品'),
         ],
       ),
+      'DisenchantID': ColumnSemantics.reference(
+        label: '分解掉落模板',
+        reference: ColumnReference(
+          table: 'disenchant_loot_template',
+          column: 'Entry',
+        ),
+      ),
       'Flags': ColumnSemantics.flags(
         label: '物品标识',
         flags: [
@@ -4350,6 +4502,17 @@ abstract final class AgentFieldSemantics {
           8: '生鱼',
         },
       ),
+      'GemProperties': ColumnSemantics.reference(
+        label: '宝石属性',
+        reference: ColumnReference(
+          table: 'foxy.dbc_gem_properties',
+          column: 'ID',
+        ),
+      ),
+      'HolidayId': ColumnSemantics.reference(
+        label: '限定节日',
+        reference: ColumnReference(table: 'foxy.dbc_holidays', column: 'ID'),
+      ),
       'InventoryType': ColumnSemantics.enumValues(
         label: '装备部位',
         values: {
@@ -4384,6 +4547,13 @@ abstract final class AgentFieldSemantics {
           28: '圣物',
         },
       ),
+      'ItemLimitCategory': ColumnSemantics.reference(
+        label: '物品限制类别',
+        reference: ColumnReference(
+          table: 'foxy.dbc_item_limit_category',
+          column: 'ID',
+        ),
+      ),
       'LanguageID': ColumnSemantics.enumValues(
         label: '语言',
         values: {
@@ -4406,6 +4576,10 @@ abstract final class AgentFieldSemantics {
           37: '侏儒二进制语',
           38: '地精二进制语',
         },
+      ),
+      'Map': ColumnSemantics.reference(
+        label: '限定地图',
+        reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
       'Material': ColumnSemantics.enumValues(
         label: '材质',
@@ -4435,6 +4609,10 @@ abstract final class AgentFieldSemantics {
           7: '伊利丹',
         },
       ),
+      'PageText': ColumnSemantics.reference(
+        label: '页面文本',
+        reference: ColumnReference(table: 'page_text', column: 'ID'),
+      ),
       'Quality': ColumnSemantics.enumValues(
         label: '品质',
         values: {
@@ -4448,6 +4626,24 @@ abstract final class AgentFieldSemantics {
           7: '传家宝',
         },
       ),
+      'RandomProperty': ColumnSemantics.reference(
+        label: '随机属性',
+        reference: ColumnReference(
+          table: 'foxy.dbc_item_random_properties',
+          column: 'ID',
+        ),
+      ),
+      'RandomSuffix': ColumnSemantics.reference(
+        label: '随机后缀',
+        reference: ColumnReference(
+          table: 'foxy.dbc_item_random_suffix',
+          column: 'ID',
+        ),
+      ),
+      'RequiredReputationFaction': ColumnSemantics.reference(
+        label: '需求声望阵营',
+        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
       'RequiredReputationRank': ColumnSemantics.enumValues(
         label: '声望等级',
         values: {
@@ -4460,6 +4656,17 @@ abstract final class AgentFieldSemantics {
           6: '崇敬',
           7: '崇拜',
         },
+      ),
+      'RequiredSkill': ColumnSemantics.reference(
+        label: '需求技能',
+        reference: ColumnReference(table: 'foxy.dbc_skill_line', column: 'ID'),
+      ),
+      'ScalingStatDistribution': ColumnSemantics.reference(
+        label: '属性缩放分布',
+        reference: ColumnReference(
+          table: 'foxy.dbc_scaling_stat_distribution',
+          column: 'ID',
+        ),
       ),
       'ScalingStatValue': ColumnSemantics.flags(
         label: '缩放标志',
@@ -4488,9 +4695,20 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 8388608, label: '板甲胸部护甲'),
         ],
       ),
+      'TotemCategory': ColumnSemantics.reference(
+        label: '图腾类别',
+        reference: ColumnReference(
+          table: 'foxy.dbc_totem_category',
+          column: 'ID',
+        ),
+      ),
       'ammo_type': ColumnSemantics.enumValues(
         label: '弹药类型',
         values: {0: '无', 2: '箭', 3: '子弹'},
+      ),
+      'area': ColumnSemantics.reference(
+        label: '限定区域',
+        reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
       ),
       'bonding': ColumnSemantics.enumValues(
         label: '绑定类型',
@@ -4525,6 +4743,13 @@ abstract final class AgentFieldSemantics {
           16: '雕文',
         },
       ),
+      'displayid': ColumnSemantics.reference(
+        label: '物品外观',
+        reference: ColumnReference(
+          table: 'foxy.dbc_item_display_info',
+          column: 'ID',
+        ),
+      ),
       'dmg_type1': ColumnSemantics.enumValues(
         label: '伤害类型1',
         values: {0: '物理', 1: '神圣', 2: '火焰', 3: '自然', 4: '冰霜', 5: '暗影', 6: '奥术'},
@@ -4541,6 +4766,18 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 4, label: '遵循队伍/需求优先拾取规则'),
         ],
       ),
+      'itemset': ColumnSemantics.reference(
+        label: '套装',
+        reference: ColumnReference(table: 'foxy.dbc_item_set', column: 'ID'),
+      ),
+      'lockid': ColumnSemantics.reference(
+        label: '锁类型',
+        reference: ColumnReference(table: 'foxy.dbc_lock', column: 'ID'),
+      ),
+      'requiredspell': ColumnSemantics.reference(
+        label: '需求法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
       'sheath': ColumnSemantics.enumValues(
         label: '收起方式',
         values: {
@@ -4553,6 +4790,13 @@ abstract final class AgentFieldSemantics {
           6: '单手武器（保留）',
           7: '拳套/火把/副手物品',
         },
+      ),
+      'socketBonus': ColumnSemantics.reference(
+        label: '插槽奖励附魔',
+        reference: ColumnReference(
+          table: 'foxy.dbc_spell_item_enchantment',
+          column: 'ID',
+        ),
       ),
       'socketColor_1': ColumnSemantics.flags(
         label: '插槽颜色1',
@@ -4580,6 +4824,30 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 4, label: '黄色'),
           ColumnFlag(value: 8, label: '蓝色'),
         ],
+      ),
+      'spellid_1': ColumnSemantics.reference(
+        label: '附带法术 1',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'spellid_2': ColumnSemantics.reference(
+        label: '附带法术 2',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'spellid_3': ColumnSemantics.reference(
+        label: '附带法术 3',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'spellid_4': ColumnSemantics.reference(
+        label: '附带法术 4',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'spellid_5': ColumnSemantics.reference(
+        label: '附带法术 5',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'startquest': ColumnSemantics.reference(
+        label: '触发任务',
+        reference: ColumnReference(table: 'quest_template', column: 'ID'),
       ),
       'stat_type1': ColumnSemantics.enumValues(
         label: '属性类型',
@@ -5446,9 +5714,154 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 524288, label: '自动接受'),
         ],
       ),
+      'ItemDrop1': ColumnSemantics.reference(
+        label: '额外掉落物品 1',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'ItemDrop2': ColumnSemantics.reference(
+        label: '额外掉落物品 2',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'ItemDrop3': ColumnSemantics.reference(
+        label: '额外掉落物品 3',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'ItemDrop4': ColumnSemantics.reference(
+        label: '额外掉落物品 4',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'POIContinent': ColumnSemantics.reference(
+        label: '标记地图',
+        reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
+      ),
+      'QuestInfoID': ColumnSemantics.reference(
+        label: '任务类型',
+        reference: ColumnReference(table: 'foxy.dbc_quest_info', column: 'ID'),
+      ),
+      'QuestSortID': ColumnSemantics.conditional(
+        label: '所属区域或任务分类',
+        dependsOn: ['QuestSortID'],
+        branches: QuestAgentFieldSemantics.questSortId,
+      ),
       'QuestType': ColumnSemantics.enumValues(
         label: '任务方式',
         values: {0: '0（自动完成）', 1: '1', 2: '2（默认）'},
+      ),
+      'RequiredFactionId1': ColumnSemantics.reference(
+        label: '需求阵营 1',
+        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
+      'RequiredFactionId2': ColumnSemantics.reference(
+        label: '需求阵营 2',
+        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
+      'RequiredItemId1': ColumnSemantics.reference(
+        label: '需求物品 1',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RequiredItemId2': ColumnSemantics.reference(
+        label: '需求物品 2',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RequiredItemId3': ColumnSemantics.reference(
+        label: '需求物品 3',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RequiredItemId4': ColumnSemantics.reference(
+        label: '需求物品 4',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RequiredItemId5': ColumnSemantics.reference(
+        label: '需求物品 5',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RequiredItemId6': ColumnSemantics.reference(
+        label: '需求物品 6',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RequiredNpcOrGo1': ColumnSemantics.conditional(
+        label: '需求生物或游戏对象 1',
+        dependsOn: ['RequiredNpcOrGo1'],
+        branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+      ),
+      'RequiredNpcOrGo2': ColumnSemantics.conditional(
+        label: '需求生物或游戏对象 2',
+        dependsOn: ['RequiredNpcOrGo2'],
+        branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+      ),
+      'RequiredNpcOrGo3': ColumnSemantics.conditional(
+        label: '需求生物或游戏对象 3',
+        dependsOn: ['RequiredNpcOrGo3'],
+        branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+      ),
+      'RequiredNpcOrGo4': ColumnSemantics.conditional(
+        label: '需求生物或游戏对象 4',
+        dependsOn: ['RequiredNpcOrGo4'],
+        branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+      ),
+      'RewardChoiceItemID1': ColumnSemantics.reference(
+        label: '可选奖励物品 1',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RewardChoiceItemID2': ColumnSemantics.reference(
+        label: '可选奖励物品 2',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RewardChoiceItemID3': ColumnSemantics.reference(
+        label: '可选奖励物品 3',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RewardChoiceItemID4': ColumnSemantics.reference(
+        label: '可选奖励物品 4',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RewardChoiceItemID5': ColumnSemantics.reference(
+        label: '可选奖励物品 5',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RewardChoiceItemID6': ColumnSemantics.reference(
+        label: '可选奖励物品 6',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RewardDisplaySpell': ColumnSemantics.reference(
+        label: '显示奖励法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'RewardFactionID1': ColumnSemantics.reference(
+        label: '奖励声望阵营 1',
+        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
+      'RewardFactionID2': ColumnSemantics.reference(
+        label: '奖励声望阵营 2',
+        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
+      'RewardFactionID3': ColumnSemantics.reference(
+        label: '奖励声望阵营 3',
+        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
+      'RewardFactionID4': ColumnSemantics.reference(
+        label: '奖励声望阵营 4',
+        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
+      'RewardFactionID5': ColumnSemantics.reference(
+        label: '奖励声望阵营 5',
+        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
+      'RewardItem1': ColumnSemantics.reference(
+        label: '奖励物品 1',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RewardItem2': ColumnSemantics.reference(
+        label: '奖励物品 2',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RewardItem3': ColumnSemantics.reference(
+        label: '奖励物品 3',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'RewardItem4': ColumnSemantics.reference(
+        label: '奖励物品 4',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
       'RewardMoneyDifficulty': ColumnSemantics.enumValues(
         label: '金钱奖励难度',
@@ -5465,6 +5878,18 @@ abstract final class AgentFieldSemantics {
           9: '9',
         },
       ),
+      'RewardNextQuest': ColumnSemantics.reference(
+        label: '后续任务',
+        reference: ColumnReference(table: 'quest_template', column: 'ID'),
+      ),
+      'RewardSpell': ColumnSemantics.reference(
+        label: '奖励法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'RewardTitle': ColumnSemantics.reference(
+        label: '奖励称号',
+        reference: ColumnReference(table: 'foxy.dbc_char_titles', column: 'ID'),
+      ),
       'RewardXPDifficulty': ColumnSemantics.enumValues(
         label: '经验难度',
         values: {
@@ -5479,6 +5904,10 @@ abstract final class AgentFieldSemantics {
           8: '8',
           9: '9',
         },
+      ),
+      'StartItem': ColumnSemantics.reference(
+        label: '起始物品',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
     },
     'quest_template_addon': {
@@ -5496,6 +5925,45 @@ abstract final class AgentFieldSemantics {
           ColumnFlag(value: 256, label: '术士'),
           ColumnFlag(value: 1024, label: '德鲁伊'),
         ],
+      ),
+      'BreadcrumbForQuestId': ColumnSemantics.reference(
+        label: '引导任务',
+        reference: ColumnReference(table: 'quest_template', column: 'ID'),
+      ),
+      'ID': ColumnSemantics.reference(
+        label: '任务',
+        reference: ColumnReference(table: 'quest_template', column: 'ID'),
+      ),
+      'NextQuestID': ColumnSemantics.reference(
+        label: '后续任务',
+        reference: ColumnReference(table: 'quest_template', column: 'ID'),
+      ),
+      'PrevQuestID': ColumnSemantics.reference(
+        label: '前置任务',
+        reference: ColumnReference(table: 'quest_template', column: 'ID'),
+      ),
+      'RequiredMaxRepFaction': ColumnSemantics.reference(
+        label: '最高声望阵营',
+        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
+      'RequiredMinRepFaction': ColumnSemantics.reference(
+        label: '最低声望阵营',
+        reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),
+      ),
+      'RequiredSkillID': ColumnSemantics.reference(
+        label: '需求专业技能',
+        reference: ColumnReference(table: 'foxy.dbc_skill_line', column: 'ID'),
+      ),
+      'RewardMailTemplateID': ColumnSemantics.reference(
+        label: '奖励邮件模板',
+        reference: ColumnReference(
+          table: 'foxy.dbc_mail_template',
+          column: 'ID',
+        ),
+      ),
+      'SourceSpellID': ColumnSemantics.reference(
+        label: '接取法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SpecialFlags': ColumnSemantics.flags(
         label: '任务特殊标志',
@@ -5778,6 +6246,11 @@ abstract final class AgentFieldSemantics {
           242: 'INC_DATA',
         },
       ),
+      'entryorguid': ColumnSemantics.conditional(
+        label: '脚本宿主实体',
+        dependsOn: ['source_type', 'entryorguid'],
+        branches: SmartScriptAgentFieldSemantics.entryOrGuid,
+      ),
       'event_flags': ColumnSemantics.flags(
         label: '事件标志',
         flags: [
@@ -6010,6 +6483,10 @@ abstract final class AgentFieldSemantics {
         label: '区域',
         reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
       ),
+      'aura_spell': ColumnSemantics.reference(
+        label: '需求光环法术（负数表示要求无此光环）',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
       'autocast': ColumnSemantics.enumValues(
         label: '自动施放',
         values: {0: '否', 1: '是'},
@@ -6062,6 +6539,12 @@ abstract final class AgentFieldSemantics {
         ],
       ),
       'spell': ColumnSemantics.reference(
+        label: '法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+    },
+    'spell_bonus_data': {
+      'entry': ColumnSemantics.reference(
         label: '法术',
         reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
@@ -6152,6 +6635,11 @@ abstract final class AgentFieldSemantics {
           column: 'group_id',
         ),
       ),
+      'spell_id': ColumnSemantics.conditional(
+        label: '法术或子法术组',
+        dependsOn: ['spell_id'],
+        branches: SpellGroupAgentFieldSemantics.spellId,
+      ),
     },
     'spell_group_stack_rules': {
       'stack_rule': ColumnSemantics.enumValues(
@@ -6166,6 +6654,14 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'spell_linked_spell': {
+      'spell_effect': ColumnSemantics.reference(
+        label: '效果法术（负数表示移除该法术）',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'spell_trigger': ColumnSemantics.reference(
+        label: '触发法术（负数表示移除时触发）',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
       'type': ColumnSemantics.enumValues(
         label: '关联类型',
         values: {0: '施放', 1: '命中', 2: '光环'},
@@ -6413,6 +6909,10 @@ abstract final class AgentFieldSemantics {
           15: '死亡骑士',
           17: '宠物',
         },
+      ),
+      'SpellId': ColumnSemantics.reference(
+        label: '法术（负数表示法术链首法术）',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
       ),
       'SpellPhaseMask': ColumnSemantics.flags(
         label: '施法阶段掩码',

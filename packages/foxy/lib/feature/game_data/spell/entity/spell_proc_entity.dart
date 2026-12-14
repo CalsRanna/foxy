@@ -8,6 +8,11 @@ part 'spell_proc_entity.g.dart';
 @FoxyFullEntity()
 class SpellProcEntity with _SpellProcEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '法术（负数表示法术链首法术）',
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('SpellId', key: true)
   final int spellId;
 

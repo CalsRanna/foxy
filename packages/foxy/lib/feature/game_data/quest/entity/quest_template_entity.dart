@@ -1,3 +1,4 @@
+import 'package:foxy/feature/game_data/quest/semantics/quest_agent_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 
 part 'quest_template_entity.g.dart';
@@ -22,18 +23,30 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('MinLevel')
   final int minLevel;
 
+  @FoxyFieldMeaning.conditional(
+    '所属区域或任务分类',
+    dependsOn: ['questSortId'],
+    branches: QuestAgentFieldSemantics.questSortId,
+  )
   @FoxyFullField('QuestSortID')
   final int questSortId;
 
+  @FoxyFieldMeaning.reference(
+    '任务类型',
+    table: 'foxy.dbc_quest_info',
+    column: 'ID',
+  )
   @FoxyFullField('QuestInfoID')
   final int questInfoId;
 
   @FoxyFullField('SuggestedGroupNum')
   final int suggestedGroupNum;
 
+  @FoxyFieldMeaning.reference('需求阵营 1', table: 'foxy.dbc_faction', column: 'ID')
   @FoxyFullField('RequiredFactionId1')
   final int requiredFactionId1;
 
+  @FoxyFieldMeaning.reference('需求阵营 2', table: 'foxy.dbc_faction', column: 'ID')
   @FoxyFullField('RequiredFactionId2')
   final int requiredFactionId2;
 
@@ -43,6 +56,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RequiredFactionValue2')
   final int requiredFactionValue2;
 
+  @FoxyFieldMeaning.reference('后续任务', table: 'quest_template', column: 'ID')
   @FoxyFullField('RewardNextQuest')
   final int rewardNextQuest;
 
@@ -55,9 +69,11 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardMoneyDifficulty')
   final int rewardMoneyDifficulty;
 
+  @FoxyFieldMeaning.reference('显示奖励法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('RewardDisplaySpell')
   final int rewardDisplaySpell;
 
+  @FoxyFieldMeaning.reference('奖励法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('RewardSpell')
   final int rewardSpell;
 
@@ -67,6 +83,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardKillHonor')
   final double rewardKillHonor;
 
+  @FoxyFieldMeaning.reference('起始物品', table: 'item_template', column: 'entry')
   @FoxyFullField('StartItem')
   final int startItem;
 
@@ -76,90 +93,145 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RequiredPlayerKills')
   final int requiredPlayerKills;
 
+  @FoxyFieldMeaning.reference('奖励物品 1', table: 'item_template', column: 'entry')
   @FoxyFullField('RewardItem1')
   final int rewardItem1;
 
   @FoxyFullField('RewardAmount1')
   final int rewardAmount1;
 
+  @FoxyFieldMeaning.reference('奖励物品 2', table: 'item_template', column: 'entry')
   @FoxyFullField('RewardItem2')
   final int rewardItem2;
 
   @FoxyFullField('RewardAmount2')
   final int rewardAmount2;
 
+  @FoxyFieldMeaning.reference('奖励物品 3', table: 'item_template', column: 'entry')
   @FoxyFullField('RewardItem3')
   final int rewardItem3;
 
   @FoxyFullField('RewardAmount3')
   final int rewardAmount3;
 
+  @FoxyFieldMeaning.reference('奖励物品 4', table: 'item_template', column: 'entry')
   @FoxyFullField('RewardItem4')
   final int rewardItem4;
 
   @FoxyFullField('RewardAmount4')
   final int rewardAmount4;
 
+  @FoxyFieldMeaning.reference(
+    '额外掉落物品 1',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemDrop1')
   final int itemDrop1;
 
   @FoxyFullField('ItemDropQuantity1')
   final int itemDropQuantity1;
 
+  @FoxyFieldMeaning.reference(
+    '额外掉落物品 2',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemDrop2')
   final int itemDrop2;
 
   @FoxyFullField('ItemDropQuantity2')
   final int itemDropQuantity2;
 
+  @FoxyFieldMeaning.reference(
+    '额外掉落物品 3',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemDrop3')
   final int itemDrop3;
 
   @FoxyFullField('ItemDropQuantity3')
   final int itemDropQuantity3;
 
+  @FoxyFieldMeaning.reference(
+    '额外掉落物品 4',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemDrop4')
   final int itemDrop4;
 
   @FoxyFullField('ItemDropQuantity4')
   final int itemDropQuantity4;
 
+  @FoxyFieldMeaning.reference(
+    '可选奖励物品 1',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RewardChoiceItemID1')
   final int rewardChoiceItemId1;
 
   @FoxyFullField('RewardChoiceItemQuantity1')
   final int rewardChoiceItemQuantity1;
 
+  @FoxyFieldMeaning.reference(
+    '可选奖励物品 2',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RewardChoiceItemID2')
   final int rewardChoiceItemId2;
 
   @FoxyFullField('RewardChoiceItemQuantity2')
   final int rewardChoiceItemQuantity2;
 
+  @FoxyFieldMeaning.reference(
+    '可选奖励物品 3',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RewardChoiceItemID3')
   final int rewardChoiceItemId3;
 
   @FoxyFullField('RewardChoiceItemQuantity3')
   final int rewardChoiceItemQuantity3;
 
+  @FoxyFieldMeaning.reference(
+    '可选奖励物品 4',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RewardChoiceItemID4')
   final int rewardChoiceItemId4;
 
   @FoxyFullField('RewardChoiceItemQuantity4')
   final int rewardChoiceItemQuantity4;
 
+  @FoxyFieldMeaning.reference(
+    '可选奖励物品 5',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RewardChoiceItemID5')
   final int rewardChoiceItemId5;
 
   @FoxyFullField('RewardChoiceItemQuantity5')
   final int rewardChoiceItemQuantity5;
 
+  @FoxyFieldMeaning.reference(
+    '可选奖励物品 6',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('RewardChoiceItemID6')
   final int rewardChoiceItemId6;
 
   @FoxyFullField('RewardChoiceItemQuantity6')
   final int rewardChoiceItemQuantity6;
 
+  @FoxyFieldMeaning.reference('标记地图', table: 'foxy.dbc_map', column: 'ID')
   @FoxyFullField('POIContinent')
   final int poiContinent;
 
@@ -172,6 +244,11 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('POIPriority')
   final int poiPriority;
 
+  @FoxyFieldMeaning.reference(
+    '奖励称号',
+    table: 'foxy.dbc_char_titles',
+    column: 'ID',
+  )
   @FoxyFullField('RewardTitle')
   final int rewardTitle;
 
@@ -181,6 +258,11 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardArenaPoints')
   final int rewardArenaPoints;
 
+  @FoxyFieldMeaning.reference(
+    '奖励声望阵营 1',
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('RewardFactionID1')
   final int rewardFactionId1;
 
@@ -190,6 +272,11 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardFactionOverride1')
   final int rewardFactionOverride1;
 
+  @FoxyFieldMeaning.reference(
+    '奖励声望阵营 2',
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('RewardFactionID2')
   final int rewardFactionId2;
 
@@ -199,6 +286,11 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardFactionOverride2')
   final int rewardFactionOverride2;
 
+  @FoxyFieldMeaning.reference(
+    '奖励声望阵营 3',
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('RewardFactionID3')
   final int rewardFactionId3;
 
@@ -208,6 +300,11 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardFactionOverride3')
   final int rewardFactionOverride3;
 
+  @FoxyFieldMeaning.reference(
+    '奖励声望阵营 4',
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('RewardFactionID4')
   final int rewardFactionId4;
 
@@ -217,6 +314,11 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardFactionOverride4')
   final int rewardFactionOverride4;
 
+  @FoxyFieldMeaning.reference(
+    '奖励声望阵营 5',
+    table: 'foxy.dbc_faction',
+    column: 'ID',
+  )
   @FoxyFullField('RewardFactionID5')
   final int rewardFactionId5;
 
@@ -249,15 +351,35 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('QuestCompletionLog')
   final String questCompletionLog;
 
+  @FoxyFieldMeaning.conditional(
+    '需求生物或游戏对象 1',
+    dependsOn: ['requiredNpcOrGo1'],
+    branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+  )
   @FoxyFullField('RequiredNpcOrGo1')
   final int requiredNpcOrGo1;
 
+  @FoxyFieldMeaning.conditional(
+    '需求生物或游戏对象 2',
+    dependsOn: ['requiredNpcOrGo2'],
+    branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+  )
   @FoxyFullField('RequiredNpcOrGo2')
   final int requiredNpcOrGo2;
 
+  @FoxyFieldMeaning.conditional(
+    '需求生物或游戏对象 3',
+    dependsOn: ['requiredNpcOrGo3'],
+    branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+  )
   @FoxyFullField('RequiredNpcOrGo3')
   final int requiredNpcOrGo3;
 
+  @FoxyFieldMeaning.conditional(
+    '需求生物或游戏对象 4',
+    dependsOn: ['requiredNpcOrGo4'],
+    branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+  )
   @FoxyFullField('RequiredNpcOrGo4')
   final int requiredNpcOrGo4;
 
@@ -273,21 +395,27 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RequiredNpcOrGoCount4')
   final int requiredNpcOrGoCount4;
 
+  @FoxyFieldMeaning.reference('需求物品 1', table: 'item_template', column: 'entry')
   @FoxyFullField('RequiredItemId1')
   final int requiredItemId1;
 
+  @FoxyFieldMeaning.reference('需求物品 2', table: 'item_template', column: 'entry')
   @FoxyFullField('RequiredItemId2')
   final int requiredItemId2;
 
+  @FoxyFieldMeaning.reference('需求物品 3', table: 'item_template', column: 'entry')
   @FoxyFullField('RequiredItemId3')
   final int requiredItemId3;
 
+  @FoxyFieldMeaning.reference('需求物品 4', table: 'item_template', column: 'entry')
   @FoxyFullField('RequiredItemId4')
   final int requiredItemId4;
 
+  @FoxyFieldMeaning.reference('需求物品 5', table: 'item_template', column: 'entry')
   @FoxyFullField('RequiredItemId5')
   final int requiredItemId5;
 
+  @FoxyFieldMeaning.reference('需求物品 6', table: 'item_template', column: 'entry')
   @FoxyFullField('RequiredItemId6')
   final int requiredItemId6;
 

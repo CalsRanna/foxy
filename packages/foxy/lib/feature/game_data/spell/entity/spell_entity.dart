@@ -71,6 +71,11 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('TargetCreatureType')
   final int targetCreatureType;
 
+  @FoxyFieldMeaning.reference(
+    '需求法术焦点',
+    table: 'foxy.dbc_spell_focus_object',
+    column: 'ID',
+  )
   @FoxyFullField('RequiresSpellFocus')
   final int requiresSpellFocus;
 
@@ -89,18 +94,31 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('ExcludeTargetAuraState')
   final int excludeTargetAuraState;
 
+  @FoxyFieldMeaning.reference('施法者光环法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('CasterAuraSpell')
   final int casterAuraSpell;
 
+  @FoxyFieldMeaning.reference('目标光环法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('TargetAuraSpell')
   final int targetAuraSpell;
 
+  @FoxyFieldMeaning.reference(
+    '排除施法者光环法术',
+    table: 'foxy.dbc_spell',
+    column: 'ID',
+  )
   @FoxyFullField('ExcludeCasterAuraSpell')
   final int excludeCasterAuraSpell;
 
+  @FoxyFieldMeaning.reference('排除目标光环法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('ExcludeTargetAuraSpell')
   final int excludeTargetAuraSpell;
 
+  @FoxyFieldMeaning.reference(
+    '施法时间',
+    table: 'foxy.dbc_spell_cast_times',
+    column: 'ID',
+  )
   @FoxyFullField('CastingTimeIndex')
   final int castingTimeIndex;
 
@@ -137,6 +155,11 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('SpellLevel')
   final int spellLevel;
 
+  @FoxyFieldMeaning.reference(
+    '持续时间',
+    table: 'foxy.dbc_spell_duration',
+    column: 'ID',
+  )
   @FoxyFullField('DurationIndex')
   final int durationIndex;
 
@@ -155,45 +178,69 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('ManaPerSecondPerLevel')
   final int manaPerSecondPerLevel;
 
+  @FoxyFieldMeaning.reference(
+    '施法范围',
+    table: 'foxy.dbc_spell_range',
+    column: 'ID',
+  )
   @FoxyFullField('RangeIndex')
   final int rangeIndex;
 
   @FoxyFullField('Speed')
   final double speed;
 
+  @FoxyFieldMeaning.reference('后续模态法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('ModalNextSpell')
   final int modalNextSpell;
 
   @FoxyFullField('CumulativeAura')
   final int cumulativeAura;
 
+  @FoxyFieldMeaning.reference(
+    '需求图腾物品 1',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('Totem0')
   final int totem0;
 
+  @FoxyFieldMeaning.reference(
+    '需求图腾物品 2',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('Totem1')
   final int totem1;
 
+  @FoxyFieldMeaning.reference('施法材料 1', table: 'item_template', column: 'entry')
   @FoxyFullField('Reagent0')
   final int reagent0;
 
+  @FoxyFieldMeaning.reference('施法材料 2', table: 'item_template', column: 'entry')
   @FoxyFullField('Reagent1')
   final int reagent1;
 
+  @FoxyFieldMeaning.reference('施法材料 3', table: 'item_template', column: 'entry')
   @FoxyFullField('Reagent2')
   final int reagent2;
 
+  @FoxyFieldMeaning.reference('施法材料 4', table: 'item_template', column: 'entry')
   @FoxyFullField('Reagent3')
   final int reagent3;
 
+  @FoxyFieldMeaning.reference('施法材料 5', table: 'item_template', column: 'entry')
   @FoxyFullField('Reagent4')
   final int reagent4;
 
+  @FoxyFieldMeaning.reference('施法材料 6', table: 'item_template', column: 'entry')
   @FoxyFullField('Reagent5')
   final int reagent5;
 
+  @FoxyFieldMeaning.reference('施法材料 7', table: 'item_template', column: 'entry')
   @FoxyFullField('Reagent6')
   final int reagent6;
 
+  @FoxyFieldMeaning.reference('施法材料 8', table: 'item_template', column: 'entry')
   @FoxyFullField('Reagent7')
   final int reagent7;
 
@@ -338,12 +385,27 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('EffectChainTargets2')
   final int effectChainTargets2;
 
+  @FoxyFieldMeaning.reference(
+    '效果制造物品 1',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('EffectItemType0')
   final int effectItemType0;
 
+  @FoxyFieldMeaning.reference(
+    '效果制造物品 2',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('EffectItemType1')
   final int effectItemType1;
 
+  @FoxyFieldMeaning.reference(
+    '效果制造物品 3',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('EffectItemType2')
   final int effectItemType2;
 
@@ -365,12 +427,15 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('EffectMiscValueB2')
   final int effectMiscValueB2;
 
+  @FoxyFieldMeaning.reference('效果触发法术 1', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('EffectTriggerSpell0')
   final int effectTriggerSpell0;
 
+  @FoxyFieldMeaning.reference('效果触发法术 2', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('EffectTriggerSpell1')
   final int effectTriggerSpell1;
 
+  @FoxyFieldMeaning.reference('效果触发法术 3', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('EffectTriggerSpell2')
   final int effectTriggerSpell2;
 
@@ -416,9 +481,19 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('SpellVisualID1')
   final int spellVisualID1;
 
+  @FoxyFieldMeaning.reference(
+    '法术图标',
+    table: 'foxy.dbc_spell_icon',
+    column: 'ID',
+  )
   @FoxyFullField('SpellIconID')
   final int spellIconID;
 
+  @FoxyFieldMeaning.reference(
+    '激活图标',
+    table: 'foxy.dbc_spell_icon',
+    column: 'ID',
+  )
   @FoxyFullField('ActiveIconID')
   final int activeIconID;
 
@@ -674,6 +749,7 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('EffectChainAmplitude2')
   final double effectChainAmplitude2;
 
+  @FoxyFieldMeaning.reference('最低声望阵营', table: 'foxy.dbc_faction', column: 'ID')
   @FoxyFullField('MinFactionID')
   final int minFactionID;
 
@@ -683,9 +759,19 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('RequiredAuraVision')
   final int requiredAuraVision;
 
+  @FoxyFieldMeaning.reference(
+    '需求图腾类别 1',
+    table: 'foxy.dbc_totem_category',
+    column: 'ID',
+  )
   @FoxyFullField('RequiredTotemCategoryID0')
   final int requiredTotemCategoryID0;
 
+  @FoxyFieldMeaning.reference(
+    '需求图腾类别 2',
+    table: 'foxy.dbc_totem_category',
+    column: 'ID',
+  )
   @FoxyFullField('RequiredTotemCategoryID1')
   final int requiredTotemCategoryID1;
 

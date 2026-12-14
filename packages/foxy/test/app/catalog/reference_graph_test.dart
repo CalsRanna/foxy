@@ -1,0 +1,470 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/app/catalog/reference_graph.dart';
+import 'package:foxy/feature/agent/semantics/agent_field_semantics.dart';
+import 'package:foxy_agent/foxy_agent.dart';
+
+void main() {
+  group('ReferenceGraph table normalization', () {
+    test('normalizes world and dbc table names consistently', () {
+      expect(
+        ReferenceGraph.normalizeTableName('item_template'),
+        'item_template',
+      );
+      expect(
+        ReferenceGraph.normalizeTableName('  WORLD.Item_Template  '),
+        'item_template',
+      );
+      expect(ReferenceGraph.normalizeTableName('dbc_spell'), 'foxy.dbc_spell');
+      expect(
+        ReferenceGraph.normalizeTableName('FOXY.DBC_Spell'),
+        'foxy.dbc_spell',
+      );
+      expect(ReferenceGraph.isDbcTableName('dbc_item'), isTrue);
+      expect(ReferenceGraph.isDbcTableName('foxy.dbc_item'), isTrue);
+      expect(ReferenceGraph.isDbcTableName('item_template'), isFalse);
+    });
+  });
+
+  group('ReferenceGraph synthetic semantics', () {
+    test(
+      'indexes static and conditional edges and applies match overrides',
+      () {
+        final graph = ReferenceGraph.fromSemantics(
+          {
+            'quest_template': {
+              'RewardItem1': const ColumnSemantics.reference(
+                label: '奖励物品 1',
+                reference: ColumnReference(
+                  table: 'item_template',
+                  column: 'entry',
+                ),
+              ),
+              'RewardItem2': const ColumnSemantics.reference(
+                label: '奖励物品 2',
+                reference: ColumnReference(
+                  table: 'item_template',
+                  column: 'entry',
+                ),
+              ),
+            },
+            'foxy.dbc_currency_types': {
+              'ItemID': const ColumnSemantics.reference(
+                label: '货币物品',
+                reference: ColumnReference(
+                  table: 'item_template',
+                  column: 'entry',
+                ),
+              ),
+            },
+            'creature_loot_template': {
+              'Item': ColumnSemantics.conditional(
+                label: '掉落物品',
+                dependsOn: const ['Reference'],
+                branches: (_) => [
+                  const ColumnSemanticBranch(
+                    label: '直接掉落',
+                    when: [ColumnSemanticCondition.equals('Reference', 0)],
+                    semantics: ColumnSemantics.reference(
+                      label: '物品',
+                      reference: ColumnReference(
+                        table: 'item_template',
+                        column: 'entry',
+                      ),
+                    ),
+                  ),
+                  const ColumnSemanticBranch(
+                    label: '引用槽位',
+                    when: [ColumnSemanticCondition.greaterThan('Reference', 0)],
+                    semantics: ColumnSemantics.number(label: '槽位'),
+                  ),
+                ],
+              ),
+            },
+            'game_event_creature': {
+              'eventEntry': const ColumnSemantics.reference(
+                label: '世界事件',
+                reference: ColumnReference(
+                  table: 'game_event',
+                  column: 'eventEntry',
+                ),
+              ),
+            },
+          },
+          supplementalEdges: const [],
+          matchModeOverrides: const {
+            ('game_event_creature', 'eventEntry'): ReferenceMatchMode.signed,
+          },
+        );
+
+        expect(graph.hasIncomingReferences('item_template'), isTrue);
+        expect(
+          graph.hasIncomingReferences('ITEM_TEMPLATE', targetColumn: 'ENTRY'),
+          isTrue,
+        );
+        expect(
+          graph.hasIncomingReferences('item_template', targetColumn: 'missing'),
+          isFalse,
+        );
+        expect(graph.hasIncomingReferences('unknown_table'), isFalse);
+
+        final itemEdges = graph.incomingEdges(
+          'item_template',
+          targetColumn: 'entry',
+        );
+        expect(itemEdges, hasLength(4));
+
+        final lootEdge = itemEdges.singleWhere(
+          (edge) => edge.sourceTable == 'creature_loot_template',
+        );
+        expect(lootEdge.isConditional, isTrue);
+        expect(lootEdge.branchLabel, '直接掉落');
+        expect(lootEdge.conditions, hasLength(1));
+        expect(lootEdge.conditions.single.column, 'Reference');
+        expect(lootEdge.conditions.single.operator, FilterOperator.equals);
+        expect(lootEdge.conditions.single.value, 0);
+
+        // World tables must come before optional DBC tables, sorted by name.
+        final groups = graph.incomingBySourceTable(
+          'item_template',
+          targetColumn: 'entry',
+        );
+        expect(groups.map((group) => group.sourceTable), [
+          'creature_loot_template',
+          'quest_template',
+          'foxy.dbc_currency_types',
+        ]);
+        expect(groups[1].sourceColumns, ['RewardItem1', 'RewardItem2']);
+        expect(groups[1].isDbcTable, isFalse);
+        expect(groups[2].isDbcTable, isTrue);
+
+        final eventEdge = graph.incomingEdges('game_event').single;
+        expect(eventEdge.matchMode, ReferenceMatchMode.signed);
+
+        expect(graph.outgoingEdges('quest_template'), hasLength(2));
+        expect(graph.outgoingEdges('unknown_table'), isEmpty);
+      },
+    );
+
+    test('deduplicates identical supplemental edges over generated edges', () {
+      final graph = ReferenceGraph.fromSemantics(
+        const {
+          'spell_bonus_data': {
+            'entry': ColumnSemantics.reference(
+              label: '法术',
+              reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+            ),
+          },
+        },
+        supplementalEdges: const [
+          ReferenceEdge(
+            sourceTable: 'spell_bonus_data',
+            sourceColumn: 'entry',
+            fieldLabel: '法术（补充）',
+            targetTable: 'dbc_spell',
+            targetColumn: 'id',
+            matchMode: ReferenceMatchMode.signed,
+          ),
+        ],
+        matchModeOverrides: const {},
+      );
+
+      final edges = graph.incomingEdges('dbc_spell');
+      expect(edges, hasLength(1));
+      expect(edges.single.fieldLabel, '法术（补充）');
+      expect(edges.single.matchMode, ReferenceMatchMode.signed);
+    });
+
+    test(
+      'infers negated match mode for negative-only conditional branches',
+      () {
+        final graph = ReferenceGraph.fromSemantics({
+          'spell_group': {
+            'spell_id': ColumnSemantics.conditional(
+              label: '法术或子法术组',
+              dependsOn: const ['spell_id'],
+              branches: (_) => const [
+                ColumnSemanticBranch(
+                  label: '正数：法术成员',
+                  when: [ColumnSemanticCondition.greaterThan('spell_id', 0)],
+                  semantics: ColumnSemantics.reference(
+                    label: '法术',
+                    reference: ColumnReference(
+                      table: 'foxy.dbc_spell',
+                      column: 'ID',
+                    ),
+                  ),
+                ),
+                ColumnSemanticBranch(
+                  label: '负数：嵌套子组',
+                  when: [ColumnSemanticCondition.lessThan('spell_id', 0)],
+                  semantics: ColumnSemantics.reference(
+                    label: '子法术组',
+                    reference: ColumnReference(
+                      table: 'spell_group_stack_rules',
+                      column: 'group_id',
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          },
+        }, matchModeOverrides: const {});
+
+        final spellEdge = graph.incomingEdges('dbc_spell').single;
+        expect(spellEdge.matchMode, ReferenceMatchMode.exact);
+
+        final subgroupEdge = graph
+            .incomingEdges('spell_group_stack_rules')
+            .single;
+        expect(subgroupEdge.matchMode, ReferenceMatchMode.negated);
+      },
+    );
+  });
+
+  group('ReferenceGraph production semantics integration', () {
+    late ReferenceGraph graph;
+
+    setUpAll(() {
+      graph = ReferenceGraph.fromSemantics(AgentFieldSemantics.values);
+    });
+
+    test('indexes static, conditional, and supplemental item references', () {
+      final groups = graph.incomingBySourceTable(
+        'item_template',
+        targetColumn: 'entry',
+      );
+      final sourceTables = groups.map((group) => group.sourceTable).toSet();
+
+      expect(sourceTables, contains('achievement_reward'));
+      expect(sourceTables, contains('creature_equip_template'));
+      expect(sourceTables, contains('npc_vendor'));
+      expect(sourceTables, contains('quest_template'));
+      expect(sourceTables, contains('creature_loot_template'));
+      expect(sourceTables, contains('disables'));
+      expect(sourceTables, contains('conditions'));
+      expect(sourceTables, contains('smart_scripts'));
+      expect(sourceTables, contains('foxy.dbc_currency_types'));
+      expect(sourceTables, contains('foxy.dbc_item_set'));
+      expect(sourceTables, contains('foxy.dbc_spell'));
+
+      // Multi-column references from the same table merge cleanly into one group.
+      final equipGroup = groups.singleWhere(
+        (group) => group.sourceTable == 'creature_equip_template',
+      );
+      expect(equipGroup.sourceColumns, ['ItemID1', 'ItemID2', 'ItemID3']);
+
+      final questGroup = groups.singleWhere(
+        (group) => group.sourceTable == 'quest_template',
+      );
+      expect(
+        questGroup.sourceColumns,
+        containsAll([
+          'StartItem',
+          'RewardItem1',
+          'RewardChoiceItemID1',
+          'ItemDrop1',
+          'RequiredItemId1',
+        ]),
+      );
+
+      // World tables appear before DBC tables.
+      final firstDbcIndex = groups.indexWhere((group) => group.isDbcTable);
+      expect(firstDbcIndex, greaterThan(0));
+      expect(
+        groups.sublist(firstDbcIndex).every((group) => group.isDbcTable),
+        isTrue,
+      );
+    });
+
+    test('marks signed game_event foreign keys with signed match mode', () {
+      final edges = graph.incomingEdges(
+        'game_event',
+        targetColumn: 'eventEntry',
+      );
+      final eventCreature = edges.singleWhere(
+        (edge) =>
+            edge.sourceTable == 'game_event_creature' &&
+            edge.sourceColumn == 'eventEntry',
+      );
+      final eventGameObject = edges.singleWhere(
+        (edge) =>
+            edge.sourceTable == 'game_event_gameobject' &&
+            edge.sourceColumn == 'eventEntry',
+      );
+
+      expect(eventCreature.matchMode, ReferenceMatchMode.signed);
+      expect(eventGameObject.matchMode, ReferenceMatchMode.signed);
+    });
+
+    test('includes signed spell and subgroup supplemental edges', () {
+      final spellEdges = graph.incomingEdges('dbc_spell', targetColumn: 'ID');
+      expect(
+        spellEdges.any(
+          (edge) =>
+              edge.sourceTable == 'spell_group' &&
+              edge.sourceColumn == 'spell_id' &&
+              edge.isConditional,
+        ),
+        isTrue,
+      );
+      expect(
+        spellEdges.any(
+          (edge) =>
+              edge.sourceTable == 'spell_linked_spell' &&
+              edge.sourceColumn == 'spell_trigger' &&
+              edge.matchMode == ReferenceMatchMode.signed,
+        ),
+        isTrue,
+      );
+      expect(
+        spellEdges.any(
+          (edge) =>
+              edge.sourceTable == 'spell_proc' &&
+              edge.sourceColumn == 'SpellId' &&
+              edge.matchMode == ReferenceMatchMode.signed,
+        ),
+        isTrue,
+      );
+      expect(
+        spellEdges.any(
+          (edge) =>
+              edge.sourceTable == 'spell_bonus_data' &&
+              edge.sourceColumn == 'entry',
+        ),
+        isTrue,
+      );
+
+      final groupEdges = graph.incomingEdges(
+        'spell_group_stack_rules',
+        targetColumn: 'group_id',
+      );
+      final subgroupEdge = groupEdges.singleWhere(
+        (edge) =>
+            edge.sourceTable == 'spell_group' &&
+            edge.sourceColumn == 'spell_id',
+      );
+      expect(subgroupEdge.matchMode, ReferenceMatchMode.negated);
+      expect(subgroupEdge.isConditional, isTrue);
+    });
+
+    test('includes smart_scripts and conditions host references', () {
+      final creatureEdges = graph.incomingEdges(
+        'creature_template',
+        targetColumn: 'entry',
+      );
+      expect(
+        creatureEdges.any(
+          (edge) =>
+              edge.sourceTable == 'smart_scripts' &&
+              edge.sourceColumn == 'entryorguid' &&
+              edge.isConditional,
+        ),
+        isTrue,
+      );
+      expect(
+        creatureEdges.any(
+          (edge) =>
+              edge.sourceTable == 'conditions' &&
+              edge.sourceColumn == 'SourceGroup' &&
+              edge.isConditional,
+        ),
+        isTrue,
+      );
+      expect(
+        creatureEdges.any(
+          (edge) =>
+              edge.sourceTable == 'quest_template' &&
+              edge.sourceColumn == 'RequiredNpcOrGo1' &&
+              edge.isConditional,
+        ),
+        isTrue,
+      );
+    });
+
+    test('includes item, quest, and spell DBC reference edges', () {
+      final spellEdges = graph.incomingEdges('dbc_spell', targetColumn: 'ID');
+      expect(
+        spellEdges.any(
+          (edge) =>
+              edge.sourceTable == 'item_template' &&
+              edge.sourceColumn == 'spellid_1',
+        ),
+        isTrue,
+      );
+      expect(
+        spellEdges.any(
+          (edge) =>
+              edge.sourceTable == 'item_template' &&
+              edge.sourceColumn == 'requiredspell',
+        ),
+        isTrue,
+      );
+      expect(
+        spellEdges.any(
+          (edge) =>
+              edge.sourceTable == 'quest_template' &&
+              edge.sourceColumn == 'RewardSpell',
+        ),
+        isTrue,
+      );
+
+      expect(
+        graph
+            .incomingEdges('dbc_item_display_info', targetColumn: 'ID')
+            .any(
+              (edge) =>
+                  edge.sourceTable == 'item_template' &&
+                  edge.sourceColumn == 'displayid',
+            ),
+        isTrue,
+      );
+      expect(
+        graph
+            .incomingEdges('dbc_spell_icon', targetColumn: 'ID')
+            .where((edge) => edge.sourceTable == 'foxy.dbc_spell')
+            .map((edge) => edge.sourceColumn),
+        containsAll(['SpellIconID', 'ActiveIconID']),
+      );
+      expect(
+        graph
+            .incomingEdges('dbc_spell_cast_times', targetColumn: 'ID')
+            .any((edge) => edge.sourceTable == 'foxy.dbc_spell'),
+        isTrue,
+      );
+      expect(
+        graph
+            .incomingEdges('dbc_spell_duration', targetColumn: 'ID')
+            .any((edge) => edge.sourceTable == 'foxy.dbc_spell'),
+        isTrue,
+      );
+      expect(
+        graph
+            .incomingEdges('dbc_spell_range', targetColumn: 'ID')
+            .any((edge) => edge.sourceTable == 'foxy.dbc_spell'),
+        isTrue,
+      );
+      expect(
+        graph
+            .incomingEdges('dbc_quest_sort', targetColumn: 'ID')
+            .any(
+              (edge) =>
+                  edge.sourceTable == 'quest_template' &&
+                  edge.sourceColumn == 'QuestSortID' &&
+                  edge.matchMode == ReferenceMatchMode.negated,
+            ),
+        isTrue,
+      );
+      expect(
+        graph
+            .incomingEdges('quest_template', targetColumn: 'ID')
+            .any(
+              (edge) =>
+                  edge.sourceTable == 'quest_template_addon' &&
+                  edge.sourceColumn == 'PrevQuestID' &&
+                  edge.matchMode == ReferenceMatchMode.signed,
+            ),
+        isTrue,
+      );
+    });
+  });
+}

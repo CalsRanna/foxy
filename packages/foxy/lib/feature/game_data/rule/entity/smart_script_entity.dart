@@ -8,6 +8,11 @@ part 'smart_script_entity.g.dart';
 @FoxyFullEntity(table: 'smart_scripts')
 class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.conditional(
+    '脚本宿主实体',
+    dependsOn: ['sourceType', 'entryOrGuid'],
+    branches: SmartScriptAgentFieldSemantics.entryOrGuid,
+  )
   @FoxyFullField('entryorguid', key: true)
   final int entryOrGuid;
 
