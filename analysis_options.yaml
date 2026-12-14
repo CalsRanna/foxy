@@ -51,6 +51,7 @@ plugins:
       locale_picker_use_central_delegates: true
       max_form_item_label_width: true
       min_table_column_width: true
+      no_bare_shad_badge: true
       no_bare_shad_dialog: true
       no_bare_shad_sonner: true
       no_chinese_throw: true
@@ -61,6 +62,7 @@ plugins:
       no_inline_banner: true
       no_k_prefixed_static_member: true
       no_package_src_import: true
+      no_page_brightness_branch: true
       no_readonly_in_view: true
       no_redundant_dialog_width_constraint: true
       no_sized_box_spacing: true
@@ -76,6 +78,7 @@ plugins:
       subtable_use_standard_section: true
       table_standard_confirm_copy: true
       table_use_record_actions_menu: true
+      use_foxy_alpha: true
       use_foxy_button_size: true
       use_foxy_color: true
       use_foxy_font_size: true

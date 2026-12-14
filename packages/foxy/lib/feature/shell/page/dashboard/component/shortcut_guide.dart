@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/app/catalog/foxy_shortcut.dart';
-import 'package:foxy/feature/shell/page/dashboard/component/foxy_card.dart';
+import 'package:foxy/feature/shell/page/dashboard/component/dashboard_card.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 class ShortcutGuide extends StatelessWidget {
@@ -13,7 +13,7 @@ class ShortcutGuide extends StatelessWidget {
   Widget build(BuildContext context) {
     final isMac = !kIsWeb && Platform.isMacOS;
 
-    return FoxyCard(
+    return DashboardCard(
       title: const Text('快捷操作'),
       child: Padding(
         padding: const EdgeInsets.all(16),

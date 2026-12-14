@@ -49,7 +49,6 @@ class _AgentComposerState extends State<AgentComposer> {
   Widget build(BuildContext context) {
     final theme = FoxyTheme.of(context);
     final colors = theme.colors;
-    final isDark = theme.isDark;
     final inputStyle = theme.textTheme.p.copyWith(
       fontSize: FoxyTheme.fontSizeBody,
       fontWeight: FontWeight.w400,
@@ -65,8 +64,8 @@ class _AgentComposerState extends State<AgentComposer> {
         ? '围绕「${recordContext.displayLabel}」补充你的问题'
         : '向博学者提问，如查询生物、物品、法术、任务或 Foxy 用法';
     final hintAlpha = widget.running
-        ? (isDark ? 0.48 : 0.54)
-        : (isDark ? 0.58 : 0.64);
+        ? FoxyTheme.alphaMuted
+        : FoxyTheme.alphaStrong;
     final input = Focus(
       canRequestFocus: false,
       onKeyEvent: (_, event) => _handleKey(event),
@@ -97,9 +96,9 @@ class _AgentComposerState extends State<AgentComposer> {
         builder: (context, child) {
           final focused = widget.focusNode.hasFocus;
           final borderColor = focused
-              ? colors.primary.withValues(alpha: isDark ? 0.72 : 0.65)
+              ? colors.primary.withValues(alpha: FoxyTheme.alphaStrong)
               : _hovered
-              ? colors.mutedForeground.withValues(alpha: isDark ? 0.42 : 0.35)
+              ? colors.mutedForeground.withValues(alpha: FoxyTheme.alphaMuted)
               : colors.border;
           return GestureDetector(
             behavior: HitTestBehavior.translucent,
@@ -122,7 +121,7 @@ class _AgentComposerState extends State<AgentComposer> {
                   if (focused)
                     BoxShadow(
                       color: colors.primary.withValues(
-                        alpha: isDark ? 0.22 : 0.14,
+                        alpha: FoxyTheme.alphaSubtle,
                       ),
                       blurRadius: 0,
                       spreadRadius: 3,
@@ -154,7 +153,7 @@ class _AgentComposerState extends State<AgentComposer> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       spacing: FoxyTheme.spacingSm,
                       children: [
-                        Expanded(child: _buildFooterMeta(theme, isDark)),
+                        Expanded(child: _buildFooterMeta(theme)),
                         _buildActionButton(colors),
                       ],
                     ),
@@ -174,7 +173,7 @@ class _AgentComposerState extends State<AgentComposer> {
       children: [
         Padding(
           padding: const EdgeInsets.only(top: 8),
-          child: _buildRecordContextBar(theme, isDark, recordContext),
+          child: _buildRecordContextBar(theme, recordContext),
         ),
         card,
       ],
@@ -207,7 +206,7 @@ class _AgentComposerState extends State<AgentComposer> {
     );
   }
 
-  Widget _buildFooterMeta(FoxyThemeData theme, bool isDark) {
+  Widget _buildFooterMeta(FoxyThemeData theme) {
     final colors = theme.colors;
     final modelName = widget.modelName?.trim();
     final hasModel = modelName != null && modelName.isNotEmpty;
@@ -225,37 +224,10 @@ class _AgentComposerState extends State<AgentComposer> {
             flex: 0,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 220),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: colors.muted.withValues(alpha: isDark ? 0.72 : 0.85),
-                  border: Border.all(
-                    color: colors.border.withValues(alpha: 0.75),
-                  ),
-                  borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: FoxyTheme.spacingXs,
-                  children: [
-                    Icon(
-                      LucideIcons.sparkles,
-                      size: FoxyTheme.iconSizeSm,
-                      color: colors.mutedForeground,
-                    ),
-                    Flexible(
-                      child: Text(
-                        modelName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.muted.copyWith(
-                          fontSize: FoxyTheme.fontSizeSmall,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+              child: FoxyBadge.neutral(
+                modelName,
+                foregroundColor: colors.mutedForeground,
+                leading: const Icon(LucideIcons.sparkles),
               ),
             ),
           ),
@@ -266,7 +238,9 @@ class _AgentComposerState extends State<AgentComposer> {
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.muted.copyWith(
               fontSize: FoxyTheme.fontSizeSmall,
-              color: colors.mutedForeground.withValues(alpha: 0.75),
+              color: colors.mutedForeground.withValues(
+                alpha: FoxyTheme.alphaStrong,
+              ),
             ),
           ),
         ),
@@ -276,7 +250,6 @@ class _AgentComposerState extends State<AgentComposer> {
 
   Widget _buildRecordContextBar(
     FoxyThemeData theme,
-    bool isDark,
     AgentRecordContext recordContext,
   ) {
     final colors = theme.colors;
@@ -293,9 +266,9 @@ class _AgentComposerState extends State<AgentComposer> {
       width: double.infinity,
       padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 8, 6),
       decoration: BoxDecoration(
-        color: colors.primary.withValues(alpha: isDark ? 0.14 : 0.08),
+        color: colors.primary.withValues(alpha: FoxyTheme.alphaSubtle),
         border: Border.all(
-          color: colors.primary.withValues(alpha: isDark ? 0.32 : 0.24),
+          color: colors.primary.withValues(alpha: FoxyTheme.alphaMuted),
         ),
         borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
       ),

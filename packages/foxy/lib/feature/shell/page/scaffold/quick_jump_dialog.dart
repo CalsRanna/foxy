@@ -64,7 +64,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _buildSearchHeader(colors),
-              Divider(height: 1, thickness: 1, color: colors.border),
+              const Divider(height: 1),
               ConstrainedBox(
                 constraints: const BoxConstraints(
                   maxHeight: DialogContentHeight.large,
@@ -88,7 +88,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                             _buildItem(context, _filteredEntries[index], index),
                       ),
               ),
-              Divider(height: 1, thickness: 1, color: colors.border),
+              const Divider(height: 1),
               _buildFooter(colors),
             ],
           ),

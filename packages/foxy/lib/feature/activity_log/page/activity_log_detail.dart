@@ -434,10 +434,8 @@ class _FlagDiffView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = FoxyTheme.of(context);
     final colors = theme.colors;
-    final brightness = theme.brightness;
-    final addedColor = ActivityLogPresentation.addedColorFor(brightness);
-    final removedColor = ActivityLogPresentation.removedColorFor(brightness);
-    final chipAlpha = brightness == Brightness.dark ? 0.14 : 0.08;
+    final addedColor = colors.successAccent;
+    final removedColor = colors.destructive;
 
     return Column(
       spacing: FoxyTheme.spacingXs,
@@ -453,7 +451,7 @@ class _FlagDiffView extends StatelessWidget {
                 label: item.label,
                 markerColor: addedColor,
                 textColor: colors.foreground,
-                background: addedColor.withValues(alpha: chipAlpha),
+                background: addedColor.withValues(alpha: FoxyTheme.alphaSubtle),
               ),
             ),
             ...diff.removed.map(
@@ -462,7 +460,9 @@ class _FlagDiffView extends StatelessWidget {
                 label: item.label,
                 markerColor: removedColor,
                 textColor: colors.mutedForeground,
-                background: removedColor.withValues(alpha: chipAlpha),
+                background: removedColor.withValues(
+                  alpha: FoxyTheme.alphaSubtle,
+                ),
               ),
             ),
           ],
@@ -513,9 +513,11 @@ class _MultilineDiffBlockState extends State<_MultilineDiffBlock> {
       borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
       child: Container(
         decoration: BoxDecoration(
-          color: colors.muted.withValues(alpha: 0.25),
+          color: colors.muted.withValues(alpha: FoxyTheme.alphaMuted),
           borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-          border: Border.all(color: colors.border.withValues(alpha: 0.8)),
+          border: Border.all(
+            color: colors.border.withValues(alpha: FoxyTheme.alphaStrong),
+          ),
         ),
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Column(
@@ -553,7 +555,7 @@ class _MultilineDiffBlockState extends State<_MultilineDiffBlock> {
         behavior: HitTestBehavior.opaque,
         onTap: () => setState(() => _expandedSections.add(index)),
         child: ColoredBox(
-          color: colors.muted.withValues(alpha: 0.55),
+          color: colors.muted.withValues(alpha: FoxyTheme.alphaStrong),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             child: Text(
@@ -571,18 +573,16 @@ class _MultilineDiffBlockState extends State<_MultilineDiffBlock> {
   Widget _buildDiffLine(BuildContext context, ActivityDiffLine line) {
     final theme = FoxyTheme.of(context);
     final colors = theme.colors;
-    final brightness = theme.brightness;
-    final addedColor = ActivityLogPresentation.addedColorFor(brightness);
-    final removedColor = ActivityLogPresentation.removedColorFor(brightness);
-    final tintAlpha = brightness == Brightness.dark ? 0.14 : 0.08;
+    final addedColor = colors.successAccent;
+    final removedColor = colors.destructive;
     final (background, markerColor, textColor) = switch (line.marker) {
       '-' => (
-        removedColor.withValues(alpha: tintAlpha),
+        removedColor.withValues(alpha: FoxyTheme.alphaSubtle),
         removedColor,
         colors.foreground,
       ),
       '+' => (
-        addedColor.withValues(alpha: tintAlpha),
+        addedColor.withValues(alpha: FoxyTheme.alphaSubtle),
         addedColor,
         colors.foreground,
       ),
@@ -679,24 +679,14 @@ class _RowSection extends StatelessWidget {
               ),
             ),
             if (keySummary.isNotEmpty)
-              ShadBadge.secondary(
+              FoxyBadge.neutral(
+                keySummary,
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                child: Text(
-                  keySummary,
-                  style: TextStyle(
-                    fontSize: FoxyTheme.fontSizeSmall,
-                    fontWeight: FontWeight.w500,
-                    color: colors.secondaryForeground,
-                  ),
-                ),
               ),
             if (showRowAction)
-              ShadBadge.outline(
+              FoxyBadge.outline(
+                ActivityLogDetail._rowActionLabel(row),
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                child: Text(
-                  ActivityLogDetail._rowActionLabel(row),
-                  style: const TextStyle(fontSize: FoxyTheme.fontSizeSmall),
-                ),
               ),
           ],
         ),
@@ -711,42 +701,24 @@ class _RowSection extends StatelessWidget {
               : LayoutBuilder(
                   builder: (context, constraints) {
                     final wide = constraints.maxWidth >= 460;
-                    final headerStyle = theme.textTheme.muted.copyWith(
-                      fontSize: FoxyTheme.fontSizeSmall,
-                      fontWeight: FontWeight.w600,
-                    );
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        if (wide) ...[
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 8,
-                            ),
-                            color: colors.muted.withValues(alpha: 0.72),
+                        if (wide)
+                          FoxyDialog.tableHeader(
+                            context,
                             child: Row(
                               spacing: FoxyTheme.spacingSm,
-                              children: [
+                              children: const [
                                 SizedBox(
                                   width: _FieldChangeRow._labelWidth,
-                                  child: Text('字段', style: headerStyle),
+                                  child: Text('字段'),
                                 ),
-                                Expanded(
-                                  child: Text('变更前', style: headerStyle),
-                                ),
-                                Expanded(
-                                  child: Text('变更后', style: headerStyle),
-                                ),
+                                Expanded(child: Text('变更前')),
+                                Expanded(child: Text('变更后')),
                               ],
                             ),
                           ),
-                          Divider(
-                            height: 1,
-                            thickness: 1,
-                            color: colors.border,
-                          ),
-                        ],
                         ..._interleaveDividers(
                           context,
                           changeEntries
@@ -810,11 +782,11 @@ class _RowSection extends StatelessWidget {
 
   List<Widget> _interleaveDividers(BuildContext context, List<Widget> items) {
     final dividerColor = FoxyTheme.colorsOf(context).border
-        .withValues(alpha: 0.6);
+        .withValues(alpha: FoxyTheme.alphaStrong);
     final result = <Widget>[];
     for (var i = 0; i < items.length; i++) {
       if (i > 0) {
-        result.add(Divider(height: 1, thickness: 1, color: dividerColor));
+        result.add(Divider(height: 1, color: dividerColor));
       }
       result.add(items[i]);
     }
@@ -837,7 +809,7 @@ class _ValueText extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
     final color = isEmpty
-        ? colors.mutedForeground.withValues(alpha: 0.75)
+        ? colors.mutedForeground.withValues(alpha: FoxyTheme.alphaStrong)
         : isAfter
         ? colors.foreground
         : colors.mutedForeground;

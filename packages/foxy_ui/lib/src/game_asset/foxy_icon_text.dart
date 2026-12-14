@@ -36,7 +36,7 @@ class FoxyIconText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final borderColor =
-        nameColor?.withValues(alpha: 0.45) ??
+        nameColor?.withValues(alpha: FoxyTheme.alphaMuted) ??
         FoxyTheme.colorsOf(context).border;
 
     return Row(

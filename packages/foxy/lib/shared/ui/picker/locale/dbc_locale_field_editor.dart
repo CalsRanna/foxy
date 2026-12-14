@@ -96,7 +96,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildHeader(theme),
+            _buildHeader(context),
             Flexible(child: _buildTable(theme)),
           ],
         ),
@@ -125,30 +125,16 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
     ];
   }
 
-  Widget _buildHeader(FoxyThemeData theme) {
-    final colors = theme.colors;
-    final headerStyle = TextStyle(
-      color: colors.mutedForeground,
-      fontSize: FoxyTheme.fontSizeSmall,
-      fontWeight: FontWeight.w600,
-    );
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: colors.muted.withValues(alpha: 0.72),
-        border: Border(bottom: BorderSide(color: colors.border)),
-      ),
+  Widget _buildHeader(BuildContext context) {
+    return FoxyDialog.tableHeader(
+      context,
       child: Row(
         spacing: FoxyTheme.spacingSm,
         children: [
-          SizedBox(
-            width: _localeColumnWidth,
-            child: Text('语言编号', style: headerStyle),
-          ),
+          const SizedBox(width: _localeColumnWidth, child: Text('语言编号')),
           Expanded(
             child: Text(
               widget.field.label,
-              style: headerStyle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

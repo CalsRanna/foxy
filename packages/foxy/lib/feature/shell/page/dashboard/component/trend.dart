@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/activity_log/page/activity_log_detail.dart';
 import 'package:foxy/feature/activity_log/page/activity_log_presentation.dart';
-import 'package:foxy/feature/shell/page/dashboard/component/foxy_card.dart';
+import 'package:foxy/feature/shell/page/dashboard/component/dashboard_card.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -17,7 +17,7 @@ class Trend extends StatelessWidget {
     final theme = FoxyTheme.of(context);
 
     if (activities.isEmpty) {
-      return FoxyCard(
+      return DashboardCard(
         title: const Text('动态'),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 44),
@@ -29,7 +29,9 @@ class Trend extends StatelessWidget {
                 Icon(
                   LucideIcons.activity,
                   size: FoxyTheme.iconSizeMd,
-                  color: theme.colors.mutedForeground.withValues(alpha: 0.7),
+                  color: theme.colors.mutedForeground.withValues(
+                    alpha: FoxyTheme.alphaStrong,
+                  ),
                 ),
                 Text(
                   '暂无动态',
@@ -41,7 +43,9 @@ class Trend extends StatelessWidget {
                   '编辑、复制或删除数据后的变更记录将显示在这里',
                   style: theme.textTheme.muted.copyWith(
                     fontSize: FoxyTheme.fontSizeSmall,
-                    color: theme.colors.mutedForeground.withValues(alpha: 0.8),
+                    color: theme.colors.mutedForeground.withValues(
+                      alpha: FoxyTheme.alphaStrong,
+                    ),
                   ),
                 ),
               ],
@@ -59,7 +63,7 @@ class Trend extends StatelessWidget {
       children.add(_TrendItem(activity: activities[i]));
     }
 
-    return FoxyCard(
+    return DashboardCard(
       title: const Text('动态'),
       child: Column(children: children),
     );
@@ -75,9 +79,8 @@ class _Divider extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Divider(
-        color: border.withValues(alpha: 0.6),
         height: 1,
-        thickness: 1,
+        color: border.withValues(alpha: FoxyTheme.alphaStrong),
       ),
     );
   }
@@ -111,7 +114,7 @@ class _TrendItemState extends State<_TrendItem> {
       if (changes > 0) '$changes 个字段',
     ].join(' · ');
 
-    final hoverBg = colors.accent.withValues(alpha: 0.75);
+    final hoverBg = colors.accent.withValues(alpha: FoxyTheme.alphaStrong);
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -136,7 +139,7 @@ class _TrendItemState extends State<_TrendItem> {
                 height: 28,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: actionColor.withValues(alpha: 0.12),
+                  color: actionColor.withValues(alpha: FoxyTheme.alphaSubtle),
                   borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
                 ),
                 child: Icon(

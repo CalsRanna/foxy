@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/feature/shell/page/dashboard/component/foxy_card.dart';
+import 'package:foxy/feature/shell/page/dashboard/component/dashboard_card.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 class Version extends StatelessWidget {
@@ -24,7 +24,7 @@ class Version extends StatelessWidget {
       _VersionRow(label: '数据库版本', value: databaseVersion),
       _VersionRow(label: '软件版本', value: softwareVersion),
     ];
-    return FoxyCard(
+    return DashboardCard(
       title: const Text('版本信息'),
       child: Padding(
         padding: const EdgeInsets.all(16),

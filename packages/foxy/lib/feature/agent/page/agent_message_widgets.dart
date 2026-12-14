@@ -227,7 +227,7 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
   }
 
   Widget _buildHeader(FoxyColorScheme colors) {
-    final hoverColor = colors.foreground.withValues(alpha: 0.05);
+    final hoverColor = colors.accent;
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => _setHovered(true),
@@ -255,7 +255,9 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
                 child: Icon(
                   LucideIcons.chevronRight,
                   size: FoxyTheme.iconSizeSm,
-                  color: colors.mutedForeground.withValues(alpha: 0.75),
+                  color: colors.mutedForeground.withValues(
+                    alpha: FoxyTheme.alphaStrong,
+                  ),
                 ),
               ),
             ],

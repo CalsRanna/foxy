@@ -255,7 +255,9 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
           rowSpanBackgroundDecoration: (row) {
             if (row == 0) {
               return TableSpanDecoration(
-                color: colorScheme.muted.withValues(alpha: 0.72),
+                color: colorScheme.muted.withValues(
+                  alpha: FoxyTheme.alphaStrong,
+                ),
                 border: TableSpanBorder(
                   trailing: BorderSide(color: colorScheme.border),
                 ),
@@ -268,7 +270,9 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
               trailing: isLast
                   ? BorderSide.none
                   : BorderSide(
-                      color: colorScheme.border.withValues(alpha: 0.6),
+                      color: colorScheme.border.withValues(
+                        alpha: FoxyTheme.alphaStrong,
+                      ),
                     ),
             );
             final keyOf = widget.keyOf;
@@ -282,14 +286,16 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
             if (isSelected) {
               return TableSpanDecoration(
                 color: colorScheme.primary.withValues(
-                  alpha: isHovered ? 0.13 : 0.09,
+                  alpha: FoxyTheme.alphaSubtle,
                 ),
                 border: border,
               );
             }
             if (isHovered) {
               return TableSpanDecoration(
-                color: colorScheme.accent.withValues(alpha: 0.85),
+                color: colorScheme.accent.withValues(
+                  alpha: FoxyTheme.alphaStrong,
+                ),
                 border: border,
               );
             }
@@ -326,7 +332,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
                         LucideIcons.inbox,
                         size: FoxyTheme.iconSizeMd,
                         color: colorScheme.mutedForeground.withValues(
-                          alpha: 0.75,
+                          alpha: FoxyTheme.alphaStrong,
                         ),
                       ),
                       Text(
@@ -381,7 +387,9 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
                 Positioned.fill(
                   top: _rowHeight,
                   child: ColoredBox(
-                    color: colorScheme.card.withValues(alpha: 0.6),
+                    color: colorScheme.card.withValues(
+                      alpha: FoxyTheme.alphaStrong,
+                    ),
                     child: const Center(
                       child: FoxyLoadingIndicator(size: 20, strokeWidth: 2),
                     ),

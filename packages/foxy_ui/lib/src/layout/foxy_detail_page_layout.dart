@@ -133,21 +133,7 @@ class _FoxyNewRecordBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: colors.primary.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-      ),
-      child: Text(
-        '新建',
-        style: TextStyle(
-          color: colors.primary,
-          fontSize: FoxyTheme.fontSizeSmall,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-    );
+    return FoxyBadge.tinted('新建', color: colors.primary);
   }
 }
 
@@ -166,21 +152,7 @@ class _FoxyRecordBadge extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: FoxyTheme.spacingSm,
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            decoration: BoxDecoration(
-              color: colors.muted,
-              borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-            ),
-            child: Text(
-              recordKey,
-              style: TextStyle(
-                color: colors.mutedForeground,
-                fontSize: FoxyTheme.fontSizeSmall,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
+          FoxyBadge.neutral(recordKey, foregroundColor: colors.mutedForeground),
           if (trimmedName != null && trimmedName.isNotEmpty)
             Flexible(
               child: Text(

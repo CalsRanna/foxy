@@ -10,11 +10,7 @@ class SettingGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = FoxyTheme.of(context);
-    final divider = Divider(
-      height: 1,
-      thickness: 1,
-      color: theme.colors.border,
-    );
+    const divider = Divider(height: 1);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

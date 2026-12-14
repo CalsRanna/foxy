@@ -406,7 +406,7 @@ class _StepChip extends StatelessWidget {
       badgeColor = colors.primary;
       badgeForeground = colors.primaryForeground;
     } else if (active) {
-      badgeColor = colors.primary.withValues(alpha: 0.15);
+      badgeColor = colors.primary.withValues(alpha: FoxyTheme.alphaSubtle);
       badgeForeground = colors.primary;
     } else {
       badgeColor = colors.muted;

@@ -71,11 +71,7 @@ class _AgentPageState extends State<AgentPage> {
 
   @override
   Widget build(BuildContext context) {
-    final divider = VerticalDivider(
-      color: FoxyTheme.colorsOf(context).border,
-      thickness: 1,
-      width: 1,
-    );
+    const divider = VerticalDivider(width: 1);
     return CallbackShortcuts(
       bindings: {
         FoxyShortcut.newAgentSession.activator(isMac: _isMac): _startNewSession,
@@ -179,7 +175,6 @@ class _AgentPageState extends State<AgentPage> {
   Widget _buildEmptyState(bool configured) {
     final theme = FoxyTheme.of(context);
     final colors = theme.colors;
-    final isDark = theme.brightness == Brightness.dark;
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -198,13 +193,13 @@ class _AgentPageState extends State<AgentPage> {
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      colors.primary.withValues(alpha: isDark ? 0.22 : 0.14),
-                      colors.primary.withValues(alpha: isDark ? 0.10 : 0.05),
+                      colors.primary.withValues(alpha: FoxyTheme.alphaSubtle),
+                      colors.primary.withValues(alpha: 0),
                     ],
                   ),
                   border: Border.all(
                     color: colors.primary.withValues(
-                      alpha: isDark ? 0.30 : 0.20,
+                      alpha: FoxyTheme.alphaMuted,
                     ),
                   ),
                   // Hero decorative emblem matches the composer's softer 12px radius.
@@ -213,7 +208,7 @@ class _AgentPageState extends State<AgentPage> {
                   boxShadow: [
                     BoxShadow(
                       color: colors.primary.withValues(
-                        alpha: isDark ? 0.16 : 0.10,
+                        alpha: FoxyTheme.alphaSubtle,
                       ),
                       blurRadius: 16,
                       offset: const Offset(0, 4),
@@ -305,7 +300,6 @@ class _AgentPageState extends State<AgentPage> {
   Widget _buildMessage(AgentChatMessage message, {bool canCopy = false}) {
     final theme = FoxyTheme.of(context);
     final colors = theme.colors;
-    final isDark = theme.brightness == Brightness.dark;
     switch (message.role) {
       case AgentChatRole.user:
         final contextLabel = message.contextLabel;
@@ -317,9 +311,9 @@ class _AgentPageState extends State<AgentPage> {
               margin: const EdgeInsets.only(top: 14, bottom: 6),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
-                color: colors.primary.withValues(alpha: isDark ? 0.18 : 0.10),
+                color: colors.primary.withValues(alpha: FoxyTheme.alphaSubtle),
                 border: Border.all(
-                  color: colors.primary.withValues(alpha: isDark ? 0.30 : 0.22),
+                  color: colors.primary.withValues(alpha: FoxyTheme.alphaMuted),
                 ),
                 borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
               ),
@@ -614,7 +608,8 @@ class _AgentPageState extends State<AgentPage> {
           children: [
             const Icon(LucideIcons.plus, size: FoxyTheme.iconSizeMd),
             const Expanded(child: Text('新建会话', textAlign: TextAlign.left)),
-            if (_newSessionHovered) FoxyKbd(_isMac ? '⌘N' : 'Ctrl+N'),
+            if (_newSessionHovered)
+              FoxyKbd(FoxyShortcut.newAgentSession.displayLabel(isMac: _isMac)),
           ],
         ),
       ),
@@ -637,7 +632,7 @@ class _AgentPageState extends State<AgentPage> {
                       LucideIcons.messageSquare,
                       size: FoxyTheme.iconSizeMd,
                       color: theme.colors.mutedForeground.withValues(
-                        alpha: 0.6,
+                        alpha: FoxyTheme.alphaStrong,
                       ),
                     ),
                     Text(
@@ -692,7 +687,7 @@ class _AgentPageState extends State<AgentPage> {
     final hovered = _hoveredSessionId == meta.id;
     final foreground = active ? colors.primary : colors.foreground;
     final backgroundColor = active
-        ? colors.primary.withValues(alpha: hovered ? 0.14 : 0.10)
+        ? colors.primary.withValues(alpha: FoxyTheme.alphaSubtle)
         : (hovered ? colors.accent : FoxyTheme.transparent);
     return Padding(
       key: ValueKey(meta.id),
@@ -753,7 +748,9 @@ class _AgentPageState extends State<AgentPage> {
                         icon: LucideIcons.trash,
                         size: FoxyIconButtonSize.xs,
                         tooltip: '删除会话',
-                        foregroundColor: foreground.withValues(alpha: 0.7),
+                        foregroundColor: foreground.withValues(
+                          alpha: FoxyTheme.alphaStrong,
+                        ),
                         onPressed: () => unawaited(_confirmDelete(meta)),
                       ),
                   ],

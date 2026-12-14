@@ -125,7 +125,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
     final favoriteColor = colors.warningAccent;
-    final hoverSurface = colors.muted.withValues(alpha: 0.55);
+    final hoverSurface = colors.muted.withValues(alpha: FoxyTheme.alphaStrong);
 
     final child = GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -147,7 +147,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
               backgroundColor: colors.card,
               border: ShadBorder.all(
                 color: _hovered
-                    ? colors.primary.withValues(alpha: 0.45)
+                    ? colors.primary.withValues(alpha: FoxyTheme.alphaMuted)
                     : colors.border,
                 width: 1,
               ),
@@ -188,7 +188,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
       height: 36,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: accent.withValues(alpha: 0.12),
+        color: accent.withValues(alpha: FoxyTheme.alphaSubtle),
         borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
       ),
       child: Icon(iconData, size: FoxyTheme.iconSizeMd, color: accent),

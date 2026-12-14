@@ -13,11 +13,11 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 ///
 /// The [child] is passed through unpadded; call sites add their own
 /// padding (dashboard components carry their own `Padding`).
-class FoxyCard extends StatelessWidget {
+class DashboardCard extends StatelessWidget {
   final Widget? title;
   final Widget child;
 
-  const FoxyCard({super.key, this.title, required this.child});
+  const DashboardCard({super.key, this.title, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +37,7 @@ class FoxyCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: DefaultTextStyle.merge(style: textStyle, child: title!),
             ),
-            Divider(color: colors.border, height: 1, thickness: 1),
+            const Divider(height: 1),
           ],
           child,
         ],

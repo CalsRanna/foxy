@@ -30,7 +30,9 @@ class FoxyGameAssetIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
     final placeholderBg = colors.muted;
-    final placeholderIconColor = colors.mutedForeground.withValues(alpha: 0.6);
+    final placeholderIconColor = colors.mutedForeground.withValues(
+      alpha: FoxyTheme.alphaStrong,
+    );
 
     return Image(
       image: FoxyBlpIconProvider(rawPath: rawPath),

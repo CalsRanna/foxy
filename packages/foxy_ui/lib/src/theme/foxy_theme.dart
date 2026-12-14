@@ -13,6 +13,15 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// radii, spacing tiers, and transparent sentinel) and runtime theme builders
 /// for all [FoxyThemePreset] palettes across light and dark modes.
 abstract final class FoxyTheme {
+  /// Subtle alpha for tinted badges, selected surfaces, and soft fills.
+  static const double alphaSubtle = 0.12;
+
+  /// Medium alpha for disabled states, soft borders, readonly panels, and scrims.
+  static const double alphaMuted = 0.40;
+
+  /// Strong alpha for table headers, secondary ink, subtle dividers, and hover fills.
+  static const double alphaStrong = 0.72;
+
   /// Extra-small inline icon button size inside input trailing slots.
   static const double buttonSizeXs = 20;
 
@@ -610,6 +619,11 @@ abstract final class FoxyTheme {
       scaffoldBackgroundColor: colors.background,
       canvasColor: colors.card,
       dividerColor: colors.border,
+      dividerTheme: DividerThemeData(
+        space: 1,
+        thickness: 1,
+        color: colors.border,
+      ),
       extensions: [
         ...base.extensions.values.where((ext) => ext is! FoxyThemeData),
         themeData,

@@ -79,7 +79,9 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
             tooltip: canOpen ? null : '保存记录后可编辑多语言',
             foregroundColor: canOpen
                 ? colors.mutedForeground
-                : colors.mutedForeground.withValues(alpha: 0.4),
+                : colors.mutedForeground.withValues(
+                    alpha: FoxyTheme.alphaMuted,
+                  ),
             onPressed: _openLocaleDialog,
           );
         }

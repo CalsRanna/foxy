@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/shell/page/component/foxy_feature_card.dart';
-import 'package:foxy/feature/shell/page/dashboard/component/foxy_card.dart';
+import 'package:foxy/feature/shell/page/dashboard/component/dashboard_card.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -25,7 +25,7 @@ class FrequentModuleComponent extends StatelessWidget {
     final colors = FoxyTheme.colorsOf(context);
 
     if (features.isEmpty) {
-      return FoxyCard(
+      return DashboardCard(
         title: const Text('常用功能'),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
@@ -37,7 +37,9 @@ class FrequentModuleComponent extends StatelessWidget {
                 Icon(
                   LucideIcons.star,
                   size: FoxyTheme.iconSizeMd,
-                  color: colors.mutedForeground.withValues(alpha: 0.7),
+                  color: colors.mutedForeground.withValues(
+                    alpha: FoxyTheme.alphaStrong,
+                  ),
                 ),
                 Text(
                   '还没有收藏的功能，在「更多功能」中点击星标或右键即可收藏。',
@@ -82,7 +84,7 @@ class FrequentModuleComponent extends StatelessWidget {
       rows.add(Row(spacing: FoxyTheme.spacingSm, children: rowWidgets));
     }
 
-    return FoxyCard(
+    return DashboardCard(
       title: const Text('常用功能'),
       child: Padding(
         padding: const EdgeInsets.all(16),

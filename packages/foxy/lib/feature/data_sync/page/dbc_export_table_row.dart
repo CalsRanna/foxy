@@ -27,7 +27,7 @@ class _DbcExportTableRowState extends State<DbcExportTableRow> {
     final failed = item.countFailed;
     final countColor = colors.mutedForeground;
     final nameColor = failed
-        ? colors.mutedForeground.withValues(alpha: 0.7)
+        ? colors.mutedForeground.withValues(alpha: FoxyTheme.alphaStrong)
         : colors.foreground;
 
     final checkbox = ShadCheckbox(
@@ -39,7 +39,7 @@ class _DbcExportTableRowState extends State<DbcExportTableRow> {
 
     final row = ColoredBox(
       color: _hovered && item.canSelect
-          ? colors.accent.withValues(alpha: 0.85)
+          ? colors.accent.withValues(alpha: FoxyTheme.alphaStrong)
           : FoxyTheme.transparent,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

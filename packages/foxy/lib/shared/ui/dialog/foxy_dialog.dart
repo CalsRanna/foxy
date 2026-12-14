@@ -162,7 +162,9 @@ class FoxyDialog extends StatelessWidget {
       height: height,
       padding: padding,
       decoration: BoxDecoration(
-        color: readOnly ? colors.muted.withValues(alpha: 0.28) : colors.card,
+        color: readOnly
+            ? colors.muted.withValues(alpha: FoxyTheme.alphaMuted)
+            : colors.card,
         borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
         border: Border.all(color: colors.border),
       ),
@@ -221,6 +223,27 @@ class FoxyDialog extends StatelessWidget {
           fontSize: FoxyTheme.fontSizeBody,
           fontWeight: FontWeight.w600,
         ),
+      ),
+    );
+  }
+
+  /// Embedded table header bar aligned with [FoxyDataTable] (12px semi-bold
+  /// muted text, `12x8` padding, muted header surface, bottom border).
+  static Widget tableHeader(BuildContext context, {required Widget child}) {
+    final colors = FoxyTheme.colorsOf(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: colors.muted.withValues(alpha: FoxyTheme.alphaStrong),
+        border: Border(bottom: BorderSide(color: colors.border)),
+      ),
+      child: DefaultTextStyle.merge(
+        style: TextStyle(
+          color: colors.mutedForeground,
+          fontSize: FoxyTheme.fontSizeSmall,
+          fontWeight: FontWeight.w600,
+        ),
+        child: child,
       ),
     );
   }

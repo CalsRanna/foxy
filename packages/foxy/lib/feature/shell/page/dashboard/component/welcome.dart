@@ -37,7 +37,9 @@ class Welcome extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                 decoration: BoxDecoration(
-                  color: colors.primary.withValues(alpha: 0.10),
+                  color: colors.primary.withValues(
+                    alpha: FoxyTheme.alphaSubtle,
+                  ),
                   borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
                 ),
                 child: Text(
@@ -75,10 +77,7 @@ class Welcome extends StatelessWidget {
           support,
           const Spacer(),
           _StatBlock(label: '模块数', value: '$featureCount'),
-          SizedBox(
-            height: 32,
-            child: VerticalDivider(color: colors.border, thickness: 1),
-          ),
+          SizedBox(height: 32, child: const VerticalDivider(width: 16)),
           _StatBlock(label: '使用次数', value: '$activityLogCount'),
         ],
       ),

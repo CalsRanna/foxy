@@ -85,7 +85,9 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
-    final shortcutLabel = !kIsWeb && Platform.isMacOS ? '⌘K' : 'Ctrl+K';
+    final shortcutLabel = FoxyShortcut.quickJump.displayLabel(
+      isMac: !kIsWeb && Platform.isMacOS,
+    );
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -166,7 +168,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     ];
     final children = [
       SignalBuilder(builder: (_) => _buildLeftBar()),
-      VerticalDivider(color: colors.border, thickness: 1, width: 1),
+      const VerticalDivider(width: 1),
       Expanded(child: Column(children: rightColumnChildren)),
     ];
     final topWorkspace = Row(
@@ -443,7 +445,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
         ),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-        child: Divider(height: 1, thickness: 1, color: colors.border),
+        child: const Divider(height: 1),
       ),
       _SidebarToggleTile(
         expanded: expanded,
@@ -491,7 +493,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                   horizontal: 14,
                   vertical: 8,
                 ),
-                child: Divider(height: 1, thickness: 1, color: colors.border),
+                child: const Divider(height: 1),
               ),
               Column(
                 mainAxisSize: MainAxisSize.min,
@@ -744,9 +746,9 @@ class _SidebarTileState extends State<_SidebarTile> {
     final colors = FoxyTheme.colorsOf(context);
     final active = widget.active;
     final expanded = widget.expanded;
-    final hoverBackground = colors.foreground.withValues(alpha: 0.08);
+    final hoverBackground = colors.accent;
     final backgroundColor = active
-        ? colors.primary.withValues(alpha: 0.12)
+        ? colors.primary.withValues(alpha: FoxyTheme.alphaSubtle)
         : _hovered
         ? hoverBackground
         : hoverBackground.withValues(alpha: 0);
@@ -880,7 +882,7 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
     final icon = expanded
         ? LucideIcons.panelLeftClose
         : LucideIcons.panelLeftOpen;
-    final hoverBackground = colors.foreground.withValues(alpha: 0.08);
+    final hoverBackground = colors.accent;
     final backgroundColor = _hovered
         ? hoverBackground
         : hoverBackground.withValues(alpha: 0);

@@ -101,7 +101,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               color: widget.selected
-                  ? colors.primary.withValues(alpha: 0.08)
+                  ? colors.primary.withValues(alpha: FoxyTheme.alphaSubtle)
                   : (_hovered ? colors.accent : colors.card),
               borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
               border: Border.all(
@@ -110,7 +110,9 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
               boxShadow: widget.selected
                   ? [
                       BoxShadow(
-                        color: colors.primary.withValues(alpha: 0.25),
+                        color: colors.primary.withValues(
+                          alpha: FoxyTheme.alphaMuted,
+                        ),
                         spreadRadius: 1,
                       ),
                     ]
@@ -159,7 +161,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                               height: 3,
                               decoration: BoxDecoration(
                                 color: previewColors.mutedForeground.withValues(
-                                  alpha: 0.45,
+                                  alpha: FoxyTheme.alphaMuted,
                                 ),
                                 borderRadius: BorderRadius.circular(
                                   FoxyTheme.radiusSm,
@@ -204,7 +206,9 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                                   height: 4,
                                   decoration: BoxDecoration(
                                     color: previewColors.mutedForeground
-                                        .withValues(alpha: 0.35),
+                                        .withValues(
+                                          alpha: FoxyTheme.alphaMuted,
+                                        ),
                                     borderRadius: BorderRadius.circular(
                                       FoxyTheme.radiusSm,
                                     ),

@@ -19,6 +19,7 @@ import 'package:foxy_lint/src/rules/list_page_use_standard_layout.dart';
 import 'package:foxy_lint/src/rules/locale_picker_use_central_delegates.dart';
 import 'package:foxy_lint/src/rules/max_form_item_label_width.dart';
 import 'package:foxy_lint/src/rules/min_table_column_width.dart';
+import 'package:foxy_lint/src/rules/no_bare_shad_badge.dart';
 import 'package:foxy_lint/src/rules/no_bare_shad_dialog.dart';
 import 'package:foxy_lint/src/rules/no_bare_shad_sonner.dart';
 import 'package:foxy_lint/src/rules/no_chinese_throw.dart';
@@ -29,6 +30,7 @@ import 'package:foxy_lint/src/rules/no_flex_in_view.dart';
 import 'package:foxy_lint/src/rules/no_inline_banner.dart';
 import 'package:foxy_lint/src/rules/no_k_prefixed_static_member.dart';
 import 'package:foxy_lint/src/rules/no_package_src_import.dart';
+import 'package:foxy_lint/src/rules/no_page_brightness_branch.dart';
 import 'package:foxy_lint/src/rules/no_readonly_in_view.dart';
 import 'package:foxy_lint/src/rules/no_redundant_dialog_width_constraint.dart';
 import 'package:foxy_lint/src/rules/no_sized_box_spacing.dart';
@@ -44,6 +46,7 @@ import 'package:foxy_lint/src/rules/standard_input_placeholder.dart';
 import 'package:foxy_lint/src/rules/subtable_use_standard_section.dart';
 import 'package:foxy_lint/src/rules/table_standard_confirm_copy.dart';
 import 'package:foxy_lint/src/rules/table_use_record_actions_menu.dart';
+import 'package:foxy_lint/src/rules/use_foxy_alpha.dart';
 import 'package:foxy_lint/src/rules/use_foxy_button_size.dart';
 import 'package:foxy_lint/src/rules/use_foxy_color.dart';
 import 'package:foxy_lint/src/rules/use_foxy_font_size.dart';
@@ -83,6 +86,7 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(LocalePickerUseCentralDelegates())
       ..registerWarningRule(MaxFormItemLabelWidth())
       ..registerWarningRule(MinTableColumnWidth())
+      ..registerWarningRule(NoBareShadBadge())
       ..registerWarningRule(NoBareShadDialog())
       ..registerWarningRule(NoBareShadSonner())
       ..registerWarningRule(NoChineseThrow())
@@ -93,6 +97,7 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(NoInlineBanner())
       ..registerWarningRule(NoKPrefixedStaticMember())
       ..registerWarningRule(NoPackageSrcImport())
+      ..registerWarningRule(NoPageBrightnessBranch())
       ..registerWarningRule(NoReadOnlyInView())
       ..registerWarningRule(NoRedundantDialogWidthConstraint())
       ..registerWarningRule(NoSizedBoxSpacing())
@@ -108,6 +113,7 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(SubtableUseStandardSection())
       ..registerWarningRule(TableStandardConfirmCopy())
       ..registerWarningRule(TableUseRecordActionsMenu())
+      ..registerWarningRule(UseFoxyAlpha())
       ..registerWarningRule(UseFoxyButtonSize())
       ..registerWarningRule(UseFoxyColor())
       ..registerWarningRule(UseFoxyFontSize())

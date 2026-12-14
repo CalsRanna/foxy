@@ -190,35 +190,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
             valueListenable: widget.viewModel.dirtyListenable,
             builder: (_, dirty, _) {
               if (!dirty) return const SizedBox.shrink();
-              return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: dirtyAccent.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: FoxyTheme.spacingXs,
-                  children: [
-                    Container(
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: dirtyAccent,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    Text(
-                      '未保存',
-                      style: TextStyle(
-                        color: dirtyAccent,
-                        fontSize: FoxyTheme.fontSizeSmall,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-              );
+              return FoxyBadge.tinted('未保存', color: dirtyAccent, dot: true);
             },
           ),
         ],

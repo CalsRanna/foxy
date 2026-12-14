@@ -134,7 +134,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildHeader(theme),
+            _buildHeader(context),
             Flexible(child: _buildTable(theme)),
           ],
         ),
@@ -182,30 +182,19 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
     });
   }
 
-  Widget _buildHeader(FoxyThemeData theme) {
-    final colors = theme.colors;
-    final headerStyle = TextStyle(
-      color: colors.mutedForeground,
-      fontSize: FoxyTheme.fontSizeSmall,
-      fontWeight: FontWeight.w600,
-    );
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: colors.muted.withValues(alpha: 0.72),
-        border: Border(bottom: BorderSide(color: colors.border)),
-      ),
+  Widget _buildHeader(BuildContext context) {
+    return FoxyDialog.tableHeader(
+      context,
       child: Row(
         spacing: FoxyTheme.spacingSm,
         children: [
           SizedBox(
             width: _localeColumnWidth,
-            child: Text(widget.fieldLabels[0], style: headerStyle),
+            child: Text(widget.fieldLabels[0]),
           ),
           Expanded(
             child: Text(
               widget.fieldLabels[1],
-              style: headerStyle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -229,7 +218,9 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
               Icon(
                 LucideIcons.inbox,
                 size: FoxyTheme.iconSizeMd,
-                color: colors.mutedForeground.withValues(alpha: 0.75),
+                color: colors.mutedForeground.withValues(
+                  alpha: FoxyTheme.alphaStrong,
+                ),
               ),
               Text(
                 '暂无多语言数据，点击添加按钮新增',

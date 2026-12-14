@@ -104,7 +104,7 @@ class _SettingPageState extends State<SettingPage> {
             ),
           ),
         ),
-        VerticalDivider(width: 1, thickness: 1, color: colors.border),
+        const VerticalDivider(width: 1),
         Expanded(
           child: SingleChildScrollView(
             key: ValueKey(_section),
@@ -429,7 +429,7 @@ class _SettingPageState extends State<SettingPage> {
         mainAxisAlignment: MainAxisAlignment.start,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         backgroundColor: selected
-            ? colors.primary.withValues(alpha: 0.10)
+            ? colors.primary.withValues(alpha: FoxyTheme.alphaSubtle)
             : null,
         foregroundColor: selected ? colors.primary : colors.mutedForeground,
         onPressed: () {

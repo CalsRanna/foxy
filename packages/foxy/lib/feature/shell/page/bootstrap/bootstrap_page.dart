@@ -103,7 +103,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
       stops: const [0.45, 0.78, 1.0],
       colors: [
         surfaceColor.withValues(alpha: 0),
-        surfaceColor.withValues(alpha: 0.45),
+        surfaceColor.withValues(alpha: FoxyTheme.alphaMuted),
         surfaceColor,
       ],
     );

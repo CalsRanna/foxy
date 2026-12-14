@@ -98,7 +98,9 @@ class _FoxyTabItemState extends State<_FoxyTabItem> {
     final primary = colors.primary;
     final foreground = colors.foreground;
     final mutedForeground = colors.mutedForeground;
-    final disabledColor = colors.mutedForeground.withValues(alpha: 0.4);
+    final disabledColor = colors.mutedForeground.withValues(
+      alpha: FoxyTheme.alphaMuted,
+    );
 
     final color = widget.disabled
         ? disabledColor

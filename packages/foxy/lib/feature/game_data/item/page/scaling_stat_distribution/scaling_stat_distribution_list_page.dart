@@ -11,7 +11,6 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 @RoutePage()
@@ -141,12 +140,17 @@ class _ScalingStatDistributionListPageState
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         for (final (statId, bonus) in entries.take(count))
-          ShadBadge.secondary(
+          FoxyBadge.neutral(
+            _statLabel(statId, bonus),
             padding: _badgePadding,
-            child: Text(_statLabel(statId, bonus)),
+            fontWeight: FontWeight.w600,
           ),
         if (hidden > 0)
-          ShadBadge.outline(padding: _badgePadding, child: Text('+$hidden')),
+          FoxyBadge.outline(
+            '+$hidden',
+            padding: _badgePadding,
+            fontWeight: FontWeight.w600,
+          ),
       ],
     );
   }

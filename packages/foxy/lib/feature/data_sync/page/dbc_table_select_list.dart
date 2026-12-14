@@ -29,11 +29,6 @@ class DbcTableSelectList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = FoxyTheme.of(context);
-    final headerStyle = TextStyle(
-      color: theme.colors.mutedForeground,
-      fontSize: FoxyTheme.fontSizeSmall,
-      fontWeight: FontWeight.w600,
-    );
     return FoxyDialog.panel(
       context,
       height: DialogUtil.listHeight(
@@ -43,25 +38,17 @@ class DbcTableSelectList extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: theme.colors.muted.withValues(alpha: 0.72),
-              border: Border(bottom: BorderSide(color: theme.colors.border)),
-            ),
-            child: Row(
+          FoxyDialog.tableHeader(
+            context,
+            child: const Row(
               children: [
                 // Matches checkbox outer width (16 + 2px border) + row spacing (8).
                 // ignore: foxy_lint/no_sized_box_spacing
-                const SizedBox(width: 26),
-                Expanded(child: Text('文件', style: headerStyle)),
+                SizedBox(width: 26),
+                Expanded(child: Text('文件')),
                 SizedBox(
                   width: 96,
-                  child: Text(
-                    '记录数',
-                    textAlign: TextAlign.end,
-                    style: headerStyle,
-                  ),
+                  child: Text('记录数', textAlign: TextAlign.end),
                 ),
               ],
             ),
@@ -73,7 +60,9 @@ class DbcTableSelectList extends StatelessWidget {
                     itemCount: items.length,
                     separatorBuilder: (_, _) => Divider(
                       height: 1,
-                      color: theme.colors.border.withValues(alpha: 0.6),
+                      color: theme.colors.border.withValues(
+                        alpha: FoxyTheme.alphaStrong,
+                      ),
                     ),
                     itemBuilder: (context, index) {
                       final item = items[index];

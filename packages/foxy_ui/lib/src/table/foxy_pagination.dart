@@ -396,7 +396,9 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
     final colors = FoxyTheme.colorsOf(context);
     final primary = colors.primary;
     final hoverBg = colors.accent;
-    final disabledColor = colors.mutedForeground.withValues(alpha: 0.4);
+    final disabledColor = colors.mutedForeground.withValues(
+      alpha: FoxyTheme.alphaMuted,
+    );
 
     final isDisabled = widget.disabled;
     final color = isDisabled
@@ -420,14 +422,14 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
       child: iconTheme,
     );
     final backgroundColor = widget.active
-        ? primary.withValues(alpha: 0.08)
+        ? primary.withValues(alpha: FoxyTheme.alphaSubtle)
         : (!isDisabled && hovered)
         ? hoverBg
         : null;
     var boxDecoration = BoxDecoration(
       border: Border.all(
         color: widget.active
-            ? primary.withValues(alpha: 0.6)
+            ? primary.withValues(alpha: FoxyTheme.alphaStrong)
             : FoxyTheme.transparent,
       ),
       borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/feature/shell/page/dashboard/component/foxy_card.dart';
+import 'package:foxy/feature/shell/page/dashboard/component/dashboard_card.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 class Introduction extends StatelessWidget {
@@ -15,7 +15,7 @@ class Introduction extends StatelessWidget {
       '希望新的 Foxy 能继续实现最初的愿景——做最好的魔兽世界编辑器。',
       style: TextStyle(fontSize: FoxyTheme.fontSizeBody, height: 1.65),
     );
-    return FoxyCard(
+    return DashboardCard(
       title: const Text('介绍'),
       child: Padding(padding: const EdgeInsets.all(16), child: text),
     );

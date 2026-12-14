@@ -65,7 +65,7 @@ class FoxyMarkdown extends StatelessWidget {
         hrLineColor: colors.border,
         hrLinePadding: const EdgeInsets.symmetric(vertical: 4),
         linkColor: colors.primary,
-        linkHoverColor: colors.primary.withValues(alpha: 0.8),
+        linkHoverColor: colors.primary.withValues(alpha: FoxyTheme.alphaStrong),
         styleSheet: GptMarkdownStyleSheet(
           blockSpacing: muted ? 6 : 8,
           heading: const HeadingStyle(
@@ -191,7 +191,7 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
           Container(
             padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 4, 4),
             decoration: BoxDecoration(
-              color: colors.accent.withValues(alpha: 0.55),
+              color: colors.accent.withValues(alpha: FoxyTheme.alphaStrong),
               border: Border(bottom: BorderSide(color: colors.border)),
             ),
             child: Row(

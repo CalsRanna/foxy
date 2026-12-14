@@ -79,7 +79,7 @@ class _WhereUsedHoverRowState extends State<_WhereUsedHoverRow> {
         onTap: widget.onTap,
         child: ColoredBox(
           color: _hovered
-              ? colors.muted.withValues(alpha: 0.45)
+              ? colors.muted.withValues(alpha: FoxyTheme.alphaMuted)
               : colors.card.withValues(alpha: 0),
           child: widget.child,
         ),
@@ -305,14 +305,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                               ),
                             ),
                             if (group.isDbcTable)
-                              _buildTag(
-                                context,
-                                'DBC',
-                                background: colors.primary.withValues(
-                                  alpha: 0.10,
-                                ),
-                                foreground: colors.primary,
-                              ),
+                              FoxyBadge.tinted('DBC', color: colors.primary),
                           ],
                         ),
                         if (group.matchedColumns.isNotEmpty)
@@ -328,22 +321,18 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                       ],
                     ),
                   ),
-                  _buildTag(
-                    context,
-                    countText,
-                    background: group.errorMessage != null
-                        ? colors.destructive.withValues(alpha: 0.10)
-                        : colors.muted,
-                    foreground: group.errorMessage != null
-                        ? colors.destructive
-                        : colors.mutedForeground,
-                  ),
+                  group.errorMessage != null
+                      ? FoxyBadge.tinted(countText, color: colors.destructive)
+                      : FoxyBadge.neutral(
+                          countText,
+                          foregroundColor: colors.mutedForeground,
+                        ),
                 ],
               ),
             ),
           ),
           if (expanded) ...[
-            Divider(height: 1, color: colors.border),
+            const Divider(height: 1),
             if (group.errorMessage != null)
               Padding(
                 padding: const EdgeInsets.all(FoxyTheme.spacingMd),
@@ -360,7 +349,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   for (var i = 0; i < group.records.length; i++) ...[
-                    if (i > 0) Divider(height: 1, color: colors.border),
+                    if (i > 0) const Divider(height: 1),
                     _buildRecordRow(context, group.records[i]),
                   ],
                 ],
@@ -389,11 +378,9 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
       child: Row(
         spacing: FoxyTheme.spacingSm,
         children: [
-          _buildTag(
-            context,
+          FoxyBadge.neutral(
             record.displayKey,
-            background: colors.muted,
-            foreground: colors.foreground,
+            foregroundColor: colors.foreground,
           ),
           Expanded(
             child: Column(
@@ -497,32 +484,6 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
             child: Text(allExpanded ? '全部折叠' : '全部展开'),
           ),
       ],
-    );
-  }
-
-  Widget _buildTag(
-    BuildContext context,
-    String text, {
-    required Color background,
-    required Color foreground,
-  }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: FoxyTheme.spacingSm,
-        vertical: FoxyTheme.spacingXs,
-      ),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          color: foreground,
-          fontSize: FoxyTheme.fontSizeSmall,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
     );
   }
 
