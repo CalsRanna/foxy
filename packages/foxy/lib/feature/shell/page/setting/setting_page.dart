@@ -468,11 +468,28 @@ class _SettingPageState extends State<SettingPage> {
           },
         ),
         SettingItem(
+          title: SettingEntry.changelog.title,
+          description: '在 GitHub 查看各版本的发布说明与变更记录。',
+          trailing: ShadButton.outline(
+            size: ShadButtonSize.sm,
+            onPressed: _openChangelog,
+            trailing: const Icon(
+              LucideIcons.externalLink,
+              size: FoxyTheme.iconSizeSm,
+            ),
+            child: Text(SettingEntry.changelog.actionLabel),
+          ),
+        ),
+        SettingItem(
           title: SettingEntry.projectPage.title,
-          description: '在 GitHub 查看文档、更新记录和问题反馈。',
+          description: '在 GitHub 查看项目文档、源码和问题反馈。',
           trailing: ShadButton.outline(
             size: ShadButtonSize.sm,
             onPressed: _openProjectPage,
+            trailing: const Icon(
+              LucideIcons.externalLink,
+              size: FoxyTheme.iconSizeSm,
+            ),
             child: Text(SettingEntry.projectPage.actionLabel),
           ),
         ),
@@ -549,14 +566,25 @@ class _SettingPageState extends State<SettingPage> {
     return _systemFonts;
   }
 
-  Future<void> _openProjectPage() async {
-    final ok = await launchUrl(
-      Uri.parse('https://github.com/CalsRanna/foxy'),
-      mode: LaunchMode.externalApplication,
+  Future<void> _openChangelog() {
+    return _openExternalUrl(
+      Uri.parse('https://github.com/CalsRanna/foxy/releases'),
+      '无法打开更新日志',
     );
+  }
+
+  Future<void> _openExternalUrl(Uri uri, String errorMessage) async {
+    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!ok) {
-      DialogUtil.instance.error('无法打开项目主页');
+      DialogUtil.instance.error(errorMessage);
     }
+  }
+
+  Future<void> _openProjectPage() {
+    return _openExternalUrl(
+      Uri.parse('https://github.com/CalsRanna/foxy'),
+      '无法打开项目主页',
+    );
   }
 
   Future<void> _setFontFamily(String? family) async {

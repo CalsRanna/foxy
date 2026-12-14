@@ -275,8 +275,10 @@ final class FindFoxyFeatureTool extends AgentTool {
       SettingEntry.aiModel =>
         '在「${entry.title}」点击「${entry.actionLabel}」，填写服务商的 Base URL、模型名称和 API Key。',
       SettingEntry.appUpdates => '点击「${entry.actionLabel}」查看 Foxy 是否有新版本。',
+      SettingEntry.changelog =>
+        '在「${entry.title}」点击「${entry.actionLabel}」，前往 GitHub Releases 查看各版本的发布说明与变更记录。',
       SettingEntry.projectPage =>
-        '在「${entry.title}」点击「${entry.actionLabel}」，前往 GitHub 查看文档、更新记录和问题反馈。',
+        '在「${entry.title}」点击「${entry.actionLabel}」，前往 GitHub 查看项目文档、源码和问题反馈。',
     };
     final keywords = switch (entry) {
       SettingEntry.combinedExport => const ['同时导出', '联合导出'],
@@ -315,6 +317,14 @@ final class FindFoxyFeatureTool extends AgentTool {
       SettingEntry.fontFamily => const ['字体', '切换字体', '系统字体', '默认字体', 'font'],
       SettingEntry.aiModel => const ['配置模型', '模型服务商', 'API Key'],
       SettingEntry.appUpdates => const ['应用更新'],
+      SettingEntry.changelog => const [
+        '更新记录',
+        '版本记录',
+        '发布说明',
+        'Release',
+        'Releases',
+        'changelog',
+      ],
       SettingEntry.projectPage => const ['GitHub', '问题反馈'],
     };
     return _FeatureEntry(

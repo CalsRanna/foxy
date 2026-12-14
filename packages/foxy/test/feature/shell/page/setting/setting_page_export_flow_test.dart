@@ -705,6 +705,44 @@ void main() {
       reason: '点击「一键导出」必须打开组合导出对话框',
     );
   });
+
+  testWidgets(
+    'About section renders changelog and project page external link buttons',
+    (tester) async {
+      await tester.pumpWidget(
+        ShadApp(
+          navigatorKey: FoxyRouter.router.navigatorKey,
+          home: const Scaffold(
+            body: SettingPage(initialSection: SettingSection.about),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('更新日志'), findsOneWidget);
+      expect(find.text('项目主页'), findsOneWidget);
+
+      final changelogButton = buttonOf(
+        tester,
+        find.widgetWithText(ShadButton, '查看'),
+      );
+      final projectPageButton = buttonOf(
+        tester,
+        find.widgetWithText(ShadButton, '打开'),
+      );
+
+      expect(changelogButton.onPressed, isNotNull);
+      expect(
+        (changelogButton.trailing as Icon?)?.icon,
+        LucideIcons.externalLink,
+      );
+      expect(projectPageButton.onPressed, isNotNull);
+      expect(
+        (projectPageButton.trailing as Icon?)?.icon,
+        LucideIcons.externalLink,
+      );
+    },
+  );
 }
 
 /// Registry stub: no GetIt resolution, no DB access.
