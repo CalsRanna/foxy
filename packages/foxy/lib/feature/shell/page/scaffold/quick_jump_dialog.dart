@@ -188,7 +188,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: FoxyTheme.fontSizeBody,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: FoxyTheme.fontWeightMedium,
                           color: colors.foreground,
                         ),
                       ),
@@ -216,7 +216,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                     '当前',
                     style: TextStyle(
                       fontSize: FoxyTheme.fontSizeSmall,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FoxyTheme.fontWeightMedium,
                       color: colors.primary,
                     ),
                   ),

@@ -433,7 +433,7 @@ class _StepChip extends StatelessWidget {
                   '${index + 1}',
                   style: TextStyle(
                     fontSize: FoxyTheme.fontSizeSmall,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FoxyTheme.fontWeightSemibold,
                     color: badgeForeground,
                   ),
                 ),
@@ -443,7 +443,7 @@ class _StepChip extends StatelessWidget {
           style: TextStyle(
             fontSize: FoxyTheme.fontSizeSmall,
             color: active ? colors.foreground : colors.mutedForeground,
-            fontWeight: FontWeight.w500,
+            fontWeight: FoxyTheme.fontWeightMedium,
           ),
         ),
       ],

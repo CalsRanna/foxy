@@ -37,12 +37,14 @@ class FoxyMarkdown extends StatelessWidget {
     final foreground = muted ? colors.mutedForeground : colors.foreground;
     final body = TextStyle(
       fontSize: muted ? FoxyTheme.fontSizeSmall : FoxyTheme.fontSizeBody,
+      // Markdown body keeps a relaxed 1.6 leading instead of the standard 1.5.
+      // ignore: foxy_lint/use_foxy_line_height
       height: muted ? FoxyTheme.lineHeightBody : 1.6,
       color: foreground,
     );
     final heading = body.copyWith(
       height: FoxyTheme.lineHeightCompact,
-      fontWeight: FontWeight.w600,
+      fontWeight: FoxyTheme.fontWeightSemibold,
     );
 
     return GptMarkdownTheme(
@@ -76,7 +78,7 @@ class FoxyMarkdown extends StatelessWidget {
           // underlines at mismatched font baselines on desktop platforms.
           link: const LinkStyle(
             decoration: TextDecoration.none,
-            fontWeight: FontWeight.w500,
+            fontWeight: FoxyTheme.fontWeightMedium,
           ),
           inlineCode: InlineCodeStyle(
             color: foreground,
@@ -97,7 +99,9 @@ class FoxyMarkdown extends StatelessWidget {
               vertical: FoxyTheme.spacingSm,
             ),
             headerBackground: colors.muted,
-            headerTextStyle: body.copyWith(fontWeight: FontWeight.w600),
+            headerTextStyle: body.copyWith(
+              fontWeight: FoxyTheme.fontWeightSemibold,
+            ),
           ),
           blockQuote: BlockQuoteStyle(
             barWidth: 2,

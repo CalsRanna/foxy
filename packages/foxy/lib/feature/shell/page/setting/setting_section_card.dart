@@ -23,7 +23,7 @@ class SettingGroup extends StatelessWidget {
                 title,
                 style: TextStyle(
                   fontSize: FoxyTheme.fontSizeBody,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FoxyTheme.fontWeightSemibold,
                   color: theme.colors.foreground,
                 ),
               ),
@@ -71,7 +71,10 @@ class SettingItem extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: FoxyTheme.spacingXs,
             children: [
-              Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
+              Text(
+                title,
+                style: const TextStyle(fontWeight: FoxyTheme.fontWeightMedium),
+              ),
               Text(
                 description,
                 style: TextStyle(

@@ -38,7 +38,7 @@ class FoxyBadge extends StatelessWidget {
     this.leading,
     this.size = FoxyBadgeSize.regular,
     this.padding,
-    this.fontWeight = FontWeight.w500,
+    this.fontWeight = FoxyTheme.fontWeightMedium,
   }) : color = null,
        dot = false,
        _variant = _FoxyBadgeVariant.neutral;
@@ -50,7 +50,7 @@ class FoxyBadge extends StatelessWidget {
     this.leading,
     this.size = FoxyBadgeSize.regular,
     this.padding,
-    this.fontWeight = FontWeight.w500,
+    this.fontWeight = FoxyTheme.fontWeightMedium,
   }) : foregroundColor = null,
        dot = false,
        _variant = _FoxyBadgeVariant.outline;
@@ -63,7 +63,7 @@ class FoxyBadge extends StatelessWidget {
     this.dot = false,
     this.size = FoxyBadgeSize.regular,
     this.padding,
-    this.fontWeight = FontWeight.w500,
+    this.fontWeight = FoxyTheme.fontWeightMedium,
   }) : foregroundColor = null,
        _variant = _FoxyBadgeVariant.tinted;
 

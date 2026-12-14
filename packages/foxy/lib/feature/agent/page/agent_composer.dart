@@ -51,7 +51,7 @@ class _AgentComposerState extends State<AgentComposer> {
     final colors = theme.colors;
     final inputStyle = TextStyle(
       fontSize: FoxyTheme.fontSizeBody,
-      fontWeight: FontWeight.w400,
+      fontWeight: FoxyTheme.fontWeightRegular,
       height: FoxyTheme.lineHeightBody,
       color: colors.foreground,
     );
@@ -104,8 +104,8 @@ class _AgentComposerState extends State<AgentComposer> {
             behavior: HitTestBehavior.translucent,
             onTap: widget.running ? null : widget.focusNode.requestFocus,
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 120),
-              curve: Curves.easeOutCubic,
+              duration: FoxyTheme.motionFast,
+              curve: FoxyTheme.motionCurve,
               margin: const EdgeInsets.only(
                 top: FoxyTheme.spacingSm,
                 bottom: FoxyTheme.spacingLg,
@@ -289,7 +289,7 @@ class _AgentComposerState extends State<AgentComposer> {
             style: TextStyle(
               fontSize: FoxyTheme.fontSizeSmall,
               color: colors.primary,
-              fontWeight: FontWeight.w500,
+              fontWeight: FoxyTheme.fontWeightMedium,
             ),
           ),
           Expanded(
@@ -304,7 +304,7 @@ class _AgentComposerState extends State<AgentComposer> {
                     style: TextStyle(
                       fontSize: FoxyTheme.fontSizeSmall,
                       color: colors.foreground,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FoxyTheme.fontWeightMedium,
                     ),
                   ),
                 ),

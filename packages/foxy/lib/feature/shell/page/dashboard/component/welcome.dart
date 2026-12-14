@@ -29,7 +29,7 @@ class Welcome extends StatelessWidget {
               style: TextStyle(
                 color: colors.foreground,
                 fontSize: FoxyTheme.fontSizeTitle,
-                fontWeight: FontWeight.w600,
+                fontWeight: FoxyTheme.fontWeightSemibold,
               ),
             ),
             if (config != null)
@@ -97,7 +97,7 @@ class _StatBlock extends StatelessWidget {
           style: TextStyle(
             color: colors.foreground,
             fontSize: FoxyTheme.fontSizeTitle,
-            fontWeight: FontWeight.w600,
+            fontWeight: FoxyTheme.fontWeightSemibold,
             fontFeatures: const [FontFeature.tabularFigures()],
           ),
         ),

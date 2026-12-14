@@ -88,7 +88,7 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
                   alignment: AlignmentDirectional.centerStart,
                   child: AnimatedOpacity(
                     opacity: visible ? 1 : 0,
-                    duration: const Duration(milliseconds: 120),
+                    duration: FoxyTheme.motionFast,
                     child: IgnorePointer(
                       ignoring: !visible,
                       child: FoxyIconButton.ghost(
@@ -223,8 +223,8 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
 
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: _expanded ? 1 : 0, end: _expanded ? 1 : 0),
-      duration: const Duration(milliseconds: 200),
-      curve: Curves.easeOutCubic,
+      duration: FoxyTheme.motionNormal,
+      curve: FoxyTheme.motionCurve,
       builder: (context, factor, child) => factor == 0
           ? const SizedBox.shrink()
           : ClipRect(
@@ -248,7 +248,7 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
         behavior: HitTestBehavior.opaque,
         onTap: _toggle,
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 120),
+          duration: FoxyTheme.motionFast,
           padding: const EdgeInsets.symmetric(
             horizontal: FoxyTheme.spacingSm,
             vertical: FoxyTheme.spacingXs,
@@ -263,8 +263,8 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
               Flexible(child: widget.title),
               AnimatedRotation(
                 turns: _expanded ? 0.25 : 0,
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.easeOutCubic,
+                duration: FoxyTheme.motionNormal,
+                curve: FoxyTheme.motionCurve,
                 child: Icon(
                   LucideIcons.chevronRight,
                   size: FoxyTheme.iconSizeSm,
@@ -294,9 +294,12 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
 
 class _AgentStepShimmerState extends State<AgentStepShimmer>
     with SingleTickerProviderStateMixin {
+  // Continuous shimmer loop period; transitions use FoxyTheme.motion* tokens.
+  static const _shimmerPeriod = Duration(milliseconds: 1500);
+
   late final _animation = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1500),
+    duration: _shimmerPeriod,
   );
 
   @override

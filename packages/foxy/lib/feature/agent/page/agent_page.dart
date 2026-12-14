@@ -233,7 +233,7 @@ class _AgentPageState extends State<AgentPage> {
                       style: TextStyle(
                         color: colors.foreground,
                         fontSize: FoxyTheme.fontSizeTitle,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FoxyTheme.fontWeightSemibold,
                       ),
                     ),
                   ),
@@ -275,7 +275,7 @@ class _AgentPageState extends State<AgentPage> {
                               prompt.label,
                               style: TextStyle(
                                 fontSize: FoxyTheme.fontSizeSmall,
-                                fontWeight: FontWeight.w400,
+                                fontWeight: FoxyTheme.fontWeightRegular,
                                 color: colors.foreground,
                               ),
                             ),
@@ -340,7 +340,7 @@ class _AgentPageState extends State<AgentPage> {
                             style: TextStyle(
                               fontSize: FoxyTheme.fontSizeSmall,
                               color: colors.primary,
-                              fontWeight: FontWeight.w500,
+                              fontWeight: FoxyTheme.fontWeightMedium,
                             ),
                           ),
                         ),
@@ -383,7 +383,7 @@ class _AgentPageState extends State<AgentPage> {
             message.text,
             style: TextStyle(
               fontSize: FoxyTheme.fontSizeBody,
-              fontWeight: FontWeight.w500,
+              fontWeight: FoxyTheme.fontWeightMedium,
               color: colors.destructive,
             ),
           ),
@@ -746,7 +746,7 @@ class _AgentPageState extends State<AgentPage> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: FoxyTheme.fontSizeBody,
-                        fontWeight: FontWeight.w500,
+                        fontWeight: FoxyTheme.fontWeightMedium,
                         color: foreground,
                       ),
                     ),

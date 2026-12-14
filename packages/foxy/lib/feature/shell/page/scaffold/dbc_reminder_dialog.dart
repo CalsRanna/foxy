@@ -52,7 +52,10 @@ class DbcReminderDialog extends StatelessWidget {
               '检测到 ${result.missingTables.length} 张 DBC 表尚未导入数据库，'
               '相关模块可能无法正常使用。',
             ),
-            Text(shown + suffix, style: const TextStyle(height: 1.5)),
+            Text(
+              shown + suffix,
+              style: const TextStyle(height: FoxyTheme.lineHeightBody),
+            ),
           ],
         ),
       ),

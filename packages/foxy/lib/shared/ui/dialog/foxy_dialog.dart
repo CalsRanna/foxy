@@ -207,7 +207,10 @@ class FoxyDialog extends StatelessWidget {
         ] else
           const Center(child: FoxyLoadingIndicator(size: 28, strokeWidth: 2.5)),
         if (label.isNotEmpty)
-          Text(label, style: const TextStyle(fontWeight: FontWeight.w500)),
+          Text(
+            label,
+            style: const TextStyle(fontWeight: FoxyTheme.fontWeightMedium),
+          ),
         if (detail.isNotEmpty) hint(context, detail),
         if (ratio == null && label.isEmpty) hint(context, idleText),
       ],
@@ -224,7 +227,7 @@ class FoxyDialog extends StatelessWidget {
         style: TextStyle(
           color: foreground,
           fontSize: FoxyTheme.fontSizeBody,
-          fontWeight: FontWeight.w600,
+          fontWeight: FoxyTheme.fontWeightSemibold,
         ),
       ),
     );
@@ -247,7 +250,7 @@ class FoxyDialog extends StatelessWidget {
         style: TextStyle(
           color: colors.mutedForeground,
           fontSize: FoxyTheme.fontSizeSmall,
-          fontWeight: FontWeight.w600,
+          fontWeight: FoxyTheme.fontWeightSemibold,
         ),
         child: child,
       ),

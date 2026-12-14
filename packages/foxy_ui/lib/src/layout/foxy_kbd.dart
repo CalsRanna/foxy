@@ -27,9 +27,9 @@ class FoxyKbd extends StatelessWidget {
         label,
         style: TextStyle(
           fontSize: FoxyTheme.fontSizeSmall,
-          fontWeight: FontWeight.w500,
+          fontWeight: FoxyTheme.fontWeightMedium,
           color: foreground,
-          height: 1.2,
+          height: FoxyTheme.lineHeightCompact,
         ),
       ),
     );

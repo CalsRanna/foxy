@@ -233,7 +233,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
             style: TextStyle(
               color: colors.foreground,
               fontSize: FoxyTheme.fontSizeBody,
-              fontWeight: FontWeight.w500,
+              fontWeight: FoxyTheme.fontWeightMedium,
             ),
           ),
           FoxyDialog.hint(
@@ -293,7 +293,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                                 style: TextStyle(
                                   color: colors.foreground,
                                   fontSize: FoxyTheme.fontSizeBody,
-                                  fontWeight: FontWeight.w600,
+                                  fontWeight: FoxyTheme.fontWeightSemibold,
                                 ),
                               ),
                             ),
@@ -396,7 +396,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                     style: TextStyle(
                       color: colors.foreground,
                       fontSize: FoxyTheme.fontSizeSmall,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FoxyTheme.fontWeightMedium,
                     ),
                   ),
                 if (matchSummary.isNotEmpty)

@@ -187,7 +187,7 @@ class _CopySourceRow extends StatelessWidget {
             '复制来源',
             style: TextStyle(
               fontSize: FoxyTheme.fontSizeSmall,
-              fontWeight: FontWeight.w500,
+              fontWeight: FoxyTheme.fontWeightMedium,
               color: colors.mutedForeground,
             ),
           ),
@@ -225,7 +225,7 @@ class _EmptyDetailState extends StatelessWidget {
             '暂无变更明细',
             style: TextStyle(
               fontSize: FoxyTheme.fontSizeBody,
-              fontWeight: FontWeight.w500,
+              fontWeight: FoxyTheme.fontWeightMedium,
               color: colors.foreground,
             ),
           ),
@@ -273,7 +273,7 @@ class _FieldChangeRow extends StatelessWidget {
           label,
           style: TextStyle(
             fontSize: FoxyTheme.fontSizeBody,
-            fontWeight: FontWeight.w500,
+            fontWeight: FoxyTheme.fontWeightMedium,
             color: colors.foreground,
           ),
         ),
@@ -440,7 +440,10 @@ class _FlagChip extends StatelessWidget {
           children: [
             TextSpan(
               text: '$marker ',
-              style: TextStyle(color: markerColor, fontWeight: FontWeight.w600),
+              style: TextStyle(
+                color: markerColor,
+                fontWeight: FoxyTheme.fontWeightSemibold,
+              ),
             ),
             TextSpan(
               text: label,
@@ -639,7 +642,7 @@ class _MultilineDiffBlockState extends State<_MultilineDiffBlock> {
                 text: '${line.marker} ',
                 style: TextStyle(
                   color: markerColor,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FoxyTheme.fontWeightSemibold,
                 ),
               ),
               TextSpan(
@@ -699,7 +702,7 @@ class _RowSection extends StatelessWidget {
                 style: TextStyle(
                   color: colors.foreground,
                   fontSize: FoxyTheme.fontSizeBody,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FoxyTheme.fontWeightSemibold,
                 ),
               ),
             Text(
@@ -848,7 +851,9 @@ class _ValueText extends StatelessWidget {
       style: TextStyle(
         fontSize: FoxyTheme.fontSizeBody,
         height: FoxyTheme.lineHeightBody,
-        fontWeight: isAfter && !isEmpty ? FontWeight.w500 : FontWeight.normal,
+        fontWeight: isAfter && !isEmpty
+            ? FoxyTheme.fontWeightMedium
+            : FoxyTheme.fontWeightRegular,
         fontStyle: isEmpty ? FontStyle.italic : FontStyle.normal,
         color: color,
       ),

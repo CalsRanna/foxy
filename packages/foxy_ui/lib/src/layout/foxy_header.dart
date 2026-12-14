@@ -15,7 +15,7 @@ class FoxyHeader extends StatelessWidget {
         style: TextStyle(
           color: foreground,
           fontSize: FoxyTheme.fontSizeTitle,
-          fontWeight: FontWeight.w600,
+          fontWeight: FoxyTheme.fontWeightSemibold,
         ),
       ),
     );

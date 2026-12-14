@@ -117,7 +117,7 @@ class _FoxySegmentedItemState extends State<_FoxySegmentedItem> {
               widget.label,
               style: TextStyle(
                 fontSize: FoxyTheme.fontSizeSmall,
-                fontWeight: FontWeight.w500,
+                fontWeight: FoxyTheme.fontWeightMedium,
                 color: foregroundColor,
               ),
             ),

@@ -32,7 +32,7 @@ class FoxyFormSection extends StatelessWidget {
               style: TextStyle(
                 color: foreground,
                 fontSize: FoxyTheme.fontSizeBody,
-                fontWeight: FontWeight.w600,
+                fontWeight: FoxyTheme.fontWeightSemibold,
               ),
             ),
           ),

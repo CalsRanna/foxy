@@ -58,7 +58,10 @@ class FoxyIconText extends StatelessWidget {
             name,
             style: nameColor == null
                 ? null
-                : TextStyle(color: nameColor, fontWeight: FontWeight.w500),
+                : TextStyle(
+                    color: nameColor,
+                    fontWeight: FoxyTheme.fontWeightMedium,
+                  ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

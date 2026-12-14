@@ -135,7 +135,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
           : null,
       child: widget.seamless
           ? AnimatedContainer(
-              duration: const Duration(milliseconds: 120),
+              duration: FoxyTheme.motionFast,
               decoration: BoxDecoration(
                 border: widget.border,
                 color: _hovered ? hoverSurface : colors.card,
@@ -203,7 +203,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
           style: TextStyle(
             color: colors.foreground,
             fontSize: FoxyTheme.fontSizeBody,
-            fontWeight: FontWeight.w600,
+            fontWeight: FoxyTheme.fontWeightSemibold,
           ),
         ),
         tag,

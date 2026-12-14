@@ -60,7 +60,7 @@ class _WindowActionButtonState extends State<_WindowActionButton> {
             behavior: HitTestBehavior.opaque,
             onTap: widget.onPressed,
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 120),
+              duration: FoxyTheme.motionFast,
               width: 32,
               height: 28,
               alignment: Alignment.center,

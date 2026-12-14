@@ -148,7 +148,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
     final colors = theme.colors;
     final codeStyle = TextStyle(
       fontSize: FoxyTheme.fontSizeBody,
-      fontWeight: FontWeight.w500,
+      fontWeight: FoxyTheme.fontWeightMedium,
       color: colors.foreground,
     );
     final labelStyle = TextStyle(

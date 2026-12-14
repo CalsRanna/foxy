@@ -132,7 +132,9 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
                 children: [
                   Text(
                     target.title,
-                    style: const TextStyle(fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      fontWeight: FoxyTheme.fontWeightSemibold,
+                    ),
                   ),
                   if (path == null)
                     Text(

@@ -58,8 +58,8 @@ class _FoxyTabIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     final primary = FoxyTheme.colorsOf(context).primary;
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      curve: Curves.easeOutCubic,
+      duration: FoxyTheme.motionNormal,
+      curve: FoxyTheme.motionCurve,
       height: 2,
       width: width,
       decoration: BoxDecoration(
@@ -113,7 +113,7 @@ class _FoxyTabItemState extends State<_FoxyTabItem> {
     final textStyle = TextStyle(
       color: color,
       fontSize: FoxyTheme.fontSizeBody,
-      fontWeight: FontWeight.w500,
+      fontWeight: FoxyTheme.fontWeightMedium,
     );
     final container = Container(
       alignment: Alignment.center,
@@ -172,8 +172,8 @@ class _FoxyTabState extends State<FoxyTab> {
         listView,
         AnimatedPositioned(
           bottom: 0,
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOutCubic,
+          duration: FoxyTheme.motionNormal,
+          curve: FoxyTheme.motionCurve,
           // The indicator lives in the Stack (viewport) coordinate space,
           // so its offset subtracts the tab bar's scroll offset.
           left: _getOffset() - _scrollOffset,
@@ -275,8 +275,8 @@ class _FoxyTabState extends State<FoxyTab> {
       Scrollable.ensureVisible(
         targetContext,
         alignment: 0.5,
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeOutCubic,
+        duration: FoxyTheme.motionNormal,
+        curve: FoxyTheme.motionCurve,
       );
     }
 

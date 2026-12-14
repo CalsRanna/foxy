@@ -40,7 +40,7 @@ class Trend extends StatelessWidget {
                   '暂无动态',
                   style: TextStyle(
                     fontSize: FoxyTheme.fontSizeBody,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FoxyTheme.fontWeightMedium,
                     color: colors.mutedForeground,
                   ),
                 ),
@@ -117,7 +117,7 @@ class _TrendItemState extends State<_TrendItem> {
           builder: (_) => ActivityLogDetail(activity: activity),
         ),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 120),
+          duration: FoxyTheme.motionFast,
           color: _hovered ? hoverBg : hoverBg.withValues(alpha: 0),
           padding: const EdgeInsets.symmetric(
             horizontal: FoxyTheme.spacingLg,
@@ -145,7 +145,7 @@ class _TrendItemState extends State<_TrendItem> {
                   summary,
                   style: TextStyle(
                     fontSize: FoxyTheme.fontSizeBody,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FoxyTheme.fontWeightMedium,
                     color: colors.foreground,
                   ),
                   overflow: TextOverflow.ellipsis,

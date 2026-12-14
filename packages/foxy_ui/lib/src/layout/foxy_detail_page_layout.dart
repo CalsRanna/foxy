@@ -173,7 +173,7 @@ class _FoxyRecordBadge extends StatelessWidget {
                 style: TextStyle(
                   color: colors.mutedForeground,
                   fontSize: FoxyTheme.fontSizeBody,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: FoxyTheme.fontWeightMedium,
                 ),
               ),
             ),

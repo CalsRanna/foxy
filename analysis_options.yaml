@@ -61,6 +61,7 @@ plugins:
       no_flex_in_view: true
       no_inline_banner: true
       no_k_prefixed_static_member: true
+      no_letter_spacing: true
       no_package_src_import: true
       no_page_brightness_branch: true
       no_readonly_in_view: true
@@ -82,7 +83,10 @@ plugins:
       use_foxy_button_size: true
       use_foxy_color: true
       use_foxy_font_size: true
+      use_foxy_font_weight: true
       use_foxy_icon_size: true
+      use_foxy_line_height: true
+      use_foxy_motion: true
       use_foxy_padding: true
       use_foxy_radius: true
       use_foxy_spacing: true

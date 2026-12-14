@@ -55,7 +55,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 规则同时由自身测试（`packages/foxy_lint/test/`，官方 `analyzer_testing` 框架）端到端保证。
 - 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 8 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。极少数合法例外在目标代码行就地使用 `// ignore: foxy_lint/<rule>` 并附英文原因说明。
 
-已启用的 54 条原子规则：
+已启用的 59 条原子规则：
 
 | 规则 | 含义 |
 | --- | --- |
@@ -88,6 +88,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `no_flex_in_view` | View 文件禁止 `flex:` 具名参数，等间距用 `Expanded` |
 | `no_inline_banner` | UI 源码禁止定义或实例化行内提示/警告横幅（`ShadAlert`、`MaterialBanner` 及 `*Banner` 组件） |
 | `no_k_prefixed_static_member` | 禁止 `k` 前缀静态常量成员命名 |
+| `no_letter_spacing` | UI 源码禁止显式传入 `letterSpacing:`（含 `0`），字距统一交给字体默认值；确需字距时先证明必要性再立令牌 |
 | `no_package_src_import` | 禁止跨包导入/导出工作区封装包的私有 `src/` |
 | `no_page_brightness_branch` | UI 源码禁止判断 `Brightness.dark`/`light` 或访问 `.isDark`（豁免 `FoxyTheme` 与 `FoxyApp`） |
 | `no_readonly_in_view` | View 文件禁止 `readOnly: true`（字段一律可编辑） |
@@ -109,7 +110,10 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `use_foxy_button_size` | UI 源码 `ShadButton` 禁止手动传入 `height:` 或非 `double.infinity` 的 `width:`（文本按钮走 `ShadButtonSize`，固定尺寸图标按钮走 `FoxyIconButton`） |
 | `use_foxy_color` | UI 源码禁止硬编码 `Color(...)`、`Colors.*`、`CupertinoColors.*` 或直接读取 `ShadTheme`/`Theme` 颜色方案，必须统一通过 `FoxyTheme` 获取 |
 | `use_foxy_font_size` | UI 源码 `fontSize:` 禁止数字字面量，必须使用 `FoxyTheme.fontSize*`（`Small`/`Body`/`Title`） |
+| `use_foxy_font_weight` | UI 源码 `fontWeight:` 禁止使用 `FontWeight.*`，必须使用 `FoxyTheme.fontWeight*`（`Regular`/`Medium`/`Semibold`） |
 | `use_foxy_icon_size` | UI 源码 `Icon(..., size:)` 禁止数字字面量，必须使用 `FoxyTheme.iconSize*`（`Sm`/`Md`） |
+| `use_foxy_line_height` | UI 源码 `TextStyle(height:)` / `copyWith(height:)` 禁止数字字面量，必须使用 `FoxyTheme.lineHeight*`（不约束布局 `height:`） |
+| `use_foxy_motion` | UI 源码动画 `duration:` 禁止 `Duration(...)` 字面量、`curve:` 禁止 `Curves.*`，必须使用 `FoxyTheme.motionFast` / `motionNormal` / `motionCurve` |
 | `use_foxy_padding` | UI 源码 `EdgeInsets.*` 非零参数禁止数字字面量（必须使用 `FoxyTheme.spacing*`），且禁止混用 `EdgeInsetsDirectional` |
 | `use_foxy_radius` | UI 源码 `BorderRadius.circular` / `Radius.circular` 禁止数字字面量，必须使用 `FoxyTheme.radius*`（`Sm`/`Md`/`Lg`） |
 | `use_foxy_spacing` | UI 源码 `spacing:` / `runSpacing:` 禁止数字字面量，必须使用 `FoxyTheme.spacing*`（`Xs`/`Sm`/`Md`/`Lg`/`Xl`/`2xl`） |
@@ -139,10 +143,10 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
     - **入口边界**：文本/图文按钮用 `ShadButton`，纯图标按钮统一用 `FoxyIconButton`（`xs` 20 / `sm` 28 / `md` 32，非空 `onPressed` + `enabled:` + 可选 `tooltip`），单选分段切换统一用 `FoxySegmentedControl`；禁止使用 Material/Cupertino 原生按钮、裸 `ShadIconButton` 及 `ShadButton.secondary` / `ShadButton.link`（由 lint `no_disallowed_button` 守护）。列表行与侧栏导航项不拿 `ShadButton` 硬改（禁止在按钮内嵌套可点击控件）。
     - **变体与主题**：`ShadButton`（主 CTA，每组最多 1 个）、`ShadButton.destructive`（高风险/不可逆）、`ShadButton.outline`（标准次要/弹窗取消/行尾动作）、`ShadButton.ghost`（低干扰重置/表单底栏取消/轻量图标）。`FoxyTheme` 显式收口 `outlineButtonTheme` / `ghostButtonTheme` 的中性前景色（`foreground`）与统一 hover 背景色（`accent`），业务代码禁止覆写 `hoverBackgroundColor` 或传入 `padding:`（由 lint `shad_button_no_style_override` 守护）。
     - **尺寸与禁用**：文本按钮仅使用默认 `regular`（36px，含所有与输入框并排的查询/重置/浏览按钮）与 `ShadButtonSize.sm`（32px，非输入行紧凑按钮），禁止手动传 `height:` 或非 `double.infinity` 的 `width:`（由 lint `use_foxy_button_size` 守护）；全项目所有 `ShadButton` 禁用一律使用 `enabled:`，禁止 `onPressed: condition ? null : ...`（由 lint `shad_button_use_enabled` 守护）。收起的侧栏图标配 `ShadTooltip`。
-  - **视觉基础档位与原子组件**（全部视觉 Token 与主题色统一收口在 `foxy_ui` 的 `FoxyTheme` 中：颜色通过 `FoxyTheme.of(context).colors` / `FoxyTheme.colorsOf(context)`，静态档位通过 `FoxyTheme.alpha*` / `button*` / `fontSize*` / `lineHeight*` / `spacing*` / `radius*` / `iconSize*` / `cardShadow` / `elevatedShadow` / `transparent`，由 lint `use_foxy_alpha` / `use_foxy_button_size` / `use_foxy_color` / `use_foxy_font_size` / `use_foxy_spacing` / `use_foxy_padding` / `use_foxy_radius` / `use_foxy_icon_size` / `no_sized_box_spacing` / `no_page_brightness_branch` / `no_bare_shad_badge` 强制守护）：
+  - **视觉基础档位与原子组件**（全部视觉 Token 与主题色统一收口在 `foxy_ui` 的 `FoxyTheme` 中：颜色通过 `FoxyTheme.of(context).colors` / `FoxyTheme.colorsOf(context)`，静态档位通过 `FoxyTheme.alpha*` / `button*` / `fontSize*` / `fontWeight*` / `lineHeight*` / `motion*` / `spacing*` / `radius*` / `iconSize*` / `cardShadow` / `elevatedShadow` / `transparent`，由 lint `use_foxy_alpha` / `use_foxy_button_size` / `use_foxy_color` / `use_foxy_font_size` / `use_foxy_font_weight` / `use_foxy_line_height` / `use_foxy_motion` / `no_letter_spacing` / `use_foxy_spacing` / `use_foxy_padding` / `use_foxy_radius` / `use_foxy_icon_size` / `no_sized_box_spacing` / `no_page_brightness_branch` / `no_bare_shad_badge` 强制守护）：
     - 透明度 3 档：`FoxyTheme.alphaSubtle`（`0.12`，浅底着色、徽章底、选中底）、`FoxyTheme.alphaMuted`（`0.40`，禁用态、柔和描边、只读面、遮罩渐变）、`FoxyTheme.alphaStrong`（`0.72`，表头底、次要文字/图标、弱分割线、行悬停、聚焦描边）；同色相动画/渐变透明端点 `0` 与 `Opacity` 端点 `0`/`1` 豁免。
     - 徽章与分割线：状态标签与徽章统一使用 `FoxyBadge`（`tinted`/`neutral`/`outline`，提供 `FoxyBadgeSize.regular` 与 `FoxyBadgeSize.compact` 两档）；标准分割线依托 `FoxyTheme` 的 `dividerTheme` 直接写 `const Divider(height: 1)` / `const VerticalDivider(width: 1)`；对话框内嵌表头统一使用 `FoxyDialog.tableHeader`；卡片与侧滑抽屉默认内边距由 `FoxyTheme.cardTheme`（`all(16)`）与 `FoxyTheme.sheetTheme`（`all(24), gap: 8`）统一提供。
-    - 字号 3 档与行高 2 档：`FoxyTheme.fontSizeSmall`（`12`，辅助说明、表头、表单标签、徽章、快捷键、分页、时间戳）、`FoxyTheme.fontSizeBody`（`14`，正文与控件 `w400/w500`；小节与卡片标题 `w600` 靠字重区分）、`FoxyTheme.fontSizeTitle`（`20`，页面主标题 `FoxyHeader` 及独立页标题；仅 `FoxyMarkdown` 文档 h1~h3 就地豁免）；行高为 `FoxyTheme.lineHeightCompact`（`1.4`）与 `FoxyTheme.lineHeightBody`（`1.5`）。
+    - 字号 3 档与行高 2 档：`FoxyTheme.fontSizeSmall`（`12`，辅助说明、表头、表单标签、徽章、快捷键、分页、时间戳）、`FoxyTheme.fontSizeBody`（`14`，正文与控件 `w400/w500`；小节与卡片标题 `w600` 靠字重区分）、`FoxyTheme.fontSizeTitle`（`20`，页面主标题 `FoxyHeader` 及独立页标题；仅 `FoxyMarkdown` 文档 h1~h3 就地豁免）；行高为 `FoxyTheme.lineHeightCompact`（`1.4`）与 `FoxyTheme.lineHeightBody`（`1.5`）。字重 3 档：`FoxyTheme.fontWeightRegular`（`w400`）、`fontWeightMedium`（`w500`）、`fontWeightSemibold`（`w600`）；不显式设置 `letterSpacing`，字距交给字体默认值。动效 2 档 + 1 曲线：`FoxyTheme.motionFast`（`120ms`，颜色/透明度/阴影等 Effects 反馈）、`FoxyTheme.motionNormal`（`200ms`，尺寸/位置/展开等 Spatial 变化）、`FoxyTheme.motionCurve`（`Curves.easeOutCubic`）；循环动效（如 shimmer）作为所属组件的局部常量并注明，不走 `motion*` 令牌。
     - 间距 6 档：`FoxyTheme.spacingXs`（`4`，微元素紧贴）、`FoxyTheme.spacingSm`（`8`，组内紧凑与列表行纵向内边距）、`FoxyTheme.spacingMd`（`12`，控件/列表行水平内边距、紧凑卡片网格与导航项）、`FoxyTheme.spacingLg`（`16`，区块标准与页面/卡片外内边距）、`FoxyTheme.spacingXl`（`24`，对话框/抽屉内边距与宽阅读区留白）、`FoxyTheme.spacing2xl`（`32`，空态垂直留白）；统一用 Row/Column/Wrap 的 `spacing:` / `runSpacing:` 与 `EdgeInsets`（禁止 `EdgeInsetsDirectional`），`SizedBox` 只做固定尺寸，不做元素间距。
     - 圆角 3 档与阴影 2 档：`FoxyTheme.radiusSm`（`4`，复选框、进度条、徽章、快捷键、分页格、图标裁剪）、`FoxyTheme.radiusMd`（`8`，输入框、按钮、表格、内嵌面板、侧栏项、卡片 `ShadCardTheme`；仅 `FoxyTab` 2px 下划线指示条就地豁免）、`FoxyTheme.radiusLg`（`12`，浮动复合容器与 Hero 徽章）；阴影统一使用 `FoxyTheme.cardShadow` 与 `FoxyTheme.elevatedShadow`。
     - 图标 2 档：`FoxyIconSize.sm`（`14`，紧凑/内嵌图标）、`FoxyIconSize.md`（`16`，标准图标）；Hero 装饰图标按需就地豁免。

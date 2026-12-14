@@ -798,7 +798,7 @@ class _SettingSectionTileState extends State<_SettingSectionTile> {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: FoxyTheme.fontSizeBody,
-                fontWeight: FontWeight.w500,
+                fontWeight: FoxyTheme.fontWeightMedium,
                 color: foregroundColor,
               ),
             ),

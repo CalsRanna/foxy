@@ -143,7 +143,6 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
   static const _headerHeight = 48.0;
   static const _collapsedSidebarWidth = 64.0;
   static const _expandedSidebarWidth = 180.0;
-  static const _sidebarLabelFadeDuration = Duration(milliseconds: 120);
 
   final featureState = GetIt.instance.get<FeatureStateViewModel>();
   final setupViewModel = GetIt.instance.get<SetupStatusViewModel>();
@@ -259,7 +258,9 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
         node.label,
         style: TextStyle(
           fontSize: FoxyTheme.fontSizeBody,
-          fontWeight: isLast ? FontWeight.w500 : FontWeight.w400,
+          fontWeight: isLast
+              ? FoxyTheme.fontWeightMedium
+              : FoxyTheme.fontWeightRegular,
           color: isLast ? colors.foreground : colors.mutedForeground,
         ),
       );
@@ -412,7 +413,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
               padding: const EdgeInsets.only(left: FoxyTheme.spacingSm),
               child: AnimatedOpacity(
                 opacity: expanded ? 1 : 0,
-                duration: _sidebarLabelFadeDuration,
+                duration: FoxyTheme.motionFast,
                 child: showText
                     ? Text(
                         'FOXY',
@@ -421,7 +422,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                         style: TextStyle(
                           color: colors.foreground,
                           fontSize: FoxyTheme.fontSizeBody,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FoxyTheme.fontWeightSemibold,
                         ),
                       )
                     : const SizedBox(),
@@ -464,8 +465,8 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     return ColoredBox(
       color: colors.shellBackground,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeOutCubic,
+        duration: FoxyTheme.motionNormal,
+        curve: FoxyTheme.motionCurve,
         width: expanded ? _expandedSidebarWidth : _collapsedSidebarWidth,
         onEnd: _handleSidebarAnimationEnd,
         child: Padding(
@@ -826,8 +827,7 @@ class _SidebarTileState extends State<_SidebarTile> {
                             ),
                             child: AnimatedOpacity(
                               opacity: expanded ? 1 : 0,
-                              duration:
-                                  _ScaffoldPageState._sidebarLabelFadeDuration,
+                              duration: FoxyTheme.motionFast,
                               child: widget.showText
                                   ? Text(
                                       widget.label,
@@ -835,7 +835,7 @@ class _SidebarTileState extends State<_SidebarTile> {
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         fontSize: FoxyTheme.fontSizeBody,
-                                        fontWeight: FontWeight.w500,
+                                        fontWeight: FoxyTheme.fontWeightMedium,
                                         color: foregroundColor,
                                       ),
                                     )
@@ -944,8 +944,7 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
                         ),
                         child: AnimatedOpacity(
                           opacity: expanded ? 1 : 0,
-                          duration:
-                              _ScaffoldPageState._sidebarLabelFadeDuration,
+                          duration: FoxyTheme.motionFast,
                           child: widget.showText
                               ? Text(
                                   label,
@@ -953,7 +952,7 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     fontSize: FoxyTheme.fontSizeBody,
-                                    fontWeight: FontWeight.w500,
+                                    fontWeight: FoxyTheme.fontWeightMedium,
                                     color: foregroundColor,
                                   ),
                                 )

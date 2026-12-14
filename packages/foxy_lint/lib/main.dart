@@ -29,6 +29,7 @@ import 'package:foxy_lint/src/rules/no_disallowed_state_management.dart';
 import 'package:foxy_lint/src/rules/no_flex_in_view.dart';
 import 'package:foxy_lint/src/rules/no_inline_banner.dart';
 import 'package:foxy_lint/src/rules/no_k_prefixed_static_member.dart';
+import 'package:foxy_lint/src/rules/no_letter_spacing.dart';
 import 'package:foxy_lint/src/rules/no_package_src_import.dart';
 import 'package:foxy_lint/src/rules/no_page_brightness_branch.dart';
 import 'package:foxy_lint/src/rules/no_readonly_in_view.dart';
@@ -50,7 +51,10 @@ import 'package:foxy_lint/src/rules/use_foxy_alpha.dart';
 import 'package:foxy_lint/src/rules/use_foxy_button_size.dart';
 import 'package:foxy_lint/src/rules/use_foxy_color.dart';
 import 'package:foxy_lint/src/rules/use_foxy_font_size.dart';
+import 'package:foxy_lint/src/rules/use_foxy_font_weight.dart';
 import 'package:foxy_lint/src/rules/use_foxy_icon_size.dart';
+import 'package:foxy_lint/src/rules/use_foxy_line_height.dart';
+import 'package:foxy_lint/src/rules/use_foxy_motion.dart';
 import 'package:foxy_lint/src/rules/use_foxy_padding.dart';
 import 'package:foxy_lint/src/rules/use_foxy_radius.dart';
 import 'package:foxy_lint/src/rules/use_foxy_spacing.dart';
@@ -97,6 +101,7 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(NoFlexInView())
       ..registerWarningRule(NoInlineBanner())
       ..registerWarningRule(NoKPrefixedStaticMember())
+      ..registerWarningRule(NoLetterSpacing())
       ..registerWarningRule(NoPackageSrcImport())
       ..registerWarningRule(NoPageBrightnessBranch())
       ..registerWarningRule(NoReadOnlyInView())
@@ -118,7 +123,10 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(UseFoxyButtonSize())
       ..registerWarningRule(UseFoxyColor())
       ..registerWarningRule(UseFoxyFontSize())
+      ..registerWarningRule(UseFoxyFontWeight())
       ..registerWarningRule(UseFoxyIconSize())
+      ..registerWarningRule(UseFoxyLineHeight())
+      ..registerWarningRule(UseFoxyMotion())
       ..registerWarningRule(UseFoxyPadding())
       ..registerWarningRule(UseFoxyRadius())
       ..registerWarningRule(UseFoxySpacing())

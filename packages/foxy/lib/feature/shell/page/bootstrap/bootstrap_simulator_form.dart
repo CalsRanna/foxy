@@ -53,7 +53,7 @@ class BootstrapSimulatorForm extends StatelessWidget {
                           '欢迎使用 Foxy',
                           style: TextStyle(
                             fontSize: FoxyTheme.fontSizeTitle,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FoxyTheme.fontWeightSemibold,
                             color: colors.foreground,
                           ),
                         ),
@@ -155,7 +155,7 @@ class _BootstrapField extends StatelessWidget {
           label,
           style: TextStyle(
             fontSize: FoxyTheme.fontSizeSmall,
-            fontWeight: FontWeight.w500,
+            fontWeight: FoxyTheme.fontWeightMedium,
             color: colors.foreground,
           ),
         ),

@@ -199,7 +199,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
         final headerTextStyle = TextStyle(
           color: colorScheme.mutedForeground,
           fontSize: FoxyTheme.fontSizeSmall,
-          fontWeight: FontWeight.w600,
+          fontWeight: FoxyTheme.fontWeightSemibold,
         );
 
         final hasRowTap =

@@ -232,7 +232,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: FoxyTheme.fontSizeSmall,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: FoxyTheme.fontWeightMedium,
                           color: widget.selected
                               ? colors.foreground
                               : colors.mutedForeground,

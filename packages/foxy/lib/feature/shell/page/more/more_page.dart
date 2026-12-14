@@ -116,7 +116,7 @@ class _MorePageState extends State<MorePage> {
                         style: TextStyle(
                           color: colors.foreground,
                           fontSize: FoxyTheme.fontSizeBody,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FoxyTheme.fontWeightSemibold,
                         ),
                       ),
                       Text(

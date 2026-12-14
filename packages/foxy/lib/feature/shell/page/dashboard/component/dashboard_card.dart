@@ -25,7 +25,7 @@ class DashboardCard extends StatelessWidget {
     final textStyle = TextStyle(
       color: colors.foreground,
       fontSize: FoxyTheme.fontSizeBody,
-      fontWeight: FontWeight.w600,
+      fontWeight: FoxyTheme.fontWeightSemibold,
     );
     return ShadCard(
       padding: EdgeInsets.zero,

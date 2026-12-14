@@ -57,7 +57,7 @@ class _ScalingStatDistributionListPageState
   /// Width measurement uses the same weight because it affects glyph widths.
   TextStyle _badgeTextStyle(BuildContext context) => const TextStyle(
     fontSize: FoxyTheme.fontSizeSmall,
-    fontWeight: FontWeight.w600,
+    fontWeight: FoxyTheme.fontWeightSemibold,
   );
 
   /// Total badge width, including text and horizontal padding.
@@ -139,13 +139,13 @@ class _ScalingStatDistributionListPageState
           FoxyBadge.neutral(
             _statLabel(statId, bonus),
             size: FoxyBadgeSize.compact,
-            fontWeight: FontWeight.w600,
+            fontWeight: FoxyTheme.fontWeightSemibold,
           ),
         if (hidden > 0)
           FoxyBadge.outline(
             '+$hidden',
             size: FoxyBadgeSize.compact,
-            fontWeight: FontWeight.w600,
+            fontWeight: FoxyTheme.fontWeightSemibold,
           ),
       ],
     );

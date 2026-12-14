@@ -44,6 +44,15 @@ abstract final class FoxyTheme {
   /// Primary page headings (`FoxyHeader` and standalone page titles).
   static const double fontSizeTitle = 20;
 
+  /// Regular body text weight.
+  static const FontWeight fontWeightRegular = FontWeight.w400;
+
+  /// Emphasis weight for labels, hover states, and compact headings.
+  static const FontWeight fontWeightMedium = FontWeight.w500;
+
+  /// Weight for section and card headings.
+  static const FontWeight fontWeightSemibold = FontWeight.w600;
+
   /// Compact inline icons.
   static const double iconSizeSm = 14;
 
@@ -55,6 +64,15 @@ abstract final class FoxyTheme {
 
   /// Standard reading line height for body copy, descriptions, and multi-line fields.
   static const double lineHeightBody = 1.5;
+
+  /// Fast motion for color, opacity, and shadow feedback (hover, focus).
+  static const Duration motionFast = Duration(milliseconds: 120);
+
+  /// Standard motion for spatial changes (size, position, expansion).
+  static const Duration motionNormal = Duration(milliseconds: 200);
+
+  /// Standard easing curve for all UI transitions.
+  static const Curve motionCurve = Curves.easeOutCubic;
 
   /// Compact radius for checkboxes, badges, kbd chips, pagination, and icons.
   static const double radiusSm = 4;
