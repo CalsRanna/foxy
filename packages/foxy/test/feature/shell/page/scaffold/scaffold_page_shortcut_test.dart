@@ -8,8 +8,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy/app/catalog/feature_repository.dart';
 import 'package:foxy/app/catalog/feature_state_view_model.dart';
+import 'package:foxy/app/catalog/reference_graph.dart';
+import 'package:foxy/app/router/route_resolver.dart';
+import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
+import 'package:foxy/feature/agent/model/agent_record_context.dart';
+import 'package:foxy/feature/agent/page/ask_agent_action_button.dart';
 import 'package:foxy/feature/data_sync/model/dbc_export_table.dart';
 import 'package:foxy/feature/data_sync/page/combined_export_dialog.dart';
 import 'package:foxy/feature/data_sync/repository/dbc_export_registry.dart';
@@ -23,10 +28,15 @@ import 'package:foxy/feature/data_sync/view_model/dbc_export_workflow_view_model
 import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
+import 'package:foxy/feature/integrity/page/where_used_action_button.dart';
+import 'package:foxy/feature/integrity/page/where_used_sheet.dart';
+import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
 import 'package:foxy/feature/shell/page/scaffold/quick_jump_dialog.dart';
 import 'package:foxy/feature/shell/page/scaffold/scaffold_page.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
+import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -617,6 +627,133 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(routerFacade.path.value.last.menu, RouterMenu.questFactionReward);
+    },
+  );
+
+  testWidgets(
+    'Detail action shortcuts open Where Used sheet and Ask Lorekeeper from a detail page',
+    (tester) async {
+      final graph = ReferenceGraph.fromSemantics(const {
+        'npc_vendor': {
+          'item': ColumnSemantics.reference(
+            label: '物品',
+            reference: ColumnReference(table: 'item_template', column: 'entry'),
+          ),
+        },
+      }, matchModeOverrides: const {});
+      const resolver = RouteResolver();
+      final queryUseCase = WhereUsedQueryUseCase(
+        graph: graph,
+        routeKeyColumnsFor: resolver.routeKeyColumns,
+        query: (_, _) async => const [],
+      );
+      GetIt.instance.registerSingleton<ReferenceGraph>(graph);
+      GetIt.instance.registerSingleton<RouteResolver>(resolver);
+      GetIt.instance.registerSingleton<WhereUsedQueryUseCase>(queryUseCase);
+
+      const recordContext = AgentRecordContext(
+        table: 'item_template',
+        tableLabel: '物品模板',
+        recordKey: '#19019',
+        recordName: '雷霆之怒',
+        keyValues: {'entry': 19019},
+      );
+      final routerFacade = GetIt.instance.get<RouterFacade>();
+      final detailRouter = RootStackRouter.build(
+        routes: [
+          NamedRouteDef(
+            name: 'ScaffoldRoute',
+            path: '/',
+            builder: (_, _) => const ScaffoldPage(),
+            children: [
+              NamedRouteDef(
+                name: 'DetailRoute',
+                path: '',
+                builder: (_, _) => FoxyDetailPageLayout(
+                  title: '物品详情',
+                  recordKey: '#19019',
+                  recordName: '雷霆之怒',
+                  actions: [
+                    WhereUsedActionButton(
+                      table: 'item_template',
+                      column: 'entry',
+                      id: 19019,
+                      recordKey: '#19019',
+                      recordName: '雷霆之怒',
+                      graph: graph,
+                    ),
+                    AskAgentActionButton(
+                      recordContext: recordContext,
+                      routerFacade: routerFacade,
+                    ),
+                  ],
+                  child: const FoxyTab(
+                    tabs: [Text('基本信息')],
+                    contents: [
+                      Center(child: ShadInput(placeholder: Text('物品名称'))),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
+      addTearDown(detailRouter.dispose);
+
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        ShadApp.router(routerConfig: detailRouter.config()),
+      );
+      await tester.pumpAndSettle();
+
+      // Focus an input inside the detail form to verify shortcuts fire while editing.
+      await tester.tap(find.byType(ShadInput));
+      await tester.pumpAndSettle();
+
+      final modifier = Platform.isMacOS
+          ? LogicalKeyboardKey.metaLeft
+          : LogicalKeyboardKey.controlLeft;
+
+      // Cmd/Ctrl+U opens WhereUsedSheet.
+      await tester.sendKeyDownEvent(modifier);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyU);
+      await tester.sendKeyUpEvent(modifier);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ShadSheet), findsOneWidget);
+      expect(find.byType(WhereUsedSheet), findsOneWidget);
+
+      // Pressing Cmd/Ctrl+U again while the sheet is open does not stack another sheet.
+      await tester.sendKeyDownEvent(modifier);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyU);
+      await tester.sendKeyUpEvent(modifier);
+      await tester.pumpAndSettle();
+      expect(find.byType(ShadSheet), findsOneWidget);
+
+      // Pressing Cmd/Ctrl+L while the sheet is open is ignored until dismissed.
+      await tester.sendKeyDownEvent(modifier);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyL);
+      await tester.sendKeyUpEvent(modifier);
+      await tester.pumpAndSettle();
+      expect(routerFacade.activeMenu, isNot(RouterMenu.agent));
+
+      // Dismiss sheet, then Cmd/Ctrl+L opens Lorekeeper with the record context.
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.byType(ShadSheet), findsNothing);
+
+      await tester.sendKeyDownEvent(modifier);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyL);
+      await tester.sendKeyUpEvent(modifier);
+      await tester.pumpAndSettle();
+
+      expect(routerFacade.activeMenu, RouterMenu.agent);
+      final args = routerFacade.path.value.last.route.args as AgentRouteArgs;
+      expect(args.initialRecordContext, recordContext);
     },
   );
 }

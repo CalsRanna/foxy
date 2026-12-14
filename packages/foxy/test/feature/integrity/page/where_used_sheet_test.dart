@@ -4,6 +4,7 @@ import 'dart:ui' show PointerDeviceKind;
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/app/catalog/foxy_shortcut.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router.gr.dart';
@@ -82,9 +83,11 @@ void main() {
         ),
       );
 
+      final expectedTooltip = FoxyShortcut.whereUsed.label;
+
       expect(find.byType(ShadTooltip), findsOneWidget);
       expect(find.byIcon(LucideIcons.link), findsOneWidget);
-      expect(find.text('查看引用此记录的位置'), findsNothing);
+      expect(find.text(expectedTooltip), findsNothing);
 
       final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
       addTearDown(gesture.removePointer);
@@ -93,7 +96,7 @@ void main() {
       await gesture.moveTo(tester.getCenter(find.byIcon(LucideIcons.link)));
       await tester.pumpAndSettle();
 
-      expect(find.text('查看引用此记录的位置'), findsOneWidget);
+      expect(find.text(expectedTooltip), findsOneWidget);
     });
 
     testWidgets(

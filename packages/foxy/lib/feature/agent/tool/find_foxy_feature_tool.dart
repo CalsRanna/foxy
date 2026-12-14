@@ -360,6 +360,14 @@ final class FindFoxyFeatureTool extends AgentTool {
         '$combo，保存当前详情页表单。',
         const ['保存表单', 'Ctrl+S', 'Cmd+S'],
       ),
+      FoxyShortcut.whereUsed => (
+        '在已保存记录的详情页中，$combo，查看引用当前记录的其他数据表与记录位置。',
+        const ['引用查询', '反向引用', 'Where Used', 'Ctrl+U', 'Cmd+U'],
+      ),
+      FoxyShortcut.askAgent => (
+        '在已保存记录的详情页中，$combo，携带当前记录上下文跳转到「${RouterMenu.agent.label}」页面发起提问。',
+        const ['问博学者', '询问博学者', '记录上下文', 'Ctrl+L', 'Cmd+L'],
+      ),
       FoxyShortcut.combinedExport => (
         '$combo，在任意页面打开「一键导出 DBC 与 MPQ」对话框。',
         const ['一键导出快捷键', 'Ctrl+Shift+E', 'Cmd+Shift+E'],

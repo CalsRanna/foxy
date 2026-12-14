@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_shortcut.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -7,7 +8,9 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Header button that opens Lorekeeper in a new blank session with the current
 /// detail record attached as clearable context above the composer.
-class AskAgentActionButton extends StatelessWidget {
+class AskAgentActionButton extends StatefulWidget {
+  static final _instances = <_AskAgentActionButtonState>[];
+
   final AgentRecordContext recordContext;
   final RouterFacade? routerFacade;
 
@@ -18,24 +21,69 @@ class AskAgentActionButton extends StatelessWidget {
   });
 
   @override
+  State<AskAgentActionButton> createState() => _AskAgentActionButtonState();
+
+  /// Triggers the active visible button on the top route for the global
+  /// Ask Lorekeeper keyboard shortcut.
+  static bool triggerActive() {
+    for (var i = _instances.length - 1; i >= 0; i--) {
+      final instance = _instances[i];
+      if (!instance.mounted || !instance._isVisible) continue;
+      instance._openAgent();
+      return true;
+    }
+    return false;
+  }
+}
+
+class _AskAgentActionButtonState extends State<AskAgentActionButton> {
+  bool get _isVisible {
+    if (ModalRoute.of(context)?.isCurrent != true) return false;
+    var hidden = false;
+    context.visitAncestorElements((element) {
+      final ancestor = element.widget;
+      if (ancestor is Offstage && ancestor.offstage) {
+        hidden = true;
+        return false;
+      }
+      return true;
+    });
+    return !hidden;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    const tooltip = '向博学者询问此记录';
+    final label = FoxyShortcut.askAgent.label;
     return ShadTooltip(
-      builder: (_) => const Text(tooltip),
+      builder: (_) => Text(label),
       child: ShadButton.outline(
         width: FoxyTheme.buttonSizeSm,
         height: FoxyTheme.buttonSizeSm,
         padding: EdgeInsets.zero,
-        onPressed: () {
-          final router = routerFacade ?? GetIt.instance.get<RouterFacade>();
-          router.navigateToAgent(recordContext: recordContext);
-        },
-        child: const Icon(
+        onPressed: _openAgent,
+        child: Icon(
           LucideIcons.astroid,
           size: FoxyTheme.iconSizeSm,
-          semanticLabel: tooltip,
+          semanticLabel: label,
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    AskAgentActionButton._instances.remove(this);
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    AskAgentActionButton._instances.add(this);
+  }
+
+  void _openAgent() {
+    final router = widget.routerFacade ?? GetIt.instance.get<RouterFacade>();
+    router.navigateToAgent(recordContext: widget.recordContext);
   }
 }

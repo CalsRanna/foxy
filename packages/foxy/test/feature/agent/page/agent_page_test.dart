@@ -4,6 +4,7 @@ import 'dart:ui' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/app/catalog/foxy_shortcut.dart';
 import 'package:foxy/app/catalog/setting_section.dart';
 import 'package:foxy/app/foxy_app.dart';
 import 'package:foxy/app/router/route_resolver.dart';
@@ -1082,9 +1083,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    final expectedTooltip = FoxyShortcut.askAgent.label;
+
     expect(find.byType(ShadTooltip), findsOneWidget);
     expect(find.byIcon(LucideIcons.astroid), findsOneWidget);
-    expect(find.text('向博学者询问此记录'), findsNothing);
+    expect(find.text(expectedTooltip), findsNothing);
 
     final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
     addTearDown(gesture.removePointer);
@@ -1092,7 +1095,7 @@ void main() {
     await tester.pump();
     await gesture.moveTo(tester.getCenter(find.byIcon(LucideIcons.astroid)));
     await tester.pumpAndSettle();
-    expect(find.text('向博学者询问此记录'), findsOneWidget);
+    expect(find.text(expectedTooltip), findsOneWidget);
 
     await tester.tap(find.byIcon(LucideIcons.astroid));
     await tester.pumpAndSettle();

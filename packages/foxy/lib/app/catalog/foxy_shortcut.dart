@@ -25,6 +25,20 @@ enum FoxyShortcut {
     includeRepeats: false,
     showInGuide: true,
   ),
+  whereUsed(
+    label: '查看引用此记录的位置',
+    key: LogicalKeyboardKey.keyU,
+    keyLabel: 'U',
+    includeRepeats: false,
+    showInGuide: true,
+  ),
+  askAgent(
+    label: '向博学者询问此记录',
+    key: LogicalKeyboardKey.keyL,
+    keyLabel: 'L',
+    includeRepeats: false,
+    showInGuide: true,
+  ),
   combinedExport(
     label: '一键导出 DBC + MPQ',
     key: LogicalKeyboardKey.keyE,

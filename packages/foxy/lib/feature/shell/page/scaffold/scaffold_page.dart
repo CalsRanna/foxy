@@ -128,7 +128,11 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
   }
 }
 
+class _AskAgentIntent extends Intent {}
+
 class _SaveIntent extends Intent {}
+
+class _WhereUsedIntent extends Intent {}
 
 class _ScaffoldPageState extends State<ScaffoldPage> {
   static const _headerHeight = 48.0;
@@ -196,6 +200,18 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
         _SaveIntent: CallbackAction<_SaveIntent>(
           onInvoke: (_) {
             _saveActiveForm();
+            return null;
+          },
+        ),
+        _WhereUsedIntent: CallbackAction<_WhereUsedIntent>(
+          onInvoke: (_) {
+            _openActiveWhereUsed();
+            return null;
+          },
+        ),
+        _AskAgentIntent: CallbackAction<_AskAgentIntent>(
+          onInvoke: (_) {
+            _openActiveAskAgent();
             return null;
           },
         ),
@@ -574,6 +590,16 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     setState(() => _sidebarAnimating = false);
   }
 
+  void _openActiveAskAgent() {
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    AskAgentActionButton.triggerActive();
+  }
+
+  void _openActiveWhereUsed() {
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    WhereUsedActionButton.triggerActive();
+  }
+
   void _saveActiveForm() {
     if (ModalRoute.of(context)?.isCurrent != true) return;
     FoxyDetailFormScope.saveActive();
@@ -683,6 +709,8 @@ class _ShortcutManager {
           _CombinedExportIntent(),
       FoxyShortcut.quickJump.activator(isMac: isMac): _QuickJumpIntent(),
       FoxyShortcut.saveForm.activator(isMac: isMac): _SaveIntent(),
+      FoxyShortcut.whereUsed.activator(isMac: isMac): _WhereUsedIntent(),
+      FoxyShortcut.askAgent.activator(isMac: isMac): _AskAgentIntent(),
       FoxyShortcut.toggleSidebar.activator(isMac: isMac):
           _ToggleSidebarIntent(),
     };
