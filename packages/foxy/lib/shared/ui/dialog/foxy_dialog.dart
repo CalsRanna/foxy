@@ -189,22 +189,31 @@ class FoxyDialog extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: FoxyTheme.spacingSm,
       children: [
-        if (ratio != null) ...[
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              hint(context, '进度'),
-              hint(
-                context,
-                '${(ratio * 100).clamp(0, 100).toStringAsFixed(0)}%',
-              ),
-            ],
-          ),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-            child: LinearProgressIndicator(value: ratio, minHeight: 8),
-          ),
-        ] else
+        if (ratio != null)
+          TweenAnimationBuilder<double>(
+            tween: Tween<double>(begin: 0, end: ratio.clamp(0.0, 1.0)),
+            duration: FoxyTheme.motionNormal,
+            curve: FoxyTheme.motionCurve,
+            builder: (context, value, _) => Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: FoxyTheme.spacingSm,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    hint(context, '进度'),
+                    hint(context, '${(value * 100).toStringAsFixed(0)}%'),
+                  ],
+                ),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
+                  child: LinearProgressIndicator(value: value, minHeight: 8),
+                ),
+              ],
+            ),
+          )
+        else
           const Center(child: FoxyLoadingIndicator(size: 28, strokeWidth: 2.5)),
         if (label.isNotEmpty)
           Text(

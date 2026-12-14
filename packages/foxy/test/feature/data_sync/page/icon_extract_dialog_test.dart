@@ -54,6 +54,8 @@ void main() {
     vm.progressLabel.value = 'inv_sword_01';
     vm.progressDetail.value = '已处理 3000 / 6000 个图标';
     await tester.pump();
+    // Let the progress bar/counter tween settle at the target ratio.
+    await tester.pumpAndSettle();
 
     expect(find.text('正在提取图标'), findsOneWidget);
     expect(find.text('50%'), findsOneWidget);
