@@ -73,8 +73,7 @@ void main() {
       expect(summary['Name_lang_zhCN'], '寒冰箭');
       expect(summary['Name_lang_enUS'], 'Frostbolt');
       expect(summary['Effect1'], '2');
-      expect(summary['Description']!.endsWith('…'), isTrue);
-      expect(summary['Description']!.length, 80);
+      expect(summary['Description'], List.filled(100, '冰').join());
       expect(summary.length, 5);
     });
 

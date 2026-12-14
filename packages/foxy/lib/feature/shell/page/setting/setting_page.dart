@@ -204,29 +204,33 @@ class _SettingPageState extends State<SettingPage> {
             return SettingItem(
               title: SettingEntry.fontFamily.title,
               description: '搜索并切换为本机已安装字体，选择后立即生效。',
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: FoxyTheme.spacingSm,
-                children: [
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 200),
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: FoxyTheme.fontSizeSmall,
-                        color: colors.mutedForeground,
+              trailing: Flexible(
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: FoxyTheme.spacingSm,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: FoxyTheme.fontSizeSmall,
+                            color: colors.mutedForeground,
+                          ),
+                        ),
                       ),
-                    ),
+                      ShadButton.outline(
+                        size: ShadButtonSize.sm,
+                        enabled: !_savingFontFamily,
+                        onPressed: _showFontFamilyPicker,
+                        child: const Text('选择'),
+                      ),
+                    ],
                   ),
-                  ShadButton.outline(
-                    size: ShadButtonSize.sm,
-                    enabled: !_savingFontFamily,
-                    onPressed: _showFontFamilyPicker,
-                    child: const Text('选择'),
-                  ),
-                ],
+                ),
               ),
             );
           },

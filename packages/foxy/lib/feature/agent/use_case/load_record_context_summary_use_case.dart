@@ -11,7 +11,6 @@ typedef ParameterizedRecordQuery = Future<List<Map<String, Object?>>> Function(
 /// parameterized SQL so Lorekeeper immediately sees the record's core fields.
 final class LoadRecordContextSummaryUseCase {
   static const defaultMaxFields = 12;
-  static const _maxValueLength = 80;
   static final _dbcLocaleSuffix = RegExp(r'_lang_([a-zA-Z0-9]+)$');
   static const _preferredDbcLocales = {'zhCN', 'enUS'};
 
@@ -152,8 +151,7 @@ final class LoadRecordContextSummaryUseCase {
     if (value is DateTime) return value.toIso8601String();
     final text = value.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
     if (text.isEmpty || text == '0') return null;
-    if (text.length <= _maxValueLength) return text;
-    return '${text.substring(0, _maxValueLength - 1)}…';
+    return text;
   }
 
   static bool _isSkippedDbcLocaleColumn(String columnName) {

@@ -220,14 +220,10 @@ class _AgentComposerState extends State<AgentComposer> {
       children: [
         if (hasModel)
           Flexible(
-            flex: 0,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 220),
-              child: FoxyBadge.neutral(
-                modelName,
-                foregroundColor: colors.mutedForeground,
-                leading: const Icon(LucideIcons.sparkles),
-              ),
+            child: FoxyBadge.neutral(
+              modelName,
+              foregroundColor: colors.mutedForeground,
+              leading: const Icon(LucideIcons.sparkles),
             ),
           ),
         Expanded(
@@ -293,34 +289,26 @@ class _AgentComposerState extends State<AgentComposer> {
             ),
           ),
           Expanded(
-            child: Row(
-              spacing: FoxyTheme.spacingXs,
-              children: [
-                Flexible(
-                  child: Text(
-                    recordContext.displayLabel,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: recordContext.displayLabel,
                     style: TextStyle(
-                      fontSize: FoxyTheme.fontSizeSmall,
                       color: colors.foreground,
                       fontWeight: FoxyTheme.fontWeightMedium,
                     ),
                   ),
-                ),
-                if (summaryPreview != null)
-                  Flexible(
-                    child: Text(
-                      '· $summaryPreview',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: FoxyTheme.fontSizeSmall,
-                        color: colors.mutedForeground,
-                      ),
+                  if (summaryPreview != null)
+                    TextSpan(
+                      text: ' · $summaryPreview',
+                      style: TextStyle(color: colors.mutedForeground),
                     ),
-                  ),
-              ],
+                ],
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: FoxyTheme.fontSizeSmall),
             ),
           ),
           if (widget.onClearRecordContext != null)

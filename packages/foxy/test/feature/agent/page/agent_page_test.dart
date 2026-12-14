@@ -1014,7 +1014,7 @@ void main() {
 
       expect(viewModel.activeSessionId.value, isNull);
       expect(find.text('当前记录'), findsOneWidget);
-      expect(find.text('物品模板 #19019 · 雷霆之怒'), findsOneWidget);
+      expect(find.textContaining('物品模板 #19019 · 雷霆之怒'), findsOneWidget);
       expect(find.textContaining('Quality=5'), findsOneWidget);
 
       // Context bar stretches to the exact width of the composer card.
