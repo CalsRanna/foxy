@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:foxy_ui/src/layout/foxy_elastic_span.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
 
 /// Single-choice segmented control with a recessed track and elevated active
 /// segment.
-class FoxySegmentedControl<T> extends StatelessWidget {
+class FoxySegmentedControl<T> extends StatefulWidget {
   final List<FoxySegmentedOption<T>> options;
   final T value;
   final ValueChanged<T> onChanged;
@@ -18,37 +19,8 @@ class FoxySegmentedControl<T> extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    final colors = FoxyTheme.colorsOf(context);
-    return Opacity(
-      opacity: enabled ? 1 : FoxyTheme.alphaMuted,
-      child: Container(
-        // 3px track inset pairs with 28px item height + 2px border to match
-        // buttonSizeLg (36px).
-        // ignore: foxy_lint/use_foxy_padding
-        padding: const EdgeInsets.all(3),
-        decoration: BoxDecoration(
-          color: colors.muted,
-          borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
-          border: Border.all(color: colors.border),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: FoxyTheme.spacingXs,
-          children: options
-              .map(
-                (option) => _FoxySegmentedItem(
-                  label: option.label,
-                  selected: option.value == value,
-                  enabled: enabled,
-                  onTap: () => onChanged(option.value),
-                ),
-              )
-              .toList(),
-        ),
-      ),
-    );
-  }
+  State<FoxySegmentedControl<T>> createState() =>
+      _FoxySegmentedControlState<T>();
 }
 
 /// Option entry displayed by [FoxySegmentedControl].
@@ -59,6 +31,223 @@ class FoxySegmentedOption<T> {
   const FoxySegmentedOption({required this.value, required this.label});
 }
 
+class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
+    with SingleTickerProviderStateMixin {
+  List<GlobalKey> _keys = [];
+  List<double> _widths = [];
+  late final AnimationController _indicatorController;
+  FoxyElasticSpan _indicatorSpan = const FoxyElasticSpan(
+    fromLeft: 0,
+    fromWidth: 0,
+    toLeft: 0,
+    toWidth: 0,
+  );
+  int _selectedIndex = -1;
+  int _indicatorTargetIndex = -1;
+  bool _indicatorReady = false;
+
+  int _indexOfValue() =>
+      widget.options.indexWhere((option) => option.value == widget.value);
+
+  double _widthAt(int index) =>
+      index >= 0 && index < _widths.length ? _widths[index] : 0.0;
+
+  double _offsetFor(int targetIndex) {
+    var offset = 0.0;
+    for (var i = 0; i < targetIndex && i < _widths.length; i++) {
+      offset += _widths[i] + FoxyTheme.spacingXs;
+    }
+    return offset;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = FoxyTheme.colorsOf(context);
+    return Opacity(
+      opacity: widget.enabled ? 1 : FoxyTheme.alphaMuted,
+      child: Container(
+        // 3px track inset pairs with 28px item height + 2px border to match
+        // buttonSizeLg (36px).
+        // ignore: foxy_lint/use_foxy_padding
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(
+          color: colors.muted,
+          borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+          border: Border.all(color: colors.border),
+        ),
+        child: Stack(
+          children: [
+            Positioned(
+              left: 0,
+              top: 0,
+              child: IgnorePointer(
+                child: AnimatedBuilder(
+                  animation: _indicatorController,
+                  builder: (context, _) {
+                    final geometry = _indicatorSpan.at(
+                      _indicatorController.value,
+                    );
+                    if (geometry.width <= 0) return const SizedBox.shrink();
+                    return Transform.translate(
+                      offset: Offset(geometry.left, 0),
+                      child: Container(
+                        key: const ValueKey('foxy-segmented-indicator'),
+                        width: geometry.width,
+                        height: FoxyTheme.buttonSizeSm,
+                        decoration: BoxDecoration(
+                          color: colors.card,
+                          borderRadius: BorderRadius.circular(
+                            FoxyTheme.radiusSm,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: FoxyTheme.spacingXs,
+              children: widget.options.indexed
+                  .map(
+                    (entry) => _FoxySegmentedItem(
+                      key: _keys[entry.$1],
+                      label: entry.$2.label,
+                      selected: entry.$2.value == widget.value,
+                      enabled: widget.enabled,
+                      onTap: () => _handleOptionTap(entry.$1),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant FoxySegmentedControl<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final optionsChanged =
+        widget.options.length != oldWidget.options.length ||
+        widget.options.indexed.any(
+          (entry) => entry.$2.label != oldWidget.options[entry.$1].label,
+        );
+    if (optionsChanged) {
+      _keys = List.generate(widget.options.length, (_) => GlobalKey());
+      _widths = List.filled(widget.options.length, 0);
+      _indicatorController.stop();
+      _indicatorReady = false;
+      _selectedIndex = _indexOfValue();
+      _indicatorTargetIndex = _selectedIndex;
+      _indicatorSpan = const FoxyElasticSpan(
+        fromLeft: 0,
+        fromWidth: 0,
+        toLeft: 0,
+        toWidth: 0,
+      );
+      _scheduleMeasure();
+      return;
+    }
+    if (widget.value != oldWidget.value) {
+      final next = _indexOfValue();
+      _selectedIndex = next;
+      if (next != _indicatorTargetIndex) {
+        _indicatorTargetIndex = next;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _animateTo(next);
+        });
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _indicatorController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _indicatorController = AnimationController(
+      vsync: this,
+      duration: FoxyTheme.motionElastic,
+    );
+    _keys = List.generate(widget.options.length, (_) => GlobalKey());
+    _widths = List.filled(widget.options.length, 0);
+    _selectedIndex = _indexOfValue();
+    _indicatorTargetIndex = _selectedIndex;
+    _scheduleMeasure();
+  }
+
+  void _animateTo(int targetIndex) {
+    if (!mounted) return;
+    final targetLeft = _offsetFor(targetIndex);
+    final targetWidth = _widthAt(targetIndex);
+    final current = _indicatorSpan.at(_indicatorController.value);
+    setState(() {
+      _indicatorTargetIndex = targetIndex;
+      if (_indicatorReady && targetWidth > 0) {
+        _indicatorSpan = FoxyElasticSpan(
+          fromLeft: current.left,
+          fromWidth: current.width,
+          toLeft: targetLeft,
+          toWidth: targetWidth,
+        );
+        _indicatorController.forward(from: 0);
+      } else {
+        _indicatorSpan = FoxyElasticSpan(
+          fromLeft: targetLeft,
+          fromWidth: targetWidth,
+          toLeft: targetLeft,
+          toWidth: targetWidth,
+        );
+        _indicatorReady = targetWidth > 0;
+        _indicatorController.value = 0;
+      }
+    });
+  }
+
+  void _handleOptionTap(int index) {
+    if (!widget.enabled) return;
+    final option = widget.options[index];
+    if (option.value != widget.value) {
+      _animateTo(index);
+    }
+    widget.onChanged(option.value);
+  }
+
+  void _scheduleMeasure() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final measured = List<double>.filled(_keys.length, 0);
+      for (var i = 0; i < _keys.length; i++) {
+        final itemContext = _keys[i].currentContext;
+        if (itemContext == null) continue;
+        final renderBox = itemContext.findRenderObject() as RenderBox?;
+        measured[i] = renderBox?.size.width ?? 0;
+      }
+      _widths = measured;
+      if (!_indicatorController.isAnimating) {
+        final currentLeft = _offsetFor(_selectedIndex);
+        final currentWidth = _widthAt(_selectedIndex);
+        _indicatorSpan = FoxyElasticSpan(
+          fromLeft: currentLeft,
+          fromWidth: currentWidth,
+          toLeft: currentLeft,
+          toWidth: currentWidth,
+        );
+        _indicatorReady = currentWidth > 0;
+        _indicatorController.value = 0;
+      }
+      setState(() {});
+    });
+  }
+}
+
 class _FoxySegmentedItem extends StatefulWidget {
   final String label;
   final bool selected;
@@ -66,6 +255,7 @@ class _FoxySegmentedItem extends StatefulWidget {
   final VoidCallback onTap;
 
   const _FoxySegmentedItem({
+    super.key,
     required this.label,
     required this.selected,
     required this.enabled,
@@ -82,9 +272,9 @@ class _FoxySegmentedItemState extends State<_FoxySegmentedItem> {
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
-    final backgroundColor = widget.selected
-        ? colors.card
-        : (_hovered && widget.enabled ? colors.accent : FoxyTheme.transparent);
+    final backgroundColor = !widget.selected && _hovered && widget.enabled
+        ? colors.accent
+        : FoxyTheme.transparent;
     final foregroundColor = widget.selected
         ? colors.foreground
         : colors.mutedForeground;
