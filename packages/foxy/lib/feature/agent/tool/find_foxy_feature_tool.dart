@@ -259,13 +259,14 @@ final class FindFoxyFeatureTool extends AgentTool {
         '导入会整表替换与本次导入文件对应的已有 `foxy.dbc_*` 表。'
             '先在「${RouterMenu.setting.label} → ${SettingSection.environment.label} → '
             '${DirectoryConfigTarget.groupLabel} → ${DirectoryConfigTarget.serverDir.title}」核对服务端目录。'
-            '已配置 DBC 目录时，点击「${entry.actionLabel}」会自动开始导入。',
+            '已配置 DBC 目录时，点击「${entry.actionLabel}」会弹出确认弹窗，点击「开始导入」后开始导入。',
       SettingEntry.dbcExport => '在弹窗设置「输出目录」，选中要导出的表，再点击「导出」。',
       SettingEntry.mpqExport => '在弹窗设置「输出目录」和「MPQ 文件名」，选中要打包的表，再点击「导出」。',
       SettingEntry.databaseConnection =>
         '查看当前数据库连接摘要；点击「${entry.actionLabel}」可关闭当前连接并返回连接页面以切换其他数据库。',
       SettingEntry.iconExtract =>
-        '点击「${entry.actionLabel}」，从已配置的客户端 MPQ 归档提取游戏图标。',
+        '点击「${entry.actionLabel}」，在确认弹窗中点击「开始提取」，'
+            '从已配置的客户端 MPQ 归档提取游戏图标。',
       SettingEntry.localeTables =>
         '打开「${entry.title}」开关，优先显示本地化表中的文本。检测到本地化表时可以使用。',
       SettingEntry.themeMode => '在「${entry.title}」选择「跟随系统」「浅色」或「深色」切换界面外观。',

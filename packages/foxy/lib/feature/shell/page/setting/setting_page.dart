@@ -701,7 +701,14 @@ class _SettingPageState extends State<SettingPage> {
     await _setFontFamily(selected.isEmpty ? null : selected);
   }
 
-  void _showIconExtractDialog() {
+  Future<void> _showIconExtractDialog() async {
+    final confirmed = await DialogUtil.instance.confirm(
+      context: context,
+      title: '提取游戏图标',
+      description: '将从客户端 MPQ 归档提取图标并缓存到应用数据目录，已存在的图标会被跳过。',
+      confirmText: '开始提取',
+    );
+    if (!confirmed || !mounted || iconViewModel.isRunning) return;
     DialogUtil.show(
       context: context,
       barrierDismissible: false,
@@ -709,7 +716,14 @@ class _SettingPageState extends State<SettingPage> {
     );
   }
 
-  void _showImportDialog() {
+  Future<void> _showImportDialog() async {
+    final confirmed = await DialogUtil.instance.confirm(
+      context: context,
+      title: '导入 DBC 文件',
+      description: '将从服务端目录读取 DBC 文件，并覆盖 Foxy 数据库中的对应表，此操作无法撤销。',
+      confirmText: '开始导入',
+    );
+    if (!confirmed || !mounted || importViewModel.isRunning) return;
     DialogUtil.show(
       context: context,
       barrierDismissible: false,

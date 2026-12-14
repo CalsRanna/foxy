@@ -287,7 +287,9 @@ void main() {
     expect(find.byType(ShadDialog), findsNothing);
   });
 
-  testWidgets('One click starts and completes icon extraction', (tester) async {
+  testWidgets('Confirming icon extraction starts and completes it', (
+    tester,
+  ) async {
     cfg.data['client_dir'] = tempDir.path;
     await tester.pumpWidget(
       const ShadApp(
@@ -299,6 +301,16 @@ void main() {
     await tester.pumpAndSettle();
 
     final iconVm = GetIt.instance.get<IconExtractWorkflowViewModel>();
+
+    // Cancelling the confirmation keeps the workflow idle and closes the dialog.
+    await tester.tap(extract);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ShadButton, '开始提取'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ShadButton, '取消'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ShadDialog), findsNothing);
+    expect(iconVm.status.value, WorkflowStatus.idle);
+
     await tester.runAsync(() async {
       final finished = Completer<void>();
       final unsubscribe = iconVm.status.subscribe((status) {
@@ -307,8 +319,10 @@ void main() {
       try {
         await tester.tap(extract);
         await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.tap(find.widgetWithText(ShadButton, '开始提取'));
         await tester.pump();
-        expect(find.text('开始提取'), findsNothing);
+        await tester.pump();
         await finished.future.timeout(const Duration(seconds: 5));
       } finally {
         unsubscribe();
@@ -511,13 +525,24 @@ void main() {
   );
 
   testWidgets(
-    'One click starts DBC import and one click closes the dialog after completion or cancellation',
+    'Confirming DBC import opens the dialog and one click closes it after completion or cancellation',
     (tester) async {
       await tester.pumpWidget(dataPage);
       final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
       await tester.ensureVisible(dbcImportButton());
       await tester.pumpAndSettle();
+
+      // Cancelling the confirmation keeps the import dialog closed.
       await tester.tap(dbcImportButton());
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(ShadButton, '开始导入'), findsOneWidget);
+      await tester.tap(find.widgetWithText(ShadButton, '取消'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ShadDialog), findsNothing);
+
+      await tester.tap(dbcImportButton());
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ShadButton, '开始导入'));
       await tester.pumpAndSettle();
       expect(find.text('正在导入 DBC'), findsOneWidget);
       expect(find.text('取消导入'), findsOneWidget);
@@ -534,6 +559,8 @@ void main() {
       expect(find.byType(ShadDialog), findsNothing);
 
       await tester.tap(dbcImportButton());
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ShadButton, '开始导入'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('取消导入'));
       await tester.pumpAndSettle();
