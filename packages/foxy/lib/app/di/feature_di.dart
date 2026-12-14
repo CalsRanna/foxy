@@ -1,5 +1,7 @@
 import 'package:foxy/app/catalog/feature_repository.dart';
 import 'package:foxy/app/catalog/feature_state_view_model.dart';
+import 'package:foxy/app/catalog/reference_graph.dart';
+import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/feature/activity_log/use_case/activity_sql_exporter.dart';
 import 'package:foxy/feature/activity_log/use_case/rollback_activity_log_use_case.dart';
 import 'package:foxy/feature/agent/storage/agent_session_store.dart';
@@ -25,6 +27,7 @@ import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model
 import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
+import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
 import 'package:foxy/feature/shell/repository/setting_repository.dart';
 import 'package:foxy/feature/shell/repository/version_repository.dart';
 import 'package:foxy/feature/shell/use_case/bootstrap_application_use_case.dart';
@@ -96,6 +99,12 @@ abstract final class FeatureDi {
     );
     getIt.registerLazySingleton(() => const ExportActivitySqlUseCase());
     getIt.registerLazySingleton(() => const RollbackActivityLogUseCase());
+    getIt.registerLazySingleton(
+      () => WhereUsedQueryUseCase(
+        graph: getIt.get<ReferenceGraph>(),
+        routeKeyColumnsFor: getIt.get<RouteResolver>().routeKeyColumns,
+      ),
+    );
 
     // Global state and workflow view models (eager singletons).
     getIt.registerSingleton(FeatureStateViewModel());

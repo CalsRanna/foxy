@@ -546,6 +546,17 @@ final class FoxyRouteRegistryGenerator implements Generator {
       ..writeln('  });')
       ..writeln('}')
       ..writeln()
+      ..writeln('/// Generated detail-route to physical-table target metadata.')
+      ..writeln('final class GeneratedRouteTarget {')
+      ..writeln('  final String table;')
+      ..writeln('  final List<String> keyColumns;')
+      ..writeln()
+      ..writeln('  const GeneratedRouteTarget({')
+      ..writeln('    required this.table,')
+      ..writeln('    required this.keyColumns,')
+      ..writeln('  });')
+      ..writeln('}')
+      ..writeln()
       ..writeln('/// Generated single-key route registration.')
       ..writeln('final class GeneratedSingleKeyRouteSpec {')
       ..writeln('  final RouterMenu menu;')
@@ -647,6 +658,32 @@ final class FoxyRouteRegistryGenerator implements Generator {
         '    ${dartStringLiteral(table)}: '
         'RouterMenu.${listOnlyParentMenus[table]},',
       );
+    }
+
+    buffer
+      ..writeln('  };')
+      ..writeln()
+      ..writeln(
+        '  static const routeTargetsByRouteName = '
+        '<String, GeneratedRouteTarget>{',
+      );
+    final routeTargets = <(String, String, List<String>)>[
+      for (final module in singleKeyModules)
+        (module.routeClassName, module.table, [module.keyColumn]),
+      for (final module in compositeKeyModules)
+        (
+          module.routeClassName,
+          module.table,
+          [for (final field in module.keyFields) field.column],
+        ),
+    ]..sort((a, b) => a.$1.compareTo(b.$1));
+    for (final (routeName, table, keyCols) in routeTargets) {
+      final cols = keyCols.map(dartStringLiteral).join(', ');
+      buffer
+        ..writeln('    ${dartStringLiteral(routeName)}: GeneratedRouteTarget(')
+        ..writeln('      table: ${dartStringLiteral(table)},')
+        ..writeln('      keyColumns: [$cols],')
+        ..writeln('    ),');
     }
 
     buffer

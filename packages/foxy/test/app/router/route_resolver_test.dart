@@ -472,6 +472,26 @@ void main() {
       expect(resolver.resolveList('unknown_module'), isNull);
     });
 
+    test('resolves detail route names to targets and parses primary IDs', () {
+      final itemTarget = resolver.targetForRouteName('ItemTemplateDetailRoute');
+      expect(itemTarget, isNotNull);
+      expect(itemTarget!.table, 'item_template');
+      expect(itemTarget.keyColumns, ['entry']);
+
+      final gossipTarget = resolver.targetForRouteName('GossipMenuDetailRoute');
+      expect(gossipTarget, isNotNull);
+      expect(gossipTarget!.table, 'gossip_menu');
+      expect(gossipTarget.keyColumns, ['MenuID', 'TextID']);
+
+      expect(resolver.targetForRouteName('UnknownDetailRoute'), isNull);
+
+      expect(resolver.parsePrimaryId('#19019'), 19019);
+      expect(resolver.parsePrimaryId('#21:31'), 21);
+      expect(resolver.parsePrimaryId('  #42:1:0  '), 42);
+      expect(resolver.parsePrimaryId(null), isNull);
+      expect(resolver.parsePrimaryId('invalid'), isNull);
+    });
+
     test('SharedDi registers ReferenceGraph and RouteResolver', () {
       final getIt = GetIt.asNewInstance();
       SharedDi.register(getIt);

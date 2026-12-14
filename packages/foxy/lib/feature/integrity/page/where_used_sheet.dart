@@ -1,0 +1,583 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:foxy/app/router/route_resolver.dart';
+import 'package:foxy/app/router/router_facade.dart';
+import 'package:foxy/feature/integrity/model/where_used_models.dart';
+import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
+import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_ui/foxy_ui.dart';
+import 'package:get_it/get_it.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
+
+/// Displays reverse-reference ("Where Used") results for a target entity in a
+/// right-hand modal side sheet with click-through navigation to detail pages.
+class WhereUsedSheet extends StatefulWidget {
+  final WhereUsedTarget target;
+  final WhereUsedQueryUseCase? queryUseCase;
+  final RouteResolver? routeResolver;
+  final RouterFacade? routerFacade;
+
+  const WhereUsedSheet({
+    super.key,
+    required this.target,
+    this.queryUseCase,
+    this.routeResolver,
+    this.routerFacade,
+  });
+
+  @override
+  State<WhereUsedSheet> createState() => _WhereUsedSheetState();
+
+  /// Opens [WhereUsedSheet] sliding in from the right edge of the window.
+  static Future<void> show(
+    BuildContext context, {
+    required WhereUsedTarget target,
+    WhereUsedQueryUseCase? queryUseCase,
+    RouteResolver? routeResolver,
+    RouterFacade? routerFacade,
+  }) {
+    return showShadSheet<void>(
+      context: context,
+      side: ShadSheetSide.right,
+      barrierColor: FoxyTheme.colorsOf(context).dialogBarrierColor,
+      useRootNavigator: true,
+      opaque: false,
+      builder: (_) => WhereUsedSheet(
+        target: target,
+        queryUseCase: queryUseCase,
+        routeResolver: routeResolver,
+        routerFacade: routerFacade,
+      ),
+    );
+  }
+}
+
+class _WhereUsedHoverRow extends StatefulWidget {
+  final VoidCallback onTap;
+  final Widget child;
+
+  const _WhereUsedHoverRow({required this.onTap, required this.child});
+
+  @override
+  State<_WhereUsedHoverRow> createState() => _WhereUsedHoverRowState();
+}
+
+class _WhereUsedHoverRowState extends State<_WhereUsedHoverRow> {
+  var _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = FoxyTheme.colorsOf(context);
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onTap,
+        child: ColoredBox(
+          color: _hovered
+              ? colors.muted.withValues(alpha: 0.45)
+              : colors.card.withValues(alpha: 0),
+          child: widget.child,
+        ),
+      ),
+    );
+  }
+}
+
+class _WhereUsedSheetState extends State<WhereUsedSheet> {
+  static const _initialExpandedGroups = 3;
+  static const _sheetWidth = 520.0;
+  static const _horizontalViewportMargin = 32.0;
+
+  late final WhereUsedQueryUseCase _queryUseCase;
+  late final RouteResolver _routeResolver;
+  late final RouterFacade _routerFacade;
+
+  WhereUsedCancelToken _cancelToken = WhereUsedCancelToken();
+  WhereUsedProgress? _progress;
+  WhereUsedReport? _report;
+  String? _error;
+  bool _loading = true;
+  final Set<String> _expandedTables = {};
+
+  @override
+  Widget build(BuildContext context) {
+    final target = widget.target;
+    final tableLabel =
+        target.tableLabel ?? _routeResolver.tableDisplayName(target.table);
+    final name = target.displayName?.trim();
+    final description = name != null && name.isNotEmpty
+        ? '$tableLabel ${target.recordKey} · $name'
+        : '$tableLabel ${target.recordKey}';
+
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final maxAllowedWidth = (screenWidth - _horizontalViewportMargin).clamp(
+      0.0,
+      _sheetWidth,
+    );
+    final width = maxAllowedWidth > 0 ? maxAllowedWidth : _sheetWidth;
+
+    return ShadSheet(
+      title: const Text('引用查询'),
+      description: Text(description),
+      titlePinned: true,
+      descriptionPinned: true,
+      expandCrossSide: true,
+      scrollable: true,
+      constraints: BoxConstraints(minWidth: width, maxWidth: width),
+      child: Padding(
+        padding: const EdgeInsets.only(top: FoxyTheme.spacingSm),
+        child: _buildBody(context),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _cancelToken.cancel();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _queryUseCase =
+        widget.queryUseCase ?? GetIt.instance.get<WhereUsedQueryUseCase>();
+    _routeResolver =
+        widget.routeResolver ?? GetIt.instance.get<RouteResolver>();
+    _routerFacade = widget.routerFacade ?? GetIt.instance.get<RouterFacade>();
+    unawaited(_runQuery());
+  }
+
+  Widget _buildBody(BuildContext context) {
+    if (_loading) {
+      final progress = _progress;
+      final detail = progress == null || progress.totalTables == 0
+          ? '正在检查关联表结构…'
+          : '已扫描 ${progress.completedTables}/${progress.totalTables} 张表'
+                '${progress.currentTableLabel == null ? '' : ' · ${progress.currentTableLabel}'}';
+      return FoxyDialog.loadingPanel(
+        context,
+        label: '正在查询引用关系',
+        detail: detail,
+      );
+    }
+
+    if (_error != null) {
+      return FoxyDialog.panel(
+        context,
+        readOnly: true,
+        padding: const EdgeInsets.all(FoxyTheme.spacingMd),
+        child: Row(
+          spacing: FoxyTheme.spacingSm,
+          children: [
+            Icon(
+              LucideIcons.circleAlert,
+              size: FoxyTheme.iconSizeMd,
+              color: FoxyTheme.colorsOf(context).destructive,
+            ),
+            Expanded(child: FoxyDialog.body('查询失败：$_error')),
+          ],
+        ),
+      );
+    }
+
+    final report = _report;
+    if (report == null) return const SizedBox.shrink();
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: FoxyTheme.spacingSm,
+      children: [
+        _buildSummaryBar(context, report),
+        if (report.groups.isEmpty)
+          _buildEmptyState(context, report)
+        else
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: FoxyTheme.spacingSm,
+            children: [
+              for (final group in report.groups)
+                _buildGroupCard(context, group),
+            ],
+          ),
+        if (report.skippedDbcTables.isNotEmpty)
+          _buildSkippedDbcNotice(context, report.skippedDbcTables),
+      ],
+    );
+  }
+
+  Widget _buildEmptyState(BuildContext context, WhereUsedReport report) {
+    final colors = FoxyTheme.colorsOf(context);
+    return FoxyDialog.panel(
+      context,
+      readOnly: true,
+      padding: const EdgeInsets.all(FoxyTheme.spacingMd),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: FoxyTheme.spacingXs,
+        children: [
+          Icon(
+            LucideIcons.unlink,
+            size: FoxyTheme.iconSizeMd,
+            color: colors.mutedForeground,
+          ),
+          Text(
+            '未发现其他表引用此记录',
+            style: TextStyle(
+              color: colors.foreground,
+              fontSize: FoxyTheme.fontSizeBody,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          FoxyDialog.hint(
+            context,
+            '已扫描 ${report.scannedTableCount} 张关联表，当前记录可安全修改或评估删除。',
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildGroupCard(BuildContext context, WhereUsedGroupResult group) {
+    final colors = FoxyTheme.colorsOf(context);
+    final expanded = _expandedTables.contains(group.sourceTable);
+    final countText = group.errorMessage != null
+        ? '查询异常'
+        : group.hasMore
+        ? '仅展示前 ${group.records.length} 条，共 ${group.totalCount} 条'
+        : '共 ${group.totalCount} 条';
+
+    return FoxyDialog.panel(
+      context,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _WhereUsedHoverRow(
+            onTap: () => _toggleGroup(group.sourceTable),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: FoxyTheme.spacingMd,
+                vertical: FoxyTheme.spacingSm,
+              ),
+              child: Row(
+                spacing: FoxyTheme.spacingSm,
+                children: [
+                  Icon(
+                    expanded
+                        ? LucideIcons.chevronDown
+                        : LucideIcons.chevronRight,
+                    size: FoxyTheme.iconSizeSm,
+                    color: colors.mutedForeground,
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: FoxyTheme.spacingXs,
+                      children: [
+                        Row(
+                          spacing: FoxyTheme.spacingXs,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                group.sourceTableLabel,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: colors.foreground,
+                                  fontSize: FoxyTheme.fontSizeBody,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            Text(
+                              group.sourceTable,
+                              style: TextStyle(
+                                color: colors.mutedForeground,
+                                fontSize: FoxyTheme.fontSizeSmall,
+                              ),
+                            ),
+                            if (group.isDbcTable)
+                              _buildTag(
+                                context,
+                                'DBC',
+                                background: colors.primary.withValues(
+                                  alpha: 0.10,
+                                ),
+                                foreground: colors.primary,
+                              ),
+                          ],
+                        ),
+                        if (group.matchedColumns.isNotEmpty)
+                          Text(
+                            '引用列：${group.matchedColumns.join(', ')}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: colors.mutedForeground,
+                              fontSize: FoxyTheme.fontSizeSmall,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  _buildTag(
+                    context,
+                    countText,
+                    background: group.errorMessage != null
+                        ? colors.destructive.withValues(alpha: 0.10)
+                        : colors.muted,
+                    foreground: group.errorMessage != null
+                        ? colors.destructive
+                        : colors.mutedForeground,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (expanded) ...[
+            Divider(height: 1, color: colors.border),
+            if (group.errorMessage != null)
+              Padding(
+                padding: const EdgeInsets.all(FoxyTheme.spacingMd),
+                child: Text(
+                  group.errorMessage!,
+                  style: TextStyle(
+                    color: colors.destructive,
+                    fontSize: FoxyTheme.fontSizeSmall,
+                  ),
+                ),
+              )
+            else
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (var i = 0; i < group.records.length; i++) ...[
+                    if (i > 0) Divider(height: 1, color: colors.border),
+                    _buildRecordRow(context, group.records[i]),
+                  ],
+                ],
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRecordRow(BuildContext context, WhereUsedRecord record) {
+    final colors = FoxyTheme.colorsOf(context);
+    final resolved = _routeResolver.resolveDetail(
+      record.sourceTable,
+      record.keyValues,
+    );
+    final matchSummary = record.matchedLabels.isNotEmpty
+        ? record.matchedLabels.join('、')
+        : record.matchedColumns.join(', ');
+
+    final content = Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: FoxyTheme.spacingMd,
+        vertical: FoxyTheme.spacingSm,
+      ),
+      child: Row(
+        spacing: FoxyTheme.spacingSm,
+        children: [
+          _buildTag(
+            context,
+            record.displayKey,
+            background: colors.muted,
+            foreground: colors.foreground,
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: FoxyTheme.spacingXs,
+              children: [
+                if (record.previewText != null &&
+                    record.previewText!.isNotEmpty)
+                  Text(
+                    record.previewText!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: colors.foreground,
+                      fontSize: FoxyTheme.fontSizeSmall,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                if (matchSummary.isNotEmpty)
+                  Text(
+                    matchSummary,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: colors.mutedForeground,
+                      fontSize: FoxyTheme.fontSizeSmall,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          if (resolved != null)
+            Icon(
+              LucideIcons.arrowUpRight,
+              size: FoxyTheme.iconSizeSm,
+              color: colors.mutedForeground,
+            ),
+        ],
+      ),
+    );
+
+    if (resolved == null) return content;
+
+    return _WhereUsedHoverRow(
+      onTap: () => _openRecord(resolved),
+      child: content,
+    );
+  }
+
+  Widget _buildSkippedDbcNotice(
+    BuildContext context,
+    List<WhereUsedSkippedDbcTable> skipped,
+  ) {
+    final labels = skipped.take(5).map((table) => table.label).join('、');
+    final suffix = skipped.length > 5 ? ' 等' : '';
+    return Row(
+      spacing: FoxyTheme.spacingXs,
+      children: [
+        Icon(
+          LucideIcons.info,
+          size: FoxyTheme.iconSizeSm,
+          color: FoxyTheme.colorsOf(context).mutedForeground,
+        ),
+        Expanded(
+          child: FoxyDialog.hint(
+            context,
+            '已跳过 ${skipped.length} 张未导入的 DBC 表（$labels$suffix），导入后可参与反查。',
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSummaryBar(BuildContext context, WhereUsedReport report) {
+    final hasGroups = report.groups.isNotEmpty;
+    final allExpanded =
+        hasGroups && _expandedTables.length == report.groups.length;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          child: FoxyDialog.hint(
+            context,
+            '共命中 ${report.totalHitCount} 条引用（涉及 ${report.groups.length} 张表，已扫描 ${report.scannedTableCount} 张表）',
+          ),
+        ),
+        if (hasGroups)
+          ShadButton.ghost(
+            size: ShadButtonSize.sm,
+            height: FoxyTheme.buttonSizeSm,
+            onPressed: () {
+              setState(() {
+                if (allExpanded) {
+                  _expandedTables.clear();
+                } else {
+                  _expandedTables
+                    ..clear()
+                    ..addAll(report.groups.map((group) => group.sourceTable));
+                }
+              });
+            },
+            child: Text(allExpanded ? '全部折叠' : '全部展开'),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildTag(
+    BuildContext context,
+    String text, {
+    required Color background,
+    required Color foreground,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: FoxyTheme.spacingSm,
+        vertical: FoxyTheme.spacingXs,
+      ),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          color: foreground,
+          fontSize: FoxyTheme.fontSizeSmall,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+    );
+  }
+
+  void _openRecord(ResolvedRoute resolved) {
+    Navigator.of(context).pop();
+    _routerFacade.pushDetail(route: resolved.route, menu: resolved.menu);
+  }
+
+  Future<void> _runQuery() async {
+    _cancelToken.cancel();
+    final token = WhereUsedCancelToken();
+    _cancelToken = token;
+
+    setState(() {
+      _loading = true;
+      _error = null;
+      _progress = null;
+    });
+
+    try {
+      final report = await _queryUseCase.execute(
+        widget.target,
+        cancelToken: token,
+        onProgress: (progress) {
+          if (!mounted || token.isCancelled) return;
+          setState(() => _progress = progress);
+        },
+      );
+      if (!mounted || token.isCancelled) return;
+      setState(() {
+        _loading = false;
+        _report = report;
+        _expandedTables
+          ..clear()
+          ..addAll(
+            report.groups
+                .take(_initialExpandedGroups)
+                .map((group) => group.sourceTable),
+          );
+      });
+    } catch (error) {
+      if (!mounted || token.isCancelled) return;
+      setState(() {
+        _loading = false;
+        _error = FoxyExceptions.message(error);
+      });
+    }
+  }
+
+  void _toggleGroup(String table) {
+    setState(() {
+      if (!_expandedTables.remove(table)) {
+        _expandedTables.add(table);
+      }
+    });
+  }
+}

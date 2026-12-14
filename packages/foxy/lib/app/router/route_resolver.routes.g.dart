@@ -55,6 +55,14 @@ final class GeneratedCompositeParentFallbackSpec {
   });
 }
 
+/// Generated detail-route to physical-table target metadata.
+final class GeneratedRouteTarget {
+  final String table;
+  final List<String> keyColumns;
+
+  const GeneratedRouteTarget({required this.table, required this.keyColumns});
+}
+
 /// Generated single-key route registration.
 final class GeneratedSingleKeyRouteSpec {
   final RouterMenu menu;
@@ -449,6 +457,232 @@ abstract final class RouteRegistry {
     'playercreateinfo_cast_spell': RouterMenu.playerCreateInfo,
     'playercreateinfo_skills': RouterMenu.playerCreateInfo,
     'playercreateinfo_spell_custom': RouterMenu.playerCreateInfo,
+  };
+
+  static const routeTargetsByRouteName = <String, GeneratedRouteTarget>{
+    'AchievementDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_achievement',
+      keyColumns: ['ID'],
+    ),
+    'AreaTableDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_area_table',
+      keyColumns: ['ID'],
+    ),
+    'BroadcastTextDetailRoute': GeneratedRouteTarget(
+      table: 'broadcast_text',
+      keyColumns: ['ID'],
+    ),
+    'ConditionDetailRoute': GeneratedRouteTarget(
+      table: 'conditions',
+      keyColumns: [
+        'SourceTypeOrReferenceId',
+        'SourceGroup',
+        'SourceEntry',
+        'SourceId',
+        'ElseGroup',
+        'ConditionTypeOrReference',
+        'ConditionTarget',
+        'ConditionValue1',
+        'ConditionValue2',
+        'ConditionValue3',
+      ],
+    ),
+    'CreatureLootTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'creature_loot_template',
+      keyColumns: ['Entry', 'Item', 'Reference', 'GroupId'],
+    ),
+    'CreatureTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'creature_template',
+      keyColumns: ['entry'],
+    ),
+    'CreatureTextDetailRoute': GeneratedRouteTarget(
+      table: 'creature_text',
+      keyColumns: ['CreatureID', 'GroupID', 'ID'],
+    ),
+    'CurrencyTypeDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_currency_types',
+      keyColumns: ['ID'],
+    ),
+    'DbcFactionDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_faction',
+      keyColumns: ['ID'],
+    ),
+    'DbcFactionTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_faction_template',
+      keyColumns: ['ID'],
+    ),
+    'DisableDetailRoute': GeneratedRouteTarget(
+      table: 'disables',
+      keyColumns: ['sourceType', 'entry'],
+    ),
+    'DisenchantLootTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'disenchant_loot_template',
+      keyColumns: ['Entry', 'Item'],
+    ),
+    'EmoteTextDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_emotes_text',
+      keyColumns: ['ID'],
+    ),
+    'FishingLootTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'fishing_loot_template',
+      keyColumns: ['Entry', 'Item'],
+    ),
+    'GameEventDetailRoute': GeneratedRouteTarget(
+      table: 'game_event',
+      keyColumns: ['eventEntry'],
+    ),
+    'GameObjectLootTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'gameobject_loot_template',
+      keyColumns: ['Entry', 'Item'],
+    ),
+    'GameObjectTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'gameobject_template',
+      keyColumns: ['entry'],
+    ),
+    'GameTeleDetailRoute': GeneratedRouteTarget(
+      table: 'game_tele',
+      keyColumns: ['id'],
+    ),
+    'GemPropertyDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_gem_properties',
+      keyColumns: ['ID'],
+    ),
+    'GlyphPropertyDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_glyph_properties',
+      keyColumns: ['ID'],
+    ),
+    'GossipMenuDetailRoute': GeneratedRouteTarget(
+      table: 'gossip_menu',
+      keyColumns: ['MenuID', 'TextID'],
+    ),
+    'GossipMenuOptionDetailRoute': GeneratedRouteTarget(
+      table: 'gossip_menu_option',
+      keyColumns: ['MenuID', 'OptionID'],
+    ),
+    'HolidayDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_holidays',
+      keyColumns: ['ID'],
+    ),
+    'ItemDisplayInfoDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_item_display_info',
+      keyColumns: ['ID'],
+    ),
+    'ItemEnchantmentTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'item_enchantment_template',
+      keyColumns: ['entry', 'ench'],
+    ),
+    'ItemExtendedCostDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_item_extended_cost',
+      keyColumns: ['ID'],
+    ),
+    'ItemRandomPropertiesDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_item_random_properties',
+      keyColumns: ['ID'],
+    ),
+    'ItemRandomSuffixDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_item_random_suffix',
+      keyColumns: ['ID'],
+    ),
+    'ItemSetDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_item_set',
+      keyColumns: ['ID'],
+    ),
+    'ItemTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'item_template',
+      keyColumns: ['entry'],
+    ),
+    'MailLootTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'mail_loot_template',
+      keyColumns: ['Entry', 'Item'],
+    ),
+    'NpcTextDetailRoute': GeneratedRouteTarget(
+      table: 'npc_text',
+      keyColumns: ['ID'],
+    ),
+    'NpcVendorDetailRoute': GeneratedRouteTarget(
+      table: 'npc_vendor',
+      keyColumns: ['entry', 'item', 'ExtendedCost'],
+    ),
+    'PageTextDetailRoute': GeneratedRouteTarget(
+      table: 'page_text',
+      keyColumns: ['ID'],
+    ),
+    'PickpocketingLootTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'pickpocketing_loot_template',
+      keyColumns: ['Entry', 'Item'],
+    ),
+    'PlayerCreateInfoDetailRoute': GeneratedRouteTarget(
+      table: 'playercreateinfo',
+      keyColumns: ['race', 'class'],
+    ),
+    'PoolTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'pool_template',
+      keyColumns: ['entry'],
+    ),
+    'QuestFactionRewardDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_quest_faction_reward',
+      keyColumns: ['ID'],
+    ),
+    'QuestInfoDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_quest_info',
+      keyColumns: ['ID'],
+    ),
+    'QuestSortDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_quest_sort',
+      keyColumns: ['ID'],
+    ),
+    'QuestTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'quest_template',
+      keyColumns: ['ID'],
+    ),
+    'ReferenceLootTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'reference_loot_template',
+      keyColumns: ['Entry', 'Item'],
+    ),
+    'ScalingStatDistributionDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_scaling_stat_distribution',
+      keyColumns: ['ID'],
+    ),
+    'ScalingStatValueDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_scaling_stat_values',
+      keyColumns: ['ID'],
+    ),
+    'SkillLineDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_skill_line',
+      keyColumns: ['ID'],
+    ),
+    'SkinningLootTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'skinning_loot_template',
+      keyColumns: ['Entry', 'Item'],
+    ),
+    'SmartScriptDetailRoute': GeneratedRouteTarget(
+      table: 'smart_scripts',
+      keyColumns: ['entryorguid', 'source_type', 'id', 'link'],
+    ),
+    'SpellDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_spell',
+      keyColumns: ['ID'],
+    ),
+    'SpellGroupDetailRoute': GeneratedRouteTarget(
+      table: 'spell_group_stack_rules',
+      keyColumns: ['group_id'],
+    ),
+    'SpellItemEnchantmentDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_spell_item_enchantment',
+      keyColumns: ['ID'],
+    ),
+    'TalentDetailRoute': GeneratedRouteTarget(
+      table: 'foxy.dbc_talent',
+      keyColumns: ['ID'],
+    ),
+    'TrainerDetailRoute': GeneratedRouteTarget(
+      table: 'trainer',
+      keyColumns: ['Id'],
+    ),
+    'WaypointDataDetailRoute': GeneratedRouteTarget(
+      table: 'waypoint_data',
+      keyColumns: ['id', 'point'],
+    ),
   };
 
   static final singleKeySpecs = <String, GeneratedSingleKeyRouteSpec>{

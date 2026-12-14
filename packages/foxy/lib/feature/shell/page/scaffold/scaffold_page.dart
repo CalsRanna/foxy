@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/app/catalog/feature_state_view_model.dart';
 import 'package:foxy/app/catalog/foxy_shortcut.dart';
+import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/data_sync/page/combined_export_dialog.dart';
@@ -14,6 +15,7 @@ import 'package:foxy/feature/data_sync/view_model/dbc_export_workflow_view_model
 import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
+import 'package:foxy/feature/integrity/page/where_used_action_button.dart';
 import 'package:foxy/feature/shell/page/scaffold/dbc_reminder_dialog.dart';
 import 'package:foxy/feature/shell/page/scaffold/quick_jump_dialog.dart';
 import 'package:foxy/feature/shell/page/scaffold/server_dir_reminder_dialog.dart';
@@ -150,7 +152,12 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     final colors = FoxyTheme.colorsOf(context);
     var rightColumnChildren = [
       SignalBuilder(builder: (_) => _buildBreadcrumb()),
-      Expanded(child: AutoRouter()),
+      Expanded(
+        child: FoxyDetailHeaderActionsScope(
+          builder: _buildDetailHeaderActions,
+          child: const AutoRouter(),
+        ),
+      ),
     ];
     final children = [
       SignalBuilder(builder: (_) => _buildLeftBar()),
@@ -269,6 +276,42 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
         ),
       ),
     );
+  }
+
+  List<Widget> _buildDetailHeaderActions(
+    BuildContext context, {
+    required String title,
+    required String? recordKey,
+    required String? recordName,
+    required bool isNew,
+  }) {
+    if (isNew || recordKey == null) return const [];
+    if (!GetIt.instance.isRegistered<RouteResolver>()) return const [];
+
+    String? routeName;
+    try {
+      routeName = RouteData.of(context).name;
+    } catch (_) {
+      routeName = null;
+    }
+    if (routeName == null) return const [];
+
+    final resolver = GetIt.instance.get<RouteResolver>();
+    final target = resolver.targetForRouteName(routeName);
+    if (target == null || target.keyColumns.isEmpty) return const [];
+
+    final id = resolver.parsePrimaryId(recordKey);
+    if (id == null || id <= 0) return const [];
+
+    return [
+      WhereUsedActionButton(
+        table: target.table,
+        column: target.keyColumns.first,
+        id: id,
+        recordKey: recordKey,
+        recordName: recordName,
+      ),
+    ];
   }
 
   Widget _buildLeftBar() {

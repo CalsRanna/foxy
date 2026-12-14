@@ -1,0 +1,421 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/app/catalog/reference_graph.dart';
+import 'package:foxy/app/router/route_resolver.dart';
+import 'package:foxy/feature/integrity/model/where_used_models.dart';
+import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
+import 'package:foxy_agent/foxy_agent.dart';
+
+void main() {
+  const resolver = RouteResolver();
+
+  group('WhereUsedQueryUseCase SQL and filtering', () {
+    test('skips database queries for non-positive target IDs', () async {
+      var calls = 0;
+      final graph = ReferenceGraph.fromSemantics(const {
+        'npc_vendor': {
+          'item': ColumnSemantics.reference(
+            label: '物品',
+            reference: ColumnReference(table: 'item_template', column: 'entry'),
+          ),
+        },
+      }, matchModeOverrides: const {});
+      final useCase = WhereUsedQueryUseCase(
+        graph: graph,
+        routeKeyColumnsFor: resolver.routeKeyColumns,
+        query: (_, _) async {
+          calls++;
+          return const [];
+        },
+      );
+
+      final report = await useCase.execute(
+        const WhereUsedTarget(
+          table: 'item_template',
+          column: 'entry',
+          id: 0,
+          recordKey: '#0',
+        ),
+      );
+
+      expect(calls, 0);
+      expect(report.groups, isEmpty);
+      expect(report.scannedTableCount, 0);
+    });
+
+    test('builds parameterized clauses for exact, signed, negated, and conditional edges', () {
+      final clause = WhereUsedQueryUseCase.buildWhereClause(
+        edges: const [
+          ReferenceEdge(
+            sourceTable: 'quest_template',
+            sourceColumn: 'RewardItem1',
+            fieldLabel: '奖励物品 1',
+            targetTable: 'item_template',
+            targetColumn: 'entry',
+          ),
+          ReferenceEdge(
+            sourceTable: 'quest_template',
+            sourceColumn: 'RewardItem2',
+            fieldLabel: '奖励物品 2',
+            targetTable: 'item_template',
+            targetColumn: 'entry',
+            matchMode: ReferenceMatchMode.signed,
+          ),
+          ReferenceEdge(
+            sourceTable: 'quest_template',
+            sourceColumn: 'RequiredNpcOrGo1',
+            fieldLabel: '需求游戏对象',
+            targetTable: 'gameobject_template',
+            targetColumn: 'entry',
+            conditions: [
+              ColumnSemanticCondition.equals('QuestType', 2),
+              ColumnSemanticCondition.lessThan('RequiredNpcOrGo1', 0),
+            ],
+            matchMode: ReferenceMatchMode.negated,
+          ),
+        ],
+        targetId: 19019,
+        actualColumns: const {
+          'rewarditem1': 'RewardItem1',
+          'rewarditem2': 'RewardItem2',
+          'requirednpcorgo1': 'RequiredNpcOrGo1',
+          'questtype': 'QuestType',
+        },
+      );
+
+      expect(clause, isNotNull);
+      expect(
+        clause!.sql,
+        '(`RewardItem1` = ?) OR (`RewardItem2` IN (?, ?)) OR '
+        '(`RequiredNpcOrGo1` = ? AND `QuestType` = ? AND `RequiredNpcOrGo1` < ?)',
+      );
+      expect(clause.params, [19019, 19019, -19019, -19019, 2, 0]);
+    });
+
+    test('aggregates multi-column hits, skips missing DBC tables, and enforces preview limit', () async {
+      final graph = ReferenceGraph.fromSemantics({
+        'quest_template': {
+          'RewardItem1': const ColumnSemantics.reference(
+            label: '奖励物品 1',
+            reference: ColumnReference(table: 'item_template', column: 'entry'),
+          ),
+          'RequiredItemId1': const ColumnSemantics.reference(
+            label: '需求物品 1',
+            reference: ColumnReference(table: 'item_template', column: 'entry'),
+          ),
+        },
+        'creature_loot_template': {
+          'Item': ColumnSemantics.conditional(
+            label: '掉落物品',
+            dependsOn: const ['Reference'],
+            branches: (_) => const [
+              ColumnSemanticBranch(
+                label: '直接掉落',
+                when: [ColumnSemanticCondition.equals('Reference', 0)],
+                semantics: ColumnSemantics.reference(
+                  label: '物品',
+                  reference: ColumnReference(
+                    table: 'item_template',
+                    column: 'entry',
+                  ),
+                ),
+              ),
+            ],
+          ),
+        },
+        'foxy.dbc_currency_types': {
+          'ItemID': const ColumnSemantics.reference(
+            label: '货币物品',
+            reference: ColumnReference(table: 'item_template', column: 'entry'),
+          ),
+        },
+      }, matchModeOverrides: const {});
+
+      final queries = <String>[];
+      final useCase = WhereUsedQueryUseCase(
+        graph: graph,
+        routeKeyColumnsFor: resolver.routeKeyColumns,
+        query: (sql, params) async {
+          queries.add(sql);
+          if (sql.contains('information_schema.columns')) {
+            // `foxy.dbc_currency_types` is intentionally absent (not imported).
+            return const [
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'quest_template',
+                'COLUMN_NAME': 'ID',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'quest_template',
+                'COLUMN_NAME': 'LogTitle',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'quest_template',
+                'COLUMN_NAME': 'RewardItem1',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'quest_template',
+                'COLUMN_NAME': 'RequiredItemId1',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'creature_loot_template',
+                'COLUMN_NAME': 'Entry',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'creature_loot_template',
+                'COLUMN_NAME': 'Item',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'creature_loot_template',
+                'COLUMN_NAME': 'Reference',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'creature_loot_template',
+                'COLUMN_NAME': 'GroupId',
+              },
+            ];
+          }
+          if (sql.contains('`quest_template`')) {
+            if (sql.startsWith('SELECT COUNT(*)')) {
+              return const [
+                {'total': 65},
+              ];
+            }
+            return const [
+              {
+                'ID': 8786,
+                'LogTitle': '逐风者的祝福',
+                'RewardItem1': 19019,
+                'RequiredItemId1': 19019,
+              },
+            ];
+          }
+          if (sql.contains('`creature_loot_template`')) {
+            if (sql.startsWith('SELECT COUNT(*)')) {
+              return const [
+                {'total': 1},
+              ];
+            }
+            return const [
+              {'Entry': 11502, 'Item': 19019, 'Reference': 0, 'GroupId': 1},
+            ];
+          }
+          return const [];
+        },
+      );
+
+      final report = await useCase.execute(
+        const WhereUsedTarget(
+          table: 'item_template',
+          column: 'entry',
+          id: 19019,
+          recordKey: '#19019',
+          displayName: '雷霆之怒',
+        ),
+      );
+
+      expect(report.cancelled, isFalse);
+      expect(report.scannedTableCount, 2);
+      expect(report.totalHitCount, 66);
+      expect(report.skippedDbcTables, hasLength(1));
+      expect(report.skippedDbcTables.single.table, 'foxy.dbc_currency_types');
+
+      final questGroup = report.groups.singleWhere(
+        (group) => group.sourceTable == 'quest_template',
+      );
+      expect(questGroup.totalCount, 65);
+      expect(questGroup.hasMore, isTrue);
+      expect(questGroup.records, hasLength(1));
+      expect(questGroup.records.single.displayKey, '#8786');
+      expect(questGroup.records.single.previewText, '逐风者的祝福');
+      expect(questGroup.records.single.matchedColumns, [
+        'RequiredItemId1',
+        'RewardItem1',
+      ]);
+
+      final lootGroup = report.groups.singleWhere(
+        (group) => group.sourceTable == 'creature_loot_template',
+      );
+      expect(lootGroup.records.single.matchedColumns, ['Item']);
+      expect(lootGroup.records.single.matchedLabels, ['物品（直接掉落）']);
+      expect(
+        queries.any(
+          (sql) => sql.contains('LIMIT ${WhereUsedQueryUseCase.previewLimit}'),
+        ),
+        isTrue,
+      );
+    });
+
+    test(
+      'respects maxConcurrency and discards results when cancelled',
+      () async {
+        final graph = ReferenceGraph.fromSemantics({
+          for (var i = 0; i < 6; i++)
+            'source_table_$i': const {
+              'item': ColumnSemantics.reference(
+                label: '物品',
+                reference: ColumnReference(
+                  table: 'item_template',
+                  column: 'entry',
+                ),
+              ),
+            },
+        }, matchModeOverrides: const {});
+
+        var active = 0;
+        var peakActive = 0;
+        final gate = Completer<void>();
+        final cancelToken = WhereUsedCancelToken();
+
+        final useCase = WhereUsedQueryUseCase(
+          graph: graph,
+          routeKeyColumnsFor: (_) => const ['item'],
+          maxConcurrency: 2,
+          query: (sql, _) async {
+            if (sql.contains('information_schema.columns')) {
+              return [
+                for (var i = 0; i < 6; i++)
+                  {
+                    'TABLE_SCHEMA': 'acore_world',
+                    'TABLE_NAME': 'source_table_$i',
+                    'COLUMN_NAME': 'item',
+                  },
+              ];
+            }
+            active++;
+            if (active > peakActive) peakActive = active;
+            if (!gate.isCompleted) {
+              await gate.future;
+            }
+            active--;
+            return const [
+              {'total': 1},
+            ];
+          },
+        );
+
+        final future = useCase.execute(
+          const WhereUsedTarget(
+            table: 'item_template',
+            column: 'entry',
+            id: 42,
+            recordKey: '#42',
+          ),
+          cancelToken: cancelToken,
+        );
+
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        expect(peakActive, lessThanOrEqualTo(2));
+
+        cancelToken.cancel();
+        gate.complete();
+        final report = await future;
+
+        expect(report.cancelled, isTrue);
+        expect(report.groups, isEmpty);
+      },
+    );
+
+    test(
+      'isolates single-table query errors without failing other tables',
+      () async {
+        final graph = ReferenceGraph.fromSemantics(const {
+          'npc_vendor': {
+            'item': ColumnSemantics.reference(
+              label: '物品',
+              reference: ColumnReference(
+                table: 'item_template',
+                column: 'entry',
+              ),
+            ),
+          },
+          'achievement_reward': {
+            'ItemID': ColumnSemantics.reference(
+              label: '物品',
+              reference: ColumnReference(
+                table: 'item_template',
+                column: 'entry',
+              ),
+            ),
+          },
+        }, matchModeOverrides: const {});
+
+        final useCase = WhereUsedQueryUseCase(
+          graph: graph,
+          routeKeyColumnsFor: resolver.routeKeyColumns,
+          query: (sql, _) async {
+            if (sql.contains('information_schema.columns')) {
+              return const [
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'npc_vendor',
+                  'COLUMN_NAME': 'entry',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'npc_vendor',
+                  'COLUMN_NAME': 'item',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'npc_vendor',
+                  'COLUMN_NAME': 'ExtendedCost',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'achievement_reward',
+                  'COLUMN_NAME': 'ID',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'achievement_reward',
+                  'COLUMN_NAME': 'ItemID',
+                },
+              ];
+            }
+            if (sql.contains('`achievement_reward`')) {
+              throw StateError('simulated database error');
+            }
+            if (sql.startsWith('SELECT COUNT(*)')) {
+              return const [
+                {'total': 1},
+              ];
+            }
+            return const [
+              {'entry': 54, 'item': 19019, 'ExtendedCost': 0},
+            ];
+          },
+        );
+
+        final report = await useCase.execute(
+          const WhereUsedTarget(
+            table: 'item_template',
+            column: 'entry',
+            id: 19019,
+            recordKey: '#19019',
+          ),
+        );
+
+        expect(report.groups, hasLength(2));
+        final failed = report.groups.singleWhere(
+          (group) => group.sourceTable == 'achievement_reward',
+        );
+        expect(failed.errorMessage, isNotNull);
+
+        final succeeded = report.groups.singleWhere(
+          (group) => group.sourceTable == 'npc_vendor',
+        );
+        expect(succeeded.totalCount, 1);
+        expect(succeeded.records.single.keyValues['entry'], 54);
+      },
+    );
+  });
+}

@@ -86,6 +86,19 @@ final class RouteResolver {
 
   const RouteResolver();
 
+  /// Extracts the leading integer identifier from a formatted detail-page
+  /// [recordKey] (e.g. `#19019` → `19019`, `#21:31` → `21`).
+  int? parsePrimaryId(String? recordKey) {
+    if (recordKey == null) return null;
+    final trimmed = recordKey.trim();
+    if (trimmed.isEmpty) return null;
+    final withoutHash = trimmed.startsWith('#')
+        ? trimmed.substring(1)
+        : trimmed;
+    final firstSegment = withoutHash.split(':').first.trim();
+    return int.tryParse(firstSegment);
+  }
+
   /// Resolves a single integer primary key [id] for [table] to a detail route.
   ///
   /// Works for single-key tables, `*_locale` tables whose base table is
@@ -319,6 +332,11 @@ final class RouteResolver {
         resolveMenu(normalized)?.title ??
         normalized;
   }
+
+  /// Resolves a detail route's AutoRoute [routeName] to its owning physical
+  /// table and primary key columns from generated [RouteRegistry].
+  GeneratedRouteTarget? targetForRouteName(String routeName) =>
+      RouteRegistry.routeTargetsByRouteName[routeName];
 
   ResolvedRoute? _resolveFromParentSpec(
     String table,
