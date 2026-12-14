@@ -230,7 +230,7 @@ client_setup_skipped: true
 
 - [CONVENTIONS.md](CONVENTIONS.md) — 项目硬性约定(命名、代码生成铁律、lint、错误处理、UI、数据库、测试)
 - [doc/architecture.md](doc/architecture.md) — 架构图（系统总览、包依赖、应用内分层、代码生成流水线、运行时数据流、模块地图与基础设施）
-- [doc/roadmap.md](doc/roadmap.md) — 迭代路线图（`v1.5` → `v2.0` 演进规划、能力拆解与断点补表清单）
+- [doc/roadmap.md](doc/roadmap.md) — 产品路线图（`v1.5` 至 `v2.0` 交付规划、远期探索方向及关键设计约束）
 - [doc/codegen/README.md](doc/codegen/README.md) — 代码生成系统架构
 - [doc/codegen/usage.md](doc/codegen/usage.md) — 模块开发指南
 - [doc/codegen/generators.md](doc/codegen/generators.md) — 生成器实现详解
