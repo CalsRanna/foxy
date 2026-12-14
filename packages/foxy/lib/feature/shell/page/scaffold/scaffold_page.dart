@@ -793,7 +793,7 @@ class _SidebarTileState extends State<_SidebarTile> {
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: Container(
                     height: 38,
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
                     decoration: BoxDecoration(
                       color: backgroundColor,
                       borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
@@ -907,7 +907,7 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Container(
                 height: 38,
-                padding: const EdgeInsets.symmetric(horizontal: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(
                   color: backgroundColor,
                   borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),

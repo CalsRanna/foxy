@@ -295,6 +295,38 @@ void main() {
     expect(GetIt.instance.get<RouterFacade>().activeMenu, RouterMenu.more);
   });
 
+  testWidgets(
+    'Collapsed sidebar icons center horizontally with the brand logo and stay aligned when expanded',
+    (tester) async {
+      await pumpApp(tester);
+
+      final logoCenterX = tester.getCenter(find.byType(Image)).dx;
+      final dashboardIcon = find.byIcon(RouterMenu.dashboard.icon);
+      final settingIcon = find.byIcon(RouterMenu.setting.icon);
+      final toggleIcon = find.byIcon(LucideIcons.panelLeftOpen);
+
+      expect(logoCenterX, 30.0);
+      expect(tester.getCenter(dashboardIcon).dx, logoCenterX);
+      expect(tester.getCenter(settingIcon).dx, logoCenterX);
+      expect(tester.getCenter(toggleIcon).dx, logoCenterX);
+
+      // Expanding and collapsing keeps icons horizontally stationary.
+      await tester.tap(toggleIcon);
+      await tester.pumpAndSettle();
+      expect(tester.getCenter(dashboardIcon).dx, logoCenterX);
+      expect(tester.getCenter(settingIcon).dx, logoCenterX);
+      expect(
+        tester.getCenter(find.byIcon(LucideIcons.panelLeftClose)).dx,
+        logoCenterX,
+      );
+
+      await tester.tap(find.byIcon(LucideIcons.panelLeftClose));
+      await tester.pumpAndSettle();
+      expect(tester.getCenter(dashboardIcon).dx, logoCenterX);
+      expect(tester.getCenter(toggleIcon).dx, logoCenterX);
+    },
+  );
+
   testWidgets('Ctrl/Cmd+K quick jump filters modules and navigates directly', (
     tester,
   ) async {
