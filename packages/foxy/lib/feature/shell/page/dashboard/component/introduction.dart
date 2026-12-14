@@ -8,10 +8,10 @@ class Introduction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Text(
-      'Foxy 是一款基于 Flutter 开发的 AzerothCore 数据库可视化管理工具，'
-      '覆盖生物、物品、任务、法术、游戏对象、对话、内建脚本等 130+ 张核心表。\n\n'
-      '从列表检索、详情编辑到关联子表维护，Foxy 为内容制作提供更简单的方式，'
-      '让游戏数据的制作高效而直观。\n\n'
+      'Foxy 是一款面向 AzerothCore（WoW 3.3.5）的可视化数据编辑工具，'
+      '覆盖生物、物品、任务、法术、掉落、SmartAI 与 DBC 等百余张核心表。\n\n'
+      '除了数据与本地化编辑，Foxy 还内置 DBC 同步、MPQ 补丁导出、'
+      '变更回滚与 SQL 导出，以及 AI 助手「博学者」，让游戏内容制作更高效直观。\n\n'
       '希望新的 Foxy 能继续实现最初的愿景——做最好的魔兽世界编辑器。',
       style: TextStyle(fontSize: FoxyTheme.fontSizeBody, height: 1.65),
     );
