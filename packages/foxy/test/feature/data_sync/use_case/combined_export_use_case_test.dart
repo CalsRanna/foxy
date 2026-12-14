@@ -9,6 +9,7 @@ import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy/feature/data_sync/worker/mpq_export_worker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/asset.dart';
+import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:path/path.dart' as p;
 
 /// End-to-end tests of the combined DBC+MPQ export: a real [DbcSyncUtil]
@@ -91,7 +92,7 @@ void main() {
     return CombinedExportUseCase(
       registry: _FakeRegistry(),
       dbcSyncUtil: util,
-      configUtil: _MemoryConfigUtil({}),
+      mysqlConfigProvider: () => _testMysqlConfig,
     );
   }
 
@@ -139,7 +140,7 @@ void main() {
     final useCase = CombinedExportUseCase(
       registry: _FakeRegistry(),
       dbcSyncUtil: util,
-      configUtil: _MemoryConfigUtil({}),
+      mysqlConfigProvider: () => _testMysqlConfig,
     );
 
     final result = await useCase.execute(
@@ -198,7 +199,7 @@ void main() {
     final useCase = CombinedExportUseCase(
       registry: _FakeRegistry(),
       dbcSyncUtil: util,
-      configUtil: _MemoryConfigUtil({}),
+      mysqlConfigProvider: () => _testMysqlConfig,
     );
 
     final result = await useCase.execute(
@@ -239,6 +240,8 @@ void main() {
   });
 }
 
+const _testMysqlConfig = MysqlConfig(database: 'acore_world', password: '');
+
 /// Registry stub: no GetIt resolution, no DB access.
 final class _FakeRegistry implements DbcExportRegistry {
   @override
@@ -252,22 +255,4 @@ final class _FakeRegistry implements DbcExportRegistry {
   Future<List<Map<String, dynamic>>> loadRows(String tableName) async => [
     {'ID': 1},
   ];
-}
-
-/// In-memory ConfigUtil (no real IO), mirroring the wizard-test fake.
-final class _MemoryConfigUtil extends ConfigUtil {
-  final Map<String, dynamic> data;
-
-  _MemoryConfigUtil(this.data);
-
-  @override
-  String get configPath => 'memory:config.yaml';
-
-  @override
-  Future<Map<String, dynamic>> load() async => Map<String, dynamic>.of(data);
-
-  @override
-  Future<void> update(Map<String, dynamic> values) async {
-    data.addAll(values);
-  }
 }

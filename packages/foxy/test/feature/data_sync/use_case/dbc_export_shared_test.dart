@@ -58,7 +58,6 @@ void main() {
     final useCase = MpqExportUseCase(
       registry: registry,
       dbcSyncUtil: DbcSyncUtil(),
-      configUtil: _MemoryConfigUtil({}),
     );
 
     final tables = await useCase.loadTables();
@@ -98,22 +97,4 @@ final class _CountingRegistry implements DbcExportRegistry {
   Future<List<Map<String, dynamic>>> loadRows(String tableName) async => [
     {'ID': 1},
   ];
-}
-
-/// In-memory ConfigUtil (no real IO).
-final class _MemoryConfigUtil extends ConfigUtil {
-  final Map<String, dynamic> data;
-
-  _MemoryConfigUtil(this.data);
-
-  @override
-  String get configPath => 'memory:config.yaml';
-
-  @override
-  Future<Map<String, dynamic>> load() async => Map<String, dynamic>.of(data);
-
-  @override
-  Future<void> update(Map<String, dynamic> values) async {
-    data.addAll(values);
-  }
 }

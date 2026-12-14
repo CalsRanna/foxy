@@ -17,7 +17,6 @@ export 'package:foxy_core/src/database/migration_runner.dart';
 export 'package:foxy_core/src/database/mysql_error_util.dart';
 export 'package:foxy_core/src/database/parse_util.dart';
 export 'package:foxy_core/src/database/repository_mixin.dart';
-export 'package:foxy_core/src/database/saved_mysql_config.dart';
 export 'package:foxy_core/src/dbc/dbc_definitions.dart';
 export 'package:foxy_core/src/dbc/dbc_locale.dart';
 export 'package:foxy_core/src/dbc/dbc_locale_field_codec.dart';

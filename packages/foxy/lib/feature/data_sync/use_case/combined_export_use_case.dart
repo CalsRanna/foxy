@@ -7,6 +7,7 @@ import 'package:foxy/feature/data_sync/use_case/dbc_export_shared.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/asset.dart';
+import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:path/path.dart' as p;
 
 final class CombinedExportInput {
@@ -35,13 +36,13 @@ final class CombinedExportInput {
 class CombinedExportUseCase {
   late final DbcExportRegistry _registry;
   late final DbcSyncUtil _dbcSyncUtil;
-  late final ConfigUtil _configUtil;
+  late final MysqlConfig Function()? _mysqlConfigProvider;
   var _cancelRequested = false;
 
   CombinedExportUseCase({
     required this._registry,
     required this._dbcSyncUtil,
-    required this._configUtil,
+    this._mysqlConfigProvider,
   });
 
   /// For test subclasses that stub [execute]/[loadTables] and never touch
@@ -78,10 +79,10 @@ class CombinedExportUseCase {
     if (_dbcSyncUtil.isRunning) {
       throw BusyException('another DBC task is already running');
     }
+    final mysqlConfig =
+        _mysqlConfigProvider?.call() ?? Database.instance.effectiveConfig;
     await DbcFileWriter.ensureWritableDirectory(dbcOutputDirectory);
     await DbcFileWriter.ensureWritableDirectory(mpqDirectory);
-
-    final mysqlConfig = SavedMysqlConfig.fromMap(await _configUtil.load());
 
     final tempDir = await Directory.systemTemp.createTemp('foxy_dbc_export_');
     try {

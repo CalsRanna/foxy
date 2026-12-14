@@ -51,7 +51,12 @@ void main() {
     setupVm = SetupStatusViewModel(configUtil: configUtil);
     dbcSync = _FakeDbcSyncUtil();
     importVm = DbcImportWorkflowViewModel(
-      useCase: ImportDbcUseCase(configUtil: configUtil, dbcSyncUtil: dbcSync),
+      useCase: ImportDbcUseCase(
+        configUtil: configUtil,
+        dbcSyncUtil: dbcSync,
+        mysqlConfigProvider: () =>
+            const MysqlConfig(database: 'acore_world', password: ''),
+      ),
       configUtil: configUtil,
     );
     iconVm = IconExtractWorkflowViewModel(

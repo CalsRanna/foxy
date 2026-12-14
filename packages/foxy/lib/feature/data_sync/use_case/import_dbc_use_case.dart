@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:laconic_mysql/laconic_mysql.dart';
 
 final class ImportDbcInput {
   final String directory;
@@ -22,11 +23,16 @@ final class ImportDbcUseCase {
   final ConfigUtil _configUtil;
 
   final DbcSyncUtil _dbcSyncUtil;
+  final MysqlConfig Function()? _mysqlConfigProvider;
   var _cancelGeneration = 0;
 
   var _executing = false;
 
-  ImportDbcUseCase({required this._configUtil, required this._dbcSyncUtil});
+  ImportDbcUseCase({
+    required this._configUtil,
+    required this._dbcSyncUtil,
+    this._mysqlConfigProvider,
+  });
 
   bool get isRunning => _executing || _dbcSyncUtil.isRunning;
 
@@ -52,20 +58,15 @@ final class ImportDbcUseCase {
       throw ValidationException('DBC directory does not exist: $directory');
     }
 
+    final mysqlConfig =
+        _mysqlConfigProvider?.call() ?? Database.instance.effectiveConfig;
     final cancelGeneration = _cancelGeneration;
     _executing = true;
     try {
-      final config = await _configUtil.load();
-      if (cancelGeneration != _cancelGeneration) {
-        return _cancelledResult;
-      }
-
       await _configUtil.update({'dbc_dir': directory});
       if (cancelGeneration != _cancelGeneration) {
         return _cancelledResult;
       }
-
-      final mysqlConfig = SavedMysqlConfig.fromMap(config);
 
       DbcSyncResult? result;
       await for (final progress in _dbcSyncUtil.import(

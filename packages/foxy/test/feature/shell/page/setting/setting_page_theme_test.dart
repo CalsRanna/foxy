@@ -69,19 +69,11 @@ void main() {
       configUtil: config,
     );
     exportVm = DbcExportWorkflowViewModel(
-      useCase: ExportDbcUseCase(
-        registry: registry,
-        dbcSyncUtil: sync,
-        configUtil: config,
-      ),
+      useCase: ExportDbcUseCase(registry: registry, dbcSyncUtil: sync),
       configUtil: config,
     );
     mpqVm = MpqExportWorkflowViewModel(
-      useCase: MpqExportUseCase(
-        registry: registry,
-        dbcSyncUtil: sync,
-        configUtil: config,
-      ),
+      useCase: MpqExportUseCase(registry: registry, dbcSyncUtil: sync),
       configUtil: config,
     );
     combinedVm = CombinedExportWorkflowViewModel(

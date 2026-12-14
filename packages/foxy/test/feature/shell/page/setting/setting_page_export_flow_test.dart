@@ -31,6 +31,7 @@ import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/asset.dart';
 import 'package:get_it/get_it.dart';
+import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -78,21 +79,26 @@ void main() {
     GetIt.instance.registerSingleton<DbcSyncUtil>(util);
     GetIt.instance.registerSingleton<DbcExportRegistry>(registry);
 
-    final importUseCase = ImportDbcUseCase(configUtil: cfg, dbcSyncUtil: util);
+    const mysqlConfig = MysqlConfig(database: 'acore_world', password: '');
+    final importUseCase = ImportDbcUseCase(
+      configUtil: cfg,
+      dbcSyncUtil: util,
+      mysqlConfigProvider: () => mysqlConfig,
+    );
     final exportUseCase = ExportDbcUseCase(
       registry: registry,
       dbcSyncUtil: util,
-      configUtil: cfg,
+      mysqlConfigProvider: () => mysqlConfig,
     );
     final mpqUseCase = MpqExportUseCase(
       registry: registry,
       dbcSyncUtil: util,
-      configUtil: cfg,
+      mysqlConfigProvider: () => mysqlConfig,
     );
     final combinedUseCase = CombinedExportUseCase(
       registry: registry,
       dbcSyncUtil: util,
-      configUtil: cfg,
+      mysqlConfigProvider: () => mysqlConfig,
     );
     final iconUseCase = ExtractGameIconsUseCase(
       configUtil: cfg,

@@ -69,7 +69,7 @@ final class BootstrapApplicationUseCase {
     // MySQL 1046 instead of the connection being rejected.
     final trimmedDatabase = input.database.trim();
     final database = trimmedDatabase.isEmpty
-        ? SavedMysqlConfig.defaultDatabase
+        ? Database.defaultDatabase
         : trimmedDatabase;
     final config = MysqlConfig(
       host: input.host,

@@ -66,21 +66,18 @@ abstract final class FeatureDi {
       () => ExportDbcUseCase(
         registry: getIt.get<DbcExportRegistry>(),
         dbcSyncUtil: getIt.get<DbcSyncUtil>(),
-        configUtil: getIt.get<ConfigUtil>(),
       ),
     );
     getIt.registerLazySingleton(
       () => MpqExportUseCase(
         registry: getIt.get<DbcExportRegistry>(),
         dbcSyncUtil: getIt.get<DbcSyncUtil>(),
-        configUtil: getIt.get<ConfigUtil>(),
       ),
     );
     getIt.registerLazySingleton(
       () => CombinedExportUseCase(
         registry: getIt.get<DbcExportRegistry>(),
         dbcSyncUtil: getIt.get<DbcSyncUtil>(),
-        configUtil: getIt.get<ConfigUtil>(),
       ),
     );
     getIt.registerLazySingleton(

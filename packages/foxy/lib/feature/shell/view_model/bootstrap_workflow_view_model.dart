@@ -57,7 +57,7 @@ class BootstrapWorkflowViewModel with FieldControllerMixin {
       portController.init(config['port']?.toString() ?? '3306');
       final database = config['database']?.toString().trim() ?? '';
       databaseController.init(
-        database.isEmpty ? SavedMysqlConfig.defaultDatabase : database,
+        database.isEmpty ? Database.defaultDatabase : database,
       );
       usernameController.init(config['username']?.toString() ?? '');
       passwordController.init(config['password']?.toString() ?? '');

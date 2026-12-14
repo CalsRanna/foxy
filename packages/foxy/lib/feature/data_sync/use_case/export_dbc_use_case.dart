@@ -7,6 +7,7 @@ import 'package:foxy/feature/data_sync/use_case/dbc_export_shared.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/asset.dart';
+import 'package:laconic_mysql/laconic_mysql.dart';
 
 final class ExportDbcInput {
   final List<DbcDefinition> definitions;
@@ -23,12 +24,12 @@ final class ExportDbcInput {
 final class ExportDbcUseCase {
   final DbcExportRegistry _registry;
   final DbcSyncUtil _dbcSyncUtil;
-  final ConfigUtil _configUtil;
+  final MysqlConfig Function()? _mysqlConfigProvider;
 
   ExportDbcUseCase({
     required this._registry,
     required this._dbcSyncUtil,
-    required this._configUtil,
+    this._mysqlConfigProvider,
   });
 
   bool get isRunning => _dbcSyncUtil.isRunning;
@@ -46,9 +47,9 @@ final class ExportDbcUseCase {
     if (_dbcSyncUtil.isRunning) {
       throw BusyException('another DBC task is already running');
     }
+    final mysqlConfig =
+        _mysqlConfigProvider?.call() ?? Database.instance.effectiveConfig;
     await DbcFileWriter.ensureWritableDirectory(outputDirectory);
-
-    final mysqlConfig = SavedMysqlConfig.fromMap(await _configUtil.load());
 
     // Files are written into a temp directory first, then copied over:
     // nothing lands in the target before it is fully written, and the same

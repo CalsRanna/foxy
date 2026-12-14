@@ -10,6 +10,7 @@ import 'package:foxy/feature/data_sync/worker/dbc_export_worker.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy/feature/data_sync/worker/mpq_export_worker.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:laconic_mysql/laconic_mysql.dart';
 
 /// Reproduces the reported bug: after an MPQ export completes, the next
 /// DBC task must not be rejected as busy. Uses a real [DbcSyncUtil] with a
@@ -34,7 +35,8 @@ void main() {
     final mpqUseCase = MpqExportUseCase(
       registry: registry,
       dbcSyncUtil: util,
-      configUtil: cfg,
+      mysqlConfigProvider: () =>
+          const MysqlConfig(database: 'acore_world', password: ''),
     );
     final mpqVm = MpqExportWorkflowViewModel(
       useCase: mpqUseCase,
@@ -59,7 +61,8 @@ void main() {
     final dbcUseCase = ExportDbcUseCase(
       registry: registry,
       dbcSyncUtil: util,
-      configUtil: cfg,
+      mysqlConfigProvider: () =>
+          const MysqlConfig(database: 'acore_world', password: ''),
     );
     final result = await dbcUseCase
         .execute(
