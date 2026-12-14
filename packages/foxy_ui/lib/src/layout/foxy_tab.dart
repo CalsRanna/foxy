@@ -275,7 +275,7 @@ class _FoxyTabState extends State<FoxyTab> {
       Scrollable.ensureVisible(
         targetContext,
         alignment: 0.5,
-        duration: const Duration(milliseconds: 160),
+        duration: const Duration(milliseconds: 200),
         curve: Curves.easeOutCubic,
       );
     }

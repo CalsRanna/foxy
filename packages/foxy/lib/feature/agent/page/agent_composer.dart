@@ -104,8 +104,8 @@ class _AgentComposerState extends State<AgentComposer> {
             behavior: HitTestBehavior.translucent,
             onTap: widget.running ? null : widget.focusNode.requestFocus,
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 150),
-              curve: Curves.easeOut,
+              duration: const Duration(milliseconds: 120),
+              curve: Curves.easeOutCubic,
               margin: const EdgeInsets.only(
                 top: FoxyTheme.spacingSm,
                 bottom: FoxyTheme.spacingLg,

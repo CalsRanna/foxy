@@ -43,7 +43,6 @@ class FoxyMarkdown extends StatelessWidget {
     final heading = body.copyWith(
       height: FoxyTheme.lineHeightCompact,
       fontWeight: FontWeight.w600,
-      letterSpacing: 0,
     );
 
     return GptMarkdownTheme(

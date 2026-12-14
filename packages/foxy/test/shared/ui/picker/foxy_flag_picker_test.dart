@@ -32,7 +32,7 @@ void main() {
     await _openPicker(tester, controller);
 
     await tester.tap(find.text('标志一'));
-    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 120));
     await tester.tap(find.text('标志一'));
     await tester.pumpAndSettle();
 

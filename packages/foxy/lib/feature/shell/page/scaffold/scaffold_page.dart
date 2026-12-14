@@ -421,8 +421,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                         style: TextStyle(
                           color: colors.foreground,
                           fontSize: FoxyTheme.fontSizeBody,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1.2,
+                          fontWeight: FontWeight.w600,
                         ),
                       )
                     : const SizedBox(),
@@ -465,7 +464,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     return ColoredBox(
       color: colors.shellBackground,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
+        duration: const Duration(milliseconds: 200),
         curve: Curves.easeOutCubic,
         width: expanded ? _expandedSidebarWidth : _collapsedSidebarWidth,
         onEnd: _handleSidebarAnimationEnd,

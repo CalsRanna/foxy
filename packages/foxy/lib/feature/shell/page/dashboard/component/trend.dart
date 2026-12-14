@@ -117,7 +117,7 @@ class _TrendItemState extends State<_TrendItem> {
           builder: (_) => ActivityLogDetail(activity: activity),
         ),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 100),
+          duration: const Duration(milliseconds: 120),
           color: _hovered ? hoverBg : hoverBg.withValues(alpha: 0),
           padding: const EdgeInsets.symmetric(
             horizontal: FoxyTheme.spacingLg,

@@ -16,7 +16,6 @@ class FoxyHeader extends StatelessWidget {
           color: foreground,
           fontSize: FoxyTheme.fontSizeTitle,
           fontWeight: FontWeight.w600,
-          letterSpacing: -0.2,
         ),
       ),
     );

@@ -187,7 +187,7 @@ final class ExtractGameIconsUseCase {
     // exiting, and the two ports race — without the delay a fast exit
     // message would overwrite a successful result with the cancelled one.
     exitPort.listen((_) {
-      Future<void>.delayed(const Duration(milliseconds: 100), () {
+      Future<void>.delayed(const Duration(milliseconds: 120), () {
         if (!completer.isCompleted) {
           completer.complete(_cancelledResult);
         }

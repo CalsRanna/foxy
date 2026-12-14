@@ -118,7 +118,7 @@ void main() {
         pending[4].complete([444]);
         await tester.pumpAndSettle();
         await tester.tap(find.text('记录444'));
-        await tester.pump(const Duration(milliseconds: 100));
+        await tester.pump(const Duration(milliseconds: 120));
         await tester.tap(find.text('记录444'));
         await tester.pumpAndSettle();
         expect(controller.collect(), isNegative ? -444 : 444);

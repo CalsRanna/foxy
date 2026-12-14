@@ -166,7 +166,7 @@ void main() {
     await _pumpPicker(tester, controller);
     await _open(tester);
     await tester.tap(find.text('香蕉'));
-    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 120));
     await tester.tap(find.text('香蕉'));
     await tester.pumpAndSettle();
     expect(controller.collect(), 21);

@@ -88,7 +88,7 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
                   alignment: AlignmentDirectional.centerStart,
                   child: AnimatedOpacity(
                     opacity: visible ? 1 : 0,
-                    duration: const Duration(milliseconds: 140),
+                    duration: const Duration(milliseconds: 120),
                     child: IgnorePointer(
                       ignoring: !visible,
                       child: FoxyIconButton.ghost(
@@ -223,7 +223,7 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
 
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: _expanded ? 1 : 0, end: _expanded ? 1 : 0),
-      duration: const Duration(milliseconds: 220),
+      duration: const Duration(milliseconds: 200),
       curve: Curves.easeOutCubic,
       builder: (context, factor, child) => factor == 0
           ? const SizedBox.shrink()
@@ -263,7 +263,7 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
               Flexible(child: widget.title),
               AnimatedRotation(
                 turns: _expanded ? 0.25 : 0,
-                duration: const Duration(milliseconds: 180),
+                duration: const Duration(milliseconds: 200),
                 curve: Curves.easeOutCubic,
                 child: Icon(
                   LucideIcons.chevronRight,

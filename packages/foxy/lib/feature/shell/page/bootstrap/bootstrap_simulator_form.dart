@@ -54,7 +54,6 @@ class BootstrapSimulatorForm extends StatelessWidget {
                           style: TextStyle(
                             fontSize: FoxyTheme.fontSizeTitle,
                             fontWeight: FontWeight.w600,
-                            letterSpacing: -0.3,
                             color: colors.foreground,
                           ),
                         ),

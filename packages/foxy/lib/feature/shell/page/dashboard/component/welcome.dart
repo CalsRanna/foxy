@@ -30,7 +30,6 @@ class Welcome extends StatelessWidget {
                 color: colors.foreground,
                 fontSize: FoxyTheme.fontSizeTitle,
                 fontWeight: FontWeight.w600,
-                letterSpacing: -0.2,
               ),
             ),
             if (config != null)
