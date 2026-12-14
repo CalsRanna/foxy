@@ -417,14 +417,11 @@ void main() {
     (tester) async {
       await pumpApp(tester);
 
-      Rect pillRect() => tester.getRect(
-        find.byKey(const ValueKey('foxy-sidebar-indicator')),
-      );
-      Rect barRect() => tester.getRect(
-        find.byKey(const ValueKey('foxy-sidebar-bar')),
-      );
-      Rect iconRect(RouterMenu menu) =>
-          tester.getRect(find.byIcon(menu.icon));
+      Rect pillRect() =>
+          tester.getRect(find.byKey(const ValueKey('foxy-sidebar-indicator')));
+      Rect barRect() =>
+          tester.getRect(find.byKey(const ValueKey('foxy-sidebar-bar')));
+      Rect iconRect(RouterMenu menu) => tester.getRect(find.byIcon(menu.icon));
 
       final initialPill = pillRect();
       final initialBar = barRect();

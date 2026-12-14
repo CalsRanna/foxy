@@ -7,16 +7,8 @@ import 'package:foxy_ui/src/theme/foxy_theme.dart';
 /// later, so the indicator stretches across the travel span and then settles
 /// to the target width.
 class FoxyElasticSpan {
-  static const _leadInterval = Interval(
-    0,
-    0.55,
-    curve: FoxyTheme.motionCurve,
-  );
-  static const _trailInterval = Interval(
-    0.3,
-    1,
-    curve: FoxyTheme.motionCurve,
-  );
+  static const _leadInterval = Interval(0, 0.55, curve: FoxyTheme.motionCurve);
+  static const _trailInterval = Interval(0.3, 1, curve: FoxyTheme.motionCurve);
 
   final double fromLeft;
   final double fromWidth;

@@ -58,10 +58,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       final backSettled = indicatorRect();
       expect(backSettled.width, closeTo(initial.width, 0.1));
-      expect(
-        backSettled.center.dx,
-        closeTo(tabTextRect('A').center.dx, 0.1),
-      );
+      expect(backSettled.center.dx, closeTo(tabTextRect('A').center.dx, 0.1));
     },
   );
 }

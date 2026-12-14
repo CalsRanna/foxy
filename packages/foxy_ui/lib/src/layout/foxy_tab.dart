@@ -138,8 +138,7 @@ class _FoxyTabItemState extends State<_FoxyTabItem> {
   }
 }
 
-class _FoxyTabState extends State<FoxyTab>
-    with SingleTickerProviderStateMixin {
+class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
   int index = 0;
   List<GlobalKey> keys = [];
   List<double> width = [];
