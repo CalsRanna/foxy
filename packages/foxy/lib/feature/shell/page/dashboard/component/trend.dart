@@ -118,6 +118,7 @@ class _TrendItemState extends State<_TrendItem> {
         ),
         child: AnimatedContainer(
           duration: FoxyTheme.motionFast,
+          curve: FoxyTheme.motionCurve,
           color: _hovered ? hoverBg : hoverBg.withValues(alpha: 0),
           padding: const EdgeInsets.symmetric(
             horizontal: FoxyTheme.spacingLg,

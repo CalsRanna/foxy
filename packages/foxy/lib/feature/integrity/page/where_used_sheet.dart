@@ -77,10 +77,12 @@ class _WhereUsedHoverRowState extends State<_WhereUsedHoverRow> {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: widget.onTap,
-        child: ColoredBox(
+        child: AnimatedContainer(
+          duration: FoxyTheme.motionFast,
+          curve: FoxyTheme.motionCurve,
           color: _hovered
               ? colors.muted.withValues(alpha: FoxyTheme.alphaMuted)
-              : colors.card.withValues(alpha: 0),
+              : colors.muted.withValues(alpha: 0),
           child: widget.child,
         ),
       ),

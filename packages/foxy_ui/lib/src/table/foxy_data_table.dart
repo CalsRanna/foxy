@@ -152,7 +152,8 @@ class FoxyTableColumn<T> {
        cellAlignment = Alignment.center;
 }
 
-class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
+class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
+    with SingleTickerProviderStateMixin {
   static const _doubleTapTimeout = Duration(milliseconds: 300);
 
   /// Compact desktop row height balancing scan density and icon room.
@@ -161,7 +162,16 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
   // Double-tap detection state.
   int? _lastTappedRow;
   Timer? _doubleTapTimer;
+
+  // Row-hover highlight animation state: opacity of the outgoing row fades
+  // from [_hoverFromStart] to 0 while the incoming [_hoveredRow] fades from
+  // [_hoverToStart] to 1.
   int? _hoveredRow;
+  int? _hoverFromRow;
+  double _hoverFromStart = 0;
+  double _hoverToStart = 0;
+  late final AnimationController _hoverController;
+  late final Animation<double> _hoverProgress;
 
   // Right-click position capture.
   Offset? _lastSecondaryTapPosition;
@@ -204,110 +214,112 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
 
         final hasRowTap =
             widget.onRowTap != null || widget.onRowDoubleTap != null;
-        Widget table = ShadTable(
-          builder: (context, vicinity) {
-            final row = vicinity.row;
-            if (row < 0 || row >= rows.length) {
-              return const ShadTableCell(height: _rowHeight, child: SizedBox());
-            }
-            final column = columns[vicinity.column];
-            return ShadTableCell(
-              height: _rowHeight,
-              padding: column.cellPadding,
-              alignment: column.cellAlignment,
-              child: DefaultTextStyle.merge(
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                child: column.cell(context, rows[row]),
-              ),
-            );
-          },
-          columnCount: columns.length,
-          rowCount: rows.length,
-          rowSpanExtent: (_) => const FixedTableSpanExtent(_rowHeight),
-          header: (context, column) {
-            final headerCell = columns[column].headerCell;
-            if (headerCell != null) return headerCell(context);
-            final label = columns[column].label;
-            // Empty label -> blank header cell (e.g. a checkbox column).
-            return ShadTableCell.header(
-              height: _rowHeight,
-              style: headerTextStyle,
-              child: label.isEmpty
-                  ? const SizedBox()
-                  : Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
-            );
-          },
-          columnSpanExtent: (column) {
-            final width = columns[column].width;
-            if (width != null) return FixedTableSpanExtent(width);
-            return FixedTableSpanExtent(
-              flexTotal == 0
-                  ? remaining
-                  : remaining * columns[column].flex / flexTotal,
-            );
-          },
-          onRowTap: hasRowTap ? _handleRowTap : null,
-          onRowSecondaryTapDown: _handleRowSecondaryTapDown,
-          onHoveredRowIndex: (row) {
-            if (_hoveredRow != row) {
-              setState(() => _hoveredRow = row);
-            }
-          },
-          rowSpanBackgroundDecoration: (row) {
-            if (row == 0) {
-              return TableSpanDecoration(
-                color: colorScheme.muted.withValues(
-                  alpha: FoxyTheme.alphaStrong,
-                ),
-                border: TableSpanBorder(
-                  trailing: BorderSide(color: colorScheme.border),
+        Widget table = AnimatedBuilder(
+          animation: _hoverController,
+          builder: (context, _) => ShadTable(
+            builder: (context, vicinity) {
+              final row = vicinity.row;
+              if (row < 0 || row >= rows.length) {
+                return const ShadTableCell(
+                  height: _rowHeight,
+                  child: SizedBox(),
+                );
+              }
+              final column = columns[vicinity.column];
+              return ShadTableCell(
+                height: _rowHeight,
+                padding: column.cellPadding,
+                alignment: column.cellAlignment,
+                child: DefaultTextStyle.merge(
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  child: column.cell(context, rows[row]),
                 ),
               );
-            }
-            final dataRow = row - 1; // header occupies row 0
-            if (dataRow < 0 || dataRow >= rows.length) return null;
-            final isLast = dataRow == rows.length - 1;
-            final border = TableSpanBorder(
-              trailing: isLast
-                  ? BorderSide.none
-                  : BorderSide(
-                      color: colorScheme.border.withValues(
-                        alpha: FoxyTheme.alphaStrong,
+            },
+            columnCount: columns.length,
+            rowCount: rows.length,
+            rowSpanExtent: (_) => const FixedTableSpanExtent(_rowHeight),
+            header: (context, column) {
+              final headerCell = columns[column].headerCell;
+              if (headerCell != null) return headerCell(context);
+              final label = columns[column].label;
+              // Empty label -> blank header cell (e.g. a checkbox column).
+              return ShadTableCell.header(
+                height: _rowHeight,
+                style: headerTextStyle,
+                child: label.isEmpty
+                    ? const SizedBox()
+                    : Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+              );
+            },
+            columnSpanExtent: (column) {
+              final width = columns[column].width;
+              if (width != null) return FixedTableSpanExtent(width);
+              return FixedTableSpanExtent(
+                flexTotal == 0
+                    ? remaining
+                    : remaining * columns[column].flex / flexTotal,
+              );
+            },
+            onRowTap: hasRowTap ? _handleRowTap : null,
+            onRowSecondaryTapDown: _handleRowSecondaryTapDown,
+            onHoveredRowIndex: _handleHoveredRowChanged,
+            rowSpanBackgroundDecoration: (row) {
+              if (row == 0) {
+                return TableSpanDecoration(
+                  color: colorScheme.muted.withValues(
+                    alpha: FoxyTheme.alphaStrong,
+                  ),
+                  border: TableSpanBorder(
+                    trailing: BorderSide(color: colorScheme.border),
+                  ),
+                );
+              }
+              final dataRow = row - 1; // header occupies row 0
+              if (dataRow < 0 || dataRow >= rows.length) return null;
+              final isLast = dataRow == rows.length - 1;
+              final border = TableSpanBorder(
+                trailing: isLast
+                    ? BorderSide.none
+                    : BorderSide(
+                        color: colorScheme.border.withValues(
+                          alpha: FoxyTheme.alphaStrong,
+                        ),
                       ),
-                    ),
-            );
-            final keyOf = widget.keyOf;
-            final selectedKey = widget.selectedKey;
-            final isSelected =
-                keyOf != null &&
-                selectedKey != null &&
-                keyOf(rows[dataRow]) == selectedKey;
-            final isHovered = _hoveredRow == row;
+              );
+              final keyOf = widget.keyOf;
+              final selectedKey = widget.selectedKey;
+              final isSelected =
+                  keyOf != null &&
+                  selectedKey != null &&
+                  keyOf(rows[dataRow]) == selectedKey;
+              final hoverOpacity = _hoverAlpha(row);
 
-            if (isSelected) {
-              return TableSpanDecoration(
-                color: colorScheme.primary.withValues(
-                  alpha: FoxyTheme.alphaSubtle,
-                ),
-                border: border,
-              );
-            }
-            if (isHovered) {
-              return TableSpanDecoration(
-                color: colorScheme.accent.withValues(
-                  alpha: FoxyTheme.alphaStrong,
-                ),
-                border: border,
-              );
-            }
-            return TableSpanDecoration(border: border);
-          },
-          pinnedRowCount: widget.pinnedRowCount,
-          verticalScrollController: _verticalScrollController,
-          verticalScrollPhysics: widget.shrinkWrap
-              ? const NeverScrollableScrollPhysics()
-              : null,
+              if (isSelected) {
+                return TableSpanDecoration(
+                  color: colorScheme.primary.withValues(
+                    alpha: FoxyTheme.alphaSubtle,
+                  ),
+                  border: border,
+                );
+              }
+              if (hoverOpacity > 0) {
+                return TableSpanDecoration(
+                  color: colorScheme.accent.withValues(
+                    alpha: FoxyTheme.alphaStrong * hoverOpacity,
+                  ),
+                  border: border,
+                );
+              }
+              return TableSpanDecoration(border: border);
+            },
+            pinnedRowCount: widget.pinnedRowCount,
+            verticalScrollController: _verticalScrollController,
+            verticalScrollPhysics: widget.shrinkWrap
+                ? const NeverScrollableScrollPhysics()
+                : null,
+          ),
         );
 
         Widget wrapFrame(Widget child) {
@@ -425,12 +437,48 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
   @override
   void dispose() {
     _doubleTapTimer?.cancel();
+    _hoverController.dispose();
     // Only release internally created controllers; externally provided ones
     // are the caller's responsibility.
     if (widget.verticalScrollController == null) {
       _verticalScrollController.dispose();
     }
     super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _hoverController = AnimationController(
+      vsync: this,
+      duration: FoxyTheme.motionFast,
+      value: 1,
+    );
+    _hoverProgress = _hoverController.drive(
+      CurveTween(curve: FoxyTheme.motionCurve),
+    );
+  }
+
+  void _handleHoveredRowChanged(int? row) {
+    if (row == _hoveredRow) return;
+    // The outgoing row is the one that was fully hovered, or — when the
+    // pointer exits before entering the next row — the row still fading out.
+    final outgoing = _hoveredRow ?? _hoverFromRow;
+    // Snapshot both rows' opacities before restarting so interrupted
+    // transitions continue from where they are instead of jumping.
+    final fromStart = outgoing == null ? 0.0 : _hoverAlpha(outgoing);
+    final toStart = row == null ? 0.0 : _hoverAlpha(row);
+    setState(() {
+      _hoveredRow = row;
+      _hoverFromRow = outgoing;
+      _hoverFromStart = fromStart;
+      _hoverToStart = toStart;
+    });
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      _hoverController.value = 1;
+    } else {
+      _hoverController.forward(from: 0);
+    }
   }
 
   void _handlePointerDown(PointerDownEvent event) {
@@ -478,5 +526,17 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>> {
 
     // Fire the original onRowTap.
     widget.onRowTap?.call(widget.rows[dataRow]);
+  }
+
+  /// Current opacity in `[0, 1]` of the hover highlight on table [row].
+  double _hoverAlpha(int row) {
+    final t = _hoverProgress.value;
+    if (row == _hoveredRow) {
+      return _hoverToStart + (1 - _hoverToStart) * t;
+    }
+    if (row == _hoverFromRow) {
+      return _hoverFromStart * (1 - t);
+    }
+    return 0;
   }
 }
