@@ -5,11 +5,11 @@ Foxy 是面向 AzerothCore（WoW 3.3.5）的桌面数据库编辑器，支持编
 ## 功能特性
 
 - **数据表管理**。编辑生物、物品、任务、法术、游戏对象、对话菜单、SmartAI、掉落模板、条件及 DBC 数据。支持分页筛选、详情表单、关联子表、复制、删除和复合主键。
-- **博学者**。在世界库、角色库、认证库和 Foxy 库中执行只读查询，支持筛选、排序、分页、分组统计、字段语义查询（含动态条件列分支解释）、关联记录展开，以及 Foxy 界面入口指引（`find_foxy_feature`）和各库表覆盖统计（`list_foxy_table_coverage`）。
+- **博学者**。在世界库、角色库、认证库和 Foxy 库中执行只读查询，支持筛选、排序、分页、分组统计、字段语义查询（含动态条件列分支解释）、关联记录展开，以及游戏实体搜索（`search_game_entities`）、活动变更查询（`list_activity_changes`）、Foxy 界面入口指引（`find_foxy_feature`）和各库表覆盖统计（`list_foxy_table_coverage`）。
 - **中文本地化**。可在「设置 → 编辑偏好」启用「使用独立本地化表」，优先展示 `*_locale` 表中的文本，也可编辑 DBC 的 16 语言字段。
-- **DBC 同步与 MPQ 导出**。后台 isolate 执行 DBC 导入与导出，支持进度、取消和完整性校验。可把导出的 DBC 打包为 MPQ 补丁。
+- **DBC 同步与 MPQ 导出**。后台 isolate 执行 DBC 导入与导出，支持进度、取消和完整性校验；支持打包为客户端 MPQ 补丁，或一键同时导出服务端 DBC 与客户端 MPQ（仅读库一次）。
 - **图标提取**。从客户端 MPQ 归档提取 BLP 图标，支持 DXT1、DXT3、DXT5 解码、本地缓存和内存 LRU 缓存。
-- **活动日志**。创建、更新、删除和复制操作记录到 `foxy.activity_log`，可在工作台查看最近动态。
+- **活动日志**。创建、更新、删除和复制操作记录到 `foxy.activity_log`，可在工作台查看最近动态，支持字段级变更 Diff 详情、SQL 补丁导出与事务回滚（撤销）。
 - **Windows 便携版更新**。支持检查新版本、取消下载、SHA-256 校验和重启后替换程序。
 - **首次引导**。连接数据库后，可按需配置客户端和服务端目录。点击「进入应用」后，Foxy 会按已配置的目录检查并导入 DBC 或提取图标。跳过的项目可在设置中补做。
 - **桌面操作**。支持外观主题与系统界面字体切换、窗口尺寸记忆、右键菜单和面包屑导航。快捷键统一注册在 `FoxyShortcut`，常用包括快速跳转 `⌘K`/`Ctrl+K`、保存表单 `⌘S`/`Ctrl+S`、展开/收起侧栏 `⌘B`/`Ctrl+B`、打开设置 `⌘,`/`Ctrl+,`，以及一键导出 DBC + MPQ `⌘⇧E`/`Ctrl+Shift+E`。
@@ -170,7 +170,7 @@ dbc_dir: D:/foxy/packages/foxy/data/azerothcore/dbc
 client_setup_skipped: true
 ```
 
-在「设置 → 游戏环境」选择服务端根目录时，Foxy 会定位 DBC 子目录并保存 `server_dir` 和 `dbc_dir`。选择客户端根目录 `client_dir` 后，Foxy 会识别 MPQ 目录并保存到 `mpq_dir`。图标提取也在「游戏环境」，DBC 导入导出和 MPQ 导出位于「数据工具」。
+在「设置 → 游戏环境」选择服务端根目录时，Foxy 会定位 DBC 子目录并保存 `server_dir` 和 `dbc_dir`。选择客户端根目录 `client_dir` 后，Foxy 会识别 MPQ 目录并保存到 `mpq_dir`。一键导出、DBC 导入导出、MPQ 导出和图标提取均位于「数据工具」。
 
 ### 使用博学者
 
@@ -220,7 +220,7 @@ client_setup_skipped: true
 
 `.github/workflows/ci.yml` 在推送到 `main` 或发起指向 `main` 的 PR 时运行。Windows 作业对整个工作区运行格式检查与 `dart analyze`，对应用、组件、底座、助手核心和游戏包运行测试，并以 `dart test -j 1` 执行生成器和 lint 测试。Linux 作业在 MySQL 8 容器上运行数据库集成测试。
 
-更新入口为 `releases/latest/download/latest.yaml`。进入工作台时会自动检查，检查成功后至少间隔 24 小时。也可在「设置 → 关于 Foxy」手动检查。
+更新入口为 `releases/latest/download/latest.yaml`。进入工作台时会自动检查，检查成功后至少间隔 24 小时。也可在「设置 → 关于 Foxy」手动检查更新，或直接跳转 GitHub Releases 查看更新日志。
 
 新版更新器会保留 `config.yaml`、`data/azerothcore/`、`data/session/`、`data/icon/`、`data/cover/`、`data/error.log` 和旧 `session/`。从会话仍存放在运行目录 `session/` 的旧版升级时，请先退出 Foxy 并备份该目录，再将新版 ZIP 覆盖解压到原目录。如果 `data/session/` 尚未创建，新版首次打开助手时会迁移旧目录。
 

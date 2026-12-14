@@ -96,7 +96,7 @@ dart analyze
 dart test
 ```
 
-应用侧的目录构建测试位于 `packages/foxy/test/use_case/agent/agent_read_only_data_source_test.dart`；真实 MySQL 测试使用 120 行独立夹具，覆盖联表聚合、分页、会话时区、空集与 null 语义。在 `packages/foxy` 中运行：
+应用侧的目录构建测试位于 `packages/foxy/test/feature/agent/use_case/agent_read_only_data_source_test.dart`；真实 MySQL 测试使用 120 行独立夹具，覆盖联表聚合、分页、会话时区、空集与 null 语义。在 `packages/foxy` 中运行：
 
 ```sh
 flutter test --tags integration --run-skipped test/integration/agent_read_only_integration_test.dart

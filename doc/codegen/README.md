@@ -71,11 +71,11 @@ packages/foxy_generator/
 
 | Builder | 生成器（按名排序） | 输入范围 | 输出 |
 | --- | --- | --- | --- |
-| `foxy_entity` | `FoxyEntityGenerator` | `lib/entity/**_entity.dart` | `*.g.dart`（Brief/Key/Full mixin） |
-| `foxy_feature_catalog` | `FoxyFeatureCatalogGenerator` | `lib/router/foxy_feature_catalog.dart` | `foxy_feature_catalog.g.dart`（模块主表、筛选框、详情子 Tab 与可编辑 locale 表目录） |
-| `foxy_repository` | `FoxyRepositoryFilterGenerator`, `FoxyRepositoryGenerator` | `lib/repository/**_repository.dart` | `*.g.dart`（Filter 类 + Repository mixin） |
-| `foxy_view_model` | `FoxyDetailViewModelGenerator`, `FoxyLinkedDetailViewModelGenerator`, `FoxyLinkedListViewModelGenerator`, `FoxyListViewModelGenerator` | `lib/view_model/**_view_model.dart` | `*.g.dart`（ViewModel mixin） |
-| `foxy_semantics` | `FoxySemanticsGenerator` | `lib/constant/agent_field_semantics.dart` | `agent_field_semantics.g.dart`（全量表字段语义注册表） |
+| `foxy_entity` | `FoxyEntityGenerator` | `lib/**_entity.dart` | `*.g.dart`（Brief/Key/Full mixin） |
+| `foxy_feature_catalog` | `FoxyFeatureCatalogGenerator` | `lib/app/catalog/foxy_feature_catalog.dart` | `foxy_feature_catalog.g.dart`（模块主表、筛选框、详情子 Tab 与可编辑 locale 表目录） |
+| `foxy_repository` | `FoxyRepositoryFilterGenerator`, `FoxyRepositoryGenerator` | `lib/**_repository.dart` | `*.g.dart`（Filter 类 + Repository mixin） |
+| `foxy_view_model` | `FoxyDetailViewModelGenerator`, `FoxyLinkedDetailViewModelGenerator`, `FoxyLinkedListViewModelGenerator`, `FoxyListViewModelGenerator` | `lib/**_view_model.dart` | `*.g.dart`（ViewModel mixin） |
+| `foxy_semantics` | `FoxySemanticsGenerator` | `lib/feature/agent/semantics/agent_field_semantics.dart` | `agent_field_semantics.g.dart`（全量表字段语义注册表） |
 
 要点:
 
@@ -88,7 +88,7 @@ packages/foxy_generator/
 以 `CurrencyTypeRepository` 为例:
 
 ```
-手写 repository/currency_type_repository.dart:
+手写 feature/game_data/item/repository/currency_type_repository.dart:
   @FoxyRepository()          # entity 从类名推导
   @FoxyFilter.text('id')
   class CurrencyTypeRepository with RepositoryMixin, _CurrencyTypeRepositoryMixin {...}
@@ -101,7 +101,7 @@ packages/foxy_generator/
         RepositoryEmitter.emit() ──▶ "mixin _CurrencyTypeRepositoryMixin on RepositoryMixin {...}"
                 │
                 ▼
-        repository/currency_type_repository.g.dart (part of 父库)
+        feature/game_data/item/repository/currency_type_repository.g.dart (part of 父库)
                 │
                 ▼
         编译进手写类（with 列表里的 mixin）
@@ -127,7 +127,7 @@ packages/foxy_generator/
 
 2. **约定优于配置(Convention over Configuration)**
    - 命名约定:类名 ↔ 文件名(snake_case)、`XxxEntity` ↔ `XxxRepository` ↔ `XxxFilter` ↔ `BriefXxxEntity`、方法名 `getBriefXxxs`/`countXxxs`/`copyXxx`/`destroyXxx`;
-   - 位置约定:每个生成文件必须位于 `lib/<层>/<snake_case>.dart`,生成器会校验;
+   - 位置约定:每个业务域的生成文件位于 `lib/feature/game_data/<domain>/<层>/<snake_case>.dart`(如 `entity/`、`repository/`、`view_model/`),生成器会校验;
    - 结构约定:每个手写类必须混入生成的私有 mixin、声明 `part 'xxx.g.dart'`、Entity 还要有约定签名的 `factory fromJson` 委托;
    - **推导链(annotation slimming)**:注解参数凡是能从类名/类型推导的都可以省略,推导规则集中在 `convention.dart`(表名 = `snake_case(类名去 Entity)`,仓库实体 = 类名互推,VM 实体/仓库 = 最长后缀剥离),由 `entity_resolver.dart` 把推导出的类名解析成真实 `ClassElement`;显式声明永远优先且与推导不一致时构建期报错。**不推导的边界**:表名偏离约定(DBC `foxy.` 前缀、复数表名)显式写 `table:`;`@FoxyBriefEntity` 是「表格行展示模型」声明,消费方含手写代码,必须显式;`linkKey`/`autoIncrementKey`/`autoIncrementScope` 是查询作用域语义,必须显式。
 
@@ -152,12 +152,12 @@ packages/foxy_generator/
 
 生成代码依赖的手写基础设施:
 
-- `RepositoryMixin`(`lib/repository/repository_mixin.dart`):提供 `laconic` 访问、`localeEnabled`、`kPageSize`、`nextMaxPlusOne`、`prepareWriteJson` 等;
-- `FieldControllerMixin`(`lib/view_model/form/field_controller.dart`):提供 `registerController` / `disposeControllers`,生成代码在 `on FieldControllerMixin` 下可直接声明 controller;
-- `QueryVersionMixin`(`lib/view_model/query_version_mixin.dart`):List ViewModel 的分页浏览基线(`queryVersion` / `markQueryVersion` / `normalizePageAfterDelete`);
-- `DbcLocaleRepositoryMixin`(`lib/repository/dbc_locale_repository_mixin.dart`):DBC 宽表本地化字段的加载/保存,Repository 生成器检测到它出现时生成 `get*Locales` / `update*Locales` 委托;
-- `FoxyException` 家族(`lib/exception/foxy_exceptions.dart`):生成代码抛的业务异常(`RecordNotFoundException` / `DuplicateKeyException` / `InvalidPrimaryKeyException` / `BusyException` / `LinkNotLoadedException` / `IdExhaustedException`);
-- `MysqlErrorUtil.isDuplicateEntry`(`lib/infrastructure/database/mysql_error_util.dart`):把 MySQL duplicate entry 翻译成 `DuplicateKeyException`。
+- `RepositoryMixin`(`foxy_core`, `src/database/repository_mixin.dart`):提供 `laconic` 访问、`localeEnabled`、`kPageSize`、`nextMaxPlusOne`、`prepareWriteJson` 等;
+- `FieldControllerMixin`(`foxy`, `lib/shared/form/field_controller.dart`):提供 `registerController` / `disposeControllers`,生成代码在 `on FieldControllerMixin` 下可直接声明 controller;
+- `QueryVersionMixin`(`foxy`, `lib/shared/form/query_version_mixin.dart`):List ViewModel 的分页浏览基线(`queryVersion` / `markQueryVersion` / `normalizePageAfterDelete`);
+- `DbcLocaleRepositoryMixin`(`foxy_core`, `src/database/dbc_locale_repository_mixin.dart`):DBC 宽表本地化字段的加载/保存,Repository 生成器检测到它出现时生成 `get*Locales` / `update*Locales` 委托;
+- `FoxyException` 家族(`foxy_core`, `src/exception/foxy_exceptions.dart`):生成代码抛的业务异常(`RecordNotFoundException` / `DuplicateKeyException` / `InvalidPrimaryKeyException` / `BusyException` / `LinkNotLoadedException` / `IdExhaustedException`);
+- `MysqlErrorUtil.isDuplicateEntry`(`foxy_core`, `src/database/mysql_error_util.dart`):把 MySQL duplicate entry 翻译成 `DuplicateKeyException`。
 
 ## 跑起来
 

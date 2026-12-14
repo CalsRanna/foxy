@@ -16,7 +16,7 @@ Foxy 的纯 Dart 游戏领域包，按两个独立公开入口划分：
 - `FlagItem`：位值、标签、分组以及掩码标签展开。
 - `IntegerFieldSpec<R>` 及其子类型：数字、枚举、位掩码和引用参数的描述。
 
-该入口不依赖第三方库、Flutter、资产子模块、数据库或应用状态；`foxy_annotation` 仅导入此入口。参数定义只描述引用的种类，具体组件渲染、引用对象查询和编辑流程由 `foxy` 处理。DBC 表映射 `DbcDefinitions`、多语言字段注册 `DbcLocaleFields` 及 DBC 本地化模型保留在 `foxy`。
+该入口不依赖第三方库、Flutter、资产子模块、数据库或应用状态；`foxy_annotation` 仅导入此入口。参数定义只描述引用的种类，具体组件渲染、引用对象查询和编辑流程由 `foxy` 处理。DBC 表映射 `DbcDefinitions`、多语言字段注册 `DbcLocaleFields` 及 DBC 本地化协议位于 `foxy_core`。
 
 ### `package:foxy_game/asset.dart`
 
