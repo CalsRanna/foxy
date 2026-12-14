@@ -148,6 +148,7 @@ flowchart TB
   APP["app/<br/>foxy_app · di · router · catalog · theme"]
   SHELL["feature/shell/<br/>bootstrap · scaffold · dashboard · more · setting"]
   AGENT["feature/agent/<br/>model · storage · semantics · tool · use_case · view_model · page"]
+  INT["feature/integrity/<br/>model · use_case · page（Where Used）"]
   SYNC["feature/data_sync/<br/>repository · model · worker · use_case · view_model · page"]
   ACT["feature/activity_log/<br/>use_case · page"]
   GD["feature/game_data/&lt;domain&gt;/（9 业务域）<br/>&lt;domain&gt;_di · entity · repository · view_model · use_case · semantics · picker · page"]
@@ -156,6 +157,7 @@ flowchart TB
 
   APP --> SHELL
   APP --> AGENT
+  APP --> INT
   APP --> SYNC
   APP --> ACT
   APP --> GD
@@ -163,6 +165,8 @@ flowchart TB
   APP --> CORE
 
   SHELL --> APP
+  SHELL --> AGENT
+  SHELL --> INT
   SHELL --> SYNC
   SHELL --> ACT
   SHELL --> GD
@@ -174,6 +178,10 @@ flowchart TB
   AGENT --> GD
   AGENT --> SHARED
   AGENT --> CORE
+
+  INT --> APP
+  INT --> SHARED
+  INT --> CORE
 
   SYNC --> GD
   SYNC --> SHARED
@@ -192,13 +200,13 @@ flowchart TB
 核心约束：
 - **底座隔离**：`packages/foxy_core` 纯 Dart 编译期隔离；`shared/` 严禁依赖 `feature/` 或业务 `repository`/`use_case`（无架构豁免）。
 - **域内角色方向**：`entity`/`model`/`definition`/`semantics`/`storage`/`worker` 禁 Flutter/UI；`repository` 禁 `use_case`/`view_model`/`page`/`DatabaseTransaction`；`use_case`/`tool` 禁 `signals`/`page`；`view_model` 禁 `page`/`router`/`foxy_ui`；`picker` 合法适配 `repository`/`use_case` 且禁依赖 `page`。
-- **垂直域隔离**：`feature/game_data/*` 严禁依赖 `feature/agent`、`feature/data_sync`、`feature/shell`、`feature/activity_log`。
+- **垂直域隔离**：`feature/game_data/*` 严禁依赖 `feature/agent`、`feature/integrity`、`feature/data_sync`、`feature/shell`、`feature/activity_log`。
 
 ---
 
 ## 4. 代码生成流水线
 
-160 余张表的样板不手写，由注解驱动 5 组 `SharedPartBuilder` 产出 `.g.dart` part，再混入手写类。
+160 余张表的样板不手写，由注解与源码结构驱动 5 组 `SharedPartBuilder`（产出 `.g.dart` part）与 1 组 `LibraryBuilder`（产出 `.routes.g.dart` 独立库）。
 
 ```mermaid
 flowchart LR
@@ -206,8 +214,9 @@ flowchart LR
     H1["entity/*_entity.dart<br/>Brief · Full · Field · FieldMeaning"]
     H2["repository/*_repository.dart<br/>Repository · Filter"]
     H3["view_model/*_view_model.dart<br/>List · Detail · LinkedList · LinkedDetail"]
-    H4["constant/agent_field_semantics.dart"]
-    H5["router/foxy_feature_catalog.dart"]
+    H4["feature/agent/semantics/<br/>agent_field_semantics.dart"]
+    H5["app/catalog/<br/>foxy_feature_catalog.dart"]
+    H6["app/router/<br/>route_resolver.dart"]
   end
 
   subgraph build["foxy_generator"]
@@ -216,6 +225,7 @@ flowchart LR
     B3["foxy_view_model"]
     B4["foxy_semantics"]
     B5["foxy_feature_catalog"]
+    B6["foxy_routes"]
   end
 
   subgraph out["生成物（提交入库，禁止手改）"]
@@ -223,7 +233,8 @@ flowchart LR
     O2["*_repository.g.dart<br/>Filter 类 + Repository mixin"]
     O3["*_view_model.g.dart<br/>信号 · 控制器 · CRUD"]
     O4["agent_field_semantics.g.dart"]
-    O5["router/foxy_feature_catalog.g.dart"]
+    O5["foxy_feature_catalog.g.dart"]
+    O6["route_resolver.routes.g.dart<br/>RouteRegistry"]
   end
 
   H1 --> B1 --> O1
@@ -231,14 +242,16 @@ flowchart LR
   H3 --> B3 --> O3
   H4 --> B4 --> O4
   H5 --> B5 --> O5
+  H6 --> B6 --> O6
   O1 -.->|with| H1
   O2 -.->|with| H2
   O3 -.->|with| H3
   O4 -.->|part of| H4
   O5 -.->|part of| H5
+  O6 -.->|import| H6
 ```
 
-四条铁律：注解只从 `package:foxy_annotation` 导入；Entity / Repository / ViewModel 生成物一律是 mixin，手写类 `with` 它们（Semantics 与 FeatureCatalog 产出全局元数据注册表）；同一 part 内的生成器按类名排序写入；改注解或生成器必须补 `packages/foxy_generator/test/`。
+四条铁律：注解只从 `package:foxy_annotation` 导入；Entity / Repository / ViewModel 生成物一律是 mixin，手写类 `with` 它们（Semantics、FeatureCatalog 与 RouteRegistry 产出全局元数据注册表）；同一 part 内的生成器按类名排序写入；改注解或生成器必须补 `packages/foxy_generator/test/`。
 
 ---
 

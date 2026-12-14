@@ -283,6 +283,32 @@ void main() {
       expect(await tool.call({'query': '回滚'}), {
         'features': [containsPair('name', '撤销变更')],
       });
+      expect(await tool.call({'query': '引用查询'}), {
+        'features': [
+          {
+            'name': FoxyShortcut.whereUsed.label,
+            'path': ['工作台', '快捷操作', FoxyShortcut.whereUsed.label],
+            'steps': allOf(
+              contains('顶栏右上角'),
+              contains('⌘U'),
+              contains('Ctrl+U'),
+            ),
+          },
+        ],
+      });
+      expect(await tool.call({'query': '问博学者'}), {
+        'features': [
+          {
+            'name': FoxyShortcut.askAgent.label,
+            'path': ['工作台', '快捷操作', FoxyShortcut.askAgent.label],
+            'steps': allOf(
+              contains('顶栏右上角'),
+              contains('⌘L'),
+              contains('Ctrl+L'),
+            ),
+          },
+        ],
+      });
     });
 
     test('includes precondition guidance for conditional loot tabs', () async {

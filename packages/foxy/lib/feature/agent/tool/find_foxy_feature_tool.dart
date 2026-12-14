@@ -361,11 +361,11 @@ final class FindFoxyFeatureTool extends AgentTool {
         const ['保存表单', 'Ctrl+S', 'Cmd+S'],
       ),
       FoxyShortcut.whereUsed => (
-        '在已保存记录的详情页中，$combo，查看引用当前记录的其他数据表与记录位置。',
+        '在已保存记录的详情页中，点击顶栏右上角「${shortcut.label}」图标按钮（存在入边引用时显示），或$combo，打开引用查询抽屉查看引用当前记录的其他数据表与记录位置。',
         const ['引用查询', '反向引用', 'Where Used', 'Ctrl+U', 'Cmd+U'],
       ),
       FoxyShortcut.askAgent => (
-        '在已保存记录的详情页中，$combo，携带当前记录上下文跳转到「${RouterMenu.agent.label}」页面发起提问。',
+        '在已保存记录的详情页中，点击顶栏右上角「${shortcut.label}」图标按钮，或$combo，携带当前记录上下文新建「${RouterMenu.agent.label}」空白会话发起提问。',
         const ['问博学者', '询问博学者', '记录上下文', 'Ctrl+L', 'Cmd+L'],
       ),
       FoxyShortcut.combinedExport => (

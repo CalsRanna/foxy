@@ -1,6 +1,6 @@
 # 反向引用查询与数据一致性体检设计提案
 
-> 状态：待评估（尚未进入实现阶段）
+> 状态：共享底座与方案一（Where Used）已在 `v1.5.0` 落地；方案二（数据一致性体检）规划于 `v1.5.1`
 
 随着 Foxy 已覆盖近 50 张世界库与 DBC 核心表，日常魔改中逐渐出现两个跨模块痛点：
 
@@ -16,28 +16,28 @@
 两项能力共同依赖两份元信息，均可以复用现有代码，无需另行维护手工大表：
 
 1. **外键关系图谱（反向索引）**
-   - `packages/foxy/lib/constant/agent_field_semantics.g.dart` 已通过 `@FoxyFieldMeaning.reference(...)` 代码生成沉淀了 **265 条** `ColumnReference(table, column)` 跨表引用边。
-   - 只需构建一个轻量的只读索引服务（例如 `ReferenceGraph`），按目标 `(table, column)` 聚合所有指向它的 `(sourceTable, sourceColumn, fieldLabel)`，即可自动随新模块演进保持同步。
-   - 对于无法用静态单列外键表达的特殊关联（如 `conditions` 的条件值、`smart_scripts` 参数、或带符号的 `game_event_creature.eventEntry`），可通过少量显式补充规则挂接到同一图谱中。
+   - `packages/foxy/lib/feature/agent/semantics/agent_field_semantics.g.dart` 已通过 `@FoxyFieldMeaning` 代码生成沉淀了静态与条件跨表引用边。
+   - 只读索引服务 `ReferenceGraph`（`packages/foxy/lib/app/catalog/reference_graph.dart`）按目标 `(table, column)` 聚合所有指向它的 `(sourceTable, sourceColumn, fieldLabel)`，自动随新模块演进保持同步。
+   - 对条件列（如 `conditions`、`smart_scripts`、`*_loot_template`）与带符号/取反外键（如 `game_event_creature.eventEntry`、`spell_group.spell_id`）在图谱中按 `ReferenceMatchMode`（`exact` / `signed` / `negated`）与条件分支规则统一建模。
 
 2. **表与主键 → 详情页路由解析器**
-   - 复用 `ActivityLogPresentation.tableDisplayName` 获取表中文名。
-   - 建立「物理表名 + 主键值 → `PageRouteInfo` + `RouterMenu`」映射，支持两项功能点击命中记录后一键跳转至对应详情页（子表跳转到所属父表详情页或对应独立模块详情页）。
+   - 复用 `TableDisplayNames.of(...)` 获取表中文名。
+   - `RouteResolver`（`packages/foxy/lib/app/router/route_resolver.dart`，配合 `foxy_routes` 生成的 `route_resolver.routes.g.dart`）建立「物理表名 + 主键值 / `foxy://` 深链 → `PageRouteInfo` + `RouterMenu`」映射，支持点击命中记录后一键跳转至对应详情页（子表与 `*_locale` 表回退到所属父表详情页）。
 
 ---
 
-## 二、方案一：反向引用查询（Where Used）
+## 二、方案一：反向引用查询（Where Used，已在 `v1.5.0` 实现）
 
 ### 目标
 在任意被其他表引用的实体详情页中，一键查看“谁引用了当前记录”，并支持直达来源记录。
 
 ### 入口与交互
-- **触发入口**：在 `FoxyDetailPageLayout` 顶栏右侧（记录徽章旁）提供轻量按钮「引用查询」。
+- **触发入口**：通过 `FoxyDetailHeaderActionsScope` 在 `FoxyDetailPageLayout` 顶栏右上角统一注入轻量图标按钮「查看引用此记录的位置」（同时支持全局快捷键 `⌘U`/`Ctrl+U`）。
   - 仅在记录已持久化（非新建态）且外键图谱中存在至少一条指向该表的入边时展示。
-- **弹窗展示**：
-  - 顶部显示目标记录标识（如 `物品模板 #19019 · 雷霆之怒，逐风者的祝福之剑`）与命中总数摘要。
-  - 主体按**引用来源表分组**展示（可折叠或列表分区）：表中文名、引用字段名（若同一张表多列引用如 `quest_template.RewardItem1..4` 则合并按行展示命中列）、命中条数，以及前 N 条记录的简要预览（主键 + 名称/描述）。
-  - 点击单条命中记录关闭弹窗并导航到对应详情页；若某表命中过多（例如超过 50 条），显示“仅展示前 50 条，共 X 条”，避免大结果集卡顿。
+- **右侧抽屉展示（`WhereUsedSheet`）**：
+  - 顶部显示目标记录标识（如 `物品模板 #19019 · 雷霆之怒，逐风者的祝福之剑`）与命中总数摘要，支持「全部展开 / 全部折叠」。
+  - 主体按**引用来源表分组**展示（默认展开前 3 组）：表中文名、物理表名、引用列、命中条数，以及前 50 条记录的简要预览（主键 + 名称/描述 + 命中字段标签）。
+  - 点击单条命中记录关闭抽屉并经 `RouterFacade.pushDetail` 导航到对应详情页（保留面包屑返回）；若某表命中超过 50 条，显示“仅展示前 50 条，共 X 条”，避免大结果集卡顿。
 
 ### 查询与性能约束
 - **只读查询**：所有反查 SQL 仅做只读 `SELECT` / `COUNT`，不写任何表。
@@ -80,11 +80,9 @@
 
 ---
 
-## 四、待评估决策点
+## 四、决策记录与待确认项
 
-后续启动开发前，建议先确认以下几点：
-
-1. **交付节奏**：两项一次性实现，还是先交付高频轻量的「反向引用查询」，观察使用体验后再做「数据一致性体检」？
-2. **「数据一致性体检」的入口定位**：作为「更多」里的独立功能卡片，还是整合进「设置 → 数据工具」中？
-3. **体检结果导出**：是否需要把体检报告导出为 Markdown / CSV，方便团队协作分工修复？
-4. **基线过滤需求**：是否需要按“仅检查近期在 `foxy.activity_log` 中修改过的记录”提供增量体检模式，以避开原版数据库自带的历史告警？
+1. **交付节奏**（已确认）：先在 `v1.5.0` 交付共享底座与「反向引用查询」，再在 `v1.5.1` 交付「数据一致性体检」。
+2. **「数据一致性体检」的入口定位**（待 `v1.5.1` 启动前确认）：作为「更多」里的独立功能卡片，还是整合进「设置 → 数据工具」中？
+3. **体检结果导出**（已纳入 `v1.5.1` 规划）：支持导出为 Markdown / CSV，方便团队协作分工修复。
+4. **基线过滤需求**（已纳入 `v1.5.1` 规划）：支持按近期 `foxy.activity_log` 提供增量体检模式，避开原版数据库自带的历史告警。

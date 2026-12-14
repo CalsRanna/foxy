@@ -1,6 +1,6 @@
 # Foxy 迭代路线图（v1.5 → v2.0）
 
-> 状态：规划中（基于 `v1.4.5` 基线制定）
+> 状态：执行中（`v1.5.0` 核心能力已实现，准备进入 `v1.5.1`）
 
 随着 Foxy 在 `v1.4.x` 完成 `foxy_core` / `foxy_game` 分包、`app/shared/feature` 三分区重构、近百张 World DB 与 DBC 核心表编辑、DBC/MPQ 一键导出、活动日志（Diff / 撤销 / SQL 导出）以及「博学者」只读查询底座，项目已跨过「单表 CRUD 编辑器」阶段。
 
@@ -33,28 +33,28 @@ flowchart LR
 >
 > **发布节奏**：按小步快跑拆分为 `v1.5.0`（共享底座 + Where Used + 博学者联动）→ `v1.5.1`（数据一致性体检）→ `v1.5.2`（断点补表组 A）。
 
-### 2.1 共享底座
+### 2.1 共享底座（已完成 · `v1.5.0`）
 
-| 组件 | 建议落点 | 职责与复用关系 |
+| 组件 | 实际落点 | 职责与复用关系 |
 | --- | --- | --- |
-| `ReferenceGraph` | `packages/foxy/lib/app/catalog/` 或 `feature/integrity/` | 消费 `packages/foxy/lib/feature/agent/semantics/agent_field_semantics.g.dart` 中的静态与条件引用边，按目标 `(table, column)` 构建只读反向索引，并补充 `conditions`、`smart_scripts` 与带符号外键（如 `game_event_creature.eventEntry`、`spell_group.spell_id`）的显式规则。 |
-| `RouteResolver` | `packages/foxy/lib/app/router/` | 建立「物理表名 + 主键值 → `PageRouteInfo` + `RouterMenu`」映射，复用 `TableDisplayNames` 展示中文表名，统一服务 **Where Used 跳转**、**体检前往修复** 与 **博学者回复直达**。 |
+| `ReferenceGraph` | `packages/foxy/lib/app/catalog/reference_graph.dart` | 消费 `packages/foxy/lib/feature/agent/semantics/agent_field_semantics.g.dart` 中的静态与条件引用边，按目标 `(table, column)` 构建只读反向索引，并覆盖 `conditions`、`smart_scripts` 与带符号/取反外键（如 `game_event_creature.eventEntry`、`spell_group.spell_id`）的匹配规则。 |
+| `RouteResolver` | `packages/foxy/lib/app/router/route_resolver.dart`（含 `foxy_routes` 生成的 `route_resolver.routes.g.dart`） | 建立「物理表名 + 主键值 / `foxy://` 深链 → `PageRouteInfo` + `RouterMenu`」映射，复用 `TableDisplayNames` 展示中文表名，统一服务 **Where Used 跳转**、**体检前往修复** 与 **博学者回复直达**。 |
 
 ### 2.2 核心能力
 
-1. **反向引用查询（Where Used）**
+1. **反向引用查询（Where Used）**（已完成 · `v1.5.0`）
    - 详见设计提案 [where-used-and-integrity-check.md](where-used-and-integrity-check.md) 方案一。
-   - 在详情页顶栏右侧新增「引用查询」入口（仅非新建态且存在入边时展示）。
-   - 弹窗按来源表分组展示命中条数、命中列与前 50 条记录预览，点击直达对应详情页；未导入的 `foxy.dbc_*` 自动跳过并温和提示；关闭弹窗自动丢弃未完成查询。
-2. **数据一致性体检（Data Integrity Check）**
+   - 通过 `FoxyDetailHeaderActionsScope` 在详情页顶栏右上角统一注入「引用查询」图标按钮（仅非新建态且存在入边时展示，支持 `⌘U`/`Ctrl+U`）。
+   - 右侧抽屉（`WhereUsedSheet`）按来源表分组展示命中条数、命中列与前 50 条记录预览，点击直达对应详情页；未导入的 `foxy.dbc_*` 自动跳过并温和提示；关闭抽屉自动丢弃未完成查询。
+2. **数据一致性体检（Data Integrity Check）**（待实施 · `v1.5.1`）
    - 详见设计提案 [where-used-and-integrity-check.md](where-used-and-integrity-check.md) 方案二。
    - 首批覆盖 9 类核心规则：掉落物品缺失、商人物品/扩展价格缺失、任务关联断链、生物配置断链、刷新池/事件断链与成环、掉落组概率越界（> 100%）、引用掉落断链或嵌套成环、`item_template` 与 `dbc_item` 失步、世界库 ↔ 已导入 DBC 引用缺失。
    - 支持**增量体检模式**（仅扫描近期 `foxy.activity_log` 涉及的记录，避开原版库历史噪音），以及流式进度、中途取消和 Markdown / CSV 报告导出。
-3. **「博学者」与编辑界面双向打通**
-   - **回复实体可点击直达**：在 `foxy_markdown.dart` 与 `agent_message_widgets.dart` 中支持实体/模块引用链接，点击后通过 `RouteResolver` 直接跳转至对应 Foxy 详情页。
-   - **详情页一键「问博学者」**：在生物、物品、任务、法术、SmartAI 等详情页提供快捷入口；点击后自动新建独立会话，并在输入框上方挂载「当前记录上下文」标签（携带当前表名、主键与关键字段摘要，可清除），等待用户补充问题后再发送。
+3. **「博学者」与编辑界面双向打通**（已完成 · `v1.5.0`）
+   - **回复实体可点击直达**：在 `foxy_markdown.dart` 与 `agent_page.dart` 中支持 `foxy://` 实体、模块列表与设置分区直达链接（自动解包被反引号包裹的链接），点击后通过 `RouteResolver` 直接跳转至对应 Foxy 页面。
+   - **详情页一键「问博学者」**：通过 `FoxyDetailHeaderActionsScope` 在所有已保存实体详情页顶栏右上角提供快捷入口（支持 `⌘L`/`Ctrl+L`）；点击后自动新建独立会话，并在输入框上方挂载「当前记录上下文」标签（携带当前表名、主键与关键字段摘要，可清除），等待用户补充问题后再发送。
 
-### 2.3 断点补表组 A（世界刷新实例与副本入口闭环）
+### 2.3 断点补表组 A（世界刷新实例与副本入口闭环，待实施 · `v1.5.2`）
 
 补齐目前「有模板/路径/刷新池/事件，但缺地图刷新实例与传送触发」的核心业务断层：
 

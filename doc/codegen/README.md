@@ -1,6 +1,6 @@
 # Foxy 代码生成系统
 
-Foxy 用 **「注解声明 + 代码生成 + 显式覆写」** 支撑 160 余张数据库表的 CRUD、字段语义层与模块功能目录：手写层只声明「是什么」（注解），机械样板由生成器产出（Entity 值语义、Repository 查询层、ViewModel 表单控制器与行为骨架、Agent 字段语义注册表、模块功能目录），生成默认覆盖不了的场景在业务类里显式 `@override`。
+Foxy 用 **「注解声明 + 代码生成 + 显式覆写」** 支撑 160 余张数据库表的 CRUD、字段语义层、模块功能目录与表/主键路由注册表：手写层只声明「是什么」（注解），机械样板由生成器产出（Entity 值语义、Repository 查询层、ViewModel 表单控制器与行为骨架、Agent 字段语义注册表、模块功能目录、RouteRegistry 路由注册表），生成默认覆盖不了的场景在业务类里显式 `@override`。
 
 本文档面向**想理解、扩展或维护生成器本身**的开发者,而不是使用生成器的业务开发者。业务侧使用方式见 [使用指南](usage.md)。
 
@@ -33,49 +33,32 @@ packages/foxy_annotation/lib/
     └── view_model_annotations.dart  # ViewModel 层注解（@FoxyDetailViewModel / @FoxyLinkedDetailViewModel / @FoxyLinkedListViewModel / @FoxyListViewModel）
 
 packages/foxy_generator/
-├── build.yaml                         # 5 个 Builder 声明（auto_apply: dependents）
+├── build.yaml                         # 6 个 Builder 声明（auto_apply: dependents）
 └── lib/
-    ├── builder.dart                   # build_runner Builder 入口（SharedPartBuilder）
+    ├── builder.dart                   # build_runner Builder 入口（5 个 SharedPartBuilder + 1 个 LibraryBuilder）
     └── src/
-        ├── convention.dart            # 命名与路径约定推导
-        ├── dart_literal.dart          # 常量 → Dart 字面量工具
-        ├── detail_view_model_generator.dart # Detail ViewModel 生成器入口
-        ├── entity_reader.dart         # 读取注解 + 校验 → EntityGenerationModel
-        ├── entity_model.dart          # Entity 生成模型
-        ├── entity_resolver.dart       # 按约定路径解析实体/仓库 ClassElement
-        ├── entity_validator.dart      # Entity 模型级校验
-        ├── entity_emitter.dart        # Entity 生成器
-        ├── feature_catalog_generator.dart # 模块功能目录聚合生成器（AST 语法扫描）
-        ├── repository_reader.dart     # 读取注解 + 校验 → RepositoryGenerationModel
-        ├── repository_model.dart      # Repository 生成模型
-        ├── repository_emitter.dart    # Repository 生成器
-        ├── repository_filter_*.dart   # Filter 类（reader/model/emitter/generator）
-        ├── form_reader.dart           # 读取注解 + 校验 → FormGenerationModel
-        ├── form_model.dart            # Form 生成模型
-        ├── form_emitter.dart          # Form 生成器
-        ├── list_*.dart                # List ViewModel（reader/model/emitter/generator）
-        ├── linked_list_*.dart         # Linked List ViewModel（reader/model/emitter/generator）
-        ├── linked_detail_*.dart       # Linked Detail ViewModel（reader/model/emitter/generator）
-        ├── log_activity_hook.dart     # 活动日志事件发布代码片段共享生成
-        ├── semantics_generator.dart   # Agent 字段语义注册表聚合生成器
-        ├── source_shape.dart          # 基于 AST 的手写源码结构校验助手
-        ├── *_generator.dart           # source_gen Generator 子类（注解 → 生成）
-        └── naming.dart                # toSnakeCase / pluralize 命名工具
+        ├── catalog/                   # 跨文件聚合目录（feature_catalog_generator / route_registry_generator）
+        ├── entity/                    # Entity（reader / validator / model / emitter / generator）
+        ├── repository/                # Repository & Filter（reader / model / emitter / generator）
+        ├── semantics/                 # Agent 字段语义注册表聚合生成器（semantics_generator）
+        ├── shared/                    # convention / dart_literal / entity_resolver / naming / source_shape / log_activity_hook
+        └── view_model/                # Form / List / Detail / LinkedList / LinkedDetail 生成器
 ```
 
 ## 核心架构
 
-### 五组 Builder，一条流水线
+### 六组 Builder，一条流水线
 
-`builder.dart` 用 `SharedPartBuilder` 注册 5 组 Builder，每组对应一个生成「part」文件（`.g.dart`），由 `build.yaml` 限定输入范围：
+`builder.dart` 注册 6 组 Builder（5 组 `SharedPartBuilder` 产出 `.g.dart` part 文件，1 组 `LibraryBuilder` 产出独立的 `.routes.g.dart` 库文件），由 `build.yaml` 限定输入范围：
 
 | Builder | 生成器（按名排序） | 输入范围 | 输出 |
 | --- | --- | --- | --- |
 | `foxy_entity` | `FoxyEntityGenerator` | `lib/**_entity.dart` | `*.g.dart`（Brief/Key/Full mixin） |
 | `foxy_feature_catalog` | `FoxyFeatureCatalogGenerator` | `lib/app/catalog/foxy_feature_catalog.dart` | `foxy_feature_catalog.g.dart`（模块主表、筛选框、详情子 Tab 与可编辑 locale 表目录） |
 | `foxy_repository` | `FoxyRepositoryFilterGenerator`, `FoxyRepositoryGenerator` | `lib/**_repository.dart` | `*.g.dart`（Filter 类 + Repository mixin） |
-| `foxy_view_model` | `FoxyDetailViewModelGenerator`, `FoxyLinkedDetailViewModelGenerator`, `FoxyLinkedListViewModelGenerator`, `FoxyListViewModelGenerator` | `lib/**_view_model.dart` | `*.g.dart`（ViewModel mixin） |
+| `foxy_routes` | `FoxyRouteRegistryGenerator` | `lib/app/router/route_resolver.dart` | `route_resolver.routes.g.dart`（独立库，`RouteRegistry` 表/主键 → 路由注册表） |
 | `foxy_semantics` | `FoxySemanticsGenerator` | `lib/feature/agent/semantics/agent_field_semantics.dart` | `agent_field_semantics.g.dart`（全量表字段语义注册表） |
+| `foxy_view_model` | `FoxyDetailViewModelGenerator`, `FoxyLinkedDetailViewModelGenerator`, `FoxyLinkedListViewModelGenerator`, `FoxyListViewModelGenerator` | `lib/**_view_model.dart` | `*.g.dart`（ViewModel mixin） |
 
 要点:
 
