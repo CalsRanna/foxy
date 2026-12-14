@@ -83,13 +83,8 @@ final class LinkedDetailReader {
       "${form.className}'s @FoxyLinkedDetailViewModel",
     )).entityElement;
 
-    // Handshake with the bound Repository: the get-or-create skeleton calls
-    // `getXxx(linkKey)` (by primary key) and `createXxx(linkKey)`. When the
-    // repository declares linkKey it must be exactly the entity's single key
-    // field — otherwise the generated code would query by the wrong column
-    // and silently mismatch. When it declares *no* linkKey, the repository
-    // supplies its own hand-written create (a compile-time contract), which
-    // is the safe fallback.
+    // Even with a handwritten create method the generated store must know
+    // the parent owns this key, or a collision can allocate a different ID.
     final repositoryAnnotation = ConstantReader(repositoryAnnotations.single);
     final declaredLinkKeys = <String>[];
     final linkKeyReader = repositoryAnnotation.peek('linkKey');
@@ -109,6 +104,13 @@ final class LinkedDetailReader {
       }
       declaredLinkKeys.addAll(list.map((value) => value.toStringValue()!));
     }
+    if (declaredLinkKeys.isEmpty) {
+      _fail(
+        '$repositoryClassName must declare the parent linkKey.',
+        repositoryElement,
+        "Declare linkKey: ['$singleKeyFieldName'] on @FoxyRepository.",
+      );
+    }
     if (declaredLinkKeys.length > 1) {
       _fail(
         '$repositoryClassName declares multiple linkKeys '
@@ -119,14 +121,12 @@ final class LinkedDetailReader {
             'only one linkKey.',
       );
     }
-    if (declaredLinkKeys.length == 1 &&
-        declaredLinkKeys.single != singleKeyFieldName) {
+    if (declaredLinkKeys.single != singleKeyFieldName) {
       _fail(
         "The linkKey (${declaredLinkKeys.single}) of $repositoryClassName "
             'must equal the entity primary key $singleKeyFieldName.',
         repositoryElement,
-        "Declare linkKey: ['$singleKeyFieldName'] on @FoxyRepository, "
-            'or remove linkKey and hand-write the create method.',
+        "Declare linkKey: ['$singleKeyFieldName'] on @FoxyRepository.",
       );
     }
 

@@ -6,6 +6,26 @@ import 'package:foxy_core/foxy_core.dart';
 void main() {
   group('list_activity_changes', () {
     test(
+      'restricts migrated logs to the active world before limiting',
+      () async {
+        final tool = ListActivityChangesTool(
+          catalog: const TableCatalog([
+            TableInfo(
+              name: 'activity_log',
+              database: 'foxy',
+              columns: [ColumnInfo(name: 'world_database')],
+            ),
+          ]),
+          query: (sql, [params = const []]) async {
+            expect(sql, contains('WHERE `world_database` = DATABASE()'));
+            return [];
+          },
+        );
+        await tool.call({});
+      },
+    );
+
+    test(
       'flattens update changes and omits delete beforeRow in list mode',
       () async {
         final updateDetails = const ActivityLogDetails(

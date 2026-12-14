@@ -38,7 +38,9 @@ final class FoxyRepository {
   /// derives it from the class name (`XxxRepository` → `XxxEntity`).
   final Type? entity;
 
-  /// Link-key fields (entity dart names). When declared, the query layer is
+  /// Parent keys (entity dart names) are never renumbered on a duplicate.
+  /// For a one-to-one child, declare its sole key here to keep scalar CRUD
+  /// without generating a child list. For composite keys, the query layer is
   /// generated in the link-key form: `getBrief*`/`count*`/`create*` take the
   /// link keys as their first positional parameters, and lists only query
   /// the subset under those link values (e.g. the "Loot" tab of the creature

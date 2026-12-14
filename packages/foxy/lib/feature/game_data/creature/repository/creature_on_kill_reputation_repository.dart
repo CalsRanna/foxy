@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'creature_on_kill_reputation_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(linkKey: ['creatureID'])
 class CreatureOnKillReputationRepository
     with RepositoryMixin, _CreatureOnKillReputationRepositoryMixin {
   static const primaryKeyColumns = {'creature_id'};

@@ -14,6 +14,14 @@ import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_game/asset.dart';
 import 'package:laconic/laconic.dart';
 
+final class ActivityConflictException extends FoxyException {
+  const ActivityConflictException(super.message);
+}
+
+final class ActivityDatabaseException extends FoxyException {
+  const ActivityDatabaseException(super.message);
+}
+
 /// The same operation is already in progress (mutually exclusive
 /// operations such as commit/save/import/export).
 final class BusyException extends FoxyException {
@@ -60,6 +68,8 @@ sealed class FoxyException implements Exception {
 /// `error.toString()` (English) directly, not this function.
 abstract final class FoxyExceptions {
   static String message(Object error) => switch (error) {
+    ActivityConflictException() => '记录已被修改，本次撤销未写入任何更改，请刷新后核对',
+    ActivityDatabaseException() => '无法确认该动态属于当前世界数据库，操作已停止',
     RecordNotFoundException() => '记录不存在，可能已被其他操作修改或删除',
     DuplicateKeyException() => '相同主键的记录已存在',
     InvalidPrimaryKeyException() => '主键必须在新建时显式分配',

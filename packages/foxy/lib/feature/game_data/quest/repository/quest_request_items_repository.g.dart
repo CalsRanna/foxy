@@ -41,24 +41,7 @@ mixin _QuestRequestItemsRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = questRequestItems.copyWith(
-        id: await nextMaxPlusOne(_table, '`ID`'),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(retried.id),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return retried.id;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException('duplicate key in quest_request_items');
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in quest_request_items');
     }
     return questRequestItems.id;
   }

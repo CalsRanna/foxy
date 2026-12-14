@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'spell_bonus_data_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(linkKey: ['entry'])
 class SpellBonusDataRepository
     with RepositoryMixin, _SpellBonusDataRepositoryMixin {
   Future<void> copySpellBonusData(int key) async {

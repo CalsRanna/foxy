@@ -6,9 +6,11 @@ import 'package:foxy_core/src/logging/logger_util.dart';
 
 class ActivityLogRepository with RepositoryMixin {
   static const _table = 'foxy.activity_log';
+  static const _visible =
+      '(world_database = database() or world_database is null)';
 
   Future<int> countActivityLogs() async {
-    return laconic.table(_table).count();
+    return laconic.table(_table).whereRaw(_visible).count();
   }
 
   Future<List<ActivityLogEntity>> getActivityLogs({int limit = 20}) async {
@@ -16,12 +18,14 @@ class ActivityLogRepository with RepositoryMixin {
         .table(_table)
         .select([
           'id',
+          'world_database',
           'module',
           'action_type',
           'entity_name',
           'created_at',
           'details',
         ])
+        .whereRaw(_visible)
         .orderBy('id', direction: 'desc')
         .limit(limit)
         .get();

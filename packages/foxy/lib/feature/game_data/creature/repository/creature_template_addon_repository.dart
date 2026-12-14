@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'creature_template_addon_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(linkKey: ['entry'])
 class CreatureTemplateAddonRepository
     with RepositoryMixin, _CreatureTemplateAddonRepositoryMixin {
   Future<int> copyCreatureTemplateAddon(int key) async {

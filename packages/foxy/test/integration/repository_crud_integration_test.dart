@@ -71,17 +71,20 @@ create table `$fixtureTable` (
     },
   );
 
-  test('A duplicate primary key allocates MAX(spell_id) + 1 and preserves source fields', () async {
+  test('A duplicate attribute cannot be reassigned to another spell', () async {
     await repository.storeSpellCustomAttr(
       const SpellCustomAttrEntity(spellId: 100, attributes: 7),
     );
-    final second = await repository.storeSpellCustomAttr(
-      const SpellCustomAttrEntity(spellId: 100, attributes: 9),
+    await expectLater(
+      repository.storeSpellCustomAttr(
+        const SpellCustomAttrEntity(spellId: 100, attributes: 9),
+      ),
+      throwsA(isA<DuplicateKeyException>()),
     );
 
-    expect(second, 101);
-    expect((await repository.getSpellCustomAttr(101))!.attributes, 9);
-    expect(await repository.countSpellCustomAttrs(), 2);
+    expect((await repository.getSpellCustomAttr(100))!.attributes, 7);
+    expect(await repository.getSpellCustomAttr(101), isNull);
+    expect(await repository.countSpellCustomAttrs(), 1);
   });
 
   test('Writes are rejected when the primary key is unassigned', () async {

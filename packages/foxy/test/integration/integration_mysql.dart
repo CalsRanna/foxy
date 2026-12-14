@@ -37,8 +37,13 @@ Future<void> connectIntegrationDatabase() => _connect(integrationMysqlConfig());
 
 /// Connects [Database.instance] to a world-like schema (created when missing)
 /// and applies [ddl] to it, giving the CRUD suite a known fixture.
-Future<void> connectIntegrationWorldDatabase(List<String> ddl) async {
-  final world = integrationWorldMysqlConfig();
+Future<void> connectIntegrationWorldDatabase(
+  List<String> ddl, {
+  String? schema,
+}) async {
+  final world = schema == null
+      ? integrationWorldMysqlConfig()
+      : _integrationConfig(schema);
   await _connect(integrationMysqlConfig());
   await Database.instance.laconic.statement(
     'create database if not exists ${world.database} '

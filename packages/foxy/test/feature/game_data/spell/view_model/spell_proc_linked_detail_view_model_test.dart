@@ -24,6 +24,24 @@ void main() {
 
   tearDown(() => GetIt.instance.reset());
 
+  test(
+    'Concurrent creation reports the collision and loads the stored row',
+    () async {
+      await viewModel.initSignals(linkKey: 300);
+      repository.rows[300] = const SpellProcEntity(spellId: 300, chance: 25);
+      viewModel.chanceController.init(50);
+
+      await expectLater(
+        viewModel.persist(),
+        throwsA(isA<DuplicateKeyException>()),
+      );
+      expect(viewModel.editingKey.value, 300);
+      expect(viewModel.chanceController.collect(), 25.0);
+      expect(repository.storedKeys, isEmpty);
+      expect(repository.updatedKeys, isEmpty);
+    },
+  );
+
   test('Loading a negative SpellId proc keeps editingKey negative for update and delete', () async {
     repository.rows[-66799] = const SpellProcEntity(
       spellId: -66799,
@@ -93,6 +111,9 @@ class _MemorySpellProcRepository extends SpellProcRepository {
 
   @override
   Future<int> storeSpellProc(SpellProcEntity spellProc) async {
+    if (rows.containsKey(spellProc.spellId)) {
+      throw const DuplicateKeyException('duplicate spell proc');
+    }
     rows[spellProc.spellId] = spellProc;
     storedKeys.add(spellProc.spellId);
     return spellProc.spellId;

@@ -12,59 +12,24 @@ final class ActivityRowWrite {
     Map<String, Object?>? afterKey,
     Iterable<String> columns = const [],
     Set<String> binaryKeyColumns = const {},
+    void Function(Map<String, Object?>? row)? validateBefore,
     required Future<T> Function() write,
   }) {
     final capture = ActivityLogCapture.current;
-    if (capture == null) return write();
-
-    if (beforeKey == null) {
-      return write().then((result) {
-        if (result != 0) {
-          DatabaseTransaction.afterCommit(() {
-            capture.record(
-              table: table,
-              beforeKey: beforeKey,
-              afterKey: afterKey,
-            );
-          });
-        }
-        return result;
-      });
-    }
-
-    if (afterKey == null) {
-      return DatabaseTransaction(laconic).execute(() async {
-        final before = await _readRow(
-          laconic,
-          table,
-          beforeKey,
-          binaryKeyColumns,
-        );
-        final result = await write();
-        if (result != 0) {
-          DatabaseTransaction.afterCommit(() {
-            capture.record(
-              table: table,
-              beforeKey: beforeKey,
-              afterKey: null,
-              before: before,
-            );
-          });
-        }
-        return result;
-      });
-    }
+    if (capture == null && validateBefore == null) return write();
 
     return DatabaseTransaction(laconic).execute(() async {
-      final before = await _readRow(
-        laconic,
-        table,
-        beforeKey,
-        binaryKeyColumns,
-      );
+      final before = beforeKey == null
+          ? null
+          : await _readRow(laconic, table, beforeKey, binaryKeyColumns);
+      validateBefore?.call(before);
       final result = await write();
-      if (result == 0) return result;
-      final after = await _readRow(laconic, table, afterKey, binaryKeyColumns);
+      if (result == 0 || capture == null) return result;
+      // Read back defaults, coercions and trigger changes before releasing
+      // the write lock, including for a newly inserted or copied row.
+      final after = afterKey == null
+          ? null
+          : await _readRow(laconic, table, afterKey, binaryKeyColumns);
       DatabaseTransaction.afterCommit(() {
         capture.record(
           table: table,

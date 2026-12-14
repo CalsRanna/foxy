@@ -41,26 +41,7 @@ mixin _SpellEnchantProcDataRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = spellEnchantProcData.copyWith(
-        entry: await nextMaxPlusOne(_table, '`entry`'),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(retried.entry),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return retried.entry;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in spell_enchant_proc_data',
-          );
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in spell_enchant_proc_data');
     }
     return spellEnchantProcData.entry;
   }

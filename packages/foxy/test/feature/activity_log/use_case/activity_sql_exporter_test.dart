@@ -32,6 +32,7 @@ void main() {
               table: 'game_tele',
               beforeKey: null,
               afterKey: {'id': 9001},
+              afterRow: {'id': 9001, 'name': 'Init', 'map': 0},
             ),
           ]),
         );
@@ -54,17 +55,14 @@ void main() {
           ]),
         );
 
-        final result = await ActivitySqlExporter.export(
-          [laterDelete, middleUpdate, earlierCreate],
-          fetchRow: (table, key) async => {
-            'id': 9001,
-            'name': 'Init',
-            'map': 0,
-          },
-          exportedAt: DateTime.utc(2026, 11, 30, 13, 0),
-        );
+        final result = await ActivitySqlExporter.export([
+          laterDelete,
+          middleUpdate,
+          earlierCreate,
+        ], exportedAt: DateTime.utc(2026, 11, 30, 13, 0));
 
         expect(result.statementCount, 4);
+        expect(result.sql, contains("VALUES (9001, 'Init', 0)"));
         expect(result.skippedCount, 0);
         final insertPos = result.sql.indexOf('INSERT INTO `game_tele`');
         final updatePos = result.sql.indexOf('UPDATE `game_tele`');
@@ -109,6 +107,7 @@ void main() {
             table: 'disables',
             beforeKey: null,
             afterKey: {'sourceType': 0, 'entry': 133},
+            afterRow: {'sourceType': 0, 'entry': 133, 'flags': 8},
           ),
         ]),
       );
@@ -119,11 +118,6 @@ void main() {
           excludeDbc: true,
           idempotent: false,
         ),
-        fetchRow: (table, key) async => {
-          'sourceType': 0,
-          'entry': 133,
-          'flags': 8,
-        },
       );
 
       expect(result.statementCount, 1);
@@ -138,7 +132,7 @@ void main() {
       );
     });
 
-    test('Missing inserted rows are skipped with warning comments', () async {
+    test('Legacy inserts without a snapshot never export live data', () async {
       final log = ActivityLogEntity(
         id: 3,
         module: 'game_tele',
@@ -154,14 +148,13 @@ void main() {
         ]),
       );
 
-      final result = await ActivitySqlExporter.export([
-        log,
-      ], fetchRow: (_, _) async => null);
+      final result = await ActivitySqlExporter.export([log]);
 
       expect(result.statementCount, 0);
       expect(result.skippedCount, 1);
       expect(result.warnings, hasLength(1));
-      expect(result.sql, contains('-- Skipped: row no longer exists'));
+      expect(result.sql, contains('缺少新增时的快照'));
+      expect(result.sql, isNot(contains('DELETE FROM')));
     });
 
     test('Rejects unsafe SQL identifiers', () {

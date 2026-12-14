@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'dbc_item_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(linkKey: ['id'])
 @FoxyFilter.integer('id')
 @FoxyFilter.boolean('handEquippableOnly')
 class DbcItemRepository with RepositoryMixin, _DbcItemRepositoryMixin {

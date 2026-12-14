@@ -31,6 +31,9 @@ void main() {
                   "throw LinkNotLoadedException('link record not loaded');",
                 ),
                 contains('await _repository.storeAddon(candidate);'),
+                contains(
+                  'originalKey == null && error is DuplicateKeyException',
+                ),
                 contains('await _repository.updateAddon('),
                 contains('editingKey.value = candidate.entry;'),
                 // Private: _refresh goes get-or-create (link key is the
@@ -75,30 +78,29 @@ void main() {
     },
   );
 
-  test(
-    'A repository without linkKey can use a handwritten create method',
-    () async {
-      await testBuilder(
-        foxyViewModelBuilder(BuilderOptions.empty),
-        {
-          formAnnotationAsset: formAnnotationSource,
-          entityAnnotationAsset: entityAnnotationSource,
-          repositoryAnnotationAsset: repositoryAnnotationSource,
-          entityAsset: addonEntitySource,
-          repositoryAsset: addonRepositorySource.replaceFirst(
-            ", linkKey: ['entry']",
-            '',
-          ),
-          viewModelAsset: linkedDetailViewModelSource,
-        },
-        outputs: {
-          'foxy|lib/view_model/addon_linked_detail_view_model'
-                  '.foxy_view_model.g.part':
-              anything,
-        },
-      );
-    },
-  );
+  test('Linked detail requires a fixed parent key even with a handwritten create method', () async {
+    final logs = <String>[];
+    await testBuilder(
+      foxyViewModelBuilder(BuilderOptions.empty),
+      {
+        formAnnotationAsset: formAnnotationSource,
+        entityAnnotationAsset: entityAnnotationSource,
+        repositoryAnnotationAsset: repositoryAnnotationSource,
+        entityAsset: addonEntitySource,
+        repositoryAsset: addonRepositorySource.replaceFirst(
+          ", linkKey: ['entry']",
+          '',
+        ),
+        viewModelAsset: linkedDetailViewModelSource,
+      },
+      outputs: {},
+      onLog: (record) => logs.add(record.toString()),
+    );
+    expect(
+      logs.any((log) => log.contains('must declare the parent linkKey')),
+      isTrue,
+    );
+  });
 
   test('Generation rejects more than one repository linkKey', () async {
     final logs = <String>[];

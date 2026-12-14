@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'game_object_template_addon_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(linkKey: ['entry'])
 class GameObjectTemplateAddonRepository
     with RepositoryMixin, _GameObjectTemplateAddonRepositoryMixin {
   Future<void> copyGameObjectTemplateAddon(int key) {

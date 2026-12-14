@@ -21,6 +21,7 @@ void main() {
 
       final legacyDelete = ActivityLogEntity(
         id: 2,
+        worldDatabase: 'world',
         module: 'game_tele',
         actionType: ActivityActionType.delete,
         entityName: 'Spot',
@@ -40,6 +41,7 @@ void main() {
 
       final modernDelete = ActivityLogEntity(
         id: 3,
+        worldDatabase: 'world',
         module: 'game_tele',
         actionType: ActivityActionType.delete,
         entityName: 'Spot',
@@ -57,6 +59,31 @@ void main() {
         RollbackActivityLogUseCase.checkEligibility(modernDelete).canRollback,
         isTrue,
       );
+      final unscoped = ActivityLogEntity(
+        module: modernDelete.module,
+        entityName: modernDelete.entityName,
+        actionType: modernDelete.actionType,
+        createdAt: modernDelete.createdAt,
+        details: modernDelete.details,
+      );
+      expect(
+        RollbackActivityLogUseCase.checkEligibility(unscoped).canRollback,
+        isFalse,
+      );
+      final legacyInsert = modernDelete.copyWith(
+        actionType: ActivityActionType.create,
+        details: const ActivityLogDetails([
+          ActivityRowChange(
+            table: 'game_tele',
+            beforeKey: null,
+            afterKey: {'id': 1},
+          ),
+        ]),
+      );
+      expect(
+        RollbackActivityLogUseCase.checkEligibility(legacyInsert).canRollback,
+        isFalse,
+      );
     });
 
     test('Reverts multi-row changes in reverse order inside one transaction and logs inverse event', () async {
@@ -73,6 +100,7 @@ void main() {
 
       final activity = ActivityLogEntity(
         id: 42,
+        worldDatabase: 'world',
         module: 'game_tele',
         actionType: ActivityActionType.update,
         entityName: 'Spot',
@@ -91,6 +119,7 @@ void main() {
             table: 'disables',
             beforeKey: null,
             afterKey: {'sourceType': 0, 'entry': 100},
+            afterRow: {'sourceType': 0, 'entry': 100, 'flags': 1},
           ),
         ]),
       );
@@ -133,6 +162,7 @@ void main() {
 
         final activity = ActivityLogEntity(
           id: 50,
+          worldDatabase: 'world',
           module: 'game_tele',
           actionType: ActivityActionType.delete,
           entityName: 'Stormwind',
@@ -174,6 +204,7 @@ void main() {
 
       final activity = ActivityLogEntity(
         id: 60,
+        worldDatabase: 'world',
         module: 'game_tele',
         actionType: ActivityActionType.create,
         entityName: 'Missing',
@@ -183,6 +214,7 @@ void main() {
             table: 'game_tele',
             beforeKey: null,
             afterKey: {'id': 999},
+            afterRow: {'id': 999, 'name': 'Missing'},
           ),
         ]),
       );
@@ -243,6 +275,22 @@ final class _RollbackDriver implements DatabaseDriver {
     String sql, [
     List<Object?> params = const [],
   ]) async {
+    if (sql == 'select database() as world_db') {
+      return [
+        LaconicResult.fromMap({'world_db': 'world'}),
+      ];
+    }
+    if (sql.contains('`disables`')) {
+      return [
+        LaconicResult.fromMap({'sourceType': 0, 'entry': 100, 'flags': 1}),
+      ];
+    }
+    if (params.first == 11) {
+      return [
+        LaconicResult.fromMap({'id': 11, 'name': 'NewName'}),
+      ];
+    }
+    if (params.first == 999) return [];
     return [
       LaconicResult.fromMap({'id': 10, 'name': 'OldName'}),
     ];

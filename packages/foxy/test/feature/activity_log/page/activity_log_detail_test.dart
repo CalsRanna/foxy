@@ -46,7 +46,7 @@ void main() {
       expect(
         find.descendant(
           of: dialog,
-          matching: find.text('生物模板 · 2026-11-23 12:34:56 · 2 个字段'),
+          matching: find.text('生物模板 · 来源世界库未知 · 2026-11-23 12:34:56 · 2 个字段'),
         ),
         findsOneWidget,
       );
@@ -110,6 +110,7 @@ void main() {
         findsNothing,
       );
       final exportRect = tester.getRect(exportButton);
+      expect(tester.widget<ShadButton>(rollbackButton).enabled, isFalse);
       final rollbackRect = tester.getRect(rollbackButton);
       final closeRect = tester.getRect(closeButton);
       expect(rollbackRect.left, greaterThanOrEqualTo(closeRect.right));

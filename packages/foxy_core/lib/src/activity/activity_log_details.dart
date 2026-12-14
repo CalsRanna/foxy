@@ -24,10 +24,11 @@ final class ActivityLogCapture {
       Zone.current[_zoneKey] as ActivityLogCapture?;
   final _rows = <ActivityRowChange>[];
   final Map<String, Object?>? _sourceKey;
+  final String? worldDatabase;
 
   bool _observedWrite = false;
 
-  ActivityLogCapture._(this._sourceKey);
+  ActivityLogCapture._(this._sourceKey, this.worldDatabase);
 
   ActivityLogDetails? get details => _rows.isEmpty && _sourceKey == null
       ? null
@@ -77,6 +78,9 @@ final class ActivityLogCapture {
         beforeRow: beforeKey != null && afterKey == null && before != null
             ? Map<String, Object?>.unmodifiable(before)
             : null,
+        afterRow: beforeKey == null && afterKey != null && after != null
+            ? Map<String, Object?>.unmodifiable(after)
+            : null,
       ),
     );
   }
@@ -84,8 +88,11 @@ final class ActivityLogCapture {
   static Future<T> run<T>(
     Future<T> Function() action, {
     Map<String, Object?>? sourceKey,
-  }) =>
-      runZoned(action, zoneValues: {_zoneKey: ActivityLogCapture._(sourceKey)});
+    String? worldDatabase,
+  }) => runZoned(
+    action,
+    zoneValues: {_zoneKey: ActivityLogCapture._(sourceKey, worldDatabase)},
+  );
 
   static Map<String, Object?> _keyFromRow(
     Map<String, Object?> key,
@@ -133,6 +140,7 @@ final class ActivityRowChange {
   final Map<String, Object?>? afterKey;
   final Map<String, ActivityFieldChange> changes;
   final Map<String, Object?>? beforeRow;
+  final Map<String, Object?>? afterRow;
 
   const ActivityRowChange({
     required this.table,
@@ -140,6 +148,7 @@ final class ActivityRowChange {
     required this.afterKey,
     this.changes = const {},
     this.beforeRow,
+    this.afterRow,
   });
 
   factory ActivityRowChange.fromJson(Map<String, Object?> json) {
@@ -155,6 +164,7 @@ final class ActivityRowChange {
         ),
       ),
       beforeRow: json['before_row'] as Map<String, Object?>?,
+      afterRow: json['after_row'] as Map<String, Object?>?,
     );
   }
 
@@ -166,5 +176,6 @@ final class ActivityRowChange {
       (column, change) => MapEntry(column, change.toJson()),
     ),
     if (beforeRow != null) 'before_row': beforeRow,
+    if (afterRow != null) 'after_row': afterRow,
   };
 }

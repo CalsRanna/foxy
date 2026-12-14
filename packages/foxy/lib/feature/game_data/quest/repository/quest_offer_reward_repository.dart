@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'quest_offer_reward_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(linkKey: ['id'])
 class QuestOfferRewardRepository
     with RepositoryMixin, _QuestOfferRewardRepositoryMixin {
   Future<int> copyQuestOfferReward(int key) async {

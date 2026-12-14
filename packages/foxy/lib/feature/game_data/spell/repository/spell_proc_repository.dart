@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'spell_proc_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(linkKey: ['spellId'])
 class SpellProcRepository with RepositoryMixin, _SpellProcRepositoryMixin {
   Future<SpellProcEntity> createSpellProc([int? spellId]) async {
     return SpellProcEntity(

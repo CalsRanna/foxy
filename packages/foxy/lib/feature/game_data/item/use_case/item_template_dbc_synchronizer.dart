@@ -30,8 +30,7 @@ final class ItemTemplateDbcSynchronizer {
 
   /// Upserts the `Item.dbc` columns for [item] into `foxy.dbc_item`.
   ///
-  /// Existence is checked first: `storeDbcItem`'s generated duplicate retry
-  /// would silently re-key to the next free ID instead of updating.
+  /// The mirror must always keep the world item's ID.
   Future<void> syncBestEffort(ItemTemplateEntity item, {int? id}) async {
     try {
       final dbcItem = _toDbcItem(item, id: id ?? item.entry);

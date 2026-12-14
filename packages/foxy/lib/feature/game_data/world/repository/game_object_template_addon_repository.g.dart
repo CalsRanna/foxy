@@ -45,26 +45,7 @@ mixin _GameObjectTemplateAddonRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = gameObjectTemplateAddon.copyWith(
-        entry: await nextMaxPlusOne(_table, '`entry`'),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(retried.entry),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return retried.entry;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in gameobject_template_addon',
-          );
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in gameobject_template_addon');
     }
     return gameObjectTemplateAddon.entry;
   }
