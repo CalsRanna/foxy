@@ -71,6 +71,9 @@ abstract final class FoxyTheme {
   /// Standard motion for spatial changes (size, position, expansion).
   static const Duration motionNormal = Duration(milliseconds: 200);
 
+  /// Elastic motion for indicators that stretch toward a target and settle.
+  static const Duration motionElastic = Duration(milliseconds: 300);
+
   /// Standard easing curve for all UI transitions.
   static const Curve motionCurve = Curves.easeOutCubic;
 

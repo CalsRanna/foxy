@@ -19,6 +19,72 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'elastic indicator stretches toward the target tab then settles on it',
+    (tester) async {
+      await tester.pumpWidget(const _FoxyStaticTabsHarness());
+      await tester.pump();
+
+      Rect indicatorRect() =>
+          tester.getRect(find.byKey(const ValueKey('foxy-tab-indicator')));
+      Rect tabTextRect(String label) => tester.getRect(find.text(label));
+
+      final initial = indicatorRect();
+      expect(initial.center.dx, closeTo(tabTextRect('A').center.dx, 0.1));
+      expect(initial.width, closeTo(tabTextRect('A').width + 24, 0.1));
+
+      await tester.tap(find.text('C'));
+      await tester.pump();
+      final start = indicatorRect();
+      expect(start.center.dx, closeTo(initial.center.dx, 0.1));
+
+      await tester.pump(const Duration(milliseconds: 110));
+      final mid = indicatorRect();
+      expect(mid.width, greaterThan(initial.width * 1.5));
+
+      await tester.pump(const Duration(milliseconds: 300));
+      final settled = indicatorRect();
+      expect(settled.width, lessThan(mid.width));
+      expect(settled.width, closeTo(tabTextRect('C').width + 24, 0.1));
+      expect(settled.center.dx, closeTo(tabTextRect('C').center.dx, 0.1));
+
+      await tester.tap(find.text('A'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 110));
+      final backMid = indicatorRect();
+      expect(backMid.width, greaterThan(settled.width * 1.5));
+
+      await tester.pump(const Duration(milliseconds: 300));
+      final backSettled = indicatorRect();
+      expect(backSettled.width, closeTo(initial.width, 0.1));
+      expect(
+        backSettled.center.dx,
+        closeTo(tabTextRect('A').center.dx, 0.1),
+      );
+    },
+  );
+}
+
+/// Harness with three fixed tabs for exercising the elastic indicator.
+class _FoxyStaticTabsHarness extends StatelessWidget {
+  const _FoxyStaticTabsHarness();
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        body: FoxyTab(
+          tabs: const [Text('A'), Text('B'), Text('C')],
+          contents: const [
+            SizedBox(key: ValueKey('a')),
+            SizedBox(key: ValueKey('b')),
+            SizedBox(key: ValueKey('c')),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// Harness that grows the tab list at runtime, exercising FoxyTab's
