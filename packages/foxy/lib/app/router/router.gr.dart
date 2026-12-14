@@ -12,14 +12,15 @@
 
 import 'package:auto_route/auto_route.dart' as _i113;
 import 'package:flutter/material.dart' as _i114;
-import 'package:foxy/app/catalog/setting_section.dart' as _i130;
+import 'package:foxy/app/catalog/setting_section.dart' as _i131;
+import 'package:foxy/feature/agent/model/agent_record_context.dart' as _i115;
 import 'package:foxy/feature/agent/page/agent_page.dart' as _i3;
 import 'package:foxy/feature/game_data/creature/entity/creature_text_entity.dart'
-    as _i117;
+    as _i118;
 import 'package:foxy/feature/game_data/creature/entity/npc_vendor_entity.dart'
-    as _i126;
+    as _i127;
 import 'package:foxy/feature/game_data/creature/entity/waypoint_data_point_entity.dart'
-    as _i133;
+    as _i134;
 import 'package:foxy/feature/game_data/creature/page/creature_template/creature_template_detail_page.dart'
     as _i13;
 import 'package:foxy/feature/game_data/creature/page/creature_template/creature_template_list_page.dart'
@@ -41,9 +42,9 @@ import 'package:foxy/feature/game_data/creature/page/waypoint_data/waypoint_data
 import 'package:foxy/feature/game_data/creature/page/waypoint_data/waypoint_data_list_page.dart'
     as _i112;
 import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_entity.dart'
-    as _i122;
-import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_option_entity.dart'
     as _i123;
+import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_option_entity.dart'
+    as _i124;
 import 'package:foxy/feature/game_data/dialogue/page/broadcast_text/broadcast_text_detail_page.dart'
     as _i7;
 import 'package:foxy/feature/game_data/dialogue/page/broadcast_text/broadcast_text_list_page.dart'
@@ -69,7 +70,7 @@ import 'package:foxy/feature/game_data/dialogue/page/page_text/page_text_detail_
 import 'package:foxy/feature/game_data/dialogue/page/page_text/page_text_list_page.dart'
     as _i72;
 import 'package:foxy/feature/game_data/item/entity/item_enchantment_template_entity.dart'
-    as _i124;
+    as _i125;
 import 'package:foxy/feature/game_data/item/page/currency_type/currency_type_detail_page.dart'
     as _i17;
 import 'package:foxy/feature/game_data/item/page/currency_type/currency_type_list_page.dart'
@@ -119,21 +120,21 @@ import 'package:foxy/feature/game_data/item/page/scaling_stat_value/scaling_stat
 import 'package:foxy/feature/game_data/item/page/scaling_stat_value/scaling_stat_value_list_page.dart'
     as _i93;
 import 'package:foxy/feature/game_data/loot/entity/creature_loot_template_entity.dart'
-    as _i116;
+    as _i117;
 import 'package:foxy/feature/game_data/loot/entity/disenchant_loot_template_entity.dart'
-    as _i119;
-import 'package:foxy/feature/game_data/loot/entity/fishing_loot_template_entity.dart'
     as _i120;
-import 'package:foxy/feature/game_data/loot/entity/game_object_loot_template_entity.dart'
+import 'package:foxy/feature/game_data/loot/entity/fishing_loot_template_entity.dart'
     as _i121;
+import 'package:foxy/feature/game_data/loot/entity/game_object_loot_template_entity.dart'
+    as _i122;
 import 'package:foxy/feature/game_data/loot/entity/mail_loot_template_entity.dart'
-    as _i125;
+    as _i126;
 import 'package:foxy/feature/game_data/loot/entity/pickpocketing_loot_template_entity.dart'
-    as _i127;
+    as _i128;
 import 'package:foxy/feature/game_data/loot/entity/reference_loot_template_entity.dart'
-    as _i129;
+    as _i130;
 import 'package:foxy/feature/game_data/loot/entity/skinning_loot_template_entity.dart'
-    as _i131;
+    as _i132;
 import 'package:foxy/feature/game_data/loot/page/creature_loot_template/creature_loot_template_detail_page.dart'
     as _i11;
 import 'package:foxy/feature/game_data/loot/page/creature_loot_template/creature_loot_template_list_page.dart'
@@ -183,11 +184,11 @@ import 'package:foxy/feature/game_data/quest/page/quest_template/quest_template_
 import 'package:foxy/feature/game_data/quest/page/quest_template/quest_template_list_page.dart'
     as _i86;
 import 'package:foxy/feature/game_data/rule/entity/condition_entity.dart'
-    as _i115;
+    as _i116;
 import 'package:foxy/feature/game_data/rule/entity/disable_entity.dart'
-    as _i118;
+    as _i119;
 import 'package:foxy/feature/game_data/rule/entity/smart_script_entity.dart'
-    as _i132;
+    as _i133;
 import 'package:foxy/feature/game_data/rule/page/condition/condition_detail_page.dart'
     as _i9;
 import 'package:foxy/feature/game_data/rule/page/condition/condition_list_page.dart'
@@ -221,7 +222,7 @@ import 'package:foxy/feature/game_data/spell/page/talent/talent_detail_page.dart
 import 'package:foxy/feature/game_data/spell/page/talent/talent_list_page.dart'
     as _i108;
 import 'package:foxy/feature/game_data/world/entity/player_create_info_entity.dart'
-    as _i128;
+    as _i129;
 import 'package:foxy/feature/game_data/world/page/achievement/achievement_detail_page.dart'
     as _i1;
 import 'package:foxy/feature/game_data/world/page/achievement/achievement_list_page.dart'
@@ -342,18 +343,71 @@ class AchievementListRoute extends _i113.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i3.AgentPage]
-class AgentRoute extends _i113.PageRouteInfo<void> {
-  const AgentRoute({List<_i113.PageRouteInfo>? children})
-    : super(AgentRoute.name, initialChildren: children);
+class AgentRoute extends _i113.PageRouteInfo<AgentRouteArgs> {
+  AgentRoute({
+    _i114.Key? key,
+    _i115.AgentRecordContext? initialRecordContext,
+    int contextLaunchToken = 0,
+    List<_i113.PageRouteInfo>? children,
+  }) : super(
+         AgentRoute.name,
+         args: AgentRouteArgs(
+           key: key,
+           initialRecordContext: initialRecordContext,
+           contextLaunchToken: contextLaunchToken,
+         ),
+         initialChildren: children,
+       );
 
   static const String name = 'AgentRoute';
 
   static _i113.PageInfo page = _i113.PageInfo(
     name,
     builder: (data) {
-      return const _i3.AgentPage();
+      final args = data.argsAs<AgentRouteArgs>(
+        orElse: () => const AgentRouteArgs(),
+      );
+      return _i3.AgentPage(
+        key: args.key,
+        initialRecordContext: args.initialRecordContext,
+        contextLaunchToken: args.contextLaunchToken,
+      );
     },
   );
+}
+
+class AgentRouteArgs {
+  const AgentRouteArgs({
+    this.key,
+    this.initialRecordContext,
+    this.contextLaunchToken = 0,
+  });
+
+  final _i114.Key? key;
+
+  final _i115.AgentRecordContext? initialRecordContext;
+
+  final int contextLaunchToken;
+
+  @override
+  String toString() {
+    return 'AgentRouteArgs{key: $key, initialRecordContext: $initialRecordContext, contextLaunchToken: $contextLaunchToken}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AgentRouteArgs) return false;
+    return key == other.key &&
+        initialRecordContext == other.initialRecordContext &&
+        contextLaunchToken == other.contextLaunchToken;
+  }
+
+  @override
+  int get hashCode =>
+      key.hashCode ^
+      initialRecordContext.hashCode ^
+      contextLaunchToken.hashCode;
 }
 
 /// generated route for
@@ -519,7 +573,7 @@ class ConditionDetailRoute
     extends _i113.PageRouteInfo<ConditionDetailRouteArgs> {
   ConditionDetailRoute({
     _i114.Key? key,
-    _i115.ConditionKey? conditionKey,
+    _i116.ConditionKey? conditionKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          ConditionDetailRoute.name,
@@ -548,7 +602,7 @@ class ConditionDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i115.ConditionKey? conditionKey;
+  final _i116.ConditionKey? conditionKey;
 
   @override
   String toString() {
@@ -588,7 +642,7 @@ class CreatureLootTemplateDetailRoute
     extends _i113.PageRouteInfo<CreatureLootTemplateDetailRouteArgs> {
   CreatureLootTemplateDetailRoute({
     _i114.Key? key,
-    _i116.CreatureLootTemplateKey? creatureLootTemplateKey,
+    _i117.CreatureLootTemplateKey? creatureLootTemplateKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          CreatureLootTemplateDetailRoute.name,
@@ -623,7 +677,7 @@ class CreatureLootTemplateDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i116.CreatureLootTemplateKey? creatureLootTemplateKey;
+  final _i117.CreatureLootTemplateKey? creatureLootTemplateKey;
 
   @override
   String toString() {
@@ -736,7 +790,7 @@ class CreatureTextDetailRoute
     extends _i113.PageRouteInfo<CreatureTextDetailRouteArgs> {
   CreatureTextDetailRoute({
     _i114.Key? key,
-    _i117.CreatureTextKey? creatureTextKey,
+    _i118.CreatureTextKey? creatureTextKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          CreatureTextDetailRoute.name,
@@ -768,7 +822,7 @@ class CreatureTextDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i117.CreatureTextKey? creatureTextKey;
+  final _i118.CreatureTextKey? creatureTextKey;
 
   @override
   String toString() {
@@ -1051,7 +1105,7 @@ class DbcFactionTemplateListRoute extends _i113.PageRouteInfo<void> {
 class DisableDetailRoute extends _i113.PageRouteInfo<DisableDetailRouteArgs> {
   DisableDetailRoute({
     _i114.Key? key,
-    _i118.DisableKey? disableKey,
+    _i119.DisableKey? disableKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          DisableDetailRoute.name,
@@ -1077,7 +1131,7 @@ class DisableDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i118.DisableKey? disableKey;
+  final _i119.DisableKey? disableKey;
 
   @override
   String toString() {
@@ -1117,7 +1171,7 @@ class DisenchantLootTemplateDetailRoute
     extends _i113.PageRouteInfo<DisenchantLootTemplateDetailRouteArgs> {
   DisenchantLootTemplateDetailRoute({
     _i114.Key? key,
-    _i119.DisenchantLootTemplateKey? disenchantLootTemplateKey,
+    _i120.DisenchantLootTemplateKey? disenchantLootTemplateKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          DisenchantLootTemplateDetailRoute.name,
@@ -1152,7 +1206,7 @@ class DisenchantLootTemplateDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i119.DisenchantLootTemplateKey? disenchantLootTemplateKey;
+  final _i120.DisenchantLootTemplateKey? disenchantLootTemplateKey;
 
   @override
   String toString() {
@@ -1262,7 +1316,7 @@ class FishingLootTemplateDetailRoute
     extends _i113.PageRouteInfo<FishingLootTemplateDetailRouteArgs> {
   FishingLootTemplateDetailRoute({
     _i114.Key? key,
-    _i120.FishingLootTemplateKey? fishingLootTemplateKey,
+    _i121.FishingLootTemplateKey? fishingLootTemplateKey,
     int? initialEntry,
     List<_i113.PageRouteInfo>? children,
   }) : super(
@@ -1301,7 +1355,7 @@ class FishingLootTemplateDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i120.FishingLootTemplateKey? fishingLootTemplateKey;
+  final _i121.FishingLootTemplateKey? fishingLootTemplateKey;
 
   final int? initialEntry;
 
@@ -1415,7 +1469,7 @@ class GameObjectLootTemplateDetailRoute
     extends _i113.PageRouteInfo<GameObjectLootTemplateDetailRouteArgs> {
   GameObjectLootTemplateDetailRoute({
     _i114.Key? key,
-    _i121.GameObjectLootTemplateKey? gameObjectLootTemplateKey,
+    _i122.GameObjectLootTemplateKey? gameObjectLootTemplateKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          GameObjectLootTemplateDetailRoute.name,
@@ -1450,7 +1504,7 @@ class GameObjectLootTemplateDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i121.GameObjectLootTemplateKey? gameObjectLootTemplateKey;
+  final _i122.GameObjectLootTemplateKey? gameObjectLootTemplateKey;
 
   @override
   String toString() {
@@ -1779,7 +1833,7 @@ class GossipMenuDetailRoute
     extends _i113.PageRouteInfo<GossipMenuDetailRouteArgs> {
   GossipMenuDetailRoute({
     _i114.Key? key,
-    _i122.GossipMenuKey? gossipMenuKey,
+    _i123.GossipMenuKey? gossipMenuKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          GossipMenuDetailRoute.name,
@@ -1811,7 +1865,7 @@ class GossipMenuDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i122.GossipMenuKey? gossipMenuKey;
+  final _i123.GossipMenuKey? gossipMenuKey;
 
   @override
   String toString() {
@@ -1851,7 +1905,7 @@ class GossipMenuOptionDetailRoute
     extends _i113.PageRouteInfo<GossipMenuOptionDetailRouteArgs> {
   GossipMenuOptionDetailRoute({
     _i114.Key? key,
-    _i123.GossipMenuOptionKey? gossipMenuOptionKey,
+    _i124.GossipMenuOptionKey? gossipMenuOptionKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          GossipMenuOptionDetailRoute.name,
@@ -1883,7 +1937,7 @@ class GossipMenuOptionDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i123.GossipMenuOptionKey? gossipMenuOptionKey;
+  final _i124.GossipMenuOptionKey? gossipMenuOptionKey;
 
   @override
   String toString() {
@@ -2060,7 +2114,7 @@ class ItemEnchantmentTemplateDetailRoute
     extends _i113.PageRouteInfo<ItemEnchantmentTemplateDetailRouteArgs> {
   ItemEnchantmentTemplateDetailRoute({
     _i114.Key? key,
-    _i124.ItemEnchantmentTemplateKey? itemEnchantmentTemplateKey,
+    _i125.ItemEnchantmentTemplateKey? itemEnchantmentTemplateKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          ItemEnchantmentTemplateDetailRoute.name,
@@ -2095,7 +2149,7 @@ class ItemEnchantmentTemplateDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i124.ItemEnchantmentTemplateKey? itemEnchantmentTemplateKey;
+  final _i125.ItemEnchantmentTemplateKey? itemEnchantmentTemplateKey;
 
   @override
   String toString() {
@@ -2493,7 +2547,7 @@ class MailLootTemplateDetailRoute
     extends _i113.PageRouteInfo<MailLootTemplateDetailRouteArgs> {
   MailLootTemplateDetailRoute({
     _i114.Key? key,
-    _i125.MailLootTemplateKey? mailLootTemplateKey,
+    _i126.MailLootTemplateKey? mailLootTemplateKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          MailLootTemplateDetailRoute.name,
@@ -2525,7 +2579,7 @@ class MailLootTemplateDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i125.MailLootTemplateKey? mailLootTemplateKey;
+  final _i126.MailLootTemplateKey? mailLootTemplateKey;
 
   @override
   String toString() {
@@ -2646,7 +2700,7 @@ class NpcVendorDetailRoute
     extends _i113.PageRouteInfo<NpcVendorDetailRouteArgs> {
   NpcVendorDetailRoute({
     _i114.Key? key,
-    _i126.NpcVendorKey? npcVendorKey,
+    _i127.NpcVendorKey? npcVendorKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          NpcVendorDetailRoute.name,
@@ -2675,7 +2729,7 @@ class NpcVendorDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i126.NpcVendorKey? npcVendorKey;
+  final _i127.NpcVendorKey? npcVendorKey;
 
   @override
   String toString() {
@@ -2783,7 +2837,7 @@ class PickpocketingLootTemplateDetailRoute
     extends _i113.PageRouteInfo<PickpocketingLootTemplateDetailRouteArgs> {
   PickpocketingLootTemplateDetailRoute({
     _i114.Key? key,
-    _i127.PickpocketingLootTemplateKey? pickpocketingLootTemplateKey,
+    _i128.PickpocketingLootTemplateKey? pickpocketingLootTemplateKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          PickpocketingLootTemplateDetailRoute.name,
@@ -2818,7 +2872,7 @@ class PickpocketingLootTemplateDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i127.PickpocketingLootTemplateKey? pickpocketingLootTemplateKey;
+  final _i128.PickpocketingLootTemplateKey? pickpocketingLootTemplateKey;
 
   @override
   String toString() {
@@ -2863,7 +2917,7 @@ class PlayerCreateInfoDetailRoute
     extends _i113.PageRouteInfo<PlayerCreateInfoDetailRouteArgs> {
   PlayerCreateInfoDetailRoute({
     _i114.Key? key,
-    _i128.PlayerCreateInfoKey? playerCreateInfoKey,
+    _i129.PlayerCreateInfoKey? playerCreateInfoKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          PlayerCreateInfoDetailRoute.name,
@@ -2895,7 +2949,7 @@ class PlayerCreateInfoDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i128.PlayerCreateInfoKey? playerCreateInfoKey;
+  final _i129.PlayerCreateInfoKey? playerCreateInfoKey;
 
   @override
   String toString() {
@@ -3293,7 +3347,7 @@ class ReferenceLootTemplateDetailRoute
     extends _i113.PageRouteInfo<ReferenceLootTemplateDetailRouteArgs> {
   ReferenceLootTemplateDetailRoute({
     _i114.Key? key,
-    _i129.ReferenceLootTemplateKey? referenceLootTemplateKey,
+    _i130.ReferenceLootTemplateKey? referenceLootTemplateKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          ReferenceLootTemplateDetailRoute.name,
@@ -3328,7 +3382,7 @@ class ReferenceLootTemplateDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i129.ReferenceLootTemplateKey? referenceLootTemplateKey;
+  final _i130.ReferenceLootTemplateKey? referenceLootTemplateKey;
 
   @override
   String toString() {
@@ -3532,7 +3586,7 @@ class ScalingStatValueListRoute extends _i113.PageRouteInfo<void> {
 class SettingRoute extends _i113.PageRouteInfo<SettingRouteArgs> {
   SettingRoute({
     _i114.Key? key,
-    _i130.SettingSection initialSection = _i130.SettingSection.appearance,
+    _i131.SettingSection initialSection = _i131.SettingSection.appearance,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          SettingRoute.name,
@@ -3559,12 +3613,12 @@ class SettingRoute extends _i113.PageRouteInfo<SettingRouteArgs> {
 class SettingRouteArgs {
   const SettingRouteArgs({
     this.key,
-    this.initialSection = _i130.SettingSection.appearance,
+    this.initialSection = _i131.SettingSection.appearance,
   });
 
   final _i114.Key? key;
 
-  final _i130.SettingSection initialSection;
+  final _i131.SettingSection initialSection;
 
   @override
   String toString() {
@@ -3657,7 +3711,7 @@ class SkinningLootTemplateDetailRoute
     extends _i113.PageRouteInfo<SkinningLootTemplateDetailRouteArgs> {
   SkinningLootTemplateDetailRoute({
     _i114.Key? key,
-    _i131.SkinningLootTemplateKey? skinningLootTemplateKey,
+    _i132.SkinningLootTemplateKey? skinningLootTemplateKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          SkinningLootTemplateDetailRoute.name,
@@ -3692,7 +3746,7 @@ class SkinningLootTemplateDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i131.SkinningLootTemplateKey? skinningLootTemplateKey;
+  final _i132.SkinningLootTemplateKey? skinningLootTemplateKey;
 
   @override
   String toString() {
@@ -3733,7 +3787,7 @@ class SmartScriptDetailRoute
     extends _i113.PageRouteInfo<SmartScriptDetailRouteArgs> {
   SmartScriptDetailRoute({
     _i114.Key? key,
-    _i132.SmartScriptKey? scriptKey,
+    _i133.SmartScriptKey? scriptKey,
     int? initialEntryOrGuid,
     int? initialSourceType,
     List<_i113.PageRouteInfo>? children,
@@ -3776,7 +3830,7 @@ class SmartScriptDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i132.SmartScriptKey? scriptKey;
+  final _i133.SmartScriptKey? scriptKey;
 
   final int? initialEntryOrGuid;
 
@@ -4173,7 +4227,7 @@ class WaypointDataDetailRoute
     extends _i113.PageRouteInfo<WaypointDataDetailRouteArgs> {
   WaypointDataDetailRoute({
     _i114.Key? key,
-    _i133.WaypointDataPointKey? waypointDataPointKey,
+    _i134.WaypointDataPointKey? waypointDataPointKey,
     List<_i113.PageRouteInfo>? children,
   }) : super(
          WaypointDataDetailRoute.name,
@@ -4205,7 +4259,7 @@ class WaypointDataDetailRouteArgs {
 
   final _i114.Key? key;
 
-  final _i133.WaypointDataPointKey? waypointDataPointKey;
+  final _i134.WaypointDataPointKey? waypointDataPointKey;
 
   @override
   String toString() {

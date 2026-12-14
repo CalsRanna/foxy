@@ -10,11 +10,13 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 class AgentAssistantReply extends StatefulWidget {
   final String text;
   final bool canCopy;
+  final void Function(String url, String title)? onLinkTap;
 
   const AgentAssistantReply({
     super.key,
     required this.text,
     required this.canCopy,
+    this.onLinkTap,
   });
 
   @override
@@ -75,7 +77,7 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            FoxyMarkdown(widget.text),
+            FoxyMarkdown(widget.text, onLinkTap: widget.onLinkTap),
             if (widget.canCopy)
               Padding(
                 padding: const EdgeInsets.only(top: 2),

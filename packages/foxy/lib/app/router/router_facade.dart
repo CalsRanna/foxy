@@ -7,6 +7,7 @@ import 'package:foxy/app/router/router.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/app/router/router_node.dart';
+import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:signals/signals.dart';
 
 /// Routing facade: a simple, uniform interface over the complex routing
@@ -26,6 +27,7 @@ class RouterFacade {
 
   final _dirtyChecks = <_DirtyCheckEntry>[];
   bool _confirmingLeave = false;
+  var _agentContextLaunchToken = 0;
 
   RouterFacade({this.confirmLeave});
 
@@ -63,6 +65,18 @@ class RouterFacade {
       path.value = newNodes;
       _router?.maybePop();
     }, minDirtyDepth: topDepth);
+  }
+
+  /// Opens the Lorekeeper agent page, optionally starting a new blank session
+  /// with [recordContext] attached above the composer.
+  void navigateToAgent({AgentRecordContext? recordContext}) {
+    final route = recordContext == null
+        ? AgentRoute()
+        : AgentRoute(
+            initialRecordContext: recordContext,
+            contextLaunchToken: ++_agentContextLaunchToken,
+          );
+    _navigateToMenuNode(RouterMenu.agent.toNode().copyWith(route: route));
   }
 
   /// Jumps on breadcrumb click

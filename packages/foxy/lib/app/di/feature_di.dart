@@ -12,6 +12,7 @@ import 'package:foxy/feature/agent/tool/search_game_entities_tool.dart';
 import 'package:foxy/feature/agent/use_case/agent_chat_use_case.dart';
 import 'package:foxy/feature/agent/use_case/agent_provider_config_use_case.dart';
 import 'package:foxy/feature/agent/use_case/agent_read_only_data_source.dart';
+import 'package:foxy/feature/agent/use_case/load_record_context_summary_use_case.dart';
 import 'package:foxy/feature/agent/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/feature/agent/view_model/agent_view_model.dart';
 import 'package:foxy/feature/data_sync/repository/dbc_export_registry.dart';
@@ -55,6 +56,11 @@ abstract final class FeatureDi {
     );
     getIt.registerLazySingleton(
       () => AgentReadOnlyDataSource(getIt.get<ConfigUtil>()),
+    );
+    getIt.registerLazySingleton(
+      () => LoadRecordContextSummaryUseCase(
+        dataSource: getIt.get<AgentReadOnlyDataSource>(),
+      ),
     );
     getIt.registerLazySingleton(
       () => ImportDbcUseCase(
@@ -120,6 +126,7 @@ abstract final class FeatureDi {
     // Page-level interaction view models (factories).
     getIt.registerFactory(
       () => AgentViewModel(
+        recordSummaryLoader: getIt.get<LoadRecordContextSummaryUseCase>(),
         chatFactory:
             ({required provider, required catalog, required dataSource}) {
               final features = getIt

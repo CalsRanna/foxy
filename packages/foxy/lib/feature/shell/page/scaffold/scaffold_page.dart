@@ -5,9 +5,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/app/catalog/feature_state_view_model.dart';
 import 'package:foxy/app/catalog/foxy_shortcut.dart';
+import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
+import 'package:foxy/feature/agent/model/agent_record_context.dart';
+import 'package:foxy/feature/agent/page/ask_agent_action_button.dart';
 import 'package:foxy/feature/data_sync/page/combined_export_dialog.dart';
 import 'package:foxy/feature/data_sync/use_case/check_dbc_reminder_use_case.dart';
 import 'package:foxy/feature/data_sync/view_model/combined_export_workflow_view_model.dart';
@@ -288,28 +291,53 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     if (isNew || recordKey == null) return const [];
     if (!GetIt.instance.isRegistered<RouteResolver>()) return const [];
 
-    String? routeName;
+    RouteData? routeData;
     try {
-      routeName = RouteData.of(context).name;
+      routeData = RouteData.of(context);
     } catch (_) {
-      routeName = null;
+      routeData = null;
     }
-    if (routeName == null) return const [];
+    if (routeData == null) return const [];
 
     final resolver = GetIt.instance.get<RouteResolver>();
-    final target = resolver.targetForRouteName(routeName);
+    final target = resolver.targetForRouteName(routeData.name);
     if (target == null || target.keyColumns.isEmpty) return const [];
 
     final id = resolver.parsePrimaryId(recordKey);
-    if (id == null || id <= 0) return const [];
+    final keyValues = resolver.extractRecordKeys(
+      routeData.name,
+      routeArgs: routeData.args,
+      recordKey: recordKey,
+    );
+    final recordContext = AgentRecordContext(
+      table: target.table,
+      tableLabel: resolver.tableDisplayName(target.table),
+      recordKey: recordKey,
+      recordName: recordName,
+      keyValues: keyValues,
+    );
+
+    final showWhereUsed =
+        id != null &&
+        id > 0 &&
+        GetIt.instance.isRegistered<ReferenceGraph>() &&
+        GetIt.instance.get<ReferenceGraph>().hasIncomingReferences(
+          target.table,
+          targetColumn: target.keyColumns.first,
+        );
 
     return [
-      WhereUsedActionButton(
-        table: target.table,
-        column: target.keyColumns.first,
-        id: id,
-        recordKey: recordKey,
-        recordName: recordName,
+      if (showWhereUsed)
+        WhereUsedActionButton(
+          table: target.table,
+          column: target.keyColumns.first,
+          id: id,
+          recordKey: recordKey,
+          recordName: recordName,
+        ),
+      AskAgentActionButton(
+        recordContext: recordContext,
+        routerFacade: routerFacade,
       ),
     ];
   }

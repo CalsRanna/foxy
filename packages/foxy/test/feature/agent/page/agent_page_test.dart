@@ -4,16 +4,26 @@ import 'dart:ui' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/app/catalog/setting_section.dart';
 import 'package:foxy/app/foxy_app.dart';
+import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router.dart';
+import 'package:foxy/app/router/router.gr.dart';
+import 'package:foxy/app/router/router_facade.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/agent/model/agent_chat_session.dart';
+import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy/feature/agent/page/agent_composer.dart';
 import 'package:foxy/feature/agent/page/agent_page.dart';
+import 'package:foxy/feature/agent/page/ask_agent_action_button.dart';
 import 'package:foxy/feature/agent/storage/agent_session_store.dart';
 import 'package:foxy/feature/agent/use_case/agent_provider_config_use_case.dart';
 import 'package:foxy/feature/agent/use_case/agent_read_only_data_source.dart';
+import 'package:foxy/feature/agent/use_case/load_record_context_summary_use_case.dart';
 import 'package:foxy/feature/agent/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/feature/agent/view_model/agent_view_model.dart';
+import 'package:foxy/shared/ui/common/foxy_markdown.dart';
+import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -915,6 +925,185 @@ void main() {
     final wideComposerWidth = tester.getSize(find.byType(AgentComposer)).width;
     expect(wideComposerWidth, closeTo(840, 1));
   });
+
+  testWidgets(
+    'Clicking foxy:// entity, module, and settings links in replies routes through RouterFacade',
+    (tester) async {
+      final routerFacade = RouterFacade();
+      routerFacade.navigateToMenu(RouterMenu.agent);
+      GetIt.instance.registerSingleton<RouterFacade>(routerFacade);
+      GetIt.instance.registerSingleton<RouteResolver>(const RouteResolver());
+
+      final viewModel = _TestAgentViewModel(ConfigUtil());
+      viewModel.messages.value = [
+        AgentChatMessage(
+          role: AgentChatRole.user,
+          text: '查看雷霆之怒',
+          contextLabel: '物品模板 #19019 · 雷霆之怒',
+        ),
+        AgentChatMessage(
+          role: AgentChatRole.assistant,
+          text:
+              '[雷霆之怒 #19019](foxy://item_template/19019)\n\n'
+              '[数据工具](foxy://setting/data)\n\n'
+              '`[法术列表](foxy://spell)`',
+        ),
+      ];
+      GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
+
+      await tester.pumpWidget(const ShadApp(home: Scaffold(body: AgentPage())));
+      await tester.pumpAndSettle();
+
+      // User message displays its persisted record context label.
+      expect(find.text('物品模板 #19019 · 雷霆之怒'), findsOneWidget);
+
+      // Entity detail link pushes onto the navigation stack from Agent.
+      await tester.tap(find.text('雷霆之怒 #19019', findRichText: true));
+      await tester.pumpAndSettle();
+      expect(routerFacade.path.value.length, 3);
+      expect(
+        routerFacade.path.value.last.route,
+        ItemTemplateDetailRoute(itemTemplateKey: 19019),
+      );
+
+      // Settings section link navigates directly to that section.
+      await tester.tap(find.text('数据工具', findRichText: true));
+      await tester.pumpAndSettle();
+      expect(routerFacade.activeMenu, RouterMenu.setting);
+      expect(
+        routerFacade.path.value.last.route,
+        SettingRoute(initialSection: SettingSection.data),
+      );
+
+      // Module list link navigates to that module.
+      await tester.tap(find.text('法术列表', findRichText: true));
+      await tester.pumpAndSettle();
+      expect(routerFacade.path.value.last.menu, RouterMenu.spell);
+    },
+  );
+
+  testWidgets(
+    'AgentPage mounts and updates clearable record context chips above the composer',
+    (tester) async {
+      final viewModel = _TestAgentViewModel(ConfigUtil());
+      viewModel.activeSessionId.value = 'existing';
+      GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
+
+      const firstContext = AgentRecordContext(
+        table: 'item_template',
+        tableLabel: '物品模板',
+        recordKey: '#19019',
+        recordName: '雷霆之怒',
+        keyValues: {'entry': 19019},
+        summaryFields: {'Quality': '5', 'ItemLevel': '80'},
+      );
+      const secondContext = AgentRecordContext(
+        table: 'smart_scripts',
+        tableLabel: '内建脚本',
+        recordKey: '#10184:0',
+        keyValues: {'entryorguid': 10184, 'source_type': 0, 'id': 0, 'link': 0},
+      );
+
+      await tester.pumpWidget(
+        const ShadApp(
+          home: Scaffold(
+            body: AgentPage(
+              initialRecordContext: firstContext,
+              contextLaunchToken: 1,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(viewModel.activeSessionId.value, isNull);
+      expect(find.text('当前记录'), findsOneWidget);
+      expect(find.text('物品模板 #19019 · 雷霆之怒'), findsOneWidget);
+      expect(find.textContaining('Quality=5'), findsOneWidget);
+
+      // Context bar stretches to the exact width of the composer card.
+      final composerWidth = tester.getSize(find.byType(AgentComposer)).width;
+      final contextBarWidth = tester
+          .getSize(
+            find
+                .ancestor(
+                  of: find.text('当前记录'),
+                  matching: find.byType(Container),
+                )
+                .first,
+          )
+          .width;
+      expect(contextBarWidth, closeTo(composerWidth, 1));
+
+      // Clearing the chip removes the attached context.
+      await tester.tap(find.bySemanticsLabel('清除记录上下文'));
+      await tester.pumpAndSettle();
+      expect(viewModel.attachedContext.value, isNull);
+      expect(find.text('当前记录'), findsNothing);
+
+      // Updating AgentPage with a new launch token starts a fresh context session.
+      await tester.pumpWidget(
+        const ShadApp(
+          home: Scaffold(
+            body: AgentPage(
+              initialRecordContext: secondContext,
+              contextLaunchToken: 2,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('当前记录'), findsOneWidget);
+      expect(find.text('内建脚本 #10184:0'), findsOneWidget);
+    },
+  );
+
+  testWidgets('AskAgentActionButton opens Lorekeeper with record context', (
+    tester,
+  ) async {
+    final routerFacade = RouterFacade();
+    const recordContext = AgentRecordContext(
+      table: 'creature_template',
+      tableLabel: '生物模板',
+      recordKey: '#10184',
+      recordName: '奥妮克希亚',
+      keyValues: {'entry': 10184},
+    );
+
+    await tester.pumpWidget(
+      ShadApp(
+        home: Scaffold(
+          body: AskAgentActionButton(
+            recordContext: recordContext,
+            routerFacade: routerFacade,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('问博学者'));
+    await tester.pumpAndSettle();
+
+    expect(routerFacade.activeMenu, RouterMenu.agent);
+    final args = routerFacade.path.value.last.route.args as AgentRouteArgs;
+    expect(args.initialRecordContext, recordContext);
+  });
+
+  test('FoxyMarkdown.normalizeFoxyLinks unwraps inline backtick links but preserves fenced code blocks', () {
+    const source =
+        '查看 `[生物击杀掉落](foxy://creature_loot_template)` 和 `creature_template`。\n'
+        '```markdown\n'
+        '`[保持原样](foxy://item_template/1)`\n'
+        '```';
+    expect(
+      FoxyMarkdown.normalizeFoxyLinks(source),
+      '查看 [生物击杀掉落](foxy://creature_loot_template) 和 `creature_template`。\n'
+      '```markdown\n'
+      '`[保持原样](foxy://item_template/1)`\n'
+      '```',
+    );
+  });
 }
 
 class _PendingAgentSessionStore extends AgentSessionStore {
@@ -943,6 +1132,10 @@ class _TestAgentViewModel extends AgentViewModel {
           useCase: AgentProviderConfigUseCase(configUtil),
         ),
         dataSource: AgentReadOnlyDataSource(configUtil),
+        recordSummaryLoader: LoadRecordContextSummaryUseCase.custom(
+          getCatalog: () async => const TableCatalog([]),
+          query: (_, [_ = const []]) async => const [],
+        ),
         sessionStore: AgentSessionStore(),
       ) {
     ready.value = true;

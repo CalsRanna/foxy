@@ -4,10 +4,12 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/agent/model/agent_chat_session.dart';
+import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy/feature/agent/storage/agent_session_store.dart';
 import 'package:foxy/feature/agent/use_case/agent_chat_use_case.dart';
 import 'package:foxy/feature/agent/use_case/agent_provider_config_use_case.dart';
 import 'package:foxy/feature/agent/use_case/agent_read_only_data_source.dart';
+import 'package:foxy/feature/agent/use_case/load_record_context_summary_use_case.dart';
 import 'package:foxy/feature/agent/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/feature/agent/view_model/agent_view_model.dart';
 import 'package:foxy_agent/foxy_agent.dart';
@@ -634,6 +636,101 @@ void main() {
     expect(viewModel.provider.value, same(updated));
     expect(viewModel.sessions.value, isEmpty);
   });
+
+  test('startSessionWithContext keeps blank draft over history, loads summary, injects context once, and persists contextLabel', () async {
+    await store.createSession('old-session');
+    await store.appendMessage('old-session', AgentChatRole.user, '旧提问');
+    await store.appendItem('old-session', {'role': 'user', 'content': '旧提问'});
+
+    final firstChat = _FakeChat();
+    final secondChat = _FakeChat();
+    final summaryCompleter = Completer<List<Map<String, Object?>>>();
+    final summaryLoader = LoadRecordContextSummaryUseCase.custom(
+      getCatalog: () async => const TableCatalog([
+        TableInfo(
+          name: 'item_template',
+          database: '',
+          label: '物品模板',
+          isBaseTable: true,
+          columns: [
+            ColumnInfo(name: 'entry', label: '', type: 'int', primaryKey: true),
+            ColumnInfo(name: 'Quality', label: '', type: 'int'),
+            ColumnInfo(name: 'ItemLevel', label: '', type: 'int'),
+          ],
+        ),
+      ]),
+      query: (_, [_ = const []]) => summaryCompleter.future,
+    );
+
+    final viewModel = _buildViewModel(
+      firstChat,
+      store,
+      nextChat: secondChat,
+      recordSummaryLoader: summaryLoader,
+    );
+    addTearDown(viewModel.dispose);
+
+    const recordContext = AgentRecordContext(
+      table: 'item_template',
+      tableLabel: '物品模板',
+      recordKey: '#19019',
+      recordName: '雷霆之怒，逐风者的祝福之剑',
+      keyValues: {'entry': 19019},
+    );
+    viewModel.startSessionWithContext(recordContext);
+    await viewModel.initSignals();
+
+    // Must stay on the new blank draft instead of auto-selecting old-session.
+    expect(viewModel.activeSessionId.value, isNull);
+    expect(viewModel.attachedContext.value?.table, 'item_template');
+    expect(viewModel.attachedContext.value?.loadingSummary, isTrue);
+
+    summaryCompleter.complete([
+      {'entry': 19019, 'Quality': 5, 'ItemLevel': 80},
+    ]);
+    await pumpEventQueue();
+    expect(viewModel.attachedContext.value?.loadingSummary, isFalse);
+    expect(viewModel.attachedContext.value?.summaryFields, {
+      'Quality': '5',
+      'ItemLevel': '80',
+    });
+
+    viewModel.draftController.init('这把武器哪里掉落？');
+    await viewModel.send();
+    firstChat.controller.add(const AgentTextDeltaEvent('由任务获取。'));
+    firstChat.controller.add(const AgentCompletedEvent());
+    await firstChat.controller.close();
+    await pumpEventQueue();
+
+    // Attached chip is consumed after send; UI keeps the clean user question + contextLabel.
+    expect(viewModel.attachedContext.value, isNull);
+    final userMessage = viewModel.messages.value.first;
+    expect(userMessage.text, '这把武器哪里掉落？');
+    expect(userMessage.contextLabel, '物品模板 #19019 · 雷霆之怒，逐风者的祝福之剑');
+    // Protocol input sent to the model carries the full structured record context.
+    expect(firstChat.receivedMessages.single, contains('item_template'));
+    expect(firstChat.receivedMessages.single, contains('entry=19019'));
+    expect(firstChat.receivedMessages.single, contains('Quality=5'));
+    expect(firstChat.receivedMessages.single, contains('这把武器哪里掉落？'));
+
+    // Persisted transcript preserves contextLabel on reload.
+    final sessionId = viewModel.activeSessionId.value!;
+    final restored = (await store.load(sessionId))!;
+    expect(restored.messages.first.contextLabel, '物品模板 #19019 · 雷霆之怒，逐风者的祝福之剑');
+
+    // Follow-up turn in the same session does not re-inject the context block.
+    viewModel.draftController.init('触发特效是什么？');
+    await viewModel.send();
+    await secondChat.controller.close();
+    await pumpEventQueue();
+    expect(secondChat.receivedMessages.single, '触发特效是什么？');
+
+    // Clearing attached context works cleanly.
+    viewModel.startSessionWithContext(recordContext);
+    expect(viewModel.attachedContext.value, isNotNull);
+    viewModel.clearRecordContext();
+    expect(viewModel.attachedContext.value, isNull);
+  });
 }
 
 const _testProvider = AgentProviderConfig(
@@ -649,6 +746,7 @@ AgentViewModel _buildViewModel(
   AgentProviderStateViewModel? providerState,
   AgentTitleGenerator? titleGenerator,
   _FakeDataSource? dataSource,
+  LoadRecordContextSummaryUseCase? recordSummaryLoader,
   DateTime Function()? now,
 }) {
   final chats = [chat, ?nextChat].iterator;
@@ -659,6 +757,7 @@ AgentViewModel _buildViewModel(
           useCase: AgentProviderConfigUseCase(_MemoryConfigUtil()),
         ),
     dataSource: dataSource ?? _FakeDataSource(),
+    recordSummaryLoader: recordSummaryLoader,
     chatFactory:
         ({
           required AgentProviderConfig provider,
@@ -703,6 +802,7 @@ final class _CatalogDriver extends Fake implements DatabaseDriver {
 
 final class _FakeChat extends AgentChatUseCase {
   final controller = StreamController<AgentEvent>();
+  final receivedMessages = <String>[];
   var closeCount = 0;
 
   _FakeChat()
@@ -717,6 +817,7 @@ final class _FakeChat extends AgentChatUseCase {
 
   @override
   Stream<AgentEvent> run(AgentSession session, String message) {
+    receivedMessages.add(message);
     session.addUserMessage(message);
     return controller.stream;
   }

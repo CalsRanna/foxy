@@ -3,10 +3,12 @@ import 'dart:convert';
 
 import 'package:collection/collection.dart';
 import 'package:foxy/feature/agent/model/agent_chat_session.dart';
+import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy/feature/agent/storage/agent_session_store.dart';
 import 'package:foxy/feature/agent/use_case/agent_chat_use_case.dart';
 import 'package:foxy/feature/agent/use_case/agent_read_only_data_source.dart';
 import 'package:foxy/feature/agent/use_case/agent_session_title_generator.dart';
+import 'package:foxy/feature/agent/use_case/load_record_context_summary_use_case.dart';
 import 'package:foxy/feature/agent/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_agent/foxy_agent.dart';
@@ -35,10 +37,13 @@ typedef AgentTitleGenerator = Future<String?> Function(
 /// lightweight metadata and content loads lazily when a session is selected.
 class AgentViewModel with FieldControllerMixin {
   static const _defaultTitle = '新会话';
+  static const _summaryWaitTimeout = Duration(milliseconds: 1500);
 
   final AgentProviderStateViewModel _providerState;
 
   final AgentReadOnlyDataSource _dataSource;
+
+  final LoadRecordContextSummaryUseCase _recordSummaryLoader;
 
   final AgentChatFactory _chatFactory;
 
@@ -54,6 +59,8 @@ class AgentViewModel with FieldControllerMixin {
 
   final messages = signal<List<AgentChatMessage>>([]);
 
+  final attachedContext = signal<AgentRecordContext?>(null);
+
   late final running = computed(() => _activeRun != null);
 
   final ready = signal(false);
@@ -62,16 +69,20 @@ class AgentViewModel with FieldControllerMixin {
 
   final Map<String, AgentChatSession> _loaded = {};
   final Map<String?, String> _drafts = {};
+  final Map<String?, AgentRecordContext> _attachedContexts = {};
 
   final _runs = signal<Map<String, _AgentRun>>(const {});
 
   var _selectionToken = 0;
+  var _summaryRequestToken = 0;
+  Future<Map<String, String>>? _pendingSummaryFuture;
 
   var _initialized = false;
 
   AgentViewModel({
     AgentProviderStateViewModel? providerState,
     AgentReadOnlyDataSource? dataSource,
+    LoadRecordContextSummaryUseCase? recordSummaryLoader,
     AgentChatFactory? chatFactory,
     this._titleGenerator = AgentSessionTitleGenerator.generate,
     AgentSessionStore? sessionStore,
@@ -80,6 +91,12 @@ class AgentViewModel with FieldControllerMixin {
            providerState ?? GetIt.instance.get<AgentProviderStateViewModel>(),
        _dataSource =
            dataSource ?? GetIt.instance.get<AgentReadOnlyDataSource>(),
+       _recordSummaryLoader =
+           recordSummaryLoader ??
+           LoadRecordContextSummaryUseCase(
+             dataSource:
+                 dataSource ?? GetIt.instance.get<AgentReadOnlyDataSource>(),
+           ),
        _chatFactory = chatFactory ?? _createChat,
        _sessionStore = sessionStore ?? GetIt.instance.get<AgentSessionStore>(),
        _now = now ?? DateTime.now;
@@ -102,6 +119,13 @@ class AgentViewModel with FieldControllerMixin {
 
   _AgentRun? get _activeRun => _runs.value[activeSessionId.value];
 
+  void clearRecordContext() {
+    _summaryRequestToken++;
+    _pendingSummaryFuture = null;
+    _attachedContexts.remove(activeSessionId.value);
+    attachedContext.value = null;
+  }
+
   Future<void> deleteSession(String id) async {
     if (_runs.value.containsKey(id)) return;
     _loaded.remove(id);
@@ -116,10 +140,13 @@ class AgentViewModel with FieldControllerMixin {
       }
     }
     _drafts.remove(id);
+    _attachedContexts.remove(id);
   }
 
   void dispose() {
     _selectionToken++;
+    _summaryRequestToken++;
+    _pendingSummaryFuture = null;
     final runs = _runs.value.values;
     _runs.value = const {};
     runs.forEach(_closeRun);
@@ -141,7 +168,9 @@ class AgentViewModel with FieldControllerMixin {
       LoggerUtil.instance.e('list agent sessions failed: $error');
     }
     final latest = sessions.value.firstOrNull;
-    if (latest != null && selectionToken == _selectionToken) {
+    if (latest != null &&
+        selectionToken == _selectionToken &&
+        attachedContext.value == null) {
       await selectSession(latest.id);
     }
     ready.value = true;
@@ -177,14 +206,32 @@ class AgentViewModel with FieldControllerMixin {
     final config = provider.value;
     final text = draftController.collect().trim();
     if (config == null || text.isEmpty) return;
+
+    final recordContext = attachedContext.value;
+    final pendingSummary = recordContext != null && recordContext.loadingSummary
+        ? _pendingSummaryFuture
+        : null;
+    if (recordContext != null) {
+      _summaryRequestToken++;
+      _pendingSummaryFuture = null;
+      _attachedContexts.remove(activeSessionId.value);
+      _attachedContexts.remove(null);
+      attachedContext.value = null;
+    }
+
     final session = activeSession ?? _createSession();
     draftController.init('');
     final firstMessage = session.messages.isEmpty;
     if (firstMessage) {
       session.title = AgentChatSession.titleFrom(text);
     }
+    final contextLabel = recordContext?.displayLabel;
     session.messages.add(
-      AgentChatMessage(role: AgentChatRole.user, text: text),
+      AgentChatMessage(
+        role: AgentChatRole.user,
+        text: text,
+        contextLabel: contextLabel,
+      ),
     );
     final run = _AgentRun(session);
     run.assistant = _appendAssistant(run);
@@ -192,10 +239,33 @@ class AgentViewModel with FieldControllerMixin {
     _runs.value = {..._runs.value, session.id: run};
     _touch(session);
     unawaited(
-      _sessionStore.appendMessage(session.id, AgentChatRole.user, text),
+      _sessionStore.appendMessage(
+        session.id,
+        AgentChatRole.user,
+        text,
+        contextLabel: contextLabel,
+      ),
     );
-    if (firstMessage) unawaited(_nameSession(session, config, text));
+    final titleSource = recordContext == null
+        ? text
+        : '${recordContext.displayLabel}：$text';
+    if (firstMessage) unawaited(_nameSession(session, config, titleSource));
+
+    var promptForModel = recordContext == null
+        ? text
+        : recordContext.buildPrompt(text);
     try {
+      if (recordContext != null && pendingSummary != null) {
+        final summary = await pendingSummary
+            .timeout(_summaryWaitTimeout, onTimeout: () => const {})
+            .catchError((Object _) => const <String, String>{});
+        if (!_isCurrentRun(run)) return;
+        if (summary.isNotEmpty) {
+          promptForModel = recordContext
+              .copyWith(summaryFields: summary, loadingSummary: false)
+              .buildPrompt(text);
+        }
+      }
       final catalog = await _dataSource.getCatalog();
       if (!_isCurrentRun(run)) return;
       final chat = _chatFactory(
@@ -205,7 +275,7 @@ class AgentViewModel with FieldControllerMixin {
       );
       run.chat = chat;
       run.subscription = chat
-          .run(session.session, text)
+          .run(session.session, promptForModel)
           .listen(
             (event) => _handleEvent(event, run),
             onError: (Object error) {
@@ -222,13 +292,34 @@ class AgentViewModel with FieldControllerMixin {
       if (!_isCurrentRun(run)) return;
       // Startup can fail before the chat adds the user message to its input.
       if (session.session.items.length == run.persistedItemCount) {
-        session.session.addUserMessage(text);
+        session.session.addUserMessage(promptForModel);
       }
       _handleEvent(AgentFailedEvent(FoxyExceptions.message(error)), run);
     }
   }
 
   void startNewSession() => _activateSession(null);
+
+  /// Starts a fresh blank session and attaches [context] above the composer,
+  /// loading its key-field summary in the background.
+  void startSessionWithContext(AgentRecordContext context) {
+    _activateSession(null);
+    draftController.init('');
+    _drafts.remove(null);
+    final shouldLoadSummary =
+        context.keyValues.isNotEmpty && context.summaryFields.isEmpty;
+    final initial = shouldLoadSummary
+        ? context.copyWith(loadingSummary: true)
+        : context;
+    _attachedContexts[null] = initial;
+    attachedContext.value = initial;
+    final token = ++_summaryRequestToken;
+    if (!shouldLoadSummary) {
+      _pendingSummaryFuture = null;
+      return;
+    }
+    _pendingSummaryFuture = _loadContextSummary(context, token);
+  }
 
   void stop() {
     final run = _activeRun;
@@ -244,6 +335,7 @@ class AgentViewModel with FieldControllerMixin {
       draftController.init(_drafts[nextId] ?? '');
     }
     activeSessionId.value = nextId;
+    attachedContext.value = _attachedContexts[nextId];
     messages.value = session == null ? const [] : List.of(session.messages);
   }
 
@@ -399,6 +491,34 @@ class AgentViewModel with FieldControllerMixin {
 
   bool _isCurrentRun(_AgentRun run) =>
       identical(_runs.value[run.session.id], run);
+
+  Future<Map<String, String>> _loadContextSummary(
+    AgentRecordContext context,
+    int token,
+  ) async {
+    var summary = const <String, String>{};
+    try {
+      summary = await _recordSummaryLoader.execute(context);
+    } catch (error) {
+      LoggerUtil.instance.w('load agent record context summary failed: $error');
+    }
+    if (token == _summaryRequestToken) {
+      final current = _attachedContexts[null];
+      if (current != null &&
+          current.table == context.table &&
+          current.recordKey == context.recordKey) {
+        final updated = current.copyWith(
+          summaryFields: summary,
+          loadingSummary: false,
+        );
+        _attachedContexts[null] = updated;
+        if (activeSessionId.value == null) {
+          attachedContext.value = updated;
+        }
+      }
+    }
+    return summary;
+  }
 
   Future<void> _nameSession(
     AgentChatSession session,

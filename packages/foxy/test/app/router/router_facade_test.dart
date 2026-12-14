@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
+import 'package:foxy/feature/agent/model/agent_record_context.dart';
 
 void main() {
   group('RouterFacade stacked detail leave guard', () {
@@ -117,6 +118,56 @@ void main() {
       await Future<void>.delayed(Duration.zero);
       expect(confirmCalls, 2);
       expect(facade.path.value.length, 3);
+    });
+
+    test('navigateToAgent attaches context with unique launch tokens and respects leave guard', () async {
+      var confirmCalls = 0;
+      var allowLeave = false;
+      final facade = RouterFacade(
+        confirmLeave: () async {
+          confirmCalls++;
+          return allowLeave;
+        },
+      );
+      const contextA = AgentRecordContext(
+        table: 'item_template',
+        tableLabel: '物品模板',
+        recordKey: '#19019',
+        recordName: '雷霆之怒',
+        keyValues: {'entry': 19019},
+      );
+
+      facade.navigateToMenu(RouterMenu.itemTemplate);
+      facade.navigateToDetail(
+        route: ItemTemplateDetailRoute(itemTemplateKey: 19019),
+        parentMenu: RouterMenu.itemTemplate,
+      );
+      final disposeDirty = facade.registerDirtyCheck(() => true);
+
+      // Blocked while dirty and leave is denied.
+      facade.navigateToAgent(recordContext: contextA);
+      await Future<void>.delayed(Duration.zero);
+      expect(confirmCalls, 1);
+      expect(facade.activeMenu, RouterMenu.itemTemplate);
+
+      // Allowed when confirmed.
+      allowLeave = true;
+      facade.navigateToAgent(recordContext: contextA);
+      await Future<void>.delayed(Duration.zero);
+      disposeDirty();
+      expect(confirmCalls, 2);
+      expect(facade.activeMenu, RouterMenu.agent);
+      final firstArgs = facade.path.value.last.route.args as AgentRouteArgs;
+      expect(firstArgs.initialRecordContext, contextA);
+      expect(firstArgs.contextLaunchToken, greaterThan(0));
+
+      // Subsequent launch increments the token so an already-mounted AgentPage reacts.
+      facade.navigateToAgent(recordContext: contextA);
+      final secondArgs = facade.path.value.last.route.args as AgentRouteArgs;
+      expect(
+        secondArgs.contextLaunchToken,
+        greaterThan(firstArgs.contextLaunchToken),
+      );
     });
   });
 }

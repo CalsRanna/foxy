@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/foxy_feature_catalog.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
+import 'package:foxy/app/catalog/setting_section.dart';
 import 'package:foxy/app/di/shared_di.dart';
 import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router.gr.dart';
@@ -501,6 +502,158 @@ void main() {
 
       expect(registeredResolver.supportsDetailRoute('item_template'), isTrue);
       expect(registeredGraph.hasIncomingReferences('item_template'), isTrue);
+    });
+  });
+
+  group('RouteResolver foxy:// link resolution & record key extraction', () {
+    test('resolves single-key, composite-key, list, and settings links', () {
+      final item = resolver.resolveLink('foxy://item_template/19019');
+      expect(item, isNotNull);
+      expect(item!.isDetailRoute, isTrue);
+      expect(item.menu, RouterMenu.itemTemplate);
+      expect(item.route, ItemTemplateDetailRoute(itemTemplateKey: 19019));
+
+      final spell = resolver.resolveLink('foxy://foxy.dbc_spell/116');
+      expect(spell, isNotNull);
+      expect(spell!.isDetailRoute, isTrue);
+      expect(spell.menu, RouterMenu.spell);
+      expect(spell.route, SpellDetailRoute(spellKey: 116));
+
+      final shortDbcSpell = resolver.resolveLink('foxy://dbc_spell/#116');
+      expect(shortDbcSpell?.route, SpellDetailRoute(spellKey: 116));
+
+      final wrappedEntity = resolver.resolveLink(
+        'foxy://entity/creature_template/10184',
+      );
+      expect(wrappedEntity, isNotNull);
+      expect(wrappedEntity!.isDetailRoute, isTrue);
+      expect(
+        wrappedEntity.route,
+        CreatureTemplateDetailRoute(creatureTemplateKey: 10184),
+      );
+
+      final smartScript = resolver.resolveLink(
+        'foxy://smart_scripts?entryorguid=-10184&source_type=0&id=1&link=0',
+      );
+      expect(smartScript, isNotNull);
+      expect(smartScript!.isDetailRoute, isTrue);
+      expect(smartScript.menu, RouterMenu.smartScript);
+      expect(
+        smartScript.route,
+        SmartScriptDetailRoute(
+          scriptKey: const SmartScriptKey(
+            entryOrGuid: -10184,
+            sourceType: 0,
+            id: 1,
+            link: 0,
+          ),
+        ),
+      );
+
+      final colonGossip = resolver.resolveLink('foxy://gossip_menu/21:31');
+      expect(colonGossip, isNotNull);
+      expect(colonGossip!.isDetailRoute, isTrue);
+      expect(
+        colonGossip.route,
+        GossipMenuDetailRoute(
+          gossipMenuKey: const GossipMenuKey(menuId: 21, textId: 31),
+        ),
+      );
+
+      final listByTable = resolver.resolveLink('foxy://item_template');
+      expect(listByTable, isNotNull);
+      expect(listByTable!.isDetailRoute, isFalse);
+      expect(listByTable.menu, RouterMenu.itemTemplate);
+
+      final listByMenu = resolver.resolveLink('foxy://menu/spell');
+      expect(listByMenu, isNotNull);
+      expect(listByMenu!.isDetailRoute, isFalse);
+      expect(listByMenu.menu, RouterMenu.spell);
+
+      final settingRoot = resolver.resolveLink('foxy://setting');
+      expect(settingRoot, isNotNull);
+      expect(settingRoot!.isDetailRoute, isFalse);
+      expect(settingRoot.menu, RouterMenu.setting);
+
+      final settingData = resolver.resolveLink('foxy://setting/data');
+      expect(settingData, isNotNull);
+      expect(settingData!.isDetailRoute, isFalse);
+      expect(settingData.menu, RouterMenu.setting);
+      expect(
+        settingData.route,
+        SettingRoute(initialSection: SettingSection.data),
+      );
+
+      expect(resolver.resolveLink('https://example.com/item/1'), isNull);
+      expect(resolver.resolveLink('foxy://unknown_table/1'), isNull);
+      expect(resolver.resolveLink('foxy://setting/nonexistent'), isNull);
+    });
+
+    test('extracts single and composite primary keys for detail routes', () {
+      expect(
+        resolver.extractRecordKeys(
+          ItemTemplateDetailRoute.name,
+          recordKey: '#19019',
+        ),
+        {'entry': 19019},
+      );
+
+      expect(
+        resolver.extractRecordKeys(
+          GossipMenuDetailRoute.name,
+          recordKey: '#21:31',
+        ),
+        {'MenuID': 21, 'TextID': 31},
+      );
+
+      expect(
+        resolver.extractRecordKeys(
+          SmartScriptDetailRoute.name,
+          routeArgs: const SmartScriptDetailRouteArgs(
+            scriptKey: SmartScriptKey(
+              entryOrGuid: -10184,
+              sourceType: 0,
+              id: 2,
+              link: 1,
+            ),
+          ),
+          recordKey: '#-10184:2',
+        ),
+        {'entryorguid': -10184, 'source_type': 0, 'id': 2, 'link': 1},
+      );
+
+      expect(
+        resolver.extractRecordKeys(
+          ConditionDetailRoute.name,
+          routeArgs: const ConditionDetailRouteArgs(
+            conditionKey: ConditionKey(
+              sourceTypeOrReferenceId: 17,
+              sourceGroup: 0,
+              sourceEntry: 116,
+              sourceId: 0,
+              elseGroup: 0,
+              conditionTypeOrReference: 1,
+              conditionTarget: 0,
+              conditionValue1: 10,
+              conditionValue2: 0,
+              conditionValue3: 0,
+            ),
+          ),
+          recordKey: '#17:116',
+        ),
+        {
+          'SourceTypeOrReferenceId': 17,
+          'SourceGroup': 0,
+          'SourceEntry': 116,
+          'SourceId': 0,
+          'ElseGroup': 0,
+          'ConditionTypeOrReference': 1,
+          'ConditionTarget': 0,
+          'ConditionValue1': 10,
+          'ConditionValue2': 0,
+          'ConditionValue3': 0,
+        },
+      );
     });
   });
 }

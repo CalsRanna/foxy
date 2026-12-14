@@ -11,10 +11,24 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// Renders themed Markdown content with selectable text and copyable code
 /// blocks.
 class FoxyMarkdown extends StatelessWidget {
+  static final _fencedCodeBlock = RegExp(
+    r'(```[\s\S]*?```|~~~[\s\S]*?~~~)',
+    multiLine: true,
+  );
+  static final _backtickWrappedFoxyLink = RegExp(
+    r'(`{1,2})\s*(\[[^\]]+\]\(foxy://[^)\s]+\))\s*\1',
+  );
+
   final String text;
   final bool muted;
+  final void Function(String url, String title)? onLinkTap;
 
-  const FoxyMarkdown(this.text, {super.key, this.muted = false});
+  const FoxyMarkdown(
+    this.text, {
+    super.key,
+    this.muted = false,
+    this.onLinkTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +71,12 @@ class FoxyMarkdown extends StatelessWidget {
           heading: const HeadingStyle(
             padding: EdgeInsets.symmetric(vertical: 2),
           ),
-          link: const LinkStyle(decoration: TextDecoration.underline),
+          // Avoid TextDecoration.underline because mixed CJK + ASCII runs paint
+          // underlines at mismatched font baselines on desktop platforms.
+          link: const LinkStyle(
+            decoration: TextDecoration.none,
+            fontWeight: FontWeight.w500,
+          ),
           inlineCode: InlineCodeStyle(
             color: foreground,
             backgroundColor: colors.muted,
@@ -94,8 +113,9 @@ class FoxyMarkdown extends StatelessWidget {
       ),
       child: SelectionArea(
         child: GptMarkdown(
-          text,
+          normalizeFoxyLinks(text),
           style: body,
+          onLinkTap: onLinkTap,
           codeBuilder: (_, language, code, _) => _FoxyMarkdownCodeBlock(
             language: language,
             code: code,
@@ -105,6 +125,30 @@ class FoxyMarkdown extends StatelessWidget {
       ),
     );
   }
+
+  /// Unwraps `foxy://` Markdown links that an LLM accidentally wrapped in
+  /// inline code backticks, while preserving fenced code blocks verbatim.
+  static String normalizeFoxyLinks(String source) {
+    if (!source.contains('foxy://') || !source.contains('`')) return source;
+    final buffer = StringBuffer();
+    var cursor = 0;
+    for (final match in _fencedCodeBlock.allMatches(source)) {
+      if (match.start > cursor) {
+        buffer.write(
+          _unwrapInlineFoxyLinks(source.substring(cursor, match.start)),
+        );
+      }
+      buffer.write(match.group(0));
+      cursor = match.end;
+    }
+    if (cursor < source.length) {
+      buffer.write(_unwrapInlineFoxyLinks(source.substring(cursor)));
+    }
+    return buffer.toString();
+  }
+
+  static String _unwrapInlineFoxyLinks(String segment) => segment
+      .replaceAllMapped(_backtickWrappedFoxyLink, (match) => match.group(2)!);
 }
 
 class _FoxyMarkdownCodeBlock extends StatefulWidget {

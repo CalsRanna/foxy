@@ -75,7 +75,7 @@ enum RouterMenu {
   PageRouteInfo get route {
     return switch (this) {
       RouterMenu.dashboard => const DashboardRoute(),
-      RouterMenu.agent => const AgentRoute(),
+      RouterMenu.agent => AgentRoute(),
       RouterMenu.creatureTemplate => const CreatureTemplateListRoute(),
       RouterMenu.itemTemplate => const ItemTemplateListRoute(),
       RouterMenu.questTemplate => const QuestTemplateListRoute(),

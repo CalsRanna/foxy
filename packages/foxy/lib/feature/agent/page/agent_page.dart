@@ -3,10 +3,15 @@ import 'dart:math' as math;
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/feature_state_view_model.dart';
 import 'package:foxy/app/catalog/foxy_shortcut.dart';
 import 'package:foxy/app/catalog/setting_section.dart';
+import 'package:foxy/app/router/route_resolver.dart';
+import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/agent/model/agent_chat_session.dart';
+import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy/feature/agent/page/agent_composer.dart';
 import 'package:foxy/feature/agent/page/agent_message_widgets.dart';
 import 'package:foxy/feature/agent/view_model/agent_view_model.dart';
@@ -17,10 +22,18 @@ import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals_flutter/signals_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 @RoutePage()
 class AgentPage extends StatefulWidget {
-  const AgentPage({super.key});
+  final AgentRecordContext? initialRecordContext;
+  final int contextLaunchToken;
+
+  const AgentPage({
+    super.key,
+    this.initialRecordContext,
+    this.contextLaunchToken = 0,
+  });
 
   @override
   State<AgentPage> createState() => _AgentPageState();
@@ -52,6 +65,7 @@ class _AgentPageState extends State<AgentPage> {
   var _programmaticScroll = false;
   var _newSessionHovered = false;
   String? _hoveredSessionId;
+  int? _handledLaunchToken;
 
   bool get _isMac => Theme.of(context).platform == TargetPlatform.macOS;
 
@@ -81,6 +95,15 @@ class _AgentPageState extends State<AgentPage> {
   }
 
   @override
+  void didUpdateWidget(covariant AgentPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialRecordContext != null &&
+        widget.contextLaunchToken != _handledLaunchToken) {
+      _applyInitialRecordContextIfNeeded();
+    }
+  }
+
+  @override
   void dispose() {
     _messageSubscription?.call();
     _followingBottom.dispose();
@@ -94,6 +117,7 @@ class _AgentPageState extends State<AgentPage> {
   @override
   void initState() {
     super.initState();
+    _applyInitialRecordContextIfNeeded();
     unawaited(viewModel.initSignals());
     _messageSubscription = effect(() {
       final ready = viewModel.ready.value;
@@ -115,6 +139,17 @@ class _AgentPageState extends State<AgentPage> {
     });
   }
 
+  void _applyInitialRecordContextIfNeeded() {
+    final recordContext = widget.initialRecordContext;
+    if (recordContext == null) return;
+    if (_handledLaunchToken == widget.contextLaunchToken) return;
+    _handledLaunchToken = widget.contextLaunchToken;
+    viewModel.startSessionWithContext(recordContext);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _composerFocus.requestFocus();
+    });
+  }
+
   Widget _buildComposer() {
     return SignalBuilder(
       builder: (_) {
@@ -126,6 +161,8 @@ class _AgentPageState extends State<AgentPage> {
           configured: provider != null,
           ready: viewModel.ready.value,
           modelName: provider?.model,
+          recordContext: viewModel.attachedContext.value,
+          onClearRecordContext: viewModel.clearRecordContext,
           onSend: () {
             _followBottom();
             unawaited(viewModel.send());
@@ -274,6 +311,7 @@ class _AgentPageState extends State<AgentPage> {
     final isDark = theme.brightness == Brightness.dark;
     switch (message.role) {
       case AgentChatRole.user:
+        final contextLabel = message.contextLabel;
         return Align(
           alignment: Alignment.centerRight,
           child: ConstrainedBox(
@@ -288,13 +326,44 @@ class _AgentPageState extends State<AgentPage> {
                 ),
                 borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
               ),
-              child: SelectableText(
-                message.text,
-                style: theme.textTheme.p.copyWith(
-                  fontSize: FoxyTheme.fontSizeBody,
-                  height: 1.5,
-                  color: colors.foreground,
-                ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: FoxyTheme.spacingXs,
+                children: [
+                  if (contextLabel != null)
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: FoxyTheme.spacingXs,
+                      children: [
+                        Icon(
+                          LucideIcons.database,
+                          size: FoxyTheme.iconSizeSm,
+                          color: colors.primary,
+                        ),
+                        Flexible(
+                          child: Text(
+                            contextLabel,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.muted.copyWith(
+                              fontSize: FoxyTheme.fontSizeSmall,
+                              color: colors.primary,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  SelectableText(
+                    message.text,
+                    style: theme.textTheme.p.copyWith(
+                      fontSize: FoxyTheme.fontSizeBody,
+                      height: 1.5,
+                      color: colors.foreground,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -308,9 +377,14 @@ class _AgentPageState extends State<AgentPage> {
           key: ValueKey(('assistant', message)),
           text: text,
           canCopy: canCopy,
+          onLinkTap: _handleMarkdownLinkTap,
         );
       case AgentChatRole.reasoning:
-        return FoxyMarkdown(message.text, muted: true);
+        return FoxyMarkdown(
+          message.text,
+          muted: true,
+          onLinkTap: _handleMarkdownLinkTap,
+        );
       case AgentChatRole.error:
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
@@ -834,9 +908,72 @@ class _AgentPageState extends State<AgentPage> {
     _scrollToBottom();
   }
 
+  void _handleMarkdownLinkTap(String url, String title) {
+    final trimmed = url.trim();
+    if (trimmed.isEmpty) return;
+    final uri = Uri.tryParse(trimmed);
+    if (uri == null) return;
+
+    final scheme = uri.scheme.toLowerCase();
+    if (scheme == 'foxy') {
+      final resolver = GetIt.instance.isRegistered<RouteResolver>()
+          ? GetIt.instance.get<RouteResolver>()
+          : const RouteResolver();
+      final resolved = resolver.resolveLink(trimmed);
+      if (resolved == null) {
+        final label = title.trim().isEmpty ? trimmed : title.trim();
+        DialogUtil.instance.error('未找到对应的 Foxy 页面：$label');
+        return;
+      }
+      if (!GetIt.instance.isRegistered<RouterFacade>()) return;
+      final router = GetIt.instance.get<RouterFacade>();
+      if (resolved.isDetailRoute) {
+        router.pushDetail(route: resolved.route, menu: resolved.menu);
+        return;
+      }
+      if (resolved.menu == RouterMenu.setting) {
+        final args = resolved.route.args;
+        if (args is SettingRouteArgs) {
+          router.navigateToSettings(args.initialSection);
+        } else {
+          router.navigateToMenu(RouterMenu.setting);
+        }
+        return;
+      }
+      final parentMenu = _parentMenuFor(resolved.menu);
+      router.navigateToMenu(resolved.menu, parentMenu: parentMenu);
+      return;
+    }
+
+    if (scheme == 'http' || scheme == 'https') {
+      unawaited(_openExternalLink(uri));
+    }
+  }
+
   bool _isStep(AgentChatMessage message) =>
       message.role == AgentChatRole.reasoning ||
       message.role == AgentChatRole.tool;
+
+  Future<void> _openExternalLink(Uri uri) async {
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      if (mounted) DialogUtil.instance.error('无法打开链接：$uri');
+    }
+  }
+
+  RouterMenu? _parentMenuFor(RouterMenu menu) {
+    if (RouterMenu.sidebarMenus(const []).contains(menu)) return null;
+    if (!GetIt.instance.isRegistered<FeatureStateViewModel>()) {
+      return RouterMenu.more;
+    }
+    final pinned = GetIt.instance
+        .get<FeatureStateViewModel>()
+        .pinnedFeatures
+        .value
+        .any((feature) => feature.routerMenu == menu.name);
+    return pinned ? null : RouterMenu.more;
+  }
 
   void _scrollToBottom() {
     if (!_followingBottom.value || _scrollScheduled) return;

@@ -10,12 +10,21 @@ class AgentChatMessage {
   /// Elapsed milliseconds for a completed reasoning segment, if recorded.
   int? durationMs;
 
-  AgentChatMessage({required this.role, required this.text, this.durationMs});
+  /// Optional label of the detail-page record context attached to a user turn.
+  final String? contextLabel;
+
+  AgentChatMessage({
+    required this.role,
+    required this.text,
+    this.durationMs,
+    this.contextLabel,
+  });
 
   factory AgentChatMessage.fromJson(Map<String, Object?> json) {
     final roleName = json['role'];
     final text = json['text'];
     final rawDuration = json['durationMs'];
+    final rawContextLabel = json['contextLabel'];
     return AgentChatMessage(
       role: AgentChatRole.values.firstWhere(
         (role) => role.name == roleName,
@@ -23,6 +32,9 @@ class AgentChatMessage {
       ),
       text: text is String ? text : '',
       durationMs: rawDuration is int && rawDuration >= 0 ? rawDuration : null,
+      contextLabel: rawContextLabel is String && rawContextLabel.isNotEmpty
+          ? rawContextLabel
+          : null,
     );
   }
 
@@ -30,6 +42,7 @@ class AgentChatMessage {
     'role': role.name,
     'text': text,
     'durationMs': ?durationMs,
+    'contextLabel': ?contextLabel,
   };
 }
 

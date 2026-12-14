@@ -1,7 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
+import 'package:foxy/app/catalog/setting_section.dart';
 import 'package:foxy/app/catalog/table_display_names.dart';
 import 'package:foxy/app/router/route_resolver.routes.g.dart';
+import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_menu.dart';
 
 /// Result of resolving a physical table (and optional key values) to a Foxy
@@ -84,7 +86,69 @@ final class RouteResolver {
     for (final menu in RouterMenu.values) menu.name.toLowerCase(): menu,
   };
 
+  static final _settingSectionsByLowerName = <String, SettingSection>{
+    for (final section in SettingSection.values)
+      section.name.toLowerCase(): section,
+  };
+
   const RouteResolver();
+
+  /// Extracts primary-key column values for a detail route from its AutoRoute
+  /// [routeArgs] or formatted [recordKey] (e.g. `#19019`, `#21:31`).
+  Map<String, Object?> extractRecordKeys(
+    String routeName, {
+    Object? routeArgs,
+    String? recordKey,
+  }) {
+    if (routeArgs is SmartScriptDetailRouteArgs &&
+        routeArgs.scriptKey != null) {
+      final key = routeArgs.scriptKey!;
+      return {
+        'entryorguid': key.entryOrGuid,
+        'source_type': key.sourceType,
+        'id': key.id,
+        'link': key.link,
+      };
+    }
+    if (routeArgs is ConditionDetailRouteArgs &&
+        routeArgs.conditionKey != null) {
+      final key = routeArgs.conditionKey!;
+      return {
+        'SourceTypeOrReferenceId': key.sourceTypeOrReferenceId,
+        'SourceGroup': key.sourceGroup,
+        'SourceEntry': key.sourceEntry,
+        'SourceId': key.sourceId,
+        'ElseGroup': key.elseGroup,
+        'ConditionTypeOrReference': key.conditionTypeOrReference,
+        'ConditionTarget': key.conditionTarget,
+        'ConditionValue1': key.conditionValue1,
+        'ConditionValue2': key.conditionValue2,
+        'ConditionValue3': key.conditionValue3,
+      };
+    }
+
+    final target = targetForRouteName(routeName);
+    if (target == null || target.keyColumns.isEmpty) return const {};
+
+    final segments = _parseKeySegments(recordKey);
+    if (segments.isEmpty) return const {};
+    if (segments.length == target.keyColumns.length) {
+      return {
+        for (var i = 0; i < target.keyColumns.length; i++)
+          target.keyColumns[i]: segments[i],
+      };
+    }
+    if (routeName == SmartScriptDetailRoute.name && segments.length >= 2) {
+      return {'entryorguid': segments[0], 'id': segments[1]};
+    }
+    if (routeName == ConditionDetailRoute.name && segments.length >= 2) {
+      return {
+        'SourceTypeOrReferenceId': segments[0],
+        'SourceEntry': segments[1],
+      };
+    }
+    return {target.keyColumns.first: segments.first};
+  }
 
   /// Extracts the leading integer identifier from a formatted detail-page
   /// [recordKey] (e.g. `#19019` → `19019`, `#21:31` → `21`).
@@ -243,6 +307,97 @@ final class RouteResolver {
     return null;
   }
 
+  /// Resolves an internal `foxy://` link into a concrete Foxy route.
+  ///
+  /// Supported forms:
+  /// - Single-key detail: `foxy://item_template/19019`, `foxy://foxy.dbc_spell/116`
+  /// - Composite-key detail: `foxy://smart_scripts?entryorguid=10184&source_type=0&id=0&link=0`
+  ///   or colon-separated segments `foxy://gossip_menu/100:200`
+  /// - Module/list page: `foxy://item_template`, `foxy://menu/itemTemplate`
+  /// - Settings section: `foxy://setting`, `foxy://setting/data`
+  ///
+  /// Returns `null` for non-`foxy://` URLs or unrecognized targets.
+  ResolvedRoute? resolveLink(String rawUrl) {
+    final uri = Uri.tryParse(rawUrl.trim());
+    if (uri == null || uri.scheme.toLowerCase() != 'foxy') return null;
+
+    var host = Uri.decodeComponent(uri.host).trim();
+    var segments = [
+      for (final segment in uri.pathSegments)
+        if (segment.trim().isNotEmpty) Uri.decodeComponent(segment).trim(),
+    ];
+    if (segments.isEmpty && uri.fragment.trim().isNotEmpty) {
+      segments = [Uri.decodeComponent(uri.fragment).trim()];
+    }
+    if (host.isEmpty && segments.isNotEmpty) {
+      host = segments.first;
+      segments = segments.sublist(1);
+    }
+    if (host.isEmpty) return null;
+
+    final lowerHost = host.toLowerCase();
+    if (lowerHost == 'setting' || lowerHost == 'settings') {
+      if (segments.isEmpty) {
+        return ResolvedRoute(
+          route: SettingRoute(),
+          menu: RouterMenu.setting,
+          table: 'setting',
+          tableLabel: RouterMenu.setting.label,
+          isDetailRoute: false,
+        );
+      }
+      final section = _settingSectionsByLowerName[segments.first.toLowerCase()];
+      if (section == null) return null;
+      return ResolvedRoute(
+        route: SettingRoute(initialSection: section),
+        menu: RouterMenu.setting,
+        table: 'setting',
+        tableLabel: section.label,
+        isDetailRoute: false,
+      );
+    }
+
+    if (lowerHost == 'menu') {
+      return segments.length == 1 ? resolveList(segments.first) : null;
+    }
+
+    if ((lowerHost == 'entity' ||
+            lowerHost == 'table' ||
+            lowerHost == 'detail') &&
+        segments.isNotEmpty) {
+      host = segments.first;
+      segments = segments.sublist(1);
+    }
+
+    if (uri.queryParameters.isNotEmpty) {
+      final resolved = resolveDetail(host, uri.queryParameters);
+      if (resolved != null) return resolved;
+    }
+
+    if (segments.length == 1) {
+      final rawKey = segments.first;
+      final singleId = _parseRawInt(rawKey);
+      if (singleId != null) {
+        return resolveById(host, singleId);
+      }
+      final keyColumns = routeKeyColumns(host);
+      final parsedSegments = _parseKeySegments(rawKey);
+      if (keyColumns.isNotEmpty && parsedSegments.length == keyColumns.length) {
+        return resolveDetail(host, {
+          for (var i = 0; i < keyColumns.length; i++)
+            keyColumns[i]: parsedSegments[i],
+        });
+      }
+      return null;
+    }
+
+    if (segments.isEmpty) {
+      return resolveList(host);
+    }
+
+    return null;
+  }
+
   /// Resolves a physical table name or [RouterMenu.name] to its module list
   /// route (`isDetailRoute: false`).
   ResolvedRoute? resolveList(String tableOrMenuName) {
@@ -396,6 +551,32 @@ final class RouteResolver {
       }
     }
     return input;
+  }
+
+  static List<int> _parseKeySegments(String? recordKey) {
+    if (recordKey == null) return const [];
+    final trimmed = recordKey.trim();
+    if (trimmed.isEmpty) return const [];
+    final withoutHash = trimmed.startsWith('#')
+        ? trimmed.substring(1)
+        : trimmed;
+    final parts = withoutHash.split(':');
+    final parsed = <int>[];
+    for (final part in parts) {
+      final value = int.tryParse(part.trim());
+      if (value == null) return const [];
+      parsed.add(value);
+    }
+    return parsed;
+  }
+
+  static int? _parseRawInt(String value) {
+    final trimmed = value.trim();
+    if (trimmed.isEmpty) return null;
+    final withoutHash = trimmed.startsWith('#')
+        ? trimmed.substring(1)
+        : trimmed;
+    return int.tryParse(withoutHash.trim());
   }
 
   static GeneratedSingleParentFallbackSpec? _singleParentSpecFor(
