@@ -354,13 +354,6 @@ class _FoxyTabState extends State<FoxyTab>
     );
   }
 
-  double _offsetFor(int targetIndex) {
-    return switch (targetIndex) {
-      0 => 0,
-      _ => width.sublist(0, targetIndex).reduce((a, b) => a + b),
-    };
-  }
-
   void _handlePointerSignal(PointerSignalEvent event) {
     if (event is! PointerScrollEvent || !_scrollController.hasClients) return;
     final position = _scrollController.position;
@@ -393,6 +386,13 @@ class _FoxyTabState extends State<FoxyTab>
         _canScrollRight = canRight;
       });
     }
+  }
+
+  double _offsetFor(int targetIndex) {
+    return switch (targetIndex) {
+      0 => 0,
+      _ => width.sublist(0, targetIndex).reduce((a, b) => a + b),
+    };
   }
 
   void _resetTabState() {

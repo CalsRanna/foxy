@@ -66,27 +66,6 @@ void main() {
   );
 }
 
-/// Harness with three fixed tabs for exercising the elastic indicator.
-class _FoxyStaticTabsHarness extends StatelessWidget {
-  const _FoxyStaticTabsHarness();
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
-        body: FoxyTab(
-          tabs: const [Text('A'), Text('B'), Text('C')],
-          contents: const [
-            SizedBox(key: ValueKey('a')),
-            SizedBox(key: ValueKey('b')),
-            SizedBox(key: ValueKey('c')),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 /// Harness that grows the tab list at runtime, exercising FoxyTab's
 /// didUpdateWidget tab-state rebuild.
 class _FoxyDynamicTabsHarness extends StatefulWidget {
@@ -124,6 +103,27 @@ class _FoxyDynamicTabsHarnessState extends State<_FoxyDynamicTabsHarness> {
                 ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Harness with three fixed tabs for exercising the elastic indicator.
+class _FoxyStaticTabsHarness extends StatelessWidget {
+  const _FoxyStaticTabsHarness();
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        body: FoxyTab(
+          tabs: const [Text('A'), Text('B'), Text('C')],
+          contents: const [
+            SizedBox(key: ValueKey('a')),
+            SizedBox(key: ValueKey('b')),
+            SizedBox(key: ValueKey('c')),
           ],
         ),
       ),

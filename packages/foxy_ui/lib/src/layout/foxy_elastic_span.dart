@@ -30,9 +30,6 @@ class FoxyElasticSpan {
     required this.toWidth,
   });
 
-  static double _lerp(double from, double to, double t) =>
-      from + (to - from) * t;
-
   /// Returns the interpolated indicator span at progress [t] in `[0, 1]`.
   ({double left, double width}) at(double t) {
     final fromRight = fromLeft + fromWidth;
@@ -50,4 +47,7 @@ class FoxyElasticSpan {
     }
     return (left: left, width: right > left ? right - left : 0);
   }
+
+  static double _lerp(double from, double to, double t) =>
+      from + (to - from) * t;
 }

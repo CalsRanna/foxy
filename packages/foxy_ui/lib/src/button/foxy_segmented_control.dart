@@ -43,34 +43,6 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
   int _indicatorTargetIndex = -1;
   bool _indicatorReady = false;
 
-  int _indexOfValue() =>
-      widget.options.indexWhere((option) => option.value == widget.value);
-
-  double _widthAt(int index) =>
-      index >= 0 && index < _widths.length ? _widths[index] : 0.0;
-
-  ({double left, double width}) _currentIndicatorGeometry() {
-    final progress = FoxyTheme.motionCurve.transform(
-      _indicatorController.value,
-    );
-    return (
-      left:
-          _indicatorFromLeft +
-          (_indicatorToLeft - _indicatorFromLeft) * progress,
-      width:
-          _indicatorFromWidth +
-          (_indicatorToWidth - _indicatorFromWidth) * progress,
-    );
-  }
-
-  double _offsetFor(int targetIndex) {
-    var offset = 0.0;
-    for (var i = 0; i < targetIndex && i < _widths.length; i++) {
-      offset += _widths[i] + FoxyTheme.spacingXs;
-    }
-    return offset;
-  }
-
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
@@ -212,6 +184,20 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
     });
   }
 
+  ({double left, double width}) _currentIndicatorGeometry() {
+    final progress = FoxyTheme.motionCurve.transform(
+      _indicatorController.value,
+    );
+    return (
+      left:
+          _indicatorFromLeft +
+          (_indicatorToLeft - _indicatorFromLeft) * progress,
+      width:
+          _indicatorFromWidth +
+          (_indicatorToWidth - _indicatorFromWidth) * progress,
+    );
+  }
+
   void _handleOptionTap(int index) {
     if (!widget.enabled) return;
     final option = widget.options[index];
@@ -219,6 +205,17 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
       _animateTo(index);
     }
     widget.onChanged(option.value);
+  }
+
+  int _indexOfValue() =>
+      widget.options.indexWhere((option) => option.value == widget.value);
+
+  double _offsetFor(int targetIndex) {
+    var offset = 0.0;
+    for (var i = 0; i < targetIndex && i < _widths.length; i++) {
+      offset += _widths[i] + FoxyTheme.spacingXs;
+    }
+    return offset;
   }
 
   void _scheduleMeasure() {
@@ -243,6 +240,9 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
       setState(() {});
     });
   }
+
+  double _widthAt(int index) =>
+      index >= 0 && index < _widths.length ? _widths[index] : 0.0;
 }
 
 class _FoxySegmentedItem extends StatefulWidget {

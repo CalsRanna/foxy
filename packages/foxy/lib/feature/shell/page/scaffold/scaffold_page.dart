@@ -547,6 +547,27 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     );
   }
 
+  Widget _buildLeftBarTile(
+    RouterMenu menu,
+    bool showText,
+    RouterMenu active,
+    Map<String, String> featureLabels,
+  ) {
+    final featureName = featureLabels[menu.name];
+    final label = (featureName != null && featureName.isNotEmpty)
+        ? featureName
+        : menu.title;
+    return _SidebarTile(
+      key: _sidebarTileKeys.putIfAbsent(menu, () => GlobalKey()),
+      menu: menu,
+      label: label,
+      active: active == menu,
+      expanded: _sidebarExpanded,
+      showText: showText,
+      onPressed: () => routerFacade.navigateToMenu(menu),
+    );
+  }
+
   Widget _buildSidebarIndicator(Color primary) {
     return Positioned.fill(
       child: IgnorePointer(
@@ -596,17 +617,81 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     );
   }
 
-  void _scheduleSidebarMeasure({bool animate = true}) {
-    if (!animate) _sidebarMeasureSyncOnly = true;
-    if (_sidebarMeasureScheduled) return;
-    _sidebarMeasureScheduled = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _sidebarMeasureScheduled = false;
-      if (!mounted) return;
-      final syncOnly = _sidebarMeasureSyncOnly;
-      _sidebarMeasureSyncOnly = false;
-      _measureSidebarIndicator(syncOnly: syncOnly);
-    });
+  /// Startup reminder for DBC tables that were never imported (e.g. after
+  /// an upgrade adds new definitions). Best-effort: any failure is silently
+  /// ignored so it never disturbs startup.
+  Future<void> _checkDbcReminder() async {
+    try {
+      final reminder = await GetIt.instance
+          .get<CheckDbcReminderUseCase>()
+          .execute();
+      if (!mounted || !reminder.shouldRemind) return;
+      _showDbcReminderDialog(reminder);
+    } catch (_) {
+      // The reminder is best-effort; failures must not affect startup.
+    }
+  }
+
+  /// Opens the wizard for setup steps that have not been completed or skipped.
+  ///
+  /// Exception: when the client directory is already configured but the
+  /// server directory is missing (e.g. an existing installation upgraded
+  /// before `server_dir` existed), a lighter dismissable reminder opens
+  /// instead, guiding the user to the settings page.
+  Future<void> _checkSetup() async {
+    try {
+      await setupViewModel.prepare();
+    } catch (_) {
+      // A config read failure counts as incomplete; the wizard will show
+      // again.
+    }
+    if (!mounted) return;
+    if (!setupViewModel.isSetupComplete) {
+      if (!setupViewModel.isClientDirConfigured) {
+        _showSetupWizard();
+        return;
+      }
+      if (!setupViewModel.isServerSetupComplete) {
+        _showServerDirReminderDialog();
+        return;
+      }
+      _showSetupWizard();
+      return;
+    }
+    if (!setupViewModel.serverSetupSkipped.value) {
+      await _checkDbcReminder();
+    }
+  }
+
+  Future<bool> _confirmLeave() async {
+    if (!mounted) return true;
+    return DialogUtil.instance.confirm(
+      context: context,
+      title: '未保存的更改',
+      description: '当前页面有尚未保存的更改，确定离开吗？离开后未保存的内容将丢失。',
+      confirmText: '放弃更改',
+      cancelText: '留下',
+      destructive: true,
+    );
+  }
+
+  ({double top, double height}) _currentSidebarIndicator() {
+    final progress = FoxyTheme.motionCurve.transform(
+      _sidebarIndicatorController.value,
+    );
+    return (
+      top:
+          _sidebarPillFromTop +
+          (_sidebarPillToTop - _sidebarPillFromTop) * progress,
+      height:
+          _sidebarPillFromHeight +
+          (_sidebarPillToHeight - _sidebarPillFromHeight) * progress,
+    );
+  }
+
+  void _handleSidebarAnimationEnd() {
+    if (!mounted || !_sidebarAnimating) return;
+    setState(() => _sidebarAnimating = false);
   }
 
   void _handleTopMenuScroll() {
@@ -688,104 +773,6 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     }
   }
 
-  ({double top, double height}) _currentSidebarIndicator() {
-    final progress = FoxyTheme.motionCurve.transform(
-      _sidebarIndicatorController.value,
-    );
-    return (
-      top:
-          _sidebarPillFromTop +
-          (_sidebarPillToTop - _sidebarPillFromTop) * progress,
-      height:
-          _sidebarPillFromHeight +
-          (_sidebarPillToHeight - _sidebarPillFromHeight) * progress,
-    );
-  }
-
-  Widget _buildLeftBarTile(
-    RouterMenu menu,
-    bool showText,
-    RouterMenu active,
-    Map<String, String> featureLabels,
-  ) {
-    final featureName = featureLabels[menu.name];
-    final label = (featureName != null && featureName.isNotEmpty)
-        ? featureName
-        : menu.title;
-    return _SidebarTile(
-      key: _sidebarTileKeys.putIfAbsent(menu, () => GlobalKey()),
-      menu: menu,
-      label: label,
-      active: active == menu,
-      expanded: _sidebarExpanded,
-      showText: showText,
-      onPressed: () => routerFacade.navigateToMenu(menu),
-    );
-  }
-
-  /// Startup reminder for DBC tables that were never imported (e.g. after
-  /// an upgrade adds new definitions). Best-effort: any failure is silently
-  /// ignored so it never disturbs startup.
-  Future<void> _checkDbcReminder() async {
-    try {
-      final reminder = await GetIt.instance
-          .get<CheckDbcReminderUseCase>()
-          .execute();
-      if (!mounted || !reminder.shouldRemind) return;
-      _showDbcReminderDialog(reminder);
-    } catch (_) {
-      // The reminder is best-effort; failures must not affect startup.
-    }
-  }
-
-  /// Opens the wizard for setup steps that have not been completed or skipped.
-  ///
-  /// Exception: when the client directory is already configured but the
-  /// server directory is missing (e.g. an existing installation upgraded
-  /// before `server_dir` existed), a lighter dismissable reminder opens
-  /// instead, guiding the user to the settings page.
-  Future<void> _checkSetup() async {
-    try {
-      await setupViewModel.prepare();
-    } catch (_) {
-      // A config read failure counts as incomplete; the wizard will show
-      // again.
-    }
-    if (!mounted) return;
-    if (!setupViewModel.isSetupComplete) {
-      if (!setupViewModel.isClientDirConfigured) {
-        _showSetupWizard();
-        return;
-      }
-      if (!setupViewModel.isServerSetupComplete) {
-        _showServerDirReminderDialog();
-        return;
-      }
-      _showSetupWizard();
-      return;
-    }
-    if (!setupViewModel.serverSetupSkipped.value) {
-      await _checkDbcReminder();
-    }
-  }
-
-  Future<bool> _confirmLeave() async {
-    if (!mounted) return true;
-    return DialogUtil.instance.confirm(
-      context: context,
-      title: '未保存的更改',
-      description: '当前页面有尚未保存的更改，确定离开吗？离开后未保存的内容将丢失。',
-      confirmText: '放弃更改',
-      cancelText: '留下',
-      destructive: true,
-    );
-  }
-
-  void _handleSidebarAnimationEnd() {
-    if (!mounted || !_sidebarAnimating) return;
-    setState(() => _sidebarAnimating = false);
-  }
-
   void _openActiveAskAgent() {
     if (ModalRoute.of(context)?.isCurrent != true) return;
     AskAgentActionButton.triggerActive();
@@ -799,6 +786,19 @@ class _ScaffoldPageState extends State<ScaffoldPage>
   void _saveActiveForm() {
     if (ModalRoute.of(context)?.isCurrent != true) return;
     FoxyDetailFormScope.saveActive();
+  }
+
+  void _scheduleSidebarMeasure({bool animate = true}) {
+    if (!animate) _sidebarMeasureSyncOnly = true;
+    if (_sidebarMeasureScheduled) return;
+    _sidebarMeasureScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _sidebarMeasureScheduled = false;
+      if (!mounted) return;
+      final syncOnly = _sidebarMeasureSyncOnly;
+      _sidebarMeasureSyncOnly = false;
+      _measureSidebarIndicator(syncOnly: syncOnly);
+    });
   }
 
   void _showCombinedExportDialog() {
