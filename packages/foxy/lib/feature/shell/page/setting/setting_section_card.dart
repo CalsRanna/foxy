@@ -22,9 +22,9 @@ class SettingGroup extends StatelessWidget {
               child: Text(
                 title,
                 style: TextStyle(
-                  fontSize: FoxyTheme.fontSizeBody,
-                  fontWeight: FoxyTheme.fontWeightSemibold,
-                  color: theme.colors.foreground,
+                  fontSize: FoxyTheme.fontSizeSmall,
+                  fontWeight: FoxyTheme.fontWeightMedium,
+                  color: theme.colors.mutedForeground,
                 ),
               ),
             ),

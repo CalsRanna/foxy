@@ -18,7 +18,7 @@ class FoxyFormSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final foreground = FoxyTheme.colorsOf(context).foreground;
+    final mutedForeground = FoxyTheme.colorsOf(context).mutedForeground;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingSm,
@@ -30,9 +30,9 @@ class FoxyFormSection extends StatelessWidget {
             child: Text(
               title,
               style: TextStyle(
-                color: foreground,
-                fontSize: FoxyTheme.fontSizeBody,
-                fontWeight: FoxyTheme.fontWeightSemibold,
+                color: mutedForeground,
+                fontSize: FoxyTheme.fontSizeSmall,
+                fontWeight: FoxyTheme.fontWeightMedium,
               ),
             ),
           ),
