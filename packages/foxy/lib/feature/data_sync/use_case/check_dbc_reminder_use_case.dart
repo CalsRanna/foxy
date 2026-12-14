@@ -19,6 +19,9 @@ class CheckDbcReminderUseCase {
   /// reminder.
   static const notifiedKey = 'dbc_missing_notified';
 
+  /// Config key switching the startup reminder on or off (default on).
+  static const reminderEnabledKey = 'dbc_reminder_enabled';
+
   final Future<List<DbcTableCheckResult>> Function() _checkTables;
   final ConfigUtil _configUtil;
 
@@ -29,6 +32,10 @@ class CheckDbcReminderUseCase {
        _configUtil = configUtil ?? GetIt.instance.get<ConfigUtil>();
 
   Future<DbcReminderCheckResult> execute() async {
+    final config = await _configUtil.load();
+    if (config[reminderEnabledKey] == false) {
+      return const DbcReminderCheckResult(missingTables: [], newlyMissing: []);
+    }
     final results = await _checkTables();
     final missing =
         results
@@ -36,7 +43,6 @@ class CheckDbcReminderUseCase {
             .map((result) => result.tableName)
             .toList()
           ..sort();
-    final config = await _configUtil.load();
     final notified =
         (config[notifiedKey] as List?)
             ?.map((name) => name.toString())

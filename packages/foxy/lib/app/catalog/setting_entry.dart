@@ -6,6 +6,7 @@ enum SettingEntry {
   dbcExport(SettingSection.data, '导出 DBC 文件', '导出 DBC'),
   mpqExport(SettingSection.data, '导出 MPQ 补丁', '导出 MPQ'),
   iconExtract(SettingSection.data, '提取游戏图标', '提取'),
+  dbcReminder(SettingSection.data, 'DBC 缺失启动提醒'),
   databaseConnection(SettingSection.environment, '数据库连接', '退出连接'),
   themeMode(SettingSection.appearance, '外观模式'),
   themePreset(SettingSection.appearance, '配色方案'),
@@ -13,6 +14,7 @@ enum SettingEntry {
   localeTables(SettingSection.preferences, '使用独立本地化表'),
   aiModel(SettingSection.preferences, 'AI 模型', '配置'),
   appUpdates(SettingSection.about, 'Foxy', '检查更新'),
+  autoUpdateCheck(SettingSection.about, '启动时自动检查更新'),
   changelog(SettingSection.about, '更新日志', '查看'),
   projectPage(SettingSection.about, '项目主页', '打开');
 

@@ -784,6 +784,31 @@ void main() {
       vm.setFontFamily('   ');
       expect(vm.fontFamily.value, isNull);
     });
+
+    test(
+      'loads update and DBC reminder preferences with defaults on',
+      () async {
+        final defaults = FoxyStateViewModel();
+        await defaults.loadPreferences(_MemoryConfigUtil());
+        expect(defaults.autoUpdateCheckEnabled.value, isTrue);
+        expect(defaults.dbcReminderEnabled.value, isTrue);
+
+        final vm = FoxyStateViewModel();
+        await vm.loadPreferences(
+          _MemoryConfigUtil({
+            'auto_check_update': false,
+            'dbc_reminder_enabled': false,
+          }),
+        );
+        expect(vm.autoUpdateCheckEnabled.value, isFalse);
+        expect(vm.dbcReminderEnabled.value, isFalse);
+
+        vm.setAutoUpdateCheckEnabled(true);
+        vm.setDbcReminderEnabled(true);
+        expect(vm.autoUpdateCheckEnabled.value, isTrue);
+        expect(vm.dbcReminderEnabled.value, isTrue);
+      },
+    );
   });
 }
 

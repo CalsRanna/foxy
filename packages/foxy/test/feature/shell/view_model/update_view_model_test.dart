@@ -74,6 +74,24 @@ void main() {
   });
 
   group('checkSilently', () {
+    test('A disabled auto-check preference skips the update service', () async {
+      final service = _StubUpdateService(
+        onCheck: () async => UpdateAvailable(_update()),
+      );
+      final vm = UpdateViewModel(
+        service: service,
+        autoCheckEnabled: () => false,
+      );
+
+      final found = await vm.checkSilently();
+      expect(found, isFalse);
+      expect(service.checkCalls, 0);
+
+      // Manual checks stay available while the startup check is off.
+      expect(await vm.checkManually(), isTrue);
+      expect(service.checkCalls, 1);
+    });
+
     test('A check within 24 hours skips the update service', () async {
       SharedPreferences.setMockInitialValues({
         'last_update_check_at': DateTime.now().toIso8601String(),

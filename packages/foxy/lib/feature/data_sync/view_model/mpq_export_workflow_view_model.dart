@@ -11,6 +11,9 @@ import 'package:signals/signals.dart';
 class MpqExportWorkflowViewModel {
   static const defaultPatchFileName = 'patch-zhCN-5.MPQ';
 
+  /// Config key remembering the last successfully exported MPQ file name.
+  static const fileNameConfigKey = 'mpq_file_name';
+
   final MpqExportUseCase _useCase;
   final ConfigUtil _configUtil;
 
@@ -76,6 +79,10 @@ class MpqExportWorkflowViewModel {
       outputDirectory.value = configuredPath == null || configuredPath.isEmpty
           ? null
           : configuredPath;
+      final configuredFileName = config[fileNameConfigKey]?.toString().trim();
+      fileName.value = configuredFileName == null || configuredFileName.isEmpty
+          ? defaultPatchFileName
+          : configuredFileName;
       final tables = await _useCase.loadTables();
       if (token != _attemptToken) return;
       items.value = [
@@ -186,6 +193,8 @@ class MpqExportWorkflowViewModel {
         errorMessage.value = '导出已取消';
         status.value = WorkflowStatus.failed;
       } else if (nextResult.success) {
+        await _persistFileName(name);
+        if (token != _attemptToken) return;
         status.value = WorkflowStatus.succeeded;
       } else {
         errorMessage.value = DbcSyncSummary.dbcSyncFailureSummary(
@@ -223,6 +232,16 @@ class MpqExportWorkflowViewModel {
         progressDetail.value = '已处理 $completedFiles / $totalFiles 个文件$rowText';
       case DbcSyncResult():
         break;
+    }
+  }
+
+  /// Remembers the file name for the next export; failures are ignored since
+  /// this is a convenience only and must not affect the export result.
+  Future<void> _persistFileName(String name) async {
+    try {
+      await _configUtil.update({fileNameConfigKey: name});
+    } catch (_) {
+      // Best-effort: the export already succeeded.
     }
   }
 }

@@ -37,6 +37,7 @@ import 'package:foxy/feature/shell/view_model/dashboard_read_view_model.dart';
 import 'package:foxy/feature/shell/view_model/more_read_view_model.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
+import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 
@@ -121,7 +122,12 @@ abstract final class FeatureDi {
     getIt.registerSingleton(CombinedExportWorkflowViewModel());
     getIt.registerSingleton(IconExtractWorkflowViewModel());
     getIt.registerSingleton(SetupStatusViewModel());
-    getIt.registerSingleton(UpdateViewModel());
+    getIt.registerSingleton(
+      UpdateViewModel(
+        autoCheckEnabled: () =>
+            getIt.get<FoxyStateViewModel>().autoUpdateCheckEnabled.value,
+      ),
+    );
 
     // Page-level interaction view models (factories).
     getIt.registerFactory(

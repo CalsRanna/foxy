@@ -63,6 +63,8 @@ class _SettingPageState extends State<SettingPage> {
   bool _fontsLoaded = false;
   Future<void>? _fontsLoadFuture;
   bool _loadingFonts = false;
+  bool _savingAutoUpdateCheck = false;
+  bool _savingDbcReminder = false;
   bool _savingFontFamily = false;
   bool _savingLocale = false;
   bool _savingThemeMode = false;
@@ -333,6 +335,22 @@ class _SettingPageState extends State<SettingPage> {
                 ),
               ],
             ),
+            SettingGroup(
+              title: '导入提醒',
+              children: [
+                SignalBuilder(
+                  builder: (_) => SettingItem(
+                    title: SettingEntry.dbcReminder.title,
+                    description: '启动时如检测到从未导入的 DBC 表，弹出提醒。',
+                    trailing: ShadSwitch(
+                      value: stateViewModel.dbcReminderEnabled.value,
+                      enabled: !_savingDbcReminder,
+                      onChanged: _setDbcReminderEnabled,
+                    ),
+                  ),
+                ),
+              ],
+            ),
             _buildIconSection(),
           ],
         );
@@ -458,6 +476,17 @@ class _SettingPageState extends State<SettingPage> {
             );
           },
         ),
+        SignalBuilder(
+          builder: (_) => SettingItem(
+            title: SettingEntry.autoUpdateCheck.title,
+            description: '启动后在后台静默检查新版本，每 24 小时最多一次；关闭后仍可手动检查更新。',
+            trailing: ShadSwitch(
+              value: stateViewModel.autoUpdateCheckEnabled.value,
+              enabled: !_savingAutoUpdateCheck,
+              onChanged: _setAutoUpdateCheckEnabled,
+            ),
+          ),
+        ),
         SettingItem(
           title: SettingEntry.changelog.title,
           description: '在 GitHub 查看各版本的发布说明与变更记录。',
@@ -576,6 +605,42 @@ class _SettingPageState extends State<SettingPage> {
       Uri.parse('https://github.com/CalsRanna/foxy'),
       '无法打开项目主页',
     );
+  }
+
+  Future<void> _setAutoUpdateCheckEnabled(bool enabled) async {
+    final previous = stateViewModel.autoUpdateCheckEnabled.value;
+    if (enabled == previous) return;
+    stateViewModel.setAutoUpdateCheckEnabled(enabled);
+    setState(() => _savingAutoUpdateCheck = true);
+    try {
+      await GetIt.instance.get<ConfigUtil>().update({
+        FoxyStateViewModel.autoUpdateCheckConfigKey: enabled,
+      });
+    } catch (error) {
+      stateViewModel.setAutoUpdateCheckEnabled(previous);
+      if (!mounted) return;
+      DialogUtil.instance.error('保存更新设置失败：${FoxyExceptions.message(error)}');
+    } finally {
+      if (mounted) setState(() => _savingAutoUpdateCheck = false);
+    }
+  }
+
+  Future<void> _setDbcReminderEnabled(bool enabled) async {
+    final previous = stateViewModel.dbcReminderEnabled.value;
+    if (enabled == previous) return;
+    stateViewModel.setDbcReminderEnabled(enabled);
+    setState(() => _savingDbcReminder = true);
+    try {
+      await GetIt.instance.get<ConfigUtil>().update({
+        FoxyStateViewModel.dbcReminderConfigKey: enabled,
+      });
+    } catch (error) {
+      stateViewModel.setDbcReminderEnabled(previous);
+      if (!mounted) return;
+      DialogUtil.instance.error('保存提醒设置失败：${FoxyExceptions.message(error)}');
+    } finally {
+      if (mounted) setState(() => _savingDbcReminder = false);
+    }
   }
 
   Future<void> _setFontFamily(String? family) async {

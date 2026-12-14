@@ -269,6 +269,10 @@ final class FindFoxyFeatureTool extends AgentTool {
             '从已配置的客户端 MPQ 归档提取游戏图标。',
       SettingEntry.localeTables =>
         '打开「${entry.title}」开关，优先显示本地化表中的文本。检测到本地化表时可以使用。',
+      SettingEntry.autoUpdateCheck =>
+        '打开「${entry.title}」开关后，应用启动时会在后台静默检查新版本（每 24 小时最多一次）；关闭后仍可在「关于 Foxy」手动检查更新。',
+      SettingEntry.dbcReminder =>
+        '打开「${entry.title}」开关后，启动时如检测到尚未导入的 DBC 表会弹出提醒；关闭后不再提醒。',
       SettingEntry.themeMode => '在「${entry.title}」选择「跟随系统」「浅色」或「深色」切换界面外观。',
       SettingEntry.themePreset =>
         '在「${entry.title}」选择内置艾泽拉斯配色主题（如狐橙暖石、暴风城、奥格瑞玛、翡翠梦境或达拉然），点击后立即生效。',
@@ -295,6 +299,8 @@ final class FindFoxyFeatureTool extends AgentTool {
       ],
       SettingEntry.iconExtract => const ['游戏图标', '图标提取'],
       SettingEntry.localeTables => const ['本地化表', '翻译', '中文显示'],
+      SettingEntry.autoUpdateCheck => const ['自动更新', '启动检查更新', '更新检查'],
+      SettingEntry.dbcReminder => const ['DBC 导入提醒', 'DBC 缺失', 'DBC 提醒'],
       SettingEntry.themeMode => const [
         '外观主题',
         '深色模式',

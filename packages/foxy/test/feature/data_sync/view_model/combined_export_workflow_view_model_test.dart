@@ -119,6 +119,43 @@ void main() {
     expect(vm.result.value?.success, isTrue);
   });
 
+  test('prepare restores the last used MPQ file name', () async {
+    await configUtil.update({
+      'dbc_dir': r'D:\server\dbc',
+      'mpq_dir': r'D:\client\Data\zhCN',
+      MpqExportWorkflowViewModel.fileNameConfigKey: 'custom.MPQ',
+    });
+    useCase.tables = [
+      DbcExportTable(definition: DbcDefinitions.byTable['dbc_spell_duration']!),
+    ];
+
+    final vm = buildVm();
+    await vm.prepare();
+
+    expect(vm.fileName.value, 'custom.MPQ');
+  });
+
+  test('A successful export persists the MPQ file name', () async {
+    await configUtil.update({
+      'dbc_dir': r'D:\server\dbc',
+      'mpq_dir': r'D:\client\Data\zhCN',
+    });
+    useCase.tables = [
+      DbcExportTable(definition: DbcDefinitions.byTable['dbc_spell_duration']!),
+    ];
+
+    final vm = buildVm();
+    await vm.prepare();
+    vm.setFileName('custom.MPQ');
+
+    await vm.start();
+
+    expect(
+      configUtil.data[MpqExportWorkflowViewModel.fileNameConfigKey],
+      'custom.MPQ',
+    );
+  });
+
   test('setFileName falls back to the default when empty', () async {
     final vm = buildVm();
     vm.setFileName('   ');

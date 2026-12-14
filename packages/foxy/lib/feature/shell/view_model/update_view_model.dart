@@ -36,6 +36,9 @@ class UpdateViewModel {
 
   final void Function(int code) _exitProcess;
 
+  /// Whether the silent startup check is enabled (settings preference).
+  final bool Function() _autoCheckEnabled;
+
   UpdateCancelToken _cancelToken = UpdateCancelToken();
 
   /// Currently installed version (format `1.0.0+628`, loaded from
@@ -76,11 +79,13 @@ class UpdateViewModel {
     })?
     startProcess,
     void Function(int code)? exitProcess,
+    bool Function()? autoCheckEnabled,
   }) : _service = service ?? UpdateService(),
        _preferences = preferences ?? SharedPreferencesUtil.instance,
        _resolveAppDir = resolveAppDir ?? _defaultResolveAppDir,
        _startProcess = startProcess ?? _defaultStartProcess,
-       _exitProcess = exitProcess ?? exit;
+       _exitProcess = exitProcess ?? exit,
+       _autoCheckEnabled = autoCheckEnabled ?? _defaultAutoCheckEnabled;
 
   /// Cancels an in-progress download.
   void cancelDownload() => _cancelToken.cancel();
@@ -89,9 +94,10 @@ class UpdateViewModel {
   /// the signals.
   Future<bool> checkManually() => _check(manual: true);
 
-  /// Runs the silent startup check: 24h throttle, failures only logged.
-  /// Returns whether a new version was found.
+  /// Runs the silent startup check: disabled by preference, 24h throttle,
+  /// failures only logged. Returns whether a new version was found.
   Future<bool> checkSilently() async {
+    if (!_autoCheckEnabled()) return false;
     final last = await _preferences.getLastUpdateCheckAt();
     if (last != null && DateTime.now().difference(last) < silentCheckInterval) {
       return false;
@@ -213,6 +219,8 @@ class UpdateViewModel {
       checking.value = false;
     }
   }
+
+  static bool _defaultAutoCheckEnabled() => true;
 
   static Directory _defaultResolveAppDir() => Directory.current;
 

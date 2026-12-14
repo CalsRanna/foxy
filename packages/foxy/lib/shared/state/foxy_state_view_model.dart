@@ -8,6 +8,8 @@ class FoxyStateViewModel {
   static const themePresetConfigKey = 'theme_preset';
   static const fontFamilyConfigKey = 'font_family';
   static const sidebarExpandedConfigKey = 'sidebar_expanded';
+  static const autoUpdateCheckConfigKey = 'auto_check_update';
+  static const dbcReminderConfigKey = 'dbc_reminder_enabled';
 
   final initialized = signal(false);
   final loading = signal(false);
@@ -18,6 +20,8 @@ class FoxyStateViewModel {
   final themePreset = signal(FoxyThemePreset.foxy);
   final fontFamily = signal<String?>(null);
   final sidebarExpanded = signal(false);
+  final autoUpdateCheckEnabled = signal(true);
+  final dbcReminderEnabled = signal(true);
 
   void dispose() {
     initialized.value = false;
@@ -47,12 +51,22 @@ class FoxyStateViewModel {
       );
       fontFamily.value = parseFontFamily(config[fontFamilyConfigKey]);
       sidebarExpanded.value = config[sidebarExpandedConfigKey] == true;
+      autoUpdateCheckEnabled.value = config[autoUpdateCheckConfigKey] != false;
+      dbcReminderEnabled.value = config[dbcReminderConfigKey] != false;
     } catch (_) {
       // Keep default preferences when config cannot be read.
     }
   }
 
   Future<void> refresh() => initSignals();
+
+  void setAutoUpdateCheckEnabled(bool enabled) {
+    autoUpdateCheckEnabled.value = enabled;
+  }
+
+  void setDbcReminderEnabled(bool enabled) {
+    dbcReminderEnabled.value = enabled;
+  }
 
   void setFontFamily(String? family) {
     fontFamily.value = parseFontFamily(family);

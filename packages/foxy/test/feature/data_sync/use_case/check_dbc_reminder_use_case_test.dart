@@ -50,6 +50,30 @@ void main() {
     },
   );
 
+  test(
+    'A disabled reminder preference skips the table check and config write',
+    () async {
+      final config = _FakeConfigUtil({
+        CheckDbcReminderUseCase.reminderEnabledKey: false,
+      });
+      var checked = false;
+      final useCase = CheckDbcReminderUseCase(
+        checkTables: () async {
+          checked = true;
+          return [_missing('dbc_skill_tiers')];
+        },
+        configUtil: config,
+      );
+
+      final result = await useCase.execute();
+
+      expect(result.shouldRemind, isFalse);
+      expect(result.missingTables, isEmpty);
+      expect(checked, isFalse);
+      expect(config.data, hasLength(1));
+    },
+  );
+
   test('An unchanged missing set does not trigger another reminder', () async {
     final config = _FakeConfigUtil({
       CheckDbcReminderUseCase.notifiedKey: ['dbc_skill_tiers'],

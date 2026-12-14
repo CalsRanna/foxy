@@ -81,6 +81,13 @@ class CombinedExportWorkflowViewModel {
           configuredMpqPath == null || configuredMpqPath.isEmpty
           ? null
           : configuredMpqPath;
+      final configuredFileName =
+          config[MpqExportWorkflowViewModel.fileNameConfigKey]
+              ?.toString()
+              .trim();
+      fileName.value = configuredFileName == null || configuredFileName.isEmpty
+          ? MpqExportWorkflowViewModel.defaultPatchFileName
+          : configuredFileName;
       final tables = await _useCase.loadTables();
       if (token != _attemptToken) return;
       items.value = [
@@ -208,6 +215,8 @@ class CombinedExportWorkflowViewModel {
         errorMessage.value = '导出已取消';
         status.value = WorkflowStatus.failed;
       } else if (nextResult.success) {
+        await _persistFileName(name);
+        if (token != _attemptToken) return;
         status.value = WorkflowStatus.succeeded;
       } else {
         errorMessage.value = DbcSyncSummary.dbcSyncFailureSummary(
@@ -245,6 +254,18 @@ class CombinedExportWorkflowViewModel {
         progressDetail.value = '已处理 $completedFiles / $totalFiles 个文件$rowText';
       case DbcSyncResult():
         break;
+    }
+  }
+
+  /// Remembers the file name for the next export; failures are ignored since
+  /// this is a convenience only and must not affect the export result.
+  Future<void> _persistFileName(String name) async {
+    try {
+      await _configUtil.update({
+        MpqExportWorkflowViewModel.fileNameConfigKey: name,
+      });
+    } catch (_) {
+      // Best-effort: the export already succeeded.
     }
   }
 }

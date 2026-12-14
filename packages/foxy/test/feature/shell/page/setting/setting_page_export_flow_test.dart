@@ -25,6 +25,7 @@ import 'package:foxy/feature/data_sync/worker/dbc_export_worker.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy/feature/data_sync/worker/mpq_export_worker.dart';
 import 'package:foxy/feature/shell/page/setting/setting_page.dart';
+import 'package:foxy/feature/shell/page/setting/setting_section_card.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
@@ -156,6 +157,11 @@ void main() {
 
   ShadButton buttonOf(WidgetTester tester, Finder finder) =>
       tester.widget<ShadButton>(finder);
+
+  Finder switchFor(String title) => find.descendant(
+    of: find.ancestor(of: find.text(title), matching: find.byType(SettingItem)),
+    matching: find.byType(ShadSwitch),
+  );
 
   final preferencesPage = ShadApp(
     navigatorKey: FoxyRouter.router.navigatorKey,
@@ -348,7 +354,7 @@ void main() {
           home: const Scaffold(body: SettingPage()),
         ),
       );
-      await tester.tap(find.text('功能与助手'));
+      await tester.tap(find.text('偏好与助手'));
       await tester.pumpAndSettle();
       final configure = find.widgetWithText(ShadButton, '配置');
       await tester.ensureVisible(configure);
@@ -396,7 +402,9 @@ void main() {
     'The locale toggle persists its value and updates subsequent queries',
     (tester) async {
       await tester.pumpWidget(preferencesPage);
-      final toggle = find.byType(ShadSwitch);
+      final toggle = switchFor('使用独立本地化表');
+      await tester.ensureVisible(toggle);
+      await tester.pumpAndSettle();
       expect(tester.widget<ShadSwitch>(toggle).value, isTrue);
 
       await tester.tap(toggle);
@@ -410,6 +418,8 @@ void main() {
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpWidget(preferencesPage);
+      await tester.ensureVisible(toggle);
+      await tester.pumpAndSettle();
       expect(tester.widget<ShadSwitch>(toggle).value, isFalse);
 
       await tester.tap(toggle);
@@ -420,13 +430,51 @@ void main() {
     },
   );
 
+  testWidgets(
+    'Auto update and DBC reminder switches persist their preferences',
+    (tester) async {
+      await tester.pumpWidget(dataPage);
+      final reminderToggle = switchFor('DBC 缺失启动提醒');
+      await tester.ensureVisible(reminderToggle);
+      await tester.pumpAndSettle();
+      expect(tester.widget<ShadSwitch>(reminderToggle).value, isTrue);
+
+      await tester.tap(reminderToggle);
+      await tester.pumpAndSettle();
+      expect(cfg.data['dbc_reminder_enabled'], isFalse);
+      expect(stateVm.dbcReminderEnabled.value, isFalse);
+      expect(tester.widget<ShadSwitch>(reminderToggle).value, isFalse);
+
+      await tester.pumpWidget(
+        const ShadApp(
+          home: Scaffold(
+            body: SettingPage(initialSection: SettingSection.about),
+          ),
+        ),
+      );
+      final autoToggle = switchFor('启动时自动检查更新');
+      await tester.ensureVisible(autoToggle);
+      await tester.pumpAndSettle();
+      expect(tester.widget<ShadSwitch>(autoToggle).value, isTrue);
+
+      await tester.tap(autoToggle);
+      await tester.pumpAndSettle();
+      expect(cfg.data['auto_check_update'], isFalse);
+      expect(stateVm.autoUpdateCheckEnabled.value, isFalse);
+      expect(tester.widget<ShadSwitch>(autoToggle).value, isFalse);
+    },
+  );
+
   testWidgets('The locale toggle is disabled when locale tables are missing', (
     tester,
   ) async {
     stateVm.setLocaleSettings(hasLocaleTables: false, localeEnabled: false);
     await tester.pumpWidget(preferencesPage);
 
-    final toggle = tester.widget<ShadSwitch>(find.byType(ShadSwitch));
+    final toggleFinder = switchFor('使用独立本地化表');
+    await tester.ensureVisible(toggleFinder);
+    await tester.pumpAndSettle();
+    final toggle = tester.widget<ShadSwitch>(toggleFinder);
     expect(toggle.value, isFalse);
     expect(toggle.enabled, isFalse);
     expect(find.text('当前数据库未检测到本地化表。'), findsOneWidget);
@@ -438,10 +486,13 @@ void main() {
     (tester) async {
       cfg.failUpdate = true;
       await tester.pumpWidget(preferencesPage);
-      await tester.tap(find.byType(ShadSwitch));
+      final toggleFinder = switchFor('使用独立本地化表');
+      await tester.ensureVisible(toggleFinder);
+      await tester.pumpAndSettle();
+      await tester.tap(toggleFinder);
       await tester.pumpAndSettle();
 
-      final toggle = tester.widget<ShadSwitch>(find.byType(ShadSwitch));
+      final toggle = tester.widget<ShadSwitch>(toggleFinder);
       expect(toggle.value, isTrue);
       expect(toggle.enabled, isTrue);
       expect(stateVm.localeEnabled.value, isTrue);
