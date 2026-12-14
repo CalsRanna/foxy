@@ -146,6 +146,11 @@ bool isEntityFile(String path) {
       p.basename(path).endsWith('_entity.dart');
 }
 
+bool isFoxyIconButtonImplementationFile(String path) {
+  return isFoxyUiPackageFile(path) &&
+      normalizePath(path).endsWith('/lib/src/button/foxy_icon_button.dart');
+}
+
 bool isFoxyPackageLibFile(String path) {
   if (isGeneratedFile(path)) return false;
   final pkg = packageNameOf(path);

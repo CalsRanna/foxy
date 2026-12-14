@@ -70,18 +70,8 @@ class FoxyDialog extends StatelessWidget {
     final actionGroup = Row(
       spacing: FoxyTheme.spacingSm,
       children: [
-        ShadButton(
-          onPressed: onSearch,
-          size: ShadButtonSize.sm,
-          height: FoxyTheme.buttonSizeLg,
-          child: const Text('查询'),
-        ),
-        ShadButton.ghost(
-          onPressed: onReset,
-          size: ShadButtonSize.sm,
-          height: FoxyTheme.buttonSizeLg,
-          child: const Text('重置'),
-        ),
+        ShadButton(onPressed: onSearch, child: const Text('查询')),
+        ShadButton.ghost(onPressed: onReset, child: const Text('重置')),
       ],
     );
     return Row(
@@ -114,16 +104,11 @@ class FoxyDialog extends StatelessWidget {
           onSubmitted: (_) => onSubmitted(),
           trailing: value.text.isEmpty
               ? null
-              : ShadButton.ghost(
-                  height: FoxyTheme.buttonSizeXs,
-                  width: FoxyTheme.buttonSizeXs,
-                  padding: EdgeInsets.zero,
+              : FoxyIconButton.ghost(
+                  icon: LucideIcons.x,
+                  size: FoxyIconButtonSize.xs,
+                  foregroundColor: colors.mutedForeground,
                   onPressed: controller.clear,
-                  child: Icon(
-                    LucideIcons.x,
-                    size: FoxyTheme.iconSizeSm,
-                    color: colors.mutedForeground,
-                  ),
                 ),
         );
       },

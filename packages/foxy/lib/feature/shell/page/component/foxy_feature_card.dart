@@ -86,7 +86,7 @@ class FoxyFeatureCard extends StatefulWidget {
   State<FoxyFeatureCard> createState() => _FoxyFeatureCardState();
 }
 
-class _CardActionIcon extends StatefulWidget {
+class _CardActionIcon extends StatelessWidget {
   final IconData icon;
   final Color color;
   final String tooltip;
@@ -100,46 +100,20 @@ class _CardActionIcon extends StatefulWidget {
   });
 
   @override
-  State<_CardActionIcon> createState() => _CardActionIconState();
-}
-
-class _CardActionIconState extends State<_CardActionIcon> {
-  var _hovered = false;
-
-  @override
   Widget build(BuildContext context) {
-    final colors = FoxyTheme.colorsOf(context);
-    final iconWidget = AnimatedContainer(
-      duration: const Duration(milliseconds: 100),
-      width: 24,
-      height: 24,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: _hovered && widget.onTap != null
-            ? colors.accent
-            : colors.accent.withValues(alpha: 0),
-        borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-      ),
-      child: Icon(widget.icon, size: FoxyTheme.iconSizeSm, color: widget.color),
-    );
-    if (widget.onTap == null) return iconWidget;
-
-    return ShadTooltip(
-      builder: (_) => Text(widget.tooltip),
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        onEnter: (_) => setState(() => _hovered = true),
-        onExit: (_) => setState(() => _hovered = false),
-        child: Semantics(
-          button: true,
-          label: widget.tooltip,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: widget.onTap,
-            child: iconWidget,
-          ),
-        ),
-      ),
+    final handler = onTap;
+    if (handler == null) {
+      return SizedBox.square(
+        dimension: FoxyTheme.buttonSizeSm,
+        child: Icon(icon, size: FoxyTheme.iconSizeSm, color: color),
+      );
+    }
+    return FoxyIconButton.ghost(
+      icon: icon,
+      size: FoxyIconButtonSize.sm,
+      tooltip: tooltip,
+      foregroundColor: color,
+      onPressed: handler,
     );
   }
 }

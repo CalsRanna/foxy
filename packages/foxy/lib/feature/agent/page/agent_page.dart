@@ -272,9 +272,6 @@ class _AgentPageState extends State<AgentPage> {
                           (prompt) => ShadButton.outline(
                             size: ShadButtonSize.sm,
                             backgroundColor: colors.card,
-                            hoverBackgroundColor: colors.accent.withValues(
-                              alpha: 0.7,
-                            ),
                             padding: const EdgeInsets.symmetric(
                               horizontal: 12,
                               vertical: 7,
@@ -555,31 +552,21 @@ class _AgentPageState extends State<AgentPage> {
                   valueListenable: _followingBottom,
                   builder: (context, following, _) => following
                       ? const SizedBox.shrink()
-                      : ShadTooltip(
-                          builder: (_) => const Text('回到底部'),
-                          child: ShadButton.outline(
-                            width: FoxyTheme.buttonSizeMd,
-                            height: FoxyTheme.buttonSizeMd,
-                            padding: EdgeInsets.zero,
-                            backgroundColor: FoxyTheme.colorsOf(context).card,
-                            decoration: const ShadDecoration(
-                              shape: BoxShape.circle,
+                      : FoxyIconButton.outline(
+                          icon: LucideIcons.arrowDown,
+                          size: FoxyIconButtonSize.md,
+                          tooltip: '回到底部',
+                          backgroundColor: FoxyTheme.colorsOf(context).card,
+                          circle: true,
+                          shadows: [
+                            BoxShadow(
+                              color: FoxyTheme.colorsOf(context)
+                                  .hoverShadowColor,
+                              blurRadius: 10,
+                              offset: const Offset(0, 3),
                             ),
-                            shadows: [
-                              BoxShadow(
-                                color: FoxyTheme.colorsOf(context)
-                                    .hoverShadowColor,
-                                blurRadius: 10,
-                                offset: const Offset(0, 3),
-                              ),
-                            ],
-                            onPressed: _followBottom,
-                            child: const Icon(
-                              LucideIcons.arrowDown,
-                              size: FoxyTheme.iconSizeMd,
-                              semanticLabel: '回到底部',
-                            ),
-                          ),
+                          ],
+                          onPressed: _followBottom,
                         ),
                 ),
               ),
@@ -619,7 +606,6 @@ class _AgentPageState extends State<AgentPage> {
         expands: true,
         size: ShadButtonSize.sm,
         padding: const EdgeInsets.symmetric(horizontal: 10),
-        foregroundColor: theme.colors.foreground,
         onPressed: _startNewSession,
         onHoverChange: (hovered) =>
             setState(() => _newSessionHovered = hovered),
@@ -703,73 +689,77 @@ class _AgentPageState extends State<AgentPage> {
     required bool running,
   }) {
     final colors = FoxyTheme.colorsOf(context);
+    final hovered = _hoveredSessionId == meta.id;
     final foreground = active ? colors.primary : colors.foreground;
+    final backgroundColor = active
+        ? colors.primary.withValues(alpha: hovered ? 0.14 : 0.10)
+        : (hovered ? colors.accent : FoxyTheme.transparent);
     return Padding(
       key: ValueKey(meta.id),
       padding: const EdgeInsets.symmetric(vertical: 2),
-      child: ShadButton.ghost(
-        width: double.infinity,
-        height: 0,
-        expands: true,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        backgroundColor: active ? colors.primary.withValues(alpha: 0.10) : null,
-        hoverBackgroundColor: active
-            ? colors.primary.withValues(alpha: 0.14)
-            : colors.foreground.withValues(alpha: 0.06),
-        onPressed: () => unawaited(viewModel.selectSession(meta.id)),
-        onHoverChange: (hovered) {
-          if (hovered || _hoveredSessionId == meta.id) {
-            setState(() => _hoveredSessionId = hovered ? meta.id : null);
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hoveredSessionId = meta.id),
+        onExit: (_) {
+          if (_hoveredSessionId == meta.id) {
+            setState(() => _hoveredSessionId = null);
           }
         },
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 20),
-          child: Row(
-            spacing: FoxyTheme.spacingXs,
-            children: [
-              Expanded(
-                child: Text(
-                  meta.title,
-                  textAlign: TextAlign.start,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: FoxyTheme.fontSizeBody,
-                    fontWeight: FontWeight.w500,
-                    color: foreground,
-                  ),
-                ),
+        child: Semantics(
+          button: true,
+          selected: active,
+          label: meta.title,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => unawaited(viewModel.selectSession(meta.id)),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              decoration: BoxDecoration(
+                color: backgroundColor,
+                borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
               ),
-              if (running)
-                Semantics(
-                  label: '生成中',
-                  child: ProgressIndicatorTheme(
-                    data: ProgressIndicatorThemeData(color: foreground),
-                    child: const FoxyLoadingIndicator(size: 14, strokeWidth: 2),
-                  ),
-                )
-              else if (_hoveredSessionId == meta.id)
-                ShadTooltip(
-                  builder: (_) => const Text('删除会话'),
-                  child: Semantics(
-                    button: true,
-                    label: '删除会话',
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => unawaited(_confirmDelete(meta)),
-                      child: SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: Icon(
-                          LucideIcons.trash,
-                          size: FoxyTheme.iconSizeSm,
-                          color: foreground.withValues(alpha: 0.7),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 20),
+                child: Row(
+                  spacing: FoxyTheme.spacingXs,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        meta.title,
+                        textAlign: TextAlign.start,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: FoxyTheme.fontSizeBody,
+                          fontWeight: FontWeight.w500,
+                          color: foreground,
                         ),
                       ),
                     ),
-                  ),
+                    if (running)
+                      Semantics(
+                        label: '生成中',
+                        child: ProgressIndicatorTheme(
+                          data: ProgressIndicatorThemeData(color: foreground),
+                          child: const FoxyLoadingIndicator(
+                            size: 14,
+                            strokeWidth: 2,
+                          ),
+                        ),
+                      )
+                    else if (hovered)
+                      FoxyIconButton.ghost(
+                        icon: LucideIcons.trash,
+                        size: FoxyIconButtonSize.xs,
+                        tooltip: '删除会话',
+                        foregroundColor: foreground.withValues(alpha: 0.7),
+                        onPressed: () => unawaited(_confirmDelete(meta)),
+                      ),
+                  ],
                 ),
-            ],
+              ),
+            ),
           ),
         ),
       ),

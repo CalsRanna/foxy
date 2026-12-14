@@ -169,15 +169,12 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
             size: DialogSize.medium,
             title: '检查更新',
             actions: [
-              ShadButton.outline(
+              ShadButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('取消'),
+                child: const Text('确定'),
               ),
-              ShadButton(onPressed: _retry, child: const Text('重试')),
             ],
-            child: SelectionArea(
-              child: FoxyDialog.body('未能完成检查更新，请点击「重试」再次尝试。'),
-            ),
+            child: SelectionArea(child: FoxyDialog.body('未能完成检查更新，请稍后再试。')),
           );
         }
 
@@ -233,14 +230,6 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
     } catch (_) {
       // When the view layer has no version number, only the "current
       // version" row is omitted.
-    }
-  }
-
-  Future<void> _retry() async {
-    try {
-      await _vm.checkManually();
-    } catch (_) {
-      // Failures are reported through the errorMessage signal.
     }
   }
 }

@@ -72,26 +72,16 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
         final colors = FoxyTheme.colorsOf(context);
         Widget? trailing;
         if (showLocaleButton) {
-          final button = ShadButton.ghost(
-            height: FoxyTheme.buttonSizeXs,
-            width: FoxyTheme.buttonSizeXs,
-            padding: EdgeInsets.zero,
+          trailing = FoxyIconButton.ghost(
+            icon: LucideIcons.globe,
+            size: FoxyIconButtonSize.xs,
             enabled: canOpen,
+            tooltip: canOpen ? null : '保存记录后可编辑多语言',
+            foregroundColor: canOpen
+                ? colors.mutedForeground
+                : colors.mutedForeground.withValues(alpha: 0.4),
             onPressed: _openLocaleDialog,
-            child: Icon(
-              LucideIcons.globe,
-              size: FoxyTheme.iconSizeSm,
-              color: canOpen
-                  ? colors.mutedForeground
-                  : colors.mutedForeground.withValues(alpha: 0.4),
-            ),
           );
-          trailing = canOpen
-              ? button
-              : ShadTooltip(
-                  builder: (_) => const Text('保存记录后可编辑多语言'),
-                  child: button,
-                );
         }
         return ShadInput(
           controller: widget.controller.controller,

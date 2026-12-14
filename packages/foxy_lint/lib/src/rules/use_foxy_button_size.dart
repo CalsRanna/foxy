@@ -6,17 +6,18 @@ import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 
-/// Requires `ShadButton` `width:` and `height:` arguments in UI source files to
-/// use `FoxyTheme.button*` tokens (or `double.infinity`) instead of raw numeric
-/// literals.
+/// Enforces `ShadButton` sizing discipline in UI source files:
+/// - `height:` must never be passed (use `ShadButtonSize` for text buttons or
+///   `FoxyIconButton` for icon-only buttons).
+/// - `width:` is only allowed when set to `double.infinity`.
 class UseFoxyButtonSize extends AnalysisRule {
   static const LintCode code = LintCode(
     'use_foxy_button_size',
-    'Use a FoxyTheme button size token instead of a numeric literal on ShadButton.',
+    'Do not pass manual width or height to ShadButton.',
     correctionMessage:
-        'Replace the numeric literal with FoxyTheme.buttonSizeXs (20), '
-        'FoxyTheme.buttonSizeSm (28), FoxyTheme.buttonSizeMd (32), '
-        'or FoxyTheme.buttonSizeLg (36).',
+        'Use default regular (36px) or ShadButtonSize.sm (32px) for text '
+        'buttons, width: double.infinity for full-width buttons, or '
+        'FoxyIconButton for fixed-size icon buttons.',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -24,8 +25,8 @@ class UseFoxyButtonSize extends AnalysisRule {
     : super(
         name: 'use_foxy_button_size',
         description:
-            'Requires FoxyTheme button size tokens instead of numeric literals '
-            'for ShadButton width and height arguments.',
+            'Bans manual height and non-infinity width arguments on ShadButton '
+            'outside FoxyTheme and FoxyIconButton.',
       );
 
   @override
@@ -50,32 +51,32 @@ class _Visitor extends SimpleAstVisitor<void> {
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
     final path = currentFilePath(context);
-    if (!isUiSourceFile(path) || isFoxyThemeImplementationFile(path)) return;
+    if (!isUiSourceFile(path) ||
+        isFoxyThemeImplementationFile(path) ||
+        isFoxyIconButtonImplementationFile(path)) {
+      return;
+    }
     if (node.constructorName.type.name.lexeme != 'ShadButton') return;
 
     for (final arg in node.argumentList.arguments) {
-      if (arg is NamedArgument &&
-          (arg.name.lexeme == 'width' || arg.name.lexeme == 'height')) {
-        _checkExpression(arg.argumentExpression);
+      if (arg is! NamedArgument) continue;
+      final name = arg.name.lexeme;
+      if (name == 'height') {
+        rule.reportAtNode(arg);
+      } else if (name == 'width' &&
+          !_isDoubleInfinity(arg.argumentExpression)) {
+        rule.reportAtNode(arg);
       }
     }
   }
 
-  void _checkExpression(Expression expression) {
-    switch (expression) {
-      case ParenthesizedExpression(:final expression):
-        _checkExpression(expression);
-      case IntegerLiteral(:final value) when value == 0:
-        break;
-      case DoubleLiteral(:final value) when value == 0:
-        break;
-      case IntegerLiteral() || DoubleLiteral():
-        rule.reportAtNode(expression);
-      case ConditionalExpression(:final thenExpression, :final elseExpression):
-        _checkExpression(thenExpression);
-        _checkExpression(elseExpression);
-      default:
-        break;
+  bool _isDoubleInfinity(Expression expression) {
+    var current = expression;
+    while (current is ParenthesizedExpression) {
+      current = current.expression;
     }
+    return current is PrefixedIdentifier &&
+        current.prefix.name == 'double' &&
+        current.identifier.name == 'infinity';
   }
 }

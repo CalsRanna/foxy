@@ -43,6 +43,8 @@ class ScaffoldPage extends StatefulWidget {
   State<ScaffoldPage> createState() => _ScaffoldPageState();
 }
 
+class _AskAgentIntent extends Intent {}
+
 class _CombinedExportIntent extends Intent {}
 
 class _ExitAppAction extends CallbackAction<_ExitAppIntent> {
@@ -128,11 +130,7 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
   }
 }
 
-class _AskAgentIntent extends Intent {}
-
 class _SaveIntent extends Intent {}
-
-class _WhereUsedIntent extends Intent {}
 
 class _ScaffoldPageState extends State<ScaffoldPage> {
   static const _headerHeight = 48.0;
@@ -968,3 +966,5 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
 }
 
 class _ToggleSidebarIntent extends Intent {}
+
+class _WhereUsedIntent extends Intent {}

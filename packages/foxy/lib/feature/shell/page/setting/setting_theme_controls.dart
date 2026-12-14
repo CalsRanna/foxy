@@ -16,47 +16,13 @@ class SettingThemeModeSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = FoxyTheme.colorsOf(context);
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: colors.muted,
-        borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
-        border: Border.all(color: colors.border),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: FoxyTheme.spacingXs,
-        children: FoxyThemeMode.values.map((mode) {
-          final selected = mode == value;
-          return Semantics(
-            button: true,
-            selected: selected,
-            label: mode.label,
-            child: ShadButton.ghost(
-              size: ShadButtonSize.sm,
-              height: FoxyTheme.buttonSizeSm,
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              backgroundColor: selected ? colors.card : FoxyTheme.transparent,
-              hoverBackgroundColor: selected
-                  ? colors.card
-                  : colors.foreground.withValues(alpha: 0.06),
-              foregroundColor: selected
-                  ? colors.foreground
-                  : colors.mutedForeground,
-              enabled: enabled,
-              onPressed: () => onChanged(mode),
-              child: Text(
-                mode.label,
-                style: const TextStyle(
-                  fontSize: FoxyTheme.fontSizeSmall,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
-          );
-        }).toList(),
-      ),
+    return FoxySegmentedControl<FoxyThemeMode>(
+      value: value,
+      enabled: enabled,
+      options: FoxyThemeMode.values
+          .map((mode) => FoxySegmentedOption(value: mode, label: mode.label))
+          .toList(),
+      onChanged: onChanged,
     );
   }
 }

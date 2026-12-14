@@ -196,22 +196,14 @@ class _AgentComposerState extends State<AgentComposer> {
     final backgroundColor = isPrimary ? null : colors.muted;
     final foregroundColor = isPrimary ? null : colors.mutedForeground;
 
-    return ShadTooltip(
-      builder: (_) => Text(tooltip),
-      child: ShadButton(
-        width: FoxyTheme.buttonSizeMd,
-        height: FoxyTheme.buttonSizeMd,
-        padding: EdgeInsets.zero,
-        backgroundColor: backgroundColor,
-        foregroundColor: foregroundColor,
-        enabled: isPrimary,
-        onPressed: widget.running ? widget.onStop : widget.onSend,
-        child: Icon(
-          widget.running ? LucideIcons.square : LucideIcons.arrowUp,
-          size: FoxyTheme.iconSizeMd,
-          semanticLabel: tooltip,
-        ),
-      ),
+    return FoxyIconButton.primary(
+      icon: widget.running ? LucideIcons.square : LucideIcons.arrowUp,
+      size: FoxyIconButtonSize.md,
+      tooltip: tooltip,
+      backgroundColor: backgroundColor,
+      foregroundColor: foregroundColor,
+      enabled: isPrimary,
+      onPressed: widget.running ? widget.onStop : widget.onSend,
     );
   }
 
@@ -355,21 +347,12 @@ class _AgentComposerState extends State<AgentComposer> {
             ),
           ),
           if (widget.onClearRecordContext != null)
-            ShadTooltip(
-              builder: (_) => const Text('清除记录上下文'),
-              child: ShadButton.ghost(
-                width: FoxyTheme.buttonSizeXs,
-                height: FoxyTheme.buttonSizeXs,
-                padding: EdgeInsets.zero,
-                foregroundColor: colors.mutedForeground,
-                hoverBackgroundColor: colors.foreground.withValues(alpha: 0.08),
-                onPressed: widget.onClearRecordContext,
-                child: const Icon(
-                  LucideIcons.x,
-                  size: FoxyTheme.iconSizeSm,
-                  semanticLabel: '清除记录上下文',
-                ),
-              ),
+            FoxyIconButton.ghost(
+              icon: LucideIcons.x,
+              size: FoxyIconButtonSize.xs,
+              tooltip: '清除记录上下文',
+              foregroundColor: colors.mutedForeground,
+              onPressed: widget.onClearRecordContext!,
             ),
         ],
       ),

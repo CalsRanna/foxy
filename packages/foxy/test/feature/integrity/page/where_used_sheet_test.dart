@@ -67,9 +67,7 @@ void main() {
       expect(find.byIcon(LucideIcons.link), findsNothing);
     });
 
-    testWidgets('renders icon-only button with tooltip', (
-      tester,
-    ) async {
+    testWidgets('renders icon-only button with tooltip', (tester) async {
       await tester.pumpWidget(
         wrapApp(
           WhereUsedActionButton(

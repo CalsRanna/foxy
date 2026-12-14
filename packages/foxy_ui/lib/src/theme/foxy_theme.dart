@@ -671,6 +671,16 @@ abstract final class FoxyTheme {
           padding: EdgeInsets.zero,
         ),
       ),
+      outlineButtonTheme: ShadButtonTheme(
+        foregroundColor: colorScheme.foreground,
+        hoverForegroundColor: colorScheme.accentForeground,
+        hoverBackgroundColor: colorScheme.accent,
+      ),
+      ghostButtonTheme: ShadButtonTheme(
+        foregroundColor: colorScheme.foreground,
+        hoverForegroundColor: colorScheme.accentForeground,
+        hoverBackgroundColor: colorScheme.accent,
+      ),
       inputTheme: const ShadInputTheme(
         padding: EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       ),

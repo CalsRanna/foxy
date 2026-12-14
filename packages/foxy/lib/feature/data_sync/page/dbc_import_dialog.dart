@@ -46,7 +46,6 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
           return DialogUtil.errorDialog(
             context,
             _vm.errorMessage.value ?? 'DBC 导入失败。',
-            onRetry: _prepareAndStart,
           );
         }
 

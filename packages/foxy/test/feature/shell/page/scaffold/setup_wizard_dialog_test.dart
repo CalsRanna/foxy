@@ -142,7 +142,9 @@ void main() {
       expect(find.text('第 1 步：设置客户端目录'), findsOneWidget);
       expect(find.text('第 2 步：设置服务端目录'), findsNothing);
       expect(
-        tester.widget<ShadButton>(find.widgetWithText(ShadButton, '浏览')).child,
+        tester
+            .widget<ShadButton>(find.widgetWithText(ShadButton, '浏览目录'))
+            .child,
         isA<Text>(),
       );
 

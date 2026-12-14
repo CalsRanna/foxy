@@ -88,23 +88,12 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
                     duration: const Duration(milliseconds: 140),
                     child: IgnorePointer(
                       ignoring: !visible,
-                      child: ShadTooltip(
-                        builder: (_) => Text(label),
-                        child: ShadButton.ghost(
-                          width: FoxyTheme.buttonSizeSm,
-                          height: FoxyTheme.buttonSizeSm,
-                          padding: EdgeInsets.zero,
-                          foregroundColor: colors.mutedForeground,
-                          hoverBackgroundColor: colors.foreground.withValues(
-                            alpha: 0.06,
-                          ),
-                          onPressed: _copy,
-                          child: Icon(
-                            _copied ? LucideIcons.check : LucideIcons.copy,
-                            size: FoxyTheme.iconSizeSm,
-                            semanticLabel: label,
-                          ),
-                        ),
+                      child: FoxyIconButton.ghost(
+                        icon: _copied ? LucideIcons.check : LucideIcons.copy,
+                        size: FoxyIconButtonSize.sm,
+                        tooltip: label,
+                        foregroundColor: colors.mutedForeground,
+                        onPressed: _copy,
                       ),
                     ),
                   ),

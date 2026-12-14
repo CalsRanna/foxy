@@ -483,7 +483,6 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
         if (hasGroups)
           ShadButton.ghost(
             size: ShadButtonSize.sm,
-            height: FoxyTheme.buttonSizeSm,
             onPressed: () {
               setState(() {
                 if (allExpanded) {

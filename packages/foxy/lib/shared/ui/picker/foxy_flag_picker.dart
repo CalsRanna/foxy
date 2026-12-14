@@ -224,16 +224,11 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
         showCursor: false,
         enableInteractiveSelection: false,
         onPressed: _openDialog,
-        trailing: ShadButton.ghost(
-          height: FoxyTheme.buttonSizeXs,
-          width: FoxyTheme.buttonSizeXs,
-          padding: EdgeInsets.zero,
+        trailing: FoxyIconButton.ghost(
+          icon: LucideIcons.settings2,
+          size: FoxyIconButtonSize.xs,
+          foregroundColor: colors.mutedForeground,
           onPressed: _openDialog,
-          child: Icon(
-            LucideIcons.settings2,
-            size: FoxyTheme.iconSizeSm,
-            color: colors.mutedForeground,
-          ),
         ),
       ),
     );

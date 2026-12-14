@@ -65,19 +65,14 @@ class FoxyStringInput extends StatelessWidget {
           onSubmitted: onSubmitted,
           trailing: value.text.isEmpty || !enabled
               ? null
-              : ShadButton.ghost(
-                  height: FoxyTheme.buttonSizeXs,
-                  width: FoxyTheme.buttonSizeXs,
-                  padding: EdgeInsets.zero,
+              : FoxyIconButton.ghost(
+                  icon: LucideIcons.x,
+                  size: FoxyIconButtonSize.xs,
+                  foregroundColor: colors.mutedForeground,
                   onPressed: () {
                     textController.clear();
                     onChanged?.call('');
                   },
-                  child: Icon(
-                    LucideIcons.x,
-                    size: FoxyTheme.iconSizeSm,
-                    color: colors.mutedForeground,
-                  ),
                 ),
         );
       },

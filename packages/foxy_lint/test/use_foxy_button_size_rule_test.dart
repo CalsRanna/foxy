@@ -6,8 +6,33 @@ import 'package:test_reflective_loader/test_reflective_loader.dart';
 
 void main() {
   defineReflectiveSuite(() {
+    defineReflectiveTests(UseFoxyButtonSizeFoxyIconButtonExemptionTest);
     defineReflectiveTests(UseFoxyButtonSizeRuleTest);
   });
+}
+
+@reflectiveTest
+class UseFoxyButtonSizeFoxyIconButtonExemptionTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'src/button/foxy_icon_button.dart';
+
+  @override
+  String get testPackageRootPath => '$workspaceRootPath/packages/foxy_ui';
+
+  @override
+  void setUp() {
+    rule = UseFoxyButtonSize();
+    super.setUp();
+  }
+
+  void test_foxyIconButtonImplementation_doesNotReport() async {
+    await assertNoDiagnostics(r'''
+class ShadButton {
+  const ShadButton.raw({double? width, double? height});
+}
+const a = ShadButton.raw(width: 28, height: 28);
+''');
+  }
 }
 
 @reflectiveTest
@@ -24,22 +49,8 @@ class UseFoxyButtonSizeRuleTest extends AnalysisRuleTest {
     super.setUp();
   }
 
-  void test_numericButtonSizes_report() async {
-    await assertDiagnostics(
-      r'''
-class ShadButton {
-  const ShadButton({double? width, double? height});
-  const ShadButton.ghost({double? width, double? height});
-}
-const a = ShadButton(height: 38);
-const b = ShadButton.ghost(width: 28, height: 28);
-''',
-      [lint(162, 2), lint(201, 2), lint(213, 2)],
-    );
-  }
-
-  void test_themeTokensAndInfinity_doesNotReport() async {
-    await assertNoDiagnostics(r'''
+  void test_manualHeightAndFixedWidth_report() async {
+    const code = r'''
 class FoxyTheme {
   static const double buttonSizeLg = 36;
   static const double buttonSizeSm = 28;
@@ -48,19 +59,31 @@ class ShadButton {
   const ShadButton({double? width, double? height});
   const ShadButton.ghost({double? width, double? height});
 }
-const a = ShadButton(width: double.infinity, height: FoxyTheme.buttonSizeLg);
-const b = ShadButton.ghost(width: FoxyTheme.buttonSizeSm, height: FoxyTheme.buttonSizeSm);
-''');
+const a = ShadButton(height: FoxyTheme.buttonSizeLg);
+const b = ShadButton.ghost(width: FoxyTheme.buttonSizeSm, height: 0);
+''';
+    await assertDiagnostics(code, [
+      lint(
+        code.indexOf('height: FoxyTheme.buttonSizeLg'),
+        'height: FoxyTheme.buttonSizeLg'.length,
+      ),
+      lint(
+        code.indexOf('width: FoxyTheme.buttonSizeSm'),
+        'width: FoxyTheme.buttonSizeSm'.length,
+      ),
+      lint(code.indexOf('height: 0'), 'height: 0'.length),
+    ]);
   }
 
-  void test_zeroSentinel_doesNotReport() async {
+  void test_sizeEnumAndInfinityWidth_doesNotReport() async {
     await assertNoDiagnostics(r'''
+enum ShadButtonSize { regular, sm }
 class ShadButton {
-  const ShadButton({double? width, double? height});
-  const ShadButton.ghost({double? width, double? height});
+  const ShadButton({ShadButtonSize? size, double? width});
+  const ShadButton.ghost({ShadButtonSize? size, double? width});
 }
-const a = ShadButton(width: double.infinity, height: 0);
-const b = ShadButton.ghost(height: 0.0);
+const a = ShadButton(width: double.infinity);
+const b = ShadButton.ghost(size: ShadButtonSize.sm);
 ''');
   }
 }

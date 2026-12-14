@@ -130,19 +130,6 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
               onPressed: () => _vm.setAllSelectableSelected(!allSelected),
               child: Text(allSelected ? '取消全选' : '全选'),
             ),
-            if (workflowStatus == WorkflowStatus.failed)
-              ShadButton.outline(
-                enabled: hasOutputDirectories,
-                onPressed: () async {
-                  _vm.setFileName(_fileName.value);
-                  try {
-                    await _vm.retry();
-                  } catch (_) {
-                    // The workflow reports through errorMessage.
-                  }
-                },
-                child: const Text('重试'),
-              ),
             const Spacer(),
             ShadButton.outline(
               onPressed: () => Navigator.of(context).maybePop(),

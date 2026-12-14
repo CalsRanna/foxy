@@ -146,18 +146,6 @@ class _DbcExportDialogState extends State<DbcExportDialog>
               onPressed: () => _vm.setAllSelectableSelected(!allSelected),
               child: Text(allSelected ? '取消全选' : '全选'),
             ),
-            if (workflowStatus == WorkflowStatus.failed)
-              ShadButton.outline(
-                enabled: hasOutputDirectory,
-                onPressed: () async {
-                  try {
-                    await _vm.retry();
-                  } catch (_) {
-                    // The workflow reports through errorMessage.
-                  }
-                },
-                child: const Text('重试'),
-              ),
             const Spacer(),
             ShadButton.outline(
               onPressed: () => Navigator.of(context).maybePop(),

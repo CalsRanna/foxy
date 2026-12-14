@@ -29,18 +29,8 @@ class FoxyListPageLayout extends StatelessWidget {
     final actions = Row(
       spacing: FoxyTheme.spacingSm,
       children: [
-        ShadButton(
-          onPressed: onSearch,
-          size: ShadButtonSize.sm,
-          height: FoxyTheme.buttonSizeLg,
-          child: const Text('查询'),
-        ),
-        ShadButton.ghost(
-          onPressed: onReset,
-          size: ShadButtonSize.sm,
-          height: FoxyTheme.buttonSizeLg,
-          child: const Text('重置'),
-        ),
+        ShadButton(onPressed: onSearch, child: const Text('查询')),
+        ShadButton.ghost(onPressed: onReset, child: const Text('重置')),
       ],
     );
     final filterCard = ShadCard(

@@ -48,11 +48,7 @@ class DirectoryPathFormState extends State<DirectoryPathForm> {
                   placeholder: '选择或输入${target.title}路径',
                 ),
               ),
-              ShadButton.outline(
-                size: ShadButtonSize.sm,
-                onPressed: _browse,
-                child: const Text('浏览'),
-              ),
+              ShadButton.outline(onPressed: _browse, child: const Text('浏览目录')),
             ],
           ),
         ),

@@ -23,6 +23,7 @@ import 'package:foxy_lint/src/rules/no_bare_shad_dialog.dart';
 import 'package:foxy_lint/src/rules/no_bare_shad_sonner.dart';
 import 'package:foxy_lint/src/rules/no_chinese_throw.dart';
 import 'package:foxy_lint/src/rules/no_collection_loops.dart';
+import 'package:foxy_lint/src/rules/no_disallowed_button.dart';
 import 'package:foxy_lint/src/rules/no_disallowed_state_management.dart';
 import 'package:foxy_lint/src/rules/no_flex_in_view.dart';
 import 'package:foxy_lint/src/rules/no_inline_banner.dart';
@@ -36,6 +37,7 @@ import 'package:foxy_lint/src/rules/repository_no_save.dart';
 import 'package:foxy_lint/src/rules/repository_no_transaction.dart';
 import 'package:foxy_lint/src/rules/router_menu_in_feature_catalog.dart';
 import 'package:foxy_lint/src/rules/router_menu_unique_icons.dart';
+import 'package:foxy_lint/src/rules/shad_button_no_style_override.dart';
 import 'package:foxy_lint/src/rules/shad_button_use_enabled.dart';
 import 'package:foxy_lint/src/rules/shortcut_use_registry.dart';
 import 'package:foxy_lint/src/rules/standard_input_placeholder.dart';
@@ -85,6 +87,7 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(NoBareShadSonner())
       ..registerWarningRule(NoChineseThrow())
       ..registerWarningRule(NoCollectionLoops())
+      ..registerWarningRule(NoDisallowedButton())
       ..registerWarningRule(NoDisallowedStateManagement())
       ..registerWarningRule(NoFlexInView())
       ..registerWarningRule(NoInlineBanner())
@@ -98,6 +101,7 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(RepositoryNoTransaction())
       ..registerWarningRule(RouterMenuInFeatureCatalog())
       ..registerWarningRule(RouterMenuUniqueIcons())
+      ..registerWarningRule(ShadButtonNoStyleOverride())
       ..registerWarningRule(ShadButtonUseEnabled())
       ..registerWarningRule(ShortcutUseRegistry())
       ..registerWarningRule(StandardInputPlaceholder())

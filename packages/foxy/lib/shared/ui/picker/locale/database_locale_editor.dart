@@ -264,18 +264,14 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
               Expanded(child: ShadInput(controller: row.controllers[1])),
               SizedBox(
                 width: _actionColumnWidth,
-                height: _actionColumnWidth,
-                child: ShadButton.ghost(
-                  height: _actionColumnWidth,
-                  width: _actionColumnWidth,
-                  padding: EdgeInsets.zero,
-                  enabled: !_saving,
-                  foregroundColor: colors.mutedForeground,
-                  hoverForegroundColor: colors.destructive,
-                  onPressed: () => _removeRow(index),
-                  child: const Icon(
-                    LucideIcons.trash,
-                    size: FoxyTheme.iconSizeSm,
+                child: Center(
+                  child: FoxyIconButton.ghost(
+                    icon: LucideIcons.trash,
+                    size: FoxyIconButtonSize.md,
+                    enabled: !_saving,
+                    foregroundColor: colors.mutedForeground,
+                    hoverForegroundColor: colors.destructive,
+                    onPressed: () => _removeRow(index),
                   ),
                 ),
               ),

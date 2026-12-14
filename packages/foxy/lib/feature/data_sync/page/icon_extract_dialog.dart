@@ -46,7 +46,6 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
           return DialogUtil.errorDialog(
             context,
             _vm.errorMessage.value ?? '图标提取失败。',
-            onRetry: _prepareAndStart,
           );
         }
 

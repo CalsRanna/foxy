@@ -39,16 +39,11 @@ class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
     return ShadInput(
       controller: widget.controller.controller,
       placeholder: Text(widget.placeholder ?? ''),
-      trailing: ShadButton.ghost(
-        height: FoxyTheme.buttonSizeXs,
-        width: FoxyTheme.buttonSizeXs,
-        padding: EdgeInsets.zero,
+      trailing: FoxyIconButton.ghost(
+        icon: LucideIcons.search,
+        size: FoxyIconButtonSize.xs,
+        foregroundColor: colors.mutedForeground,
         onPressed: _openDialog,
-        child: Icon(
-          LucideIcons.search,
-          size: FoxyTheme.iconSizeSm,
-          color: colors.mutedForeground,
-        ),
       ),
     );
   }

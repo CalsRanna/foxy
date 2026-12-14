@@ -155,20 +155,22 @@ void main() {
     },
   );
 
-  testWidgets('After dismissing a check error, Retry is right-aligned', (
-    tester,
-  ) async {
-    final vm = UpdateViewModel();
-    vm.errorMessage.value = '无法连接更新服务器，请检查网络后重试';
+  testWidgets(
+    'After dismissing a check error, Confirm is right-aligned with no Retry',
+    (tester) async {
+      final vm = UpdateViewModel();
+      vm.errorMessage.value = '无法连接更新服务器，请检查网络后重试';
 
-    await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('确定'));
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('确定').last);
+      await tester.pumpAndSettle();
 
-    expect(find.text('检查更新'), findsOneWidget);
-    _expectRightAligned(tester, '重试');
-  });
+      expect(find.text('检查更新'), findsOneWidget);
+      expect(find.text('重试'), findsNothing);
+      _expectRightAligned(tester, '确定');
+    },
+  );
 
   testWidgets(
     'An update ready to install restarts directly without a second confirmation dialog',

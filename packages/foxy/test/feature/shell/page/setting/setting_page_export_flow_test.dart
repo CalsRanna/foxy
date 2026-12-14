@@ -544,7 +544,7 @@ void main() {
       importVm.status.value = WorkflowStatus.failed;
       await tester.pumpAndSettle();
       expect(find.text(error), findsOneWidget);
-      expect(find.text('重试').hitTestable(), findsOneWidget);
+      expect(find.text('重试'), findsNothing);
       await tester.tap(find.text('确定'));
       await tester.pumpAndSettle();
       expect(find.byType(ShadDialog), findsNothing);

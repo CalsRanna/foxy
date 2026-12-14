@@ -77,19 +77,11 @@ class _WhereUsedActionButtonState extends State<WhereUsedActionButton> {
     if (!_canTrigger) return const SizedBox.shrink();
 
     final label = FoxyShortcut.whereUsed.label;
-    return ShadTooltip(
-      builder: (_) => Text(label),
-      child: ShadButton.outline(
-        width: FoxyTheme.buttonSizeSm,
-        height: FoxyTheme.buttonSizeSm,
-        padding: EdgeInsets.zero,
-        onPressed: _openSheet,
-        child: Icon(
-          LucideIcons.link,
-          size: FoxyTheme.iconSizeSm,
-          semanticLabel: label,
-        ),
-      ),
+    return FoxyIconButton.outline(
+      icon: LucideIcons.link,
+      size: FoxyIconButtonSize.sm,
+      tooltip: label,
+      onPressed: _openSheet,
     );
   }
 

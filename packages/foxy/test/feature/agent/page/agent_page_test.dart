@@ -290,8 +290,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(trash, findsOneWidget);
 
+      final sessionTile = find.byKey(const ValueKey('session'));
       final progress = find.descendant(
-        of: find.widgetWithText(ShadButton, '已有会话'),
+        of: sessionTile,
         matching: find.byType(FoxyLoadingIndicator),
       );
       viewModel.runningIds.value = {'session'};
@@ -302,13 +303,7 @@ void main() {
       viewModel.runningIds.value = {};
       await tester.pumpAndSettle();
       expect(progress, findsNothing);
-      expect(
-        find.descendant(
-          of: find.widgetWithText(ShadButton, '已有会话'),
-          matching: trash,
-        ),
-        findsOneWidget,
-      );
+      expect(find.descendant(of: sessionTile, matching: trash), findsOneWidget);
 
       await mouse.moveTo(tester.getCenter(trash));
       await tester.pump();

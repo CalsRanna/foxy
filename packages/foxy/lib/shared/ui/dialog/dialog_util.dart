@@ -259,11 +259,7 @@ class DialogUtil {
   }
 
   /// Renders the standard blocking error in an existing dialog route.
-  static Widget errorDialog(
-    BuildContext context,
-    String message, {
-    VoidCallback? onRetry,
-  }) {
+  static Widget errorDialog(BuildContext context, String message) {
     return PopScope(
       canPop: false,
       // DialogUtil is the sanctioned wrapper for blocking error dialogs.
@@ -277,8 +273,6 @@ class DialogUtil {
         actionsMainAxisSize: MainAxisSize.max,
         expandActionsWhenTiny: false,
         actions: [
-          if (onRetry != null)
-            ShadButton.outline(onPressed: onRetry, child: const Text('重试')),
           ShadButton(
             child: const Text('确定'),
             onPressed: () => Navigator.of(context).pop(),

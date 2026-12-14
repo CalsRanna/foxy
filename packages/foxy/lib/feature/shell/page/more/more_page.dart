@@ -61,33 +61,17 @@ class _MorePageState extends State<MorePage> {
     );
   }
 
-  Widget _buildCategoryButton(String label, String? value, String? selected) {
-    final isSelected = value == selected;
-    if (isSelected) {
-      return ShadButton.secondary(
-        onPressed: () => viewModel.setCategory(value),
-        size: ShadButtonSize.sm,
-        child: Text(label),
-      );
-    }
-    return ShadButton.ghost(
-      onPressed: () => viewModel.setCategory(value),
-      size: ShadButtonSize.sm,
-      child: Text(label),
-    );
-  }
-
   Widget _buildCategoryFilter() {
     return SignalBuilder(
       builder: (_) {
-        final selected = viewModel.selectedCategory.value;
-        return Row(
-          spacing: FoxyTheme.spacingXs,
-          children: [
-            _buildCategoryButton('全部', null, selected),
-            _buildCategoryButton('世界库', 'database', selected),
-            _buildCategoryButton('DBC', 'dbc', selected),
+        return FoxySegmentedControl<String?>(
+          value: viewModel.selectedCategory.value,
+          options: const [
+            FoxySegmentedOption(value: null, label: '全部'),
+            FoxySegmentedOption(value: 'database', label: '世界库'),
+            FoxySegmentedOption(value: 'dbc', label: 'DBC'),
           ],
+          onChanged: viewModel.setCategory,
         );
       },
     );
@@ -175,12 +159,10 @@ class _MorePageState extends State<MorePage> {
     );
     var searchButton = ShadButton(
       onPressed: viewModel.search,
-      size: ShadButtonSize.sm,
       child: const Text('查询'),
     );
     var resetButton = ShadButton.ghost(
       onPressed: viewModel.reset,
-      size: ShadButtonSize.sm,
       child: const Text('重置'),
     );
     return ShadCard(

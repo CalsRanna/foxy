@@ -54,19 +54,11 @@ class _AskAgentActionButtonState extends State<AskAgentActionButton> {
   @override
   Widget build(BuildContext context) {
     final label = FoxyShortcut.askAgent.label;
-    return ShadTooltip(
-      builder: (_) => Text(label),
-      child: ShadButton.outline(
-        width: FoxyTheme.buttonSizeSm,
-        height: FoxyTheme.buttonSizeSm,
-        padding: EdgeInsets.zero,
-        onPressed: _openAgent,
-        child: Icon(
-          LucideIcons.astroid,
-          size: FoxyTheme.iconSizeSm,
-          semanticLabel: label,
-        ),
-      ),
+    return FoxyIconButton.outline(
+      icon: LucideIcons.astroid,
+      size: FoxyIconButtonSize.sm,
+      tooltip: label,
+      onPressed: _openAgent,
     );
   }
 

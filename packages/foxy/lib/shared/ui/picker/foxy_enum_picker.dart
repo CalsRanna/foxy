@@ -196,16 +196,11 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
         showCursor: false,
         enableInteractiveSelection: false,
         onPressed: _openDialog,
-        trailing: ShadButton.ghost(
-          height: FoxyTheme.buttonSizeXs,
-          width: FoxyTheme.buttonSizeXs,
-          padding: EdgeInsets.zero,
+        trailing: FoxyIconButton.ghost(
+          icon: LucideIcons.chevronsUpDown,
+          size: FoxyIconButtonSize.xs,
+          foregroundColor: colors.mutedForeground,
           onPressed: _openDialog,
-          child: Icon(
-            LucideIcons.chevronsUpDown,
-            size: FoxyTheme.iconSizeSm,
-            color: colors.mutedForeground,
-          ),
         ),
       ),
     );

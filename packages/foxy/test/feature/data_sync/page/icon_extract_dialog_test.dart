@@ -105,7 +105,7 @@ void main() {
     vm.status.value = WorkflowStatus.failed;
     await tester.pumpAndSettle();
     expect(find.text(message), findsOneWidget);
-    expect(find.text('重试').hitTestable(), findsOneWidget);
+    expect(find.text('重试'), findsNothing);
     final dialogFrame = find
         .descendant(
           of: find.byType(ShadDialog),

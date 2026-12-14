@@ -208,20 +208,12 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
                     ),
                   ),
                 ),
-                ShadTooltip(
-                  builder: (_) => Text(copyLabel),
-                  child: ShadButton.ghost(
-                    width: FoxyTheme.buttonSizeSm,
-                    height: FoxyTheme.buttonSizeSm,
-                    padding: EdgeInsets.zero,
-                    foregroundColor: colors.mutedForeground,
-                    onPressed: _copyCode,
-                    child: Icon(
-                      copied ? LucideIcons.check : LucideIcons.copy,
-                      size: FoxyTheme.iconSizeSm,
-                      semanticLabel: copyLabel,
-                    ),
-                  ),
+                FoxyIconButton.ghost(
+                  icon: copied ? LucideIcons.check : LucideIcons.copy,
+                  size: FoxyIconButtonSize.sm,
+                  tooltip: copyLabel,
+                  foregroundColor: colors.mutedForeground,
+                  onPressed: _copyCode,
                 ),
               ],
             ),

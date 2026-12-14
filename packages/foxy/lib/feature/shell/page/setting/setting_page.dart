@@ -431,9 +431,6 @@ class _SettingPageState extends State<SettingPage> {
         backgroundColor: selected
             ? colors.primary.withValues(alpha: 0.10)
             : null,
-        hoverBackgroundColor: selected
-            ? colors.primary.withValues(alpha: 0.14)
-            : colors.foreground.withValues(alpha: 0.06),
         foregroundColor: selected ? colors.primary : colors.mutedForeground,
         onPressed: () {
           setState(() => _section = section);
