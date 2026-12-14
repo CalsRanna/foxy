@@ -24,7 +24,7 @@ class RouterFacade {
   /// Prompt shown before leaving a page with unsaved changes.
   Future<bool> Function()? confirmLeave;
 
-  final _dirtyChecks = <bool Function()>[];
+  final _dirtyChecks = <_DirtyCheckEntry>[];
   bool _confirmingLeave = false;
 
   RouterFacade({this.confirmLeave});
@@ -45,7 +45,7 @@ class RouterFacade {
   }
 
   /// Whether any active detail form reports unsaved edits.
-  bool get hasUnsavedChanges => _dirtyChecks.any((check) => check());
+  bool get hasUnsavedChanges => _hasUnsavedChangesFromDepth(0);
 
   /// Returns the router inside the Scaffold
   StackRouter? get _router {
@@ -56,12 +56,13 @@ class RouterFacade {
   void goBack() {
     if (path.value.length <= 1) return;
 
+    final topDepth = path.value.length - 1;
     _runWithLeaveGuard(() {
       if (path.value.length <= 1) return;
       final newNodes = path.value.take(path.value.length - 1).toList();
       path.value = newNodes;
       _router?.maybePop();
-    });
+    }, minDirtyDepth: topDepth);
   }
 
   /// Jumps on breadcrumb click
@@ -74,7 +75,9 @@ class RouterFacade {
 
     _runWithLeaveGuard(() {
       final latestPath = path.value;
-      if (index >= latestPath.length || index == latestPath.length - 1) return;
+      if (index >= latestPath.length || index == latestPath.length - 1) {
+        return;
+      }
       final targetNode = latestPath[index];
       // Truncate the path at the target node
       final newNodes = latestPath.take(index + 1).toList();
@@ -82,7 +85,7 @@ class RouterFacade {
       // Navigate straight to the target route; navigate manages the stack
       // automatically
       _router?.navigate(targetNode.route);
-    });
+    }, minDirtyDepth: index + 1);
   }
 
   /// Navigates to a detail page (from a list page)
@@ -143,31 +146,36 @@ class RouterFacade {
 
   /// Pushes a detail route onto the current navigation stack (for jumping from
   /// a detail sub-tab or cross-entity lookup while preserving Back return).
+  ///
+  /// Pushing keeps existing routes alive on the stack without discarding their
+  /// unsaved drafts, so it does not trigger the destructive leave guard.
   void pushDetail({
     required PageRouteInfo route,
     required RouterMenu menu,
     VoidCallback? onPopped,
   }) {
-    _runWithLeaveGuard(() {
-      final currentPath = path.value;
-      final detailNode = RouterNode(
-        label: menu.detailLabel,
-        route: route,
-        parentMenu: currentPath.isNotEmpty ? currentPath.last.parentMenu : menu,
-      );
-      path.value = [...currentPath, detailNode];
-      final future = _router?.push(route);
-      if (future != null && onPopped != null) {
-        unawaited(future.whenComplete(onPopped));
-      }
-    });
+    final currentPath = path.value;
+    final detailNode = RouterNode(
+      label: menu.detailLabel,
+      route: route,
+      parentMenu: currentPath.isNotEmpty ? currentPath.last.parentMenu : menu,
+    );
+    path.value = [...currentPath, detailNode];
+    final future = _router?.push(route);
+    if (future != null && onPopped != null) {
+      unawaited(future.whenComplete(onPopped));
+    }
   }
 
-  /// Registers a dirty-state predicate for an active form; returns an
-  /// unregister callback to call from `dispose`.
+  /// Registers a dirty-state predicate scoped to the current route depth;
+  /// returns an unregister callback to call from `dispose`.
   VoidCallback registerDirtyCheck(bool Function() check) {
-    _dirtyChecks.add(check);
-    return () => _dirtyChecks.remove(check);
+    final entry = _DirtyCheckEntry(
+      isDirty: check,
+      routeDepth: path.value.length - 1,
+    );
+    _dirtyChecks.add(entry);
+    return () => _dirtyChecks.remove(entry);
   }
 
   /// Resets the navigation path and clears active dirty checks when
@@ -188,6 +196,10 @@ class RouterFacade {
     }
   }
 
+  bool _hasUnsavedChangesFromDepth(int minDepth) => _dirtyChecks.any(
+    (entry) => entry.routeDepth >= minDepth && entry.isDirty(),
+  );
+
   void _navigateToMenuNode(RouterNode node) {
     _runWithLeaveGuard(() {
       final parentMenu = node.parentMenu;
@@ -206,12 +218,19 @@ class RouterFacade {
     });
   }
 
-  void _runWithLeaveGuard(VoidCallback navigate) {
-    if (!hasUnsavedChanges) {
+  void _runWithLeaveGuard(VoidCallback navigate, {int minDirtyDepth = 0}) {
+    if (!_hasUnsavedChangesFromDepth(minDirtyDepth)) {
       navigate();
       return;
     }
     if (_confirmingLeave) return;
     unawaited(_confirmAndRun(navigate));
   }
+}
+
+final class _DirtyCheckEntry {
+  final bool Function() isDirty;
+  final int routeDepth;
+
+  const _DirtyCheckEntry({required this.isDirty, required this.routeDepth});
 }
