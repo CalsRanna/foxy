@@ -184,7 +184,7 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          spacing: FoxyTheme.spacingMd,
+          spacing: FoxyTheme.spacingLg,
           children: [
             Row(
               spacing: FoxyTheme.spacingSm,

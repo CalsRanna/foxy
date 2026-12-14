@@ -58,6 +58,35 @@ void main() {
     expect(outlineDec.border, isNotNull);
   });
 
+  testWidgets('FoxyBadge supports regular and compact size tiers', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      wrap(
+        const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            FoxyBadge.neutral('标准'),
+            FoxyBadge.neutral('紧凑', size: FoxyBadgeSize.compact),
+          ],
+        ),
+      ),
+    );
+
+    final containers = tester
+        .widgetList<Container>(
+          find.descendant(
+            of: find.byType(FoxyBadge),
+            matching: find.byType(Container),
+          ),
+        )
+        .where((c) => c.padding != null)
+        .toList();
+    expect(containers, hasLength(2));
+    expect(containers[0].padding, FoxyBadge.defaultPadding);
+    expect(containers[1].padding, FoxyBadge.compactPadding);
+  });
+
   testWidgets('FoxyTheme configures Material dividerTheme with 1px border', (
     tester,
   ) async {

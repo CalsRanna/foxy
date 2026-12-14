@@ -146,7 +146,9 @@ class FoxyTableColumn<T> {
   }) : label = '',
        width = width, // ignore: prefer_initializing_formals
        flex = 0,
-       cellPadding = const EdgeInsets.symmetric(horizontal: 12),
+       cellPadding = const EdgeInsets.symmetric(
+         horizontal: FoxyTheme.spacingMd,
+       ),
        cellAlignment = Alignment.center;
 }
 

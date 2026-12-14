@@ -25,10 +25,6 @@ class ScalingStatDistributionListPage extends StatefulWidget {
 class _ScalingStatDistributionListPageState
     extends State<ScalingStatDistributionListPage>
     with DialogErrorState {
-  static const _badgePadding = EdgeInsets.symmetric(horizontal: 8);
-
-  static const _badgeSpacing = 4.0;
-
   final viewModel = GetIt.instance.get<ScalingStatDistributionListViewModel>();
 
   @override
@@ -57,12 +53,12 @@ class _ScalingStatDistributionListPageState
     viewModel.initSignals();
   }
 
-  /// Fixed badge text style used by shadcn Badge (small, 12 px, weight 600).
+  /// Fixed badge text style matching [FoxyBadge] (12px, weight 600).
   /// Width measurement uses the same weight because it affects glyph widths.
-  TextStyle _badgeTextStyle(BuildContext context) => FoxyTheme.of(context)
-      .textTheme
-      .small
-      .copyWith(fontSize: FoxyTheme.fontSizeSmall, fontWeight: FontWeight.w600);
+  TextStyle _badgeTextStyle(BuildContext context) => const TextStyle(
+    fontSize: FoxyTheme.fontSizeSmall,
+    fontWeight: FontWeight.w600,
+  );
 
   /// Total badge width, including text and horizontal padding.
   /// Measurement matches the rendered font style and padding.
@@ -76,7 +72,7 @@ class _ScalingStatDistributionListPageState
       maxLines: 1,
       textDirection: direction,
     )..layout();
-    return painter.width + _badgePadding.horizontal;
+    return painter.width + FoxyBadge.compactPadding.horizontal;
   }
 
   List<Widget> _buildFilters() {
@@ -130,25 +126,25 @@ class _ScalingStatDistributionListPageState
     final count = FoxyTableLayoutUtil.fittingBadgeCount(
       widths,
       (hidden) => _badgeWidth(context, '+$hidden', direction),
-      _badgeSpacing,
+      FoxyTheme.spacingXs,
       maxWidth,
     );
     final hidden = entries.length - count;
     return Wrap(
-      spacing: _badgeSpacing,
+      spacing: FoxyTheme.spacingXs,
       runSpacing: FoxyTheme.spacingXs,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         for (final (statId, bonus) in entries.take(count))
           FoxyBadge.neutral(
             _statLabel(statId, bonus),
-            padding: _badgePadding,
+            size: FoxyBadgeSize.compact,
             fontWeight: FontWeight.w600,
           ),
         if (hidden > 0)
           FoxyBadge.outline(
             '+$hidden',
-            padding: _badgePadding,
+            size: FoxyBadgeSize.compact,
             fontWeight: FontWeight.w600,
           ),
       ],

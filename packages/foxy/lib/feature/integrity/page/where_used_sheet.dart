@@ -129,10 +129,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
       expandCrossSide: true,
       scrollable: true,
       constraints: BoxConstraints(minWidth: width, maxWidth: width),
-      child: Padding(
-        padding: const EdgeInsets.only(top: FoxyTheme.spacingSm),
-        child: _buildBody(context),
-      ),
+      child: _buildBody(context),
     );
   }
 
@@ -171,7 +168,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
       return FoxyDialog.panel(
         context,
         readOnly: true,
-        padding: const EdgeInsets.all(FoxyTheme.spacingMd),
+        padding: const EdgeInsets.all(FoxyTheme.spacingLg),
         child: Row(
           spacing: FoxyTheme.spacingSm,
           children: [
@@ -218,7 +215,10 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
     return FoxyDialog.panel(
       context,
       readOnly: true,
-      padding: const EdgeInsets.all(FoxyTheme.spacingMd),
+      padding: const EdgeInsets.symmetric(
+        horizontal: FoxyTheme.spacingLg,
+        vertical: FoxyTheme.spacing2xl,
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         spacing: FoxyTheme.spacingXs,
@@ -335,7 +335,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
             const Divider(height: 1),
             if (group.errorMessage != null)
               Padding(
-                padding: const EdgeInsets.all(FoxyTheme.spacingMd),
+                padding: const EdgeInsets.all(FoxyTheme.spacingLg),
                 child: Text(
                   group.errorMessage!,
                   style: TextStyle(

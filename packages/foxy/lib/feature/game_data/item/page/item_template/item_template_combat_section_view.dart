@@ -591,7 +591,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxyTheme.spacingMd,
+      spacing: FoxyTheme.spacingLg,
       children: [
         FoxyFormSection(title: '伤害与护甲', children: damageArmorRows),
         FoxyFormSection(

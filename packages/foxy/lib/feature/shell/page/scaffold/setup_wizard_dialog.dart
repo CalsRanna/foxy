@@ -73,7 +73,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: FoxyTheme.spacingMd,
+            spacing: FoxyTheme.spacingLg,
             children: [
               _buildStepIndicator(),
               switch (_step.value) {
@@ -240,7 +240,9 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
             Expanded(
               child: Container(
                 height: 1,
-                margin: const EdgeInsets.symmetric(horizontal: 8),
+                margin: const EdgeInsets.symmetric(
+                  horizontal: FoxyTheme.spacingSm,
+                ),
                 color: theme.colors.border,
               ),
             ),
@@ -438,7 +440,7 @@ class _StepChip extends StatelessWidget {
         ),
         Text(
           label,
-          style: theme.textTheme.muted.copyWith(
+          style: TextStyle(
             fontSize: FoxyTheme.fontSizeSmall,
             color: active ? colors.foreground : colors.mutedForeground,
             fontWeight: FontWeight.w500,

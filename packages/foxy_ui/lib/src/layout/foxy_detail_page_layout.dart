@@ -85,7 +85,12 @@ class FoxyDetailPageLayout extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+          padding: const EdgeInsets.fromLTRB(
+            FoxyTheme.spacingLg,
+            FoxyTheme.spacingLg,
+            FoxyTheme.spacingLg,
+            FoxyTheme.spacingXs,
+          ),
           color: colors.card,
           child: Row(
             spacing: FoxyTheme.spacingSm,
@@ -117,8 +122,14 @@ class FoxyDetailPageLayout extends StatelessWidget {
         Expanded(
           child: FoxyTabStyle(
             barBackgroundColor: colors.card,
-            barPadding: const EdgeInsets.symmetric(horizontal: 16),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+            // 4px bar inset + 12px tab item padding aligns the first tab text
+            // cleanly with the 16px page header above.
+            barPadding: const EdgeInsets.symmetric(
+              horizontal: FoxyTheme.spacingXs,
+            ),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: FoxyTheme.spacingLg,
+            ),
             child: child,
           ),
         ),

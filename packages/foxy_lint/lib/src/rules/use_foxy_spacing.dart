@@ -14,7 +14,9 @@ class UseFoxySpacing extends AnalysisRule {
     'Use a FoxyTheme spacing token instead of a numeric literal for spacing.',
     correctionMessage:
         'Replace the numeric literal with FoxyTheme.spacingXs (4), '
-        'FoxyTheme.spacingSm (8), or FoxyTheme.spacingMd (16).',
+        'FoxyTheme.spacingSm (8), FoxyTheme.spacingMd (12), '
+        'FoxyTheme.spacingLg (16), FoxyTheme.spacingXl (24), or '
+        'FoxyTheme.spacing2xl (32).',
     severity: DiagnosticSeverity.WARNING,
   );
 

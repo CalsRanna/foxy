@@ -140,7 +140,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
                 border: widget.border,
                 color: _hovered ? hoverSurface : colors.card,
               ),
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(FoxyTheme.spacingLg),
               child: _buildContent(context, colors, favoriteColor),
             )
           : ShadCard(
@@ -151,16 +151,8 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
                     : colors.border,
                 width: 1,
               ),
-              shadows: _hovered
-                  ? [
-                      BoxShadow(
-                        color: colors.hoverShadowColor,
-                        blurRadius: 12,
-                        offset: const Offset(0, 3),
-                      ),
-                    ]
-                  : null,
-              padding: const EdgeInsets.all(16),
+              shadows: _hovered ? FoxyTheme.elevatedShadow(colors) : null,
+              padding: const EdgeInsets.all(FoxyTheme.spacingLg),
               child: _buildContent(context, colors, favoriteColor),
             ),
     );
@@ -194,21 +186,10 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
       child: Icon(iconData, size: FoxyTheme.iconSizeMd, color: accent),
     );
 
-    final tag = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-      decoration: BoxDecoration(
-        color: colors.muted,
-        borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-      ),
-      child: Text(
-        widget.feature.category.toUpperCase(),
-        style: TextStyle(
-          color: colors.mutedForeground,
-          fontSize: FoxyTheme.fontSizeSmall,
-          fontWeight: FontWeight.w500,
-          height: 1.4,
-        ),
-      ),
+    final tag = FoxyBadge.neutral(
+      widget.feature.category.toUpperCase(),
+      foregroundColor: colors.mutedForeground,
+      size: FoxyBadgeSize.compact,
     );
 
     final titleColumn = Column(
@@ -276,7 +257,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
 
     final descriptionStyle = TextStyle(
       fontSize: FoxyTheme.fontSizeSmall,
-      height: 1.5,
+      height: FoxyTheme.lineHeightBody,
       color: colors.mutedForeground,
     );
     final lineHeight = _measureLineHeight(descriptionStyle);

@@ -33,21 +33,22 @@ class _DashboardPageRoute extends State<DashboardPage> {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: EdgeInsets.all(16.0),
-      children: [
-        _Header(),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: SignalBuilder(
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(FoxyTheme.spacingLg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: FoxyTheme.spacingLg,
+        children: [
+          const FoxyHeader('工作台'),
+          SignalBuilder(
             builder: (context) => Welcome(
               activityLogCount: viewModel.activityCount.value,
               featureCount: viewModel.featureCount.value,
             ),
           ),
-        ),
-        _buildWorkspace(),
-      ],
+          _buildWorkspace(),
+        ],
+      ),
     );
   }
 
@@ -66,7 +67,7 @@ class _DashboardPageRoute extends State<DashboardPage> {
   Widget _buildWorkspace() {
     final leftColumn = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: FoxyTheme.spacingMd,
+      spacing: FoxyTheme.spacingLg,
       children: [
         SignalBuilder(
           builder: (_) => FrequentModuleComponent(
@@ -83,7 +84,7 @@ class _DashboardPageRoute extends State<DashboardPage> {
       width: 340,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: FoxyTheme.spacingMd,
+        spacing: FoxyTheme.spacingLg,
         children: [
           const Introduction(),
           SignalBuilder(
@@ -100,7 +101,7 @@ class _DashboardPageRoute extends State<DashboardPage> {
     );
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxyTheme.spacingMd,
+      spacing: FoxyTheme.spacingLg,
       children: [
         Expanded(child: leftColumn),
         rightColumn,
@@ -139,15 +140,5 @@ class _DashboardPageRoute extends State<DashboardPage> {
       menu,
       parentMenu: feature?.isPinned ?? true ? null : RouterMenu.more,
     );
-  }
-}
-
-class _Header extends StatelessWidget {
-  const _Header();
-
-  @override
-  Widget build(BuildContext context) {
-    const edgeInsets = EdgeInsets.only(bottom: 16);
-    return Padding(padding: edgeInsets, child: FoxyHeader('工作台'));
   }
 }

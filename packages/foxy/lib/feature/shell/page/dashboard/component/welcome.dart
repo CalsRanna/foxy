@@ -34,22 +34,10 @@ class Welcome extends StatelessWidget {
               ),
             ),
             if (config != null)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                decoration: BoxDecoration(
-                  color: colors.primary.withValues(
-                    alpha: FoxyTheme.alphaSubtle,
-                  ),
-                  borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-                ),
-                child: Text(
-                  config.database,
-                  style: TextStyle(
-                    color: colors.primary,
-                    fontSize: FoxyTheme.fontSizeSmall,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
+              FoxyBadge.tinted(
+                config.database,
+                color: colors.primary,
+                size: FoxyBadgeSize.compact,
               ),
           ],
         ),
@@ -64,9 +52,9 @@ class Welcome extends StatelessWidget {
     );
 
     return ShadCard(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      padding: const EdgeInsets.all(FoxyTheme.spacingLg),
       child: Row(
-        spacing: FoxyTheme.spacingMd,
+        spacing: FoxyTheme.spacingLg,
         children: [
           Image.asset(
             'asset/image/logo.png',
@@ -77,7 +65,7 @@ class Welcome extends StatelessWidget {
           support,
           const Spacer(),
           _StatBlock(label: '模块数', value: '$featureCount'),
-          SizedBox(height: 32, child: const VerticalDivider(width: 16)),
+          const SizedBox(height: 32, child: VerticalDivider(width: 1)),
           _StatBlock(label: '使用次数', value: '$activityLogCount'),
         ],
       ),

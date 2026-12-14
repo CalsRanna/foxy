@@ -186,7 +186,7 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          spacing: FoxyTheme.spacingMd,
+          spacing: FoxyTheme.spacingLg,
           children: [
             Row(
               spacing: FoxyTheme.spacingSm,

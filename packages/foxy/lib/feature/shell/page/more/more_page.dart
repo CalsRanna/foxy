@@ -38,10 +38,13 @@ class _MorePageState extends State<MorePage> {
     ];
     final column = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxyTheme.spacingMd,
+      spacing: FoxyTheme.spacingLg,
       children: children,
     );
-    return Padding(padding: const EdgeInsets.all(16.0), child: column);
+    return Padding(
+      padding: const EdgeInsets.all(FoxyTheme.spacingLg),
+      child: column,
+    );
   }
 
   @override
@@ -83,38 +86,45 @@ class _MorePageState extends State<MorePage> {
         final groups = FeatureDomain.groupFeatures(
           viewModel.filteredModules.value,
         );
+        final colors = FoxyTheme.colorsOf(context);
         if (groups.isEmpty) {
           return Center(
             child: Text(
               '没有匹配的模块',
-              style: FoxyTheme.of(context).textTheme.muted,
+              style: TextStyle(
+                fontSize: FoxyTheme.fontSizeBody,
+                color: colors.mutedForeground,
+              ),
             ),
           );
         }
-        final theme = FoxyTheme.of(context);
         return CustomScrollView(
           slivers: [
             for (var i = 0; i < groups.length; i++) ...[
               SliverToBoxAdapter(
                 child: Padding(
                   padding: EdgeInsets.only(
-                    top: i == 0 ? 4 : 20,
-                    bottom: 10,
-                    left: 2,
+                    top: i == 0 ? 0 : FoxyTheme.spacingLg,
+                    bottom: FoxyTheme.spacingSm,
+                    left: FoxyTheme.spacingXs,
                   ),
                   child: Row(
                     spacing: FoxyTheme.spacingSm,
                     children: [
                       Text(
                         groups[i].domain.label,
-                        style: theme.textTheme.h4.copyWith(
+                        style: TextStyle(
+                          color: colors.foreground,
                           fontSize: FoxyTheme.fontSizeBody,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       Text(
                         '${groups[i].features.length}',
-                        style: theme.textTheme.muted,
+                        style: TextStyle(
+                          color: colors.mutedForeground,
+                          fontSize: FoxyTheme.fontSizeSmall,
+                        ),
                       ),
                     ],
                   ),
@@ -122,14 +132,14 @@ class _MorePageState extends State<MorePage> {
               ),
               SliverPadding(
                 padding: EdgeInsets.only(
-                  bottom: i == groups.length - 1 ? 16 : 0,
+                  bottom: i == groups.length - 1 ? FoxyTheme.spacingLg : 0,
                 ),
                 sliver: SliverGrid(
                   gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                     maxCrossAxisExtent: 310,
-                    crossAxisSpacing: 14,
-                    mainAxisSpacing: 14,
-                    mainAxisExtent: 126,
+                    crossAxisSpacing: FoxyTheme.spacingMd,
+                    mainAxisSpacing: FoxyTheme.spacingMd,
+                    mainAxisExtent: 120,
                   ),
                   delegate: SliverChildBuilderDelegate((context, index) {
                     final module = groups[i].features[index];
@@ -166,7 +176,7 @@ class _MorePageState extends State<MorePage> {
       child: const Text('重置'),
     );
     return ShadCard(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(FoxyTheme.spacingLg),
       child: Row(
         spacing: FoxyTheme.spacingSm,
         children: [

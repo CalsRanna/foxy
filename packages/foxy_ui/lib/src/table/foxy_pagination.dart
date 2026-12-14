@@ -43,10 +43,13 @@ class FoxyPagination extends StatelessWidget {
     if (compact) {
       return Row(
         mainAxisSize: MainAxisSize.min,
+        spacing: FoxyTheme.spacingXs,
         children: [
           left,
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
+            padding: const EdgeInsets.symmetric(
+              horizontal: FoxyTheme.spacingXs,
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               spacing: FoxyTheme.spacingXs,
@@ -132,10 +135,11 @@ class FoxyPagination extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        spacing: FoxyTheme.spacingXs,
         children: [
           if (total > 0)
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsets.only(right: FoxyTheme.spacingXs),
               child: Text(
                 '共 $total 条',
                 style: TextStyle(
@@ -152,7 +156,7 @@ class FoxyPagination extends StatelessWidget {
           right,
           if (count > 5)
             Padding(
-              padding: const EdgeInsets.only(left: 8),
+              padding: const EdgeInsets.only(left: FoxyTheme.spacingXs),
               child: _FoxyPaginationJumper(
                 pageCount: count,
                 onJump: handleClick,
@@ -205,7 +209,7 @@ class _FoxyCompactPageInputState extends State<_FoxyCompactPageInput> {
         width: 44,
         height: 30,
         alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: 6),
+        padding: const EdgeInsets.symmetric(horizontal: FoxyTheme.spacingXs),
         decoration: BoxDecoration(
           color: background,
           borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
@@ -323,7 +327,9 @@ class _FoxyPaginationJumperState extends State<_FoxyPaginationJumper> {
             width: 44,
             height: 30,
             alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 6),
+            padding: const EdgeInsets.symmetric(
+              horizontal: FoxyTheme.spacingXs,
+            ),
             decoration: BoxDecoration(
               color: background,
               borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
@@ -408,7 +414,7 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
         : colors.foreground;
 
     var iconTheme = IconTheme.merge(
-      data: IconThemeData(color: color, size: 14),
+      data: IconThemeData(color: color, size: FoxyTheme.iconSizeSm),
       child: widget.child,
     );
     var merge = DefaultTextStyle.merge(
@@ -440,8 +446,8 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
       constraints: const BoxConstraints(minWidth: 30),
       decoration: boxDecoration,
       height: 30,
-      margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
-      padding: const EdgeInsets.symmetric(horizontal: 4),
+      margin: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingXs),
+      padding: const EdgeInsets.symmetric(horizontal: FoxyTheme.spacingXs),
       child: merge,
     );
     var gestureDetector = GestureDetector(

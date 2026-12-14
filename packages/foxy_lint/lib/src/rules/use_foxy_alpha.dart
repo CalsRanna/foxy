@@ -24,7 +24,8 @@ class UseFoxyAlpha extends AnalysisRule {
         name: 'use_foxy_alpha',
         description:
             'Requires FoxyTheme.alpha* tokens instead of non-zero numeric '
-            'literals in withValues(alpha:), withOpacity(), and withAlpha().',
+            'literals in withValues(alpha:), withOpacity(), withAlpha(), and '
+            'Opacity(opacity:).',
       );
 
   @override
@@ -35,7 +36,10 @@ class UseFoxyAlpha extends AnalysisRule {
     RuleVisitorRegistry registry,
     RuleContext context,
   ) {
-    registry.addMethodInvocation(this, _Visitor(this, context));
+    final visitor = _Visitor(this, context);
+    registry
+      ..addInstanceCreationExpression(this, visitor)
+      ..addMethodInvocation(this, visitor);
   }
 }
 
@@ -47,11 +51,33 @@ class _Visitor extends SimpleAstVisitor<void> {
   _Visitor(this.rule, this.context);
 
   @override
+  void visitInstanceCreationExpression(InstanceCreationExpression node) {
+    final path = currentFilePath(context);
+    if (!isUiSourceFile(path) || isFoxyThemeImplementationFile(path)) return;
+    if (node.constructorName.type.name.lexeme != 'Opacity') return;
+
+    for (final arg in node.argumentList.arguments) {
+      if (arg is NamedArgument && arg.name.lexeme == 'opacity') {
+        _checkExpression(arg.argumentExpression, allowOne: true);
+      }
+    }
+  }
+
+  @override
   void visitMethodInvocation(MethodInvocation node) {
     final path = currentFilePath(context);
     if (!isUiSourceFile(path) || isFoxyThemeImplementationFile(path)) return;
 
     final methodName = node.methodName.name;
+    if (node.target == null && methodName == 'Opacity') {
+      for (final arg in node.argumentList.arguments) {
+        if (arg is NamedArgument && arg.name.lexeme == 'opacity') {
+          _checkExpression(arg.argumentExpression, allowOne: true);
+        }
+      }
+      return;
+    }
+
     if (methodName == 'withValues') {
       for (final arg in node.argumentList.arguments) {
         if (arg is NamedArgument && arg.name.lexeme == 'alpha') {
@@ -67,19 +93,23 @@ class _Visitor extends SimpleAstVisitor<void> {
     }
   }
 
-  void _checkExpression(Expression expression) {
+  void _checkExpression(Expression expression, {bool allowOne = false}) {
     switch (expression) {
       case ParenthesizedExpression(:final expression):
-        _checkExpression(expression);
+        _checkExpression(expression, allowOne: allowOne);
       case IntegerLiteral(:final value) when value == 0:
         break;
       case DoubleLiteral(:final value) when value == 0:
         break;
+      case IntegerLiteral(:final value) when allowOne && value == 1:
+        break;
+      case DoubleLiteral(:final value) when allowOne && value == 1:
+        break;
       case IntegerLiteral() || DoubleLiteral():
         rule.reportAtNode(expression);
       case ConditionalExpression(:final thenExpression, :final elseExpression):
-        _checkExpression(thenExpression);
-        _checkExpression(elseExpression);
+        _checkExpression(thenExpression, allowOne: allowOne);
+        _checkExpression(elseExpression, allowOne: allowOne);
       default:
         break;
     }

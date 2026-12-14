@@ -28,7 +28,10 @@ class FrequentModuleComponent extends StatelessWidget {
       return DashboardCard(
         title: const Text('常用功能'),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
+          padding: const EdgeInsets.symmetric(
+            horizontal: FoxyTheme.spacingLg,
+            vertical: FoxyTheme.spacing2xl,
+          ),
           child: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -57,7 +60,7 @@ class FrequentModuleComponent extends StatelessWidget {
 
     final tiles = features.map((feature) {
       return SizedBox(
-        height: 118,
+        height: 120,
         child: FoxyFeatureCard(
           feature: feature,
           showStatusIcons: false,
@@ -81,16 +84,16 @@ class FrequentModuleComponent extends StatelessWidget {
       while (rowWidgets.length < totalColumns) {
         rowWidgets.add(const Expanded(child: SizedBox()));
       }
-      rows.add(Row(spacing: FoxyTheme.spacingSm, children: rowWidgets));
+      rows.add(Row(spacing: FoxyTheme.spacingMd, children: rowWidgets));
     }
 
     return DashboardCard(
       title: const Text('常用功能'),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(FoxyTheme.spacingLg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxyTheme.spacingSm,
+          spacing: FoxyTheme.spacingMd,
           children: rows,
         ),
       ),

@@ -27,7 +27,7 @@ class Version extends StatelessWidget {
     return DashboardCard(
       title: const Text('版本信息'),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(FoxyTheme.spacingLg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: FoxyTheme.spacingSm,

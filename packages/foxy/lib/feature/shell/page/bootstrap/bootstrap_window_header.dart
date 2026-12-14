@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/shared/ui/common/window_button.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:window_manager/window_manager.dart';
 
 class BootstrapWindowHeader extends StatelessWidget {
@@ -16,7 +17,7 @@ class BootstrapWindowHeader extends StatelessWidget {
       onDoubleTap: _toggleMaximize,
       child: Container(
         height: 48,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: FoxyTheme.spacingLg),
         width: double.infinity,
         child: const Row(
           mainAxisAlignment: MainAxisAlignment.end,

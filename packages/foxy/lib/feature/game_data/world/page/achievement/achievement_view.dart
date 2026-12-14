@@ -30,10 +30,10 @@ class AchievementView extends StatelessWidget {
       errorMessage: viewModel.errorMessage,
       onSave: () => _persist(context),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: 16),
+        padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingLg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxyTheme.spacingMd,
+          spacing: FoxyTheme.spacingLg,
           children: [
             _buildBasicInfoCard(),
             _buildLocaleTextCard(),

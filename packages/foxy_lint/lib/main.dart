@@ -51,6 +51,7 @@ import 'package:foxy_lint/src/rules/use_foxy_button_size.dart';
 import 'package:foxy_lint/src/rules/use_foxy_color.dart';
 import 'package:foxy_lint/src/rules/use_foxy_font_size.dart';
 import 'package:foxy_lint/src/rules/use_foxy_icon_size.dart';
+import 'package:foxy_lint/src/rules/use_foxy_padding.dart';
 import 'package:foxy_lint/src/rules/use_foxy_radius.dart';
 import 'package:foxy_lint/src/rules/use_foxy_spacing.dart';
 import 'package:foxy_lint/src/rules/view_model_no_router_facade.dart';
@@ -118,6 +119,7 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(UseFoxyColor())
       ..registerWarningRule(UseFoxyFontSize())
       ..registerWarningRule(UseFoxyIconSize())
+      ..registerWarningRule(UseFoxyPadding())
       ..registerWarningRule(UseFoxyRadius())
       ..registerWarningRule(UseFoxySpacing())
       ..registerWarningRule(ViewModelNoRouterFacade());

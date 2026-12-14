@@ -148,7 +148,7 @@ class _MpqExportDialogState extends State<MpqExportDialog>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: FoxyTheme.spacingMd,
+            spacing: FoxyTheme.spacingLg,
             children: [
               if (!hasOutputDirectory)
                 FoxyDialog.hint(context, '请在「设置 → 游戏环境」中配置客户端目录。'),

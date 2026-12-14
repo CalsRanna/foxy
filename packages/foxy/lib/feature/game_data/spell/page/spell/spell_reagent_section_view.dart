@@ -404,7 +404,7 @@ class SpellReagentSectionView extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxyTheme.spacingMd,
+      spacing: FoxyTheme.spacingLg,
       children: [
         FoxyFormSection(
           title: '图腾与材料',

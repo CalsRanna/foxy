@@ -13,8 +13,8 @@ class UseFoxyRadius extends AnalysisRule {
     'use_foxy_radius',
     'Use a FoxyTheme radius token instead of a numeric literal for corner radius.',
     correctionMessage:
-        'Replace the numeric literal with FoxyTheme.radiusSm (4) or '
-        'FoxyTheme.radiusMd (8).',
+        'Replace the numeric literal with FoxyTheme.radiusSm (4), '
+        'FoxyTheme.radiusMd (8), or FoxyTheme.radiusLg (12).',
     severity: DiagnosticSeverity.WARNING,
   );
 

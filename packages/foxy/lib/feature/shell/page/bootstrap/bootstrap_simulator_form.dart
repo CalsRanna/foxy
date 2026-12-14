@@ -27,13 +27,13 @@ class BootstrapSimulatorForm extends StatelessWidget {
     final colors = FoxyTheme.colorsOf(context);
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 48),
+        padding: const EdgeInsets.all(FoxyTheme.spacing2xl),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 380),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
-            spacing: FoxyTheme.spacingMd,
+            spacing: FoxyTheme.spacingLg,
             children: [
               Row(
                 spacing: FoxyTheme.spacingSm,
@@ -72,7 +72,7 @@ class BootstrapSimulatorForm extends StatelessWidget {
               ),
               Column(
                 mainAxisSize: MainAxisSize.min,
-                spacing: FoxyTheme.spacingMd,
+                spacing: FoxyTheme.spacingLg,
                 children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,

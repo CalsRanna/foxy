@@ -6,15 +6,15 @@ import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 
-/// Prevents ad-hoc `hoverBackgroundColor:` or `padding: EdgeInsets.zero`
-/// overrides on `ShadButton` in UI source files.
+/// Prevents ad-hoc `hoverBackgroundColor:` or `padding:` overrides on
+/// `ShadButton` in UI source files.
 class ShadButtonNoStyleOverride extends AnalysisRule {
   static const LintCode code = LintCode(
     'shad_button_no_style_override',
-    'Avoid overriding hoverBackgroundColor or using EdgeInsets.zero padding on ShadButton.',
+    'Avoid overriding hoverBackgroundColor or padding on ShadButton.',
     correctionMessage:
-        'Rely on FoxyTheme button themes for hover backgrounds, and use '
-        'FoxyIconButton for zero-padding icon buttons.',
+        'Rely on FoxyTheme button themes and ShadButtonSize for hover '
+        'backgrounds and padding, and use FoxyIconButton for icon buttons.',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -22,8 +22,8 @@ class ShadButtonNoStyleOverride extends AnalysisRule {
     : super(
         name: 'shad_button_no_style_override',
         description:
-            'Bans hoverBackgroundColor and EdgeInsets.zero padding overrides '
-            'on ShadButton outside FoxyTheme and FoxyIconButton.',
+            'Bans hoverBackgroundColor and padding overrides on ShadButton '
+            'outside FoxyTheme and FoxyIconButton.',
       );
 
   @override
@@ -58,22 +58,9 @@ class _Visitor extends SimpleAstVisitor<void> {
     for (final arg in node.argumentList.arguments) {
       if (arg is! NamedArgument) continue;
       final name = arg.name.lexeme;
-      if (name == 'hoverBackgroundColor') {
-        rule.reportAtNode(arg);
-      } else if (name == 'padding' &&
-          _isEdgeInsetsZero(arg.argumentExpression)) {
+      if (name == 'hoverBackgroundColor' || name == 'padding') {
         rule.reportAtNode(arg);
       }
     }
-  }
-
-  bool _isEdgeInsetsZero(Expression expression) {
-    var current = expression;
-    while (current is ParenthesizedExpression) {
-      current = current.expression;
-    }
-    return current is PrefixedIdentifier &&
-        current.prefix.name == 'EdgeInsets' &&
-        current.identifier.name == 'zero';
   }
 }

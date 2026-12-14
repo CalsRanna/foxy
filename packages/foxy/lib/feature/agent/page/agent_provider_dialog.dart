@@ -43,7 +43,7 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: FoxyTheme.spacingMd,
+        spacing: FoxyTheme.spacingLg,
         children: [
           FoxyFormItem(
             label: 'Base URL',

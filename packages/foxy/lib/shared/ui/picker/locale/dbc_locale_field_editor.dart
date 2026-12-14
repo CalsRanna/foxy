@@ -157,12 +157,15 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
     );
     return ListView.builder(
       shrinkWrap: true,
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingXs),
       itemCount: DbcLocale.values.length,
       itemBuilder: (context, index) {
         final locale = DbcLocale.values[index];
         return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          padding: const EdgeInsets.symmetric(
+            horizontal: FoxyTheme.spacingMd,
+            vertical: FoxyTheme.spacingXs,
+          ),
           child: Row(
             spacing: FoxyTheme.spacingSm,
             children: [

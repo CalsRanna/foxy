@@ -24,7 +24,7 @@ class FoxyFormSection extends StatelessWidget {
       spacing: FoxyTheme.spacingSm,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
+          padding: const EdgeInsets.symmetric(horizontal: FoxyTheme.spacingXs),
           child: Semantics(
             header: true,
             child: Text(
@@ -38,7 +38,7 @@ class FoxyFormSection extends StatelessWidget {
           ),
         ),
         ShadCard(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(FoxyTheme.spacingLg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: FoxyTheme.spacingSm,

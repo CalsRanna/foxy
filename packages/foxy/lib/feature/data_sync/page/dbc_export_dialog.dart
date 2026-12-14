@@ -70,7 +70,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: FoxyTheme.spacingMd,
+                spacing: FoxyTheme.spacingLg,
                 children: [
                   FoxyDialog.body(
                     '成功导出 ${result?.completed ?? 0} 个文件'
@@ -166,7 +166,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: FoxyTheme.spacingMd,
+            spacing: FoxyTheme.spacingLg,
             children: [
               if (!hasOutputDirectory)
                 FoxyDialog.hint(context, '请在「设置 → 游戏环境」中配置服务端目录。'),

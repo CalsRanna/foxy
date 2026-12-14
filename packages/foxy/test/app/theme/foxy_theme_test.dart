@@ -62,9 +62,19 @@ void main() {
         const BorderRadius.all(Radius.circular(FoxyTheme.radiusMd)),
       );
       expect(
+        light.cardTheme.padding,
+        const EdgeInsets.all(FoxyTheme.spacingLg),
+      );
+      expect(
         dark.cardTheme.radius,
         const BorderRadius.all(Radius.circular(FoxyTheme.radiusMd)),
       );
+      expect(dark.cardTheme.padding, const EdgeInsets.all(FoxyTheme.spacingLg));
+      expect(
+        light.sheetTheme.padding,
+        const EdgeInsets.all(FoxyTheme.spacingXl),
+      );
+      expect(light.sheetTheme.gap, FoxyTheme.spacingSm);
       expect(
         light.checkboxTheme.decoration?.border?.radius,
         const BorderRadius.all(Radius.circular(FoxyTheme.radiusSm)),

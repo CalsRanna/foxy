@@ -305,7 +305,7 @@ void main() {
       final settingIcon = find.byIcon(RouterMenu.setting.icon);
       final toggleIcon = find.byIcon(LucideIcons.panelLeftOpen);
 
-      expect(logoCenterX, 30.0);
+      expect(logoCenterX, 32.0);
       expect(tester.getCenter(dashboardIcon).dx, logoCenterX);
       expect(tester.getCenter(settingIcon).dx, logoCenterX);
       expect(tester.getCenter(toggleIcon).dx, logoCenterX);

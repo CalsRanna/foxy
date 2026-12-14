@@ -176,7 +176,10 @@ class DialogUtil {
           child: ShadDialog(
             closeIcon: const SizedBox.shrink(),
             constraints: constraints(context, size: DialogSize.small),
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            padding: const EdgeInsets.symmetric(
+              horizontal: FoxyTheme.spacingXl,
+              vertical: FoxyTheme.spacingLg,
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               spacing: FoxyTheme.spacingSm,

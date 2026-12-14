@@ -31,13 +31,21 @@ class Color {
   Color withValues({double? alpha}) => this;
   Color withOpacity(double opacity) => this;
 }
-final c = const Color();
-final a = c.withValues(alpha: 0.12);
-final b = c.withOpacity(0.5);
+class Opacity {
+  const Opacity({required double opacity});
+}
+Object build(bool enabled) {
+  final c = const Color();
+  final a = c.withValues(alpha: 0.12);
+  final b = c.withOpacity(0.5);
+  final d = Opacity(opacity: enabled ? 1 : 0.5);
+  return (a, b, d);
+}
 ''';
     await assertDiagnostics(code, [
       lint(code.indexOf('0.12'), '0.12'.length),
       lint(code.indexOf('0.5'), '0.5'.length),
+      lint(code.lastIndexOf('0.5'), '0.5'.length),
     ]);
   }
 
@@ -45,16 +53,25 @@ final b = c.withOpacity(0.5);
     await assertNoDiagnostics(r'''
 class FoxyTheme {
   static const double alphaSubtle = 0.12;
+  static const double alphaMuted = 0.40;
   static const double alphaStrong = 0.72;
 }
 class Color {
   const Color();
   Color withValues({double? alpha}) => this;
 }
-final c = const Color();
-final a = c.withValues(alpha: FoxyTheme.alphaSubtle);
-final b = c.withValues(alpha: 0);
-final d = c.withValues(alpha: 0.0);
+class Opacity {
+  const Opacity({required double opacity});
+}
+Object build(bool enabled) {
+  final c = const Color();
+  final a = c.withValues(alpha: FoxyTheme.alphaSubtle);
+  final b = c.withValues(alpha: 0);
+  final d = c.withValues(alpha: 0.0);
+  final e = Opacity(opacity: enabled ? 1 : 0);
+  final f = Opacity(opacity: enabled ? 1.0 : FoxyTheme.alphaMuted);
+  return (a, b, d, e, f);
+}
 ''');
   }
 }

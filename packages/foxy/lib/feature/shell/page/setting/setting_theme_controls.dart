@@ -98,7 +98,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
           onTap: widget.enabled ? widget.onTap : null,
           child: Container(
             width: 140,
-            padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(FoxyTheme.spacingMd),
             decoration: BoxDecoration(
               color: widget.selected
                   ? colors.primary.withValues(alpha: FoxyTheme.alphaSubtle)
@@ -141,8 +141,8 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                           ),
                         ),
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 5,
-                          vertical: 7,
+                          horizontal: FoxyTheme.spacingXs,
+                          vertical: FoxyTheme.spacingSm,
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -173,7 +173,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                       ),
                       Expanded(
                         child: Padding(
-                          padding: const EdgeInsets.all(5),
+                          padding: const EdgeInsets.all(FoxyTheme.spacingXs),
                           child: Container(
                             decoration: BoxDecoration(
                               color: previewColors.card,
@@ -183,8 +183,8 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                               border: Border.all(color: previewColors.border),
                             ),
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 5,
+                              horizontal: FoxyTheme.spacingSm,
+                              vertical: FoxyTheme.spacingXs,
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,

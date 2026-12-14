@@ -59,7 +59,7 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxyTheme.spacingMd,
+      spacing: FoxyTheme.spacingLg,
       children: [
         Row(
           spacing: FoxyTheme.spacingSm,

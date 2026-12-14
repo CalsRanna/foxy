@@ -48,10 +48,10 @@ class SpellGroupStackRuleView extends StatelessWidget {
       errorMessage: viewModel.errorMessage,
       onSave: () => _persist(context),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: 16),
+        padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingLg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: FoxyTheme.spacingMd,
+          spacing: FoxyTheme.spacingLg,
           children: [
             FoxyFormSection(
               title: '基本信息',
@@ -73,7 +73,10 @@ class SpellGroupStackRuleView extends StatelessWidget {
                     }
                     return Text(
                       '该法术组当前未配置叠加规则（仅存在于 spell_group），点击保存后将写入 spell_group_stack_rules。',
-                      style: FoxyTheme.of(context).textTheme.muted,
+                      style: TextStyle(
+                        fontSize: FoxyTheme.fontSizeSmall,
+                        color: FoxyTheme.colorsOf(context).mutedForeground,
+                      ),
                     );
                   },
                 ),

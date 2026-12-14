@@ -51,7 +51,7 @@ class FoxyDialog extends StatelessWidget {
 
   /// Standard body paragraph with uniform line height.
   static Widget body(String text) {
-    return Text(text, style: const TextStyle(height: 1.5));
+    return Text(text, style: const TextStyle(height: FoxyTheme.lineHeightBody));
   }
 
   /// Standard 3-column filter bar shared by list-search dialogs.
@@ -117,10 +117,13 @@ class FoxyDialog extends StatelessWidget {
 
   /// Secondary hint text inside dialog content (not for dialog descriptions).
   static Widget hint(BuildContext context, String text) {
-    final theme = FoxyTheme.of(context);
+    final colors = FoxyTheme.colorsOf(context);
     return Text(
       text,
-      style: theme.textTheme.muted.copyWith(fontSize: FoxyTheme.fontSizeSmall),
+      style: TextStyle(
+        color: colors.mutedForeground,
+        fontSize: FoxyTheme.fontSizeSmall,
+      ),
     );
   }
 
@@ -232,7 +235,10 @@ class FoxyDialog extends StatelessWidget {
   static Widget tableHeader(BuildContext context, {required Widget child}) {
     final colors = FoxyTheme.colorsOf(context);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(
+        horizontal: FoxyTheme.spacingMd,
+        vertical: FoxyTheme.spacingSm,
+      ),
       decoration: BoxDecoration(
         color: colors.muted.withValues(alpha: FoxyTheme.alphaStrong),
         border: Border(bottom: BorderSide(color: colors.border)),

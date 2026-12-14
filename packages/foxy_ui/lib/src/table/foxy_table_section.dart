@@ -34,7 +34,7 @@ class FoxyTableSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final content = Column(
-      spacing: FoxyTheme.spacingMd,
+      spacing: FoxyTheme.spacingLg,
       children: [
         Row(
           children: [
@@ -56,10 +56,13 @@ class FoxyTableSection extends StatelessWidget {
       ],
     );
     if (card) {
-      return ShadCard(padding: const EdgeInsets.all(16), child: content);
+      return ShadCard(
+        padding: const EdgeInsets.all(FoxyTheme.spacingLg),
+        child: content,
+      );
     }
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
+      padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingLg),
       child: content,
     );
   }

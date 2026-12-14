@@ -39,10 +39,10 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
         builder: (_) {
           viewModel.entity.value;
           return SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(vertical: 16),
+            padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingLg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: FoxyTheme.spacingMd,
+              spacing: FoxyTheme.spacingLg,
               children: [
                 FoxyFormSection(
                   title: '基础过滤',

@@ -83,6 +83,7 @@ plugins:
       use_foxy_color: true
       use_foxy_font_size: true
       use_foxy_icon_size: true
+      use_foxy_padding: true
       use_foxy_radius: true
       use_foxy_spacing: true
       view_model_no_router_facade: true

@@ -739,7 +739,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxyTheme.spacingMd,
+      spacing: FoxyTheme.spacingLg,
       children: [
         FoxyFormSection(title: '基础奖励', children: basicRewardRows),
         FoxyFormSection(title: '奖励物品', children: rewardItemRows),

@@ -45,10 +45,10 @@ class _AchievementRewardViewState extends State<AchievementRewardView>
           viewModel.entity.value;
           final entry = viewModel.editingKey.value;
           return SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(vertical: 16),
+            padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingLg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: FoxyTheme.spacingMd,
+              spacing: FoxyTheme.spacingLg,
               children: [
                 FoxyFormSection(
                   title: '称号与物品奖励',

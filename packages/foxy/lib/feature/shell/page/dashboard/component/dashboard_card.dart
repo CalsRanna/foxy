@@ -34,7 +34,10 @@ class DashboardCard extends StatelessWidget {
         children: [
           if (title != null) ...[
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.symmetric(
+                horizontal: FoxyTheme.spacingLg,
+                vertical: FoxyTheme.spacingMd,
+              ),
               child: DefaultTextStyle.merge(style: textStyle, child: title!),
             ),
             const Divider(height: 1),

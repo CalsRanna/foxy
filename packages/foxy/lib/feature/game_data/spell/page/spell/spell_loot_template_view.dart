@@ -65,7 +65,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: FoxyTheme.spacingMd,
+      spacing: FoxyTheme.spacingLg,
       children: [
         Row(
           spacing: FoxyTheme.spacingSm,

@@ -55,15 +55,18 @@ class DbcTableSelectList extends StatelessWidget {
           ),
           Expanded(
             child: items.isEmpty
-                ? Center(child: Text(emptyText, style: theme.textTheme.muted))
-                : ListView.separated(
-                    itemCount: items.length,
-                    separatorBuilder: (_, _) => Divider(
-                      height: 1,
-                      color: theme.colors.border.withValues(
-                        alpha: FoxyTheme.alphaStrong,
+                ? Center(
+                    child: Text(
+                      emptyText,
+                      style: TextStyle(
+                        fontSize: FoxyTheme.fontSizeBody,
+                        color: theme.colors.mutedForeground,
                       ),
                     ),
+                  )
+                : ListView.separated(
+                    itemCount: items.length,
+                    separatorBuilder: (_, _) => const Divider(height: 1),
                     itemBuilder: (context, index) {
                       final item = items[index];
                       return DbcExportTableRow(

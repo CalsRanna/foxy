@@ -117,7 +117,7 @@ class _FoxyTabItemState extends State<_FoxyTabItem> {
     );
     final container = Container(
       alignment: Alignment.center,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.symmetric(horizontal: FoxyTheme.spacingMd),
       child: DefaultTextStyle.merge(style: textStyle, child: widget.child),
     );
     if (widget.disabled) {

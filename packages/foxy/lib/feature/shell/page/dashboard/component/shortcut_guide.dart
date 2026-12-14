@@ -16,7 +16,7 @@ class ShortcutGuide extends StatelessWidget {
     return DashboardCard(
       title: const Text('快捷操作'),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(FoxyTheme.spacingLg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: FoxyTheme.spacingSm,

@@ -89,13 +89,18 @@ class _SettingPageState extends State<SettingPage> {
           child: SizedBox(
             width: 240,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 24, 14, 20),
+              padding: const EdgeInsets.all(FoxyTheme.spacingMd),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: FoxyTheme.spacingXs,
                 children: [
                   const Padding(
-                    padding: EdgeInsets.fromLTRB(10, 0, 10, 16),
+                    padding: EdgeInsets.fromLTRB(
+                      FoxyTheme.spacingMd,
+                      FoxyTheme.spacingXs,
+                      FoxyTheme.spacingMd,
+                      FoxyTheme.spacingMd,
+                    ),
                     child: FoxyHeader('设置'),
                   ),
                   ...SettingSection.values.map(_buildSectionButton),
@@ -108,14 +113,19 @@ class _SettingPageState extends State<SettingPage> {
         Expanded(
           child: SingleChildScrollView(
             key: ValueKey(_section),
-            padding: const EdgeInsets.fromLTRB(36, 24, 36, 36),
+            padding: const EdgeInsets.fromLTRB(
+              FoxyTheme.spacingXl,
+              FoxyTheme.spacingLg,
+              FoxyTheme.spacingXl,
+              FoxyTheme.spacingXl,
+            ),
             child: Align(
               alignment: Alignment.topLeft,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: FoxyTheme.spacingMd,
+                  spacing: FoxyTheme.spacingLg,
                   children: [
                     FoxyHeader(_section.label),
                     switch (_section) {
@@ -271,7 +281,7 @@ class _SettingPageState extends State<SettingPage> {
         final busy = importBusy || exportBusy || mpqBusy || combinedBusy;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: FoxyTheme.spacingMd,
+          spacing: FoxyTheme.spacingLg,
           children: [
             SettingGroup(
               title: '快捷导出',
@@ -333,7 +343,7 @@ class _SettingPageState extends State<SettingPage> {
   Widget _buildEnvironmentSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: FoxyTheme.spacingMd,
+      spacing: FoxyTheme.spacingLg,
       children: [
         _buildDatabaseSection(),
         SettingGroup(
@@ -376,7 +386,7 @@ class _SettingPageState extends State<SettingPage> {
   Widget _buildPreferencesSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: FoxyTheme.spacingMd,
+      spacing: FoxyTheme.spacingLg,
       children: [
         SettingGroup(
           title: '数据编辑',
@@ -419,31 +429,15 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Widget _buildSectionButton(SettingSection section) {
-    final colors = FoxyTheme.colorsOf(context);
-    final selected = section == _section;
-    return Semantics(
-      selected: selected,
-      child: ShadButton.ghost(
-        width: double.infinity,
-        expands: true,
-        mainAxisAlignment: MainAxisAlignment.start,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        backgroundColor: selected
-            ? colors.primary.withValues(alpha: FoxyTheme.alphaSubtle)
-            : null,
-        foregroundColor: selected ? colors.primary : colors.mutedForeground,
-        onPressed: () {
-          setState(() => _section = section);
-          if (section == SettingSection.appearance) {
-            _ensureFontsLoaded();
-          }
-        },
-        child: Text(
-          section.label,
-          textAlign: TextAlign.start,
-          style: const TextStyle(fontWeight: FontWeight.w500),
-        ),
-      ),
+    return _SettingSectionTile(
+      label: section.label,
+      selected: section == _section,
+      onTap: () {
+        setState(() => _section = section);
+        if (section == SettingSection.appearance) {
+          _ensureFontsLoaded();
+        }
+      },
     );
   }
 
@@ -739,6 +733,78 @@ class _SettingPageState extends State<SettingPage> {
       context: context,
       barrierDismissible: false,
       builder: (context) => UpdateDialog(vm: updateViewModel),
+    );
+  }
+}
+
+class _SettingSectionTile extends StatefulWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _SettingSectionTile({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  State<_SettingSectionTile> createState() => _SettingSectionTileState();
+}
+
+class _SettingSectionTileState extends State<_SettingSectionTile> {
+  var _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = FoxyTheme.colorsOf(context);
+    final selected = widget.selected;
+    final backgroundColor = selected
+        ? colors.primary.withValues(alpha: FoxyTheme.alphaSubtle)
+        : (_hovered ? colors.accent : FoxyTheme.transparent);
+    final foregroundColor = selected
+        ? colors.primary
+        : (_hovered ? colors.foreground : colors.mutedForeground);
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: widget.label,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onTap,
+          child: Container(
+            width: double.infinity,
+            constraints: const BoxConstraints(
+              minHeight: FoxyTheme.buttonSizeLg,
+            ),
+            alignment: Alignment.centerLeft,
+            padding: const EdgeInsets.symmetric(
+              horizontal: FoxyTheme.spacingMd,
+              vertical: FoxyTheme.spacingSm,
+            ),
+            decoration: BoxDecoration(
+              color: backgroundColor,
+              borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+            ),
+            child: Text(
+              widget.label,
+              textAlign: TextAlign.start,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: FoxyTheme.fontSizeBody,
+                fontWeight: FontWeight.w500,
+                color: foregroundColor,
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

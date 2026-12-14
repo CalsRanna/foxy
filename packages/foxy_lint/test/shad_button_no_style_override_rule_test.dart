@@ -50,7 +50,7 @@ class ShadButtonNoStyleOverrideRuleTest extends AnalysisRuleTest {
     super.setUp();
   }
 
-  void test_hoverBackgroundAndZeroPadding_report() async {
+  void test_hoverBackgroundAndPaddingOverrides_report() async {
     const code = r'''
 class EdgeInsets {
   static const zero = EdgeInsets();
@@ -71,6 +71,10 @@ const b = ShadButton.ghost(padding: EdgeInsets.symmetric(horizontal: 12));
       lint(
         code.indexOf('padding: EdgeInsets.zero'),
         'padding: EdgeInsets.zero'.length,
+      ),
+      lint(
+        code.indexOf('padding: EdgeInsets.symmetric(horizontal: 12)'),
+        'padding: EdgeInsets.symmetric(horizontal: 12)'.length,
       ),
     ]);
   }

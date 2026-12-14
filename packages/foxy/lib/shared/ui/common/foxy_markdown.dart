@@ -35,13 +35,13 @@ class FoxyMarkdown extends StatelessWidget {
     final theme = FoxyTheme.of(context);
     final colors = theme.colors;
     final foreground = muted ? colors.mutedForeground : colors.foreground;
-    final body = (muted ? theme.textTheme.muted : theme.textTheme.p).copyWith(
+    final body = TextStyle(
       fontSize: muted ? FoxyTheme.fontSizeSmall : FoxyTheme.fontSizeBody,
-      height: muted ? 1.5 : 1.6,
+      height: muted ? FoxyTheme.lineHeightBody : 1.6,
       color: foreground,
     );
     final heading = body.copyWith(
-      height: 1.35,
+      height: FoxyTheme.lineHeightCompact,
       fontWeight: FontWeight.w600,
       letterSpacing: 0,
     );
@@ -63,13 +63,15 @@ class FoxyMarkdown extends StatelessWidget {
         h6: heading,
         autoAddDividerLineAfterH1: false,
         hrLineColor: colors.border,
-        hrLinePadding: const EdgeInsets.symmetric(vertical: 4),
+        hrLinePadding: const EdgeInsets.symmetric(
+          vertical: FoxyTheme.spacingXs,
+        ),
         linkColor: colors.primary,
         linkHoverColor: colors.primary.withValues(alpha: FoxyTheme.alphaStrong),
         styleSheet: GptMarkdownStyleSheet(
-          blockSpacing: muted ? 6 : 8,
+          blockSpacing: FoxyTheme.spacingSm,
           heading: const HeadingStyle(
-            padding: EdgeInsets.symmetric(vertical: 2),
+            padding: EdgeInsets.symmetric(vertical: FoxyTheme.spacingXs),
           ),
           // Avoid TextDecoration.underline because mixed CJK + ASCII runs paint
           // underlines at mismatched font baselines on desktop platforms.
@@ -82,7 +84,9 @@ class FoxyMarkdown extends StatelessWidget {
             backgroundColor: colors.muted,
             borderWidth: 0,
             borderRadius: const Radius.circular(FoxyTheme.radiusSm),
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+            padding: const EdgeInsets.symmetric(
+              horizontal: FoxyTheme.spacingXs,
+            ),
           ),
           table: TableStyle(
             overflow: TableOverflow.wrap,
@@ -90,8 +94,8 @@ class FoxyMarkdown extends StatelessWidget {
             borderColor: colors.border,
             borderRadius: theme.radius.topLeft,
             cellPadding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 8,
+              horizontal: FoxyTheme.spacingMd,
+              vertical: FoxyTheme.spacingSm,
             ),
             headerBackground: colors.muted,
             headerTextStyle: body.copyWith(fontWeight: FontWeight.w600),
@@ -99,15 +103,15 @@ class FoxyMarkdown extends StatelessWidget {
           blockQuote: BlockQuoteStyle(
             barWidth: 2,
             barColor: colors.border,
-            padding: const EdgeInsetsDirectional.only(start: 12),
+            padding: const EdgeInsets.only(left: FoxyTheme.spacingMd),
             margin: EdgeInsets.zero,
             textStyle: body.copyWith(color: colors.mutedForeground),
           ),
           list: ListStyle(
             bulletColor: foreground,
             markerTextStyle: body,
-            indent: 4,
-            gapAfterMarker: 8,
+            indent: FoxyTheme.spacingXs,
+            gapAfterMarker: FoxyTheme.spacingSm,
           ),
         ),
       ),
@@ -189,7 +193,12 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 4, 4),
+            padding: const EdgeInsets.fromLTRB(
+              FoxyTheme.spacingMd,
+              FoxyTheme.spacingXs,
+              FoxyTheme.spacingXs,
+              FoxyTheme.spacingXs,
+            ),
             decoration: BoxDecoration(
               color: colors.accent.withValues(alpha: FoxyTheme.alphaStrong),
               border: Border(bottom: BorderSide(color: colors.border)),
@@ -225,7 +234,7 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
             style: CodeBlockStyle(
               backgroundColor: FoxyTheme.transparent,
               borderRadius: Radius.zero,
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+              padding: const EdgeInsets.all(FoxyTheme.spacingMd),
               fontSize: FoxyTheme.fontSizeSmall,
               textColor: widget.color,
               showLanguageLabel: false,

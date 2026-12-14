@@ -34,9 +34,9 @@ class FoxyListPageLayout extends StatelessWidget {
       ],
     );
     final filterCard = ShadCard(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(FoxyTheme.spacingLg),
       child: Row(
-        spacing: FoxyTheme.spacingMd,
+        spacing: FoxyTheme.spacingLg,
         children: [
           ...filters.map((filter) => Expanded(child: filter)),
           Expanded(flex: 4 - filters.length, child: actions),
@@ -44,10 +44,10 @@ class FoxyListPageLayout extends StatelessWidget {
       ),
     );
     return Padding(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(FoxyTheme.spacingLg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: FoxyTheme.spacingMd,
+        spacing: FoxyTheme.spacingLg,
         children: [
           FoxyHeader(title),
           filterCard,

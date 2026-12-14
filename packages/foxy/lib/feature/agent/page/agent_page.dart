@@ -49,7 +49,7 @@ class _AgentPageState extends State<AgentPage> {
   ];
   static const _sessionListWidth = 240.0;
   static const _workspaceMaxWidth = 840.0;
-  static const _workspaceMinPadding = 24.0;
+  static const _workspaceMinPadding = FoxyTheme.spacingXl;
 
   final viewModel = GetIt.instance.get<AgentViewModel>();
   final scrollController = ScrollController(keepScrollOffset: false);
@@ -177,12 +177,12 @@ class _AgentPageState extends State<AgentPage> {
     final colors = theme.colors;
     return Center(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
+        padding: const EdgeInsets.symmetric(horizontal: FoxyTheme.spacingXl),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 640),
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            spacing: FoxyTheme.spacingMd,
+            spacing: FoxyTheme.spacingLg,
             children: [
               Container(
                 width: 56,
@@ -202,9 +202,7 @@ class _AgentPageState extends State<AgentPage> {
                       alpha: FoxyTheme.alphaMuted,
                     ),
                   ),
-                  // Hero decorative emblem matches the composer's softer 12px radius.
-                  // ignore: foxy_lint/use_foxy_radius
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(FoxyTheme.radiusLg),
                   boxShadow: [
                     BoxShadow(
                       color: colors.primary.withValues(
@@ -232,7 +230,7 @@ class _AgentPageState extends State<AgentPage> {
                     child: Text(
                       configured ? '冒险者，你想了解些什么？' : '配置 AI 模型',
                       textAlign: TextAlign.center,
-                      style: theme.textTheme.h3.copyWith(
+                      style: TextStyle(
                         color: colors.foreground,
                         fontSize: FoxyTheme.fontSizeTitle,
                         fontWeight: FontWeight.w600,
@@ -246,9 +244,9 @@ class _AgentPageState extends State<AgentPage> {
                           ? '只读查询世界库、角色与账号库、DBC 数据及 Foxy 功能入口'
                           : '在「设置 → ${SettingSection.preferences.label}」配置模型服务商后即可开始对话',
                       textAlign: TextAlign.center,
-                      style: theme.textTheme.muted.copyWith(
+                      style: TextStyle(
                         fontSize: FoxyTheme.fontSizeBody,
-                        height: 1.5,
+                        height: FoxyTheme.lineHeightBody,
                         color: colors.mutedForeground,
                       ),
                     ),
@@ -257,7 +255,7 @@ class _AgentPageState extends State<AgentPage> {
               ),
               if (configured)
                 Padding(
-                  padding: const EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.only(top: FoxyTheme.spacingSm),
                   child: Wrap(
                     alignment: WrapAlignment.center,
                     spacing: FoxyTheme.spacingSm,
@@ -267,10 +265,6 @@ class _AgentPageState extends State<AgentPage> {
                           (prompt) => ShadButton.outline(
                             size: ShadButtonSize.sm,
                             backgroundColor: colors.card,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 7,
-                            ),
                             leading: Icon(
                               prompt.icon,
                               size: FoxyTheme.iconSizeSm,
@@ -279,7 +273,7 @@ class _AgentPageState extends State<AgentPage> {
                             onPressed: () => _sendStarterPrompt(prompt.label),
                             child: Text(
                               prompt.label,
-                              style: theme.textTheme.small.copyWith(
+                              style: TextStyle(
                                 fontSize: FoxyTheme.fontSizeSmall,
                                 fontWeight: FontWeight.w400,
                                 color: colors.foreground,
@@ -308,8 +302,14 @@ class _AgentPageState extends State<AgentPage> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 620),
             child: Container(
-              margin: const EdgeInsets.only(top: 14, bottom: 6),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              margin: const EdgeInsets.only(
+                top: FoxyTheme.spacingLg,
+                bottom: FoxyTheme.spacingSm,
+              ),
+              padding: const EdgeInsets.symmetric(
+                horizontal: FoxyTheme.spacingLg,
+                vertical: FoxyTheme.spacingMd,
+              ),
               decoration: BoxDecoration(
                 color: colors.primary.withValues(alpha: FoxyTheme.alphaSubtle),
                 border: Border.all(
@@ -337,7 +337,7 @@ class _AgentPageState extends State<AgentPage> {
                             contextLabel,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.muted.copyWith(
+                            style: TextStyle(
                               fontSize: FoxyTheme.fontSizeSmall,
                               color: colors.primary,
                               fontWeight: FontWeight.w500,
@@ -348,9 +348,9 @@ class _AgentPageState extends State<AgentPage> {
                     ),
                   SelectableText(
                     message.text,
-                    style: theme.textTheme.p.copyWith(
+                    style: TextStyle(
                       fontSize: FoxyTheme.fontSizeBody,
-                      height: 1.5,
+                      height: FoxyTheme.lineHeightBody,
                       color: colors.foreground,
                     ),
                   ),
@@ -378,10 +378,14 @@ class _AgentPageState extends State<AgentPage> {
         );
       case AgentChatRole.error:
         return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
+          padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingXs),
           child: SelectableText(
             message.text,
-            style: theme.textTheme.small.copyWith(color: colors.destructive),
+            style: TextStyle(
+              fontSize: FoxyTheme.fontSizeBody,
+              fontWeight: FontWeight.w500,
+              color: colors.destructive,
+            ),
           ),
         );
       case AgentChatRole.tool:
@@ -394,23 +398,23 @@ class _AgentPageState extends State<AgentPage> {
           );
         }
         return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2),
+          padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingXs),
           child: Row(
             spacing: FoxyTheme.spacingXs,
             children: [
               Icon(
                 LucideIcons.wrench,
                 size: FoxyTheme.iconSizeSm,
-                color: theme.colors.mutedForeground,
+                color: colors.mutedForeground,
               ),
               Expanded(
                 child: Text(
                   message.text,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.muted.copyWith(
+                  style: TextStyle(
                     fontSize: FoxyTheme.fontSizeSmall,
-                    height: 1.5,
+                    height: FoxyTheme.lineHeightBody,
                     color: colors.mutedForeground,
                   ),
                 ),
@@ -531,7 +535,7 @@ class _AgentPageState extends State<AgentPage> {
                     ),
                     padding: EdgeInsets.symmetric(
                       horizontal: horizontalPadding,
-                      vertical: 16,
+                      vertical: FoxyTheme.spacingLg,
                     ),
                   ),
                 ),
@@ -540,7 +544,7 @@ class _AgentPageState extends State<AgentPage> {
             Positioned(
               left: 0,
               right: 0,
-              bottom: 12,
+              bottom: FoxyTheme.spacingMd,
               child: Center(
                 child: ValueListenableBuilder<bool>(
                   valueListenable: _followingBottom,
@@ -552,14 +556,9 @@ class _AgentPageState extends State<AgentPage> {
                           tooltip: '回到底部',
                           backgroundColor: FoxyTheme.colorsOf(context).card,
                           circle: true,
-                          shadows: [
-                            BoxShadow(
-                              color: FoxyTheme.colorsOf(context)
-                                  .hoverShadowColor,
-                              blurRadius: 10,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
+                          shadows: FoxyTheme.elevatedShadow(
+                            FoxyTheme.colorsOf(context),
+                          ),
                           onPressed: _followBottom,
                         ),
                 ),
@@ -584,7 +583,7 @@ class _AgentPageState extends State<AgentPage> {
       children: [
         if (message.text.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(bottom: 4),
+            padding: const EdgeInsets.only(bottom: FoxyTheme.spacingXs),
             child: _buildMessage(message),
           ),
       ],
@@ -592,14 +591,18 @@ class _AgentPageState extends State<AgentPage> {
   }
 
   Widget _buildSessionList() {
-    final theme = FoxyTheme.of(context);
+    final colors = FoxyTheme.colorsOf(context);
     final header = Padding(
-      padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+      padding: const EdgeInsets.fromLTRB(
+        FoxyTheme.spacingMd,
+        FoxyTheme.spacingMd,
+        FoxyTheme.spacingMd,
+        0,
+      ),
       child: ShadButton.ghost(
         width: double.infinity,
         expands: true,
         size: ShadButtonSize.sm,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
         onPressed: _startNewSession,
         onHoverChange: (hovered) =>
             setState(() => _newSessionHovered = hovered),
@@ -623,7 +626,9 @@ class _AgentPageState extends State<AgentPage> {
           if (sessions.isEmpty) {
             return Center(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: FoxyTheme.spacingLg,
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   spacing: FoxyTheme.spacingSm,
@@ -631,14 +636,15 @@ class _AgentPageState extends State<AgentPage> {
                     Icon(
                       LucideIcons.messageSquare,
                       size: FoxyTheme.iconSizeMd,
-                      color: theme.colors.mutedForeground.withValues(
+                      color: colors.mutedForeground.withValues(
                         alpha: FoxyTheme.alphaStrong,
                       ),
                     ),
                     Text(
                       '暂无历史会话',
-                      style: theme.textTheme.muted.copyWith(
+                      style: TextStyle(
                         fontSize: FoxyTheme.fontSizeSmall,
+                        color: colors.mutedForeground,
                       ),
                     ),
                   ],
@@ -647,16 +653,25 @@ class _AgentPageState extends State<AgentPage> {
             );
           }
           return ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            padding: const EdgeInsets.symmetric(
+              horizontal: FoxyTheme.spacingMd,
+              vertical: FoxyTheme.spacingXs,
+            ),
             itemCount: sessions.length + 1,
             itemBuilder: (context, index) {
               if (index == 0) {
                 return Padding(
-                  padding: const EdgeInsets.fromLTRB(10, 10, 10, 4),
+                  padding: const EdgeInsets.fromLTRB(
+                    FoxyTheme.spacingMd,
+                    FoxyTheme.spacingMd,
+                    FoxyTheme.spacingMd,
+                    FoxyTheme.spacingXs,
+                  ),
                   child: Text(
                     '会话',
-                    style: theme.textTheme.muted.copyWith(
+                    style: TextStyle(
                       fontSize: FoxyTheme.fontSizeSmall,
+                      color: colors.mutedForeground,
                     ),
                   ),
                 );
@@ -673,7 +688,7 @@ class _AgentPageState extends State<AgentPage> {
       ),
     );
     return ColoredBox(
-      color: theme.colors.card,
+      color: colors.card,
       child: Column(children: [header, list]),
     );
   }
@@ -691,7 +706,7 @@ class _AgentPageState extends State<AgentPage> {
         : (hovered ? colors.accent : FoxyTheme.transparent);
     return Padding(
       key: ValueKey(meta.id),
-      padding: const EdgeInsets.symmetric(vertical: 2),
+      padding: const EdgeInsets.only(bottom: FoxyTheme.spacingXs),
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
         onEnter: (_) => setState(() => _hoveredSessionId = meta.id),
@@ -709,52 +724,55 @@ class _AgentPageState extends State<AgentPage> {
             onTap: () => unawaited(viewModel.selectSession(meta.id)),
             child: Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              constraints: const BoxConstraints(
+                minHeight: FoxyTheme.buttonSizeLg,
+              ),
+              padding: const EdgeInsets.symmetric(
+                horizontal: FoxyTheme.spacingMd,
+                vertical: FoxyTheme.spacingSm,
+              ),
               decoration: BoxDecoration(
                 color: backgroundColor,
                 borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
               ),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 20),
-                child: Row(
-                  spacing: FoxyTheme.spacingXs,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        meta.title,
-                        textAlign: TextAlign.start,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: FoxyTheme.fontSizeBody,
-                          fontWeight: FontWeight.w500,
-                          color: foreground,
-                        ),
+              child: Row(
+                spacing: FoxyTheme.spacingXs,
+                children: [
+                  Expanded(
+                    child: Text(
+                      meta.title,
+                      textAlign: TextAlign.start,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: FoxyTheme.fontSizeBody,
+                        fontWeight: FontWeight.w500,
+                        color: foreground,
                       ),
                     ),
-                    if (running)
-                      Semantics(
-                        label: '生成中',
-                        child: ProgressIndicatorTheme(
-                          data: ProgressIndicatorThemeData(color: foreground),
-                          child: const FoxyLoadingIndicator(
-                            size: 14,
-                            strokeWidth: 2,
-                          ),
+                  ),
+                  if (running)
+                    Semantics(
+                      label: '生成中',
+                      child: ProgressIndicatorTheme(
+                        data: ProgressIndicatorThemeData(color: foreground),
+                        child: const FoxyLoadingIndicator(
+                          size: 14,
+                          strokeWidth: 2,
                         ),
-                      )
-                    else if (hovered)
-                      FoxyIconButton.ghost(
-                        icon: LucideIcons.trash,
-                        size: FoxyIconButtonSize.xs,
-                        tooltip: '删除会话',
-                        foregroundColor: foreground.withValues(
-                          alpha: FoxyTheme.alphaStrong,
-                        ),
-                        onPressed: () => unawaited(_confirmDelete(meta)),
                       ),
-                  ],
-                ),
+                    )
+                  else if (hovered)
+                    FoxyIconButton.ghost(
+                      icon: LucideIcons.trash,
+                      size: FoxyIconButtonSize.xs,
+                      tooltip: '删除会话',
+                      foregroundColor: foreground.withValues(
+                        alpha: FoxyTheme.alphaStrong,
+                      ),
+                      onPressed: () => unawaited(_confirmDelete(meta)),
+                    ),
+                ],
               ),
             ),
           ),
@@ -770,16 +788,15 @@ class _AgentPageState extends State<AgentPage> {
     bool isError = false,
     IconData icon = LucideIcons.brain,
   }) {
-    final theme = FoxyTheme.of(context);
-    final colors = theme.colors;
+    final colors = FoxyTheme.colorsOf(context);
     final foreground = isError ? colors.destructive : colors.mutedForeground;
     final text = Text(
       label,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: theme.textTheme.muted.copyWith(
+      style: TextStyle(
         fontSize: FoxyTheme.fontSizeSmall,
-        height: 1.5,
+        height: FoxyTheme.lineHeightBody,
         color: foreground,
       ),
     );
@@ -830,13 +847,13 @@ class _AgentPageState extends State<AgentPage> {
       ),
       children: [
         Padding(
-          padding: const EdgeInsets.only(bottom: 4),
+          padding: const EdgeInsets.only(bottom: FoxyTheme.spacingXs),
           child: SelectionArea(
             child: Text(
               details,
-              style: theme.textTheme.muted.copyWith(
+              style: TextStyle(
                 fontSize: FoxyTheme.fontSizeSmall,
-                height: 1.5,
+                height: FoxyTheme.lineHeightBody,
                 color: isError ? colors.destructive : colors.mutedForeground,
               ),
             ),

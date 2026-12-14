@@ -14,13 +14,16 @@ class Trend extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = FoxyTheme.of(context);
+    final colors = FoxyTheme.colorsOf(context);
 
     if (activities.isEmpty) {
       return DashboardCard(
         title: const Text('动态'),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 44),
+          padding: const EdgeInsets.symmetric(
+            horizontal: FoxyTheme.spacingLg,
+            vertical: FoxyTheme.spacing2xl,
+          ),
           child: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -29,21 +32,23 @@ class Trend extends StatelessWidget {
                 Icon(
                   LucideIcons.activity,
                   size: FoxyTheme.iconSizeMd,
-                  color: theme.colors.mutedForeground.withValues(
+                  color: colors.mutedForeground.withValues(
                     alpha: FoxyTheme.alphaStrong,
                   ),
                 ),
                 Text(
                   '暂无动态',
-                  style: theme.textTheme.small.copyWith(
-                    color: theme.colors.mutedForeground,
+                  style: TextStyle(
+                    fontSize: FoxyTheme.fontSizeBody,
+                    fontWeight: FontWeight.w500,
+                    color: colors.mutedForeground,
                   ),
                 ),
                 Text(
                   '编辑、复制或删除数据后的变更记录将显示在这里',
-                  style: theme.textTheme.muted.copyWith(
+                  style: TextStyle(
                     fontSize: FoxyTheme.fontSizeSmall,
-                    color: theme.colors.mutedForeground.withValues(
+                    color: colors.mutedForeground.withValues(
                       alpha: FoxyTheme.alphaStrong,
                     ),
                   ),
@@ -58,7 +63,7 @@ class Trend extends StatelessWidget {
     final children = <Widget>[];
     for (var i = 0; i < activities.length; i++) {
       if (i > 0) {
-        children.add(const _Divider());
+        children.add(const Divider(height: 1));
       }
       children.add(_TrendItem(activity: activities[i]));
     }
@@ -66,22 +71,6 @@ class Trend extends StatelessWidget {
     return DashboardCard(
       title: const Text('动态'),
       child: Column(children: children),
-    );
-  }
-}
-
-class _Divider extends StatelessWidget {
-  const _Divider();
-
-  @override
-  Widget build(BuildContext context) {
-    final border = FoxyTheme.colorsOf(context).border;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-      child: Divider(
-        height: 1,
-        color: border.withValues(alpha: FoxyTheme.alphaStrong),
-      ),
     );
   }
 }
@@ -130,7 +119,10 @@ class _TrendItemState extends State<_TrendItem> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 100),
           color: _hovered ? hoverBg : hoverBg.withValues(alpha: 0),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          padding: const EdgeInsets.symmetric(
+            horizontal: FoxyTheme.spacingLg,
+            vertical: FoxyTheme.spacingSm,
+          ),
           child: Row(
             spacing: FoxyTheme.spacingSm,
             children: [
@@ -151,13 +143,17 @@ class _TrendItemState extends State<_TrendItem> {
               Expanded(
                 child: Text(
                   summary,
-                  style: theme.textTheme.small,
+                  style: TextStyle(
+                    fontSize: FoxyTheme.fontSizeBody,
+                    fontWeight: FontWeight.w500,
+                    color: colors.foreground,
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
               Text(
                 ActivityLogPresentation.timeAgo(activity.createdAt),
-                style: theme.textTheme.muted.copyWith(
+                style: TextStyle(
                   color: colors.mutedForeground,
                   fontSize: FoxyTheme.fontSizeSmall,
                   fontFeatures: const [FontFeature.tabularFigures()],

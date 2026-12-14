@@ -112,9 +112,8 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
   Widget build(BuildContext context) {
     final vm = widget.vm;
     final target = widget.target;
-    final theme = FoxyTheme.of(context);
-    final colors = theme.colors;
-    final detailStyle = theme.textTheme.muted.copyWith(
+    final colors = FoxyTheme.colorsOf(context);
+    final detailStyle = TextStyle(
       color: colors.mutedForeground,
       fontSize: FoxyTheme.fontSizeSmall,
     );
@@ -124,7 +123,7 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
         final configured = target.configuredOf(vm);
         final missing = path != null && !configured;
         return Row(
-          spacing: FoxyTheme.spacingMd,
+          spacing: FoxyTheme.spacingLg,
           children: [
             Expanded(
               child: Column(

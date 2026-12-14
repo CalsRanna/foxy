@@ -72,7 +72,10 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
       onExit: (_) => _setHovered(false),
       child: Container(
         width: double.infinity,
-        margin: EdgeInsets.only(top: 4, bottom: widget.canCopy ? 4 : 10),
+        margin: EdgeInsets.only(
+          top: FoxyTheme.spacingXs,
+          bottom: widget.canCopy ? FoxyTheme.spacingXs : FoxyTheme.spacingMd,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -80,7 +83,7 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
             FoxyMarkdown(widget.text, onLinkTap: widget.onLinkTap),
             if (widget.canCopy)
               Padding(
-                padding: const EdgeInsets.only(top: 2),
+                padding: const EdgeInsets.only(top: FoxyTheme.spacingXs),
                 child: Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: AnimatedOpacity(
@@ -186,7 +189,10 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
     final Widget bodyChild;
     if (widget.nested) {
       bodyChild = Padding(
-        padding: const EdgeInsets.only(top: 2, bottom: 6),
+        padding: const EdgeInsets.only(
+          top: FoxyTheme.spacingXs,
+          bottom: FoxyTheme.spacingSm,
+        ),
         child: content,
       );
     } else if (widget.maxHeight != null) {
@@ -198,13 +204,19 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
         child: SingleChildScrollView(
           primary: false,
           controller: controller,
-          padding: const EdgeInsets.only(top: 2, bottom: 6),
+          padding: const EdgeInsets.only(
+            top: FoxyTheme.spacingXs,
+            bottom: FoxyTheme.spacingSm,
+          ),
           child: content,
         ),
       );
     } else {
       bodyChild = Padding(
-        padding: const EdgeInsets.only(top: 4, bottom: 6),
+        padding: const EdgeInsets.only(
+          top: FoxyTheme.spacingXs,
+          bottom: FoxyTheme.spacingSm,
+        ),
         child: content,
       );
     }
@@ -237,9 +249,10 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
         onTap: _toggle,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 120),
-          padding: widget.nested
-              ? const EdgeInsets.symmetric(horizontal: 6, vertical: 5)
-              : const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+          padding: const EdgeInsets.symmetric(
+            horizontal: FoxyTheme.spacingSm,
+            vertical: FoxyTheme.spacingXs,
+          ),
           decoration: BoxDecoration(
             color: _hovered ? hoverColor : hoverColor.withValues(alpha: 0),
             borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),

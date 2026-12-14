@@ -34,10 +34,10 @@ class _SpellBonusDataViewState extends State<SpellBonusDataView> {
           viewModel.entity.value;
 
           return SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(vertical: 16),
+            padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingLg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: FoxyTheme.spacingMd,
+              spacing: FoxyTheme.spacingLg,
               children: [
                 FoxyFormSection(
                   title: '法术加成',

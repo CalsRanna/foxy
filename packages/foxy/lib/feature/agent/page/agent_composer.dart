@@ -49,10 +49,10 @@ class _AgentComposerState extends State<AgentComposer> {
   Widget build(BuildContext context) {
     final theme = FoxyTheme.of(context);
     final colors = theme.colors;
-    final inputStyle = theme.textTheme.p.copyWith(
+    final inputStyle = TextStyle(
       fontSize: FoxyTheme.fontSizeBody,
       fontWeight: FontWeight.w400,
-      height: 1.5,
+      height: FoxyTheme.lineHeightBody,
       color: colors.foreground,
     );
     final recordContext = widget.recordContext;
@@ -106,17 +106,14 @@ class _AgentComposerState extends State<AgentComposer> {
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 150),
               curve: Curves.easeOut,
-              margin: EdgeInsetsDirectional.only(
-                top: recordContext == null ? 8 : 6,
-                bottom: 20,
+              margin: const EdgeInsets.only(
+                top: FoxyTheme.spacingSm,
+                bottom: FoxyTheme.spacingLg,
               ),
               decoration: BoxDecoration(
                 color: colors.card,
                 border: Border.all(color: borderColor),
-                // Floating composer card uses a softer 12px radius so inner 8px
-                // action controls sit concentrically inside it.
-                // ignore: foxy_lint/use_foxy_radius
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(FoxyTheme.radiusLg),
                 boxShadow: [
                   if (focused)
                     BoxShadow(
@@ -127,16 +124,8 @@ class _AgentComposerState extends State<AgentComposer> {
                       spreadRadius: 3,
                     )
                   else
-                    BoxShadow(
-                      color: colors.cardShadowColor,
-                      blurRadius: 4,
-                      offset: const Offset(0, 1),
-                    ),
-                  BoxShadow(
-                    color: colors.hoverShadowColor,
-                    blurRadius: focused ? 16 : 12,
-                    offset: const Offset(0, 4),
-                  ),
+                    ...FoxyTheme.cardShadow(colors),
+                  ...FoxyTheme.elevatedShadow(colors),
                 ],
               ),
               child: Column(
@@ -144,11 +133,21 @@ class _AgentComposerState extends State<AgentComposer> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+                    padding: const EdgeInsets.fromLTRB(
+                      FoxyTheme.spacingLg,
+                      FoxyTheme.spacingMd,
+                      FoxyTheme.spacingLg,
+                      FoxyTheme.spacingXs,
+                    ),
                     child: child!,
                   ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 4, 10, 10),
+                    padding: const EdgeInsets.fromLTRB(
+                      FoxyTheme.spacingMd,
+                      FoxyTheme.spacingXs,
+                      FoxyTheme.spacingMd,
+                      FoxyTheme.spacingMd,
+                    ),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       spacing: FoxyTheme.spacingSm,
@@ -172,7 +171,7 @@ class _AgentComposerState extends State<AgentComposer> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 8),
+          padding: const EdgeInsets.only(top: FoxyTheme.spacingSm),
           child: _buildRecordContextBar(theme, recordContext),
         ),
         card,
@@ -236,7 +235,7 @@ class _AgentComposerState extends State<AgentComposer> {
             hint,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.muted.copyWith(
+            style: TextStyle(
               fontSize: FoxyTheme.fontSizeSmall,
               color: colors.mutedForeground.withValues(
                 alpha: FoxyTheme.alphaStrong,
@@ -264,7 +263,12 @@ class _AgentComposerState extends State<AgentComposer> {
 
     final bar = Container(
       width: double.infinity,
-      padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 8, 6),
+      padding: const EdgeInsets.fromLTRB(
+        FoxyTheme.spacingMd,
+        FoxyTheme.spacingSm,
+        FoxyTheme.spacingSm,
+        FoxyTheme.spacingSm,
+      ),
       decoration: BoxDecoration(
         color: colors.primary.withValues(alpha: FoxyTheme.alphaSubtle),
         border: Border.all(
@@ -282,7 +286,7 @@ class _AgentComposerState extends State<AgentComposer> {
           ),
           Text(
             '当前记录',
-            style: theme.textTheme.muted.copyWith(
+            style: TextStyle(
               fontSize: FoxyTheme.fontSizeSmall,
               color: colors.primary,
               fontWeight: FontWeight.w500,
@@ -297,7 +301,7 @@ class _AgentComposerState extends State<AgentComposer> {
                     recordContext.displayLabel,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.small.copyWith(
+                    style: TextStyle(
                       fontSize: FoxyTheme.fontSizeSmall,
                       color: colors.foreground,
                       fontWeight: FontWeight.w500,
@@ -310,7 +314,7 @@ class _AgentComposerState extends State<AgentComposer> {
                       '· $summaryPreview',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.muted.copyWith(
+                      style: TextStyle(
                         fontSize: FoxyTheme.fontSizeSmall,
                         color: colors.mutedForeground,
                       ),

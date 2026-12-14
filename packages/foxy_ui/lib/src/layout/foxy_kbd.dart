@@ -15,6 +15,8 @@ class FoxyKbd extends StatelessWidget {
     final foreground = colors.mutedForeground;
 
     return Container(
+      // Keycap badge uses micro 6x2 padding to stay compact inside toolbars.
+      // ignore: foxy_lint/use_foxy_padding
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
         color: background,

@@ -42,7 +42,10 @@ class _DbcExportTableRowState extends State<DbcExportTableRow> {
           ? colors.accent.withValues(alpha: FoxyTheme.alphaStrong)
           : FoxyTheme.transparent,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.symmetric(
+          horizontal: FoxyTheme.spacingMd,
+          vertical: FoxyTheme.spacingSm,
+        ),
         child: Row(
           spacing: FoxyTheme.spacingSm,
           children: [

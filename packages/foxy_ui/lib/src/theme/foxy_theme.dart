@@ -50,20 +50,38 @@ abstract final class FoxyTheme {
   /// Standard UI action and navigation icons.
   static const double iconSizeMd = 16;
 
+  /// Compact line height for dense badges, headings, and single-line labels.
+  static const double lineHeightCompact = 1.4;
+
+  /// Standard reading line height for body copy, descriptions, and multi-line fields.
+  static const double lineHeightBody = 1.5;
+
   /// Compact radius for checkboxes, badges, kbd chips, pagination, and icons.
   static const double radiusSm = 4;
 
   /// Standard radius for inputs, buttons, tables, panels, cards, and sidebar.
   static const double radiusMd = 8;
 
+  /// Soft outer radius for floating composite containers and hero emblems.
+  static const double radiusLg = 12;
+
   /// Tight spacing between closely paired micro-elements.
   static const double spacingXs = 4;
 
-  /// Compact intra-group spacing and form row gaps.
+  /// Compact intra-group spacing, form row gaps, and list row vertical padding.
   static const double spacingSm = 8;
 
-  /// Standard section spacing and page/card gutters.
-  static const double spacingMd = 16;
+  /// Control and list-row horizontal padding, compact card grids, and nav items.
+  static const double spacingMd = 12;
+
+  /// Standard section spacing, page gutters, and card padding.
+  static const double spacingLg = 16;
+
+  /// Spacious dialog/sheet padding and wide reading-area gutters.
+  static const double spacingXl = 24;
+
+  /// Empty-state vertical breathing room.
+  static const double spacing2xl = 32;
 
   /// Fully transparent color token used in place of raw `Colors.transparent`.
   static const Color transparent = Color(0x00000000);
@@ -477,6 +495,16 @@ abstract final class FoxyTheme {
     );
   }
 
+  /// Subtle resting shadow for cards and sticky bars.
+  static List<BoxShadow> cardShadow(
+    FoxyColorScheme colors, {
+    Offset offset = const Offset(0, 1),
+  }) {
+    return [
+      BoxShadow(color: colors.cardShadowColor, blurRadius: 6, offset: offset),
+    ];
+  }
+
   /// Platform CJK fallback stack paired with custom font families so Chinese
   /// glyphs stay legible when an English-only font is selected.
   static List<String>? cjkFontFallback() {
@@ -533,6 +561,17 @@ abstract final class FoxyTheme {
       textTheme: _buildTextTheme(fontFamily: fontFamily),
       radius: _defaultRadius,
     );
+  }
+
+  /// Elevated shadow for hovered cards and floating controls.
+  static List<BoxShadow> elevatedShadow(FoxyColorScheme colors) {
+    return [
+      BoxShadow(
+        color: colors.hoverShadowColor,
+        blurRadius: 12,
+        offset: const Offset(0, 3),
+      ),
+    ];
   }
 
   /// Resolves the WoW item quality color for [quality] using [FoxyTheme.of].
@@ -667,17 +706,20 @@ abstract final class FoxyTheme {
         regular: ShadButtonSizeTheme(
           height: buttonSizeLg,
           padding: EdgeInsets.symmetric(
-            horizontal: spacingMd,
+            horizontal: spacingLg,
             vertical: spacingSm,
           ),
         ),
         sm: ShadButtonSizeTheme(
           height: buttonSizeMd,
-          padding: EdgeInsets.symmetric(horizontal: 12),
+          padding: EdgeInsets.symmetric(horizontal: spacingMd),
         ),
         lg: ShadButtonSizeTheme(
           height: buttonSizeLg,
-          padding: EdgeInsets.symmetric(horizontal: 24, vertical: spacingSm),
+          padding: EdgeInsets.symmetric(
+            horizontal: spacingXl,
+            vertical: spacingSm,
+          ),
         ),
         icon: ShadButtonSizeTheme(
           height: buttonSizeMd,
@@ -696,41 +738,46 @@ abstract final class FoxyTheme {
         hoverBackgroundColor: colorScheme.accent,
       ),
       inputTheme: const ShadInputTheme(
-        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        // 7px vertical padding aligns ShadInput to buttonSizeLg (36px).
+        padding: EdgeInsets.symmetric(horizontal: spacingMd, vertical: 7),
       ),
       sonnerTheme: const ShadSonnerTheme(alignment: Alignment.topCenter),
       textTheme: textTheme,
       cardTheme: ShadCardTheme(
         backgroundColor: colorScheme.card,
+        padding: const EdgeInsets.all(spacingLg),
         radius: _defaultRadius,
         border: ShadBorder.all(color: colorScheme.border, width: 1),
-        shadows: [
-          BoxShadow(
-            color: colors.cardShadowColor,
-            blurRadius: 6,
-            offset: const Offset(0, 1),
-          ),
-        ],
+        shadows: cardShadow(colors),
       ),
       primaryDialogTheme: ShadDialogTheme(
         backgroundColor: colorScheme.card,
-        padding: const EdgeInsets.all(24),
-        gap: 8,
+        padding: const EdgeInsets.all(spacingXl),
+        gap: spacingSm,
         actionsAxis: Axis.horizontal,
         actionsMainAxisSize: MainAxisSize.max,
         actionsMainAxisAlignment: MainAxisAlignment.end,
         expandActionsWhenTiny: false,
-        actionsGap: 8,
+        actionsGap: spacingSm,
       ),
       alertDialogTheme: ShadDialogTheme(
         backgroundColor: colorScheme.card,
-        padding: const EdgeInsets.all(24),
-        gap: 8,
+        padding: const EdgeInsets.all(spacingXl),
+        gap: spacingSm,
         actionsAxis: Axis.horizontal,
         actionsMainAxisSize: MainAxisSize.max,
         actionsMainAxisAlignment: MainAxisAlignment.end,
         expandActionsWhenTiny: false,
-        actionsGap: 8,
+        actionsGap: spacingSm,
+      ),
+      sheetTheme: ShadSheetTheme(
+        backgroundColor: colorScheme.card,
+        padding: const EdgeInsets.all(spacingXl),
+        gap: spacingSm,
+        actionsAxis: Axis.horizontal,
+        actionsMainAxisSize: MainAxisSize.max,
+        actionsMainAxisAlignment: MainAxisAlignment.end,
+        expandActionsWhenTiny: false,
       ),
       checkboxTheme: ShadCheckboxTheme(
         decoration: ShadDecoration(

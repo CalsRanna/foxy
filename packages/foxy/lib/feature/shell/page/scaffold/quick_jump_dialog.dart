@@ -25,7 +25,7 @@ class QuickJumpDialog extends StatefulWidget {
 
 class _QuickJumpDialogState extends State<QuickJumpDialog> {
   static const _itemExtent = 52.0;
-  static const _listVerticalPadding = 6.0;
+  static const _listVerticalPadding = FoxyTheme.spacingSm;
 
   final _queryController = TextEditingController();
   final _scrollController = ScrollController();
@@ -71,9 +71,17 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                 ),
                 child: _filteredEntries.isEmpty
                     ? Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 40),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: FoxyTheme.spacing2xl,
+                        ),
                         child: Center(
-                          child: Text('没有匹配的模块', style: theme.textTheme.muted),
+                          child: Text(
+                            '没有匹配的模块',
+                            style: TextStyle(
+                              fontSize: FoxyTheme.fontSizeBody,
+                              color: colors.mutedForeground,
+                            ),
+                          ),
                         ),
                       )
                     : ListView.builder(
@@ -111,9 +119,12 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
       color: colors.mutedForeground,
     );
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      padding: const EdgeInsets.symmetric(
+        horizontal: FoxyTheme.spacingLg,
+        vertical: FoxyTheme.spacingSm,
+      ),
       child: Row(
-        spacing: FoxyTheme.spacingMd,
+        spacing: FoxyTheme.spacingLg,
         children: [
           Text('↑↓ 选择', style: hintStyle),
           Text('↵ 跳转', style: hintStyle),
@@ -131,7 +142,10 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
     final isCurrent = entry.menu == widget.activeMenu;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      padding: const EdgeInsets.symmetric(
+        horizontal: FoxyTheme.spacingSm,
+        vertical: FoxyTheme.spacingXs,
+      ),
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
         onHover: (event) {
@@ -145,7 +159,9 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
           behavior: HitTestBehavior.opaque,
           onTap: () => _selectEntry(entry),
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
+            padding: const EdgeInsets.symmetric(
+              horizontal: FoxyTheme.spacingMd,
+            ),
             decoration: BoxDecoration(
               color: selected ? colors.accent : FoxyTheme.transparent,
               borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
@@ -190,23 +206,10 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                   ),
                 ),
                 if (entry.category.isNotEmpty)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colors.muted,
-                      borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-                    ),
-                    child: Text(
-                      entry.category.toUpperCase(),
-                      style: TextStyle(
-                        fontSize: FoxyTheme.fontSizeSmall,
-                        fontWeight: FontWeight.w500,
-                        color: colors.mutedForeground,
-                      ),
-                    ),
+                  FoxyBadge.neutral(
+                    entry.category.toUpperCase(),
+                    foregroundColor: colors.mutedForeground,
+                    size: FoxyBadgeSize.compact,
                   ),
                 if (isCurrent)
                   Text(
@@ -227,7 +230,10 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
 
   Widget _buildSearchHeader(FoxyColorScheme colors) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      padding: const EdgeInsets.symmetric(
+        horizontal: FoxyTheme.spacingMd,
+        vertical: FoxyTheme.spacingSm,
+      ),
       child: Row(
         spacing: FoxyTheme.spacingSm,
         children: [
@@ -247,7 +253,10 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                 focusedBorder: ShadBorder.none,
                 secondaryFocusedBorder: ShadBorder.none,
               ),
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+              padding: const EdgeInsets.symmetric(
+                horizontal: FoxyTheme.spacingXs,
+                vertical: FoxyTheme.spacingSm,
+              ),
               onChanged: _onQueryChanged,
               onSubmitted: (_) => _confirmSelection(),
             ),

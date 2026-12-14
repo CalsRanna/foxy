@@ -21,8 +21,11 @@ class FoxySegmentedControl<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
     return Opacity(
-      opacity: enabled ? 1 : 0.5,
+      opacity: enabled ? 1 : FoxyTheme.alphaMuted,
       child: Container(
+        // 3px track inset pairs with 28px item height + 2px border to match
+        // buttonSizeLg (36px).
+        // ignore: foxy_lint/use_foxy_padding
         padding: const EdgeInsets.all(3),
         decoration: BoxDecoration(
           color: colors.muted,
@@ -103,7 +106,9 @@ class _FoxySegmentedItemState extends State<_FoxySegmentedItem> {
           child: Container(
             height: FoxyTheme.buttonSizeSm,
             alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
+            padding: const EdgeInsets.symmetric(
+              horizontal: FoxyTheme.spacingMd,
+            ),
             decoration: BoxDecoration(
               color: backgroundColor,
               borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),

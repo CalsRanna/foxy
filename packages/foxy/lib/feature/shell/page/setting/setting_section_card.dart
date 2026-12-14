@@ -16,7 +16,7 @@ class SettingGroup extends StatelessWidget {
       children: [
         if (title case final title?)
           Padding(
-            padding: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.only(bottom: FoxyTheme.spacingMd),
             child: Semantics(
               header: true,
               child: Text(
@@ -33,7 +33,9 @@ class SettingGroup extends StatelessWidget {
         ...children.expand(
           (child) => [
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16),
+              padding: const EdgeInsets.symmetric(
+                vertical: FoxyTheme.spacingLg,
+              ),
               child: child,
             ),
             divider,
@@ -62,7 +64,7 @@ class SettingItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = FoxyTheme.of(context);
     final header = Row(
-      spacing: FoxyTheme.spacingMd,
+      spacing: FoxyTheme.spacingLg,
       children: [
         Expanded(
           child: Column(
@@ -72,7 +74,7 @@ class SettingItem extends StatelessWidget {
               Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
               Text(
                 description,
-                style: theme.textTheme.muted.copyWith(
+                style: TextStyle(
                   color: theme.colors.mutedForeground,
                   fontSize: FoxyTheme.fontSizeSmall,
                 ),
@@ -86,7 +88,7 @@ class SettingItem extends StatelessWidget {
     if (content == null) return header;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: FoxyTheme.spacingMd,
+      spacing: FoxyTheme.spacingLg,
       children: [header, content!],
     );
   }

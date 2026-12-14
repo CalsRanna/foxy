@@ -209,7 +209,7 @@ void main() {
       lessThan(tester.getTopLeft(environmentLabels.first).dy),
     );
 
-    await tester.tap(find.widgetWithText(ShadButton, '数据工具'));
+    await tester.tap(find.text('数据工具'));
     await tester.pumpAndSettle();
     expect(find.text('目录设置'), findsNothing);
     expect(combinedExportButton().hitTestable(), findsOneWidget);
@@ -222,7 +222,7 @@ void main() {
     // Content stays capped at maxWidth on wide windows instead of stretching apart.
     expect(tester.getTopRight(exportButton).dx, initialRight);
 
-    await tester.tap(find.widgetWithText(ShadButton, '关于 Foxy'));
+    await tester.tap(find.text('关于 Foxy'));
     await tester.pumpAndSettle();
     expect(
       find.widgetWithText(ShadButton, '检查更新').hitTestable(),
@@ -334,7 +334,7 @@ void main() {
           home: const Scaffold(body: SettingPage()),
         ),
       );
-      await tester.tap(find.widgetWithText(ShadButton, '功能与助手'));
+      await tester.tap(find.text('功能与助手'));
       await tester.pumpAndSettle();
       final configure = find.widgetWithText(ShadButton, '配置');
       await tester.ensureVisible(configure);

@@ -80,7 +80,7 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
       ],
       child: SelectionArea(
         child: Column(
-          spacing: FoxyTheme.spacingMd,
+          spacing: FoxyTheme.spacingLg,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (source != null) _CopySourceRow(sourceKey: source),
@@ -176,15 +176,19 @@ class _CopySourceRow extends StatelessWidget {
     return FoxyDialog.panel(
       context,
       readOnly: true,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(
+        horizontal: FoxyTheme.spacingMd,
+        vertical: FoxyTheme.spacingSm,
+      ),
       child: Row(
         spacing: FoxyTheme.spacingSm,
         children: [
           Text(
             '复制来源',
-            style: theme.textTheme.muted.copyWith(
+            style: TextStyle(
               fontSize: FoxyTheme.fontSizeSmall,
               fontWeight: FontWeight.w500,
+              color: colors.mutedForeground,
             ),
           ),
           Expanded(
@@ -207,22 +211,29 @@ class _EmptyDetailState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = FoxyTheme.of(context);
-    final colors = theme.colors;
+    final colors = FoxyTheme.colorsOf(context);
     return FoxyDialog.panel(
       context,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
+      padding: const EdgeInsets.symmetric(
+        horizontal: FoxyTheme.spacingLg,
+        vertical: FoxyTheme.spacing2xl,
+      ),
       child: Column(
         spacing: FoxyTheme.spacingXs,
         children: [
           Text(
             '暂无变更明细',
-            style: theme.textTheme.small.copyWith(color: colors.foreground),
+            style: TextStyle(
+              fontSize: FoxyTheme.fontSizeBody,
+              fontWeight: FontWeight.w500,
+              color: colors.foreground,
+            ),
           ),
           Text(
             '该条动态未记录字段级变更明细',
-            style: theme.textTheme.muted.copyWith(
+            style: TextStyle(
               fontSize: FoxyTheme.fontSizeSmall,
+              color: colors.mutedForeground,
             ),
             textAlign: TextAlign.center,
           ),
@@ -249,7 +260,7 @@ class _FieldChangeRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = FoxyTheme.of(context);
+    final colors = FoxyTheme.colorsOf(context);
     final semantics = ActivityLogPresentation.columnSemantics(table, column);
     final label = ActivityLogPresentation.fieldLabel(table, column);
     final flagDiff = ActivityLogPresentation.diffFlags(change, semantics);
@@ -260,9 +271,10 @@ class _FieldChangeRow extends StatelessWidget {
       children: [
         Text(
           label,
-          style: theme.textTheme.small.copyWith(
+          style: TextStyle(
             fontSize: FoxyTheme.fontSizeBody,
             fontWeight: FontWeight.w500,
+            color: colors.foreground,
           ),
         ),
         if (label != column)
@@ -270,7 +282,7 @@ class _FieldChangeRow extends StatelessWidget {
             column,
             style: TextStyle(
               fontSize: FoxyTheme.fontSizeSmall,
-              color: theme.colors.mutedForeground,
+              color: colors.mutedForeground,
             ),
           ),
       ],
@@ -278,7 +290,10 @@ class _FieldChangeRow extends StatelessWidget {
 
     if (flagDiff != null) {
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        padding: const EdgeInsets.symmetric(
+          horizontal: FoxyTheme.spacingMd,
+          vertical: FoxyTheme.spacingSm,
+        ),
         child: wide
             ? Row(
                 spacing: FoxyTheme.spacingSm,
@@ -314,7 +329,10 @@ class _FieldChangeRow extends StatelessWidget {
 
     if (!isShortSingleLine) {
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        padding: const EdgeInsets.symmetric(
+          horizontal: FoxyTheme.spacingMd,
+          vertical: FoxyTheme.spacingSm,
+        ),
         child: Column(
           spacing: FoxyTheme.spacingSm,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -339,7 +357,10 @@ class _FieldChangeRow extends StatelessWidget {
 
     if (wide) {
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        padding: const EdgeInsets.symmetric(
+          horizontal: FoxyTheme.spacingMd,
+          vertical: FoxyTheme.spacingSm,
+        ),
         child: Row(
           spacing: FoxyTheme.spacingSm,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -353,7 +374,10 @@ class _FieldChangeRow extends StatelessWidget {
     }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(
+        horizontal: FoxyTheme.spacingMd,
+        vertical: FoxyTheme.spacingSm,
+      ),
       child: Column(
         spacing: FoxyTheme.spacingXs,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -367,8 +391,9 @@ class _FieldChangeRow extends StatelessWidget {
               beforeWidget,
               Text(
                 '→',
-                style: theme.textTheme.muted.copyWith(
+                style: TextStyle(
                   fontSize: FoxyTheme.fontSizeSmall,
+                  color: colors.mutedForeground,
                 ),
               ),
               afterWidget,
@@ -398,7 +423,10 @@ class _FlagChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      padding: const EdgeInsets.symmetric(
+        horizontal: FoxyTheme.spacingSm,
+        vertical: FoxyTheme.spacingXs,
+      ),
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
@@ -407,7 +435,7 @@ class _FlagChip extends StatelessWidget {
         TextSpan(
           style: const TextStyle(
             fontSize: FoxyTheme.fontSizeSmall,
-            height: 1.4,
+            height: FoxyTheme.lineHeightCompact,
           ),
           children: [
             TextSpan(
@@ -519,7 +547,7 @@ class _MultilineDiffBlockState extends State<_MultilineDiffBlock> {
             color: colors.border.withValues(alpha: FoxyTheme.alphaStrong),
           ),
         ),
-        padding: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingXs),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: children,
@@ -547,8 +575,7 @@ class _MultilineDiffBlockState extends State<_MultilineDiffBlock> {
   }
 
   Widget _buildCollapsedToggle(BuildContext context, int index, int count) {
-    final theme = FoxyTheme.of(context);
-    final colors = theme.colors;
+    final colors = FoxyTheme.colorsOf(context);
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
@@ -557,11 +584,15 @@ class _MultilineDiffBlockState extends State<_MultilineDiffBlock> {
         child: ColoredBox(
           color: colors.muted.withValues(alpha: FoxyTheme.alphaStrong),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            padding: const EdgeInsets.symmetric(
+              horizontal: FoxyTheme.spacingMd,
+              vertical: FoxyTheme.spacingXs,
+            ),
             child: Text(
               '展开 $count 行未变更内容',
-              style: theme.textTheme.muted.copyWith(
+              style: TextStyle(
                 fontSize: FoxyTheme.fontSizeSmall,
+                color: colors.mutedForeground,
               ),
             ),
           ),
@@ -571,8 +602,7 @@ class _MultilineDiffBlockState extends State<_MultilineDiffBlock> {
   }
 
   Widget _buildDiffLine(BuildContext context, ActivityDiffLine line) {
-    final theme = FoxyTheme.of(context);
-    final colors = theme.colors;
+    final colors = FoxyTheme.colorsOf(context);
     final addedColor = colors.successAccent;
     final removedColor = colors.destructive;
     final (background, markerColor, textColor) = switch (line.marker) {
@@ -592,15 +622,15 @@ class _MultilineDiffBlockState extends State<_MultilineDiffBlock> {
         colors.mutedForeground,
       ),
     };
-    final lineStyle = TextStyle(
+    const lineStyle = TextStyle(
       fontSize: FoxyTheme.fontSizeSmall,
-      height: 1.55,
+      height: FoxyTheme.lineHeightBody,
     );
 
     return ColoredBox(
       color: background,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 1),
+        padding: const EdgeInsets.symmetric(horizontal: FoxyTheme.spacingMd),
         child: Text.rich(
           TextSpan(
             style: lineStyle,
@@ -666,7 +696,8 @@ class _RowSection extends StatelessWidget {
             if (tableLabel != null)
               Text(
                 tableLabel,
-                style: theme.textTheme.small.copyWith(
+                style: TextStyle(
+                  color: colors.foreground,
                   fontSize: FoxyTheme.fontSizeBody,
                   fontWeight: FontWeight.w600,
                 ),
@@ -679,14 +710,11 @@ class _RowSection extends StatelessWidget {
               ),
             ),
             if (keySummary.isNotEmpty)
-              FoxyBadge.neutral(
-                keySummary,
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-              ),
+              FoxyBadge.neutral(keySummary, size: FoxyBadgeSize.compact),
             if (showRowAction)
               FoxyBadge.outline(
                 ActivityLogDetail._rowActionLabel(row),
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                size: FoxyBadgeSize.compact,
               ),
           ],
         ),
@@ -746,17 +774,20 @@ class _RowSection extends StatelessWidget {
     required bool isInsert,
     required bool isDelete,
   }) {
-    final theme = FoxyTheme.of(context);
+    final colors = FoxyTheme.colorsOf(context);
     final message = switch ((isInsert, isDelete)) {
       (true, _) => '已写入新记录（未记录字段级初始值）',
       (_, true) => '已删除该记录',
       _ => '差异暂不可用',
     };
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      padding: const EdgeInsets.all(FoxyTheme.spacingMd),
       child: Text(
         message,
-        style: theme.textTheme.muted.copyWith(fontSize: FoxyTheme.fontSizeBody),
+        style: TextStyle(
+          fontSize: FoxyTheme.fontSizeBody,
+          color: colors.mutedForeground,
+        ),
       ),
     );
   }
@@ -781,12 +812,10 @@ class _RowSection extends StatelessWidget {
   }
 
   List<Widget> _interleaveDividers(BuildContext context, List<Widget> items) {
-    final dividerColor = FoxyTheme.colorsOf(context).border
-        .withValues(alpha: FoxyTheme.alphaStrong);
     final result = <Widget>[];
     for (var i = 0; i < items.length; i++) {
       if (i > 0) {
-        result.add(Divider(height: 1, color: dividerColor));
+        result.add(const Divider(height: 1));
       }
       result.add(items[i]);
     }
@@ -818,7 +847,7 @@ class _ValueText extends StatelessWidget {
       text,
       style: TextStyle(
         fontSize: FoxyTheme.fontSizeBody,
-        height: 1.45,
+        height: FoxyTheme.lineHeightBody,
         fontWeight: isAfter && !isEmpty ? FontWeight.w500 : FontWeight.normal,
         fontStyle: isEmpty ? FontStyle.italic : FontStyle.normal,
         color: color,

@@ -59,7 +59,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: FoxyTheme.spacingMd,
+        spacing: FoxyTheme.spacingLg,
         children: [_buildOptionBar(), _buildPreviewPanel(context)],
       ),
     );
@@ -73,7 +73,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
 
   Widget _buildOptionBar() {
     return Wrap(
-      spacing: FoxyTheme.spacingMd,
+      spacing: FoxyTheme.spacingLg,
       runSpacing: FoxyTheme.spacingSm,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
@@ -107,12 +107,12 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
           ? const Center(child: FoxyLoadingIndicator())
           : SelectionArea(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(FoxyTheme.spacingLg),
                 child: Text(
                   sql,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: FoxyTheme.fontSizeSmall,
-                    height: 1.5,
+                    height: FoxyTheme.lineHeightBody,
                   ),
                 ),
               ),

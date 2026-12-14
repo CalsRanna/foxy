@@ -100,7 +100,12 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
           behavior: HitTestBehavior.opaque,
           onTap: widget.onPressed,
           child: Container(
-            padding: const EdgeInsets.fromLTRB(10, 4, 6, 4),
+            padding: const EdgeInsets.fromLTRB(
+              FoxyTheme.spacingMd,
+              FoxyTheme.spacingXs,
+              FoxyTheme.spacingSm,
+              FoxyTheme.spacingXs,
+            ),
             decoration: BoxDecoration(
               color: _hovered ? colors.accent : colors.card,
               borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
@@ -136,7 +141,7 @@ class _SaveIntent extends Intent {}
 
 class _ScaffoldPageState extends State<ScaffoldPage> {
   static const _headerHeight = 48.0;
-  static const _collapsedSidebarWidth = 60.0;
+  static const _collapsedSidebarWidth = 64.0;
   static const _expandedSidebarWidth = 180.0;
   static const _sidebarLabelFadeDuration = Duration(milliseconds: 120);
 
@@ -282,7 +287,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
           color: colors.shellBackground,
           border: Border(bottom: borderSide),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: FoxyTheme.spacingLg),
         width: double.infinity,
         child: Row(
           spacing: FoxyTheme.spacingSm,
@@ -395,7 +400,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
     final brandHeader = Container(
       height: _headerHeight,
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
+      padding: const EdgeInsets.symmetric(horizontal: FoxyTheme.spacingLg),
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: colors.border)),
       ),
@@ -443,9 +448,12 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
           activeMenu,
           featureLabels,
         ),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-        child: const Divider(height: 1),
+      const Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: FoxyTheme.spacingMd,
+          vertical: FoxyTheme.spacingSm,
+        ),
+        child: Divider(height: 1),
       ),
       _SidebarToggleTile(
         expanded: expanded,
@@ -462,16 +470,18 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
         width: expanded ? _expandedSidebarWidth : _collapsedSidebarWidth,
         onEnd: _handleSidebarAnimationEnd,
         child: Padding(
-          padding: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.only(bottom: FoxyTheme.spacingSm),
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.only(bottom: FoxyTheme.spacingSm),
                 child: brandHeader,
               ),
               Expanded(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: FoxyTheme.spacingXs,
+                  ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     spacing: FoxyTheme.spacingXs,
@@ -488,12 +498,12 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                   ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 8,
+              const Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: FoxyTheme.spacingMd,
+                  vertical: FoxyTheme.spacingSm,
                 ),
-                child: const Divider(height: 1),
+                child: Divider(height: 1),
               ),
               Column(
                 mainAxisSize: MainAxisSize.min,
@@ -760,7 +770,7 @@ class _SidebarTileState extends State<_SidebarTile> {
 
     final tile = SizedBox(
       width: double.infinity,
-      height: 38,
+      height: FoxyTheme.buttonSizeLg,
       child: Stack(
         alignment: Alignment.center,
         children: [
@@ -790,10 +800,14 @@ class _SidebarTileState extends State<_SidebarTile> {
                 behavior: HitTestBehavior.opaque,
                 onTap: widget.onPressed,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: FoxyTheme.spacingMd,
+                  ),
                   child: Container(
-                    height: 38,
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    height: FoxyTheme.buttonSizeLg,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: FoxyTheme.spacingMd,
+                    ),
                     decoration: BoxDecoration(
                       color: backgroundColor,
                       borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
@@ -892,7 +906,7 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
 
     final tile = SizedBox(
       width: double.infinity,
-      height: 38,
+      height: FoxyTheme.buttonSizeLg,
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
         onEnter: (_) => setState(() => _hovered = true),
@@ -904,10 +918,14 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
             behavior: HitTestBehavior.opaque,
             onTap: widget.onPressed,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
+              padding: const EdgeInsets.symmetric(
+                horizontal: FoxyTheme.spacingMd,
+              ),
               child: Container(
-                height: 38,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
+                height: FoxyTheme.buttonSizeLg,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: FoxyTheme.spacingMd,
+                ),
                 decoration: BoxDecoration(
                   color: backgroundColor,
                   borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),

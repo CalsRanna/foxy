@@ -135,7 +135,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
     return Container(
       color: colors.card,
       height: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(FoxyTheme.spacingLg),
       width: double.infinity,
       child: column,
     );
