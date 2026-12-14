@@ -37,20 +37,29 @@ class WhereUsedActionButton extends StatelessWidget {
     }
 
     final displayKey = recordKey ?? '#$targetId';
-    return ShadButton.outline(
-      size: ShadButtonSize.sm,
-      height: FoxyTheme.buttonSizeSm,
-      onPressed: () => WhereUsedSheet.show(
-        context,
-        target: WhereUsedTarget(
-          table: table,
-          column: column,
-          id: targetId,
-          recordKey: displayKey,
-          displayName: recordName,
+    const tooltip = '查看引用此记录的位置';
+    return ShadTooltip(
+      builder: (_) => const Text(tooltip),
+      child: ShadButton.outline(
+        width: FoxyTheme.buttonSizeSm,
+        height: FoxyTheme.buttonSizeSm,
+        padding: EdgeInsets.zero,
+        onPressed: () => WhereUsedSheet.show(
+          context,
+          target: WhereUsedTarget(
+            table: table,
+            column: column,
+            id: targetId,
+            recordKey: displayKey,
+            displayName: recordName,
+          ),
+        ),
+        child: const Icon(
+          LucideIcons.link,
+          size: FoxyTheme.iconSizeSm,
+          semanticLabel: tooltip,
         ),
       ),
-      child: const Text('引用查询'),
     );
   }
 }

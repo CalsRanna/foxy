@@ -1082,7 +1082,19 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('问博学者'));
+    expect(find.byType(ShadTooltip), findsOneWidget);
+    expect(find.byIcon(LucideIcons.astroid), findsOneWidget);
+    expect(find.text('向博学者询问此记录'), findsNothing);
+
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    addTearDown(gesture.removePointer);
+    await gesture.addPointer(location: Offset.zero);
+    await tester.pump();
+    await gesture.moveTo(tester.getCenter(find.byIcon(LucideIcons.astroid)));
+    await tester.pumpAndSettle();
+    expect(find.text('向博学者询问此记录'), findsOneWidget);
+
+    await tester.tap(find.byIcon(LucideIcons.astroid));
     await tester.pumpAndSettle();
 
     expect(routerFacade.activeMenu, RouterMenu.agent);

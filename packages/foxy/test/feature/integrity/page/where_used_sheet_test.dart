@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
@@ -61,10 +62,11 @@ void main() {
         ),
       );
 
-      expect(find.text('引用查询'), findsNothing);
+      expect(find.byType(ShadButton), findsNothing);
+      expect(find.byIcon(LucideIcons.link), findsNothing);
     });
 
-    testWidgets('renders text-only button without leading icon', (
+    testWidgets('renders icon-only button with tooltip', (
       tester,
     ) async {
       await tester.pumpWidget(
@@ -80,8 +82,18 @@ void main() {
         ),
       );
 
-      expect(find.text('引用查询'), findsOneWidget);
-      expect(find.byType(Icon), findsNothing);
+      expect(find.byType(ShadTooltip), findsOneWidget);
+      expect(find.byIcon(LucideIcons.link), findsOneWidget);
+      expect(find.text('查看引用此记录的位置'), findsNothing);
+
+      final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(gesture.removePointer);
+      await gesture.addPointer(location: Offset.zero);
+      await tester.pump();
+      await gesture.moveTo(tester.getCenter(find.byIcon(LucideIcons.link)));
+      await tester.pumpAndSettle();
+
+      expect(find.text('查看引用此记录的位置'), findsOneWidget);
     });
 
     testWidgets(
@@ -123,7 +135,7 @@ void main() {
 
         expect(find.text('物品详情'), findsOneWidget);
         expect(find.text('#19019'), findsOneWidget);
-        expect(find.text('引用查询'), findsOneWidget);
+        expect(find.byIcon(LucideIcons.link), findsOneWidget);
       },
     );
   });

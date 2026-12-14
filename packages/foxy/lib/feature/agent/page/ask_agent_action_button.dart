@@ -19,14 +19,23 @@ class AskAgentActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ShadButton.outline(
-      size: ShadButtonSize.sm,
-      height: FoxyTheme.buttonSizeSm,
-      onPressed: () {
-        final router = routerFacade ?? GetIt.instance.get<RouterFacade>();
-        router.navigateToAgent(recordContext: recordContext);
-      },
-      child: const Text('问博学者'),
+    const tooltip = '向博学者询问此记录';
+    return ShadTooltip(
+      builder: (_) => const Text(tooltip),
+      child: ShadButton.outline(
+        width: FoxyTheme.buttonSizeSm,
+        height: FoxyTheme.buttonSizeSm,
+        padding: EdgeInsets.zero,
+        onPressed: () {
+          final router = routerFacade ?? GetIt.instance.get<RouterFacade>();
+          router.navigateToAgent(recordContext: recordContext);
+        },
+        child: const Icon(
+          LucideIcons.astroid,
+          size: FoxyTheme.iconSizeSm,
+          semanticLabel: tooltip,
+        ),
+      ),
     );
   }
 }
