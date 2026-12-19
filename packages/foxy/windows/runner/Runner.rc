@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "foxy" "\0"
+            VALUE "FileDescription", "Foxy" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "foxy" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2025 com.example. All rights reserved." "\0"
             VALUE "OriginalFilename", "foxy.exe" "\0"
-            VALUE "ProductName", "foxy" "\0"
+            VALUE "ProductName", "Foxy" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
