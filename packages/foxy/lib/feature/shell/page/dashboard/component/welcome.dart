@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foxy/feature/shell/page/component/foxy_logo.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -55,12 +56,7 @@ class Welcome extends StatelessWidget {
       child: Row(
         spacing: FoxyTheme.spacingLg,
         children: [
-          Image.asset(
-            'asset/image/logo.png',
-            width: 38,
-            height: 38,
-            fit: BoxFit.contain,
-          ),
+          const FoxyLogo(size: 38),
           support,
           const Spacer(),
           _StatBlock(label: '模块数', value: '$featureCount'),

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Foxy
+Exec=foxy
+Icon=foxy
+Terminal=false
+Categories=Development;Database;

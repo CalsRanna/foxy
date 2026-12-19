@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foxy/feature/shell/page/component/foxy_logo.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -38,12 +39,7 @@ class BootstrapSimulatorForm extends StatelessWidget {
               Row(
                 spacing: FoxyTheme.spacingSm,
                 children: [
-                  Image.asset(
-                    'asset/image/logo.png',
-                    width: 40,
-                    height: 40,
-                    fit: BoxFit.contain,
-                  ),
+                  const FoxyLogo(size: 40),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

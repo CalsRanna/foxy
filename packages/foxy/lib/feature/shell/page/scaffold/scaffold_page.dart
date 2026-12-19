@@ -19,6 +19,7 @@ import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model
 import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
 import 'package:foxy/feature/integrity/page/where_used_action_button.dart';
+import 'package:foxy/feature/shell/page/component/foxy_logo.dart';
 import 'package:foxy/feature/shell/page/scaffold/dbc_reminder_dialog.dart';
 import 'package:foxy/feature/shell/page/scaffold/quick_jump_dialog.dart';
 import 'package:foxy/feature/shell/page/scaffold/server_dir_reminder_dialog.dart';
@@ -408,17 +409,9 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     final bottomMenus = menus.where(bottomSet.contains).toList();
     _scheduleSidebarMeasure();
 
-    final brandMark = SizedBox(
-      width: 32,
-      height: 32,
-      child: Center(
-        child: Image.asset(
-          'asset/image/logo.png',
-          fit: BoxFit.contain,
-          width: 30,
-          height: 30,
-        ),
-      ),
+    const brandMark = SizedBox.square(
+      dimension: 32,
+      child: Center(child: FoxyLogo(size: 30)),
     );
 
     final brandHeader = Container(

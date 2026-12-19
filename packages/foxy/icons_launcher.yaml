@@ -1,3 +1,5 @@
+# Regeneration overwrites the custom macOS padding and 16–32 px icons.
+# The small-size artwork is in asset/brand/icon-small.svg.
 icons_launcher:
   image_path: "asset/image/icon.png"
   platforms:
@@ -5,5 +7,6 @@ icons_launcher:
       enable: true
     windows:
       enable: true
+    # Linux uses the files in linux/ directly. The generator targets Snap.
     linux:
-      enable: true
+      enable: false
