@@ -708,48 +708,6 @@ class _AgentPageState extends State<AgentPage> {
     );
   }
 
-  Widget _buildSessionTileShell({
-    Key? key,
-    required String label,
-    required bool active,
-    required bool hovered,
-    required VoidCallback onTap,
-    required ValueChanged<bool> onHoverChange,
-    required Widget child,
-  }) {
-    final colors = FoxyTheme.colorsOf(context);
-    final backgroundColor = active
-        ? colors.primary.withValues(alpha: FoxyTheme.alphaSubtle)
-        : (hovered ? colors.accent : FoxyTheme.transparent);
-    return MouseRegion(
-      key: key,
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => onHoverChange(true),
-      onExit: (_) => onHoverChange(false),
-      child: Semantics(
-        button: true,
-        selected: active,
-        label: label,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
-          child: Container(
-            width: double.infinity,
-            height: FoxyTheme.buttonSizeLg,
-            padding: const EdgeInsets.symmetric(
-              horizontal: FoxyTheme.spacingMd,
-            ),
-            decoration: BoxDecoration(
-              color: backgroundColor,
-              borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
-            ),
-            child: child,
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _buildSessionTile(
     AgentChatSessionMeta meta, {
     required bool active,
@@ -809,6 +767,48 @@ class _AgentPageState extends State<AgentPage> {
                 onPressed: () => unawaited(_confirmDelete(meta)),
               ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSessionTileShell({
+    Key? key,
+    required String label,
+    required bool active,
+    required bool hovered,
+    required VoidCallback onTap,
+    required ValueChanged<bool> onHoverChange,
+    required Widget child,
+  }) {
+    final colors = FoxyTheme.colorsOf(context);
+    final backgroundColor = active
+        ? colors.primary.withValues(alpha: FoxyTheme.alphaSubtle)
+        : (hovered ? colors.accent : FoxyTheme.transparent);
+    return MouseRegion(
+      key: key,
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => onHoverChange(true),
+      onExit: (_) => onHoverChange(false),
+      child: Semantics(
+        button: true,
+        selected: active,
+        label: label,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Container(
+            width: double.infinity,
+            height: FoxyTheme.buttonSizeLg,
+            padding: const EdgeInsets.symmetric(
+              horizontal: FoxyTheme.spacingMd,
+            ),
+            decoration: BoxDecoration(
+              color: backgroundColor,
+              borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+            ),
+            child: child,
+          ),
         ),
       ),
     );
