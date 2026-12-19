@@ -221,7 +221,7 @@ void main() {
       final composer = find.byType(TextField);
       expect(
         find.descendant(
-          of: find.widgetWithText(ShadButton, '新建会话'),
+          of: find.byKey(const ValueKey('new_session')),
           matching: find.byIcon(LucideIcons.plus),
         ),
         findsOneWidget,
@@ -231,12 +231,17 @@ void main() {
         lessThan(tester.getTopLeft(find.text('已有会话')).dy),
       );
       expect(shortcut, findsNothing);
+      final tile = find.byKey(const ValueKey('new_session'));
+      final tileHeight = tester.getSize(tile).height;
+      final sessionTile = find.byKey(const ValueKey(('tile', 'existing')));
+      expect(tileHeight, tester.getSize(sessionTile).height);
       final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
       await mouse.addPointer(location: Offset.zero);
       addTearDown(mouse.removePointer);
       await mouse.moveTo(tester.getCenter(newSession));
       await tester.pumpAndSettle();
       expect(shortcut, findsOneWidget);
+      expect(tester.getSize(tile).height, tileHeight);
 
       await tester.tap(newSession);
       await tester.pumpAndSettle();

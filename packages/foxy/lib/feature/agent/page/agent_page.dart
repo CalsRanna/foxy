@@ -599,18 +599,33 @@ class _AgentPageState extends State<AgentPage> {
         FoxyTheme.spacingMd,
         0,
       ),
-      child: ShadButton.ghost(
-        width: double.infinity,
-        expands: true,
-        size: ShadButtonSize.sm,
-        onPressed: _startNewSession,
+      child: _buildSessionTileShell(
+        key: const ValueKey('new_session'),
+        label: '新建会话',
+        active: false,
+        hovered: _newSessionHovered,
+        onTap: _startNewSession,
         onHoverChange: (hovered) =>
             setState(() => _newSessionHovered = hovered),
         child: Row(
           spacing: FoxyTheme.spacingSm,
           children: [
-            const Icon(LucideIcons.plus, size: FoxyTheme.iconSizeMd),
-            const Expanded(child: Text('新建会话', textAlign: TextAlign.left)),
+            Icon(
+              LucideIcons.plus,
+              size: FoxyTheme.iconSizeMd,
+              color: colors.foreground,
+            ),
+            Expanded(
+              child: Text(
+                '新建会话',
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                  fontSize: FoxyTheme.fontSizeBody,
+                  fontWeight: FoxyTheme.fontWeightRegular,
+                  color: colors.foreground,
+                ),
+              ),
+            ),
             if (_newSessionHovered)
               FoxyKbd(FoxyShortcut.newAgentSession.displayLabel(isMac: _isMac)),
           ],
@@ -693,6 +708,48 @@ class _AgentPageState extends State<AgentPage> {
     );
   }
 
+  Widget _buildSessionTileShell({
+    Key? key,
+    required String label,
+    required bool active,
+    required bool hovered,
+    required VoidCallback onTap,
+    required ValueChanged<bool> onHoverChange,
+    required Widget child,
+  }) {
+    final colors = FoxyTheme.colorsOf(context);
+    final backgroundColor = active
+        ? colors.primary.withValues(alpha: FoxyTheme.alphaSubtle)
+        : (hovered ? colors.accent : FoxyTheme.transparent);
+    return MouseRegion(
+      key: key,
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => onHoverChange(true),
+      onExit: (_) => onHoverChange(false),
+      child: Semantics(
+        button: true,
+        selected: active,
+        label: label,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Container(
+            width: double.infinity,
+            height: FoxyTheme.buttonSizeLg,
+            padding: const EdgeInsets.symmetric(
+              horizontal: FoxyTheme.spacingMd,
+            ),
+            decoration: BoxDecoration(
+              color: backgroundColor,
+              borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+            ),
+            child: child,
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildSessionTile(
     AgentChatSessionMeta meta, {
     required bool active,
@@ -701,81 +758,57 @@ class _AgentPageState extends State<AgentPage> {
     final colors = FoxyTheme.colorsOf(context);
     final hovered = _hoveredSessionId == meta.id;
     final foreground = active ? colors.primary : colors.foreground;
-    final backgroundColor = active
-        ? colors.primary.withValues(alpha: FoxyTheme.alphaSubtle)
-        : (hovered ? colors.accent : FoxyTheme.transparent);
     return Padding(
       key: ValueKey(meta.id),
       padding: const EdgeInsets.only(bottom: FoxyTheme.spacingXs),
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        onEnter: (_) => setState(() => _hoveredSessionId = meta.id),
-        onExit: (_) {
-          if (_hoveredSessionId == meta.id) {
-            setState(() => _hoveredSessionId = null);
+      child: _buildSessionTileShell(
+        key: ValueKey(('tile', meta.id)),
+        label: meta.title,
+        active: active,
+        hovered: hovered,
+        onTap: () => unawaited(viewModel.selectSession(meta.id)),
+        onHoverChange: (value) => setState(() {
+          if (value) {
+            _hoveredSessionId = meta.id;
+          } else if (_hoveredSessionId == meta.id) {
+            _hoveredSessionId = null;
           }
-        },
-        child: Semantics(
-          button: true,
-          selected: active,
-          label: meta.title,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => unawaited(viewModel.selectSession(meta.id)),
-            child: Container(
-              width: double.infinity,
-              constraints: const BoxConstraints(
-                minHeight: FoxyTheme.buttonSizeLg,
-              ),
-              padding: const EdgeInsets.symmetric(
-                horizontal: FoxyTheme.spacingMd,
-                vertical: FoxyTheme.spacingSm,
-              ),
-              decoration: BoxDecoration(
-                color: backgroundColor,
-                borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
-              ),
-              child: Row(
-                spacing: FoxyTheme.spacingXs,
-                children: [
-                  Expanded(
-                    child: Text(
-                      meta.title,
-                      textAlign: TextAlign.start,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: FoxyTheme.fontSizeBody,
-                        fontWeight: FoxyTheme.fontWeightMedium,
-                        color: foreground,
-                      ),
-                    ),
-                  ),
-                  if (running)
-                    Semantics(
-                      label: '生成中',
-                      child: ProgressIndicatorTheme(
-                        data: ProgressIndicatorThemeData(color: foreground),
-                        child: const FoxyLoadingIndicator(
-                          size: 14,
-                          strokeWidth: 2,
-                        ),
-                      ),
-                    )
-                  else if (hovered)
-                    FoxyIconButton.ghost(
-                      icon: LucideIcons.trash,
-                      size: FoxyIconButtonSize.xs,
-                      tooltip: '删除会话',
-                      foregroundColor: foreground.withValues(
-                        alpha: FoxyTheme.alphaStrong,
-                      ),
-                      onPressed: () => unawaited(_confirmDelete(meta)),
-                    ),
-                ],
+        }),
+        child: Row(
+          spacing: FoxyTheme.spacingXs,
+          children: [
+            Expanded(
+              child: Text(
+                meta.title,
+                textAlign: TextAlign.start,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: FoxyTheme.fontSizeBody,
+                  fontWeight: FoxyTheme.fontWeightRegular,
+                  color: foreground,
+                ),
               ),
             ),
-          ),
+            if (running)
+              Semantics(
+                label: '生成中',
+                child: ProgressIndicatorTheme(
+                  data: ProgressIndicatorThemeData(color: foreground),
+                  child: const FoxyLoadingIndicator(size: 14, strokeWidth: 2),
+                ),
+              )
+            else if (hovered)
+              FoxyIconButton.ghost(
+                icon: LucideIcons.trash,
+                size: FoxyIconButtonSize.xs,
+                tooltip: '删除会话',
+                foregroundColor: foreground.withValues(
+                  alpha: FoxyTheme.alphaStrong,
+                ),
+                onPressed: () => unawaited(_confirmDelete(meta)),
+              ),
+          ],
         ),
       ),
     );
