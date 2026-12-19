@@ -7,6 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 /// Top-level menu enum
 enum RouterMenu {
   dashboard(label: '工作台', icon: LucideIcons.layoutDashboard),
+  integrityCheck(label: '数据体检', icon: LucideIcons.activity),
   agent(label: '博学者', icon: LucideIcons.astroid),
   creatureTemplate(label: '生物列表', icon: LucideIcons.pawPrint),
   itemTemplate(label: '物品列表', icon: LucideIcons.swords),
@@ -75,6 +76,7 @@ enum RouterMenu {
   PageRouteInfo get route {
     return switch (this) {
       RouterMenu.dashboard => const DashboardRoute(),
+      RouterMenu.integrityCheck => const IntegrityCheckRoute(),
       RouterMenu.agent => AgentRoute(),
       RouterMenu.creatureTemplate => const CreatureTemplateListRoute(),
       RouterMenu.itemTemplate => const ItemTemplateListRoute(),
@@ -153,6 +155,7 @@ enum RouterMenu {
     dashboard,
     ...pinned,
     more,
+    integrityCheck,
     agent,
     setting,
   ];

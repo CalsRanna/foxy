@@ -1,0 +1,194 @@
+/// Cooperative cancellation token for an in-flight integrity scan.
+final class IntegrityCancelToken {
+  var _cancelled = false;
+
+  bool get isCancelled => _cancelled;
+
+  void cancel() {
+    _cancelled = true;
+  }
+}
+
+/// A single finding produced by an integrity rule.
+final class IntegrityIssue {
+  final IntegrityRuleId rule;
+
+  /// Normalized physical name of the table containing the offending row.
+  final String table;
+
+  /// Human-readable Chinese display name of [table].
+  final String tableLabel;
+
+  /// Compact key display for the offending row (e.g. `409` or
+  /// `Entry=409 · Item=4828`).
+  final String recordKey;
+
+  /// Human-readable explanation of the problem.
+  final String reason;
+
+  /// Key-value map passed to `RouteResolver.resolveDetail` on navigation.
+  final Map<String, Object?> keyValues;
+
+  const IntegrityIssue({
+    required this.rule,
+    required this.table,
+    required this.tableLabel,
+    required this.recordKey,
+    required this.reason,
+    required this.keyValues,
+  });
+
+  bool get canLocate => keyValues.isNotEmpty;
+
+  IntegritySeverity get severity => rule.severity;
+}
+
+/// Incremental scan progress reported once per rule transition.
+///
+/// All counters are totals across the full scan, not capped by the detail
+/// display limit.
+final class IntegrityProgress {
+  final int completedRules;
+  final int totalRules;
+  final String currentRuleLabel;
+
+  /// Whether the current rule is skipped because required DBC tables are not
+  /// imported.
+  final bool skipped;
+
+  /// Distinct physical tables inspected so far.
+  final int tablesScanned;
+  final int issuesFound;
+  final int errorCount;
+  final int warningCount;
+
+  const IntegrityProgress({
+    required this.completedRules,
+    required this.totalRules,
+    required this.currentRuleLabel,
+    this.skipped = false,
+    required this.tablesScanned,
+    required this.issuesFound,
+    required this.errorCount,
+    required this.warningCount,
+  });
+
+  double get ratio => totalRules <= 0 ? 0 : completedRules / totalRules;
+}
+
+/// Final result of a full integrity scan.
+final class IntegrityReport {
+  /// Detail rows collected for the UI, capped per rule.
+  final List<IntegrityIssue> issues;
+
+  /// Exact per-rule totals for every rule that completed.
+  final List<IntegrityRuleResult> ruleResults;
+
+  final List<IntegritySkippedDbc> skippedDbcTables;
+
+  /// Number of distinct physical tables inspected by the scan.
+  final int scannedTableCount;
+
+  /// Number of rules that ran (or were skipped due to missing DBC tables).
+  final int scannedRuleCount;
+
+  /// Whether the scan stopped early because the token was cancelled.
+  final bool cancelled;
+
+  const IntegrityReport({
+    required this.issues,
+    this.ruleResults = const [],
+    required this.skippedDbcTables,
+    required this.scannedTableCount,
+    required this.scannedRuleCount,
+    this.cancelled = false,
+  });
+
+  int get errorCount => ruleResults
+      .where((result) => result.rule.severity == IntegritySeverity.error)
+      .fold(0, (sum, result) => sum + result.totalCount);
+
+  bool get hasIssues => totalIssueCount > 0;
+
+  /// Exact total number of issues found across all completed rules.
+  int get totalIssueCount =>
+      ruleResults.fold(0, (sum, result) => sum + result.totalCount);
+
+  /// Whether any rule hit the detail display cap.
+  bool get truncated => ruleResults.any((result) => result.truncated);
+
+  int get warningCount => ruleResults
+      .where((result) => result.rule.severity == IntegritySeverity.warning)
+      .fold(0, (sum, result) => sum + result.totalCount);
+}
+
+/// Built-in integrity rules, declared in scan order.
+enum IntegrityRuleId {
+  lootItemMissing('掉落物品缺失', IntegritySeverity.error),
+  vendorItemMissing('商人出售缺失', IntegritySeverity.error),
+  questRelationMissing('任务关联缺失', IntegritySeverity.error),
+  creatureConfigBroken('生物配置断链', IntegritySeverity.warning),
+  lootGroupChanceExceeded('掉落分组概率越界', IntegritySeverity.warning),
+  poolEventBroken('刷新池与事件断链', IntegritySeverity.error),
+  referenceLootBroken('引用掉落断链', IntegritySeverity.error),
+  itemNotSyncedDbc('物品未同步 Item.dbc', IntegritySeverity.warning),
+  worldDbcReferenceMissing('世界库→DBC 引用缺失', IntegritySeverity.warning);
+
+  final String label;
+  final IntegritySeverity severity;
+
+  const IntegrityRuleId(this.label, this.severity);
+}
+
+/// Per-rule totals from a completed rule run.
+///
+/// [totalCount] is the exact number of matching rows across every scanned
+/// table; [displayedCount] is how many details were collected (capped at
+/// `IntegrityCheckUseCase.maxIssuesPerRule`). The rule is [truncated] when the
+/// display cap was reached and more rows exist.
+final class IntegrityRuleResult {
+  final IntegrityRuleId rule;
+  final int totalCount;
+  final int displayedCount;
+
+  const IntegrityRuleResult({
+    required this.rule,
+    required this.totalCount,
+    required this.displayedCount,
+  });
+
+  IntegritySeverity get severity => rule.severity;
+
+  bool get truncated => totalCount > displayedCount;
+}
+
+/// Lifecycle state of the integrity check page.
+enum IntegrityScanState { idle, scanning, done }
+
+/// Severity level of an integrity issue.
+enum IntegritySeverity {
+  error('错误'),
+  warning('警告');
+
+  final String label;
+
+  const IntegritySeverity(this.label);
+}
+
+/// DBC table skipped because it has not been imported.
+final class IntegritySkippedDbc {
+  /// Normalized physical name (e.g. `foxy.dbc_spell`).
+  final String table;
+
+  /// Human-readable Chinese label.
+  final String label;
+
+  /// DBC file name (e.g. `Spell.dbc`).
+  final String fileName;
+
+  const IntegritySkippedDbc({
+    required this.table,
+    required this.label,
+    required this.fileName,
+  });
+}

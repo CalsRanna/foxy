@@ -1,0 +1,1249 @@
+import 'package:foxy/app/catalog/reference_graph.dart';
+import 'package:foxy/app/catalog/table_display_names.dart';
+import 'package:foxy/feature/integrity/model/integrity_models.dart';
+import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
+
+/// Executes a parameterized read-only SQL query and returns rows as maps.
+typedef IntegrityQueryRunner = Future<List<Map<String, Object?>>> Function(
+  String sql,
+  List<Object?> params,
+);
+
+/// Runs the full read-only integrity scan over world and imported DBC tables.
+///
+/// Every rule scans all relevant rows: totals reported per rule are exact
+/// counts from `COUNT(*)` queries or complete paged scans, while detail rows
+/// collected for display are capped at [maxIssuesPerRule] per rule.
+/// Missing `foxy.dbc_*` tables are skipped cleanly and recorded in
+/// [IntegrityReport.skippedDbcTables].
+final class IntegrityCheckUseCase {
+  /// Maximum number of detail rows collected per rule for display.
+  static const defaultMaxIssuesPerRule = 200;
+
+  /// Rows fetched per page while scanning full tables for cycles.
+  static const cycleScanBatchSize = 5000;
+
+  /// All loot template tables carrying `Entry`, `Item`, `Reference`, `Chance`
+  /// and `GroupId` columns.
+  static const lootTables = <String>[
+    'creature_loot_template',
+    'disenchant_loot_template',
+    'fishing_loot_template',
+    'gameobject_loot_template',
+    'item_loot_template',
+    'mail_loot_template',
+    'milling_loot_template',
+    'pickpocketing_loot_template',
+    'prospecting_loot_template',
+    'reference_loot_template',
+    'skinning_loot_template',
+    'spell_loot_template',
+  ];
+
+  final ReferenceGraph graph;
+
+  /// Returns the route key columns for a physical table.
+  final List<String> Function(String table) routeKeyColumnsFor;
+
+  /// Rules to run, in order.
+  final List<IntegrityRuleId> rules;
+
+  final IntegrityQueryRunner _query;
+  final int _maxIssuesPerRule;
+
+  IntegrityCheckUseCase({
+    required this.graph,
+    required this.routeKeyColumnsFor,
+    IntegrityQueryRunner? query,
+    List<IntegrityRuleId>? rules,
+    int maxIssuesPerRule = defaultMaxIssuesPerRule,
+  }) : _query = query ?? _defaultQueryRunner,
+       rules = List.unmodifiable(rules ?? IntegrityRuleId.values),
+       _maxIssuesPerRule = maxIssuesPerRule < 1 ? 1 : maxIssuesPerRule;
+
+  /// Runs all configured rules and returns the aggregated report.
+  Future<IntegrityReport> execute({
+    IntegrityCancelToken? cancelToken,
+    void Function(IntegrityProgress progress)? onProgress,
+  }) async {
+    if (cancelToken?.isCancelled ?? false) {
+      return const IntegrityReport(
+        issues: [],
+        ruleResults: [],
+        skippedDbcTables: [],
+        scannedTableCount: 0,
+        scannedRuleCount: 0,
+        cancelled: true,
+      );
+    }
+    final scan = _IntegrityScan(
+      useCase: this,
+      cancelToken: cancelToken,
+      onProgress: onProgress,
+    );
+    return scan.run();
+  }
+
+  static Future<List<Map<String, Object?>>> _defaultQueryRunner(
+    String sql,
+    List<Object?> params,
+  ) async {
+    final rows = await Database.instance.laconic.select(sql, params);
+    return rows.map((row) => row.toMap()).toList();
+  }
+}
+
+final class _IntegrityCancelled implements Exception {
+  const _IntegrityCancelled();
+}
+
+final class _IntegrityScan {
+  static const _foxySchema = 'foxy';
+
+  static final _safeIdentifier = RegExp(r'^[A-Za-z0-9_]+$');
+
+  static const _questRelationSpecs = <_MissingRefSpec>[
+    _MissingRefSpec(
+      'creature_queststarter',
+      'id',
+      'creature_template',
+      'entry',
+      '生物',
+    ),
+    _MissingRefSpec(
+      'creature_queststarter',
+      'quest',
+      'quest_template',
+      'ID',
+      '任务',
+    ),
+    _MissingRefSpec(
+      'creature_questender',
+      'id',
+      'creature_template',
+      'entry',
+      '生物',
+    ),
+    _MissingRefSpec(
+      'creature_questender',
+      'quest',
+      'quest_template',
+      'ID',
+      '任务',
+    ),
+    _MissingRefSpec(
+      'gameobject_queststarter',
+      'id',
+      'gameobject_template',
+      'entry',
+      '游戏对象',
+    ),
+    _MissingRefSpec(
+      'gameobject_queststarter',
+      'quest',
+      'quest_template',
+      'ID',
+      '任务',
+    ),
+    _MissingRefSpec(
+      'gameobject_questender',
+      'id',
+      'gameobject_template',
+      'entry',
+      '游戏对象',
+    ),
+    _MissingRefSpec(
+      'gameobject_questender',
+      'quest',
+      'quest_template',
+      'ID',
+      '任务',
+    ),
+    _MissingRefSpec(
+      'game_event_creature_quest',
+      'eventEntry',
+      'game_event',
+      'eventEntry',
+      '世界事件',
+    ),
+    _MissingRefSpec(
+      'game_event_creature_quest',
+      'id',
+      'creature_template',
+      'entry',
+      '生物',
+    ),
+    _MissingRefSpec(
+      'game_event_creature_quest',
+      'quest',
+      'quest_template',
+      'ID',
+      '任务',
+    ),
+    _MissingRefSpec(
+      'game_event_gameobject_quest',
+      'eventEntry',
+      'game_event',
+      'eventEntry',
+      '世界事件',
+    ),
+    _MissingRefSpec(
+      'game_event_gameobject_quest',
+      'id',
+      'gameobject_template',
+      'entry',
+      '游戏对象',
+    ),
+    _MissingRefSpec(
+      'game_event_gameobject_quest',
+      'quest',
+      'quest_template',
+      'ID',
+      '任务',
+    ),
+    _MissingRefSpec(
+      'game_event_seasonal_questrelation',
+      'eventEntry',
+      'game_event',
+      'eventEntry',
+      '世界事件',
+    ),
+    _MissingRefSpec(
+      'game_event_seasonal_questrelation',
+      'questId',
+      'quest_template',
+      'ID',
+      '任务',
+    ),
+  ];
+
+  final IntegrityCheckUseCase useCase;
+  final IntegrityCancelToken? cancelToken;
+  final void Function(IntegrityProgress progress)? onProgress;
+
+  final _issues = <IntegrityIssue>[];
+  final _ruleResults = <IntegrityRuleResult>[];
+  final _skippedDbc = <String, IntegritySkippedDbc>{};
+  final _scannedTables = <String>{};
+
+  /// Normalized table name -> quoted SQL reference.
+  final _tables = <String, String>{};
+
+  /// Normalized table name -> lower-case column name -> actual column name.
+  final _columns = <String, Map<String, String>>{};
+
+  var _completedRules = 0;
+  var _totalRules = 0;
+  var _currentRuleIndex = 0;
+  var _currentRuleLabel = '';
+  var _currentRuleSkipped = false;
+  var _ruleTotal = 0;
+  var _ruleDisplayed = 0;
+  var _totalCount = 0;
+  var _errorCount = 0;
+  var _warningCount = 0;
+
+  _IntegrityScan({
+    required this.useCase,
+    required this.cancelToken,
+    required this.onProgress,
+  });
+
+  bool get _cancelled => cancelToken?.isCancelled ?? false;
+
+  int get _remaining => useCase._maxIssuesPerRule - _ruleDisplayed;
+
+  Future<IntegrityReport> run() async {
+    final rules = useCase.rules;
+    _totalRules = rules.length;
+    try {
+      await _loadMetadata();
+      for (var i = 0; i < rules.length; i++) {
+        if (_cancelled) break;
+        final rule = rules[i];
+        _currentRuleIndex = i;
+        _completedRules = i;
+        _currentRuleLabel = rule.label;
+        _currentRuleSkipped = false;
+        _ruleTotal = 0;
+        _ruleDisplayed = 0;
+        _emitProgress();
+        final skipped = await _runRule(rule);
+        _currentRuleSkipped = skipped;
+        _completedRules = i + 1;
+        _ruleResults.add(
+          IntegrityRuleResult(
+            rule: rule,
+            totalCount: _ruleTotal,
+            displayedCount: _ruleDisplayed,
+          ),
+        );
+        _emitProgress();
+      }
+    } on _IntegrityCancelled {
+      return _buildReport(cancelled: true);
+    }
+    return _buildReport(cancelled: _cancelled);
+  }
+
+  /// Adds [count] exact findings to the current rule total.
+  void _addCount(int count) {
+    if (count <= 0) return;
+    _ruleTotal += count;
+    _totalCount += count;
+    final rule = useCase.rules[_currentRuleIndex];
+    if (rule.severity == IntegritySeverity.error) {
+      _errorCount += count;
+    } else {
+      _warningCount += count;
+    }
+    _emitProgress();
+  }
+
+  void _addIssue({
+    required IntegrityRuleId rule,
+    required String table,
+    required String reason,
+    required Map<String, Object?> keyValues,
+    required String recordKey,
+  }) {
+    if (_remaining <= 0) return;
+    _ruleDisplayed++;
+    _issues.add(
+      IntegrityIssue(
+        rule: rule,
+        table: table,
+        tableLabel: _tableLabel(table),
+        recordKey: recordKey,
+        reason: reason,
+        keyValues: Map<String, Object?>.unmodifiable(keyValues),
+      ),
+    );
+  }
+
+  IntegrityReport _buildReport({bool cancelled = false}) {
+    final skipped = _skippedDbc.values.toList()
+      ..sort((left, right) => left.fileName.compareTo(right.fileName));
+    return IntegrityReport(
+      issues: List<IntegrityIssue>.unmodifiable(_issues),
+      ruleResults: List<IntegrityRuleResult>.unmodifiable(_ruleResults),
+      skippedDbcTables: List<IntegritySkippedDbc>.unmodifiable(skipped),
+      scannedTableCount: _scannedTables.length,
+      scannedRuleCount: _completedRules,
+      cancelled: cancelled,
+    );
+  }
+
+  Future<void> _checkEventPrerequisiteCycles() async {
+    const table = 'game_event_prerequisite';
+    final tableSql = _tables[table];
+    if (tableSql == null) return;
+    final eventCol = _col(table, 'eventEntry');
+    final preCol = _col(table, 'prerequisite_event');
+    if (eventCol == null || preCol == null) return;
+
+    final rows = await _fetchAllRows(
+      'SELECT t.${_q(eventCol)} AS ${_q(eventCol)}, '
+          't.${_q(preCol)} AS ${_q(preCol)} FROM $tableSql t',
+      'ORDER BY t.${_q(eventCol)}, t.${_q(preCol)}',
+    );
+    _recordScanned(table);
+    final edges = <int, Set<int>>{};
+    final samples = <int, Map<String, Object?>>{};
+    for (final row in rows) {
+      final lowered = _lowerRow(row);
+      final event = _asInt(lowered[eventCol.toLowerCase()]);
+      final prerequisite = _asInt(lowered[preCol.toLowerCase()]);
+      if (event == null || prerequisite == null) continue;
+      if (event == 0 || prerequisite == 0) continue;
+      (edges[event] ??= <int>{}).add(prerequisite);
+      samples.putIfAbsent(event, () => lowered);
+    }
+    final cycleNodes = _findCycleNodes(edges);
+    _addCount(cycleNodes.length);
+    final keyCols = _routeKeyColumns(table);
+    for (final node in cycleNodes) {
+      if (_remaining <= 0) break;
+      final sample = samples[node] ?? {eventCol: node};
+      final keyValues = <String, Object?>{
+        eventCol: node,
+        ..._keyValues(keyCols, sample),
+      };
+      _addIssue(
+        rule: IntegrityRuleId.poolEventBroken,
+        table: table,
+        reason: '事件前置关系形成循环（事件 $node）',
+        keyValues: keyValues,
+        recordKey: _formatRecordKey(keyCols.isEmpty ? [eventCol] : keyCols, {
+          ...sample,
+          eventCol.toLowerCase(): node,
+        }),
+      );
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Shared reference checker
+  // ---------------------------------------------------------------------------
+
+  Future<void> _checkReference({
+    required IntegrityRuleId rule,
+    required String sourceTable,
+    required String sourceColumn,
+    required String targetTable,
+    required String targetColumn,
+    required String Function(Object? value, Map<String, Object?> row)
+    reasonBuilder,
+    ReferenceMatchMode matchMode = ReferenceMatchMode.exact,
+    List<ColumnSemanticCondition> conditions = const [],
+    String? extraWhereSql,
+    List<Object?> extraParams = const [],
+    List<String> displayColumns = const [],
+  }) async {
+    final sourceSql = _tables[sourceTable];
+    final targetSql = _tables[targetTable];
+    if (sourceSql == null || targetSql == null) return;
+    final srcCol = _col(sourceTable, sourceColumn);
+    final tgtCol = _col(targetTable, targetColumn);
+    if (srcCol == null || tgtCol == null) return;
+
+    final conditionColumns = <String>[];
+    for (final condition in conditions) {
+      final actual = _col(sourceTable, condition.column);
+      if (actual == null) return;
+      conditionColumns.add(actual);
+    }
+
+    final keyCols = _routeKeyColumns(sourceTable);
+    final displayCols = <String>[];
+    for (final column in displayColumns) {
+      final actual = _col(sourceTable, column);
+      if (actual != null && !displayCols.contains(actual)) {
+        displayCols.add(actual);
+      }
+    }
+
+    final selectCols = <String>[];
+    final seen = <String>{};
+    void addSelect(String? column) {
+      if (column == null) return;
+      if (seen.add(column.toLowerCase())) selectCols.add(column);
+    }
+
+    for (final column in keyCols) {
+      addSelect(column);
+    }
+    addSelect(srcCol);
+    for (final column in conditionColumns) {
+      addSelect(column);
+    }
+    for (final column in displayCols) {
+      addSelect(column);
+    }
+
+    final whereParts = <String>[];
+    final params = <Object?>[];
+    final String matchSql;
+    switch (matchMode) {
+      case ReferenceMatchMode.exact:
+        whereParts.add('t.${_q(srcCol)} > 0');
+        matchSql = 'd.${_q(tgtCol)} = t.${_q(srcCol)}';
+      case ReferenceMatchMode.signed:
+        whereParts.add('t.${_q(srcCol)} <> 0');
+        matchSql = 'd.${_q(tgtCol)} = ABS(t.${_q(srcCol)})';
+      case ReferenceMatchMode.negated:
+        whereParts.add('t.${_q(srcCol)} < 0');
+        matchSql = 'd.${_q(tgtCol)} = -t.${_q(srcCol)}';
+    }
+    for (final condition in conditions) {
+      final actual = _col(sourceTable, condition.column)!;
+      final operatorSql = switch (condition.operator) {
+        FilterOperator.equals => '=',
+        FilterOperator.greaterThan => '>',
+        FilterOperator.lessThan => '<',
+      };
+      whereParts.add('t.${_q(actual)} $operatorSql ?');
+      params.add(condition.value);
+    }
+    if (extraWhereSql != null) {
+      whereParts.add(extraWhereSql);
+      params.addAll(extraParams);
+    }
+
+    final fromSql =
+        'FROM $sourceSql t '
+        'WHERE ${whereParts.join(' AND ')} '
+        'AND NOT EXISTS (SELECT 1 FROM $targetSql d WHERE $matchSql)';
+    final total = await _countRows(fromSql, params);
+    _recordScanned(sourceTable);
+    if (total <= 0) return;
+    _addCount(total);
+    if (_remaining <= 0) return;
+
+    final selectList = selectCols.map((c) => 't.${_q(c)}').join(', ');
+    final orderCols = keyCols.isNotEmpty ? keyCols : [srcCol];
+    final orderBy = orderCols.map((c) => 't.${_q(c)}').join(', ');
+    final rows = await _query(
+      'SELECT $selectList $fromSql ORDER BY $orderBy LIMIT $_remaining',
+      params,
+    );
+    final recordKeyCols = displayCols.isNotEmpty ? displayCols : keyCols;
+    for (final row in rows) {
+      final lowered = _lowerRow(row);
+      final value = lowered[srcCol.toLowerCase()];
+      _addIssue(
+        rule: rule,
+        table: sourceTable,
+        reason: reasonBuilder(value, lowered),
+        keyValues: _keyValues(keyCols, lowered),
+        recordKey: _formatRecordKey(
+          recordKeyCols.isEmpty ? [srcCol] : recordKeyCols,
+          lowered,
+        ),
+      );
+    }
+  }
+
+  Future<void> _checkReferenceLootCycles() async {
+    const table = 'reference_loot_template';
+    final tableSql = _tables[table];
+    if (tableSql == null) return;
+    final entryCol = _col(table, 'Entry');
+    final itemCol = _col(table, 'Item');
+    final refCol = _col(table, 'Reference');
+    final groupCol = _col(table, 'GroupId');
+    if (entryCol == null || itemCol == null || refCol == null) return;
+
+    final orderColumns = [
+      entryCol,
+      itemCol,
+      refCol,
+      ?groupCol,
+    ].map((c) => 't.${_q(c)}').join(', ');
+    final rows = await _fetchAllRows(
+      'SELECT t.${_q(entryCol)} AS ${_q(entryCol)}, '
+          't.${_q(itemCol)} AS ${_q(itemCol)}, '
+          't.${_q(refCol)} AS ${_q(refCol)} '
+          'FROM $tableSql t WHERE t.${_q(refCol)} > 0',
+      'ORDER BY $orderColumns',
+    );
+    _recordScanned(table);
+    final edges = <int, Set<int>>{};
+    final samples = <int, Map<String, Object?>>{};
+    for (final row in rows) {
+      final lowered = _lowerRow(row);
+      final entry = _asInt(lowered[entryCol.toLowerCase()]);
+      final reference = _asInt(lowered[refCol.toLowerCase()]);
+      if (entry == null || reference == null) continue;
+      if (entry <= 0 || reference <= 0) continue;
+      (edges[entry] ??= <int>{}).add(reference);
+      samples.putIfAbsent(entry, () => lowered);
+    }
+    final cycleNodes = _findCycleNodes(edges);
+    _addCount(cycleNodes.length);
+    for (final entry in cycleNodes) {
+      if (_remaining <= 0) break;
+      final sample = samples[entry] ?? {entryCol: entry};
+      final keyValues = <String, Object?>{
+        entryCol: entry,
+        itemCol: sample[itemCol.toLowerCase()],
+      };
+      _addIssue(
+        rule: IntegrityRuleId.referenceLootBroken,
+        table: table,
+        reason: '引用掉落 $entry 形成嵌套循环',
+        keyValues: keyValues,
+        recordKey: _formatRecordKey(
+          [entryCol, itemCol],
+          {...sample, entryCol.toLowerCase(): entry},
+        ),
+      );
+    }
+  }
+
+  String? _col(String table, String column) =>
+      _columns[table]?[column.toLowerCase()];
+
+  Future<int> _countRows(String fromSql, List<Object?> params) async {
+    final rows = await _query('SELECT COUNT(*) AS total $fromSql', params);
+    if (rows.isEmpty) return 0;
+    final lowered = _lowerRow(rows.first);
+    return _asInt(lowered['total']) ?? 0;
+  }
+
+  String _dbcFileName(String normalizedTable) {
+    final definition = DbcDefinitions.byTable[_bareName(normalizedTable)];
+    return definition?.fileName ?? normalizedTable;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Accounting
+  // ---------------------------------------------------------------------------
+
+  void _emitProgress() {
+    onProgress?.call(
+      IntegrityProgress(
+        completedRules: _completedRules,
+        totalRules: _totalRules,
+        currentRuleLabel: _currentRuleLabel,
+        skipped: _currentRuleSkipped,
+        tablesScanned: _scannedTables.length,
+        issuesFound: _totalCount,
+        errorCount: _errorCount,
+        warningCount: _warningCount,
+      ),
+    );
+  }
+
+  /// Loads every row produced by [selectSql] using keyset-free paging with a
+  /// stable [orderBy] so cycle detection never misses rows beyond a cap.
+  Future<List<Map<String, Object?>>> _fetchAllRows(
+    String selectSql,
+    String orderBy,
+  ) async {
+    const batch = IntegrityCheckUseCase.cycleScanBatchSize;
+    final all = <Map<String, Object?>>[];
+    var offset = 0;
+    while (true) {
+      final rows = await _query(
+        '$selectSql $orderBy LIMIT $batch OFFSET $offset',
+        const [],
+      );
+      all.addAll(rows);
+      if (rows.length < batch) break;
+      offset += batch;
+    }
+    return all;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Cycle detection
+  // ---------------------------------------------------------------------------
+
+  List<int> _findCycleNodes(Map<int, Set<int>> edges) {
+    final nodes = [
+      for (final entry in edges.entries)
+        if (entry.value.isNotEmpty) entry.key,
+    ]..sort();
+    final cycleNodes = <int>{};
+    for (final start in nodes) {
+      final visited = <int>{};
+      final stack = <int>[...?edges[start]];
+      var found = false;
+      while (stack.isNotEmpty) {
+        final current = stack.removeLast();
+        if (current == start) {
+          found = true;
+          break;
+        }
+        if (!visited.add(current)) continue;
+        final next = edges[current];
+        if (next != null) stack.addAll(next);
+      }
+      if (found) cycleNodes.add(start);
+    }
+    return cycleNodes.toList()..sort();
+  }
+
+  String _formatRecordKey(
+    List<String> columns,
+    Map<String, Object?> loweredRow,
+  ) {
+    if (columns.isEmpty) return '-';
+    if (columns.length == 1) {
+      final value = loweredRow[columns.single.toLowerCase()];
+      return value == null ? '-' : '$value';
+    }
+    final parts = <String>[];
+    final zeroParts = <String>[];
+    for (final column in columns) {
+      final value = loweredRow[column.toLowerCase()];
+      if (value == null) continue;
+      final parsed = _asInt(value);
+      if (parsed == 0) {
+        zeroParts.add('$column=$value');
+      } else {
+        parts.add('$column=$value');
+      }
+    }
+    final shown = parts.isNotEmpty ? parts : zeroParts;
+    if (shown.isEmpty) return '-';
+    return shown.take(3).join(' · ');
+  }
+
+  bool _hasTable(String table) => _tables.containsKey(table);
+
+  // ---------------------------------------------------------------------------
+  // Issue helpers
+  // ---------------------------------------------------------------------------
+
+  Map<String, Object?> _keyValues(
+    List<String> keyColumns,
+    Map<String, Object?> loweredRow,
+  ) {
+    final result = <String, Object?>{};
+    for (final column in keyColumns) {
+      final value = loweredRow[column.toLowerCase()];
+      if (value != null) result[column] = value;
+    }
+    return result;
+  }
+
+  Future<void> _loadMetadata() async {
+    final required = _requiredTables();
+    final bareNames = <String>{
+      for (final table in required) _bareName(table),
+    }.toList()..sort();
+    if (bareNames.isEmpty) return;
+
+    final placeholders = List.filled(bareNames.length, '?').join(', ');
+    final tableRows = await _query(
+      'SELECT TABLE_SCHEMA AS s, TABLE_NAME AS t '
+      'FROM information_schema.tables '
+      'WHERE (TABLE_SCHEMA = DATABASE() OR TABLE_SCHEMA = ?) '
+      'AND TABLE_NAME IN ($placeholders)',
+      [_foxySchema, ...bareNames],
+    );
+    for (final row in tableRows) {
+      final lowered = _lowerRow(row);
+      final schema = _stringValue(lowered['s'])?.toLowerCase();
+      final name = _stringValue(lowered['t']);
+      if (schema == null || name == null) continue;
+      if (!_safeIdentifier.hasMatch(name)) continue;
+      final normalized = ReferenceGraph.normalizeTableName(name);
+      if (!required.contains(normalized)) continue;
+      _tables[normalized] = normalized.startsWith('foxy.')
+          ? '`$_foxySchema`.`$name`'
+          : '`$name`';
+    }
+    if (_tables.isEmpty) return;
+
+    final existingBare = <String>{
+      for (final table in _tables.keys) _bareName(table),
+    }.toList()..sort();
+    final existingPlaceholders = List.filled(
+      existingBare.length,
+      '?',
+    ).join(', ');
+    final columnRows = await _query(
+      'SELECT TABLE_SCHEMA AS s, TABLE_NAME AS t, COLUMN_NAME AS c '
+      'FROM information_schema.columns '
+      'WHERE (TABLE_SCHEMA = DATABASE() OR TABLE_SCHEMA = ?) '
+      'AND TABLE_NAME IN ($existingPlaceholders)',
+      [_foxySchema, ...existingBare],
+    );
+    for (final row in columnRows) {
+      final lowered = _lowerRow(row);
+      final schema = _stringValue(lowered['s'])?.toLowerCase();
+      final table = _stringValue(lowered['t']);
+      final column = _stringValue(lowered['c']);
+      if (schema == null || table == null || column == null) continue;
+      if (!_safeIdentifier.hasMatch(column)) continue;
+      final normalized = ReferenceGraph.normalizeTableName(table);
+      if (!_tables.containsKey(normalized)) continue;
+      _columns.putIfAbsent(normalized, () => {})[column.toLowerCase()] = column;
+    }
+  }
+
+  String _q(String identifier) {
+    if (!_safeIdentifier.hasMatch(identifier)) {
+      throw ArgumentError('Unsafe SQL identifier: $identifier');
+    }
+    return '`$identifier`';
+  }
+
+  Future<List<Map<String, Object?>>> _query(
+    String sql,
+    List<Object?> params,
+  ) async {
+    if (_cancelled) throw const _IntegrityCancelled();
+    final rows = await useCase._query(sql, params);
+    if (_cancelled) throw const _IntegrityCancelled();
+    return rows;
+  }
+
+  void _recordScanned(String table) {
+    if (_hasTable(table)) _scannedTables.add(table);
+  }
+
+  void _recordSkippedDbc(String normalizedTable) {
+    if (_skippedDbc.containsKey(normalizedTable)) return;
+    _skippedDbc[normalizedTable] = IntegritySkippedDbc(
+      table: normalizedTable,
+      label: _tableLabel(normalizedTable),
+      fileName: _dbcFileName(normalizedTable),
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Metadata
+  // ---------------------------------------------------------------------------
+
+  Set<String> _requiredTables() {
+    final result = <String>{
+      ...IntegrityCheckUseCase.lootTables,
+      'item_template',
+      'npc_vendor',
+      'game_event_npc_vendor',
+      'creature_queststarter',
+      'creature_questender',
+      'gameobject_queststarter',
+      'gameobject_questender',
+      'game_event_creature_quest',
+      'game_event_gameobject_quest',
+      'game_event_seasonal_questrelation',
+      'creature_template',
+      'gossip_menu',
+      'pool_template',
+      'pool_pool',
+      'pool_creature',
+      'pool_gameobject',
+      'pool_quest',
+      'game_event',
+      'game_event_pool',
+      'game_event_prerequisite',
+      'foxy.dbc_item',
+    };
+    for (final edge in useCase.graph.allEdges) {
+      if (!edge.isSourceDbcTable && edge.isTargetDbcTable) {
+        result.add(edge.sourceTable);
+        result.add(edge.targetTable);
+      }
+    }
+    return result;
+  }
+
+  List<String> _routeKeyColumns(String table) {
+    final result = <String>[];
+    for (final column in useCase.routeKeyColumnsFor(table)) {
+      final actual = _col(table, column);
+      if (actual == null) continue;
+      if (result.any((c) => c.toLowerCase() == actual.toLowerCase())) continue;
+      result.add(actual);
+    }
+    return result;
+  }
+
+  Future<bool> _ruleCreatureConfigBroken() async {
+    await _checkReference(
+      rule: IntegrityRuleId.creatureConfigBroken,
+      sourceTable: 'creature_template',
+      sourceColumn: 'lootid',
+      targetTable: 'creature_loot_template',
+      targetColumn: 'Entry',
+      reasonBuilder: (value, _) =>
+          '掉落编号 lootid = $value 在 creature_loot_template 中不存在',
+    );
+    await _checkReference(
+      rule: IntegrityRuleId.creatureConfigBroken,
+      sourceTable: 'creature_template',
+      sourceColumn: 'gossip_menu_id',
+      targetTable: 'gossip_menu',
+      targetColumn: 'MenuID',
+      reasonBuilder: (value, _) =>
+          '对话菜单 gossip_menu_id = $value 在 gossip_menu 中不存在',
+    );
+    return false;
+  }
+
+  Future<bool> _ruleItemNotSyncedDbc() async {
+    const dbcTable = 'foxy.dbc_item';
+    if (!_hasTable(dbcTable)) {
+      _recordSkippedDbc(dbcTable);
+      return true;
+    }
+    final itemSql = _tables['item_template'];
+    final dbcSql = _tables[dbcTable];
+    final entryCol = _col('item_template', 'entry');
+    final idCol = _col(dbcTable, 'ID');
+    if (itemSql == null || dbcSql == null) return false;
+    if (entryCol == null || idCol == null) return false;
+
+    final fromSql =
+        'FROM $itemSql t WHERE NOT EXISTS (SELECT 1 FROM $dbcSql d '
+        'WHERE d.${_q(idCol)} = t.${_q(entryCol)})';
+    final total = await _countRows(fromSql, const []);
+    _recordScanned('item_template');
+    if (total <= 0) return false;
+    _addCount(total);
+    if (_remaining <= 0) return false;
+
+    final dbcFile = _dbcFileName(dbcTable);
+    final rows = await _query(
+      'SELECT t.${_q(entryCol)} AS ${_q(entryCol)} '
+      '$fromSql ORDER BY t.${_q(entryCol)} LIMIT $_remaining',
+      const [],
+    );
+    for (final row in rows) {
+      final lowered = _lowerRow(row);
+      final entry = lowered[entryCol.toLowerCase()];
+      _addIssue(
+        rule: IntegrityRuleId.itemNotSyncedDbc,
+        table: 'item_template',
+        reason: '世界库中存在，$dbcFile 中没有对应记录',
+        keyValues: {entryCol: entry},
+        recordKey: '$entry',
+      );
+    }
+    return false;
+  }
+
+  Future<bool> _ruleLootGroupChanceExceeded() async {
+    for (final table in IntegrityCheckUseCase.lootTables) {
+      final tableSql = _tables[table];
+      if (tableSql == null) continue;
+      final entryCol = _col(table, 'Entry');
+      final groupCol = _col(table, 'GroupId');
+      final chanceCol = _col(table, 'Chance');
+      final itemCol = _col(table, 'Item');
+      if (entryCol == null || groupCol == null || chanceCol == null) continue;
+
+      final keyCols = _routeKeyColumns(table);
+      final effectiveKeyCols = keyCols.isEmpty ? [entryCol, ?itemCol] : keyCols;
+
+      final whereSql =
+          'FROM $tableSql t WHERE t.${_q(groupCol)} > 0 '
+          'GROUP BY t.${_q(entryCol)}, t.${_q(groupCol)} '
+          'HAVING SUM(t.${_q(chanceCol)}) > 100';
+      final total = await _countRows(
+        'FROM (SELECT 1 $whereSql) AS grouped',
+        const [],
+      );
+      _recordScanned(table);
+      if (total <= 0) continue;
+      _addCount(total);
+      if (_remaining <= 0) continue;
+
+      final selectParts = <String>[];
+      final added = <String>{};
+      void addPlain(String column) {
+        if (added.add(column.toLowerCase())) {
+          selectParts.add('t.${_q(column)} AS ${_q(column)}');
+        }
+      }
+
+      void addMin(String column) {
+        if (added.add(column.toLowerCase())) {
+          selectParts.add('MIN(t.${_q(column)}) AS ${_q(column)}');
+        }
+      }
+
+      addPlain(entryCol);
+      addPlain(groupCol);
+      for (final column in effectiveKeyCols) {
+        if (column.toLowerCase() == entryCol.toLowerCase() ||
+            column.toLowerCase() == groupCol.toLowerCase()) {
+          addPlain(column);
+        } else {
+          addMin(column);
+        }
+      }
+      if (itemCol != null) addMin(itemCol);
+
+      final totalAlias = 'total_chance';
+      final rows = await _query(
+        'SELECT ${selectParts.join(', ')}, '
+        'SUM(t.${_q(chanceCol)}) AS $totalAlias '
+        '$whereSql '
+        'ORDER BY t.${_q(entryCol)}, t.${_q(groupCol)} '
+        'LIMIT $_remaining',
+        const [],
+      );
+      for (final row in rows) {
+        final lowered = _lowerRow(row);
+        final total = _parseNum(lowered[totalAlias.toLowerCase()]);
+        final formatted = total == null ? '?' : _formatNumber(total);
+        final group = lowered[groupCol.toLowerCase()];
+        _addIssue(
+          rule: IntegrityRuleId.lootGroupChanceExceeded,
+          table: table,
+          reason: '分组 $group 概率合计 $formatted%，超过 100%',
+          keyValues: _keyValues(effectiveKeyCols, lowered),
+          recordKey: _formatRecordKey([entryCol, groupCol], lowered),
+        );
+      }
+    }
+    return false;
+  }
+
+  Future<bool> _ruleLootItemMissing() async {
+    for (final table in IntegrityCheckUseCase.lootTables) {
+      final referenceCol = _col(table, 'Reference');
+      if (referenceCol == null) continue;
+      await _checkReference(
+        rule: IntegrityRuleId.lootItemMissing,
+        sourceTable: table,
+        sourceColumn: 'Item',
+        targetTable: 'item_template',
+        targetColumn: 'entry',
+        extraWhereSql: 't.${_q(referenceCol)} = 0',
+        displayColumns: const ['Entry', 'Item'],
+        reasonBuilder: (value, _) => '物品 $value 在 item_template 中不存在',
+      );
+    }
+    return false;
+  }
+
+  Future<bool> _rulePoolEventBroken() async {
+    Future<void> check(
+      String sourceTable,
+      String sourceColumn,
+      String targetTable,
+      String targetColumn,
+      String Function(Object? value) reason,
+    ) {
+      return _checkReference(
+        rule: IntegrityRuleId.poolEventBroken,
+        sourceTable: sourceTable,
+        sourceColumn: sourceColumn,
+        targetTable: targetTable,
+        targetColumn: targetColumn,
+        reasonBuilder: (value, _) => reason(value),
+      );
+    }
+
+    await check(
+      'pool_pool',
+      'mother_pool',
+      'pool_template',
+      'entry',
+      (value) => '父刷新池 mother_pool = $value 在 pool_template 中不存在',
+    );
+    await check(
+      'pool_pool',
+      'pool_id',
+      'pool_template',
+      'entry',
+      (value) => '子刷新池 pool_id = $value 在 pool_template 中不存在',
+    );
+    await check(
+      'pool_creature',
+      'pool_entry',
+      'pool_template',
+      'entry',
+      (value) => '刷新池 pool_entry = $value 在 pool_template 中不存在',
+    );
+    await check(
+      'pool_gameobject',
+      'pool_entry',
+      'pool_template',
+      'entry',
+      (value) => '刷新池 pool_entry = $value 在 pool_template 中不存在',
+    );
+    await check(
+      'pool_quest',
+      'pool_entry',
+      'pool_template',
+      'entry',
+      (value) => '刷新池 pool_entry = $value 在 pool_template 中不存在',
+    );
+    await check(
+      'pool_quest',
+      'entry',
+      'quest_template',
+      'ID',
+      (value) => '任务 entry = $value 在 quest_template 中不存在',
+    );
+    await check(
+      'game_event_pool',
+      'eventEntry',
+      'game_event',
+      'eventEntry',
+      (value) => '世界事件 eventEntry = $value 在 game_event 中不存在',
+    );
+    await check(
+      'game_event_pool',
+      'pool_entry',
+      'pool_template',
+      'entry',
+      (value) => '刷新池 pool_entry = $value 在 pool_template 中不存在',
+    );
+    await check(
+      'game_event_prerequisite',
+      'eventEntry',
+      'game_event',
+      'eventEntry',
+      (value) => '世界事件 eventEntry = $value 在 game_event 中不存在',
+    );
+    await check(
+      'game_event_prerequisite',
+      'prerequisite_event',
+      'game_event',
+      'eventEntry',
+      (value) => '前置事件 prerequisite_event = $value 在 game_event 中不存在',
+    );
+    await _checkEventPrerequisiteCycles();
+    return false;
+  }
+
+  Future<bool> _ruleQuestRelationMissing() async {
+    for (final spec in _questRelationSpecs) {
+      await _checkReference(
+        rule: IntegrityRuleId.questRelationMissing,
+        sourceTable: spec.table,
+        sourceColumn: spec.column,
+        targetTable: spec.targetTable,
+        targetColumn: spec.targetColumn,
+        reasonBuilder: (value, _) =>
+            '${spec.noun} $value 在 ${spec.targetTable} 中不存在',
+      );
+    }
+    return false;
+  }
+
+  Future<bool> _ruleReferenceLootBroken() async {
+    for (final table in IntegrityCheckUseCase.lootTables) {
+      if (_col(table, 'Reference') == null) continue;
+      await _checkReference(
+        rule: IntegrityRuleId.referenceLootBroken,
+        sourceTable: table,
+        sourceColumn: 'Reference',
+        targetTable: 'reference_loot_template',
+        targetColumn: 'Entry',
+        displayColumns: const ['Entry', 'Item', 'Reference'],
+        reasonBuilder: (value, _) =>
+            '引用的掉落分组 $value 在 reference_loot_template 中不存在',
+      );
+    }
+    await _checkReferenceLootCycles();
+    return false;
+  }
+
+  Future<bool> _ruleVendorItemMissing() async {
+    const tables = ['npc_vendor', 'game_event_npc_vendor'];
+    for (final table in tables) {
+      await _checkReference(
+        rule: IntegrityRuleId.vendorItemMissing,
+        sourceTable: table,
+        sourceColumn: 'item',
+        targetTable: 'item_template',
+        targetColumn: 'entry',
+        displayColumns: const ['entry', 'item'],
+        reasonBuilder: (value, _) => '出售物品 $value 在 item_template 中不存在',
+      );
+    }
+    return false;
+  }
+
+  Future<bool> _ruleWorldDbcReferenceMissing() async {
+    final edges = [
+      for (final edge in useCase.graph.allEdges)
+        if (!edge.isSourceDbcTable && edge.isTargetDbcTable) edge,
+    ];
+    var executed = false;
+    for (final edge in edges) {
+      final target = edge.targetTable;
+      if (!_hasTable(target)) {
+        _recordSkippedDbc(target);
+        continue;
+      }
+      final source = edge.sourceTable;
+      if (!_hasTable(source)) continue;
+      final targetFile = _dbcFileName(target);
+      await _checkReference(
+        rule: IntegrityRuleId.worldDbcReferenceMissing,
+        sourceTable: source,
+        sourceColumn: edge.sourceColumn,
+        targetTable: target,
+        targetColumn: edge.targetColumn,
+        matchMode: edge.matchMode,
+        conditions: edge.conditions,
+        reasonBuilder: (value, _) =>
+            '${edge.fieldLabel} $value 在 $targetFile 中不存在',
+      );
+      executed = true;
+    }
+    return edges.isNotEmpty && !executed;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Rules
+  // ---------------------------------------------------------------------------
+
+  Future<bool> _runRule(IntegrityRuleId rule) {
+    return switch (rule) {
+      IntegrityRuleId.lootItemMissing => _ruleLootItemMissing(),
+      IntegrityRuleId.vendorItemMissing => _ruleVendorItemMissing(),
+      IntegrityRuleId.questRelationMissing => _ruleQuestRelationMissing(),
+      IntegrityRuleId.creatureConfigBroken => _ruleCreatureConfigBroken(),
+      IntegrityRuleId.lootGroupChanceExceeded => _ruleLootGroupChanceExceeded(),
+      IntegrityRuleId.poolEventBroken => _rulePoolEventBroken(),
+      IntegrityRuleId.referenceLootBroken => _ruleReferenceLootBroken(),
+      IntegrityRuleId.itemNotSyncedDbc => _ruleItemNotSyncedDbc(),
+      IntegrityRuleId.worldDbcReferenceMissing =>
+        _ruleWorldDbcReferenceMissing(),
+    };
+  }
+
+  String _tableLabel(String table) {
+    final direct = TableDisplayNames.of(table);
+    if (direct != null) return direct;
+    final definition = DbcDefinitions.byTable[_bareName(table)];
+    if (definition != null) return definition.fileName;
+    return table;
+  }
+
+  static int? _asInt(Object? value) => switch (value) {
+    final int number => number,
+    final num number when number == number.toInt() => number.toInt(),
+    final String text => int.tryParse(text.trim()),
+    _ => null,
+  };
+
+  static String _bareName(String normalizedTable) {
+    final dot = normalizedTable.lastIndexOf('.');
+    return dot == -1 ? normalizedTable : normalizedTable.substring(dot + 1);
+  }
+
+  static String _formatNumber(num value) {
+    if (value == value.roundToDouble()) return value.round().toString();
+    final text = value.toStringAsFixed(2);
+    var end = text.length;
+    while (end > 0 && text[end - 1] == '0') {
+      end--;
+    }
+    if (end > 0 && text[end - 1] == '.') end--;
+    return text.substring(0, end);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Value helpers
+  // ---------------------------------------------------------------------------
+
+  static Map<String, Object?> _lowerRow(Map<String, Object?> row) {
+    final lowered = <String, Object?>{};
+    for (final entry in row.entries) {
+      lowered[entry.key.toLowerCase()] = entry.value;
+    }
+    return lowered;
+  }
+
+  static num? _parseNum(Object? value) => switch (value) {
+    final num number => number,
+    final String text => num.tryParse(text.trim()),
+    _ => null,
+  };
+
+  static String? _stringValue(Object? value) {
+    if (value == null) return null;
+    final text = value.toString().trim();
+    return text.isEmpty ? null : text;
+  }
+}
+
+final class _MissingRefSpec {
+  final String table;
+  final String column;
+  final String targetTable;
+  final String targetColumn;
+  final String noun;
+
+  const _MissingRefSpec(
+    this.table,
+    this.column,
+    this.targetTable,
+    this.targetColumn,
+    this.noun,
+  );
+}

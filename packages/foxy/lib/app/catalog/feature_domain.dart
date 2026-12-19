@@ -44,6 +44,7 @@ enum FeatureDomain {
   static FeatureDomain? ofMenu(RouterMenu menu) {
     return switch (menu) {
       RouterMenu.dashboard ||
+      RouterMenu.integrityCheck ||
       RouterMenu.agent ||
       RouterMenu.more ||
       RouterMenu.setting => null,

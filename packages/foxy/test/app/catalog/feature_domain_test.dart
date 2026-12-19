@@ -17,6 +17,7 @@ void main() {
     () {
       const shellMenus = {
         RouterMenu.dashboard,
+        RouterMenu.integrityCheck,
         RouterMenu.agent,
         RouterMenu.more,
         RouterMenu.setting,

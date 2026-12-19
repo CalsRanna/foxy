@@ -40,7 +40,13 @@ class RouterMenuInFeatureCatalog extends AnalysisRule {
 }
 
 class _EnumVisitor extends SimpleAstVisitor<void> {
-  static const _shellMenus = {'dashboard', 'agent', 'more', 'setting'};
+  static const _shellMenus = {
+    'dashboard',
+    'integrityCheck',
+    'agent',
+    'more',
+    'setting',
+  };
 
   static final _moduleKeyPattern = RegExp(
     r"'([A-Za-z_][A-Za-z0-9_]*)'\s*:\s*FoxyFeatureModule\(",

@@ -28,7 +28,9 @@ import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model
 import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
+import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
+import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
 import 'package:foxy/feature/shell/repository/setting_repository.dart';
 import 'package:foxy/feature/shell/repository/version_repository.dart';
 import 'package:foxy/feature/shell/use_case/bootstrap_application_use_case.dart';
@@ -112,6 +114,12 @@ abstract final class FeatureDi {
         routeKeyColumnsFor: getIt.get<RouteResolver>().routeKeyColumns,
       ),
     );
+    getIt.registerLazySingleton(
+      () => IntegrityCheckUseCase(
+        graph: getIt.get<ReferenceGraph>(),
+        routeKeyColumnsFor: getIt.get<RouteResolver>().routeKeyColumns,
+      ),
+    );
 
     // Global state and workflow view models (eager singletons).
     getIt.registerSingleton(FeatureStateViewModel());
@@ -163,6 +171,7 @@ abstract final class FeatureDi {
     );
     getIt.registerFactory(() => BootstrapWorkflowViewModel());
     getIt.registerFactory(() => DashboardReadViewModel());
+    getIt.registerFactory(() => IntegrityCheckViewModel());
     getIt.registerFactory(() => MoreReadViewModel());
   }
 }

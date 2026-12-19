@@ -10,17 +10,17 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'package:auto_route/auto_route.dart' as _i113;
-import 'package:flutter/material.dart' as _i114;
-import 'package:foxy/app/catalog/setting_section.dart' as _i131;
-import 'package:foxy/feature/agent/model/agent_record_context.dart' as _i115;
+import 'package:auto_route/auto_route.dart' as _i114;
+import 'package:flutter/material.dart' as _i115;
+import 'package:foxy/app/catalog/setting_section.dart' as _i132;
+import 'package:foxy/feature/agent/model/agent_record_context.dart' as _i116;
 import 'package:foxy/feature/agent/page/agent_page.dart' as _i3;
 import 'package:foxy/feature/game_data/creature/entity/creature_text_entity.dart'
-    as _i118;
+    as _i119;
 import 'package:foxy/feature/game_data/creature/entity/npc_vendor_entity.dart'
-    as _i127;
+    as _i128;
 import 'package:foxy/feature/game_data/creature/entity/waypoint_data_point_entity.dart'
-    as _i134;
+    as _i135;
 import 'package:foxy/feature/game_data/creature/page/creature_template/creature_template_detail_page.dart'
     as _i13;
 import 'package:foxy/feature/game_data/creature/page/creature_template/creature_template_list_page.dart'
@@ -30,21 +30,21 @@ import 'package:foxy/feature/game_data/creature/page/creature_text/creature_text
 import 'package:foxy/feature/game_data/creature/page/creature_text/creature_text_list_page.dart'
     as _i16;
 import 'package:foxy/feature/game_data/creature/page/npc_vendor/npc_vendor_detail_page.dart'
-    as _i69;
-import 'package:foxy/feature/game_data/creature/page/npc_vendor/npc_vendor_list_page.dart'
     as _i70;
+import 'package:foxy/feature/game_data/creature/page/npc_vendor/npc_vendor_list_page.dart'
+    as _i71;
 import 'package:foxy/feature/game_data/creature/page/trainer/trainer_detail_page.dart'
-    as _i109;
-import 'package:foxy/feature/game_data/creature/page/trainer/trainer_list_page.dart'
     as _i110;
-import 'package:foxy/feature/game_data/creature/page/waypoint_data/waypoint_data_detail_page.dart'
+import 'package:foxy/feature/game_data/creature/page/trainer/trainer_list_page.dart'
     as _i111;
-import 'package:foxy/feature/game_data/creature/page/waypoint_data/waypoint_data_list_page.dart'
+import 'package:foxy/feature/game_data/creature/page/waypoint_data/waypoint_data_detail_page.dart'
     as _i112;
+import 'package:foxy/feature/game_data/creature/page/waypoint_data/waypoint_data_list_page.dart'
+    as _i113;
 import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_entity.dart'
-    as _i123;
-import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_option_entity.dart'
     as _i124;
+import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_option_entity.dart'
+    as _i125;
 import 'package:foxy/feature/game_data/dialogue/page/broadcast_text/broadcast_text_detail_page.dart'
     as _i7;
 import 'package:foxy/feature/game_data/dialogue/page/broadcast_text/broadcast_text_list_page.dart'
@@ -62,15 +62,15 @@ import 'package:foxy/feature/game_data/dialogue/page/gossip_menu_option/gossip_m
 import 'package:foxy/feature/game_data/dialogue/page/gossip_menu_option/gossip_menu_option_list_page.dart'
     as _i47;
 import 'package:foxy/feature/game_data/dialogue/page/npc_text/npc_text_detail_page.dart'
-    as _i67;
-import 'package:foxy/feature/game_data/dialogue/page/npc_text/npc_text_list_page.dart'
     as _i68;
+import 'package:foxy/feature/game_data/dialogue/page/npc_text/npc_text_list_page.dart'
+    as _i69;
 import 'package:foxy/feature/game_data/dialogue/page/page_text/page_text_detail_page.dart'
-    as _i71;
-import 'package:foxy/feature/game_data/dialogue/page/page_text/page_text_list_page.dart'
     as _i72;
+import 'package:foxy/feature/game_data/dialogue/page/page_text/page_text_list_page.dart'
+    as _i73;
 import 'package:foxy/feature/game_data/item/entity/item_enchantment_template_entity.dart'
-    as _i125;
+    as _i126;
 import 'package:foxy/feature/game_data/item/page/currency_type/currency_type_detail_page.dart'
     as _i17;
 import 'package:foxy/feature/game_data/item/page/currency_type/currency_type_list_page.dart'
@@ -84,57 +84,57 @@ import 'package:foxy/feature/game_data/item/page/glyph_property/glyph_property_d
 import 'package:foxy/feature/game_data/item/page/glyph_property/glyph_property_list_page.dart'
     as _i43;
 import 'package:foxy/feature/game_data/item/page/item_display_info/item_display_info_detail_page.dart'
-    as _i50;
-import 'package:foxy/feature/game_data/item/page/item_display_info/item_display_info_list_page.dart'
     as _i51;
-import 'package:foxy/feature/game_data/item/page/item_enchantment_template/item_enchantment_template_detail_page.dart'
+import 'package:foxy/feature/game_data/item/page/item_display_info/item_display_info_list_page.dart'
     as _i52;
-import 'package:foxy/feature/game_data/item/page/item_enchantment_template/item_enchantment_template_list_page.dart'
+import 'package:foxy/feature/game_data/item/page/item_enchantment_template/item_enchantment_template_detail_page.dart'
     as _i53;
-import 'package:foxy/feature/game_data/item/page/item_extended_cost/item_extended_cost_detail_page.dart'
+import 'package:foxy/feature/game_data/item/page/item_enchantment_template/item_enchantment_template_list_page.dart'
     as _i54;
-import 'package:foxy/feature/game_data/item/page/item_extended_cost/item_extended_cost_list_page.dart'
+import 'package:foxy/feature/game_data/item/page/item_extended_cost/item_extended_cost_detail_page.dart'
     as _i55;
-import 'package:foxy/feature/game_data/item/page/item_random_properties/item_random_properties_detail_page.dart'
+import 'package:foxy/feature/game_data/item/page/item_extended_cost/item_extended_cost_list_page.dart'
     as _i56;
-import 'package:foxy/feature/game_data/item/page/item_random_properties/item_random_properties_list_page.dart'
+import 'package:foxy/feature/game_data/item/page/item_random_properties/item_random_properties_detail_page.dart'
     as _i57;
-import 'package:foxy/feature/game_data/item/page/item_random_suffix/item_random_suffix_detail_page.dart'
+import 'package:foxy/feature/game_data/item/page/item_random_properties/item_random_properties_list_page.dart'
     as _i58;
-import 'package:foxy/feature/game_data/item/page/item_random_suffix/item_random_suffix_list_page.dart'
+import 'package:foxy/feature/game_data/item/page/item_random_suffix/item_random_suffix_detail_page.dart'
     as _i59;
-import 'package:foxy/feature/game_data/item/page/item_set/item_set_detail_page.dart'
+import 'package:foxy/feature/game_data/item/page/item_random_suffix/item_random_suffix_list_page.dart'
     as _i60;
-import 'package:foxy/feature/game_data/item/page/item_set/item_set_list_page.dart'
+import 'package:foxy/feature/game_data/item/page/item_set/item_set_detail_page.dart'
     as _i61;
-import 'package:foxy/feature/game_data/item/page/item_template/item_template_detail_page.dart'
+import 'package:foxy/feature/game_data/item/page/item_set/item_set_list_page.dart'
     as _i62;
-import 'package:foxy/feature/game_data/item/page/item_template/item_template_list_page.dart'
+import 'package:foxy/feature/game_data/item/page/item_template/item_template_detail_page.dart'
     as _i63;
+import 'package:foxy/feature/game_data/item/page/item_template/item_template_list_page.dart'
+    as _i64;
 import 'package:foxy/feature/game_data/item/page/scaling_stat_distribution/scaling_stat_distribution_detail_page.dart'
-    as _i90;
-import 'package:foxy/feature/game_data/item/page/scaling_stat_distribution/scaling_stat_distribution_list_page.dart'
     as _i91;
-import 'package:foxy/feature/game_data/item/page/scaling_stat_value/scaling_stat_value_detail_page.dart'
+import 'package:foxy/feature/game_data/item/page/scaling_stat_distribution/scaling_stat_distribution_list_page.dart'
     as _i92;
-import 'package:foxy/feature/game_data/item/page/scaling_stat_value/scaling_stat_value_list_page.dart'
+import 'package:foxy/feature/game_data/item/page/scaling_stat_value/scaling_stat_value_detail_page.dart'
     as _i93;
+import 'package:foxy/feature/game_data/item/page/scaling_stat_value/scaling_stat_value_list_page.dart'
+    as _i94;
 import 'package:foxy/feature/game_data/loot/entity/creature_loot_template_entity.dart'
-    as _i117;
+    as _i118;
 import 'package:foxy/feature/game_data/loot/entity/disenchant_loot_template_entity.dart'
-    as _i120;
-import 'package:foxy/feature/game_data/loot/entity/fishing_loot_template_entity.dart'
     as _i121;
-import 'package:foxy/feature/game_data/loot/entity/game_object_loot_template_entity.dart'
+import 'package:foxy/feature/game_data/loot/entity/fishing_loot_template_entity.dart'
     as _i122;
+import 'package:foxy/feature/game_data/loot/entity/game_object_loot_template_entity.dart'
+    as _i123;
 import 'package:foxy/feature/game_data/loot/entity/mail_loot_template_entity.dart'
-    as _i126;
+    as _i127;
 import 'package:foxy/feature/game_data/loot/entity/pickpocketing_loot_template_entity.dart'
-    as _i128;
+    as _i129;
 import 'package:foxy/feature/game_data/loot/entity/reference_loot_template_entity.dart'
-    as _i130;
+    as _i131;
 import 'package:foxy/feature/game_data/loot/entity/skinning_loot_template_entity.dart'
-    as _i132;
+    as _i133;
 import 'package:foxy/feature/game_data/loot/page/creature_loot_template/creature_loot_template_detail_page.dart'
     as _i11;
 import 'package:foxy/feature/game_data/loot/page/creature_loot_template/creature_loot_template_list_page.dart'
@@ -152,43 +152,43 @@ import 'package:foxy/feature/game_data/loot/page/game_object_loot_template/game_
 import 'package:foxy/feature/game_data/loot/page/game_object_loot_template/game_object_loot_template_list_page.dart'
     as _i35;
 import 'package:foxy/feature/game_data/loot/page/mail_loot_template/mail_loot_template_detail_page.dart'
-    as _i64;
-import 'package:foxy/feature/game_data/loot/page/mail_loot_template/mail_loot_template_list_page.dart'
     as _i65;
+import 'package:foxy/feature/game_data/loot/page/mail_loot_template/mail_loot_template_list_page.dart'
+    as _i66;
 import 'package:foxy/feature/game_data/loot/page/pickpocketing_loot_template/pickpocketing_loot_template_detail_page.dart'
-    as _i73;
-import 'package:foxy/feature/game_data/loot/page/pickpocketing_loot_template/pickpocketing_loot_template_list_page.dart'
     as _i74;
+import 'package:foxy/feature/game_data/loot/page/pickpocketing_loot_template/pickpocketing_loot_template_list_page.dart'
+    as _i75;
 import 'package:foxy/feature/game_data/loot/page/reference_loot_template/reference_loot_template_detail_page.dart'
-    as _i87;
-import 'package:foxy/feature/game_data/loot/page/reference_loot_template/reference_loot_template_list_page.dart'
     as _i88;
+import 'package:foxy/feature/game_data/loot/page/reference_loot_template/reference_loot_template_list_page.dart'
+    as _i89;
 import 'package:foxy/feature/game_data/loot/page/skinning_loot_template/skinning_loot_template_detail_page.dart'
-    as _i97;
-import 'package:foxy/feature/game_data/loot/page/skinning_loot_template/skinning_loot_template_list_page.dart'
     as _i98;
+import 'package:foxy/feature/game_data/loot/page/skinning_loot_template/skinning_loot_template_list_page.dart'
+    as _i99;
 import 'package:foxy/feature/game_data/quest/page/quest_faction_reward/quest_faction_reward_detail_page.dart'
-    as _i79;
-import 'package:foxy/feature/game_data/quest/page/quest_faction_reward/quest_faction_reward_list_page.dart'
     as _i80;
-import 'package:foxy/feature/game_data/quest/page/quest_info/quest_info_detail_page.dart'
+import 'package:foxy/feature/game_data/quest/page/quest_faction_reward/quest_faction_reward_list_page.dart'
     as _i81;
-import 'package:foxy/feature/game_data/quest/page/quest_info/quest_info_list_page.dart'
+import 'package:foxy/feature/game_data/quest/page/quest_info/quest_info_detail_page.dart'
     as _i82;
-import 'package:foxy/feature/game_data/quest/page/quest_sort/quest_sort_detail_page.dart'
+import 'package:foxy/feature/game_data/quest/page/quest_info/quest_info_list_page.dart'
     as _i83;
-import 'package:foxy/feature/game_data/quest/page/quest_sort/quest_sort_list_page.dart'
+import 'package:foxy/feature/game_data/quest/page/quest_sort/quest_sort_detail_page.dart'
     as _i84;
-import 'package:foxy/feature/game_data/quest/page/quest_template/quest_template_detail_page.dart'
+import 'package:foxy/feature/game_data/quest/page/quest_sort/quest_sort_list_page.dart'
     as _i85;
-import 'package:foxy/feature/game_data/quest/page/quest_template/quest_template_list_page.dart'
+import 'package:foxy/feature/game_data/quest/page/quest_template/quest_template_detail_page.dart'
     as _i86;
+import 'package:foxy/feature/game_data/quest/page/quest_template/quest_template_list_page.dart'
+    as _i87;
 import 'package:foxy/feature/game_data/rule/entity/condition_entity.dart'
-    as _i116;
+    as _i117;
 import 'package:foxy/feature/game_data/rule/entity/disable_entity.dart'
-    as _i119;
+    as _i120;
 import 'package:foxy/feature/game_data/rule/entity/smart_script_entity.dart'
-    as _i133;
+    as _i134;
 import 'package:foxy/feature/game_data/rule/page/condition/condition_detail_page.dart'
     as _i9;
 import 'package:foxy/feature/game_data/rule/page/condition/condition_list_page.dart'
@@ -198,31 +198,31 @@ import 'package:foxy/feature/game_data/rule/page/disable/disable_detail_page.dar
 import 'package:foxy/feature/game_data/rule/page/disable/disable_list_page.dart'
     as _i25;
 import 'package:foxy/feature/game_data/rule/page/smart_script/smart_script_detail_page.dart'
-    as _i99;
-import 'package:foxy/feature/game_data/rule/page/smart_script/smart_script_list_page.dart'
     as _i100;
-import 'package:foxy/feature/game_data/spell/page/skill_line/skill_line_detail_page.dart'
-    as _i95;
-import 'package:foxy/feature/game_data/spell/page/skill_line/skill_line_list_page.dart'
-    as _i96;
-import 'package:foxy/feature/game_data/spell/page/spell/spell_detail_page.dart'
+import 'package:foxy/feature/game_data/rule/page/smart_script/smart_script_list_page.dart'
     as _i101;
-import 'package:foxy/feature/game_data/spell/page/spell/spell_list_page.dart'
-    as _i106;
-import 'package:foxy/feature/game_data/spell/page/spell_group/spell_group_detail_page.dart'
+import 'package:foxy/feature/game_data/spell/page/skill_line/skill_line_detail_page.dart'
+    as _i96;
+import 'package:foxy/feature/game_data/spell/page/skill_line/skill_line_list_page.dart'
+    as _i97;
+import 'package:foxy/feature/game_data/spell/page/spell/spell_detail_page.dart'
     as _i102;
-import 'package:foxy/feature/game_data/spell/page/spell_group/spell_group_list_page.dart'
-    as _i103;
-import 'package:foxy/feature/game_data/spell/page/spell_item_enchantment/spell_item_enchantment_detail_page.dart'
-    as _i104;
-import 'package:foxy/feature/game_data/spell/page/spell_item_enchantment/spell_item_enchantment_list_page.dart'
-    as _i105;
-import 'package:foxy/feature/game_data/spell/page/talent/talent_detail_page.dart'
+import 'package:foxy/feature/game_data/spell/page/spell/spell_list_page.dart'
     as _i107;
-import 'package:foxy/feature/game_data/spell/page/talent/talent_list_page.dart'
+import 'package:foxy/feature/game_data/spell/page/spell_group/spell_group_detail_page.dart'
+    as _i103;
+import 'package:foxy/feature/game_data/spell/page/spell_group/spell_group_list_page.dart'
+    as _i104;
+import 'package:foxy/feature/game_data/spell/page/spell_item_enchantment/spell_item_enchantment_detail_page.dart'
+    as _i105;
+import 'package:foxy/feature/game_data/spell/page/spell_item_enchantment/spell_item_enchantment_list_page.dart'
+    as _i106;
+import 'package:foxy/feature/game_data/spell/page/talent/talent_detail_page.dart'
     as _i108;
+import 'package:foxy/feature/game_data/spell/page/talent/talent_list_page.dart'
+    as _i109;
 import 'package:foxy/feature/game_data/world/entity/player_create_info_entity.dart'
-    as _i129;
+    as _i130;
 import 'package:foxy/feature/game_data/world/page/achievement/achievement_detail_page.dart'
     as _i1;
 import 'package:foxy/feature/game_data/world/page/achievement/achievement_list_page.dart'
@@ -256,27 +256,28 @@ import 'package:foxy/feature/game_data/world/page/holiday/holiday_detail_page.da
 import 'package:foxy/feature/game_data/world/page/holiday/holiday_list_page.dart'
     as _i49;
 import 'package:foxy/feature/game_data/world/page/player_create_info/player_create_info_detail_page.dart'
-    as _i75;
-import 'package:foxy/feature/game_data/world/page/player_create_info/player_create_info_list_page.dart'
     as _i76;
-import 'package:foxy/feature/game_data/world/page/pool_template/pool_template_detail_page.dart'
+import 'package:foxy/feature/game_data/world/page/player_create_info/player_create_info_list_page.dart'
     as _i77;
-import 'package:foxy/feature/game_data/world/page/pool_template/pool_template_list_page.dart'
+import 'package:foxy/feature/game_data/world/page/pool_template/pool_template_detail_page.dart'
     as _i78;
+import 'package:foxy/feature/game_data/world/page/pool_template/pool_template_list_page.dart'
+    as _i79;
+import 'package:foxy/feature/integrity/page/integrity_check_page.dart' as _i50;
 import 'package:foxy/feature/shell/page/bootstrap/bootstrap_page.dart' as _i6;
 import 'package:foxy/feature/shell/page/dashboard/dashboard_page.dart' as _i19;
-import 'package:foxy/feature/shell/page/more/more_page.dart' as _i66;
-import 'package:foxy/feature/shell/page/scaffold/scaffold_page.dart' as _i89;
-import 'package:foxy/feature/shell/page/setting/setting_page.dart' as _i94;
+import 'package:foxy/feature/shell/page/more/more_page.dart' as _i67;
+import 'package:foxy/feature/shell/page/scaffold/scaffold_page.dart' as _i90;
+import 'package:foxy/feature/shell/page/setting/setting_page.dart' as _i95;
 
 /// generated route for
 /// [_i1.AchievementDetailPage]
 class AchievementDetailRoute
-    extends _i113.PageRouteInfo<AchievementDetailRouteArgs> {
+    extends _i114.PageRouteInfo<AchievementDetailRouteArgs> {
   AchievementDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? achievementKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          AchievementDetailRoute.name,
          args: AchievementDetailRouteArgs(
@@ -288,7 +289,7 @@ class AchievementDetailRoute
 
   static const String name = 'AchievementDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<AchievementDetailRouteArgs>(
@@ -305,7 +306,7 @@ class AchievementDetailRoute
 class AchievementDetailRouteArgs {
   const AchievementDetailRouteArgs({this.key, this.achievementKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? achievementKey;
 
@@ -327,13 +328,13 @@ class AchievementDetailRouteArgs {
 
 /// generated route for
 /// [_i2.AchievementListPage]
-class AchievementListRoute extends _i113.PageRouteInfo<void> {
-  const AchievementListRoute({List<_i113.PageRouteInfo>? children})
+class AchievementListRoute extends _i114.PageRouteInfo<void> {
+  const AchievementListRoute({List<_i114.PageRouteInfo>? children})
     : super(AchievementListRoute.name, initialChildren: children);
 
   static const String name = 'AchievementListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i2.AchievementListPage();
@@ -343,12 +344,12 @@ class AchievementListRoute extends _i113.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i3.AgentPage]
-class AgentRoute extends _i113.PageRouteInfo<AgentRouteArgs> {
+class AgentRoute extends _i114.PageRouteInfo<AgentRouteArgs> {
   AgentRoute({
-    _i114.Key? key,
-    _i115.AgentRecordContext? initialRecordContext,
+    _i115.Key? key,
+    _i116.AgentRecordContext? initialRecordContext,
     int contextLaunchToken = 0,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          AgentRoute.name,
          args: AgentRouteArgs(
@@ -361,7 +362,7 @@ class AgentRoute extends _i113.PageRouteInfo<AgentRouteArgs> {
 
   static const String name = 'AgentRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<AgentRouteArgs>(
@@ -383,9 +384,9 @@ class AgentRouteArgs {
     this.contextLaunchToken = 0,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i115.AgentRecordContext? initialRecordContext;
+  final _i116.AgentRecordContext? initialRecordContext;
 
   final int contextLaunchToken;
 
@@ -413,11 +414,11 @@ class AgentRouteArgs {
 /// generated route for
 /// [_i4.AreaTableDetailPage]
 class AreaTableDetailRoute
-    extends _i113.PageRouteInfo<AreaTableDetailRouteArgs> {
+    extends _i114.PageRouteInfo<AreaTableDetailRouteArgs> {
   AreaTableDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? areaTableKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          AreaTableDetailRoute.name,
          args: AreaTableDetailRouteArgs(key: key, areaTableKey: areaTableKey),
@@ -426,7 +427,7 @@ class AreaTableDetailRoute
 
   static const String name = 'AreaTableDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<AreaTableDetailRouteArgs>(
@@ -443,7 +444,7 @@ class AreaTableDetailRoute
 class AreaTableDetailRouteArgs {
   const AreaTableDetailRouteArgs({this.key, this.areaTableKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? areaTableKey;
 
@@ -465,13 +466,13 @@ class AreaTableDetailRouteArgs {
 
 /// generated route for
 /// [_i5.AreaTableListPage]
-class AreaTableListRoute extends _i113.PageRouteInfo<void> {
-  const AreaTableListRoute({List<_i113.PageRouteInfo>? children})
+class AreaTableListRoute extends _i114.PageRouteInfo<void> {
+  const AreaTableListRoute({List<_i114.PageRouteInfo>? children})
     : super(AreaTableListRoute.name, initialChildren: children);
 
   static const String name = 'AreaTableListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i5.AreaTableListPage();
@@ -481,13 +482,13 @@ class AreaTableListRoute extends _i113.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i6.BootstrapPage]
-class BootstrapRoute extends _i113.PageRouteInfo<void> {
-  const BootstrapRoute({List<_i113.PageRouteInfo>? children})
+class BootstrapRoute extends _i114.PageRouteInfo<void> {
+  const BootstrapRoute({List<_i114.PageRouteInfo>? children})
     : super(BootstrapRoute.name, initialChildren: children);
 
   static const String name = 'BootstrapRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i6.BootstrapPage();
@@ -498,11 +499,11 @@ class BootstrapRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i7.BroadcastTextDetailPage]
 class BroadcastTextDetailRoute
-    extends _i113.PageRouteInfo<BroadcastTextDetailRouteArgs> {
+    extends _i114.PageRouteInfo<BroadcastTextDetailRouteArgs> {
   BroadcastTextDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? broadcastTextKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          BroadcastTextDetailRoute.name,
          args: BroadcastTextDetailRouteArgs(
@@ -514,7 +515,7 @@ class BroadcastTextDetailRoute
 
   static const String name = 'BroadcastTextDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<BroadcastTextDetailRouteArgs>(
@@ -531,7 +532,7 @@ class BroadcastTextDetailRoute
 class BroadcastTextDetailRouteArgs {
   const BroadcastTextDetailRouteArgs({this.key, this.broadcastTextKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? broadcastTextKey;
 
@@ -553,13 +554,13 @@ class BroadcastTextDetailRouteArgs {
 
 /// generated route for
 /// [_i8.BroadcastTextListPage]
-class BroadcastTextListRoute extends _i113.PageRouteInfo<void> {
-  const BroadcastTextListRoute({List<_i113.PageRouteInfo>? children})
+class BroadcastTextListRoute extends _i114.PageRouteInfo<void> {
+  const BroadcastTextListRoute({List<_i114.PageRouteInfo>? children})
     : super(BroadcastTextListRoute.name, initialChildren: children);
 
   static const String name = 'BroadcastTextListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i8.BroadcastTextListPage();
@@ -570,11 +571,11 @@ class BroadcastTextListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i9.ConditionDetailPage]
 class ConditionDetailRoute
-    extends _i113.PageRouteInfo<ConditionDetailRouteArgs> {
+    extends _i114.PageRouteInfo<ConditionDetailRouteArgs> {
   ConditionDetailRoute({
-    _i114.Key? key,
-    _i116.ConditionKey? conditionKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i117.ConditionKey? conditionKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          ConditionDetailRoute.name,
          args: ConditionDetailRouteArgs(key: key, conditionKey: conditionKey),
@@ -583,7 +584,7 @@ class ConditionDetailRoute
 
   static const String name = 'ConditionDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ConditionDetailRouteArgs>(
@@ -600,9 +601,9 @@ class ConditionDetailRoute
 class ConditionDetailRouteArgs {
   const ConditionDetailRouteArgs({this.key, this.conditionKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i116.ConditionKey? conditionKey;
+  final _i117.ConditionKey? conditionKey;
 
   @override
   String toString() {
@@ -622,13 +623,13 @@ class ConditionDetailRouteArgs {
 
 /// generated route for
 /// [_i10.ConditionListPage]
-class ConditionListRoute extends _i113.PageRouteInfo<void> {
-  const ConditionListRoute({List<_i113.PageRouteInfo>? children})
+class ConditionListRoute extends _i114.PageRouteInfo<void> {
+  const ConditionListRoute({List<_i114.PageRouteInfo>? children})
     : super(ConditionListRoute.name, initialChildren: children);
 
   static const String name = 'ConditionListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i10.ConditionListPage();
@@ -639,11 +640,11 @@ class ConditionListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i11.CreatureLootTemplateDetailPage]
 class CreatureLootTemplateDetailRoute
-    extends _i113.PageRouteInfo<CreatureLootTemplateDetailRouteArgs> {
+    extends _i114.PageRouteInfo<CreatureLootTemplateDetailRouteArgs> {
   CreatureLootTemplateDetailRoute({
-    _i114.Key? key,
-    _i117.CreatureLootTemplateKey? creatureLootTemplateKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i118.CreatureLootTemplateKey? creatureLootTemplateKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          CreatureLootTemplateDetailRoute.name,
          args: CreatureLootTemplateDetailRouteArgs(
@@ -655,7 +656,7 @@ class CreatureLootTemplateDetailRoute
 
   static const String name = 'CreatureLootTemplateDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<CreatureLootTemplateDetailRouteArgs>(
@@ -675,9 +676,9 @@ class CreatureLootTemplateDetailRouteArgs {
     this.creatureLootTemplateKey,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i117.CreatureLootTemplateKey? creatureLootTemplateKey;
+  final _i118.CreatureLootTemplateKey? creatureLootTemplateKey;
 
   @override
   String toString() {
@@ -698,13 +699,13 @@ class CreatureLootTemplateDetailRouteArgs {
 
 /// generated route for
 /// [_i12.CreatureLootTemplateListPage]
-class CreatureLootTemplateListRoute extends _i113.PageRouteInfo<void> {
-  const CreatureLootTemplateListRoute({List<_i113.PageRouteInfo>? children})
+class CreatureLootTemplateListRoute extends _i114.PageRouteInfo<void> {
+  const CreatureLootTemplateListRoute({List<_i114.PageRouteInfo>? children})
     : super(CreatureLootTemplateListRoute.name, initialChildren: children);
 
   static const String name = 'CreatureLootTemplateListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i12.CreatureLootTemplateListPage();
@@ -715,11 +716,11 @@ class CreatureLootTemplateListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i13.CreatureTemplateDetailPage]
 class CreatureTemplateDetailRoute
-    extends _i113.PageRouteInfo<CreatureTemplateDetailRouteArgs> {
+    extends _i114.PageRouteInfo<CreatureTemplateDetailRouteArgs> {
   CreatureTemplateDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? creatureTemplateKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          CreatureTemplateDetailRoute.name,
          args: CreatureTemplateDetailRouteArgs(
@@ -731,7 +732,7 @@ class CreatureTemplateDetailRoute
 
   static const String name = 'CreatureTemplateDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<CreatureTemplateDetailRouteArgs>(
@@ -748,7 +749,7 @@ class CreatureTemplateDetailRoute
 class CreatureTemplateDetailRouteArgs {
   const CreatureTemplateDetailRouteArgs({this.key, this.creatureTemplateKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? creatureTemplateKey;
 
@@ -770,13 +771,13 @@ class CreatureTemplateDetailRouteArgs {
 
 /// generated route for
 /// [_i14.CreatureTemplateListPage]
-class CreatureTemplateListRoute extends _i113.PageRouteInfo<void> {
-  const CreatureTemplateListRoute({List<_i113.PageRouteInfo>? children})
+class CreatureTemplateListRoute extends _i114.PageRouteInfo<void> {
+  const CreatureTemplateListRoute({List<_i114.PageRouteInfo>? children})
     : super(CreatureTemplateListRoute.name, initialChildren: children);
 
   static const String name = 'CreatureTemplateListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i14.CreatureTemplateListPage();
@@ -787,11 +788,11 @@ class CreatureTemplateListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i15.CreatureTextDetailPage]
 class CreatureTextDetailRoute
-    extends _i113.PageRouteInfo<CreatureTextDetailRouteArgs> {
+    extends _i114.PageRouteInfo<CreatureTextDetailRouteArgs> {
   CreatureTextDetailRoute({
-    _i114.Key? key,
-    _i118.CreatureTextKey? creatureTextKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i119.CreatureTextKey? creatureTextKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          CreatureTextDetailRoute.name,
          args: CreatureTextDetailRouteArgs(
@@ -803,7 +804,7 @@ class CreatureTextDetailRoute
 
   static const String name = 'CreatureTextDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<CreatureTextDetailRouteArgs>(
@@ -820,9 +821,9 @@ class CreatureTextDetailRoute
 class CreatureTextDetailRouteArgs {
   const CreatureTextDetailRouteArgs({this.key, this.creatureTextKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i118.CreatureTextKey? creatureTextKey;
+  final _i119.CreatureTextKey? creatureTextKey;
 
   @override
   String toString() {
@@ -842,13 +843,13 @@ class CreatureTextDetailRouteArgs {
 
 /// generated route for
 /// [_i16.CreatureTextListPage]
-class CreatureTextListRoute extends _i113.PageRouteInfo<void> {
-  const CreatureTextListRoute({List<_i113.PageRouteInfo>? children})
+class CreatureTextListRoute extends _i114.PageRouteInfo<void> {
+  const CreatureTextListRoute({List<_i114.PageRouteInfo>? children})
     : super(CreatureTextListRoute.name, initialChildren: children);
 
   static const String name = 'CreatureTextListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i16.CreatureTextListPage();
@@ -859,11 +860,11 @@ class CreatureTextListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i17.CurrencyTypeDetailPage]
 class CurrencyTypeDetailRoute
-    extends _i113.PageRouteInfo<CurrencyTypeDetailRouteArgs> {
+    extends _i114.PageRouteInfo<CurrencyTypeDetailRouteArgs> {
   CurrencyTypeDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? currencyTypeKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          CurrencyTypeDetailRoute.name,
          args: CurrencyTypeDetailRouteArgs(
@@ -875,7 +876,7 @@ class CurrencyTypeDetailRoute
 
   static const String name = 'CurrencyTypeDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<CurrencyTypeDetailRouteArgs>(
@@ -892,7 +893,7 @@ class CurrencyTypeDetailRoute
 class CurrencyTypeDetailRouteArgs {
   const CurrencyTypeDetailRouteArgs({this.key, this.currencyTypeKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? currencyTypeKey;
 
@@ -914,13 +915,13 @@ class CurrencyTypeDetailRouteArgs {
 
 /// generated route for
 /// [_i18.CurrencyTypeListPage]
-class CurrencyTypeListRoute extends _i113.PageRouteInfo<void> {
-  const CurrencyTypeListRoute({List<_i113.PageRouteInfo>? children})
+class CurrencyTypeListRoute extends _i114.PageRouteInfo<void> {
+  const CurrencyTypeListRoute({List<_i114.PageRouteInfo>? children})
     : super(CurrencyTypeListRoute.name, initialChildren: children);
 
   static const String name = 'CurrencyTypeListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i18.CurrencyTypeListPage();
@@ -930,13 +931,13 @@ class CurrencyTypeListRoute extends _i113.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i19.DashboardPage]
-class DashboardRoute extends _i113.PageRouteInfo<void> {
-  const DashboardRoute({List<_i113.PageRouteInfo>? children})
+class DashboardRoute extends _i114.PageRouteInfo<void> {
+  const DashboardRoute({List<_i114.PageRouteInfo>? children})
     : super(DashboardRoute.name, initialChildren: children);
 
   static const String name = 'DashboardRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i19.DashboardPage();
@@ -947,11 +948,11 @@ class DashboardRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i20.DbcFactionDetailPage]
 class DbcFactionDetailRoute
-    extends _i113.PageRouteInfo<DbcFactionDetailRouteArgs> {
+    extends _i114.PageRouteInfo<DbcFactionDetailRouteArgs> {
   DbcFactionDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? dbcFactionKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          DbcFactionDetailRoute.name,
          args: DbcFactionDetailRouteArgs(
@@ -963,7 +964,7 @@ class DbcFactionDetailRoute
 
   static const String name = 'DbcFactionDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<DbcFactionDetailRouteArgs>(
@@ -980,7 +981,7 @@ class DbcFactionDetailRoute
 class DbcFactionDetailRouteArgs {
   const DbcFactionDetailRouteArgs({this.key, this.dbcFactionKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? dbcFactionKey;
 
@@ -1002,13 +1003,13 @@ class DbcFactionDetailRouteArgs {
 
 /// generated route for
 /// [_i21.DbcFactionListPage]
-class DbcFactionListRoute extends _i113.PageRouteInfo<void> {
-  const DbcFactionListRoute({List<_i113.PageRouteInfo>? children})
+class DbcFactionListRoute extends _i114.PageRouteInfo<void> {
+  const DbcFactionListRoute({List<_i114.PageRouteInfo>? children})
     : super(DbcFactionListRoute.name, initialChildren: children);
 
   static const String name = 'DbcFactionListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i21.DbcFactionListPage();
@@ -1019,12 +1020,12 @@ class DbcFactionListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i22.DbcFactionTemplateDetailPage]
 class DbcFactionTemplateDetailRoute
-    extends _i113.PageRouteInfo<DbcFactionTemplateDetailRouteArgs> {
+    extends _i114.PageRouteInfo<DbcFactionTemplateDetailRouteArgs> {
   DbcFactionTemplateDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? dbcFactionTemplateKey,
     int? initialFaction,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          DbcFactionTemplateDetailRoute.name,
          args: DbcFactionTemplateDetailRouteArgs(
@@ -1037,7 +1038,7 @@ class DbcFactionTemplateDetailRoute
 
   static const String name = 'DbcFactionTemplateDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<DbcFactionTemplateDetailRouteArgs>(
@@ -1059,7 +1060,7 @@ class DbcFactionTemplateDetailRouteArgs {
     this.initialFaction,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? dbcFactionTemplateKey;
 
@@ -1086,13 +1087,13 @@ class DbcFactionTemplateDetailRouteArgs {
 
 /// generated route for
 /// [_i23.DbcFactionTemplateListPage]
-class DbcFactionTemplateListRoute extends _i113.PageRouteInfo<void> {
-  const DbcFactionTemplateListRoute({List<_i113.PageRouteInfo>? children})
+class DbcFactionTemplateListRoute extends _i114.PageRouteInfo<void> {
+  const DbcFactionTemplateListRoute({List<_i114.PageRouteInfo>? children})
     : super(DbcFactionTemplateListRoute.name, initialChildren: children);
 
   static const String name = 'DbcFactionTemplateListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i23.DbcFactionTemplateListPage();
@@ -1102,11 +1103,11 @@ class DbcFactionTemplateListRoute extends _i113.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i24.DisableDetailPage]
-class DisableDetailRoute extends _i113.PageRouteInfo<DisableDetailRouteArgs> {
+class DisableDetailRoute extends _i114.PageRouteInfo<DisableDetailRouteArgs> {
   DisableDetailRoute({
-    _i114.Key? key,
-    _i119.DisableKey? disableKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i120.DisableKey? disableKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          DisableDetailRoute.name,
          args: DisableDetailRouteArgs(key: key, disableKey: disableKey),
@@ -1115,7 +1116,7 @@ class DisableDetailRoute extends _i113.PageRouteInfo<DisableDetailRouteArgs> {
 
   static const String name = 'DisableDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<DisableDetailRouteArgs>(
@@ -1129,9 +1130,9 @@ class DisableDetailRoute extends _i113.PageRouteInfo<DisableDetailRouteArgs> {
 class DisableDetailRouteArgs {
   const DisableDetailRouteArgs({this.key, this.disableKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i119.DisableKey? disableKey;
+  final _i120.DisableKey? disableKey;
 
   @override
   String toString() {
@@ -1151,13 +1152,13 @@ class DisableDetailRouteArgs {
 
 /// generated route for
 /// [_i25.DisableListPage]
-class DisableListRoute extends _i113.PageRouteInfo<void> {
-  const DisableListRoute({List<_i113.PageRouteInfo>? children})
+class DisableListRoute extends _i114.PageRouteInfo<void> {
+  const DisableListRoute({List<_i114.PageRouteInfo>? children})
     : super(DisableListRoute.name, initialChildren: children);
 
   static const String name = 'DisableListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i25.DisableListPage();
@@ -1168,11 +1169,11 @@ class DisableListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i26.DisenchantLootTemplateDetailPage]
 class DisenchantLootTemplateDetailRoute
-    extends _i113.PageRouteInfo<DisenchantLootTemplateDetailRouteArgs> {
+    extends _i114.PageRouteInfo<DisenchantLootTemplateDetailRouteArgs> {
   DisenchantLootTemplateDetailRoute({
-    _i114.Key? key,
-    _i120.DisenchantLootTemplateKey? disenchantLootTemplateKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i121.DisenchantLootTemplateKey? disenchantLootTemplateKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          DisenchantLootTemplateDetailRoute.name,
          args: DisenchantLootTemplateDetailRouteArgs(
@@ -1184,7 +1185,7 @@ class DisenchantLootTemplateDetailRoute
 
   static const String name = 'DisenchantLootTemplateDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<DisenchantLootTemplateDetailRouteArgs>(
@@ -1204,9 +1205,9 @@ class DisenchantLootTemplateDetailRouteArgs {
     this.disenchantLootTemplateKey,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i120.DisenchantLootTemplateKey? disenchantLootTemplateKey;
+  final _i121.DisenchantLootTemplateKey? disenchantLootTemplateKey;
 
   @override
   String toString() {
@@ -1227,13 +1228,13 @@ class DisenchantLootTemplateDetailRouteArgs {
 
 /// generated route for
 /// [_i27.DisenchantLootTemplateListPage]
-class DisenchantLootTemplateListRoute extends _i113.PageRouteInfo<void> {
-  const DisenchantLootTemplateListRoute({List<_i113.PageRouteInfo>? children})
+class DisenchantLootTemplateListRoute extends _i114.PageRouteInfo<void> {
+  const DisenchantLootTemplateListRoute({List<_i114.PageRouteInfo>? children})
     : super(DisenchantLootTemplateListRoute.name, initialChildren: children);
 
   static const String name = 'DisenchantLootTemplateListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i27.DisenchantLootTemplateListPage();
@@ -1244,11 +1245,11 @@ class DisenchantLootTemplateListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i28.EmoteTextDetailPage]
 class EmoteTextDetailRoute
-    extends _i113.PageRouteInfo<EmoteTextDetailRouteArgs> {
+    extends _i114.PageRouteInfo<EmoteTextDetailRouteArgs> {
   EmoteTextDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? emoteTextKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          EmoteTextDetailRoute.name,
          args: EmoteTextDetailRouteArgs(key: key, emoteTextKey: emoteTextKey),
@@ -1257,7 +1258,7 @@ class EmoteTextDetailRoute
 
   static const String name = 'EmoteTextDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<EmoteTextDetailRouteArgs>(
@@ -1274,7 +1275,7 @@ class EmoteTextDetailRoute
 class EmoteTextDetailRouteArgs {
   const EmoteTextDetailRouteArgs({this.key, this.emoteTextKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? emoteTextKey;
 
@@ -1296,13 +1297,13 @@ class EmoteTextDetailRouteArgs {
 
 /// generated route for
 /// [_i29.EmoteTextListPage]
-class EmoteTextListRoute extends _i113.PageRouteInfo<void> {
-  const EmoteTextListRoute({List<_i113.PageRouteInfo>? children})
+class EmoteTextListRoute extends _i114.PageRouteInfo<void> {
+  const EmoteTextListRoute({List<_i114.PageRouteInfo>? children})
     : super(EmoteTextListRoute.name, initialChildren: children);
 
   static const String name = 'EmoteTextListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i29.EmoteTextListPage();
@@ -1313,12 +1314,12 @@ class EmoteTextListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i30.FishingLootTemplateDetailPage]
 class FishingLootTemplateDetailRoute
-    extends _i113.PageRouteInfo<FishingLootTemplateDetailRouteArgs> {
+    extends _i114.PageRouteInfo<FishingLootTemplateDetailRouteArgs> {
   FishingLootTemplateDetailRoute({
-    _i114.Key? key,
-    _i121.FishingLootTemplateKey? fishingLootTemplateKey,
+    _i115.Key? key,
+    _i122.FishingLootTemplateKey? fishingLootTemplateKey,
     int? initialEntry,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          FishingLootTemplateDetailRoute.name,
          args: FishingLootTemplateDetailRouteArgs(
@@ -1331,7 +1332,7 @@ class FishingLootTemplateDetailRoute
 
   static const String name = 'FishingLootTemplateDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<FishingLootTemplateDetailRouteArgs>(
@@ -1353,9 +1354,9 @@ class FishingLootTemplateDetailRouteArgs {
     this.initialEntry,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i121.FishingLootTemplateKey? fishingLootTemplateKey;
+  final _i122.FishingLootTemplateKey? fishingLootTemplateKey;
 
   final int? initialEntry;
 
@@ -1380,13 +1381,13 @@ class FishingLootTemplateDetailRouteArgs {
 
 /// generated route for
 /// [_i31.FishingLootTemplateListPage]
-class FishingLootTemplateListRoute extends _i113.PageRouteInfo<void> {
-  const FishingLootTemplateListRoute({List<_i113.PageRouteInfo>? children})
+class FishingLootTemplateListRoute extends _i114.PageRouteInfo<void> {
+  const FishingLootTemplateListRoute({List<_i114.PageRouteInfo>? children})
     : super(FishingLootTemplateListRoute.name, initialChildren: children);
 
   static const String name = 'FishingLootTemplateListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i31.FishingLootTemplateListPage();
@@ -1397,11 +1398,11 @@ class FishingLootTemplateListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i32.GameEventDetailPage]
 class GameEventDetailRoute
-    extends _i113.PageRouteInfo<GameEventDetailRouteArgs> {
+    extends _i114.PageRouteInfo<GameEventDetailRouteArgs> {
   GameEventDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? gameEventKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          GameEventDetailRoute.name,
          args: GameEventDetailRouteArgs(key: key, gameEventKey: gameEventKey),
@@ -1410,7 +1411,7 @@ class GameEventDetailRoute
 
   static const String name = 'GameEventDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<GameEventDetailRouteArgs>(
@@ -1427,7 +1428,7 @@ class GameEventDetailRoute
 class GameEventDetailRouteArgs {
   const GameEventDetailRouteArgs({this.key, this.gameEventKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? gameEventKey;
 
@@ -1449,13 +1450,13 @@ class GameEventDetailRouteArgs {
 
 /// generated route for
 /// [_i33.GameEventListPage]
-class GameEventListRoute extends _i113.PageRouteInfo<void> {
-  const GameEventListRoute({List<_i113.PageRouteInfo>? children})
+class GameEventListRoute extends _i114.PageRouteInfo<void> {
+  const GameEventListRoute({List<_i114.PageRouteInfo>? children})
     : super(GameEventListRoute.name, initialChildren: children);
 
   static const String name = 'GameEventListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i33.GameEventListPage();
@@ -1466,11 +1467,11 @@ class GameEventListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i34.GameObjectLootTemplateDetailPage]
 class GameObjectLootTemplateDetailRoute
-    extends _i113.PageRouteInfo<GameObjectLootTemplateDetailRouteArgs> {
+    extends _i114.PageRouteInfo<GameObjectLootTemplateDetailRouteArgs> {
   GameObjectLootTemplateDetailRoute({
-    _i114.Key? key,
-    _i122.GameObjectLootTemplateKey? gameObjectLootTemplateKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i123.GameObjectLootTemplateKey? gameObjectLootTemplateKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          GameObjectLootTemplateDetailRoute.name,
          args: GameObjectLootTemplateDetailRouteArgs(
@@ -1482,7 +1483,7 @@ class GameObjectLootTemplateDetailRoute
 
   static const String name = 'GameObjectLootTemplateDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<GameObjectLootTemplateDetailRouteArgs>(
@@ -1502,9 +1503,9 @@ class GameObjectLootTemplateDetailRouteArgs {
     this.gameObjectLootTemplateKey,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i122.GameObjectLootTemplateKey? gameObjectLootTemplateKey;
+  final _i123.GameObjectLootTemplateKey? gameObjectLootTemplateKey;
 
   @override
   String toString() {
@@ -1525,13 +1526,13 @@ class GameObjectLootTemplateDetailRouteArgs {
 
 /// generated route for
 /// [_i35.GameObjectLootTemplateListPage]
-class GameObjectLootTemplateListRoute extends _i113.PageRouteInfo<void> {
-  const GameObjectLootTemplateListRoute({List<_i113.PageRouteInfo>? children})
+class GameObjectLootTemplateListRoute extends _i114.PageRouteInfo<void> {
+  const GameObjectLootTemplateListRoute({List<_i114.PageRouteInfo>? children})
     : super(GameObjectLootTemplateListRoute.name, initialChildren: children);
 
   static const String name = 'GameObjectLootTemplateListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i35.GameObjectLootTemplateListPage();
@@ -1542,11 +1543,11 @@ class GameObjectLootTemplateListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i36.GameObjectTemplateDetailPage]
 class GameObjectTemplateDetailRoute
-    extends _i113.PageRouteInfo<GameObjectTemplateDetailRouteArgs> {
+    extends _i114.PageRouteInfo<GameObjectTemplateDetailRouteArgs> {
   GameObjectTemplateDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? gameObjectTemplateKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          GameObjectTemplateDetailRoute.name,
          args: GameObjectTemplateDetailRouteArgs(
@@ -1558,7 +1559,7 @@ class GameObjectTemplateDetailRoute
 
   static const String name = 'GameObjectTemplateDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<GameObjectTemplateDetailRouteArgs>(
@@ -1578,7 +1579,7 @@ class GameObjectTemplateDetailRouteArgs {
     this.gameObjectTemplateKey,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? gameObjectTemplateKey;
 
@@ -1601,13 +1602,13 @@ class GameObjectTemplateDetailRouteArgs {
 
 /// generated route for
 /// [_i37.GameObjectTemplateListPage]
-class GameObjectTemplateListRoute extends _i113.PageRouteInfo<void> {
-  const GameObjectTemplateListRoute({List<_i113.PageRouteInfo>? children})
+class GameObjectTemplateListRoute extends _i114.PageRouteInfo<void> {
+  const GameObjectTemplateListRoute({List<_i114.PageRouteInfo>? children})
     : super(GameObjectTemplateListRoute.name, initialChildren: children);
 
   static const String name = 'GameObjectTemplateListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i37.GameObjectTemplateListPage();
@@ -1617,11 +1618,11 @@ class GameObjectTemplateListRoute extends _i113.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i38.GameTeleDetailPage]
-class GameTeleDetailRoute extends _i113.PageRouteInfo<GameTeleDetailRouteArgs> {
+class GameTeleDetailRoute extends _i114.PageRouteInfo<GameTeleDetailRouteArgs> {
   GameTeleDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? gameTeleKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          GameTeleDetailRoute.name,
          args: GameTeleDetailRouteArgs(key: key, gameTeleKey: gameTeleKey),
@@ -1630,7 +1631,7 @@ class GameTeleDetailRoute extends _i113.PageRouteInfo<GameTeleDetailRouteArgs> {
 
   static const String name = 'GameTeleDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<GameTeleDetailRouteArgs>(
@@ -1647,7 +1648,7 @@ class GameTeleDetailRoute extends _i113.PageRouteInfo<GameTeleDetailRouteArgs> {
 class GameTeleDetailRouteArgs {
   const GameTeleDetailRouteArgs({this.key, this.gameTeleKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? gameTeleKey;
 
@@ -1669,13 +1670,13 @@ class GameTeleDetailRouteArgs {
 
 /// generated route for
 /// [_i39.GameTeleListPage]
-class GameTeleListRoute extends _i113.PageRouteInfo<void> {
-  const GameTeleListRoute({List<_i113.PageRouteInfo>? children})
+class GameTeleListRoute extends _i114.PageRouteInfo<void> {
+  const GameTeleListRoute({List<_i114.PageRouteInfo>? children})
     : super(GameTeleListRoute.name, initialChildren: children);
 
   static const String name = 'GameTeleListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i39.GameTeleListPage();
@@ -1686,11 +1687,11 @@ class GameTeleListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i40.GemPropertyDetailPage]
 class GemPropertyDetailRoute
-    extends _i113.PageRouteInfo<GemPropertyDetailRouteArgs> {
+    extends _i114.PageRouteInfo<GemPropertyDetailRouteArgs> {
   GemPropertyDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? gemPropertyKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          GemPropertyDetailRoute.name,
          args: GemPropertyDetailRouteArgs(
@@ -1702,7 +1703,7 @@ class GemPropertyDetailRoute
 
   static const String name = 'GemPropertyDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<GemPropertyDetailRouteArgs>(
@@ -1719,7 +1720,7 @@ class GemPropertyDetailRoute
 class GemPropertyDetailRouteArgs {
   const GemPropertyDetailRouteArgs({this.key, this.gemPropertyKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? gemPropertyKey;
 
@@ -1741,13 +1742,13 @@ class GemPropertyDetailRouteArgs {
 
 /// generated route for
 /// [_i41.GemPropertyListPage]
-class GemPropertyListRoute extends _i113.PageRouteInfo<void> {
-  const GemPropertyListRoute({List<_i113.PageRouteInfo>? children})
+class GemPropertyListRoute extends _i114.PageRouteInfo<void> {
+  const GemPropertyListRoute({List<_i114.PageRouteInfo>? children})
     : super(GemPropertyListRoute.name, initialChildren: children);
 
   static const String name = 'GemPropertyListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i41.GemPropertyListPage();
@@ -1758,11 +1759,11 @@ class GemPropertyListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i42.GlyphPropertyDetailPage]
 class GlyphPropertyDetailRoute
-    extends _i113.PageRouteInfo<GlyphPropertyDetailRouteArgs> {
+    extends _i114.PageRouteInfo<GlyphPropertyDetailRouteArgs> {
   GlyphPropertyDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? glyphPropertyKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          GlyphPropertyDetailRoute.name,
          args: GlyphPropertyDetailRouteArgs(
@@ -1774,7 +1775,7 @@ class GlyphPropertyDetailRoute
 
   static const String name = 'GlyphPropertyDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<GlyphPropertyDetailRouteArgs>(
@@ -1791,7 +1792,7 @@ class GlyphPropertyDetailRoute
 class GlyphPropertyDetailRouteArgs {
   const GlyphPropertyDetailRouteArgs({this.key, this.glyphPropertyKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? glyphPropertyKey;
 
@@ -1813,13 +1814,13 @@ class GlyphPropertyDetailRouteArgs {
 
 /// generated route for
 /// [_i43.GlyphPropertyListPage]
-class GlyphPropertyListRoute extends _i113.PageRouteInfo<void> {
-  const GlyphPropertyListRoute({List<_i113.PageRouteInfo>? children})
+class GlyphPropertyListRoute extends _i114.PageRouteInfo<void> {
+  const GlyphPropertyListRoute({List<_i114.PageRouteInfo>? children})
     : super(GlyphPropertyListRoute.name, initialChildren: children);
 
   static const String name = 'GlyphPropertyListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i43.GlyphPropertyListPage();
@@ -1830,11 +1831,11 @@ class GlyphPropertyListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i44.GossipMenuDetailPage]
 class GossipMenuDetailRoute
-    extends _i113.PageRouteInfo<GossipMenuDetailRouteArgs> {
+    extends _i114.PageRouteInfo<GossipMenuDetailRouteArgs> {
   GossipMenuDetailRoute({
-    _i114.Key? key,
-    _i123.GossipMenuKey? gossipMenuKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i124.GossipMenuKey? gossipMenuKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          GossipMenuDetailRoute.name,
          args: GossipMenuDetailRouteArgs(
@@ -1846,7 +1847,7 @@ class GossipMenuDetailRoute
 
   static const String name = 'GossipMenuDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<GossipMenuDetailRouteArgs>(
@@ -1863,9 +1864,9 @@ class GossipMenuDetailRoute
 class GossipMenuDetailRouteArgs {
   const GossipMenuDetailRouteArgs({this.key, this.gossipMenuKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i123.GossipMenuKey? gossipMenuKey;
+  final _i124.GossipMenuKey? gossipMenuKey;
 
   @override
   String toString() {
@@ -1885,13 +1886,13 @@ class GossipMenuDetailRouteArgs {
 
 /// generated route for
 /// [_i45.GossipMenuListPage]
-class GossipMenuListRoute extends _i113.PageRouteInfo<void> {
-  const GossipMenuListRoute({List<_i113.PageRouteInfo>? children})
+class GossipMenuListRoute extends _i114.PageRouteInfo<void> {
+  const GossipMenuListRoute({List<_i114.PageRouteInfo>? children})
     : super(GossipMenuListRoute.name, initialChildren: children);
 
   static const String name = 'GossipMenuListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i45.GossipMenuListPage();
@@ -1902,11 +1903,11 @@ class GossipMenuListRoute extends _i113.PageRouteInfo<void> {
 /// generated route for
 /// [_i46.GossipMenuOptionDetailPage]
 class GossipMenuOptionDetailRoute
-    extends _i113.PageRouteInfo<GossipMenuOptionDetailRouteArgs> {
+    extends _i114.PageRouteInfo<GossipMenuOptionDetailRouteArgs> {
   GossipMenuOptionDetailRoute({
-    _i114.Key? key,
-    _i124.GossipMenuOptionKey? gossipMenuOptionKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i125.GossipMenuOptionKey? gossipMenuOptionKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          GossipMenuOptionDetailRoute.name,
          args: GossipMenuOptionDetailRouteArgs(
@@ -1918,7 +1919,7 @@ class GossipMenuOptionDetailRoute
 
   static const String name = 'GossipMenuOptionDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<GossipMenuOptionDetailRouteArgs>(
@@ -1935,9 +1936,9 @@ class GossipMenuOptionDetailRoute
 class GossipMenuOptionDetailRouteArgs {
   const GossipMenuOptionDetailRouteArgs({this.key, this.gossipMenuOptionKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i124.GossipMenuOptionKey? gossipMenuOptionKey;
+  final _i125.GossipMenuOptionKey? gossipMenuOptionKey;
 
   @override
   String toString() {
@@ -1957,13 +1958,13 @@ class GossipMenuOptionDetailRouteArgs {
 
 /// generated route for
 /// [_i47.GossipMenuOptionListPage]
-class GossipMenuOptionListRoute extends _i113.PageRouteInfo<void> {
-  const GossipMenuOptionListRoute({List<_i113.PageRouteInfo>? children})
+class GossipMenuOptionListRoute extends _i114.PageRouteInfo<void> {
+  const GossipMenuOptionListRoute({List<_i114.PageRouteInfo>? children})
     : super(GossipMenuOptionListRoute.name, initialChildren: children);
 
   static const String name = 'GossipMenuOptionListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i47.GossipMenuOptionListPage();
@@ -1973,11 +1974,11 @@ class GossipMenuOptionListRoute extends _i113.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i48.HolidayDetailPage]
-class HolidayDetailRoute extends _i113.PageRouteInfo<HolidayDetailRouteArgs> {
+class HolidayDetailRoute extends _i114.PageRouteInfo<HolidayDetailRouteArgs> {
   HolidayDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? holidayKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          HolidayDetailRoute.name,
          args: HolidayDetailRouteArgs(key: key, holidayKey: holidayKey),
@@ -1986,7 +1987,7 @@ class HolidayDetailRoute extends _i113.PageRouteInfo<HolidayDetailRouteArgs> {
 
   static const String name = 'HolidayDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<HolidayDetailRouteArgs>(
@@ -2000,7 +2001,7 @@ class HolidayDetailRoute extends _i113.PageRouteInfo<HolidayDetailRouteArgs> {
 class HolidayDetailRouteArgs {
   const HolidayDetailRouteArgs({this.key, this.holidayKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? holidayKey;
 
@@ -2022,13 +2023,13 @@ class HolidayDetailRouteArgs {
 
 /// generated route for
 /// [_i49.HolidayListPage]
-class HolidayListRoute extends _i113.PageRouteInfo<void> {
-  const HolidayListRoute({List<_i113.PageRouteInfo>? children})
+class HolidayListRoute extends _i114.PageRouteInfo<void> {
+  const HolidayListRoute({List<_i114.PageRouteInfo>? children})
     : super(HolidayListRoute.name, initialChildren: children);
 
   static const String name = 'HolidayListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       return const _i49.HolidayListPage();
@@ -2037,13 +2038,29 @@ class HolidayListRoute extends _i113.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i50.ItemDisplayInfoDetailPage]
+/// [_i50.IntegrityCheckPage]
+class IntegrityCheckRoute extends _i114.PageRouteInfo<void> {
+  const IntegrityCheckRoute({List<_i114.PageRouteInfo>? children})
+    : super(IntegrityCheckRoute.name, initialChildren: children);
+
+  static const String name = 'IntegrityCheckRoute';
+
+  static _i114.PageInfo page = _i114.PageInfo(
+    name,
+    builder: (data) {
+      return const _i50.IntegrityCheckPage();
+    },
+  );
+}
+
+/// generated route for
+/// [_i51.ItemDisplayInfoDetailPage]
 class ItemDisplayInfoDetailRoute
-    extends _i113.PageRouteInfo<ItemDisplayInfoDetailRouteArgs> {
+    extends _i114.PageRouteInfo<ItemDisplayInfoDetailRouteArgs> {
   ItemDisplayInfoDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? itemDisplayInfoKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          ItemDisplayInfoDetailRoute.name,
          args: ItemDisplayInfoDetailRouteArgs(
@@ -2055,13 +2072,13 @@ class ItemDisplayInfoDetailRoute
 
   static const String name = 'ItemDisplayInfoDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ItemDisplayInfoDetailRouteArgs>(
         orElse: () => const ItemDisplayInfoDetailRouteArgs(),
       );
-      return _i50.ItemDisplayInfoDetailPage(
+      return _i51.ItemDisplayInfoDetailPage(
         key: args.key,
         itemDisplayInfoKey: args.itemDisplayInfoKey,
       );
@@ -2072,7 +2089,7 @@ class ItemDisplayInfoDetailRoute
 class ItemDisplayInfoDetailRouteArgs {
   const ItemDisplayInfoDetailRouteArgs({this.key, this.itemDisplayInfoKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? itemDisplayInfoKey;
 
@@ -2093,29 +2110,29 @@ class ItemDisplayInfoDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i51.ItemDisplayInfoListPage]
-class ItemDisplayInfoListRoute extends _i113.PageRouteInfo<void> {
-  const ItemDisplayInfoListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i52.ItemDisplayInfoListPage]
+class ItemDisplayInfoListRoute extends _i114.PageRouteInfo<void> {
+  const ItemDisplayInfoListRoute({List<_i114.PageRouteInfo>? children})
     : super(ItemDisplayInfoListRoute.name, initialChildren: children);
 
   static const String name = 'ItemDisplayInfoListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i51.ItemDisplayInfoListPage();
+      return const _i52.ItemDisplayInfoListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i52.ItemEnchantmentTemplateDetailPage]
+/// [_i53.ItemEnchantmentTemplateDetailPage]
 class ItemEnchantmentTemplateDetailRoute
-    extends _i113.PageRouteInfo<ItemEnchantmentTemplateDetailRouteArgs> {
+    extends _i114.PageRouteInfo<ItemEnchantmentTemplateDetailRouteArgs> {
   ItemEnchantmentTemplateDetailRoute({
-    _i114.Key? key,
-    _i125.ItemEnchantmentTemplateKey? itemEnchantmentTemplateKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i126.ItemEnchantmentTemplateKey? itemEnchantmentTemplateKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          ItemEnchantmentTemplateDetailRoute.name,
          args: ItemEnchantmentTemplateDetailRouteArgs(
@@ -2127,13 +2144,13 @@ class ItemEnchantmentTemplateDetailRoute
 
   static const String name = 'ItemEnchantmentTemplateDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ItemEnchantmentTemplateDetailRouteArgs>(
         orElse: () => const ItemEnchantmentTemplateDetailRouteArgs(),
       );
-      return _i52.ItemEnchantmentTemplateDetailPage(
+      return _i53.ItemEnchantmentTemplateDetailPage(
         key: args.key,
         itemEnchantmentTemplateKey: args.itemEnchantmentTemplateKey,
       );
@@ -2147,9 +2164,9 @@ class ItemEnchantmentTemplateDetailRouteArgs {
     this.itemEnchantmentTemplateKey,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i125.ItemEnchantmentTemplateKey? itemEnchantmentTemplateKey;
+  final _i126.ItemEnchantmentTemplateKey? itemEnchantmentTemplateKey;
 
   @override
   String toString() {
@@ -2169,29 +2186,29 @@ class ItemEnchantmentTemplateDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i53.ItemEnchantmentTemplateListPage]
-class ItemEnchantmentTemplateListRoute extends _i113.PageRouteInfo<void> {
-  const ItemEnchantmentTemplateListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i54.ItemEnchantmentTemplateListPage]
+class ItemEnchantmentTemplateListRoute extends _i114.PageRouteInfo<void> {
+  const ItemEnchantmentTemplateListRoute({List<_i114.PageRouteInfo>? children})
     : super(ItemEnchantmentTemplateListRoute.name, initialChildren: children);
 
   static const String name = 'ItemEnchantmentTemplateListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i53.ItemEnchantmentTemplateListPage();
+      return const _i54.ItemEnchantmentTemplateListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i54.ItemExtendedCostDetailPage]
+/// [_i55.ItemExtendedCostDetailPage]
 class ItemExtendedCostDetailRoute
-    extends _i113.PageRouteInfo<ItemExtendedCostDetailRouteArgs> {
+    extends _i114.PageRouteInfo<ItemExtendedCostDetailRouteArgs> {
   ItemExtendedCostDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? itemExtendedCostKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          ItemExtendedCostDetailRoute.name,
          args: ItemExtendedCostDetailRouteArgs(
@@ -2203,13 +2220,13 @@ class ItemExtendedCostDetailRoute
 
   static const String name = 'ItemExtendedCostDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ItemExtendedCostDetailRouteArgs>(
         orElse: () => const ItemExtendedCostDetailRouteArgs(),
       );
-      return _i54.ItemExtendedCostDetailPage(
+      return _i55.ItemExtendedCostDetailPage(
         key: args.key,
         itemExtendedCostKey: args.itemExtendedCostKey,
       );
@@ -2220,7 +2237,7 @@ class ItemExtendedCostDetailRoute
 class ItemExtendedCostDetailRouteArgs {
   const ItemExtendedCostDetailRouteArgs({this.key, this.itemExtendedCostKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? itemExtendedCostKey;
 
@@ -2241,29 +2258,29 @@ class ItemExtendedCostDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i55.ItemExtendedCostListPage]
-class ItemExtendedCostListRoute extends _i113.PageRouteInfo<void> {
-  const ItemExtendedCostListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i56.ItemExtendedCostListPage]
+class ItemExtendedCostListRoute extends _i114.PageRouteInfo<void> {
+  const ItemExtendedCostListRoute({List<_i114.PageRouteInfo>? children})
     : super(ItemExtendedCostListRoute.name, initialChildren: children);
 
   static const String name = 'ItemExtendedCostListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i55.ItemExtendedCostListPage();
+      return const _i56.ItemExtendedCostListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i56.ItemRandomPropertiesDetailPage]
+/// [_i57.ItemRandomPropertiesDetailPage]
 class ItemRandomPropertiesDetailRoute
-    extends _i113.PageRouteInfo<ItemRandomPropertiesDetailRouteArgs> {
+    extends _i114.PageRouteInfo<ItemRandomPropertiesDetailRouteArgs> {
   ItemRandomPropertiesDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? itemRandomPropertiesKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          ItemRandomPropertiesDetailRoute.name,
          args: ItemRandomPropertiesDetailRouteArgs(
@@ -2275,13 +2292,13 @@ class ItemRandomPropertiesDetailRoute
 
   static const String name = 'ItemRandomPropertiesDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ItemRandomPropertiesDetailRouteArgs>(
         orElse: () => const ItemRandomPropertiesDetailRouteArgs(),
       );
-      return _i56.ItemRandomPropertiesDetailPage(
+      return _i57.ItemRandomPropertiesDetailPage(
         key: args.key,
         itemRandomPropertiesKey: args.itemRandomPropertiesKey,
       );
@@ -2295,7 +2312,7 @@ class ItemRandomPropertiesDetailRouteArgs {
     this.itemRandomPropertiesKey,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? itemRandomPropertiesKey;
 
@@ -2317,29 +2334,29 @@ class ItemRandomPropertiesDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i57.ItemRandomPropertiesListPage]
-class ItemRandomPropertiesListRoute extends _i113.PageRouteInfo<void> {
-  const ItemRandomPropertiesListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i58.ItemRandomPropertiesListPage]
+class ItemRandomPropertiesListRoute extends _i114.PageRouteInfo<void> {
+  const ItemRandomPropertiesListRoute({List<_i114.PageRouteInfo>? children})
     : super(ItemRandomPropertiesListRoute.name, initialChildren: children);
 
   static const String name = 'ItemRandomPropertiesListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i57.ItemRandomPropertiesListPage();
+      return const _i58.ItemRandomPropertiesListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i58.ItemRandomSuffixDetailPage]
+/// [_i59.ItemRandomSuffixDetailPage]
 class ItemRandomSuffixDetailRoute
-    extends _i113.PageRouteInfo<ItemRandomSuffixDetailRouteArgs> {
+    extends _i114.PageRouteInfo<ItemRandomSuffixDetailRouteArgs> {
   ItemRandomSuffixDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? itemRandomSuffixKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          ItemRandomSuffixDetailRoute.name,
          args: ItemRandomSuffixDetailRouteArgs(
@@ -2351,13 +2368,13 @@ class ItemRandomSuffixDetailRoute
 
   static const String name = 'ItemRandomSuffixDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ItemRandomSuffixDetailRouteArgs>(
         orElse: () => const ItemRandomSuffixDetailRouteArgs(),
       );
-      return _i58.ItemRandomSuffixDetailPage(
+      return _i59.ItemRandomSuffixDetailPage(
         key: args.key,
         itemRandomSuffixKey: args.itemRandomSuffixKey,
       );
@@ -2368,7 +2385,7 @@ class ItemRandomSuffixDetailRoute
 class ItemRandomSuffixDetailRouteArgs {
   const ItemRandomSuffixDetailRouteArgs({this.key, this.itemRandomSuffixKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? itemRandomSuffixKey;
 
@@ -2389,28 +2406,28 @@ class ItemRandomSuffixDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i59.ItemRandomSuffixListPage]
-class ItemRandomSuffixListRoute extends _i113.PageRouteInfo<void> {
-  const ItemRandomSuffixListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i60.ItemRandomSuffixListPage]
+class ItemRandomSuffixListRoute extends _i114.PageRouteInfo<void> {
+  const ItemRandomSuffixListRoute({List<_i114.PageRouteInfo>? children})
     : super(ItemRandomSuffixListRoute.name, initialChildren: children);
 
   static const String name = 'ItemRandomSuffixListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i59.ItemRandomSuffixListPage();
+      return const _i60.ItemRandomSuffixListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i60.ItemSetDetailPage]
-class ItemSetDetailRoute extends _i113.PageRouteInfo<ItemSetDetailRouteArgs> {
+/// [_i61.ItemSetDetailPage]
+class ItemSetDetailRoute extends _i114.PageRouteInfo<ItemSetDetailRouteArgs> {
   ItemSetDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? itemSetKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          ItemSetDetailRoute.name,
          args: ItemSetDetailRouteArgs(key: key, itemSetKey: itemSetKey),
@@ -2419,13 +2436,13 @@ class ItemSetDetailRoute extends _i113.PageRouteInfo<ItemSetDetailRouteArgs> {
 
   static const String name = 'ItemSetDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ItemSetDetailRouteArgs>(
         orElse: () => const ItemSetDetailRouteArgs(),
       );
-      return _i60.ItemSetDetailPage(key: args.key, itemSetKey: args.itemSetKey);
+      return _i61.ItemSetDetailPage(key: args.key, itemSetKey: args.itemSetKey);
     },
   );
 }
@@ -2433,7 +2450,7 @@ class ItemSetDetailRoute extends _i113.PageRouteInfo<ItemSetDetailRouteArgs> {
 class ItemSetDetailRouteArgs {
   const ItemSetDetailRouteArgs({this.key, this.itemSetKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? itemSetKey;
 
@@ -2454,29 +2471,29 @@ class ItemSetDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i61.ItemSetListPage]
-class ItemSetListRoute extends _i113.PageRouteInfo<void> {
-  const ItemSetListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i62.ItemSetListPage]
+class ItemSetListRoute extends _i114.PageRouteInfo<void> {
+  const ItemSetListRoute({List<_i114.PageRouteInfo>? children})
     : super(ItemSetListRoute.name, initialChildren: children);
 
   static const String name = 'ItemSetListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i61.ItemSetListPage();
+      return const _i62.ItemSetListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i62.ItemTemplateDetailPage]
+/// [_i63.ItemTemplateDetailPage]
 class ItemTemplateDetailRoute
-    extends _i113.PageRouteInfo<ItemTemplateDetailRouteArgs> {
+    extends _i114.PageRouteInfo<ItemTemplateDetailRouteArgs> {
   ItemTemplateDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? itemTemplateKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          ItemTemplateDetailRoute.name,
          args: ItemTemplateDetailRouteArgs(
@@ -2488,13 +2505,13 @@ class ItemTemplateDetailRoute
 
   static const String name = 'ItemTemplateDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ItemTemplateDetailRouteArgs>(
         orElse: () => const ItemTemplateDetailRouteArgs(),
       );
-      return _i62.ItemTemplateDetailPage(
+      return _i63.ItemTemplateDetailPage(
         key: args.key,
         itemTemplateKey: args.itemTemplateKey,
       );
@@ -2505,7 +2522,7 @@ class ItemTemplateDetailRoute
 class ItemTemplateDetailRouteArgs {
   const ItemTemplateDetailRouteArgs({this.key, this.itemTemplateKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? itemTemplateKey;
 
@@ -2526,29 +2543,29 @@ class ItemTemplateDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i63.ItemTemplateListPage]
-class ItemTemplateListRoute extends _i113.PageRouteInfo<void> {
-  const ItemTemplateListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i64.ItemTemplateListPage]
+class ItemTemplateListRoute extends _i114.PageRouteInfo<void> {
+  const ItemTemplateListRoute({List<_i114.PageRouteInfo>? children})
     : super(ItemTemplateListRoute.name, initialChildren: children);
 
   static const String name = 'ItemTemplateListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i63.ItemTemplateListPage();
+      return const _i64.ItemTemplateListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i64.MailLootTemplateDetailPage]
+/// [_i65.MailLootTemplateDetailPage]
 class MailLootTemplateDetailRoute
-    extends _i113.PageRouteInfo<MailLootTemplateDetailRouteArgs> {
+    extends _i114.PageRouteInfo<MailLootTemplateDetailRouteArgs> {
   MailLootTemplateDetailRoute({
-    _i114.Key? key,
-    _i126.MailLootTemplateKey? mailLootTemplateKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i127.MailLootTemplateKey? mailLootTemplateKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          MailLootTemplateDetailRoute.name,
          args: MailLootTemplateDetailRouteArgs(
@@ -2560,13 +2577,13 @@ class MailLootTemplateDetailRoute
 
   static const String name = 'MailLootTemplateDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<MailLootTemplateDetailRouteArgs>(
         orElse: () => const MailLootTemplateDetailRouteArgs(),
       );
-      return _i64.MailLootTemplateDetailPage(
+      return _i65.MailLootTemplateDetailPage(
         key: args.key,
         mailLootTemplateKey: args.mailLootTemplateKey,
       );
@@ -2577,9 +2594,9 @@ class MailLootTemplateDetailRoute
 class MailLootTemplateDetailRouteArgs {
   const MailLootTemplateDetailRouteArgs({this.key, this.mailLootTemplateKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i126.MailLootTemplateKey? mailLootTemplateKey;
+  final _i127.MailLootTemplateKey? mailLootTemplateKey;
 
   @override
   String toString() {
@@ -2598,44 +2615,44 @@ class MailLootTemplateDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i65.MailLootTemplateListPage]
-class MailLootTemplateListRoute extends _i113.PageRouteInfo<void> {
-  const MailLootTemplateListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i66.MailLootTemplateListPage]
+class MailLootTemplateListRoute extends _i114.PageRouteInfo<void> {
+  const MailLootTemplateListRoute({List<_i114.PageRouteInfo>? children})
     : super(MailLootTemplateListRoute.name, initialChildren: children);
 
   static const String name = 'MailLootTemplateListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i65.MailLootTemplateListPage();
+      return const _i66.MailLootTemplateListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i66.MorePage]
-class MoreRoute extends _i113.PageRouteInfo<void> {
-  const MoreRoute({List<_i113.PageRouteInfo>? children})
+/// [_i67.MorePage]
+class MoreRoute extends _i114.PageRouteInfo<void> {
+  const MoreRoute({List<_i114.PageRouteInfo>? children})
     : super(MoreRoute.name, initialChildren: children);
 
   static const String name = 'MoreRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i66.MorePage();
+      return const _i67.MorePage();
     },
   );
 }
 
 /// generated route for
-/// [_i67.NpcTextDetailPage]
-class NpcTextDetailRoute extends _i113.PageRouteInfo<NpcTextDetailRouteArgs> {
+/// [_i68.NpcTextDetailPage]
+class NpcTextDetailRoute extends _i114.PageRouteInfo<NpcTextDetailRouteArgs> {
   NpcTextDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? npcTextKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          NpcTextDetailRoute.name,
          args: NpcTextDetailRouteArgs(key: key, npcTextKey: npcTextKey),
@@ -2644,13 +2661,13 @@ class NpcTextDetailRoute extends _i113.PageRouteInfo<NpcTextDetailRouteArgs> {
 
   static const String name = 'NpcTextDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<NpcTextDetailRouteArgs>(
         orElse: () => const NpcTextDetailRouteArgs(),
       );
-      return _i67.NpcTextDetailPage(key: args.key, npcTextKey: args.npcTextKey);
+      return _i68.NpcTextDetailPage(key: args.key, npcTextKey: args.npcTextKey);
     },
   );
 }
@@ -2658,7 +2675,7 @@ class NpcTextDetailRoute extends _i113.PageRouteInfo<NpcTextDetailRouteArgs> {
 class NpcTextDetailRouteArgs {
   const NpcTextDetailRouteArgs({this.key, this.npcTextKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? npcTextKey;
 
@@ -2679,29 +2696,29 @@ class NpcTextDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i68.NpcTextListPage]
-class NpcTextListRoute extends _i113.PageRouteInfo<void> {
-  const NpcTextListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i69.NpcTextListPage]
+class NpcTextListRoute extends _i114.PageRouteInfo<void> {
+  const NpcTextListRoute({List<_i114.PageRouteInfo>? children})
     : super(NpcTextListRoute.name, initialChildren: children);
 
   static const String name = 'NpcTextListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i68.NpcTextListPage();
+      return const _i69.NpcTextListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i69.NpcVendorDetailPage]
+/// [_i70.NpcVendorDetailPage]
 class NpcVendorDetailRoute
-    extends _i113.PageRouteInfo<NpcVendorDetailRouteArgs> {
+    extends _i114.PageRouteInfo<NpcVendorDetailRouteArgs> {
   NpcVendorDetailRoute({
-    _i114.Key? key,
-    _i127.NpcVendorKey? npcVendorKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i128.NpcVendorKey? npcVendorKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          NpcVendorDetailRoute.name,
          args: NpcVendorDetailRouteArgs(key: key, npcVendorKey: npcVendorKey),
@@ -2710,13 +2727,13 @@ class NpcVendorDetailRoute
 
   static const String name = 'NpcVendorDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<NpcVendorDetailRouteArgs>(
         orElse: () => const NpcVendorDetailRouteArgs(),
       );
-      return _i69.NpcVendorDetailPage(
+      return _i70.NpcVendorDetailPage(
         key: args.key,
         npcVendorKey: args.npcVendorKey,
       );
@@ -2727,9 +2744,9 @@ class NpcVendorDetailRoute
 class NpcVendorDetailRouteArgs {
   const NpcVendorDetailRouteArgs({this.key, this.npcVendorKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i127.NpcVendorKey? npcVendorKey;
+  final _i128.NpcVendorKey? npcVendorKey;
 
   @override
   String toString() {
@@ -2748,28 +2765,28 @@ class NpcVendorDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i70.NpcVendorListPage]
-class NpcVendorListRoute extends _i113.PageRouteInfo<void> {
-  const NpcVendorListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i71.NpcVendorListPage]
+class NpcVendorListRoute extends _i114.PageRouteInfo<void> {
+  const NpcVendorListRoute({List<_i114.PageRouteInfo>? children})
     : super(NpcVendorListRoute.name, initialChildren: children);
 
   static const String name = 'NpcVendorListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i70.NpcVendorListPage();
+      return const _i71.NpcVendorListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i71.PageTextDetailPage]
-class PageTextDetailRoute extends _i113.PageRouteInfo<PageTextDetailRouteArgs> {
+/// [_i72.PageTextDetailPage]
+class PageTextDetailRoute extends _i114.PageRouteInfo<PageTextDetailRouteArgs> {
   PageTextDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? pageTextKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          PageTextDetailRoute.name,
          args: PageTextDetailRouteArgs(key: key, pageTextKey: pageTextKey),
@@ -2778,13 +2795,13 @@ class PageTextDetailRoute extends _i113.PageRouteInfo<PageTextDetailRouteArgs> {
 
   static const String name = 'PageTextDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<PageTextDetailRouteArgs>(
         orElse: () => const PageTextDetailRouteArgs(),
       );
-      return _i71.PageTextDetailPage(
+      return _i72.PageTextDetailPage(
         key: args.key,
         pageTextKey: args.pageTextKey,
       );
@@ -2795,7 +2812,7 @@ class PageTextDetailRoute extends _i113.PageRouteInfo<PageTextDetailRouteArgs> {
 class PageTextDetailRouteArgs {
   const PageTextDetailRouteArgs({this.key, this.pageTextKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? pageTextKey;
 
@@ -2816,29 +2833,29 @@ class PageTextDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i72.PageTextListPage]
-class PageTextListRoute extends _i113.PageRouteInfo<void> {
-  const PageTextListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i73.PageTextListPage]
+class PageTextListRoute extends _i114.PageRouteInfo<void> {
+  const PageTextListRoute({List<_i114.PageRouteInfo>? children})
     : super(PageTextListRoute.name, initialChildren: children);
 
   static const String name = 'PageTextListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i72.PageTextListPage();
+      return const _i73.PageTextListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i73.PickpocketingLootTemplateDetailPage]
+/// [_i74.PickpocketingLootTemplateDetailPage]
 class PickpocketingLootTemplateDetailRoute
-    extends _i113.PageRouteInfo<PickpocketingLootTemplateDetailRouteArgs> {
+    extends _i114.PageRouteInfo<PickpocketingLootTemplateDetailRouteArgs> {
   PickpocketingLootTemplateDetailRoute({
-    _i114.Key? key,
-    _i128.PickpocketingLootTemplateKey? pickpocketingLootTemplateKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i129.PickpocketingLootTemplateKey? pickpocketingLootTemplateKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          PickpocketingLootTemplateDetailRoute.name,
          args: PickpocketingLootTemplateDetailRouteArgs(
@@ -2850,13 +2867,13 @@ class PickpocketingLootTemplateDetailRoute
 
   static const String name = 'PickpocketingLootTemplateDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<PickpocketingLootTemplateDetailRouteArgs>(
         orElse: () => const PickpocketingLootTemplateDetailRouteArgs(),
       );
-      return _i73.PickpocketingLootTemplateDetailPage(
+      return _i74.PickpocketingLootTemplateDetailPage(
         key: args.key,
         pickpocketingLootTemplateKey: args.pickpocketingLootTemplateKey,
       );
@@ -2870,9 +2887,9 @@ class PickpocketingLootTemplateDetailRouteArgs {
     this.pickpocketingLootTemplateKey,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i128.PickpocketingLootTemplateKey? pickpocketingLootTemplateKey;
+  final _i129.PickpocketingLootTemplateKey? pickpocketingLootTemplateKey;
 
   @override
   String toString() {
@@ -2892,10 +2909,10 @@ class PickpocketingLootTemplateDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i74.PickpocketingLootTemplateListPage]
-class PickpocketingLootTemplateListRoute extends _i113.PageRouteInfo<void> {
+/// [_i75.PickpocketingLootTemplateListPage]
+class PickpocketingLootTemplateListRoute extends _i114.PageRouteInfo<void> {
   const PickpocketingLootTemplateListRoute({
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          PickpocketingLootTemplateListRoute.name,
          initialChildren: children,
@@ -2903,22 +2920,22 @@ class PickpocketingLootTemplateListRoute extends _i113.PageRouteInfo<void> {
 
   static const String name = 'PickpocketingLootTemplateListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i74.PickpocketingLootTemplateListPage();
+      return const _i75.PickpocketingLootTemplateListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i75.PlayerCreateInfoDetailPage]
+/// [_i76.PlayerCreateInfoDetailPage]
 class PlayerCreateInfoDetailRoute
-    extends _i113.PageRouteInfo<PlayerCreateInfoDetailRouteArgs> {
+    extends _i114.PageRouteInfo<PlayerCreateInfoDetailRouteArgs> {
   PlayerCreateInfoDetailRoute({
-    _i114.Key? key,
-    _i129.PlayerCreateInfoKey? playerCreateInfoKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i130.PlayerCreateInfoKey? playerCreateInfoKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          PlayerCreateInfoDetailRoute.name,
          args: PlayerCreateInfoDetailRouteArgs(
@@ -2930,13 +2947,13 @@ class PlayerCreateInfoDetailRoute
 
   static const String name = 'PlayerCreateInfoDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<PlayerCreateInfoDetailRouteArgs>(
         orElse: () => const PlayerCreateInfoDetailRouteArgs(),
       );
-      return _i75.PlayerCreateInfoDetailPage(
+      return _i76.PlayerCreateInfoDetailPage(
         key: args.key,
         playerCreateInfoKey: args.playerCreateInfoKey,
       );
@@ -2947,9 +2964,9 @@ class PlayerCreateInfoDetailRoute
 class PlayerCreateInfoDetailRouteArgs {
   const PlayerCreateInfoDetailRouteArgs({this.key, this.playerCreateInfoKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i129.PlayerCreateInfoKey? playerCreateInfoKey;
+  final _i130.PlayerCreateInfoKey? playerCreateInfoKey;
 
   @override
   String toString() {
@@ -2968,29 +2985,29 @@ class PlayerCreateInfoDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i76.PlayerCreateInfoListPage]
-class PlayerCreateInfoListRoute extends _i113.PageRouteInfo<void> {
-  const PlayerCreateInfoListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i77.PlayerCreateInfoListPage]
+class PlayerCreateInfoListRoute extends _i114.PageRouteInfo<void> {
+  const PlayerCreateInfoListRoute({List<_i114.PageRouteInfo>? children})
     : super(PlayerCreateInfoListRoute.name, initialChildren: children);
 
   static const String name = 'PlayerCreateInfoListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i76.PlayerCreateInfoListPage();
+      return const _i77.PlayerCreateInfoListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i77.PoolTemplateDetailPage]
+/// [_i78.PoolTemplateDetailPage]
 class PoolTemplateDetailRoute
-    extends _i113.PageRouteInfo<PoolTemplateDetailRouteArgs> {
+    extends _i114.PageRouteInfo<PoolTemplateDetailRouteArgs> {
   PoolTemplateDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? poolTemplateKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          PoolTemplateDetailRoute.name,
          args: PoolTemplateDetailRouteArgs(
@@ -3002,13 +3019,13 @@ class PoolTemplateDetailRoute
 
   static const String name = 'PoolTemplateDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<PoolTemplateDetailRouteArgs>(
         orElse: () => const PoolTemplateDetailRouteArgs(),
       );
-      return _i77.PoolTemplateDetailPage(
+      return _i78.PoolTemplateDetailPage(
         key: args.key,
         poolTemplateKey: args.poolTemplateKey,
       );
@@ -3019,7 +3036,7 @@ class PoolTemplateDetailRoute
 class PoolTemplateDetailRouteArgs {
   const PoolTemplateDetailRouteArgs({this.key, this.poolTemplateKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? poolTemplateKey;
 
@@ -3040,29 +3057,29 @@ class PoolTemplateDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i78.PoolTemplateListPage]
-class PoolTemplateListRoute extends _i113.PageRouteInfo<void> {
-  const PoolTemplateListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i79.PoolTemplateListPage]
+class PoolTemplateListRoute extends _i114.PageRouteInfo<void> {
+  const PoolTemplateListRoute({List<_i114.PageRouteInfo>? children})
     : super(PoolTemplateListRoute.name, initialChildren: children);
 
   static const String name = 'PoolTemplateListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i78.PoolTemplateListPage();
+      return const _i79.PoolTemplateListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i79.QuestFactionRewardDetailPage]
+/// [_i80.QuestFactionRewardDetailPage]
 class QuestFactionRewardDetailRoute
-    extends _i113.PageRouteInfo<QuestFactionRewardDetailRouteArgs> {
+    extends _i114.PageRouteInfo<QuestFactionRewardDetailRouteArgs> {
   QuestFactionRewardDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? questFactionRewardKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          QuestFactionRewardDetailRoute.name,
          args: QuestFactionRewardDetailRouteArgs(
@@ -3074,13 +3091,13 @@ class QuestFactionRewardDetailRoute
 
   static const String name = 'QuestFactionRewardDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<QuestFactionRewardDetailRouteArgs>(
         orElse: () => const QuestFactionRewardDetailRouteArgs(),
       );
-      return _i79.QuestFactionRewardDetailPage(
+      return _i80.QuestFactionRewardDetailPage(
         key: args.key,
         questFactionRewardKey: args.questFactionRewardKey,
       );
@@ -3094,7 +3111,7 @@ class QuestFactionRewardDetailRouteArgs {
     this.questFactionRewardKey,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? questFactionRewardKey;
 
@@ -3116,29 +3133,29 @@ class QuestFactionRewardDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i80.QuestFactionRewardListPage]
-class QuestFactionRewardListRoute extends _i113.PageRouteInfo<void> {
-  const QuestFactionRewardListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i81.QuestFactionRewardListPage]
+class QuestFactionRewardListRoute extends _i114.PageRouteInfo<void> {
+  const QuestFactionRewardListRoute({List<_i114.PageRouteInfo>? children})
     : super(QuestFactionRewardListRoute.name, initialChildren: children);
 
   static const String name = 'QuestFactionRewardListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i80.QuestFactionRewardListPage();
+      return const _i81.QuestFactionRewardListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i81.QuestInfoDetailPage]
+/// [_i82.QuestInfoDetailPage]
 class QuestInfoDetailRoute
-    extends _i113.PageRouteInfo<QuestInfoDetailRouteArgs> {
+    extends _i114.PageRouteInfo<QuestInfoDetailRouteArgs> {
   QuestInfoDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? questInfoKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          QuestInfoDetailRoute.name,
          args: QuestInfoDetailRouteArgs(key: key, questInfoKey: questInfoKey),
@@ -3147,13 +3164,13 @@ class QuestInfoDetailRoute
 
   static const String name = 'QuestInfoDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<QuestInfoDetailRouteArgs>(
         orElse: () => const QuestInfoDetailRouteArgs(),
       );
-      return _i81.QuestInfoDetailPage(
+      return _i82.QuestInfoDetailPage(
         key: args.key,
         questInfoKey: args.questInfoKey,
       );
@@ -3164,7 +3181,7 @@ class QuestInfoDetailRoute
 class QuestInfoDetailRouteArgs {
   const QuestInfoDetailRouteArgs({this.key, this.questInfoKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? questInfoKey;
 
@@ -3185,29 +3202,29 @@ class QuestInfoDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i82.QuestInfoListPage]
-class QuestInfoListRoute extends _i113.PageRouteInfo<void> {
-  const QuestInfoListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i83.QuestInfoListPage]
+class QuestInfoListRoute extends _i114.PageRouteInfo<void> {
+  const QuestInfoListRoute({List<_i114.PageRouteInfo>? children})
     : super(QuestInfoListRoute.name, initialChildren: children);
 
   static const String name = 'QuestInfoListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i82.QuestInfoListPage();
+      return const _i83.QuestInfoListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i83.QuestSortDetailPage]
+/// [_i84.QuestSortDetailPage]
 class QuestSortDetailRoute
-    extends _i113.PageRouteInfo<QuestSortDetailRouteArgs> {
+    extends _i114.PageRouteInfo<QuestSortDetailRouteArgs> {
   QuestSortDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? questSortKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          QuestSortDetailRoute.name,
          args: QuestSortDetailRouteArgs(key: key, questSortKey: questSortKey),
@@ -3216,13 +3233,13 @@ class QuestSortDetailRoute
 
   static const String name = 'QuestSortDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<QuestSortDetailRouteArgs>(
         orElse: () => const QuestSortDetailRouteArgs(),
       );
-      return _i83.QuestSortDetailPage(
+      return _i84.QuestSortDetailPage(
         key: args.key,
         questSortKey: args.questSortKey,
       );
@@ -3233,7 +3250,7 @@ class QuestSortDetailRoute
 class QuestSortDetailRouteArgs {
   const QuestSortDetailRouteArgs({this.key, this.questSortKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? questSortKey;
 
@@ -3254,29 +3271,29 @@ class QuestSortDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i84.QuestSortListPage]
-class QuestSortListRoute extends _i113.PageRouteInfo<void> {
-  const QuestSortListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i85.QuestSortListPage]
+class QuestSortListRoute extends _i114.PageRouteInfo<void> {
+  const QuestSortListRoute({List<_i114.PageRouteInfo>? children})
     : super(QuestSortListRoute.name, initialChildren: children);
 
   static const String name = 'QuestSortListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i84.QuestSortListPage();
+      return const _i85.QuestSortListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i85.QuestTemplateDetailPage]
+/// [_i86.QuestTemplateDetailPage]
 class QuestTemplateDetailRoute
-    extends _i113.PageRouteInfo<QuestTemplateDetailRouteArgs> {
+    extends _i114.PageRouteInfo<QuestTemplateDetailRouteArgs> {
   QuestTemplateDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? questTemplateKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          QuestTemplateDetailRoute.name,
          args: QuestTemplateDetailRouteArgs(
@@ -3288,13 +3305,13 @@ class QuestTemplateDetailRoute
 
   static const String name = 'QuestTemplateDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<QuestTemplateDetailRouteArgs>(
         orElse: () => const QuestTemplateDetailRouteArgs(),
       );
-      return _i85.QuestTemplateDetailPage(
+      return _i86.QuestTemplateDetailPage(
         key: args.key,
         questTemplateKey: args.questTemplateKey,
       );
@@ -3305,7 +3322,7 @@ class QuestTemplateDetailRoute
 class QuestTemplateDetailRouteArgs {
   const QuestTemplateDetailRouteArgs({this.key, this.questTemplateKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? questTemplateKey;
 
@@ -3326,29 +3343,29 @@ class QuestTemplateDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i86.QuestTemplateListPage]
-class QuestTemplateListRoute extends _i113.PageRouteInfo<void> {
-  const QuestTemplateListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i87.QuestTemplateListPage]
+class QuestTemplateListRoute extends _i114.PageRouteInfo<void> {
+  const QuestTemplateListRoute({List<_i114.PageRouteInfo>? children})
     : super(QuestTemplateListRoute.name, initialChildren: children);
 
   static const String name = 'QuestTemplateListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i86.QuestTemplateListPage();
+      return const _i87.QuestTemplateListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i87.ReferenceLootTemplateDetailPage]
+/// [_i88.ReferenceLootTemplateDetailPage]
 class ReferenceLootTemplateDetailRoute
-    extends _i113.PageRouteInfo<ReferenceLootTemplateDetailRouteArgs> {
+    extends _i114.PageRouteInfo<ReferenceLootTemplateDetailRouteArgs> {
   ReferenceLootTemplateDetailRoute({
-    _i114.Key? key,
-    _i130.ReferenceLootTemplateKey? referenceLootTemplateKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i131.ReferenceLootTemplateKey? referenceLootTemplateKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          ReferenceLootTemplateDetailRoute.name,
          args: ReferenceLootTemplateDetailRouteArgs(
@@ -3360,13 +3377,13 @@ class ReferenceLootTemplateDetailRoute
 
   static const String name = 'ReferenceLootTemplateDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ReferenceLootTemplateDetailRouteArgs>(
         orElse: () => const ReferenceLootTemplateDetailRouteArgs(),
       );
-      return _i87.ReferenceLootTemplateDetailPage(
+      return _i88.ReferenceLootTemplateDetailPage(
         key: args.key,
         referenceLootTemplateKey: args.referenceLootTemplateKey,
       );
@@ -3380,9 +3397,9 @@ class ReferenceLootTemplateDetailRouteArgs {
     this.referenceLootTemplateKey,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i130.ReferenceLootTemplateKey? referenceLootTemplateKey;
+  final _i131.ReferenceLootTemplateKey? referenceLootTemplateKey;
 
   @override
   String toString() {
@@ -3402,45 +3419,45 @@ class ReferenceLootTemplateDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i88.ReferenceLootTemplateListPage]
-class ReferenceLootTemplateListRoute extends _i113.PageRouteInfo<void> {
-  const ReferenceLootTemplateListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i89.ReferenceLootTemplateListPage]
+class ReferenceLootTemplateListRoute extends _i114.PageRouteInfo<void> {
+  const ReferenceLootTemplateListRoute({List<_i114.PageRouteInfo>? children})
     : super(ReferenceLootTemplateListRoute.name, initialChildren: children);
 
   static const String name = 'ReferenceLootTemplateListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i88.ReferenceLootTemplateListPage();
+      return const _i89.ReferenceLootTemplateListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i89.ScaffoldPage]
-class ScaffoldRoute extends _i113.PageRouteInfo<void> {
-  const ScaffoldRoute({List<_i113.PageRouteInfo>? children})
+/// [_i90.ScaffoldPage]
+class ScaffoldRoute extends _i114.PageRouteInfo<void> {
+  const ScaffoldRoute({List<_i114.PageRouteInfo>? children})
     : super(ScaffoldRoute.name, initialChildren: children);
 
   static const String name = 'ScaffoldRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i89.ScaffoldPage();
+      return const _i90.ScaffoldPage();
     },
   );
 }
 
 /// generated route for
-/// [_i90.ScalingStatDistributionDetailPage]
+/// [_i91.ScalingStatDistributionDetailPage]
 class ScalingStatDistributionDetailRoute
-    extends _i113.PageRouteInfo<ScalingStatDistributionDetailRouteArgs> {
+    extends _i114.PageRouteInfo<ScalingStatDistributionDetailRouteArgs> {
   ScalingStatDistributionDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? scalingStatDistributionKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          ScalingStatDistributionDetailRoute.name,
          args: ScalingStatDistributionDetailRouteArgs(
@@ -3452,13 +3469,13 @@ class ScalingStatDistributionDetailRoute
 
   static const String name = 'ScalingStatDistributionDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ScalingStatDistributionDetailRouteArgs>(
         orElse: () => const ScalingStatDistributionDetailRouteArgs(),
       );
-      return _i90.ScalingStatDistributionDetailPage(
+      return _i91.ScalingStatDistributionDetailPage(
         key: args.key,
         scalingStatDistributionKey: args.scalingStatDistributionKey,
       );
@@ -3472,7 +3489,7 @@ class ScalingStatDistributionDetailRouteArgs {
     this.scalingStatDistributionKey,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? scalingStatDistributionKey;
 
@@ -3494,29 +3511,29 @@ class ScalingStatDistributionDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i91.ScalingStatDistributionListPage]
-class ScalingStatDistributionListRoute extends _i113.PageRouteInfo<void> {
-  const ScalingStatDistributionListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i92.ScalingStatDistributionListPage]
+class ScalingStatDistributionListRoute extends _i114.PageRouteInfo<void> {
+  const ScalingStatDistributionListRoute({List<_i114.PageRouteInfo>? children})
     : super(ScalingStatDistributionListRoute.name, initialChildren: children);
 
   static const String name = 'ScalingStatDistributionListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i91.ScalingStatDistributionListPage();
+      return const _i92.ScalingStatDistributionListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i92.ScalingStatValueDetailPage]
+/// [_i93.ScalingStatValueDetailPage]
 class ScalingStatValueDetailRoute
-    extends _i113.PageRouteInfo<ScalingStatValueDetailRouteArgs> {
+    extends _i114.PageRouteInfo<ScalingStatValueDetailRouteArgs> {
   ScalingStatValueDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? scalingStatValueKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          ScalingStatValueDetailRoute.name,
          args: ScalingStatValueDetailRouteArgs(
@@ -3528,13 +3545,13 @@ class ScalingStatValueDetailRoute
 
   static const String name = 'ScalingStatValueDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ScalingStatValueDetailRouteArgs>(
         orElse: () => const ScalingStatValueDetailRouteArgs(),
       );
-      return _i92.ScalingStatValueDetailPage(
+      return _i93.ScalingStatValueDetailPage(
         key: args.key,
         scalingStatValueKey: args.scalingStatValueKey,
       );
@@ -3545,7 +3562,7 @@ class ScalingStatValueDetailRoute
 class ScalingStatValueDetailRouteArgs {
   const ScalingStatValueDetailRouteArgs({this.key, this.scalingStatValueKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? scalingStatValueKey;
 
@@ -3566,28 +3583,28 @@ class ScalingStatValueDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i93.ScalingStatValueListPage]
-class ScalingStatValueListRoute extends _i113.PageRouteInfo<void> {
-  const ScalingStatValueListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i94.ScalingStatValueListPage]
+class ScalingStatValueListRoute extends _i114.PageRouteInfo<void> {
+  const ScalingStatValueListRoute({List<_i114.PageRouteInfo>? children})
     : super(ScalingStatValueListRoute.name, initialChildren: children);
 
   static const String name = 'ScalingStatValueListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i93.ScalingStatValueListPage();
+      return const _i94.ScalingStatValueListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i94.SettingPage]
-class SettingRoute extends _i113.PageRouteInfo<SettingRouteArgs> {
+/// [_i95.SettingPage]
+class SettingRoute extends _i114.PageRouteInfo<SettingRouteArgs> {
   SettingRoute({
-    _i114.Key? key,
-    _i131.SettingSection initialSection = _i131.SettingSection.appearance,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i132.SettingSection initialSection = _i132.SettingSection.appearance,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          SettingRoute.name,
          args: SettingRouteArgs(key: key, initialSection: initialSection),
@@ -3596,13 +3613,13 @@ class SettingRoute extends _i113.PageRouteInfo<SettingRouteArgs> {
 
   static const String name = 'SettingRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SettingRouteArgs>(
         orElse: () => const SettingRouteArgs(),
       );
-      return _i94.SettingPage(
+      return _i95.SettingPage(
         key: args.key,
         initialSection: args.initialSection,
       );
@@ -3613,12 +3630,12 @@ class SettingRoute extends _i113.PageRouteInfo<SettingRouteArgs> {
 class SettingRouteArgs {
   const SettingRouteArgs({
     this.key,
-    this.initialSection = _i131.SettingSection.appearance,
+    this.initialSection = _i132.SettingSection.appearance,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i131.SettingSection initialSection;
+  final _i132.SettingSection initialSection;
 
   @override
   String toString() {
@@ -3637,13 +3654,13 @@ class SettingRouteArgs {
 }
 
 /// generated route for
-/// [_i95.SkillLineDetailPage]
+/// [_i96.SkillLineDetailPage]
 class SkillLineDetailRoute
-    extends _i113.PageRouteInfo<SkillLineDetailRouteArgs> {
+    extends _i114.PageRouteInfo<SkillLineDetailRouteArgs> {
   SkillLineDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? skillLineKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          SkillLineDetailRoute.name,
          args: SkillLineDetailRouteArgs(key: key, skillLineKey: skillLineKey),
@@ -3652,13 +3669,13 @@ class SkillLineDetailRoute
 
   static const String name = 'SkillLineDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SkillLineDetailRouteArgs>(
         orElse: () => const SkillLineDetailRouteArgs(),
       );
-      return _i95.SkillLineDetailPage(
+      return _i96.SkillLineDetailPage(
         key: args.key,
         skillLineKey: args.skillLineKey,
       );
@@ -3669,7 +3686,7 @@ class SkillLineDetailRoute
 class SkillLineDetailRouteArgs {
   const SkillLineDetailRouteArgs({this.key, this.skillLineKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? skillLineKey;
 
@@ -3690,29 +3707,29 @@ class SkillLineDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i96.SkillLineListPage]
-class SkillLineListRoute extends _i113.PageRouteInfo<void> {
-  const SkillLineListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i97.SkillLineListPage]
+class SkillLineListRoute extends _i114.PageRouteInfo<void> {
+  const SkillLineListRoute({List<_i114.PageRouteInfo>? children})
     : super(SkillLineListRoute.name, initialChildren: children);
 
   static const String name = 'SkillLineListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i96.SkillLineListPage();
+      return const _i97.SkillLineListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i97.SkinningLootTemplateDetailPage]
+/// [_i98.SkinningLootTemplateDetailPage]
 class SkinningLootTemplateDetailRoute
-    extends _i113.PageRouteInfo<SkinningLootTemplateDetailRouteArgs> {
+    extends _i114.PageRouteInfo<SkinningLootTemplateDetailRouteArgs> {
   SkinningLootTemplateDetailRoute({
-    _i114.Key? key,
-    _i132.SkinningLootTemplateKey? skinningLootTemplateKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i133.SkinningLootTemplateKey? skinningLootTemplateKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          SkinningLootTemplateDetailRoute.name,
          args: SkinningLootTemplateDetailRouteArgs(
@@ -3724,13 +3741,13 @@ class SkinningLootTemplateDetailRoute
 
   static const String name = 'SkinningLootTemplateDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SkinningLootTemplateDetailRouteArgs>(
         orElse: () => const SkinningLootTemplateDetailRouteArgs(),
       );
-      return _i97.SkinningLootTemplateDetailPage(
+      return _i98.SkinningLootTemplateDetailPage(
         key: args.key,
         skinningLootTemplateKey: args.skinningLootTemplateKey,
       );
@@ -3744,9 +3761,9 @@ class SkinningLootTemplateDetailRouteArgs {
     this.skinningLootTemplateKey,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i132.SkinningLootTemplateKey? skinningLootTemplateKey;
+  final _i133.SkinningLootTemplateKey? skinningLootTemplateKey;
 
   @override
   String toString() {
@@ -3766,31 +3783,31 @@ class SkinningLootTemplateDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i98.SkinningLootTemplateListPage]
-class SkinningLootTemplateListRoute extends _i113.PageRouteInfo<void> {
-  const SkinningLootTemplateListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i99.SkinningLootTemplateListPage]
+class SkinningLootTemplateListRoute extends _i114.PageRouteInfo<void> {
+  const SkinningLootTemplateListRoute({List<_i114.PageRouteInfo>? children})
     : super(SkinningLootTemplateListRoute.name, initialChildren: children);
 
   static const String name = 'SkinningLootTemplateListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i98.SkinningLootTemplateListPage();
+      return const _i99.SkinningLootTemplateListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i99.SmartScriptDetailPage]
+/// [_i100.SmartScriptDetailPage]
 class SmartScriptDetailRoute
-    extends _i113.PageRouteInfo<SmartScriptDetailRouteArgs> {
+    extends _i114.PageRouteInfo<SmartScriptDetailRouteArgs> {
   SmartScriptDetailRoute({
-    _i114.Key? key,
-    _i133.SmartScriptKey? scriptKey,
+    _i115.Key? key,
+    _i134.SmartScriptKey? scriptKey,
     int? initialEntryOrGuid,
     int? initialSourceType,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          SmartScriptDetailRoute.name,
          args: SmartScriptDetailRouteArgs(
@@ -3804,13 +3821,13 @@ class SmartScriptDetailRoute
 
   static const String name = 'SmartScriptDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SmartScriptDetailRouteArgs>(
         orElse: () => const SmartScriptDetailRouteArgs(),
       );
-      return _i99.SmartScriptDetailPage(
+      return _i100.SmartScriptDetailPage(
         key: args.key,
         scriptKey: args.scriptKey,
         initialEntryOrGuid: args.initialEntryOrGuid,
@@ -3828,9 +3845,9 @@ class SmartScriptDetailRouteArgs {
     this.initialSourceType,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i133.SmartScriptKey? scriptKey;
+  final _i134.SmartScriptKey? scriptKey;
 
   final int? initialEntryOrGuid;
 
@@ -3860,28 +3877,28 @@ class SmartScriptDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i100.SmartScriptListPage]
-class SmartScriptListRoute extends _i113.PageRouteInfo<void> {
-  const SmartScriptListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i101.SmartScriptListPage]
+class SmartScriptListRoute extends _i114.PageRouteInfo<void> {
+  const SmartScriptListRoute({List<_i114.PageRouteInfo>? children})
     : super(SmartScriptListRoute.name, initialChildren: children);
 
   static const String name = 'SmartScriptListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i100.SmartScriptListPage();
+      return const _i101.SmartScriptListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i101.SpellDetailPage]
-class SpellDetailRoute extends _i113.PageRouteInfo<SpellDetailRouteArgs> {
+/// [_i102.SpellDetailPage]
+class SpellDetailRoute extends _i114.PageRouteInfo<SpellDetailRouteArgs> {
   SpellDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? spellKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          SpellDetailRoute.name,
          args: SpellDetailRouteArgs(key: key, spellKey: spellKey),
@@ -3890,13 +3907,13 @@ class SpellDetailRoute extends _i113.PageRouteInfo<SpellDetailRouteArgs> {
 
   static const String name = 'SpellDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SpellDetailRouteArgs>(
         orElse: () => const SpellDetailRouteArgs(),
       );
-      return _i101.SpellDetailPage(key: args.key, spellKey: args.spellKey);
+      return _i102.SpellDetailPage(key: args.key, spellKey: args.spellKey);
     },
   );
 }
@@ -3904,7 +3921,7 @@ class SpellDetailRoute extends _i113.PageRouteInfo<SpellDetailRouteArgs> {
 class SpellDetailRouteArgs {
   const SpellDetailRouteArgs({this.key, this.spellKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? spellKey;
 
@@ -3925,13 +3942,13 @@ class SpellDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i102.SpellGroupDetailPage]
+/// [_i103.SpellGroupDetailPage]
 class SpellGroupDetailRoute
-    extends _i113.PageRouteInfo<SpellGroupDetailRouteArgs> {
+    extends _i114.PageRouteInfo<SpellGroupDetailRouteArgs> {
   SpellGroupDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? spellGroupKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          SpellGroupDetailRoute.name,
          args: SpellGroupDetailRouteArgs(
@@ -3943,13 +3960,13 @@ class SpellGroupDetailRoute
 
   static const String name = 'SpellGroupDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SpellGroupDetailRouteArgs>(
         orElse: () => const SpellGroupDetailRouteArgs(),
       );
-      return _i102.SpellGroupDetailPage(
+      return _i103.SpellGroupDetailPage(
         key: args.key,
         spellGroupKey: args.spellGroupKey,
       );
@@ -3960,7 +3977,7 @@ class SpellGroupDetailRoute
 class SpellGroupDetailRouteArgs {
   const SpellGroupDetailRouteArgs({this.key, this.spellGroupKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? spellGroupKey;
 
@@ -3981,29 +3998,29 @@ class SpellGroupDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i103.SpellGroupListPage]
-class SpellGroupListRoute extends _i113.PageRouteInfo<void> {
-  const SpellGroupListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i104.SpellGroupListPage]
+class SpellGroupListRoute extends _i114.PageRouteInfo<void> {
+  const SpellGroupListRoute({List<_i114.PageRouteInfo>? children})
     : super(SpellGroupListRoute.name, initialChildren: children);
 
   static const String name = 'SpellGroupListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i103.SpellGroupListPage();
+      return const _i104.SpellGroupListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i104.SpellItemEnchantmentDetailPage]
+/// [_i105.SpellItemEnchantmentDetailPage]
 class SpellItemEnchantmentDetailRoute
-    extends _i113.PageRouteInfo<SpellItemEnchantmentDetailRouteArgs> {
+    extends _i114.PageRouteInfo<SpellItemEnchantmentDetailRouteArgs> {
   SpellItemEnchantmentDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? spellItemEnchantmentKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          SpellItemEnchantmentDetailRoute.name,
          args: SpellItemEnchantmentDetailRouteArgs(
@@ -4015,13 +4032,13 @@ class SpellItemEnchantmentDetailRoute
 
   static const String name = 'SpellItemEnchantmentDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SpellItemEnchantmentDetailRouteArgs>(
         orElse: () => const SpellItemEnchantmentDetailRouteArgs(),
       );
-      return _i104.SpellItemEnchantmentDetailPage(
+      return _i105.SpellItemEnchantmentDetailPage(
         key: args.key,
         spellItemEnchantmentKey: args.spellItemEnchantmentKey,
       );
@@ -4035,7 +4052,7 @@ class SpellItemEnchantmentDetailRouteArgs {
     this.spellItemEnchantmentKey,
   });
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? spellItemEnchantmentKey;
 
@@ -4057,44 +4074,44 @@ class SpellItemEnchantmentDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i105.SpellItemEnchantmentListPage]
-class SpellItemEnchantmentListRoute extends _i113.PageRouteInfo<void> {
-  const SpellItemEnchantmentListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i106.SpellItemEnchantmentListPage]
+class SpellItemEnchantmentListRoute extends _i114.PageRouteInfo<void> {
+  const SpellItemEnchantmentListRoute({List<_i114.PageRouteInfo>? children})
     : super(SpellItemEnchantmentListRoute.name, initialChildren: children);
 
   static const String name = 'SpellItemEnchantmentListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i105.SpellItemEnchantmentListPage();
+      return const _i106.SpellItemEnchantmentListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i106.SpellListPage]
-class SpellListRoute extends _i113.PageRouteInfo<void> {
-  const SpellListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i107.SpellListPage]
+class SpellListRoute extends _i114.PageRouteInfo<void> {
+  const SpellListRoute({List<_i114.PageRouteInfo>? children})
     : super(SpellListRoute.name, initialChildren: children);
 
   static const String name = 'SpellListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i106.SpellListPage();
+      return const _i107.SpellListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i107.TalentDetailPage]
-class TalentDetailRoute extends _i113.PageRouteInfo<TalentDetailRouteArgs> {
+/// [_i108.TalentDetailPage]
+class TalentDetailRoute extends _i114.PageRouteInfo<TalentDetailRouteArgs> {
   TalentDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? talentKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          TalentDetailRoute.name,
          args: TalentDetailRouteArgs(key: key, talentKey: talentKey),
@@ -4103,13 +4120,13 @@ class TalentDetailRoute extends _i113.PageRouteInfo<TalentDetailRouteArgs> {
 
   static const String name = 'TalentDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<TalentDetailRouteArgs>(
         orElse: () => const TalentDetailRouteArgs(),
       );
-      return _i107.TalentDetailPage(key: args.key, talentKey: args.talentKey);
+      return _i108.TalentDetailPage(key: args.key, talentKey: args.talentKey);
     },
   );
 }
@@ -4117,7 +4134,7 @@ class TalentDetailRoute extends _i113.PageRouteInfo<TalentDetailRouteArgs> {
 class TalentDetailRouteArgs {
   const TalentDetailRouteArgs({this.key, this.talentKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? talentKey;
 
@@ -4138,28 +4155,28 @@ class TalentDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i108.TalentListPage]
-class TalentListRoute extends _i113.PageRouteInfo<void> {
-  const TalentListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i109.TalentListPage]
+class TalentListRoute extends _i114.PageRouteInfo<void> {
+  const TalentListRoute({List<_i114.PageRouteInfo>? children})
     : super(TalentListRoute.name, initialChildren: children);
 
   static const String name = 'TalentListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i108.TalentListPage();
+      return const _i109.TalentListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i109.TrainerDetailPage]
-class TrainerDetailRoute extends _i113.PageRouteInfo<TrainerDetailRouteArgs> {
+/// [_i110.TrainerDetailPage]
+class TrainerDetailRoute extends _i114.PageRouteInfo<TrainerDetailRouteArgs> {
   TrainerDetailRoute({
-    _i114.Key? key,
+    _i115.Key? key,
     int? trainerKey,
-    List<_i113.PageRouteInfo>? children,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          TrainerDetailRoute.name,
          args: TrainerDetailRouteArgs(key: key, trainerKey: trainerKey),
@@ -4168,13 +4185,13 @@ class TrainerDetailRoute extends _i113.PageRouteInfo<TrainerDetailRouteArgs> {
 
   static const String name = 'TrainerDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<TrainerDetailRouteArgs>(
         orElse: () => const TrainerDetailRouteArgs(),
       );
-      return _i109.TrainerDetailPage(
+      return _i110.TrainerDetailPage(
         key: args.key,
         trainerKey: args.trainerKey,
       );
@@ -4185,7 +4202,7 @@ class TrainerDetailRoute extends _i113.PageRouteInfo<TrainerDetailRouteArgs> {
 class TrainerDetailRouteArgs {
   const TrainerDetailRouteArgs({this.key, this.trainerKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
   final int? trainerKey;
 
@@ -4206,29 +4223,29 @@ class TrainerDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i110.TrainerListPage]
-class TrainerListRoute extends _i113.PageRouteInfo<void> {
-  const TrainerListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i111.TrainerListPage]
+class TrainerListRoute extends _i114.PageRouteInfo<void> {
+  const TrainerListRoute({List<_i114.PageRouteInfo>? children})
     : super(TrainerListRoute.name, initialChildren: children);
 
   static const String name = 'TrainerListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i110.TrainerListPage();
+      return const _i111.TrainerListPage();
     },
   );
 }
 
 /// generated route for
-/// [_i111.WaypointDataDetailPage]
+/// [_i112.WaypointDataDetailPage]
 class WaypointDataDetailRoute
-    extends _i113.PageRouteInfo<WaypointDataDetailRouteArgs> {
+    extends _i114.PageRouteInfo<WaypointDataDetailRouteArgs> {
   WaypointDataDetailRoute({
-    _i114.Key? key,
-    _i134.WaypointDataPointKey? waypointDataPointKey,
-    List<_i113.PageRouteInfo>? children,
+    _i115.Key? key,
+    _i135.WaypointDataPointKey? waypointDataPointKey,
+    List<_i114.PageRouteInfo>? children,
   }) : super(
          WaypointDataDetailRoute.name,
          args: WaypointDataDetailRouteArgs(
@@ -4240,13 +4257,13 @@ class WaypointDataDetailRoute
 
   static const String name = 'WaypointDataDetailRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<WaypointDataDetailRouteArgs>(
         orElse: () => const WaypointDataDetailRouteArgs(),
       );
-      return _i111.WaypointDataDetailPage(
+      return _i112.WaypointDataDetailPage(
         key: args.key,
         waypointDataPointKey: args.waypointDataPointKey,
       );
@@ -4257,9 +4274,9 @@ class WaypointDataDetailRoute
 class WaypointDataDetailRouteArgs {
   const WaypointDataDetailRouteArgs({this.key, this.waypointDataPointKey});
 
-  final _i114.Key? key;
+  final _i115.Key? key;
 
-  final _i134.WaypointDataPointKey? waypointDataPointKey;
+  final _i135.WaypointDataPointKey? waypointDataPointKey;
 
   @override
   String toString() {
@@ -4279,17 +4296,17 @@ class WaypointDataDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i112.WaypointDataListPage]
-class WaypointDataListRoute extends _i113.PageRouteInfo<void> {
-  const WaypointDataListRoute({List<_i113.PageRouteInfo>? children})
+/// [_i113.WaypointDataListPage]
+class WaypointDataListRoute extends _i114.PageRouteInfo<void> {
+  const WaypointDataListRoute({List<_i114.PageRouteInfo>? children})
     : super(WaypointDataListRoute.name, initialChildren: children);
 
   static const String name = 'WaypointDataListRoute';
 
-  static _i113.PageInfo page = _i113.PageInfo(
+  static _i114.PageInfo page = _i114.PageInfo(
     name,
     builder: (data) {
-      return const _i112.WaypointDataListPage();
+      return const _i113.WaypointDataListPage();
     },
   );
 }

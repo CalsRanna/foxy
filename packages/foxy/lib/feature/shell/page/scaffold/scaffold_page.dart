@@ -404,7 +404,11 @@ class _ScaffoldPageState extends State<ScaffoldPage>
         (feature) => RouterMenu.values.byName(feature.routerMenu),
       ),
     );
-    final bottomSet = const {RouterMenu.agent, RouterMenu.setting};
+    final bottomSet = const {
+      RouterMenu.integrityCheck,
+      RouterMenu.agent,
+      RouterMenu.setting,
+    };
     final topMenus = menus.where((m) => !bottomSet.contains(m)).toList();
     final bottomMenus = menus.where(bottomSet.contains).toList();
     _scheduleSidebarMeasure();
@@ -450,6 +454,13 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     );
 
     final bottomWidgets = <Widget>[
+      if (bottomMenus.contains(RouterMenu.integrityCheck))
+        _buildLeftBarTile(
+          RouterMenu.integrityCheck,
+          showText,
+          activeMenu,
+          featureLabels,
+        ),
       if (bottomMenus.contains(RouterMenu.agent))
         _buildLeftBarTile(
           RouterMenu.agent,
