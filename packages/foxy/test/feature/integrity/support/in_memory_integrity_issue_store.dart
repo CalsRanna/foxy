@@ -20,9 +20,6 @@ final class InMemoryIntegrityIssueStore implements IntegrityIssueStore {
 
   String? latestScanId;
 
-  List<IntegrityIssue> issuesFor(String scanId) =>
-      List.unmodifiable(issuesByScan[scanId] ?? const <IntegrityIssue>[]);
-
   @override
   Future<void> deleteScan(String scanId) async {
     deletedScans.add(scanId);
@@ -43,6 +40,9 @@ final class InMemoryIntegrityIssueStore implements IntegrityIssueStore {
     if (issues.isEmpty) return;
     (issuesByScan[scanId] ??= <IntegrityIssue>[]).addAll(issues);
   }
+
+  List<IntegrityIssue> issuesFor(String scanId) =>
+      List.unmodifiable(issuesByScan[scanId] ?? const <IntegrityIssue>[]);
 
   @override
   Future<IntegrityReport?> loadLatestReport() async {

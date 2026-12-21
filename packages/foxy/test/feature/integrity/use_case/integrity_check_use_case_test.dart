@@ -214,11 +214,10 @@ void main() {
       expect(report.errorCount, batch + 210);
       expect(store.issuesFor(report.scanId), hasLength(batch + 210));
 
-      final page2 = await _useCase(db, store: store).queryPage(
-        scanId: report.scanId,
-        page: 2,
-        pageSize: 50,
-      );
+      final page2 = await _useCase(
+        db,
+        store: store,
+      ).queryPage(scanId: report.scanId, page: 2, pageSize: 50);
       expect(page2.totalCount, batch + 210);
       expect(page2.page, 2);
       expect(page2.items, hasLength(50));
@@ -408,9 +407,8 @@ void main() {
     final sql = db
         .dataCalls()
         .firstWhere(
-          (call) => call.sql.contains(
-            'LIMIT ${IntegrityCheckUseCase.scanBatchSize}',
-          ),
+          (call) =>
+              call.sql.contains('LIMIT ${IntegrityCheckUseCase.scanBatchSize}'),
         )
         .sql;
     expect(sql, contains('dbc_item'));
@@ -546,67 +544,63 @@ void main() {
         rules: const [IntegrityRuleId.worldDbcReferenceMissing],
       ).execute();
 
-      expect(
-        report.skippedDbcTables.map((table) => table.fileName),
-        ['Spell.dbc'],
-      );
+      expect(report.skippedDbcTables.map((table) => table.fileName), [
+        'Spell.dbc',
+      ]);
       expect(db.dataCalls(), isEmpty);
     },
   );
 
-  test(
-    'stops early when cancelled, deletes partial rows, and preserves prior scan',
-    () async {
-      final db = _FakeDb(
-        _allTables(),
-        handler: (sql, params, db) {
-          if (sql.contains("FROM `creature_loot_template` t") &&
-              sql.contains('t.`Reference` = 0')) {
-            return [
-              {'Entry': 409, 'Item': 4828, 'Reference': 0},
-            ];
-          }
-          return const [];
-        },
-      );
-      final store = InMemoryIntegrityIssueStore();
-      const existing = IntegrityReport(
-        scanId: 'previous-scan',
-        ruleResults: [
-          IntegrityRuleResult(
-            rule: IntegrityRuleId.lootItemMissing,
-            totalCount: 1,
-          ),
-        ],
-        skippedDbcTables: [],
-        scannedTableCount: 1,
-        scannedRuleCount: 1,
-      );
-      await store.storeReport(existing);
+  test('stops early when cancelled, deletes partial rows, and preserves prior scan', () async {
+    final db = _FakeDb(
+      _allTables(),
+      handler: (sql, params, db) {
+        if (sql.contains("FROM `creature_loot_template` t") &&
+            sql.contains('t.`Reference` = 0')) {
+          return [
+            {'Entry': 409, 'Item': 4828, 'Reference': 0},
+          ];
+        }
+        return const [];
+      },
+    );
+    final store = InMemoryIntegrityIssueStore();
+    const existing = IntegrityReport(
+      scanId: 'previous-scan',
+      ruleResults: [
+        IntegrityRuleResult(
+          rule: IntegrityRuleId.lootItemMissing,
+          totalCount: 1,
+        ),
+      ],
+      skippedDbcTables: [],
+      scannedTableCount: 1,
+      scannedRuleCount: 1,
+    );
+    await store.storeReport(existing);
 
-      final token = IntegrityCancelToken();
-      final report =
-          await _useCase(
-            db,
-            store: store,
-            scanIdGenerator: () => 'cancelled-scan',
-          ).execute(
-            cancelToken: token,
-            onProgress: (progress) {
-              if (progress.completedRules >= 1) token.cancel();
-            },
-          );
+    final token = IntegrityCancelToken();
+    final report =
+        await _useCase(
+          db,
+          store: store,
+          scanIdGenerator: () => 'cancelled-scan',
+        ).execute(
+          cancelToken: token,
+          onProgress: (progress) {
+            if (progress.completedRules >= 1) token.cancel();
+          },
+        );
 
-      expect(report.cancelled, isTrue);
-      expect(report.scanId, isEmpty);
-      expect(report.scannedRuleCount, lessThan(IntegrityRuleId.values.length));
-      expect(report.scannedRuleCount, 1);
-      expect(report.ruleResults, hasLength(1));
-      expect(store.deletedScans, contains('cancelled-scan'));
-      expect(store.issuesFor('cancelled-scan'), isEmpty);
-      expect((await store.loadLatestReport())?.scanId, 'previous-scan');
-    },
-  );
+    expect(report.cancelled, isTrue);
+    expect(report.scanId, isEmpty);
+    expect(report.scannedRuleCount, lessThan(IntegrityRuleId.values.length));
+    expect(report.scannedRuleCount, 1);
+    expect(report.ruleResults, hasLength(1));
+    expect(store.deletedScans, contains('cancelled-scan'));
+    expect(store.issuesFor('cancelled-scan'), isEmpty);
+    expect((await store.loadLatestReport())?.scanId, 'previous-scan');
+  });
 
   test('supports dense composite keys in keyValues for routing', () async {
     final db = _FakeDb(
@@ -648,7 +642,12 @@ void main() {
           if (sql.contains("FROM `skinning_loot_template` t") &&
               sql.contains('GROUP BY')) {
             return [
-              {'Entry': 745, 'GroupId': 1, 'Item': 4234, 'total_chance': 100.002},
+              {
+                'Entry': 745,
+                'GroupId': 1,
+                'Item': 4234,
+                'total_chance': 100.002,
+              },
               {
                 'Entry': 746,
                 'GroupId': 2,

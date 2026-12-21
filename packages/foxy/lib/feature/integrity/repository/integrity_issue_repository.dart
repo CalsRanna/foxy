@@ -4,31 +4,6 @@ import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:laconic/laconic.dart';
 
-/// Persistence and database-backed pagination for integrity check reports and
-/// findings.
-abstract interface class IntegrityIssueStore {
-  Future<void> deleteScan(String scanId);
-
-  Future<void> insertBatch({
-    required String scanId,
-    required List<IntegrityIssue> issues,
-  });
-
-  Future<IntegrityReport?> loadLatestReport();
-
-  Future<void> purgeOtherScans({required String keepScanId});
-
-  Future<IntegrityIssuePage> queryPage({
-    required String scanId,
-    IntegritySeverity? severity,
-    String query = '',
-    required int page,
-    required int pageSize,
-  });
-
-  Future<void> storeReport(IntegrityReport report);
-}
-
 /// MySQL-backed [IntegrityIssueStore] reading and writing
 /// `foxy.integrity_scans` and `foxy.integrity_issues`.
 class IntegrityIssueRepository implements IntegrityIssueStore {
@@ -337,4 +312,29 @@ class IntegrityIssueRepository implements IntegrityIssueStore {
       for (final entry in row.entries) entry.key.toLowerCase(): entry.value,
     };
   }
+}
+
+/// Persistence and database-backed pagination for integrity check reports and
+/// findings.
+abstract interface class IntegrityIssueStore {
+  Future<void> deleteScan(String scanId);
+
+  Future<void> insertBatch({
+    required String scanId,
+    required List<IntegrityIssue> issues,
+  });
+
+  Future<IntegrityReport?> loadLatestReport();
+
+  Future<void> purgeOtherScans({required String keepScanId});
+
+  Future<IntegrityIssuePage> queryPage({
+    required String scanId,
+    IntegritySeverity? severity,
+    String query = '',
+    required int page,
+    required int pageSize,
+  });
+
+  Future<void> storeReport(IntegrityReport report);
 }

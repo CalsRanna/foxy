@@ -389,22 +389,6 @@ final class _IntegrityScan {
     );
   }
 
-  Future<void> _cleanupScan() async {
-    _pendingIssues.clear();
-    try {
-      await useCase._issueStore.deleteScan(scanId);
-    } catch (_) {}
-  }
-
-  Future<void> _flushIssues() async {
-    if (_pendingIssues.isEmpty) return;
-    if (_cancelled) throw const _IntegrityCancelled();
-    final batch = List<IntegrityIssue>.of(_pendingIssues);
-    _pendingIssues.clear();
-    await useCase._issueStore.insertBatch(scanId: scanId, issues: batch);
-    if (_cancelled) throw const _IntegrityCancelled();
-  }
-
   Future<void> _checkEventPrerequisiteCycles() async {
     const table = 'game_event_prerequisite';
     final tableSql = _tables[table];
@@ -695,20 +679,19 @@ final class _IntegrityScan {
     }
   }
 
+  Future<void> _cleanupScan() async {
+    _pendingIssues.clear();
+    try {
+      await useCase._issueStore.deleteScan(scanId);
+    } catch (_) {}
+  }
+
   String? _col(String table, String column) =>
       _columns[table]?[column.toLowerCase()];
 
   String _dbcFileName(String normalizedTable) {
     final definition = DbcDefinitions.byTable[_bareName(normalizedTable)];
     return definition?.fileName ?? normalizedTable;
-  }
-
-  /// Returns the AzerothCore world-database override table name (`<name>_dbc`)
-  /// corresponding to a `foxy.dbc_*` table, or `null` when unknown.
-  String? _worldDbcOverrideTable(String normalizedTable) {
-    final definition = DbcDefinitions.byTable[_bareName(normalizedTable)];
-    if (definition == null) return null;
-    return '${definition.schema.name.toLowerCase()}_dbc';
   }
 
   // ---------------------------------------------------------------------------
@@ -751,28 +734,6 @@ final class _IntegrityScan {
     return all;
   }
 
-  /// Streams every page produced by [selectSql] + [orderBy] to [onBatch] so
-  /// large result sets never have to live in memory all at once.
-  Future<void> _forEachPage(
-    String selectSql,
-    String orderBy,
-    List<Object?> params,
-    Future<void> Function(List<Map<String, Object?>> rows) onBatch,
-  ) async {
-    const batch = IntegrityCheckUseCase.scanBatchSize;
-    var offset = 0;
-    while (true) {
-      final rows = await _query(
-        '$selectSql $orderBy LIMIT $batch OFFSET $offset',
-        params,
-      );
-      if (rows.isEmpty) break;
-      await onBatch(rows);
-      if (rows.length < batch) break;
-      offset += batch;
-    }
-  }
-
   // ---------------------------------------------------------------------------
   // Cycle detection
   // ---------------------------------------------------------------------------
@@ -800,6 +761,37 @@ final class _IntegrityScan {
       if (found) cycleNodes.add(start);
     }
     return cycleNodes.toList()..sort();
+  }
+
+  Future<void> _flushIssues() async {
+    if (_pendingIssues.isEmpty) return;
+    if (_cancelled) throw const _IntegrityCancelled();
+    final batch = List<IntegrityIssue>.of(_pendingIssues);
+    _pendingIssues.clear();
+    await useCase._issueStore.insertBatch(scanId: scanId, issues: batch);
+    if (_cancelled) throw const _IntegrityCancelled();
+  }
+
+  /// Streams every page produced by [selectSql] + [orderBy] to [onBatch] so
+  /// large result sets never have to live in memory all at once.
+  Future<void> _forEachPage(
+    String selectSql,
+    String orderBy,
+    List<Object?> params,
+    Future<void> Function(List<Map<String, Object?>> rows) onBatch,
+  ) async {
+    const batch = IntegrityCheckUseCase.scanBatchSize;
+    var offset = 0;
+    while (true) {
+      final rows = await _query(
+        '$selectSql $orderBy LIMIT $batch OFFSET $offset',
+        params,
+      );
+      if (rows.isEmpty) break;
+      await onBatch(rows);
+      if (rows.length < batch) break;
+      offset += batch;
+    }
   }
 
   String _formatRecordKey(
@@ -1097,8 +1089,8 @@ final class _IntegrityScan {
       final totalAlias = 'total_chance';
       await _forEachPage(
         'SELECT ${selectParts.join(', ')}, '
-        'SUM(t.${_q(chanceCol)}) AS $totalAlias '
-        '$whereSql',
+            'SUM(t.${_q(chanceCol)}) AS $totalAlias '
+            '$whereSql',
         'ORDER BY t.${_q(entryCol)}, t.${_q(groupCol)}',
         const [],
         (rows) async {
@@ -1344,6 +1336,14 @@ final class _IntegrityScan {
     final definition = DbcDefinitions.byTable[_bareName(table)];
     if (definition != null) return definition.fileName;
     return table;
+  }
+
+  /// Returns the AzerothCore world-database override table name (`<name>_dbc`)
+  /// corresponding to a `foxy.dbc_*` table, or `null` when unknown.
+  String? _worldDbcOverrideTable(String normalizedTable) {
+    final definition = DbcDefinitions.byTable[_bareName(normalizedTable)];
+    if (definition == null) return null;
+    return '${definition.schema.name.toLowerCase()}_dbc';
   }
 
   static int? _asInt(Object? value) => switch (value) {
