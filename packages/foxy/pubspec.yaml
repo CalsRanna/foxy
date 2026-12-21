@@ -30,6 +30,7 @@ dependencies:
     path: ../foxy_ui
   get_it: ^9.0.5
   gpt_markdown: ^1.4.1
+  graphs: ^2.3.2
   http: ^1.6.0
   laconic: ^5.0.1
   laconic_mysql: ^4.0.1

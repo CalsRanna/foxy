@@ -1,9 +1,12 @@
+import 'dart:isolate';
+
 import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/app/catalog/table_display_names.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/repository/integrity_issue_repository.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:graphs/graphs.dart';
 import 'package:uuid/uuid.dart';
 
 /// Executes a parameterized read-only SQL query and returns rows as maps.
@@ -24,8 +27,8 @@ final class IntegrityCheckUseCase {
   /// Number of issues buffered before flushing a batch insert to the store.
   static const writeBatchSize = 500;
 
-  /// Rows fetched per page while scanning full tables for cycles.
-  static const cycleScanBatchSize = 5000;
+  /// Bound row decoding on the UI isolate before handing off the graph.
+  static const cycleScanBatchSize = 1000;
 
   /// Upper threshold for loot group `SUM(Chance)` checks.
   ///
@@ -397,22 +400,21 @@ final class _IntegrityScan {
     final preCol = _col(table, 'prerequisite_event');
     if (eventCol == null || preCol == null) return;
 
-    final rows = await _fetchAllRows(
+    final edges = <int, Set<int>>{};
+    await _forEachCycleRow(
       'SELECT t.${_q(eventCol)} AS ${_q(eventCol)}, '
           't.${_q(preCol)} AS ${_q(preCol)} FROM $tableSql t',
       'ORDER BY t.${_q(eventCol)}, t.${_q(preCol)}',
+      (row) {
+        final event = _asInt(row[eventCol.toLowerCase()]);
+        final prerequisite = _asInt(row[preCol.toLowerCase()]);
+        if (event == null || prerequisite == null) return;
+        if (event == 0 || prerequisite == 0) return;
+        (edges[event] ??= <int>{}).add(prerequisite);
+      },
     );
     _recordScanned(table);
-    final edges = <int, Set<int>>{};
-    for (final row in rows) {
-      final lowered = _lowerRow(row);
-      final event = _asInt(lowered[eventCol.toLowerCase()]);
-      final prerequisite = _asInt(lowered[preCol.toLowerCase()]);
-      if (event == null || prerequisite == null) continue;
-      if (event == 0 || prerequisite == 0) continue;
-      (edges[event] ??= <int>{}).add(prerequisite);
-    }
-    final cycles = _findCycleEdges(edges);
+    final cycles = await _findCycleEdges(edges);
     _addCount(cycles.length);
     final keyCols = _routeKeyColumns(table);
     for (final (node, prerequisite) in cycles) {
@@ -445,22 +447,21 @@ final class _IntegrityScan {
     final childCol = _col(table, 'pool_id');
     if (motherCol == null || childCol == null) return;
 
-    final rows = await _fetchAllRows(
+    final edges = <int, Set<int>>{};
+    await _forEachCycleRow(
       'SELECT t.${_q(motherCol)} AS ${_q(motherCol)}, '
           't.${_q(childCol)} AS ${_q(childCol)} FROM $tableSql t',
       'ORDER BY t.${_q(motherCol)}, t.${_q(childCol)}',
+      (row) {
+        final mother = _asInt(row[motherCol.toLowerCase()]);
+        final child = _asInt(row[childCol.toLowerCase()]);
+        if (mother == null || child == null) return;
+        if (mother == 0 || child == 0) return;
+        (edges[mother] ??= <int>{}).add(child);
+      },
     );
     _recordScanned(table);
-    final edges = <int, Set<int>>{};
-    for (final row in rows) {
-      final lowered = _lowerRow(row);
-      final mother = _asInt(lowered[motherCol.toLowerCase()]);
-      final child = _asInt(lowered[childCol.toLowerCase()]);
-      if (mother == null || child == null) continue;
-      if (mother == 0 || child == 0) continue;
-      (edges[mother] ??= <int>{}).add(child);
-    }
-    final cycles = _findCycleEdges(edges);
+    final cycles = await _findCycleEdges(edges);
     _addCount(cycles.length);
     final keyCols = _routeKeyColumns(table);
     for (final (node, child) in cycles) {
@@ -641,26 +642,25 @@ final class _IntegrityScan {
       refCol,
       ?groupCol,
     ].map((c) => 't.${_q(c)}').join(', ');
-    final rows = await _fetchAllRows(
+    final edges = <int, Set<int>>{};
+    final samples = <(int, int), Map<String, Object?>>{};
+    await _forEachCycleRow(
       'SELECT t.${_q(entryCol)} AS ${_q(entryCol)}, '
           't.${_q(itemCol)} AS ${_q(itemCol)}, '
           't.${_q(refCol)} AS ${_q(refCol)} '
           'FROM $tableSql t WHERE t.${_q(refCol)} > 0',
       'ORDER BY $orderColumns',
+      (row) {
+        final entry = _asInt(row[entryCol.toLowerCase()]);
+        final reference = _asInt(row[refCol.toLowerCase()]);
+        if (entry == null || reference == null) return;
+        if (entry <= 0 || reference <= 0) return;
+        (edges[entry] ??= <int>{}).add(reference);
+        samples.putIfAbsent((entry, reference), () => row);
+      },
     );
     _recordScanned(table);
-    final edges = <int, Set<int>>{};
-    final samples = <(int, int), Map<String, Object?>>{};
-    for (final row in rows) {
-      final lowered = _lowerRow(row);
-      final entry = _asInt(lowered[entryCol.toLowerCase()]);
-      final reference = _asInt(lowered[refCol.toLowerCase()]);
-      if (entry == null || reference == null) continue;
-      if (entry <= 0 || reference <= 0) continue;
-      (edges[entry] ??= <int>{}).add(reference);
-      samples.putIfAbsent((entry, reference), () => lowered);
-    }
-    final cycles = _findCycleEdges(edges);
+    final cycles = await _findCycleEdges(edges);
     _addCount(cycles.length);
     for (final (entry, reference) in cycles) {
       final sample = samples[(entry, reference)]!;
@@ -712,52 +712,34 @@ final class _IntegrityScan {
     );
   }
 
-  /// Loads every row produced by [selectSql] using keyset-free paging with a
-  /// stable [orderBy] so cycle detection never misses rows beyond a cap.
-  Future<List<Map<String, Object?>>> _fetchAllRows(
-    String selectSql,
-    String orderBy,
-  ) async {
-    const batch = IntegrityCheckUseCase.cycleScanBatchSize;
-    final all = <Map<String, Object?>>[];
-    var offset = 0;
-    while (true) {
-      final rows = await _query(
-        '$selectSql $orderBy LIMIT $batch OFFSET $offset',
-        const [],
-      );
-      all.addAll(rows);
-      if (rows.length < batch) break;
-      offset += batch;
-    }
-    return all;
-  }
-
   // ---------------------------------------------------------------------------
   // Cycle detection
   // ---------------------------------------------------------------------------
 
-  /// Keeps one outgoing edge per cyclic node that actually leads back to it.
-  List<(int, int)> _findCycleEdges(Map<int, Set<int>> edges) {
-    final nodes = edges.keys.toList()..sort();
-    final cycles = <(int, int)>[];
-    nextNode:
-    for (final start in nodes) {
-      final visited = <int>{};
-      for (final target in edges[start]!) {
-        final stack = [target];
-        while (stack.isNotEmpty) {
-          final current = stack.removeLast();
-          if (current == start) {
-            cycles.add((start, target));
-            continue nextNode;
-          }
-          if (!visited.add(current)) continue;
-          final next = edges[current];
-          if (next != null) stack.addAll(next);
+  /// An edge lies on a cycle iff both ends are in the same strongly connected
+  /// component. Keep the first such edge per node in the query's stable order.
+  Future<List<(int, int)>> _findCycleEdges(Map<int, Set<int>> edges) async {
+    if (edges.isEmpty) return const [];
+    final cycles = await Isolate.run(() {
+      final components = stronglyConnectedComponents<int>(
+        edges.keys,
+        (node) => edges[node] ?? const <int>{},
+      );
+      final componentOf = <int, int>{
+        for (final (id, nodes) in components.indexed)
+          for (final node in nodes) node: id,
+      };
+      final result = <(int, int)>[];
+      for (final entry in edges.entries) {
+        for (final target in entry.value) {
+          if (componentOf[entry.key] != componentOf[target]) continue;
+          result.add((entry.key, target));
+          break;
         }
       }
-    }
+      return result;
+    });
+    if (_cancelled) throw const _IntegrityCancelled();
     return cycles;
   }
 
@@ -768,6 +750,27 @@ final class _IntegrityScan {
     _pendingIssues.clear();
     await useCase._issueStore.insertBatch(scanId: scanId, issues: batch);
     if (_cancelled) throw const _IntegrityCancelled();
+  }
+
+  /// Build the graph as pages arrive instead of retaining the full result set.
+  Future<void> _forEachCycleRow(
+    String selectSql,
+    String orderBy,
+    void Function(Map<String, Object?> row) onRow,
+  ) async {
+    const batch = IntegrityCheckUseCase.cycleScanBatchSize;
+    var offset = 0;
+    while (true) {
+      final rows = await _query(
+        '$selectSql $orderBy LIMIT $batch OFFSET $offset',
+        const [],
+      );
+      for (final row in rows) {
+        onRow(_lowerRow(row));
+      }
+      if (rows.length < batch) break;
+      offset += batch;
+    }
   }
 
   /// Streams every page produced by [selectSql] + [orderBy] to [onBatch] so

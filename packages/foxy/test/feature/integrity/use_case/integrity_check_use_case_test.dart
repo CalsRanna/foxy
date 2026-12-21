@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/app/router/route_resolver.dart';
@@ -323,10 +325,67 @@ void main() {
     expect(eventResult.totalCount, 4);
   });
 
+  test('keeps one cycle edge per node and skips bridges', () async {
+    final db = _FakeDb(
+      {
+        'pool_pool': ['mother_pool', 'pool_id'],
+      },
+      handler: (sql, params, db) => [
+        {'mother_pool': 1, 'pool_id': 2},
+        {'mother_pool': 2, 'pool_id': 3},
+        {'mother_pool': 3, 'pool_id': 2},
+        {'mother_pool': 3, 'pool_id': 4},
+        {'mother_pool': 4, 'pool_id': 2},
+        {'mother_pool': 5, 'pool_id': 1},
+        {'mother_pool': 5, 'pool_id': 5},
+      ],
+    );
+    final store = InMemoryIntegrityIssueStore();
+    final report = await _useCase(
+      db,
+      store: store,
+      rules: const [IntegrityRuleId.poolEventBroken],
+    ).execute();
+
+    expect(store.issuesFor(report.scanId).map((issue) => issue.keyValues), [
+      {'mother_pool': 2, 'pool_id': 3},
+      {'mother_pool': 3, 'pool_id': 2},
+      {'mother_pool': 4, 'pool_id': 2},
+      {'mother_pool': 5, 'pool_id': 5},
+    ]);
+  });
+
+  test('honors cancellation queued as the last cycle page arrives', () async {
+    final token = IntegrityCancelToken();
+    final db = _FakeDb(
+      {
+        'pool_pool': ['mother_pool', 'pool_id'],
+      },
+      handler: (sql, params, db) {
+        // Like a UI event, cancellation cannot run during synchronous traversal.
+        Timer.run(token.cancel);
+        return [
+          for (var i = 1; i < IntegrityCheckUseCase.cycleScanBatchSize; i++)
+            {'mother_pool': i, 'pool_id': i + 1},
+        ];
+      },
+    );
+    final store = InMemoryIntegrityIssueStore();
+    final report = await _useCase(
+      db,
+      store: store,
+      rules: const [IntegrityRuleId.poolEventBroken],
+    ).execute(cancelToken: token);
+
+    expect(report.cancelled, isTrue);
+    expect(await store.loadLatestReport(), isNull);
+  });
+
   test(
     'pages through every cycle scan row instead of truncating at a cap',
     () async {
       const batch = IntegrityCheckUseCase.cycleScanBatchSize;
+      const chainLength = 10000;
       var referencePages = 0;
       final db = _FakeDb(
         _allTables(),
@@ -339,17 +398,15 @@ void main() {
               RegExp(r'OFFSET (\d+)').firstMatch(sql)!.group(1)!,
             );
             referencePages++;
-            if (offset == 0) {
-              // A long acyclic chain filling the first batch.
-              return [
-                for (var i = 1; i <= batch; i++)
-                  {'Entry': i, 'Item': 1, 'Reference': i + 1},
-              ];
-            }
-            // Cycle deep past the first batch: batch+1 -> batch+2 -> batch+1.
+            // Only the last two nodes form a cycle.
+            final last = (offset + batch).clamp(0, chainLength + 2);
             return [
-              {'Entry': batch + 1, 'Item': 1, 'Reference': batch + 2},
-              {'Entry': batch + 2, 'Item': 1, 'Reference': batch + 1},
+              for (var i = offset + 1; i <= last; i++)
+                {
+                  'Entry': i,
+                  'Item': 1,
+                  'Reference': i == chainLength + 2 ? i - 1 : i + 1,
+                },
             ];
           }
           return const [];
@@ -362,19 +419,19 @@ void main() {
         rules: const [IntegrityRuleId.referenceLootBroken],
       ).execute();
 
-      expect(referencePages, 2);
+      expect(referencePages, (chainLength + 2) ~/ batch + 1);
       final cycles = store
           .issuesFor(report.scanId)
           .where((issue) => issue.reason.contains('循环'))
           .toList();
       expect(cycles.map((issue) => issue.keyValues['Entry']), [
-        batch + 1,
-        batch + 2,
+        chainLength + 1,
+        chainLength + 2,
       ]);
       expect(
         report.ruleResults.single.totalCount,
         2,
-        reason: 'the acyclic chain entries 1..$batch must not count as cycles',
+        reason: 'the acyclic prefix must not count as cycles',
       );
     },
   );
