@@ -135,7 +135,6 @@ void main() {
 
       vm.nameController.init('狼');
       vm.countController.init(10);
-      vm.nullableController.init(null);
       vm.enumController.init(1);
       expect(vm.hasUnsavedChanges, isFalse);
 
@@ -148,9 +147,9 @@ void main() {
       vm.nameController.controller.text = '狼';
       expect(vm.hasUnsavedChanges, isFalse);
 
-      vm.nullableController.setNull(false);
+      vm.enumController.init(2);
       expect(vm.hasUnsavedChanges, isTrue);
-      vm.nullableController.setNull(true);
+      vm.enumController.init(1);
       expect(vm.hasUnsavedChanges, isFalse);
 
       vm.countController.controller.text = '20';
@@ -530,9 +529,6 @@ class _FakeDetailViewModel with FieldControllerMixin {
 
   late final nameController = registerController(StringFieldController());
   late final countController = registerController(IntFieldController());
-  late final nullableController = registerController(
-    NullableStringFieldController(),
-  );
   late final enumController = registerController(
     EnumFieldController<int>(fallback: 0),
   );

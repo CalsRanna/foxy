@@ -63,16 +63,17 @@ void main() {
     await Database.instance.laconic.statement('delete from creature');
   });
 
-  test('GUID order and counts agree across pages, including map zero', () async {
+  test('Template and GUID filters agree across maps and pages', () async {
     final rows = List.generate(
       creatures.kPageSize + 1,
-      (i) => '(${i + 1},42,0,7,8)',
+      (i) => '(${i + 1},42,${i % 2})',
     );
+    final otherGuid = rows.length + 1;
     await Database.instance.laconic.statement(
-      'insert into creature (guid,id,map,zoneId,areaId) values '
-      '${rows.join(',')}, (100,43,0,7,8), (101,42,1,7,8), (102,42,0,6,8), (103,42,0,7,9)',
+      'insert into creature (guid,id,map) values '
+      '${rows.join(',')}, ($otherGuid,43,0)',
     );
-    const filter = CreatureFilter(id: 42, mapId: 0, zoneId: 7, areaId: 8);
+    const filter = CreatureFilter(id: 42);
     expect(await creatures.countCreatures(filter: filter), rows.length);
     final first = await creatures.getBriefCreatures(filter: filter);
     final last = await creatures.getBriefCreatures(page: 2, filter: filter);
@@ -80,11 +81,11 @@ void main() {
     expect(first.first.guid, 1);
     expect(last.single.guid, rows.length);
     expect(
-      await creatures.countCreatures(filter: const CreatureFilter(guid: 101)),
+      await creatures.countCreatures(filter: CreatureFilter(guid: otherGuid)),
       1,
     );
     expect(
-      await creatures.countCreatures(filter: filter.copyWith(guid: 101)),
+      await creatures.countCreatures(filter: filter.copyWith(guid: otherGuid)),
       0,
     );
   });

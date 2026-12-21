@@ -27,18 +27,6 @@ mixin _CreatureListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
     IntFilterFieldController(fallback: 0),
   );
 
-  late final mapIdController = registerController(
-    IntFilterFieldController(fallback: -1),
-  );
-
-  late final zoneIdController = registerController(
-    IntFilterFieldController(fallback: -1),
-  );
-
-  late final areaIdController = registerController(
-    IntFilterFieldController(fallback: -1),
-  );
-
   int _refreshToken = 0;
 
   Future<void> copy(int key) => EntityWrittenEvent.capture(() async {
@@ -95,9 +83,6 @@ mixin _CreatureListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   Future<void> reset() async {
     guidController.clear();
     idController.clear();
-    mapIdController.clear();
-    zoneIdController.clear();
-    areaIdController.clear();
     page.value = 1;
     markQueryVersion();
     await _refresh();
@@ -113,9 +98,6 @@ mixin _CreatureListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
     return CreatureFilter(
       guid: guidController.collect(),
       id: idController.collect(),
-      mapId: mapIdController.collect(),
-      zoneId: zoneIdController.collect(),
-      areaId: areaIdController.collect(),
     );
   }
 

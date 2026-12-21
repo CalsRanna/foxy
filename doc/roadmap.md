@@ -52,7 +52,7 @@ Foxy 致力于成为面向 AzerothCore（WoW 3.3.5a）的开源游戏内容开�
 
 | 版本 | 交付范围 | 验收场景与工程要求 |
 | --- | --- | --- |
-| `v1.5.2` | 生物实例 `creature`、`creature_addon`、`creature_formations`，游戏对象实例 `gameobject`、`gameobject_addon` | 可独立管理实例（针对数万行级表优化按地图/区域/模板筛选与分页性能），也可从模板的「刷新实例」标签进入；刷新池和世界事件可通过 GUID 选择实例 |
+| `v1.5.2` | 生物实例 `creature`、`creature_addon`、`creature_formations`，游戏对象实例 `gameobject`、`gameobject_addon` | 可独立管理实例（针对数万行级表优化筛选与分页性能，生物实例仅按 GUID 和生物模板 ID 筛选，游戏对象实例按地图/区域/模板筛选），也可从模板的「刷新实例」标签进入；刷新池和世界事件可通过 GUID 选择实例 |
 | `v1.5.3` | 区域触发器 `areatrigger_teleport`、`areatrigger_involvedrelation`、`areatrigger_tavern`，副本入口 `access_requirement`、`instance_template` | 能配置传送目标、进入条件与副本模板，并从相关记录互查引用 |
 
 新增模块按[模块开发流程](module-workflow.md)完成代码生成与测试，并通过 [`./check.sh`](../check.sh) 检查。

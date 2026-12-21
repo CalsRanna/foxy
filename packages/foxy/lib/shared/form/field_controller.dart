@@ -406,50 +406,6 @@ class IntFilterFieldController extends TextBackedFieldController<int> {
   int parse(String text) => int.tryParse(text.trim()) ?? fallback;
 }
 
-/// Nullable text field: an explicit NULL state preserves the difference
-/// between database `NULL` and an empty string.
-class NullableStringFieldController extends TextBackedFieldController<String?> {
-  final isNull = ValueNotifier(false);
-
-  @override
-  void addListener(VoidCallback listener) {
-    controller.addListener(listener);
-    isNull.addListener(listener);
-  }
-
-  @override
-  String? collect() => isNull.value ? null : controller.text;
-
-  @override
-  void dispose() {
-    isNull.dispose();
-    super.dispose();
-  }
-
-  @override
-  String format(String? value) => value ?? '';
-
-  @override
-  void init(String? value) {
-    isNull.value = value == null;
-    controller.text = value ?? '';
-  }
-
-  @override
-  String? parse(String text) => text;
-
-  @override
-  void removeListener(VoidCallback listener) {
-    controller.removeListener(listener);
-    isNull.removeListener(listener);
-  }
-
-  void setNull(bool value) => isNull.value = value;
-
-  @override
-  Object? snapshot() => isNull.value ? null : controller.text;
-}
-
 /// Integer field: empty string counts as 0; invalid input throws
 /// [FormatException].
 sealed class NumberFieldController<T extends num>

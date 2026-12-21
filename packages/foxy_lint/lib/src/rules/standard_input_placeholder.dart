@@ -199,7 +199,6 @@ class _ViewCollector extends RecursiveAstVisitor<void> {
     'FoxyStringInput',
     'FoxyIntFilterInput',
     'FoxyNumberInput',
-    'FoxyNullableStringInput',
     'FoxyEnumPicker',
     'FoxyFlagPicker',
     'FoxyEntityPicker',

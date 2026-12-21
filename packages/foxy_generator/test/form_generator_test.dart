@@ -41,6 +41,28 @@ void main() {
   }
 
   test(
+    'Nullable strings use plain text controllers and keep empty values',
+    () async {
+      await testBuilder(
+        foxyViewModelBuilder(BuilderOptions.empty),
+        _assets(_viewModelSource),
+        outputs: {
+          _output: decodedMatches(
+            allOf(<Matcher>[
+              contains(
+                'noteController = registerController(StringFieldController())',
+              ),
+              contains("noteController.init(sample.note ?? '');"),
+              contains("noteText.isEmpty && entity.value?.note != ''"),
+              contains('name: nameController.collect(),'),
+            ]),
+          ),
+        },
+      );
+    },
+  );
+
+  test(
     'Boolean fields generate enum controllers and preserve 0 and 1 conversion',
     () async {
       await testBuilder(
@@ -120,7 +142,10 @@ class SampleEntity {
   @FoxyFullField('Enabled')
   final bool enabled;
 
-  const SampleEntity({this.id = 0, this.name = '', this.enabled = false});
+  @FoxyFullField('Note')
+  final String? note;
+
+  const SampleEntity({this.id = 0, this.name = '', this.enabled = false, this.note});
 }
 ''';
 

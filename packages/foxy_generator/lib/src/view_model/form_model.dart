@@ -13,9 +13,6 @@ enum FormFieldKind {
 
   /// `IntFieldControllerGroup` (dynamic field editing).
   group,
-
-  /// `NullableStringFieldController`.
-  nullable,
 }
 
 final class FormFieldModel {

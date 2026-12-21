@@ -27,9 +27,8 @@ mixin _CreatureAddonLinkedDetailViewModelMixin on FieldControllerMixin {
   late final visibilityDistanceTypeController = registerController(
     EnumFieldController<int>(fallback: 0),
   );
-  late final aurasController = registerController(
-    NullableStringFieldController(),
-  );
+  String? _aurasOriginal;
+  late final aurasController = registerController(StringFieldController());
 
   void _afterApplyCandidate(CreatureAddonEntity creatureAddon) {}
 
@@ -41,11 +40,13 @@ mixin _CreatureAddonLinkedDetailViewModelMixin on FieldControllerMixin {
     bytes2Controller.init(creatureAddon.bytes2);
     emoteController.init(creatureAddon.emote);
     visibilityDistanceTypeController.init(creatureAddon.visibilityDistanceType);
-    aurasController.init(creatureAddon.auras);
+    _aurasOriginal = creatureAddon.auras;
+    aurasController.init(creatureAddon.auras ?? '');
     _afterApplyCandidate(creatureAddon);
   }
 
   CreatureAddonEntity _collectCandidate() {
+    final aurasText = aurasController.collect();
     return CreatureAddonEntity(
       guid: guidController.collect(),
       pathId: pathIdController.collect(),
@@ -54,7 +55,7 @@ mixin _CreatureAddonLinkedDetailViewModelMixin on FieldControllerMixin {
       bytes2: bytes2Controller.collect(),
       emote: emoteController.collect(),
       visibilityDistanceType: visibilityDistanceTypeController.collect(),
-      auras: aurasController.collect(),
+      auras: aurasText.isEmpty && _aurasOriginal != '' ? null : aurasText,
     );
   }
 

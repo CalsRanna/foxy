@@ -15,12 +15,12 @@ const _fullFieldChecker = TypeChecker.fromUrl(
   'package:foxy_annotation/src/entity_annotations.dart#FoxyFullField',
 );
 
-/// Field types supported by default inference (non-nullable).
+/// Field types supported by default inference.
 ///
 /// `bool` has no dedicated controller; the library-wide convention is
 /// `EnumFieldController<int>(fallback: 0)` plus a `collect() == 1`
 /// conversion, see pickpocketing_loot_template_linked_list_view_model.dart.
-const _supportedPlainTypes = {'int', 'double', 'String', 'bool'};
+const _supportedPlainTypes = {'int', 'double', 'String', 'String?', 'bool'};
 
 final class FormReader {
   final SourceShape sourceShape;
@@ -433,7 +433,6 @@ final class FormReader {
     Element element,
   ) {
     final type = parameter.type.getDisplayString();
-    final isNullable = type.endsWith('?');
     if (groups.contains(name)) {
       if (type != 'int') {
         _fail(
@@ -447,20 +446,6 @@ final class FormReader {
         dartName: name,
         dartType: type,
         kind: FormFieldKind.group,
-      );
-    }
-    if (isNullable) {
-      if (type != 'String?') {
-        _fail(
-          '$entityClassName.$name is nullable ($type).',
-          element,
-          'nullable only supports String? fields.',
-        );
-      }
-      return FormFieldModel(
-        dartName: name,
-        dartType: type,
-        kind: FormFieldKind.nullable,
       );
     }
     final enumFallback = declaredEnums[name];

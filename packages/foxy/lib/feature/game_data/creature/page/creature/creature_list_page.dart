@@ -81,22 +81,7 @@ class _CreatureListViewState extends State<CreatureListView>
       ),
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: '生物模板（id）',
-        onSubmitted: (_) => viewModel.search(),
-      ),
-      FoxyIntFilterInput(
-        controller: viewModel.mapIdController,
-        placeholder: '地图（map）',
-        onSubmitted: (_) => viewModel.search(),
-      ),
-      FoxyIntFilterInput(
-        controller: viewModel.zoneIdController,
-        placeholder: '区域（zoneId）',
-        onSubmitted: (_) => viewModel.search(),
-      ),
-      FoxyIntFilterInput(
-        controller: viewModel.areaIdController,
-        placeholder: '子区域（areaId）',
+        placeholder: '生物模板 ID（id）',
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

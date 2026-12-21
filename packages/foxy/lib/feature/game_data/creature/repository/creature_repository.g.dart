@@ -5,52 +5,22 @@ part of 'creature_repository.dart';
 final class CreatureFilter {
   final int guid;
   final int id;
-  final int mapId;
-  final int zoneId;
-  final int areaId;
 
-  const CreatureFilter({
-    this.guid = 0,
-    this.id = 0,
-    this.mapId = -1,
-    this.zoneId = -1,
-    this.areaId = -1,
-  });
+  const CreatureFilter({this.guid = 0, this.id = 0});
 
   factory CreatureFilter.fromJson(Map<String, dynamic> json) {
     return CreatureFilter(
       guid: (json['guid'] as num?)?.toInt() ?? 0,
       id: (json['id'] as num?)?.toInt() ?? 0,
-      mapId: (json['mapId'] as num?)?.toInt() ?? -1,
-      zoneId: (json['zoneId'] as num?)?.toInt() ?? -1,
-      areaId: (json['areaId'] as num?)?.toInt() ?? -1,
     );
   }
 
-  CreatureFilter copyWith({
-    int? guid,
-    int? id,
-    int? mapId,
-    int? zoneId,
-    int? areaId,
-  }) {
-    return CreatureFilter(
-      guid: guid ?? this.guid,
-      id: id ?? this.id,
-      mapId: mapId ?? this.mapId,
-      zoneId: zoneId ?? this.zoneId,
-      areaId: areaId ?? this.areaId,
-    );
+  CreatureFilter copyWith({int? guid, int? id}) {
+    return CreatureFilter(guid: guid ?? this.guid, id: id ?? this.id);
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'guid': guid,
-      'id': id,
-      'mapId': mapId,
-      'zoneId': zoneId,
-      'areaId': areaId,
-    };
+    return {'guid': guid, 'id': id};
   }
 }
 
@@ -191,15 +161,6 @@ mixin _CreatureRepositoryMixin on RepositoryMixin {
     }
     if (filter.id != 0) {
       builder = builder.where('`id`', filter.id);
-    }
-    if (filter.mapId != -1) {
-      builder = builder.where('`map`', filter.mapId);
-    }
-    if (filter.zoneId != -1) {
-      builder = builder.where('`zoneId`', filter.zoneId);
-    }
-    if (filter.areaId != -1) {
-      builder = builder.where('`areaId`', filter.areaId);
     }
     return builder;
   }

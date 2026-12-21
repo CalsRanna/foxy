@@ -6,8 +6,8 @@ import 'package:foxy/feature/game_data/world/picker/world_entity_picker_delegate
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
-import 'package:foxy/shared/ui/form/foxy_nullable_string_input.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
@@ -358,7 +358,7 @@ class _CreatureFields {
 
   FoxyFormItem get scriptName => FoxyFormItem(
     label: '脚本名',
-    child: FoxyNullableStringInput(
+    child: FoxyStringInput(
       controller: viewModel.scriptNameController,
       placeholder: 'ScriptName',
     ),
@@ -366,7 +366,7 @@ class _CreatureFields {
 
   FoxyFormItem get spawnComment => FoxyFormItem(
     label: '备注',
-    child: FoxyNullableStringInput(
+    child: FoxyStringInput(
       controller: viewModel.spawnCommentController,
       placeholder: 'Comment',
     ),

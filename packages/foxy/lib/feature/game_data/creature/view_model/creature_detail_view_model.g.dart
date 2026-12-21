@@ -44,14 +44,12 @@ mixin _CreatureDetailViewModelMixin on FieldControllerMixin {
   late final npcFlagController = registerController(FlagFieldController());
   late final unitFlagsController = registerController(FlagFieldController());
   late final dynamicFlagsController = registerController(FlagFieldController());
-  late final scriptNameController = registerController(
-    NullableStringFieldController(),
-  );
+  late final scriptNameController = registerController(StringFieldController());
   late final createObjectController = registerController(
     EnumFieldController<int>(fallback: 0),
   );
   late final spawnCommentController = registerController(
-    NullableStringFieldController(),
+    StringFieldController(),
   );
 
   void dispose() {
@@ -150,13 +148,15 @@ mixin _CreatureDetailViewModelMixin on FieldControllerMixin {
     npcFlagController.init(creature.npcFlag);
     unitFlagsController.init(creature.unitFlags);
     dynamicFlagsController.init(creature.dynamicFlags);
-    scriptNameController.init(creature.scriptName);
+    scriptNameController.init(creature.scriptName ?? '');
     createObjectController.init(creature.createObject);
-    spawnCommentController.init(creature.spawnComment);
+    spawnCommentController.init(creature.spawnComment ?? '');
     _afterApplyCandidate(creature);
   }
 
   CreatureEntity _collectCandidate() {
+    final scriptNameText = scriptNameController.collect();
+    final spawnCommentText = spawnCommentController.collect();
     return CreatureEntity(
       guid: guidController.collect(),
       id: idController.collect(),
@@ -179,9 +179,13 @@ mixin _CreatureDetailViewModelMixin on FieldControllerMixin {
       npcFlag: npcFlagController.collect(),
       unitFlags: unitFlagsController.collect(),
       dynamicFlags: dynamicFlagsController.collect(),
-      scriptName: scriptNameController.collect(),
+      scriptName: scriptNameText.isEmpty && entity.value?.scriptName != ''
+          ? null
+          : scriptNameText,
       createObject: createObjectController.collect(),
-      spawnComment: spawnCommentController.collect(),
+      spawnComment: spawnCommentText.isEmpty && entity.value?.spawnComment != ''
+          ? null
+          : spawnCommentText,
     );
   }
 

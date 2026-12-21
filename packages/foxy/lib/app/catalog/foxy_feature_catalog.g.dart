@@ -43,13 +43,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'creature': FoxyFeatureModule(
       primaryTable: 'creature',
-      filters: [
-        'GUID（guid）',
-        '生物模板（id）',
-        '地图（map）',
-        '区域（zoneId）',
-        '子区域（areaId）',
-      ],
+      filters: ['GUID（guid）', '生物模板 ID（id）'],
       tabs: [
         FoxyFeatureTab(
           label: '附加属性',

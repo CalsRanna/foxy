@@ -28,7 +28,7 @@
 | 仓库绑定的实体 | 类名去 `Repository` + `Entity` | `@FoxyRepository(entity: XxxEntity)` |
 | VM 绑定的实体/仓库 | 类名去 VM 后缀 + `Entity`/`Repository` | `entity:` / `repository:` |
 | 表单行为骨架 | 同名 `XxxRepository` 存在即启用 | `skeleton: false` |
-| nullable 字段控制器 | `String?` 类型即声明 | —(无需任何声明) |
+| 可空文本转换 | `String?` 类型即声明 | —(无需任何声明) |
 | enum fallback | 实体构造器同名参数默认值 | `enums: {'type': 0}`(Map 显式) |
 
 ## 5 种模块形态
@@ -165,7 +165,7 @@ class CreatureTemplateAddonLinkedDetailViewModel
 | `double` | `DoubleFieldController` | |
 | `String` | `StringFieldController` | |
 | `bool` | `EnumFieldController<int>(fallback: 0)` | `collect() == 1` 转换;toJson 时 `1/0` |
-| `String?` | `NullableStringFieldController` | 类型即声明,无需任何注解 |
+| `String?` | `StringFieldController` | 未改动时保留原有 `NULL` 或空串，清空已有文本后写入 `NULL` |
 | 例外:int | `EnumFieldController<int>(fallback: ...)` | `enums: {'字段'}`(Set,fallback 取构造器默认值)或 `enums: {'字段': fallback}`(Map 显式覆盖) |
 | 例外:String | `EnumFieldController<String>(fallback: ...)` | 同上 |
 | 例外:int(位标志) | `FlagFieldController` | 加 `flags: {...}` |

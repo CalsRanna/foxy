@@ -4,8 +4,8 @@ import 'package:foxy/feature/game_data/creature/view_model/creature_addon_linked
 import 'package:foxy/feature/game_data/dialogue/picker/dialogue_entity_picker_delegates.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
-import 'package:foxy/shared/ui/form/foxy_nullable_string_input.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -156,7 +156,7 @@ class _CreatureAddonViewState extends State<CreatureAddonView>
                       Expanded(
                         child: FoxyFormItem(
                           label: '光环列表',
-                          child: FoxyNullableStringInput(
+                          child: FoxyStringInput(
                             controller: viewModel.aurasController,
                             placeholder: 'auras',
                           ),

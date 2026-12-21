@@ -7,9 +7,8 @@ mixin _PlayerCreateInfoCastSpellLinkedListViewModelMixin
   late final raceMaskController = registerController(FlagFieldController());
   late final classMaskController = registerController(FlagFieldController());
   late final spellController = registerController(IntFieldController());
-  late final noteController = registerController(
-    NullableStringFieldController(),
-  );
+  String? _noteOriginal;
+  late final noteController = registerController(StringFieldController());
 
   void _afterApplyCandidate(
     PlayerCreateInfoCastSpellEntity playerCreateInfoCastSpell,
@@ -21,16 +20,18 @@ mixin _PlayerCreateInfoCastSpellLinkedListViewModelMixin
     raceMaskController.init(playerCreateInfoCastSpell.raceMask);
     classMaskController.init(playerCreateInfoCastSpell.classMask);
     spellController.init(playerCreateInfoCastSpell.spell);
-    noteController.init(playerCreateInfoCastSpell.note);
+    _noteOriginal = playerCreateInfoCastSpell.note;
+    noteController.init(playerCreateInfoCastSpell.note ?? '');
     _afterApplyCandidate(playerCreateInfoCastSpell);
   }
 
   PlayerCreateInfoCastSpellEntity _collectCandidate() {
+    final noteText = noteController.collect();
     return PlayerCreateInfoCastSpellEntity(
       raceMask: raceMaskController.collect(),
       classMask: classMaskController.collect(),
       spell: spellController.collect(),
-      note: noteController.collect(),
+      note: noteText.isEmpty && _noteOriginal != '' ? null : noteText,
     );
   }
 

@@ -176,7 +176,7 @@ class XxxListViewModel
 )
 ```
 
-规则:实体字段类型 → 控制器类型(`int`→`Int`、`double`→`Double`、`String`→`String`、`String?`→`NullableString`、`bool`→`EnumFieldController<int>`);`enums/flags/groups` 相互排斥、一个字段只能属于一个;fallback 类型必须匹配字段类型。手写形态下,`@FoxyInventoryHost` 不存在这个场景 —— 全手写 controller 注册:见 `quest_sort_detail_view_model.dart` 的 `registerController(...)`。
+规则:实体字段类型 → 控制器类型(`int`→`Int`、`double`→`Double`、`String` / `String?`→`String`、`bool`→`EnumFieldController<int>`);`enums/flags/groups` 相互排斥、一个字段只能属于一个;fallback 类型必须匹配字段类型。手写形态下,`@FoxyInventoryHost` 不存在这个场景 —— 全手写 controller 注册:见 `quest_sort_detail_view_model.dart` 的 `registerController(...)`。
 
 动态整数列的枚举分支声明为 `IntegerEnumFieldSpec`,对应 `IntegerFieldEditor.enumValue`;页面把分组的 `enumController` 交给 `FoxyEnumPicker`。空值、fallback 和确认写回规则见[枚举字段与动态编辑器](codegen/usage.md#枚举字段与动态编辑器)。
 
@@ -245,8 +245,7 @@ class XxxDetailPage extends StatefulWidget {
 | 实体类型 | 控件 |
 | --- | --- |
 | int / double | `FoxyNumberInput<T>` |
-| String | `FoxyStringInput` |
-| String? | `FoxyNullableStringInput` |
+| String / String? | `FoxyStringInput` |
 | bool / 枚举 int | `FoxyEnumPicker<T>`(title 必填，placeholder 传字符串) |
 | 位标志 int | `FoxyFlagPicker` |
 | 外键引用 | `FoxyEntityPicker(delegate:)` |

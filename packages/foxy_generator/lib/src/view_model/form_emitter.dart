@@ -39,6 +39,11 @@ final class FormEmitter {
       _emitSkeletonFields(buffer, model);
     }
     for (final field in model.fields) {
+      // Editors without the generated entity signal still need the original
+      // value to distinguish an untouched empty string from a cleared field.
+      if (!model.skeletonEnabled && field.dartType == 'String?') {
+        buffer.writeln('  String? _${controllerName(field)}Original;');
+      }
       buffer.writeln(_controllerDeclaration(field));
     }
     if (model.skeletonEnabled) {
@@ -73,10 +78,9 @@ final class FormEmitter {
       (FormFieldKind.enumValue, _) => _enumExpression(field),
       (FormFieldKind.flag, _) => 'FlagFieldController()',
       (FormFieldKind.group, _) => 'IntFieldControllerGroup()',
-      (FormFieldKind.nullable, _) => 'NullableStringFieldController()',
       (FormFieldKind.plain, 'int') => 'IntFieldController()',
       (FormFieldKind.plain, 'double') => 'DoubleFieldController()',
-      (FormFieldKind.plain, 'String') => 'StringFieldController()',
+      (FormFieldKind.plain, 'String' || 'String?') => 'StringFieldController()',
       (FormFieldKind.plain, 'bool') => 'EnumFieldController<int>(fallback: 0)',
       _ => throw InvalidGenerationSourceError(
         'Unsupported field ${field.dartName}: ${field.dartType}',
@@ -105,10 +109,16 @@ final class FormEmitter {
     );
     for (final field in model.fields) {
       final controller = controllerName(field);
-      final init = field.kind == FormFieldKind.plain && field.dartType == 'bool'
-          ? '${controller}Controller.init($parameter.${field.dartName} ? 1 : 0)'
-          : '${controller}Controller.init($parameter.${field.dartName})';
-      buffer.writeln('    $init;');
+      final value = '$parameter.${field.dartName}';
+      if (!model.skeletonEnabled && field.dartType == 'String?') {
+        buffer.writeln('    _${controller}Original = $value;');
+      }
+      final init = switch (field.dartType) {
+        'bool' => '$value ? 1 : 0',
+        'String?' => "$value ?? ''",
+        _ => value,
+      };
+      buffer.writeln('    ${controller}Controller.init($init);');
     }
     // Semantic hook after loading the entity (e.g. cascade-refresh of edit
     // specs); overridden on the hand-written side.
@@ -118,15 +128,29 @@ final class FormEmitter {
   }
 
   void _emitCollect(StringBuffer buffer, FormGenerationModel model) {
-    buffer
-      ..writeln('  ${model.entityClassName} _collectCandidate() {')
-      ..writeln('    return ${model.entityClassName}(');
+    buffer.writeln('  ${model.entityClassName} _collectCandidate() {');
+    for (final field in model.fields) {
+      if (field.dartType != 'String?') continue;
+      final controller = controllerName(field);
+      buffer.writeln(
+        '    final ${controller}Text = ${controller}Controller.collect();',
+      );
+    }
+    buffer.writeln('    return ${model.entityClassName}(');
     for (final field in model.fields) {
       final controller = controllerName(field);
-      final collect =
-          field.kind == FormFieldKind.plain && field.dartType == 'bool'
-          ? '${controller}Controller.collect() == 1'
-          : '${controller}Controller.collect()';
+      final String collect;
+      if (field.dartType == 'String?') {
+        final original = model.skeletonEnabled
+            ? 'entity.value?.${field.dartName}'
+            : '_${controller}Original';
+        collect =
+            "${controller}Text.isEmpty && $original != '' ? null : ${controller}Text";
+      } else if (field.dartType == 'bool') {
+        collect = '${controller}Controller.collect() == 1';
+      } else {
+        collect = '${controller}Controller.collect()';
+      }
       buffer.writeln('      ${field.dartName}: $collect,');
     }
     buffer

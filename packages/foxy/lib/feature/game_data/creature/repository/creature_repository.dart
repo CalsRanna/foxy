@@ -8,9 +8,6 @@ part 'creature_repository.g.dart';
 @FoxyRepository()
 @FoxyFilter.integer('guid')
 @FoxyFilter.integer('id')
-@FoxyFilter.integer('mapId', defaultValue: -1)
-@FoxyFilter.integer('zoneId', defaultValue: -1)
-@FoxyFilter.integer('areaId', defaultValue: -1)
 class CreatureRepository with RepositoryMixin, _CreatureRepositoryMixin {
   @override
   Future<CreatureEntity> createCreature() async {

@@ -5,7 +5,7 @@ import 'package:foxy/feature/game_data/world/entity/player_create_info_entity.da
 import 'package:foxy/feature/game_data/world/view_model/player_create_info_cast_spell_linked_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
-import 'package:foxy/shared/ui/form/foxy_nullable_string_input.dart';
+import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -234,7 +234,7 @@ class _PlayerCreateInfoCastSpellViewState
                 Expanded(
                   child: FoxyFormItem(
                     label: '备注',
-                    child: FoxyNullableStringInput(
+                    child: FoxyStringInput(
                       controller: viewModel.noteController,
                       placeholder: 'note',
                     ),

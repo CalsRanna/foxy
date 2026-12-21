@@ -17,6 +17,7 @@ import 'package:foxy/feature/game_data/creature/view_model/creature_list_view_mo
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -43,20 +44,43 @@ void main() {
 
   tearDown(() => GetIt.instance.reset());
 
-  testWidgets('standalone list queries map zero and resets all filters', (
+  test(
+    'Nullable spawn text preserves blanks until a saved value is cleared',
+    () async {
+      final editor = CreatureDetailViewModel();
+      addTearDown(editor.dispose);
+      await editor.initSignals(key: 80);
+      await editor.persist();
+      expect(repository.saved!.scriptName, isNull);
+      expect(repository.saved!.spawnComment, '');
+
+      editor.scriptNameController.controller.text = 'npc_example';
+      editor.spawnCommentController.controller.text = '  text  ';
+      await editor.persist();
+      expect(repository.saved!.scriptName, 'npc_example');
+      expect(repository.saved!.spawnComment, '  text  ');
+
+      editor.spawnCommentController.controller.clear();
+      await editor.persist();
+      expect(repository.saved!.spawnComment, isNull);
+    },
+  );
+
+  testWidgets('standalone list filters only by GUID and template ID', (
     tester,
   ) async {
     await _pump(tester, const CreatureListPage());
     expect(find.text('模板编号'), findsOneWidget);
     final inputs = find.byType(FoxyIntFilterInput);
-    expect(inputs, findsNWidgets(5));
-    await tester.enterText(inputs.at(2), '0');
+    expect(inputs, findsNWidgets(2));
+    await tester.enterText(inputs.first, '80');
+    await tester.enterText(inputs.last, '42');
     await tester.tap(find.text('查询'));
     await tester.pumpAndSettle();
-    expect(repository.filter.mapId, 0);
+    expect(repository.filter.toJson(), {'guid': 80, 'id': 42});
     await tester.tap(find.text('重置'));
     await tester.pumpAndSettle();
-    expect(repository.filter.mapId, -1);
+    expect(repository.filter.toJson(), {'guid': 0, 'id': 0});
     await tester.tap(find.text('新增'));
     final route = router.path.value.last.route as CreatureDetailRoute;
     expect(route.args!.creatureKey, isNull);
@@ -78,10 +102,18 @@ void main() {
     expect(find.text('新增生物实例'), findsOneWidget);
     _expectThreeColumnDialog(tester);
     expect(find.text('生物模板'), findsNothing);
+    expect(find.text('NULL'), findsNothing);
+    final script = find.byWidgetPredicate(
+      (w) => w is FoxyStringInput && w.placeholder == 'ScriptName',
+    );
+    await tester.ensureVisible(script);
+    await tester.enterText(script, 'npc_example');
     expect(router.path.value, path);
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
     expect(repository.saved?.guid, 81);
+    expect(repository.saved!.scriptName, 'npc_example');
+    expect(repository.saved!.spawnComment, isNull);
     expect(repository.saved?.id, 42);
     expect(repository.queries, 2);
     expect(repository.filter.id, 42);
@@ -217,7 +249,7 @@ class _Creatures extends CreatureRepository {
 
   @override
   Future<CreatureEntity?> getCreature(int key) async =>
-      CreatureEntity(guid: key, id: 42);
+      CreatureEntity(guid: key, id: 42, spawnComment: '');
 
   @override
   Future<int> storeCreature(CreatureEntity creature) async {

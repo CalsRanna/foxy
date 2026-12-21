@@ -5,8 +5,8 @@ import 'package:meta/meta_meta.dart';
 ///
 /// The generator works on "default inference + exception-driven" rules:
 /// - Ordinary fields infer their controller from the Dart type: `int →
-///   IntFieldController`, `double → DoubleFieldController`, `String →
-///   StringFieldController`, `String? → NullableStringFieldController`,
+///   IntFieldController`, `double → DoubleFieldController`, `String` and
+///   `String?` use `StringFieldController` (cleared nullable text becomes null),
 ///   `bool → EnumFieldController<int>(fallback: 0)` (paired with a
 ///   `collect() == 1` conversion).
 /// - Exception fields (enum/flag/exclude) must be declared here
