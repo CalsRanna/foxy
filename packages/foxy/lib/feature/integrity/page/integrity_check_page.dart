@@ -4,7 +4,6 @@ import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
-import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
@@ -209,8 +208,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
     );
   }
 
-  Widget _buildFilters(BuildContext context, IntegrityReport report) {
-    final colors = FoxyTheme.colorsOf(context);
+  Widget _buildFilters(IntegrityReport report) {
     final severity = viewModel.severityFilter.value;
     final total = viewModel.filteredCount.value;
     return Row(
@@ -251,13 +249,6 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                       viewModel.setQuery(viewModel.searchController.collect()),
                 ),
               ),
-              if (report.truncated || total == 0)
-                FoxyBadge.neutral(
-                  report.truncated
-                      ? '已展示 $total / 共 ${report.totalIssueCount} 条'
-                      : '共 $total 条',
-                  foregroundColor: colors.mutedForeground,
-                ),
             ],
           ),
         ),
@@ -268,34 +259,6 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
             total: total,
             onChange: viewModel.setPage,
           ),
-      ],
-    );
-  }
-
-  Widget _buildFooter(BuildContext context, IntegrityReport report) {
-    final colors = FoxyTheme.colorsOf(context);
-    final skipped = report.skippedDbcTables;
-    if (skipped.isEmpty && !report.truncated) return const SizedBox.shrink();
-    final hints = <String>[
-      if (skipped.isNotEmpty)
-        '${skipped.map((table) => table.fileName).join('、')} 尚未导入，相关规则已跳过',
-      if (report.truncated)
-        '单条规则明细最多列出 ${IntegrityCheckUseCase.defaultMaxIssuesPerRule} 条，统计数字为全量结果',
-    ];
-    return Wrap(
-      spacing: FoxyTheme.spacingSm,
-      runSpacing: FoxyTheme.spacingXs,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        if (skipped.isNotEmpty)
-          FoxyBadge.outline('已跳过 ${skipped.length} 张 DBC 表'),
-        Text(
-          '${hints.join('；')}。',
-          style: TextStyle(
-            color: colors.mutedForeground,
-            fontSize: FoxyTheme.fontSizeSmall,
-          ),
-        ),
       ],
     );
   }
@@ -353,9 +316,8 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: FoxyTheme.spacingMd,
         children: [
-          _buildFilters(context, report),
+          _buildFilters(report),
           Expanded(child: _buildTable(context)),
-          _buildFooter(context, report),
         ],
       ),
     );
@@ -550,75 +512,17 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         FoxyTableColumn.fixed(
           label: '规则',
           width: 180,
-          cell: (_, issue) => Text(
-            issue.rule.label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: colors.foreground,
-              fontSize: FoxyTheme.fontSizeSmall,
-              fontWeight: FoxyTheme.fontWeightMedium,
-            ),
-          ),
+          cell: (_, issue) => Text(issue.rule.label),
         ),
-        FoxyTableColumn.fixed(
+        FoxyTableColumn.flex(
           label: '位置',
-          width: 260,
-          cell: (_, issue) {
-            final subtitle = '${issue.table} · ${issue.recordKey}';
-            return ShadTooltip(
-              builder: (_) => Text('${issue.tableLabel}\n$subtitle'),
-              child: ShadGestureDetector(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      issue.tableLabel,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: colors.foreground,
-                        fontSize: FoxyTheme.fontSizeSmall,
-                        fontWeight: FoxyTheme.fontWeightSemibold,
-                        height: FoxyTheme.lineHeightCompact,
-                      ),
-                    ),
-                    Text(
-                      subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: colors.mutedForeground,
-                        fontSize: FoxyTheme.fontSizeSmall,
-                        height: FoxyTheme.lineHeightCompact,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
+          flex: 1,
+          cell: (_, issue) => Text('${issue.table} · ${issue.recordKey}'),
         ),
         FoxyTableColumn.flex(
           label: '原因',
-          cell: (_, issue) => ShadTooltip(
-            builder: (_) => ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Text(issue.reason),
-            ),
-            child: ShadGestureDetector(
-              child: Text(
-                issue.reason,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: colors.mutedForeground,
-                  fontSize: FoxyTheme.fontSizeSmall,
-                ),
-              ),
-            ),
-          ),
+          flex: 1,
+          cell: (_, issue) => Text(issue.reason),
         ),
         FoxyTableColumn.fixed(
           label: '',

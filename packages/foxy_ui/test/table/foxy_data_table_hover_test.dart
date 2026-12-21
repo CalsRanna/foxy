@@ -40,9 +40,16 @@ void main() {
 
   /// Highlight opacity currently painted for [tableRow] (header is row 0).
   double hoverAlpha(WidgetTester tester, int tableRow) {
-    final table = tester.widget<ShadTable>(find.byType(ShadTable));
-    final color = table.rowSpanBackgroundDecoration!(tableRow)?.color;
-    return color?.a ?? 0;
+    final dataRow = tableRow - 1;
+    final box = tester.widget<ColoredBox>(
+      find
+          .ancestor(
+            of: find.text('行$dataRow'),
+            matching: find.byType(ColoredBox),
+          )
+          .first,
+    );
+    return box.color.a;
   }
 
   testWidgets('row hover highlight fades in and out', (tester) async {
@@ -120,5 +127,57 @@ void main() {
     await mouse.moveTo(tester.getCenter(find.text('行0')));
     await tester.pump();
     expect(hoverAlpha(tester, 1), closeTo(FoxyTheme.alphaStrong, 0.001));
+  });
+
+  testWidgets('crossing rows animates hover without rebuilding table cells', (
+    tester,
+  ) async {
+    var cellBuilds = 0;
+    await tester.pumpWidget(
+      ShadApp(
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: 240,
+              child: FoxyDataTable<int>(
+                shrinkWrap: true,
+                rows: const [0, 1, 2],
+                onRowDoubleTap: (_) {},
+                columns: [
+                  FoxyTableColumn.fixed(
+                    label: '编号',
+                    width: 120,
+                    cell: (_, value) {
+                      cellBuilds++;
+                      return Text('行$value');
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    final initialBuilds = cellBuilds;
+
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: const Offset(600, 400));
+    addTearDown(mouse.removePointer);
+
+    await mouse.moveTo(tester.getCenter(find.text('行0')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 60));
+    await mouse.moveTo(tester.getCenter(find.text('行1')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 60));
+    await mouse.moveTo(tester.getCenter(find.text('行2')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 120));
+
+    expect(cellBuilds, initialBuilds);
+    expect(hoverAlpha(tester, 3), closeTo(FoxyTheme.alphaStrong, 0.001));
   });
 }

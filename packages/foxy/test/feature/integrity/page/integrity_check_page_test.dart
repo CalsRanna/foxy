@@ -93,14 +93,15 @@ void main() {
 
     await tester.tap(find.text('警告 0'));
     await tester.pumpAndSettle();
-    expect(find.text('共 0 条'), findsOneWidget);
+    expect(find.byType(FoxyPagination), findsNothing);
     expect(find.text('没有符合筛选条件的问题'), findsOneWidget);
 
     await tester.tap(find.text('全部 1'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(ShadInput), '不存在的关键字');
     await tester.pumpAndSettle();
-    expect(find.text('共 0 条'), findsOneWidget);
+    expect(find.byType(FoxyPagination), findsNothing);
+    expect(find.text('没有符合筛选条件的问题'), findsOneWidget);
 
     await tester.enterText(find.byType(ShadInput), 'creature_loot_template');
     await tester.pumpAndSettle();
