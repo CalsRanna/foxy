@@ -240,23 +240,29 @@ class HolidayView extends StatelessWidget {
   }
 
   Widget _intRow(List<(String, String, NumberFieldController<int>)> fields) {
-    final children = fields
-        .map(
-          (entry) => Expanded(
-            child: FoxyFormItem(
-              label: entry.$1,
-              child: FoxyNumberInput<int>(
-                controller: entry.$3,
-                placeholder: entry.$2,
-              ),
-            ),
-          ),
-        )
-        .toList();
-    while (children.length < 4) {
-      children.add(const Expanded(child: SizedBox()));
+    assert(fields.length <= 4);
+
+    Widget field(int index) {
+      if (index >= fields.length) return const SizedBox();
+      final entry = fields[index];
+      return FoxyFormItem(
+        label: entry.$1,
+        child: FoxyNumberInput<int>(
+          controller: entry.$3,
+          placeholder: entry.$2,
+        ),
+      );
     }
-    return Row(spacing: FoxyTheme.spacingSm, children: children);
+
+    return Row(
+      spacing: FoxyTheme.spacingSm,
+      children: [
+        Expanded(child: field(0)),
+        Expanded(child: field(1)),
+        Expanded(child: field(2)),
+        Expanded(child: field(3)),
+      ],
+    );
   }
 
   Future<void> _persist(BuildContext context) async {

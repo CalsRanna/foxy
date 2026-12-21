@@ -55,13 +55,14 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 规则同时由自身测试（`packages/foxy_lint/test/`，官方 `analyzer_testing` 框架）端到端保证。
 - 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 8 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。极少数合法例外在目标代码行就地使用 `// ignore: foxy_lint/<rule>` 并附英文原因说明。
 
-已启用的 60 条原子规则：
+已启用的 61 条原子规则：
 
 | 规则 | 含义 |
 | --- | --- |
 | `annotation_file_mismatch` | `@Foxy*` 注解类必须位于对应生成器扫描的文件后缀中 |
 | `avoid_top_level_declarations` | 应用与数据/UI 包 `lib/` 禁止顶层变量与函数（`main` 和 `run*Worker` 除外；工具包与 `foxy_agent` 豁免） |
 | `class_file_name_match` | 命名空间类名与所在文件名 PascalCase 保持一致 |
+| `detail_form_layout` | 独立详情表单每行固定 4 个等宽 `Expanded`，每个字段只占一列，空列用 `const Expanded(child: SizedBox())` 补齐 |
 | `detail_form_standard_copy` | 含 `FoxyDetailFormScope` 的详情表单视图禁止旧式 `...已保存` toast 与 `基础信息` 分节标题 |
 | `detail_page_no_scroll_wrapper` | `*_detail_page.dart` 禁止使用 `SingleChildScrollView` 包裹 Tab 视图 |
 | `detail_page_standard_record_key` | 详情页复合 `recordKey` 禁止使用 `·`（统一 `#a:b` 格式） |
@@ -158,7 +159,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
   - **枚举字段**：控制器用 `EnumFieldController<T>`，生成器注解用 `enums`；动态整数枚举用 `IntegerEnumFieldSpec<R>`、`IntegerFieldEditor.enumValue` 和 `IntFieldControllerGroup.enumController`。Enum 表示有限候选值，支持 `int` / `String`，不要求 Dart `enum` 类型。选择器只在确认或双击时写回，取消保留原值；控制器的空值与 fallback 规则见 [字段控制器说明](doc/codegen/usage.md#枚举字段与动态编辑器)。
   - **列表页与子表页外壳**（由 lint `list_page_use_standard_layout` / `subtable_use_standard_section` / `detail_page_no_scroll_wrapper` / `table_use_record_actions_menu` / `table_standard_confirm_copy` 守护）：列表页统一使用 `FoxyListPageLayout`（画布底 `FoxyHeader` + 4 列等宽筛选卡 + `[查询, 重置]` 默认 `regular` 按钮 36px、`spacing: FoxySpacing.sm`）与 `FoxyTableSection`（卡片内固定工具栏 `[新增, Spacer, FoxyPagination]` + `Expanded` 表格）。子表页统一使用 `FoxyTableSection(card: false, ...)` 且表体设 `pinnedRowCount: 1`、不设 `shrinkWrap: true`，详情页直接把子表视图传给 `FoxyTab`，不套外层 `SingleChildScrollView`，保证长子表的工具栏与表头常驻。
   - **表格展示与行操作**：`FoxyDataTable` 默认给数据单元格注入单行 `TextOverflow.ellipsis`；ID / 编号 / GUID / 索引列统一设 `FoxyTableColumn.fixed(...)` 固定列宽；空值统一 `'-'`，无限值统一 `'无限'`；掉落子表统一 `(R)` + `mutedForeground` `'关联掉落'` + 两位小数 `%`。列表/子表右键菜单一律调用 `FoxyContextMenu.showRecordActions(...)`（删除项自动 destructive 红色），删除/复制确认文案统一为「确定要删除这条记录吗？此操作不可撤销。」/「确定要复制这条记录吗？」。
-  - **详情页与表单视图**（由 lint `detail_page_use_standard_layout` / `detail_page_standard_record_key` / `detail_form_standard_copy` 与 `foxy_detail_form_scope_test.dart` 守护）：详情页统一使用 `FoxyDetailPageLayout`，`recordKey` 一律 `#id` 或复合键 `#a:b` 格式；DBC 详情页 `recordName` 按 `zhCN` → 英文/内部名兜底；所有详情页首个 Tab 与主表单首个 `FoxyFormSection` 统一命名「基本信息」。详情表单由 `FoxyDetailFormScope` 统一托管初始加载态（`loading == true` 居中展示 `FoxyLoadingIndicator`）与底部动作栏（保存按钮 `ShadButton`、取消按钮 `ShadButton.ghost`，提交中一并禁用），保存成功 toast 统一为 `'保存成功'`。
+  - **详情页与表单视图**（由 lint `detail_page_use_standard_layout` / `detail_page_standard_record_key` / `detail_form_layout` / `detail_form_standard_copy` 与 `foxy_detail_form_scope_test.dart` 守护）：详情页统一使用 `FoxyDetailPageLayout`，`recordKey` 一律 `#id` 或复合键 `#a:b` 格式；DBC 详情页 `recordName` 按 `zhCN` → 英文/内部名兜底；所有详情页首个 Tab 与主表单首个 `FoxyFormSection` 统一命名「基本信息」。详情表单由 `FoxyDetailFormScope` 统一托管初始加载态（`loading == true` 居中展示 `FoxyLoadingIndicator`）与底部动作栏（保存按钮 `ShadButton`、取消按钮 `ShadButton.ghost`，提交中一并禁用），保存成功 toast 统一为 `'保存成功'`。
   - **双入口模块（单独存在 vs 作为子 Tab）**：同一张表同时拥有独立模块入口（`RouterMenu` + `*_list_page.dart`）和父模块子 Tab 入口时（如 `npc_vendor`、`gossip_menu_option`、`creature_text`、4 张共享掉落模板表、`fishing_loot_template`、`dbc_faction_template`、`smart_script`），两种形态的编辑交互**不一样**，禁止混用：
     - **单独存在时**：与所有普通独立模块保持一致——列表页的「新增」按钮、双击行、右键菜单「编辑」一律通过 `RouterFacade.navigateToDetail` 进入本模块专属详情页（`*_detail_page.dart` + `FoxyDetailPageLayout` + `FoxyTab` + `FoxyDetailFormScope`），**禁止**在独立列表页内使用 `FoxyFormDialog` 原地弹窗新增或编辑。
     - **作为子 Tab 存在时**：嵌入父详情页 `FoxyTab` 内（`FoxyTableSection(card: false)`），常规子表使用 `FoxyFormDialog` 行内弹窗新增/编辑，保持在父页上下文内操作；仅当子表本身是复杂动态表单或直接复用独立详情页时，才通过 `RouterFacade.pushDetail` 跳入详情页并在返回时刷新子表。

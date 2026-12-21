@@ -160,6 +160,26 @@ void main() {
     expect(find.byType(FoxyFormDialog), findsNothing);
   });
 
+  testWidgets(
+    'standalone spawn fields always occupy one of four equal columns',
+    (tester) async {
+      await _pump(tester, const CreatureDetailPage(creatureKey: 80));
+      final fields = find.descendant(
+        of: find.byType(CreatureView),
+        matching: find.byType(FoxyFormItem),
+      );
+      expect(fields, findsNWidgets(24));
+      final first = tester.getRect(fields.first);
+      final columns = <int>{};
+      for (final field in tester.widgetList<FoxyFormItem>(fields)) {
+        final cell = tester.getRect(find.byWidget(field));
+        expect(cell.width, closeTo(first.width, 0.1), reason: field.label);
+        columns.add(cell.left.round());
+      }
+      expect(columns, hasLength(4));
+    },
+  );
+
   testWidgets('unsaved standalone spawn keeps its addon tab disabled', (
     tester,
   ) async {

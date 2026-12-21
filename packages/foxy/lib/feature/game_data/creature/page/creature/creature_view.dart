@@ -169,7 +169,12 @@ class CreatureView extends StatelessWidget {
                   fields.dynamicFlags,
                   const SizedBox(),
                 ),
-                _row(fields.scriptName, fields.spawnComment),
+                _row(
+                  fields.scriptName,
+                  fields.spawnComment,
+                  const SizedBox(),
+                  const SizedBox(),
+                ),
               ],
             ),
           ],
@@ -189,14 +194,14 @@ class CreatureView extends StatelessWidget {
     }
   }
 
-  Widget _row(Widget first, Widget second, [Widget? third, Widget? fourth]) {
+  Widget _row(Widget first, Widget second, Widget third, Widget fourth) {
     return Row(
       spacing: FoxyTheme.spacingSm,
       children: [
         Expanded(child: first),
         Expanded(child: second),
-        if (third != null) Expanded(child: third),
-        if (fourth != null) Expanded(child: fourth),
+        Expanded(child: third),
+        Expanded(child: fourth),
       ],
     );
   }

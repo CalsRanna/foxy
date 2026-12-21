@@ -239,7 +239,7 @@ class XxxDetailPage extends StatefulWidget {
 ### 4.3 表单视图要点
 
 - 外层统一包 `FoxyDetailFormScope(viewModel:, loading:, submitting:, errorMessage:, onSave: _persist, child: ...)`，自动托管初始加载态（`FoxyLoadingIndicator`）、`Cmd/Ctrl+S` 快捷键、未保存离开拦截与底部保存/取消栏。
-- 每个字段一个 `FoxyFormItem(label:, child:)`;按 4 列栅格 `Row(spacing: 8, children: [Expanded(...) x4])`;分组用 `FoxyFormSection`（首个主信息区块统一 `title: '基本信息'`）。
+- 每个字段一个 `FoxyFormItem(label:, child:)`;按 4 列栅格 `Row(spacing: 8, children: [Expanded(...) x4])`,禁止跨列,不足 4 列用 `const Expanded(child: SizedBox())` 补齐（lint: `detail_form_layout`）;分组用 `FoxyFormSection`（首个主信息区块统一 `title: '基本信息'`）。
 - 控件映射(不要用裸 Material 控件,注意 `no_readonly_in_view` 等 lint):
 
 | 实体类型 | 控件 |

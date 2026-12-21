@@ -3,6 +3,7 @@ import 'package:analysis_server_plugin/registry.dart';
 import 'package:foxy_lint/src/rules/annotation_file_mismatch.dart';
 import 'package:foxy_lint/src/rules/avoid_top_level_declarations.dart';
 import 'package:foxy_lint/src/rules/class_file_name_match.dart';
+import 'package:foxy_lint/src/rules/detail_form_layout.dart';
 import 'package:foxy_lint/src/rules/detail_form_standard_copy.dart';
 import 'package:foxy_lint/src/rules/detail_page_no_scroll_wrapper.dart';
 import 'package:foxy_lint/src/rules/detail_page_standard_record_key.dart';
@@ -76,6 +77,7 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(AnnotationFileMismatch())
       ..registerWarningRule(AvoidTopLevelDeclarations())
       ..registerWarningRule(ClassFileNameMatch())
+      ..registerWarningRule(DetailFormLayout())
       ..registerWarningRule(DetailFormStandardCopy())
       ..registerWarningRule(DetailPageNoScrollWrapper())
       ..registerWarningRule(DetailPageStandardRecordKey())

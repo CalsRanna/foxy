@@ -35,6 +35,7 @@ plugins:
       annotation_file_mismatch: true
       avoid_top_level_declarations: true
       class_file_name_match: true
+      detail_form_layout: true
       detail_form_standard_copy: true
       detail_page_no_scroll_wrapper: true
       detail_page_standard_record_key: true
