@@ -18,6 +18,8 @@ import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import '../support/in_memory_integrity_issue_store.dart';
+
 void main() {
   tearDown(() => GetIt.instance.reset());
 
@@ -300,11 +302,10 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
       final facade = RouterFacade()..navigateToMenu(RouterMenu.integrityCheck);
-      register(_useCase(_FakeQuery(_lootTable)), facade: facade);
-
-      final vm = GetIt.instance.get<IntegrityCheckViewModel>();
-      vm.report.value = const IntegrityReport(
-        issues: [
+      final store = InMemoryIntegrityIssueStore();
+      await store.insertBatch(
+        scanId: 'scan-unmapped',
+        issues: const [
           IntegrityIssue(
             rule: IntegrityRuleId.worldDbcReferenceMissing,
             table: 'custom_unmapped_table',
@@ -314,18 +315,22 @@ void main() {
             keyValues: {'id': 9001},
           ),
         ],
-        ruleResults: [
-          IntegrityRuleResult(
-            rule: IntegrityRuleId.worldDbcReferenceMissing,
-            totalCount: 1,
-            displayedCount: 1,
-          ),
-        ],
-        skippedDbcTables: [],
-        scannedTableCount: 1,
-        scannedRuleCount: 1,
       );
-      vm.state.value = IntegrityScanState.done;
+      await store.storeReport(
+        const IntegrityReport(
+          scanId: 'scan-unmapped',
+          ruleResults: [
+            IntegrityRuleResult(
+              rule: IntegrityRuleId.worldDbcReferenceMissing,
+              totalCount: 1,
+            ),
+          ],
+          skippedDbcTables: [],
+          scannedTableCount: 1,
+          scannedRuleCount: 1,
+        ),
+      );
+      register(_useCase(_FakeQuery(_lootTable), store: store), facade: facade);
 
       await tester.pumpWidget(wrapApp());
       await tester.pumpAndSettle();
@@ -356,75 +361,84 @@ void main() {
     },
   );
 
-  testWidgets('paginates issues and resets to page 1 on filter changes', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(1280, 800);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.reset);
+  testWidgets(
+    'loads persisted report on open, paginates via database, and resets to page 1 on filter changes',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
 
-    final useCase = _useCase(_FakeQuery(_lootTable));
-    DI.ensureInitialized();
-    GetIt.instance.pushNewScope();
-    GetIt.instance.registerSingleton(useCase);
-    final vm = IntegrityCheckViewModel(useCase: useCase, pageSize: 2);
-    GetIt.instance.registerSingleton(vm);
-
-    vm.report.value = IntegrityReport(
-      issues: [
-        for (var i = 1; i <= 5; i++)
-          IntegrityIssue(
-            rule: i <= 3
-                ? IntegrityRuleId.lootItemMissing
-                : IntegrityRuleId.creatureConfigBroken,
-            table: 'creature_loot_template',
-            tableLabel: '击杀掉落',
-            recordKey: 'Entry=$i',
-            reason: '问题原因 #$i',
-            keyValues: {'Entry': i, 'Item': i},
-          ),
-      ],
-      ruleResults: const [
-        IntegrityRuleResult(
-          rule: IntegrityRuleId.lootItemMissing,
-          totalCount: 3,
-          displayedCount: 3,
+      final store = InMemoryIntegrityIssueStore();
+      await store.insertBatch(
+        scanId: 'scan-persisted',
+        issues: [
+          for (var i = 1; i <= 5; i++)
+            IntegrityIssue(
+              rule: i <= 3
+                  ? IntegrityRuleId.lootItemMissing
+                  : IntegrityRuleId.creatureConfigBroken,
+              table: 'creature_loot_template',
+              tableLabel: '击杀掉落',
+              recordKey: 'Entry=$i',
+              reason: '问题原因 #$i',
+              keyValues: {'Entry': i, 'Item': i},
+            ),
+        ],
+      );
+      await store.storeReport(
+        const IntegrityReport(
+          scanId: 'scan-persisted',
+          ruleResults: [
+            IntegrityRuleResult(
+              rule: IntegrityRuleId.lootItemMissing,
+              totalCount: 3,
+            ),
+            IntegrityRuleResult(
+              rule: IntegrityRuleId.creatureConfigBroken,
+              totalCount: 2,
+            ),
+          ],
+          skippedDbcTables: [],
+          scannedTableCount: 1,
+          scannedRuleCount: 2,
         ),
-        IntegrityRuleResult(
-          rule: IntegrityRuleId.creatureConfigBroken,
-          totalCount: 2,
-          displayedCount: 2,
-        ),
-      ],
-      skippedDbcTables: const [],
-      scannedTableCount: 1,
-      scannedRuleCount: 2,
-    );
-    vm.state.value = IntegrityScanState.done;
+      );
 
-    await tester.pumpWidget(wrapApp());
-    await tester.pumpAndSettle();
+      final useCase = _useCase(_FakeQuery(_lootTable), store: store);
+      DI.ensureInitialized();
+      GetIt.instance.pushNewScope();
+      GetIt.instance.registerSingleton(useCase);
+      final vm = IntegrityCheckViewModel(useCase: useCase, pageSize: 2);
+      GetIt.instance.registerSingleton(vm);
 
-    expect(find.text('全部规则'), findsNothing);
-    expect(find.byType(FoxyPagination), findsOneWidget);
-    expect(find.text('问题原因 #1'), findsOneWidget);
-    expect(find.text('问题原因 #2'), findsOneWidget);
-    expect(find.text('问题原因 #3'), findsNothing);
+      await tester.pumpWidget(wrapApp());
+      await tester.pumpAndSettle();
 
-    await tester.tap(find.bySemanticsLabel('下一页'));
-    await tester.pumpAndSettle();
+      expect(find.text('全部 5'), findsOneWidget);
+      expect(find.text('共 5 条'), findsOneWidget);
+      expect(find.byType(FoxyPagination), findsOneWidget);
+      expect(find.text('问题原因 #1'), findsOneWidget);
+      expect(find.text('问题原因 #2'), findsOneWidget);
+      expect(find.text('问题原因 #3'), findsNothing);
 
-    expect(find.text('问题原因 #3'), findsOneWidget);
-    expect(find.text('问题原因 #4'), findsOneWidget);
-    expect(find.text('问题原因 #1'), findsNothing);
+      await tester.tap(find.bySemanticsLabel('下一页'));
+      await tester.pumpAndSettle();
 
-    await tester.tap(find.text('警告 2'));
-    await tester.pumpAndSettle();
+      expect(find.text('问题原因 #3'), findsOneWidget);
+      expect(find.text('问题原因 #4'), findsOneWidget);
+      expect(find.text('问题原因 #1'), findsNothing);
 
-    expect(vm.currentPage.value, 1);
-    expect(find.text('问题原因 #4'), findsOneWidget);
-    expect(find.text('问题原因 #5'), findsOneWidget);
-  });
+      await tester.tap(find.text('警告 2'));
+      await tester.pumpAndSettle();
+
+      expect(vm.currentPage.value, 1);
+      expect(find.text('共 2 条'), findsOneWidget);
+      expect(find.text('问题原因 #4'), findsOneWidget);
+      expect(find.text('问题原因 #5'), findsOneWidget);
+      expect(store.queryCalls.last.severity, IntegritySeverity.warning);
+      expect(store.queryCalls.last.page, 1);
+    },
+  );
 }
 
 const _lootTable = {
@@ -432,12 +446,16 @@ const _lootTable = {
   'item_template': ['entry'],
 };
 
-IntegrityCheckUseCase _useCase(_FakeQuery query) {
+IntegrityCheckUseCase _useCase(
+  _FakeQuery query, {
+  InMemoryIntegrityIssueStore? store,
+}) {
   return IntegrityCheckUseCase(
     graph: ReferenceGraph.fromSemantics(const {}, matchModeOverrides: const {}),
     routeKeyColumnsFor: const RouteResolver().routeKeyColumns,
     rules: const [IntegrityRuleId.lootItemMissing],
     query: query.call,
+    issueStore: store ?? InMemoryIntegrityIssueStore(),
   );
 }
 

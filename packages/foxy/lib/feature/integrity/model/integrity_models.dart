@@ -43,10 +43,32 @@ final class IntegrityIssue {
   IntegritySeverity get severity => rule.severity;
 }
 
+/// A single page of persisted integrity findings returned from the database.
+final class IntegrityIssuePage {
+  final List<IntegrityIssue> items;
+
+  /// Total matching rows across all pages for the active filter.
+  final int totalCount;
+
+  /// 1-based page number after clamping to `[1, totalPages]`.
+  final int page;
+
+  final int pageSize;
+
+  const IntegrityIssuePage({
+    required this.items,
+    required this.totalCount,
+    required this.page,
+    required this.pageSize,
+  });
+
+  int get totalPages =>
+      totalCount <= 0 ? 1 : (totalCount + pageSize - 1) ~/ pageSize;
+}
+
 /// Incremental scan progress reported once per rule transition.
 ///
-/// All counters are totals across the full scan, not capped by the detail
-/// display limit.
+/// All counters are totals across the full scan.
 final class IntegrityProgress {
   final int completedRules;
   final int totalRules;
@@ -78,8 +100,8 @@ final class IntegrityProgress {
 
 /// Final result of a full integrity scan.
 final class IntegrityReport {
-  /// Detail rows collected for the UI, capped per rule.
-  final List<IntegrityIssue> issues;
+  /// Identifier of the persisted scan snapshot in `foxy.integrity_issues`.
+  final String scanId;
 
   /// Exact per-rule totals for every rule that completed.
   final List<IntegrityRuleResult> ruleResults;
@@ -96,7 +118,7 @@ final class IntegrityReport {
   final bool cancelled;
 
   const IntegrityReport({
-    required this.issues,
+    required this.scanId,
     this.ruleResults = const [],
     required this.skippedDbcTables,
     required this.scannedTableCount,
@@ -113,9 +135,6 @@ final class IntegrityReport {
   /// Exact total number of issues found across all completed rules.
   int get totalIssueCount =>
       ruleResults.fold(0, (sum, result) => sum + result.totalCount);
-
-  /// Whether any rule hit the detail display cap.
-  bool get truncated => ruleResults.any((result) => result.truncated);
 
   int get warningCount => ruleResults
       .where((result) => result.rule.severity == IntegritySeverity.warning)
@@ -143,23 +162,14 @@ enum IntegrityRuleId {
 /// Per-rule totals from a completed rule run.
 ///
 /// [totalCount] is the exact number of matching rows across every scanned
-/// table; [displayedCount] is how many details were collected (capped at
-/// `IntegrityCheckUseCase.maxIssuesPerRule`). The rule is [truncated] when the
-/// display cap was reached and more rows exist.
+/// table.
 final class IntegrityRuleResult {
   final IntegrityRuleId rule;
   final int totalCount;
-  final int displayedCount;
 
-  const IntegrityRuleResult({
-    required this.rule,
-    required this.totalCount,
-    required this.displayedCount,
-  });
+  const IntegrityRuleResult({required this.rule, required this.totalCount});
 
   IntegritySeverity get severity => rule.severity;
-
-  bool get truncated => totalCount > displayedCount;
 }
 
 /// Lifecycle state of the integrity check page.

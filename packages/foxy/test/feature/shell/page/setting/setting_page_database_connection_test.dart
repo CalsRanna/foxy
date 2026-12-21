@@ -37,6 +37,8 @@ import 'package:get_it/get_it.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import '../../../integrity/support/in_memory_integrity_issue_store.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -226,6 +228,7 @@ void main() {
         ),
         routeKeyColumnsFor: (_) => const [],
         query: (_, _) async => const [],
+        issueStore: InMemoryIntegrityIssueStore(),
       );
       GetIt.instance.registerLazySingleton(
         () => IntegrityCheckViewModel(useCase: useCase),

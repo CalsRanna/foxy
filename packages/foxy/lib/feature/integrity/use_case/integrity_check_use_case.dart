@@ -1,8 +1,10 @@
 import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/app/catalog/table_display_names.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
+import 'package:foxy/feature/integrity/repository/integrity_issue_repository.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:uuid/uuid.dart';
 
 /// Executes a parameterized read-only SQL query and returns rows as maps.
 typedef IntegrityQueryRunner = Future<List<Map<String, Object?>>> Function(
@@ -10,16 +12,17 @@ typedef IntegrityQueryRunner = Future<List<Map<String, Object?>>> Function(
   List<Object?> params,
 );
 
-/// Runs the full read-only integrity scan over world and imported DBC tables.
+/// Runs the full integrity scan over world and imported DBC tables, streaming
+/// all findings into [IntegrityIssueStore] for database-backed pagination.
 ///
-/// Every rule scans all relevant rows: totals reported per rule are exact
-/// counts from `COUNT(*)` queries or complete paged scans, while detail rows
-/// collected for display are capped at [maxIssuesPerRule] per rule.
 /// Missing `foxy.dbc_*` tables are skipped cleanly and recorded in
 /// [IntegrityReport.skippedDbcTables].
 final class IntegrityCheckUseCase {
-  /// Maximum number of detail rows collected per rule for display.
-  static const defaultMaxIssuesPerRule = 200;
+  /// Rows fetched per page while scanning rule matches into the issue store.
+  static const scanBatchSize = 1000;
+
+  /// Number of issues buffered before flushing a batch insert to the store.
+  static const writeBatchSize = 500;
 
   /// Rows fetched per page while scanning full tables for cycles.
   static const cycleScanBatchSize = 5000;
@@ -59,26 +62,29 @@ final class IntegrityCheckUseCase {
   final List<IntegrityRuleId> rules;
 
   final IntegrityQueryRunner _query;
-  final int _maxIssuesPerRule;
+  final IntegrityIssueStore _issueStore;
+  final String Function() _scanIdGenerator;
 
   IntegrityCheckUseCase({
     required this.graph,
     required this.routeKeyColumnsFor,
     IntegrityQueryRunner? query,
+    IntegrityIssueStore? issueStore,
+    String Function()? scanIdGenerator,
     List<IntegrityRuleId>? rules,
-    int maxIssuesPerRule = defaultMaxIssuesPerRule,
   }) : _query = query ?? _defaultQueryRunner,
-       rules = List.unmodifiable(rules ?? IntegrityRuleId.values),
-       _maxIssuesPerRule = maxIssuesPerRule < 1 ? 1 : maxIssuesPerRule;
+       _issueStore = issueStore ?? IntegrityIssueRepository(),
+       _scanIdGenerator = scanIdGenerator ?? _defaultScanId,
+       rules = List.unmodifiable(rules ?? IntegrityRuleId.values);
 
-  /// Runs all configured rules and returns the aggregated report.
+  /// Runs all configured rules, persists every finding, and returns the report.
   Future<IntegrityReport> execute({
     IntegrityCancelToken? cancelToken,
     void Function(IntegrityProgress progress)? onProgress,
   }) async {
     if (cancelToken?.isCancelled ?? false) {
       return const IntegrityReport(
-        issues: [],
+        scanId: '',
         ruleResults: [],
         skippedDbcTables: [],
         scannedTableCount: 0,
@@ -88,10 +94,34 @@ final class IntegrityCheckUseCase {
     }
     final scan = _IntegrityScan(
       useCase: this,
+      scanId: _scanIdGenerator(),
       cancelToken: cancelToken,
       onProgress: onProgress,
     );
     return scan.run();
+  }
+
+  /// Loads the latest persisted scan report for the active world database, or
+  /// `null` if no scan has completed yet.
+  Future<IntegrityReport?> loadLatestReport() {
+    return _issueStore.loadLatestReport();
+  }
+
+  /// Queries a single database-backed page of persisted findings for [scanId].
+  Future<IntegrityIssuePage> queryPage({
+    required String scanId,
+    IntegritySeverity? severity,
+    String query = '',
+    required int page,
+    required int pageSize,
+  }) {
+    return _issueStore.queryPage(
+      scanId: scanId,
+      severity: severity,
+      query: query,
+      page: page,
+      pageSize: pageSize,
+    );
   }
 
   static Future<List<Map<String, Object?>>> _defaultQueryRunner(
@@ -101,6 +131,8 @@ final class IntegrityCheckUseCase {
     final rows = await Database.instance.laconic.select(sql, params);
     return rows.map((row) => row.toMap()).toList();
   }
+
+  static String _defaultScanId() => const Uuid().v4();
 }
 
 final class _IntegrityCancelled implements Exception {
@@ -228,10 +260,11 @@ final class _IntegrityScan {
   ];
 
   final IntegrityCheckUseCase useCase;
+  final String scanId;
   final IntegrityCancelToken? cancelToken;
   final void Function(IntegrityProgress progress)? onProgress;
 
-  final _issues = <IntegrityIssue>[];
+  final _pendingIssues = <IntegrityIssue>[];
   final _ruleResults = <IntegrityRuleResult>[];
   final _skippedDbc = <String, IntegritySkippedDbc>{};
   final _scannedTables = <String>{};
@@ -248,20 +281,18 @@ final class _IntegrityScan {
   var _currentRuleLabel = '';
   var _currentRuleSkipped = false;
   var _ruleTotal = 0;
-  var _ruleDisplayed = 0;
   var _totalCount = 0;
   var _errorCount = 0;
   var _warningCount = 0;
 
   _IntegrityScan({
     required this.useCase,
+    required this.scanId,
     required this.cancelToken,
     required this.onProgress,
   });
 
   bool get _cancelled => cancelToken?.isCancelled ?? false;
-
-  int get _remaining => useCase._maxIssuesPerRule - _ruleDisplayed;
 
   Future<IntegrityReport> run() async {
     final rules = useCase.rules;
@@ -276,24 +307,37 @@ final class _IntegrityScan {
         _currentRuleLabel = rule.label;
         _currentRuleSkipped = false;
         _ruleTotal = 0;
-        _ruleDisplayed = 0;
         _emitProgress();
         final skipped = await _runRule(rule);
+        await _flushIssues();
         _currentRuleSkipped = skipped;
         _completedRules = i + 1;
         _ruleResults.add(
-          IntegrityRuleResult(
-            rule: rule,
-            totalCount: _ruleTotal,
-            displayedCount: _ruleDisplayed,
-          ),
+          IntegrityRuleResult(rule: rule, totalCount: _ruleTotal),
         );
         _emitProgress();
       }
+      await _flushIssues();
     } on _IntegrityCancelled {
+      await _cleanupScan();
+      return _buildReport(cancelled: true);
+    } catch (_) {
+      await _cleanupScan();
+      rethrow;
+    }
+    if (_cancelled) {
+      await _cleanupScan();
       return _buildReport(cancelled: true);
     }
-    return _buildReport(cancelled: _cancelled);
+    final report = _buildReport();
+    try {
+      await useCase._issueStore.storeReport(report);
+      await useCase._issueStore.purgeOtherScans(keepScanId: scanId);
+    } catch (_) {
+      await _cleanupScan();
+      rethrow;
+    }
+    return report;
   }
 
   /// Adds [count] exact findings to the current rule total.
@@ -310,16 +354,14 @@ final class _IntegrityScan {
     _emitProgress();
   }
 
-  void _addIssue({
+  Future<void> _addIssue({
     required IntegrityRuleId rule,
     required String table,
     required String reason,
     required Map<String, Object?> keyValues,
     required String recordKey,
-  }) {
-    if (_remaining <= 0) return;
-    _ruleDisplayed++;
-    _issues.add(
+  }) async {
+    _pendingIssues.add(
       IntegrityIssue(
         rule: rule,
         table: table,
@@ -329,19 +371,38 @@ final class _IntegrityScan {
         keyValues: Map<String, Object?>.unmodifiable(keyValues),
       ),
     );
+    if (_pendingIssues.length >= IntegrityCheckUseCase.writeBatchSize) {
+      await _flushIssues();
+    }
   }
 
   IntegrityReport _buildReport({bool cancelled = false}) {
     final skipped = _skippedDbc.values.toList()
       ..sort((left, right) => left.fileName.compareTo(right.fileName));
     return IntegrityReport(
-      issues: List<IntegrityIssue>.unmodifiable(_issues),
+      scanId: cancelled ? '' : scanId,
       ruleResults: List<IntegrityRuleResult>.unmodifiable(_ruleResults),
       skippedDbcTables: List<IntegritySkippedDbc>.unmodifiable(skipped),
       scannedTableCount: _scannedTables.length,
       scannedRuleCount: _completedRules,
       cancelled: cancelled,
     );
+  }
+
+  Future<void> _cleanupScan() async {
+    _pendingIssues.clear();
+    try {
+      await useCase._issueStore.deleteScan(scanId);
+    } catch (_) {}
+  }
+
+  Future<void> _flushIssues() async {
+    if (_pendingIssues.isEmpty) return;
+    if (_cancelled) throw const _IntegrityCancelled();
+    final batch = List<IntegrityIssue>.of(_pendingIssues);
+    _pendingIssues.clear();
+    await useCase._issueStore.insertBatch(scanId: scanId, issues: batch);
+    if (_cancelled) throw const _IntegrityCancelled();
   }
 
   Future<void> _checkEventPrerequisiteCycles() async {
@@ -373,13 +434,12 @@ final class _IntegrityScan {
     _addCount(cycleNodes.length);
     final keyCols = _routeKeyColumns(table);
     for (final node in cycleNodes) {
-      if (_remaining <= 0) break;
       final sample = samples[node] ?? {eventCol: node};
       final keyValues = <String, Object?>{
         eventCol: node,
         ..._keyValues(keyCols, sample),
       };
-      _addIssue(
+      await _addIssue(
         rule: IntegrityRuleId.poolEventBroken,
         table: table,
         reason: '事件前置关系形成循环（事件 $node）',
@@ -421,13 +481,12 @@ final class _IntegrityScan {
     _addCount(cycleNodes.length);
     final keyCols = _routeKeyColumns(table);
     for (final node in cycleNodes) {
-      if (_remaining <= 0) break;
       final sample = samples[node] ?? {motherCol: node};
       final keyValues = <String, Object?>{
         motherCol: node,
         ..._keyValues(keyCols, sample),
       };
-      _addIssue(
+      await _addIssue(
         rule: IntegrityRuleId.poolEventBroken,
         table: table,
         reason: '刷新池嵌套形成循环（刷新池 $node）',
@@ -532,34 +591,34 @@ final class _IntegrityScan {
         'FROM $sourceSql t '
         'WHERE ${whereParts.join(' AND ')} '
         'AND NOT EXISTS (SELECT 1 FROM $targetSql d WHERE $matchSql)';
-    final total = await _countRows(fromSql, params);
-    _recordScanned(sourceTable);
-    if (total <= 0) return;
-    _addCount(total);
-    if (_remaining <= 0) return;
-
     final selectList = selectCols.map((c) => 't.${_q(c)}').join(', ');
     final orderCols = keyCols.isNotEmpty ? keyCols : [srcCol];
     final orderBy = orderCols.map((c) => 't.${_q(c)}').join(', ');
-    final rows = await _query(
-      'SELECT $selectList $fromSql ORDER BY $orderBy LIMIT $_remaining',
-      params,
-    );
     final recordKeyCols = displayCols.isNotEmpty ? displayCols : keyCols;
-    for (final row in rows) {
-      final lowered = _lowerRow(row);
-      final value = lowered[srcCol.toLowerCase()];
-      _addIssue(
-        rule: rule,
-        table: sourceTable,
-        reason: reasonBuilder(value, lowered),
-        keyValues: _keyValues(keyCols, lowered),
-        recordKey: _formatRecordKey(
-          recordKeyCols.isEmpty ? [srcCol] : recordKeyCols,
-          lowered,
-        ),
-      );
-    }
+
+    await _forEachPage(
+      'SELECT $selectList $fromSql',
+      'ORDER BY $orderBy',
+      params,
+      (rows) async {
+        _addCount(rows.length);
+        for (final row in rows) {
+          final lowered = _lowerRow(row);
+          final value = lowered[srcCol.toLowerCase()];
+          await _addIssue(
+            rule: rule,
+            table: sourceTable,
+            reason: reasonBuilder(value, lowered),
+            keyValues: _keyValues(keyCols, lowered),
+            recordKey: _formatRecordKey(
+              recordKeyCols.isEmpty ? [srcCol] : recordKeyCols,
+              lowered,
+            ),
+          );
+        }
+      },
+    );
+    _recordScanned(sourceTable);
   }
 
   Future<void> _checkReferenceLootCycles() async {
@@ -600,13 +659,12 @@ final class _IntegrityScan {
     final cycleNodes = _findCycleNodes(edges);
     _addCount(cycleNodes.length);
     for (final entry in cycleNodes) {
-      if (_remaining <= 0) break;
       final sample = samples[entry] ?? {entryCol: entry};
       final keyValues = <String, Object?>{
         entryCol: entry,
         itemCol: sample[itemCol.toLowerCase()],
       };
-      _addIssue(
+      await _addIssue(
         rule: IntegrityRuleId.referenceLootBroken,
         table: table,
         reason: '引用掉落 $entry 形成嵌套循环',
@@ -621,13 +679,6 @@ final class _IntegrityScan {
 
   String? _col(String table, String column) =>
       _columns[table]?[column.toLowerCase()];
-
-  Future<int> _countRows(String fromSql, List<Object?> params) async {
-    final rows = await _query('SELECT COUNT(*) AS total $fromSql', params);
-    if (rows.isEmpty) return 0;
-    final lowered = _lowerRow(rows.first);
-    return _asInt(lowered['total']) ?? 0;
-  }
 
   String _dbcFileName(String normalizedTable) {
     final definition = DbcDefinitions.byTable[_bareName(normalizedTable)];
@@ -672,6 +723,28 @@ final class _IntegrityScan {
       offset += batch;
     }
     return all;
+  }
+
+  /// Streams every page produced by [selectSql] + [orderBy] to [onBatch] so
+  /// large result sets never have to live in memory all at once.
+  Future<void> _forEachPage(
+    String selectSql,
+    String orderBy,
+    List<Object?> params,
+    Future<void> Function(List<Map<String, Object?>> rows) onBatch,
+  ) async {
+    const batch = IntegrityCheckUseCase.scanBatchSize;
+    var offset = 0;
+    while (true) {
+      final rows = await _query(
+        '$selectSql $orderBy LIMIT $batch OFFSET $offset',
+        params,
+      );
+      if (rows.isEmpty) break;
+      await onBatch(rows);
+      if (rows.length < batch) break;
+      offset += batch;
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -920,29 +993,27 @@ final class _IntegrityScan {
     final fromSql =
         'FROM $itemSql t WHERE NOT EXISTS (SELECT 1 FROM $dbcSql d '
         'WHERE d.${_q(idCol)} = t.${_q(entryCol)})';
-    final total = await _countRows(fromSql, const []);
-    _recordScanned('item_template');
-    if (total <= 0) return false;
-    _addCount(total);
-    if (_remaining <= 0) return false;
-
     final dbcFile = _dbcFileName(dbcTable);
-    final rows = await _query(
-      'SELECT t.${_q(entryCol)} AS ${_q(entryCol)} '
-      '$fromSql ORDER BY t.${_q(entryCol)} LIMIT $_remaining',
+    await _forEachPage(
+      'SELECT t.${_q(entryCol)} AS ${_q(entryCol)} $fromSql',
+      'ORDER BY t.${_q(entryCol)}',
       const [],
+      (rows) async {
+        _addCount(rows.length);
+        for (final row in rows) {
+          final lowered = _lowerRow(row);
+          final entry = lowered[entryCol.toLowerCase()];
+          await _addIssue(
+            rule: IntegrityRuleId.itemNotSyncedDbc,
+            table: 'item_template',
+            reason: '世界库中存在，$dbcFile 中没有对应记录',
+            keyValues: {entryCol: entry},
+            recordKey: '$entry',
+          );
+        }
+      },
     );
-    for (final row in rows) {
-      final lowered = _lowerRow(row);
-      final entry = lowered[entryCol.toLowerCase()];
-      _addIssue(
-        rule: IntegrityRuleId.itemNotSyncedDbc,
-        table: 'item_template',
-        reason: '世界库中存在，$dbcFile 中没有对应记录',
-        keyValues: {entryCol: entry},
-        recordKey: '$entry',
-      );
-    }
+    _recordScanned('item_template');
     return false;
   }
 
@@ -964,14 +1035,6 @@ final class _IntegrityScan {
           'GROUP BY t.${_q(entryCol)}, t.${_q(groupCol)} '
           'HAVING SUM(t.${_q(chanceCol)}) > '
           '${IntegrityCheckUseCase.lootGroupChanceLimit}';
-      final total = await _countRows(
-        'FROM (SELECT 1 $whereSql) AS grouped',
-        const [],
-      );
-      _recordScanned(table);
-      if (total <= 0) continue;
-      _addCount(total);
-      if (_remaining <= 0) continue;
 
       final selectParts = <String>[];
       final added = <String>{};
@@ -1000,27 +1063,30 @@ final class _IntegrityScan {
       if (itemCol != null) addMin(itemCol);
 
       final totalAlias = 'total_chance';
-      final rows = await _query(
+      await _forEachPage(
         'SELECT ${selectParts.join(', ')}, '
         'SUM(t.${_q(chanceCol)}) AS $totalAlias '
-        '$whereSql '
-        'ORDER BY t.${_q(entryCol)}, t.${_q(groupCol)} '
-        'LIMIT $_remaining',
+        '$whereSql',
+        'ORDER BY t.${_q(entryCol)}, t.${_q(groupCol)}',
         const [],
+        (rows) async {
+          _addCount(rows.length);
+          for (final row in rows) {
+            final lowered = _lowerRow(row);
+            final total = _parseNum(lowered[totalAlias.toLowerCase()]);
+            final formatted = total == null ? '?' : _formatNumber(total);
+            final group = lowered[groupCol.toLowerCase()];
+            await _addIssue(
+              rule: IntegrityRuleId.lootGroupChanceExceeded,
+              table: table,
+              reason: '分组 $group 概率合计 $formatted%，超过 100%',
+              keyValues: _keyValues(effectiveKeyCols, lowered),
+              recordKey: _formatRecordKey([entryCol, groupCol], lowered),
+            );
+          }
+        },
       );
-      for (final row in rows) {
-        final lowered = _lowerRow(row);
-        final total = _parseNum(lowered[totalAlias.toLowerCase()]);
-        final formatted = total == null ? '?' : _formatNumber(total);
-        final group = lowered[groupCol.toLowerCase()];
-        _addIssue(
-          rule: IntegrityRuleId.lootGroupChanceExceeded,
-          table: table,
-          reason: '分组 $group 概率合计 $formatted%，超过 100%',
-          keyValues: _keyValues(effectiveKeyCols, lowered),
-          recordKey: _formatRecordKey([entryCol, groupCol], lowered),
-        );
-      }
+      _recordScanned(table);
     }
     return false;
   }

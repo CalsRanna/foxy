@@ -5,16 +5,25 @@ import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 
+import '../support/in_memory_integrity_issue_store.dart';
+
 void main() {
   test(
     'runs every rule on a clean database, reports progress, and skips no DBC',
     () async {
       final db = _FakeDb(_allTables());
+      final store = InMemoryIntegrityIssueStore();
       final progress = <IntegrityProgress>[];
-      final report = await _useCase(db).execute(onProgress: progress.add);
+      final report = await _useCase(
+        db,
+        store: store,
+      ).execute(onProgress: progress.add);
 
       expect(report.cancelled, isFalse);
-      expect(report.issues, isEmpty);
+      expect(report.scanId, isNotEmpty);
+      expect(store.issuesFor(report.scanId), isEmpty);
+      expect(await store.loadLatestReport(), isNotNull);
+      expect(store.purgedKeepIds, [report.scanId]);
       expect(report.ruleResults, hasLength(IntegrityRuleId.values.length));
       expect(report.totalIssueCount, 0);
       expect(report.skippedDbcTables, isEmpty);
@@ -65,22 +74,12 @@ void main() {
         handler: (sql, params, db) {
           if (sql.contains("FROM `creature_loot_template` t") &&
               sql.contains('t.`Reference` = 0')) {
-            if (sql.contains('SELECT COUNT(*) AS total')) {
-              return [
-                {'total': 1},
-              ];
-            }
             return [
               {'Entry': 409, 'Item': 4828, 'Reference': 0},
             ];
           }
           if (sql.contains("FROM `npc_vendor` t") &&
               sql.contains('d.`entry` = t.`item`')) {
-            if (sql.contains('SELECT COUNT(*) AS total')) {
-              return [
-                {'total': 1},
-              ];
-            }
             return [
               {'entry': 1205, 'item': 19019},
             ];
@@ -90,11 +89,6 @@ void main() {
                 '${IntegrityCheckUseCase.lootGroupChanceLimit}',
               ) &&
               sql.contains("FROM `creature_loot_template` t")) {
-            if (sql.contains('FROM (SELECT 1 ')) {
-              return [
-                {'total': 1},
-              ];
-            }
             return [
               {'Entry': 8821, 'GroupId': 1, 'Item': 5, 'total_chance': 125.5},
             ];
@@ -104,11 +98,6 @@ void main() {
                 '${IntegrityCheckUseCase.lootGroupChanceLimit}',
               ) &&
               sql.contains("FROM `reference_loot_template` t")) {
-            if (sql.contains('FROM (SELECT 1 ')) {
-              return [
-                {'total': 1},
-              ];
-            }
             return [
               {'Entry': 33001, 'GroupId': 2, 'Item': 5, 'total_chance': 101},
             ];
@@ -116,16 +105,19 @@ void main() {
           return const [];
         },
       );
+      final store = InMemoryIntegrityIssueStore();
       final report = await _useCase(
         db,
+        store: store,
         rules: const [
           IntegrityRuleId.lootItemMissing,
           IntegrityRuleId.vendorItemMissing,
           IntegrityRuleId.lootGroupChanceExceeded,
         ],
       ).execute();
+      final issues = store.issuesFor(report.scanId);
 
-      final lootIssue = report.issues.firstWhere(
+      final lootIssue = issues.firstWhere(
         (issue) => issue.rule == IntegrityRuleId.lootItemMissing,
       );
       expect(lootIssue.table, 'creature_loot_template');
@@ -136,14 +128,14 @@ void main() {
       expect(lootIssue.keyValues['Item'], 4828);
       expect(lootIssue.severity, IntegritySeverity.error);
 
-      final vendorIssue = report.issues.firstWhere(
+      final vendorIssue = issues.firstWhere(
         (issue) => issue.rule == IntegrityRuleId.vendorItemMissing,
       );
       expect(vendorIssue.table, 'npc_vendor');
       expect(vendorIssue.recordKey, 'entry=1205 · item=19019');
       expect(vendorIssue.reason, contains('19019'));
 
-      final chanceIssues = report.issues
+      final chanceIssues = issues
           .where(
             (issue) => issue.rule == IntegrityRuleId.lootGroupChanceExceeded,
           )
@@ -165,15 +157,18 @@ void main() {
                 call.sql.contains('t.`Reference` = 0'),
           )
           .toList();
-      expect(lootCalls, hasLength(2));
-      expect(lootCalls.first.sql, contains('SELECT COUNT(*) AS total'));
-      expect(lootCalls.last.sql, contains('LIMIT 200'));
+      expect(lootCalls, hasLength(1));
+      expect(
+        lootCalls.single.sql,
+        contains('LIMIT ${IntegrityCheckUseCase.scanBatchSize} OFFSET 0'),
+      );
     },
   );
 
   test(
-    'keeps scanning all tables after the display cap and reports exact totals',
+    'streams all matching rows across multiple scan batches without truncation',
     () async {
+      const batch = IntegrityCheckUseCase.scanBatchSize;
       final db = _FakeDb(
         _allTables(),
         handler: (sql, params, db) {
@@ -184,38 +179,50 @@ void main() {
               sql.contains("FROM `fishing_loot_template` t") &&
               sql.contains('t.`Reference` = 0');
           if (!isCreature && !isFishing) return const [];
-          if (sql.contains('SELECT COUNT(*) AS total')) {
-            return [
-              {'total': isCreature ? 250 : 5},
-            ];
+          final offset = int.parse(
+            RegExp(r'OFFSET (\d+)').firstMatch(sql)!.group(1)!,
+          );
+          if (isCreature) {
+            if (offset == 0) {
+              return [
+                for (var i = 0; i < batch; i++) {'Entry': i + 1, 'Item': 4828},
+              ];
+            }
+            if (offset == batch) {
+              return [
+                for (var i = 0; i < 205; i++)
+                  {'Entry': batch + i + 1, 'Item': 4828},
+              ];
+            }
+            return const [];
           }
-          expect(sql, contains('LIMIT 200'));
           return [
-            for (var i = 0; i < 200; i++)
-              {'Entry': isCreature ? i + 1 : 900 + i, 'Item': 4828},
+            for (var i = 0; i < 5; i++) {'Entry': 9000 + i, 'Item': 4828},
           ];
         },
       );
+      final store = InMemoryIntegrityIssueStore();
       final report = await _useCase(
         db,
+        store: store,
         rules: const [IntegrityRuleId.lootItemMissing],
       ).execute();
 
       final result = report.ruleResults.single;
-      expect(result.totalCount, 255);
-      expect(result.displayedCount, 200);
-      expect(result.truncated, isTrue);
-      expect(report.issues, hasLength(200));
-      expect(report.totalIssueCount, 255);
-      expect(report.errorCount, 255);
-      expect(report.truncated, isTrue);
+      expect(result.totalCount, batch + 210);
+      expect(report.totalIssueCount, batch + 210);
+      expect(report.errorCount, batch + 210);
+      expect(store.issuesFor(report.scanId), hasLength(batch + 210));
 
-      final fishingCalls = db
-          .dataCalls()
-          .where((call) => call.sql.contains("FROM `fishing_loot_template` t"))
-          .toList();
-      expect(fishingCalls, hasLength(1));
-      expect(fishingCalls.single.sql, contains('SELECT COUNT(*) AS total'));
+      final page2 = await _useCase(db, store: store).queryPage(
+        scanId: report.scanId,
+        page: 2,
+        pageSize: 50,
+      );
+      expect(page2.totalCount, batch + 210);
+      expect(page2.page, 2);
+      expect(page2.items, hasLength(50));
+      expect(page2.items.first.keyValues['Entry'], 51);
     },
   );
 
@@ -250,15 +257,18 @@ void main() {
         return const [];
       },
     );
+    final store = InMemoryIntegrityIssueStore();
     final report = await _useCase(
       db,
+      store: store,
       rules: const [
         IntegrityRuleId.referenceLootBroken,
         IntegrityRuleId.poolEventBroken,
       ],
     ).execute();
+    final issues = store.issuesFor(report.scanId);
 
-    final referenceCycles = report.issues
+    final referenceCycles = issues
         .where(
           (issue) =>
               issue.rule == IntegrityRuleId.referenceLootBroken &&
@@ -270,7 +280,7 @@ void main() {
       'Entry=200 · Item=2',
     ]);
 
-    final poolCycles = report.issues
+    final poolCycles = issues
         .where(
           (issue) =>
               issue.rule == IntegrityRuleId.poolEventBroken &&
@@ -290,7 +300,7 @@ void main() {
       isNotNull,
     );
 
-    final eventCycles = report.issues
+    final eventCycles = issues
         .where(
           (issue) =>
               issue.rule == IntegrityRuleId.poolEventBroken &&
@@ -320,6 +330,7 @@ void main() {
         handler: (sql, params, db) {
           if (sql.contains("FROM `reference_loot_template` t") &&
               sql.contains('t.`Reference` > 0') &&
+              !sql.contains('NOT EXISTS') &&
               sql.contains('OFFSET')) {
             final offset = int.parse(
               RegExp(r'OFFSET (\d+)').firstMatch(sql)!.group(1)!,
@@ -341,13 +352,16 @@ void main() {
           return const [];
         },
       );
+      final store = InMemoryIntegrityIssueStore();
       final report = await _useCase(
         db,
+        store: store,
         rules: const [IntegrityRuleId.referenceLootBroken],
       ).execute();
 
       expect(referencePages, 2);
-      final cycles = report.issues
+      final cycles = store
+          .issuesFor(report.scanId)
           .where((issue) => issue.reason.contains('循环'))
           .toList();
       expect(cycles.map((issue) => issue.keyValues['Entry']), [
@@ -367,37 +381,37 @@ void main() {
       _allTables(),
       handler: (sql, params, db) {
         if (sql.contains('NOT EXISTS (SELECT 1 FROM `foxy`.`dbc_item` d')) {
-          if (sql.contains('SELECT COUNT(*) AS total')) {
-            return [
-              {'total': 3},
-            ];
-          }
           return [
             {'entry': 49521},
             {'entry': 49522},
+            {'entry': 49523},
           ];
         }
         return const [];
       },
     );
+    final store = InMemoryIntegrityIssueStore();
     final report = await _useCase(
       db,
+      store: store,
       rules: const [IntegrityRuleId.itemNotSyncedDbc],
-      maxIssuesPerRule: 2,
     ).execute();
+    final issues = store.issuesFor(report.scanId);
 
-    expect(report.issues, hasLength(2));
+    expect(issues, hasLength(3));
     expect(report.ruleResults.single.totalCount, 3);
-    expect(report.ruleResults.single.displayedCount, 2);
-    expect(report.ruleResults.single.truncated, isTrue);
-    expect(report.issues.first.rule, IntegrityRuleId.itemNotSyncedDbc);
-    expect(report.issues.first.table, 'item_template');
-    expect(report.issues.first.reason, contains('Item.dbc'));
-    expect(report.issues.first.recordKey, '49521');
-    expect(report.issues.first.severity, IntegritySeverity.warning);
+    expect(issues.first.rule, IntegrityRuleId.itemNotSyncedDbc);
+    expect(issues.first.table, 'item_template');
+    expect(issues.first.reason, contains('Item.dbc'));
+    expect(issues.first.recordKey, '49521');
+    expect(issues.first.severity, IntegritySeverity.warning);
     final sql = db
         .dataCalls()
-        .firstWhere((call) => call.sql.contains('LIMIT 2'))
+        .firstWhere(
+          (call) => call.sql.contains(
+            'LIMIT ${IntegrityCheckUseCase.scanBatchSize}',
+          ),
+        )
         .sql;
     expect(sql, contains('dbc_item'));
   });
@@ -407,11 +421,6 @@ void main() {
       _allTables(),
       handler: (sql, params, db) {
         if (sql.contains('FROM `foxy`.`dbc_item_extended_cost` d')) {
-          if (sql.contains('SELECT COUNT(*) AS total')) {
-            return [
-              {'total': 1},
-            ];
-          }
           return [
             {'entry': 7, 'item': 1205, 'ExtendedCost': 99},
           ];
@@ -419,14 +428,17 @@ void main() {
         return const [];
       },
     );
+    final store = InMemoryIntegrityIssueStore();
     final report = await _useCase(
       db,
+      store: store,
       rules: const [IntegrityRuleId.worldDbcReferenceMissing],
     ).execute();
+    final issues = store.issuesFor(report.scanId);
 
     expect(report.skippedDbcTables, isEmpty);
-    expect(report.issues, hasLength(1));
-    final issue = report.issues.single;
+    expect(issues, hasLength(1));
+    final issue = issues.single;
     expect(issue.rule, IntegrityRuleId.worldDbcReferenceMissing);
     expect(issue.table, 'npc_vendor');
     expect(issue.reason, contains('99'));
@@ -434,21 +446,59 @@ void main() {
     expect(issue.keyValues['ExtendedCost'], 99);
   });
 
-  test('stops early when the cancel token is cancelled', () async {
-    final db = _FakeDb(_allTables());
-    final token = IntegrityCancelToken();
-    final report = await _useCase(db).execute(
-      cancelToken: token,
-      onProgress: (progress) {
-        if (progress.completedRules >= 1) token.cancel();
-      },
-    );
+  test(
+    'stops early when cancelled, deletes partial rows, and preserves prior scan',
+    () async {
+      final db = _FakeDb(
+        _allTables(),
+        handler: (sql, params, db) {
+          if (sql.contains("FROM `creature_loot_template` t") &&
+              sql.contains('t.`Reference` = 0')) {
+            return [
+              {'Entry': 409, 'Item': 4828, 'Reference': 0},
+            ];
+          }
+          return const [];
+        },
+      );
+      final store = InMemoryIntegrityIssueStore();
+      const existing = IntegrityReport(
+        scanId: 'previous-scan',
+        ruleResults: [
+          IntegrityRuleResult(
+            rule: IntegrityRuleId.lootItemMissing,
+            totalCount: 1,
+          ),
+        ],
+        skippedDbcTables: [],
+        scannedTableCount: 1,
+        scannedRuleCount: 1,
+      );
+      await store.storeReport(existing);
 
-    expect(report.cancelled, isTrue);
-    expect(report.scannedRuleCount, lessThan(IntegrityRuleId.values.length));
-    expect(report.scannedRuleCount, 1);
-    expect(report.ruleResults, hasLength(1));
-  });
+      final token = IntegrityCancelToken();
+      final report =
+          await _useCase(
+            db,
+            store: store,
+            scanIdGenerator: () => 'cancelled-scan',
+          ).execute(
+            cancelToken: token,
+            onProgress: (progress) {
+              if (progress.completedRules >= 1) token.cancel();
+            },
+          );
+
+      expect(report.cancelled, isTrue);
+      expect(report.scanId, isEmpty);
+      expect(report.scannedRuleCount, lessThan(IntegrityRuleId.values.length));
+      expect(report.scannedRuleCount, 1);
+      expect(report.ruleResults, hasLength(1));
+      expect(store.deletedScans, contains('cancelled-scan'));
+      expect(store.issuesFor('cancelled-scan'), isEmpty);
+      expect((await store.loadLatestReport())?.scanId, 'previous-scan');
+    },
+  );
 
   test('supports dense composite keys in keyValues for routing', () async {
     final db = _FakeDb(
@@ -456,11 +506,6 @@ void main() {
       handler: (sql, params, db) {
         if (sql.contains("FROM `creature_loot_template` t") &&
             sql.contains('t.`Reference` = 0')) {
-          if (sql.contains('SELECT COUNT(*) AS total')) {
-            return [
-              {'total': 1},
-            ];
-          }
           return [
             {'Entry': 409, 'Item': 4828, 'Reference': 0, 'GroupId': 3},
           ];
@@ -468,12 +513,14 @@ void main() {
         return const [];
       },
     );
+    final store = InMemoryIntegrityIssueStore();
     final report = await _useCase(
       db,
+      store: store,
       rules: const [IntegrityRuleId.lootItemMissing],
     ).execute();
 
-    final issue = report.issues.single;
+    final issue = store.issuesFor(report.scanId).single;
     expect(issue.recordKey, 'Entry=409 · Item=4828');
     final resolved = const RouteResolver().resolveDetail(
       issue.table,
@@ -492,11 +539,6 @@ void main() {
         handler: (sql, params, db) {
           if (sql.contains("FROM `skinning_loot_template` t") &&
               sql.contains('GROUP BY')) {
-            if (sql.contains('FROM (SELECT 1 ')) {
-              return [
-                {'total': 3},
-              ];
-            }
             return [
               {'Entry': 745, 'GroupId': 1, 'Item': 4234, 'total_chance': 100.002},
               {
@@ -516,8 +558,10 @@ void main() {
           return const [];
         },
       );
+      final store = InMemoryIntegrityIssueStore();
       final report = await _useCase(
         db,
+        store: store,
         rules: const [IntegrityRuleId.lootGroupChanceExceeded],
       ).execute();
 
@@ -525,18 +569,16 @@ void main() {
           .dataCalls()
           .where((call) => call.sql.contains("FROM `skinning_loot_template` t"))
           .toList();
-      expect(chanceCalls, hasLength(2));
-      for (final call in chanceCalls) {
-        expect(
-          call.sql,
-          contains(
-            'HAVING SUM(t.`Chance`) > '
-            '${IntegrityCheckUseCase.lootGroupChanceLimit}',
-          ),
-        );
-      }
+      expect(chanceCalls, hasLength(1));
+      expect(
+        chanceCalls.single.sql,
+        contains(
+          'HAVING SUM(t.`Chance`) > '
+          '${IntegrityCheckUseCase.lootGroupChanceLimit}',
+        ),
+      );
 
-      expect(report.issues.map((issue) => issue.reason), [
+      expect(store.issuesFor(report.scanId).map((issue) => issue.reason), [
         '分组 1 概率合计 100.002%，超过 100%',
         '分组 2 概率合计 100.0015%，超过 100%',
         '分组 3 概率合计 100.001%，超过 100%',
@@ -684,15 +726,17 @@ ReferenceGraph _graph() => ReferenceGraph.fromSemantics(const {
 
 IntegrityCheckUseCase _useCase(
   _FakeDb db, {
+  InMemoryIntegrityIssueStore? store,
+  String Function()? scanIdGenerator,
   List<IntegrityRuleId>? rules,
-  int maxIssuesPerRule = IntegrityCheckUseCase.defaultMaxIssuesPerRule,
 }) {
   return IntegrityCheckUseCase(
     graph: _graph(),
     routeKeyColumnsFor: const RouteResolver().routeKeyColumns,
     query: db.query,
+    issueStore: store ?? InMemoryIntegrityIssueStore(),
+    scanIdGenerator: scanIdGenerator,
     rules: rules,
-    maxIssuesPerRule: maxIssuesPerRule,
   );
 }
 

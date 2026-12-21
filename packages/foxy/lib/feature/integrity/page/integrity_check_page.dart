@@ -28,6 +28,15 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage> {
   final routeResolver = GetIt.instance.get<RouteResolver>();
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      viewModel.loadLatest();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final children = [
       SignalBuilder(builder: (_) => _buildHeader()),
@@ -302,6 +311,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage> {
     final issues = viewModel.pagedIssues.value;
     return FoxyDataTable<IntegrityIssue>(
       pinnedRowCount: 1,
+      loading: viewModel.loadingPage.value,
       queryVersion: viewModel.queryVersion.value,
       rows: issues,
       onRowDoubleTap: _openIssue,
