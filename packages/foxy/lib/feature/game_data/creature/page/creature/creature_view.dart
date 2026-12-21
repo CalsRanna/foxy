@@ -275,12 +275,10 @@ class _CreatureFields {
 
   FoxyFormItem get guid => FoxyFormItem(
     label: 'GUID',
-    child: viewModel.persistedKey.value == null
-        ? FoxyNumberInput<int>(
-            controller: viewModel.guidController,
-            placeholder: 'guid',
-          )
-        : SelectableText(viewModel.persistedKey.value.toString()),
+    child: FoxyNumberInput<int>(
+      controller: viewModel.guidController,
+      placeholder: 'guid',
+    ),
   );
 
   FoxyFormItem get id => FoxyFormItem(

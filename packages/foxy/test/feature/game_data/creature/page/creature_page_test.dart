@@ -144,6 +144,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(FoxyFormDialog), findsOneWidget);
     expect(router.path.value, path);
+    await tester.enterText(_guidInput, '81');
     final respawn = find.byWidgetPredicate(
       (widget) =>
           widget is FoxyNumberInput<int> &&
@@ -154,10 +155,24 @@ void main() {
     await tester.tap(find.text('更新'));
     await tester.pumpAndSettle();
     expect(repository.originalKey, 80);
+    expect(repository.saved?.guid, 81);
     expect(repository.saved?.id, 42);
     expect(repository.saved?.spawnTimeSecs, 300);
     expect(repository.queries, 2);
     expect(find.byType(FoxyFormDialog), findsNothing);
+  });
+
+  testWidgets('standalone spawn allows editing its GUID', (tester) async {
+    await _pump(tester, const CreatureDetailPage(creatureKey: 80));
+    await tester.enterText(_guidInput, '81');
+    final editor = tester
+        .widget<CreatureView>(find.byType(CreatureView))
+        .viewModel;
+    await editor.persist();
+    await tester.pumpAndSettle();
+    expect(repository.originalKey, 80);
+    expect(repository.saved?.guid, 81);
+    expect(editor.persistedKey.value, 81);
   });
 
   testWidgets(
@@ -208,6 +223,10 @@ void main() {
     expect(find.text('800'), findsOneWidget);
   });
 }
+
+Finder get _guidInput => find.byWidgetPredicate(
+  (widget) => widget is FoxyNumberInput<int> && widget.placeholder == 'guid',
+);
 
 void _expectThreeColumnDialog(WidgetTester tester) {
   final fields = find.descendant(

@@ -90,6 +90,21 @@ void main() {
     );
   });
 
+  test('spawn updates use the new GUID after a change', () async {
+    await creatures.storeCreature(const CreatureEntity(guid: 80, id: 42));
+    final editor = CreatureDetailViewModel();
+    addTearDown(editor.dispose);
+    await editor.initSignals(key: 80);
+    editor.guidController.init(81);
+    await editor.persist();
+    expect(await creatures.getCreature(80), isNull);
+    expect((await creatures.getCreature(81))!.id, 42);
+
+    editor.spawnTimeSecsController.init(300);
+    await editor.persist();
+    expect((await creatures.getCreature(81))!.spawnTimeSecs, 300);
+  });
+
   test(
     'spawn edits retain nullable columns and keep addon ownership by GUID',
     () async {

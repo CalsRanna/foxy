@@ -34,10 +34,6 @@ class CreatureRepository with RepositoryMixin, _CreatureRepositoryMixin {
   }
 
   @override
-  Future<void> _beforeUpdate(int originalKey, CreatureEntity creature) async {
-    if (creature.guid != originalKey) {
-      throw const InvalidPrimaryKeyException('creature guid cannot change');
-    }
-    await _beforeStore(creature);
-  }
+  Future<void> _beforeUpdate(int originalKey, CreatureEntity creature) =>
+      _beforeStore(creature);
 }
