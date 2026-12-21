@@ -17,6 +17,7 @@ import 'package:foxy/feature/data_sync/view_model/dbc_export_workflow_view_model
 import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
+import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
 import 'package:foxy/feature/shell/page/component/directory_setting_row.dart';
 import 'package:foxy/feature/shell/page/component/update_dialog.dart';
 import 'package:foxy/feature/shell/page/setting/font_family_picker_dialog.dart';
@@ -538,7 +539,12 @@ class _SettingPageState extends State<SettingPage> {
 
     setState(() => _disconnecting = true);
     try {
+      final getIt = GetIt.instance;
+      if (getIt.checkLazySingletonInstanceExists<IntegrityCheckViewModel>()) {
+        getIt.get<IntegrityCheckViewModel>().cancelScan();
+      }
       await Database.instance.close();
+      await getIt.resetLazySingleton<IntegrityCheckViewModel>();
       stateViewModel.dispose();
       if (GetIt.instance.isRegistered<FeatureStateViewModel>()) {
         GetIt.instance.get<FeatureStateViewModel>().dispose();

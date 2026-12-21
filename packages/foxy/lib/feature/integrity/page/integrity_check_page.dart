@@ -45,12 +45,6 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
     );
   }
 
-  @override
-  void dispose() {
-    viewModel.dispose();
-    super.dispose();
-  }
-
   Widget _buildBody(BuildContext context) {
     if (viewModel.state.value == IntegrityScanState.scanning) {
       return Align(

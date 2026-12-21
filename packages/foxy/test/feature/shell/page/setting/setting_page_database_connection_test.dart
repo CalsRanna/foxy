@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy/app/catalog/feature_repository.dart';
 import 'package:foxy/app/catalog/feature_state_view_model.dart';
+import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/app/catalog/setting_section.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
@@ -25,6 +26,8 @@ import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model
 import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
+import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
+import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
 import 'package:foxy/feature/shell/page/setting/setting_page.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
@@ -216,6 +219,21 @@ void main() {
           password: 'secret',
         ),
       );
+      final useCase = IntegrityCheckUseCase(
+        graph: ReferenceGraph.fromSemantics(
+          const {},
+          matchModeOverrides: const {},
+        ),
+        routeKeyColumnsFor: (_) => const [],
+        query: (_, _) async => const [],
+      );
+      GetIt.instance.registerLazySingleton(
+        () => IntegrityCheckViewModel(useCase: useCase),
+        dispose: (vm) => vm.dispose(),
+      );
+      final integrity = GetIt.instance.get<IntegrityCheckViewModel>();
+      await integrity.startScan();
+      integrity.setQuery('loot');
 
       await pumpSettings(tester);
 
@@ -228,6 +246,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(Database.instance.config, isNotNull);
       expect(find.text('连接页面'), findsNothing);
+      expect(GetIt.instance.get<IntegrityCheckViewModel>(), same(integrity));
+      expect(integrity.report.value, isNotNull);
+      expect(integrity.query.value, 'loot');
 
       // Confirming disconnects, resets global session state, and routes to bootstrap.
       await tester.tap(find.widgetWithText(ShadButton, '退出连接'));
@@ -242,6 +263,9 @@ void main() {
       expect(Database.instance.config, isNull);
       expect(stateVm.initialized.value, isFalse);
       expect(featureVm.allFeatures.value, isEmpty);
+      final nextIntegrity = GetIt.instance.get<IntegrityCheckViewModel>();
+      expect(nextIntegrity.report.value, isNull);
+      expect(nextIntegrity.query.value, isEmpty);
       expect(routerFacade.activeMenu, RouterMenu.dashboard);
       expect(find.text('连接页面'), findsOneWidget);
     },

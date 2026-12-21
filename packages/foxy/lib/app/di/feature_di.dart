@@ -121,6 +121,12 @@ abstract final class FeatureDi {
       ),
     );
 
+    // Keep the scan and its filters until the database disconnects.
+    getIt.registerLazySingleton(
+      () => IntegrityCheckViewModel(),
+      dispose: (vm) => vm.dispose(),
+    );
+
     // Global state and workflow view models (eager singletons).
     getIt.registerSingleton(FeatureStateViewModel());
     getIt.registerSingleton(AgentProviderStateViewModel());
@@ -171,7 +177,6 @@ abstract final class FeatureDi {
     );
     getIt.registerFactory(() => BootstrapWorkflowViewModel());
     getIt.registerFactory(() => DashboardReadViewModel());
-    getIt.registerFactory(() => IntegrityCheckViewModel());
     getIt.registerFactory(() => MoreReadViewModel());
   }
 }

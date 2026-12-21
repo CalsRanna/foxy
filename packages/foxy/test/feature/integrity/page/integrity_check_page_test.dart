@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
+import 'package:foxy/app/di/di.dart';
 import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/page/integrity_check_page.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
-import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -25,11 +25,10 @@ void main() {
   }
 
   void register(IntegrityCheckUseCase useCase, {RouterFacade? facade}) {
-    GetIt.instance.registerFactory<IntegrityCheckViewModel>(
-      () => IntegrityCheckViewModel(useCase: useCase),
-    );
-    GetIt.instance.registerSingleton<RouterFacade>(facade ?? RouterFacade());
-    GetIt.instance.registerSingleton<RouteResolver>(const RouteResolver());
+    DI.ensureInitialized();
+    GetIt.instance.pushNewScope();
+    GetIt.instance.registerSingleton(useCase);
+    if (facade != null) GetIt.instance.registerSingleton(facade);
   }
 
   testWidgets('shows idle placeholders and empty state before any scan', (
@@ -62,6 +61,10 @@ void main() {
 
     final scanCard = tester.getRect(find.byType(ShadCard));
     expect(scanCard.height, lessThan(220));
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(wrapApp());
+    expect(find.text('正在扫描 掉落物品缺失…'), findsOneWidget);
 
     query.gate!.complete();
     await tester.pumpAndSettle();
@@ -99,6 +102,39 @@ void main() {
     await tester.enterText(find.byType(ShadInput), 'creature_loot_template');
     await tester.pumpAndSettle();
     expect(find.text('共 1 条'), findsOneWidget);
+  });
+
+  testWidgets('keeps results and filters across visits until a new scan', (
+    tester,
+  ) async {
+    final query = _FakeQuery(_lootTable)..issueRows = 1;
+    register(_useCase(query));
+    await tester.pumpWidget(wrapApp());
+    await tester.tap(find.text('开始体检'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(ShadInput), '409');
+    await tester.tap(find.text('警告 0'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('全部规则'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('掉落物品缺失'));
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    query.issueRows = 0;
+    await tester.pumpWidget(wrapApp());
+    await tester.pumpAndSettle();
+    expect(find.text('错误 1'), findsOneWidget);
+    expect(find.text('409'), findsOneWidget);
+    expect(find.text('掉落物品缺失'), findsOneWidget);
+    expect(find.text('没有符合筛选条件的问题'), findsOneWidget);
+
+    await tester.tap(find.text('开始体检'));
+    await tester.pumpAndSettle();
+    expect(find.text('未发现数据问题'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(wrapApp());
+    expect(find.text('未发现数据问题'), findsOneWidget);
   });
 
   testWidgets('cancel restores the idle state', (tester) async {
