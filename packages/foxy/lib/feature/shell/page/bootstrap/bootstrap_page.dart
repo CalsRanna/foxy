@@ -28,6 +28,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
   /// User-chosen cover image, picked once when the page opens; null falls
   /// back to the built-in asset.
   File? _coverFile;
+  var _connecting = false;
 
   @override
   Widget build(BuildContext context) {
@@ -143,19 +144,29 @@ class _BootstrapPageState extends State<BootstrapPage> {
 
   Widget _buildWorkspacePanel() {
     return SignalBuilder(
-      builder: (_) => BootstrapSimulatorForm(
-        key: const ValueKey('form'),
-        hostController: viewModel.hostController,
-        portController: viewModel.portController,
-        databaseController: viewModel.databaseController,
-        usernameController: viewModel.usernameController,
-        passwordController: viewModel.passwordController,
-        onConnect: _connect,
-      ),
+      builder: (_) {
+        final status = viewModel.status.value;
+        final busy =
+            _connecting ||
+            status == WorkflowStatus.preparing ||
+            status == WorkflowStatus.running ||
+            status == WorkflowStatus.cancelling;
+        return BootstrapSimulatorForm(
+          key: const ValueKey('form'),
+          hostController: viewModel.hostController,
+          portController: viewModel.portController,
+          databaseController: viewModel.databaseController,
+          usernameController: viewModel.usernameController,
+          passwordController: viewModel.passwordController,
+          onConnect: busy ? null : _connect,
+        );
+      },
     );
   }
 
   Future<void> _connect() async {
+    if (_connecting) return;
+    setState(() => _connecting = true);
     var loadingShown = false;
     try {
       DialogUtil.instance.loading(message: '正在连接数据库');
@@ -193,6 +204,10 @@ class _BootstrapPageState extends State<BootstrapPage> {
       DialogUtil.instance.error(
         viewModel.errorMessage.value ?? FoxyExceptions.message(error),
       );
+    } finally {
+      if (mounted) {
+        setState(() => _connecting = false);
+      }
     }
   }
 

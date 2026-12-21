@@ -152,8 +152,7 @@ class DbcImportWorkflowViewModel {
       progressLabel.value = '';
       progressDetail.value = '';
       if (nextResult.cancelled) {
-        errorMessage.value = '导入已取消';
-        status.value = WorkflowStatus.failed;
+        status.value = WorkflowStatus.cancelled;
       } else if (nextResult.success) {
         status.value = WorkflowStatus.succeeded;
       } else {

@@ -367,6 +367,105 @@ void main() {
       pending.complete(const []);
       await tester.pump();
     });
+
+    testWidgets(
+      'handles long table names and composite primary keys without overflow',
+      (tester) async {
+        final graph = ReferenceGraph.fromSemantics(const {
+          'game_event_seasonal_questrelation': {
+            'eventEntry': ColumnSemantics.reference(
+              label: '节日事件',
+              reference: ColumnReference(
+                table: 'game_event',
+                column: 'eventEntry',
+              ),
+            ),
+          },
+        }, matchModeOverrides: const {});
+
+        final useCase = WhereUsedQueryUseCase(
+          graph: graph,
+          routeKeyColumnsFor: (_) => const [
+            'entryorguid',
+            'source_type',
+            'id',
+            'link',
+          ],
+          query: (sql, _) async {
+            if (sql.contains('information_schema.columns')) {
+              return const [
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'game_event_seasonal_questrelation',
+                  'COLUMN_NAME': 'entryorguid',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'game_event_seasonal_questrelation',
+                  'COLUMN_NAME': 'source_type',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'game_event_seasonal_questrelation',
+                  'COLUMN_NAME': 'id',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'game_event_seasonal_questrelation',
+                  'COLUMN_NAME': 'link',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'game_event_seasonal_questrelation',
+                  'COLUMN_NAME': 'eventEntry',
+                },
+              ];
+            }
+            if (sql.startsWith('SELECT COUNT(*)')) {
+              return const [
+                {'total': 123},
+              ];
+            }
+            return const [
+              {
+                'entryorguid': 123456,
+                'source_type': 0,
+                'id': 99,
+                'link': 100,
+                'eventEntry': 1,
+              },
+            ];
+          },
+        );
+
+        await tester.pumpWidget(
+          wrapApp(
+            Builder(
+              builder: (context) => ShadButton(
+                onPressed: () => WhereUsedSheet.show(
+                  context,
+                  target: const WhereUsedTarget(
+                    table: 'game_event',
+                    column: 'eventEntry',
+                    id: 1,
+                    recordKey: '#1',
+                  ),
+                  queryUseCase: useCase,
+                  routeResolver: resolver,
+                  routerFacade: _RecordingRouterFacade(),
+                ),
+                child: const Text('打开'),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('打开'));
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(find.byType(SelectionArea), findsOneWidget);
+      },
+    );
   });
 }
 

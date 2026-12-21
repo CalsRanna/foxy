@@ -303,11 +303,17 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
     final task = signal(
       dbcPath != null ? _SetupTask.checkDbc : _SetupTask.extractIcons,
     );
+    final progressToken = Object();
     final navigator = Navigator.of(context, rootNavigator: true);
+    BuildContext? progressContext;
     final progressDialog = DialogUtil.show<void>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => _buildProgressDialog(task),
+      routeSettings: RouteSettings(arguments: progressToken),
+      builder: (dialogContext) {
+        progressContext = dialogContext;
+        return _buildProgressDialog(task);
+      },
     );
     final errors = <String>[];
     try {
@@ -341,7 +347,19 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
         }
       }
     } finally {
-      if (navigator.mounted) navigator.pop();
+      if (navigator.mounted) {
+        final dialogContext = progressContext;
+        final route = dialogContext != null && dialogContext.mounted
+            ? ModalRoute.of(dialogContext)
+            : null;
+        if (route != null && route.isActive && !route.isCurrent) {
+          navigator.removeRoute(route);
+        } else {
+          navigator.popUntil(
+            (r) => !identical(r.settings.arguments, progressToken),
+          );
+        }
+      }
       await progressDialog;
     }
     if (mounted && errors.isNotEmpty) {

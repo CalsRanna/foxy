@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/data_sync/model/dbc_export_item.dart';
+import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/page/dbc_table_select_list.dart';
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
 import 'package:foxy/shared/form/field_controller.dart';
@@ -45,13 +46,15 @@ class _MpqExportDialogState extends State<MpqExportDialog>
         // refreshes the whole table.
         final allItems = _vm.items.value;
         final workflowStatus = _vm.status.value;
+        final loadingTables = !_loaded.value && _vm.loadingTables.value;
         final exporting =
-            workflowStatus == WorkflowStatus.preparing ||
-            workflowStatus == WorkflowStatus.running ||
-            workflowStatus == WorkflowStatus.cancelling;
+            !loadingTables &&
+            (workflowStatus == WorkflowStatus.preparing ||
+                workflowStatus == WorkflowStatus.running ||
+                workflowStatus == WorkflowStatus.cancelling);
         final success = workflowStatus == WorkflowStatus.succeeded;
 
-        if (!_loaded.value && !exporting) {
+        if (loadingTables || (!_loaded.value && !exporting)) {
           return FoxyDialog(
             title: '导出 MPQ 补丁',
             dismissible: false,
@@ -62,6 +65,7 @@ class _MpqExportDialogState extends State<MpqExportDialog>
         if (success) {
           final name = p.basename(_vm.fileName.value);
           final result = _vm.result.value;
+          final warnings = result?.warnings ?? const <DbcSyncWarning>[];
           return FoxyDialog(
             title: '导出完成',
             actions: [
@@ -71,10 +75,34 @@ class _MpqExportDialogState extends State<MpqExportDialog>
               ),
             ],
             child: SelectionArea(
-              child: FoxyDialog.body(
-                '已生成 MPQ 补丁 $name'
-                '${(result?.completed ?? 0) > 0 ? '，打包 ${result!.completed} 张 DBC 表' : ''}'
-                '${(result?.skipped ?? 0) > 0 ? '，跳过 ${result!.skipped} 个空表' : ''}。',
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: FoxyTheme.spacingLg,
+                children: [
+                  FoxyDialog.body(
+                    '已生成 MPQ 补丁 $name'
+                    '${(result?.completed ?? 0) > 0 ? '，打包 ${result!.completed} 张 DBC 表' : ''}'
+                    '${(result?.skipped ?? 0) > 0 ? '，跳过 ${result!.skipped} 个空表' : ''}。',
+                  ),
+                  if (warnings.isNotEmpty)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: FoxyTheme.spacingSm,
+                      children: [
+                        Icon(
+                          LucideIcons.alertTriangle,
+                          size: FoxyTheme.iconSizeMd,
+                          color: FoxyTheme.colorsOf(context).warningAccent,
+                        ),
+                        Expanded(
+                          child: FoxyDialog.body(
+                            warnings.map((w) => w.message).join('\n\n'),
+                          ),
+                        ),
+                      ],
+                    ),
+                ],
               ),
             ),
           );

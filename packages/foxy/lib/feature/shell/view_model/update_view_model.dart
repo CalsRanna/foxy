@@ -57,6 +57,12 @@ class UpdateViewModel {
   /// Download progress 0..1; null = not downloading.
   final downloadProgress = signal<double?>(null);
 
+  /// Whether download cancellation has been requested and is winding down.
+  final cancelling = signal<bool>(false);
+
+  /// Whether launching the update helper to restart is in progress.
+  final restarting = signal<bool>(false);
+
   /// New version downloaded and extracted; a restart completes the update.
   final readyToRestart = signal<bool>(false);
 
@@ -88,7 +94,11 @@ class UpdateViewModel {
        _autoCheckEnabled = autoCheckEnabled ?? _defaultAutoCheckEnabled;
 
   /// Cancels an in-progress download.
-  void cancelDownload() => _cancelToken.cancel();
+  void cancelDownload() {
+    if (downloadProgress.value == null || cancelling.value) return;
+    cancelling.value = true;
+    _cancelToken.cancel();
+  }
 
   /// Manual check from the settings page: every outcome feeds back into
   /// the signals.
@@ -111,6 +121,7 @@ class UpdateViewModel {
     final update = availableUpdate.value;
     if (update == null || downloadProgress.value != null) return false;
     _cancelToken = UpdateCancelToken();
+    cancelling.value = false;
     readyToRestart.value = false;
     errorMessage.value = null;
     try {
@@ -122,10 +133,12 @@ class UpdateViewModel {
         cancelToken: _cancelToken,
       );
       downloadProgress.value = null;
+      cancelling.value = false;
       readyToRestart.value = true;
       return true;
     } catch (error) {
       downloadProgress.value = null;
+      cancelling.value = false;
       if (error is UpdateException && error.code == UpdateErrorKind.canceled) {
         return false;
       }
@@ -154,39 +167,47 @@ class UpdateViewModel {
   /// falling back to the installed helper in the app directory. When neither
   /// exists or launching fails, writes [errorMessage] and keeps the app open.
   Future<void> restartToApply() async {
-    final appDir = _resolveAppDir();
-    final updateDir =
-        _payloadRoot?.path ?? p.join(appDir.path, UpdateSwapper.tempDirName);
-    final stagedUpdater = File(p.join(updateDir, UpdateSwapper.updaterExeName));
-    final installedUpdater = File(
-      p.join(appDir.path, UpdateSwapper.updaterExeName),
-    );
-    final updaterExe = await stagedUpdater.exists()
-        ? stagedUpdater
-        : installedUpdater;
-    if (!await updaterExe.exists()) {
-      errorMessage.value = '更新程序文件缺失，请重新下载完整版本';
-      LoggerUtil.instance.e(
-        'Update helper is missing: ${stagedUpdater.path} and '
-        '${installedUpdater.path}',
-      );
-      return;
-    }
+    if (restarting.value) return;
+    restarting.value = true;
     try {
-      await _startProcess(updaterExe.path, [
-        '--app-dir',
-        appDir.path,
-        '--update-dir',
-        updateDir,
-        '--wait-pid',
-        '$pid',
-        '--app-exe',
-        UpdateSwapper.appExeName,
-      ], mode: ProcessStartMode.detached);
-      _exitProcess(0);
-    } catch (error) {
-      errorMessage.value = '启动更新程序失败，请重试';
-      LoggerUtil.instance.e('Failed to launch update helper: $error');
+      final appDir = _resolveAppDir();
+      final updateDir =
+          _payloadRoot?.path ?? p.join(appDir.path, UpdateSwapper.tempDirName);
+      final stagedUpdater = File(
+        p.join(updateDir, UpdateSwapper.updaterExeName),
+      );
+      final installedUpdater = File(
+        p.join(appDir.path, UpdateSwapper.updaterExeName),
+      );
+      final updaterExe = await stagedUpdater.exists()
+          ? stagedUpdater
+          : installedUpdater;
+      if (!await updaterExe.exists()) {
+        errorMessage.value = '更新程序文件缺失，请重新下载完整版本';
+        LoggerUtil.instance.e(
+          'Update helper is missing: ${stagedUpdater.path} and '
+          '${installedUpdater.path}',
+        );
+        return;
+      }
+      try {
+        await _startProcess(updaterExe.path, [
+          '--app-dir',
+          appDir.path,
+          '--update-dir',
+          updateDir,
+          '--wait-pid',
+          '$pid',
+          '--app-exe',
+          UpdateSwapper.appExeName,
+        ], mode: ProcessStartMode.detached);
+        _exitProcess(0);
+      } catch (error) {
+        errorMessage.value = '启动更新程序失败，请重试';
+        LoggerUtil.instance.e('Failed to launch update helper: $error');
+      }
+    } finally {
+      restarting.value = false;
     }
   }
 

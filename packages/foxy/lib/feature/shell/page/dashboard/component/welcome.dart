@@ -22,7 +22,6 @@ class Welcome extends StatelessWidget {
       spacing: FoxyTheme.spacingXs,
       children: [
         Row(
-          mainAxisSize: MainAxisSize.min,
           spacing: FoxyTheme.spacingSm,
           children: [
             Text(
@@ -34,10 +33,12 @@ class Welcome extends StatelessWidget {
               ),
             ),
             if (config != null)
-              FoxyBadge.tinted(
-                config.database,
-                color: colors.primary,
-                size: FoxyBadgeSize.compact,
+              Flexible(
+                child: FoxyBadge.tinted(
+                  config.database,
+                  color: colors.primary,
+                  size: FoxyBadgeSize.compact,
+                ),
               ),
           ],
         ),
@@ -57,8 +58,7 @@ class Welcome extends StatelessWidget {
         spacing: FoxyTheme.spacingLg,
         children: [
           const FoxyLogo(size: 38),
-          support,
-          const Spacer(),
+          Expanded(child: support),
           _StatBlock(label: '模块数', value: '$featureCount'),
           const SizedBox(height: 32, child: VerticalDivider(width: 1)),
           _StatBlock(label: '使用次数', value: '$activityLogCount'),

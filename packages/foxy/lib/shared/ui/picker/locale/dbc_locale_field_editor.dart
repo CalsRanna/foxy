@@ -80,8 +80,10 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
     return FoxyDialog(
       title: widget.title,
       scrollable: false,
+      dismissible: !_saving,
       actions: [
         ShadButton.outline(
+          enabled: !_saving,
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('取消'),
         ),
@@ -193,6 +195,7 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
               Expanded(
                 child: ShadInput(
                   controller: _controllers[index],
+                  enabled: !_saving,
                   placeholder: Text(locale.label),
                 ),
               ),
@@ -226,7 +229,6 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
         error: e,
         stackTrace: s,
       );
-      if (!mounted) return;
       DialogUtil.instance.error('保存失败：${FoxyExceptions.message(e)}');
     } finally {
       if (mounted) {

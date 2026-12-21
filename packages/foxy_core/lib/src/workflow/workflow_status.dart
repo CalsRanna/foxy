@@ -1,1 +1,9 @@
-enum WorkflowStatus { idle, preparing, running, cancelling, succeeded, failed }
+enum WorkflowStatus {
+  idle,
+  preparing,
+  running,
+  cancelling,
+  cancelled,
+  succeeded,
+  failed,
+}

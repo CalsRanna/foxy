@@ -142,6 +142,7 @@ class CombinedExportUseCase {
           ),
           ...?packResult?.errors,
         ],
+        warnings: [...workerResult.warnings, ...?packResult?.warnings],
         cancelled:
             _cancelRequested ||
             workerResult.cancelled ||

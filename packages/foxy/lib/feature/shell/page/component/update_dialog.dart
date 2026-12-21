@@ -73,6 +73,8 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
         final checking = vm.checking.value;
         final update = vm.availableUpdate.value;
         final downloading = vm.downloadProgress.value != null;
+        final cancelling = vm.cancelling.value;
+        final restarting = vm.restarting.value;
         final readyToRestart = vm.readyToRestart.value;
         final error = vm.errorMessage.value;
         final upToDate = vm.upToDate.value;
@@ -99,8 +101,9 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
             dismissible: false,
             actions: [
               ShadButton.outline(
+                enabled: !cancelling,
                 onPressed: vm.cancelDownload,
-                child: const Text('取消下载'),
+                child: Text(cancelling ? '正在取消' : '取消下载'),
               ),
             ],
             child: FoxyDialog.progressPanel(
@@ -117,6 +120,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
           return FoxyDialog(
             size: DialogSize.medium,
             title: restartFailed ? '软件更新' : '更新已就绪',
+            dismissible: !restarting,
             actions: restartFailed
                 ? [
                     ShadButton(
@@ -126,12 +130,14 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
                   ]
                 : [
                     ShadButton.outline(
+                      enabled: !restarting,
                       onPressed: () => Navigator.of(context).maybePop(),
                       child: const Text('稍后再说'),
                     ),
                     ShadButton(
+                      enabled: !restarting,
                       onPressed: _vm.restartToApply,
-                      child: const Text('立即重启'),
+                      child: Text(restarting ? '正在重启' : '立即重启'),
                     ),
                   ],
             child: SelectionArea(

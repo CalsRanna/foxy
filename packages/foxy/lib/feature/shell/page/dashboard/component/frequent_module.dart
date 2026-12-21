@@ -60,7 +60,7 @@ class FrequentModuleComponent extends StatelessWidget {
 
     final tiles = features.map((feature) {
       return SizedBox(
-        height: 120,
+        height: 136,
         child: FoxyFeatureCard(
           feature: feature,
           showStatusIcons: false,

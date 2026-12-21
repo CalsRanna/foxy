@@ -60,6 +60,9 @@ void main() {
     expect(find.text('正在扫描 掉落物品缺失…'), findsOneWidget);
     expect(find.textContaining('已完成 0 / 1 条规则'), findsOneWidget);
 
+    final scanCard = tester.getRect(find.byType(ShadCard));
+    expect(scanCard.height, lessThan(220));
+
     query.gate!.complete();
     await tester.pumpAndSettle();
     expect(find.text('未发现数据问题'), findsOneWidget);
@@ -107,6 +110,9 @@ void main() {
 
     expect(find.text('取消'), findsOneWidget);
     await tester.tap(find.text('取消'));
+    await tester.pump();
+    expect(find.text('正在取消'), findsOneWidget);
+    expect(find.text('正在取消扫描…'), findsOneWidget);
     query.gate!.complete();
     await tester.pumpAndSettle();
 

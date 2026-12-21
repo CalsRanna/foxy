@@ -56,6 +56,7 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
     return FoxyDialog(
       title: '${activity.actionType.label} $entityName',
       description: _descriptionText(),
+      dismissible: !_rollingBack,
       actions: [
         if (rows.isNotEmpty) ...[
           ShadButton.outline(

@@ -53,7 +53,10 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
 
   Widget _buildBody(BuildContext context) {
     if (viewModel.state.value == IntegrityScanState.scanning) {
-      return _buildScanning(context);
+      return Align(
+        alignment: Alignment.topCenter,
+        child: _buildScanning(context),
+      );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -231,7 +234,9 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
           ),
         ),
         FoxyBadge.neutral(
-          '共 ${viewModel.filteredCount.value} 条',
+          report.truncated
+              ? '已展示 ${viewModel.filteredCount.value} / 共 ${report.totalIssueCount} 条'
+              : '共 ${viewModel.filteredCount.value} 条',
           foregroundColor: colors.mutedForeground,
         ),
       ],
@@ -242,7 +247,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
     final canLocate =
         issue.canLocate &&
         routeResolver.resolveDetail(issue.table, issue.keyValues) != null;
-    return ShadButton.outline(
+    final button = ShadButton.outline(
       size: ShadButtonSize.sm,
       enabled: canLocate,
       onPressed: () => _openIssue(issue),
@@ -251,6 +256,11 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         size: FoxyTheme.iconSizeSm,
       ),
       child: const Text('前往修复'),
+    );
+    if (canLocate) return button;
+    return ShadTooltip(
+      builder: (_) => const Text('该记录暂无对应的详情编辑页'),
+      child: ShadGestureDetector(child: button),
     );
   }
 
@@ -326,8 +336,11 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
   Widget _buildScanning(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
     final progress = viewModel.progress.value;
+    final cancelling = viewModel.cancelling.value;
     final ratio = progress?.ratio ?? 0;
-    final label = progress == null
+    final label = cancelling
+        ? '正在取消扫描…'
+        : progress == null
         ? '正在准备扫描…'
         : progress.skipped
         ? '跳过 ${progress.currentRuleLabel}（DBC 未导入）'
@@ -365,8 +378,9 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
               ),
               ShadButton.ghost(
                 size: ShadButtonSize.sm,
+                enabled: !cancelling,
                 onPressed: viewModel.cancelScan,
-                child: const Text('取消'),
+                child: Text(cancelling ? '正在取消' : '取消'),
               ),
             ],
           ),
@@ -487,6 +501,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
       queryVersion: viewModel.queryVersion.value,
       rows: issues,
       emptyText: '没有符合筛选条件的问题',
+      onRowDoubleTap: _openIssue,
       columns: [
         FoxyTableColumn.fixed(
           label: '级别',
@@ -517,43 +532,59 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         FoxyTableColumn.fixed(
           label: '位置',
           width: 260,
-          cell: (_, issue) => Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                issue.tableLabel,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: colors.foreground,
-                  fontSize: FoxyTheme.fontSizeSmall,
-                  fontWeight: FoxyTheme.fontWeightSemibold,
-                  height: FoxyTheme.lineHeightCompact,
+          cell: (_, issue) {
+            final subtitle = '${issue.table} · ${issue.recordKey}';
+            return ShadTooltip(
+              builder: (_) => Text('${issue.tableLabel}\n$subtitle'),
+              child: ShadGestureDetector(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      issue.tableLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: colors.foreground,
+                        fontSize: FoxyTheme.fontSizeSmall,
+                        fontWeight: FoxyTheme.fontWeightSemibold,
+                        height: FoxyTheme.lineHeightCompact,
+                      ),
+                    ),
+                    Text(
+                      subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: colors.mutedForeground,
+                        fontSize: FoxyTheme.fontSizeSmall,
+                        height: FoxyTheme.lineHeightCompact,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              Text(
-                '${issue.table} · ${issue.recordKey}',
+            );
+          },
+        ),
+        FoxyTableColumn.flex(
+          label: '原因',
+          cell: (_, issue) => ShadTooltip(
+            builder: (_) => ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Text(issue.reason),
+            ),
+            child: ShadGestureDetector(
+              child: Text(
+                issue.reason,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: colors.mutedForeground,
                   fontSize: FoxyTheme.fontSizeSmall,
-                  height: FoxyTheme.lineHeightCompact,
                 ),
               ),
-            ],
-          ),
-        ),
-        FoxyTableColumn.flex(
-          label: '原因',
-          cell: (_, issue) => Text(
-            issue.reason,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: colors.mutedForeground,
-              fontSize: FoxyTheme.fontSizeSmall,
             ),
           ),
         ),

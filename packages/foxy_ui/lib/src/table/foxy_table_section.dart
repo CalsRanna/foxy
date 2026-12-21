@@ -37,18 +37,23 @@ class FoxyTableSection extends StatelessWidget {
       spacing: FoxyTheme.spacingLg,
       children: [
         Row(
+          spacing: FoxyTheme.spacingMd,
           children: [
             ShadButton(
               enabled: createEnabled,
               onPressed: onCreate,
               child: const Text('新增'),
             ),
-            const Spacer(),
-            FoxyPagination(
-              page: page,
-              pageSize: pageSize,
-              total: total,
-              onChange: onPageChange,
+            Expanded(
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: FoxyPagination(
+                  page: page,
+                  pageSize: pageSize,
+                  total: total,
+                  onChange: onPageChange,
+                ),
+              ),
             ),
           ],
         ),

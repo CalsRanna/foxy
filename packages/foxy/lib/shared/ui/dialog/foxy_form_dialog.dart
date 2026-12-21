@@ -57,9 +57,12 @@ class FoxyFormDialog extends StatelessWidget {
     bool editing = false,
   }) {
     return [
-      ShadButton.outline(
-        onPressed: () => Navigator.of(context).pop(),
-        child: const Text('取消'),
+      SignalBuilder(
+        builder: (_) => ShadButton.outline(
+          enabled: !submitting.value,
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('取消'),
+        ),
       ),
       SignalBuilder(
         builder: (_) {

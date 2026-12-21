@@ -11,6 +11,7 @@ class DbcExportWorkflowViewModel {
   final ConfigUtil _configUtil;
 
   final status = signal(WorkflowStatus.idle);
+  final loadingTables = signal(false);
   final progress = signal<double?>(null);
   final progressLabel = signal('');
   final progressDetail = signal('');
@@ -61,6 +62,7 @@ class DbcExportWorkflowViewModel {
   Future<void> prepare() async {
     if (_isActive) return;
     final token = ++_attemptToken;
+    loadingTables.value = true;
     status.value = WorkflowStatus.preparing;
     errorMessage.value = null;
     result.value = null;
@@ -91,6 +93,10 @@ class DbcExportWorkflowViewModel {
       errorMessage.value = '读取 DBC 表统计失败：${FoxyExceptions.message(error)}';
       status.value = WorkflowStatus.failed;
       rethrow;
+    } finally {
+      if (token == _attemptToken) {
+        loadingTables.value = false;
+      }
     }
   }
 
@@ -172,8 +178,7 @@ class DbcExportWorkflowViewModel {
       progressLabel.value = '';
       progressDetail.value = '';
       if (nextResult.cancelled) {
-        errorMessage.value = '导出已取消';
-        status.value = WorkflowStatus.failed;
+        status.value = WorkflowStatus.cancelled;
       } else if (nextResult.success) {
         status.value = WorkflowStatus.succeeded;
       } else {

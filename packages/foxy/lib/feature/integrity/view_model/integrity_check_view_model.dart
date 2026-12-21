@@ -12,6 +12,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
   final IntegrityCheckUseCase _useCase;
 
   final state = signal(IntegrityScanState.idle);
+  final cancelling = signal(false);
   final report = signal<IntegrityReport?>(null);
   final progress = signal<IntegrityProgress?>(null);
   final errorMessage = signal<String?>(null);
@@ -69,6 +70,8 @@ class IntegrityCheckViewModel with FieldControllerMixin {
   int get totalRuleCount => _useCase.rules.length;
 
   void cancelScan() {
+    if (!isScanning || cancelling.value) return;
+    cancelling.value = true;
     _cancelToken?.cancel();
   }
 
@@ -82,6 +85,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
   void setQuery(String value) {
     if (query.value == value) return;
     query.value = value;
+    queryVersion.value++;
   }
 
   void setRule(IntegrityRuleId? value) {
@@ -102,6 +106,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
     if (state.value == IntegrityScanState.scanning) return null;
     final token = IntegrityCancelToken();
     _cancelToken = token;
+    cancelling.value = false;
     errorMessage.value = null;
     progress.value = null;
     severityFilter.value = null;
@@ -119,6 +124,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
       );
       if (_disposed || !identical(_cancelToken, token)) return null;
       _cancelToken = null;
+      cancelling.value = false;
       progress.value = null;
       if (result.cancelled) {
         state.value = report.value == null
@@ -133,6 +139,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
     } catch (error) {
       if (_disposed || !identical(_cancelToken, token)) return null;
       _cancelToken = null;
+      cancelling.value = false;
       progress.value = null;
       state.value = report.value == null
           ? IntegrityScanState.idle

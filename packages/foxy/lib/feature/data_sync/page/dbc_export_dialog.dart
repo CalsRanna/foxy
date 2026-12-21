@@ -41,13 +41,15 @@ class _DbcExportDialogState extends State<DbcExportDialog>
         // refreshes the whole table.
         final allItems = _vm.items.value;
         final workflowStatus = _vm.status.value;
+        final loadingTables = !_loaded.value && _vm.loadingTables.value;
         final exporting =
-            workflowStatus == WorkflowStatus.preparing ||
-            workflowStatus == WorkflowStatus.running ||
-            workflowStatus == WorkflowStatus.cancelling;
+            !loadingTables &&
+            (workflowStatus == WorkflowStatus.preparing ||
+                workflowStatus == WorkflowStatus.running ||
+                workflowStatus == WorkflowStatus.cancelling);
         final success = workflowStatus == WorkflowStatus.succeeded;
 
-        if (!_loaded.value && !exporting) {
+        if (loadingTables || (!_loaded.value && !exporting)) {
           return FoxyDialog(
             title: '导出 DBC',
             dismissible: false,

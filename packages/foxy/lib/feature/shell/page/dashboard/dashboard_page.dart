@@ -115,6 +115,7 @@ class _DashboardPageRoute extends State<DashboardPage> {
     final updateViewModel = GetIt.instance.get<UpdateViewModel>();
     final found = await updateViewModel.checkSilently();
     if (!mounted || !found) return;
+    if (ModalRoute.of(context)?.isCurrent != true) return;
     DialogUtil.show(
       context: context,
       barrierDismissible: false,

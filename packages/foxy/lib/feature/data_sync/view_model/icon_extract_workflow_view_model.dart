@@ -115,8 +115,7 @@ class IconExtractWorkflowViewModel {
       progressLabel.value = '';
       progressDetail.value = '';
       if (nextResult.cancelled) {
-        errorMessage.value = '提取已取消';
-        status.value = WorkflowStatus.failed;
+        status.value = WorkflowStatus.cancelled;
       } else if (nextResult.success) {
         // The extraction rewrote the icon set on disk, so the decoded
         // textures built from the previous state are stale: drop them so

@@ -103,7 +103,7 @@ class FoxyIconButton extends StatelessWidget {
     );
     final label = tooltip;
     if (label == null || label.isEmpty) return button;
-    return ShadTooltip(builder: (_) => Text(label), child: button);
+    return _FoxyIconTooltip(label: label, enabled: enabled, child: button);
   }
 }
 
@@ -122,4 +122,48 @@ enum FoxyIconButtonSize {
   final double iconSize;
 
   const FoxyIconButtonSize(this.dimension, this.iconSize);
+}
+
+/// Keeps tooltip hover working when [FoxyIconButton] is disabled (where
+/// [ShadButton.raw] wraps its internal gesture detector in an
+/// [AbsorbPointer]) without changing widget tree identity across `enabled`
+/// transitions or triggering tooltips on touch taps.
+class _FoxyIconTooltip extends StatefulWidget {
+  final String label;
+  final bool enabled;
+  final Widget child;
+
+  const _FoxyIconTooltip({
+    required this.label,
+    required this.enabled,
+    required this.child,
+  });
+
+  @override
+  State<_FoxyIconTooltip> createState() => _FoxyIconTooltipState();
+}
+
+class _FoxyIconTooltipState extends State<_FoxyIconTooltip> {
+  final _controller = ShadTooltipController();
+
+  @override
+  Widget build(BuildContext context) {
+    return ShadTooltip(
+      controller: _controller,
+      builder: (_) => Text(widget.label),
+      child: MouseRegion(
+        onEnter: (_) {
+          if (!widget.enabled) _controller.show();
+        },
+        onExit: (_) => _controller.hide(),
+        child: widget.child,
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 }

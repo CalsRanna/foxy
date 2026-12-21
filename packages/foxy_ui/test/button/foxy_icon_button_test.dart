@@ -1,3 +1,5 @@
+import 'dart:ui' show PointerDeviceKind;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -95,6 +97,14 @@ void main() {
     await tester.tap(find.byType(ShadButton));
     await tester.pump();
     expect(tapped, 0);
+
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    addTearDown(gesture.removePointer);
+    await gesture.addPointer(location: Offset.zero);
+    await tester.pump();
+    await gesture.moveTo(tester.getCenter(find.byType(FoxyIconButton)));
+    await tester.pumpAndSettle();
+    expect(find.text('删除'), findsOneWidget);
   });
 
   testWidgets(

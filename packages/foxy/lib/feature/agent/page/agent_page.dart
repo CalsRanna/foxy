@@ -175,116 +175,132 @@ class _AgentPageState extends State<AgentPage> {
   Widget _buildEmptyState(bool configured) {
     final theme = FoxyTheme.of(context);
     final colors = theme.colors;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: FoxyTheme.spacingXl),
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(
+          horizontal: FoxyTheme.spacingXl,
+          vertical: FoxyTheme.spacingLg,
+        ),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 640),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            spacing: FoxyTheme.spacingLg,
-            children: [
-              Container(
-                width: 56,
-                height: 56,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      colors.primary.withValues(alpha: FoxyTheme.alphaSubtle),
-                      colors.primary.withValues(alpha: 0),
+          constraints: BoxConstraints(
+            minHeight: (constraints.maxHeight - FoxyTheme.spacingLg * 2).clamp(
+              0.0,
+              double.infinity,
+            ),
+          ),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                spacing: FoxyTheme.spacingLg,
+                children: [
+                  Container(
+                    width: 56,
+                    height: 56,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          colors.primary.withValues(
+                            alpha: FoxyTheme.alphaSubtle,
+                          ),
+                          colors.primary.withValues(alpha: 0),
+                        ],
+                      ),
+                      border: Border.all(
+                        color: colors.primary.withValues(
+                          alpha: FoxyTheme.alphaMuted,
+                        ),
+                      ),
+                      borderRadius: BorderRadius.circular(FoxyTheme.radiusLg),
+                      boxShadow: [
+                        BoxShadow(
+                          color: colors.primary.withValues(
+                            alpha: FoxyTheme.alphaSubtle,
+                          ),
+                          blurRadius: 16,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Icon(
+                      LucideIcons.astroid,
+                      // Hero decorative emblem is intentionally larger than UI icons.
+                      // ignore: foxy_lint/use_foxy_icon_size
+                      size: 24,
+                      color: colors.primary,
+                    ),
+                  ),
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: FoxyTheme.spacingXs,
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          configured ? '冒险者，你想了解些什么？' : '配置 AI 模型',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: colors.foreground,
+                            fontSize: FoxyTheme.fontSizeTitle,
+                            fontWeight: FoxyTheme.fontWeightSemibold,
+                          ),
+                        ),
+                      ),
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 460),
+                        child: Text(
+                          configured
+                              ? '只读查询世界库、角色与账号库、DBC 数据及 Foxy 功能入口'
+                              : '在「设置 → ${SettingSection.preferences.label}」配置模型服务商后即可开始对话',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: FoxyTheme.fontSizeBody,
+                            height: FoxyTheme.lineHeightBody,
+                            color: colors.mutedForeground,
+                          ),
+                        ),
+                      ),
                     ],
                   ),
-                  border: Border.all(
-                    color: colors.primary.withValues(
-                      alpha: FoxyTheme.alphaMuted,
-                    ),
-                  ),
-                  borderRadius: BorderRadius.circular(FoxyTheme.radiusLg),
-                  boxShadow: [
-                    BoxShadow(
-                      color: colors.primary.withValues(
-                        alpha: FoxyTheme.alphaSubtle,
-                      ),
-                      blurRadius: 16,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Icon(
-                  LucideIcons.astroid,
-                  // Hero decorative emblem is intentionally larger than UI icons.
-                  // ignore: foxy_lint/use_foxy_icon_size
-                  size: 24,
-                  color: colors.primary,
-                ),
-              ),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                spacing: FoxyTheme.spacingXs,
-                children: [
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      configured ? '冒险者，你想了解些什么？' : '配置 AI 模型',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: colors.foreground,
-                        fontSize: FoxyTheme.fontSizeTitle,
-                        fontWeight: FoxyTheme.fontWeightSemibold,
+                  if (configured)
+                    Padding(
+                      padding: const EdgeInsets.only(top: FoxyTheme.spacingSm),
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: FoxyTheme.spacingSm,
+                        runSpacing: FoxyTheme.spacingSm,
+                        children: _starterPrompts
+                            .map(
+                              (prompt) => ShadButton.outline(
+                                size: ShadButtonSize.sm,
+                                backgroundColor: colors.card,
+                                leading: Icon(
+                                  prompt.icon,
+                                  size: FoxyTheme.iconSizeSm,
+                                  color: colors.mutedForeground,
+                                ),
+                                onPressed: () =>
+                                    _sendStarterPrompt(prompt.label),
+                                child: Text(
+                                  prompt.label,
+                                  style: TextStyle(
+                                    fontSize: FoxyTheme.fontSizeSmall,
+                                    fontWeight: FoxyTheme.fontWeightRegular,
+                                    color: colors.foreground,
+                                  ),
+                                ),
+                              ),
+                            )
+                            .toList(),
                       ),
                     ),
-                  ),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 460),
-                    child: Text(
-                      configured
-                          ? '只读查询世界库、角色与账号库、DBC 数据及 Foxy 功能入口'
-                          : '在「设置 → ${SettingSection.preferences.label}」配置模型服务商后即可开始对话',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: FoxyTheme.fontSizeBody,
-                        height: FoxyTheme.lineHeightBody,
-                        color: colors.mutedForeground,
-                      ),
-                    ),
-                  ),
                 ],
               ),
-              if (configured)
-                Padding(
-                  padding: const EdgeInsets.only(top: FoxyTheme.spacingSm),
-                  child: Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: FoxyTheme.spacingSm,
-                    runSpacing: FoxyTheme.spacingSm,
-                    children: _starterPrompts
-                        .map(
-                          (prompt) => ShadButton.outline(
-                            size: ShadButtonSize.sm,
-                            backgroundColor: colors.card,
-                            leading: Icon(
-                              prompt.icon,
-                              size: FoxyTheme.iconSizeSm,
-                              color: colors.mutedForeground,
-                            ),
-                            onPressed: () => _sendStarterPrompt(prompt.label),
-                            child: Text(
-                              prompt.label,
-                              style: TextStyle(
-                                fontSize: FoxyTheme.fontSizeSmall,
-                                fontWeight: FoxyTheme.fontWeightRegular,
-                                color: colors.foreground,
-                              ),
-                            ),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ),
-            ],
+            ),
           ),
         ),
       ),

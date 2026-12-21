@@ -139,7 +139,7 @@ class _MorePageState extends State<MorePage> {
                     maxCrossAxisExtent: 310,
                     crossAxisSpacing: FoxyTheme.spacingMd,
                     mainAxisSpacing: FoxyTheme.spacingMd,
-                    mainAxisExtent: 120,
+                    mainAxisExtent: 136,
                   ),
                   delegate: SliverChildBuilderDelegate((context, index) {
                     final module = groups[i].features[index];

@@ -260,7 +260,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
       height: FoxyTheme.lineHeightBody,
       color: colors.mutedForeground,
     );
-    final lineHeight = _measureLineHeight(descriptionStyle);
+    final lineHeight = _measureLineHeight(context, descriptionStyle);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -296,10 +296,12 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
 
   /// The line height is determined by font metrics (ascent + descent + leading),
   /// not by the text content. A single space suffices to measure it.
-  double _measureLineHeight(TextStyle style) {
+  double _measureLineHeight(BuildContext context, TextStyle style) {
+    final resolved = DefaultTextStyle.of(context).style.merge(style);
     final painter = TextPainter(
-      text: TextSpan(text: ' ', style: style),
+      text: TextSpan(text: ' ', style: resolved),
       textDirection: TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context),
     )..layout();
     return painter.preferredLineHeight;
   }

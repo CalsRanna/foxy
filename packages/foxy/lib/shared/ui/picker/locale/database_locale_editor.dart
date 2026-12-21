@@ -112,6 +112,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
     return FoxyDialog(
       title: widget.title,
       scrollable: false,
+      dismissible: !_saving,
       actions: [
         ShadButton.outline(
           enabled: !_saving,
@@ -120,6 +121,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         ),
         const Spacer(),
         ShadButton.outline(
+          enabled: !_saving,
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('取消'),
         ),
@@ -252,10 +254,16 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
                 width: _localeColumnWidth,
                 child: ShadInput(
                   controller: row.controllers[0],
+                  enabled: !_saving,
                   placeholder: const Text('如 zhCN'),
                 ),
               ),
-              Expanded(child: ShadInput(controller: row.controllers[1])),
+              Expanded(
+                child: ShadInput(
+                  controller: row.controllers[1],
+                  enabled: !_saving,
+                ),
+              ),
               SizedBox(
                 width: _actionColumnWidth,
                 child: Center(
@@ -319,7 +327,6 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
         error: e,
         stackTrace: s,
       );
-      if (!mounted) return;
       DialogUtil.instance.error('保存失败：${FoxyExceptions.message(e)}');
     } finally {
       if (mounted) {

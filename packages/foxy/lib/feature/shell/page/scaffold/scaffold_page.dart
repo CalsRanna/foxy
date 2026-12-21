@@ -156,6 +156,7 @@ class _ScaffoldPageState extends State<ScaffoldPage>
       ? GetIt.instance.get<FoxyStateViewModel>()
       : null;
   final GlobalKey _sidebarStackKey = GlobalKey();
+  final GlobalKey _topMenuViewportKey = GlobalKey();
   final Map<RouterMenu, GlobalKey> _sidebarTileKeys = {};
   final ScrollController _topMenuScrollController = ScrollController();
   late final AnimationController _sidebarIndicatorController;
@@ -163,7 +164,10 @@ class _ScaffoldPageState extends State<ScaffoldPage>
   double _sidebarPillFromHeight = 0;
   double _sidebarPillToTop = 0;
   double _sidebarPillToHeight = 0;
+  double _topMenuClipTop = 0;
+  double _topMenuClipBottom = 0;
   RouterMenu? _sidebarIndicatorMenu;
+  bool _sidebarIndicatorInTopMenu = false;
   bool _sidebarIndicatorReady = false;
   bool _sidebarMeasureScheduled = false;
   bool _sidebarMeasureSyncOnly = false;
@@ -316,8 +320,15 @@ class _ScaffoldPageState extends State<ScaffoldPage>
         child: Row(
           spacing: FoxyTheme.spacingSm,
           children: [
-            ShadBreadcrumb(children: children),
-            const Spacer(),
+            Expanded(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: ShadBreadcrumb(children: children),
+                ),
+              ),
+            ),
             _QuickJumpTrigger(onPressed: _showQuickJumpDialog),
             const WindowButton(),
           ],
@@ -418,38 +429,43 @@ class _ScaffoldPageState extends State<ScaffoldPage>
       child: Center(child: FoxyLogo(size: 30)),
     );
 
-    final brandHeader = Container(
-      height: _headerHeight,
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: FoxyTheme.spacingLg),
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: colors.border)),
-      ),
-      child: Row(
-        children: [
-          brandMark,
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(left: FoxyTheme.spacingSm),
-              child: AnimatedOpacity(
-                opacity: expanded ? 1 : 0,
-                duration: FoxyTheme.motionFast,
-                child: showText
-                    ? Text(
-                        'FOXY',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: colors.foreground,
-                          fontSize: FoxyTheme.fontSizeBody,
-                          fontWeight: FoxyTheme.fontWeightSemibold,
-                        ),
-                      )
-                    : const SizedBox(),
+    final brandHeader = GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onPanStart: (_) => windowManager.startDragging(),
+      onDoubleTap: _toggleMaximize,
+      child: Container(
+        height: _headerHeight,
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: FoxyTheme.spacingLg),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: colors.border)),
+        ),
+        child: Row(
+          children: [
+            brandMark,
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(left: FoxyTheme.spacingSm),
+                child: AnimatedOpacity(
+                  opacity: expanded ? 1 : 0,
+                  duration: FoxyTheme.motionFast,
+                  child: showText
+                      ? Text(
+                          'FOXY',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: colors.foreground,
+                            fontSize: FoxyTheme.fontSizeBody,
+                            fontWeight: FoxyTheme.fontWeightSemibold,
+                          ),
+                        )
+                      : const SizedBox(),
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
 
@@ -491,61 +507,72 @@ class _ScaffoldPageState extends State<ScaffoldPage>
 
     return ColoredBox(
       color: colors.shellBackground,
-      child: AnimatedContainer(
-        duration: FoxyTheme.motionNormal,
-        curve: FoxyTheme.motionCurve,
-        width: expanded ? _expandedSidebarWidth : _collapsedSidebarWidth,
-        onEnd: _handleSidebarAnimationEnd,
-        child: Stack(
-          key: _sidebarStackKey,
-          children: [
-            _buildSidebarIndicator(colors.primary),
-            Padding(
-              padding: const EdgeInsets.only(bottom: FoxyTheme.spacingSm),
-              child: Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: FoxyTheme.spacingSm),
-                    child: brandHeader,
-                  ),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      controller: _topMenuScrollController,
-                      padding: const EdgeInsets.symmetric(
-                        vertical: FoxyTheme.spacingXs,
+      child: NotificationListener<SizeChangedLayoutNotification>(
+        onNotification: (_) {
+          _scheduleSidebarMeasure(animate: false);
+          return false;
+        },
+        child: SizeChangedLayoutNotifier(
+          child: AnimatedContainer(
+            duration: FoxyTheme.motionNormal,
+            curve: FoxyTheme.motionCurve,
+            width: expanded ? _expandedSidebarWidth : _collapsedSidebarWidth,
+            onEnd: _handleSidebarAnimationEnd,
+            child: Stack(
+              key: _sidebarStackKey,
+              children: [
+                _buildSidebarIndicator(colors.primary),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: FoxyTheme.spacingSm),
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          bottom: FoxyTheme.spacingSm,
+                        ),
+                        child: brandHeader,
                       ),
-                      child: Column(
+                      Expanded(
+                        key: _topMenuViewportKey,
+                        child: SingleChildScrollView(
+                          controller: _topMenuScrollController,
+                          padding: const EdgeInsets.symmetric(
+                            vertical: FoxyTheme.spacingXs,
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: FoxyTheme.spacingXs,
+                            children: topMenus
+                                .map(
+                                  (menu) => _buildLeftBarTile(
+                                    menu,
+                                    showText,
+                                    activeMenu,
+                                    featureLabels,
+                                  ),
+                                )
+                                .toList(),
+                          ),
+                        ),
+                      ),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: FoxyTheme.spacingMd,
+                          vertical: FoxyTheme.spacingSm,
+                        ),
+                        child: Divider(height: 1),
+                      ),
+                      Column(
                         mainAxisSize: MainAxisSize.min,
                         spacing: FoxyTheme.spacingXs,
-                        children: topMenus
-                            .map(
-                              (menu) => _buildLeftBarTile(
-                                menu,
-                                showText,
-                                activeMenu,
-                                featureLabels,
-                              ),
-                            )
-                            .toList(),
+                        children: bottomWidgets,
                       ),
-                    ),
+                    ],
                   ),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: FoxyTheme.spacingMd,
-                      vertical: FoxyTheme.spacingSm,
-                    ),
-                    child: Divider(height: 1),
-                  ),
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: FoxyTheme.spacingXs,
-                    children: bottomWidgets,
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -580,7 +607,7 @@ class _ScaffoldPageState extends State<ScaffoldPage>
           builder: (context, _) {
             final indicator = _currentSidebarIndicator();
             if (indicator.height <= 0) return const SizedBox.shrink();
-            return Stack(
+            final stack = Stack(
               children: [
                 Positioned(
                   left: FoxyTheme.spacingMd,
@@ -615,6 +642,17 @@ class _ScaffoldPageState extends State<ScaffoldPage>
                 ),
               ],
             );
+            if (_sidebarIndicatorInTopMenu &&
+                _topMenuClipBottom > _topMenuClipTop) {
+              return ClipRect(
+                clipper: _VerticalBandClipper(
+                  top: _topMenuClipTop,
+                  bottom: _topMenuClipBottom,
+                ),
+                child: stack,
+              );
+            }
+            return stack;
           },
         ),
       ),
@@ -706,6 +744,18 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     final stackBox =
         _sidebarStackKey.currentContext?.findRenderObject() as RenderBox?;
     if (stackBox == null || !stackBox.hasSize) return;
+    final viewportBox =
+        _topMenuViewportKey.currentContext?.findRenderObject() as RenderBox?;
+    var clipTop = 0.0;
+    var clipBottom = 0.0;
+    if (viewportBox != null && viewportBox.hasSize) {
+      final viewportOffset = viewportBox.localToGlobal(
+        Offset.zero,
+        ancestor: stackBox,
+      );
+      clipTop = viewportOffset.dy;
+      clipBottom = viewportOffset.dy + viewportBox.size.height;
+    }
     final rects = <RouterMenu, ({double top, double height})>{};
     for (final entry in _sidebarTileKeys.entries) {
       final tileContext = entry.value.currentContext;
@@ -718,6 +768,10 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     _sidebarTileKeys.removeWhere((menu, _) => !rects.containsKey(menu));
 
     final active = routerFacade.activeMenu;
+    final inTopMenu =
+        active != RouterMenu.integrityCheck &&
+        active != RouterMenu.agent &&
+        active != RouterMenu.setting;
     final rect = rects[active];
     final targetWidth = rect?.height ?? 0;
     if (rect == null || targetWidth <= 0) {
@@ -726,6 +780,9 @@ class _ScaffoldPageState extends State<ScaffoldPage>
       }
       setState(() {
         _sidebarIndicatorMenu = null;
+        _sidebarIndicatorInTopMenu = false;
+        _topMenuClipTop = clipTop;
+        _topMenuClipBottom = clipBottom;
         _sidebarPillFromTop = 0;
         _sidebarPillFromHeight = 0;
         _sidebarPillToTop = 0;
@@ -744,6 +801,9 @@ class _ScaffoldPageState extends State<ScaffoldPage>
           _sidebarIndicatorReady && !syncOnly && current.height > 0;
       setState(() {
         _sidebarIndicatorMenu = active;
+        _sidebarIndicatorInTopMenu = inTopMenu;
+        _topMenuClipTop = clipTop;
+        _topMenuClipBottom = clipBottom;
         if (canAnimate) {
           _sidebarPillFromTop = current.top;
           _sidebarPillFromHeight = current.height;
@@ -765,10 +825,16 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     final current = _currentSidebarIndicator();
     final needsSync =
         !_sidebarIndicatorReady ||
+        _sidebarIndicatorInTopMenu != inTopMenu ||
+        _topMenuClipTop != clipTop ||
+        _topMenuClipBottom != clipBottom ||
         current.top != targetLeft ||
         current.height != targetWidth;
     if (needsSync) {
       setState(() {
+        _sidebarIndicatorInTopMenu = inTopMenu;
+        _topMenuClipTop = clipTop;
+        _topMenuClipBottom = clipBottom;
         _sidebarPillFromTop = _sidebarPillToTop = targetLeft;
         _sidebarPillFromHeight = _sidebarPillToHeight = targetWidth;
         _sidebarIndicatorReady = true;
@@ -1154,5 +1220,20 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
 }
 
 class _ToggleSidebarIntent extends Intent {}
+
+class _VerticalBandClipper extends CustomClipper<Rect> {
+  final double top;
+  final double bottom;
+
+  const _VerticalBandClipper({required this.top, required this.bottom});
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(0, top, size.width, bottom);
+
+  @override
+  bool shouldReclip(covariant _VerticalBandClipper oldClipper) {
+    return oldClipper.top != top || oldClipper.bottom != bottom;
+  }
+}
 
 class _WhereUsedIntent extends Intent {}

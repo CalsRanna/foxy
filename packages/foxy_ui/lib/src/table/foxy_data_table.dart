@@ -201,8 +201,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
       builder: (context, constraints) {
         // Subtract the 2px outer border so fixed/flex columns fit without horizontal overflow.
         final innerWidth = max(0.0, constraints.maxWidth - 2);
-        // Remaining width for flex columns; floors at 120 in narrow windows.
-        final remaining = max(120.0, innerWidth - fixedTotal);
+        final remaining = max(0.0, innerWidth - fixedTotal);
         final rows = widget.rows;
 
         final colorScheme = FoxyTheme.colorsOf(context);
@@ -256,11 +255,10 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
             columnSpanExtent: (column) {
               final width = columns[column].width;
               if (width != null) return FixedTableSpanExtent(width);
-              return FixedTableSpanExtent(
-                flexTotal == 0
-                    ? remaining
-                    : remaining * columns[column].flex / flexTotal,
-              );
+              final share = flexTotal == 0
+                  ? remaining
+                  : remaining * columns[column].flex / flexTotal;
+              return FixedTableSpanExtent(max(120.0, share));
             },
             onRowTap: hasRowTap ? _handleRowTap : null,
             onRowSecondaryTapDown: _handleRowSecondaryTapDown,

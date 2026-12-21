@@ -61,6 +61,45 @@ void main() {
       expect(backSettled.center.dx, closeTo(tabTextRect('A').center.dx, 0.1));
     },
   );
+
+  testWidgets(
+    'off-screen tabs are measured up front so indicator stays aligned',
+    (tester) async {
+      tester.view.physicalSize = const Size(400, 300);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: FoxyTab(
+              tabs: [for (var i = 0; i < 15; i++) Text('标签 $i')],
+              contents: [
+                for (var i = 0; i < 15; i++) SizedBox(key: ValueKey(i)),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final scrollable = find.byType(SingleChildScrollView);
+      await tester.drag(scrollable, const Offset(-1000, 0));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('标签 14'));
+      await tester.pumpAndSettle();
+
+      final indicator = tester.getRect(
+        find.byKey(const ValueKey('foxy-tab-indicator')),
+      );
+      final labelRect = tester.getRect(find.text('标签 14'));
+      expect(indicator.width, closeTo(labelRect.width + 24, 0.5));
+      expect(indicator.center.dx, closeTo(labelRect.center.dx, 0.5));
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
 
 /// Harness that grows the tab list at runtime, exercising FoxyTab's

@@ -9,7 +9,9 @@ import 'package:foxy_ui/src/theme/foxy_theme.dart';
 /// Layout only: creates no inputs and holds no Controller.
 class FoxyFormItem extends StatelessWidget {
   static const _maxLabelWidth = 12;
-  static const _stackBreakpoint = 220.0;
+  // 3-column FoxyFormDialog rows give 218px per column in DialogSize.large
+  // (720px - 48px padding - 2px border - 16px gaps), so stack only below 210px.
+  static const _stackBreakpoint = 210.0;
 
   final String? label;
   final Widget child;

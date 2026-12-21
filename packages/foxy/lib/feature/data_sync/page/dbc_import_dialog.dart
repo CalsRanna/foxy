@@ -42,6 +42,20 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
             workflowStatus == WorkflowStatus.cancelling;
         final success = workflowStatus == WorkflowStatus.succeeded;
 
+        if (workflowStatus == WorkflowStatus.cancelled) {
+          return FoxyDialog(
+            size: DialogSize.medium,
+            title: '导入已取消',
+            actions: [
+              ShadButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                child: const Text('确定'),
+              ),
+            ],
+            child: SelectionArea(child: FoxyDialog.body('DBC 导入已取消。')),
+          );
+        }
+
         if (workflowStatus == WorkflowStatus.failed) {
           return DialogUtil.errorDialog(
             context,

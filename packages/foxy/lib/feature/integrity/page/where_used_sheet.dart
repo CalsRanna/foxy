@@ -5,6 +5,7 @@ import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/feature/integrity/model/where_used_models.dart';
 import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
+import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -81,8 +82,8 @@ class _WhereUsedHoverRowState extends State<_WhereUsedHoverRow> {
           duration: FoxyTheme.motionFast,
           curve: FoxyTheme.motionCurve,
           color: _hovered
-              ? colors.muted.withValues(alpha: FoxyTheme.alphaMuted)
-              : colors.muted.withValues(alpha: 0),
+              ? colors.accent.withValues(alpha: FoxyTheme.alphaStrong)
+              : colors.accent.withValues(alpha: 0),
           child: widget.child,
         ),
       ),
@@ -149,7 +150,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
     _routeResolver =
         widget.routeResolver ?? GetIt.instance.get<RouteResolver>();
     _routerFacade = widget.routerFacade ?? GetIt.instance.get<RouterFacade>();
-    unawaited(_runQuery());
+    unawaited(_runQuery(initial: true));
   }
 
   Widget _buildBody(BuildContext context) {
@@ -170,16 +171,20 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
       return FoxyDialog.panel(
         context,
         readOnly: true,
-        padding: const EdgeInsets.all(FoxyTheme.spacingLg),
-        child: Row(
+        padding: const EdgeInsets.symmetric(
+          horizontal: FoxyTheme.spacingLg,
+          vertical: FoxyTheme.spacing2xl,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           spacing: FoxyTheme.spacingSm,
           children: [
-            Icon(
-              LucideIcons.circleAlert,
-              size: FoxyTheme.iconSizeMd,
-              color: FoxyTheme.colorsOf(context).destructive,
+            FoxyDialog.hint(context, '引用查询未能完成，请重试。'),
+            ShadButton.outline(
+              size: ShadButtonSize.sm,
+              onPressed: _runQuery,
+              child: const Text('重新查询'),
             ),
-            Expanded(child: FoxyDialog.body('查询失败：$_error')),
           ],
         ),
       );
@@ -188,27 +193,29 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
     final report = _report;
     if (report == null) return const SizedBox.shrink();
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: FoxyTheme.spacingSm,
-      children: [
-        _buildSummaryBar(context, report),
-        if (report.groups.isEmpty)
-          _buildEmptyState(context, report)
-        else
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: FoxyTheme.spacingSm,
-            children: [
-              for (final group in report.groups)
-                _buildGroupCard(context, group),
-            ],
-          ),
-        if (report.skippedDbcTables.isNotEmpty)
-          _buildSkippedDbcNotice(context, report.skippedDbcTables),
-      ],
+    return SelectionArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: FoxyTheme.spacingSm,
+        children: [
+          _buildSummaryBar(context, report),
+          if (report.groups.isEmpty)
+            _buildEmptyState(context, report)
+          else
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: FoxyTheme.spacingSm,
+              children: [
+                for (final group in report.groups)
+                  _buildGroupCard(context, group),
+              ],
+            ),
+          if (report.skippedDbcTables.isNotEmpty)
+            _buildSkippedDbcNotice(context, report.skippedDbcTables),
+        ],
+      ),
     );
   }
 
@@ -299,15 +306,23 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                                 ),
                               ),
                             ),
-                            Text(
-                              group.sourceTable,
-                              style: TextStyle(
-                                color: colors.mutedForeground,
-                                fontSize: FoxyTheme.fontSizeSmall,
+                            Flexible(
+                              child: Text(
+                                group.sourceTable,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: colors.mutedForeground,
+                                  fontSize: FoxyTheme.fontSizeSmall,
+                                ),
                               ),
                             ),
                             if (group.isDbcTable)
-                              FoxyBadge.tinted('DBC', color: colors.primary),
+                              FoxyBadge.tinted(
+                                'DBC',
+                                color: colors.secondaryAccent,
+                                size: FoxyBadgeSize.compact,
+                              ),
                           ],
                         ),
                         if (group.matchedColumns.isNotEmpty)
@@ -380,9 +395,17 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
       child: Row(
         spacing: FoxyTheme.spacingSm,
         children: [
-          FoxyBadge.neutral(
-            record.displayKey,
-            foregroundColor: colors.foreground,
+          ShadTooltip(
+            builder: (_) => Text(record.displayKey),
+            child: ShadGestureDetector(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 200),
+                child: FoxyBadge.neutral(
+                  record.displayKey,
+                  foregroundColor: colors.foreground,
+                ),
+              ),
+            ),
           ),
           Expanded(
             child: Column(
@@ -462,6 +485,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
         hasGroups && _expandedTables.length == report.groups.length;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      spacing: FoxyTheme.spacingSm,
       children: [
         Expanded(
           child: FoxyDialog.hint(
@@ -494,16 +518,22 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
     _routerFacade.pushDetail(route: resolved.route, menu: resolved.menu);
   }
 
-  Future<void> _runQuery() async {
+  Future<void> _runQuery({bool initial = false}) async {
     _cancelToken.cancel();
     final token = WhereUsedCancelToken();
     _cancelToken = token;
 
-    setState(() {
+    if (initial) {
       _loading = true;
       _error = null;
       _progress = null;
-    });
+    } else {
+      setState(() {
+        _loading = true;
+        _error = null;
+        _progress = null;
+      });
+    }
 
     try {
       final report = await _queryUseCase.execute(
@@ -528,10 +558,17 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
       });
     } catch (error) {
       if (!mounted || token.isCancelled) return;
+      final message = FoxyExceptions.message(error);
       setState(() {
         _loading = false;
-        _error = FoxyExceptions.message(error);
+        _error = message;
       });
+      await DialogUtil.show<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (dialogContext) =>
+            DialogUtil.errorDialog(dialogContext, '引用查询失败：$message'),
+      );
     }
   }
 

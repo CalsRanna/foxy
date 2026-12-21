@@ -136,6 +136,14 @@ class _FoxyTabItemState extends State<_FoxyTabItem> {
       ),
     );
   }
+
+  @override
+  void didUpdateWidget(covariant _FoxyTabItem oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.disabled && _hovered) {
+      _hovered = false;
+    }
+  }
 }
 
 class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
@@ -151,6 +159,7 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
     toWidth: 0,
   );
   bool _indicatorReady = false;
+  bool _measureScheduled = false;
   double _scrollOffset = 0;
   bool _canScrollLeft = false;
   bool _canScrollRight = false;
@@ -169,11 +178,19 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
 
     final listView = Listener(
       onPointerSignal: _handlePointerSignal,
-      child: ListView(
-        padding: EdgeInsets.zero,
-        scrollDirection: Axis.horizontal,
-        controller: _scrollController,
-        children: tabChildren,
+      child: NotificationListener<ScrollMetricsNotification>(
+        onNotification: (_) {
+          _scheduleMeasureTabWidths();
+          return false;
+        },
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          controller: _scrollController,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: tabChildren,
+          ),
+        ),
       ),
     );
 
@@ -273,10 +290,17 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _scheduleMeasureTabWidths();
+  }
+
+  @override
   void didUpdateWidget(covariant FoxyTab oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.tabs.length == oldWidget.tabs.length) return;
-    _resetTabState();
+    if (widget.tabs.length != oldWidget.tabs.length) {
+      _resetTabState();
+    }
     _scheduleMeasureTabWidths();
   }
 
@@ -411,34 +435,55 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
   }
 
   void _scheduleMeasureTabWidths() {
+    if (_measureScheduled) return;
+    _measureScheduled = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      _measureScheduled = false;
       if (!mounted) return;
+      var changed = false;
       for (var i = 0; i < keys.length; i++) {
         final key = keys[i];
         final itemContext = key.currentContext;
         if (itemContext == null) continue;
         final renderBox = itemContext.findRenderObject() as RenderBox?;
-        width[i] = renderBox?.size.width ?? 0;
+        final nextWidth = renderBox?.size.width ?? 0;
+        if (width[i] != nextWidth) {
+          width[i] = nextWidth;
+          changed = true;
+        }
       }
       if (_scrollController.hasClients &&
           _scrollController.position.hasContentDimensions) {
         final position = _scrollController.position;
-        _canScrollLeft = position.pixels > 1;
-        _canScrollRight = position.pixels < position.maxScrollExtent - 1;
+        final nextLeft = position.pixels > 1;
+        final nextRight = position.pixels < position.maxScrollExtent - 1;
+        if (_canScrollLeft != nextLeft || _canScrollRight != nextRight) {
+          _canScrollLeft = nextLeft;
+          _canScrollRight = nextRight;
+          changed = true;
+        }
       }
       if (!_indicatorController.isAnimating) {
         final currentLeft = _offsetFor(index);
         final currentWidth = index < width.length ? width[index] : 0.0;
-        _indicatorSpan = FoxyElasticSpan(
-          fromLeft: currentLeft,
-          fromWidth: currentWidth,
-          toLeft: currentLeft,
-          toWidth: currentWidth,
-        );
-        _indicatorReady = currentWidth > 0;
-        _indicatorController.value = 0;
+        final nextReady = currentWidth > 0;
+        if (_indicatorSpan.toLeft != currentLeft ||
+            _indicatorSpan.toWidth != currentWidth ||
+            _indicatorReady != nextReady) {
+          _indicatorSpan = FoxyElasticSpan(
+            fromLeft: currentLeft,
+            fromWidth: currentWidth,
+            toLeft: currentLeft,
+            toWidth: currentWidth,
+          );
+          _indicatorReady = nextReady;
+          _indicatorController.value = 0;
+          changed = true;
+        }
       }
-      setState(() {});
+      if (changed) {
+        setState(() {});
+      }
     });
   }
 }
