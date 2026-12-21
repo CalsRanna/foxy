@@ -227,6 +227,13 @@ void main() {
             {'Entry': 300, 'Item': 3, 'Reference': 400},
           ];
         }
+        if (sql.contains("FROM `pool_pool` t") && !sql.contains('NOT EXISTS')) {
+          return [
+            {'mother_pool': 500, 'pool_id': 501},
+            {'mother_pool': 501, 'pool_id': 500},
+            {'mother_pool': 600, 'pool_id': 601},
+          ];
+        }
         if (sql.contains("FROM `game_event_prerequisite` t") &&
             !sql.contains('NOT EXISTS')) {
           return [
@@ -257,10 +264,31 @@ void main() {
       'Entry=200 · Item=2',
     ]);
 
+    final poolCycles = report.issues
+        .where(
+          (issue) =>
+              issue.rule == IntegrityRuleId.poolEventBroken &&
+              issue.table == 'pool_pool' &&
+              issue.reason.contains('循环'),
+        )
+        .toList();
+    expect(poolCycles.map((issue) => issue.keyValues['mother_pool']), [
+      500,
+      501,
+    ]);
+    expect(
+      const RouteResolver().resolveDetail(
+        poolCycles.first.table,
+        poolCycles.first.keyValues,
+      ),
+      isNotNull,
+    );
+
     final eventCycles = report.issues
         .where(
           (issue) =>
               issue.rule == IntegrityRuleId.poolEventBroken &&
+              issue.table == 'game_event_prerequisite' &&
               issue.reason.contains('循环'),
         )
         .toList();
@@ -273,7 +301,7 @@ void main() {
     final eventResult = report.ruleResults.firstWhere(
       (result) => result.rule == IntegrityRuleId.poolEventBroken,
     );
-    expect(eventResult.totalCount, 2);
+    expect(eventResult.totalCount, 4);
   });
 
   test(

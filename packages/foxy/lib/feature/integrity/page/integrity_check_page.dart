@@ -2,10 +2,12 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router_facade.dart';
+import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -45,6 +47,27 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
     );
   }
 
+  AgentRecordContext _agentContextFor(IntegrityIssue issue) {
+    final formattedKey = issue.recordKey.startsWith('#')
+        ? issue.recordKey
+        : '#${issue.recordKey}';
+    return AgentRecordContext(
+      table: issue.table,
+      tableLabel: issue.tableLabel,
+      recordKey: formattedKey,
+      keyValues: issue.keyValues,
+      summaryFields: {
+        '体检规则': issue.rule.label,
+        '严重级别': issue.severity.label,
+        '异常原因': issue.reason,
+      },
+    );
+  }
+
+  void _askAgentAboutIssue(IntegrityIssue issue) {
+    routerFacade.navigateToAgent(recordContext: _agentContextFor(issue));
+  }
+
   Widget _buildBody(BuildContext context) {
     if (viewModel.state.value == IntegrityScanState.scanning) {
       return Align(
@@ -62,6 +85,36 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
           Expanded(child: _buildResults(context))
         else
           _buildEmpty(context),
+      ],
+    );
+  }
+
+  Widget _buildDetailRow(
+    BuildContext context, {
+    required String label,
+    required String value,
+  }) {
+    final colors = FoxyTheme.colorsOf(context);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: FoxyTheme.spacingXs,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            color: colors.mutedForeground,
+            fontSize: FoxyTheme.fontSizeSmall,
+          ),
+        ),
+        Text(
+          value,
+          style: TextStyle(
+            color: colors.foreground,
+            fontSize: FoxyTheme.fontSizeBody,
+            height: FoxyTheme.lineHeightBody,
+          ),
+        ),
       ],
     );
   }
@@ -159,102 +212,63 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
   Widget _buildFilters(BuildContext context, IntegrityReport report) {
     final colors = FoxyTheme.colorsOf(context);
     final severity = viewModel.severityFilter.value;
-    final rule = viewModel.ruleFilter.value;
-    return Wrap(
-      spacing: FoxyTheme.spacingSm,
-      runSpacing: FoxyTheme.spacingSm,
-      crossAxisAlignment: WrapCrossAlignment.center,
+    final total = viewModel.filteredCount.value;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      spacing: FoxyTheme.spacingMd,
       children: [
-        FoxySegmentedControl<IntegritySeverity?>(
-          value: severity,
-          options: [
-            FoxySegmentedOption(
-              value: null,
-              label: '全部 ${report.totalIssueCount}',
-            ),
-            FoxySegmentedOption(
-              value: IntegritySeverity.error,
-              label: '错误 ${report.errorCount}',
-            ),
-            FoxySegmentedOption(
-              value: IntegritySeverity.warning,
-              label: '警告 ${report.warningCount}',
-            ),
-          ],
-          onChanged: viewModel.setSeverity,
-        ),
-        SizedBox(
-          width: 180,
-          child: ShadSelect<IntegrityRuleId?>(
-            initialValue: rule,
-            placeholder: Text(
-              '全部规则',
-              style: TextStyle(
-                color: colors.mutedForeground,
-                fontSize: FoxyTheme.fontSizeBody,
+        Expanded(
+          child: Wrap(
+            spacing: FoxyTheme.spacingSm,
+            runSpacing: FoxyTheme.spacingSm,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              FoxySegmentedControl<IntegritySeverity?>(
+                value: severity,
+                options: [
+                  FoxySegmentedOption(
+                    value: null,
+                    label: '全部 ${report.totalIssueCount}',
+                  ),
+                  FoxySegmentedOption(
+                    value: IntegritySeverity.error,
+                    label: '错误 ${report.errorCount}',
+                  ),
+                  FoxySegmentedOption(
+                    value: IntegritySeverity.warning,
+                    label: '警告 ${report.warningCount}',
+                  ),
+                ],
+                onChanged: viewModel.setSeverity,
               ),
-            ),
-            selectedOptionBuilder: (_, value) => Text(
-              value?.label ?? '全部规则',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: colors.foreground,
-                fontSize: FoxyTheme.fontSizeBody,
+              SizedBox(
+                width: 220,
+                child: FoxyStringInput(
+                  controller: viewModel.searchController,
+                  placeholder: '筛选表名、记录或原因',
+                  onChanged: viewModel.setQuery,
+                  onSubmitted: (_) =>
+                      viewModel.setQuery(viewModel.searchController.collect()),
+                ),
               ),
-            ),
-            options: [
-              const ShadOption<IntegrityRuleId?>(
-                value: null,
-                child: Text('全部规则'),
-              ),
-              for (final rule in IntegrityRuleId.values)
-                ShadOption<IntegrityRuleId?>(
-                  value: rule,
-                  child: Text(rule.label),
+              if (report.truncated || total == 0)
+                FoxyBadge.neutral(
+                  report.truncated
+                      ? '已展示 $total / 共 ${report.totalIssueCount} 条'
+                      : '共 $total 条',
+                  foregroundColor: colors.mutedForeground,
                 ),
             ],
-            onChanged: viewModel.setRule,
           ),
         ),
-        SizedBox(
-          width: 220,
-          child: FoxyStringInput(
-            controller: viewModel.searchController,
-            placeholder: '筛选表名、记录或原因',
-            onChanged: viewModel.setQuery,
-            onSubmitted: (_) =>
-                viewModel.setQuery(viewModel.searchController.collect()),
+        if (total > 0)
+          FoxyPagination(
+            page: viewModel.currentPage.value,
+            pageSize: viewModel.pageSize,
+            total: total,
+            onChange: viewModel.setPage,
           ),
-        ),
-        FoxyBadge.neutral(
-          report.truncated
-              ? '已展示 ${viewModel.filteredCount.value} / 共 ${report.totalIssueCount} 条'
-              : '共 ${viewModel.filteredCount.value} 条',
-          foregroundColor: colors.mutedForeground,
-        ),
       ],
-    );
-  }
-
-  Widget _buildFixButton(IntegrityIssue issue) {
-    final canLocate =
-        issue.canLocate &&
-        routeResolver.resolveDetail(issue.table, issue.keyValues) != null;
-    final button = ShadButton.outline(
-      size: ShadButtonSize.sm,
-      enabled: canLocate,
-      onPressed: () => _openIssue(issue),
-      trailing: const Icon(
-        LucideIcons.arrowUpRight,
-        size: FoxyTheme.iconSizeSm,
-      ),
-      child: const Text('前往修复'),
-    );
-    if (canLocate) return button;
-    return ShadTooltip(
-      builder: (_) => const Text('该记录暂无对应的详情编辑页'),
-      child: ShadGestureDetector(child: button),
     );
   }
 
@@ -298,6 +312,30 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
           onPressed: _startScan,
           leading: const Icon(LucideIcons.activity, size: FoxyTheme.iconSizeSm),
           child: const Text('开始体检'),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildIssueActions(IntegrityIssue issue) {
+    final canLocate =
+        issue.canLocate &&
+        routeResolver.resolveDetail(issue.table, issue.keyValues) != null;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: FoxyTheme.spacingXs,
+      children: [
+        FoxyIconButton.outline(
+          icon: canLocate ? LucideIcons.arrowUpRight : LucideIcons.eye,
+          size: FoxyIconButtonSize.sm,
+          tooltip: canLocate ? '前往修复' : '查看详情',
+          onPressed: () => _openIssue(issue),
+        ),
+        FoxyIconButton.outline(
+          icon: LucideIcons.astroid,
+          size: FoxyIconButtonSize.sm,
+          tooltip: '向博学者询问此问题',
+          onPressed: () => _askAgentAboutIssue(issue),
         ),
       ],
     );
@@ -489,7 +527,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
 
   Widget _buildTable(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
-    final issues = viewModel.filteredIssues.value;
+    final issues = viewModel.pagedIssues.value;
     return FoxyDataTable<IntegrityIssue>(
       pinnedRowCount: 1,
       queryVersion: viewModel.queryVersion.value,
@@ -584,17 +622,115 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         ),
         FoxyTableColumn.fixed(
           label: '',
-          width: 140,
-          cell: (_, issue) => _buildFixButton(issue),
+          width: 120,
+          cell: (_, issue) => _buildIssueActions(issue),
         ),
       ],
     );
   }
 
   void _openIssue(IntegrityIssue issue) {
-    final resolved = routeResolver.resolveDetail(issue.table, issue.keyValues);
-    if (resolved == null) return;
-    routerFacade.pushDetail(route: resolved.route, menu: resolved.menu);
+    final resolved = issue.canLocate
+        ? routeResolver.resolveDetail(issue.table, issue.keyValues)
+        : null;
+    if (resolved != null) {
+      routerFacade.pushDetail(route: resolved.route, menu: resolved.menu);
+      return;
+    }
+    _showIssueDetailDialog(issue);
+  }
+
+  void _showIssueDetailDialog(IntegrityIssue issue) {
+    final listRoute = routeResolver.resolveList(issue.table);
+    final keyEntries = issue.keyValues.entries
+        .map((entry) => '${entry.key} = ${entry.value}')
+        .join('，');
+    DialogUtil.show<void>(
+      context: context,
+      builder: (dialogContext) {
+        final colors = FoxyTheme.colorsOf(dialogContext);
+        return FoxyDialog(
+          title: '体检问题详情',
+          actions: [
+            ShadButton.outline(
+              onPressed: () {
+                Navigator.of(dialogContext).pop();
+                _askAgentAboutIssue(issue);
+              },
+              leading: const Icon(
+                LucideIcons.astroid,
+                size: FoxyTheme.iconSizeSm,
+              ),
+              child: const Text('问博学者'),
+            ),
+            if (listRoute != null)
+              ShadButton.outline(
+                onPressed: () {
+                  Navigator.of(dialogContext).pop();
+                  routerFacade.navigateToMenu(listRoute.menu);
+                },
+                child: Text('打开${listRoute.menu.title}'),
+              ),
+            const Spacer(),
+            ShadButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('关闭'),
+            ),
+          ],
+          child: SelectionArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: FoxyTheme.spacingMd,
+              children: [
+                Wrap(
+                  spacing: FoxyTheme.spacingSm,
+                  runSpacing: FoxyTheme.spacingXs,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    FoxyBadge.tinted(
+                      issue.severity.label,
+                      color: issue.severity == IntegritySeverity.error
+                          ? colors.destructive
+                          : colors.warningAccent,
+                      dot: true,
+                      size: FoxyBadgeSize.compact,
+                    ),
+                    Text(
+                      issue.rule.label,
+                      style: TextStyle(
+                        color: colors.foreground,
+                        fontSize: FoxyTheme.fontSizeBody,
+                        fontWeight: FoxyTheme.fontWeightSemibold,
+                      ),
+                    ),
+                  ],
+                ),
+                FoxyDialog.hint(
+                  dialogContext,
+                  '该记录暂无独立详情编辑页，可查看下方定位信息或交给博学者进一步排查。',
+                ),
+                _buildDetailRow(
+                  dialogContext,
+                  label: '数据表',
+                  value: '${issue.tableLabel}（${issue.table}）',
+                ),
+                _buildDetailRow(
+                  dialogContext,
+                  label: '记录标识',
+                  value: keyEntries.isNotEmpty ? keyEntries : issue.recordKey,
+                ),
+                _buildDetailRow(
+                  dialogContext,
+                  label: '异常原因',
+                  value: issue.reason,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   // ---------------------------------------------------------------------------

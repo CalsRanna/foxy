@@ -6,10 +6,13 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 
-/// State for the data integrity check page: scan lifecycle, latest report and
-/// client-side result filters.
+/// State for the data integrity check page: scan lifecycle, latest report,
+/// client-side result filters and pagination.
 class IntegrityCheckViewModel with FieldControllerMixin {
+  static const defaultPageSize = 50;
+
   final IntegrityCheckUseCase _useCase;
+  final int pageSize;
 
   final state = signal(IntegrityScanState.idle);
   final cancelling = signal(false);
@@ -17,8 +20,8 @@ class IntegrityCheckViewModel with FieldControllerMixin {
   final progress = signal<IntegrityProgress?>(null);
   final errorMessage = signal<String?>(null);
   final severityFilter = signal<IntegritySeverity?>(null);
-  final ruleFilter = signal<IntegrityRuleId?>(null);
   final query = signal('');
+  final page = signal(1);
   final queryVersion = signal(0);
 
   late final searchController = registerController(StringFieldController());
@@ -48,13 +51,11 @@ class IntegrityCheckViewModel with FieldControllerMixin {
 
   late final filteredIssues = computed(() {
     final severity = severityFilter.value;
-    final rule = ruleFilter.value;
     final text = query.value.trim().toLowerCase();
     return issues.value
         .where(
           (issue) =>
               (severity == null || issue.severity == severity) &&
-              (rule == null || issue.rule == rule) &&
               (text.isEmpty || _matches(issue, text)),
         )
         .toList();
@@ -62,8 +63,30 @@ class IntegrityCheckViewModel with FieldControllerMixin {
 
   late final filteredCount = computed(() => filteredIssues.value.length);
 
-  IntegrityCheckViewModel({IntegrityCheckUseCase? useCase})
-    : _useCase = useCase ?? GetIt.instance.get<IntegrityCheckUseCase>();
+  late final totalPages = computed(() {
+    final total = filteredCount.value;
+    if (total <= 0) return 1;
+    return (total + pageSize - 1) ~/ pageSize;
+  });
+
+  late final currentPage = computed(
+    () => page.value.clamp(1, totalPages.value),
+  );
+
+  late final pagedIssues = computed(() {
+    final all = filteredIssues.value;
+    if (all.isEmpty) return const <IntegrityIssue>[];
+    final start = (currentPage.value - 1) * pageSize;
+    if (start >= all.length) return const <IntegrityIssue>[];
+    final end = (start + pageSize).clamp(start, all.length);
+    return all.sublist(start, end);
+  });
+
+  IntegrityCheckViewModel({
+    IntegrityCheckUseCase? useCase,
+    int pageSize = defaultPageSize,
+  }) : _useCase = useCase ?? GetIt.instance.get<IntegrityCheckUseCase>(),
+       pageSize = pageSize < 1 ? 1 : pageSize;
 
   bool get isScanning => state.value == IntegrityScanState.scanning;
 
@@ -82,21 +105,24 @@ class IntegrityCheckViewModel with FieldControllerMixin {
     disposeControllers();
   }
 
-  void setQuery(String value) {
-    if (query.value == value) return;
-    query.value = value;
+  void setPage(int value) {
+    final clamped = value.clamp(1, totalPages.value);
+    if (page.value == clamped) return;
+    page.value = clamped;
     queryVersion.value++;
   }
 
-  void setRule(IntegrityRuleId? value) {
-    if (ruleFilter.value == value) return;
-    ruleFilter.value = value;
+  void setQuery(String value) {
+    if (query.value == value) return;
+    query.value = value;
+    page.value = 1;
     queryVersion.value++;
   }
 
   void setSeverity(IntegritySeverity? value) {
     if (severityFilter.value == value) return;
     severityFilter.value = value;
+    page.value = 1;
     queryVersion.value++;
   }
 
@@ -110,8 +136,8 @@ class IntegrityCheckViewModel with FieldControllerMixin {
     errorMessage.value = null;
     progress.value = null;
     severityFilter.value = null;
-    ruleFilter.value = null;
     query.value = '';
+    page.value = 1;
     searchController.init('');
     state.value = IntegrityScanState.scanning;
     try {

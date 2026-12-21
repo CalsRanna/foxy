@@ -5,11 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/app/di/di.dart';
 import 'package:foxy/app/router/route_resolver.dart';
+import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/page/integrity_check_page.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
+import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -85,7 +87,8 @@ void main() {
     expect(find.text('错误 1'), findsOneWidget);
     expect(find.text('警告 0'), findsOneWidget);
     expect(find.text('共 1 条'), findsOneWidget);
-    expect(find.text('前往修复'), findsOneWidget);
+    expect(find.bySemanticsLabel('前往修复'), findsOneWidget);
+    expect(find.bySemanticsLabel('向博学者询问此问题'), findsOneWidget);
     expect(find.text('掉落物品缺失'), findsOneWidget);
 
     await tester.tap(find.text('警告 0'));
@@ -115,10 +118,6 @@ void main() {
     await tester.enterText(find.byType(ShadInput), '409');
     await tester.tap(find.text('警告 0'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('全部规则'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('掉落物品缺失'));
-    await tester.pumpAndSettle();
 
     await tester.pumpWidget(const SizedBox.shrink());
     query.issueRows = 0;
@@ -126,7 +125,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('错误 1'), findsOneWidget);
     expect(find.text('409'), findsOneWidget);
-    expect(find.text('掉落物品缺失'), findsOneWidget);
     expect(find.text('没有符合筛选条件的问题'), findsOneWidget);
 
     await tester.tap(find.text('开始体检'));
@@ -164,17 +162,174 @@ void main() {
     await tester.tap(find.text('开始体检'));
     await tester.pumpAndSettle();
 
-    final button = tester.widget<ShadButton>(
-      find.widgetWithText(ShadButton, '前往修复'),
-    );
-    expect(button.enabled, isTrue);
-    expect(button.onPressed, isNotNull);
-    button.onPressed!();
+    final fixButton = tester
+        .widgetList<FoxyIconButton>(find.byType(FoxyIconButton))
+        .firstWhere((button) => button.tooltip == '前往修复');
+    expect(fixButton.enabled, isTrue);
+    fixButton.onPressed();
     await tester.pump();
 
     final lastNode = facade.path.value.last;
     expect(lastNode.label, RouterMenu.creatureLootTemplate.detailLabel);
     expect(facade.activeMenu, RouterMenu.integrityCheck);
+  });
+
+  testWidgets('row ask-agent button navigates to agent with issue context', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    final facade = RouterFacade()..navigateToMenu(RouterMenu.integrityCheck);
+    final query = _FakeQuery(_lootTable)..issueRows = 1;
+    register(_useCase(query), facade: facade);
+    await tester.pumpWidget(wrapApp());
+    await tester.tap(find.text('开始体检'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.bySemanticsLabel('向博学者询问此问题'));
+    await tester.pumpAndSettle();
+
+    final lastNode = facade.path.value.last;
+    expect(lastNode.menu, RouterMenu.agent);
+    final route = lastNode.route as AgentRoute;
+    final context = route.args?.initialRecordContext;
+    expect(context, isNotNull);
+    expect(context!.table, 'creature_loot_template');
+    expect(context.summaryFields['体检规则'], '掉落物品缺失');
+    expect(context.summaryFields['异常原因'], contains('4828'));
+  });
+
+  testWidgets(
+    'falls back to detail dialog with ask-agent when no detail route exists',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      final facade = RouterFacade()..navigateToMenu(RouterMenu.integrityCheck);
+      register(_useCase(_FakeQuery(_lootTable)), facade: facade);
+
+      final vm = GetIt.instance.get<IntegrityCheckViewModel>();
+      vm.report.value = const IntegrityReport(
+        issues: [
+          IntegrityIssue(
+            rule: IntegrityRuleId.worldDbcReferenceMissing,
+            table: 'custom_unmapped_table',
+            tableLabel: '自定义未映射表',
+            recordKey: '9001',
+            reason: '引用的法术 99999 在 Spell.dbc 中不存在',
+            keyValues: {'id': 9001},
+          ),
+        ],
+        ruleResults: [
+          IntegrityRuleResult(
+            rule: IntegrityRuleId.worldDbcReferenceMissing,
+            totalCount: 1,
+            displayedCount: 1,
+          ),
+        ],
+        skippedDbcTables: [],
+        scannedTableCount: 1,
+        scannedRuleCount: 1,
+      );
+      vm.state.value = IntegrityScanState.done;
+
+      await tester.pumpWidget(wrapApp());
+      await tester.pumpAndSettle();
+
+      expect(find.bySemanticsLabel('前往修复'), findsNothing);
+      final detailButton = tester
+          .widgetList<FoxyIconButton>(find.byType(FoxyIconButton))
+          .firstWhere((button) => button.tooltip == '查看详情');
+      expect(detailButton.tooltip, '查看详情');
+
+      await tester.tap(find.bySemanticsLabel('查看详情'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('体检问题详情'), findsOneWidget);
+      expect(find.text('自定义未映射表（custom_unmapped_table）'), findsOneWidget);
+      expect(find.text('id = 9001'), findsOneWidget);
+
+      await tester.tap(find.text('问博学者'));
+      await tester.pumpAndSettle();
+
+      final lastNode = facade.path.value.last;
+      expect(lastNode.menu, RouterMenu.agent);
+      final route = lastNode.route as AgentRoute;
+      final context = route.args?.initialRecordContext;
+      expect(context?.table, 'custom_unmapped_table');
+      expect(context?.summaryFields['异常原因'], contains('99999'));
+    },
+  );
+
+  testWidgets('paginates issues and resets to page 1 on filter changes', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final useCase = _useCase(_FakeQuery(_lootTable));
+    DI.ensureInitialized();
+    GetIt.instance.pushNewScope();
+    GetIt.instance.registerSingleton(useCase);
+    final vm = IntegrityCheckViewModel(useCase: useCase, pageSize: 2);
+    GetIt.instance.registerSingleton(vm);
+
+    vm.report.value = IntegrityReport(
+      issues: [
+        for (var i = 1; i <= 5; i++)
+          IntegrityIssue(
+            rule: i <= 3
+                ? IntegrityRuleId.lootItemMissing
+                : IntegrityRuleId.creatureConfigBroken,
+            table: 'creature_loot_template',
+            tableLabel: '击杀掉落',
+            recordKey: 'Entry=$i',
+            reason: '问题原因 #$i',
+            keyValues: {'Entry': i, 'Item': i},
+          ),
+      ],
+      ruleResults: const [
+        IntegrityRuleResult(
+          rule: IntegrityRuleId.lootItemMissing,
+          totalCount: 3,
+          displayedCount: 3,
+        ),
+        IntegrityRuleResult(
+          rule: IntegrityRuleId.creatureConfigBroken,
+          totalCount: 2,
+          displayedCount: 2,
+        ),
+      ],
+      skippedDbcTables: const [],
+      scannedTableCount: 1,
+      scannedRuleCount: 2,
+    );
+    vm.state.value = IntegrityScanState.done;
+
+    await tester.pumpWidget(wrapApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('全部规则'), findsNothing);
+    expect(find.byType(FoxyPagination), findsOneWidget);
+    expect(find.text('问题原因 #1'), findsOneWidget);
+    expect(find.text('问题原因 #2'), findsOneWidget);
+    expect(find.text('问题原因 #3'), findsNothing);
+
+    await tester.tap(find.bySemanticsLabel('下一页'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('问题原因 #3'), findsOneWidget);
+    expect(find.text('问题原因 #4'), findsOneWidget);
+    expect(find.text('问题原因 #1'), findsNothing);
+
+    await tester.tap(find.text('警告 2'));
+    await tester.pumpAndSettle();
+
+    expect(vm.currentPage.value, 1);
+    expect(find.text('问题原因 #4'), findsOneWidget);
+    expect(find.text('问题原因 #5'), findsOneWidget);
   });
 }
 

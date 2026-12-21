@@ -383,6 +383,54 @@ final class _IntegrityScan {
     }
   }
 
+  Future<void> _checkPoolCycles() async {
+    const table = 'pool_pool';
+    final tableSql = _tables[table];
+    if (tableSql == null) return;
+    final motherCol = _col(table, 'mother_pool');
+    final childCol = _col(table, 'pool_id');
+    if (motherCol == null || childCol == null) return;
+
+    final rows = await _fetchAllRows(
+      'SELECT t.${_q(motherCol)} AS ${_q(motherCol)}, '
+          't.${_q(childCol)} AS ${_q(childCol)} FROM $tableSql t',
+      'ORDER BY t.${_q(motherCol)}, t.${_q(childCol)}',
+    );
+    _recordScanned(table);
+    final edges = <int, Set<int>>{};
+    final samples = <int, Map<String, Object?>>{};
+    for (final row in rows) {
+      final lowered = _lowerRow(row);
+      final mother = _asInt(lowered[motherCol.toLowerCase()]);
+      final child = _asInt(lowered[childCol.toLowerCase()]);
+      if (mother == null || child == null) continue;
+      if (mother == 0 || child == 0) continue;
+      (edges[mother] ??= <int>{}).add(child);
+      samples.putIfAbsent(mother, () => lowered);
+    }
+    final cycleNodes = _findCycleNodes(edges);
+    _addCount(cycleNodes.length);
+    final keyCols = _routeKeyColumns(table);
+    for (final node in cycleNodes) {
+      if (_remaining <= 0) break;
+      final sample = samples[node] ?? {motherCol: node};
+      final keyValues = <String, Object?>{
+        motherCol: node,
+        ..._keyValues(keyCols, sample),
+      };
+      _addIssue(
+        rule: IntegrityRuleId.poolEventBroken,
+        table: table,
+        reason: '刷新池嵌套形成循环（刷新池 $node）',
+        keyValues: keyValues,
+        recordKey: _formatRecordKey(keyCols.isEmpty ? [motherCol] : keyCols, {
+          ...sample,
+          motherCol.toLowerCase(): node,
+        }),
+      );
+    }
+  }
+
   // ---------------------------------------------------------------------------
   // Shared reference checker
   // ---------------------------------------------------------------------------
@@ -1073,6 +1121,7 @@ final class _IntegrityScan {
       'eventEntry',
       (value) => '前置事件 prerequisite_event = $value 在 game_event 中不存在',
     );
+    await _checkPoolCycles();
     await _checkEventPrerequisiteCycles();
     return false;
   }
