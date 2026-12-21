@@ -122,18 +122,15 @@ void main() {
       addon.aurasController.init('123 456');
       await addon.persist();
       expect((await addons.getCreatureAddon(guid))!.auras, '123 456');
-      await expectLater(
-        creatures.destroyCreature(guid),
-        throwsA(isA<ValidationException>()),
-      );
       final copied = await creatures.copyCreature(guid);
       expect(copied, isNot(guid));
       expect((await creatures.getCreature(copied))!.id, 42);
       expect(await addons.getCreatureAddon(copied), isNull);
-      await addon.destroy();
-      expect(await addons.getCreatureAddon(guid), isNull);
       await creatures.destroyCreature(guid);
       expect(await creatures.getCreature(guid), isNull);
+      expect((await addons.getCreatureAddon(guid))!.auras, '123 456');
+      await addon.destroy();
+      expect(await addons.getCreatureAddon(guid), isNull);
       await expectLater(
         addons.storeCreatureAddon(CreatureAddonEntity(guid: guid)),
         throwsA(isA<ValidationException>()),

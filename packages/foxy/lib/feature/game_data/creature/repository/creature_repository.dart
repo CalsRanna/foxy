@@ -19,15 +19,6 @@ class CreatureRepository with RepositoryMixin, _CreatureRepositoryMixin {
   }
 
   @override
-  Future<void> _beforeDestroy(int key) async {
-    if (await laconic.table('creature_addon').where('guid', key).count() > 0) {
-      throw const ValidationException(
-        'remove creature_addon before deleting the spawn',
-      );
-    }
-  }
-
-  @override
   Future<void> _beforeStore(CreatureEntity creature) async {
     if (creature.id <= 0 ||
         await laconic

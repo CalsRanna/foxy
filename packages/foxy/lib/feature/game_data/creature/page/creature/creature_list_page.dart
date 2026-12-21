@@ -187,8 +187,6 @@ class _CreatureListViewState extends State<CreatureListView>
       await viewModel.destroy(key);
       if (!mounted) return;
       DialogUtil.instance.success('删除成功');
-    } on ValidationException {
-      if (mounted) DialogUtil.instance.error('请先在实例详情页删除附加属性。');
     } catch (error) {
       if (!mounted) return;
       DialogUtil.instance.error('删除失败：${FoxyExceptions.message(error)}');

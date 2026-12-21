@@ -204,7 +204,7 @@ void main() {
     expect(editor.idController.collect(), 42);
     await tester.tap(find.text('附加属性'));
     await tester.pumpAndSettle();
-    expect(find.text('删除附加属性'), findsOneWidget);
+    expect(find.text('删除附加属性'), findsNothing);
     expect(find.text('800'), findsOneWidget);
   });
 }
