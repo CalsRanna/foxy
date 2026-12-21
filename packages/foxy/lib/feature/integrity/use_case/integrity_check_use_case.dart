@@ -1051,45 +1051,34 @@ final class _IntegrityScan {
 
       final keyCols = _routeKeyColumns(table);
       final effectiveKeyCols = keyCols.isEmpty ? [entryCol, ?itemCol] : keyCols;
-
-      final whereSql =
-          'FROM $tableSql t WHERE t.${_q(groupCol)} > 0 '
-          'GROUP BY t.${_q(entryCol)}, t.${_q(groupCol)} '
-          'HAVING SUM(t.${_q(chanceCol)}) > '
-          '${IntegrityCheckUseCase.lootGroupChanceLimit}';
-
-      final selectParts = <String>[];
-      final added = <String>{};
-      void addPlain(String column) {
-        if (added.add(column.toLowerCase())) {
-          selectParts.add('t.${_q(column)} AS ${_q(column)}');
-        }
-      }
-
-      void addMin(String column) {
-        if (added.add(column.toLowerCase())) {
-          selectParts.add('MIN(t.${_q(column)}) AS ${_q(column)}');
-        }
-      }
-
-      addPlain(entryCol);
-      addPlain(groupCol);
-      for (final column in effectiveKeyCols) {
-        if (column.toLowerCase() == entryCol.toLowerCase() ||
-            column.toLowerCase() == groupCol.toLowerCase()) {
-          addPlain(column);
-        } else {
-          addMin(column);
-        }
-      }
-      if (itemCol != null) addMin(itemCol);
+      final entry = _q(entryCol);
+      final groupId = _q(groupCol);
+      final rowKeys = [
+        for (final column in effectiveKeyCols)
+          if (column != entryCol && column != groupCol) _q(column),
+      ];
+      // Only the first key can use MIN: the lowest Item and Reference may
+      // belong to different rows. Take remaining keys from the same first row.
+      final rowOrder = rowKeys.map((column) => 'r.$column').join(', ');
+      final selectParts = [
+        't.$entry',
+        't.$groupId',
+        if (rowKeys.isNotEmpty) 'MIN(t.${rowKeys.first}) AS ${rowKeys.first}',
+        for (final column in rowKeys.skip(1))
+          '(SELECT r.$column FROM $tableSql r '
+              'WHERE r.$entry = t.$entry AND r.$groupId = t.$groupId '
+              'ORDER BY $rowOrder LIMIT 1) AS $column',
+      ];
 
       final totalAlias = 'total_chance';
       await _forEachPage(
         'SELECT ${selectParts.join(', ')}, '
             'SUM(t.${_q(chanceCol)}) AS $totalAlias '
-            '$whereSql',
-        'ORDER BY t.${_q(entryCol)}, t.${_q(groupCol)}',
+            'FROM $tableSql t WHERE t.$groupId > 0 '
+            'GROUP BY t.$entry, t.$groupId '
+            'HAVING SUM(t.${_q(chanceCol)}) > '
+            '${IntegrityCheckUseCase.lootGroupChanceLimit}',
+        'ORDER BY t.$entry, t.$groupId',
         const [],
         (rows) async {
           _addCount(rows.length);
