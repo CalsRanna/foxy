@@ -5,8 +5,9 @@ icons_launcher:
   platforms:
     macos:
       enable: true
+    # Windows uses a multi-size app_icon.ico from asset/brand/icon-windows.svg.
     windows:
-      enable: true
+      enable: false
     # Linux uses the files in linux/ directly. The generator targets Snap.
     linux:
       enable: false
