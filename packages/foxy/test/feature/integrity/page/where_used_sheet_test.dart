@@ -231,9 +231,14 @@ void main() {
         expect(find.text('引用查询'), findsOneWidget);
         expect(find.text('物品模板 #19019 · 雷霆之怒'), findsOneWidget);
         expect(find.text('任务模板'), findsOneWidget);
-        expect(find.text('仅展示前 1 条，共 72 条'), findsOneWidget);
+        expect(find.text('quest_template'), findsNothing);
+        expect(find.textContaining('引用列：'), findsNothing);
+        expect(find.text('前 1 / 72 条'), findsOneWidget);
+        expect(find.text('#8786'), findsOneWidget);
         expect(find.text('逐风者的祝福'), findsOneWidget);
+        expect(find.text('奖励物品 1'), findsNothing);
         expect(find.textContaining('已跳过 1 张未导入的 DBC 表'), findsOneWidget);
+        expect(find.text('全部折叠'), findsNothing);
         expect(find.text('刷新'), findsNothing);
         expect(find.text('关闭'), findsNothing);
 
@@ -464,6 +469,172 @@ void main() {
 
         expect(tester.takeException(), isNull);
         expect(find.byType(SelectionArea), findsOneWidget);
+        expect(find.text('#123456'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'shows per-row match roles only when a table matches multiple roles and compacts composite keys',
+      (tester) async {
+        final graph = ReferenceGraph.fromSemantics(const {
+          'quest_template': {
+            'RewardItem1': ColumnSemantics.reference(
+              label: '奖励物品 1',
+              reference: ColumnReference(
+                table: 'item_template',
+                column: 'entry',
+              ),
+            ),
+            'RequiredItemId1': ColumnSemantics.reference(
+              label: '需要物品 1',
+              reference: ColumnReference(
+                table: 'item_template',
+                column: 'entry',
+              ),
+            ),
+          },
+          'creature_loot_template': {
+            'Item': ColumnSemantics.reference(
+              label: '物品',
+              reference: ColumnReference(
+                table: 'item_template',
+                column: 'entry',
+              ),
+            ),
+          },
+        }, matchModeOverrides: const {});
+
+        final useCase = WhereUsedQueryUseCase(
+          graph: graph,
+          routeKeyColumnsFor: resolver.routeKeyColumns,
+          query: (sql, _) async {
+            if (sql.contains('information_schema.columns')) {
+              return const [
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'quest_template',
+                  'COLUMN_NAME': 'ID',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'quest_template',
+                  'COLUMN_NAME': 'LogTitle',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'quest_template',
+                  'COLUMN_NAME': 'RewardItem1',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'quest_template',
+                  'COLUMN_NAME': 'RequiredItemId1',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'creature_loot_template',
+                  'COLUMN_NAME': 'Entry',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'creature_loot_template',
+                  'COLUMN_NAME': 'Item',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'creature_loot_template',
+                  'COLUMN_NAME': 'Reference',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'creature_loot_template',
+                  'COLUMN_NAME': 'GroupId',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'creature_loot_template',
+                  'COLUMN_NAME': 'Comment',
+                },
+              ];
+            }
+            if (sql.startsWith('SELECT COUNT(*)')) {
+              return const [
+                {'total': 2},
+              ];
+            }
+            if (sql.contains('`quest_template`')) {
+              return const [
+                {
+                  'ID': 8786,
+                  'LogTitle': '逐风者的祝福',
+                  'RewardItem1': 25,
+                  'RequiredItemId1': 0,
+                },
+                {
+                  'ID': 8787,
+                  'LogTitle': '收集短剑',
+                  'RewardItem1': 0,
+                  'RequiredItemId1': 25,
+                },
+              ];
+            }
+            return const [
+              {
+                'Entry': 19994,
+                'Item': 25,
+                'Reference': 0,
+                'GroupId': 0,
+                'Comment': 'Bloodmaul Warlock - Worn Shortsword',
+              },
+              {
+                'Entry': 21382,
+                'Item': 25,
+                'Reference': 0,
+                'GroupId': 0,
+                'Comment': 'Wyrmcult Zealot - Worn Shortsword',
+              },
+            ];
+          },
+        );
+
+        await tester.pumpWidget(
+          wrapApp(
+            Builder(
+              builder: (context) => ShadButton(
+                onPressed: () => WhereUsedSheet.show(
+                  context,
+                  target: const WhereUsedTarget(
+                    table: 'item_template',
+                    column: 'entry',
+                    id: 25,
+                    recordKey: '#25',
+                    displayName: 'Worn Shortsword',
+                  ),
+                  queryUseCase: useCase,
+                  routeResolver: resolver,
+                  routerFacade: _RecordingRouterFacade(),
+                ),
+                child: const Text('打开'),
+              ),
+            ),
+          ),
+        );
+
+        await tester.tap(find.text('打开'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('全部折叠'), findsOneWidget);
+        expect(find.text('#19994'), findsOneWidget);
+        expect(find.text('#21382'), findsOneWidget);
+        expect(
+          find.text('Bloodmaul Warlock - Worn Shortsword'),
+          findsOneWidget,
+        );
+        expect(find.text('Wyrmcult Zealot - Worn Shortsword'), findsOneWidget);
+        expect(find.textContaining('Reference=0'), findsNothing);
+        expect(find.text('物品'), findsNothing);
+        expect(find.text('奖励物品 1'), findsOneWidget);
+        expect(find.text('需要物品 1'), findsOneWidget);
       },
     );
   });

@@ -257,11 +257,13 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
   Widget _buildGroupCard(BuildContext context, WhereUsedGroupResult group) {
     final colors = FoxyTheme.colorsOf(context);
     final expanded = _expandedTables.contains(group.sourceTable);
+    final showMatchRole =
+        group.matchedLabels.length > 1 || group.matchedColumns.length > 1;
     final countText = group.errorMessage != null
         ? '查询异常'
         : group.hasMore
-        ? '仅展示前 ${group.records.length} 条，共 ${group.totalCount} 条'
-        : '共 ${group.totalCount} 条';
+        ? '前 ${group.records.length} / ${group.totalCount} 条'
+        : '${group.totalCount} 条';
 
     return FoxyDialog.panel(
       context,
@@ -287,53 +289,26 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                     color: colors.mutedForeground,
                   ),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    child: Row(
                       spacing: FoxyTheme.spacingXs,
                       children: [
-                        Row(
-                          spacing: FoxyTheme.spacingXs,
-                          children: [
-                            Flexible(
-                              child: Text(
-                                group.sourceTableLabel,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: colors.foreground,
-                                  fontSize: FoxyTheme.fontSizeBody,
-                                  fontWeight: FoxyTheme.fontWeightSemibold,
-                                ),
-                              ),
-                            ),
-                            Flexible(
-                              child: Text(
-                                group.sourceTable,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: colors.mutedForeground,
-                                  fontSize: FoxyTheme.fontSizeSmall,
-                                ),
-                              ),
-                            ),
-                            if (group.isDbcTable)
-                              FoxyBadge.tinted(
-                                'DBC',
-                                color: colors.secondaryAccent,
-                                size: FoxyBadgeSize.compact,
-                              ),
-                          ],
-                        ),
-                        if (group.matchedColumns.isNotEmpty)
-                          Text(
-                            '引用列：${group.matchedColumns.join(', ')}',
+                        Flexible(
+                          child: Text(
+                            group.sourceTableLabel,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: colors.mutedForeground,
-                              fontSize: FoxyTheme.fontSizeSmall,
+                              color: colors.foreground,
+                              fontSize: FoxyTheme.fontSizeBody,
+                              fontWeight: FoxyTheme.fontWeightSemibold,
                             ),
+                          ),
+                        ),
+                        if (group.isDbcTable)
+                          FoxyBadge.tinted(
+                            'DBC',
+                            color: colors.secondaryAccent,
+                            size: FoxyBadgeSize.compact,
                           ),
                       ],
                     ),
@@ -367,7 +342,12 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                 children: [
                   for (var i = 0; i < group.records.length; i++) ...[
                     if (i > 0) const Divider(height: 1),
-                    _buildRecordRow(context, group.records[i]),
+                    _buildRecordRow(
+                      context,
+                      group.records[i],
+                      siblings: group.records,
+                      showMatchRole: showMatchRole,
+                    ),
                   ],
                 ],
               ),
@@ -377,15 +357,62 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
     );
   }
 
-  Widget _buildRecordRow(BuildContext context, WhereUsedRecord record) {
+  Widget _buildRecordRow(
+    BuildContext context,
+    WhereUsedRecord record, {
+    required List<WhereUsedRecord> siblings,
+    required bool showMatchRole,
+  }) {
     final colors = FoxyTheme.colorsOf(context);
     final resolved = _routeResolver.resolveDetail(
       record.sourceTable,
       record.keyValues,
     );
+    final preview = record.previewText?.trim();
+    final hasPreview = preview != null && preview.isNotEmpty;
+    final compactKey = _formatCompactKey(record, siblings);
     final matchSummary = record.matchedLabels.isNotEmpty
         ? record.matchedLabels.join('、')
         : record.matchedColumns.join(', ');
+    final showRole = showMatchRole && matchSummary.isNotEmpty;
+
+    final titleWidget = hasPreview
+        ? Row(
+            spacing: FoxyTheme.spacingSm,
+            children: [
+              Text(
+                compactKey,
+                style: TextStyle(
+                  color: colors.mutedForeground,
+                  fontSize: FoxyTheme.fontSizeSmall,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+              Expanded(
+                child: Text(
+                  preview,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: colors.foreground,
+                    fontSize: FoxyTheme.fontSizeSmall,
+                    fontWeight: FoxyTheme.fontWeightMedium,
+                  ),
+                ),
+              ),
+            ],
+          )
+        : Text(
+            compactKey,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: colors.foreground,
+              fontSize: FoxyTheme.fontSizeSmall,
+              fontWeight: FoxyTheme.fontWeightMedium,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          );
 
     final content = Padding(
       padding: const EdgeInsets.symmetric(
@@ -395,36 +422,13 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
       child: Row(
         spacing: FoxyTheme.spacingSm,
         children: [
-          ShadTooltip(
-            builder: (_) => Text(record.displayKey),
-            child: ShadGestureDetector(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 200),
-                child: FoxyBadge.neutral(
-                  record.displayKey,
-                  foregroundColor: colors.foreground,
-                ),
-              ),
-            ),
-          ),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: FoxyTheme.spacingXs,
               children: [
-                if (record.previewText != null &&
-                    record.previewText!.isNotEmpty)
-                  Text(
-                    record.previewText!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: colors.foreground,
-                      fontSize: FoxyTheme.fontSizeSmall,
-                      fontWeight: FoxyTheme.fontWeightMedium,
-                    ),
-                  ),
-                if (matchSummary.isNotEmpty)
+                titleWidget,
+                if (showRole)
                   Text(
                     matchSummary,
                     maxLines: 1,
@@ -480,9 +484,9 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
   }
 
   Widget _buildSummaryBar(BuildContext context, WhereUsedReport report) {
-    final hasGroups = report.groups.isNotEmpty;
+    final hasMultipleGroups = report.groups.length > 1;
     final allExpanded =
-        hasGroups && _expandedTables.length == report.groups.length;
+        hasMultipleGroups && _expandedTables.length == report.groups.length;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       spacing: FoxyTheme.spacingSm,
@@ -490,10 +494,10 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
         Expanded(
           child: FoxyDialog.hint(
             context,
-            '共命中 ${report.totalHitCount} 条引用（涉及 ${report.groups.length} 张表，已扫描 ${report.scannedTableCount} 张表）',
+            '共 ${report.totalHitCount} 条引用 · ${report.groups.length} 张表',
           ),
         ),
-        if (hasGroups)
+        if (hasMultipleGroups)
           ShadButton.ghost(
             size: ShadButtonSize.sm,
             onPressed: () {
@@ -578,5 +582,37 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
         _expandedTables.add(table);
       }
     });
+  }
+
+  static String _formatCompactKey(
+    WhereUsedRecord record,
+    List<WhereUsedRecord> siblings,
+  ) {
+    final matchedLower = {
+      for (final column in record.matchedColumns) column.toLowerCase(),
+    };
+    final allEntries = [
+      for (final entry in record.keyValues.entries)
+        if (entry.value != null) entry,
+    ];
+    if (allEntries.isEmpty) return record.displayKey;
+
+    final filtered = [
+      for (final entry in allEntries)
+        if (!matchedLower.contains(entry.key.toLowerCase())) entry,
+    ];
+    final candidates = filtered.isNotEmpty ? filtered : allEntries;
+    if (candidates.length == 1) return '#${candidates.single.value}';
+
+    final parts = <Object>[candidates.first.value!];
+    for (final entry in candidates.skip(1)) {
+      final distinct = <Object?>{
+        for (final sibling in siblings) sibling.keyValues[entry.key],
+      };
+      if (distinct.length > 1) {
+        parts.add(entry.value!);
+      }
+    }
+    return '#${parts.join(':')}';
   }
 }
