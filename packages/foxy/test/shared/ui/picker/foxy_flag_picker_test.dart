@@ -25,20 +25,26 @@ void main() {
     },
   );
 
-  testWidgets('Double-click immediately commits only that row\'s flag', (
-    tester,
-  ) async {
-    final controller = FlagFieldController()..init(4);
-    await _openPicker(tester, controller);
+  testWidgets(
+    'Rapidly tapping a row twice toggles it without closing or clearing other flags',
+    (tester) async {
+      final controller = FlagFieldController()..init(4);
+      await _openPicker(tester, controller);
 
-    await tester.tap(find.text('标志一'));
-    await tester.pump(const Duration(milliseconds: 120));
-    await tester.tap(find.text('标志一'));
-    await tester.pumpAndSettle();
+      await tester.tap(find.text('标志一'));
+      await tester.pump(const Duration(milliseconds: 120));
+      await tester.tap(find.text('标志一'));
+      await tester.pumpAndSettle();
 
-    expect(controller.collect(), 1);
-    expect(find.byType(ShadDialog), findsNothing);
-  });
+      expect(find.byType(ShadDialog), findsOneWidget);
+      expect(controller.collect(), 4);
+
+      await tester.tap(find.text('确定'));
+      await tester.pumpAndSettle();
+      expect(controller.collect(), 4);
+      expect(find.byType(ShadDialog), findsNothing);
+    },
+  );
 
   testWidgets('Cancel discards the checkbox draft', (tester) async {
     final controller = FlagFieldController()..init(4);

@@ -153,7 +153,7 @@ class _SettingPageState extends State<SettingPage> {
     if (widget.initialSection != oldWidget.initialSection) {
       _section = widget.initialSection;
       if (_section == SettingSection.appearance) {
-        _ensureFontsLoaded();
+        _ensureFontsLoaded(inLifecycle: true);
       }
     }
   }
@@ -164,7 +164,7 @@ class _SettingPageState extends State<SettingPage> {
     setupViewModel.prepare();
     updateViewModel.prepare();
     if (_section == SettingSection.appearance) {
-      _ensureFontsLoaded();
+      _ensureFontsLoaded(inLifecycle: true);
     }
   }
 
@@ -559,17 +559,21 @@ class _SettingPageState extends State<SettingPage> {
     }
   }
 
-  Future<void> _ensureFontsLoaded() {
+  Future<void> _ensureFontsLoaded({bool inLifecycle = false}) {
     if (_fontsLoaded) return Future.value();
     final existing = _fontsLoadFuture;
     if (existing != null) return existing;
-    final future = _fetchSystemFonts();
+    final future = _fetchSystemFonts(inLifecycle: inLifecycle);
     _fontsLoadFuture = future;
     return future;
   }
 
-  Future<void> _fetchSystemFonts() async {
-    setState(() => _loadingFonts = true);
+  Future<void> _fetchSystemFonts({bool inLifecycle = false}) async {
+    if (inLifecycle) {
+      _loadingFonts = true;
+    } else {
+      setState(() => _loadingFonts = true);
+    }
     try {
       final fonts = await _systemFontService.listFonts();
       if (!mounted) return;

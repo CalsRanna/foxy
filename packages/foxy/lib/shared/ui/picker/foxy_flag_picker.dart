@@ -118,7 +118,6 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
                 rows: visibleFlags,
                 emptyText: '无匹配标志',
                 onRowTap: (flag) => _toggleFlag(flag.value),
-                onRowDoubleTap: (flag) => Navigator.of(context).pop(flag.value),
                 columns: [
                   FoxyTableColumn.selection(
                     cell: (_, flag) => ShadCheckbox(

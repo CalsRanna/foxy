@@ -908,7 +908,7 @@ abstract final class SmartScriptConstants {
       case 53:
         return _g(
           IntegerNumberFieldSpec('强制移动'),
-          IntegerNumberFieldSpec('护送路径 ID（waypoints）'),
+          IntegerNumberFieldSpec('护送路径 ID'),
           IntegerEnumFieldSpec(
             '重复',
             options: SmartScriptConstants.smartBooleanOptions,
@@ -1084,7 +1084,7 @@ abstract final class SmartScriptConstants {
             flags: SmartScriptConstants.smartCastFlagItems,
           ),
           IntegerEnumFieldSpec(
-            '施法者目标类型',
+            '施法目标类型',
             options: SmartScriptConstants.targetTypes,
           ),
           IntegerNumberFieldSpec('施法参数 1'),
@@ -1684,7 +1684,7 @@ abstract final class SmartScriptConstants {
       ),
       39 || 40 || 55 || 56 || 57 || 58 => _g(
         IntegerNumberFieldSpec('点 ID'),
-        IntegerNumberFieldSpec('护送路径 ID（waypoints）'),
+        IntegerNumberFieldSpec('护送路径 ID'),
       ),
       108 || 109 => _g(
         IntegerNumberFieldSpec('点 ID'),

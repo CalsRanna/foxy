@@ -43,7 +43,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'creatureLootTemplate': FoxyFeatureModule(
       primaryTable: 'creature_loot_template',
-      filters: ['模板编号（Entry）', '物品编号（Item）'],
+      filters: ['模板编号（Entry）', '物品名称（name）'],
     ),
     'creatureTemplate': FoxyFeatureModule(
       primaryTable: 'creature_template',
@@ -163,7 +163,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'disenchantLootTemplate': FoxyFeatureModule(
       primaryTable: 'disenchant_loot_template',
-      filters: ['模板编号（Entry）', '物品编号（Item）'],
+      filters: ['模板编号（Entry）', '物品名称（name）'],
     ),
     'emoteText': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_emotes_text',
@@ -178,7 +178,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'fishingLootTemplate': FoxyFeatureModule(
       primaryTable: 'fishing_loot_template',
-      filters: ['模板编号（Entry）', '物品编号（Item）'],
+      filters: ['模板编号（Entry）', '物品名称（name）'],
     ),
     'gameEvent': FoxyFeatureModule(
       primaryTable: 'game_event',
@@ -228,7 +228,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'gameObjectLootTemplate': FoxyFeatureModule(
       primaryTable: 'gameobject_loot_template',
-      filters: ['模板编号（Entry）', '物品编号（Item）'],
+      filters: ['模板编号（Entry）', '物品名称（name）'],
     ),
     'gameObjectTemplate': FoxyFeatureModule(
       primaryTable: 'gameobject_template',
@@ -339,7 +339,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'mailLootTemplate': FoxyFeatureModule(
       primaryTable: 'mail_loot_template',
-      filters: ['模板编号（Entry）', '物品编号（Item）'],
+      filters: ['模板编号（Entry）', '物品名称（name）'],
     ),
     'npcText': FoxyFeatureModule(
       primaryTable: 'npc_text',
@@ -348,12 +348,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'npcVendor': FoxyFeatureModule(
       primaryTable: 'npc_vendor',
-      filters: [
-        '生物编号（entry）',
-        '物品编号（item）',
-        '物品名称（name）',
-        '扩展价格（ExtendedCost）',
-      ],
+      filters: ['生物编号（entry）', '物品编号或名称（item / name）', '扩展价格（ExtendedCost）'],
     ),
     'pageText': FoxyFeatureModule(
       primaryTable: 'page_text',
@@ -362,7 +357,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'pickpocketingLootTemplate': FoxyFeatureModule(
       primaryTable: 'pickpocketing_loot_template',
-      filters: ['模板编号（Entry）', '物品编号（Item）'],
+      filters: ['模板编号（Entry）', '物品名称（name）'],
     ),
     'playerCreateInfo': FoxyFeatureModule(
       primaryTable: 'playercreateinfo',
@@ -484,7 +479,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'referenceLootTemplate': FoxyFeatureModule(
       primaryTable: 'reference_loot_template',
-      filters: ['模板编号（Entry）', '物品编号（Item）'],
+      filters: ['模板编号（Entry）', '物品名称（name）'],
     ),
     'scalingStatDistribution': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_scaling_stat_distribution',
@@ -512,7 +507,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'skinningLootTemplate': FoxyFeatureModule(
       primaryTable: 'skinning_loot_template',
-      filters: ['模板编号（Entry）', '物品编号（Item）'],
+      filters: ['模板编号（Entry）', '物品名称（name）'],
     ),
     'smartScript': FoxyFeatureModule(
       primaryTable: 'smart_scripts',

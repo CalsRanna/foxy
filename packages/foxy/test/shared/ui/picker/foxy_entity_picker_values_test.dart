@@ -36,4 +36,55 @@ void main() {
       expect(values.text(1), ' 名称 ');
     });
   });
+
+  group('FoxyEntityPickerDelegate', () {
+    FoxyEntityPickerDelegate<int> buildDelegate(
+      List<FoxyEntityPickerFilter> filters,
+    ) {
+      return FoxyEntityPickerDelegate<int>(
+        title: '测试',
+        errorLabel: '查询失败',
+        filters: filters,
+        columns: [
+          FoxyEntityPickerColumn<int>(
+            header: '编号',
+            width: 120,
+            text: (value) => value.toString(),
+          ),
+        ],
+        idOf: (value) => value,
+        fetch: (_, _) async => const [],
+        count: (_) async => 0,
+      );
+    }
+
+    test('accepts 1 or 2 filters', () {
+      expect(
+        () => buildDelegate(const [FoxyEntityPickerFilter('编号')]),
+        returnsNormally,
+      );
+      expect(
+        () => buildDelegate(const [
+          FoxyEntityPickerFilter('编号'),
+          FoxyEntityPickerFilter('名称'),
+        ]),
+        returnsNormally,
+      );
+    });
+
+    test(
+      'rejects 0 or 3 filters to stay aligned with FoxyDialog.filterBar',
+      () {
+        expect(() => buildDelegate(const []), throwsA(isA<AssertionError>()));
+        expect(
+          () => buildDelegate(const [
+            FoxyEntityPickerFilter('一'),
+            FoxyEntityPickerFilter('二'),
+            FoxyEntityPickerFilter('三'),
+          ]),
+          throwsA(isA<AssertionError>()),
+        );
+      },
+    );
+  });
 }

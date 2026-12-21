@@ -10,12 +10,11 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
   static const primaryKeyColumns = {'entry', 'item', 'ExtendedCost'};
 
   Future<int> countAllNpcVendors({
-    String entry = '',
+    int entry = 0,
     String item = '',
-    String itemName = '',
-    String extendedCost = '',
+    int extendedCost = 0,
   }) async {
-    final needsItemJoin = itemName.isNotEmpty;
+    final needsItemJoin = item.isNotEmpty && int.tryParse(item) == null;
     var builder = laconic.table('$_table as nv');
     if (needsItemJoin) {
       builder = builder.leftJoin(
@@ -33,7 +32,6 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
       builder,
       entry: entry,
       item: item,
-      itemName: itemName,
       extendedCost: extendedCost,
     );
     return builder.count();
@@ -56,10 +54,9 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
   }
 
   Future<List<BriefNpcVendorEntity>> getAllBriefNpcVendors({
-    String entry = '',
+    int entry = 0,
     String item = '',
-    String itemName = '',
-    String extendedCost = '',
+    int extendedCost = 0,
     int page = 1,
   }) async {
     var builder = laconic.table('$_table as nv');
@@ -94,7 +91,6 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
       builder,
       entry: entry,
       item: item,
-      itemName: itemName,
       extendedCost: extendedCost,
     );
     builder = builder.orderBy('nv.entry').orderBy('nv.slot').orderBy('nv.item');
@@ -149,33 +145,31 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
 
   QueryBuilder _applyGlobalFilter(
     QueryBuilder builder, {
-    required String entry,
+    required int entry,
     required String item,
-    required String itemName,
-    required String extendedCost,
+    required int extendedCost,
   }) {
-    if (entry.isNotEmpty) {
-      builder = builder.where('nv.entry', int.tryParse(entry) ?? 0);
+    if (entry != 0) {
+      builder = builder.where('nv.entry', entry);
+    }
+    if (extendedCost != 0) {
+      builder = builder.where('nv.ExtendedCost', extendedCost);
     }
     if (item.isNotEmpty) {
-      builder = builder.where('nv.item', int.tryParse(item) ?? 0);
-    }
-    if (extendedCost.isNotEmpty) {
-      builder = builder.where(
-        'nv.ExtendedCost',
-        int.tryParse(extendedCost) ?? 0,
-      );
-    }
-    if (itemName.isNotEmpty) {
-      final escaped = ParseUtil.escapeLike(itemName);
-      if (localeEnabled) {
-        builder = builder.whereAny(
-          ['it.name', 'itl.Name'],
-          '%$escaped%',
-          comparator: 'like',
-        );
+      final parsedItem = int.tryParse(item);
+      if (parsedItem != null) {
+        builder = builder.where('nv.item', parsedItem);
       } else {
-        builder = builder.where('it.name', '%$escaped%', comparator: 'like');
+        final escaped = ParseUtil.escapeLike(item);
+        if (localeEnabled) {
+          builder = builder.whereAny(
+            ['it.name', 'itl.Name'],
+            '%$escaped%',
+            comparator: 'like',
+          );
+        } else {
+          builder = builder.where('it.name', '%$escaped%', comparator: 'like');
+        }
       }
     }
     return builder;

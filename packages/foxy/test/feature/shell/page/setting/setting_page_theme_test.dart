@@ -386,6 +386,37 @@ void main() {
     expect(find.text('Missing Custom Font（未安装）'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'Updating initialSection from data to appearance loads fonts without build-phase setState error',
+    (tester) async {
+      final section = ValueNotifier(SettingSection.data);
+      addTearDown(section.dispose);
+      tester.view.physicalSize = const Size(1400, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        ShadApp(
+          home: Scaffold(
+            body: ValueListenableBuilder<SettingSection>(
+              valueListenable: section,
+              builder: (_, current, _) => SettingPage(initialSection: current),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      section.value = SettingSection.appearance;
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('界面字体'), findsOneWidget);
+      expect(find.text('默认字体'), findsOneWidget);
+    },
+  );
 }
 
 class _CombinedExportUseCase extends CombinedExportUseCase {

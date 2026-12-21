@@ -8,6 +8,7 @@ import 'package:laconic/laconic.dart';
 
 import 'in_memory_row_editing.dart';
 import 'inline_editing_expectations.dart';
+import 'recording_driver.dart';
 import 'repository_contract.dart';
 import 'row_key_expectations.dart';
 
@@ -82,6 +83,25 @@ void main() {
       verifyQuery: (query) {
         expect(query.sql, isNot(contains('VerifiedBuild')));
         expect(query.bindings.sublist(2), [50, 50]);
+      },
+    );
+
+    test(
+      'Global item filter searches nv.item for numbers and item name for text',
+      () async {
+        final numericQueries = <LaconicQuery>[];
+        await _TestNpcVendorRepository(
+          Laconic(RecordingDriver(), listen: numericQueries.add),
+        ).countAllNpcVendors(entry: 10, item: '19019', extendedCost: 5);
+        expect(numericQueries.single.sql, isNot(contains('item_template')));
+        expect(numericQueries.single.bindings, [10, 5, 19019]);
+
+        final textQueries = <LaconicQuery>[];
+        await _TestNpcVendorRepository(
+          Laconic(RecordingDriver(), listen: textQueries.add),
+        ).countAllNpcVendors(item: '雷霆');
+        expect(textQueries.single.sql, contains('item_template as it'));
+        expect(textQueries.single.bindings, contains('%雷霆%'));
       },
     );
   });

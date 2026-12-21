@@ -61,7 +61,7 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: '物品编号（Item）',
+        placeholder: '物品名称（name）',
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

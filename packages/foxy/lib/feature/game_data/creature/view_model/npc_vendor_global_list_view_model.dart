@@ -21,14 +21,11 @@ class NpcVendorGlobalListViewModel
   final page = signal(1);
 
   late final filterEntryController = registerController(
-    StringFieldController(),
+    IntFilterFieldController(fallback: 0),
   );
   late final filterItemController = registerController(StringFieldController());
-  late final filterItemNameController = registerController(
-    StringFieldController(),
-  );
   late final filterExtendedCostController = registerController(
-    StringFieldController(),
+    IntFilterFieldController(fallback: 0),
   );
 
   int _refreshToken = 0;
@@ -63,10 +60,9 @@ class NpcVendorGlobalListViewModel
   }
 
   Future<void> reset() async {
-    filterEntryController.init('');
+    filterEntryController.clear();
     filterItemController.init('');
-    filterItemNameController.init('');
-    filterExtendedCostController.init('');
+    filterExtendedCostController.clear();
     page.value = 1;
     markQueryVersion();
     await _refresh();
@@ -96,21 +92,18 @@ class NpcVendorGlobalListViewModel
     final token = ++_refreshToken;
     loading.value = true;
     refreshError.value = null;
-    final entry = filterEntryController.collect().trim();
+    final entry = filterEntryController.collect();
     final item = filterItemController.collect().trim();
-    final itemName = filterItemNameController.collect().trim();
-    final extendedCost = filterExtendedCostController.collect().trim();
+    final extendedCost = filterExtendedCostController.collect();
     try {
       final count = await _repository.countAllNpcVendors(
         entry: entry,
         item: item,
-        itemName: itemName,
         extendedCost: extendedCost,
       );
       final rows = await _repository.getAllBriefNpcVendors(
         entry: entry,
         item: item,
-        itemName: itemName,
         extendedCost: extendedCost,
         page: page.value,
       );

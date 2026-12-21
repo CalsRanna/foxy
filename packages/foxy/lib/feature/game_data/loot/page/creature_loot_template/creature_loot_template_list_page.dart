@@ -65,7 +65,7 @@ class _CreatureLootTemplateListPageState
       ),
       FoxyStringInput(
         controller: viewModel.filterNameController,
-        placeholder: '物品编号（Item）',
+        placeholder: '物品名称（name）',
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

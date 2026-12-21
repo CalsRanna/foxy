@@ -68,7 +68,10 @@ class FoxyEntityPickerDelegate<T> {
     required this.fetch,
     required this.count,
     this.emptyText,
-  });
+  }) : assert(
+         filters.length >= 1 && filters.length <= 2,
+         'FoxyEntityPickerDelegate.filters accepts 1 or 2 filters',
+       );
 }
 
 /// A filter input in the picker dialog.
@@ -121,8 +124,8 @@ class _EntityPickerDialog<T> extends StatefulWidget {
 
   _EntityPickerDialog({required this.delegate, required this.initialValue})
     : assert(
-        delegate.filters.length <= 3,
-        'FoxyEntityPickerDelegate.filters supports at most 3 filters',
+        delegate.filters.isNotEmpty && delegate.filters.length <= 2,
+        'FoxyEntityPickerDelegate.filters accepts 1 or 2 filters',
       );
 
   @override

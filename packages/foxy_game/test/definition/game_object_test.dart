@@ -145,7 +145,7 @@ void main() {
         ),
       );
     }
-    expect(GameObjectConstants.dataFieldSpec(3, 12).label, '禁止战斗中开启');
+    expect(GameObjectConstants.dataFieldSpec(3, 12).label, '禁战中开启');
   });
 }
 

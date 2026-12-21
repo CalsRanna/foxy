@@ -6,6 +6,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/creature/entity/npc_vendor_entity.dart';
 import 'package:foxy/feature/game_data/creature/view_model/npc_vendor_global_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -54,22 +55,17 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
 
   List<Widget> _buildFilters() {
     return [
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.filterEntryController,
         placeholder: '生物编号（entry）',
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.filterItemController,
-        placeholder: '物品编号（item）',
+        placeholder: '物品编号或名称（item / name）',
         onSubmitted: (_) => viewModel.search(),
       ),
-      FoxyStringInput(
-        controller: viewModel.filterItemNameController,
-        placeholder: '物品名称（name）',
-        onSubmitted: (_) => viewModel.search(),
-      ),
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.filterExtendedCostController,
         placeholder: '扩展价格（ExtendedCost）',
         onSubmitted: (_) => viewModel.search(),

@@ -176,7 +176,7 @@ abstract final class GameObjectConstants {
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       12: IntegerEnumFieldSpec(
-        '禁止战斗中开启',
+        '禁战中开启',
         options: GameObjectConstants.gameObjectBooleanOptions,
       ),
       13: IntegerEnumFieldSpec(

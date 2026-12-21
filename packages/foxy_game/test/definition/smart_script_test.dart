@@ -153,7 +153,7 @@ void main() {
     expect(SmartScriptConstants.actionParameterConfig(132).param3.label, '未使用');
     expect(
       SmartScriptConstants.actionParameterConfig(86).param3.label,
-      '施法者目标类型',
+      '施法目标类型',
     );
     expect(SmartScriptConstants.targetParameterConfig(29).param1.label, '座位编号');
     expect(
