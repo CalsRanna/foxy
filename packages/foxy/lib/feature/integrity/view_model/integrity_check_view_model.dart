@@ -135,10 +135,6 @@ class IntegrityCheckViewModel with FieldControllerMixin {
     cancelling.value = false;
     errorMessage.value = null;
     progress.value = null;
-    severityFilter.value = null;
-    query.value = '';
-    page.value = 1;
-    searchController.init('');
     state.value = IntegrityScanState.scanning;
     try {
       final result = await _useCase.execute(
@@ -158,6 +154,10 @@ class IntegrityCheckViewModel with FieldControllerMixin {
             : IntegrityScanState.done;
         return null;
       }
+      severityFilter.value = null;
+      query.value = '';
+      page.value = 1;
+      searchController.init('');
       report.value = result;
       state.value = IntegrityScanState.done;
       queryVersion.value++;

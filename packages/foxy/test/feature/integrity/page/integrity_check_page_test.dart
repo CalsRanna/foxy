@@ -9,9 +9,11 @@ import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
+import 'package:foxy/feature/integrity/page/integrity_check_dialog.dart';
 import 'package:foxy/feature/integrity/page/integrity_check_page.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -40,40 +42,55 @@ void main() {
     await tester.pumpWidget(wrapApp());
 
     expect(find.text('数据体检'), findsOneWidget);
-    expect(find.text('开始体检'), findsOneWidget);
+    final startButtonFinder = find.widgetWithText(ShadButton, '开始体检');
+    expect(startButtonFinder, findsOneWidget);
+    expect(tester.widget<ShadButton>(startButtonFinder).leading, isNull);
     expect(find.text('尚未进行体检'), findsOneWidget);
     expect(find.textContaining('全部 9 条规则'), findsOneWidget);
     expect(find.text('错误'), findsOneWidget);
     expect(find.text('—'), findsNWidgets(4));
   });
 
-  testWidgets('shows scanning progress, then clean state after a clean scan', (
-    tester,
-  ) async {
-    final query = _FakeQuery(_lootTable)..gate = Completer<void>();
-    register(_useCase(query));
-    await tester.pumpWidget(wrapApp());
+  testWidgets(
+    'shows scanning progress in a dialog without switching page content, then clean state after a clean scan',
+    (tester) async {
+      final query = _FakeQuery(_lootTable)..gate = Completer<void>();
+      register(_useCase(query));
+      await tester.pumpWidget(wrapApp());
+      final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
 
-    await tester.tap(find.text('开始体检'));
-    await tester.pump();
+      await tester.tap(find.text('开始体检'));
+      await tester.pump();
+      await tester.pump();
 
-    expect(find.text('取消'), findsOneWidget);
-    expect(find.text('正在扫描 掉落物品缺失…'), findsOneWidget);
-    expect(find.textContaining('已完成 0 / 1 条规则'), findsOneWidget);
+      expect(find.byType(IntegrityCheckDialog), findsOneWidget);
+      expect(find.text('正在体检'), findsOneWidget);
+      expect(find.text('取消体检'), findsOneWidget);
+      expect(find.text('正在扫描 掉落物品缺失…'), findsOneWidget);
+      expect(find.textContaining('已完成 0 / 1 条规则'), findsOneWidget);
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      // Underlying page content stays unchanged while the dialog is open.
+      expect(find.text('尚未进行体检'), findsOneWidget);
+      expect(find.text('—'), findsNWidgets(4));
 
-    final scanCard = tester.getRect(find.byType(ShadCard));
-    expect(scanCard.height, lessThan(220));
+      // Back/Esc is blocked while a scan is in flight.
+      await nav.maybePop();
+      await tester.pump();
+      expect(find.text('正在体检'), findsOneWidget);
 
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pumpWidget(wrapApp());
-    expect(find.text('正在扫描 掉落物品缺失…'), findsOneWidget);
+      query.gate!.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('体检完成'), findsOneWidget);
+      expect(find.textContaining('未发现数据问题'), findsWidgets);
 
-    query.gate!.complete();
-    await tester.pumpAndSettle();
-    expect(find.text('未发现数据问题'), findsOneWidget);
-    expect(find.textContaining('已检查'), findsOneWidget);
-    expect(find.text('共 0 条'), findsNothing);
-  });
+      await tester.tap(find.widgetWithText(ShadButton, '确定'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ShadDialog), findsNothing);
+      expect(find.text('未发现数据问题'), findsOneWidget);
+      expect(find.textContaining('已检查'), findsOneWidget);
+      expect(find.text('共 0 条'), findsNothing);
+    },
+  );
 
   testWidgets('renders issues, filters by severity and keyword', (
     tester,
@@ -82,6 +99,9 @@ void main() {
     register(_useCase(query));
     await tester.pumpWidget(wrapApp());
     await tester.tap(find.text('开始体检'));
+    await tester.pumpAndSettle();
+    expect(find.text('体检完成'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
 
     expect(find.text('错误 1'), findsOneWidget);
@@ -116,6 +136,8 @@ void main() {
     await tester.pumpWidget(wrapApp());
     await tester.tap(find.text('开始体检'));
     await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ShadButton, '确定'));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(ShadInput), '409');
     await tester.tap(find.text('警告 0'));
     await tester.pumpAndSettle();
@@ -128,7 +150,30 @@ void main() {
     expect(find.text('409'), findsOneWidget);
     expect(find.text('没有符合筛选条件的问题'), findsOneWidget);
 
+    // Starting and cancelling a re-scan keeps existing results and filters.
+    query.gate = Completer<void>();
     await tester.tap(find.text('开始体检'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('正在体检'), findsOneWidget);
+    expect(find.text('错误 1'), findsOneWidget);
+    expect(find.text('409'), findsOneWidget);
+    await tester.tap(find.text('取消体检'));
+    await tester.pump();
+    query.gate!.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('体检已取消'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ShadButton, '确定'));
+    await tester.pumpAndSettle();
+    expect(find.text('错误 1'), findsOneWidget);
+    expect(find.text('409'), findsOneWidget);
+    expect(find.text('没有符合筛选条件的问题'), findsOneWidget);
+
+    // Completing a new scan replaces results and resets filters.
+    query.gate = null;
+    await tester.tap(find.text('开始体检'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
     expect(find.text('未发现数据问题'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
@@ -136,23 +181,54 @@ void main() {
     expect(find.text('未发现数据问题'), findsOneWidget);
   });
 
-  testWidgets('cancel restores the idle state', (tester) async {
+  testWidgets('cancel shows cancelled dialog and restores the idle state', (
+    tester,
+  ) async {
     final query = _FakeQuery(_lootTable)..gate = Completer<void>();
     register(_useCase(query));
     await tester.pumpWidget(wrapApp());
     await tester.tap(find.text('开始体检'));
     await tester.pump();
+    await tester.pump();
 
-    expect(find.text('取消'), findsOneWidget);
-    await tester.tap(find.text('取消'));
+    expect(find.text('取消体检'), findsOneWidget);
+    await tester.tap(find.text('取消体检'));
     await tester.pump();
     expect(find.text('正在取消'), findsOneWidget);
     expect(find.text('正在取消扫描…'), findsOneWidget);
     query.gate!.complete();
     await tester.pumpAndSettle();
 
+    expect(find.text('体检已取消'), findsOneWidget);
+    expect(find.text('数据体检已取消。'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ShadButton, '确定'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ShadDialog), findsNothing);
     expect(find.text('尚未进行体检'), findsOneWidget);
     expect(find.text('开始体检'), findsOneWidget);
+  });
+
+  testWidgets('scan failure requires closing only one error dialog', (
+    tester,
+  ) async {
+    final query = _FakeQuery(
+      _lootTable,
+    )..error = const DatabaseNotConnectedException('database is not connected');
+    register(_useCase(query));
+    await tester.pumpWidget(wrapApp());
+
+    await tester.tap(find.text('开始体检'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('错误'), findsWidgets);
+    expect(find.text(FoxyExceptions.message(query.error!)), findsOneWidget);
+    expect(find.text('重试'), findsNothing);
+
+    await tester.tap(find.widgetWithText(ShadButton, '确定'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ShadDialog), findsNothing);
+    expect(find.text('尚未进行体检'), findsOneWidget);
   });
 
   testWidgets('fix action pushes the resolved detail route', (tester) async {
@@ -161,6 +237,8 @@ void main() {
     register(_useCase(query), facade: facade);
     await tester.pumpWidget(wrapApp());
     await tester.tap(find.text('开始体检'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
 
     final fixButton = tester
@@ -186,6 +264,8 @@ void main() {
     register(_useCase(query), facade: facade);
     await tester.pumpWidget(wrapApp());
     await tester.tap(find.text('开始体检'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.bySemanticsLabel('向博学者询问此问题'));
@@ -356,6 +436,9 @@ final class _FakeQuery {
   /// Optional gate awaited before answering data queries.
   Completer<void>? gate;
 
+  /// Optional exception thrown when any query executes.
+  Object? error;
+
   int issueRows = 0;
 
   _FakeQuery(this.tables);
@@ -364,6 +447,7 @@ final class _FakeQuery {
     String sql,
     List<Object?> params,
   ) async {
+    if (error != null) throw error!;
     if (sql.contains('FROM information_schema.tables')) {
       return [
         for (final name in params.skip(1).cast<String>())

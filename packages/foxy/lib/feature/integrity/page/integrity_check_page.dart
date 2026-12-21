@@ -4,6 +4,7 @@ import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
+import 'package:foxy/feature/integrity/page/integrity_check_dialog.dart';
 import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
@@ -21,14 +22,10 @@ class IntegrityCheckPage extends StatefulWidget {
   State<IntegrityCheckPage> createState() => _IntegrityCheckPageState();
 }
 
-class _IntegrityCheckPageState extends State<IntegrityCheckPage>
-    with DialogErrorState {
+class _IntegrityCheckPageState extends State<IntegrityCheckPage> {
   final viewModel = GetIt.instance.get<IntegrityCheckViewModel>();
   final routerFacade = GetIt.instance.get<RouterFacade>();
   final routeResolver = GetIt.instance.get<RouteResolver>();
-
-  @override
-  ReadonlySignal<String?> get dialogError => viewModel.errorMessage;
 
   @override
   Widget build(BuildContext context) {
@@ -65,19 +62,13 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
   }
 
   Widget _buildBody(BuildContext context) {
-    if (viewModel.state.value == IntegrityScanState.scanning) {
-      return Align(
-        alignment: Alignment.topCenter,
-        child: _buildScanning(context),
-      );
-    }
+    final report = viewModel.report.value;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: FoxyTheme.spacingLg,
       children: [
         _buildStats(context),
-        if (viewModel.state.value == IntegrityScanState.done &&
-            (viewModel.report.value?.hasIssues ?? false))
+        if (report != null && report.hasIssues)
           Expanded(child: _buildResults(context))
         else
           _buildEmpty(context),
@@ -122,8 +113,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
   Widget _buildEmpty(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
     final report = viewModel.report.value;
-    final done =
-        viewModel.state.value == IntegrityScanState.done && report != null;
+    final done = report != null;
     final skipped = done
         ? report.skippedDbcTables
         : const <IntegritySkippedDbc>[];
@@ -269,8 +259,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         const Spacer(),
         ShadButton(
           enabled: !scanning,
-          onPressed: _startScan,
-          leading: const Icon(LucideIcons.activity, size: FoxyTheme.iconSizeSm),
+          onPressed: _showScanDialog,
           child: const Text('开始体检'),
         ),
       ],
@@ -320,87 +309,6 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Scanning
-  // ---------------------------------------------------------------------------
-
-  Widget _buildScanning(BuildContext context) {
-    final colors = FoxyTheme.colorsOf(context);
-    final progress = viewModel.progress.value;
-    final cancelling = viewModel.cancelling.value;
-    final ratio = progress?.ratio ?? 0;
-    final label = cancelling
-        ? '正在取消扫描…'
-        : progress == null
-        ? '正在准备扫描…'
-        : progress.skipped
-        ? '跳过 ${progress.currentRuleLabel}（DBC 未导入）'
-        : '正在扫描 ${progress.currentRuleLabel}…';
-    final counts = progress == null
-        ? '已完成 0 / ${viewModel.totalRuleCount} 条规则 · 已发现 0 个问题'
-        : '已完成 ${progress.completedRules} / ${progress.totalRules} 条规则 · '
-              '扫描 ${progress.tablesScanned} 张表 · 已发现 ${progress.issuesFound} 个问题'
-              '（${progress.errorCount} 错误 ${progress.warningCount} 警告）';
-    return ShadCard(
-      padding: const EdgeInsets.all(FoxyTheme.spacingLg),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: FoxyTheme.spacingMd,
-        children: [
-          Row(
-            spacing: FoxyTheme.spacingSm,
-            children: [
-              const FoxyLoadingIndicator(
-                size: FoxyTheme.iconSizeMd,
-                strokeWidth: 2,
-              ),
-              Expanded(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: colors.foreground,
-                    fontSize: FoxyTheme.fontSizeBody,
-                    fontWeight: FoxyTheme.fontWeightMedium,
-                  ),
-                ),
-              ),
-              ShadButton.ghost(
-                size: ShadButtonSize.sm,
-                enabled: !cancelling,
-                onPressed: viewModel.cancelScan,
-                child: Text(cancelling ? '正在取消' : '取消'),
-              ),
-            ],
-          ),
-          TweenAnimationBuilder<double>(
-            tween: Tween<double>(begin: 0, end: ratio.clamp(0.0, 1.0)),
-            duration: FoxyTheme.motionNormal,
-            curve: FoxyTheme.motionCurve,
-            builder: (context, value, _) => ClipRRect(
-              borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-              child: LinearProgressIndicator(
-                value: value,
-                minHeight: FoxyTheme.spacingSm,
-                color: colors.primary,
-                backgroundColor: colors.muted,
-              ),
-            ),
-          ),
-          Text(
-            counts,
-            style: TextStyle(
-              color: colors.mutedForeground,
-              fontSize: FoxyTheme.fontSizeSmall,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildStat(
     BuildContext context, {
     required String label,
@@ -439,8 +347,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
   Widget _buildStats(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
     final report = viewModel.report.value;
-    final hasReport =
-        viewModel.state.value == IntegrityScanState.done && report != null;
+    final hasReport = report != null;
     final entries = <(String, String, Color?)>[
       (
         '错误',
@@ -638,17 +545,12 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
   // Actions
   // ---------------------------------------------------------------------------
 
-  Future<void> _startScan() async {
-    final result = await viewModel.startScan();
-    if (!mounted) return;
-    if (result != null) {
-      DialogUtil.instance.success(
-        '体检完成：${result.errorCount} 个错误，${result.warningCount} 个警告',
-      );
-      return;
-    }
-    if (viewModel.errorMessage.value == null) {
-      DialogUtil.instance.success('已取消扫描');
-    }
+  void _showScanDialog() {
+    if (viewModel.isScanning) return;
+    DialogUtil.show<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => IntegrityCheckDialog(vm: viewModel),
+    );
   }
 }
