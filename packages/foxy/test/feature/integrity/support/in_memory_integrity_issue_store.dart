@@ -7,7 +7,16 @@ final class InMemoryIntegrityIssueStore implements IntegrityIssueStore {
   final reportsByScan = <String, IntegrityReport>{};
   final deletedScans = <String>[];
   final purgedKeepIds = <String>[];
-  final queryCalls = <({String scanId, IntegritySeverity? severity, String query, int page, int pageSize})>[];
+  final queryCalls =
+      <
+        ({
+          String scanId,
+          IntegritySeverity? severity,
+          String query,
+          int page,
+          int pageSize,
+        })
+      >[];
 
   String? latestScanId;
 
@@ -20,7 +29,9 @@ final class InMemoryIntegrityIssueStore implements IntegrityIssueStore {
     issuesByScan.remove(scanId);
     reportsByScan.remove(scanId);
     if (latestScanId == scanId) {
-      latestScanId = reportsByScan.keys.isEmpty ? null : reportsByScan.keys.last;
+      latestScanId = reportsByScan.keys.isEmpty
+          ? null
+          : reportsByScan.keys.last;
     }
   }
 
@@ -66,11 +77,15 @@ final class InMemoryIntegrityIssueStore implements IntegrityIssueStore {
     ));
     final all = issuesByScan[scanId] ?? const <IntegrityIssue>[];
     final text = query.trim().toLowerCase();
-    final filtered = [
+    final matched = [
       for (final issue in all)
         if ((severity == null || issue.severity == severity) &&
             (text.isEmpty || _matches(issue, text)))
           issue,
+    ];
+    final filtered = [
+      ...matched.where((issue) => issue.severity == IntegritySeverity.error),
+      ...matched.where((issue) => issue.severity != IntegritySeverity.error),
     ];
     final total = filtered.length;
     if (total <= 0) {

@@ -20,7 +20,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
   final report = signal<IntegrityReport?>(null);
   final progress = signal<IntegrityProgress?>(null);
   final errorMessage = signal<String?>(null);
-  final severityFilter = signal<IntegritySeverity?>(null);
+  final refreshError = signal<String?>(null);
   final query = signal('');
   final page = signal(1);
   final queryVersion = signal(0);
@@ -75,6 +75,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
   /// Queries the active page from the database for the current [report] and
   /// filters. Out-of-order responses are discarded.
   Future<void> loadCurrentPage() async {
+    refreshError.value = null;
     final scanId = report.value?.scanId ?? '';
     if (scanId.isEmpty) {
       pagedIssues.value = const [];
@@ -87,7 +88,6 @@ class IntegrityCheckViewModel with FieldControllerMixin {
     try {
       final result = await _useCase.queryPage(
         scanId: scanId,
-        severity: severityFilter.value,
         query: query.value,
         page: page.value,
         pageSize: pageSize,
@@ -101,6 +101,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
     } catch (error) {
       if (_disposed || requestId != _pageRequestId) return;
       loadingPage.value = false;
+      refreshError.value = '查询失败：${FoxyExceptions.message(error)}';
       LoggerUtil.instance.w('Failed to load integrity issue page: $error');
     }
   }
@@ -109,7 +110,10 @@ class IntegrityCheckViewModel with FieldControllerMixin {
   /// page entry. Failures (e.g. disconnected database) are ignored quietly so
   /// the page remains in its idle state until the user starts a scan.
   Future<void> loadLatest() async {
-    if (_disposed || _initialLoadAttempted || isScanning || report.value != null) {
+    if (_disposed ||
+        _initialLoadAttempted ||
+        isScanning ||
+        report.value != null) {
       return;
     }
     _initialLoadAttempted = true;
@@ -124,7 +128,6 @@ class IntegrityCheckViewModel with FieldControllerMixin {
         pageSize: pageSize,
       );
       if (_disposed || requestId != _pageRequestId || isScanning) return;
-      severityFilter.value = null;
       query.value = '';
       page.value = firstPage.page;
       searchController.init('');
@@ -139,24 +142,23 @@ class IntegrityCheckViewModel with FieldControllerMixin {
     }
   }
 
+  void reset() {
+    searchController.init('');
+    query.value = '';
+    page.value = 1;
+    unawaited(loadCurrentPage());
+  }
+
+  void search() {
+    query.value = searchController.collect();
+    page.value = 1;
+    unawaited(loadCurrentPage());
+  }
+
   void setPage(int value) {
     final clamped = value.clamp(1, totalPages.value);
     if (page.value == clamped) return;
     page.value = clamped;
-    unawaited(loadCurrentPage());
-  }
-
-  void setQuery(String value) {
-    if (query.value == value) return;
-    query.value = value;
-    page.value = 1;
-    unawaited(loadCurrentPage());
-  }
-
-  void setSeverity(IntegritySeverity? value) {
-    if (severityFilter.value == value) return;
-    severityFilter.value = value;
-    page.value = 1;
     unawaited(loadCurrentPage());
   }
 
@@ -196,7 +198,6 @@ class IntegrityCheckViewModel with FieldControllerMixin {
         pageSize: pageSize,
       );
       if (_disposed || requestId != _pageRequestId) return null;
-      severityFilter.value = null;
       query.value = '';
       page.value = firstPage.page;
       searchController.init('');

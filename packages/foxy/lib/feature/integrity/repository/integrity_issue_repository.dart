@@ -50,14 +50,12 @@ class IntegrityIssueRepository implements IntegrityIssueStore {
   @override
   Future<void> deleteScan(String scanId) async {
     if (scanId.isEmpty) return;
-    await _laconic.statement(
-      'DELETE FROM $_issuesTable WHERE scan_id = ?',
-      [scanId],
-    );
-    await _laconic.statement(
-      'DELETE FROM $_scansTable WHERE scan_id = ?',
-      [scanId],
-    );
+    await _laconic.statement('DELETE FROM $_issuesTable WHERE scan_id = ?', [
+      scanId,
+    ]);
+    await _laconic.statement('DELETE FROM $_scansTable WHERE scan_id = ?', [
+      scanId,
+    ]);
   }
 
   @override
@@ -194,7 +192,7 @@ class IntegrityIssueRepository implements IntegrityIssueStore {
       'key_values_json '
       'FROM $_issuesTable '
       'WHERE $whereSql '
-      'ORDER BY id ASC '
+      'ORDER BY severity ASC, id ASC '
       'LIMIT $effectivePageSize OFFSET $offset',
       params,
     );

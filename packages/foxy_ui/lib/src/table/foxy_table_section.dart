@@ -11,6 +11,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// directly on the tab canvas with vertical padding.
 class FoxyTableSection extends StatelessWidget {
   final VoidCallback onCreate;
+  final String createLabel;
   final bool createEnabled;
   final int page;
   final int pageSize;
@@ -22,6 +23,7 @@ class FoxyTableSection extends StatelessWidget {
   const FoxyTableSection({
     super.key,
     required this.onCreate,
+    this.createLabel = '新增',
     this.createEnabled = true,
     required this.page,
     this.pageSize = 50,
@@ -42,7 +44,7 @@ class FoxyTableSection extends StatelessWidget {
             ShadButton(
               enabled: createEnabled,
               onPressed: onCreate,
-              child: const Text('新增'),
+              child: Text(createLabel),
             ),
             Expanded(
               child: Align(

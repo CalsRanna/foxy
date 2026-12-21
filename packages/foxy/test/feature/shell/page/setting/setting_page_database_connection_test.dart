@@ -236,7 +236,8 @@ void main() {
       );
       final integrity = GetIt.instance.get<IntegrityCheckViewModel>();
       await integrity.startScan();
-      integrity.setQuery('loot');
+      integrity.searchController.init('loot');
+      integrity.search();
 
       await pumpSettings(tester);
 

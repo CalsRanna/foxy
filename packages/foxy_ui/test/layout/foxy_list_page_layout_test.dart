@@ -68,6 +68,7 @@ void main() {
           home: Scaffold(
             body: FoxyTableSection(
               card: false,
+              createLabel: '开始体检',
               createEnabled: false,
               onCreate: () => created++,
               page: 1,
@@ -82,7 +83,7 @@ void main() {
       expect(find.byType(ShadCard), findsNothing);
       expect(
         tester
-            .widget<ShadButton>(find.widgetWithText(ShadButton, '新增'))
+            .widget<ShadButton>(find.widgetWithText(ShadButton, '开始体检'))
             .enabled,
         isFalse,
       );
