@@ -199,7 +199,7 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
         trailing: FoxyIconButton.ghost(
           icon: LucideIcons.chevronsUpDown,
           size: FoxyIconButtonSize.xs,
-          tooltip: '选择',
+          semanticLabel: '选择',
           foregroundColor: colors.mutedForeground,
           onPressed: _openDialog,
         ),
