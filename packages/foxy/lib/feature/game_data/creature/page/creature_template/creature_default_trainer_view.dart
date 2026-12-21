@@ -8,7 +8,6 @@ import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// Default trainer binding tab (`creature_default_trainer`).
@@ -38,22 +37,6 @@ class _CreatureDefaultTrainerViewState extends State<CreatureDefaultTrainerView>
       submitting: viewModel.submitting,
       errorMessage: viewModel.errorMessage,
       onSave: _persist,
-      extraActions: [
-        SignalBuilder(
-          builder: (_) {
-            if (viewModel.editingKey.value == null) {
-              return const SizedBox.shrink();
-            }
-            // Unbinding a trainer removes only the association, not the trainer.
-            // ignore: foxy_lint/no_linked_detail_delete_action
-            return ShadButton.destructive(
-              enabled: !viewModel.loading.value && !viewModel.submitting.value,
-              onPressed: _destroy,
-              child: const Text('解除绑定'),
-            );
-          },
-        ),
-      ],
       child: SignalBuilder(
         builder: (_) => SingleChildScrollView(
           padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingLg),
@@ -117,26 +100,6 @@ class _CreatureDefaultTrainerViewState extends State<CreatureDefaultTrainerView>
   void initState() {
     super.initState();
     _initialize();
-  }
-
-  Future<void> _destroy() async {
-    final confirmed = await DialogUtil.instance.confirm(
-      title: '确认解除绑定',
-      description: '确定要解除该生物的默认训练师绑定吗？不会删除训练师模板本身。',
-      confirmText: '解除绑定',
-      destructive: true,
-    );
-    if (!confirmed) return;
-    try {
-      // This is the confirmed default trainer unbind action.
-      // ignore: foxy_lint/no_linked_detail_delete_action
-      await viewModel.destroy();
-      if (!mounted) return;
-      DialogUtil.instance.success('已解除训练师绑定');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('解除绑定失败：${FoxyExceptions.message(error)}');
-    }
   }
 
   Future<void> _initialize() async {

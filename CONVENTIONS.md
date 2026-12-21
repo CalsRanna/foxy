@@ -91,7 +91,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `no_inline_banner` | UI 源码禁止定义或实例化行内提示/警告横幅（`ShadAlert`、`MaterialBanner` 及 `*Banner` 组件） |
 | `no_k_prefixed_static_member` | 禁止 `k` 前缀静态常量成员命名 |
 | `no_letter_spacing` | UI 源码禁止显式传入 `letterSpacing:`（含 `0`），字距统一交给字体默认值；确需字距时先证明必要性再立令牌 |
-| `no_linked_detail_delete_action` | 一对一关联表单禁止添加删除按钮或调用关联 ViewModel 的 `destroy()`，默认训练师的解除绑定仅在对应行豁免 |
+| `no_linked_detail_delete_action` | 一对一关联表单禁止添加删除按钮或调用关联 ViewModel 的 `destroy()` |
 | `no_package_src_import` | 禁止跨包导入/导出工作区封装包的私有 `src/` |
 | `no_page_brightness_branch` | UI 源码禁止判断 `Brightness.dark`/`light` 或访问 `.isDark`（豁免 `FoxyTheme` 与 `FoxyApp`） |
 | `no_primary_key_change_guard` | Repository 不得仅因新旧主键不同而拒绝更新。仍可校验主键取值和唯一性 |
