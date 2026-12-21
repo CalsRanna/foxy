@@ -14,6 +14,7 @@ import 'package:path/path.dart' as p;
 /// - `{"type":"session", ...}`: session header;
 /// - `{"type":"message", "role": ..., "text": ...}`: UI transcript row,
 ///   optionally carrying an `item` to replay with it;
+/// - `{"type":"tool_result", ...}`: transcript-only result from a partial round;
 /// - `{"type":"item", "item": {...}}`: protocol `input` item, replayed on load
 ///   to continue the conversation.
 /// Generated titles use a `.title` file so listing does not scan the transcript.
@@ -31,8 +32,17 @@ class AgentSessionStore {
 
   AgentSessionStore({Directory? root}) : _root = root ?? _resolveDefaultRoot();
 
-  Future<void> appendItem(String id, Map<String, Object?> item) =>
-      _enqueue(() => _appendLine(id, {'type': 'item', 'item': item}));
+  Future<void> appendItem(
+    String id,
+    Map<String, Object?> item, {
+    bool toolFailed = false,
+  }) => _enqueue(
+    () => _appendLine(id, {
+      'type': 'item',
+      'item': item,
+      if (toolFailed) 'toolFailed': true,
+    }),
+  );
 
   Future<void> appendMessage(
     String id,
@@ -40,6 +50,7 @@ class AgentSessionStore {
     String text, {
     int? durationMs,
     String? contextLabel,
+    String? toolCallId,
     Map<String, Object?>? inputItem,
   }) => _enqueue(
     () => _appendLine(id, {
@@ -48,7 +59,22 @@ class AgentSessionStore {
       'text': text,
       'durationMs': ?durationMs,
       'contextLabel': ?contextLabel,
+      'toolCallId': ?toolCallId,
       'item': ?inputItem,
+    }),
+  );
+
+  Future<void> appendToolResult(
+    String id,
+    String callId,
+    String output, {
+    required bool isError,
+  }) => _enqueue(
+    () => _appendLine(id, {
+      'type': 'tool_result',
+      'call_id': callId,
+      'output': output,
+      if (isError) 'toolFailed': true,
     }),
   );
 
@@ -100,10 +126,7 @@ class AgentSessionStore {
         .map(_decodeLine)
         .whereType<Map<String, Object?>>()
         .toList();
-    final messages = entries
-        .where((entry) => entry['type'] == 'message')
-        .map(AgentChatMessage.fromJson)
-        .toList();
+    final messages = _readMessages(entries);
     final items = entries
         .map((entry) => entry['item'])
         .whereType<Map<String, Object?>>()
@@ -158,6 +181,62 @@ class AgentSessionStore {
   }
 
   File _fileOf(String id) => File(p.join(_root.path, '$id$_fileExtension'));
+
+  List<AgentChatMessage> _readMessages(List<Map<String, Object?>> entries) {
+    final messages = <AgentChatMessage>[];
+    final pending = <String, AgentChatMessage>{};
+    final legacy = <AgentChatMessage>[];
+    for (final entry in entries) {
+      if (entry['type'] == 'message') {
+        final message = AgentChatMessage.fromJson(entry);
+        messages.add(message);
+        if (message.role == AgentChatRole.user) {
+          pending.clear();
+          legacy.clear();
+        } else if (message.role == AgentChatRole.tool) {
+          final id = entry['toolCallId'];
+          if (id is String) {
+            pending[id] = message;
+          } else {
+            legacy.add(message);
+          }
+        }
+        continue;
+      }
+
+      // Completed rounds already store the full output in the protocol item.
+      final item = entry['type'] == 'tool_result' ? entry : entry['item'];
+      if (item is! Map<String, Object?>) continue;
+      final id = item['call_id'];
+      if (id is! String) continue;
+      if (item['type'] == 'function_call' && !pending.containsKey(id)) {
+        // Old transcript rows lack IDs. Match the full call in this turn.
+        final label = _legacyToolLabel(item);
+        final call = legacy.firstWhereOrNull((row) => row.text == label);
+        if (call != null) {
+          legacy.remove(call);
+          pending[id] = call;
+        }
+      } else if (item['type'] == 'function_call_output' ||
+          item['type'] == 'tool_result') {
+        final call = pending.remove(id);
+        final output = item['output'];
+        if (call == null || output is! String) continue;
+        final failure = legacy.firstWhereOrNull(
+          (row) => row.text == '工具失败：$output',
+        );
+        if (failure != null) {
+          legacy.remove(failure);
+          messages.remove(failure);
+        }
+        call.toolResult = (
+          output: output,
+          isError: entry['toolFailed'] == true || failure != null,
+        );
+      }
+    }
+    return messages;
+  }
 
   Future<AgentChatSessionMeta?> _readMeta(File file) async {
     try {
@@ -282,6 +361,15 @@ class AgentSessionStore {
       // A partially written trailing line is expected after a hard kill.
     }
     return null;
+  }
+
+  static String? _legacyToolLabel(Map<String, Object?> item) {
+    final name = item['name'];
+    if (name is! String) return null;
+    final raw = item['arguments'];
+    final arguments = raw is String ? _decodeLine(raw) : raw;
+    if (arguments is! Map<String, Object?>) return null;
+    return arguments.isEmpty ? '调用 $name' : '调用 $name ${jsonEncode(arguments)}';
   }
 
   static Directory _resolveDefaultRoot() {

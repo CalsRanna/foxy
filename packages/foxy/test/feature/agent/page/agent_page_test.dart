@@ -15,6 +15,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/agent/model/agent_chat_session.dart';
 import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy/feature/agent/page/agent_composer.dart';
+import 'package:foxy/feature/agent/page/agent_message_widgets.dart';
 import 'package:foxy/feature/agent/page/agent_page.dart';
 import 'package:foxy/feature/agent/page/ask_agent_action_button.dart';
 import 'package:foxy/feature/agent/storage/agent_session_store.dart';
@@ -529,7 +530,8 @@ void main() {
       expect(tester.widget<Text>(thinking).style?.color, titleColor);
       expect(find.byIcon(LucideIcons.chevronDown), findsNothing);
       expect(find.byType(CircularProgressIndicator), findsNothing);
-      expect(find.byIcon(LucideIcons.brain), findsOneWidget);
+      expect(find.byIcon(LucideIcons.brain), findsNothing);
+      expect(find.byIcon(LucideIcons.chevronRight), findsOneWidget);
       expect(
         find.ancestor(of: thinking, matching: find.byType(ShaderMask)),
         findsOneWidget,
@@ -573,6 +575,45 @@ void main() {
   );
 
   testWidgets(
+    'A tool keeps long arguments on one line and formats JSON when the result arrives',
+    (tester) async {
+      final call = AgentChatMessage(
+        role: AgentChatRole.tool,
+        text: '调用 query_rows {"table":"${'creature' * 20}"}',
+      );
+      final viewModel = _TestAgentViewModel(ConfigUtil())..activeTool = call;
+      viewModel.messages.value = [call];
+      GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
+      await tester.pumpWidget(const ShadApp(home: Scaffold(body: AgentPage())));
+      await tester.pump();
+
+      final title = tester.widget<Text>(find.text(call.text));
+      expect(title.maxLines, 1);
+      expect(title.overflow, TextOverflow.ellipsis);
+      await tester.tap(find.text(call.text));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('工具执行中'), findsOneWidget);
+
+      viewModel.activeTool = null;
+      const raw = '{"rows":[{"id":2}]}';
+      call.toolResult = (output: raw, isError: false);
+      viewModel.messages.value = [call];
+      await tester.pumpAndSettle();
+      expect(find.text('工具执行中'), findsNothing);
+      final formatted = find.text(
+        '{\n  "rows": [\n    {\n      "id": 2\n    }\n  ]\n}',
+      );
+      expect(formatted, findsOneWidget);
+      expect(call.toolResult!.output, raw);
+      await tester.tap(find.text(call.text));
+      await tester.pumpAndSettle();
+      expect(formatted, findsNothing);
+      expect(find.text(call.text), findsOneWidget);
+    },
+  );
+
+  testWidgets(
     'Adjacent steps expand independently within a group and message text starts a new group',
     (tester) async {
       final firstReasoning = AgentChatMessage(
@@ -583,6 +624,7 @@ void main() {
       final call = AgentChatMessage(
         role: AgentChatRole.tool,
         text: '调用 list_tables $arguments',
+        toolResult: (output: '["creature_template"]', isError: false),
       );
       final nextReasoning = AgentChatMessage(
         role: AgentChatRole.reasoning,
@@ -601,8 +643,8 @@ void main() {
       viewModel.messages.value = [firstReasoning, call];
       await tester.pumpAndSettle();
       final group = find.text('已思考 · 工具调用（1 次）');
-      final callTitle = find.text('调用 list_tables');
-      final callDetail = find.text(arguments);
+      final callTitle = find.text(call.text);
+      final callDetail = find.text('[\n  "creature_template"\n]');
       expect(group, findsOneWidget);
       expect(firstDetail, findsNothing);
       expect(callTitle, findsNothing);
@@ -683,9 +725,10 @@ void main() {
         tool('调用 inspect_schema'),
         tool('工具失败：缺少列'),
         AgentChatMessage(role: AgentChatRole.assistant, text: '继续检查'),
-        tool('调用 list_tables'),
-        tool('调用 query_rows'),
-        tool('工具失败：请求超时'),
+        tool('调用 list_tables')
+          ..toolResult = (output: '{"incomplete":', isError: false),
+        tool('调用 query_rows {"id":1}')
+          ..toolResult = (output: '请求超时', isError: true),
       ];
       GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
 
@@ -694,8 +737,7 @@ void main() {
 
       final group = find.text('工具调用（2 次，1 次失败）');
       final firstCall = find.text('调用 list_tables');
-      final secondCall = find.text('调用 query_rows');
-      final failureTitle = find.text('工具失败');
+      final secondCall = find.text('调用 query_rows {"id":1}');
       final groupFailure = find.text('请求超时');
       expect(find.text('调用 inspect_schema'), findsOneWidget);
       expect(find.text('工具失败：缺少列'), findsOneWidget);
@@ -703,13 +745,46 @@ void main() {
       expect(firstCall, findsNothing);
       expect(groupFailure, findsNothing);
 
-      await tester.tap(group);
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer(location: Offset.zero);
+      addTearDown(mouse.removePointer);
+      await mouse.moveTo(tester.getCenter(group));
+      await tester.pumpAndSettle();
+
+      final frame = find.ancestor(
+        of: group,
+        matching: find.byType(AgentStepDisclosure),
+      );
+      expect(
+        find.descendant(of: frame, matching: find.byType(DecoratedBox)),
+        findsNothing,
+      );
+      expect(
+        tester.getTopLeft(group) - tester.getTopLeft(frame),
+        const Offset(0, FoxyTheme.spacingXs),
+      );
+      expect(
+        tester.getSize(frame).height,
+        tester.getSize(group).height + 2 * FoxyTheme.spacingXs,
+      );
+      await tester.tap(
+        find.descendant(
+          of: frame,
+          matching: find.byIcon(LucideIcons.chevronRight),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(firstCall, findsOneWidget);
       expect(secondCall, findsOneWidget);
-      expect(failureTitle, findsOneWidget);
+      expect(find.text('工具失败'), findsNothing);
+      expect(find.byIcon(LucideIcons.wrench), findsNothing);
+      expect(find.byIcon(LucideIcons.circleAlert), findsNothing);
+      expect(tester.getTopLeft(firstCall).dx, tester.getTopLeft(group).dx);
+      await tester.tap(firstCall);
+      await tester.pumpAndSettle();
+      expect(find.text('{"incomplete":'), findsOneWidget);
       expect(groupFailure, findsNothing);
-      await tester.tap(failureTitle);
+      await tester.tap(secondCall);
       await tester.pumpAndSettle();
       expect(groupFailure, findsOneWidget);
       expect(
@@ -737,11 +812,12 @@ void main() {
     'A group of 70 tool calls has a bounded height and scrolls internally',
     (tester) async {
       final viewModel = _TestAgentViewModel(ConfigUtil());
-      final arguments = List.filled(40, '查询参数').join('\n');
+      final output = List.filled(40, '查询结果').join('\n');
       viewModel.messages.value = [
         AgentChatMessage(
           role: AgentChatRole.tool,
-          text: '调用 query_rows_1 $arguments',
+          text: '调用 query_rows_1 {"id":1}',
+          toolResult: (output: output, isError: false),
         ),
         for (var index = 2; index <= 70; index++)
           AgentChatMessage(
@@ -762,7 +838,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.getSize(groupFrame).height, 320);
 
-      final firstCall = find.text('调用 query_rows_1');
+      final firstCall = find.text('调用 query_rows_1 {"id":1}');
       final lastCall = find.text('调用 query_rows_70');
       final reply = find.text('查询完成', findRichText: true);
       expect(firstCall.hitTestable(), findsOneWidget);
@@ -771,7 +847,7 @@ void main() {
       await tester.tap(firstCall);
       await tester.pumpAndSettle();
 
-      final details = find.text(arguments);
+      final details = find.text(output);
       expect(tester.getSize(details).height, greaterThan(320));
       expect(tester.getSize(groupFrame).height, 320);
       expect(
@@ -1178,6 +1254,7 @@ class _PendingAgentSessionStore extends AgentSessionStore {
 
 class _TestAgentViewModel extends AgentViewModel {
   AgentChatMessage? activeReasoning;
+  AgentChatMessage? activeTool;
   final runningIds = signal(<String>{});
   final deletedIds = <String>[];
 
@@ -1214,6 +1291,10 @@ class _TestAgentViewModel extends AgentViewModel {
   @override
   bool isReasoningInProgress(AgentChatMessage message) =>
       identical(activeReasoning, message);
+
+  @override
+  bool isToolInProgress(AgentChatMessage message) =>
+      identical(activeTool, message);
 
   @override
   Future<void> selectSession(String id) async => activeSessionId.value = id;

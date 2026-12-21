@@ -375,6 +375,20 @@ class AgentViewModel with FieldControllerMixin {
     unawaited(run.subscription?.cancel());
     run.chat?.close();
     _persistNewItems(run);
+    // A canceled round may have returned some results without committing
+    // protocol items. Keep those visible without replaying an incomplete round.
+    unawaited(
+      Future.wait(
+        run.unsavedToolResults.values.map(
+          (result) => _sessionStore.appendToolResult(
+            run.session.id,
+            result.callId,
+            result.output,
+            isError: result.isError,
+          ),
+        ),
+      ),
+    );
     _persistReasoningSegment(run);
   }
 
@@ -455,31 +469,25 @@ class AgentViewModel with FieldControllerMixin {
         // Close the current text segment so the next deltas render after the
         // tool lines instead of merging into the bubble above them.
         _persistAssistantSegment(run);
+        _persistNewItems(run);
         final line = '调用 $name${_compactArguments(arguments)}';
         final message = AgentChatMessage(role: AgentChatRole.tool, text: line);
         run.pendingToolCalls[callId] = message;
         run.session.messages.add(message);
         unawaited(
-          _sessionStore.appendMessage(run.session.id, AgentChatRole.tool, line),
+          _sessionStore.appendMessage(
+            run.session.id,
+            AgentChatRole.tool,
+            line,
+            toolCallId: callId,
+          ),
         );
-        _persistNewItems(run);
         _publish(run.session);
-      case AgentToolResultEvent(:final callId, :final isError, :final output):
+      case AgentToolResultEvent(:final callId):
         final toolCall = run.pendingToolCalls.remove(callId);
-        if (isError && toolCall != null) {
-          final line = '工具失败：$output';
-          run.session.messages.add(
-            AgentChatMessage(role: AgentChatRole.tool, text: line),
-          );
-          unawaited(
-            _sessionStore.appendMessage(
-              run.session.id,
-              AgentChatRole.tool,
-              line,
-            ),
-          );
-          _persistNewItems(run);
-        }
+        if (toolCall == null) return;
+        toolCall.toolResult = (output: event.output, isError: event.isError);
+        run.unsavedToolResults[callId] = event;
         _publish(run.session);
       case AgentCompletedEvent():
         _finishRun(run);
@@ -571,7 +579,16 @@ class AgentViewModel with FieldControllerMixin {
     run.persistedItemCount = items.length;
     unawaited(
       Future.wait(
-        fresh.map((item) => _sessionStore.appendItem(run.session.id, item)),
+        fresh.map((item) {
+          final result = item['type'] == 'function_call_output'
+              ? run.unsavedToolResults.remove(item['call_id'])
+              : null;
+          return _sessionStore.appendItem(
+            run.session.id,
+            item,
+            toolFailed: result?.isError ?? false,
+          );
+        }),
       ),
     );
   }
@@ -663,6 +680,7 @@ class AgentViewModel with FieldControllerMixin {
 final class _AgentRun {
   final AgentChatSession session;
   late final pendingToolCalls = <String, AgentChatMessage>{};
+  late final unsavedToolResults = <String, AgentToolResultEvent>{};
 
   AgentChatUseCase? chat;
   StreamSubscription<AgentEvent>? subscription;

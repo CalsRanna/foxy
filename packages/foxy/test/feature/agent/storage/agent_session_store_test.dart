@@ -86,6 +86,36 @@ void main() {
     ]);
   });
 
+  test(
+    'legacy calls recover matching results only within their own turn',
+    () async {
+      const title = '调用 query_rows {"id":2}';
+      await store.createSession('s1');
+      await store.appendMessage('s1', AgentChatRole.tool, title);
+      await store.appendMessage('s1', AgentChatRole.user, '再查一次');
+      await store.appendMessage('s1', AgentChatRole.tool, title);
+      await store.appendMessage('s1', AgentChatRole.tool, '工具失败：查询超时');
+      await store.appendItem('s1', {
+        'type': 'function_call',
+        'call_id': 'c1',
+        'name': 'query_rows',
+        'arguments': '{"id": 2}',
+      });
+      await store.appendItem('s1', {
+        'type': 'function_call_output',
+        'call_id': 'c1',
+        'output': '查询超时',
+      });
+
+      final messages = (await store.load('s1'))!.messages;
+      expect(messages, hasLength(3));
+      expect(messages.first.toolResult?.output, isNull);
+      expect(messages.last.text, title);
+      expect(messages.last.toolResult?.output, '查询超时');
+      expect(messages.last.toolFailed, isTrue);
+    },
+  );
+
   test('list derives titles and orders by recency', () async {
     await store.createSession('s1');
     await store.appendMessage('s1', AgentChatRole.user, '第一个会话');

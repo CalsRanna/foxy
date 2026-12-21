@@ -13,11 +13,15 @@ class AgentChatMessage {
   /// Optional label of the detail-page record context attached to a user turn.
   final String? contextLabel;
 
+  /// Set on the original tool row when the result arrives.
+  ({String output, bool isError})? toolResult;
+
   AgentChatMessage({
     required this.role,
     required this.text,
     this.durationMs,
     this.contextLabel,
+    this.toolResult,
   });
 
   factory AgentChatMessage.fromJson(Map<String, Object?> json) {
@@ -25,6 +29,7 @@ class AgentChatMessage {
     final text = json['text'];
     final rawDuration = json['durationMs'];
     final rawContextLabel = json['contextLabel'];
+    final rawOutput = json['toolOutput'];
     return AgentChatMessage(
       role: AgentChatRole.values.firstWhere(
         (role) => role.name == roleName,
@@ -35,14 +40,21 @@ class AgentChatMessage {
       contextLabel: rawContextLabel is String && rawContextLabel.isNotEmpty
           ? rawContextLabel
           : null,
+      toolResult: rawOutput is String
+          ? (output: rawOutput, isError: json['toolFailed'] == true)
+          : null,
     );
   }
+
+  bool get toolFailed => toolResult?.isError ?? false;
 
   Map<String, Object?> toJson() => {
     'role': role.name,
     'text': text,
     'durationMs': ?durationMs,
     'contextLabel': ?contextLabel,
+    'toolOutput': ?toolResult?.output,
+    if (toolFailed) 'toolFailed': true,
   };
 }
 

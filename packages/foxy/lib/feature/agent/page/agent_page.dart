@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:auto_route/auto_route.dart';
@@ -377,7 +378,7 @@ class _AgentPageState extends State<AgentPage> {
         );
       case AgentChatRole.assistant:
         if (message.text.isEmpty && viewModel.running.value) {
-          return _buildStepStatus('思考中', thinking: true);
+          return _buildStepStatus('思考中', active: true);
         }
         final text = message.text.isEmpty ? '（无回复）' : message.text;
         return AgentAssistantReply(
@@ -405,39 +406,7 @@ class _AgentPageState extends State<AgentPage> {
           ),
         );
       case AgentChatRole.tool:
-        if (viewModel.isToolInProgress(message)) {
-          return _buildStepStatus(
-            message.text,
-            thinking: false,
-            runningTool: true,
-            icon: LucideIcons.wrench,
-          );
-        }
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingXs),
-          child: Row(
-            spacing: FoxyTheme.spacingXs,
-            children: [
-              Icon(
-                LucideIcons.wrench,
-                size: FoxyTheme.iconSizeSm,
-                color: colors.mutedForeground,
-              ),
-              Expanded(
-                child: Text(
-                  message.text,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: FoxyTheme.fontSizeSmall,
-                    height: FoxyTheme.lineHeightBody,
-                    color: colors.mutedForeground,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        );
+        return _buildToolStep(message);
     }
   }
 
@@ -452,7 +421,7 @@ class _AgentPageState extends State<AgentPage> {
           : _buildMessage(message, canCopy: copyableReplies.contains(message));
     }
 
-    // Calls and failures share the same role in saved sessions.
+    // Older sessions may have separate failure rows.
     final tools = group.where((message) => message.role == AgentChatRole.tool);
     final callCount = tools
         .where((message) => message.text.startsWith(_toolCallPrefix))
@@ -461,13 +430,19 @@ class _AgentPageState extends State<AgentPage> {
       (message) => message.role == AgentChatRole.reasoning,
     );
     if (!hasReasoning && callCount < 2) {
-      return Column(children: group.map(_buildMessage).toList());
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: group.map(_buildMessage).toList(),
+      );
     }
 
     final thinking = group.any(viewModel.isReasoningInProgress);
     final runningTool = tools.any(viewModel.isToolInProgress);
     final failureCount = tools
-        .where((message) => message.text.startsWith(_toolFailurePrefix))
+        .where(
+          (message) =>
+              message.toolFailed || message.text.startsWith(_toolFailurePrefix),
+        )
         .length;
     final totalReasoningMs = group
         .where((message) => message.role == AgentChatRole.reasoning)
@@ -486,18 +461,13 @@ class _AgentPageState extends State<AgentPage> {
       key: ValueKey((group.first, true)),
       storageId: ('group', group.first),
       maxHeight: callCount > 0 ? 320 : null,
-      title: _buildStepStatus(
-        label,
-        thinking: thinking,
-        runningTool: runningTool,
-        icon: callCount > 0 ? LucideIcons.wrench : LucideIcons.brain,
-      ),
+      title: _buildStepStatus(label, active: thinking || runningTool),
       children: [
         for (final message in group)
           if (message.role == AgentChatRole.reasoning)
             _buildReasoningStep(message, nested: true)
           else
-            _buildToolStep(message),
+            _buildToolStep(message, nested: true),
       ],
     );
   }
@@ -555,12 +525,7 @@ class _AgentPageState extends State<AgentPage> {
                     itemCount: itemCount,
                     itemBuilder: (context, index) {
                       if (index == groups.length) {
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: FoxyTheme.spacingXs,
-                          ),
-                          child: _buildStepStatus('思考中', thinking: true),
-                        );
+                        return _buildStepStatus('思考中', active: true);
                       }
                       return _buildMessageGroup(
                         groups[index],
@@ -609,10 +574,9 @@ class _AgentPageState extends State<AgentPage> {
     return AgentStepDisclosure(
       key: ValueKey(('reasoning', message, nested)),
       storageId: ('reasoning', message, nested),
-      nested: nested,
       title: _buildStepStatus(
         thinking ? '思考中' : _reasoningLabel(message.durationMs ?? 0),
-        thinking: thinking && !nested,
+        active: thinking && !nested,
       ),
       children: [
         if (message.text.isNotEmpty)
@@ -847,78 +811,65 @@ class _AgentPageState extends State<AgentPage> {
 
   Widget _buildStepStatus(
     String label, {
-    required bool thinking,
-    bool runningTool = false,
+    bool active = false,
     bool isError = false,
-    IconData icon = LucideIcons.brain,
+    int? maxLines = 1,
   }) {
     final colors = FoxyTheme.colorsOf(context);
     final foreground = isError ? colors.destructive : colors.mutedForeground;
     final text = Text(
       label,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
+      maxLines: maxLines,
+      overflow: maxLines == null ? TextOverflow.clip : TextOverflow.ellipsis,
       style: TextStyle(
         fontSize: FoxyTheme.fontSizeSmall,
         height: FoxyTheme.lineHeightBody,
         color: foreground,
       ),
     );
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      spacing: FoxyTheme.spacingXs,
-      children: [
-        Icon(icon, size: FoxyTheme.iconSizeSm, color: foreground),
-        Flexible(
-          child: thinking || runningTool
-              ? AgentStepShimmer(colors: colors, child: text)
-              : text,
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingXs),
+      child: active ? AgentStepShimmer(colors: colors, child: text) : text,
     );
   }
 
-  Widget _buildToolStep(AgentChatMessage message) {
-    final text = message.text;
-    final String label;
-    final String details;
-    var isError = false;
-    if (text.startsWith(_toolCallPrefix)) {
-      final argumentsStart = text.indexOf(' ', _toolCallPrefix.length);
-      label = argumentsStart == -1 ? text : text.substring(0, argumentsStart);
-      details = argumentsStart == -1
-          ? '未记录参数'
-          : text.substring(argumentsStart + 1);
-    } else if (text.startsWith(_toolFailurePrefix)) {
-      label = '工具失败';
-      details = text.substring(_toolFailurePrefix.length);
-      isError = true;
-    } else {
-      return _buildMessage(message);
+  Widget _buildToolStep(AgentChatMessage message, {bool nested = false}) {
+    if (!message.text.startsWith(_toolCallPrefix)) {
+      return _buildStepStatus(
+        message.text,
+        isError: message.text.startsWith(_toolFailurePrefix),
+        maxLines: null,
+      );
     }
-
-    final theme = FoxyTheme.of(context);
-    final colors = theme.colors;
+    final running = viewModel.isToolInProgress(message);
+    final details = switch (message.toolResult?.output) {
+      null => running ? '工具执行中' : '未记录调用结果',
+      '' => '（无返回内容）',
+      final output => output,
+    };
+    final colors = FoxyTheme.colorsOf(context);
     return AgentStepDisclosure(
       key: ValueKey(('tool', message)),
       storageId: ('tool', message),
-      nested: true,
       title: _buildStepStatus(
-        label,
-        thinking: false,
-        isError: isError,
-        icon: isError ? LucideIcons.circleAlert : LucideIcons.wrench,
+        message.text,
+        active: running && !nested,
+        isError: message.toolFailed,
       ),
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: FoxyTheme.spacingXs),
           child: SelectionArea(
-            child: Text(
-              details,
-              style: TextStyle(
-                fontSize: FoxyTheme.fontSizeSmall,
-                height: FoxyTheme.lineHeightBody,
-                color: isError ? colors.destructive : colors.mutedForeground,
+            child: Builder(
+              builder: (_) => Text(
+                _formatToolOutput(details),
+                style: TextStyle(
+                  fontSize: FoxyTheme.fontSizeSmall,
+                  height: FoxyTheme.lineHeightBody,
+                  color: message.toolFailed
+                      ? colors.destructive
+                      : colors.mutedForeground,
+                ),
               ),
             ),
           ),
@@ -1148,6 +1099,16 @@ class _AgentPageState extends State<AgentPage> {
       result.add(lastInTurn);
     }
     return result;
+  }
+
+  static String _formatToolOutput(String output) {
+    final trimmed = output.trimLeft();
+    if (!trimmed.startsWith('{') && !trimmed.startsWith('[')) return output;
+    try {
+      return const JsonEncoder.withIndent('  ').convert(jsonDecode(output));
+    } on FormatException {
+      return output;
+    }
   }
 
   static String _reasoningLabel(int durationMs) {

@@ -28,7 +28,6 @@ class AgentStepDisclosure extends StatefulWidget {
   final Widget title;
   final List<Widget> children;
   final double? maxHeight;
-  final bool nested;
 
   const AgentStepDisclosure({
     required super.key,
@@ -36,7 +35,6 @@ class AgentStepDisclosure extends StatefulWidget {
     required this.title,
     required this.children,
     this.maxHeight,
-    this.nested = false,
   });
 
   @override
@@ -146,7 +144,6 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
 
 class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
   var _expanded = false;
-  var _hovered = false;
   ScrollController? _contentScrollController;
 
   _AgentStepStorageId get _storageIdentifier =>
@@ -190,43 +187,28 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
   }
 
   Widget _buildAnimatedBody() {
-    final content = Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: widget.children,
+    Widget content = Padding(
+      padding: const EdgeInsets.only(
+        top: FoxyTheme.spacingXs,
+        bottom: FoxyTheme.spacingSm,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: widget.children,
+      ),
     );
-    final Widget bodyChild;
-    if (widget.nested) {
-      bodyChild = Padding(
-        padding: const EdgeInsets.only(
-          top: FoxyTheme.spacingXs,
-          bottom: FoxyTheme.spacingSm,
-        ),
-        child: content,
-      );
-    } else if (widget.maxHeight != null) {
+    if (widget.maxHeight != null) {
       final controller = _contentScrollController ??= ScrollController(
         keepScrollOffset: false,
       );
-      bodyChild = Scrollbar(
+      content = Scrollbar(
         controller: controller,
         child: SingleChildScrollView(
           primary: false,
           controller: controller,
-          padding: const EdgeInsets.only(
-            top: FoxyTheme.spacingXs,
-            bottom: FoxyTheme.spacingSm,
-          ),
           child: content,
         ),
-      );
-    } else {
-      bodyChild = Padding(
-        padding: const EdgeInsets.only(
-          top: FoxyTheme.spacingXs,
-          bottom: FoxyTheme.spacingSm,
-        ),
-        child: content,
       );
     }
 
@@ -243,55 +225,36 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
                 child: child,
               ),
             ),
-      child: bodyChild,
+      child: content,
     );
   }
 
   Widget _buildHeader(FoxyColorScheme colors) {
-    final hoverColor = colors.accent;
     return MouseRegion(
       cursor: SystemMouseCursors.click,
-      onEnter: (_) => _setHovered(true),
-      onExit: (_) => _setHovered(false),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: _toggle,
-        child: AnimatedContainer(
-          duration: FoxyTheme.motionFast,
-          padding: const EdgeInsets.symmetric(
-            horizontal: FoxyTheme.spacingSm,
-            vertical: FoxyTheme.spacingXs,
-          ),
-          decoration: BoxDecoration(
-            color: _hovered ? hoverColor : hoverColor.withValues(alpha: 0),
-            borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-          ),
-          child: Row(
-            spacing: FoxyTheme.spacingXs,
-            children: [
-              Flexible(child: widget.title),
-              AnimatedRotation(
-                turns: _expanded ? 0.25 : 0,
-                duration: FoxyTheme.motionNormal,
-                curve: FoxyTheme.motionCurve,
-                child: Icon(
-                  LucideIcons.chevronRight,
-                  size: FoxyTheme.iconSizeSm,
-                  color: colors.mutedForeground.withValues(
-                    alpha: FoxyTheme.alphaStrong,
-                  ),
+        child: Row(
+          spacing: FoxyTheme.spacingXs,
+          children: [
+            Flexible(child: widget.title),
+            AnimatedRotation(
+              turns: _expanded ? 0.25 : 0,
+              duration: FoxyTheme.motionNormal,
+              curve: FoxyTheme.motionCurve,
+              child: Icon(
+                LucideIcons.chevronRight,
+                size: FoxyTheme.iconSizeSm,
+                color: colors.mutedForeground.withValues(
+                  alpha: FoxyTheme.alphaStrong,
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
-  }
-
-  void _setHovered(bool value) {
-    if (_hovered == value) return;
-    setState(() => _hovered = value);
   }
 
   void _toggle() {

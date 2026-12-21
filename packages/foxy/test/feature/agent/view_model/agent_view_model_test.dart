@@ -89,6 +89,7 @@ void main() {
     await pumpEventQueue();
     final tool = viewModel.messages.value.last;
     expect(tool.role, AgentChatRole.tool);
+    expect(tool.text, '调用 query_rows {"table":"creature_template"}');
     expect(viewModel.isToolInProgress(tool), isTrue);
 
     chat.controller.add(
@@ -101,6 +102,7 @@ void main() {
     );
     await pumpEventQueue();
     expect(viewModel.isToolInProgress(tool), isFalse);
+    expect(tool.toolResult?.output, '{"count":2}');
 
     chat.controller.add(const AgentTextDeltaEvent('找到 2 条。'));
     chat.controller.add(const AgentCompletedEvent());
@@ -117,7 +119,76 @@ void main() {
     expect(messages[1].text, '我先查一下。');
     expect(messages[3].text, '找到 2 条。');
     expect(viewModel.running.value, isFalse);
+    final restored = await store.load(viewModel.activeSessionId.value!);
+    expect(restored!.messages[2].toolResult?.output, tool.toolResult?.output);
   });
+
+  test(
+    'repeated calls keep their own out-of-order results after reload',
+    () async {
+      final chat = _FakeChat();
+      final viewModel = _buildViewModel(chat, store);
+      addTearDown(viewModel.dispose);
+      await viewModel.initSignals();
+      viewModel.draftController.init('query');
+      await viewModel.send();
+      final session = viewModel.activeSession!;
+      for (final id in ['a', 'b']) {
+        chat.controller.add(
+          AgentToolCallEvent(callId: id, name: 'list_tables', arguments: {}),
+        );
+      }
+      const results = [
+        AgentToolResultEvent(
+          callId: 'b',
+          name: 'list_tables',
+          output: '超时',
+          isError: true,
+        ),
+        AgentToolResultEvent(
+          callId: 'a',
+          name: 'list_tables',
+          output: '["creature"]',
+          isError: false,
+        ),
+      ];
+      results.forEach(chat.controller.add);
+      await pumpEventQueue();
+      final calls = session.messages.where(
+        (row) => row.role == AgentChatRole.tool,
+      );
+      expect(calls.map((row) => row.toolResult?.output), [
+        '["creature"]',
+        '超时',
+      ]);
+      final items = [
+        for (final id in ['a', 'b'])
+          {
+            'type': 'function_call',
+            'call_id': id,
+            'name': 'list_tables',
+            'arguments': '{}',
+          },
+        for (final result in results)
+          {
+            'type': 'function_call_output',
+            'call_id': result.callId,
+            'output': result.output,
+          },
+      ];
+      session.session.addItems(items);
+      chat.controller.add(const AgentCompletedEvent());
+      await chat.controller.close();
+
+      final restored = (await store.load(session.id))!;
+      expect(restored.session.items.skip(1), items);
+      final rows = restored.messages.where(
+        (row) => row.role == AgentChatRole.tool,
+      );
+      expect(rows.map((row) => row.toolResult?.output), ['["creature"]', '超时']);
+      expect(rows.map((row) => row.toolFailed), [false, true]);
+    },
+  );
 
   test('records failures once and replays the run failure after reopening', () async {
     final chat = _FakeChat();
@@ -148,16 +219,17 @@ void main() {
     expect(viewModel.messages.value.map((message) => message.role), [
       AgentChatRole.user,
       AgentChatRole.tool,
-      AgentChatRole.tool,
     ]);
-    expect(viewModel.messages.value.last.text, '工具失败：查询超时');
+    expect(viewModel.messages.value.last.text, '调用 query_rows');
+    expect(viewModel.messages.value.last.toolFailed, isTrue);
+    expect(viewModel.messages.value.last.toolResult?.output, '查询超时');
 
     chat.controller.add(const AgentTextDeltaEvent('已完成部分查询。'));
     chat.controller.add(const AgentFailedEvent('连接中断'));
     await pumpEventQueue();
 
     expect(viewModel.running.value, isFalse);
-    expect(viewModel.messages.value.skip(3).map((message) => message.role), [
+    expect(viewModel.messages.value.skip(2).map((message) => message.role), [
       AgentChatRole.assistant,
       AgentChatRole.error,
     ]);
@@ -188,6 +260,8 @@ void main() {
       viewModel.messages.value.map((message) => (message.role, message.text)),
     );
     expect(resumed.messages.value.last.text, '本轮未完成：连接中断');
+    expect(resumed.messages.value[1].toolFailed, isTrue);
+    expect(resumed.messages.value[1].toolResult?.output, '查询超时');
 
     resumed.draftController.init('接着查');
     await resumed.send();
