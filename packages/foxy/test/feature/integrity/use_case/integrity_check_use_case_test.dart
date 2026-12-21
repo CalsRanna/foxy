@@ -447,6 +447,114 @@ void main() {
   });
 
   test(
+    'also checks world *_dbc override tables when present alongside foxy.dbc_*',
+    () async {
+      final tables = {
+        ..._allTables(),
+        'spell_linked_spell': const ['spell_trigger', 'spell_effect', 'type'],
+        'dbc_spell': const ['ID'],
+        'spell_dbc': const ['ID'],
+        'factiontemplate_dbc': const ['ID'],
+      };
+      final db = _FakeDb(tables);
+      final graph = ReferenceGraph.fromSemantics(const {
+        'creature_template': {
+          'faction': ColumnSemantics.reference(
+            label: '阵营模板',
+            reference: ColumnReference(
+              table: 'foxy.dbc_faction_template',
+              column: 'ID',
+            ),
+          ),
+        },
+        'spell_linked_spell': {
+          'spell_trigger': ColumnSemantics.reference(
+            label: '触发法术',
+            reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+          ),
+        },
+      });
+      final report = await IntegrityCheckUseCase(
+        graph: graph,
+        routeKeyColumnsFor: const RouteResolver().routeKeyColumns,
+        query: db.query,
+        issueStore: InMemoryIntegrityIssueStore(),
+        rules: const [IntegrityRuleId.worldDbcReferenceMissing],
+      ).execute();
+
+      expect(report.skippedDbcTables, isEmpty);
+      final spellCall = db.dataCalls().singleWhere(
+        (call) => call.sql.contains('FROM `spell_linked_spell` t'),
+      );
+      expect(
+        spellCall.sql,
+        contains(
+          'NOT EXISTS (SELECT 1 FROM `foxy`.`dbc_spell` d '
+          'WHERE d.`ID` = ABS(t.`spell_trigger`))',
+        ),
+      );
+      expect(
+        spellCall.sql,
+        contains(
+          'NOT EXISTS (SELECT 1 FROM `spell_dbc` d1 '
+          'WHERE d1.`ID` = ABS(t.`spell_trigger`))',
+        ),
+      );
+
+      final factionCall = db.dataCalls().singleWhere(
+        (call) => call.sql.contains('FROM `creature_template` t'),
+      );
+      expect(
+        factionCall.sql,
+        contains(
+          'NOT EXISTS (SELECT 1 FROM `foxy`.`dbc_faction_template` d '
+          'WHERE d.`ID` = t.`faction`)',
+        ),
+      );
+      expect(
+        factionCall.sql,
+        contains(
+          'NOT EXISTS (SELECT 1 FROM `factiontemplate_dbc` d1 '
+          'WHERE d1.`ID` = t.`faction`)',
+        ),
+      );
+    },
+  );
+
+  test(
+    'still skips missing foxy.dbc_* even when world *_dbc override exists',
+    () async {
+      final tables = {
+        ..._allTables(),
+        'spell_linked_spell': const ['spell_trigger', 'spell_effect', 'type'],
+        'spell_dbc': const ['ID'],
+      };
+      final db = _FakeDb(tables);
+      final graph = ReferenceGraph.fromSemantics(const {
+        'spell_linked_spell': {
+          'spell_trigger': ColumnSemantics.reference(
+            label: '触发法术',
+            reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+          ),
+        },
+      });
+      final report = await IntegrityCheckUseCase(
+        graph: graph,
+        routeKeyColumnsFor: const RouteResolver().routeKeyColumns,
+        query: db.query,
+        issueStore: InMemoryIntegrityIssueStore(),
+        rules: const [IntegrityRuleId.worldDbcReferenceMissing],
+      ).execute();
+
+      expect(
+        report.skippedDbcTables.map((table) => table.fileName),
+        ['Spell.dbc'],
+      );
+      expect(db.dataCalls(), isEmpty);
+    },
+  );
+
+  test(
     'stops early when cancelled, deletes partial rows, and preserves prior scan',
     () async {
       final db = _FakeDb(

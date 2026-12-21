@@ -4629,15 +4629,15 @@ abstract final class AgentFieldSemantics {
       'RandomProperty': ColumnSemantics.reference(
         label: '随机属性',
         reference: ColumnReference(
-          table: 'foxy.dbc_item_random_properties',
-          column: 'ID',
+          table: 'item_enchantment_template',
+          column: 'entry',
         ),
       ),
       'RandomSuffix': ColumnSemantics.reference(
         label: '随机后缀',
         reference: ColumnReference(
-          table: 'foxy.dbc_item_random_suffix',
-          column: 'ID',
+          table: 'item_enchantment_template',
+          column: 'entry',
         ),
       ),
       'RequiredReputationFaction': ColumnSemantics.reference(

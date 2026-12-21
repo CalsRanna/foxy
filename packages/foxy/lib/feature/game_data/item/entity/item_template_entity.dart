@@ -76,16 +76,16 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
 
   @FoxyFieldMeaning.reference(
     '随机属性',
-    table: 'foxy.dbc_item_random_properties',
-    column: 'ID',
+    table: 'item_enchantment_template',
+    column: 'entry',
   )
   @FoxyFullField('RandomProperty')
   final int randomProperty;
 
   @FoxyFieldMeaning.reference(
     '随机后缀',
-    table: 'foxy.dbc_item_random_suffix',
-    column: 'ID',
+    table: 'item_enchantment_template',
+    column: 'entry',
   )
   @FoxyFullField('RandomSuffix')
   final int randomSuffix;

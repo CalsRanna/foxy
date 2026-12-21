@@ -509,6 +509,7 @@ final class _IntegrityScan {
     required String sourceColumn,
     required String targetTable,
     required String targetColumn,
+    List<({String table, String column})> additionalTargets = const [],
     required String Function(Object? value, Map<String, Object?> row)
     reasonBuilder,
     ReferenceMatchMode matchMode = ReferenceMatchMode.exact,
@@ -560,17 +561,19 @@ final class _IntegrityScan {
 
     final whereParts = <String>[];
     final params = <Object?>[];
-    final String matchSql;
+    String matchSqlFor(String alias, String column) => switch (matchMode) {
+      ReferenceMatchMode.exact => '$alias.${_q(column)} = t.${_q(srcCol)}',
+      ReferenceMatchMode.signed =>
+        '$alias.${_q(column)} = ABS(t.${_q(srcCol)})',
+      ReferenceMatchMode.negated => '$alias.${_q(column)} = -t.${_q(srcCol)}',
+    };
     switch (matchMode) {
       case ReferenceMatchMode.exact:
         whereParts.add('t.${_q(srcCol)} > 0');
-        matchSql = 'd.${_q(tgtCol)} = t.${_q(srcCol)}';
       case ReferenceMatchMode.signed:
         whereParts.add('t.${_q(srcCol)} <> 0');
-        matchSql = 'd.${_q(tgtCol)} = ABS(t.${_q(srcCol)})';
       case ReferenceMatchMode.negated:
         whereParts.add('t.${_q(srcCol)} < 0');
-        matchSql = 'd.${_q(tgtCol)} = -t.${_q(srcCol)}';
     }
     for (final condition in conditions) {
       final actual = _col(sourceTable, condition.column)!;
@@ -587,10 +590,25 @@ final class _IntegrityScan {
       params.addAll(extraParams);
     }
 
+    final notExistsClauses = <String>[
+      'NOT EXISTS (SELECT 1 FROM $targetSql d WHERE ${matchSqlFor('d', tgtCol)})',
+    ];
+    var extraIndex = 1;
+    for (final extra in additionalTargets) {
+      final extraSql = _tables[extra.table];
+      final extraCol = _col(extra.table, extra.column);
+      if (extraSql == null || extraCol == null) continue;
+      final alias = 'd${extraIndex++}';
+      notExistsClauses.add(
+        'NOT EXISTS (SELECT 1 FROM $extraSql $alias '
+        'WHERE ${matchSqlFor(alias, extraCol)})',
+      );
+    }
+
     final fromSql =
         'FROM $sourceSql t '
         'WHERE ${whereParts.join(' AND ')} '
-        'AND NOT EXISTS (SELECT 1 FROM $targetSql d WHERE $matchSql)';
+        'AND ${notExistsClauses.join(' AND ')}';
     final selectList = selectCols.map((c) => 't.${_q(c)}').join(', ');
     final orderCols = keyCols.isNotEmpty ? keyCols : [srcCol];
     final orderBy = orderCols.map((c) => 't.${_q(c)}').join(', ');
@@ -683,6 +701,14 @@ final class _IntegrityScan {
   String _dbcFileName(String normalizedTable) {
     final definition = DbcDefinitions.byTable[_bareName(normalizedTable)];
     return definition?.fileName ?? normalizedTable;
+  }
+
+  /// Returns the AzerothCore world-database override table name (`<name>_dbc`)
+  /// corresponding to a `foxy.dbc_*` table, or `null` when unknown.
+  String? _worldDbcOverrideTable(String normalizedTable) {
+    final definition = DbcDefinitions.byTable[_bareName(normalizedTable)];
+    if (definition == null) return null;
+    return '${definition.schema.name.toLowerCase()}_dbc';
   }
 
   // ---------------------------------------------------------------------------
@@ -843,9 +869,10 @@ final class _IntegrityScan {
       if (!_safeIdentifier.hasMatch(name)) continue;
       final normalized = ReferenceGraph.normalizeTableName(name);
       if (!required.contains(normalized)) continue;
-      _tables[normalized] = normalized.startsWith('foxy.')
-          ? '`$_foxySchema`.`$name`'
-          : '`$name`';
+      final isFoxyTable = normalized.startsWith('foxy.');
+      if (isFoxyTable && schema != _foxySchema) continue;
+      if (!isFoxyTable && schema == _foxySchema) continue;
+      _tables[normalized] = isFoxyTable ? '`$_foxySchema`.`$name`' : '`$name`';
     }
     if (_tables.isEmpty) return;
 
@@ -872,6 +899,9 @@ final class _IntegrityScan {
       if (!_safeIdentifier.hasMatch(column)) continue;
       final normalized = ReferenceGraph.normalizeTableName(table);
       if (!_tables.containsKey(normalized)) continue;
+      final isFoxyTable = normalized.startsWith('foxy.');
+      if (isFoxyTable && schema != _foxySchema) continue;
+      if (!isFoxyTable && schema == _foxySchema) continue;
       _columns.putIfAbsent(normalized, () => {})[column.toLowerCase()] = column;
     }
   }
@@ -939,6 +969,8 @@ final class _IntegrityScan {
       if (!edge.isSourceDbcTable && edge.isTargetDbcTable) {
         result.add(edge.sourceTable);
         result.add(edge.targetTable);
+        final overrideTable = _worldDbcOverrideTable(edge.targetTable);
+        if (overrideTable != null) result.add(overrideTable);
       }
     }
     return result;
@@ -1266,12 +1298,17 @@ final class _IntegrityScan {
       final source = edge.sourceTable;
       if (!_hasTable(source)) continue;
       final targetFile = _dbcFileName(target);
+      final overrideTable = _worldDbcOverrideTable(target);
       await _checkReference(
         rule: IntegrityRuleId.worldDbcReferenceMissing,
         sourceTable: source,
         sourceColumn: edge.sourceColumn,
         targetTable: target,
         targetColumn: edge.targetColumn,
+        additionalTargets: [
+          if (overrideTable != null)
+            (table: overrideTable, column: edge.targetColumn),
+        ],
         matchMode: edge.matchMode,
         conditions: edge.conditions,
         reasonBuilder: (value, _) =>

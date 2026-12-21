@@ -119,6 +119,20 @@ void main() {
         AgentFieldSemantics.values['item_enchantment_template']?['ench'],
         isNull,
       );
+      expect(
+        AgentFieldSemantics
+            .values['item_template']?['RandomProperty']
+            ?.reference
+            ?.table,
+        'item_enchantment_template',
+      );
+      expect(
+        AgentFieldSemantics
+            .values['item_template']?['RandomSuffix']
+            ?.reference
+            ?.table,
+        'item_enchantment_template',
+      );
     },
   );
 
