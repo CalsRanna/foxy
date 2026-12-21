@@ -24,6 +24,15 @@ final class IntegrityCheckUseCase {
   /// Rows fetched per page while scanning full tables for cycles.
   static const cycleScanBatchSize = 5000;
 
+  /// Upper threshold for loot group `SUM(Chance)` checks.
+  ///
+  /// `*_loot_template.Chance` is stored as a MySQL single-precision `FLOAT`, so
+  /// groups whose decimal values sum to exactly 100 can evaluate slightly above
+  /// 100 (e.g. `100.0000014`). A 0.001 tolerance absorbs float drift while
+  /// keeping every reported total strictly above 100 when formatted to 4
+  /// decimal places.
+  static const lootGroupChanceLimit = 100.001;
+
   /// All loot template tables carrying `Entry`, `Item`, `Reference`, `Chance`
   /// and `GroupId` columns.
   static const lootTables = <String>[
@@ -953,7 +962,8 @@ final class _IntegrityScan {
       final whereSql =
           'FROM $tableSql t WHERE t.${_q(groupCol)} > 0 '
           'GROUP BY t.${_q(entryCol)}, t.${_q(groupCol)} '
-          'HAVING SUM(t.${_q(chanceCol)}) > 100';
+          'HAVING SUM(t.${_q(chanceCol)}) > '
+          '${IntegrityCheckUseCase.lootGroupChanceLimit}';
       final total = await _countRows(
         'FROM (SELECT 1 $whereSql) AS grouped',
         const [],
@@ -1247,7 +1257,7 @@ final class _IntegrityScan {
 
   static String _formatNumber(num value) {
     if (value == value.roundToDouble()) return value.round().toString();
-    final text = value.toStringAsFixed(2);
+    final text = value.toStringAsFixed(4);
     var end = text.length;
     while (end > 0 && text[end - 1] == '0') {
       end--;

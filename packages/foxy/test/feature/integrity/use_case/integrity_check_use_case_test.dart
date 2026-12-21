@@ -85,7 +85,10 @@ void main() {
               {'entry': 1205, 'item': 19019},
             ];
           }
-          if (sql.contains('HAVING SUM(t.`Chance`) > 100') &&
+          if (sql.contains(
+                'HAVING SUM(t.`Chance`) > '
+                '${IntegrityCheckUseCase.lootGroupChanceLimit}',
+              ) &&
               sql.contains("FROM `creature_loot_template` t")) {
             if (sql.contains('FROM (SELECT 1 ')) {
               return [
@@ -96,7 +99,10 @@ void main() {
               {'Entry': 8821, 'GroupId': 1, 'Item': 5, 'total_chance': 125.5},
             ];
           }
-          if (sql.contains('HAVING SUM(t.`Chance`) > 100') &&
+          if (sql.contains(
+                'HAVING SUM(t.`Chance`) > '
+                '${IntegrityCheckUseCase.lootGroupChanceLimit}',
+              ) &&
               sql.contains("FROM `reference_loot_template` t")) {
             if (sql.contains('FROM (SELECT 1 ')) {
               return [
@@ -477,6 +483,66 @@ void main() {
     expect(resolved!.isDetailRoute, isTrue);
     expect(issue.canLocate, isTrue);
   });
+
+  test(
+    'applies float tolerance to loot group chance and formats up to 4 decimals',
+    () async {
+      final db = _FakeDb(
+        _allTables(),
+        handler: (sql, params, db) {
+          if (sql.contains("FROM `skinning_loot_template` t") &&
+              sql.contains('GROUP BY')) {
+            if (sql.contains('FROM (SELECT 1 ')) {
+              return [
+                {'total': 3},
+              ];
+            }
+            return [
+              {'Entry': 745, 'GroupId': 1, 'Item': 4234, 'total_chance': 100.002},
+              {
+                'Entry': 746,
+                'GroupId': 2,
+                'Item': 4235,
+                'total_chance': 100.0015,
+              },
+              {
+                'Entry': 747,
+                'GroupId': 3,
+                'Item': 4236,
+                'total_chance': 100.001001,
+              },
+            ];
+          }
+          return const [];
+        },
+      );
+      final report = await _useCase(
+        db,
+        rules: const [IntegrityRuleId.lootGroupChanceExceeded],
+      ).execute();
+
+      final chanceCalls = db
+          .dataCalls()
+          .where((call) => call.sql.contains("FROM `skinning_loot_template` t"))
+          .toList();
+      expect(chanceCalls, hasLength(2));
+      for (final call in chanceCalls) {
+        expect(
+          call.sql,
+          contains(
+            'HAVING SUM(t.`Chance`) > '
+            '${IntegrityCheckUseCase.lootGroupChanceLimit}',
+          ),
+        );
+      }
+
+      expect(report.issues.map((issue) => issue.reason), [
+        '分组 1 概率合计 100.002%，超过 100%',
+        '分组 2 概率合计 100.0015%，超过 100%',
+        '分组 3 概率合计 100.001%，超过 100%',
+      ]);
+    },
+  );
 }
 
 Map<String, List<String>> _allTables() => {

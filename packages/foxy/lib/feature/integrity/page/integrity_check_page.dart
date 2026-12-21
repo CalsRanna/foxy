@@ -62,16 +62,12 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage> {
   }
 
   Widget _buildBody(BuildContext context) {
-    final report = viewModel.report.value;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: FoxyTheme.spacingLg,
       children: [
         _buildStats(context),
-        if (report != null && report.hasIssues)
-          Expanded(child: _buildResults(context))
-        else
-          _buildEmpty(context),
+        Expanded(child: _buildResults(context)),
       ],
     );
   }
@@ -106,96 +102,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage> {
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Empty states (idle / clean)
-  // ---------------------------------------------------------------------------
-
-  Widget _buildEmpty(BuildContext context) {
-    final colors = FoxyTheme.colorsOf(context);
-    final report = viewModel.report.value;
-    final done = report != null;
-    final skipped = done
-        ? report.skippedDbcTables
-        : const <IntegritySkippedDbc>[];
-    final iconColor = done ? colors.successAccent : colors.mutedForeground;
-    final iconBackground = done
-        ? colors.successAccent.withValues(alpha: FoxyTheme.alphaSubtle)
-        : colors.muted;
-    final title = done ? '未发现数据问题' : '尚未进行体检';
-    final description = done
-        ? '已检查 ${report.scannedTableCount} 张表并运行全部 ${report.scannedRuleCount} 条规则，没有发现断链或越界问题。'
-        : '扫描全部已导入的世界库表并运行全部 ${IntegrityRuleId.values.length} 条规则，检查断链、掉落概率越界与 DBC 同步问题。';
-    return ShadCard(
-      padding: const EdgeInsets.symmetric(
-        horizontal: FoxyTheme.spacingXl,
-        vertical: FoxyTheme.spacing2xl,
-      ),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: iconBackground,
-                borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
-              ),
-              child: Icon(
-                done ? LucideIcons.circleCheck : LucideIcons.activity,
-                size: FoxyTheme.iconSizeMd,
-                color: iconColor,
-              ),
-            ),
-            Text(
-              title,
-              style: TextStyle(
-                color: colors.foreground,
-                fontSize: FoxyTheme.fontSizeBody,
-                fontWeight: FoxyTheme.fontWeightSemibold,
-              ),
-            ),
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: Text(
-                description,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: colors.mutedForeground,
-                  fontSize: FoxyTheme.fontSizeSmall,
-                  height: FoxyTheme.lineHeightBody,
-                ),
-              ),
-            ),
-            if (done && skipped.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: FoxyTheme.spacingXs),
-                child: Wrap(
-                  alignment: WrapAlignment.center,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: FoxyTheme.spacingSm,
-                  runSpacing: FoxyTheme.spacingXs,
-                  children: [
-                    FoxyBadge.outline('已跳过 ${skipped.length} 张 DBC 表'),
-                    Text(
-                      '${skipped.map((table) => table.fileName).join('、')} 尚未导入。',
-                      style: TextStyle(
-                        color: colors.mutedForeground,
-                        fontSize: FoxyTheme.fontSizeSmall,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFilters(IntegrityReport report) {
+  Widget _buildFilters(IntegrityReport? report) {
     final severity = viewModel.severityFilter.value;
     final total = viewModel.filteredCount.value;
     return Row(
@@ -213,15 +120,15 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage> {
                 options: [
                   FoxySegmentedOption(
                     value: null,
-                    label: '全部 ${report.totalIssueCount}',
+                    label: '全部 ${report?.totalIssueCount ?? 0}',
                   ),
                   FoxySegmentedOption(
                     value: IntegritySeverity.error,
-                    label: '错误 ${report.errorCount}',
+                    label: '错误 ${report?.errorCount ?? 0}',
                   ),
                   FoxySegmentedOption(
                     value: IntegritySeverity.warning,
-                    label: '警告 ${report.warningCount}',
+                    label: '警告 ${report?.warningCount ?? 0}',
                   ),
                 ],
                 onChanged: viewModel.setSeverity,
@@ -239,13 +146,12 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage> {
             ],
           ),
         ),
-        if (total > 0)
-          FoxyPagination(
-            page: viewModel.currentPage.value,
-            pageSize: viewModel.pageSize,
-            total: total,
-            onChange: viewModel.setPage,
-          ),
+        FoxyPagination(
+          page: viewModel.currentPage.value,
+          pageSize: viewModel.pageSize,
+          total: total,
+          onChange: viewModel.setPage,
+        ),
       ],
     );
   }
@@ -295,12 +201,12 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage> {
   // ---------------------------------------------------------------------------
 
   Widget _buildResults(BuildContext context) {
-    final report = viewModel.report.value!;
+    final report = viewModel.report.value;
     return ShadCard(
       padding: const EdgeInsets.all(FoxyTheme.spacingLg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: FoxyTheme.spacingMd,
+        spacing: FoxyTheme.spacingLg,
         children: [
           _buildFilters(report),
           Expanded(child: _buildTable(context)),
@@ -398,7 +304,6 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage> {
       pinnedRowCount: 1,
       queryVersion: viewModel.queryVersion.value,
       rows: issues,
-      emptyText: '没有符合筛选条件的问题',
       onRowDoubleTap: _openIssue,
       columns: [
         FoxyTableColumn.fixed(

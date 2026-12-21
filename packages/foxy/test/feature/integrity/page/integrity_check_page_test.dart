@@ -35,7 +35,7 @@ void main() {
     if (facade != null) GetIt.instance.registerSingleton(facade);
   }
 
-  testWidgets('shows idle placeholders and empty state before any scan', (
+  testWidgets('shows idle placeholders and empty table before any scan', (
     tester,
   ) async {
     register(_useCase(_FakeQuery(const {})));
@@ -45,8 +45,11 @@ void main() {
     final startButtonFinder = find.widgetWithText(ShadButton, '开始体检');
     expect(startButtonFinder, findsOneWidget);
     expect(tester.widget<ShadButton>(startButtonFinder).leading, isNull);
-    expect(find.text('尚未进行体检'), findsOneWidget);
-    expect(find.textContaining('全部 9 条规则'), findsOneWidget);
+    expect(find.byType(FoxyDataTable<IntegrityIssue>), findsOneWidget);
+    expect(find.byType(FoxyPagination), findsOneWidget);
+    expect(find.text('全部 0'), findsOneWidget);
+    expect(find.text('暂无数据'), findsOneWidget);
+    expect(find.text('共 0 条'), findsNothing);
     expect(find.text('错误'), findsOneWidget);
     expect(find.text('—'), findsNWidgets(4));
   });
@@ -70,7 +73,8 @@ void main() {
       expect(find.textContaining('已完成 0 / 1 条规则'), findsOneWidget);
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
       // Underlying page content stays unchanged while the dialog is open.
-      expect(find.text('尚未进行体检'), findsOneWidget);
+      expect(find.byType(FoxyDataTable<IntegrityIssue>), findsOneWidget);
+      expect(find.text('暂无数据'), findsOneWidget);
       expect(find.text('—'), findsNWidgets(4));
 
       // Back/Esc is blocked while a scan is in flight.
@@ -81,14 +85,15 @@ void main() {
       query.gate!.complete();
       await tester.pumpAndSettle();
       expect(find.text('体检完成'), findsOneWidget);
-      expect(find.textContaining('未发现数据问题'), findsWidgets);
+      expect(find.textContaining('未发现数据问题'), findsOneWidget);
 
       await tester.tap(find.widgetWithText(ShadButton, '确定'));
       await tester.pumpAndSettle();
       expect(find.byType(ShadDialog), findsNothing);
-      expect(find.text('未发现数据问题'), findsOneWidget);
-      expect(find.textContaining('已检查'), findsOneWidget);
+      expect(find.byType(FoxyDataTable<IntegrityIssue>), findsOneWidget);
+      expect(find.text('暂无数据'), findsOneWidget);
       expect(find.text('共 0 条'), findsNothing);
+      expect(find.text('—'), findsNothing);
     },
   );
 
@@ -113,15 +118,17 @@ void main() {
 
     await tester.tap(find.text('警告 0'));
     await tester.pumpAndSettle();
-    expect(find.byType(FoxyPagination), findsNothing);
-    expect(find.text('没有符合筛选条件的问题'), findsOneWidget);
+    expect(find.byType(FoxyPagination), findsOneWidget);
+    expect(find.text('共 0 条'), findsNothing);
+    expect(find.text('暂无数据'), findsOneWidget);
 
     await tester.tap(find.text('全部 1'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(ShadInput), '不存在的关键字');
     await tester.pumpAndSettle();
-    expect(find.byType(FoxyPagination), findsNothing);
-    expect(find.text('没有符合筛选条件的问题'), findsOneWidget);
+    expect(find.byType(FoxyPagination), findsOneWidget);
+    expect(find.text('共 0 条'), findsNothing);
+    expect(find.text('暂无数据'), findsOneWidget);
 
     await tester.enterText(find.byType(ShadInput), 'creature_loot_template');
     await tester.pumpAndSettle();
@@ -148,7 +155,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('错误 1'), findsOneWidget);
     expect(find.text('409'), findsOneWidget);
-    expect(find.text('没有符合筛选条件的问题'), findsOneWidget);
+    expect(find.text('暂无数据'), findsOneWidget);
 
     // Starting and cancelling a re-scan keeps existing results and filters.
     query.gate = Completer<void>();
@@ -167,7 +174,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('错误 1'), findsOneWidget);
     expect(find.text('409'), findsOneWidget);
-    expect(find.text('没有符合筛选条件的问题'), findsOneWidget);
+    expect(find.text('暂无数据'), findsOneWidget);
 
     // Completing a new scan replaces results and resets filters.
     query.gate = null;
@@ -175,10 +182,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
-    expect(find.text('未发现数据问题'), findsOneWidget);
+    expect(find.text('全部 0'), findsOneWidget);
+    expect(find.text('暂无数据'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(wrapApp());
-    expect(find.text('未发现数据问题'), findsOneWidget);
+    expect(find.text('全部 0'), findsOneWidget);
+    expect(find.text('暂无数据'), findsOneWidget);
   });
 
   testWidgets('cancel shows cancelled dialog and restores the idle state', (
@@ -205,7 +214,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(ShadDialog), findsNothing);
-    expect(find.text('尚未进行体检'), findsOneWidget);
+    expect(find.text('暂无数据'), findsOneWidget);
+    expect(find.text('—'), findsNWidgets(4));
     expect(find.text('开始体检'), findsOneWidget);
   });
 
@@ -228,7 +238,8 @@ void main() {
     await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
     expect(find.byType(ShadDialog), findsNothing);
-    expect(find.text('尚未进行体检'), findsOneWidget);
+    expect(find.text('暂无数据'), findsOneWidget);
+    expect(find.text('—'), findsNWidgets(4));
   });
 
   testWidgets('fix action pushes the resolved detail route', (tester) async {
