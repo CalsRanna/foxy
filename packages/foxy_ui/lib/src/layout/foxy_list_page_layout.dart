@@ -20,8 +20,8 @@ class FoxyListPageLayout extends StatelessWidget {
     required this.onReset,
     required this.child,
   }) : assert(
-         filters.length >= 1 && filters.length <= 3,
-         'FoxyListPageLayout accepts 1 to 3 filter inputs.',
+         filters.length >= 1 && filters.length <= 6,
+         'FoxyListPageLayout accepts 1 to 6 filter inputs.',
        );
 
   @override
@@ -33,13 +33,28 @@ class FoxyListPageLayout extends StatelessWidget {
         ShadButton.ghost(onPressed: onReset, child: const Text('重置')),
       ],
     );
+    final lastRow = filters.length > 3 ? filters.sublist(3) : filters;
     final filterCard = ShadCard(
       padding: const EdgeInsets.all(FoxyTheme.spacingLg),
-      child: Row(
-        spacing: FoxyTheme.spacingLg,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: FoxyTheme.spacingSm,
         children: [
-          ...filters.map((filter) => Expanded(child: filter)),
-          Expanded(flex: 4 - filters.length, child: actions),
+          if (filters.length > 3)
+            Row(
+              spacing: FoxyTheme.spacingLg,
+              children: [
+                for (final filter in filters.take(3)) Expanded(child: filter),
+                const Spacer(),
+              ],
+            ),
+          Row(
+            spacing: FoxyTheme.spacingLg,
+            children: [
+              for (final filter in lastRow) Expanded(child: filter),
+              Expanded(flex: 4 - lastRow.length, child: actions),
+            ],
+          ),
         ],
       ),
     );

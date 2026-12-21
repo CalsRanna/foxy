@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
@@ -36,7 +37,18 @@ class FoxyFormDialog extends StatelessWidget {
       title: title,
       description: description,
       actions: actions,
-      child: child,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // Keep the three fields inline even when the viewport shrinks.
+          const minWidth =
+              3 * FoxyFormItem.minInlineWidth + 2 * FoxyTheme.spacingSm;
+          if (constraints.maxWidth >= minWidth) return child;
+          return SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: SizedBox(width: minWidth, child: child),
+          );
+        },
+      ),
     );
   }
 

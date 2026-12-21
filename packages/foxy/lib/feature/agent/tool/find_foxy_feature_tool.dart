@@ -13,6 +13,7 @@ final class FindFoxyFeatureTool extends AgentTool {
 
   static const _moduleKeywords = <RouterMenu, List<String>>{
     RouterMenu.creatureTemplate: ['生物', 'NPC', '怪物'],
+    RouterMenu.creature: ['生物刷新点', 'NPC 实例', '刷怪点', 'GUID'],
     RouterMenu.gameObjectTemplate: ['游戏对象'],
     RouterMenu.itemTemplate: ['item', '装备', '购买价格', '出售价格'],
     RouterMenu.questTemplate: ['quest', '任务奖励', '任务目标'],

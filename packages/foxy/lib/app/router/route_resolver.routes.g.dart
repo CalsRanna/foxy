@@ -487,6 +487,10 @@ abstract final class RouteRegistry {
         'ConditionValue3',
       ],
     ),
+    'CreatureDetailRoute': GeneratedRouteTarget(
+      table: 'creature',
+      keyColumns: ['guid'],
+    ),
     'CreatureLootTemplateDetailRoute': GeneratedRouteTarget(
       table: 'creature_loot_template',
       keyColumns: ['Entry', 'Item', 'Reference', 'GroupId'],
@@ -691,6 +695,11 @@ abstract final class RouteRegistry {
       keyColumn: 'ID',
       buildRoute: (id) => BroadcastTextDetailRoute(broadcastTextKey: id),
     ),
+    'creature': GeneratedSingleKeyRouteSpec(
+      menu: RouterMenu.creature,
+      keyColumn: 'guid',
+      buildRoute: (id) => CreatureDetailRoute(creatureKey: id),
+    ),
     'creature_template': GeneratedSingleKeyRouteSpec(
       menu: RouterMenu.creatureTemplate,
       keyColumn: 'entry',
@@ -874,6 +883,10 @@ abstract final class RouteRegistry {
         'achievement_reward': GeneratedSingleParentFallbackSpec(
           parentTable: 'foxy.dbc_achievement',
           parentColumn: 'ID',
+        ),
+        'creature_addon': GeneratedSingleParentFallbackSpec(
+          parentTable: 'creature',
+          parentColumn: 'guid',
         ),
         'creature_default_trainer': GeneratedSingleParentFallbackSpec(
           parentTable: 'creature_template',

@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_template_entity.dart';
+import 'package:foxy/feature/game_data/creature/page/creature/creature_list_page.dart';
 import 'package:foxy/feature/game_data/creature/page/creature_template/creature_default_trainer_view.dart';
 import 'package:foxy/feature/game_data/creature/page/creature_template/creature_equip_template_view.dart';
 import 'package:foxy/feature/game_data/creature/page/creature_template/creature_loot_template_view.dart';
@@ -75,6 +76,7 @@ class _CreatureTemplateDetailPageState
       Text('生物台词'),
       Text('内建脚本'),
       Text('关联任务'),
+      Text('刷新实例'),
     ];
     return SignalBuilder(
       builder: (_) {
@@ -113,6 +115,10 @@ class _CreatureTemplateDetailPageState
               EntityQuestRelationView(
                 entityId: creatureId,
                 isGameObject: false,
+              ),
+              CreatureListView(
+                key: ValueKey('spawns-$creatureId'),
+                templateId: creatureId,
               ),
             ],
             disabledIndexes: CreatureTemplateDetailPage.disabledTabIndexes(

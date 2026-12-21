@@ -388,7 +388,9 @@ flowchart TB
   S3 -->|导入导出 · MPQ · 图标| dbc
 ```
 
-模块明细：`creature_template`、`item`、`quest`、`spell`、`game_object`、`gossip_menu`、`condition`、`smart_script` 各自带列表页、详情页与子表编辑视图（如 `creature_loot_template`、`creature_quest_starter`、`item_random_properties`）。
+模块明细：`creature_template`、`creature`、`item`、`quest`、`spell`、`game_object`、`gossip_menu`、`condition`、`smart_script` 各自带列表页、详情页与子表编辑视图（如 `creature_loot_template`、`creature_quest_starter`、`item_random_properties`）。
+
+生物实例（`creature`）的独立列表通过详情页新增和编辑实例，按 `creature.guid` 绑定一对一附加属性（`creature_addon`）。生物模板的「刷新实例」标签按 `creature.id` 筛选并隐藏模板编号列，在 `FoxyFormDialog` 中新增和编辑实例。两个入口复用同一套表单字段和保存逻辑。
 
 ---
 

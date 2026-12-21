@@ -49,6 +49,7 @@ enum FeatureDomain {
       RouterMenu.more ||
       RouterMenu.setting => null,
       RouterMenu.creatureTemplate ||
+      RouterMenu.creature ||
       RouterMenu.trainer ||
       RouterMenu.npcVendor ||
       RouterMenu.creatureText ||

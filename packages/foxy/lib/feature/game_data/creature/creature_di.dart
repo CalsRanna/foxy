@@ -1,3 +1,4 @@
+import 'package:foxy/feature/game_data/creature/repository/creature_addon_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_default_trainer_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_display_info_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_equip_template_repository.dart';
@@ -7,6 +8,7 @@ import 'package:foxy/feature/game_data/creature/repository/creature_model_info_r
 import 'package:foxy/feature/game_data/creature/repository/creature_movement_info_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_on_kill_reputation_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_quest_item_repository.dart';
+import 'package:foxy/feature/game_data/creature/repository/creature_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_spell_data_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_template_addon_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_template_locale_repository.dart';
@@ -23,8 +25,11 @@ import 'package:foxy/feature/game_data/creature/repository/trainer_locale_reposi
 import 'package:foxy/feature/game_data/creature/repository/trainer_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/waypoint_data_point_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/waypoint_data_repository.dart';
+import 'package:foxy/feature/game_data/creature/view_model/creature_addon_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_default_trainer_linked_detail_view_model.dart';
+import 'package:foxy/feature/game_data/creature/view_model/creature_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_equip_template_linked_list_view_model.dart';
+import 'package:foxy/feature/game_data/creature/view_model/creature_list_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_on_kill_reputation_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_quest_item_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_template_addon_linked_detail_view_model.dart';
@@ -51,6 +56,9 @@ abstract final class CreatureDi {
   static void register(GetIt getIt) {
     getIt.registerFactory(() => CreatureTemplateListViewModel());
     getIt.registerFactory(() => CreatureTemplateDetailViewModel());
+    getIt.registerFactory(() => CreatureListViewModel());
+    getIt.registerFactory(() => CreatureDetailViewModel());
+    getIt.registerFactory(() => CreatureAddonLinkedDetailViewModel());
     getIt.registerFactory(() => CreatureTemplateAddonLinkedDetailViewModel());
     getIt.registerFactory(() => CreatureTemplateModelLinkedListViewModel());
     getIt.registerFactory(
@@ -91,6 +99,8 @@ abstract final class CreatureDi {
     getIt.registerLazySingleton(() => CreatureTemplateModelRepository());
     getIt.registerLazySingleton(() => CreatureTemplateMovementRepository());
     getIt.registerLazySingleton(() => CreatureTemplateRepository());
+    getIt.registerLazySingleton(() => CreatureRepository());
+    getIt.registerLazySingleton(() => CreatureAddonRepository());
     getIt.registerLazySingleton(() => CreatureTemplateResistanceRepository());
     getIt.registerLazySingleton(() => CreatureTemplateSpellRepository());
     getIt.registerLazySingleton(() => CreatureTextLocaleRepository());

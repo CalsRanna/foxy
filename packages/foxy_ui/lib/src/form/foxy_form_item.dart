@@ -8,10 +8,10 @@ import 'package:foxy_ui/src/theme/foxy_theme.dart';
 ///
 /// Layout only: creates no inputs and holds no Controller.
 class FoxyFormItem extends StatelessWidget {
+  /// Minimum cell width for a label and input to fit side by side.
+  static const minInlineWidth = 210.0;
+
   static const _maxLabelWidth = 12;
-  // 3-column FoxyFormDialog rows give 218px per column in DialogSize.large
-  // (720px - 48px padding - 2px border - 16px gaps), so stack only below 210px.
-  static const _stackBreakpoint = 210.0;
 
   final String? label;
   final Widget child;
@@ -36,7 +36,7 @@ class FoxyFormItem extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (constraints.maxWidth < _stackBreakpoint) {
+        if (constraints.maxWidth < minInlineWidth) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,

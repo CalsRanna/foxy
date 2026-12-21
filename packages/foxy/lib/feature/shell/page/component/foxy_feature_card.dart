@@ -6,6 +6,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 class FoxyFeatureCard extends StatefulWidget {
   static const _featureIconMap = <String, IconData>{
     'pawPrint': LucideIcons.pawPrint,
+    'crosshair': LucideIcons.crosshair,
     'swords': LucideIcons.swords,
     'badgeQuestionMark': LucideIcons.badgeQuestionMark,
     'mapPin': LucideIcons.mapPin,

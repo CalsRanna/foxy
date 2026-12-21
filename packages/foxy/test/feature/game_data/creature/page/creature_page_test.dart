@@ -1,0 +1,233 @@
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/app/router/route_resolver.dart';
+import 'package:foxy/app/router/router.gr.dart';
+import 'package:foxy/app/router/router_facade.dart';
+import 'package:foxy/feature/game_data/creature/entity/creature_addon_entity.dart';
+import 'package:foxy/feature/game_data/creature/entity/creature_entity.dart';
+import 'package:foxy/feature/game_data/creature/page/creature/creature_detail_page.dart';
+import 'package:foxy/feature/game_data/creature/page/creature/creature_list_page.dart';
+import 'package:foxy/feature/game_data/creature/page/creature/creature_view.dart';
+import 'package:foxy/feature/game_data/creature/repository/creature_addon_repository.dart';
+import 'package:foxy/feature/game_data/creature/repository/creature_repository.dart';
+import 'package:foxy/feature/game_data/creature/view_model/creature_addon_linked_detail_view_model.dart';
+import 'package:foxy/feature/game_data/creature/view_model/creature_detail_view_model.dart';
+import 'package:foxy/feature/game_data/creature/view_model/creature_list_view_model.dart';
+import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
+import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
+import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_ui/foxy_ui.dart';
+import 'package:get_it/get_it.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
+
+void main() {
+  late _Creatures repository;
+  late RouterFacade router;
+
+  setUp(() {
+    repository = _Creatures();
+    router = RouterFacade();
+    final bus = EventBus();
+    addTearDown(bus.destroy);
+    GetIt.instance
+      ..registerSingleton(bus)
+      ..registerSingleton(router)
+      ..registerSingleton<CreatureRepository>(repository)
+      ..registerSingleton<CreatureAddonRepository>(_Addons())
+      ..registerFactory(CreatureListViewModel.new)
+      ..registerFactory(CreatureDetailViewModel.new)
+      ..registerFactory(CreatureAddonLinkedDetailViewModel.new);
+  });
+
+  tearDown(() => GetIt.instance.reset());
+
+  testWidgets('standalone list queries map zero and resets all filters', (
+    tester,
+  ) async {
+    await _pump(tester, const CreatureListPage());
+    expect(find.text('模板编号'), findsOneWidget);
+    final inputs = find.byType(FoxyIntFilterInput);
+    expect(inputs, findsNWidgets(5));
+    await tester.enterText(inputs.at(2), '0');
+    await tester.tap(find.text('查询'));
+    await tester.pumpAndSettle();
+    expect(repository.filter.mapId, 0);
+    await tester.tap(find.text('重置'));
+    await tester.pumpAndSettle();
+    expect(repository.filter.mapId, -1);
+    await tester.tap(find.text('新增'));
+    final route = router.path.value.last.route as CreatureDetailRoute;
+    expect(route.args!.creatureKey, isNull);
+    expect(find.byType(FoxyFormDialog), findsNothing);
+  });
+
+  testWidgets('template tab creates a spawn in place and refreshes the list', (
+    tester,
+  ) async {
+    await _pump(tester, const CreatureListView(templateId: 42));
+    final path = router.path.value;
+    expect(repository.filter.id, 42);
+    expect(find.byType(FoxyIntFilterInput), findsNothing);
+    expect(find.text('模板编号'), findsNothing);
+    expect(find.text('42'), findsNothing);
+    await tester.tap(find.text('新增'));
+    await tester.pumpAndSettle();
+    expect(find.byType(FoxyFormDialog), findsOneWidget);
+    expect(find.text('新增生物实例'), findsOneWidget);
+    _expectThreeColumnDialog(tester);
+    expect(find.text('生物模板'), findsNothing);
+    expect(router.path.value, path);
+    await tester.tap(find.text('保存'));
+    await tester.pumpAndSettle();
+    expect(repository.saved?.guid, 81);
+    expect(repository.saved?.id, 42);
+    expect(repository.queries, 2);
+    expect(repository.filter.id, 42);
+    expect(find.byType(FoxyFormDialog), findsNothing);
+  });
+
+  testWidgets('template double click and context menu edit the same spawn', (
+    tester,
+  ) async {
+    await _pump(tester, const CreatureListView(templateId: 42));
+    final path = router.path.value;
+    final row = find.text('80');
+    await tester.tap(row);
+    await tester.pump(const Duration(milliseconds: 60));
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+    expect(find.text('编辑生物实例'), findsOneWidget);
+    _expectThreeColumnDialog(tester);
+    expect(find.text('更新'), findsOneWidget);
+    await tester.tap(find.text('取消'));
+    await tester.pumpAndSettle();
+    expect(repository.saved, isNull);
+    expect(repository.queries, 1);
+
+    await tester.tap(row, buttons: kSecondaryMouseButton);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('编辑'));
+    await tester.pumpAndSettle();
+    expect(find.byType(FoxyFormDialog), findsOneWidget);
+    expect(router.path.value, path);
+    final respawn = find.byWidgetPredicate(
+      (widget) =>
+          widget is FoxyNumberInput<int> &&
+          widget.placeholder == 'spawntimesecs',
+    );
+    await tester.ensureVisible(respawn);
+    await tester.enterText(respawn, '300');
+    await tester.tap(find.text('更新'));
+    await tester.pumpAndSettle();
+    expect(repository.originalKey, 80);
+    expect(repository.saved?.id, 42);
+    expect(repository.saved?.spawnTimeSecs, 300);
+    expect(repository.queries, 2);
+    expect(find.byType(FoxyFormDialog), findsNothing);
+  });
+
+  testWidgets('unsaved standalone spawn keeps its addon tab disabled', (
+    tester,
+  ) async {
+    await _pump(tester, const CreatureDetailPage());
+    await tester.tap(find.text('附加属性'));
+    await tester.pumpAndSettle();
+    expect(find.text('光环列表'), findsNothing);
+  });
+
+  testWidgets('saved spawn opens the addon for its GUID, not the template ID', (
+    tester,
+  ) async {
+    const resolver = RouteResolver();
+    for (final table in ['creature', 'creature_addon']) {
+      final resolved = resolver.resolveDetail(table, {'guid': 80});
+      expect((resolved!.route as CreatureDetailRoute).args!.creatureKey, 80);
+    }
+    await _pump(tester, const CreatureDetailPage(creatureKey: 80));
+    final editor = tester
+        .widget<CreatureView>(find.byType(CreatureView))
+        .viewModel;
+    expect(editor.idController.collect(), 42);
+    await tester.tap(find.text('附加属性'));
+    await tester.pumpAndSettle();
+    expect(find.text('删除附加属性'), findsOneWidget);
+    expect(find.text('800'), findsOneWidget);
+  });
+}
+
+void _expectThreeColumnDialog(WidgetTester tester) {
+  final fields = find.descendant(
+    of: find.byType(FoxyFormDialog),
+    matching: find.byType(FoxyFormItem),
+  );
+  expect(fields, findsNWidgets(23));
+  final columns = <int>{};
+  final width = tester.getSize(fields.first).width;
+  for (final field in tester.widgetList<FoxyFormItem>(fields)) {
+    final cell = find.byWidget(field);
+    final label = find.descendant(of: cell, matching: find.text(field.label!));
+    final input = find.byWidget(field.child);
+    columns.add(tester.getTopLeft(cell).dx.round());
+    expect(tester.getSize(cell).width, closeTo(width, 0.1));
+    expect(tester.getCenter(label).dy, closeTo(tester.getCenter(input).dy, 1));
+    expect(tester.getTopRight(label).dx, lessThan(tester.getTopLeft(input).dx));
+  }
+  expect(columns, hasLength(3));
+}
+
+Future<void> _pump(WidgetTester tester, Widget child) async {
+  tester.view.physicalSize = const Size(1440, 900);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  await tester.pumpWidget(ShadApp(home: Scaffold(body: child)));
+  await tester.pumpAndSettle();
+}
+
+class _Addons extends CreatureAddonRepository {
+  @override
+  Future<CreatureAddonEntity?> getCreatureAddon(int key) async =>
+      key == 80 ? const CreatureAddonEntity(guid: 80, pathId: 800) : null;
+}
+
+class _Creatures extends CreatureRepository {
+  CreatureFilter filter = const CreatureFilter();
+  int queries = 0;
+  int? originalKey;
+  CreatureEntity? saved;
+
+  @override
+  Future<int> countCreatures({CreatureFilter? filter}) async => 1;
+
+  @override
+  Future<CreatureEntity> createCreature() async =>
+      const CreatureEntity(guid: 81);
+
+  @override
+  Future<List<BriefCreatureEntity>> getBriefCreatures({
+    int page = 1,
+    CreatureFilter? filter,
+  }) async {
+    queries++;
+    this.filter = filter!;
+    return const [BriefCreatureEntity(guid: 80, id: 42)];
+  }
+
+  @override
+  Future<CreatureEntity?> getCreature(int key) async =>
+      CreatureEntity(guid: key, id: 42);
+
+  @override
+  Future<int> storeCreature(CreatureEntity creature) async {
+    saved = creature;
+    return creature.guid;
+  }
+
+  @override
+  Future<void> updateCreature(int originalKey, CreatureEntity creature) async {
+    this.originalKey = originalKey;
+    saved = creature;
+  }
+}

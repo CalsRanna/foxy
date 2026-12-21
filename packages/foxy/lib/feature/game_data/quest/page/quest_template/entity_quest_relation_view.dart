@@ -181,6 +181,7 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
                 ),
               ),
             ),
+            const Expanded(child: SizedBox()),
           ],
         ),
       ),
