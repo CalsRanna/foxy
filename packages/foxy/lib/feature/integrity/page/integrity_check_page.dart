@@ -54,12 +54,9 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
       table: issue.table,
       tableLabel: issue.tableLabel,
       recordKey: formattedKey,
+      recordName: issue.rule.label,
       keyValues: issue.keyValues,
-      summaryFields: {
-        '体检规则': issue.rule.label,
-        '严重级别': issue.severity.label,
-        '异常原因': issue.reason,
-      },
+      summaryFields: {'异常原因': issue.reason},
     );
   }
 

@@ -197,7 +197,8 @@ void main() {
     final context = route.args?.initialRecordContext;
     expect(context, isNotNull);
     expect(context!.table, 'creature_loot_template');
-    expect(context.summaryFields['体检规则'], '掉落物品缺失');
+    expect(context.recordName, '掉落物品缺失');
+    expect(context.displayLabel, contains('掉落物品缺失'));
     expect(context.summaryFields['异常原因'], contains('4828'));
   });
 
@@ -259,6 +260,7 @@ void main() {
       final route = lastNode.route as AgentRoute;
       final context = route.args?.initialRecordContext;
       expect(context?.table, 'custom_unmapped_table');
+      expect(context?.recordName, '世界库→DBC 引用缺失');
       expect(context?.summaryFields['异常原因'], contains('99999'));
     },
   );
