@@ -44,6 +44,8 @@ class _CreatureDefaultTrainerViewState extends State<CreatureDefaultTrainerView>
             if (viewModel.editingKey.value == null) {
               return const SizedBox.shrink();
             }
+            // Unbinding a trainer removes only the association, not the trainer.
+            // ignore: foxy_lint/no_linked_detail_delete_action
             return ShadButton.destructive(
               enabled: !viewModel.loading.value && !viewModel.submitting.value,
               onPressed: _destroy,
@@ -126,6 +128,8 @@ class _CreatureDefaultTrainerViewState extends State<CreatureDefaultTrainerView>
     );
     if (!confirmed) return;
     try {
+      // This is the confirmed default trainer unbind action.
+      // ignore: foxy_lint/no_linked_detail_delete_action
       await viewModel.destroy();
       if (!mounted) return;
       DialogUtil.instance.success('已解除训练师绑定');

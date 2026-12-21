@@ -32,12 +32,16 @@ import 'package:foxy_lint/src/rules/no_flex_in_view.dart';
 import 'package:foxy_lint/src/rules/no_inline_banner.dart';
 import 'package:foxy_lint/src/rules/no_k_prefixed_static_member.dart';
 import 'package:foxy_lint/src/rules/no_letter_spacing.dart';
+import 'package:foxy_lint/src/rules/no_linked_detail_delete_action.dart';
 import 'package:foxy_lint/src/rules/no_package_src_import.dart';
 import 'package:foxy_lint/src/rules/no_page_brightness_branch.dart';
+import 'package:foxy_lint/src/rules/no_primary_key_change_guard.dart';
 import 'package:foxy_lint/src/rules/no_readonly_in_view.dart';
 import 'package:foxy_lint/src/rules/no_redundant_dialog_width_constraint.dart';
+import 'package:foxy_lint/src/rules/no_repository_delete_guard.dart';
 import 'package:foxy_lint/src/rules/no_sized_box_spacing.dart';
 import 'package:foxy_lint/src/rules/picker_field_requires_meaning.dart';
+import 'package:foxy_lint/src/rules/primary_key_must_be_editable.dart';
 import 'package:foxy_lint/src/rules/repository_no_save.dart';
 import 'package:foxy_lint/src/rules/repository_no_transaction.dart';
 import 'package:foxy_lint/src/rules/router_menu_in_feature_catalog.dart';
@@ -106,12 +110,16 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(NoInlineBanner())
       ..registerWarningRule(NoKPrefixedStaticMember())
       ..registerWarningRule(NoLetterSpacing())
+      ..registerWarningRule(NoLinkedDetailDeleteAction())
       ..registerWarningRule(NoPackageSrcImport())
       ..registerWarningRule(NoPageBrightnessBranch())
+      ..registerWarningRule(NoPrimaryKeyChangeGuard())
       ..registerWarningRule(NoReadOnlyInView())
       ..registerWarningRule(NoRedundantDialogWidthConstraint())
+      ..registerWarningRule(NoRepositoryDeleteGuard())
       ..registerWarningRule(NoSizedBoxSpacing())
       ..registerWarningRule(PickerFieldRequiresMeaning())
+      ..registerWarningRule(PrimaryKeyMustBeEditable())
       ..registerWarningRule(RepositoryNoSave())
       ..registerWarningRule(RepositoryNoTransaction())
       ..registerWarningRule(RouterMenuInFeatureCatalog())

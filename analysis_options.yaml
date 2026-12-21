@@ -64,12 +64,16 @@ plugins:
       no_inline_banner: true
       no_k_prefixed_static_member: true
       no_letter_spacing: true
+      no_linked_detail_delete_action: true
       no_package_src_import: true
       no_page_brightness_branch: true
+      no_primary_key_change_guard: true
       no_readonly_in_view: true
       no_redundant_dialog_width_constraint: true
+      no_repository_delete_guard: true
       no_sized_box_spacing: true
       picker_field_requires_meaning: true
+      primary_key_must_be_editable: true
       repository_no_save: true
       repository_no_transaction: true
       router_menu_in_feature_catalog: true

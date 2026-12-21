@@ -55,7 +55,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 规则同时由自身测试（`packages/foxy_lint/test/`，官方 `analyzer_testing` 框架）端到端保证。
 - 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 8 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。极少数合法例外在目标代码行就地使用 `// ignore: foxy_lint/<rule>` 并附英文原因说明。
 
-已启用的 61 条原子规则：
+已启用的 65 条原子规则：
 
 | 规则 | 含义 |
 | --- | --- |
@@ -91,12 +91,16 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `no_inline_banner` | UI 源码禁止定义或实例化行内提示/警告横幅（`ShadAlert`、`MaterialBanner` 及 `*Banner` 组件） |
 | `no_k_prefixed_static_member` | 禁止 `k` 前缀静态常量成员命名 |
 | `no_letter_spacing` | UI 源码禁止显式传入 `letterSpacing:`（含 `0`），字距统一交给字体默认值；确需字距时先证明必要性再立令牌 |
+| `no_linked_detail_delete_action` | 一对一关联表单禁止添加删除按钮或调用关联 ViewModel 的 `destroy()`，默认训练师的解除绑定仅在对应行豁免 |
 | `no_package_src_import` | 禁止跨包导入/导出工作区封装包的私有 `src/` |
 | `no_page_brightness_branch` | UI 源码禁止判断 `Brightness.dark`/`light` 或访问 `.isDark`（豁免 `FoxyTheme` 与 `FoxyApp`） |
+| `no_primary_key_change_guard` | Repository 不得仅因新旧主键不同而拒绝更新。仍可校验主键取值和唯一性 |
 | `no_readonly_in_view` | View 文件禁止 `readOnly: true`（字段一律可编辑） |
 | `no_redundant_dialog_width_constraint` | 含 `FoxyFormDialog` 的页面禁止再套冗余 `ConstrainedBox(maxWidth: ...)` |
+| `no_repository_delete_guard` | Repository 不得在删除前根据关联记录的查询结果拒绝删除，保留影响行数检查 |
 | `no_sized_box_spacing` | 禁止使用无 `child:` 的单轴数字 `SizedBox` 做元素间距（改用 `spacing:` / `runSpacing:`） |
 | `picker_field_requires_meaning` | 绑定到 Entity 字段的 `FoxyEnumPicker` / `FoxyFlagPicker` 若未在 `*_view.dart` 中使用编译期常量 `options`/`flags`，必须在 Entity 字段上声明 `@FoxyFieldMeaning` |
+| `primary_key_must_be_editable` | 普通详情表单须保留 `@FoxyFullField(key: true)` 对应的输入框，编辑时不得隐藏、禁用或改为只读。由父记录绑定的一对一关联表单除外 |
 | `repository_no_save` | Repository 不得暴露裸 `save*`，改用生成的 store/update/destroy |
 | `repository_no_transaction` | Repository 禁止引用 `DatabaseTransaction` 或调用 `.transaction(...)` |
 | `router_menu_in_feature_catalog` | `RouterMenu` 中除壳页面外的每个数据模块项必须存在于生成的 `FoxyFeatureCatalog.modules` 中 |
