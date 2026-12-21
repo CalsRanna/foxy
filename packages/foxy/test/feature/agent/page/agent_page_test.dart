@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'dart:ui' show PointerDeviceKind;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -266,7 +266,7 @@ void main() {
   );
 
   testWidgets(
-    'Conversation title rows show progress or a delete icon on hover',
+    'Conversation title rows show progress and delete via right-click context menu',
     (tester) async {
       final viewModel = _TestAgentViewModel(ConfigUtil());
       viewModel.sessions.value = [
@@ -279,6 +279,8 @@ void main() {
       GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
       await tester.pumpWidget(
         ShadApp(
+          theme: FoxyTheme.light(),
+          materialThemeBuilder: FoxyTheme.materialTheme,
           navigatorKey: FoxyRouter.router.navigatorKey,
           home: const Scaffold(body: AgentPage()),
         ),
@@ -288,13 +290,16 @@ void main() {
       final title = find.text('已有会话');
       final trash = find.byIcon(LucideIcons.trash);
       expect(trash, findsNothing);
+
+      // Hovering no longer reveals an inline delete button.
       final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
       await mouse.addPointer(location: Offset.zero);
       addTearDown(mouse.removePointer);
       await mouse.moveTo(tester.getCenter(title));
       await tester.pumpAndSettle();
-      expect(trash, findsOneWidget);
+      expect(trash, findsNothing);
 
+      // Running sessions show progress and disable the delete menu item.
       final sessionTile = find.byKey(const ValueKey('session'));
       final progress = find.descendant(
         of: sessionTile,
@@ -303,29 +308,63 @@ void main() {
       viewModel.runningIds.value = {'session'};
       await tester.pump();
       expect(progress, findsOneWidget);
-      expect(trash, findsNothing);
 
+      await tester.tap(title, buttons: kSecondaryMouseButton);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+      final deleteMenuItem = find.byType(ShadContextMenuItem);
+      expect(deleteMenuItem, findsOneWidget);
+      expect(
+        tester.widget<ShadContextMenuItem>(deleteMenuItem).enabled,
+        isFalse,
+      );
+      expect(viewModel.activeSessionId.value, isNull);
+      FoxyContextMenu.dismiss();
+      await tester.pump();
+
+      // Idle sessions allow deleting via the destructive context menu item.
       viewModel.runningIds.value = {};
       await tester.pumpAndSettle();
       expect(progress, findsNothing);
-      expect(find.descendant(of: sessionTile, matching: trash), findsOneWidget);
 
-      await mouse.moveTo(tester.getCenter(trash));
-      await tester.pump();
-      await tester.tap(trash);
+      final destructiveColor = FoxyTheme.colorsOf(tester.element(title))
+          .destructive;
+      await tester.tap(title, buttons: kSecondaryMouseButton);
+      await tester.pumpAndSettle();
+      expect(trash, findsOneWidget);
+      expect(find.text('删除'), findsOneWidget);
+      expect(
+        tester.widget<Text>(find.text('删除')).style?.color,
+        destructiveColor,
+      );
+      expect(
+        tester.widget<ShadContextMenuItem>(deleteMenuItem).enabled,
+        isTrue,
+      );
+
+      await tester.tap(find.text('删除'));
       await tester.pumpAndSettle();
       expect(find.text('删除会话'), findsOneWidget);
       expect(viewModel.activeSessionId.value, isNull);
       await tester.tap(find.text('取消'));
       await tester.pumpAndSettle();
+      expect(viewModel.deletedIds, isEmpty);
 
-      await mouse.moveTo(Offset.zero);
-      await tester.pumpAndSettle();
-      expect(trash, findsNothing);
+      // Left-clicking still selects the session without opening a dialog.
       await tester.tap(title);
       await tester.pumpAndSettle();
       expect(viewModel.activeSessionId.value, 'session');
       expect(find.text('删除会话'), findsNothing);
+
+      // Confirming deletion removes the session.
+      await tester.tap(title, buttons: kSecondaryMouseButton);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('删除'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('删除'));
+      await tester.pumpAndSettle();
+      expect(viewModel.deletedIds, ['session']);
+      expect(title, findsNothing);
     },
   );
 
@@ -1140,6 +1179,7 @@ class _PendingAgentSessionStore extends AgentSessionStore {
 class _TestAgentViewModel extends AgentViewModel {
   AgentChatMessage? activeReasoning;
   final runningIds = signal(<String>{});
+  final deletedIds = <String>[];
 
   _TestAgentViewModel(ConfigUtil configUtil)
     : super(
@@ -1158,6 +1198,15 @@ class _TestAgentViewModel extends AgentViewModel {
 
   @override
   Iterable<String> get runningSessionIds => runningIds.value;
+
+  @override
+  Future<void> deleteSession(String id) async {
+    deletedIds.add(id);
+    sessions.value = sessions.value.where((meta) => meta.id != id).toList();
+    if (activeSessionId.value == id) {
+      startNewSession();
+    }
+  }
 
   @override
   Future<void> initSignals() async {}
