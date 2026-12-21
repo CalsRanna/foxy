@@ -1,26 +1,75 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy/app/router/router_menu.dart';
+import 'package:foxy/feature/shell/use_case/global_entity_search_use_case.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-/// Command-palette dialog for jumping directly to any desktop module.
+typedef QuickJumpEntitySearch = Future<QuickJumpEntitySearchPage> Function(
+  String query, {
+  List<RouterMenu>? types,
+  Map<RouterMenu, int> offsetByMenu,
+});
+
+/// Command-palette dialog for jumping directly to any desktop module or
+/// persisted game entity detail page.
 class QuickJumpDialog extends StatefulWidget {
+  static const defaultEntitySearchDebounce = Duration(milliseconds: 220);
+
   final List<FeatureEntity> features;
   final RouterMenu activeMenu;
   final void Function(RouterMenu menu, {RouterMenu? parentMenu}) onSelect;
+  final QuickJumpEntitySearch? onSearchEntities;
+  final void Function(QuickJumpEntityEntry entry)? onSelectEntity;
+  final Duration entitySearchDebounce;
 
   const QuickJumpDialog({
     super.key,
     required this.features,
     required this.activeMenu,
     required this.onSelect,
+    this.onSearchEntities,
+    this.onSelectEntity,
+    this.entitySearchDebounce = defaultEntitySearchDebounce,
   });
 
   @override
   State<QuickJumpDialog> createState() => _QuickJumpDialogState();
+}
+
+/// Resolved entity search hit rendered inside [QuickJumpDialog].
+final class QuickJumpEntityEntry {
+  final int id;
+  final RouterMenu menu;
+  final PageRouteInfo route;
+  final String typeLabel;
+  final String title;
+  final String subtitle;
+
+  const QuickJumpEntityEntry({
+    required this.id,
+    required this.menu,
+    required this.route,
+    required this.typeLabel,
+    required this.title,
+    required this.subtitle,
+  });
+}
+
+/// Page of resolved entity search hits returned to [QuickJumpDialog].
+final class QuickJumpEntitySearchPage {
+  final List<QuickJumpEntityEntry> entries;
+  final Set<RouterMenu> hasMoreMenus;
+
+  const QuickJumpEntitySearchPage({
+    required this.entries,
+    this.hasMoreMenus = const {},
+  });
 }
 
 class _QuickJumpDialogState extends State<QuickJumpDialog> {
@@ -30,11 +79,29 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
   final _queryController = TextEditingController();
   final _scrollController = ScrollController();
   late final _inputFocusNode = FocusNode(onKeyEvent: _handleKeyEvent);
-  late final List<_QuickJumpEntry> _allEntries = _buildEntries(widget.features);
-  late List<_QuickJumpEntry> _filteredEntries = _allEntries;
+  late final List<_QuickJumpModuleEntry> _allModules = _buildModuleEntries(
+    widget.features,
+  );
+  late List<_QuickJumpModuleEntry> _filteredModules = _allModules;
+  List<QuickJumpEntityEntry> _entityEntries = const [];
+  Set<RouterMenu> _hasMoreMenus = const {};
+  String _activeEntityQuery = '';
+  Timer? _debounceTimer;
+  var _searchToken = 0;
+  var _searchingEntities = false;
+  var _loadingMore = false;
+  var _entitySearchFailed = false;
   Offset? _lastHoverPosition;
   var _selectedIndex = 0;
   var _submitted = false;
+
+  bool get _canLoadMore =>
+      _entitySearchEnabled && !_searchingEntities && _hasMoreMenus.isNotEmpty;
+
+  bool get _entitySearchEnabled => widget.onSearchEntities != null;
+
+  int get _totalItemCount =>
+      _filteredModules.length + _entityEntries.length + (_canLoadMore ? 1 : 0);
 
   @override
   Widget build(BuildContext context) {
@@ -71,35 +138,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                   constraints: const BoxConstraints(
                     maxHeight: DialogContentHeight.large,
                   ),
-                  child: _filteredEntries.isEmpty
-                      ? Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: FoxyTheme.spacing2xl,
-                          ),
-                          child: Center(
-                            child: Text(
-                              '没有匹配的模块',
-                              style: TextStyle(
-                                fontSize: FoxyTheme.fontSizeBody,
-                                color: colors.mutedForeground,
-                              ),
-                            ),
-                          ),
-                        )
-                      : ListView.builder(
-                          controller: _scrollController,
-                          shrinkWrap: true,
-                          padding: const EdgeInsets.symmetric(
-                            vertical: _listVerticalPadding,
-                          ),
-                          itemExtent: _itemExtent,
-                          itemCount: _filteredEntries.length,
-                          itemBuilder: (context, index) => _buildItem(
-                            context,
-                            _filteredEntries[index],
-                            index,
-                          ),
-                        ),
+                  child: _buildBody(context, colors),
                 ),
               ),
               const Divider(height: 1),
@@ -113,10 +152,127 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
 
   @override
   void dispose() {
+    _debounceTimer?.cancel();
     _inputFocusNode.dispose();
     _queryController.dispose();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  Widget _buildBody(BuildContext context, FoxyColorScheme colors) {
+    if (_totalItemCount == 0) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacing2xl),
+        child: Center(
+          child: _searchingEntities
+              ? Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: FoxyTheme.spacingSm,
+                  children: [
+                    const FoxyLoadingIndicator(
+                      size: FoxyTheme.iconSizeSm,
+                      strokeWidth: 2,
+                    ),
+                    Text(
+                      '正在搜索实体…',
+                      style: TextStyle(
+                        fontSize: FoxyTheme.fontSizeBody,
+                        color: colors.mutedForeground,
+                      ),
+                    ),
+                  ],
+                )
+              : Text(
+                  _emptyMessage(),
+                  style: TextStyle(
+                    fontSize: FoxyTheme.fontSizeBody,
+                    color: colors.mutedForeground,
+                  ),
+                ),
+        ),
+      );
+    }
+
+    return ListView.builder(
+      controller: _scrollController,
+      shrinkWrap: true,
+      padding: const EdgeInsets.symmetric(vertical: _listVerticalPadding),
+      itemExtent: _itemExtent,
+      itemCount: _totalItemCount,
+      itemBuilder: (context, index) {
+        if (index < _filteredModules.length) {
+          return _buildModuleItem(context, _filteredModules[index], index);
+        }
+        final entityIndex = index - _filteredModules.length;
+        if (entityIndex < _entityEntries.length) {
+          return _buildEntityItem(context, _entityEntries[entityIndex], index);
+        }
+        return _buildLoadMoreItem(context, index);
+      },
+    );
+  }
+
+  Widget _buildEntityItem(
+    BuildContext context,
+    QuickJumpEntityEntry entry,
+    int index,
+  ) {
+    final colors = FoxyTheme.colorsOf(context);
+    final selected = index == _selectedIndex;
+
+    return _buildSelectableRow(
+      context: context,
+      index: index,
+      selected: selected,
+      semanticLabel: '${entry.typeLabel} ${entry.title}',
+      onTap: () => _selectEntityEntry(entry),
+      child: Row(
+        spacing: FoxyTheme.spacingSm,
+        children: [
+          Icon(
+            entry.menu.icon,
+            size: FoxyTheme.iconSizeMd,
+            color: selected ? colors.primary : colors.mutedForeground,
+          ),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: FoxyTheme.spacingXs,
+              children: [
+                Text(
+                  entry.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: FoxyTheme.fontSizeBody,
+                    fontWeight: FoxyTheme.fontWeightMedium,
+                    height: FoxyTheme.lineHeightCompact,
+                    color: colors.foreground,
+                  ),
+                ),
+                if (entry.subtitle.isNotEmpty)
+                  Text(
+                    entry.subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: FoxyTheme.fontSizeSmall,
+                      height: FoxyTheme.lineHeightCompact,
+                      color: colors.mutedForeground,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          FoxyBadge.tinted(
+            entry.typeLabel,
+            color: colors.primary,
+            size: FoxyBadgeSize.compact,
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _buildFooter(FoxyColorScheme colors) {
@@ -157,113 +313,153 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
             ],
           ),
           const Spacer(),
-          Text('共 ${_filteredEntries.length} 项', style: hintStyle),
+          Text(_footerSummary(), style: hintStyle),
         ],
       ),
     );
   }
 
-  Widget _buildItem(BuildContext context, _QuickJumpEntry entry, int index) {
+  Widget _buildLoadMoreItem(BuildContext context, int index) {
+    final colors = FoxyTheme.colorsOf(context);
+    final selected = index == _selectedIndex;
+    const subtitle = '继续查找更多匹配实体';
+
+    return _buildSelectableRow(
+      context: context,
+      index: index,
+      selected: selected,
+      semanticLabel: _loadingMore ? '正在加载更多' : '查询更多',
+      onTap: _loadMoreEntities,
+      child: Row(
+        spacing: FoxyTheme.spacingSm,
+        children: [
+          if (_loadingMore)
+            const FoxyLoadingIndicator(
+              size: FoxyTheme.iconSizeSm,
+              strokeWidth: 2,
+            )
+          else
+            Icon(
+              LucideIcons.chevronsDown,
+              size: FoxyTheme.iconSizeMd,
+              color: selected ? colors.primary : colors.mutedForeground,
+            ),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: FoxyTheme.spacingXs,
+              children: [
+                Text(
+                  _loadingMore ? '正在加载更多…' : '查询更多',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: FoxyTheme.fontSizeBody,
+                    fontWeight: FoxyTheme.fontWeightMedium,
+                    height: FoxyTheme.lineHeightCompact,
+                    color: colors.primary,
+                  ),
+                ),
+                Text(
+                  subtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: FoxyTheme.fontSizeSmall,
+                    height: FoxyTheme.lineHeightCompact,
+                    color: colors.mutedForeground,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildModuleItem(
+    BuildContext context,
+    _QuickJumpModuleEntry entry,
+    int index,
+  ) {
     final colors = FoxyTheme.colorsOf(context);
     final selected = index == _selectedIndex;
     final isCurrent = entry.menu == widget.activeMenu;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: FoxyTheme.spacingSm,
-        vertical: FoxyTheme.spacingXs,
-      ),
-      child: Semantics(
-        button: true,
-        selected: selected,
-        label: entry.title,
-        child: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          onHover: (event) {
-            if (event.delta == Offset.zero) return;
-            if (_lastHoverPosition == event.position) return;
-            _lastHoverPosition = event.position;
-            if (_selectedIndex != index) {
-              setState(() => _selectedIndex = index);
-            }
-          },
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => _selectEntry(entry),
-            child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: FoxyTheme.spacingMd,
-              ),
-              decoration: BoxDecoration(
-                color: selected ? colors.accent : FoxyTheme.transparent,
-                borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
-              ),
-              child: Row(
-                spacing: FoxyTheme.spacingSm,
-                children: [
-                  Icon(
-                    entry.menu.icon,
-                    size: FoxyTheme.iconSizeMd,
-                    color: selected || isCurrent
-                        ? colors.primary
-                        : colors.mutedForeground,
+    return _buildSelectableRow(
+      context: context,
+      index: index,
+      selected: selected,
+      semanticLabel: entry.title,
+      onTap: () => _selectModuleEntry(entry),
+      child: Row(
+        spacing: FoxyTheme.spacingSm,
+        children: [
+          Icon(
+            entry.menu.icon,
+            size: FoxyTheme.iconSizeMd,
+            color: selected || isCurrent
+                ? colors.primary
+                : colors.mutedForeground,
+          ),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: FoxyTheme.spacingXs,
+              children: [
+                Text(
+                  entry.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: FoxyTheme.fontSizeBody,
+                    fontWeight: FoxyTheme.fontWeightMedium,
+                    height: FoxyTheme.lineHeightCompact,
+                    color: colors.foreground,
                   ),
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: FoxyTheme.spacingXs,
-                      children: [
-                        Text(
-                          entry.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: FoxyTheme.fontSizeBody,
-                            fontWeight: FoxyTheme.fontWeightMedium,
-                            height: FoxyTheme.lineHeightCompact,
-                            color: colors.foreground,
-                          ),
-                        ),
-                        if (entry.subtitle.isNotEmpty)
-                          Text(
-                            entry.subtitle,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: FoxyTheme.fontSizeSmall,
-                              height: FoxyTheme.lineHeightCompact,
-                              color: colors.mutedForeground,
-                            ),
-                          ),
-                      ],
+                ),
+                if (entry.subtitle.isNotEmpty)
+                  Text(
+                    entry.subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: FoxyTheme.fontSizeSmall,
+                      height: FoxyTheme.lineHeightCompact,
+                      color: colors.mutedForeground,
                     ),
                   ),
-                  if (entry.category.isNotEmpty)
-                    FoxyBadge.neutral(
-                      entry.category.toUpperCase(),
-                      foregroundColor: colors.mutedForeground,
-                      size: FoxyBadgeSize.compact,
-                    ),
-                  if (isCurrent)
-                    Text(
-                      '当前',
-                      style: TextStyle(
-                        fontSize: FoxyTheme.fontSizeSmall,
-                        fontWeight: FoxyTheme.fontWeightMedium,
-                        color: colors.primary,
-                      ),
-                    ),
-                ],
-              ),
+              ],
             ),
           ),
-        ),
+          if (entry.category.isNotEmpty)
+            FoxyBadge.neutral(
+              entry.category.toUpperCase(),
+              foregroundColor: colors.mutedForeground,
+              size: FoxyBadgeSize.compact,
+            ),
+          if (isCurrent)
+            Text(
+              '当前',
+              style: TextStyle(
+                fontSize: FoxyTheme.fontSizeSmall,
+                fontWeight: FoxyTheme.fontWeightMedium,
+                color: colors.primary,
+              ),
+            ),
+        ],
       ),
     );
   }
 
   Widget _buildSearchHeader(FoxyColorScheme colors) {
+    final placeholder = _entitySearchEnabled
+        ? '搜索模块，或按编号 / 名称查找物品、生物、任务、法术'
+        : '搜索模块名称或英文标识';
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: FoxyTheme.spacingMd,
@@ -282,7 +478,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
               controller: _queryController,
               focusNode: _inputFocusNode,
               autofocus: true,
-              placeholder: const Text('搜索模块名称或英文标识'),
+              placeholder: Text(placeholder),
               decoration: const ShadDecoration(
                 border: ShadBorder.none,
                 focusedBorder: ShadBorder.none,
@@ -296,14 +492,102 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
               onSubmitted: (_) => _confirmSelection(),
             ),
           ),
+          if (_searchingEntities)
+            const FoxyLoadingIndicator(
+              size: FoxyTheme.iconSizeSm,
+              strokeWidth: 2,
+            ),
         ],
       ),
     );
   }
 
+  Widget _buildSelectableRow({
+    required BuildContext context,
+    required int index,
+    required bool selected,
+    required String semanticLabel,
+    required VoidCallback onTap,
+    required Widget child,
+  }) {
+    final colors = FoxyTheme.colorsOf(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: FoxyTheme.spacingSm,
+        vertical: FoxyTheme.spacingXs,
+      ),
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: semanticLabel,
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          onHover: (event) {
+            if (event.delta == Offset.zero) return;
+            if (_lastHoverPosition == event.position) return;
+            _lastHoverPosition = event.position;
+            if (_selectedIndex != index) {
+              setState(() => _selectedIndex = index);
+            }
+          },
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: FoxyTheme.spacingMd,
+              ),
+              decoration: BoxDecoration(
+                color: selected ? colors.accent : FoxyTheme.transparent,
+                borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+              ),
+              child: child,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   void _confirmSelection() {
-    if (_filteredEntries.isEmpty) return;
-    _selectEntry(_filteredEntries[_selectedIndex]);
+    if (_totalItemCount == 0) return;
+    final index = _selectedIndex.clamp(0, _totalItemCount - 1);
+    if (index < _filteredModules.length) {
+      _selectModuleEntry(_filteredModules[index]);
+      return;
+    }
+    final entityIndex = index - _filteredModules.length;
+    if (entityIndex < _entityEntries.length) {
+      _selectEntityEntry(_entityEntries[entityIndex]);
+      return;
+    }
+    unawaited(_loadMoreEntities());
+  }
+
+  String _emptyMessage() {
+    if (!_entitySearchEnabled) return '没有匹配的模块';
+    final trimmed = _queryController.text.trim();
+    if (_entitySearchFailed) return '没有匹配的模块，实体搜索暂不可用';
+    if (trimmed.isNotEmpty &&
+        !GlobalEntitySearchUseCase.shouldSearch(trimmed)) {
+      return '没有匹配的模块，输入编号或至少 ${GlobalEntitySearchUseCase.minAsciiQueryLength} 个字符可搜索实体';
+    }
+    return '没有匹配的模块或实体';
+  }
+
+  String _footerSummary() {
+    if (_searchingEntities) {
+      if (_filteredModules.isNotEmpty) {
+        return '${_filteredModules.length} 个模块 · 搜索实体中…';
+      }
+      return '正在搜索实体…';
+    }
+    final visibleResultCount = _filteredModules.length + _entityEntries.length;
+    final suffix = _canLoadMore ? '+' : '';
+    if (_filteredModules.isNotEmpty && _entityEntries.isNotEmpty) {
+      return '共 $visibleResultCount$suffix 项（${_entityEntries.length}$suffix 个实体）';
+    }
+    return '共 $visibleResultCount$suffix 项';
   }
 
   KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
@@ -333,26 +617,135 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
     return KeyEventResult.ignored;
   }
 
+  Future<void> _loadMoreEntities() async {
+    final searcher = widget.onSearchEntities;
+    if (searcher == null ||
+        _loadingMore ||
+        !_canLoadMore ||
+        _activeEntityQuery.isEmpty) {
+      return;
+    }
+    final targetMenus = _hasMoreMenus.toList();
+    if (targetMenus.isEmpty) return;
+
+    final offsetByMenu = <RouterMenu, int>{};
+    for (final menu in targetMenus) {
+      offsetByMenu[menu] = _entityEntries
+          .where((entry) => entry.menu == menu)
+          .length;
+    }
+    final token = _searchToken;
+    final previousVisibleCount =
+        _filteredModules.length + _entityEntries.length;
+    setState(() => _loadingMore = true);
+    try {
+      final page = await searcher(
+        _activeEntityQuery,
+        types: targetMenus,
+        offsetByMenu: offsetByMenu,
+      );
+      if (!mounted || token != _searchToken) return;
+      final existingKeys = {
+        for (final entry in _entityEntries) (entry.menu, entry.id),
+      };
+      final appended = <QuickJumpEntityEntry>[
+        for (final entry in page.entries)
+          if (existingKeys.add((entry.menu, entry.id))) entry,
+      ];
+      final nextHasMore = {..._hasMoreMenus}
+        ..removeAll(targetMenus)
+        ..addAll(page.hasMoreMenus);
+      setState(() {
+        _entityEntries = [..._entityEntries, ...appended];
+        _hasMoreMenus = nextHasMore;
+        _loadingMore = false;
+        if (appended.isNotEmpty && _selectedIndex >= previousVisibleCount) {
+          _selectedIndex = previousVisibleCount;
+        } else if (_totalItemCount == 0) {
+          _selectedIndex = 0;
+        } else if (_selectedIndex >= _totalItemCount) {
+          _selectedIndex = _totalItemCount - 1;
+        }
+      });
+    } catch (_) {
+      if (!mounted || token != _searchToken) return;
+      setState(() => _loadingMore = false);
+    }
+  }
+
   void _moveSelection(int delta) {
-    if (_filteredEntries.isEmpty) return;
+    if (_totalItemCount == 0) return;
     final nextIndex =
-        (_selectedIndex + delta + _filteredEntries.length) %
-        _filteredEntries.length;
+        (_selectedIndex + delta + _totalItemCount) % _totalItemCount;
     setState(() => _selectedIndex = nextIndex);
     _scrollToIndex(nextIndex);
   }
 
   void _onQueryChanged(String value) {
-    final trimmed = value.trim().toLowerCase();
-    final matches = trimmed.isEmpty
-        ? _allEntries
-        : _filterAndRank(_allEntries, trimmed);
+    final trimmed = value.trim();
+    final lower = trimmed.toLowerCase();
+    final matches = lower.isEmpty
+        ? _allModules
+        : _filterAndRank(_allModules, lower);
+
+    _debounceTimer?.cancel();
+    final token = ++_searchToken;
+    final shouldSearchEntities =
+        _entitySearchEnabled && GlobalEntitySearchUseCase.shouldSearch(trimmed);
+
     setState(() {
-      _filteredEntries = matches;
+      _filteredModules = matches;
+      _entityEntries = const [];
+      _hasMoreMenus = const {};
+      _activeEntityQuery = shouldSearchEntities ? trimmed : '';
+      _searchingEntities = shouldSearchEntities;
+      _loadingMore = false;
+      _entitySearchFailed = false;
       _selectedIndex = 0;
     });
+
     if (_scrollController.hasClients) {
       _scrollController.jumpTo(0);
+    }
+
+    if (!shouldSearchEntities) return;
+
+    if (widget.entitySearchDebounce == Duration.zero) {
+      unawaited(_runEntitySearch(trimmed, token));
+    } else {
+      _debounceTimer = Timer(widget.entitySearchDebounce, () {
+        unawaited(_runEntitySearch(trimmed, token));
+      });
+    }
+  }
+
+  Future<void> _runEntitySearch(String query, int token) async {
+    final searcher = widget.onSearchEntities;
+    if (searcher == null) return;
+    try {
+      final page = await searcher(query, offsetByMenu: const {});
+      if (!mounted || token != _searchToken) return;
+      setState(() {
+        _entityEntries = page.entries;
+        _hasMoreMenus = page.hasMoreMenus;
+        _searchingEntities = false;
+        _loadingMore = false;
+        _entitySearchFailed = false;
+        if (_totalItemCount == 0) {
+          _selectedIndex = 0;
+        } else if (_selectedIndex >= _totalItemCount) {
+          _selectedIndex = _totalItemCount - 1;
+        }
+      });
+    } catch (_) {
+      if (!mounted || token != _searchToken) return;
+      setState(() {
+        _entityEntries = const [];
+        _hasMoreMenus = const {};
+        _searchingEntities = false;
+        _loadingMore = false;
+        _entitySearchFailed = true;
+      });
     }
   }
 
@@ -377,14 +770,23 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
     }
   }
 
-  void _selectEntry(_QuickJumpEntry entry) {
+  void _selectEntityEntry(QuickJumpEntityEntry entry) {
+    if (_submitted || !mounted) return;
+    _submitted = true;
+    Navigator.of(context).pop();
+    widget.onSelectEntity?.call(entry);
+  }
+
+  void _selectModuleEntry(_QuickJumpModuleEntry entry) {
     if (_submitted || !mounted) return;
     _submitted = true;
     Navigator.of(context).pop();
     widget.onSelect(entry.menu, parentMenu: entry.parentMenu);
   }
 
-  static List<_QuickJumpEntry> _buildEntries(List<FeatureEntity> features) {
+  static List<_QuickJumpModuleEntry> _buildModuleEntries(
+    List<FeatureEntity> features,
+  ) {
     final fixedMenus = RouterMenu.sidebarMenus(const []).toSet();
     final featureByMenu = {
       for (final feature in features) feature.routerMenu: feature,
@@ -398,7 +800,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
           ? featureName
           : menu.title;
       final subtitle = feature?.description ?? '';
-      return _QuickJumpEntry(
+      return _QuickJumpModuleEntry(
         menu: menu,
         title: title,
         subtitle: subtitle,
@@ -408,8 +810,8 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
     }).toList();
   }
 
-  static List<_QuickJumpEntry> _filterAndRank(
-    List<_QuickJumpEntry> entries,
+  static List<_QuickJumpModuleEntry> _filterAndRank(
+    List<_QuickJumpModuleEntry> entries,
     String query,
   ) {
     final tokens = query.split(RegExp(r'\s+')).where((t) => t.isNotEmpty);
@@ -421,7 +823,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
   }
 }
 
-final class _QuickJumpEntry {
+final class _QuickJumpModuleEntry {
   final RouterMenu menu;
   final String title;
   final String subtitle;
@@ -438,7 +840,7 @@ final class _QuickJumpEntry {
     category.toLowerCase(),
   ].join(' ');
 
-  _QuickJumpEntry({
+  _QuickJumpModuleEntry({
     required this.menu,
     required this.title,
     required this.subtitle,

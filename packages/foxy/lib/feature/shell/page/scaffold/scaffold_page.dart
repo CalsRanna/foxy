@@ -24,6 +24,7 @@ import 'package:foxy/feature/shell/page/scaffold/dbc_reminder_dialog.dart';
 import 'package:foxy/feature/shell/page/scaffold/quick_jump_dialog.dart';
 import 'package:foxy/feature/shell/page/scaffold/server_dir_reminder_dialog.dart';
 import 'package:foxy/feature/shell/page/scaffold/setup_wizard_dialog.dart';
+import 'package:foxy/feature/shell/use_case/global_entity_search_use_case.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/common/window_button.dart';
@@ -148,6 +149,18 @@ class _ScaffoldPageState extends State<ScaffoldPage>
   static const _indicatorBarWidth = 3.0;
   static const _indicatorBarHeight = 18.0;
 
+  static const _menuToEntityType = <RouterMenu, String>{
+    RouterMenu.itemTemplate: 'item',
+    RouterMenu.creatureTemplate: 'creature',
+    RouterMenu.questTemplate: 'quest',
+    RouterMenu.spell: 'spell',
+  };
+  static const _entityTypeToMenu = <String, RouterMenu>{
+    'item': RouterMenu.itemTemplate,
+    'creature': RouterMenu.creatureTemplate,
+    'quest': RouterMenu.questTemplate,
+    'spell': RouterMenu.spell,
+  };
   final featureState = GetIt.instance.get<FeatureStateViewModel>();
   final setupViewModel = GetIt.instance.get<SetupStatusViewModel>();
   final routerFacade = GetIt.instance.get<RouterFacade>();
@@ -172,7 +185,9 @@ class _ScaffoldPageState extends State<ScaffoldPage>
   bool _sidebarMeasureScheduled = false;
   bool _sidebarMeasureSyncOnly = false;
   var _localSidebarExpanded = false;
+
   var _sidebarAnimating = false;
+
   Future<bool> Function()? _previousConfirmLeave;
 
   bool get _sidebarExpanded =>
@@ -909,6 +924,57 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     });
   }
 
+  Future<QuickJumpEntitySearchPage> _searchQuickJumpEntities(
+    String query, {
+    List<RouterMenu>? types,
+    Map<RouterMenu, int> offsetByMenu = const {},
+  }) async {
+    final searchUseCase = GetIt.instance.get<GlobalEntitySearchUseCase>();
+    final resolver = GetIt.instance.get<RouteResolver>();
+    final entityTypes = types == null
+        ? GlobalEntitySearchUseCase.searchableTypes
+        : [for (final menu in types) ?_menuToEntityType[menu]];
+    final offsetByType = <String, int>{
+      for (final entry in offsetByMenu.entries)
+        ?_menuToEntityType[entry.key]: entry.value,
+    };
+    final page = await searchUseCase.searchPage(
+      query,
+      types: entityTypes,
+      offsetByType: offsetByType,
+    );
+    final entries = <QuickJumpEntityEntry>[];
+    for (final match in page.matches) {
+      final resolved = resolver.resolveById(match.table, match.id);
+      if (resolved == null) continue;
+      final subtitleParts = <String>[
+        '#${match.id}',
+        if (match.subtext case final subtext? when subtext.isNotEmpty) subtext,
+        if (match.localizedName != null &&
+            match.name.isNotEmpty &&
+            match.name != match.localizedName)
+          match.name,
+      ];
+      entries.add(
+        QuickJumpEntityEntry(
+          id: match.id,
+          menu: resolved.menu,
+          route: resolved.route,
+          typeLabel: resolved.menu.title,
+          title: match.displayName,
+          subtitle: subtitleParts.join(' · '),
+        ),
+      );
+    }
+    final hasMoreMenus = <RouterMenu>{
+      for (final type in page.hasMoreTypes) ?_entityTypeToMenu[type],
+    };
+    return QuickJumpEntitySearchPage(
+      entries: entries,
+      hasMoreMenus: hasMoreMenus,
+    );
+  }
+
   void _showCombinedExportDialog() {
     if (ModalRoute.of(context)?.isCurrent != true) return;
     final combinedVm = GetIt.instance.get<CombinedExportWorkflowViewModel>();
@@ -934,6 +1000,9 @@ class _ScaffoldPageState extends State<ScaffoldPage>
 
   void _showQuickJumpDialog() {
     if (ModalRoute.of(context)?.isCurrent != true) return;
+    final hasEntitySearch =
+        GetIt.instance.isRegistered<GlobalEntitySearchUseCase>() &&
+        GetIt.instance.isRegistered<RouteResolver>();
     DialogUtil.show<void>(
       context: context,
       builder: (_) => QuickJumpDialog(
@@ -942,6 +1011,12 @@ class _ScaffoldPageState extends State<ScaffoldPage>
         onSelect: (menu, {parentMenu}) {
           routerFacade.navigateToMenu(menu, parentMenu: parentMenu);
         },
+        onSearchEntities: hasEntitySearch ? _searchQuickJumpEntities : null,
+        onSelectEntity: hasEntitySearch
+            ? (entry) {
+                routerFacade.pushDetail(route: entry.route, menu: entry.menu);
+              }
+            : null,
       ),
     );
   }

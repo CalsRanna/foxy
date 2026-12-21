@@ -34,6 +34,7 @@ import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dar
 import 'package:foxy/feature/shell/repository/setting_repository.dart';
 import 'package:foxy/feature/shell/repository/version_repository.dart';
 import 'package:foxy/feature/shell/use_case/bootstrap_application_use_case.dart';
+import 'package:foxy/feature/shell/use_case/global_entity_search_use_case.dart';
 import 'package:foxy/feature/shell/view_model/bootstrap_workflow_view_model.dart';
 import 'package:foxy/feature/shell/view_model/dashboard_read_view_model.dart';
 import 'package:foxy/feature/shell/view_model/more_read_view_model.dart';
@@ -98,6 +99,11 @@ abstract final class FeatureDi {
         featureRepository: getIt.get<FeatureRepository>(),
         settingRepository: getIt.get<SettingRepository>(),
         versionRepository: getIt.get<VersionRepository>(),
+      ),
+    );
+    getIt.registerLazySingleton(
+      () => GlobalEntitySearchUseCase(
+        dataSource: getIt.get<AgentReadOnlyDataSource>(),
       ),
     );
     getIt.registerLazySingleton(

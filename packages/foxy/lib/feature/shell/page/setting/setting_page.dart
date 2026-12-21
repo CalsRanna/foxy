@@ -23,6 +23,7 @@ import 'package:foxy/feature/shell/page/component/update_dialog.dart';
 import 'package:foxy/feature/shell/page/setting/font_family_picker_dialog.dart';
 import 'package:foxy/feature/shell/page/setting/setting_section_card.dart';
 import 'package:foxy/feature/shell/page/setting/setting_theme_controls.dart';
+import 'package:foxy/feature/shell/use_case/global_entity_search_use_case.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/platform/system_font.dart';
@@ -545,6 +546,9 @@ class _SettingPageState extends State<SettingPage> {
       }
       await Database.instance.close();
       await getIt.resetLazySingleton<IntegrityCheckViewModel>();
+      if (getIt.checkLazySingletonInstanceExists<GlobalEntitySearchUseCase>()) {
+        getIt.get<GlobalEntitySearchUseCase>().resetCache();
+      }
       stateViewModel.dispose();
       if (GetIt.instance.isRegistered<FeatureStateViewModel>()) {
         GetIt.instance.get<FeatureStateViewModel>().dispose();
