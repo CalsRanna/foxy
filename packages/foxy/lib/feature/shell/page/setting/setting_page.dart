@@ -546,7 +546,8 @@ class _SettingPageState extends State<SettingPage> {
       }
       await Database.instance.close();
       await getIt.resetLazySingleton<IntegrityCheckViewModel>();
-      if (getIt.checkLazySingletonInstanceExists<GlobalEntitySearchUseCase>()) {
+      if (getIt.isRegistered<GlobalEntitySearchUseCase>() &&
+          getIt.checkLazySingletonInstanceExists<GlobalEntitySearchUseCase>()) {
         getIt.get<GlobalEntitySearchUseCase>().resetCache();
       }
       stateViewModel.dispose();

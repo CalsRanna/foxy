@@ -35,10 +35,6 @@ class IntegrityCheckViewModel with FieldControllerMixin {
   var _initialLoadAttempted = false;
   var _pageRequestId = 0;
 
-  late final skippedDbcTables = computed(
-    () => report.value?.skippedDbcTables ?? const <IntegritySkippedDbc>[],
-  );
-
   late final totalPages = computed(() {
     final total = filteredCount.value;
     if (total <= 0) return 1;
