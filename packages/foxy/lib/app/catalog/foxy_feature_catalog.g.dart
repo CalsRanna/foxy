@@ -543,7 +543,7 @@ abstract final class FoxyFeatureCatalog {
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: '技能排行',
+          label: '法术等阶',
           table: 'spell_ranks',
           kind: FoxyFeatureTabKind.table,
         ),

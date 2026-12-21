@@ -118,10 +118,15 @@ class SetupStatusViewModel {
       clientDirError.value = '在客户端目录中未找到 MPQ 归档(如 Data/zhCN),请确认选择的是客户端根目录';
       return false;
     }
-    await _configUtil.update({'client_dir': path.trim(), 'mpq_dir': mpq});
+    await _configUtil.update({
+      'client_dir': path.trim(),
+      'mpq_dir': mpq,
+      if (clientSetupSkipped.value) 'client_setup_skipped': false,
+    });
     clientDir.value = path.trim();
     clientDirExists.value = true;
     mpqDir.value = mpq;
+    clientSetupSkipped.value = false;
     return true;
   }
 

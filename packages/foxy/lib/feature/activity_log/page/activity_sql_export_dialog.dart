@@ -33,11 +33,12 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final hasSql =
-        _result != null && !_result!.isEmpty && _result!.skippedCount == 0;
+    final hasSql = _result != null && !_result!.isEmpty;
 
     return FoxyDialog(
       title: '导出 SQL',
+      scrollable: false,
+      dismissible: !_saving,
       actions: [
         ShadButton.outline(
           enabled: hasSql && !_generating && !_saving,
@@ -60,7 +61,10 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: FoxyTheme.spacingLg,
-        children: [_buildOptionBar(), _buildPreviewPanel(context)],
+        children: [
+          _buildOptionBar(),
+          Flexible(child: _buildPreviewPanel(context)),
+        ],
       ),
     );
   }
@@ -68,10 +72,11 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
   @override
   void initState() {
     super.initState();
-    _regenerateSql();
+    _regenerateSql(initial: true);
   }
 
   Widget _buildOptionBar() {
+    final enabled = !_saving && !_generating;
     return Wrap(
       spacing: FoxyTheme.spacingLg,
       runSpacing: FoxyTheme.spacingSm,
@@ -79,6 +84,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
       children: [
         ShadCheckbox(
           value: _excludeDbc,
+          enabled: enabled,
           onChanged: (value) {
             setState(() => _excludeDbc = value);
             _regenerateSql();
@@ -87,6 +93,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
         ),
         ShadCheckbox(
           value: _idempotent,
+          enabled: enabled,
           onChanged: (value) {
             setState(() => _idempotent = value);
             _regenerateSql();
@@ -98,13 +105,28 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
   }
 
   Widget _buildPreviewPanel(BuildContext context) {
-    final sql = _result?.sql ?? '';
+    final result = _result;
+    final sql = result?.sql ?? '';
     return FoxyDialog.panel(
       context,
       readOnly: true,
       height: DialogContentHeight.large,
       child: _generating
           ? const Center(child: FoxyLoadingIndicator())
+          : result == null || result.isEmpty
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(FoxyTheme.spacingLg),
+                child: FoxyDialog.hint(
+                  context,
+                  result == null
+                      ? 'SQL 生成失败，请关闭后重试。'
+                      : _excludeDbc
+                      ? '当前条件下没有可导出的世界库 SQL 语句。'
+                      : '当前记录没有可导出的 SQL 语句。',
+                ),
+              ),
+            )
           : SelectionArea(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(FoxyTheme.spacingLg),
@@ -128,12 +150,17 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
     DialogUtil.instance.success('已复制 SQL 到剪贴板');
   }
 
-  Future<void> _regenerateSql() async {
+  Future<void> _regenerateSql({bool initial = false}) async {
     final token = ++_generationToken;
-    setState(() {
+    if (initial) {
       _generating = true;
       _result = null;
-    });
+    } else {
+      setState(() {
+        _generating = true;
+        _result = null;
+      });
+    }
     try {
       final useCase = GetIt.instance.get<ExportActivitySqlUseCase>();
       final result = await useCase.execute(
@@ -158,21 +185,20 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
   Future<void> _saveSqlFile() async {
     final sql = _result?.sql;
     if (sql == null || sql.isEmpty || _saving) return;
-    final now = DateTime.now();
-    String pad(int n) => n.toString().padLeft(2, '0');
-    final suggestedName =
-        'foxy_patch_${now.year}${pad(now.month)}${pad(now.day)}_'
-        '${pad(now.hour)}${pad(now.minute)}.sql';
-    final location = await getSaveLocation(
-      suggestedName: suggestedName,
-      acceptedTypeGroups: const [
-        XTypeGroup(label: 'SQL 脚本', extensions: ['sql']),
-      ],
-    );
-    if (location == null) return;
-
     setState(() => _saving = true);
     try {
+      final now = DateTime.now();
+      String pad(int n) => n.toString().padLeft(2, '0');
+      final suggestedName =
+          'foxy_patch_${now.year}${pad(now.month)}${pad(now.day)}_'
+          '${pad(now.hour)}${pad(now.minute)}.sql';
+      final location = await getSaveLocation(
+        suggestedName: suggestedName,
+        acceptedTypeGroups: const [
+          XTypeGroup(label: 'SQL 脚本', extensions: ['sql']),
+        ],
+      );
+      if (location == null) return;
       final targetPath = location.path.toLowerCase().endsWith('.sql')
           ? location.path
           : '${location.path}.sql';

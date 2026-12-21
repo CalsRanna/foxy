@@ -51,11 +51,19 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
             FoxyTableColumn.flex(
               label: '物品/行标识',
               cell: (context, item) {
+                if (item.reference > 0) {
+                  return Text(
+                    '(R) 关联掉落 #${item.reference}',
+                    style: TextStyle(
+                      color: FoxyTheme.colorsOf(context).mutedForeground,
+                    ),
+                  );
+                }
                 final color = FoxyTheme.itemQualityColorOf(
                   context,
                   item.itemQuality,
                 );
-                if (item.reference != 0 || item.displayName.isEmpty) {
+                if (item.displayName.isEmpty) {
                   return Text(
                     item.item.toString(),
                     style: TextStyle(color: color),
@@ -75,9 +83,9 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
                   Text(item.reference > 0 ? item.reference.toString() : '-'),
             ),
             FoxyTableColumn.fixed(
-              label: '掉率(%)',
+              label: '几率',
               width: 120,
-              cell: (_, item) => Text(item.chance.toString()),
+              cell: (_, item) => Text('${item.chance.toStringAsFixed(2)}%'),
             ),
             FoxyTableColumn.fixed(
               label: '组 ID',
@@ -87,7 +95,7 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
             FoxyTableColumn.fixed(
               label: '数量范围',
               width: 120,
-              cell: (_, item) => Text('${item.minCount} ~ ${item.maxCount}'),
+              cell: (_, item) => Text('${item.minCount} - ${item.maxCount}'),
             ),
           ],
           onRowDoubleTap: (item) => _openDetail(key: item.key),

@@ -115,7 +115,9 @@ class _FishingLootTemplateListPageState
           FoxyTableColumn.fixed(
             label: '关联',
             width: 120,
-            cell: (_, template) => Text(template.reference.toString()),
+            cell: (_, template) => Text(
+              template.reference > 0 ? template.reference.toString() : '-',
+            ),
           ),
           FoxyTableColumn.fixed(
             label: '几率',

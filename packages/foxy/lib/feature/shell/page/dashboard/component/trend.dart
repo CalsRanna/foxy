@@ -9,12 +9,26 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 class Trend extends StatelessWidget {
   final List<ActivityLogEntity> activities;
+  final bool loading;
 
-  const Trend({super.key, required this.activities});
+  const Trend({super.key, required this.activities, this.loading = false});
 
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
+
+    if (loading && activities.isEmpty) {
+      return const DashboardCard(
+        title: Text('动态'),
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: FoxyTheme.spacingLg,
+            vertical: FoxyTheme.spacing2xl,
+          ),
+          child: Center(child: FoxyLoadingIndicator()),
+        ),
+      );
+    }
 
     if (activities.isEmpty) {
       return DashboardCard(
@@ -46,6 +60,7 @@ class Trend extends StatelessWidget {
                 ),
                 Text(
                   '编辑、复制或删除数据后的变更记录将显示在这里',
+                  textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: FoxyTheme.fontSizeSmall,
                     color: colors.mutedForeground.withValues(

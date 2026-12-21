@@ -24,7 +24,7 @@ class QuickJumpDialog extends StatefulWidget {
 }
 
 class _QuickJumpDialogState extends State<QuickJumpDialog> {
-  static const _itemExtent = 52.0;
+  static const _itemExtent = 56.0;
   static const _listVerticalPadding = FoxyTheme.spacingSm;
 
   final _queryController = TextEditingController();
@@ -54,6 +54,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
         // ignore: foxy_lint/no_bare_shad_dialog
         child: ShadDialog(
           alignment: Alignment.topCenter,
+          scrollable: false,
           constraints: DialogUtil.constraints(context),
           padding: EdgeInsets.zero,
           gap: 0,
@@ -65,36 +66,41 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
             children: [
               _buildSearchHeader(colors),
               const Divider(height: 1),
-              ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxHeight: DialogContentHeight.large,
-                ),
-                child: _filteredEntries.isEmpty
-                    ? Padding(
-                        padding: const EdgeInsets.symmetric(
-                          vertical: FoxyTheme.spacing2xl,
-                        ),
-                        child: Center(
-                          child: Text(
-                            '没有匹配的模块',
-                            style: TextStyle(
-                              fontSize: FoxyTheme.fontSizeBody,
-                              color: colors.mutedForeground,
+              Flexible(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxHeight: DialogContentHeight.large,
+                  ),
+                  child: _filteredEntries.isEmpty
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: FoxyTheme.spacing2xl,
+                          ),
+                          child: Center(
+                            child: Text(
+                              '没有匹配的模块',
+                              style: TextStyle(
+                                fontSize: FoxyTheme.fontSizeBody,
+                                color: colors.mutedForeground,
+                              ),
                             ),
                           ),
+                        )
+                      : ListView.builder(
+                          controller: _scrollController,
+                          shrinkWrap: true,
+                          padding: const EdgeInsets.symmetric(
+                            vertical: _listVerticalPadding,
+                          ),
+                          itemExtent: _itemExtent,
+                          itemCount: _filteredEntries.length,
+                          itemBuilder: (context, index) => _buildItem(
+                            context,
+                            _filteredEntries[index],
+                            index,
+                          ),
                         ),
-                      )
-                    : ListView.builder(
-                        controller: _scrollController,
-                        shrinkWrap: true,
-                        padding: const EdgeInsets.symmetric(
-                          vertical: _listVerticalPadding,
-                        ),
-                        itemExtent: _itemExtent,
-                        itemCount: _filteredEntries.length,
-                        itemBuilder: (context, index) =>
-                            _buildItem(context, _filteredEntries[index], index),
-                      ),
+                ),
               ),
               const Divider(height: 1),
               _buildFooter(colors),
@@ -126,9 +132,30 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
       child: Row(
         spacing: FoxyTheme.spacingLg,
         children: [
-          Text('↑↓ 选择', style: hintStyle),
-          Text('↵ 跳转', style: hintStyle),
-          Text('Esc 关闭', style: hintStyle),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: FoxyTheme.spacingXs,
+            children: [
+              const FoxyKbd('↑↓'),
+              Text('选择', style: hintStyle),
+            ],
+          ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: FoxyTheme.spacingXs,
+            children: [
+              const FoxyKbd('↵'),
+              Text('跳转', style: hintStyle),
+            ],
+          ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: FoxyTheme.spacingXs,
+            children: [
+              const FoxyKbd('Esc'),
+              Text('关闭', style: hintStyle),
+            ],
+          ),
           const Spacer(),
           Text('共 ${_filteredEntries.length} 项', style: hintStyle),
         ],
@@ -146,81 +173,89 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
         horizontal: FoxyTheme.spacingSm,
         vertical: FoxyTheme.spacingXs,
       ),
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        onHover: (event) {
-          if (_lastHoverPosition == event.position) return;
-          _lastHoverPosition = event.position;
-          if (_selectedIndex != index) {
-            setState(() => _selectedIndex = index);
-          }
-        },
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => _selectEntry(entry),
-          child: Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: FoxyTheme.spacingMd,
-            ),
-            decoration: BoxDecoration(
-              color: selected ? colors.accent : FoxyTheme.transparent,
-              borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
-            ),
-            child: Row(
-              spacing: FoxyTheme.spacingSm,
-              children: [
-                Icon(
-                  entry.menu.icon,
-                  size: FoxyTheme.iconSizeMd,
-                  color: selected || isCurrent
-                      ? colors.primary
-                      : colors.mutedForeground,
-                ),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: FoxyTheme.spacingXs,
-                    children: [
-                      Text(
-                        entry.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: FoxyTheme.fontSizeBody,
-                          fontWeight: FoxyTheme.fontWeightMedium,
-                          color: colors.foreground,
-                        ),
-                      ),
-                      if (entry.subtitle.isNotEmpty)
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: entry.title,
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          onHover: (event) {
+            if (event.delta == Offset.zero) return;
+            if (_lastHoverPosition == event.position) return;
+            _lastHoverPosition = event.position;
+            if (_selectedIndex != index) {
+              setState(() => _selectedIndex = index);
+            }
+          },
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _selectEntry(entry),
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: FoxyTheme.spacingMd,
+              ),
+              decoration: BoxDecoration(
+                color: selected ? colors.accent : FoxyTheme.transparent,
+                borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+              ),
+              child: Row(
+                spacing: FoxyTheme.spacingSm,
+                children: [
+                  Icon(
+                    entry.menu.icon,
+                    size: FoxyTheme.iconSizeMd,
+                    color: selected || isCurrent
+                        ? colors.primary
+                        : colors.mutedForeground,
+                  ),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: FoxyTheme.spacingXs,
+                      children: [
                         Text(
-                          entry.subtitle,
+                          entry.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: FoxyTheme.fontSizeSmall,
-                            color: colors.mutedForeground,
+                            fontSize: FoxyTheme.fontSizeBody,
+                            fontWeight: FoxyTheme.fontWeightMedium,
+                            height: FoxyTheme.lineHeightCompact,
+                            color: colors.foreground,
                           ),
                         ),
-                    ],
-                  ),
-                ),
-                if (entry.category.isNotEmpty)
-                  FoxyBadge.neutral(
-                    entry.category.toUpperCase(),
-                    foregroundColor: colors.mutedForeground,
-                    size: FoxyBadgeSize.compact,
-                  ),
-                if (isCurrent)
-                  Text(
-                    '当前',
-                    style: TextStyle(
-                      fontSize: FoxyTheme.fontSizeSmall,
-                      fontWeight: FoxyTheme.fontWeightMedium,
-                      color: colors.primary,
+                        if (entry.subtitle.isNotEmpty)
+                          Text(
+                            entry.subtitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: FoxyTheme.fontSizeSmall,
+                              height: FoxyTheme.lineHeightCompact,
+                              color: colors.mutedForeground,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-              ],
+                  if (entry.category.isNotEmpty)
+                    FoxyBadge.neutral(
+                      entry.category.toUpperCase(),
+                      foregroundColor: colors.mutedForeground,
+                      size: FoxyBadgeSize.compact,
+                    ),
+                  if (isCurrent)
+                    Text(
+                      '当前',
+                      style: TextStyle(
+                        fontSize: FoxyTheme.fontSizeSmall,
+                        fontWeight: FoxyTheme.fontWeightMedium,
+                        color: colors.primary,
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ),

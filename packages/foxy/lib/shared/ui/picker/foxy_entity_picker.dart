@@ -228,6 +228,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
           .map(
             (entry) => FoxyDialog.filterInput(
               controller: entry.$2,
+              autofocus: entry.$1 == 0,
               placeholder: widget.delegate.filters[entry.$1].placeholder,
               onSubmitted: _doSearch,
             ),
@@ -348,6 +349,8 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
 }
 
 class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
+  var _dialogOpen = false;
+
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
@@ -357,6 +360,7 @@ class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
       trailing: FoxyIconButton.ghost(
         icon: LucideIcons.search,
         size: FoxyIconButtonSize.xs,
+        tooltip: '搜索选择',
         foregroundColor: colors.mutedForeground,
         onPressed: _openDialog,
       ),
@@ -364,6 +368,7 @@ class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
   }
 
   Future<void> _openDialog() async {
+    if (_dialogOpen) return;
     // The input accepts free text; invalid text makes collect() throw
     // FormatException. Catch it and prompt the user instead of letting the
     // search button silently fail.
@@ -376,15 +381,21 @@ class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
       return;
     }
     if (!mounted) return;
-    final result = await DialogUtil.show<int>(
-      context: context,
-      builder: (context) => _EntityPickerDialog<T>(
-        delegate: widget.delegate,
-        initialValue: currentId,
-      ),
-    );
-    if (result != null) {
-      widget.controller.init(result);
+    _dialogOpen = true;
+    try {
+      final result = await DialogUtil.show<int>(
+        context: context,
+        builder: (context) => _EntityPickerDialog<T>(
+          delegate: widget.delegate,
+          initialValue: currentId,
+        ),
+      );
+      if (!mounted) return;
+      if (result != null) {
+        widget.controller.init(result);
+      }
+    } finally {
+      _dialogOpen = false;
     }
   }
 }

@@ -182,8 +182,16 @@ class SharedLootTemplateDetailView extends StatelessWidget {
       FoxyTableColumn.flex(
         label: '物品/行标识',
         cell: (context, row) {
+          if (row.reference > 0) {
+            return Text(
+              '(R) 关联掉落 #${row.reference}',
+              style: TextStyle(
+                color: FoxyTheme.colorsOf(context).mutedForeground,
+              ),
+            );
+          }
           final color = FoxyTheme.itemQualityColorOf(context, row.itemQuality);
-          if (row.reference != 0 || row.displayName.isEmpty) {
+          if (row.displayName.isEmpty) {
             return Text(row.item.toString(), style: TextStyle(color: color));
           }
           return FoxyIconText(
@@ -200,9 +208,9 @@ class SharedLootTemplateDetailView extends StatelessWidget {
             Text(row.reference > 0 ? row.reference.toString() : '-'),
       ),
       FoxyTableColumn.fixed(
-        label: '掉率(%)',
+        label: '几率',
         width: 120,
-        cell: (_, row) => Text(row.chance.toString()),
+        cell: (_, row) => Text('${row.chance.toStringAsFixed(2)}%'),
       ),
       FoxyTableColumn.fixed(
         label: '组 ID',
@@ -212,7 +220,7 @@ class SharedLootTemplateDetailView extends StatelessWidget {
       FoxyTableColumn.fixed(
         label: '数量范围',
         width: 120,
-        cell: (_, row) => Text('${row.minCount} ~ ${row.maxCount}'),
+        cell: (_, row) => Text('${row.minCount} - ${row.maxCount}'),
       ),
     ];
   }

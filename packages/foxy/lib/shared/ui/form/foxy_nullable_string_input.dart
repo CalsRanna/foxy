@@ -31,11 +31,14 @@ class FoxyNullableStringInput extends StatelessWidget {
             child: ShadInput(
               controller: controller.controller,
               placeholder: Text(placeholder ?? ''),
-              readOnly: isNull,
+              enabled: !isNull,
             ),
           ),
-          ShadCheckbox(value: isNull, onChanged: controller.setNull),
-          const Text('NULL'),
+          ShadCheckbox(
+            value: isNull,
+            onChanged: controller.setNull,
+            label: const Text('NULL'),
+          ),
         ],
       ),
     );

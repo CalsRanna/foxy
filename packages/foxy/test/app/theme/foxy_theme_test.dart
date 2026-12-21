@@ -368,18 +368,42 @@ void main() {
             reason:
                 '${preset.name} $brightness mutedForeground/background contrast',
           );
-          if (preset != FoxyThemePreset.foxy) {
-            expect(
-              contrastRatio(colors.primaryForeground, colors.primary),
-              greaterThanOrEqualTo(4.5),
-              reason: '${preset.name} $brightness primary button text contrast',
-            );
-            expect(
-              contrastRatio(colors.primary, colors.card),
-              greaterThanOrEqualTo(3.0),
-              reason: '${preset.name} $brightness primary on card contrast',
-            );
-          }
+          expect(
+            contrastRatio(colors.primaryForeground, colors.primary),
+            greaterThanOrEqualTo(4.5),
+            reason: '${preset.name} $brightness primary button text contrast',
+          );
+          expect(
+            contrastRatio(colors.primary, colors.card),
+            greaterThanOrEqualTo(4.5),
+            reason: '${preset.name} $brightness primary on card contrast',
+          );
+          expect(
+            contrastRatio(colors.destructiveForeground, colors.destructive),
+            greaterThanOrEqualTo(4.5),
+            reason:
+                '${preset.name} $brightness destructive button text contrast',
+          );
+          expect(
+            contrastRatio(colors.destructive, colors.card),
+            greaterThanOrEqualTo(4.5),
+            reason: '${preset.name} $brightness destructive on card contrast',
+          );
+          expect(
+            contrastRatio(colors.warningAccent, colors.card),
+            greaterThanOrEqualTo(4.5),
+            reason: '${preset.name} $brightness warningAccent on card contrast',
+          );
+          expect(
+            contrastRatio(colors.successAccent, colors.card),
+            greaterThanOrEqualTo(4.5),
+            reason: '${preset.name} $brightness successAccent on card contrast',
+          );
+          expect(
+            contrastRatio(colors.infoAccent, colors.card),
+            greaterThanOrEqualTo(4.5),
+            reason: '${preset.name} $brightness infoAccent on card contrast',
+          );
         }
         expect(secondaryAccents.length, FoxyThemePreset.values.length);
       }

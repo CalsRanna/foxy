@@ -33,6 +33,8 @@ class FoxySignedEntityPicker extends StatefulWidget {
 }
 
 class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
+  var _dialogOpen = false;
+
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
@@ -42,6 +44,7 @@ class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
       trailing: FoxyIconButton.ghost(
         icon: LucideIcons.search,
         size: FoxyIconButtonSize.xs,
+        tooltip: '搜索选择',
         foregroundColor: colors.mutedForeground,
         onPressed: _openDialog,
       ),
@@ -49,6 +52,7 @@ class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
   }
 
   Future<void> _openDialog() async {
+    if (_dialogOpen) return;
     // The input accepts free text; invalid text makes collect() throw
     // FormatException. Catch it and prompt the user instead of letting the
     // search button silently fail.
@@ -61,16 +65,22 @@ class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
       return;
     }
     if (!mounted) return;
-    final result = await DialogUtil.show<int>(
-      context: context,
-      builder: (context) => _SignedEntityDialog(
-        positiveSource: widget.positiveSource,
-        negativeSource: widget.negativeSource,
-        initialValue: currentValue,
-      ),
-    );
-    if (result != null) {
-      widget.controller.init(result);
+    _dialogOpen = true;
+    try {
+      final result = await DialogUtil.show<int>(
+        context: context,
+        builder: (context) => _SignedEntityDialog(
+          positiveSource: widget.positiveSource,
+          negativeSource: widget.negativeSource,
+          initialValue: currentValue,
+        ),
+      );
+      if (!mounted) return;
+      if (result != null) {
+        widget.controller.init(result);
+      }
+    } finally {
+      _dialogOpen = false;
     }
   }
 }
@@ -186,6 +196,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
       fields: [
         FoxyDialog.filterInput(
           controller: _idController,
+          autofocus: true,
           placeholder: '编号',
           onSubmitted: _doSearch,
         ),

@@ -51,7 +51,7 @@ class ConditionView extends StatelessWidget {
               spacing: FoxyTheme.spacingLg,
               children: [
                 FoxyFormSection(
-                  title: '来源信息',
+                  title: '基本信息',
                   children: [
                     _row(
                       FoxyFormItem(

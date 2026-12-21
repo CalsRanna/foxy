@@ -52,7 +52,7 @@ class _SpellDetailPageState extends State<SpellDetailPage> {
           Text('触发配置'),
           Text('区域技能'),
           Text('链接技能'),
-          Text('技能排行'),
+          Text('法术等阶'),
           Text('技能掉落'),
         ];
         return FoxyDetailPageLayout(

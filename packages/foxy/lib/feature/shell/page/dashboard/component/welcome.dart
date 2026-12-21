@@ -7,10 +7,12 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 class Welcome extends StatelessWidget {
   final int activityLogCount;
   final int featureCount;
+  final bool loading;
   const Welcome({
     super.key,
     required this.activityLogCount,
     required this.featureCount,
+    this.loading = false,
   });
 
   @override
@@ -59,9 +61,9 @@ class Welcome extends StatelessWidget {
         children: [
           const FoxyLogo(size: 38),
           Expanded(child: support),
-          _StatBlock(label: '模块数', value: '$featureCount'),
+          _StatBlock(label: '模块数', value: loading ? '—' : '$featureCount'),
           const SizedBox(height: 32, child: VerticalDivider(width: 1)),
-          _StatBlock(label: '使用次数', value: '$activityLogCount'),
+          _StatBlock(label: '使用次数', value: loading ? '—' : '$activityLogCount'),
         ],
       ),
     );

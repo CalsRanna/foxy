@@ -109,6 +109,12 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _scheduleMeasure();
+  }
+
+  @override
   void didUpdateWidget(covariant FoxySegmentedControl<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     final optionsChanged =
@@ -134,10 +140,7 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
       final next = _indexOfValue();
       _selectedIndex = next;
       if (next != _indicatorTargetIndex) {
-        _indicatorTargetIndex = next;
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) _animateTo(next);
-        });
+        _startAnimation(next);
       }
     }
   }
@@ -162,28 +165,6 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
     _scheduleMeasure();
   }
 
-  void _animateTo(int targetIndex) {
-    if (!mounted) return;
-    final targetLeft = _offsetFor(targetIndex);
-    final targetWidth = _widthAt(targetIndex);
-    final current = _currentIndicatorGeometry();
-    setState(() {
-      _indicatorTargetIndex = targetIndex;
-      if (_indicatorReady && targetWidth > 0) {
-        _indicatorFromLeft = current.left;
-        _indicatorFromWidth = current.width;
-        _indicatorToLeft = targetLeft;
-        _indicatorToWidth = targetWidth;
-        _indicatorController.forward(from: 0);
-      } else {
-        _indicatorFromLeft = _indicatorToLeft = targetLeft;
-        _indicatorFromWidth = _indicatorToWidth = targetWidth;
-        _indicatorReady = targetWidth > 0;
-        _indicatorController.value = 0;
-      }
-    });
-  }
-
   ({double left, double width}) _currentIndicatorGeometry() {
     final progress = FoxyTheme.motionCurve.transform(
       _indicatorController.value,
@@ -201,9 +182,6 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
   void _handleOptionTap(int index) {
     if (!widget.enabled) return;
     final option = widget.options[index];
-    if (option.value != widget.value) {
-      _animateTo(index);
-    }
     widget.onChanged(option.value);
   }
 
@@ -241,6 +219,25 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
     });
   }
 
+  void _startAnimation(int targetIndex) {
+    final targetLeft = _offsetFor(targetIndex);
+    final targetWidth = _widthAt(targetIndex);
+    final current = _currentIndicatorGeometry();
+    _indicatorTargetIndex = targetIndex;
+    if (_indicatorReady && targetWidth > 0) {
+      _indicatorFromLeft = current.left;
+      _indicatorFromWidth = current.width;
+      _indicatorToLeft = targetLeft;
+      _indicatorToWidth = targetWidth;
+      _indicatorController.forward(from: 0);
+    } else {
+      _indicatorFromLeft = _indicatorToLeft = targetLeft;
+      _indicatorFromWidth = _indicatorToWidth = targetWidth;
+      _indicatorReady = targetWidth > 0;
+      _indicatorController.value = 0;
+    }
+  }
+
   double _widthAt(int index) =>
       index >= 0 && index < _widths.length ? _widths[index] : 0.0;
 }
@@ -265,6 +262,7 @@ class _FoxySegmentedItem extends StatefulWidget {
 
 class _FoxySegmentedItemState extends State<_FoxySegmentedItem> {
   var _hovered = false;
+  var _focused = false;
 
   @override
   Widget build(BuildContext context) {
@@ -276,12 +274,25 @@ class _FoxySegmentedItemState extends State<_FoxySegmentedItem> {
         ? colors.foreground
         : colors.mutedForeground;
 
-    return MouseRegion(
-      cursor: widget.enabled
+    return FocusableActionDetector(
+      enabled: widget.enabled,
+      mouseCursor: widget.enabled
           ? SystemMouseCursors.click
           : SystemMouseCursors.basic,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
+      onShowHoverHighlight: (hovered) {
+        if (_hovered != hovered) setState(() => _hovered = hovered);
+      },
+      onShowFocusHighlight: (focused) {
+        if (_focused != focused) setState(() => _focused = focused);
+      },
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            if (widget.enabled) widget.onTap();
+            return null;
+          },
+        ),
+      },
       child: Semantics(
         button: true,
         selected: widget.selected,
@@ -300,6 +311,16 @@ class _FoxySegmentedItemState extends State<_FoxySegmentedItem> {
               color: backgroundColor,
               borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
             ),
+            foregroundDecoration: _focused
+                ? BoxDecoration(
+                    borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
+                    border: Border.all(
+                      color: colors.ring.withValues(
+                        alpha: FoxyTheme.alphaStrong,
+                      ),
+                    ),
+                  )
+                : null,
             child: Text(
               widget.label,
               style: TextStyle(

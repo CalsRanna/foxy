@@ -63,9 +63,9 @@ class _AgentComposerState extends State<AgentComposer> {
         : recordContext != null
         ? '围绕「${recordContext.displayLabel}」补充你的问题'
         : '向博学者提问，如查询生物、物品、法术、任务或 Foxy 用法';
-    final hintAlpha = widget.running
-        ? FoxyTheme.alphaMuted
-        : FoxyTheme.alphaStrong;
+    final hintColor = widget.running
+        ? colors.mutedForeground.withValues(alpha: FoxyTheme.alphaMuted)
+        : colors.mutedForeground;
     final input = Focus(
       canRequestFocus: false,
       onKeyEvent: (_, event) => _handleKey(event),
@@ -80,9 +80,7 @@ class _AgentComposerState extends State<AgentComposer> {
         style: inputStyle,
         decoration: InputDecoration.collapsed(
           hintText: hintText,
-          hintStyle: inputStyle.copyWith(
-            color: colors.mutedForeground.withValues(alpha: hintAlpha),
-          ),
+          hintStyle: inputStyle.copyWith(color: hintColor),
         ).copyWith(hintMaxLines: 2),
       ),
     );
@@ -233,9 +231,7 @@ class _AgentComposerState extends State<AgentComposer> {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: FoxyTheme.fontSizeSmall,
-              color: colors.mutedForeground.withValues(
-                alpha: FoxyTheme.alphaStrong,
-              ),
+              color: colors.mutedForeground,
             ),
           ),
         ),

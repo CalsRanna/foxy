@@ -68,6 +68,7 @@ class FoxyStringInput extends StatelessWidget {
               : FoxyIconButton.ghost(
                   icon: LucideIcons.x,
                   size: FoxyIconButtonSize.xs,
+                  tooltip: '清除',
                   foregroundColor: colors.mutedForeground,
                   onPressed: () {
                     textController.clear();

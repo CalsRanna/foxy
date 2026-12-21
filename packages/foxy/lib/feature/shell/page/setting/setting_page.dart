@@ -61,6 +61,7 @@ class _SettingPageState extends State<SettingPage> {
   bool _disconnecting = false;
   bool _editingAgentProvider = false;
   bool _fontsLoaded = false;
+  bool _fontsLoadFailed = false;
   Future<void>? _fontsLoadFuture;
   bool _loadingFonts = false;
   bool _savingAutoUpdateCheck = false;
@@ -199,38 +200,34 @@ class _SettingPageState extends State<SettingPage> {
             final label = FontFamilyPickerDialog.labelFor(
               stateViewModel.fontFamily.value,
               _systemFonts,
-              loading: _loadingFonts,
+              loading: _loadingFonts || _fontsLoadFailed,
             );
             return SettingItem(
               title: SettingEntry.fontFamily.title,
               description: '搜索并切换为本机已安装字体，选择后立即生效。',
-              trailing: Flexible(
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: FoxyTheme.spacingSm,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: FoxyTheme.fontSizeSmall,
-                            color: colors.mutedForeground,
-                          ),
-                        ),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: FoxyTheme.spacingSm,
+                children: [
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 240),
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: FoxyTheme.fontSizeSmall,
+                        color: colors.mutedForeground,
                       ),
-                      ShadButton.outline(
-                        size: ShadButtonSize.sm,
-                        enabled: !_savingFontFamily,
-                        onPressed: _showFontFamilyPicker,
-                        child: const Text('选择'),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
+                  ShadButton.outline(
+                    size: ShadButtonSize.sm,
+                    enabled: !_savingFontFamily,
+                    onPressed: _showFontFamilyPicker,
+                    child: const Text('选择'),
+                  ),
+                ],
               ),
             );
           },
@@ -580,9 +577,13 @@ class _SettingPageState extends State<SettingPage> {
       setState(() {
         _systemFonts = fonts;
         _fontsLoaded = true;
+        _fontsLoadFailed = false;
       });
     } catch (_) {
       // Leave the selector usable with default font even if listing fails.
+      if (mounted) {
+        setState(() => _fontsLoadFailed = true);
+      }
     } finally {
       _fontsLoadFuture = null;
       if (mounted) setState(() => _loadingFonts = false);

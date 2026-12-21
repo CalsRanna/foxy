@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Context-menu toolkit, showing a ShadContextMenu at a given position.
 abstract final class FoxyContextMenu {
+  static VoidCallback? _activeDismiss;
+
+  /// Closes any currently visible context menu overlay.
+  static void dismiss() {
+    _activeDismiss?.call();
+  }
+
   /// Shows a context menu at the given position
   ///
   /// [context] - BuildContext
@@ -14,16 +22,25 @@ abstract final class FoxyContextMenu {
     required Offset position,
     required List<Widget> items,
   }) {
+    dismiss();
     final overlay = Overlay.of(context, rootOverlay: true);
     late OverlayEntry entry;
     final controller = ShadContextMenuController(isOpen: true);
+    var cleanedUp = false;
 
     void removeEntry() {
+      if (cleanedUp) return;
+      cleanedUp = true;
+      if (identical(_activeDismiss, removeEntry)) {
+        _activeDismiss = null;
+      }
       if (entry.mounted) {
         entry.remove();
       }
       controller.dispose();
     }
+
+    _activeDismiss = removeEntry;
 
     controller.addListener(() {
       if (!controller.isOpen) {
@@ -34,29 +51,40 @@ abstract final class FoxyContextMenu {
     });
 
     entry = OverlayEntry(
-      builder: (context) => Stack(
-        children: [
-          Positioned.fill(
-            child: GestureDetector(
-              onTap: () => controller.hide(),
-              onSecondaryTap: () => controller.hide(),
-              child: Container(color: FoxyTheme.transparent),
-            ),
-          ),
-          Positioned(
-            left: position.dx,
-            top: position.dy,
-            child: ShadContextMenu(
-              controller: controller,
-              anchor: const ShadAnchorAuto(
-                followerAnchor: Alignment.bottomRight,
-                targetAnchor: Alignment.topLeft,
+      builder: (context) => FocusScope(
+        autofocus: true,
+        onKeyEvent: (_, event) {
+          if (event is KeyDownEvent &&
+              event.logicalKey == LogicalKeyboardKey.escape) {
+            controller.hide();
+            return KeyEventResult.handled;
+          }
+          return KeyEventResult.ignored;
+        },
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: GestureDetector(
+                onTap: () => controller.hide(),
+                onSecondaryTap: () => controller.hide(),
+                child: Container(color: FoxyTheme.transparent),
               ),
-              items: items,
-              child: const SizedBox.shrink(),
             ),
-          ),
-        ],
+            Positioned(
+              left: position.dx,
+              top: position.dy,
+              child: ShadContextMenu(
+                controller: controller,
+                anchor: const ShadAnchorAuto(
+                  followerAnchor: Alignment.bottomRight,
+                  targetAnchor: Alignment.topLeft,
+                ),
+                items: items,
+                child: const SizedBox.shrink(),
+              ),
+            ),
+          ],
+        ),
       ),
     );
 

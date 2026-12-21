@@ -242,14 +242,22 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
             header: (context, column) {
               final headerCell = columns[column].headerCell;
               if (headerCell != null) return headerCell(context);
-              final label = columns[column].label;
-              // Empty label -> blank header cell (e.g. a checkbox column).
               return ShadTableCell.header(
                 height: _rowHeight,
                 style: headerTextStyle,
-                child: label.isEmpty
-                    ? const SizedBox()
-                    : Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+                child: MouseRegion(
+                  cursor: SystemMouseCursors.basic,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: columns[column].label.isEmpty
+                        ? const SizedBox()
+                        : Text(
+                            columns[column].label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                  ),
+                ),
               );
             },
             columnSpanExtent: (column) {
@@ -395,7 +403,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
           return wrapFrame(
             Stack(
               children: [
-                AbsorbPointer(child: table),
+                ExcludeFocus(child: AbsorbPointer(child: table)),
                 Positioned.fill(
                   top: _rowHeight,
                   child: ColoredBox(
@@ -420,6 +428,16 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
   @override
   void didUpdateWidget(covariant FoxyDataTable<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.queryVersion != oldWidget.queryVersion ||
+        !identical(widget.rows, oldWidget.rows)) {
+      _doubleTapTimer?.cancel();
+      _doubleTapTimer = null;
+      _lastTappedRow = null;
+    }
+    if (widget.loading && !oldWidget.loading && _hoveredRow != null) {
+      _hoveredRow = null;
+      _hoverFromRow = null;
+    }
     // When the browse baseline changes (page turn/search/reset/delete
     // shrinking the page count), scroll vertically back to the first row.
     // At this moment the old TableView's ScrollPosition is still attached,

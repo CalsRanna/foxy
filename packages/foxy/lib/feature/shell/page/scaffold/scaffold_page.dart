@@ -239,8 +239,22 @@ class _ScaffoldPageState extends State<ScaffoldPage>
             return null;
           },
         ),
+        _NavigateSettingIntent: CallbackAction<_NavigateSettingIntent>(
+          onInvoke: (_) {
+            if (ModalRoute.of(context)?.isCurrent != true) return null;
+            routerFacade.navigateToMenu(RouterMenu.setting);
+            return null;
+          },
+        ),
+        _ExitAppIntent: CallbackAction<_ExitAppIntent>(
+          onInvoke: (_) {
+            _requestExitApp();
+            return null;
+          },
+        ),
         _ToggleSidebarIntent: CallbackAction<_ToggleSidebarIntent>(
           onInvoke: (_) {
+            if (ModalRoute.of(context)?.isCurrent != true) return null;
             _toggleSidebarExpanded();
             return null;
           },
@@ -288,12 +302,14 @@ class _ScaffoldPageState extends State<ScaffoldPage>
           fontWeight: isLast
               ? FoxyTheme.fontWeightMedium
               : FoxyTheme.fontWeightRegular,
-          color: isLast ? colors.foreground : colors.mutedForeground,
+          color: isLast ? colors.foreground : null,
         ),
       );
       if (!isLast) {
         final index = i;
         var item = ShadBreadcrumbLink(
+          normalColor: colors.mutedForeground,
+          hoverColor: colors.foreground,
           onPressed: () => routerFacade.navigateToBreadcrumb(index),
           child: text,
         );
@@ -851,6 +867,28 @@ class _ScaffoldPageState extends State<ScaffoldPage>
   void _openActiveWhereUsed() {
     if (ModalRoute.of(context)?.isCurrent != true) return;
     WhereUsedActionButton.triggerActive();
+  }
+
+  Future<void> _requestExitApp() async {
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    final anyWorkflowRunning =
+        GetIt.instance.isRegistered<CombinedExportWorkflowViewModel>() &&
+            GetIt.instance.get<CombinedExportWorkflowViewModel>().isRunning ||
+        GetIt.instance.isRegistered<DbcImportWorkflowViewModel>() &&
+            GetIt.instance.get<DbcImportWorkflowViewModel>().isRunning ||
+        GetIt.instance.isRegistered<DbcExportWorkflowViewModel>() &&
+            GetIt.instance.get<DbcExportWorkflowViewModel>().isRunning ||
+        GetIt.instance.isRegistered<MpqExportWorkflowViewModel>() &&
+            GetIt.instance.get<MpqExportWorkflowViewModel>().isRunning;
+    if (anyWorkflowRunning) {
+      DialogUtil.instance.error('有正在进行的同步任务，请等待完成或取消后再退出。');
+      return;
+    }
+    if (routerFacade.hasUnsavedChanges) {
+      final canLeave = await _confirmLeave();
+      if (!canLeave) return;
+    }
+    exit(0);
   }
 
   void _saveActiveForm() {

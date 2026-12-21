@@ -65,6 +65,7 @@ class _AgentPageState extends State<AgentPage> {
   var _programmaticScroll = false;
   var _newSessionHovered = false;
   String? _hoveredSessionId;
+  String? _focusedSessionId;
   int? _handledLaunchToken;
 
   bool get _isMac => Theme.of(context).platform == TargetPlatform.macOS;
@@ -526,12 +527,20 @@ class _AgentPageState extends State<AgentPage> {
             groups.add([message]);
           }
         }
+        final showPendingThinking =
+            viewModel.running.value &&
+            !_hasVisibleActivityIndicator(messages, groups);
+        final itemCount = groups.length + (showPendingThinking ? 1 : 0);
         return Stack(
           children: [
             Positioned.fill(
-              child: NotificationListener<ScrollUpdateNotification>(
+              child: NotificationListener<ScrollNotification>(
                 onNotification: (notification) {
-                  if (notification.depth == 0 && !_programmaticScroll) {
+                  if (notification.depth == 0 &&
+                      !_programmaticScroll &&
+                      !_settlingScroll.value &&
+                      (notification is ScrollUpdateNotification ||
+                          notification is ScrollMetricsNotification)) {
                     _followingBottom.value =
                         notification.metrics.extentAfter <= 1;
                   }
@@ -544,11 +553,21 @@ class _AgentPageState extends State<AgentPage> {
                   child: ListView.builder(
                     key: ValueKey(sessionId),
                     controller: scrollController,
-                    itemCount: groups.length,
-                    itemBuilder: (context, index) => _buildMessageGroup(
-                      groups[index],
-                      copyableReplies: copyableReplies,
-                    ),
+                    itemCount: itemCount,
+                    itemBuilder: (context, index) {
+                      if (index == groups.length) {
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: FoxyTheme.spacingXs,
+                          ),
+                          child: _buildStepStatus('思考中', thinking: true),
+                        );
+                      }
+                      return _buildMessageGroup(
+                        groups[index],
+                        copyableReplies: copyableReplies,
+                      );
+                    },
                     padding: EdgeInsets.symmetric(
                       horizontal: horizontalPadding,
                       vertical: FoxyTheme.spacingLg,
@@ -655,6 +674,7 @@ class _AgentPageState extends State<AgentPage> {
           final activeId = viewModel.activeSessionId.value;
           final runningIds = viewModel.runningSessionIds;
           if (sessions.isEmpty) {
+            if (!viewModel.ready.value) return const SizedBox.shrink();
             return Center(
               child: Padding(
                 padding: const EdgeInsets.symmetric(
@@ -731,58 +751,69 @@ class _AgentPageState extends State<AgentPage> {
   }) {
     final colors = FoxyTheme.colorsOf(context);
     final hovered = _hoveredSessionId == meta.id;
+    final focused = _focusedSessionId == meta.id;
     final foreground = active ? colors.primary : colors.foreground;
     return Padding(
       key: ValueKey(meta.id),
       padding: const EdgeInsets.only(bottom: FoxyTheme.spacingXs),
-      child: _buildSessionTileShell(
-        key: ValueKey(('tile', meta.id)),
-        label: meta.title,
-        active: active,
-        hovered: hovered,
-        onTap: () => unawaited(viewModel.selectSession(meta.id)),
-        onHoverChange: (value) => setState(() {
+      child: Focus(
+        canRequestFocus: false,
+        onFocusChange: (value) => setState(() {
           if (value) {
-            _hoveredSessionId = meta.id;
-          } else if (_hoveredSessionId == meta.id) {
-            _hoveredSessionId = null;
+            _focusedSessionId = meta.id;
+          } else if (_focusedSessionId == meta.id) {
+            _focusedSessionId = null;
           }
         }),
-        child: Row(
-          spacing: FoxyTheme.spacingXs,
-          children: [
-            Expanded(
-              child: Text(
-                meta.title,
-                textAlign: TextAlign.start,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: FoxyTheme.fontSizeBody,
-                  fontWeight: FoxyTheme.fontWeightRegular,
-                  color: foreground,
+        child: _buildSessionTileShell(
+          key: ValueKey(('tile', meta.id)),
+          label: meta.title,
+          active: active,
+          hovered: hovered || focused,
+          onTap: () => unawaited(viewModel.selectSession(meta.id)),
+          onHoverChange: (value) => setState(() {
+            if (value) {
+              _hoveredSessionId = meta.id;
+            } else if (_hoveredSessionId == meta.id) {
+              _hoveredSessionId = null;
+            }
+          }),
+          child: Row(
+            spacing: FoxyTheme.spacingXs,
+            children: [
+              Expanded(
+                child: Text(
+                  meta.title,
+                  textAlign: TextAlign.start,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: FoxyTheme.fontSizeBody,
+                    fontWeight: FoxyTheme.fontWeightRegular,
+                    color: foreground,
+                  ),
                 ),
               ),
-            ),
-            if (running)
-              Semantics(
-                label: '生成中',
-                child: ProgressIndicatorTheme(
-                  data: ProgressIndicatorThemeData(color: foreground),
-                  child: const FoxyLoadingIndicator(size: 14, strokeWidth: 2),
+              if (running)
+                Semantics(
+                  label: '生成中',
+                  child: ProgressIndicatorTheme(
+                    data: ProgressIndicatorThemeData(color: foreground),
+                    child: const FoxyLoadingIndicator(size: 14, strokeWidth: 2),
+                  ),
+                )
+              else if (hovered || focused)
+                FoxyIconButton.ghost(
+                  icon: LucideIcons.trash,
+                  size: FoxyIconButtonSize.xs,
+                  tooltip: '删除会话',
+                  foregroundColor: foreground.withValues(
+                    alpha: FoxyTheme.alphaStrong,
+                  ),
+                  onPressed: () => unawaited(_confirmDelete(meta)),
                 ),
-              )
-            else if (hovered)
-              FoxyIconButton.ghost(
-                icon: LucideIcons.trash,
-                size: FoxyIconButtonSize.xs,
-                tooltip: '删除会话',
-                foregroundColor: foreground.withValues(
-                  alpha: FoxyTheme.alphaStrong,
-                ),
-                onPressed: () => unawaited(_confirmDelete(meta)),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -1001,6 +1032,23 @@ class _AgentPageState extends State<AgentPage> {
     if (scheme == 'http' || scheme == 'https') {
       unawaited(_openExternalLink(uri));
     }
+  }
+
+  bool _hasVisibleActivityIndicator(
+    List<AgentChatMessage> messages,
+    List<List<AgentChatMessage>> groups,
+  ) {
+    if (messages.isEmpty || groups.isEmpty) return false;
+    final lastMessage = messages.last;
+    if (lastMessage.role == AgentChatRole.assistant &&
+        lastMessage.text.isEmpty) {
+      return true;
+    }
+    return groups.last.any(
+      (message) =>
+          viewModel.isReasoningInProgress(message) ||
+          viewModel.isToolInProgress(message),
+    );
   }
 
   bool _isStep(AgentChatMessage message) =>

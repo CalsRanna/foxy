@@ -206,4 +206,34 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    'Ignores taps on the active page and exposes semantic labels for arrow controls',
+    (tester) async {
+      final changes = <int>[];
+      await tester.pumpWidget(
+        ShadApp(
+          home: Center(
+            child: FoxyPagination(
+              page: 2,
+              pageSize: 10,
+              total: 50,
+              onChange: changes.add,
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('2'));
+      await tester.pump();
+      expect(changes, isEmpty);
+
+      expect(find.bySemanticsLabel('上一页'), findsOneWidget);
+      expect(find.bySemanticsLabel('下一页'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('下一页'));
+      await tester.pump();
+      expect(changes, [3]);
+    },
+  );
 }

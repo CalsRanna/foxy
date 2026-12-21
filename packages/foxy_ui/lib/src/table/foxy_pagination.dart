@@ -29,11 +29,13 @@ class FoxyPagination extends StatelessWidget {
     final canGoRight = page < count;
     final left = _FoxyPaginationTile(
       disabled: !canGoLeft,
+      semanticLabel: '上一页',
       onClick: canGoLeft ? () => change(-1, count) : null,
       child: const Icon(LucideIcons.chevronLeft),
     );
     final right = _FoxyPaginationTile(
       disabled: !canGoRight,
+      semanticLabel: '下一页',
       onClick: canGoRight ? () => change(1, count) : null,
       child: const Icon(LucideIcons.chevronRight),
     );
@@ -117,6 +119,7 @@ class FoxyPagination extends StatelessWidget {
       }
       if (lower > 2) {
         final less = _FoxyPaginationTile(
+          semanticLabel: '向前跳页',
           onClick: () => change(-3, count),
           child: const Icon(LucideIcons.ellipsis),
         );
@@ -124,6 +127,7 @@ class FoxyPagination extends StatelessWidget {
       }
       if (upper < count - 1) {
         final more = _FoxyPaginationTile(
+          semanticLabel: '向后跳页',
           onClick: () => change(3, count),
           child: const Icon(LucideIcons.ellipsis),
         );
@@ -172,6 +176,7 @@ class FoxyPagination extends StatelessWidget {
   }
 
   void handleClick(int index) {
+    if (index == page) return;
     onChange?.call(index);
   }
 }
@@ -381,11 +386,13 @@ class _FoxyPaginationJumperState extends State<_FoxyPaginationJumper> {
 class _FoxyPaginationTile extends StatefulWidget {
   final bool active;
   final bool disabled;
+  final String? semanticLabel;
   final void Function()? onClick;
   final Widget child;
   const _FoxyPaginationTile({
     this.active = false,
     this.disabled = false,
+    this.semanticLabel,
     this.onClick,
     required this.child,
   });
@@ -396,6 +403,7 @@ class _FoxyPaginationTile extends StatefulWidget {
 
 class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
   bool hovered = false;
+  bool focused = false;
 
   @override
   Widget build(BuildContext context) {
@@ -409,7 +417,7 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
     final isDisabled = widget.disabled;
     final color = isDisabled
         ? disabledColor
-        : (widget.active || hovered)
+        : (widget.active || hovered || focused)
         ? primary
         : colors.foreground;
 
@@ -436,6 +444,8 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
       border: Border.all(
         color: widget.active
             ? primary.withValues(alpha: FoxyTheme.alphaStrong)
+            : (!isDisabled && focused)
+            ? colors.ring
             : FoxyTheme.transparent,
       ),
       borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
@@ -455,27 +465,50 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
       onTap: isDisabled ? null : handleTap,
       child: container,
     );
-    return MouseRegion(
-      cursor: isDisabled ? SystemMouseCursors.basic : SystemMouseCursors.click,
-      onEnter: isDisabled ? null : handleEnter,
-      onExit: isDisabled ? null : handleExit,
-      child: gestureDetector,
+    return Semantics(
+      button: true,
+      selected: widget.active,
+      enabled: !isDisabled,
+      label: widget.semanticLabel,
+      child: FocusableActionDetector(
+        enabled: !isDisabled,
+        mouseCursor: isDisabled
+            ? SystemMouseCursors.basic
+            : SystemMouseCursors.click,
+        onShowHoverHighlight: (value) {
+          if (hovered != value) {
+            setState(() => hovered = value);
+          }
+        },
+        onShowFocusHighlight: (value) {
+          if (focused != value) {
+            setState(() => focused = value);
+          }
+        },
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              handleTap();
+              return null;
+            },
+          ),
+        },
+        child: gestureDetector,
+      ),
     );
   }
 
-  void handleEnter(PointerEnterEvent event) {
-    setState(() {
-      hovered = true;
-    });
-  }
-
-  void handleExit(PointerExitEvent event) {
-    setState(() {
+  @override
+  void didUpdateWidget(covariant _FoxyPaginationTile oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.disabled && !oldWidget.disabled && (hovered || focused)) {
       hovered = false;
-    });
+      focused = false;
+    }
   }
 
   void handleTap() {
+    if (widget.disabled) return;
     widget.onClick?.call();
   }
 }

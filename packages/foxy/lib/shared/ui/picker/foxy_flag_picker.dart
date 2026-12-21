@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
@@ -202,7 +203,7 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
 }
 
 class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
-  final _focusNode = FocusNode();
+  late final _focusNode = FocusNode(onKeyEvent: _handleKeyEvent);
   bool _dialogOpen = false;
 
   int get _currentValue => widget.controller.collect();
@@ -226,6 +227,7 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
         trailing: FoxyIconButton.ghost(
           icon: LucideIcons.settings2,
           size: FoxyIconButtonSize.xs,
+          tooltip: '配置标志位',
           foregroundColor: colors.mutedForeground,
           onPressed: _openDialog,
         ),
@@ -237,6 +239,16 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
   void dispose() {
     _focusNode.dispose();
     super.dispose();
+  }
+
+  KeyEventResult _handleKeyEvent(FocusNode _, KeyEvent event) {
+    if (event is KeyDownEvent &&
+        (event.logicalKey == LogicalKeyboardKey.enter ||
+            event.logicalKey == LogicalKeyboardKey.space)) {
+      _openDialog();
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
   }
 
   Future<void> _openDialog() async {

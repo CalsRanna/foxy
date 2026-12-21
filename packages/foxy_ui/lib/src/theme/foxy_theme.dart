@@ -109,16 +109,17 @@ abstract final class FoxyTheme {
 
   static const _cardSurfaceLight = Color(0xFFFFFFFF);
   static const _whiteForeground = Color(0xFFFFFFFF);
+  static const _darkDestructiveForeground = Color(0xFF141211);
 
-  static const _lightWarningAccent = Color(0xFFD97706);
-  static const _lightSuccessAccent = Color(0xFF16A34A);
+  static const _lightWarningAccent = Color(0xFFB45309);
+  static const _lightSuccessAccent = Color(0xFF15803D);
   static const _lightInfoAccent = Color(0xFF2563EB);
   static const _lightDestructiveAccent = Color(0xFFDC2626);
 
   static const _darkWarningAccent = Color(0xFFF59E0B);
   static const _darkSuccessAccent = Color(0xFF22C55E);
-  static const _darkInfoAccent = Color(0xFF3B82F6);
-  static const _darkDestructiveAccent = Color(0xFFEF4444);
+  static const _darkInfoAccent = Color(0xFF60A5FA);
+  static const _darkDestructiveAccent = Color(0xFFF87171);
 
   static const _foxyLightColors = FoxyColorScheme(
     brightness: Brightness.light,
@@ -170,7 +171,7 @@ abstract final class FoxyTheme {
     accent: Color(0xFF312C29),
     accentForeground: Color(0xFFF5F3F1),
     destructive: _darkDestructiveAccent,
-    destructiveForeground: _whiteForeground,
+    destructiveForeground: _darkDestructiveForeground,
     border: Color(0xFF332E2B),
     input: Color(0xFF3D3734),
     ring: Color(0xFFF07332),
@@ -227,8 +228,8 @@ abstract final class FoxyTheme {
     cardForeground: Color(0xFFEEF3FB),
     popover: Color(0xFF1C293D),
     popoverForeground: Color(0xFFEEF3FB),
-    primary: Color(0xFF2C70DF),
-    primaryForeground: _whiteForeground,
+    primary: Color(0xFF58A6FF),
+    primaryForeground: Color(0xFF0B1320),
     secondary: Color(0xFF1E2C42),
     secondaryForeground: Color(0xFFDDE7F5),
     muted: Color(0xFF1E2C42),
@@ -236,10 +237,10 @@ abstract final class FoxyTheme {
     accent: Color(0xFF24344C),
     accentForeground: Color(0xFFEEF3FB),
     destructive: _darkDestructiveAccent,
-    destructiveForeground: _whiteForeground,
+    destructiveForeground: _darkDestructiveForeground,
     border: Color(0xFF2A3C56),
     input: Color(0xFF34496A),
-    ring: Color(0xFF2C70DF),
+    ring: Color(0xFF58A6FF),
     selection: Color(0xFF1B3D72),
     shellBackground: Color(0xFF0B1320),
     secondaryAccent: Color(0xFFF5C24A),
@@ -293,8 +294,8 @@ abstract final class FoxyTheme {
     cardForeground: Color(0xFFF7F0EC),
     popover: Color(0xFF2B1F1A),
     popoverForeground: Color(0xFFF7F0EC),
-    primary: Color(0xFFD32C24),
-    primaryForeground: _whiteForeground,
+    primary: Color(0xFFFA7268),
+    primaryForeground: Color(0xFF1A1210),
     secondary: Color(0xFF32221C),
     secondaryForeground: Color(0xFFF0E2DA),
     muted: Color(0xFF32221C),
@@ -302,10 +303,10 @@ abstract final class FoxyTheme {
     accent: Color(0xFF3B2821),
     accentForeground: Color(0xFFF7F0EC),
     destructive: _darkDestructiveAccent,
-    destructiveForeground: _whiteForeground,
+    destructiveForeground: _darkDestructiveForeground,
     border: Color(0xFF422C24),
     input: Color(0xFF52382E),
-    ring: Color(0xFFD32C24),
+    ring: Color(0xFFFA7268),
     selection: Color(0xFF5E2218),
     shellBackground: Color(0xFF120C0A),
     secondaryAccent: Color(0xFFA3E635),
@@ -359,8 +360,8 @@ abstract final class FoxyTheme {
     cardForeground: Color(0xFFEBF6F0),
     popover: Color(0xFF1C3026),
     popoverForeground: Color(0xFFEBF6F0),
-    primary: Color(0xFF0B855B),
-    primaryForeground: _whiteForeground,
+    primary: Color(0xFF34D399),
+    primaryForeground: Color(0xFF0A130F),
     secondary: Color(0xFF1E3329),
     secondaryForeground: Color(0xFFD9EEE2),
     muted: Color(0xFF1E3329),
@@ -368,10 +369,10 @@ abstract final class FoxyTheme {
     accent: Color(0xFF243D31),
     accentForeground: Color(0xFFEBF6F0),
     destructive: _darkDestructiveAccent,
-    destructiveForeground: _whiteForeground,
+    destructiveForeground: _darkDestructiveForeground,
     border: Color(0xFF2A4738),
     input: Color(0xFF36594A),
-    ring: Color(0xFF0B855B),
+    ring: Color(0xFF34D399),
     selection: Color(0xFF0F4B37),
     shellBackground: Color(0xFF0A130F),
     secondaryAccent: Color(0xFF7DD3FC),
@@ -425,8 +426,8 @@ abstract final class FoxyTheme {
     cardForeground: Color(0xFFF4F0FC),
     popover: Color(0xFF261D3E),
     popoverForeground: Color(0xFFF4F0FC),
-    primary: Color(0xFFAA2CE0),
-    primaryForeground: _whiteForeground,
+    primary: Color(0xFFC882FF),
+    primaryForeground: Color(0xFF100B1C),
     secondary: Color(0xFF2A2144),
     secondaryForeground: Color(0xFFE9E1FA),
     muted: Color(0xFF2A2144),
@@ -434,10 +435,10 @@ abstract final class FoxyTheme {
     accent: Color(0xFF32284F),
     accentForeground: Color(0xFFF4F0FC),
     destructive: _darkDestructiveAccent,
-    destructiveForeground: _whiteForeground,
+    destructiveForeground: _darkDestructiveForeground,
     border: Color(0xFF3A2E5C),
     input: Color(0xFF48396E),
-    ring: Color(0xFFAA2CE0),
+    ring: Color(0xFFC882FF),
     selection: Color(0xFF3D1E78),
     shellBackground: Color(0xFF100B1C),
     secondaryAccent: Color(0xFF22D3EE),
@@ -506,7 +507,14 @@ abstract final class FoxyTheme {
         mainAxisMargin: 1,
         thickness: const WidgetStatePropertyAll(8),
         radius: const Radius.circular(radiusMd),
-        thumbColor: WidgetStatePropertyAll(colors.border),
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          final isActive =
+              states.contains(WidgetState.hovered) ||
+              states.contains(WidgetState.dragged);
+          return colors.mutedForeground.withValues(
+            alpha: isActive ? alphaStrong : alphaMuted,
+          );
+        }),
       ),
     );
     return _applyMaterialTokens(

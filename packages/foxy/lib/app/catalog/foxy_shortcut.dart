@@ -51,6 +51,7 @@ enum FoxyShortcut {
     label: '打开设置',
     key: LogicalKeyboardKey.comma,
     keyLabel: ',',
+    includeRepeats: false,
     showInGuide: true,
   ),
   newAgentSession(
@@ -59,7 +60,12 @@ enum FoxyShortcut {
     keyLabel: 'N',
     includeRepeats: false,
   ),
-  exitApp(label: '退出应用', key: LogicalKeyboardKey.keyQ, keyLabel: 'Q');
+  exitApp(
+    label: '退出应用',
+    key: LogicalKeyboardKey.keyQ,
+    keyLabel: 'Q',
+    includeRepeats: false,
+  );
 
   final String label;
   final LogicalKeyboardKey key;

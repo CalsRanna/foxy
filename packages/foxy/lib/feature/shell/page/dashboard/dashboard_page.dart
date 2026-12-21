@@ -44,6 +44,7 @@ class _DashboardPageRoute extends State<DashboardPage> {
             builder: (context) => Welcome(
               activityLogCount: viewModel.activityCount.value,
               featureCount: viewModel.featureCount.value,
+              loading: viewModel.loading.value,
             ),
           ),
           _buildWorkspace(),
@@ -76,7 +77,10 @@ class _DashboardPageRoute extends State<DashboardPage> {
           ),
         ),
         SignalBuilder(
-          builder: (_) => Trend(activities: viewModel.recentActivities.value),
+          builder: (_) => Trend(
+            activities: viewModel.recentActivities.value,
+            loading: viewModel.loading.value,
+          ),
         ),
       ],
     );

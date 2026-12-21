@@ -93,6 +93,7 @@ class _FoxyTabItem extends StatefulWidget {
 
 class _FoxyTabItemState extends State<_FoxyTabItem> {
   var _hovered = false;
+  var _focused = false;
 
   @override
   Widget build(BuildContext context) {
@@ -108,7 +109,7 @@ class _FoxyTabItemState extends State<_FoxyTabItem> {
         ? disabledColor
         : widget.active
         ? primary
-        : _hovered
+        : _hovered || _focused
         ? foreground
         : mutedForeground;
 
@@ -120,19 +121,49 @@ class _FoxyTabItemState extends State<_FoxyTabItem> {
     final container = Container(
       alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: FoxyTheme.spacingMd),
+      decoration: _focused && !widget.disabled
+          ? BoxDecoration(
+              border: Border.all(
+                color: colors.ring.withValues(alpha: FoxyTheme.alphaStrong),
+              ),
+              borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
+            )
+          : null,
       child: DefaultTextStyle.merge(style: textStyle, child: widget.child),
     );
     if (widget.disabled) {
-      return container;
-    }
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: widget.onTap,
+      return Semantics(
+        button: true,
+        selected: widget.active,
+        enabled: false,
         child: container,
+      );
+    }
+    return FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      onShowHoverHighlight: (hovered) {
+        if (_hovered != hovered) setState(() => _hovered = hovered);
+      },
+      onShowFocusHighlight: (focused) {
+        if (_focused != focused) setState(() => _focused = focused);
+      },
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            widget.onTap?.call();
+            return null;
+          },
+        ),
+      },
+      child: Semantics(
+        button: true,
+        selected: widget.active,
+        enabled: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onTap,
+          child: container,
+        ),
       ),
     );
   }
@@ -140,8 +171,9 @@ class _FoxyTabItemState extends State<_FoxyTabItem> {
   @override
   void didUpdateWidget(covariant _FoxyTabItem oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.disabled && _hovered) {
+    if (widget.disabled) {
       _hovered = false;
+      _focused = false;
     }
   }
 }

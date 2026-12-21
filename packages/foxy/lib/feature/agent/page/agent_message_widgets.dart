@@ -59,13 +59,14 @@ class AgentStepShimmer extends StatefulWidget {
 
 class _AgentAssistantReplyState extends State<AgentAssistantReply> {
   var _hovered = false;
+  var _focused = false;
   var _copied = false;
   Timer? _copyFeedback;
 
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
-    final visible = _hovered || _copied;
+    final visible = _hovered || _focused || _copied;
     final label = _copied ? '已复制' : '复制回复';
     return MouseRegion(
       onEnter: (_) => _setHovered(true),
@@ -91,12 +92,20 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
                     duration: FoxyTheme.motionFast,
                     child: IgnorePointer(
                       ignoring: !visible,
-                      child: FoxyIconButton.ghost(
-                        icon: _copied ? LucideIcons.check : LucideIcons.copy,
-                        size: FoxyIconButtonSize.sm,
-                        tooltip: label,
-                        foregroundColor: colors.mutedForeground,
-                        onPressed: _copy,
+                      child: Focus(
+                        canRequestFocus: false,
+                        onFocusChange: (focused) {
+                          if (_focused != focused) {
+                            setState(() => _focused = focused);
+                          }
+                        },
+                        child: FoxyIconButton.ghost(
+                          icon: _copied ? LucideIcons.check : LucideIcons.copy,
+                          size: FoxyIconButtonSize.sm,
+                          tooltip: label,
+                          foregroundColor: colors.mutedForeground,
+                          onPressed: _copy,
+                        ),
                       ),
                     ),
                   ),
