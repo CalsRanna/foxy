@@ -12,7 +12,7 @@ import 'package:http/testing.dart';
 
 void main() {
   final modules = [
-    _module(RouterMenu.creatureTemplate, '生物', isPinned: true),
+    _module(RouterMenu.creatureTemplate, '生物模板', isPinned: true),
     _module(RouterMenu.npcVendor, 'NPC 商人'),
     _module(RouterMenu.questTemplate, '任务'),
     _module(RouterMenu.spell, '法术'),
@@ -58,7 +58,7 @@ void main() {
           {
             'menu': 'creatureTemplate',
             'kind': 'primary',
-            'path': ['生物列表'],
+            'path': ['生物模板列表'],
           },
         ]);
         expect(byTable['creature_template_addon'], [
@@ -66,14 +66,14 @@ void main() {
             'menu': 'creatureTemplate',
             'kind': 'tab_form',
             'tab': '模板补充',
-            'path': ['生物列表', '生物详情', '模板补充'],
+            'path': ['生物模板列表', '生物模板详情', '模板补充'],
           },
         ]);
         expect(byTable['creature_template_locale'], [
           {
             'menu': 'creatureTemplate',
             'kind': 'locale',
-            'path': ['生物列表', '生物详情', '本地化'],
+            'path': ['生物模板列表', '生物模板详情', '本地化'],
           },
         ]);
         expect(byTable['quest_offer_reward_locale'], [
@@ -89,7 +89,7 @@ void main() {
             'menu': 'creatureTemplate',
             'kind': 'tab_table',
             'tab': '商人',
-            'path': ['生物列表', '生物详情', '商人'],
+            'path': ['生物模板列表', '生物模板详情', '商人'],
           },
           {
             'menu': 'npcVendor',
@@ -102,7 +102,7 @@ void main() {
             'menu': 'creatureTemplate',
             'kind': 'tab_table',
             'tab': '关联任务',
-            'path': ['生物列表', '生物详情', '关联任务'],
+            'path': ['生物模板列表', '生物模板详情', '关联任务'],
           },
           {
             'menu': 'questTemplate',

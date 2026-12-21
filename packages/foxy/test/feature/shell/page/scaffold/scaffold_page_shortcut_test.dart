@@ -373,13 +373,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(QuickJumpDialog), findsOneWidget);
 
-    await tester.enterText(
-      find.descendant(
-        of: find.byType(QuickJumpDialog),
-        matching: find.byType(ShadInput),
-      ),
-      'talent',
+    final search = find.descendant(
+      of: find.byType(QuickJumpDialog),
+      matching: find.byType(ShadInput),
     );
+    await tester.enterText(search, '游戏对象');
+    await tester.pumpAndSettle();
+    expect(find.text('游戏对象模板'), findsOneWidget);
+
+    await tester.enterText(search, 'talent');
     await tester.pumpAndSettle();
 
     expect(find.text('天赋管理'), findsOneWidget);
@@ -557,7 +559,7 @@ void main() {
       featureState.replaceFeatures([
         FeatureEntity(
           id: 1,
-          name: '生物',
+          name: '生物模板',
           description: 'NPC 与怪物的模板定义',
           icon: 'pawPrint',
           routerMenu: RouterMenu.creatureTemplate.name,
@@ -587,8 +589,8 @@ void main() {
       await gesture.moveTo(tester.getCenter(creatureIcon));
       await tester.pumpAndSettle();
 
-      expect(find.text('生物'), findsOneWidget);
-      expect(find.text('生物列表'), findsNothing);
+      expect(find.text('生物模板'), findsOneWidget);
+      expect(find.text('生物模板列表'), findsNothing);
 
       await gesture.moveTo(Offset.zero);
       await tester.pumpAndSettle();
@@ -597,9 +599,9 @@ void main() {
       await tester.tap(find.byIcon(LucideIcons.panelLeftOpen));
       await tester.pumpAndSettle();
 
-      expect(find.text('生物'), findsOneWidget);
+      expect(find.text('生物模板'), findsOneWidget);
       expect(find.text('天赋'), findsOneWidget);
-      expect(find.text('生物列表'), findsNothing);
+      expect(find.text('生物模板列表'), findsNothing);
       expect(find.text('天赋列表'), findsNothing);
     },
   );

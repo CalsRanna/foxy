@@ -82,7 +82,7 @@ class _CreatureTemplateDetailPageState
         final template = viewModel.entity.value;
         final creatureId = key ?? 0;
         return FoxyDetailPageLayout(
-          title: '生物详情',
+          title: '生物模板详情',
           recordKey: key == null ? null : '#$key',
           recordName: template?.name,
           isNew: key == null,

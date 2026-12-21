@@ -458,7 +458,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
 
   Widget _buildSearchHeader(FoxyColorScheme colors) {
     final placeholder = _entitySearchEnabled
-        ? '搜索模块，或按编号 / 名称查找物品、生物、任务、法术'
+        ? '搜索模块，或按编号 / 名称查找物品、生物模板、任务、法术'
         : '搜索模块名称或英文标识';
     return Padding(
       padding: const EdgeInsets.symmetric(

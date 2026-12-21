@@ -144,7 +144,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
                   size: FoxyTheme.iconSizeMd,
                 ),
                 onPressed: () => _openCreature(item.entry),
-                child: const Text('打开所属生物'),
+                child: const Text('打开所属生物模板'),
               ),
             ],
           );

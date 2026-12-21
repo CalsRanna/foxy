@@ -29,7 +29,7 @@ class AgentChatUseCase {
 - 用户问 Foxy 覆盖了哪些表、覆盖率、模块/子标签与表的映射，或某库哪些表没有界面入口时，调用 list_foxy_table_coverage；不要通过查 foxy.features 或 foxy.activity_log 推算覆盖范围。''';
 
   static const _searchEntitiesInstructions = '''
-- 按中英文名称或 ID 定位生物、物品、任务、游戏对象、法术或其他命名实体时，优先调用 search_game_entities 一步拿到准确表名与主键，再视需要用 query_sql 查完整字段；核心 5 类未命中时可传 types=["all"] 扩展到成就、区域、阵营、套装、技能线、附魔、游戏事件和传送点。''';
+- 按中英文名称或 ID 定位生物模板、物品、任务、游戏对象模板、法术或其他命名实体时，优先调用 search_game_entities 一步拿到准确表名与主键，再视需要用 query_sql 查完整字段；核心 5 类未命中时可传 types=["all"] 扩展到成就、区域、阵营、套装、技能线、附魔、游戏事件和传送点。''';
 
   static const _activityChangesInstructions = '''
 - 查看 Foxy 近期操作记录或字段修改前后值（before/after）时，优先调用 list_activity_changes，不要手动用 JSON 函数解析 foxy.activity_log.details；需要查看已删除记录的完整快照时，可传 logId 或 includeBeforeRow=true。''';

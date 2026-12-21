@@ -16,7 +16,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 void main() {
-  final creature = _module(RouterMenu.creatureTemplate, '生物');
+  final creature = _module(RouterMenu.creatureTemplate, '生物模板');
   final tool = FindFoxyFeatureTool([creature]);
 
   group('find_foxy_feature', () {
@@ -120,6 +120,24 @@ void main() {
       },
     );
 
+    test('resolves aliases without repeating template prefixes', () async {
+      final catalog = FindFoxyFeatureTool([
+        creature,
+        _module(RouterMenu.gameObjectTemplate, '游戏对象模板'),
+      ]);
+      for (final pair in const {
+        '生物': '生物模板',
+        '游戏对象': '游戏对象模板',
+        'creature_template_addon': '生物模板补充',
+        'gameobject_template_addon': '游戏对象模板补充',
+        'creature_text': '生物台词',
+      }.entries) {
+        expect(await catalog.call({'query': pair.key}), {
+          'features': [containsPair('name', pair.value)],
+        });
+      }
+    });
+
     test(
       'uses the pinned sidebar entry or the actual More card name',
       () async {
@@ -186,7 +204,7 @@ void main() {
           'features': [
             {
               'name': 'NPC 商人',
-              'path': ['更多', '生物', '生物列表', '生物详情', '商人'],
+              'path': ['更多', '生物模板', '生物模板列表', '生物模板详情', '商人'],
               'steps': allOf(contains('编号（entry）'), contains('双击现有行编辑')),
             },
           ],
@@ -240,8 +258,8 @@ void main() {
         expect(await combined.call({'query': 'creature_template_locale'}), {
           'features': [
             {
-              'name': '生物本地化',
-              'path': ['更多', '生物', '生物列表', '生物详情', '本地化'],
+              'name': '生物模板本地化',
+              'path': ['更多', '生物模板', '生物模板列表', '生物模板详情', '本地化'],
               'steps': contains('本地化按钮'),
             },
           ],
@@ -400,7 +418,7 @@ void main() {
           expect(output['call_id'], 'find_feature');
           expect(jsonDecode(output['output'] as String), {
             'features': [
-              containsPair('path', ['更多', '生物', '生物列表', '生物详情', '商人']),
+              containsPair('path', ['更多', '生物模板', '生物模板列表', '生物模板详情', '商人']),
             ],
           });
           return _completedResponse([]);

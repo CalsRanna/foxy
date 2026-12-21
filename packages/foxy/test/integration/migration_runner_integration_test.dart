@@ -30,6 +30,7 @@ void main() {
     'migration_202608090001',
     'migration_202608090002',
     'migration_202612140000',
+    'migration_202612220000',
   ];
 
   setUpAll(() async {
@@ -90,7 +91,9 @@ void main() {
     final names =
         (await Database.instance.laconic.table('foxy.features').pluck('name'))
             .cast<String>();
-    expect(names, containsAll(['生物', '物品', '任务']));
+    expect(names, containsAll(['生物模板', '游戏对象模板', '物品', '任务']));
+    expect(names, isNot(contains('生物')));
+    expect(names, isNot(contains('游戏对象')));
   });
 
   test('Running from scratch recreates the foxy database and tables and runs every migration', () async {

@@ -48,7 +48,7 @@ class CreatureTextView extends StatelessWidget {
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '生物',
+                label: '生物模板',
                 child: FoxyEntityPicker(
                   delegate: CreatureEntityPickerDelegates.creatureTemplate,
                   controller: viewModel.creatureIdController,

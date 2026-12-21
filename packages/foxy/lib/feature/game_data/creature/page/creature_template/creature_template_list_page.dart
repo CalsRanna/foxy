@@ -32,7 +32,7 @@ class _CreatureTemplateListPageState extends State<CreatureTemplateListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '生物列表',
+      title: '生物模板列表',
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

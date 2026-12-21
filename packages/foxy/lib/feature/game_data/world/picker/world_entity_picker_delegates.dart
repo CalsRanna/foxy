@@ -437,7 +437,7 @@ class WorldEntityPickerDelegates {
         title: '游戏对象模板',
         errorLabel: '搜索游戏对象模板失败',
         filters: const [
-          FoxyEntityPickerFilter.integer('游戏对象 ID'),
+          FoxyEntityPickerFilter.integer('游戏对象模板 ID'),
           FoxyEntityPickerFilter('名称'),
         ],
         columns: [

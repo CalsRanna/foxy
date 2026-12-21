@@ -67,7 +67,7 @@ class _GameObjectTemplateDetailPageState
           Text('关联任务'),
         ];
         return FoxyDetailPageLayout(
-          title: '游戏对象详情',
+          title: '游戏对象模板详情',
           recordKey: key == null ? null : '#$key',
           recordName: template?.name,
           isNew: key == null,

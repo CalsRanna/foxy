@@ -19,6 +19,7 @@ void main() {
         '',
         '',
       ),
+      _row('acore_world', 'gameobject_template', 'entry', 'int', 'PRI', '编号'),
       _row('foxy', 'activity_log', 'id', 'int', 'PRI', '编号'),
       _row('foxy', 'activity_log', 'module', 'varchar', '', '模块'),
     ], worldDatabase: 'acore_world');
@@ -34,6 +35,7 @@ void main() {
     expect(entry.label, '编号');
     expect(entry.type, 'int');
     expect(creature.findColumn('created_at')!.type, 'datetime');
+    expect(catalog.find('gameobject_template')!.label, '游戏对象模板');
 
     final log = catalog.find('foxy.activity_log');
     expect(log, isNotNull);
