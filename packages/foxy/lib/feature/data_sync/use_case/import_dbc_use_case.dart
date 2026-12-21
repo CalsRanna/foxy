@@ -24,6 +24,7 @@ final class ImportDbcUseCase {
 
   final DbcSyncUtil _dbcSyncUtil;
   final MysqlConfig Function()? _mysqlConfigProvider;
+  final void Function()? _onTablesChanged;
   var _cancelGeneration = 0;
 
   var _executing = false;
@@ -32,6 +33,7 @@ final class ImportDbcUseCase {
     required this._configUtil,
     required this._dbcSyncUtil,
     this._mysqlConfigProvider,
+    this._onTablesChanged,
   });
 
   bool get isRunning => _executing || _dbcSyncUtil.isRunning;
@@ -76,6 +78,8 @@ final class ImportDbcUseCase {
         input.onProgress?.call(progress);
         if (progress case DbcSyncResult()) {
           result = progress;
+          // Each file commits separately, even if a later file fails.
+          if (progress.completed > 0) _onTablesChanged?.call();
         }
       }
       return result ??

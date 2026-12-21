@@ -178,15 +178,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
         },
       );
       if (_disposed || !identical(_cancelToken, token)) return null;
-      _cancelToken = null;
-      cancelling.value = false;
-      progress.value = null;
-      if (result.cancelled) {
-        state.value = report.value == null
-            ? IntegrityScanState.idle
-            : IntegrityScanState.done;
-        return null;
-      }
+      if (result.cancelled) return null;
       final requestId = ++_pageRequestId;
       final firstPage = await _useCase.queryPage(
         scanId: result.scanId,
@@ -201,19 +193,21 @@ class IntegrityCheckViewModel with FieldControllerMixin {
       pagedIssues.value = firstPage.items;
       filteredCount.value = firstPage.totalCount;
       loadingPage.value = false;
-      state.value = IntegrityScanState.done;
       queryVersion.value++;
       return result;
     } catch (error) {
       if (_disposed || !identical(_cancelToken, token)) return null;
-      _cancelToken = null;
-      cancelling.value = false;
-      progress.value = null;
-      state.value = report.value == null
-          ? IntegrityScanState.idle
-          : IntegrityScanState.done;
       errorMessage.value = FoxyExceptions.message(error);
       return null;
+    } finally {
+      if (!_disposed && identical(_cancelToken, token)) {
+        _cancelToken = null;
+        cancelling.value = false;
+        progress.value = null;
+        state.value = report.value == null
+            ? IntegrityScanState.idle
+            : IntegrityScanState.done;
+      }
     }
   }
 }

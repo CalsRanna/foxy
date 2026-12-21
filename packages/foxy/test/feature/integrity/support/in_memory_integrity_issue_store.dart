@@ -19,6 +19,7 @@ final class InMemoryIntegrityIssueStore implements IntegrityIssueStore {
       >[];
 
   String? latestScanId;
+  Object? queryError;
 
   @override
   Future<void> deleteScan(String scanId) async {
@@ -67,6 +68,7 @@ final class InMemoryIntegrityIssueStore implements IntegrityIssueStore {
     required int page,
     required int pageSize,
   }) async {
+    if (queryError != null) throw queryError!;
     final effectivePageSize = pageSize < 1 ? 1 : pageSize;
     queryCalls.add((
       scanId: scanId,

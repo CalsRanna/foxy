@@ -70,6 +70,8 @@ abstract final class FeatureDi {
       () => ImportDbcUseCase(
         configUtil: getIt.get<ConfigUtil>(),
         dbcSyncUtil: getIt.get<DbcSyncUtil>(),
+        onTablesChanged: () =>
+            getIt.get<GlobalEntitySearchUseCase>().resetCache(),
       ),
     );
     getIt.registerLazySingleton(

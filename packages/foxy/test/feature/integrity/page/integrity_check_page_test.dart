@@ -267,6 +267,27 @@ void main() {
     expect(find.text('暂无数据'), findsOneWidget);
   });
 
+  testWidgets('first page failure shows an error and allows another scan', (
+    tester,
+  ) async {
+    const error = DatabaseNotConnectedException('database is not connected');
+    final store = InMemoryIntegrityIssueStore()..queryError = error;
+    register(_useCase(_FakeQuery(_lootTable)..issueRows = 1, store: store));
+    await tester.pumpWidget(wrapApp());
+
+    await tester.tap(find.text('开始体检'));
+    await tester.pumpAndSettle();
+    expect(find.text(FoxyExceptions.message(error)), findsOneWidget);
+    await tester.tap(find.widgetWithText(ShadButton, '确定'));
+    await tester.pumpAndSettle();
+
+    store.queryError = null;
+    await tester.tap(find.text('开始体检'));
+    await tester.pumpAndSettle();
+    expect(find.text('体检完成'), findsOneWidget);
+    expect(find.text('掉落物品缺失'), findsOneWidget);
+  });
+
   testWidgets('context menu fix action pushes the resolved detail route', (
     tester,
   ) async {

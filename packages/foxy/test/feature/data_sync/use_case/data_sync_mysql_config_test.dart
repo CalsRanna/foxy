@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/app/di/di.dart';
 import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/repository/dbc_export_registry.dart';
 import 'package:foxy/feature/data_sync/use_case/combined_export_use_case.dart';
@@ -8,7 +9,10 @@ import 'package:foxy/feature/data_sync/use_case/export_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/import_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/mpq_export_use_case.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
+import 'package:foxy/feature/shell/use_case/global_entity_search_use_case.dart';
+import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:get_it/get_it.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:path/path.dart' as p;
 
@@ -106,6 +110,39 @@ void main() {
       );
     },
   );
+
+  test('Quick Jump finds newly imported spells without reconnecting', () async {
+    await Database.instance.connect(activeConfig);
+    final getIt = GetIt.instance;
+    addTearDown(() => getIt.reset());
+    DI.ensureInitialized();
+    getIt.pushNewScope();
+    getIt.registerSingleton<ConfigUtil>(_MemoryConfigUtil({}));
+    getIt.registerSingleton<DbcSyncUtil>(syncUtil);
+    await getIt.resetLazySingleton<ImportDbcUseCase>();
+    final search = GlobalEntitySearchUseCase.custom(
+      loadCatalog: () async => TableCatalog([
+        if (syncUtil.lastImportConfig != null)
+          const TableInfo(
+            database: 'foxy',
+            name: 'dbc_spell',
+            columns: [
+              ColumnInfo(name: 'ID'),
+              ColumnInfo(name: 'Name_lang_enUS'),
+            ],
+          ),
+      ]),
+      query: (sql, [params = const []]) async => [
+        {'id': 133, 'name': 'Fireball'},
+      ],
+    );
+    getIt.registerSingleton(search);
+    expect(await search.search('133'), isEmpty);
+    await getIt.get<ImportDbcUseCase>().execute(
+      ImportDbcInput(directory: dbcDir.path),
+    );
+    expect((await search.search('133')).map((hit) => hit.name), ['Fireball']);
+  });
 
   test(
     'All four data-sync use cases pass Database.instance.effectiveConfig',

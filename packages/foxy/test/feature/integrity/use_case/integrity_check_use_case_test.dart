@@ -225,7 +225,7 @@ void main() {
     },
   );
 
-  test('detects reference loot and event prerequisite cycles', () async {
+  test('locates only references that form a cycle', () async {
     final db = _FakeDb(
       _allTables(),
       handler: (sql, params, db) {
@@ -234,13 +234,15 @@ void main() {
             !sql.contains('NOT EXISTS') &&
             !sql.contains('GROUP BY')) {
           return [
-            {'Entry': 100, 'Item': 1, 'Reference': 200},
+            {'Entry': 100, 'Item': 1, 'Reference': 300},
+            {'Entry': 100, 'Item': 4, 'Reference': 200},
             {'Entry': 200, 'Item': 2, 'Reference': 100},
             {'Entry': 300, 'Item': 3, 'Reference': 400},
           ];
         }
         if (sql.contains("FROM `pool_pool` t") && !sql.contains('NOT EXISTS')) {
           return [
+            {'mother_pool': 500, 'pool_id': 499},
             {'mother_pool': 500, 'pool_id': 501},
             {'mother_pool': 501, 'pool_id': 500},
             {'mother_pool': 600, 'pool_id': 601},
@@ -275,9 +277,10 @@ void main() {
         )
         .toList();
     expect(referenceCycles.map((issue) => issue.recordKey), [
-      'Entry=100 · Item=1',
+      'Entry=100 · Item=4',
       'Entry=200 · Item=2',
     ]);
+    expect(referenceCycles.first.keyValues, {'Entry': 100, 'Item': 4});
 
     final poolCycles = issues
         .where(
@@ -291,6 +294,7 @@ void main() {
       500,
       501,
     ]);
+    expect(poolCycles.first.keyValues['pool_id'], 501);
     expect(
       const RouteResolver().resolveDetail(
         poolCycles.first.table,

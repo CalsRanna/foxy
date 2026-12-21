@@ -404,7 +404,6 @@ final class _IntegrityScan {
     );
     _recordScanned(table);
     final edges = <int, Set<int>>{};
-    final samples = <int, Map<String, Object?>>{};
     for (final row in rows) {
       final lowered = _lowerRow(row);
       final event = _asInt(lowered[eventCol.toLowerCase()]);
@@ -412,13 +411,15 @@ final class _IntegrityScan {
       if (event == null || prerequisite == null) continue;
       if (event == 0 || prerequisite == 0) continue;
       (edges[event] ??= <int>{}).add(prerequisite);
-      samples.putIfAbsent(event, () => lowered);
     }
-    final cycleNodes = _findCycleNodes(edges);
-    _addCount(cycleNodes.length);
+    final cycles = _findCycleEdges(edges);
+    _addCount(cycles.length);
     final keyCols = _routeKeyColumns(table);
-    for (final node in cycleNodes) {
-      final sample = samples[node] ?? {eventCol: node};
+    for (final (node, prerequisite) in cycles) {
+      final sample = {
+        eventCol.toLowerCase(): node,
+        preCol.toLowerCase(): prerequisite,
+      };
       final keyValues = <String, Object?>{
         eventCol: node,
         ..._keyValues(keyCols, sample),
@@ -428,10 +429,10 @@ final class _IntegrityScan {
         table: table,
         reason: '事件前置关系形成循环（事件 $node）',
         keyValues: keyValues,
-        recordKey: _formatRecordKey(keyCols.isEmpty ? [eventCol] : keyCols, {
-          ...sample,
-          eventCol.toLowerCase(): node,
-        }),
+        recordKey: _formatRecordKey(
+          keyCols.isEmpty ? [eventCol] : keyCols,
+          sample,
+        ),
       );
     }
   }
@@ -451,7 +452,6 @@ final class _IntegrityScan {
     );
     _recordScanned(table);
     final edges = <int, Set<int>>{};
-    final samples = <int, Map<String, Object?>>{};
     for (final row in rows) {
       final lowered = _lowerRow(row);
       final mother = _asInt(lowered[motherCol.toLowerCase()]);
@@ -459,13 +459,15 @@ final class _IntegrityScan {
       if (mother == null || child == null) continue;
       if (mother == 0 || child == 0) continue;
       (edges[mother] ??= <int>{}).add(child);
-      samples.putIfAbsent(mother, () => lowered);
     }
-    final cycleNodes = _findCycleNodes(edges);
-    _addCount(cycleNodes.length);
+    final cycles = _findCycleEdges(edges);
+    _addCount(cycles.length);
     final keyCols = _routeKeyColumns(table);
-    for (final node in cycleNodes) {
-      final sample = samples[node] ?? {motherCol: node};
+    for (final (node, child) in cycles) {
+      final sample = {
+        motherCol.toLowerCase(): node,
+        childCol.toLowerCase(): child,
+      };
       final keyValues = <String, Object?>{
         motherCol: node,
         ..._keyValues(keyCols, sample),
@@ -475,10 +477,10 @@ final class _IntegrityScan {
         table: table,
         reason: '刷新池嵌套形成循环（刷新池 $node）',
         keyValues: keyValues,
-        recordKey: _formatRecordKey(keyCols.isEmpty ? [motherCol] : keyCols, {
-          ...sample,
-          motherCol.toLowerCase(): node,
-        }),
+        recordKey: _formatRecordKey(
+          keyCols.isEmpty ? [motherCol] : keyCols,
+          sample,
+        ),
       );
     }
   }
@@ -648,7 +650,7 @@ final class _IntegrityScan {
     );
     _recordScanned(table);
     final edges = <int, Set<int>>{};
-    final samples = <int, Map<String, Object?>>{};
+    final samples = <(int, int), Map<String, Object?>>{};
     for (final row in rows) {
       final lowered = _lowerRow(row);
       final entry = _asInt(lowered[entryCol.toLowerCase()]);
@@ -656,12 +658,12 @@ final class _IntegrityScan {
       if (entry == null || reference == null) continue;
       if (entry <= 0 || reference <= 0) continue;
       (edges[entry] ??= <int>{}).add(reference);
-      samples.putIfAbsent(entry, () => lowered);
+      samples.putIfAbsent((entry, reference), () => lowered);
     }
-    final cycleNodes = _findCycleNodes(edges);
-    _addCount(cycleNodes.length);
-    for (final entry in cycleNodes) {
-      final sample = samples[entry] ?? {entryCol: entry};
+    final cycles = _findCycleEdges(edges);
+    _addCount(cycles.length);
+    for (final (entry, reference) in cycles) {
+      final sample = samples[(entry, reference)]!;
       final keyValues = <String, Object?>{
         entryCol: entry,
         itemCol: sample[itemCol.toLowerCase()],
@@ -671,10 +673,7 @@ final class _IntegrityScan {
         table: table,
         reason: '引用掉落 $entry 形成嵌套循环',
         keyValues: keyValues,
-        recordKey: _formatRecordKey(
-          [entryCol, itemCol],
-          {...sample, entryCol.toLowerCase(): entry},
-        ),
+        recordKey: _formatRecordKey([entryCol, itemCol], sample),
       );
     }
   }
@@ -738,29 +737,28 @@ final class _IntegrityScan {
   // Cycle detection
   // ---------------------------------------------------------------------------
 
-  List<int> _findCycleNodes(Map<int, Set<int>> edges) {
-    final nodes = [
-      for (final entry in edges.entries)
-        if (entry.value.isNotEmpty) entry.key,
-    ]..sort();
-    final cycleNodes = <int>{};
+  /// Keeps one outgoing edge per cyclic node that actually leads back to it.
+  List<(int, int)> _findCycleEdges(Map<int, Set<int>> edges) {
+    final nodes = edges.keys.toList()..sort();
+    final cycles = <(int, int)>[];
+    nextNode:
     for (final start in nodes) {
       final visited = <int>{};
-      final stack = <int>[...?edges[start]];
-      var found = false;
-      while (stack.isNotEmpty) {
-        final current = stack.removeLast();
-        if (current == start) {
-          found = true;
-          break;
+      for (final target in edges[start]!) {
+        final stack = [target];
+        while (stack.isNotEmpty) {
+          final current = stack.removeLast();
+          if (current == start) {
+            cycles.add((start, target));
+            continue nextNode;
+          }
+          if (!visited.add(current)) continue;
+          final next = edges[current];
+          if (next != null) stack.addAll(next);
         }
-        if (!visited.add(current)) continue;
-        final next = edges[current];
-        if (next != null) stack.addAll(next);
       }
-      if (found) cycleNodes.add(start);
     }
-    return cycleNodes.toList()..sort();
+    return cycles;
   }
 
   Future<void> _flushIssues() async {
