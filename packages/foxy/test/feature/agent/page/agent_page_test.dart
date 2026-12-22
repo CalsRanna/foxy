@@ -34,6 +34,13 @@ import 'package:signals/signals.dart';
 void main() {
   tearDown(() async => GetIt.instance.reset());
 
+  Finder iconWithoutTooltip(String label) => find.byWidgetPredicate(
+    (widget) =>
+        widget is FoxyIconButton &&
+        widget.semanticLabel == label &&
+        widget.tooltip == null,
+  );
+
   testWidgets('The empty state stays hidden while restoring a conversation', (
     tester,
   ) async {
@@ -139,6 +146,7 @@ void main() {
     final button = find.byType(ShadButton);
 
     expect(find.text('gpt-5.4-mini'), findsOneWidget);
+    expect(iconWithoutTooltip('发送（Enter）'), findsOneWidget);
     expect(tester.widget<ShadButton>(button).enabled, isFalse);
     await tester.tap(button);
     await tester.pumpAndSettle();
@@ -157,6 +165,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(sent, ['第一行\n']);
     expect(find.bySemanticsLabel('停止'), findsOneWidget);
+    expect(iconWithoutTooltip('停止'), findsOneWidget);
     expect(tester.widget<TextField>(input).readOnly, isTrue);
     expect(tester.widget<ShadButton>(button).enabled, isTrue);
 
@@ -332,6 +341,7 @@ void main() {
       final readingOffset = position.pixels;
       final jump = find.bySemanticsLabel('回到底部');
       expect(jump, findsOneWidget);
+      expect(iconWithoutTooltip('回到底部'), findsOneWidget);
 
       viewModel.messages.value = [
         ...viewModel.messages.value,
@@ -795,6 +805,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
+      expect(iconWithoutTooltip('复制代码'), findsOneWidget);
       expect(
         find.textContaining(
           'SELECT entry, name FROM creature_template',
@@ -872,10 +883,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final reply = find.text('共找到 42 条记录。', findRichText: true);
-    Finder copyAction(String label) => find.byWidgetPredicate(
-      (widget) => widget is FoxyIconButton && widget.tooltip == label,
-    );
-    final copyButton = copyAction('复制回复');
+    final copyButton = iconWithoutTooltip('复制回复');
     expect(copyButton.hitTestable(), findsNothing);
 
     final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
@@ -888,7 +896,7 @@ void main() {
     await tester.tap(copyButton);
     await tester.pump();
     expect(copiedText, '共找到 42 条记录。');
-    expect(copyAction('已复制'), findsOneWidget);
+    expect(iconWithoutTooltip('已复制'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
@@ -1017,6 +1025,14 @@ void main() {
       expect(find.text('当前记录'), findsOneWidget);
       expect(find.textContaining('物品模板 #19019 · 雷霆之怒'), findsOneWidget);
       expect(find.textContaining('Quality=5'), findsOneWidget);
+      expect(iconWithoutTooltip('清除记录上下文'), findsOneWidget);
+      expect(
+        find.ancestor(
+          of: find.text('当前记录'),
+          matching: find.byType(ShadTooltip),
+        ),
+        findsNothing,
+      );
 
       // Clearing the chip removes the attached context.
       await tester.tap(find.bySemanticsLabel('清除记录上下文'));

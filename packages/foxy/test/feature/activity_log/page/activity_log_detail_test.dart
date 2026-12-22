@@ -61,6 +61,10 @@ void main() {
 
       final rollback = find.widgetWithText(ShadButton, '撤销变更');
       expect(tester.widget<ShadButton>(rollback).enabled, isFalse);
+      expect(
+        find.ancestor(of: rollback, matching: find.byType(ShadTooltip)),
+        findsNothing,
+      );
 
       await tester.tap(find.text('关闭'));
       await tester.pumpAndSettle();

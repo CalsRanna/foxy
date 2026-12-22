@@ -100,7 +100,7 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
                         child: FoxyIconButton.ghost(
                           icon: _copied ? LucideIcons.check : LucideIcons.copy,
                           size: FoxyIconButtonSize.sm,
-                          tooltip: label,
+                          semanticLabel: label,
                           foregroundColor: colors.mutedForeground,
                           onPressed: _copy,
                         ),

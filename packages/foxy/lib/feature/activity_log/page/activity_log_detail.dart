@@ -47,12 +47,6 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
         : activity.entityName;
     final eligibility = RollbackActivityLogUseCase.checkEligibility(activity);
 
-    final rollbackButton = ShadButton.destructive(
-      enabled: eligibility.canRollback && !_rollingBack,
-      onPressed: _rollback,
-      child: Text(_rollingBack ? '撤销中' : '撤销变更'),
-    );
-
     return FoxyDialog(
       title: '${activity.actionType.label} $entityName',
       description: _descriptionText(),
@@ -71,13 +65,11 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('关闭'),
         ),
-        if (eligibility.canRollback)
-          rollbackButton
-        else
-          ShadTooltip(
-            builder: (_) => Text(eligibility.reason ?? '该变更不可撤销'),
-            child: rollbackButton,
-          ),
+        ShadButton.destructive(
+          enabled: eligibility.canRollback && !_rollingBack,
+          onPressed: _rollback,
+          child: Text(_rollingBack ? '撤销中' : '撤销变更'),
+        ),
       ],
       child: SelectionArea(
         child: Column(

@@ -14,7 +14,6 @@ import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class SpellView extends StatelessWidget {
@@ -564,14 +563,11 @@ class SpellView extends StatelessWidget {
     // === Procs ===
     final procTypeMaskInput = FoxyFormItem(
       label: '触发标志',
-      child: ShadTooltip(
-        builder: (_) => const Text('按默认规则，玩家击杀能提供经验或荣誉的目标才会触发“击杀目标”。'),
-        child: FoxyFlagPicker(
-          controller: vm.procTypeMaskController,
-          flags: SpellFlags.spellProcFlagsOptions,
-          title: '触发标志',
-          placeholder: 'ProcTypeMask',
-        ),
+      child: FoxyFlagPicker(
+        controller: vm.procTypeMaskController,
+        flags: SpellFlags.spellProcFlagsOptions,
+        title: '触发标志',
+        placeholder: 'ProcTypeMask',
       ),
     );
     final procChanceInput = FoxyFormItem(

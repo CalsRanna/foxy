@@ -187,7 +187,6 @@ class _AgentComposerState extends State<AgentComposer> {
       );
     }
 
-    final tooltip = widget.running ? '停止' : '发送（Enter）';
     final isPrimary = widget.running || _canSend;
     final backgroundColor = isPrimary ? null : colors.muted;
     final foregroundColor = isPrimary ? null : colors.mutedForeground;
@@ -195,7 +194,7 @@ class _AgentComposerState extends State<AgentComposer> {
     return FoxyIconButton.primary(
       icon: widget.running ? LucideIcons.square : LucideIcons.arrowUp,
       size: FoxyIconButtonSize.md,
-      tooltip: tooltip,
+      semanticLabel: widget.running ? '停止' : '发送（Enter）',
       backgroundColor: backgroundColor,
       foregroundColor: foregroundColor,
       enabled: isPrimary,
@@ -245,15 +244,8 @@ class _AgentComposerState extends State<AgentComposer> {
   ) {
     final colors = theme.colors;
     final summaryPreview = recordContext.summaryPreview;
-    final tooltipLines = <String>[
-      '数据表：${recordContext.table}',
-      if (recordContext.keyValues.isNotEmpty)
-        '主键：${recordContext.keyValues.entries.map((entry) => '${entry.key}=${entry.value}').join(', ')}',
-      if (recordContext.summaryFields.isNotEmpty)
-        '字段摘要：${recordContext.summaryFields.entries.map((entry) => '${entry.key}=${entry.value}').join(', ')}',
-    ].join('\n');
 
-    final bar = Container(
+    return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(
         FoxyTheme.spacingMd,
@@ -311,15 +303,13 @@ class _AgentComposerState extends State<AgentComposer> {
             FoxyIconButton.ghost(
               icon: LucideIcons.x,
               size: FoxyIconButtonSize.xs,
-              tooltip: '清除记录上下文',
+              semanticLabel: '清除记录上下文',
               foregroundColor: colors.mutedForeground,
               onPressed: widget.onClearRecordContext!,
             ),
         ],
       ),
     );
-
-    return ShadTooltip(builder: (_) => Text(tooltipLines), child: bar);
   }
 
   KeyEventResult _handleKey(KeyEvent event) {

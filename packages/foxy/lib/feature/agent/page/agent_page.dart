@@ -546,7 +546,7 @@ class _AgentPageState extends State<AgentPage> {
                       : FoxyIconButton.outline(
                           icon: LucideIcons.arrowDown,
                           size: FoxyIconButtonSize.md,
-                          tooltip: '回到底部',
+                          semanticLabel: '回到底部',
                           backgroundColor: FoxyTheme.colorsOf(context).card,
                           circle: true,
                           shadows: FoxyTheme.elevatedShadow(

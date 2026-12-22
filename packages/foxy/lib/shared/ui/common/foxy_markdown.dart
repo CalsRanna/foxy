@@ -223,7 +223,7 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
                 FoxyIconButton.ghost(
                   icon: copied ? LucideIcons.check : LucideIcons.copy,
                   size: FoxyIconButtonSize.sm,
-                  tooltip: copyLabel,
+                  semanticLabel: copyLabel,
                   foregroundColor: colors.mutedForeground,
                   onPressed: _copyCode,
                 ),
