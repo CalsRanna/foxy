@@ -8,6 +8,7 @@ final class BriefLightEntity {
   final double gameCoords0;
   final double gameCoords1;
   final double gameCoords2;
+  final String mapName;
 
   const BriefLightEntity({
     this.id = 0,
@@ -15,6 +16,7 @@ final class BriefLightEntity {
     this.gameCoords0 = 0.0,
     this.gameCoords1 = 0.0,
     this.gameCoords2 = 0.0,
+    this.mapName = '',
   });
 
   factory BriefLightEntity.fromJson(Map<String, dynamic> json) {
@@ -32,12 +34,19 @@ final class BriefLightEntity {
       gameCoords0: (json['GameCoords0'] as num?)?.toDouble() ?? 0.0,
       gameCoords1: (json['GameCoords1'] as num?)?.toDouble() ?? 0.0,
       gameCoords2: (json['GameCoords2'] as num?)?.toDouble() ?? 0.0,
+      mapName: json['mapName']?.toString() ?? '',
     );
   }
 
   @override
-  int get hashCode =>
-      Object.hashAll([id, continentId, gameCoords0, gameCoords1, gameCoords2]);
+  int get hashCode => Object.hashAll([
+    id,
+    continentId,
+    gameCoords0,
+    gameCoords1,
+    gameCoords2,
+    mapName,
+  ]);
 
   int get key => id;
 
@@ -49,7 +58,8 @@ final class BriefLightEntity {
             continentId == other.continentId &&
             gameCoords0 == other.gameCoords0 &&
             gameCoords1 == other.gameCoords1 &&
-            gameCoords2 == other.gameCoords2;
+            gameCoords2 == other.gameCoords2 &&
+            mapName == other.mapName;
   }
 
   @override
@@ -59,7 +69,8 @@ final class BriefLightEntity {
         'continentId: $continentId, '
         'gameCoords0: $gameCoords0, '
         'gameCoords1: $gameCoords1, '
-        'gameCoords2: $gameCoords2'
+        'gameCoords2: $gameCoords2, '
+        'mapName: $mapName'
         ')';
   }
 }

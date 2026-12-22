@@ -24,6 +24,8 @@ mixin _ItemExtendedCostListViewModelMixin
     IntFilterFieldController(fallback: 0),
   );
 
+  late final itemNameController = registerController(StringFieldController());
+
   int _refreshToken = 0;
 
   Future<void> copy(int key) => EntityWrittenEvent.capture(() async {
@@ -79,6 +81,7 @@ mixin _ItemExtendedCostListViewModelMixin
 
   Future<void> reset() async {
     idController.clear();
+    itemNameController.init('');
     page.value = 1;
     markQueryVersion();
     await _refresh();
@@ -91,7 +94,10 @@ mixin _ItemExtendedCostListViewModelMixin
   }
 
   ItemExtendedCostFilter _collectFilter() {
-    return ItemExtendedCostFilter(id: idController.collect());
+    return ItemExtendedCostFilter(
+      id: idController.collect(),
+      itemName: itemNameController.collect(),
+    );
   }
 
   /// Fires the activity-log event after a write; persistence is handled by

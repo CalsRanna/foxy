@@ -40,8 +40,18 @@ void main() {
         maxcount: 3,
         incrtime: 4,
         extendedCost: 30,
+        creatureName: 'Trader',
+        creatureLocaleName: '商人',
+        itemName: 'Sword',
       );
 
+      expect(brief.displayCreatureName, '商人');
+      expect(brief.displayName, 'Sword');
+      expect(
+        const BriefNpcVendorEntity(creatureName: 'Trader').displayCreatureName,
+        'Trader',
+      );
+      expect(const BriefNpcVendorEntity().displayCreatureName, isEmpty);
       expect(
         brief.key,
         const NpcVendorKey(entry: 10, item: 20, extendedCost: 30),
@@ -82,7 +92,9 @@ void main() {
       tableAlias: 'nv',
       verifyQuery: (query) {
         expect(query.sql, isNot(contains('VerifiedBuild')));
-        expect(query.bindings.sublist(2), [50, 50]);
+        expect(query.sql, isNot(contains('creature_template')));
+        expect(query.sql, contains('nv.entry = ?'));
+        expect(query.bindings, ['zhCN', 10, 50, 50]);
       },
     );
 
@@ -92,7 +104,9 @@ void main() {
         final numericQueries = <LaconicQuery>[];
         await _TestNpcVendorRepository(
           Laconic(RecordingDriver(), listen: numericQueries.add),
-        ).countAllNpcVendors(entry: 10, item: '19019', extendedCost: 5);
+        ).countAllNpcVendors(entry: '10', item: '19019', extendedCost: 5);
+        expect(numericQueries.single.sql, isNot(contains('creature_template')));
+        expect(numericQueries.single.sql, contains('nv.entry = ?'));
         expect(numericQueries.single.sql, isNot(contains('item_template')));
         expect(numericQueries.single.bindings, [10, 5, 19019]);
 

@@ -9,6 +9,8 @@ final class BriefAreaTableEntity {
   final int explorationLevel;
   final String areaNameLangZhCN;
   final double minElevation;
+  final String mapName;
+  final String zoneMusicName;
 
   const BriefAreaTableEntity({
     this.id = 0,
@@ -17,6 +19,8 @@ final class BriefAreaTableEntity {
     this.explorationLevel = 0,
     this.areaNameLangZhCN = '',
     this.minElevation = 0.0,
+    this.mapName = '',
+    this.zoneMusicName = '',
   });
 
   factory BriefAreaTableEntity.fromJson(Map<String, dynamic> json) {
@@ -43,6 +47,8 @@ final class BriefAreaTableEntity {
           : (json['ExplorationLevel'] as num?)?.toInt() ?? 0,
       areaNameLangZhCN: json['AreaName_lang_zhCN']?.toString() ?? '',
       minElevation: (json['MinElevation'] as num?)?.toDouble() ?? 0.0,
+      mapName: json['mapName']?.toString() ?? '',
+      zoneMusicName: json['zoneMusicName']?.toString() ?? '',
     );
   }
 
@@ -54,6 +60,8 @@ final class BriefAreaTableEntity {
     explorationLevel,
     areaNameLangZhCN,
     minElevation,
+    mapName,
+    zoneMusicName,
   ]);
 
   int get key => id;
@@ -67,7 +75,9 @@ final class BriefAreaTableEntity {
             zoneMusic == other.zoneMusic &&
             explorationLevel == other.explorationLevel &&
             areaNameLangZhCN == other.areaNameLangZhCN &&
-            minElevation == other.minElevation;
+            minElevation == other.minElevation &&
+            mapName == other.mapName &&
+            zoneMusicName == other.zoneMusicName;
   }
 
   @override
@@ -78,7 +88,9 @@ final class BriefAreaTableEntity {
         'zoneMusic: $zoneMusic, '
         'explorationLevel: $explorationLevel, '
         'areaNameLangZhCN: $areaNameLangZhCN, '
-        'minElevation: $minElevation'
+        'minElevation: $minElevation, '
+        'mapName: $mapName, '
+        'zoneMusicName: $zoneMusicName'
         ')';
   }
 }

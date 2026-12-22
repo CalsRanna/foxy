@@ -163,7 +163,7 @@ abstract final class FoxyFeatureCatalog {
     'creatureText': FoxyFeatureModule(
       primaryTable: 'creature_text',
       localeTable: 'creature_text_locale',
-      filters: ['生物编号（CreatureID）', '台词（Text）', '备注（comment）'],
+      filters: ['生物编号或名称（CreatureID / name）', '台词（Text）', '备注（comment）'],
     ),
     'currencyType': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_currency_types',
@@ -182,7 +182,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'dbcFactionTemplate': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_faction_template',
-      filters: ['编号（ID）', '阵营编号（Faction）', '阵营名称（Name_lang_zhCN）'],
+      filters: ['编号（ID）', '阵营名称（Name_lang_zhCN）'],
     ),
     'disable': FoxyFeatureModule(
       primaryTable: 'disables',
@@ -209,7 +209,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'fishingLootTemplate': FoxyFeatureModule(
       primaryTable: 'fishing_loot_template',
-      filters: ['模板编号（Entry）', '物品名称（name）'],
+      filters: ['模板编号（Entry）', '区域名称（AreaName_lang_zhCN）', '物品名称（name）'],
     ),
     'gameEvent': FoxyFeatureModule(
       primaryTable: 'game_event',
@@ -307,11 +307,11 @@ abstract final class FoxyFeatureCatalog {
     ),
     'gameTele': FoxyFeatureModule(
       primaryTable: 'game_tele',
-      filters: ['编号（id）', '名称（name）', '地图编号（map）'],
+      filters: ['编号（id）', '名称（name）', '地图名称或编号（map / MapName_lang_zhCN）'],
     ),
     'gemProperty': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_gem_properties',
-      filters: ['编号（ID）'],
+      filters: ['编号（ID）', '附魔名称（Enchant_ID）'],
     ),
     'glyphProperty': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_glyph_properties',
@@ -344,11 +344,11 @@ abstract final class FoxyFeatureCatalog {
     ),
     'itemEnchantmentTemplate': FoxyFeatureModule(
       primaryTable: 'item_enchantment_template',
-      filters: ['编号（entry）', '附魔编号（ench）'],
+      filters: ['编号（entry）', '附魔编号或名称（ench）'],
     ),
     'itemExtendedCost': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_item_extended_cost',
-      filters: ['编号（ID）'],
+      filters: ['编号（ID）', '物品名称（name）'],
     ),
     'itemRandomProperties': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_item_random_properties',
@@ -386,7 +386,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'mailLootTemplate': FoxyFeatureModule(
       primaryTable: 'mail_loot_template',
-      filters: ['模板编号（Entry）', '物品名称（name）'],
+      filters: ['模板编号（Entry）', '邮件主题（Subject_lang_zhCN）', '物品名称（name）'],
     ),
     'npcText': FoxyFeatureModule(
       primaryTable: 'npc_text',
@@ -395,7 +395,11 @@ abstract final class FoxyFeatureCatalog {
     ),
     'npcVendor': FoxyFeatureModule(
       primaryTable: 'npc_vendor',
-      filters: ['生物编号（entry）', '物品编号或名称（item / name）', '扩展价格（ExtendedCost）'],
+      filters: [
+        '生物编号或名称（entry / name）',
+        '物品编号或名称（item / name）',
+        '扩展价格（ExtendedCost）',
+      ],
     ),
     'pageText': FoxyFeatureModule(
       primaryTable: 'page_text',
@@ -625,7 +629,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'talent': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_talent',
-      filters: ['编号（ID）', '法术编号（SpellRank0..8）'],
+      filters: ['编号（ID）', '法术编号或名称（SpellRank0..8）'],
     ),
     'trainer': FoxyFeatureModule(
       primaryTable: 'trainer',

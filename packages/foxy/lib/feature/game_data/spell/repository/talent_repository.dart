@@ -7,7 +7,7 @@ part 'talent_repository.g.dart';
 
 @FoxyRepository()
 @FoxyFilter.integer('id')
-@FoxyFilter.integer('spell', column: 'SpellRank0')
+@FoxyFilter.text('spell', column: 'ds.Name_lang_zhCN')
 class TalentRepository with RepositoryMixin, _TalentRepositoryMixin {
   @override
   Future<int> copyTalent(int key) async {
@@ -83,21 +83,35 @@ class TalentRepository with RepositoryMixin, _TalentRepositoryMixin {
     if (filter.id != 0) {
       builder = builder.where('dt.ID', filter.id);
     }
-    if (filter.spell != 0) {
-      builder = builder.whereNested(
-        (query) => query
-            .where('dt.SpellRank0', filter.spell)
-            .orWhere('dt.SpellRank1', filter.spell)
-            .orWhere('dt.SpellRank2', filter.spell)
-            .orWhere('dt.SpellRank3', filter.spell)
-            .orWhere('dt.SpellRank4', filter.spell)
-            .orWhere('dt.SpellRank5', filter.spell)
-            .orWhere('dt.SpellRank6', filter.spell)
-            .orWhere('dt.SpellRank7', filter.spell)
-            .orWhere('dt.SpellRank8', filter.spell),
-      );
+    final spell = filter.spell.trim();
+    if (spell.isEmpty) return builder;
+    const ranks = [
+      'dt.SpellRank0',
+      'dt.SpellRank1',
+      'dt.SpellRank2',
+      'dt.SpellRank3',
+      'dt.SpellRank4',
+      'dt.SpellRank5',
+      'dt.SpellRank6',
+      'dt.SpellRank7',
+      'dt.SpellRank8',
+    ];
+    final spellId = int.tryParse(spell);
+    if (spellId != null) {
+      return spellId == 0 ? builder : builder.whereAny(ranks, spellId);
     }
-    return builder;
+    // Ignore empty ranks without forcing a range scan on the spell index.
+    final slots = ranks.map((rank) => 'NULLIF($rank, 0)').join(', ');
+    return builder.whereExists(
+      (query) => query
+          .from('foxy.dbc_spell as s')
+          .whereRaw('s.ID IN ($slots)')
+          .whereAny(
+            ['s.Name_lang_zhCN', 's.Name_lang_enUS'],
+            '%${ParseUtil.escapeLike(spell)}%',
+            comparator: 'like',
+          ),
+    );
   }
 
   Future<int> _getNextId() async {

@@ -7,6 +7,7 @@ part 'gem_property_repository.g.dart';
 
 @FoxyRepository()
 @FoxyFilter.integer('id')
+@FoxyFilter.text('enchantName', column: 'sie.Name_lang_zhCN')
 class GemPropertyRepository with RepositoryMixin, _GemPropertyRepositoryMixin {
   @override
   Future<int> copyGemProperty(int key) async {
@@ -20,7 +21,11 @@ class GemPropertyRepository with RepositoryMixin, _GemPropertyRepositoryMixin {
 
   @override
   Future<int> countGemProperties({GemPropertyFilter? filter}) async {
-    return _applyFilter(laconic.table('$_table as gp'), filter).count();
+    var builder = laconic.table('$_table as gp');
+    if (filter != null && filter.enchantName.isNotEmpty) {
+      builder = _joinEnchant(builder);
+    }
+    return _applyFilter(builder, filter).count();
   }
 
   @override
@@ -44,11 +49,7 @@ class GemPropertyRepository with RepositoryMixin, _GemPropertyRepositoryMixin {
       'sie.Name_lang_enUS as enchantName',
       'sie.Name_lang_zhCN as localeEnchantName',
     ];
-    builder = builder.select(fields);
-    builder = builder.leftJoin(
-      'foxy.dbc_spell_item_enchantment as sie',
-      (join) => join.on('gp.Enchant_ID', 'sie.ID'),
-    );
+    builder = _joinEnchant(builder.select(fields));
     builder = _applyFilter(builder, filter);
     builder = builder.orderBy('gp.ID');
     builder = builder.limit(kPageSize).offset(offset);
@@ -64,6 +65,13 @@ class GemPropertyRepository with RepositoryMixin, _GemPropertyRepositoryMixin {
     if (filter.id != 0) {
       builder = builder.where('gp.ID', filter.id);
     }
+    if (filter.enchantName.isNotEmpty) {
+      builder = builder.whereAny(
+        ['sie.Name_lang_zhCN', 'sie.Name_lang_enUS'],
+        '%${ParseUtil.escapeLike(filter.enchantName)}%',
+        comparator: 'like',
+      );
+    }
     return builder;
   }
 
@@ -74,4 +82,9 @@ class GemPropertyRepository with RepositoryMixin, _GemPropertyRepositoryMixin {
     }
     return id;
   }
+
+  QueryBuilder _joinEnchant(QueryBuilder builder) => builder.leftJoin(
+    'foxy.dbc_spell_item_enchantment as sie',
+    (join) => join.on('gp.Enchant_ID', 'sie.ID'),
+  );
 }

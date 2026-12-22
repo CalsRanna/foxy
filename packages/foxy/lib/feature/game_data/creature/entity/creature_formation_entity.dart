@@ -3,6 +3,11 @@ import 'package:foxy_game/definition.dart';
 
 part 'creature_formation_entity.g.dart';
 
+typedef CreatureFormationRow = ({
+  CreatureFormationEntity member,
+  String templateName,
+});
+
 @FoxyBriefEntity()
 @FoxyFullEntity(table: 'creature_formations')
 class CreatureFormationEntity with _CreatureFormationEntityMixin {

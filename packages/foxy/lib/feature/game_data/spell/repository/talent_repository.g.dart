@@ -4,18 +4,18 @@ part of 'talent_repository.dart';
 
 final class TalentFilter {
   final int id;
-  final int spell;
+  final String spell;
 
-  const TalentFilter({this.id = 0, this.spell = 0});
+  const TalentFilter({this.id = 0, this.spell = ''});
 
   factory TalentFilter.fromJson(Map<String, dynamic> json) {
     return TalentFilter(
       id: (json['id'] as num?)?.toInt() ?? 0,
-      spell: (json['spell'] as num?)?.toInt() ?? 0,
+      spell: json['spell']?.toString() ?? '',
     );
   }
 
-  TalentFilter copyWith({int? id, int? spell}) {
+  TalentFilter copyWith({int? id, String? spell}) {
     return TalentFilter(id: id ?? this.id, spell: spell ?? this.spell);
   }
 
@@ -153,8 +153,12 @@ mixin _TalentRepositoryMixin on RepositoryMixin {
     if (filter.id != 0) {
       builder = builder.where('`ID`', filter.id);
     }
-    if (filter.spell != 0) {
-      builder = builder.where('`SpellRank0`', filter.spell);
+    if (filter.spell.isNotEmpty) {
+      builder = builder.where(
+        '`ds`.`Name_lang_zhCN`',
+        '%${ParseUtil.escapeLike(filter.spell)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

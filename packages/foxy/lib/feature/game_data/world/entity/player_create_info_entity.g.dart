@@ -11,6 +11,8 @@ final class BriefPlayerCreateInfoEntity {
   final double positionY;
   final double positionZ;
   final double orientation;
+  final String mapName;
+  final String zoneName;
 
   const BriefPlayerCreateInfoEntity({
     this.race = 0,
@@ -21,6 +23,8 @@ final class BriefPlayerCreateInfoEntity {
     this.positionY = 0.0,
     this.positionZ = 0.0,
     this.orientation = 0.0,
+    this.mapName = '',
+    this.zoneName = '',
   });
 
   factory BriefPlayerCreateInfoEntity.fromJson(Map<String, dynamic> json) {
@@ -49,6 +53,8 @@ final class BriefPlayerCreateInfoEntity {
       positionY: (json['position_y'] as num?)?.toDouble() ?? 0.0,
       positionZ: (json['position_z'] as num?)?.toDouble() ?? 0.0,
       orientation: (json['orientation'] as num?)?.toDouble() ?? 0.0,
+      mapName: json['mapName']?.toString() ?? '',
+      zoneName: json['zoneName']?.toString() ?? '',
     );
   }
 
@@ -62,6 +68,8 @@ final class BriefPlayerCreateInfoEntity {
     positionY,
     positionZ,
     orientation,
+    mapName,
+    zoneName,
   ]);
 
   PlayerCreateInfoKey get key {
@@ -79,7 +87,9 @@ final class BriefPlayerCreateInfoEntity {
             positionX == other.positionX &&
             positionY == other.positionY &&
             positionZ == other.positionZ &&
-            orientation == other.orientation;
+            orientation == other.orientation &&
+            mapName == other.mapName &&
+            zoneName == other.zoneName;
   }
 
   @override
@@ -92,7 +102,9 @@ final class BriefPlayerCreateInfoEntity {
         'positionX: $positionX, '
         'positionY: $positionY, '
         'positionZ: $positionZ, '
-        'orientation: $orientation'
+        'orientation: $orientation, '
+        'mapName: $mapName, '
+        'zoneName: $zoneName'
         ')';
   }
 }

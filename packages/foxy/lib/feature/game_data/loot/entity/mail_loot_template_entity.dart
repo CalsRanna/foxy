@@ -4,6 +4,7 @@ import 'package:foxy_annotation/foxy_annotation.dart';
 part 'mail_loot_template_entity.g.dart';
 
 @FoxyBriefEntity()
+@FoxyBriefField.text('subject')
 @FoxyBriefField.text('itemName')
 @FoxyBriefField.text('itemLocaleName')
 @FoxyBriefField.integer('itemQuality')

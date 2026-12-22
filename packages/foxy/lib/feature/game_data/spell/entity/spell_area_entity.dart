@@ -6,6 +6,9 @@ part 'spell_area_entity.g.dart';
 /// Spell-area spells
 
 @FoxyBriefEntity()
+@FoxyBriefField.text('areaName')
+@FoxyBriefField.text('questStartTitle')
+@FoxyBriefField.text('questEndTitle')
 @FoxyBriefField.text('auraSpellName')
 @FoxyBriefField.text('auraSpellTextureFilename')
 @FoxyFullEntity()
@@ -87,15 +90,24 @@ class SpellAreaEntity with _SpellAreaEntityMixin {
 }
 
 extension BriefSpellAreaEntityLabel on BriefSpellAreaEntity {
+  String get areaLabel => _referenceLabel(area, areaName);
+
+  String get questEndLabel => _referenceLabel(questEnd, questEndTitle);
+
   /// Matching quest end status labels, with the raw mask as a fallback.
   String get questEndStatusLabel => FlagItem.maskLabel(
     questEndStatus,
     SpellFlags.spellAreaQuestStatusOptions,
   );
 
+  String get questStartLabel => _referenceLabel(questStart, questStartTitle);
+
   /// Matching quest start status labels, with the raw mask as a fallback.
   String get questStartStatusLabel => FlagItem.maskLabel(
     questStartStatus,
     SpellFlags.spellAreaQuestStatusOptions,
   );
+
+  static String _referenceLabel(int id, String name) =>
+      id <= 0 || name.isEmpty ? id.toString() : '#$id $name';
 }

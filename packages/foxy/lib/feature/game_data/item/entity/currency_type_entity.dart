@@ -7,6 +7,7 @@ part 'currency_type_entity.g.dart';
 @FoxyBriefField.text('localeItemName')
 @FoxyBriefField.integer('itemQuality')
 @FoxyBriefField.text('itemIcon')
+@FoxyBriefField.text('categoryName')
 @FoxyFullEntity(table: 'foxy.dbc_currency_types')
 class CurrencyTypeEntity with _CurrencyTypeEntityMixin {
   @FoxyBriefField()

@@ -276,6 +276,9 @@ void main() {
       expect(formations.rows.last.leaderGuid, 87);
       expect(formations.rows.last.memberGuid, 80);
       expect(find.text('87'), findsOneWidget);
+      expect(find.text('模板名称'), findsOneWidget);
+      expect(find.text('城市卫兵'), findsOneWidget);
+      expect(find.text('-'), findsOneWidget);
       expect(find.text('4.25'), findsOneWidget);
       expect(find.text('90.5'), findsOneWidget);
       expect(find.text('515'), findsOneWidget);
@@ -407,11 +410,12 @@ class _Formations extends CreatureFormationRepository {
       rows.removeWhere((row) => row.memberGuid == key);
 
   @override
-  Future<List<CreatureFormationEntity>> formationFor(int guid) async {
+  Future<List<CreatureFormationRow>> formationFor(int guid) async {
     queries.add(guid);
     final current = rows.where((row) => row.memberGuid == guid).firstOrNull;
     return rows
         .where((row) => row.leaderGuid == (current?.leaderGuid ?? guid))
+        .map((row) => (member: row, templateName: row.isLeader ? '城市卫兵' : ''))
         .toList();
   }
 

@@ -138,7 +138,10 @@ class ItemEntityPickerDelegates {
   late final _gemProperty = FoxyEntityPickerDelegate<BriefGemPropertyEntity>(
     title: '宝石属性',
     errorLabel: '搜索宝石属性失败',
-    filters: const [FoxyEntityPickerFilter.integer('ID')],
+    filters: const [
+      FoxyEntityPickerFilter.integer('ID'),
+      FoxyEntityPickerFilter('附魔名称'),
+    ],
     columns: [
       FoxyEntityPickerColumn(
         header: 'ID',
@@ -156,18 +159,28 @@ class ItemEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<GemPropertyRepository>().getBriefGemProperties(
           page: page,
-          filter: GemPropertyFilter(id: values.integer(0)),
+          filter: GemPropertyFilter(
+            id: values.integer(0),
+            enchantName: values.text(1),
+          ),
         ),
-    count: (values) => GetIt.instance
-        .get<GemPropertyRepository>()
-        .countGemProperties(filter: GemPropertyFilter(id: values.integer(0))),
+    count: (values) =>
+        GetIt.instance.get<GemPropertyRepository>().countGemProperties(
+          filter: GemPropertyFilter(
+            id: values.integer(0),
+            enchantName: values.text(1),
+          ),
+        ),
   );
 
   late final _glyphProperty =
       FoxyEntityPickerDelegate<BriefGlyphPropertyEntity>(
         title: '雕文属性',
         errorLabel: '搜索雕文属性失败',
-        filters: const [FoxyEntityPickerFilter.integer('雕文 ID')],
+        filters: const [
+          FoxyEntityPickerFilter.integer('雕文 ID'),
+          FoxyEntityPickerFilter('法术名称'),
+        ],
         columns: [
           FoxyEntityPickerColumn(
             header: '编号',
@@ -200,11 +213,17 @@ class ItemEntityPickerDelegates {
             .get<GlyphPropertyRepository>()
             .getBriefGlyphProperties(
               page: page,
-              filter: GlyphPropertyFilter(id: v.integer(0)),
+              filter: GlyphPropertyFilter(
+                id: v.integer(0),
+                spellName: v.text(1),
+              ),
             ),
         count: (v) =>
             GetIt.instance.get<GlyphPropertyRepository>().countGlyphProperties(
-              filter: GlyphPropertyFilter(id: v.integer(0)),
+              filter: GlyphPropertyFilter(
+                id: v.integer(0),
+                spellName: v.text(1),
+              ),
             ),
       );
 
@@ -212,16 +231,24 @@ class ItemEntityPickerDelegates {
       FoxyEntityPickerDelegate<BriefDbcItemEntity>(
         title: '可持握物品',
         errorLabel: '搜索 Item.dbc 物品失败',
-        filters: const [FoxyEntityPickerFilter.integer('物品 ID')],
+        filters: const [
+          FoxyEntityPickerFilter.integer('物品 ID'),
+          FoxyEntityPickerFilter('物品名称'),
+        ],
         columns: [
           FoxyEntityPickerColumn(
             header: '物品 ID',
-            width: 140,
+            width: 120,
             text: (BriefDbcItemEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
+            header: '物品名称',
+            text: (BriefDbcItemEntity t) =>
+                t.displayItemName.isEmpty ? '-' : t.displayItemName,
+          ),
+          FoxyEntityPickerColumn(
             header: '类 / 子类',
-            width: 140,
+            width: 120,
             text: (BriefDbcItemEntity t) => '${t.classId} / ${t.subclassId}',
           ),
           FoxyEntityPickerColumn(
@@ -231,6 +258,7 @@ class ItemEntityPickerDelegates {
           ),
           FoxyEntityPickerColumn(
             header: '显示 ID',
+            width: 120,
             text: (BriefDbcItemEntity t) => t.displayInfoId.toString(),
           ),
         ],
@@ -238,10 +266,18 @@ class ItemEntityPickerDelegates {
         fetch: (page, v) =>
             GetIt.instance.get<DbcItemRepository>().getBriefDbcItems(
               page: page,
-              filter: DbcItemFilter(id: v.integer(0), handEquippableOnly: true),
+              filter: DbcItemFilter(
+                id: v.integer(0),
+                name: v.text(1),
+                handEquippableOnly: true,
+              ),
             ),
         count: (v) => GetIt.instance.get<DbcItemRepository>().countDbcItems(
-          filter: DbcItemFilter(id: v.integer(0), handEquippableOnly: true),
+          filter: DbcItemFilter(
+            id: v.integer(0),
+            name: v.text(1),
+            handEquippableOnly: true,
+          ),
         ),
       );
 

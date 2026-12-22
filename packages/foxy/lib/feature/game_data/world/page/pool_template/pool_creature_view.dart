@@ -138,11 +138,7 @@ class _PoolCreatureViewState extends State<PoolCreatureView>
             label: '生物模板',
             width: 220,
             cell: (_, item) => Text(
-              item.creatureId > 0
-                  ? (item.creatureName.isNotEmpty
-                        ? '${item.creatureName} (#${item.creatureId})'
-                        : '#${item.creatureId}')
-                  : '-',
+              item.creatureName.isEmpty ? '-' : item.creatureName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

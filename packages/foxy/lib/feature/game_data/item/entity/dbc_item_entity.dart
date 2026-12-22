@@ -4,6 +4,8 @@ import 'package:foxy_game/definition.dart';
 part 'dbc_item_entity.g.dart';
 
 @FoxyBriefEntity()
+@FoxyBriefField.text('itemName')
+@FoxyBriefField.text('localeItemName')
 @FoxyFullEntity(table: 'foxy.dbc_item')
 class DbcItemEntity with _DbcItemEntityMixin {
   @FoxyBriefField()
@@ -50,4 +52,9 @@ class DbcItemEntity with _DbcItemEntityMixin {
 
   factory DbcItemEntity.fromJson(Map<String, dynamic> json) =>
       _DbcItemEntityMixin.fromJson(json);
+}
+
+extension BriefDbcItemEntityDisplay on BriefDbcItemEntity {
+  String get displayItemName =>
+      localeItemName.isNotEmpty ? localeItemName : itemName;
 }

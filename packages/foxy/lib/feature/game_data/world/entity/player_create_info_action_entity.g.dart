@@ -8,6 +8,8 @@ final class BriefPlayerCreateInfoActionEntity {
   final int button;
   final int action;
   final int type;
+  final String spellName;
+  final String itemName;
 
   const BriefPlayerCreateInfoActionEntity({
     this.race = 0,
@@ -15,6 +17,8 @@ final class BriefPlayerCreateInfoActionEntity {
     this.button = 0,
     this.action = 0,
     this.type = 0,
+    this.spellName = '',
+    this.itemName = '',
   });
 
   factory BriefPlayerCreateInfoActionEntity.fromJson(
@@ -46,11 +50,14 @@ final class BriefPlayerCreateInfoActionEntity {
           : json['type'] == false
           ? 0
           : (json['type'] as num?)?.toInt() ?? 0,
+      spellName: json['spellName']?.toString() ?? '',
+      itemName: json['itemName']?.toString() ?? '',
     );
   }
 
   @override
-  int get hashCode => Object.hashAll([race, class_, button, action, type]);
+  int get hashCode =>
+      Object.hashAll([race, class_, button, action, type, spellName, itemName]);
 
   PlayerCreateInfoActionKey get key {
     return PlayerCreateInfoActionKey(
@@ -68,7 +75,9 @@ final class BriefPlayerCreateInfoActionEntity {
             class_ == other.class_ &&
             button == other.button &&
             action == other.action &&
-            type == other.type;
+            type == other.type &&
+            spellName == other.spellName &&
+            itemName == other.itemName;
   }
 
   @override
@@ -78,7 +87,9 @@ final class BriefPlayerCreateInfoActionEntity {
         'class_: $class_, '
         'button: $button, '
         'action: $action, '
-        'type: $type'
+        'type: $type, '
+        'spellName: $spellName, '
+        'itemName: $itemName'
         ')';
   }
 }

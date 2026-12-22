@@ -88,10 +88,11 @@ class _ItemSetListPageState extends State<ItemSetListPage>
             label: '名称',
             cell: (_, item) => Text(item.nameLangZhCN),
           ),
-          FoxyTableColumn.fixed(
+          FoxyTableColumn.flex(
             label: '需求技能',
-            width: 120,
-            cell: (_, item) => Text(item.requiredSkill.toString()),
+            cell: (_, item) => Text(
+              item.requiredSkillName.isEmpty ? '-' : item.requiredSkillName,
+            ),
           ),
           FoxyTableColumn.fixed(
             label: '需求等级',

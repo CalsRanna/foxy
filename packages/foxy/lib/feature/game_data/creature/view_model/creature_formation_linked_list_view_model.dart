@@ -19,7 +19,7 @@ class CreatureFormationLinkedListViewModel
     with FieldControllerMixin, _CreatureFormationLinkedListViewModelMixin {
   final _repository = GetIt.instance.get<CreatureFormationRepository>();
   final _edits = GetIt.instance.get<EditCreatureFormationUseCase>();
-  final members = signal(<CreatureFormationEntity>[]);
+  final members = signal(<CreatureFormationRow>[]);
   final loading = signal(false);
   final submitting = signal(false);
   final refreshError = signal<String?>(null);

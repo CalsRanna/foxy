@@ -163,11 +163,11 @@ mixin _ItemSetRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, ItemSetFilter? filter) {
     if (filter == null) return builder;
     if (filter.id != 0) {
-      builder = builder.where('`ID`', filter.id);
+      builder = builder.where('`s`.`ID`', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(
-        '`Name_lang_zhCN`',
+        '`s`.`Name_lang_zhCN`',
         '%${ParseUtil.escapeLike(filter.name)}%',
         comparator: 'like',
       );

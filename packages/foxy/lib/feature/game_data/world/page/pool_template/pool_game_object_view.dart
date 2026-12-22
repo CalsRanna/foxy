@@ -138,11 +138,7 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
             label: '物体模板',
             width: 220,
             cell: (_, item) => Text(
-              item.gameObjectId > 0
-                  ? (item.gameObjectName.isNotEmpty
-                        ? '${item.gameObjectName} (#${item.gameObjectId})'
-                        : '#${item.gameObjectId}')
-                  : '-',
+              item.gameObjectName.isEmpty ? '-' : item.gameObjectName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

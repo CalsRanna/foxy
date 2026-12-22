@@ -10,31 +10,16 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
   static const primaryKeyColumns = {'entry', 'item', 'ExtendedCost'};
 
   Future<int> countAllNpcVendors({
-    int entry = 0,
+    String entry = '',
     String item = '',
     int extendedCost = 0,
-  }) async {
-    final needsItemJoin = item.isNotEmpty && int.tryParse(item) == null;
-    var builder = laconic.table('$_table as nv');
-    if (needsItemJoin) {
-      builder = builder.leftJoin(
-        'item_template as it',
-        (join) => join.on('nv.item', 'it.entry'),
-      );
-      if (localeEnabled) {
-        builder = builder.leftJoin(
-          'item_template_locale as itl',
-          (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
-        );
-      }
-    }
-    builder = _applyGlobalFilter(
-      builder,
+  }) {
+    return _globalQuery(
       entry: entry,
       item: item,
       extendedCost: extendedCost,
-    );
-    return builder.count();
+      includeNames: false,
+    ).count();
   }
 
   @override
@@ -54,12 +39,17 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
   }
 
   Future<List<BriefNpcVendorEntity>> getAllBriefNpcVendors({
-    int entry = 0,
+    String entry = '',
     String item = '',
     int extendedCost = 0,
     int page = 1,
   }) async {
-    var builder = laconic.table('$_table as nv');
+    var builder = _globalQuery(
+      entry: entry,
+      item: item,
+      extendedCost: extendedCost,
+      includeNames: true,
+    );
     final fields = <String>[
       'nv.entry',
       'nv.slot',
@@ -67,6 +57,8 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
       'nv.maxcount',
       'nv.incrtime',
       'nv.ExtendedCost',
+      'c.name as creatureName',
+      if (localeEnabled) 'cl.Name as creatureLocaleName',
       'it.name as itemName',
       if (localeEnabled) 'itl.Name as itemLocaleName',
       'it.Quality as itemQuality',
@@ -74,26 +66,14 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
     ];
     builder = builder.select(fields);
     builder = builder.leftJoin(
-      'item_template as it',
-      (join) => join.on('nv.item', 'it.entry'),
-    );
-    if (localeEnabled) {
-      builder = builder.leftJoin(
-        'item_template_locale as itl',
-        (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
-      );
-    }
-    builder = builder.leftJoin(
       'foxy.dbc_item_display_info as didi',
       (join) => join.on('it.displayid', 'didi.ID'),
     );
-    builder = _applyGlobalFilter(
-      builder,
-      entry: entry,
-      item: item,
-      extendedCost: extendedCost,
-    );
-    builder = builder.orderBy('nv.entry').orderBy('nv.slot').orderBy('nv.item');
+    builder = builder
+        .orderBy('nv.entry')
+        .orderBy('nv.slot')
+        .orderBy('nv.item')
+        .orderBy('nv.ExtendedCost');
     builder = builder.limit(kPageSize).offset((page - 1) * kPageSize);
     final results = await builder.get();
     return results
@@ -143,34 +123,61 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
         .toList();
   }
 
-  QueryBuilder _applyGlobalFilter(
-    QueryBuilder builder, {
-    required int entry,
+  QueryBuilder _globalQuery({
+    required String entry,
     required String item,
     required int extendedCost,
+    required bool includeNames,
   }) {
-    if (entry != 0) {
-      builder = builder.where('nv.entry', entry);
+    final entryId = int.tryParse(entry);
+    final itemId = int.tryParse(item);
+    final byCreatureName = entry.isNotEmpty && entryId == null;
+    final byItemName = item.isNotEmpty && itemId == null;
+    var builder = laconic.table('$_table as nv');
+    if (includeNames || byCreatureName) {
+      builder = builder.leftJoin(
+        'creature_template as c',
+        (join) => join.on('nv.entry', 'c.entry'),
+      );
+      if (localeEnabled) {
+        builder = builder.leftJoin(
+          'creature_template_locale as cl',
+          (join) => join.on('c.entry', 'cl.entry').where('cl.locale', 'zhCN'),
+        );
+      }
+    }
+    if (includeNames || byItemName) {
+      builder = builder.leftJoin(
+        'item_template as it',
+        (join) => join.on('nv.item', 'it.entry'),
+      );
+      if (localeEnabled) {
+        builder = builder.leftJoin(
+          'item_template_locale as itl',
+          (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
+        );
+      }
+    }
+    if (entryId != null) {
+      builder = builder.where('nv.entry', entryId);
+    } else if (byCreatureName) {
+      builder = builder.whereAny(
+        ['c.name', if (localeEnabled) 'cl.Name'],
+        '%${ParseUtil.escapeLike(entry)}%',
+        comparator: 'like',
+      );
     }
     if (extendedCost != 0) {
       builder = builder.where('nv.ExtendedCost', extendedCost);
     }
-    if (item.isNotEmpty) {
-      final parsedItem = int.tryParse(item);
-      if (parsedItem != null) {
-        builder = builder.where('nv.item', parsedItem);
-      } else {
-        final escaped = ParseUtil.escapeLike(item);
-        if (localeEnabled) {
-          builder = builder.whereAny(
-            ['it.name', 'itl.Name'],
-            '%$escaped%',
-            comparator: 'like',
-          );
-        } else {
-          builder = builder.where('it.name', '%$escaped%', comparator: 'like');
-        }
-      }
+    if (itemId != null) {
+      builder = builder.where('nv.item', itemId);
+    } else if (byItemName) {
+      builder = builder.whereAny(
+        ['it.name', if (localeEnabled) 'itl.Name'],
+        '%${ParseUtil.escapeLike(item)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

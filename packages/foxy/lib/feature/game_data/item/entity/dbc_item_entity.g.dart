@@ -8,6 +8,8 @@ final class BriefDbcItemEntity {
   final int subclassId;
   final int displayInfoId;
   final int inventoryType;
+  final String itemName;
+  final String localeItemName;
 
   const BriefDbcItemEntity({
     this.id = 0,
@@ -15,6 +17,8 @@ final class BriefDbcItemEntity {
     this.subclassId = 0,
     this.displayInfoId = 0,
     this.inventoryType = 0,
+    this.itemName = '',
+    this.localeItemName = '',
   });
 
   factory BriefDbcItemEntity.fromJson(Map<String, dynamic> json) {
@@ -44,12 +48,21 @@ final class BriefDbcItemEntity {
           : json['InventoryType'] == false
           ? 0
           : (json['InventoryType'] as num?)?.toInt() ?? 0,
+      itemName: json['itemName']?.toString() ?? '',
+      localeItemName: json['localeItemName']?.toString() ?? '',
     );
   }
 
   @override
-  int get hashCode =>
-      Object.hashAll([id, classId, subclassId, displayInfoId, inventoryType]);
+  int get hashCode => Object.hashAll([
+    id,
+    classId,
+    subclassId,
+    displayInfoId,
+    inventoryType,
+    itemName,
+    localeItemName,
+  ]);
 
   int get key => id;
 
@@ -61,7 +74,9 @@ final class BriefDbcItemEntity {
             classId == other.classId &&
             subclassId == other.subclassId &&
             displayInfoId == other.displayInfoId &&
-            inventoryType == other.inventoryType;
+            inventoryType == other.inventoryType &&
+            itemName == other.itemName &&
+            localeItemName == other.localeItemName;
   }
 
   @override
@@ -71,7 +86,9 @@ final class BriefDbcItemEntity {
         'classId: $classId, '
         'subclassId: $subclassId, '
         'displayInfoId: $displayInfoId, '
-        'inventoryType: $inventoryType'
+        'inventoryType: $inventoryType, '
+        'itemName: $itemName, '
+        'localeItemName: $localeItemName'
         ')';
   }
 }

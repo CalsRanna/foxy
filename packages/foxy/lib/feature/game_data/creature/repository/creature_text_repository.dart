@@ -9,7 +9,7 @@ part 'creature_text_repository.g.dart';
   autoIncrementKey: 'id',
   autoIncrementScope: ['creatureId', 'groupId'],
 )
-@FoxyFilter.integer('creatureId', column: 'ct.CreatureID')
+@FoxyFilter.text('creature', column: 'c.name')
 @FoxyFilter.text('text', column: 'ct.Text')
 @FoxyFilter.text('comment', column: 'ct.comment')
 class CreatureTextRepository
@@ -39,6 +39,10 @@ class CreatureTextRepository
     var builder = laconic.table('$_table as ct');
     if (needsLocaleJoin) {
       builder = _joinTextLocale(builder);
+    }
+    final creature = filter?.creature.trim() ?? '';
+    if (creature.isNotEmpty && int.tryParse(creature) == null) {
+      builder = _joinCreature(builder);
     }
     builder = _applyFilter(builder, filter);
     return builder.count();
@@ -113,8 +117,18 @@ class CreatureTextRepository
   @override
   QueryBuilder _applyFilter(QueryBuilder builder, CreatureTextFilter? filter) {
     if (filter == null) return builder;
-    if (filter.creatureId != 0) {
-      builder = builder.where('ct.CreatureID', filter.creatureId);
+    final creature = filter.creature.trim();
+    if (creature.isNotEmpty) {
+      final id = int.tryParse(creature);
+      if (id != null) {
+        builder = builder.where('ct.CreatureID', id);
+      } else {
+        builder = builder.whereAny(
+          ['c.name', if (localeEnabled) 'cl.Name'],
+          '%${ParseUtil.escapeLike(creature)}%',
+          comparator: 'like',
+        );
+      }
     }
     if (filter.text.isNotEmpty) {
       final textColumns = localeEnabled ? ['ct.Text', 'ctl.Text'] : ['ct.Text'];
@@ -154,17 +168,19 @@ class CreatureTextRepository
     if (localeEnabled) {
       builder = _joinTextLocale(builder);
     }
-    if (includeCreatureName) {
+    return includeCreatureName ? _joinCreature(builder) : builder;
+  }
+
+  QueryBuilder _joinCreature(QueryBuilder builder) {
+    builder = builder.leftJoin(
+      '$_creatureTable as c',
+      (join) => join.on('ct.CreatureID', 'c.entry'),
+    );
+    if (localeEnabled) {
       builder = builder.leftJoin(
-        '$_creatureTable as c',
-        (join) => join.on('ct.CreatureID', 'c.entry'),
+        '$_creatureLocaleTable as cl',
+        (join) => join.on('c.entry', 'cl.entry').where('cl.locale', 'zhCN'),
       );
-      if (localeEnabled) {
-        builder = builder.leftJoin(
-          '$_creatureLocaleTable as cl',
-          (join) => join.on('c.entry', 'cl.entry').where('cl.locale', 'zhCN'),
-        );
-      }
     }
     return builder;
   }

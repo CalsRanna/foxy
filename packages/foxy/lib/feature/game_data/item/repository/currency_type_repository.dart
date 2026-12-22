@@ -48,6 +48,7 @@ class CurrencyTypeRepository
       if (joinLocale) 'itl.Name as localeItemName',
       'it.Quality as itemQuality',
       'didi.InventoryIcon0 as itemIcon',
+      "coalesce(nullif(cc.Name_lang_zhCN, ''), cc.Name_lang_enUS) as categoryName",
     ]);
     builder = builder.leftJoin(
       'item_template as it',
@@ -63,6 +64,10 @@ class CurrencyTypeRepository
     builder = builder.leftJoin(
       'foxy.dbc_item_display_info as didi',
       (join) => join.on('it.displayid', 'didi.ID'),
+    );
+    builder = builder.leftJoin(
+      'foxy.dbc_currency_category as cc',
+      (join) => join.on('ct.CategoryID', 'cc.ID'),
     );
     final rows = await builder
         .orderBy('ct.ID')

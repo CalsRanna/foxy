@@ -210,18 +210,18 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
         columns: [
           FoxyTableColumn.fixed(
             label: '区域',
-            width: 120,
-            cell: (_, item) => Text(item.area.toString()),
+            width: 180,
+            cell: (_, item) => Text(item.areaLabel),
           ),
           FoxyTableColumn.fixed(
             label: '开始任务',
-            width: 120,
-            cell: (_, item) => Text(item.questStart.toString()),
+            width: 200,
+            cell: (_, item) => Text(item.questStartLabel),
           ),
           FoxyTableColumn.fixed(
             label: '结束任务',
-            width: 120,
-            cell: (_, item) => Text(item.questEnd.toString()),
+            width: 200,
+            cell: (_, item) => Text(item.questEndLabel),
           ),
           FoxyTableColumn.fixed(
             label: '光环',

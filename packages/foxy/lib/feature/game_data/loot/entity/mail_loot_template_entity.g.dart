@@ -11,6 +11,7 @@ final class BriefMailLootTemplateEntity {
   final int groupId;
   final int minCount;
   final int maxCount;
+  final String subject;
   final String itemName;
   final String itemLocaleName;
   final int itemQuality;
@@ -25,6 +26,7 @@ final class BriefMailLootTemplateEntity {
     this.groupId = 0,
     this.minCount = 1,
     this.maxCount = 1,
+    this.subject = '',
     this.itemName = '',
     this.itemLocaleName = '',
     this.itemQuality = 0,
@@ -67,6 +69,7 @@ final class BriefMailLootTemplateEntity {
           : json['MaxCount'] == false
           ? 0
           : (json['MaxCount'] as num?)?.toInt() ?? 1,
+      subject: json['subject']?.toString() ?? '',
       itemName: json['itemName']?.toString() ?? '',
       itemLocaleName: json['itemLocaleName']?.toString() ?? '',
       itemQuality: json['itemQuality'] == true
@@ -88,6 +91,7 @@ final class BriefMailLootTemplateEntity {
     groupId,
     minCount,
     maxCount,
+    subject,
     itemName,
     itemLocaleName,
     itemQuality,
@@ -110,6 +114,7 @@ final class BriefMailLootTemplateEntity {
             groupId == other.groupId &&
             minCount == other.minCount &&
             maxCount == other.maxCount &&
+            subject == other.subject &&
             itemName == other.itemName &&
             itemLocaleName == other.itemLocaleName &&
             itemQuality == other.itemQuality &&
@@ -127,6 +132,7 @@ final class BriefMailLootTemplateEntity {
         'groupId: $groupId, '
         'minCount: $minCount, '
         'maxCount: $maxCount, '
+        'subject: $subject, '
         'itemName: $itemName, '
         'itemLocaleName: $itemLocaleName, '
         'itemQuality: $itemQuality, '

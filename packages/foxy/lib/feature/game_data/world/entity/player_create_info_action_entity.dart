@@ -4,6 +4,8 @@ import 'package:foxy_game/definition.dart';
 part 'player_create_info_action_entity.g.dart';
 
 @FoxyBriefEntity()
+@FoxyBriefField.text('spellName')
+@FoxyBriefField.text('itemName')
 @FoxyFullEntity(table: 'playercreateinfo_action')
 class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
   @FoxyBriefField()
@@ -48,6 +50,12 @@ class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
 
 extension BriefPlayerCreateInfoActionEntityLabel
     on BriefPlayerCreateInfoActionEntity {
+  String get actionLabel => switch (type) {
+    0 when spellName.isNotEmpty => spellName,
+    128 when itemName.isNotEmpty => itemName,
+    _ => action.toString(),
+  };
+
   /// Action button type label, with the numeric value as a fallback.
   String get typeLabel =>
       PlayerCreateInfoConstants.playerActionButtonTypeOptions[type] ??

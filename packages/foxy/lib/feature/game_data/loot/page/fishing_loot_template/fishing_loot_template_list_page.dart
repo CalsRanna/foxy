@@ -61,6 +61,11 @@ class _FishingLootTemplateListPageState
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
+        controller: viewModel.areaNameController,
+        placeholder: '区域名称（AreaName_lang_zhCN）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
+      FoxyStringInput(
         controller: viewModel.nameController,
         placeholder: '物品名称（name）',
         onSubmitted: (_) => viewModel.search(),

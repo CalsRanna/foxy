@@ -4,19 +4,26 @@ part of 'item_extended_cost_repository.dart';
 
 final class ItemExtendedCostFilter {
   final int id;
+  final String itemName;
 
-  const ItemExtendedCostFilter({this.id = 0});
+  const ItemExtendedCostFilter({this.id = 0, this.itemName = ''});
 
   factory ItemExtendedCostFilter.fromJson(Map<String, dynamic> json) {
-    return ItemExtendedCostFilter(id: (json['id'] as num?)?.toInt() ?? 0);
+    return ItemExtendedCostFilter(
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      itemName: json['itemName']?.toString() ?? '',
+    );
   }
 
-  ItemExtendedCostFilter copyWith({int? id}) {
-    return ItemExtendedCostFilter(id: id ?? this.id);
+  ItemExtendedCostFilter copyWith({int? id, String? itemName}) {
+    return ItemExtendedCostFilter(
+      id: id ?? this.id,
+      itemName: itemName ?? this.itemName,
+    );
   }
 
   Map<String, dynamic> toJson() {
-    return {'id': id};
+    return {'id': id, 'itemName': itemName};
   }
 }
 
@@ -181,6 +188,13 @@ mixin _ItemExtendedCostRepositoryMixin on RepositoryMixin {
     if (filter == null) return builder;
     if (filter.id != 0) {
       builder = builder.where('`ID`', filter.id);
+    }
+    if (filter.itemName.isNotEmpty) {
+      builder = builder.where(
+        '`it`.`name`',
+        '%${ParseUtil.escapeLike(filter.itemName)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

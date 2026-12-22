@@ -25,9 +25,7 @@ mixin _GameTeleListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   late final nameController = registerController(StringFieldController());
 
-  late final mapController = registerController(
-    IntFilterFieldController(fallback: -1),
-  );
+  late final mapController = registerController(StringFieldController());
 
   int _refreshToken = 0;
 
@@ -86,7 +84,7 @@ mixin _GameTeleListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   Future<void> reset() async {
     idController.clear();
     nameController.init('');
-    mapController.clear();
+    mapController.init('');
     page.value = 1;
     markQueryVersion();
     await _refresh();

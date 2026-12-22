@@ -4,6 +4,8 @@ import 'package:foxy_game/definition.dart';
 part 'player_create_info_entity.g.dart';
 
 @FoxyBriefEntity()
+@FoxyBriefField.text('mapName')
+@FoxyBriefField.text('zoneName')
 @FoxyFullEntity(table: 'playercreateinfo')
 class PlayerCreateInfoEntity with _PlayerCreateInfoEntityMixin {
   @FoxyBriefField()

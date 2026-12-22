@@ -4,26 +4,37 @@ part of 'fishing_loot_template_repository.dart';
 
 final class FishingLootTemplateFilter {
   final int entry;
+  final String areaName;
   final String name;
 
-  const FishingLootTemplateFilter({this.entry = 0, this.name = ''});
+  const FishingLootTemplateFilter({
+    this.entry = 0,
+    this.areaName = '',
+    this.name = '',
+  });
 
   factory FishingLootTemplateFilter.fromJson(Map<String, dynamic> json) {
     return FishingLootTemplateFilter(
       entry: (json['entry'] as num?)?.toInt() ?? 0,
+      areaName: json['areaName']?.toString() ?? '',
       name: json['name']?.toString() ?? '',
     );
   }
 
-  FishingLootTemplateFilter copyWith({int? entry, String? name}) {
+  FishingLootTemplateFilter copyWith({
+    int? entry,
+    String? areaName,
+    String? name,
+  }) {
     return FishingLootTemplateFilter(
       entry: entry ?? this.entry,
+      areaName: areaName ?? this.areaName,
       name: name ?? this.name,
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {'entry': entry, 'name': name};
+    return {'entry': entry, 'areaName': areaName, 'name': name};
   }
 }
 
@@ -184,6 +195,13 @@ mixin _FishingLootTemplateRepositoryMixin on RepositoryMixin {
     if (filter == null) return builder;
     if (filter.entry != 0) {
       builder = builder.where('`lt`.`Entry`', filter.entry);
+    }
+    if (filter.areaName.isNotEmpty) {
+      builder = builder.where(
+        '`at`.`AreaName_lang_zhCN`',
+        '%${ParseUtil.escapeLike(filter.areaName)}%',
+        comparator: 'like',
+      );
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

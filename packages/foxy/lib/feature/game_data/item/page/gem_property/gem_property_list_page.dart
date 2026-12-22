@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/item/entity/gem_property_entity.dart';
 import 'package:foxy/feature/game_data/item/view_model/gem_property_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
+import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -56,6 +57,11 @@ class _GemPropertyListPageState extends State<GemPropertyListPage>
       FoxyIntFilterInput(
         controller: viewModel.idController,
         placeholder: '编号（ID）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
+      FoxyStringInput(
+        controller: viewModel.enchantNameController,
+        placeholder: '附魔名称（Enchant_ID）',
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

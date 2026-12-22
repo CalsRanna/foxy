@@ -3,6 +3,8 @@ import 'package:foxy_annotation/foxy_annotation.dart';
 part 'area_table_entity.g.dart';
 
 @FoxyBriefEntity()
+@FoxyBriefField.text('mapName')
+@FoxyBriefField.text('zoneMusicName')
 @FoxyFullEntity(table: 'foxy.dbc_area_table')
 class AreaTableEntity with _AreaTableEntityMixin {
   @FoxyBriefField()

@@ -88,20 +88,19 @@ class _AreaTableListPageState extends State<AreaTableListPage>
             label: '名称',
             cell: (_, item) => Text(item.areaNameLangZhCN),
           ),
-          FoxyTableColumn.fixed(
+          FoxyTableColumn.flex(
             label: '大陆',
-            width: 120,
-            cell: (_, item) => Text(item.continentId.toString()),
+            cell: (_, item) => Text(item.mapName.isEmpty ? '-' : item.mapName),
           ),
           FoxyTableColumn.fixed(
             label: '最低海拔',
             width: 120,
             cell: (_, item) => Text(item.minElevation.toString()),
           ),
-          FoxyTableColumn.fixed(
+          FoxyTableColumn.flex(
             label: '区域音乐',
-            width: 120,
-            cell: (_, item) => Text(item.zoneMusic.toString()),
+            cell: (_, item) =>
+                Text(item.zoneMusicName.isEmpty ? '-' : item.zoneMusicName),
           ),
           FoxyTableColumn.fixed(
             label: '探索等级',

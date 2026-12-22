@@ -11,6 +11,7 @@ final class BriefCurrencyTypeEntity {
   final String localeItemName;
   final int itemQuality;
   final String itemIcon;
+  final String categoryName;
 
   const BriefCurrencyTypeEntity({
     this.id = 0,
@@ -21,6 +22,7 @@ final class BriefCurrencyTypeEntity {
     this.localeItemName = '',
     this.itemQuality = 0,
     this.itemIcon = '',
+    this.categoryName = '',
   });
 
   factory BriefCurrencyTypeEntity.fromJson(Map<String, dynamic> json) {
@@ -53,6 +55,7 @@ final class BriefCurrencyTypeEntity {
           ? 0
           : (json['itemQuality'] as num?)?.toInt() ?? 0,
       itemIcon: json['itemIcon']?.toString() ?? '',
+      categoryName: json['categoryName']?.toString() ?? '',
     );
   }
 
@@ -66,6 +69,7 @@ final class BriefCurrencyTypeEntity {
     localeItemName,
     itemQuality,
     itemIcon,
+    categoryName,
   ]);
 
   int get key => id;
@@ -81,7 +85,8 @@ final class BriefCurrencyTypeEntity {
             itemName == other.itemName &&
             localeItemName == other.localeItemName &&
             itemQuality == other.itemQuality &&
-            itemIcon == other.itemIcon;
+            itemIcon == other.itemIcon &&
+            categoryName == other.categoryName;
   }
 
   @override
@@ -94,7 +99,8 @@ final class BriefCurrencyTypeEntity {
         'itemName: $itemName, '
         'localeItemName: $localeItemName, '
         'itemQuality: $itemQuality, '
-        'itemIcon: $itemIcon'
+        'itemIcon: $itemIcon, '
+        'categoryName: $categoryName'
         ')';
   }
 }

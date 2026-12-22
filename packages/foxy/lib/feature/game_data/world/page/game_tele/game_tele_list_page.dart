@@ -63,9 +63,9 @@ class _GameTeleListPageState extends State<GameTeleListPage>
         placeholder: '名称（name）',
         onSubmitted: (_) => viewModel.search(),
       ),
-      FoxyIntFilterInput(
+      FoxyStringInput(
         controller: viewModel.mapController,
-        placeholder: '地图编号（map）',
+        placeholder: '地图名称或编号（map / MapName_lang_zhCN）',
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -98,9 +98,7 @@ class _GameTeleListPageState extends State<GameTeleListPage>
             label: '地图',
             width: 180,
             cell: (_, item) => Text(
-              item.mapName.isNotEmpty
-                  ? '${item.mapName} (${item.map})'
-                  : item.map.toString(),
+              item.mapName.isEmpty ? '-' : item.mapName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

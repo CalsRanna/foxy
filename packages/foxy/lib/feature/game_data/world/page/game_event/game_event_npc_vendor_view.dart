@@ -172,11 +172,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
             label: '商人名称',
             width: 180,
             cell: (_, item) => Text(
-              item.creatureId > 0
-                  ? (item.creatureName.isNotEmpty
-                        ? '${item.creatureName} (#${item.creatureId})'
-                        : '#${item.creatureId}')
-                  : '-',
+              item.creatureName.isEmpty ? '-' : item.creatureName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

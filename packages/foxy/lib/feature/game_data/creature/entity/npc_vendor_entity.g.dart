@@ -9,6 +9,8 @@ final class BriefNpcVendorEntity {
   final int maxcount;
   final int incrtime;
   final int extendedCost;
+  final String creatureName;
+  final String creatureLocaleName;
   final String itemName;
   final String itemLocaleName;
   final int itemQuality;
@@ -21,6 +23,8 @@ final class BriefNpcVendorEntity {
     this.maxcount = 0,
     this.incrtime = 0,
     this.extendedCost = 0,
+    this.creatureName = '',
+    this.creatureLocaleName = '',
     this.itemName = '',
     this.itemLocaleName = '',
     this.itemQuality = 0,
@@ -59,6 +63,8 @@ final class BriefNpcVendorEntity {
           : json['ExtendedCost'] == false
           ? 0
           : (json['ExtendedCost'] as num?)?.toInt() ?? 0,
+      creatureName: json['creatureName']?.toString() ?? '',
+      creatureLocaleName: json['creatureLocaleName']?.toString() ?? '',
       itemName: json['itemName']?.toString() ?? '',
       itemLocaleName: json['itemLocaleName']?.toString() ?? '',
       itemQuality: json['itemQuality'] == true
@@ -78,6 +84,8 @@ final class BriefNpcVendorEntity {
     maxcount,
     incrtime,
     extendedCost,
+    creatureName,
+    creatureLocaleName,
     itemName,
     itemLocaleName,
     itemQuality,
@@ -98,6 +106,8 @@ final class BriefNpcVendorEntity {
             maxcount == other.maxcount &&
             incrtime == other.incrtime &&
             extendedCost == other.extendedCost &&
+            creatureName == other.creatureName &&
+            creatureLocaleName == other.creatureLocaleName &&
             itemName == other.itemName &&
             itemLocaleName == other.itemLocaleName &&
             itemQuality == other.itemQuality &&
@@ -113,6 +123,8 @@ final class BriefNpcVendorEntity {
         'maxcount: $maxcount, '
         'incrtime: $incrtime, '
         'extendedCost: $extendedCost, '
+        'creatureName: $creatureName, '
+        'creatureLocaleName: $creatureLocaleName, '
         'itemName: $itemName, '
         'itemLocaleName: $itemLocaleName, '
         'itemQuality: $itemQuality, '

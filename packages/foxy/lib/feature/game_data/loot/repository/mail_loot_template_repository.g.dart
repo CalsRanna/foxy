@@ -4,26 +4,33 @@ part of 'mail_loot_template_repository.dart';
 
 final class MailLootTemplateFilter {
   final int entry;
+  final String subject;
   final String name;
 
-  const MailLootTemplateFilter({this.entry = 0, this.name = ''});
+  const MailLootTemplateFilter({
+    this.entry = 0,
+    this.subject = '',
+    this.name = '',
+  });
 
   factory MailLootTemplateFilter.fromJson(Map<String, dynamic> json) {
     return MailLootTemplateFilter(
       entry: (json['entry'] as num?)?.toInt() ?? 0,
+      subject: json['subject']?.toString() ?? '',
       name: json['name']?.toString() ?? '',
     );
   }
 
-  MailLootTemplateFilter copyWith({int? entry, String? name}) {
+  MailLootTemplateFilter copyWith({int? entry, String? subject, String? name}) {
     return MailLootTemplateFilter(
       entry: entry ?? this.entry,
+      subject: subject ?? this.subject,
       name: name ?? this.name,
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {'entry': entry, 'name': name};
+    return {'entry': entry, 'subject': subject, 'name': name};
   }
 }
 
@@ -178,6 +185,13 @@ mixin _MailLootTemplateRepositoryMixin on RepositoryMixin {
     if (filter == null) return builder;
     if (filter.entry != 0) {
       builder = builder.where('`lt`.`Entry`', filter.entry);
+    }
+    if (filter.subject.isNotEmpty) {
+      builder = builder.where(
+        '`mt`.`Subject_lang_zhCN`',
+        '%${ParseUtil.escapeLike(filter.subject)}%',
+        comparator: 'like',
+      );
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(

@@ -89,15 +89,14 @@ class _PlayerCreateInfoListPageState extends State<PlayerCreateInfoListPage>
             width: 120,
             cell: (_, info) => Text(info.classLabel),
           ),
-          FoxyTableColumn.fixed(
+          FoxyTableColumn.flex(
             label: '地图',
-            width: 120,
-            cell: (_, info) => Text(info.map.toString()),
+            cell: (_, info) => Text(info.mapName.isEmpty ? '-' : info.mapName),
           ),
-          FoxyTableColumn.fixed(
+          FoxyTableColumn.flex(
             label: '区域',
-            width: 120,
-            cell: (_, info) => Text(info.zone.toString()),
+            cell: (_, info) =>
+                Text(info.zoneName.isEmpty ? '-' : info.zoneName),
           ),
           FoxyTableColumn.flex(
             label: '坐标',

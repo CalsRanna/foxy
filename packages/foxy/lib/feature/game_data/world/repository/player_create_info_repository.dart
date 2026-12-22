@@ -24,4 +24,39 @@ class PlayerCreateInfoRepository
   Future<PlayerCreateInfoEntity> createPlayerCreateInfo() async {
     return const PlayerCreateInfoEntity();
   }
+
+  @override
+  Future<List<BriefPlayerCreateInfoEntity>> getBriefPlayerCreateInfos({
+    int page = 1,
+    PlayerCreateInfoFilter? filter,
+  }) async {
+    final builder = laconic
+        .table('$_table as pci')
+        .select([
+          'pci.race',
+          'pci.`class`',
+          'pci.map',
+          'pci.zone',
+          'pci.position_x',
+          'pci.position_y',
+          'pci.position_z',
+          'pci.orientation',
+          "coalesce(nullif(m.MapName_lang_zhCN, ''), m.MapName_lang_enUS) as mapName",
+          "coalesce(nullif(a.AreaName_lang_zhCN, ''), a.AreaName_lang_enUS) as zoneName",
+        ])
+        .leftJoin('foxy.dbc_map as m', (join) => join.on('pci.map', 'm.ID'))
+        .leftJoin(
+          'foxy.dbc_area_table as a',
+          (join) => join.on('pci.zone', 'a.ID'),
+        );
+    final rows = await _applyFilter(builder, filter)
+        .orderBy('pci.race')
+        .orderBy('pci.`class`')
+        .limit(kPageSize)
+        .offset((page - 1) * kPageSize)
+        .get();
+    return rows
+        .map((row) => BriefPlayerCreateInfoEntity.fromJson(row.toMap()))
+        .toList();
+  }
 }

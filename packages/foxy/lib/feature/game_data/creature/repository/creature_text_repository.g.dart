@@ -3,38 +3,38 @@
 part of 'creature_text_repository.dart';
 
 final class CreatureTextFilter {
-  final int creatureId;
+  final String creature;
   final String text;
   final String comment;
 
   const CreatureTextFilter({
-    this.creatureId = 0,
+    this.creature = '',
     this.text = '',
     this.comment = '',
   });
 
   factory CreatureTextFilter.fromJson(Map<String, dynamic> json) {
     return CreatureTextFilter(
-      creatureId: (json['creatureId'] as num?)?.toInt() ?? 0,
+      creature: json['creature']?.toString() ?? '',
       text: json['text']?.toString() ?? '',
       comment: json['comment']?.toString() ?? '',
     );
   }
 
   CreatureTextFilter copyWith({
-    int? creatureId,
+    String? creature,
     String? text,
     String? comment,
   }) {
     return CreatureTextFilter(
-      creatureId: creatureId ?? this.creatureId,
+      creature: creature ?? this.creature,
       text: text ?? this.text,
       comment: comment ?? this.comment,
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {'creatureId': creatureId, 'text': text, 'comment': comment};
+    return {'creature': creature, 'text': text, 'comment': comment};
   }
 }
 
@@ -192,8 +192,12 @@ mixin _CreatureTextRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, CreatureTextFilter? filter) {
     if (filter == null) return builder;
-    if (filter.creatureId != 0) {
-      builder = builder.where('`ct`.`CreatureID`', filter.creatureId);
+    if (filter.creature.isNotEmpty) {
+      builder = builder.where(
+        '`c`.`name`',
+        '%${ParseUtil.escapeLike(filter.creature)}%',
+        comparator: 'like',
+      );
     }
     if (filter.text.isNotEmpty) {
       builder = builder.where(

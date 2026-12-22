@@ -7,6 +7,7 @@ part 'mail_loot_template_repository.g.dart';
 
 @FoxyRepository(autoIncrementKey: 'item', autoIncrementScope: ['entry'])
 @FoxyFilter.integer('entry', column: 'lt.Entry')
+@FoxyFilter.text('subject', column: 'mt.Subject_lang_zhCN')
 @FoxyFilter.text('name', column: 'it.name')
 class MailLootTemplateRepository
     with RepositoryMixin, _MailLootTemplateRepositoryMixin {
@@ -27,27 +28,7 @@ class MailLootTemplateRepository
 
   @override
   Future<int> countMailLootTemplates({MailLootTemplateFilter? filter}) async {
-    final needsNameJoin = filter != null && filter.name.isNotEmpty;
-    if (!needsNameJoin) {
-      var builder = laconic.table(_table);
-      if (filter != null && filter.entry != 0) {
-        builder = builder.where('Entry', filter.entry);
-      }
-      return builder.count();
-    }
-    var builder = laconic.table('$_table as lt');
-    builder = builder.leftJoin(
-      'item_template as it',
-      (join) => join.on('lt.Item', 'it.entry'),
-    );
-    if (localeEnabled) {
-      builder = builder.leftJoin(
-        'item_template_locale as itl',
-        (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
-      );
-    }
-    builder = _applyFilter(builder, filter);
-    return builder.count();
+    return _query(filter, countOnly: true).count();
   }
 
   @override
@@ -61,9 +42,10 @@ class MailLootTemplateRepository
     int page = 1,
   }) async {
     final offset = (page - 1) * kPageSize;
-    var builder = laconic.table('$_table as lt');
+    var builder = _query(filter);
     final fields = <String>[
       ..._briefFields('lt'),
+      "coalesce(nullif(mt.Subject_lang_zhCN, ''), mt.Subject_lang_enUS) as subject",
       'it.name as itemName',
       if (localeEnabled) 'itl.Name as itemLocaleName',
       'it.Quality as itemQuality',
@@ -71,20 +53,9 @@ class MailLootTemplateRepository
     ];
     builder = builder.select(fields);
     builder = builder.leftJoin(
-      'item_template as it',
-      (join) => join.on('lt.Item', 'it.entry'),
-    );
-    if (localeEnabled) {
-      builder = builder.leftJoin(
-        'item_template_locale as itl',
-        (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
-      );
-    }
-    builder = builder.leftJoin(
       'foxy.dbc_item_display_info as didi',
       (join) => join.on('it.displayid', 'didi.ID'),
     );
-    builder = _applyFilter(builder, filter);
     builder = builder.orderBy('lt.Entry').orderBy('lt.Item');
     builder = builder.limit(kPageSize).offset(offset);
     final results = await builder.get();
@@ -105,20 +76,21 @@ class MailLootTemplateRepository
     if (filter.entry != 0) {
       builder = builder.where('lt.Entry', filter.entry);
     }
+    if (filter.subject.isNotEmpty) {
+      builder = builder.whereAny(
+        ['mt.Subject_lang_zhCN', 'mt.Subject_lang_enUS'],
+        '%${ParseUtil.escapeLike(filter.subject)}%',
+        comparator: 'like',
+      );
+    }
     if (filter.name.isNotEmpty) {
-      if (localeEnabled) {
-        builder = builder.whereAny(
-          ['it.name', 'itl.Name'],
-          '%${ParseUtil.escapeLike(filter.name)}%',
-          comparator: 'like',
-        );
-      } else {
-        builder = builder.where(
-          'it.name',
-          '%${ParseUtil.escapeLike(filter.name)}%',
-          comparator: 'like',
-        );
-      }
+      builder = builder
+          .where('lt.Reference', 0)
+          .whereAny(
+            ['it.name', if (localeEnabled) 'itl.Name'],
+            '%${ParseUtil.escapeLike(filter.name)}%',
+            comparator: 'like',
+          );
     }
     return builder;
   }
@@ -133,4 +105,30 @@ class MailLootTemplateRepository
     '$alias.MinCount',
     '$alias.MaxCount',
   ];
+
+  QueryBuilder _query(
+    MailLootTemplateFilter? filter, {
+    bool countOnly = false,
+  }) {
+    var builder = laconic.table('$_table as lt');
+    if (!countOnly || (filter != null && filter.subject.isNotEmpty)) {
+      builder = builder.leftJoin(
+        'foxy.dbc_mail_template as mt',
+        (join) => join.on('lt.Entry', 'mt.ID'),
+      );
+    }
+    if (!countOnly || (filter != null && filter.name.isNotEmpty)) {
+      builder = builder.leftJoin(
+        'item_template as it',
+        (join) => join.on('lt.Item', 'it.entry'),
+      );
+      if (localeEnabled) {
+        builder = builder.leftJoin(
+          'item_template_locale as itl',
+          (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
+        );
+      }
+    }
+    return _applyFilter(builder, filter);
+  }
 }

@@ -62,7 +62,7 @@ class _ItemEnchantmentTemplateListPageState
       ),
       FoxyStringInput(
         controller: viewModel.enchController,
-        placeholder: '附魔编号（ench）',
+        placeholder: '附魔编号或名称（ench）',
         onSubmitted: (_) => viewModel.search(),
       ),
     ];

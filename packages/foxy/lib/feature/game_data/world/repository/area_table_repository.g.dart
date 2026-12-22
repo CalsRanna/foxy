@@ -170,11 +170,11 @@ mixin _AreaTableRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, AreaTableFilter? filter) {
     if (filter == null) return builder;
     if (filter.id != 0) {
-      builder = builder.where('`ID`', filter.id);
+      builder = builder.where('`a`.`ID`', filter.id);
     }
     if (filter.name.isNotEmpty) {
       builder = builder.where(
-        '`AreaName_lang_zhCN`',
+        '`a`.`AreaName_lang_zhCN`',
         '%${ParseUtil.escapeLike(filter.name)}%',
         comparator: 'like',
       );

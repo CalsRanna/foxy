@@ -45,7 +45,9 @@ class GameEventNpcVendorRepository
           'genv.incrtime',
           'genv.ExtendedCost',
           'COALESCE(c.id, 0) as creatureId',
-          'COALESCE(NULLIF(ctl.Name, ""), ct.name, "") as creatureName',
+          localeEnabled
+              ? "COALESCE(NULLIF(ctl.Name, ''), ct.name) as creatureName"
+              : 'ct.name as creatureName',
           'COALESCE(NULLIF(itl.Name, ""), it.name, "") as itemName',
         ])
         .leftJoin('creature as c', (join) => join.on('genv.guid', 'c.guid'))
@@ -53,10 +55,13 @@ class GameEventNpcVendorRepository
           'creature_template as ct',
           (join) => join.on('c.id', 'ct.entry'),
         )
-        .leftJoin(
-          'creature_template_locale as ctl',
-          (join) =>
-              join.on('ct.entry', 'ctl.entry').where('ctl.locale', 'zhCN'),
+        .when(
+          localeEnabled,
+          (query) => query.leftJoin(
+            'creature_template_locale as ctl',
+            (join) =>
+                join.on('ct.entry', 'ctl.entry').where('ctl.locale', 'zhCN'),
+          ),
         )
         .leftJoin(
           'item_template as it',

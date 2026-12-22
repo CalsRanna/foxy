@@ -60,11 +60,6 @@ class _DbcFactionTemplateListPageState extends State<DbcFactionTemplateListPage>
         placeholder: '编号（ID）',
         onSubmitted: (_) => viewModel.search(),
       ),
-      FoxyIntFilterInput(
-        controller: viewModel.factionController,
-        placeholder: '阵营编号（Faction）',
-        onSubmitted: (_) => viewModel.search(),
-      ),
       FoxyStringInput(
         controller: viewModel.nameController,
         placeholder: '阵营名称（Name_lang_zhCN）',
@@ -90,11 +85,6 @@ class _DbcFactionTemplateListPageState extends State<DbcFactionTemplateListPage>
             label: '编号',
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
-          ),
-          FoxyTableColumn.fixed(
-            label: '阵营 ID',
-            width: 120,
-            cell: (_, item) => Text(item.faction.toString()),
           ),
           FoxyTableColumn.flex(
             label: '阵营名称',

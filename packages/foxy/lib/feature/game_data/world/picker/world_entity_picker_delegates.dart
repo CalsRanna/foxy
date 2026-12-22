@@ -241,11 +241,6 @@ class WorldEntityPickerDelegates {
             text: (BriefDbcFactionTemplateEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '阵营 ID',
-            width: 120,
-            text: (BriefDbcFactionTemplateEntity t) => t.faction.toString(),
-          ),
-          FoxyEntityPickerColumn(
             header: '阵营名称',
             text: (BriefDbcFactionTemplateEntity t) => t.displayName,
           ),
@@ -358,8 +353,10 @@ class WorldEntityPickerDelegates {
   late final _gameObject = FoxyEntityPickerDelegate<BriefGameObjectEntity>(
     title: '游戏对象实例',
     errorLabel: '搜索游戏对象实例失败',
-    prefillId: false,
-    filters: const [FoxyEntityPickerFilter.integer('游戏对象模板 ID')],
+    filters: const [
+      FoxyEntityPickerFilter.integer('GUID'),
+      FoxyEntityPickerFilter('模板名称'),
+    ],
     columns: [
       FoxyEntityPickerColumn(
         header: 'GUID',
@@ -367,9 +364,8 @@ class WorldEntityPickerDelegates {
         text: (spawn) => spawn.guid.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '模板编号',
-        width: 120,
-        text: (spawn) => spawn.id.toString(),
+        header: '模板名称',
+        text: (spawn) => spawn.templateName.isEmpty ? '-' : spawn.templateName,
       ),
       FoxyEntityPickerColumn(
         header: '地图',
@@ -388,10 +384,10 @@ class WorldEntityPickerDelegates {
     fetch: (page, v) =>
         GetIt.instance.get<GameObjectRepository>().getBriefGameObjects(
           page: page,
-          filter: GameObjectFilter(id: v.integer(0)),
+          filter: GameObjectFilter(guid: v.integer(0), templateName: v.text(1)),
         ),
     count: (v) => GetIt.instance.get<GameObjectRepository>().countGameObjects(
-      filter: GameObjectFilter(id: v.integer(0)),
+      filter: GameObjectFilter(guid: v.integer(0), templateName: v.text(1)),
     ),
   );
 

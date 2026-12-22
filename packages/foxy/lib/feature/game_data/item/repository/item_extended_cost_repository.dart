@@ -7,6 +7,7 @@ part 'item_extended_cost_repository.g.dart';
 
 @FoxyRepository()
 @FoxyFilter.integer('id')
+@FoxyFilter.text('itemName', column: 'it.name')
 class ItemExtendedCostRepository
     with RepositoryMixin, _ItemExtendedCostRepositoryMixin {
   @override
@@ -114,7 +115,25 @@ class ItemExtendedCostRepository
     if (filter.id != 0) {
       builder = builder.where('iec.ID', filter.id);
     }
-    return builder;
+    if (filter.itemName.isEmpty) return builder;
+    final slots = List.generate(5, (i) => 'NULLIF(iec.ItemID$i, 0)').join(', ');
+    return builder.whereExists(
+      (query) => query
+          .from('item_template as i')
+          .when(
+            localeEnabled,
+            (query) => query.leftJoin(
+              'item_template_locale as l',
+              (join) => join.on('i.entry', 'l.ID').where('l.locale', 'zhCN'),
+            ),
+          )
+          .whereRaw('i.entry IN ($slots)')
+          .whereAny(
+            ['i.name', if (localeEnabled) 'l.Name'],
+            '%${ParseUtil.escapeLike(filter.itemName)}%',
+            comparator: 'like',
+          ),
+    );
   }
 
   Future<int> _getNextId() async {

@@ -41,6 +41,7 @@ void main() {
     final iconText = tester.widget<FoxyIconText>(find.byType(FoxyIconText));
     expect(iconText.iconPath, 'Interface\\Icons\\Trade_BlackSmithing');
     expect(iconText.name, '锻造');
+    expect(find.text('专业'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
   });
@@ -57,6 +58,9 @@ class _FakeSkillLineRepository extends SkillLineRepository {
   }) async => const [
     BriefSkillLineEntity(
       id: 164,
+      categoryId: 11,
+      categoryNameZhCN: '专业',
+      categoryNameEnUS: 'Professions',
       displayNameZhCN: '锻造',
       textureFilename: 'Interface\\Icons\\Trade_BlackSmithing',
     ),

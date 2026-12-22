@@ -342,14 +342,14 @@ class CreatureEntityPickerDelegates {
     required bool leadersOnly,
   }) {
     CreatureFilter filter(FoxyEntityPickerValues values) =>
-        CreatureFilter(guid: values.integer(0), id: values.integer(1));
+        CreatureFilter(guid: values.integer(0), templateName: values.text(1));
 
     return FoxyEntityPickerDelegate<BriefCreatureEntity>(
       title: leadersOnly ? '编队队长' : '生物实例',
       errorLabel: '搜索生物实例失败',
       filters: const [
         FoxyEntityPickerFilter.integer('GUID'),
-        FoxyEntityPickerFilter.integer('生物模板 ID'),
+        FoxyEntityPickerFilter('模板名称'),
       ],
       columns: [
         FoxyEntityPickerColumn(
@@ -358,9 +358,9 @@ class CreatureEntityPickerDelegates {
           text: (spawn) => spawn.guid.toString(),
         ),
         FoxyEntityPickerColumn(
-          header: '模板编号',
-          width: 120,
-          text: (spawn) => spawn.id.toString(),
+          header: '模板名称',
+          text: (spawn) =>
+              spawn.templateName.isEmpty ? '-' : spawn.templateName,
         ),
         FoxyEntityPickerColumn(
           header: '地图',
@@ -379,7 +379,7 @@ class CreatureEntityPickerDelegates {
       fetch: (page, v) => leadersOnly
           ? GetIt.instance.get<CreatureFormationRepository>().getLeaders(
               v.integer(0),
-              v.integer(1),
+              v.text(1),
               page,
             )
           : GetIt.instance.get<CreatureRepository>().getBriefCreatures(
@@ -389,7 +389,7 @@ class CreatureEntityPickerDelegates {
       count: (v) => leadersOnly
           ? GetIt.instance.get<CreatureFormationRepository>().countLeaders(
               v.integer(0),
-              v.integer(1),
+              v.text(1),
             )
           : GetIt.instance.get<CreatureRepository>().countCreatures(
               filter: filter(v),

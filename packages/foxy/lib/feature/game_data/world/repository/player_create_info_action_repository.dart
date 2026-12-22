@@ -35,12 +35,37 @@ class PlayerCreateInfoActionRepository
   @override
   Future<List<BriefPlayerCreateInfoActionEntity>>
   getBriefPlayerCreateInfoActions(int race, int class_, {int page = 1}) async {
-    final results = await laconic
-        .table(_table)
-        .select(['race', 'class', 'button', 'action', 'type'])
-        .where('race', race)
-        .where('class', class_)
-        .orderBy('button')
+    var builder = laconic
+        .table('$_table as pca')
+        .select([
+          'pca.race',
+          'pca.`class`',
+          'pca.button',
+          'pca.action',
+          'pca.type',
+          "coalesce(nullif(ds.Name_lang_zhCN, ''), ds.Name_lang_enUS) as spellName",
+          localeEnabled
+              ? "coalesce(nullif(itl.Name, ''), it.name) as itemName"
+              : 'it.name as itemName',
+        ])
+        .leftJoin(
+          'foxy.dbc_spell as ds',
+          (join) => join.on('pca.action', 'ds.ID').where('pca.type', 0),
+        )
+        .leftJoin(
+          'item_template as it',
+          (join) => join.on('pca.action', 'it.entry').where('pca.type', 128),
+        );
+    if (localeEnabled) {
+      builder = builder.leftJoin(
+        'item_template_locale as itl',
+        (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
+      );
+    }
+    final results = await builder
+        .where('pca.race', race)
+        .where('pca.`class`', class_)
+        .orderBy('pca.button')
         .limit(kPageSize)
         .offset((page - 1) * kPageSize)
         .get();

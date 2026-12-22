@@ -12,7 +12,7 @@ void main() {
   tearDown(() => GetIt.instance.reset());
 
   testWidgets(
-    'Shows spell IDs and filters both rows and total count by spell name',
+    'Shows spell names without spell IDs and filters both rows and totals',
     (tester) async {
       final queries = <LaconicQuery>[];
       GetIt.instance.registerSingleton<GlyphPropertyRepository>(
@@ -25,7 +25,9 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('12345'), findsOneWidget);
+      expect(find.text('7'), findsOneWidget);
+      expect(find.text('测试法术'), findsOneWidget);
+      expect(find.text('12345'), findsNothing);
 
       final idInput = find.widgetWithText(ShadInput, '编号（ID）');
       final spellNameInput = find.widgetWithText(ShadInput, '法术名称（SpellID）');

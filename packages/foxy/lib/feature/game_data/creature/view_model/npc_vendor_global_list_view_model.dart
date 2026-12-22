@@ -21,7 +21,7 @@ class NpcVendorGlobalListViewModel
   final page = signal(1);
 
   late final filterEntryController = registerController(
-    IntFilterFieldController(fallback: 0),
+    StringFieldController(),
   );
   late final filterItemController = registerController(StringFieldController());
   late final filterExtendedCostController = registerController(
@@ -60,7 +60,7 @@ class NpcVendorGlobalListViewModel
   }
 
   Future<void> reset() async {
-    filterEntryController.clear();
+    filterEntryController.init('');
     filterItemController.init('');
     filterExtendedCostController.clear();
     page.value = 1;
@@ -92,7 +92,7 @@ class NpcVendorGlobalListViewModel
     final token = ++_refreshToken;
     loading.value = true;
     refreshError.value = null;
-    final entry = filterEntryController.collect();
+    final entry = filterEntryController.collect().trim();
     final item = filterItemController.collect().trim();
     final extendedCost = filterExtendedCostController.collect();
     try {

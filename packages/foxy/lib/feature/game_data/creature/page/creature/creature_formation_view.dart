@@ -150,8 +150,9 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
     );
   }
 
-  Widget _buildTable(List<CreatureFormationEntity> members) {
-    final leaderGuid = members.firstOrNull?.leaderGuid ?? widget.guid;
+  Widget _buildTable(List<CreatureFormationRow> members) {
+    final first = members.firstOrNull?.member;
+    final leaderGuid = first?.leaderGuid ?? widget.guid;
     final page = viewModel.page.value;
     final size = viewModel.pageSize;
     final busy = viewModel.submitting.value || viewModel.loading.value;
@@ -161,14 +162,14 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
       onCreate: () => _openEditor(
         CreatureFormationEntity(
           leaderGuid: leaderGuid,
-          memberGuid: members.firstOrNull?.isLeader == true ? 0 : leaderGuid,
+          memberGuid: first?.isLeader == true ? 0 : leaderGuid,
         ),
       ),
       page: page,
       pageSize: size,
       total: members.length,
       onPageChange: (page) => viewModel.page.value = page,
-      table: FoxyDataTable<CreatureFormationEntity>(
+      table: FoxyDataTable<CreatureFormationRow>(
         pinnedRowCount: 1,
         queryVersion: page,
         loading: viewModel.loading.value,
@@ -177,41 +178,46 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
           FoxyTableColumn.fixed(
             label: 'GUID',
             width: 120,
-            cell: (_, row) => Text(row.memberGuid.toString()),
+            cell: (_, row) => Text(row.member.memberGuid.toString()),
+          ),
+          FoxyTableColumn.flex(
+            label: '模板名称',
+            cell: (_, row) =>
+                Text(row.templateName.isEmpty ? '-' : row.templateName),
           ),
           FoxyTableColumn.fixed(
             label: '跟随距离',
             width: 120,
-            cell: (_, row) => Text(row.dist.toString()),
+            cell: (_, row) => Text(row.member.dist.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '角度',
             width: 120,
-            cell: (_, row) => Text(row.angle.toString()),
+            cell: (_, row) => Text(row.member.angle.toString()),
           ),
           FoxyTableColumn.flex(
             label: '编队行为',
-            cell: (_, row) => Text(row.groupAI.toString()),
+            cell: (_, row) => Text(row.member.groupAI.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '折返点 1',
             width: 120,
-            cell: (_, row) => Text(row.point1.toString()),
+            cell: (_, row) => Text(row.member.point1.toString()),
           ),
           FoxyTableColumn.fixed(
             label: '折返点 2',
             width: 120,
-            cell: (_, row) => Text(row.point2.toString()),
+            cell: (_, row) => Text(row.member.point2.toString()),
           ),
         ],
-        onRowDoubleTap: (row) => _openEditor(row, editing: true),
+        onRowDoubleTap: (row) => _openEditor(row.member, editing: true),
         onRowSecondaryTapDownWithDetails: (row, details) {
           final color = FoxyTheme.colorsOf(context).destructive;
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
             busy: busy,
-            onEdit: () => _openEditor(row, editing: true),
+            onEdit: () => _openEditor(row.member, editing: true),
             extraItems: [
               ShadContextMenuItem(
                 enabled: !busy,
@@ -220,9 +226,9 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
                   size: FoxyTheme.iconSizeMd,
                   color: color,
                 ),
-                onPressed: () => _remove(row),
+                onPressed: () => _remove(row.member),
                 child: Text(
-                  row.isLeader ? '解散编队' : '移出成员',
+                  row.member.isLeader ? '解散编队' : '移出成员',
                   style: TextStyle(color: color),
                 ),
               ),

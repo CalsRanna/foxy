@@ -23,9 +23,7 @@ mixin _TalentListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
     IntFilterFieldController(fallback: 0),
   );
 
-  late final spellController = registerController(
-    IntFilterFieldController(fallback: 0),
-  );
+  late final spellController = registerController(StringFieldController());
 
   int _refreshToken = 0;
 
@@ -82,7 +80,7 @@ mixin _TalentListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
 
   Future<void> reset() async {
     idController.clear();
-    spellController.clear();
+    spellController.init('');
     page.value = 1;
     markQueryVersion();
     await _refresh();

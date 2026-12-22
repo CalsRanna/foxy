@@ -24,6 +24,8 @@ mixin _FishingLootTemplateListViewModelMixin
     IntFilterFieldController(fallback: 0),
   );
 
+  late final areaNameController = registerController(StringFieldController());
+
   late final nameController = registerController(StringFieldController());
 
   int _refreshToken = 0;
@@ -84,6 +86,7 @@ mixin _FishingLootTemplateListViewModelMixin
 
   Future<void> reset() async {
     entryController.clear();
+    areaNameController.init('');
     nameController.init('');
     page.value = 1;
     markQueryVersion();
@@ -99,6 +102,7 @@ mixin _FishingLootTemplateListViewModelMixin
   FishingLootTemplateFilter _collectFilter() {
     return FishingLootTemplateFilter(
       entry: entryController.collect(),
+      areaName: areaNameController.collect(),
       name: nameController.collect(),
     );
   }

@@ -43,17 +43,22 @@ class GameEventGameObjectRepository
           'geg.eventEntry',
           'geg.guid',
           'COALESCE(g.id, 0) as gameObjectId',
-          'COALESCE(NULLIF(gtl.name, ""), gt.name, "") as gameObjectName',
+          localeEnabled
+              ? "COALESCE(NULLIF(gtl.name, ''), gt.name) as gameObjectName"
+              : 'gt.name as gameObjectName',
         ])
         .leftJoin('gameobject as g', (join) => join.on('geg.guid', 'g.guid'))
         .leftJoin(
           'gameobject_template as gt',
           (join) => join.on('g.id', 'gt.entry'),
         )
-        .leftJoin(
-          'gameobject_template_locale as gtl',
-          (join) =>
-              join.on('gt.entry', 'gtl.entry').where('gtl.locale', 'zhCN'),
+        .when(
+          localeEnabled,
+          (query) => query.leftJoin(
+            'gameobject_template_locale as gtl',
+            (join) =>
+                join.on('gt.entry', 'gtl.entry').where('gtl.locale', 'zhCN'),
+          ),
         )
         .whereIn('geg.eventEntry', [eventEntry, -eventEntry])
         .orderBy('geg.guid')

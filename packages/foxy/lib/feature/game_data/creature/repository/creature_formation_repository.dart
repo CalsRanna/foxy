@@ -10,30 +10,48 @@ part 'creature_formation_repository.g.dart';
 @FoxyRepository(linkKey: ['memberGuid'])
 class CreatureFormationRepository
     with RepositoryMixin, _CreatureFormationRepositoryMixin {
-  Future<int> countLeaders(int guid, int id) => _leaders(guid, id).count();
+  String get _templateName => localeEnabled
+      ? "COALESCE(NULLIF(tl.Name, ''), t.name) as templateName"
+      : 't.name as templateName';
 
-  Future<List<CreatureFormationEntity>> formationFor(int guid) async {
+  Future<int> countLeaders(int guid, String templateName) =>
+      _leaders(guid, templateName).count();
+
+  Future<List<CreatureFormationRow>> formationFor(int guid) async {
     // Fall back to the leader GUID for a formation missing its self-row.
-    final rows = await laconic.select(
-      'SELECT * FROM $_table WHERE leaderGUID = COALESCE('
-      '(SELECT leaderGUID FROM $_table WHERE memberGUID = ?), ?) '
-      'ORDER BY (memberGUID = leaderGUID) DESC, memberGUID',
-      [guid, guid],
-    );
-    return rows
-        .map((row) => CreatureFormationEntity.fromJson(row.toMap()))
-        .toList();
+    final query = laconic
+        .table('$_table as f')
+        .leftJoin('creature as c', (join) => join.on('f.memberGUID', 'c.guid'));
+    final rows = await _joinTemplate(query)
+        .select(['f.*', _templateName])
+        .whereRaw(
+          'f.leaderGUID = COALESCE('
+          '(SELECT leaderGUID FROM $_table WHERE memberGUID = ?), ?)',
+          [guid, guid],
+        )
+        .orderByRaw('(f.memberGUID = f.leaderGUID) DESC')
+        .orderBy('f.memberGUID')
+        .get();
+    return rows.map((row) {
+      final data = row.toMap();
+      return (
+        member: CreatureFormationEntity.fromJson(data),
+        templateName: data['templateName']?.toString() ?? '',
+      );
+    }).toList();
   }
 
   Future<List<BriefCreatureEntity>> getLeaders(
     int guid,
-    int id,
+    String templateName,
     int page,
   ) async {
-    final rows = await _leaders(
-      guid,
-      id,
-    ).orderBy('guid').limit(kPageSize).offset((page - 1) * kPageSize).get();
+    final rows = await _leaders(guid, templateName)
+        .select(['c.*', _templateName])
+        .orderBy('c.guid')
+        .limit(kPageSize)
+        .offset((page - 1) * kPageSize)
+        .get();
     return rows
         .map((row) => BriefCreatureEntity.fromJson(row.toMap()))
         .toList();
@@ -72,16 +90,27 @@ class CreatureFormationRepository
     CreatureFormationEntity creatureFormation,
   ) => _validate(creatureFormation, originalKey);
 
-  QueryBuilder _leaders(int guid, int id) {
-    var query = laconic
-        .table('creature')
-        .whereRaw(
-          'guid IN (SELECT memberGUID FROM $_table WHERE leaderGUID = memberGUID)',
-          [],
-        );
-    if (guid != 0) query = query.where('guid', guid);
-    if (id != 0) query = query.where('id', id);
-    return query;
+  QueryBuilder _joinTemplate(QueryBuilder query) => query
+      .leftJoin('creature_template as t', (join) => join.on('c.id', 't.entry'))
+      .when(
+        localeEnabled,
+        (query) => query.leftJoin(
+          'creature_template_locale as tl',
+          (join) => join.on('t.entry', 'tl.entry').where('tl.locale', 'zhCN'),
+        ),
+      );
+
+  QueryBuilder _leaders(int guid, String templateName) {
+    final query = _joinTemplate(laconic.table('creature as c')).whereRaw(
+      'c.guid IN (SELECT memberGUID FROM $_table WHERE leaderGUID = memberGUID)',
+    );
+    if (guid != 0) query.where('c.guid', guid);
+    if (templateName.isEmpty) return query;
+    return query.whereAny(
+      ['t.name', if (localeEnabled) 'tl.Name'],
+      '%${ParseUtil.escapeLike(templateName)}%',
+      comparator: 'like',
+    );
   }
 
   Future<void> _validate(

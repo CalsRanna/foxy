@@ -6,6 +6,8 @@ part 'npc_vendor_entity.g.dart';
 /// item + ExtendedCost)
 
 @FoxyBriefEntity()
+@FoxyBriefField.text('creatureName')
+@FoxyBriefField.text('creatureLocaleName')
 @FoxyBriefField.text('itemName')
 @FoxyBriefField.text('itemLocaleName')
 @FoxyBriefField.integer('itemQuality')
@@ -60,6 +62,9 @@ class NpcVendorEntity with _NpcVendorEntityMixin {
 }
 
 extension BriefNpcVendorEntityDisplay on BriefNpcVendorEntity {
+  String get displayCreatureName =>
+      creatureLocaleName.isNotEmpty ? creatureLocaleName : creatureName;
+
   String get displayName =>
       itemLocaleName.isNotEmpty ? itemLocaleName : itemName;
 }

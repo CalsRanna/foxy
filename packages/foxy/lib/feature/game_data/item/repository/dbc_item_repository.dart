@@ -7,6 +7,7 @@ part 'dbc_item_repository.g.dart';
 
 @FoxyRepository(linkKey: ['id'])
 @FoxyFilter.integer('id')
+@FoxyFilter.text('name', column: 'it.name')
 @FoxyFilter.boolean('handEquippableOnly')
 class DbcItemRepository with RepositoryMixin, _DbcItemRepositoryMixin {
   static const handEquippableInventoryTypes = [
@@ -30,8 +31,13 @@ class DbcItemRepository with RepositoryMixin, _DbcItemRepositoryMixin {
     return storeDbcItem(copied);
   }
 
-  Future<int> countDbcItems({DbcItemFilter? filter}) =>
-      _applyFilter(laconic.table(_table), filter).count();
+  Future<int> countDbcItems({DbcItemFilter? filter}) {
+    var builder = laconic.table('$_table as di');
+    if (filter != null && filter.name.isNotEmpty) {
+      builder = _joinItem(builder);
+    }
+    return _applyFilter(builder, filter).count();
+  }
 
   Future<DbcItemEntity> createDbcItem() async =>
       DbcItemEntity(id: await nextMaxPlusOne(_table, 'ID'));
@@ -40,14 +46,16 @@ class DbcItemRepository with RepositoryMixin, _DbcItemRepositoryMixin {
     int page = 1,
     DbcItemFilter? filter,
   }) async {
-    var builder = laconic.table(_table).select([
-      'ID',
-      'ClassID',
-      'SubclassID',
-      'DisplayInfoID',
-      'InventoryType',
+    var builder = _joinItem(laconic.table('$_table as di')).select([
+      'di.ID',
+      'di.ClassID',
+      'di.SubclassID',
+      'di.DisplayInfoID',
+      'di.InventoryType',
+      'it.name as itemName',
+      if (localeEnabled) 'itl.Name as localeItemName',
     ]);
-    builder = _applyFilter(builder, filter).orderBy('ID');
+    builder = _applyFilter(builder, filter).orderBy('di.ID');
     final rows = await builder
         .limit(kPageSize)
         .offset((page - 1) * kPageSize)
@@ -63,10 +71,34 @@ class DbcItemRepository with RepositoryMixin, _DbcItemRepositoryMixin {
   QueryBuilder _applyFilter(QueryBuilder builder, DbcItemFilter? filter) {
     if (filter == null) return builder;
     if (filter.id != 0) {
-      builder = builder.where('ID', filter.id);
+      builder = builder.where('di.ID', filter.id);
     }
     if (filter.handEquippableOnly) {
-      builder = builder.whereIn('InventoryType', handEquippableInventoryTypes);
+      builder = builder.whereIn(
+        'di.InventoryType',
+        handEquippableInventoryTypes,
+      );
+    }
+    if (filter.name.isNotEmpty) {
+      builder = builder.whereAny(
+        ['it.name', if (localeEnabled) 'itl.Name'],
+        '%${ParseUtil.escapeLike(filter.name)}%',
+        comparator: 'like',
+      );
+    }
+    return builder;
+  }
+
+  QueryBuilder _joinItem(QueryBuilder builder) {
+    builder = builder.leftJoin(
+      'item_template as it',
+      (join) => join.on('di.ID', 'it.entry'),
+    );
+    if (localeEnabled) {
+      builder = builder.leftJoin(
+        'item_template_locale as itl',
+        (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
+      );
     }
     return builder;
   }

@@ -84,26 +84,21 @@ class _CurrencyTypeListPageState extends State<CurrencyTypeListPage>
             width: 120,
             cell: (_, item) => Text(item.id.toString()),
           ),
-          FoxyTableColumn.fixed(
-            label: '物品编号',
-            width: 120,
-            cell: (_, item) => Text(item.itemId.toString()),
-          ),
           FoxyTableColumn.flex(
             label: '名称',
             cell: (context, item) => FoxyIconText(
               iconPath: item.itemIcon,
-              name: item.displayItemName,
+              name: item.displayItemName.isEmpty ? '-' : item.displayItemName,
               nameColor: FoxyTheme.itemQualityColorOf(
                 context,
                 item.itemQuality,
               ),
             ),
           ),
-          FoxyTableColumn.fixed(
+          FoxyTableColumn.flex(
             label: '分类',
-            width: 120,
-            cell: (_, item) => Text(item.categoryId.toString()),
+            cell: (_, item) =>
+                Text(item.categoryName.isEmpty ? '-' : item.categoryName),
           ),
           FoxyTableColumn.fixed(
             label: '位索引',

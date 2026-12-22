@@ -7,12 +7,14 @@ final class BriefItemSetEntity {
   final String nameLangZhCN;
   final int requiredSkill;
   final int requiredSkillRank;
+  final String requiredSkillName;
 
   const BriefItemSetEntity({
     this.id = 0,
     this.nameLangZhCN = '',
     this.requiredSkill = 0,
     this.requiredSkillRank = 0,
+    this.requiredSkillName = '',
   });
 
   factory BriefItemSetEntity.fromJson(Map<String, dynamic> json) {
@@ -33,12 +35,18 @@ final class BriefItemSetEntity {
           : json['RequiredSkillRank'] == false
           ? 0
           : (json['RequiredSkillRank'] as num?)?.toInt() ?? 0,
+      requiredSkillName: json['requiredSkillName']?.toString() ?? '',
     );
   }
 
   @override
-  int get hashCode =>
-      Object.hashAll([id, nameLangZhCN, requiredSkill, requiredSkillRank]);
+  int get hashCode => Object.hashAll([
+    id,
+    nameLangZhCN,
+    requiredSkill,
+    requiredSkillRank,
+    requiredSkillName,
+  ]);
 
   int get key => id;
 
@@ -49,7 +57,8 @@ final class BriefItemSetEntity {
             id == other.id &&
             nameLangZhCN == other.nameLangZhCN &&
             requiredSkill == other.requiredSkill &&
-            requiredSkillRank == other.requiredSkillRank;
+            requiredSkillRank == other.requiredSkillRank &&
+            requiredSkillName == other.requiredSkillName;
   }
 
   @override
@@ -58,7 +67,8 @@ final class BriefItemSetEntity {
         'id: $id, '
         'nameLangZhCN: $nameLangZhCN, '
         'requiredSkill: $requiredSkill, '
-        'requiredSkillRank: $requiredSkillRank'
+        'requiredSkillRank: $requiredSkillRank, '
+        'requiredSkillName: $requiredSkillName'
         ')';
   }
 }

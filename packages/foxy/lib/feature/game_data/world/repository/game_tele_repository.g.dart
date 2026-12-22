@@ -5,19 +5,19 @@ part of 'game_tele_repository.dart';
 final class GameTeleFilter {
   final int id;
   final String name;
-  final int map;
+  final String map;
 
-  const GameTeleFilter({this.id = 0, this.name = '', this.map = -1});
+  const GameTeleFilter({this.id = 0, this.name = '', this.map = ''});
 
   factory GameTeleFilter.fromJson(Map<String, dynamic> json) {
     return GameTeleFilter(
       id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name']?.toString() ?? '',
-      map: (json['map'] as num?)?.toInt() ?? -1,
+      map: json['map']?.toString() ?? '',
     );
   }
 
-  GameTeleFilter copyWith({int? id, String? name, int? map}) {
+  GameTeleFilter copyWith({int? id, String? name, String? map}) {
     return GameTeleFilter(
       id: id ?? this.id,
       name: name ?? this.name,
@@ -170,8 +170,12 @@ mixin _GameTeleRepositoryMixin on RepositoryMixin {
         comparator: 'like',
       );
     }
-    if (filter.map != -1) {
-      builder = builder.where('`gt`.`map`', filter.map);
+    if (filter.map.isNotEmpty) {
+      builder = builder.where(
+        '`m`.`MapName_lang_zhCN`',
+        '%${ParseUtil.escapeLike(filter.map)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

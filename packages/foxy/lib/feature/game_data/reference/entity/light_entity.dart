@@ -3,6 +3,7 @@ import 'package:foxy_annotation/foxy_annotation.dart';
 part 'light_entity.g.dart';
 
 @FoxyBriefEntity()
+@FoxyBriefField.text('mapName')
 @FoxyFullEntity(table: 'foxy.dbc_light')
 class LightEntity with _LightEntityMixin {
   @FoxyBriefField()

@@ -127,12 +127,13 @@ class SpellEntityPickerDelegates {
       FoxyEntityPickerColumn(
         header: '名称',
         cell: (BriefSkillLineEntity t) =>
-            FoxyIconText(iconPath: t.textureFilename, name: t.displayNameZhCN),
+            FoxyIconText(iconPath: t.textureFilename, name: t.displayName),
       ),
       FoxyEntityPickerColumn(
-        header: '分类 ID',
+        header: '分类',
         width: 120,
-        text: (BriefSkillLineEntity t) => t.categoryId.toString(),
+        text: (BriefSkillLineEntity t) =>
+            t.displayCategoryName.isEmpty ? '-' : t.displayCategoryName,
       ),
     ],
     idOf: (BriefSkillLineEntity t) => t.id,
@@ -520,7 +521,7 @@ class SpellEntityPickerDelegates {
     errorLabel: '搜索 Talent.dbc 天赋失败',
     filters: const [
       FoxyEntityPickerFilter.integer('天赋 ID'),
-      FoxyEntityPickerFilter.integer('法术 ID'),
+      FoxyEntityPickerFilter('法术 ID 或名称'),
     ],
     columns: [
       FoxyEntityPickerColumn(
@@ -538,27 +539,23 @@ class SpellEntityPickerDelegates {
       FoxyEntityPickerColumn(
         header: '天赋页',
         width: 120,
-        text: (BriefTalentEntity row) => row.tabId.toString(),
+        text: (BriefTalentEntity row) =>
+            row.displayTabName.isEmpty ? '-' : row.displayTabName,
       ),
       FoxyEntityPickerColumn(
         header: '层 / 列',
         width: 120,
         text: (BriefTalentEntity row) => '${row.tierId} / ${row.columnIndex}',
       ),
-      FoxyEntityPickerColumn(
-        header: '法术等级 0',
-        width: 120,
-        text: (BriefTalentEntity row) => row.spellRank0.toString(),
-      ),
     ],
     idOf: (BriefTalentEntity row) => row.id,
     fetch: (page, values) =>
         GetIt.instance.get<TalentRepository>().getBriefTalents(
           page: page,
-          filter: TalentFilter(id: values.integer(0), spell: values.integer(1)),
+          filter: TalentFilter(id: values.integer(0), spell: values.text(1)),
         ),
     count: (values) => GetIt.instance.get<TalentRepository>().countTalents(
-      filter: TalentFilter(id: values.integer(0), spell: values.integer(1)),
+      filter: TalentFilter(id: values.integer(0), spell: values.text(1)),
     ),
   );
 

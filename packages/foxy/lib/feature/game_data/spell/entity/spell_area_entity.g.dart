@@ -12,6 +12,9 @@ final class BriefSpellAreaEntity {
   final int gender;
   final int questStartStatus;
   final int questEndStatus;
+  final String areaName;
+  final String questStartTitle;
+  final String questEndTitle;
   final String auraSpellName;
   final String auraSpellTextureFilename;
 
@@ -25,6 +28,9 @@ final class BriefSpellAreaEntity {
     this.gender = 2,
     this.questStartStatus = 64,
     this.questEndStatus = 11,
+    this.areaName = '',
+    this.questStartTitle = '',
+    this.questEndTitle = '',
     this.auraSpellName = '',
     this.auraSpellTextureFilename = '',
   });
@@ -76,6 +82,9 @@ final class BriefSpellAreaEntity {
           : json['quest_end_status'] == false
           ? 0
           : (json['quest_end_status'] as num?)?.toInt() ?? 11,
+      areaName: json['areaName']?.toString() ?? '',
+      questStartTitle: json['questStartTitle']?.toString() ?? '',
+      questEndTitle: json['questEndTitle']?.toString() ?? '',
       auraSpellName: json['auraSpellName']?.toString() ?? '',
       auraSpellTextureFilename:
           json['auraSpellTextureFilename']?.toString() ?? '',
@@ -93,6 +102,9 @@ final class BriefSpellAreaEntity {
     gender,
     questStartStatus,
     questEndStatus,
+    areaName,
+    questStartTitle,
+    questEndTitle,
     auraSpellName,
     auraSpellTextureFilename,
   ]);
@@ -121,6 +133,9 @@ final class BriefSpellAreaEntity {
             gender == other.gender &&
             questStartStatus == other.questStartStatus &&
             questEndStatus == other.questEndStatus &&
+            areaName == other.areaName &&
+            questStartTitle == other.questStartTitle &&
+            questEndTitle == other.questEndTitle &&
             auraSpellName == other.auraSpellName &&
             auraSpellTextureFilename == other.auraSpellTextureFilename;
   }
@@ -137,6 +152,9 @@ final class BriefSpellAreaEntity {
         'gender: $gender, '
         'questStartStatus: $questStartStatus, '
         'questEndStatus: $questEndStatus, '
+        'areaName: $areaName, '
+        'questStartTitle: $questStartTitle, '
+        'questEndTitle: $questEndTitle, '
         'auraSpellName: $auraSpellName, '
         'auraSpellTextureFilename: $auraSpellTextureFilename'
         ')';

@@ -24,6 +24,8 @@ mixin _MailLootTemplateListViewModelMixin
     IntFilterFieldController(fallback: 0),
   );
 
+  late final subjectController = registerController(StringFieldController());
+
   late final nameController = registerController(StringFieldController());
 
   int _refreshToken = 0;
@@ -84,6 +86,7 @@ mixin _MailLootTemplateListViewModelMixin
 
   Future<void> reset() async {
     entryController.clear();
+    subjectController.init('');
     nameController.init('');
     page.value = 1;
     markQueryVersion();
@@ -99,6 +102,7 @@ mixin _MailLootTemplateListViewModelMixin
   MailLootTemplateFilter _collectFilter() {
     return MailLootTemplateFilter(
       entry: entryController.collect(),
+      subject: subjectController.collect(),
       name: nameController.collect(),
     );
   }

@@ -38,17 +38,22 @@ class PoolCreatureRepository
           'pc.chance',
           'pc.description',
           'COALESCE(c.id, 0) as creatureId',
-          'COALESCE(NULLIF(ctl.Name, ""), ct.name, "") as creatureName',
+          localeEnabled
+              ? "COALESCE(NULLIF(ctl.Name, ''), ct.name) as creatureName"
+              : 'ct.name as creatureName',
         ])
         .leftJoin('creature as c', (join) => join.on('pc.guid', 'c.guid'))
         .leftJoin(
           'creature_template as ct',
           (join) => join.on('c.id', 'ct.entry'),
         )
-        .leftJoin(
-          'creature_template_locale as ctl',
-          (join) =>
-              join.on('ct.entry', 'ctl.entry').where('ctl.locale', 'zhCN'),
+        .when(
+          localeEnabled,
+          (query) => query.leftJoin(
+            'creature_template_locale as ctl',
+            (join) =>
+                join.on('ct.entry', 'ctl.entry').where('ctl.locale', 'zhCN'),
+          ),
         )
         .where('pc.pool_entry', poolEntry)
         .orderBy('pc.guid')

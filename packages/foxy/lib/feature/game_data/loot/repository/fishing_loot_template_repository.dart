@@ -7,6 +7,7 @@ part 'fishing_loot_template_repository.g.dart';
 
 @FoxyRepository(autoIncrementKey: 'item', autoIncrementScope: ['entry'])
 @FoxyFilter.integer('entry', column: 'lt.Entry')
+@FoxyFilter.text('areaName', column: 'at.AreaName_lang_zhCN')
 @FoxyFilter.text('name', column: 'it.name')
 class FishingLootTemplateRepository
     with RepositoryMixin, _FishingLootTemplateRepositoryMixin {
@@ -29,27 +30,7 @@ class FishingLootTemplateRepository
   Future<int> countFishingLootTemplates({
     FishingLootTemplateFilter? filter,
   }) async {
-    final needsNameJoin = filter != null && filter.name.isNotEmpty;
-    if (!needsNameJoin) {
-      var builder = laconic.table(_table);
-      if (filter != null && filter.entry != 0) {
-        builder = builder.where('Entry', filter.entry);
-      }
-      return builder.count();
-    }
-    var builder = laconic.table('$_table as lt');
-    builder = builder.leftJoin(
-      'item_template as it',
-      (join) => join.on('lt.Item', 'it.entry'),
-    );
-    if (localeEnabled) {
-      builder = builder.leftJoin(
-        'item_template_locale as itl',
-        (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
-      );
-    }
-    builder = _applyFilter(builder, filter);
-    return builder.count();
+    return _query(filter, countOnly: true).count();
   }
 
   @override
@@ -65,7 +46,7 @@ class FishingLootTemplateRepository
     int page = 1,
   }) async {
     final offset = (page - 1) * kPageSize;
-    var builder = laconic.table('$_table as lt');
+    var builder = _query(filter);
     final fields = <String>[
       ..._briefFields('lt'),
       "coalesce(nullif(at.AreaName_lang_zhCN, ''), at.AreaName_lang_enUS) as areaName",
@@ -76,24 +57,9 @@ class FishingLootTemplateRepository
     ];
     builder = builder.select(fields);
     builder = builder.leftJoin(
-      'foxy.dbc_area_table as at',
-      (join) => join.on('lt.Entry', 'at.ID'),
-    );
-    builder = builder.leftJoin(
-      'item_template as it',
-      (join) => join.on('lt.Item', 'it.entry'),
-    );
-    if (localeEnabled) {
-      builder = builder.leftJoin(
-        'item_template_locale as itl',
-        (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
-      );
-    }
-    builder = builder.leftJoin(
       'foxy.dbc_item_display_info as didi',
       (join) => join.on('it.displayid', 'didi.ID'),
     );
-    builder = _applyFilter(builder, filter);
     builder = builder.orderBy('lt.Entry').orderBy('lt.Item');
     builder = builder.limit(kPageSize).offset(offset);
     final results = await builder.get();
@@ -114,20 +80,21 @@ class FishingLootTemplateRepository
     if (filter.entry != 0) {
       builder = builder.where('lt.Entry', filter.entry);
     }
+    if (filter.areaName.isNotEmpty) {
+      builder = builder.whereAny(
+        ['at.AreaName_lang_zhCN', 'at.AreaName_lang_enUS'],
+        '%${ParseUtil.escapeLike(filter.areaName)}%',
+        comparator: 'like',
+      );
+    }
     if (filter.name.isNotEmpty) {
-      if (localeEnabled) {
-        builder = builder.whereAny(
-          ['it.name', 'itl.Name'],
-          '%${ParseUtil.escapeLike(filter.name)}%',
-          comparator: 'like',
-        );
-      } else {
-        builder = builder.where(
-          'it.name',
-          '%${ParseUtil.escapeLike(filter.name)}%',
-          comparator: 'like',
-        );
-      }
+      builder = builder
+          .where('lt.Reference', 0)
+          .whereAny(
+            ['it.name', if (localeEnabled) 'itl.Name'],
+            '%${ParseUtil.escapeLike(filter.name)}%',
+            comparator: 'like',
+          );
     }
     return builder;
   }
@@ -142,4 +109,30 @@ class FishingLootTemplateRepository
     '$alias.MinCount',
     '$alias.MaxCount',
   ];
+
+  QueryBuilder _query(
+    FishingLootTemplateFilter? filter, {
+    bool countOnly = false,
+  }) {
+    var builder = laconic.table('$_table as lt');
+    if (!countOnly || (filter != null && filter.areaName.isNotEmpty)) {
+      builder = builder.leftJoin(
+        'foxy.dbc_area_table as at',
+        (join) => join.on('lt.Entry', 'at.ID'),
+      );
+    }
+    if (!countOnly || (filter != null && filter.name.isNotEmpty)) {
+      builder = builder.leftJoin(
+        'item_template as it',
+        (join) => join.on('lt.Item', 'it.entry'),
+      );
+      if (localeEnabled) {
+        builder = builder.leftJoin(
+          'item_template_locale as itl',
+          (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
+        );
+      }
+    }
+    return _applyFilter(builder, filter);
+  }
 }

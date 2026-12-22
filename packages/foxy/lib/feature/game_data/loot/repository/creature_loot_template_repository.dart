@@ -149,6 +149,7 @@ class CreatureLootTemplateRepository
       builder = builder.where('lt.Entry', filter.entry);
     }
     if (filter.name.isNotEmpty) {
+      builder = builder.where('lt.Reference', 0);
       if (localeEnabled) {
         builder = builder.whereAny(
           ['it.name', 'itl.Name'],

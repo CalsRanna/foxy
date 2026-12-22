@@ -29,35 +29,67 @@ class SpellAreaRepository with RepositoryMixin, _SpellAreaRepositoryMixin {
     int spell, {
     int page = 1,
   }) async {
-    final results = await laconic
-        .table(_table)
+    final localized = localeEnabled;
+    var builder = laconic
+        .table('$_table as sa')
         .select([
-          'spell',
-          'area',
-          'quest_start',
-          'quest_end',
-          'aura_spell',
-          'racemask',
-          'gender',
-          'quest_start_status',
-          'quest_end_status',
+          'sa.spell',
+          'sa.area',
+          'sa.quest_start',
+          'sa.quest_end',
+          'sa.aura_spell',
+          'sa.racemask',
+          'sa.gender',
+          'sa.quest_start_status',
+          'sa.quest_end_status',
+          "COALESCE(NULLIF(a.AreaName_lang_zhCN, ''), a.AreaName_lang_enUS) as areaName",
+          localized
+              ? "COALESCE(NULLIF(qsl.Title, ''), qs.LogTitle) as questStartTitle"
+              : 'qs.LogTitle as questStartTitle',
+          localized
+              ? "COALESCE(NULLIF(qel.Title, ''), qe.LogTitle) as questEndTitle"
+              : 'qe.LogTitle as questEndTitle',
           'ds.Name_lang_zhCN as auraSpellName',
           'dsi.TextureFilename as auraSpellTextureFilename',
         ])
         .leftJoin(
+          'foxy.dbc_area_table as a',
+          (join) => join.on('sa.area', 'a.ID'),
+        )
+        .leftJoin(
+          'quest_template as qs',
+          (join) => join.on('sa.quest_start', 'qs.ID'),
+        )
+        .leftJoin(
+          'quest_template as qe',
+          (join) => join.on('sa.quest_end', 'qe.ID'),
+        )
+        .leftJoin(
           'foxy.dbc_spell as ds',
-          (join) => join.on('aura_spell', 'ds.ID'),
+          (join) => join.on('sa.aura_spell', 'ds.ID'),
         )
         .leftJoin(
           'foxy.dbc_spell_icon as dsi',
           (join) => join.on('ds.SpellIconID', 'dsi.ID'),
-        )
-        .where('spell', spell)
-        .orderBy('area')
-        .orderBy('quest_start')
-        .orderBy('aura_spell')
-        .orderBy('racemask')
-        .orderBy('gender')
+        );
+    if (localized) {
+      builder = builder
+          .leftJoin(
+            'quest_template_locale as qsl',
+            (join) => join.on('qs.ID', 'qsl.ID').where('qsl.locale', 'zhCN'),
+          )
+          .leftJoin(
+            'quest_template_locale as qel',
+            (join) => join.on('qe.ID', 'qel.ID').where('qel.locale', 'zhCN'),
+          );
+    }
+    final results = await builder
+        .where('sa.spell', spell)
+        .orderBy('sa.area')
+        .orderBy('sa.quest_start')
+        .orderBy('sa.aura_spell')
+        .orderBy('sa.racemask')
+        .orderBy('sa.gender')
         .limit(kPageSize)
         .offset((page - 1) * kPageSize)
         .get();

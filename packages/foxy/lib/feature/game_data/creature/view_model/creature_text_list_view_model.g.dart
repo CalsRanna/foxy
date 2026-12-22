@@ -20,9 +20,7 @@ mixin _CreatureTextListViewModelMixin
   final errorMessage = signal<String?>(null);
   final refreshError = signal<String?>(null);
 
-  late final creatureIdController = registerController(
-    IntFilterFieldController(fallback: 0),
-  );
+  late final creatureController = registerController(StringFieldController());
 
   late final textController = registerController(StringFieldController());
 
@@ -85,7 +83,7 @@ mixin _CreatureTextListViewModelMixin
   }
 
   Future<void> reset() async {
-    creatureIdController.clear();
+    creatureController.init('');
     textController.init('');
     commentController.init('');
     page.value = 1;
@@ -101,7 +99,7 @@ mixin _CreatureTextListViewModelMixin
 
   CreatureTextFilter _collectFilter() {
     return CreatureTextFilter(
-      creatureId: creatureIdController.collect(),
+      creature: creatureController.collect(),
       text: textController.collect(),
       comment: commentController.collect(),
     );

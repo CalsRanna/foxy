@@ -4,19 +4,26 @@ part of 'gem_property_repository.dart';
 
 final class GemPropertyFilter {
   final int id;
+  final String enchantName;
 
-  const GemPropertyFilter({this.id = 0});
+  const GemPropertyFilter({this.id = 0, this.enchantName = ''});
 
   factory GemPropertyFilter.fromJson(Map<String, dynamic> json) {
-    return GemPropertyFilter(id: (json['id'] as num?)?.toInt() ?? 0);
+    return GemPropertyFilter(
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      enchantName: json['enchantName']?.toString() ?? '',
+    );
   }
 
-  GemPropertyFilter copyWith({int? id}) {
-    return GemPropertyFilter(id: id ?? this.id);
+  GemPropertyFilter copyWith({int? id, String? enchantName}) {
+    return GemPropertyFilter(
+      id: id ?? this.id,
+      enchantName: enchantName ?? this.enchantName,
+    );
   }
 
   Map<String, dynamic> toJson() {
-    return {'id': id};
+    return {'id': id, 'enchantName': enchantName};
   }
 }
 
@@ -157,6 +164,13 @@ mixin _GemPropertyRepositoryMixin on RepositoryMixin {
     if (filter == null) return builder;
     if (filter.id != 0) {
       builder = builder.where('`ID`', filter.id);
+    }
+    if (filter.enchantName.isNotEmpty) {
+      builder = builder.where(
+        '`sie`.`Name_lang_zhCN`',
+        '%${ParseUtil.escapeLike(filter.enchantName)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

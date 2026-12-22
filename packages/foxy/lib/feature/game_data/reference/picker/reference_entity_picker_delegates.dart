@@ -145,7 +145,7 @@ class ReferenceEntityPickerDelegates {
     errorLabel: '搜索 Light.dbc 失败',
     filters: const [
       FoxyEntityPickerFilter.integer('光照 ID'),
-      FoxyEntityPickerFilter.integer('地图 ID', fallback: -1),
+      FoxyEntityPickerFilter('地图名称或编号'),
     ],
     columns: [
       FoxyEntityPickerColumn(
@@ -154,9 +154,10 @@ class ReferenceEntityPickerDelegates {
         text: (BriefLightEntity value) => value.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '地图 ID',
-        width: 120,
-        text: (BriefLightEntity value) => value.continentId.toString(),
+        header: '地图',
+        width: 160,
+        text: (BriefLightEntity value) =>
+            value.mapName.isEmpty ? '-' : value.mapName,
       ),
       FoxyEntityPickerColumn(
         header: '坐标 X',
@@ -175,16 +176,10 @@ class ReferenceEntityPickerDelegates {
     fetch: (page, values) =>
         GetIt.instance.get<LightRepository>().getBriefLights(
           page: page,
-          filter: LightFilter(
-            id: values.integer(0),
-            continentId: values.integer(1),
-          ),
+          filter: LightFilter(id: values.integer(0), map: values.text(1)),
         ),
     count: (values) => GetIt.instance.get<LightRepository>().countLights(
-      filter: LightFilter(
-        id: values.integer(0),
-        continentId: values.integer(1),
-      ),
+      filter: LightFilter(id: values.integer(0), map: values.text(1)),
     ),
   );
 

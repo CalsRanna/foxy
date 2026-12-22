@@ -3,6 +3,7 @@ import 'package:foxy_annotation/foxy_annotation.dart';
 part 'item_set_entity.g.dart';
 
 @FoxyBriefEntity()
+@FoxyBriefField.text('requiredSkillName')
 @FoxyFullEntity(table: 'foxy.dbc_item_set')
 class ItemSetEntity with _ItemSetEntityMixin {
   @FoxyBriefField()

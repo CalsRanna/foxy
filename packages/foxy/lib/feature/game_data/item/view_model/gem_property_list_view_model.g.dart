@@ -24,6 +24,10 @@ mixin _GemPropertyListViewModelMixin
     IntFilterFieldController(fallback: 0),
   );
 
+  late final enchantNameController = registerController(
+    StringFieldController(),
+  );
+
   int _refreshToken = 0;
 
   Future<void> copy(int key) => EntityWrittenEvent.capture(() async {
@@ -79,6 +83,7 @@ mixin _GemPropertyListViewModelMixin
 
   Future<void> reset() async {
     idController.clear();
+    enchantNameController.init('');
     page.value = 1;
     markQueryVersion();
     await _refresh();
@@ -91,7 +96,10 @@ mixin _GemPropertyListViewModelMixin
   }
 
   GemPropertyFilter _collectFilter() {
-    return GemPropertyFilter(id: idController.collect());
+    return GemPropertyFilter(
+      id: idController.collect(),
+      enchantName: enchantNameController.collect(),
+    );
   }
 
   /// Fires the activity-log event after a write; persistence is handled by

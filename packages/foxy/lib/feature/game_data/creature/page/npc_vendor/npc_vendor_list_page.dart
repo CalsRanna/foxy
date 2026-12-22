@@ -55,9 +55,9 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
 
   List<Widget> _buildFilters() {
     return [
-      FoxyIntFilterInput(
+      FoxyStringInput(
         controller: viewModel.filterEntryController,
-        placeholder: '生物编号（entry）',
+        placeholder: '生物编号或名称（entry / name）',
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
@@ -89,6 +89,13 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
             label: '生物 ID',
             width: 120,
             cell: (_, item) => Text(item.entry.toString()),
+          ),
+          FoxyTableColumn.fixed(
+            label: '商人名称',
+            width: 180,
+            cell: (_, item) => Text(
+              item.displayCreatureName.isEmpty ? '-' : item.displayCreatureName,
+            ),
           ),
           FoxyTableColumn.fixed(
             label: '插槽',

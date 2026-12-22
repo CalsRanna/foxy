@@ -8,7 +8,7 @@ part 'game_tele_repository.g.dart';
 @FoxyRepository()
 @FoxyFilter.integer('id', column: 'gt.id')
 @FoxyFilter.text('name', column: 'gt.name')
-@FoxyFilter.integer('map', column: 'gt.map', defaultValue: -1)
+@FoxyFilter.text('map', column: 'm.MapName_lang_zhCN')
 class GameTeleRepository with RepositoryMixin, _GameTeleRepositoryMixin {
   @override
   Future<int> copyGameTele(int key) async {
@@ -21,11 +21,8 @@ class GameTeleRepository with RepositoryMixin, _GameTeleRepositoryMixin {
   }
 
   @override
-  Future<int> countGameTeles({GameTeleFilter? filter}) async {
-    var builder = laconic.table('$_table as gt');
-    builder = _applyFilter(builder, filter);
-    return builder.count();
-  }
+  Future<int> countGameTeles({GameTeleFilter? filter}) =>
+      _filteredQuery(filter).count();
 
   @override
   Future<GameTeleEntity> createGameTele() async {
@@ -37,9 +34,7 @@ class GameTeleRepository with RepositoryMixin, _GameTeleRepositoryMixin {
     int page = 1,
     GameTeleFilter? filter,
   }) async {
-    final offset = (page - 1) * kPageSize;
-    var builder = laconic
-        .table('$_table as gt')
+    final results = await _filteredQuery(filter)
         .select([
           'gt.id',
           'gt.position_x',
@@ -50,15 +45,29 @@ class GameTeleRepository with RepositoryMixin, _GameTeleRepositoryMixin {
           'gt.name',
           "coalesce(nullif(m.MapName_lang_zhCN, ''), m.MapName_lang_enUS) as mapName",
         ])
-        .leftJoin('foxy.dbc_map as m', (join) => join.on('gt.map', 'm.ID'));
-    builder = _applyFilter(builder, filter);
-    final results = await builder
         .orderBy('gt.id')
         .limit(kPageSize)
-        .offset(offset)
+        .offset((page - 1) * kPageSize)
         .get();
     return results
         .map((row) => BriefGameTeleEntity.fromJson(row.toMap()))
         .toList();
+  }
+
+  QueryBuilder _filteredQuery(GameTeleFilter? filter) {
+    var builder = laconic
+        .table('$_table as gt')
+        .leftJoin('foxy.dbc_map as m', (join) => join.on('gt.map', 'm.ID'));
+    if (filter == null) return builder;
+    builder = _applyFilter(builder, filter.copyWith(map: ''));
+    final map = filter.map.trim();
+    if (map.isEmpty) return builder;
+    final id = int.tryParse(map);
+    if (id != null) return builder.where('gt.map', id);
+    return builder.whereAny(
+      ['m.MapName_lang_zhCN', 'm.MapName_lang_enUS'],
+      '%${ParseUtil.escapeLike(map)}%',
+      comparator: 'like',
+    );
   }
 }

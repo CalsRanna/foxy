@@ -7,7 +7,7 @@ part 'light_repository.g.dart';
 
 @FoxyRepository()
 @FoxyFilter.integer('id')
-@FoxyFilter.integer('continentId', defaultValue: -1)
+@FoxyFilter.text('map', column: 'm.MapName_lang_zhCN')
 class LightRepository with RepositoryMixin, _LightRepositoryMixin {
   Future<int> copyLight(int key) async {
     final source = await getLight(key);
@@ -22,7 +22,7 @@ class LightRepository with RepositoryMixin, _LightRepositoryMixin {
   }
 
   Future<int> countLights({LightFilter? filter}) =>
-      _applyFilter(laconic.table(_table), filter).count();
+      _filteredQuery(filter).count();
 
   Future<LightEntity> createLight() async =>
       LightEntity(id: await nextMaxPlusOne(_table, 'ID'));
@@ -31,16 +31,19 @@ class LightRepository with RepositoryMixin, _LightRepositoryMixin {
     int page = 1,
     LightFilter? filter,
   }) async {
-    final rows = await _applyFilter(
-      laconic.table(_table).select([
-        'ID',
-        'ContinentID',
-        'GameCoords0',
-        'GameCoords1',
-        'GameCoords2',
-      ]),
-      filter,
-    ).orderBy('ID').limit(kPageSize).offset((page - 1) * kPageSize).get();
+    final rows = await _filteredQuery(filter)
+        .select([
+          'l.ID',
+          'l.ContinentID',
+          'l.GameCoords0',
+          'l.GameCoords1',
+          'l.GameCoords2',
+          "coalesce(nullif(m.MapName_lang_zhCN, ''), m.MapName_lang_enUS) as mapName",
+        ])
+        .orderBy('l.ID')
+        .limit(kPageSize)
+        .offset((page - 1) * kPageSize)
+        .get();
     return rows.map((row) => BriefLightEntity.fromJson(row.toMap())).toList();
   }
 
@@ -49,14 +52,23 @@ class LightRepository with RepositoryMixin, _LightRepositoryMixin {
     return rows.map((row) => LightEntity.fromJson(row.toMap())).toList();
   }
 
-  QueryBuilder _applyFilter(QueryBuilder builder, LightFilter? filter) {
+  QueryBuilder _filteredQuery(LightFilter? filter) {
+    var builder = laconic
+        .table('$_table as l')
+        .leftJoin(
+          'foxy.dbc_map as m',
+          (join) => join.on('l.ContinentID', 'm.ID'),
+        );
     if (filter == null) return builder;
-    if (filter.id != 0) {
-      builder = builder.where('ID', filter.id);
-    }
-    if (filter.continentId != -1) {
-      builder = builder.where('ContinentID', filter.continentId);
-    }
-    return builder;
+    if (filter.id != 0) builder = builder.where('l.ID', filter.id);
+    final map = filter.map.trim();
+    if (map.isEmpty) return builder;
+    final id = int.tryParse(map);
+    if (id != null) return builder.where('l.ContinentID', id);
+    return builder.whereAny(
+      ['m.MapName_lang_zhCN', 'm.MapName_lang_enUS'],
+      '%${ParseUtil.escapeLike(map)}%',
+      comparator: 'like',
+    );
   }
 }

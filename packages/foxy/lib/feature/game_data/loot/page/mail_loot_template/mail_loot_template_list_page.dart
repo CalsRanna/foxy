@@ -60,6 +60,11 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
+        controller: viewModel.subjectController,
+        placeholder: '邮件主题（Subject_lang_zhCN）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
+      FoxyStringInput(
         controller: viewModel.nameController,
         placeholder: '物品名称（name）',
         onSubmitted: (_) => viewModel.search(),
@@ -81,9 +86,15 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
         rows: templates,
         columns: [
           FoxyTableColumn.fixed(
-            label: '邮件模板 ID',
-            width: 120,
-            cell: (_, template) => Text(template.entry.toString()),
+            label: '邮件主题',
+            width: 180,
+            cell: (_, template) => Text(
+              template.subject.isNotEmpty
+                  ? '${template.subject} (${template.entry})'
+                  : template.entry.toString(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
           FoxyTableColumn.flex(
             label: '物品/行标识',
