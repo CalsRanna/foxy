@@ -9,6 +9,7 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// Spell aura proc configuration sub-tab (`spell_proc`).
@@ -134,11 +135,17 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                         Expanded(
                           child: FoxyFormItem(
                             label: '触发标志',
-                            child: FoxyFlagPicker(
-                              controller: viewModel.procFlagsController,
-                              flags: SpellFlags.spellProcFlagsOptions,
-                              title: '触发标志',
-                              placeholder: 'ProcFlags',
+                            child: ShadTooltip(
+                              builder: (_) => const Text(
+                                '若“击杀目标”仅限能提供经验或荣誉的目标，\n'
+                                '请在“触发属性掩码”中勾选“需要经验或荣誉目标”。',
+                              ),
+                              child: FoxyFlagPicker(
+                                controller: viewModel.procFlagsController,
+                                flags: SpellFlags.spellProcFlagsOptions,
+                                title: '触发标志',
+                                placeholder: 'ProcFlags',
+                              ),
                             ),
                           ),
                         ),

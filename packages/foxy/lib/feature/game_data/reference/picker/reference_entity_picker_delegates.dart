@@ -533,7 +533,7 @@ class ReferenceEntityPickerDelegates {
         text: (BriefVehicleEntity t) => t.id.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '标识',
+        header: '标志',
         width: 120,
         text: (BriefVehicleEntity t) => t.flags.toString(),
       ),
