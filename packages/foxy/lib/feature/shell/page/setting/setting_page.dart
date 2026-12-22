@@ -72,7 +72,6 @@ class _SettingPageState extends State<SettingPage> {
   bool _savingLocale = false;
   bool _savingThemeMode = false;
   bool _savingThemePreset = false;
-  bool _savingUpdateChannel = false;
   List<SystemFont> _systemFonts = const [];
   final agentProviderState = GetIt.instance.get<AgentProviderStateViewModel>();
   final setupViewModel = GetIt.instance.get<SetupStatusViewModel>();
@@ -474,9 +473,11 @@ class _SettingPageState extends State<SettingPage> {
               description: version == null ? '应用更新' : '当前版本 $version',
               trailing: ShadButton.outline(
                 size: ShadButtonSize.sm,
-                enabled:
-                    !_savingUpdateChannel && !updateViewModel.checking.value,
-                onPressed: _showUpdateDialog,
+                enabled: !updateViewModel.checking.value,
+                onPressed: () {
+                  updateViewModel.checkManually();
+                  _showUpdateDialog();
+                },
                 child: Text(SettingEntry.appUpdates.actionLabel),
               ),
             );
@@ -489,7 +490,6 @@ class _SettingPageState extends State<SettingPage> {
             trailing: FoxySegmentedControl<ReleaseChannel>(
               value: stateViewModel.updateChannel.value,
               enabled:
-                  !_savingUpdateChannel &&
                   !updateViewModel.checking.value &&
                   updateViewModel.downloadProgress.value == null &&
                   !updateViewModel.restarting.value,
@@ -766,7 +766,8 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Future<void> _setUpdateChannel(ReleaseChannel channel) async {
-    if (_savingUpdateChannel || channel == stateViewModel.updateChannel.value) {
+    if (updateViewModel.checking.value ||
+        channel == stateViewModel.updateChannel.value) {
       return;
     }
     if (channel == ReleaseChannel.nightly &&
@@ -781,21 +782,13 @@ class _SettingPageState extends State<SettingPage> {
       );
       if (!confirmed || !mounted) return;
     }
-    setState(() => _savingUpdateChannel = true);
-    try {
+    updateViewModel.switchChannel(channel, () async {
       await GetIt.instance.get<ConfigUtil>().update({
         FoxyStateViewModel.updateChannelConfigKey: channel.name,
       });
       stateViewModel.updateChannel.value = channel;
-    } catch (error) {
-      if (mounted) {
-        DialogUtil.instance.error('保存更新渠道失败：${FoxyExceptions.message(error)}');
-      }
-      return;
-    } finally {
-      if (mounted) setState(() => _savingUpdateChannel = false);
-    }
-    if (mounted) _showUpdateDialog();
+    });
+    _showUpdateDialog();
   }
 
   Future<void> _showAgentProviderDialog() async {
@@ -886,10 +879,7 @@ class _SettingPageState extends State<SettingPage> {
     );
   }
 
-  /// Triggers the manual check first (the signal enters "checking" state
-  /// synchronously), then opens a dialog that live-updates with the state.
   void _showUpdateDialog() {
-    updateViewModel.checkManually();
     DialogUtil.show(
       context: context,
       barrierDismissible: false,

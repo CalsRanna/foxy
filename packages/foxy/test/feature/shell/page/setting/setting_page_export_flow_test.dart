@@ -436,52 +436,124 @@ void main() {
     },
   );
 
+  Future<void> pumpUpdateSettings(
+    WidgetTester tester,
+    http.Client client,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    PackageInfo.setMockInitialValues(
+      appName: 'Foxy',
+      packageName: 'foxy',
+      version: '1.5.1',
+      buildNumber: '1133',
+      buildSignature: '',
+    );
+    await GetIt.instance.unregister<UpdateViewModel>();
+    GetIt.instance.registerSingleton(
+      UpdateViewModel(
+        service: UpdateService(client: client),
+        updateChannel: () => stateVm.updateChannel.value,
+      ),
+    );
+    await tester.pumpWidget(
+      ShadApp(
+        navigatorKey: FoxyRouter.router.navigatorKey,
+        home: const Scaffold(
+          body: SettingPage(initialSection: SettingSection.about),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> selectChannel(WidgetTester tester, ReleaseChannel target) async {
+    final nightly = target == ReleaseChannel.nightly;
+    await tester.tap(find.text(nightly ? 'Nightly' : '正式版'));
+    await tester.pumpAndSettle();
+    if (nightly && target != ReleaseChannel.installed) {
+      await tester.tap(find.text('检查 Nightly'));
+      await tester.pumpAndSettle();
+    }
+  }
+
+  for (final previous in ReleaseChannel.values) {
+    testWidgets('A failed check keeps the ${previous.name} preference', (
+      tester,
+    ) async {
+      cfg.data['update_channel'] = previous.name;
+      await stateVm.loadPreferences(cfg);
+      final target = previous == ReleaseChannel.stable
+          ? ReleaseChannel.nightly
+          : ReleaseChannel.stable;
+      final client = MockClient((_) async => http.Response('', 503));
+      await pumpUpdateSettings(tester, client);
+
+      await selectChannel(tester, target);
+      expect(find.text('无法连接更新服务器，请检查网络后重试'), findsOneWidget);
+      await tester.tap(find.text('确定'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ShadDialog), findsNothing);
+      expect(stateVm.updateChannel.value, previous);
+      expect(cfg.data['update_channel'], previous.name);
+    });
+  }
+
+  http.Response manifestFor(ReleaseChannel target) => http.Response('''
+appId: com.calsranna.foxy
+releases:
+  - version: "1.5.1"
+    buildNumber: "2"
+    channel: ${target.name}
+    isPrerelease: ${target == ReleaseChannel.nightly}
+    zipUrl: https://example.com/${target.name}.zip
+    sizeBytes: 42
+    sha256: abc
+    notes: Test
+''', 200);
+
+  testWidgets('A failed save keeps the previous channel until retry', (
+    tester,
+  ) async {
+    const target = ReleaseChannel.installed;
+    const previous = target == ReleaseChannel.stable
+        ? ReleaseChannel.nightly
+        : ReleaseChannel.stable;
+    cfg.data['update_channel'] = previous.name;
+    await stateVm.loadPreferences(cfg);
+    await pumpUpdateSettings(
+      tester,
+      MockClient((_) async => manifestFor(target)),
+    );
+
+    cfg.failUpdate = true;
+    await selectChannel(tester, target);
+    expect(find.textContaining('保存更新渠道失败'), findsOneWidget);
+    await tester.tap(find.text('确定'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ShadDialog), findsNothing);
+    expect(stateVm.updateChannel.value, previous);
+    expect(cfg.data['update_channel'], previous.name);
+
+    cfg.failUpdate = false;
+    await selectChannel(tester, target);
+    expect(find.text('已是最新版本'), findsOneWidget);
+    expect(stateVm.updateChannel.value, target);
+    expect(cfg.data['update_channel'], target.name);
+  });
+
   testWidgets(
     'Switching checks the target without changing the running schema',
     (tester) async {
       const toNightly = ReleaseChannel.installed == ReleaseChannel.stable;
       const target = toNightly ? ReleaseChannel.nightly : ReleaseChannel.stable;
       const label = toNightly ? 'Nightly' : '正式版';
-      SharedPreferences.setMockInitialValues({});
-      PackageInfo.setMockInitialValues(
-        appName: 'Foxy',
-        packageName: 'foxy',
-        version: '1.5.1',
-        buildNumber: '1133',
-        buildSignature: '',
-      );
       final requests = <Uri>[];
       final client = MockClient((request) async {
         requests.add(request.url);
-        return http.Response('''
-appId: com.calsranna.foxy
-releases:
-  - version: "1.5.1"
-    buildNumber: "2"
-    channel: ${target.name}
-    isPrerelease: $toNightly
-    zipUrl: https://example.com/${target.name}.zip
-    sizeBytes: 42
-    sha256: abc
-    notes: Test
-''', 200);
+        return manifestFor(target);
       });
-      await GetIt.instance.unregister<UpdateViewModel>();
-      GetIt.instance.registerSingleton(
-        UpdateViewModel(
-          service: UpdateService(client: client),
-          updateChannel: () => stateVm.updateChannel.value,
-        ),
-      );
-      await tester.pumpWidget(
-        ShadApp(
-          navigatorKey: FoxyRouter.router.navigatorKey,
-          home: const Scaffold(
-            body: SettingPage(initialSection: SettingSection.about),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
+      await pumpUpdateSettings(tester, client);
       expect(stateVm.updateChannel.value, ReleaseChannel.installed);
       if (toNightly) {
         await tester.tap(find.text(label));
@@ -492,12 +564,7 @@ releases:
         expect(requests, isEmpty);
       }
 
-      await tester.tap(find.text(label));
-      await tester.pumpAndSettle();
-      if (toNightly) {
-        await tester.tap(find.text('检查 Nightly'));
-        await tester.pumpAndSettle();
-      }
+      await selectChannel(tester, target);
       expect(
         requests.single.path,
         endsWith(

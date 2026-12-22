@@ -215,11 +215,22 @@ class UpdateViewModel {
     }
   }
 
-  Future<bool> _check({required bool manual}) async {
+  /// Check the target before saving it, keeping the dialog in its checking
+  /// state until the preference has been written.
+  Future<bool> switchChannel(
+    ReleaseChannel channel,
+    Future<void> Function() saveChannel,
+  ) => _check(manual: true, targetChannel: channel, saveChannel: saveChannel);
+
+  Future<bool> _check({
+    required bool manual,
+    ReleaseChannel? targetChannel,
+    Future<void> Function()? saveChannel,
+  }) async {
     if (checking.value || downloadProgress.value != null || restarting.value) {
       return false;
     }
-    final channel = _updateChannel();
+    final channel = targetChannel ?? _updateChannel();
     checking.value = true;
     availableUpdate.value = null;
     _payloadRoot = null;
@@ -229,6 +240,14 @@ class UpdateViewModel {
     try {
       final result = await _service.checkForUpdates(targetChannel: channel);
       await _preferences.setLastUpdateCheckAt(channel, DateTime.now());
+      if (saveChannel != null) {
+        try {
+          await saveChannel();
+        } catch (error) {
+          errorMessage.value = '保存更新渠道失败：${FoxyExceptions.message(error)}';
+          return false;
+        }
+      }
       switch (result) {
         case UpdateAvailable(:final update):
           availableUpdate.value = update;

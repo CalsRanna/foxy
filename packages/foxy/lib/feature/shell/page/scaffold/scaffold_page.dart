@@ -361,8 +361,7 @@ class _ScaffoldPageState extends State<ScaffoldPage>
                 ),
               ),
             ),
-            if (FoxyBuild.isNightly)
-              const ShadBadge.secondary(child: Text('Nightly')),
+            if (FoxyBuild.isNightly) const FoxyBadge.neutral('Nightly'),
             _QuickJumpTrigger(onPressed: _showQuickJumpDialog),
             const WindowButton(),
           ],

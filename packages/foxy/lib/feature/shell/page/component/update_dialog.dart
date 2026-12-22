@@ -59,11 +59,17 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
   /// subscription.
   final _currentVersion = signal<String?>(null);
 
+  // Only a failed download needs an overlay so the user can retry underneath.
   @override
-  ReadonlySignal<String?> get dialogError => _vm.errorMessage;
+  late final dialogError = computed(
+    () => _canRetryDownload ? _vm.errorMessage.value : null,
+  );
 
   @override
   bool get showInitialDialogError => true;
+
+  bool get _canRetryDownload =>
+      _vm.availableUpdate.value != null && !_vm.readyToRestart.value;
 
   UpdateViewModel get _vm => widget.vm;
 
@@ -117,37 +123,31 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
           );
         }
 
+        if (error != null && !_canRetryDownload) {
+          return DialogUtil.errorDialog(context, error);
+        }
+
         if (readyToRestart) {
-          final restartFailed = error != null;
           return FoxyDialog(
             size: DialogSize.medium,
-            title: restartFailed ? '软件更新' : '更新已就绪',
+            title: '更新已就绪',
             dismissible: !restarting,
-            actions: restartFailed
-                ? [
-                    ShadButton(
-                      onPressed: () => Navigator.of(context).maybePop(),
-                      child: const Text('确定'),
-                    ),
-                  ]
-                : [
-                    ShadButton.outline(
-                      enabled: !restarting,
-                      onPressed: () => Navigator.of(context).maybePop(),
-                      child: const Text('稍后再说'),
-                    ),
-                    ShadButton(
-                      enabled: !restarting,
-                      onPressed: _vm.restartToApply,
-                      child: Text(restarting ? '正在重启' : '立即重启'),
-                    ),
-                  ],
+            actions: [
+              ShadButton.outline(
+                enabled: !restarting,
+                onPressed: () => Navigator.of(context).maybePop(),
+                child: const Text('稍后再说'),
+              ),
+              ShadButton(
+                enabled: !restarting,
+                onPressed: _vm.restartToApply,
+                child: Text(restarting ? '正在重启' : '立即重启'),
+              ),
+            ],
             child: SelectionArea(
               child: FoxyDialog.body(
-                restartFailed
-                    ? '未能启动自动更新程序，请稍后重试。'
-                    : '新版本 ${update?.displayVersion ?? ''} 已下载并校验完毕。'
-                          '点击「立即重启」将关闭 Foxy 并自动完成更新，请先保存正在编辑的内容。',
+                '新版本 ${update?.displayVersion ?? ''} 已下载并校验完毕。'
+                '点击「立即重启」将关闭 Foxy 并自动完成更新，请先保存正在编辑的内容。',
               ),
             ),
           );
@@ -181,20 +181,6 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
               ),
             ],
             child: _ReleaseNotes(notes: update.notes),
-          );
-        }
-
-        if (error != null) {
-          return FoxyDialog(
-            size: DialogSize.medium,
-            title: '检查更新',
-            actions: [
-              ShadButton(
-                onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('确定'),
-              ),
-            ],
-            child: SelectionArea(child: FoxyDialog.body('未能完成检查更新，请稍后再试。')),
           );
         }
 

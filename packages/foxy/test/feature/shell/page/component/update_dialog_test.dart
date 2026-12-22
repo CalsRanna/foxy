@@ -146,21 +146,28 @@ void main() {
     },
   );
 
-  testWidgets('Dismissing a check error returns to the update screen', (
-    tester,
-  ) async {
+  testWidgets('A failed check needs only one confirmation', (tester) async {
     final vm = UpdateViewModel();
     const error = '无法连接更新服务器，请检查网络后重试';
-    vm.errorMessage.value = error;
+    vm.checking.value = true;
+    await tester.pumpWidget(wrap(const SizedBox.shrink()));
+    DialogUtil.show<void>(
+      context: tester.element(find.byType(Scaffold)),
+      barrierDismissible: false,
+      builder: (_) => UpdateDialog(vm: vm),
+    );
+    await tester.pump();
+    expect(find.text('正在检查更新'), findsOneWidget);
 
-    await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
+    vm.errorMessage.value = error;
+    vm.checking.value = false;
     await tester.pumpAndSettle();
     expect(find.text(error), findsOneWidget);
-    await tester.tap(find.text('确定').last);
-    await tester.pumpAndSettle();
+    expect(find.byType(ShadDialog), findsOneWidget);
 
-    expect(find.text(error), findsNothing);
-    expect(find.text('检查更新'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ShadButton, '确定'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ShadDialog), findsNothing);
   });
 
   testWidgets(
@@ -193,16 +200,29 @@ void main() {
     await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
     await tester.pumpAndSettle();
     expect(find.text(error), findsOneWidget);
+    expect(find.byType(ShadDialog), findsOneWidget);
+    expect(find.text('立即重启'), findsNothing);
 
     await tester.tapAt(const Offset(5, 5));
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text('错误'), findsOneWidget);
+  });
 
-    await tester.tap(find.text('确定').last);
+  testWidgets('Download errors are queued and leave the update retryable', (
+    tester,
+  ) async {
+    const error = '下载失败，请重试';
+    final vm = UpdateViewModel();
+    vm.availableUpdate.value = sameChannelUpdate;
+    vm.errorMessage.value = error;
+    await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
     await tester.pumpAndSettle();
-    expect(find.text('软件更新'), findsOneWidget);
-    expect(find.text('立即重启'), findsNothing);
+    expect(find.text(error), findsOneWidget);
+
+    await tester.tap(find.text('确定'));
+    await tester.pumpAndSettle();
+    expect(find.text('下载并更新').hitTestable(), findsOneWidget);
 
     await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
     await tester.pumpAndSettle();
@@ -210,13 +230,13 @@ void main() {
 
     vm.errorMessage.value = null;
     vm.errorMessage.value = error;
-    vm.errorMessage.value = '启动更新程序失败，请重试';
+    vm.errorMessage.value = '更新文件校验失败';
     await tester.pumpAndSettle();
     expect(find.text(error), findsOneWidget);
-    await tester.tap(find.text('确定').last);
+    await tester.tap(find.text('确定'));
     await tester.pumpAndSettle();
-    expect(find.text('启动更新程序失败，请重试'), findsOneWidget);
-    await tester.tap(find.text('确定').last);
+    expect(find.text('更新文件校验失败'), findsOneWidget);
+    await tester.tap(find.text('确定'));
     await tester.pumpAndSettle();
     expect(find.text('错误'), findsNothing);
   });
