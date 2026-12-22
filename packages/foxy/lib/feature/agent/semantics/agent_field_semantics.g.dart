@@ -791,6 +791,33 @@ abstract final class AgentFieldSemantics {
         values: {0: '男性', 1: '女性', 2: '不限'},
       ),
     },
+    'creature_movement_override': {
+      'Chase': ColumnSemantics.enumValues(
+        label: '追击移动',
+        values: {0: '奔跑', 1: '可步行', 2: '始终步行'},
+      ),
+      'Flight': ColumnSemantics.enumValues(
+        label: '飞行',
+        values: {0: '无', 1: '禁用重力', 2: '可飞行'},
+      ),
+      'Ground': ColumnSemantics.enumValues(
+        label: '地面移动',
+        values: {0: '无', 1: '奔跑', 2: '悬停'},
+      ),
+      'Random': ColumnSemantics.enumValues(
+        label: '随机移动',
+        values: {0: '步行', 1: '可奔跑', 2: '始终奔跑'},
+      ),
+      'Rooted': ColumnSemantics.enumValues(
+        label: '定身',
+        values: {0: '否', 1: '是'},
+      ),
+      'SpawnId': ColumnSemantics.reference(
+        label: '生物实例',
+        reference: ColumnReference(table: 'creature', column: 'guid'),
+      ),
+      'Swim': ColumnSemantics.enumValues(label: '游泳', values: {0: '否', 1: '是'}),
+    },
     'creature_onkill_reputation': {
       'IsTeamAward1': ColumnSemantics.enumValues(
         label: '包括声望组 1',

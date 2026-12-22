@@ -392,6 +392,8 @@ flowchart TB
 
 生物实例（`creature`）的独立列表展示 GUID 和模板名称，并按这两项筛选，通过详情页新增和编辑实例，按 `creature.guid` 绑定一对一附加属性（`creature_addon`）。生物模板的「刷新实例」标签按 `creature.id` 筛选并隐藏模板名称列，在 `FoxyFormDialog` 中新增和编辑实例。两个入口复用同一套表单字段和保存逻辑。
 
+生物实例详情的「移动覆盖」按已保存的 GUID 关联 `creature_movement_override.SpawnId`，表单独立声明，沿用生物模板的移动参数布局和枚举选项。只读写该实例的覆盖值，未配置的字段保留 `NULL`，显式设置的 `0` 不转为空值。
+
 游戏对象实例（`gameobject`）的独立列表展示 GUID 和模板名称，并按这两项筛选，详情页按 `guid` 绑定一对一附加属性（`gameobject_addon`）。游戏对象模板的「刷新实例」标签按已保存的模板编号筛选 `gameobject.id`，复用实例列表并隐藏模板名称列，在弹窗中新增和编辑。
 
 生物实例和游戏对象实例详情的「内建脚本」标签复用模板页的脚本列表和编辑器。实例首次保存后才启用，按 `smart_scripts.entryorguid = -GUID` 和 `source_type`（生物为 0，游戏对象为 1）筛选和预填，只使用已保存的 GUID，不混入模板脚本。

@@ -17,6 +17,7 @@ abstract final class TableDisplayNames {
     'creature_queststarter': '生物接取任务',
     'creature': '生物实例',
     'creature_addon': '生物实例附加属性',
+    'creature_movement_override': '生物实例移动覆盖',
     'creature_template': '生物模板',
     'creature_template_addon': '生物模板附加属性',
     'creature_template_model': '生物模型',

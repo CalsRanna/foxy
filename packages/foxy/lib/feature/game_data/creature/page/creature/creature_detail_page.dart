@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/creature/page/creature/creature_addon_view.dart';
 import 'package:foxy/feature/game_data/creature/page/creature/creature_formation_view.dart';
+import 'package:foxy/feature/game_data/creature/page/creature/creature_movement_override_view.dart';
 import 'package:foxy/feature/game_data/creature/page/creature/creature_view.dart';
 import 'package:foxy/feature/game_data/creature/page/waypoint_data/waypoint_data_list_page.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_addon_linked_detail_view_model.dart';
@@ -27,7 +28,7 @@ class CreatureDetailPage extends StatefulWidget {
     int tabCount, {
     required int pathId,
   }) {
-    if (id != null && id > 0) return {if (pathId <= 0) 2};
+    if (id != null && id > 0) return {if (pathId <= 0) 3};
     return {for (var index = 1; index < tabCount; index++) index};
   }
 }
@@ -46,6 +47,7 @@ class _CreatureDetailPageState extends State<CreatureDetailPage>
     const tabs = [
       Text('基本信息'),
       Text('附加属性'),
+      Text('移动覆盖'),
       Text('路径点'),
       Text('生物编队'),
       Text('SmartAI 脚本'),
@@ -66,6 +68,7 @@ class _CreatureDetailPageState extends State<CreatureDetailPage>
             contents: [
               CreatureView(key: ValueKey('main-$key'), viewModel: viewModel),
               CreatureAddonView(key: ValueKey('addon-$key'), viewModel: addon),
+              CreatureMovementOverrideView(spawnId: key ?? 0),
               WaypointDataListView(
                 key: ValueKey('waypoints-$key-$pathId'),
                 pathId: pathId,

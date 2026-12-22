@@ -51,6 +51,11 @@ abstract final class FoxyFeatureCatalog {
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
+          label: '移动覆盖',
+          table: 'creature_movement_override',
+          kind: FoxyFeatureTabKind.form,
+        ),
+        FoxyFeatureTab(
           label: '路径点',
           table: 'waypoint_data',
           kind: FoxyFeatureTabKind.table,

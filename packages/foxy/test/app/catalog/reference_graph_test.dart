@@ -276,6 +276,15 @@ void main() {
       );
     });
 
+    test('movement overrides reference spawn GUIDs', () {
+      final edge = graph
+          .incomingEdges('creature', targetColumn: 'guid')
+          .singleWhere(
+            (edge) => edge.sourceTable == 'creature_movement_override',
+          );
+      expect(edge.sourceColumn, 'SpawnId');
+    });
+
     test('pool and event GUIDs reference the correct spawn type', () {
       for (final (source, target) in const [
         ('pool_creature', 'creature'),

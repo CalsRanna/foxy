@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/creature/repository/creature_immunity_rep
 import 'package:foxy/feature/game_data/creature/repository/creature_model_data_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_model_info_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_movement_info_repository.dart';
+import 'package:foxy/feature/game_data/creature/repository/creature_movement_override_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_on_kill_reputation_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_quest_item_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_repository.dart';
@@ -33,6 +34,7 @@ import 'package:foxy/feature/game_data/creature/view_model/creature_detail_view_
 import 'package:foxy/feature/game_data/creature/view_model/creature_equip_template_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_formation_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_list_view_model.dart';
+import 'package:foxy/feature/game_data/creature/view_model/creature_movement_override_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_on_kill_reputation_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_quest_item_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_template_addon_linked_detail_view_model.dart';
@@ -63,6 +65,9 @@ abstract final class CreatureDi {
     getIt.registerFactory(() => CreatureListViewModel());
     getIt.registerFactory(() => CreatureDetailViewModel());
     getIt.registerFactory(() => CreatureAddonLinkedDetailViewModel());
+    getIt.registerFactory(
+      () => CreatureMovementOverrideLinkedDetailViewModel(),
+    );
     getIt.registerFactory(() => CreatureFormationLinkedListViewModel());
     getIt.registerLazySingleton(
       () => EditCreatureFormationUseCase(
@@ -112,6 +117,7 @@ abstract final class CreatureDi {
     getIt.registerLazySingleton(() => CreatureTemplateRepository());
     getIt.registerLazySingleton(() => CreatureRepository());
     getIt.registerLazySingleton(() => CreatureAddonRepository());
+    getIt.registerLazySingleton(() => CreatureMovementOverrideRepository());
     getIt.registerLazySingleton(() => CreatureFormationRepository());
     getIt.registerLazySingleton(() => CreatureTemplateResistanceRepository());
     getIt.registerLazySingleton(() => CreatureTemplateSpellRepository());

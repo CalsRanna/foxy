@@ -968,6 +968,7 @@ final class _IntegrityScan {
       'creature',
       'creature_addon',
       'creature_formations',
+      'creature_movement_override',
       'creature_template',
       'gameobject',
       'gameobject_addon',
@@ -1354,6 +1355,17 @@ final class _IntegrityScan {
         reasonBuilder: (value, _) => '路径 $value 在 waypoint_data 中没有节点',
       );
     }
+
+    await _checkReference(
+      rule: rule,
+      sourceTable: 'creature_movement_override',
+      sourceColumn: 'SpawnId',
+      targetTable: 'creature',
+      targetColumn: 'guid',
+      requiredKey: true,
+      canLocateSql: 'FALSE',
+      reasonBuilder: (value, _) => '移动覆盖所属的生物实例 GUID $value 不存在',
+    );
 
     const formation = 'creature_formations';
     const keys = ['leaderGUID', 'memberGUID'];

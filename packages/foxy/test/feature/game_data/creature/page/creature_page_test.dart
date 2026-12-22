@@ -7,17 +7,20 @@ import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_addon_entity.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_entity.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_formation_entity.dart';
+import 'package:foxy/feature/game_data/creature/entity/creature_movement_override_entity.dart';
 import 'package:foxy/feature/game_data/creature/page/creature/creature_detail_page.dart';
 import 'package:foxy/feature/game_data/creature/page/creature/creature_list_page.dart';
 import 'package:foxy/feature/game_data/creature/page/creature/creature_view.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_addon_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_formation_repository.dart';
+import 'package:foxy/feature/game_data/creature/repository/creature_movement_override_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_repository.dart';
 import 'package:foxy/feature/game_data/creature/use_case/edit_creature_formation_use_case.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_addon_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_formation_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_list_view_model.dart';
+import 'package:foxy/feature/game_data/creature/view_model/creature_movement_override_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/rule/entity/smart_script_entity.dart';
 import 'package:foxy/feature/game_data/rule/repository/smart_script_repository.dart';
 import 'package:foxy/feature/game_data/rule/view_model/smart_script_list_view_model.dart';
@@ -26,6 +29,7 @@ import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -187,12 +191,48 @@ void main() {
 
   testWidgets('Unsaved spawns cannot open linked tabs', (tester) async {
     await _pump(tester, const CreatureDetailPage());
-    for (final tab in ['附加属性', '生物编队', 'SmartAI 脚本']) {
+    for (final tab in ['附加属性', '移动覆盖', '生物编队', 'SmartAI 脚本']) {
       await _tap(tester, tab);
       expect(_guidInput.hitTestable(), findsOneWidget);
     }
     expect(formations.queries, isEmpty);
   });
+
+  testWidgets(
+    'movement overrides save only selected fields for the saved GUID',
+    (tester) async {
+      final movement = _MovementOverrides();
+      GetIt.instance
+        ..registerSingleton<CreatureMovementOverrideRepository>(movement)
+        ..registerFactory(CreatureMovementOverrideLinkedDetailViewModel.new);
+      final resolved = const RouteResolver().resolveDetail(
+        'creature_movement_override',
+        {'SpawnId': 81},
+      );
+      expect(resolved!.route, CreatureDetailRoute(creatureKey: 81));
+
+      await _pump(tester, const CreatureDetailPage(creatureKey: 81));
+      await tester.enterText(_guidInput, '82');
+      await _tap(tester, '移动覆盖');
+      expect(movement.saved, isNull);
+      final swim = find.byWidgetPredicate(
+        (w) => w is FoxyEnumPicker<int> && w.placeholder == 'Swim',
+      );
+      await tester.tap(swim);
+      await tester.pumpAndSettle();
+      await _tap(tester, '否');
+      await _tap(tester, '确定');
+      await tester.tap(swim);
+      await tester.pumpAndSettle();
+      await _tap(tester, '是');
+      await _tap(tester, '取消');
+      await _tap(tester, '保存');
+      expect(
+        movement.saved,
+        const CreatureMovementOverrideEntity(spawnId: 81, swim: 0),
+      );
+    },
+  );
 
   testWidgets('creature scripts follow GUID changes only after saving', (
     tester,
@@ -468,6 +508,23 @@ class _Formations extends CreatureFormationRepository {
   ) async {
     rows[rows.indexWhere((row) => row.memberGuid == originalKey)] =
         creatureFormation;
+  }
+}
+
+class _MovementOverrides extends CreatureMovementOverrideRepository {
+  CreatureMovementOverrideEntity? saved;
+
+  @override
+  Future<CreatureMovementOverrideEntity?> getCreatureMovementOverride(
+    int key,
+  ) async => saved?.spawnId == key ? saved : null;
+
+  @override
+  Future<int> storeCreatureMovementOverride(
+    CreatureMovementOverrideEntity row,
+  ) async {
+    saved = row;
+    return row.spawnId;
   }
 }
 

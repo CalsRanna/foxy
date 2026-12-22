@@ -909,6 +909,10 @@ abstract final class RouteRegistry {
           parentTable: 'creature',
           parentColumn: 'memberGUID',
         ),
+        'creature_movement_override': GeneratedSingleParentFallbackSpec(
+          parentTable: 'creature',
+          parentColumn: 'SpawnId',
+        ),
         'creature_onkill_reputation': GeneratedSingleParentFallbackSpec(
           parentTable: 'creature_template',
           parentColumn: 'creature_id',

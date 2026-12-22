@@ -24,6 +24,7 @@ void main() {
       'create table creature (guid int primary key, id int)',
       'create table gameobject (guid int primary key, id int)',
       'create table creature_addon (guid int primary key, path_id int)',
+      'create table creature_movement_override (SpawnId int primary key)',
       'create table gameobject_addon (guid int primary key)',
       'create table creature_formations (leaderGUID int, memberGUID int primary key)',
       'create table waypoint_data (id int, point int)',
@@ -41,6 +42,7 @@ void main() {
       () => db.statement(
         'drop table creature_template, gameobject_template, creature, gameobject, '
         'creature_addon, gameobject_addon, creature_formations, waypoint_data, '
+        'creature_movement_override, '
         'smart_scripts, pool_template, pool_creature, pool_gameobject, game_event, '
         'game_event_creature, game_event_gameobject, game_event_npc_vendor',
       ),
@@ -51,6 +53,7 @@ void main() {
       'creature values (80,42),(81,52),(82,42),(83,42)',
       'gameobject values (90,52),(91,42)',
       'creature_addon values (80,800),(81,0),(82,NULL),(83,830),(90,900)',
+      'creature_movement_override values (80),(90)',
       'waypoint_data values (830,1),(830,2)',
       'gameobject_addon values (80)',
       'creature_formations values (80,80),(90,81),(80,90),(93,93)',
@@ -81,14 +84,14 @@ void main() {
     Object? route(IntegrityIssue issue) =>
         resolver.resolveDetail(issue.table, issue.keyValues)?.route;
 
-    expect(report.errorCount, 16);
+    expect(report.errorCount, 17);
     expect(
       {
         for (final result in report.ruleResults)
           if (result.totalCount > 0) result.rule: result.totalCount,
       },
       {
-        IntegrityRuleId.spawnReferenceBroken: 10,
+        IntegrityRuleId.spawnReferenceBroken: 11,
         IntegrityRuleId.poolEventBroken: 6,
       },
     );
@@ -107,6 +110,10 @@ void main() {
     expect(path.reason, contains('800'));
     expect(route(path), CreatureDetailRoute(creatureKey: 80));
     expect(from('gameobject_addon').single.canLocate, isFalse);
+
+    final movement = from('creature_movement_override').single;
+    expect(movement.recordKey, '90');
+    expect(movement.canLocate, isFalse);
 
     final formation = from('creature_formations');
     expect(formation, hasLength(3));

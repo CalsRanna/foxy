@@ -27,7 +27,6 @@ import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
-import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -80,13 +79,14 @@ void main() {
   ) async {
     addons.row = null;
     await _pump(tester, const CreatureDetailPage(creatureKey: 80));
-    expect(find.text('路径点'), findsOneWidget);
-    expect(tester.widget<FoxyTab>(find.byType(FoxyTab)).disabledIndexes, {2});
+    await _tap(tester, '路径点');
+    expect(_input('guid'), findsOneWidget);
     expect(points.paths, isEmpty);
 
     await _tap(tester, '附加属性');
     await tester.enterText(_pathInput, '801');
-    expect(tester.widget<FoxyTab>(find.byType(FoxyTab)).disabledIndexes, {2});
+    await _tap(tester, '路径点');
+    expect(_pathInput, findsOneWidget);
     await _tap(tester, '保存');
     await _tap(tester, '路径点');
     expect(points.paths, [801]);
@@ -95,7 +95,8 @@ void main() {
     await tester.enterText(_input('guid'), '81');
     await _tap(tester, '保存');
     expect(addons.row?.guid, 81);
-    expect(tester.widget<FoxyTab>(find.byType(FoxyTab)).disabledIndexes, {2});
+    await _tap(tester, '路径点');
+    expect(_pathInput, findsOneWidget);
     expect(points.paths, [801]);
   });
 
@@ -118,7 +119,8 @@ void main() {
     await _tap(tester, '附加属性');
     await tester.enterText(_pathInput, '0');
     await _tap(tester, '保存');
-    expect(tester.widget<FoxyTab>(find.byType(FoxyTab)).disabledIndexes, {2});
+    await _tap(tester, '路径点');
+    expect(_pathInput, findsOneWidget);
     expect(points.paths, [800, 900]);
   });
 

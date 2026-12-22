@@ -4,11 +4,14 @@ library;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_addon_entity.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_entity.dart';
+import 'package:foxy/feature/game_data/creature/entity/creature_movement_override_entity.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_addon_repository.dart';
+import 'package:foxy/feature/game_data/creature/repository/creature_movement_override_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/waypoint_data_point_repository.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_addon_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_detail_view_model.dart';
+import 'package:foxy/feature/game_data/creature/view_model/creature_movement_override_linked_detail_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 
@@ -179,6 +182,56 @@ void main() {
       expect(addon.editingKey.value, isNull);
     },
   );
+
+  test('movement overrides round-trip nulls and explicit zeros and validate GUID changes', () async {
+    final db = Database.instance.laconic;
+    await db.statement('''create table creature_movement_override (
+      SpawnId int unsigned primary key, Ground tinyint unsigned, Swim tinyint unsigned,
+      Flight tinyint unsigned, Rooted tinyint unsigned, Chase tinyint unsigned,
+      Random tinyint unsigned, InteractionPauseTimer int unsigned
+    )''');
+    addTearDown(() => db.statement('drop table creature_movement_override'));
+    await db.statement(
+      'insert into creature (guid,id) values (80,42),(81,42),(82,42)',
+    );
+    await db.statement(
+      'insert into creature_movement_override (SpawnId,Ground) values (82,1)',
+    );
+    final overrides = CreatureMovementOverrideRepository();
+    GetIt.instance.registerSingleton(overrides);
+    final editor = CreatureMovementOverrideLinkedDetailViewModel();
+    addTearDown(editor.dispose);
+    await editor.initSignals(linkKey: 80);
+    expect(await overrides.getCreatureMovementOverride(80), isNull);
+    editor.swimController.init(0);
+    editor.interactionPauseTimerController.init(0);
+    await editor.persist();
+    expect(
+      await overrides.getCreatureMovementOverride(80),
+      const CreatureMovementOverrideEntity(
+        spawnId: 80,
+        swim: 0,
+        interactionPauseTimer: 0,
+      ),
+    );
+
+    editor.spawnIdController.init(99);
+    await expectLater(editor.persist(), throwsA(isA<ValidationException>()));
+    editor.spawnIdController.init(82);
+    await expectLater(editor.persist(), throwsA(isA<DuplicateKeyException>()));
+    expect((await overrides.getCreatureMovementOverride(82))!.ground, 1);
+    editor.spawnIdController.init(81);
+    editor.interactionPauseTimerController.controller.clear();
+    editor.flightController.init(1);
+    await editor.persist();
+    expect(await overrides.getCreatureMovementOverride(80), isNull);
+    expect(
+      await overrides.getCreatureMovementOverride(81),
+      const CreatureMovementOverrideEntity(spawnId: 81, swim: 0, flight: 1),
+    );
+    expect(editor.spawnIdController.collect(), 80);
+    expect(editor.swimController.controller.value, isNull);
+  });
 
   test('spawn updates use the new GUID after a change', () async {
     await creatures.storeCreature(const CreatureEntity(guid: 80, id: 42));
