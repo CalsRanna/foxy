@@ -5,6 +5,8 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:foxy_lint/src/table_layout.dart';
+import 'package:foxy_lint/src/ui_ast.dart';
 
 /// Enforces placeholder formatting conventions from `CONVENTIONS.md`:
 /// - List-page filter inputs use `ChineseLabel(column)` with full-width
@@ -41,25 +43,6 @@ class StandardInputPlaceholder extends AnalysisRule {
   }
 }
 
-class _ListPageCollector extends RecursiveAstVisitor<void> {
-  final listPageLayouts = <InstanceCreationExpression>[];
-  final methodsByName = <String, MethodDeclaration>{};
-
-  @override
-  void visitInstanceCreationExpression(InstanceCreationExpression node) {
-    if (node.constructorName.type.name.lexeme == 'FoxyListPageLayout') {
-      listPageLayouts.add(node);
-    }
-    super.visitInstanceCreationExpression(node);
-  }
-
-  @override
-  void visitMethodDeclaration(MethodDeclaration node) {
-    methodsByName[node.name.lexeme] = node;
-    super.visitMethodDeclaration(node);
-  }
-}
-
 class _UnitVisitor extends SimpleAstVisitor<void> {
   static final _chinesePattern = RegExp(r'[\u4e00-\u9fff]');
   static final _listFilterPattern = RegExp(
@@ -85,39 +68,31 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
   }
 
   void _checkListPage(CompilationUnit node) {
-    final collector = _ListPageCollector();
+    final collector = ListPageCollector();
     node.accept(collector);
 
-    for (final layout in collector.listPageLayouts) {
-      final filtersArg = _namedArg(layout.argumentList, 'filters');
-      if (filtersArg == null) continue;
-      final filterList = _resolveFilterList(
-        filtersArg.argumentExpression,
-        collector.methodsByName,
+    for (final element in collector.filters) {
+      if (element is! InstanceCreationExpression) continue;
+      final typeName = element.constructorName.type.name.lexeme;
+      if (typeName != 'FoxyStringInput' &&
+          typeName != 'FoxyIntFilterInput' &&
+          typeName != 'ShadInput') {
+        continue;
+      }
+      final placeholderArg = namedArgumentNode(
+        element.argumentList,
+        'placeholder',
       );
-      if (filterList == null) continue;
-      for (final element in filterList.elements) {
-        if (element is! InstanceCreationExpression) continue;
-        final typeName = element.constructorName.type.name.lexeme;
-        if (typeName != 'FoxyStringInput' &&
-            typeName != 'FoxyIntFilterInput' &&
-            typeName != 'ShadInput') {
-          continue;
-        }
-        final placeholderArg = _namedArg(element.argumentList, 'placeholder');
-        if (placeholderArg == null) {
-          rule.reportAtNode(element.constructorName);
-          continue;
-        }
-        final literal = _extractStringLiteral(
-          placeholderArg.argumentExpression,
-        );
-        if (literal == null) continue;
-        final value = literal.stringValue;
-        if (value == null) continue;
-        if (!_listFilterPattern.hasMatch(value)) {
-          rule.reportAtNode(placeholderArg);
-        }
+      if (placeholderArg == null) {
+        rule.reportAtNode(element.constructorName);
+        continue;
+      }
+      final literal = _extractStringLiteral(placeholderArg.argumentExpression);
+      if (literal == null) continue;
+      final value = literal.stringValue;
+      if (value == null) continue;
+      if (!_listFilterPattern.hasMatch(value)) {
+        rule.reportAtNode(placeholderArg);
       }
     }
   }
@@ -128,7 +103,10 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
     if (!collector.hasFormHost) return;
 
     for (final input in collector.formInputs) {
-      final placeholderArg = _namedArg(input.argumentList, 'placeholder');
+      final placeholderArg = namedArgumentNode(
+        input.argumentList,
+        'placeholder',
+      );
       if (placeholderArg == null) continue;
       final expr = placeholderArg.argumentExpression;
       if (expr is StringInterpolation) {
@@ -157,38 +135,6 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
         expr.argumentList.arguments.isNotEmpty) {
       final first = expr.argumentList.arguments.first;
       if (first is StringLiteral) return first;
-    }
-    return null;
-  }
-
-  static NamedArgument? _namedArg(ArgumentList args, String name) {
-    for (final arg in args.arguments) {
-      if (arg is NamedArgument && arg.name.lexeme == name) return arg;
-    }
-    return null;
-  }
-
-  static ListLiteral? _resolveFilterList(
-    Expression expr,
-    Map<String, MethodDeclaration> methodsByName,
-  ) {
-    if (expr is ListLiteral) return expr;
-    if (expr is MethodInvocation && expr.target == null) {
-      final method = methodsByName[expr.methodName.name];
-      if (method == null) return null;
-      final body = method.body;
-      if (body is ExpressionFunctionBody) {
-        final returned = body.expression;
-        return returned is ListLiteral ? returned : null;
-      }
-      if (body is BlockFunctionBody) {
-        for (final statement in body.block.statements) {
-          if (statement is ReturnStatement &&
-              statement.expression is ListLiteral) {
-            return statement.expression as ListLiteral;
-          }
-        }
-      }
     }
     return null;
   }

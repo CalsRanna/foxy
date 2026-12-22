@@ -5,6 +5,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:foxy_lint/src/ui_ast.dart';
 
 /// Searchable dialogs and custom picker dialogs must build their filter fields
 /// with `FoxyDialog.filterBar` and `FoxyDialog.filterInput` so Enter-to-search
@@ -86,7 +87,7 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
     node.accept(collector);
 
     for (final call in collector.filterBarCalls) {
-      final fieldsArg = _namedArg(call.argumentList, 'fields');
+      final fieldsArg = namedArgumentNode(call.argumentList, 'fields');
       if (fieldsArg == null) {
         rule.reportAtNode(call.methodName);
         continue;
@@ -167,12 +168,5 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
       return thenOk && (elseEl == null || _isFilterInputElement(elseEl));
     }
     return false;
-  }
-
-  static NamedArgument? _namedArg(ArgumentList args, String name) {
-    for (final arg in args.arguments) {
-      if (arg is NamedArgument && arg.name.lexeme == name) return arg;
-    }
-    return null;
   }
 }

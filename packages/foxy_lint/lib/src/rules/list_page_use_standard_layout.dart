@@ -5,6 +5,8 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:foxy_lint/src/table_layout.dart';
+import 'package:foxy_lint/src/ui_ast.dart';
 
 /// Every `*_list_page.dart` must use `FoxyListPageLayout` and
 /// `FoxyTableSection`, wire `pinnedRowCount: 1`, `loading:`, and
@@ -46,32 +48,6 @@ class ListPageUseStandardLayout extends AnalysisRule {
   }
 }
 
-class _Collector extends RecursiveAstVisitor<void> {
-  final listPageLayouts = <InstanceCreationExpression>[];
-  final dataTables = <InstanceCreationExpression>[];
-  final methodsByName = <String, MethodDeclaration>{};
-  var hasTableSection = false;
-
-  @override
-  void visitInstanceCreationExpression(InstanceCreationExpression node) {
-    final name = node.constructorName.type.name.lexeme;
-    if (name == 'FoxyListPageLayout') {
-      listPageLayouts.add(node);
-    } else if (name == 'FoxyTableSection') {
-      hasTableSection = true;
-    } else if (name == 'FoxyDataTable') {
-      dataTables.add(node);
-    }
-    super.visitInstanceCreationExpression(node);
-  }
-
-  @override
-  void visitMethodDeclaration(MethodDeclaration node) {
-    methodsByName[node.name.lexeme] = node;
-    super.visitMethodDeclaration(node);
-  }
-}
-
 class _UnitVisitor extends SimpleAstVisitor<void> {
   final ListPageUseStandardLayout rule;
 
@@ -83,9 +59,9 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
   void visitCompilationUnit(CompilationUnit node) {
     if (!isListPageFile(currentFilePath(context))) return;
 
-    final collector = _Collector();
+    final collector = ListPageCollector();
     node.accept(collector);
-    if (collector.listPageLayouts.isEmpty || !collector.hasTableSection) {
+    if (!collector.hasLayout || !collector.hasTableSection) {
       final targetClass = node.declarations
           .whereType<ClassDeclaration>()
           .firstOrNull;
@@ -99,41 +75,16 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
     }
 
     for (final table in collector.dataTables) {
-      if (!_hasStandardTableArgs(table)) {
+      if (!hasStandardTableArgs(table)) {
         rule.reportAtNode(table.constructorName);
       }
     }
 
-    for (final layout in collector.listPageLayouts) {
-      final filtersArg = _namedArg(layout.argumentList, 'filters');
-      if (filtersArg == null) continue;
-      final filterList = _resolveFilterList(
-        filtersArg.argumentExpression,
-        collector.methodsByName,
-      );
-      if (filterList == null) continue;
-      for (final element in filterList.elements) {
-        if (!_isValidFilterElement(element)) {
-          rule.reportAtNode(element);
-        }
+    for (final element in collector.filters) {
+      if (!_isValidFilterElement(element)) {
+        rule.reportAtNode(element);
       }
     }
-  }
-
-  static bool _hasNamedArg(ArgumentList args, String name) {
-    return _namedArg(args, name) != null;
-  }
-
-  static bool _hasStandardTableArgs(InstanceCreationExpression table) {
-    final args = table.argumentList;
-    final pinnedArg = _namedArg(args, 'pinnedRowCount');
-    final hasPinnedHeader =
-        pinnedArg != null &&
-        pinnedArg.argumentExpression is IntegerLiteral &&
-        (pinnedArg.argumentExpression as IntegerLiteral).value == 1;
-    return hasPinnedHeader &&
-        _hasNamedArg(args, 'loading') &&
-        _hasNamedArg(args, 'queryVersion');
   }
 
   static bool _isValidFilterElement(CollectionElement element) {
@@ -142,38 +93,6 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
     if (typeName != 'FoxyStringInput' && typeName != 'FoxyIntFilterInput') {
       return false;
     }
-    return _hasNamedArg(element.argumentList, 'onSubmitted');
-  }
-
-  static NamedArgument? _namedArg(ArgumentList args, String name) {
-    for (final arg in args.arguments) {
-      if (arg is NamedArgument && arg.name.lexeme == name) return arg;
-    }
-    return null;
-  }
-
-  static ListLiteral? _resolveFilterList(
-    Expression expr,
-    Map<String, MethodDeclaration> methodsByName,
-  ) {
-    if (expr is ListLiteral) return expr;
-    if (expr is MethodInvocation && expr.target == null) {
-      final method = methodsByName[expr.methodName.name];
-      if (method == null) return null;
-      final body = method.body;
-      if (body is ExpressionFunctionBody) {
-        final returned = body.expression;
-        return returned is ListLiteral ? returned : null;
-      }
-      if (body is BlockFunctionBody) {
-        for (final statement in body.block.statements) {
-          if (statement is ReturnStatement &&
-              statement.expression is ListLiteral) {
-            return statement.expression as ListLiteral;
-          }
-        }
-      }
-    }
-    return null;
+    return namedArgument(element, 'onSubmitted') != null;
   }
 }

@@ -5,7 +5,6 @@ import 'package:foxy_lint/src/rules/avoid_top_level_declarations.dart';
 import 'package:foxy_lint/src/rules/class_file_name_match.dart';
 import 'package:foxy_lint/src/rules/detail_form_layout.dart';
 import 'package:foxy_lint/src/rules/detail_form_standard_copy.dart';
-import 'package:foxy_lint/src/rules/detail_page_no_scroll_wrapper.dart';
 import 'package:foxy_lint/src/rules/detail_page_standard_record_key.dart';
 import 'package:foxy_lint/src/rules/detail_page_use_standard_layout.dart';
 import 'package:foxy_lint/src/rules/dialog_filter_bar_use_filter_input.dart';
@@ -55,7 +54,6 @@ import 'package:foxy_lint/src/rules/subtable_use_standard_section.dart';
 import 'package:foxy_lint/src/rules/table_standard_confirm_copy.dart';
 import 'package:foxy_lint/src/rules/table_use_record_actions_menu.dart';
 import 'package:foxy_lint/src/rules/use_foxy_alpha.dart';
-import 'package:foxy_lint/src/rules/use_foxy_button_size.dart';
 import 'package:foxy_lint/src/rules/use_foxy_color.dart';
 import 'package:foxy_lint/src/rules/use_foxy_font_size.dart';
 import 'package:foxy_lint/src/rules/use_foxy_font_weight.dart';
@@ -84,7 +82,6 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(ClassFileNameMatch())
       ..registerWarningRule(DetailFormLayout())
       ..registerWarningRule(DetailFormStandardCopy())
-      ..registerWarningRule(DetailPageNoScrollWrapper())
       ..registerWarningRule(DetailPageStandardRecordKey())
       ..registerWarningRule(DetailPageUseStandardLayout())
       ..registerWarningRule(DialogFilterBarUseFilterInput())
@@ -134,7 +131,6 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(TableStandardConfirmCopy())
       ..registerWarningRule(TableUseRecordActionsMenu())
       ..registerWarningRule(UseFoxyAlpha())
-      ..registerWarningRule(UseFoxyButtonSize())
       ..registerWarningRule(UseFoxyColor())
       ..registerWarningRule(UseFoxyFontSize())
       ..registerWarningRule(UseFoxyFontWeight())

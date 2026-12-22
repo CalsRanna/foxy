@@ -5,6 +5,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:foxy_lint/src/ui_ast.dart';
 
 /// Requires `BorderRadius.circular(...)` and `Radius.circular(...)` in UI
 /// source files to use `FoxyTheme.radius*` tokens instead of raw numeric literals.
@@ -70,22 +71,11 @@ class _Visitor extends SimpleAstVisitor<void> {
     }
   }
 
-  void _checkExpression(Expression expression) {
-    switch (expression) {
-      case ParenthesizedExpression(:final expression):
-        _checkExpression(expression);
-      case IntegerLiteral() || DoubleLiteral():
-        rule.reportAtNode(expression);
-      case ConditionalExpression(:final thenExpression, :final elseExpression):
-        _checkExpression(thenExpression);
-        _checkExpression(elseExpression);
-      default:
-        break;
-    }
-  }
-
   void _checkFirstArgument(ArgumentList argumentList) {
     if (argumentList.arguments.isEmpty) return;
-    _checkExpression(argumentList.arguments.first.argumentExpression);
+    reportNumericLiterals(
+      rule,
+      argumentList.arguments.first.argumentExpression,
+    );
   }
 }

@@ -5,6 +5,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:foxy_lint/src/ui_ast.dart';
 
 /// Table delete and copy confirmations via `DialogUtil.instance.confirm` must
 /// use the project's standard confirmation descriptions.
@@ -80,18 +81,6 @@ class _Checker extends RecursiveAstVisitor<void> {
   }
 }
 
-class _HasDataTable extends RecursiveAstVisitor<void> {
-  var found = false;
-
-  @override
-  void visitInstanceCreationExpression(InstanceCreationExpression node) {
-    if (node.constructorName.type.name.lexeme == 'FoxyDataTable') {
-      found = true;
-    }
-    if (!found) super.visitInstanceCreationExpression(node);
-  }
-}
-
 class _UnitVisitor extends SimpleAstVisitor<void> {
   final TableStandardConfirmCopy rule;
 
@@ -103,9 +92,7 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
   void visitCompilationUnit(CompilationUnit node) {
     final path = currentFilePath(context);
     if (!isListPageFile(path) && !isPageViewFile(path)) return;
-    final detector = _HasDataTable();
-    node.accept(detector);
-    if (!detector.found) return;
+    if (!containsWidget(node, 'FoxyDataTable')) return;
     node.accept(_Checker(rule));
   }
 }

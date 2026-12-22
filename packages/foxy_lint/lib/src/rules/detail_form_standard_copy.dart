@@ -5,6 +5,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:foxy_lint/src/ui_ast.dart';
 
 /// Detail form views using `FoxyDetailFormScope` must use the unified save
 /// toast and primary section title rather than legacy wording.
@@ -79,18 +80,6 @@ class _Checker extends RecursiveAstVisitor<void> {
   }
 }
 
-class _HasDetailFormScope extends RecursiveAstVisitor<void> {
-  var found = false;
-
-  @override
-  void visitInstanceCreationExpression(InstanceCreationExpression node) {
-    if (node.constructorName.type.name.lexeme == 'FoxyDetailFormScope') {
-      found = true;
-    }
-    if (!found) super.visitInstanceCreationExpression(node);
-  }
-}
-
 class _UnitVisitor extends SimpleAstVisitor<void> {
   final DetailFormStandardCopy rule;
 
@@ -101,9 +90,7 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
   @override
   void visitCompilationUnit(CompilationUnit node) {
     if (!isPageViewFile(currentFilePath(context))) return;
-    final detector = _HasDetailFormScope();
-    node.accept(detector);
-    if (!detector.found) return;
+    if (!containsWidget(node, 'FoxyDetailFormScope')) return;
     node.accept(_Checker(rule));
   }
 }

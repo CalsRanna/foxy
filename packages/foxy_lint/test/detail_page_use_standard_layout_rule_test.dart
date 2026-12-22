@@ -21,16 +21,64 @@ class DetailPageUseStandardLayoutRuleTest extends AnalysisRuleTest {
     super.setUp();
   }
 
+  void test_scrollWrapperAndMissingLayout_reportSeparately() async {
+    const code = r'''
+class SampleDetailPage {
+  Object build() => const SingleChildScrollView();
+}
+class SingleChildScrollView {
+  const SingleChildScrollView();
+}
+''';
+    await assertDiagnostics(code, [
+      lint(code.indexOf('SampleDetailPage'), 'SampleDetailPage'.length),
+      lint(
+        code.indexOf('SingleChildScrollView'),
+        'SingleChildScrollView'.length,
+      ),
+    ]);
+  }
+
+  void test_scrollWrapperInStandardLayout_reports() async {
+    const code = '''
+class Text {
+  const Text(String data);
+}
+class FoxyDetailPageLayout {
+  const FoxyDetailPageLayout({required List<Object> tabs, Object? child});
+}
+class SingleChildScrollView {
+  const SingleChildScrollView();
+}
+const page = FoxyDetailPageLayout(
+  tabs: [Text('\u57fa\u672c\u4fe1\u606f')],
+  child: SingleChildScrollView(),
+);
+''';
+    await assertDiagnostics(code, [
+      lint(
+        code.lastIndexOf('SingleChildScrollView'),
+        'SingleChildScrollView'.length,
+      ),
+    ]);
+  }
+
   void test_standardDetailLayoutAndFirstTab_doesNotReport() async {
     await assertNoDiagnostics('''
 class Text {
   const Text(String data);
 }
 class FoxyDetailPageLayout {
-  const FoxyDetailPageLayout({required List<Object> tabs});
+  const FoxyDetailPageLayout({required List<Object> tabs, Object? child});
+}
+class FoxyTab {
+  const FoxyTab();
 }
 class SampleDetailPage {
-  Object build() => const FoxyDetailPageLayout(tabs: [Text('\u57fa\u672c\u4fe1\u606f')]);
+  Object build() => const FoxyDetailPageLayout(
+    tabs: [Text('\u57fa\u672c\u4fe1\u606f')],
+    child: FoxyTab(),
+  );
 }
 ''');
   }

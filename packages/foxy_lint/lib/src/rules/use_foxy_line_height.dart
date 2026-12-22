@@ -5,6 +5,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:foxy_lint/src/ui_ast.dart';
 
 /// Requires `height:` arguments on `TextStyle` construction and `copyWith`
 /// calls in UI source files to use `FoxyTheme.lineHeight*` tokens instead of
@@ -53,21 +54,7 @@ class _Visitor extends SimpleAstVisitor<void> {
     if (!isUiSourceFile(path) || isFoxyThemeImplementationFile(path)) return;
     if (node.name.lexeme != 'height') return;
     if (!_isTextStyleContext(node)) return;
-    _checkExpression(node.argumentExpression);
-  }
-
-  void _checkExpression(Expression expression) {
-    switch (expression) {
-      case ParenthesizedExpression(:final expression):
-        _checkExpression(expression);
-      case IntegerLiteral() || DoubleLiteral():
-        rule.reportAtNode(expression);
-      case ConditionalExpression(:final thenExpression, :final elseExpression):
-        _checkExpression(thenExpression);
-        _checkExpression(elseExpression);
-      default:
-        break;
-    }
+    reportNumericLiterals(rule, node.argumentExpression);
   }
 
   bool _isTextStyleContext(NamedArgument node) {

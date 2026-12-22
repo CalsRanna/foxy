@@ -5,6 +5,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:foxy_lint/src/ui_ast.dart';
 
 /// Requires `fontSize:` arguments in UI source files to use `FoxyTheme.fontSize*`
 /// tokens instead of raw numeric literals.
@@ -49,20 +50,6 @@ class _Visitor extends SimpleAstVisitor<void> {
   void visitNamedArgument(NamedArgument node) {
     if (!isUiSourceFile(currentFilePath(context))) return;
     if (node.name.lexeme != 'fontSize') return;
-    _checkExpression(node.argumentExpression);
-  }
-
-  void _checkExpression(Expression expression) {
-    switch (expression) {
-      case ParenthesizedExpression(:final expression):
-        _checkExpression(expression);
-      case IntegerLiteral() || DoubleLiteral():
-        rule.reportAtNode(expression);
-      case ConditionalExpression(:final thenExpression, :final elseExpression):
-        _checkExpression(thenExpression);
-        _checkExpression(elseExpression);
-      default:
-        break;
-    }
+    reportNumericLiterals(rule, node.argumentExpression);
   }
 }

@@ -13,13 +13,13 @@ void main() {
 @reflectiveTest
 class RouterMenuInFeatureCatalogRuleTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'router/router_menu.dart';
+  String get testFileName => 'app/router/router_menu.dart';
 
   @override
   void setUp() {
     rule = RouterMenuInFeatureCatalog();
     super.setUp();
-    newFile('$testPackageLibPath/router/foxy_feature_catalog.g.dart', r'''
+    newFile('$testPackageLibPath/app/catalog/foxy_feature_catalog.g.dart', r'''
 abstract final class FoxyFeatureCatalog {
   static const modules = {
     'creatureTemplate': FoxyFeatureModule(),

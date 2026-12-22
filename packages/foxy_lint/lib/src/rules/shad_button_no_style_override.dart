@@ -6,15 +6,14 @@ import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 
-/// Prevents ad-hoc `hoverBackgroundColor:` or `padding:` overrides on
-/// `ShadButton` in UI source files.
+/// Keeps button appearance and dimensions in the theme and size presets.
 class ShadButtonNoStyleOverride extends AnalysisRule {
   static const LintCode code = LintCode(
     'shad_button_no_style_override',
-    'Avoid overriding hoverBackgroundColor or padding on ShadButton.',
+    'Avoid overriding {0} on ShadButton.',
     correctionMessage:
-        'Rely on FoxyTheme button themes and ShadButtonSize for hover '
-        'backgrounds and padding, and use FoxyIconButton for icon buttons.',
+        'Use FoxyTheme and ShadButtonSize for text buttons, width: '
+        'double.infinity for full width, or FoxyIconButton for icon buttons.',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -22,7 +21,7 @@ class ShadButtonNoStyleOverride extends AnalysisRule {
     : super(
         name: 'shad_button_no_style_override',
         description:
-            'Bans hoverBackgroundColor and padding overrides on ShadButton '
+            'Bans style and size overrides on ShadButton '
             'outside FoxyTheme and FoxyIconButton.',
       );
 
@@ -58,9 +57,19 @@ class _Visitor extends SimpleAstVisitor<void> {
     for (final arg in node.argumentList.arguments) {
       if (arg is! NamedArgument) continue;
       final name = arg.name.lexeme;
-      if (name == 'hoverBackgroundColor' || name == 'padding') {
-        rule.reportAtNode(arg);
+      if (name == 'hoverBackgroundColor' ||
+          name == 'padding' ||
+          name == 'height' ||
+          (name == 'width' && !_isDoubleInfinity(arg.argumentExpression))) {
+        rule.reportAtNode(arg, arguments: [name]);
       }
     }
+  }
+
+  bool _isDoubleInfinity(Expression expression) {
+    final value = expression.unParenthesized;
+    return value is PrefixedIdentifier &&
+        value.prefix.name == 'double' &&
+        value.identifier.name == 'infinity';
   }
 }

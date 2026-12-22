@@ -29,9 +29,9 @@ class ShadButtonNoStyleOverrideExemptionTest extends AnalysisRuleTest {
     await assertNoDiagnostics(r'''
 class EdgeInsets { static const zero = EdgeInsets(); const EdgeInsets(); }
 class ShadButton {
-  const ShadButton.raw({EdgeInsets? padding});
+  const ShadButton.raw({EdgeInsets? padding, double? width, double? height});
 }
-const a = ShadButton.raw(padding: EdgeInsets.zero);
+const a = ShadButton.raw(padding: EdgeInsets.zero, width: 28, height: 28);
 ''');
   }
 }
@@ -77,5 +77,56 @@ const b = ShadButton.ghost(padding: EdgeInsets.symmetric(horizontal: 12));
         'padding: EdgeInsets.symmetric(horizontal: 12)'.length,
       ),
     ]);
+  }
+
+  void test_manualHeightAndFixedWidth_report() async {
+    const code = r'''
+class FoxyTheme {
+  static const double buttonSizeLg = 36;
+  static const double buttonSizeSm = 28;
+}
+class ShadButton {
+  const ShadButton({double? width, double? height});
+  const ShadButton.ghost({double? width, double? height});
+}
+const a = ShadButton(height: FoxyTheme.buttonSizeLg);
+const b = ShadButton.ghost(width: FoxyTheme.buttonSizeSm, height: 0);
+''';
+    await assertDiagnostics(code, [
+      lint(
+        code.indexOf('height: FoxyTheme.buttonSizeLg'),
+        'height: FoxyTheme.buttonSizeLg'.length,
+      ),
+      lint(
+        code.indexOf('width: FoxyTheme.buttonSizeSm'),
+        'width: FoxyTheme.buttonSizeSm'.length,
+      ),
+      lint(code.indexOf('height: 0'), 'height: 0'.length),
+    ]);
+  }
+
+  void test_sizeAndStyleOnSameButton_reportSeparately() async {
+    const code = r'''
+class ShadButton {
+  const ShadButton({Object? padding, double? height});
+}
+const a = ShadButton(padding: 0, height: 28);
+''';
+    await assertDiagnostics(code, [
+      lint(code.indexOf('padding: 0'), 'padding: 0'.length),
+      lint(code.indexOf('height: 28'), 'height: 28'.length),
+    ]);
+  }
+
+  void test_sizeEnumAndInfinityWidth_doesNotReport() async {
+    await assertNoDiagnostics(r'''
+enum ShadButtonSize { regular, sm }
+class ShadButton {
+  const ShadButton({ShadButtonSize? size, double? width});
+  const ShadButton.ghost({ShadButtonSize? size, double? width});
+}
+const a = ShadButton(width: double.infinity);
+const b = ShadButton.ghost(size: ShadButtonSize.sm, width: (double.infinity));
+''');
   }
 }

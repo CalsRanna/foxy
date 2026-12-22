@@ -5,6 +5,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:foxy_lint/src/ui_ast.dart';
 
 /// Sub-table forms use at most three columns in a 720px dialog.
 /// Detail pages have more space and may use four columns.
@@ -46,11 +47,11 @@ class _Visitor extends SimpleAstVisitor<void> {
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
     final type = node.constructorName.type.name.lexeme;
     if (type == 'FoxyFormDialog') {
-      _checkSharedField(_argument(node, 'child'));
+      _checkSharedField(namedArgument(node, 'child'));
       return;
     }
     if (type == 'Column' && _isDialogForm(node)) {
-      final children = _argument(node, 'children');
+      final children = namedArgument(node, 'children');
       if (children is ListLiteral) {
         children.elements.whereType<Expression>().forEach(_checkSharedField);
       }
@@ -68,7 +69,7 @@ class _Visitor extends SimpleAstVisitor<void> {
     // Standalone fields would take the entire row. Validate rows as a
     // whole so a malformed row produces just one diagnostic.
     if (type == 'Row') {
-      final cells = _argument(node, 'children');
+      final cells = namedArgument(node, 'children');
       if (cells is ListLiteral &&
           cells.elements.length == 3 &&
           cells.elements.every(_isCell)) {
@@ -76,13 +77,6 @@ class _Visitor extends SimpleAstVisitor<void> {
       }
     }
     rule.reportAtNode(node.constructorName);
-  }
-
-  Expression? _argument(InstanceCreationExpression node, String name) {
-    for (final arg in node.argumentList.arguments.whereType<NamedArgument>()) {
-      if (arg.name.lexeme == name) return arg.argumentExpression;
-    }
-    return null;
   }
 
   // The constructor of a shared field is outside the dialog subtree.
@@ -99,17 +93,17 @@ class _Visitor extends SimpleAstVisitor<void> {
         cell.constructorName.type.name.lexeme != 'Expanded') {
       return false;
     }
-    final flex = _argument(cell, 'flex');
+    final flex = namedArgument(cell, 'flex');
     if (flex != null && (flex is! IntegerLiteral || flex.value != 1)) {
       return false;
     }
-    final child = _argument(cell, 'child');
+    final child = namedArgument(cell, 'child');
     if (child is InstanceCreationExpression) {
       final type = child.constructorName.type.name.lexeme;
-      if (type == 'SizedBox') return child.argumentList.arguments.isEmpty;
+      if (isEmptySizedBox(child)) return true;
       // Loot dialogs switch the field and its label with the reference ID.
       if (type == 'ValueListenableBuilder' || type == 'SignalBuilder') {
-        final builder = _argument(child, 'builder');
+        final builder = namedArgument(child, 'builder');
         if (builder is! FunctionExpression) return false;
         final body = builder.body;
         if (body is ExpressionFunctionBody) return _isField(body.expression);
@@ -155,7 +149,7 @@ class _Visitor extends SimpleAstVisitor<void> {
       return field?.staticType?.getDisplayString() == 'FoxyFormItem';
     }
     if (field.constructorName.type.name.lexeme != 'FoxyFormItem') return false;
-    final label = _argument(field, 'label');
+    final label = namedArgument(field, 'label');
     return label != null &&
         label is! NullLiteral &&
         (label is! StringLiteral || label.stringValue?.trim() != '');

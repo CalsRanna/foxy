@@ -55,7 +55,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 规则同时由自身测试（`packages/foxy_lint/test/`，官方 `analyzer_testing` 框架）端到端保证。
 - 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 8 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。极少数合法例外在目标代码行就地使用 `// ignore: foxy_lint/<rule>` 并附英文原因说明。
 
-已启用的 66 条原子规则：
+已启用的 64 条原子规则：
 
 | 规则 | 含义 |
 | --- | --- |
@@ -64,9 +64,8 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `class_file_name_match` | 命名空间类名与所在文件名 PascalCase 保持一致 |
 | `detail_form_layout` | 独立详情表单每行固定 4 个等宽 `Expanded`，每个字段只占一列，空列用 `const Expanded(child: SizedBox())` 补齐 |
 | `detail_form_standard_copy` | 含 `FoxyDetailFormScope` 的详情表单视图禁止旧式 `...已保存` toast 与 `基础信息` 分节标题 |
-| `detail_page_no_scroll_wrapper` | `*_detail_page.dart` 禁止使用 `SingleChildScrollView` 包裹 Tab 视图 |
 | `detail_page_standard_record_key` | 详情页复合 `recordKey` 禁止使用 `·`（统一 `#a:b` 格式） |
-| `detail_page_use_standard_layout` | `*_detail_page.dart` 必须使用 `FoxyDetailPageLayout` 且首 Tab 为「基本信息」 |
+| `detail_page_use_standard_layout` | `*_detail_page.dart` 必须使用 `FoxyDetailPageLayout`，首 Tab 为「基本信息」，禁止使用 `SingleChildScrollView` |
 | `dialog_filter_bar_use_filter_input` | `FoxyDialog.filterBar` 的 `fields` 与自定义选择器弹窗必须统一使用 `FoxyDialog.filterInput` |
 | `english_comments` | Dart 代码注释（`//`、`///`、`/* ... */`）必须英文 |
 | `english_test_descriptions` | 测试与分组描述（`test`/`testWidgets`/`testGoldens`/`group`）必须英文 |
@@ -106,7 +105,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `repository_no_transaction` | Repository 禁止引用 `DatabaseTransaction` 或调用 `.transaction(...)` |
 | `router_menu_in_feature_catalog` | `RouterMenu` 中除壳页面外的每个数据模块项必须存在于生成的 `FoxyFeatureCatalog.modules` 中 |
 | `router_menu_unique_icons` | `RouterMenu` 枚举各项的侧边栏 `icon` 必须互不重复 |
-| `shad_button_no_style_override` | UI 源码 `ShadButton` 禁止覆盖 `hoverBackgroundColor` 或传入 `padding:`（hover 色与内边距统一走 `FoxyTheme` 与 `ShadButtonSize`，纯图标按钮用 `FoxyIconButton`） |
+| `shad_button_no_style_override` | UI 源码 `ShadButton` 禁止传入 `hoverBackgroundColor:`、`padding:`、`height:` 或非 `double.infinity` 的 `width:`（统一走 `FoxyTheme` 与 `ShadButtonSize`，纯图标按钮用 `FoxyIconButton`） |
 | `shad_button_use_enabled` | `ShadButton` 禁用必须使用 `enabled:`，禁止 `onPressed: cond ? null : ...` |
 | `shortcut_use_registry` | `page/` 与 `widget/` 中的键盘快捷键必须统一登记在 `FoxyShortcut`，禁止直接实例化 `SingleActivator` |
 | `standard_input_placeholder` | 列表页筛选框 `placeholder` 必须为 `中文（column）` 格式，详情/子表表单 `placeholder` 必须为非空英文列名 |
@@ -114,7 +113,6 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `table_standard_confirm_copy` | 列表/子表删除与复制确认框必须使用标准描述文案 |
 | `table_use_record_actions_menu` | 列表/子表右键菜单必须调用 `FoxyContextMenu.showRecordActions` 并传入 `busy` |
 | `use_foxy_alpha` | UI 源码颜色透明度（`withValues(alpha:)` / `withOpacity` / `withAlpha`）与 `Opacity(opacity:)` 禁止游离数字字面量，必须使用 `FoxyTheme.alpha*`（`Subtle`/`Muted`/`Strong`） |
-| `use_foxy_button_size` | UI 源码 `ShadButton` 禁止手动传入 `height:` 或非 `double.infinity` 的 `width:`（文本按钮走 `ShadButtonSize`，固定尺寸图标按钮走 `FoxyIconButton`） |
 | `use_foxy_color` | UI 源码禁止硬编码 `Color(...)`、`Colors.*`、`CupertinoColors.*` 或直接读取 `ShadTheme`/`Theme` 颜色方案，必须统一通过 `FoxyTheme` 获取 |
 | `use_foxy_font_size` | UI 源码 `fontSize:` 禁止数字字面量，必须使用 `FoxyTheme.fontSize*`（`Small`/`Body`/`Title`） |
 | `use_foxy_font_weight` | UI 源码 `fontWeight:` 禁止使用 `FontWeight.*`，必须使用 `FoxyTheme.fontWeight*`（`Regular`/`Medium`/`Semibold`） |
@@ -150,8 +148,8 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
     - **入口边界**：文本/图文按钮用 `ShadButton`，纯图标按钮统一用 `FoxyIconButton`（`xs` 20 / `sm` 28 / `md` 32，非空 `onPressed` + `enabled:` + 可选 `semanticLabel`），单选分段切换统一用 `FoxySegmentedControl`；禁止使用 Material/Cupertino 原生按钮、裸 `ShadIconButton` 及 `ShadButton.secondary` / `ShadButton.link`（由 lint `no_disallowed_button` 守护）。列表行与侧栏导航项不拿 `ShadButton` 硬改（禁止在按钮内嵌套可点击控件）。
     - **悬浮提示**：默认不加 Tooltip。仅保留记录详情的询问与查看引用、模块卡片的固定与收藏、收起侧栏的模块名与展开按钮。上述 6 处及其转发和渲染代码逐行注明原因，不豁免整个组件或文件（`no_unapproved_tooltip`）。
     - **变体与主题**：`ShadButton`（主 CTA，每组最多 1 个）、`ShadButton.destructive`（高风险/不可逆）、`ShadButton.outline`（标准次要/弹窗取消/行尾动作）、`ShadButton.ghost`（低干扰重置/表单底栏取消/轻量图标）。`FoxyTheme` 显式收口 `outlineButtonTheme` / `ghostButtonTheme` 的中性前景色（`foreground`）与统一 hover 背景色（`accent`），业务代码禁止覆写 `hoverBackgroundColor` 或传入 `padding:`（由 lint `shad_button_no_style_override` 守护）。
-    - **尺寸与禁用**：文本按钮仅使用默认 `regular`（36px，含所有与输入框并排的查询/重置/浏览按钮）与 `ShadButtonSize.sm`（32px，非输入行紧凑按钮），禁止手动传 `height:` 或非 `double.infinity` 的 `width:`（由 lint `use_foxy_button_size` 守护）；全项目所有 `ShadButton` 禁用一律使用 `enabled:`，禁止 `onPressed: condition ? null : ...`（由 lint `shad_button_use_enabled` 守护）。收起的侧栏图标配 `ShadTooltip`。
-  - **视觉基础档位与原子组件**（全部视觉 Token 与主题色统一收口在 `foxy_ui` 的 `FoxyTheme` 中：颜色通过 `FoxyTheme.of(context).colors` / `FoxyTheme.colorsOf(context)`，静态档位通过 `FoxyTheme.alpha*` / `button*` / `fontSize*` / `fontWeight*` / `lineHeight*` / `motion*` / `spacing*` / `radius*` / `iconSize*` / `cardShadow` / `elevatedShadow` / `transparent`，由 lint `use_foxy_alpha` / `use_foxy_button_size` / `use_foxy_color` / `use_foxy_font_size` / `use_foxy_font_weight` / `use_foxy_line_height` / `use_foxy_motion` / `no_letter_spacing` / `use_foxy_spacing` / `use_foxy_padding` / `use_foxy_radius` / `use_foxy_icon_size` / `no_sized_box_spacing` / `no_page_brightness_branch` / `no_bare_shad_badge` 强制守护）：
+    - **尺寸与禁用**：文本按钮仅使用默认 `regular`（36px，含所有与输入框并排的查询/重置/浏览按钮）与 `ShadButtonSize.sm`（32px，非输入行紧凑按钮），禁止手动传 `height:` 或非 `double.infinity` 的 `width:`（由 lint `shad_button_no_style_override` 守护）；全项目所有 `ShadButton` 禁用一律使用 `enabled:`，禁止 `onPressed: condition ? null : ...`（由 lint `shad_button_use_enabled` 守护）。收起的侧栏图标配 `ShadTooltip`。
+  - **视觉基础档位与原子组件**（全部视觉 Token 与主题色统一收口在 `foxy_ui` 的 `FoxyTheme` 中：颜色通过 `FoxyTheme.of(context).colors` / `FoxyTheme.colorsOf(context)`，静态档位通过 `FoxyTheme.alpha*` / `button*` / `fontSize*` / `fontWeight*` / `lineHeight*` / `motion*` / `spacing*` / `radius*` / `iconSize*` / `cardShadow` / `elevatedShadow` / `transparent`，由 lint `use_foxy_alpha` / `shad_button_no_style_override` / `use_foxy_color` / `use_foxy_font_size` / `use_foxy_font_weight` / `use_foxy_line_height` / `use_foxy_motion` / `no_letter_spacing` / `use_foxy_spacing` / `use_foxy_padding` / `use_foxy_radius` / `use_foxy_icon_size` / `no_sized_box_spacing` / `no_page_brightness_branch` / `no_bare_shad_badge` 强制守护）：
     - 透明度 3 档：`FoxyTheme.alphaSubtle`（`0.12`，浅底着色、徽章底、选中底）、`FoxyTheme.alphaMuted`（`0.40`，禁用态、柔和描边、只读面、遮罩渐变）、`FoxyTheme.alphaStrong`（`0.72`，表头底、次要文字/图标、弱分割线、行悬停、聚焦描边）；同色相动画/渐变透明端点 `0` 与 `Opacity` 端点 `0`/`1` 豁免。
     - 徽章与分割线：状态标签与徽章统一使用 `FoxyBadge`（`tinted`/`neutral`/`outline`，提供 `FoxyBadgeSize.regular` 与 `FoxyBadgeSize.compact` 两档）；标准分割线依托 `FoxyTheme` 的 `dividerTheme` 直接写 `const Divider(height: 1)` / `const VerticalDivider(width: 1)`；对话框内嵌表头统一使用 `FoxyDialog.tableHeader`；卡片与侧滑抽屉默认内边距由 `FoxyTheme.cardTheme`（`all(16)`）与 `FoxyTheme.sheetTheme`（`all(24), gap: 8`）统一提供。
     - 字号 3 档与行高 2 档：`FoxyTheme.fontSizeSmall`（`12`，辅助说明、表头、表单标签、徽章、快捷键、分页、时间戳）、`FoxyTheme.fontSizeBody`（`14`，正文与控件 `w400/w500`；小节与卡片标题 `w600` 靠字重区分）、`FoxyTheme.fontSizeTitle`（`20`，页面主标题 `FoxyHeader` 及独立页标题；仅 `FoxyMarkdown` 文档 h1~h3 就地豁免）；行高为 `FoxyTheme.lineHeightCompact`（`1.4`）与 `FoxyTheme.lineHeightBody`（`1.5`）。字重 3 档：`FoxyTheme.fontWeightRegular`（`w400`）、`fontWeightMedium`（`w500`）、`fontWeightSemibold`（`w600`）；不显式设置 `letterSpacing`，字距交给字体默认值。动效 3 档 + 1 曲线：`FoxyTheme.motionFast`（`120ms`，颜色/透明度/阴影等 Effects 反馈）、`FoxyTheme.motionNormal`（`200ms`，尺寸/位置/展开等 Spatial 变化）、`FoxyTheme.motionElastic`（`300ms`，指示器拉伸回弹等弹性过渡）、`FoxyTheme.motionCurve`（`Curves.easeOutCubic`）；循环动效（如 shimmer）作为所属组件的局部常量并注明，不走 `motion*` 令牌。
@@ -163,7 +161,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
   - **空态文案**：列表/表格统一"暂无数据"（`FoxyDataTable` 内置）；其他场景按语境自定，不必强行统一。
   - **控件映射**：数字 → `FoxyNumberInput`；文本（`String` / `String?`）→ `FoxyStringInput`；枚举 → `FoxyEnumPicker`（title 必填，placeholder 传字符串）；位标志 → `FoxyFlagPicker`；引用 → `FoxyEntityPicker`；本地化 → `FoxyLocalePicker`。详情表单 `placeholder` 一律英文列名，列表页筛选框统一使用 `中文（column）` 格式（由 lint `standard_input_placeholder` 守护）；列表页文本筛选用 `FoxyStringInput`、整数筛选用 `FoxyIntFilterInput`。
   - **枚举字段**：控制器用 `EnumFieldController<T>`，生成器注解用 `enums`；动态整数枚举用 `IntegerEnumFieldSpec<R>`、`IntegerFieldEditor.enumValue` 和 `IntFieldControllerGroup.enumController`。Enum 表示有限候选值，支持 `int` / `String`，不要求 Dart `enum` 类型。选择器只在确认或双击时写回，取消保留原值；控制器的空值与 fallback 规则见 [字段控制器说明](doc/codegen/usage.md#枚举字段与动态编辑器)。
-  - **列表页与子表页外壳**（由 lint `list_page_use_standard_layout` / `subtable_use_standard_section` / `detail_page_no_scroll_wrapper` / `table_use_record_actions_menu` / `table_standard_confirm_copy` 守护）：列表页统一使用 `FoxyListPageLayout`（画布底 `FoxyHeader` + 4 列等宽筛选卡 + `[查询, 重置]` 默认 `regular` 按钮 36px、`spacing: FoxySpacing.sm`）与 `FoxyTableSection`（卡片内固定工具栏 `[新增, Spacer, FoxyPagination]` + `Expanded` 表格）。子表页统一使用 `FoxyTableSection(card: false, ...)` 且表体设 `pinnedRowCount: 1`、不设 `shrinkWrap: true`，详情页直接把子表视图传给 `FoxyTab`，不套外层 `SingleChildScrollView`，保证长子表的工具栏与表头常驻。
+  - **列表页与子表页外壳**（由 lint `list_page_use_standard_layout` / `subtable_use_standard_section` / `detail_page_use_standard_layout` / `table_use_record_actions_menu` / `table_standard_confirm_copy` 守护）：列表页统一使用 `FoxyListPageLayout`（画布底 `FoxyHeader` + 4 列等宽筛选卡 + `[查询, 重置]` 默认 `regular` 按钮 36px、`spacing: FoxySpacing.sm`）与 `FoxyTableSection`（卡片内固定工具栏 `[新增, Spacer, FoxyPagination]` + `Expanded` 表格）。子表页统一使用 `FoxyTableSection(card: false, ...)` 且表体设 `pinnedRowCount: 1`、不设 `shrinkWrap: true`，详情页直接把子表视图传给 `FoxyTab`，不套外层 `SingleChildScrollView`，保证长子表的工具栏与表头常驻。
   - **表格展示与行操作**：`FoxyDataTable` 默认给数据单元格注入单行 `TextOverflow.ellipsis`；ID / 编号 / GUID / 索引列统一设 `FoxyTableColumn.fixed(...)` 固定列宽；空值统一 `'-'`，无限值统一 `'无限'`；掉落子表统一 `(R)` + `mutedForeground` `'关联掉落'` + 两位小数 `%`。列表/子表右键菜单一律调用 `FoxyContextMenu.showRecordActions(...)`（删除项自动 destructive 红色），删除/复制确认文案统一为「确定要删除这条记录吗？此操作不可撤销。」/「确定要复制这条记录吗？」。
   - **详情页与表单视图**（由 lint `detail_page_use_standard_layout` / `detail_page_standard_record_key` / `detail_form_layout` / `detail_form_standard_copy` 与 `foxy_detail_form_scope_test.dart` 守护）：详情页统一使用 `FoxyDetailPageLayout`，`recordKey` 一律 `#id` 或复合键 `#a:b` 格式；DBC 详情页 `recordName` 按 `zhCN` → 英文/内部名兜底；所有详情页首个 Tab 与主表单首个 `FoxyFormSection` 统一命名「基本信息」。详情表单由 `FoxyDetailFormScope` 统一托管初始加载态（`loading == true` 居中展示 `FoxyLoadingIndicator`）与底部动作栏（保存按钮 `ShadButton`、取消按钮 `ShadButton.ghost`，提交中一并禁用），保存成功 toast 统一为 `'保存成功'`。
   - **双入口模块（单独存在 vs 作为子 Tab）**：同一张表同时拥有独立模块入口（`RouterMenu` + `*_list_page.dart`）和父模块子 Tab 入口时（如 `npc_vendor`、`gossip_menu_option`、`creature_text`、4 张共享掉落模板表、`fishing_loot_template`、`dbc_faction_template`、`smart_script`），两种形态的编辑交互**不一样**，禁止混用：

@@ -5,6 +5,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:foxy_lint/src/ui_ast.dart';
 
 /// Requires `spacing:` and `runSpacing:` arguments in UI source files to use
 /// `FoxyTheme.spacing*` tokens instead of raw numeric literals.
@@ -52,20 +53,6 @@ class _Visitor extends SimpleAstVisitor<void> {
     if (!isUiSourceFile(currentFilePath(context))) return;
     final name = node.name.lexeme;
     if (name != 'spacing' && name != 'runSpacing') return;
-    _checkExpression(node.argumentExpression);
-  }
-
-  void _checkExpression(Expression expression) {
-    switch (expression) {
-      case ParenthesizedExpression(:final expression):
-        _checkExpression(expression);
-      case IntegerLiteral() || DoubleLiteral():
-        rule.reportAtNode(expression);
-      case ConditionalExpression(:final thenExpression, :final elseExpression):
-        _checkExpression(thenExpression);
-        _checkExpression(elseExpression);
-      default:
-        break;
-    }
+    reportNumericLiterals(rule, node.argumentExpression);
   }
 }

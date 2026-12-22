@@ -8,6 +8,7 @@ import 'package:analyzer/dart/element/type.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/editing.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:foxy_lint/src/ui_ast.dart';
 
 class PrimaryKeyMustBeEditable extends AnalysisRule {
   static const LintCode code = LintCode(

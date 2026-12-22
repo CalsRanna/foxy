@@ -37,13 +37,6 @@ Expression? memberTarget(SimpleIdentifier name) {
   return null;
 }
 
-Expression? namedArgument(InstanceCreationExpression node, String name) {
-  for (final arg in node.argumentList.arguments.whereType<NamedArgument>()) {
-    if (arg.name.lexeme == name) return arg.argumentExpression;
-  }
-  return null;
-}
-
 bool rejectsWrite(Statement? branch) {
   if (branch is Block) return rejectsWrite(branch.statements.lastOrNull);
   if (branch is ReturnStatement) {

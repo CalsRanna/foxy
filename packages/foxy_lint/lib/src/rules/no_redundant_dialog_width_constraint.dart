@@ -5,6 +5,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:foxy_lint/src/ui_ast.dart';
 
 /// Page form dialogs must not wrap children in redundant `ConstrainedBox`
 /// width constraints because `FoxyFormDialog` already enforces dialog width.
@@ -76,18 +77,6 @@ class _Checker extends RecursiveAstVisitor<void> {
   }
 }
 
-class _HasFormDialog extends RecursiveAstVisitor<void> {
-  var found = false;
-
-  @override
-  void visitInstanceCreationExpression(InstanceCreationExpression node) {
-    if (node.constructorName.type.name.lexeme == 'FoxyFormDialog') {
-      found = true;
-    }
-    if (!found) super.visitInstanceCreationExpression(node);
-  }
-}
-
 class _UnitVisitor extends SimpleAstVisitor<void> {
   final NoRedundantDialogWidthConstraint rule;
 
@@ -98,9 +87,7 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
   @override
   void visitCompilationUnit(CompilationUnit node) {
     if (!isPageFile(currentFilePath(context))) return;
-    final detector = _HasFormDialog();
-    node.accept(detector);
-    if (!detector.found) return;
+    if (!containsWidget(node, 'FoxyFormDialog')) return;
     node.accept(_Checker(rule));
   }
 }

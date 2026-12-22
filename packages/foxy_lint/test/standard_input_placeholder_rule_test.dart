@@ -22,6 +22,25 @@ class StandardInputPlaceholderListPageRuleTest extends AnalysisRuleTest {
     super.setUp();
   }
 
+  void test_filterBuilderMissingPlaceholder_reports() async {
+    const source = r'''
+class FoxyListPageLayout {
+  FoxyListPageLayout({List<Object>? filters});
+}
+class FoxyStringInput {}
+class SampleListPage {
+  Object build() => FoxyListPageLayout(filters: _filters());
+
+  List<Object> _filters() {
+    return [FoxyStringInput()];
+  }
+}
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf('FoxyStringInput()'), 'FoxyStringInput'.length),
+    ]);
+  }
+
   void test_halfWidthParensOrMissingColumn_reports() async {
     const source = r'''
 class FoxyListPageLayout {

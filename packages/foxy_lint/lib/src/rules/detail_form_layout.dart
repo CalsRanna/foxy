@@ -6,6 +6,7 @@ import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:foxy_lint/src/ui_ast.dart';
 
 class DetailFormLayout extends AnalysisRule {
   static const LintCode code = LintCode(
@@ -101,13 +102,6 @@ class _Visitor extends SimpleAstVisitor<void> {
     _check(node);
   }
 
-  Expression? _argument(InstanceCreationExpression node, String name) {
-    for (final arg in node.argumentList.arguments.whereType<NamedArgument>()) {
-      if (arg.name.lexeme == name) return arg.argumentExpression;
-    }
-    return null;
-  }
-
   void _check(AstNode? node) {
     if (node == null || !_checked.add(node)) return;
     if (node is ListLiteral) {
@@ -125,9 +119,9 @@ class _Visitor extends SimpleAstVisitor<void> {
       } else if (type == 'FoxyFormItem') {
         rule.reportAtNode(node.constructorName);
       } else {
-        _check(_argument(node, 'child'));
-        _check(_argument(node, 'children'));
-        final builder = _argument(node, 'builder');
+        _check(namedArgument(node, 'child'));
+        _check(namedArgument(node, 'children'));
+        final builder = namedArgument(node, 'builder');
         if (builder is FunctionExpression) {
           _check(_Definitions.result(builder.body));
         }
@@ -143,7 +137,7 @@ class _Visitor extends SimpleAstVisitor<void> {
   }
 
   void _checkRow(InstanceCreationExpression row) {
-    final children = _resolve(_argument(row, 'children'));
+    final children = _resolve(namedArgument(row, 'children'));
     if (children is ListLiteral) {
       final cells = children.elements.map(_resolve).toList();
       // Non-form rows such as action buttons do not participate in the grid.
@@ -156,16 +150,13 @@ class _Visitor extends SimpleAstVisitor<void> {
   bool _isEqualCell(AstNode? node) {
     if (node is! InstanceCreationExpression ||
         node.constructorName.type.name.lexeme != 'Expanded' ||
-        _argument(node, 'flex') != null) {
+        namedArgument(node, 'flex') != null) {
       return false;
     }
-    final child = _resolve(_argument(node, 'child'));
+    final child = _resolve(namedArgument(node, 'child'));
     if (child is! InstanceCreationExpression) return child is Expression;
-    return switch (child.constructorName.type.name.lexeme) {
-      'SizedBox' => child.argumentList.arguments.isEmpty,
-      'FoxyFormItem' => true,
-      _ => false,
-    };
+    return child.constructorName.type.name.lexeme == 'FoxyFormItem' ||
+        isEmptySizedBox(child);
   }
 
   bool _isFormCell(AstNode? cell) {
@@ -176,7 +167,7 @@ class _Visitor extends SimpleAstVisitor<void> {
     }
     final type = cell.constructorName.type.name.lexeme;
     if (type != 'Expanded' && type != 'Flexible') return type == 'FoxyFormItem';
-    final child = _resolve(_argument(cell, 'child'));
+    final child = _resolve(namedArgument(cell, 'child'));
     return child is! InstanceCreationExpression ||
         child.constructorName.type.name.lexeme == 'FoxyFormItem';
   }

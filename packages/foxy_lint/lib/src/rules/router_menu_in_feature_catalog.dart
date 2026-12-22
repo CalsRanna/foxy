@@ -66,9 +66,9 @@ class _EnumVisitor extends SimpleAstVisitor<void> {
     }
     if (node.namePart.typeName.lexeme != 'RouterMenu') return;
 
-    final catalogFile = context.definingUnit.file.parent.getFile(
-      'foxy_feature_catalog.g.dart',
-    );
+    final catalogFile = context.definingUnit.file.parent.parent
+        .getFolder('catalog')
+        .getFile('foxy_feature_catalog.g.dart');
     if (!catalogFile.exists) return;
 
     final catalogSource = catalogFile.readAsStringSync();

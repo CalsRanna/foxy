@@ -5,6 +5,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:foxy_lint/src/table_layout.dart';
 
 /// Sub-table views (`*_view.dart` containing `FoxyDataTable`) must use
 /// `FoxyTableSection(card: false, ...)` with `pinnedRowCount: 1`, `loading:`,
@@ -109,20 +110,7 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
     }
 
     for (final table in collector.dataTables) {
-      final hasPinnedHeader = table.argumentList.arguments.any(
-        (arg) =>
-            arg is NamedArgument &&
-            arg.name.lexeme == 'pinnedRowCount' &&
-            arg.argumentExpression is IntegerLiteral &&
-            (arg.argumentExpression as IntegerLiteral).value == 1,
-      );
-      final hasLoading = table.argumentList.arguments.any(
-        (arg) => arg is NamedArgument && arg.name.lexeme == 'loading',
-      );
-      final hasQueryVersion = table.argumentList.arguments.any(
-        (arg) => arg is NamedArgument && arg.name.lexeme == 'queryVersion',
-      );
-      if (!hasPinnedHeader || !hasLoading || !hasQueryVersion) {
+      if (!hasStandardTableArgs(table)) {
         rule.reportAtNode(table.constructorName);
       }
     }

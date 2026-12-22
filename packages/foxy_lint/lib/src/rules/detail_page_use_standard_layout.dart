@@ -6,16 +6,13 @@ import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 
-/// Detail pages (`*_detail_page.dart`) must use `FoxyDetailPageLayout` and
-/// label their first tab as basic info (`\u57fa\u672c\u4fe1\u606f`).
+const _expectedFirstTab = '\u57fa\u672c\u4fe1\u606f';
+
+/// Enforces the detail page layout, first tab label and unwrapped tab views.
 class DetailPageUseStandardLayout extends AnalysisRule {
   static const LintCode code = LintCode(
     'detail_page_use_standard_layout',
-    'Detail pages must use FoxyDetailPageLayout and label the first tab as '
-        'basic info.',
-    correctionMessage:
-        'Build the page with FoxyDetailPageLayout and ensure the first tab is '
-        'Text(\'\\u57fa\\u672c\\u4fe1\\u606f\').',
+    'Detail pages must {0}.',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -23,8 +20,8 @@ class DetailPageUseStandardLayout extends AnalysisRule {
     : super(
         name: 'detail_page_use_standard_layout',
         description:
-            'Requires detail pages to use FoxyDetailPageLayout and name the '
-            'first tab with the standard basic-info label.',
+            'Requires FoxyDetailPageLayout, the standard first tab label and '
+            'no SingleChildScrollView wrappers.',
       );
 
   @override
@@ -40,16 +37,25 @@ class DetailPageUseStandardLayout extends AnalysisRule {
 }
 
 class _Collector extends RecursiveAstVisitor<void> {
-  static const _expectedFirstTab = '\u57fa\u672c\u4fe1\u606f';
-
+  final DetailPageUseStandardLayout rule;
   var hasDetailPageLayout = false;
   var hasValidFirstTab = false;
   AstNode? invalidFirstTabNode;
 
+  _Collector(this.rule);
+
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
-    if (node.constructorName.type.name.lexeme == 'FoxyDetailPageLayout') {
+    final type = node.constructorName.type.name.lexeme;
+    if (type == 'FoxyDetailPageLayout') {
       hasDetailPageLayout = true;
+    } else if (type == 'SingleChildScrollView') {
+      rule.reportAtNode(
+        node.constructorName,
+        arguments: [
+          'pass tab views directly to FoxyTab without SingleChildScrollView',
+        ],
+      );
     }
     super.visitInstanceCreationExpression(node);
   }
@@ -99,7 +105,7 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
   void visitCompilationUnit(CompilationUnit node) {
     if (!isDetailPageFile(currentFilePath(context))) return;
 
-    final collector = _Collector();
+    final collector = _Collector(rule);
     node.accept(collector);
 
     final targetClass = node.declarations
@@ -107,20 +113,17 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
         .firstOrNull;
 
     if (!collector.hasDetailPageLayout) {
-      if (targetClass != null) {
-        rule.reportAtToken(targetClass.namePart.typeName);
-      } else {
-        final token = node.beginToken;
-        rule.reportAtOffset(token.offset, token.length);
-      }
+      final token = targetClass?.namePart.typeName ?? node.beginToken;
+      rule.reportAtToken(token, arguments: ['use FoxyDetailPageLayout']);
       return;
     }
 
     if (!collector.hasValidFirstTab) {
+      const message = 'label the first tab as "$_expectedFirstTab"';
       if (collector.invalidFirstTabNode != null) {
-        rule.reportAtNode(collector.invalidFirstTabNode!);
+        rule.reportAtNode(collector.invalidFirstTabNode!, arguments: [message]);
       } else if (targetClass != null) {
-        rule.reportAtToken(targetClass.namePart.typeName);
+        rule.reportAtToken(targetClass.namePart.typeName, arguments: [message]);
       }
     }
   }

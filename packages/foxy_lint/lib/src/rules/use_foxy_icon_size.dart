@@ -5,6 +5,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:foxy_lint/src/ui_ast.dart';
 
 /// Requires `Icon(..., size: ...)` in UI source files to use `FoxyTheme.iconSize*`
 /// tokens instead of raw numeric literals.
@@ -54,22 +55,8 @@ class _Visitor extends SimpleAstVisitor<void> {
     }
     for (final arg in node.argumentList.arguments) {
       if (arg is NamedArgument && arg.name.lexeme == 'size') {
-        _checkExpression(arg.argumentExpression);
+        reportNumericLiterals(rule, arg.argumentExpression);
       }
-    }
-  }
-
-  void _checkExpression(Expression expression) {
-    switch (expression) {
-      case ParenthesizedExpression(:final expression):
-        _checkExpression(expression);
-      case IntegerLiteral() || DoubleLiteral():
-        rule.reportAtNode(expression);
-      case ConditionalExpression(:final thenExpression, :final elseExpression):
-        _checkExpression(thenExpression);
-        _checkExpression(elseExpression);
-      default:
-        break;
     }
   }
 }
