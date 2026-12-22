@@ -143,7 +143,7 @@ final class _IntegrityCancelled implements Exception {
 }
 
 final class _IntegrityScan {
-  static const _foxySchema = 'foxy';
+  static const _foxySchema = Database.foxySchema;
 
   static final _safeIdentifier = RegExp(r'^[A-Za-z0-9_]+$');
 

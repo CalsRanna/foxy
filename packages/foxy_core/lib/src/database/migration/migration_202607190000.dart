@@ -1,3 +1,4 @@
+import 'package:foxy_core/src/database/database.dart';
 import 'package:foxy_core/src/database/migration_runner.dart';
 import 'package:laconic/laconic.dart';
 
@@ -9,7 +10,7 @@ class Migration202607190000 implements Migration {
   Future<void> migrate(Laconic laconic) async {
     final columnCount = await laconic
         .table('information_schema.columns')
-        .where('table_schema', 'foxy')
+        .where('table_schema', Database.foxySchema)
         .where('table_name', 'activity_log')
         .where('column_name', 'entity_id')
         .count();

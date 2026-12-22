@@ -9,6 +9,7 @@ class FoxyStateViewModel {
   static const fontFamilyConfigKey = 'font_family';
   static const sidebarExpandedConfigKey = 'sidebar_expanded';
   static const autoUpdateCheckConfigKey = 'auto_check_update';
+  static const updateChannelConfigKey = 'update_channel';
   static const dbcReminderConfigKey = 'dbc_reminder_enabled';
 
   final initialized = signal(false);
@@ -21,6 +22,7 @@ class FoxyStateViewModel {
   final fontFamily = signal<String?>(null);
   final sidebarExpanded = signal(false);
   final autoUpdateCheckEnabled = signal(true);
+  final updateChannel = signal(ReleaseChannel.installed);
   final dbcReminderEnabled = signal(true);
 
   void dispose() {
@@ -52,6 +54,10 @@ class FoxyStateViewModel {
       fontFamily.value = parseFontFamily(config[fontFamilyConfigKey]);
       sidebarExpanded.value = config[sidebarExpandedConfigKey] == true;
       autoUpdateCheckEnabled.value = config[autoUpdateCheckConfigKey] != false;
+      updateChannel.value = ReleaseChannel.values.firstWhere(
+        (channel) => channel.name == config[updateChannelConfigKey],
+        orElse: () => ReleaseChannel.installed,
+      );
       dbcReminderEnabled.value = config[dbcReminderConfigKey] != false;
     } catch (_) {
       // Keep default preferences when config cannot be read.

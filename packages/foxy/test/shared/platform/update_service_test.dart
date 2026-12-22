@@ -49,10 +49,77 @@ void main() {
 
   group('checkForUpdates', () {
     test(
+      'Switching to nightly selects the latest eligible build even when lower',
+      () async {
+        final manifest = _manifestYaml(
+          releases: [
+            _releaseMap(isPrerelease: true),
+            _releaseMap(buildNumber: '4', isPrerelease: true)
+              ..['channel'] = 'nightly',
+            _releaseMap(buildNumber: '3', isPrerelease: true)
+              ..['channel'] = 'nightly',
+          ],
+        );
+        final service = UpdateService(
+          installedChannel: ReleaseChannel.stable,
+          client: MockClient((request) async {
+            expect(request.url.path, endsWith('/nightly/nightly.yaml'));
+            return http.Response.bytes(utf8.encode(manifest), 200);
+          }),
+        );
+        final result = await service.checkForUpdates(
+          targetChannel: ReleaseChannel.nightly,
+          installedVersion: '2.0.0',
+          installedBuildNumber: '100',
+        );
+        expect((result as UpdateAvailable).update.buildNumber, '4');
+      },
+    );
+
+    test(
+      'Switching back allows an older stable release from latest.yaml',
+      () async {
+        final service = UpdateService(
+          installedChannel: ReleaseChannel.nightly,
+          client: MockClient((request) async {
+            expect(request.url.toString(), UpdateService.defaultManifestUrl);
+            return http.Response.bytes(utf8.encode(_manifestYaml()), 200);
+          }),
+        );
+        final result = await service.checkForUpdates(
+          targetChannel: ReleaseChannel.stable,
+          installedVersion: '2.0.0',
+          installedBuildNumber: '900',
+        );
+        expect((result as UpdateAvailable).update.version, '1.1.0');
+      },
+    );
+
+    test(
+      'A switch fails if the manifest only contains other channels',
+      () async {
+        final service = UpdateService(
+          installedChannel: ReleaseChannel.stable,
+          client: _clientReturning(_manifestYaml()),
+        );
+        await expectLater(
+          service.checkForUpdates(targetChannel: ReleaseChannel.nightly),
+          throwsA(
+            isA<UpdateException>().having(
+              (e) => e.code,
+              'code',
+              UpdateErrorKind.invalidManifest,
+            ),
+          ),
+        );
+      },
+    );
+
+    test(
       'Nightly uses its own URL and orders builds independently of semver',
       () async {
         final service = UpdateService(
-          nightly: true,
+          installedChannel: ReleaseChannel.nightly,
           client: MockClient((request) async {
             expect(
               request.url.toString(),
@@ -93,7 +160,7 @@ void main() {
 
     test('Nightly never accepts stable, beta or unmarked builds', () async {
       final service = UpdateService(
-        nightly: true,
+        installedChannel: ReleaseChannel.nightly,
         client: _clientReturning(
           _manifestYaml(
             releases: [
@@ -117,6 +184,7 @@ void main() {
       'Stable ignores nightly entries even without a prerelease flag',
       () async {
         final service = UpdateService(
+          installedChannel: ReleaseChannel.stable,
           client: _clientReturning(
             _manifestYaml(
               releases: [
@@ -137,7 +205,10 @@ void main() {
     );
 
     test('A newer manifest version returns UpdateAvailable', () async {
-      final service = UpdateService(client: _clientReturning(_manifestYaml()));
+      final service = UpdateService(
+        installedChannel: ReleaseChannel.stable,
+        client: _clientReturning(_manifestYaml()),
+      );
       final result = await service.checkForUpdates(
         installedVersion: '1.0.0',
         installedBuildNumber: '628',
@@ -154,6 +225,7 @@ void main() {
         // charset); the http package would fall back to latin-1 and garble
         // the Chinese notes if bodyBytes were not decoded as UTF-8.
         final service = UpdateService(
+          installedChannel: ReleaseChannel.stable,
           client: _clientReturning(
             _manifestYaml(releases: [_releaseMap(notes: '新增自动更新功能')]),
           ),
@@ -172,6 +244,7 @@ void main() {
       'A higher build number for the same version returns UpdateAvailable',
       () async {
         final service = UpdateService(
+          installedChannel: ReleaseChannel.stable,
           client: _clientReturning(
             _manifestYaml(version: '1.0.0', buildNumber: '700'),
           ),
@@ -186,6 +259,7 @@ void main() {
 
     test('Matching version and build numbers return UpToDate', () async {
       final service = UpdateService(
+        installedChannel: ReleaseChannel.stable,
         client: _clientReturning(
           _manifestYaml(version: '1.0.0', buildNumber: '628'),
         ),
@@ -199,6 +273,7 @@ void main() {
 
     test('A newer installed version returns UpToDate', () async {
       final service = UpdateService(
+        installedChannel: ReleaseChannel.stable,
         client: _clientReturning(_manifestYaml(version: '1.0.0')),
       );
       final result = await service.checkForUpdates(
@@ -210,6 +285,7 @@ void main() {
 
     test('Prerelease manifests are excluded from update selection', () async {
       final service = UpdateService(
+        installedChannel: ReleaseChannel.stable,
         client: _clientReturning(_manifestYaml(isPrerelease: true)),
       );
       final result = await service.checkForUpdates(
@@ -225,6 +301,7 @@ void main() {
         // User runs the 1.1.3-alpha build itself; the manifest holds that
         // alpha and the older 1.1.2 stable — neither is an update.
         final service = UpdateService(
+          installedChannel: ReleaseChannel.stable,
           client: _clientReturning(
             _manifestYaml(
               releases: [
@@ -248,6 +325,7 @@ void main() {
 
     test('A stable manifest is eligible for updates', () async {
       final service = UpdateService(
+        installedChannel: ReleaseChannel.stable,
         client: _clientReturning(_manifestYaml(isPrerelease: false)),
       );
       final result = await service.checkForUpdates(
@@ -261,6 +339,7 @@ void main() {
       'Legacy manifests without isPrerelease are treated as stable',
       () async {
         final service = UpdateService(
+          installedChannel: ReleaseChannel.stable,
           client: _clientReturning(_manifestYaml()),
         );
         final result = await service.checkForUpdates(
@@ -293,6 +372,7 @@ void main() {
 
     test('Skips the release matching the current version and selects the next newer entry', () async {
       final service = UpdateService(
+        installedChannel: ReleaseChannel.stable,
         client: _clientReturning(
           _manifestYaml(
             releases: [
@@ -316,6 +396,7 @@ void main() {
         // A prerelease at the top of the manifest (the CI published an alpha
         // after a stable) must not shadow the stable release below it.
         final service = UpdateService(
+          installedChannel: ReleaseChannel.stable,
           client: _clientReturning(
             _manifestYaml(
               releases: [
@@ -342,6 +423,7 @@ void main() {
 
     test('A list containing only prereleases returns UpToDate', () async {
       final service = UpdateService(
+        installedChannel: ReleaseChannel.stable,
         client: _clientReturning(
           _manifestYaml(
             releases: [
@@ -483,6 +565,7 @@ void main() {
 
     test('A size mismatch throws UpdateException.verification and deletes the partial file', () async {
       final service = UpdateService(
+        installedChannel: ReleaseChannel.stable,
         client: MockClient((request) async => http.Response.bytes(bytes, 200)),
       );
       await expectLater(
@@ -538,6 +621,7 @@ void main() {
 
     test('Cancellation throws UpdateException.canceled and deletes the partial file', () async {
       final service = UpdateService(
+        installedChannel: ReleaseChannel.stable,
         client: MockClient((request) async => http.Response.bytes(bytes, 200)),
       );
       final token = UpdateCancelToken()..cancel();
@@ -619,6 +703,7 @@ void main() {
           'data/icudtl.dat': 'icu',
         });
         final service = UpdateService(
+          installedChannel: ReleaseChannel.stable,
           client: MockClient(
             (request) async => http.Response.bytes(zipBytes, 200),
           ),

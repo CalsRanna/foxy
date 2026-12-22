@@ -1,7 +1,8 @@
+import 'package:foxy_core/foxy_core.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 abstract final class FoxyBuild {
-  static const isNightly = String.fromEnvironment('FOXY_CHANNEL') == 'nightly';
+  static const isNightly = ReleaseChannel.installed == ReleaseChannel.nightly;
   static const _label = String.fromEnvironment('FOXY_NIGHTLY_LABEL');
 
   static String versionLabel(PackageInfo info) {

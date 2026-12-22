@@ -6,6 +6,7 @@ import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 
 import '../support/in_memory_integrity_issue_store.dart';
 
@@ -440,7 +441,7 @@ void main() {
     final db = _FakeDb(
       _allTables(),
       handler: (sql, params, db) {
-        if (sql.contains('NOT EXISTS (SELECT 1 FROM `foxy`.`dbc_item` d')) {
+        if (sql.contains('NOT EXISTS (SELECT 1 FROM `$_schema`.`dbc_item` d')) {
           return [
             {'entry': 49521},
             {'entry': 49522},
@@ -479,7 +480,7 @@ void main() {
     final db = _FakeDb(
       _allTables(),
       handler: (sql, params, db) {
-        if (sql.contains('FROM `foxy`.`dbc_item_extended_cost` d')) {
+        if (sql.contains('FROM `$_schema`.`dbc_item_extended_cost` d')) {
           return [
             {'entry': 7, 'item': 1205, 'ExtendedCost': 99},
           ];
@@ -548,7 +549,7 @@ void main() {
       expect(
         spellCall.sql,
         contains(
-          'NOT EXISTS (SELECT 1 FROM `foxy`.`dbc_spell` d '
+          'NOT EXISTS (SELECT 1 FROM `$_schema`.`dbc_spell` d '
           'WHERE d.`ID` = ABS(t.`spell_trigger`))',
         ),
       );
@@ -566,7 +567,7 @@ void main() {
       expect(
         factionCall.sql,
         contains(
-          'NOT EXISTS (SELECT 1 FROM `foxy`.`dbc_faction_template` d '
+          'NOT EXISTS (SELECT 1 FROM `$_schema`.`dbc_faction_template` d '
           'WHERE d.`ID` = t.`faction`)',
         ),
       );
@@ -787,6 +788,8 @@ void main() {
   );
 }
 
+const _schema = Database.foxySchema;
+
 Map<String, List<String>> _allTables() => {
   'creature_loot_template': const [
     'Entry',
@@ -971,7 +974,7 @@ final class _FakeDb {
       return [
         for (final name in names)
           if (tables.containsKey(name))
-            {'s': name.startsWith('dbc_') ? 'foxy' : 'world', 't': name},
+            {'s': name.startsWith('dbc_') ? _schema : 'world', 't': name},
       ];
     }
     if (sql.contains('FROM information_schema.columns')) {
@@ -980,7 +983,7 @@ final class _FakeDb {
         for (final name in names)
           for (final column in tables[name] ?? const <String>[])
             {
-              's': name.startsWith('dbc_') ? 'foxy' : 'world',
+              's': name.startsWith('dbc_') ? _schema : 'world',
               't': name,
               'c': column,
             },

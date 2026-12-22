@@ -26,7 +26,6 @@ import 'package:foxy/feature/shell/page/setting/setting_theme_controls.dart';
 import 'package:foxy/feature/shell/use_case/global_entity_search_use_case.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
-import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy/shared/platform/system_font.dart';
 import 'package:foxy/shared/platform/system_font_service.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
@@ -73,6 +72,7 @@ class _SettingPageState extends State<SettingPage> {
   bool _savingLocale = false;
   bool _savingThemeMode = false;
   bool _savingThemePreset = false;
+  bool _savingUpdateChannel = false;
   List<SystemFont> _systemFonts = const [];
   final agentProviderState = GetIt.instance.get<AgentProviderStateViewModel>();
   final setupViewModel = GetIt.instance.get<SetupStatusViewModel>();
@@ -474,11 +474,35 @@ class _SettingPageState extends State<SettingPage> {
               description: version == null ? '应用更新' : '当前版本 $version',
               trailing: ShadButton.outline(
                 size: ShadButtonSize.sm,
+                enabled:
+                    !_savingUpdateChannel && !updateViewModel.checking.value,
                 onPressed: _showUpdateDialog,
                 child: Text(SettingEntry.appUpdates.actionLabel),
               ),
             );
           },
+        ),
+        SignalBuilder(
+          builder: (_) => SettingItem(
+            title: SettingEntry.updateChannel.title,
+            description: '选择后立即检查，下载并重启后生效。两个渠道的 DBC、收藏和活动日志独立保存，世界库仍共享。',
+            trailing: FoxySegmentedControl<ReleaseChannel>(
+              value: stateViewModel.updateChannel.value,
+              enabled:
+                  !_savingUpdateChannel &&
+                  !updateViewModel.checking.value &&
+                  updateViewModel.downloadProgress.value == null &&
+                  !updateViewModel.restarting.value,
+              options: const [
+                FoxySegmentedOption(value: ReleaseChannel.stable, label: '正式版'),
+                FoxySegmentedOption(
+                  value: ReleaseChannel.nightly,
+                  label: 'Nightly',
+                ),
+              ],
+              onChanged: _setUpdateChannel,
+            ),
+          ),
         ),
         SignalBuilder(
           builder: (_) => SettingItem(
@@ -610,7 +634,7 @@ class _SettingPageState extends State<SettingPage> {
   Future<void> _openChangelog() {
     return _openExternalUrl(
       Uri.parse(
-        FoxyBuild.isNightly
+        stateViewModel.updateChannel.value == ReleaseChannel.nightly
             ? 'https://github.com/CalsRanna/foxy/releases/tag/nightly'
             : 'https://github.com/CalsRanna/foxy/releases',
       ),
@@ -739,6 +763,39 @@ class _SettingPageState extends State<SettingPage> {
     } finally {
       if (mounted) setState(() => _savingThemePreset = false);
     }
+  }
+
+  Future<void> _setUpdateChannel(ReleaseChannel channel) async {
+    if (_savingUpdateChannel || channel == stateViewModel.updateChannel.value) {
+      return;
+    }
+    if (channel == ReleaseChannel.nightly &&
+        ReleaseChannel.installed != channel) {
+      final confirmed = await DialogUtil.instance.confirm(
+        context: context,
+        title: '检查 Nightly 测试版？',
+        description:
+            'Nightly 可能不稳定。首次连接会初始化独立的 foxy_nightly 数据库，需重新导入 DBC。'
+            '对同一世界库的编辑会影响正式版，请先备份数据。',
+        confirmText: '检查 Nightly',
+      );
+      if (!confirmed || !mounted) return;
+    }
+    setState(() => _savingUpdateChannel = true);
+    try {
+      await GetIt.instance.get<ConfigUtil>().update({
+        FoxyStateViewModel.updateChannelConfigKey: channel.name,
+      });
+      stateViewModel.updateChannel.value = channel;
+    } catch (error) {
+      if (mounted) {
+        DialogUtil.instance.error('保存更新渠道失败：${FoxyExceptions.message(error)}');
+      }
+      return;
+    } finally {
+      if (mounted) setState(() => _savingUpdateChannel = false);
+    }
+    if (mounted) _showUpdateDialog();
   }
 
   Future<void> _showAgentProviderDialog() async {

@@ -20,9 +20,14 @@ void main() {
   });
 
   test(
-    'The first missing-table reminder records the full missing set',
+    'The first reminder ignores tables already reported by the other channel',
     () async {
-      final config = _FakeConfigUtil();
+      const otherKey = ReleaseChannel.installed == ReleaseChannel.stable
+          ? 'nightly_dbc_missing_notified'
+          : 'dbc_missing_notified';
+      final config = _FakeConfigUtil({
+        otherKey: ['dbc_skill_tiers'],
+      });
       final useCase = CheckDbcReminderUseCase(
         checkTables: () async => [
           _ready('dbc_spell'),
@@ -47,6 +52,7 @@ void main() {
         'dbc_skill_line_ability',
         'dbc_skill_tiers',
       ]);
+      expect(config.data[otherKey], ['dbc_skill_tiers']);
     },
   );
 

@@ -50,17 +50,15 @@ Future<void> runDbcExportWorker(DbcExportWorkerArgs args) async {
       return;
     }
 
-    laconic = Laconic(
-      MysqlDriver(
-        MysqlConfig(
-          host: host,
-          port: port,
-          database: database,
-          username: username,
-          password: password,
-          useSsl: useSsl,
-          allowPublicKeyRetrieval: !useSsl,
-        ),
+    laconic = Database.open(
+      MysqlConfig(
+        host: host,
+        port: port,
+        database: database,
+        username: username,
+        password: password,
+        useSsl: useSsl,
+        allowPublicKeyRetrieval: !useSsl,
       ),
     );
 
@@ -221,7 +219,7 @@ abstract final class DbcExportWorker {
   ) async {
     final rows = await laconic.select(
       "select column_name from information_schema.columns "
-      "where table_schema = 'foxy' and table_name = '$tableName' "
+      "where table_schema = '${Database.foxySchema}' and table_name = '$tableName' "
       "and column_name = '${DbcRowOrder.column}'",
     );
     return rows.isNotEmpty;

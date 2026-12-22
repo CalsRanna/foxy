@@ -28,12 +28,17 @@ import 'package:foxy/feature/shell/page/setting/setting_page.dart';
 import 'package:foxy/feature/shell/page/setting/setting_section_card.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
+import 'package:foxy/shared/platform/update_service.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/asset.dart';
 import 'package:get_it/get_it.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Regression tests for the setting page's DBC/MPQ busy buttons.
 ///
@@ -428,6 +433,84 @@ void main() {
       expect(cfg.data['auto_check_update'], isFalse);
       expect(stateVm.autoUpdateCheckEnabled.value, isFalse);
       expect(tester.widget<ShadSwitch>(autoToggle).value, isFalse);
+    },
+  );
+
+  testWidgets(
+    'Switching checks the target without changing the running schema',
+    (tester) async {
+      const toNightly = ReleaseChannel.installed == ReleaseChannel.stable;
+      const target = toNightly ? ReleaseChannel.nightly : ReleaseChannel.stable;
+      const label = toNightly ? 'Nightly' : '正式版';
+      SharedPreferences.setMockInitialValues({});
+      PackageInfo.setMockInitialValues(
+        appName: 'Foxy',
+        packageName: 'foxy',
+        version: '1.5.1',
+        buildNumber: '1133',
+        buildSignature: '',
+      );
+      final requests = <Uri>[];
+      final client = MockClient((request) async {
+        requests.add(request.url);
+        return http.Response('''
+appId: com.calsranna.foxy
+releases:
+  - version: "1.5.1"
+    buildNumber: "2"
+    channel: ${target.name}
+    isPrerelease: $toNightly
+    zipUrl: https://example.com/${target.name}.zip
+    sizeBytes: 42
+    sha256: abc
+    notes: Test
+''', 200);
+      });
+      await GetIt.instance.unregister<UpdateViewModel>();
+      GetIt.instance.registerSingleton(
+        UpdateViewModel(
+          service: UpdateService(client: client),
+          updateChannel: () => stateVm.updateChannel.value,
+        ),
+      );
+      await tester.pumpWidget(
+        ShadApp(
+          navigatorKey: FoxyRouter.router.navigatorKey,
+          home: const Scaffold(
+            body: SettingPage(initialSection: SettingSection.about),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(stateVm.updateChannel.value, ReleaseChannel.installed);
+      if (toNightly) {
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('取消'));
+        await tester.pumpAndSettle();
+        expect(cfg.data['update_channel'], isNull);
+        expect(requests, isEmpty);
+      }
+
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+      if (toNightly) {
+        await tester.tap(find.text('检查 Nightly'));
+        await tester.pumpAndSettle();
+      }
+      expect(
+        requests.single.path,
+        endsWith(
+          toNightly ? '/nightly/nightly.yaml' : '/latest/download/latest.yaml',
+        ),
+      );
+      expect(find.text('切换至 $label'), findsOneWidget);
+      expect(find.text('下载并切换'), findsOneWidget);
+      expect(cfg.data['update_channel'], target.name);
+      final reloaded = FoxyStateViewModel();
+      await reloaded.loadPreferences(cfg);
+      expect(reloaded.updateChannel.value, target);
+      expect(Database.foxySchema, toNightly ? 'foxy' : 'foxy_nightly');
     },
   );
 

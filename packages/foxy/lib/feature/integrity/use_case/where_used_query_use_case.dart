@@ -21,7 +21,7 @@ final class WhereUsedQueryUseCase {
   /// Maximum number of source tables queried concurrently.
   static const defaultConcurrency = 5;
 
-  static const _foxySchema = 'foxy';
+  static const _foxySchema = Database.foxySchema;
 
   static final _safeIdentifier = RegExp(r'^[A-Za-z0-9_]+$');
 
@@ -244,7 +244,7 @@ final class WhereUsedQueryUseCase {
       }
 
       final normalizedTable = schema == _foxySchema
-          ? '$_foxySchema.${tableName.toLowerCase()}'
+          ? 'foxy.${tableName.toLowerCase()}'
           : ReferenceGraph.normalizeTableName(tableName);
       result.putIfAbsent(normalizedTable, () => {})[columnName.toLowerCase()] =
           columnName;

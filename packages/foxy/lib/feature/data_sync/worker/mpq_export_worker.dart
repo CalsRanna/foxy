@@ -47,17 +47,15 @@ Future<void> runMpqExportWorker(MpqExportWorkerArgs args) async {
       return;
     }
 
-    laconic = Laconic(
-      MysqlDriver(
-        MysqlConfig(
-          host: host,
-          port: port,
-          database: database,
-          username: username,
-          password: password,
-          useSsl: useSsl,
-          allowPublicKeyRetrieval: !useSsl,
-        ),
+    laconic = Database.open(
+      MysqlConfig(
+        host: host,
+        port: port,
+        database: database,
+        username: username,
+        password: password,
+        useSsl: useSsl,
+        allowPublicKeyRetrieval: !useSsl,
       ),
     );
 

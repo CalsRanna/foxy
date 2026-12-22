@@ -4,7 +4,7 @@ Foxy 是面向 AzerothCore（WoW 3.3.5）的桌面数据库编辑器，支持编
 
 Windows 便携版下载 · [正式版](https://github.com/CalsRanna/foxy/releases/latest) · [Nightly 每日测试版](https://github.com/CalsRanna/foxy/releases/tag/nightly)
 
-**试用 Nightly 前请备份数据。** 将 ZIP 解压到独立目录，建议连接单独的 MySQL 测试实例。Foxy 连接时会自动迁移同一实例上的 `foxy` 数据库，换目录或切回正式版不会撤销迁移。
+**试用 Nightly 前请备份数据。** 正式版使用 `foxy`，Nightly 使用 `foxy_nightly`，首次使用 Nightly 需重新导入 DBC。连接同一套 AzerothCore 时，世界库、角色库和认证库仍然共享。切回正式版不会撤销对世界库的编辑。需要完全隔离时，请使用单独的测试实例。
 
 ## 功能特性
 
@@ -109,7 +109,7 @@ packages/foxy/lib/
 
 - Flutter 3.47.x stable 与 Dart SDK `^3.13.0`。CI 使用 Flutter 3.47.8。
 - macOS 端构建需 macOS 12.0+(Flutter 3.47 与 file_selector_macos 0.9.5+2 起要求)与 Xcode,原生插件统一使用 Swift Package Manager,无需安装 CocoaPods
-- MySQL 5.7+ / 8.x(建议 utf8mb4;应用会自建 `foxy` 元数据库)
+- MySQL 5.7+ / 8.x（建议 utf8mb4，账号需有权限创建和迁移对应渠道的 Foxy 元数据库）
 
 ### Docker 准备本地数据库与 DBC
 
@@ -178,6 +178,12 @@ client_setup_skipped: true
 
 在「设置 → 游戏环境」选择服务端根目录时，Foxy 会定位 DBC 子目录并保存 `server_dir` 和 `dbc_dir`。选择客户端根目录 `client_dir` 后，Foxy 会识别 MPQ 目录并保存到 `mpq_dir`。一键导出、DBC 导入导出、MPQ 导出和图标提取均位于「数据工具」。
 
+### 切换更新渠道
+
+Windows 版可在「设置 → 关于 Foxy → 更新渠道」选择正式版或 Nightly。选择 Nightly 时需确认风险。保存后立即检查目标渠道，点击「下载并切换」并重启后生效。即使最新正式版的版本号低于当前 Nightly，也可以切回。选择「稍后再说」会保留更新偏好，之后可手动检查。
+
+`config.yaml` 中的 `update_channel` 可设为 `stable` 或 `nightly`，未设置时跟随当前运行版本。此选项只决定检查哪个渠道。运行中的程序始终使用自身渠道的元数据库，两边分别建库和迁移，不互相复制 DBC、收藏、活动日志和完整性检查记录。切回原渠道会重新使用该渠道已有的数据。
+
 ### 使用博学者
 
 1. 在「设置 → 编辑偏好 → AI 模型」填写兼容 Responses 协议的服务商 Base URL、模型名称和 API Key。Foxy 会向 `{Base URL}/responses` 发送请求。本地服务允许匿名访问时，API Key 可留空。
@@ -206,7 +212,7 @@ client_setup_skipped: true
 
 - **跨模块契约测试**（`test/contract/`）：覆盖 `codegen`（生成产物序列化/主键/刷新）、`database_editing`（复合主键与编辑查询语义）、`editor`、`game_data`（实体/仓储/DBC 映射对游戏定义的使用）与 `identity`（活动日志 ID、locale 草稿、路由面包屑），纯内存运行。
 - **分区测试**（`test/app/`、`test/shared/`、`test/feature/`、`test/tool/`）：与 `lib/` 分区目录及更新器工具一一对应，覆盖主题与目录、表单与选择器、博学者、DBC/MPQ 同步、活动日志及各业务域页面与流程。
-- **集成测试**（`test/integration/`，标签 `integration`）。使用真实 MySQL 验证建库与迁移、仓储读写、DBC 导入导出往返，以及博学者的统计与引用展开。默认跳过。本地可先运行 `docker run -d --rm -p 127.0.0.1:3307:3306 -e MYSQL_ROOT_PASSWORD=foxy mysql:8.0` 创建一次性实例，待 MySQL 就绪后执行 `flutter test --tags integration --run-skipped -j 1`。重建 `foxy` 库和替换 `foxy.dbc_*` 表的用例分别通过 `FOXY_TEST_MYSQL_ALLOW_DROP=1`、`FOXY_TEST_MYSQL_ALLOW_DBC_WRITE=1` 在一次性实例上启用。
+- **集成测试**（`test/integration/`，标签 `integration`）。使用真实 MySQL 验证建库与迁移、仓储读写、DBC 导入导出往返，以及博学者的统计与引用展开。默认跳过。本地可先运行 `docker run -d --rm -p 127.0.0.1:3307:3306 -e MYSQL_ROOT_PASSWORD=foxy mysql:8.0` 创建一次性实例，待 MySQL 就绪后执行 `flutter test test/integration --tags integration --run-skipped -j 1`。追加 `--dart-define=FOXY_CHANNEL=nightly` 可验证 Nightly。重建当前渠道元数据库和替换其中 `dbc_*` 表的用例分别通过 `FOXY_TEST_MYSQL_ALLOW_DROP=1`、`FOXY_TEST_MYSQL_ALLOW_DBC_WRITE=1` 在一次性实例上启用。
 - **运行时底座测试**（`packages/foxy_core/test/`）：在该包目录运行 `dart test`，覆盖配置解析、数据库连接与事务、迁移运行器、异常映射、表单解析与日志工具。
 - **助手核心测试**（`packages/foxy_agent/test/`）。在包目录运行 `dart analyze` 和 `dart test`，覆盖 Responses 流式协议、工具调用、统计和引用展开。应用侧的会话存储、只读查询适配和交互测试位于 `packages/foxy/test/feature/agent/`。
 - **生成器测试**(`packages/foxy_generator/test/`):`dart test` 纯 Dart 运行。
@@ -226,7 +232,7 @@ client_setup_skipped: true
 
 `.github/workflows/ci.yml` 在推送到 `main` 或发起指向 `main` 的 PR 时运行。Windows 作业对整个工作区运行格式检查与 `dart analyze`，对应用、组件、底座、助手核心和游戏包运行测试，并以 `dart test -j 1` 执行生成器和 lint 测试。Linux 作业在 MySQL 8 容器上运行数据库集成测试。
 
-正式版从 `releases/latest/download/latest.yaml` 检查更新。两个渠道进入工作台时各自自动检查，检查成功后至少间隔 24 小时。也可在「设置 → 关于 Foxy」手动检查更新，或直接跳转 GitHub Releases 查看更新日志。
+正式版从 `releases/latest/download/latest.yaml` 检查更新，依次比较版本号和构建号。启用自动检查后，进入工作台时只检查所选渠道。每个渠道检查成功后 24 小时内跳过自动检查。也可在「设置 → 关于 Foxy」手动检查更新，或直接跳转 GitHub Releases 查看更新日志。
 
 新版更新器会保留 `config.yaml`、`data/azerothcore/`、`data/session/`、`data/icon/`、`data/cover/`、`data/error.log` 和旧 `session/`。从会话仍存放在运行目录 `session/` 的旧版升级时，请先退出 Foxy 并备份该目录，再将新版 ZIP 覆盖解压到原目录。如果 `data/session/` 尚未创建，新版首次打开助手时会迁移旧目录。
 
@@ -234,7 +240,7 @@ client_setup_skipped: true
 
 [`nightly.yml`](.github/workflows/nightly.yml) 计划于北京时间每天 03:17 运行，也可在 GitHub Actions 的 **Nightly Windows → Run workflow** 选择 `main` 手动触发。只构建当前 `main` 上通过推送 CI 且尚未发布为 Nightly 的最新提交。首次发布从最近正式版起收集提交说明，后续从上一次 Nightly 起收集，无需修改版本文件或更新日志。
 
-工作流更新固定的 `nightly` 预发布，保留最近三个 Windows ZIP 供手动回退。下载页的「下载本次 Windows 构建」指向最新 ZIP。Nightly 仅从 `releases/download/nightly/nightly.yaml` 检查更新，按工作流运行编号比较新旧。两个渠道不会自动互换。反馈问题时请附上「关于 Foxy」中的日期、短提交 SHA 和构建号。
+工作流更新固定的 `nightly` 预发布，保留最近三个 Windows ZIP 供手动回退。下载页的「下载本次 Windows 构建」指向最新 ZIP。选择 Nightly 后从 `releases/download/nightly/nightly.yaml` 检查更新，同渠道按工作流运行编号比较新旧。反馈问题时请附上「关于 Foxy」中的日期、短提交 SHA 和构建号。
 
 ## 文档
 

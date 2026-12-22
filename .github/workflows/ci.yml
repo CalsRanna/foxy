@@ -120,7 +120,7 @@ jobs:
       # FOXY_TEST_MYSQL_ALLOW_DROP / ALLOW_DBC_WRITE enable the destructive
       # tests (fresh-database rebuild, DBC import into foxy.dbc_*) — safe here
       # because the container is disposable. `-j 1` keeps suites serialized:
-      # they share the single `foxy` schema name that MigrationRunner hardcodes.
+      # the suites share world fixtures and one metadata schema per build.
       - name: Test (real MySQL)
         working-directory: packages/foxy
         env:
@@ -130,4 +130,6 @@ jobs:
           FOXY_TEST_MYSQL_PASSWORD: foxy
           FOXY_TEST_MYSQL_ALLOW_DROP: "1"
           FOXY_TEST_MYSQL_ALLOW_DBC_WRITE: "1"
-        run: flutter test --tags integration --run-skipped -j 1
+        run: |
+          flutter test --tags integration --run-skipped -j 1
+          flutter test test/integration --tags integration --run-skipped -j 1 --dart-define=FOXY_CHANNEL=nightly

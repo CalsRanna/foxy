@@ -14,14 +14,12 @@ const integrationWorldSchema = 'foxy_it_world';
 
 /// Whether the DBC import suite may write into the real `foxy.dbc_*` tables.
 ///
-/// The importer only targets the fixed `foxy.<table>` names (never a test
-/// schema), and a DBC import replaces the whole table — so on a machine whose
-/// `foxy` schema already holds DBC mirror data this would overwrite it. Opt-in
-/// only; CI sets it because the container is disposable.
+/// DBC imports replace tables in the build's metadata database (`foxy`
+/// or `foxy_nightly`). Opt-in only; CI uses a disposable container.
 bool get allowDbcImportWrite =>
     Platform.environment['FOXY_TEST_MYSQL_ALLOW_DBC_WRITE'] == '1';
 
-/// Whether the destructive `drop database foxy` test may run.
+/// Whether the destructive metadata database reset test may run.
 ///
 /// Opt-in only: pointing the suite at a machine that already owns a `foxy`
 /// schema must never wipe it.
@@ -61,8 +59,7 @@ Future<void> connectIntegrationWorldDatabase(
 /// The suite only ever talks to a throwaway MySQL instance. The default port
 /// is 3307 on purpose: 3306 is where a developer's real AzerothCore/`foxy`
 /// database usually listens, and these tests create — plus, with
-/// [allowDropFoxyDatabase], drop — the `foxy` schema name that
-/// `MigrationRunner` hardcodes (`create database if not exists foxy`).
+/// [allowDropFoxyDatabase], drop — the build's metadata database.
 ///
 /// Local run:
 /// ```

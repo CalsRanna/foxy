@@ -31,6 +31,7 @@ export 'package:foxy_core/src/locale/apply_database_locale_changes_use_case.dart
 export 'package:foxy_core/src/locale/database_locale_changes.dart';
 export 'package:foxy_core/src/locale/foxy_locale_editor_delegate.dart';
 export 'package:foxy_core/src/logging/logger_util.dart';
+export 'package:foxy_core/src/release_channel.dart';
 export 'package:foxy_core/src/semantics/integer_field_semantics.dart';
 export 'package:foxy_core/src/workflow/bootstrap_port.dart';
 export 'package:foxy_core/src/workflow/workflow_status.dart';

@@ -98,7 +98,7 @@ void main() {
     exportedPath = p.join(exportDirectory.path, definition.fileName);
     await connectIntegrationDatabase();
     await Database.instance.laconic.statement(
-      'create database if not exists foxy '
+      'create database if not exists ${Database.foxySchema} '
       'character set utf8mb4 collate utf8mb4_unicode_ci',
     );
   });

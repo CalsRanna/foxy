@@ -54,7 +54,7 @@ jobs:
           @(
             "## Foxy Nightly · $date · $short (#$env:GITHUB_RUN_NUMBER)"
             ''
-            '每日测试版。请解压到独立目录，使用测试用 MySQL 实例并在连接前备份数据。切回正式版不会撤销数据库迁移。'
+            '每日测试版。Nightly 使用独立的 `foxy_nightly` 库，首次使用需重新导入 DBC。两个渠道仍共享所连接的世界库，切回正式版不会撤销编辑。请先备份数据，建议使用测试实例。'
             ''
             "[下载本次 Windows 构建](https://github.com/$env:GITHUB_REPOSITORY/releases/download/nightly/$zip)"
             ''

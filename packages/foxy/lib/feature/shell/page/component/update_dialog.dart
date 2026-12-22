@@ -12,6 +12,7 @@ import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy/shared/ui/common/foxy_markdown.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -153,19 +154,31 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
         }
 
         if (update != null) {
+          final switching = update.channel != ReleaseChannel.installed.name;
+          final nightly = update.channel == ReleaseChannel.nightly.name;
+          final target = nightly ? 'Nightly' : '正式版';
+          final notice = nightly
+              ? '重启后使用 foxy_nightly 库，首次使用需重新导入 DBC。'
+              : '重启后使用 foxy 库，部分测试功能可能不可用。';
           return FoxyDialog(
             size: DialogSize.large,
-            title: '发现新版本 ${update.displayVersion}',
-            description:
-                '当前版本 ${_currentVersion.value ?? '未知'} → '
-                '新版本 ${update.version}（${update.buildNumber}）',
+            title: switching ? '切换至 $target' : '发现新版本 ${update.displayVersion}',
+            description: switching
+                ? '当前版本 ${_currentVersion.value ?? '未知'} → $target ${update.version}（${update.buildNumber}）\n'
+                      '$notice'
+                      '对共享世界库的改动会保留。'
+                : '当前版本 ${_currentVersion.value ?? '未知'} → '
+                      '新版本 ${update.version}（${update.buildNumber}）',
             scrollable: false,
             actions: [
               ShadButton.outline(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('稍后再说'),
               ),
-              ShadButton(onPressed: _download, child: const Text('下载并更新')),
+              ShadButton(
+                onPressed: _download,
+                child: Text(switching ? '下载并切换' : '下载并更新'),
+              ),
             ],
             child: _ReleaseNotes(notes: update.notes),
           );

@@ -1,3 +1,4 @@
+import 'package:foxy_core/src/database/database.dart';
 import 'package:foxy_core/src/database/migration_runner.dart';
 import 'package:foxy_core/src/dbc/dbc_definitions.dart';
 import 'package:foxy_core/src/dbc/dbc_row_order.dart';
@@ -19,14 +20,14 @@ class Migration202608090002 implements Migration {
     for (final definition in DbcDefinitions.all) {
       final tableCount = await laconic
           .table('information_schema.tables')
-          .where('table_schema', 'foxy')
+          .where('table_schema', Database.foxySchema)
           .where('table_name', definition.tableName)
           .count();
       if (tableCount == 0) continue; // skip DBC tables never imported
 
       final columnCount = await laconic
           .table('information_schema.columns')
-          .where('table_schema', 'foxy')
+          .where('table_schema', Database.foxySchema)
           .where('table_name', definition.tableName)
           .where('column_name', DbcRowOrder.column)
           .count();

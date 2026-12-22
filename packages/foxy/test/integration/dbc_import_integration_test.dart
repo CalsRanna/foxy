@@ -72,7 +72,7 @@ void main() {
     final rows = await Database.instance.laconic
         .table('information_schema.tables')
         .select(['table_name'])
-        .where('table_schema', 'foxy')
+        .where('table_schema', Database.foxySchema)
         .get();
     return rows.map((row) => row.toMap()['TABLE_NAME'] as String).toList();
   }
@@ -99,7 +99,7 @@ void main() {
     // The importer targets `foxy.<table>`; make sure the schema exists without
     // depending on the migration suite having run first.
     await Database.instance.laconic.statement(
-      'create database if not exists foxy '
+      'create database if not exists ${Database.foxySchema} '
       'character set utf8mb4 collate utf8mb4_unicode_ci',
     );
   });

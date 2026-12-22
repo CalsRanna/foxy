@@ -15,7 +15,6 @@ import 'dart:io';
 
 import 'package:archive/archive_io.dart';
 import 'package:crypto/crypto.dart';
-import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy/shared/platform/update_swapper.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:http/http.dart' as http;
@@ -143,29 +142,32 @@ class UpdateService {
 
   final http.Client _client;
 
-  final Uri _manifestUrl;
-  final bool _nightly;
+  final String? _manifestUrl;
+  final ReleaseChannel _installedChannel;
 
   UpdateService({
     http.Client? client,
-    String? manifestUrl,
-    bool nightly = FoxyBuild.isNightly,
-  }) : _client = client ?? http.Client(),
-       _nightly = nightly,
-       _manifestUrl = Uri.parse(
-         manifestUrl ?? (nightly ? _nightlyManifestUrl : defaultManifestUrl),
-       );
+    this._manifestUrl,
+    this._installedChannel = ReleaseChannel.installed,
+  }) : _client = client ?? http.Client();
 
   /// Checks for a new version.
   ///
   /// [installedVersion] / [installedBuildNumber] are injectable for tests
   /// and default to `package_info_plus`. Failures throw [UpdateException].
   Future<UpdateCheckResult> checkForUpdates({
+    ReleaseChannel? targetChannel,
     String? installedVersion,
     String? installedBuildNumber,
   }) async {
     try {
-      final response = await _client.get(_manifestUrl).timeout(_requestTimeout);
+      final target = targetChannel ?? _installedChannel;
+      final nightly = target == ReleaseChannel.nightly;
+      final url =
+          _manifestUrl ?? (nightly ? _nightlyManifestUrl : defaultManifestUrl);
+      final response = await _client
+          .get(Uri.parse(url))
+          .timeout(_requestTimeout);
       if (response.statusCode != 200) {
         throw UpdateException(
           UpdateErrorKind.network,
@@ -176,7 +178,22 @@ class UpdateService {
       // latin-1 when the Content-Type header carries no charset (GitHub
       // serves release assets as application/octet-stream), which garbles
       // the Chinese notes.
-      final updates = _parseManifest(utf8.decode(response.bodyBytes));
+      final updates = _parseManifest(utf8.decode(response.bodyBytes)).where(
+        (update) =>
+            update.channel == target.name && update.isPrerelease == nightly,
+      );
+
+      // Manifests are newest-first. A channel switch can be a downgrade;
+      // build numbers are only comparable within a channel.
+      if (target != _installedChannel) {
+        if (updates.isEmpty) {
+          throw const UpdateException(
+            UpdateErrorKind.invalidManifest,
+            'Update manifest has no release for the requested channel',
+          );
+        }
+        return UpdateAvailable(updates.first);
+      }
 
       String currentVersion;
       String currentBuild;
@@ -192,16 +209,13 @@ class UpdateService {
       // Only the nightly workflow's run numbers are comparable across
       // changes to the base version.
       for (final update in updates) {
-        if (_nightly) {
-          if (update.channel != 'nightly' || !update.isPrerelease) continue;
+        if (nightly) {
           final current = int.tryParse(currentBuild);
           final latest = int.tryParse(update.buildNumber);
           if (latest != null && current != null && latest > current) {
             return UpdateAvailable(update);
           }
-        } else if (update.channel == 'stable' &&
-            !update.isPrerelease &&
-            _isNewer(update, currentVersion, currentBuild)) {
+        } else if (_isNewer(update, currentVersion, currentBuild)) {
           return UpdateAvailable(update);
         }
       }
@@ -245,7 +259,7 @@ class UpdateService {
     final file = File(
       p.join(
         Directory.systemTemp.path,
-        'foxy_update_${_nightly ? 'nightly_' : ''}${update.version}.zip',
+        'foxy_update_${_installedChannel == ReleaseChannel.nightly ? 'nightly_' : ''}${update.version}.zip',
       ),
     );
     IOSink? sink;

@@ -20,6 +20,17 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
+  final sameChannelUpdate = UpdateManifestInfo(
+    channel: ReleaseChannel.installed.name,
+    isPrerelease: ReleaseChannel.installed == ReleaseChannel.nightly,
+    version: '1.1.0',
+    buildNumber: '630',
+    zipUrl: Uri.parse('https://example.com/foxy.zip'),
+    sizeBytes: 42,
+    sha256: 'a',
+    notes: '更新说明',
+  );
+
   Widget wrap(Widget child) {
     return ShadApp(
       navigatorKey: FoxyRouter.router.navigatorKey,
@@ -44,16 +55,12 @@ void main() {
     expect(find.widgetWithText(ShadButton, '确定'), findsOneWidget);
 
     vm.upToDate.value = false;
-    vm.availableUpdate.value = UpdateManifestInfo(
-      version: '1.1.0',
-      buildNumber: '630',
-      zipUrl: Uri.parse('https://example.com/foxy.zip'),
-      sizeBytes: 42,
-      sha256: 'a',
-      notes: '更新说明',
-    );
+    vm.availableUpdate.value = sameChannelUpdate;
     await tester.pump();
-    expect(find.text('发现新版本 1.1.0'), findsOneWidget);
+    expect(
+      find.text('发现新版本 ${sameChannelUpdate.displayVersion}'),
+      findsOneWidget,
+    );
     expect(find.widgetWithText(ShadButton, '下载并更新'), findsOneWidget);
 
     vm.downloadProgress.value = 0.5;
@@ -220,14 +227,7 @@ void main() {
     final service = _PendingDownloadService();
     final vm = UpdateViewModel(service: service);
     vm.currentVersion.value = '1.0.0+628';
-    vm.availableUpdate.value = UpdateManifestInfo(
-      version: '1.1.0',
-      buildNumber: '630',
-      zipUrl: Uri.parse('https://example.com/foxy.zip'),
-      sizeBytes: 42,
-      sha256: 'a',
-      notes: '更新说明',
-    );
+    vm.availableUpdate.value = sameChannelUpdate;
 
     await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
     final download = find.widgetWithText(ShadButton, '下载并更新');
@@ -239,7 +239,10 @@ void main() {
     service.finish.complete();
     await tester.pumpAndSettle();
 
-    expect(find.text('发现新版本 1.1.0'), findsOneWidget);
+    expect(
+      find.text('发现新版本 ${sameChannelUpdate.displayVersion}'),
+      findsOneWidget,
+    );
     expect(download.hitTestable(), findsOneWidget);
   });
 }

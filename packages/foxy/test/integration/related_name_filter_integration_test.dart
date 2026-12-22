@@ -31,7 +31,7 @@ import 'integration_mysql.dart';
 void main() {
   setUpAll(() async {
     await connectIntegrationWorldDatabase([
-      'create database if not exists foxy',
+      'create database if not exists ${Database.foxySchema}',
       // Temporary DBC tables shadow the fixed schema only on this connection.
       'create temporary table foxy.dbc_map (ID int primary key, MapName_lang_zhCN text, MapName_lang_enUS text)',
       "insert into foxy.dbc_map values (0, '东部王国', 'Eastern Kingdoms'), (1, '', 'Kalimdor')",

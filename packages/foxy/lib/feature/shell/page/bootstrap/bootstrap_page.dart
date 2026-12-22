@@ -234,8 +234,8 @@ class _BootstrapPageState extends State<BootstrapPage> {
       await DialogUtil.instance.alert(
         title: '欢迎使用 Foxy Nightly',
         message:
-            '这是每日测试版。连接时会自动迁移 foxy 数据库，切回正式版不会撤销迁移。'
-            '建议使用独立的 MySQL 测试实例，并在连接前备份数据。',
+            'Nightly 使用独立的 foxy_nightly 数据库。首次使用需重新导入 DBC，收藏和活动日志与正式版分开保存。'
+            '两个版本仍可编辑同一世界库，建议使用测试环境并提前备份。',
       );
       await preferences.setNightlyNoticeSeen();
     } finally {

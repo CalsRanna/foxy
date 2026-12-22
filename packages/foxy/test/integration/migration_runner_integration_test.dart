@@ -13,8 +13,7 @@ import 'integration_mysql.dart';
 /// Every migration only touches `foxy.*` or `information_schema`, so an empty
 /// MySQL is enough — no AzerothCore `world` schema is required.
 ///
-/// Keep this directory serialized (a single file today, otherwise `-j 1`):
-/// all suites share the single hardcoded `foxy` schema.
+/// Run with `-j 1` because suites for the same build share one schema.
 void main() {
   // Only `containsAll` is asserted on purpose: appending a migration must not
   // break this suite, but a migration that silently stops being applied must.
@@ -43,13 +42,44 @@ void main() {
 
   tearDownAll(() => Database.instance.close());
 
+  test('The running build owns its schema and preserves logical names in data', () async {
+    const nightly = String.fromEnvironment('FOXY_CHANNEL') == 'nightly';
+    const schema = nightly ? 'foxy_nightly' : 'foxy';
+    final db = Database.instance.laconic;
+    final rows = await db.select(
+      "select count(*) as total from information_schema.tables "
+      "where table_schema = ? and table_name in ('features', 'migrations', "
+      "'activity_log', 'integrity_scans', 'integrity_issues')",
+      [schema],
+    );
+    expect(rows.single['total'], 5);
+    await db.transaction(() async {
+      await db.statement(
+        'create temporary table $schema.channel_probe (id int, label varchar(64))',
+      );
+      try {
+        await db.table('foxy.channel_probe').insert([
+          {'id': 1, 'label': 'foxy.features'},
+        ]);
+        final row = (await db.select(
+          "select p.label, 'foxy.activity_log' as literal_value from `foxy` . `channel_probe` p "
+          "left join foxy.features o on o.id = p.id",
+        )).single;
+        expect(row['label'], 'foxy.features');
+        expect(row['literal_value'], 'foxy.activity_log');
+      } finally {
+        await db.statement('drop temporary table $schema.channel_probe');
+      }
+    });
+  });
+
   test(
     'Bootstrap creates the foxy database and all tables with utf8mb4',
     () async {
       final schemata = await Database.instance.laconic
           .table('information_schema.schemata')
           .select(['default_collation_name'])
-          .where('schema_name', 'foxy')
+          .where('schema_name', Database.foxySchema)
           .get();
       expect(schemata, hasLength(1), reason: 'MigrationRunner 应已建库 foxy');
       expect(
@@ -62,7 +92,7 @@ void main() {
       final legacyTables = await Database.instance.laconic
           .table('information_schema.tables')
           .select(['table_name', 'table_collation'])
-          .where('table_schema', 'foxy')
+          .where('table_schema', Database.foxySchema)
           .whereRaw('table_collation not like ?', ['utf8mb4%'])
           .get();
       expect(legacyTables, isEmpty, reason: '不应残留非 utf8mb4 表');
@@ -122,7 +152,9 @@ void main() {
       return;
     }
 
-    await Database.instance.laconic.statement('drop database if exists foxy');
+    await Database.instance.laconic.statement(
+      'drop database if exists ${Database.foxySchema}',
+    );
     await MigrationRunner(Database.instance.laconic).run();
 
     expect(await _appliedMigrations(), containsAll(knownMigrations));

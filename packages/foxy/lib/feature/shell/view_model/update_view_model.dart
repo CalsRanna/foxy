@@ -39,6 +39,7 @@ class UpdateViewModel {
 
   /// Whether the silent startup check is enabled (settings preference).
   final bool Function() _autoCheckEnabled;
+  final ReleaseChannel Function() _updateChannel;
 
   UpdateCancelToken _cancelToken = UpdateCancelToken();
 
@@ -87,12 +88,14 @@ class UpdateViewModel {
     startProcess,
     void Function(int code)? exitProcess,
     bool Function()? autoCheckEnabled,
+    ReleaseChannel Function()? updateChannel,
   }) : _service = service ?? UpdateService(),
        _preferences = preferences ?? SharedPreferencesUtil.instance,
        _resolveAppDir = resolveAppDir ?? _defaultResolveAppDir,
        _startProcess = startProcess ?? _defaultStartProcess,
        _exitProcess = exitProcess ?? exit,
-       _autoCheckEnabled = autoCheckEnabled ?? _defaultAutoCheckEnabled;
+       _autoCheckEnabled = autoCheckEnabled ?? _defaultAutoCheckEnabled,
+       _updateChannel = updateChannel ?? (() => ReleaseChannel.installed);
 
   /// Cancels an in-progress download.
   void cancelDownload() {
@@ -109,7 +112,7 @@ class UpdateViewModel {
   /// failures only logged. Returns whether a new version was found.
   Future<bool> checkSilently() async {
     if (!_autoCheckEnabled()) return false;
-    final last = await _preferences.getLastUpdateCheckAt();
+    final last = await _preferences.getLastUpdateCheckAt(_updateChannel());
     if (last != null && DateTime.now().difference(last) < silentCheckInterval) {
       return false;
     }
@@ -213,14 +216,19 @@ class UpdateViewModel {
   }
 
   Future<bool> _check({required bool manual}) async {
-    if (checking.value) return false;
+    if (checking.value || downloadProgress.value != null || restarting.value) {
+      return false;
+    }
+    final channel = _updateChannel();
     checking.value = true;
+    availableUpdate.value = null;
+    _payloadRoot = null;
     upToDate.value = false;
     readyToRestart.value = false;
     errorMessage.value = null;
     try {
-      final result = await _service.checkForUpdates();
-      await _preferences.setLastUpdateCheckAt(DateTime.now());
+      final result = await _service.checkForUpdates(targetChannel: channel);
+      await _preferences.setLastUpdateCheckAt(channel, DateTime.now());
       switch (result) {
         case UpdateAvailable(:final update):
           availableUpdate.value = update;

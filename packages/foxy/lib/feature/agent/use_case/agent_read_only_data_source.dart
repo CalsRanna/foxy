@@ -91,7 +91,7 @@ join information_schema.tables t
 where c.TABLE_SCHEMA in (?, ?, ?, ?)
 order by c.TABLE_SCHEMA, c.TABLE_NAME, c.ORDINAL_POSITION
 ''',
-      [worldDatabase, _foxySchema, charactersDatabase, authDatabase],
+      [worldDatabase, Database.foxySchema, charactersDatabase, authDatabase],
     );
     return buildCatalog(
       rows.map((row) => row.toMap()).toList(),
@@ -217,7 +217,7 @@ select CAST(CURRENT_TIMESTAMP(6) AS CHAR) as `localTime`,
     final columnName = _rowString(row, 'COLUMN_NAME');
     if (schema.isEmpty || tableName.isEmpty || columnName.isEmpty) return null;
     return _CatalogColumn(
-      schema: schema,
+      schema: schema == Database.foxySchema ? _foxySchema : schema,
       table: tableName,
       isBaseTable: _rowString(row, 'TABLE_TYPE') == 'BASE TABLE',
       column: ColumnInfo(

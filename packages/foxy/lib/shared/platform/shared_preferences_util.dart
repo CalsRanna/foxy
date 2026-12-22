@@ -1,4 +1,4 @@
-import 'package:foxy/shared/platform/foxy_build.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferencesUtil {
@@ -7,9 +7,6 @@ class SharedPreferencesUtil {
   final _keyWindowHeight = 'window_height';
 
   final _keyWindowWidth = 'window_width';
-  final _keyLastUpdateCheckAt = FoxyBuild.isNightly
-      ? 'nightly_last_update_check_at'
-      : 'last_update_check_at';
   final _keyNightlyNotice = 'nightly_notice_seen';
   SharedPreferencesUtil._();
 
@@ -20,8 +17,8 @@ class SharedPreferencesUtil {
 
   /// Timestamp of the last automatic update check (for the startup
   /// throttle, once per 24h).
-  Future<DateTime?> getLastUpdateCheckAt() async {
-    final raw = (await _preferences).getString(_keyLastUpdateCheckAt);
+  Future<DateTime?> getLastUpdateCheckAt(ReleaseChannel channel) async {
+    final raw = (await _preferences).getString(_lastCheckKey(channel));
     if (raw == null) return null;
     return DateTime.tryParse(raw);
   }
@@ -38,9 +35,12 @@ class SharedPreferencesUtil {
     return (await _preferences).getDouble(_keyWindowWidth) ?? 1000.0;
   }
 
-  Future<void> setLastUpdateCheckAt(DateTime time) async {
+  Future<void> setLastUpdateCheckAt(
+    ReleaseChannel channel,
+    DateTime time,
+  ) async {
     await (await _preferences).setString(
-      _keyLastUpdateCheckAt,
+      _lastCheckKey(channel),
       time.toIso8601String(),
     );
   }
@@ -56,4 +56,9 @@ class SharedPreferencesUtil {
   Future<void> setWindowWidth(double width) async {
     await (await _preferences).setDouble(_keyWindowWidth, width);
   }
+
+  static String _lastCheckKey(ReleaseChannel channel) =>
+      channel == ReleaseChannel.nightly
+      ? 'nightly_last_update_check_at'
+      : 'last_update_check_at';
 }

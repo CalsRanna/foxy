@@ -97,12 +97,36 @@ void main() {
         'last_update_check_at': DateTime.now().toIso8601String(),
       });
       final service = _StubUpdateService();
-      final vm = UpdateViewModel(service: service);
+      final vm = UpdateViewModel(
+        service: service,
+        updateChannel: () => ReleaseChannel.stable,
+      );
 
       final found = await vm.checkSilently();
       expect(found, isFalse);
       expect(service.checkCalls, 0);
     });
+
+    test(
+      'Automatic checks use the selected channel and its own timer',
+      () async {
+        SharedPreferences.setMockInitialValues({
+          'last_update_check_at': DateTime.now().toIso8601String(),
+        });
+        final service = _StubUpdateService(
+          onCheck: () async => const UpToDate(),
+        );
+        final vm = UpdateViewModel(
+          service: service,
+          updateChannel: () => ReleaseChannel.nightly,
+        );
+
+        await vm.checkSilently();
+        expect(service.lastTargetChannel, ReleaseChannel.nightly);
+        await vm.checkSilently();
+        expect(service.checkCalls, 1);
+      },
+    );
 
     test('Checks for updates after more than 24 hours', () async {
       SharedPreferences.setMockInitialValues({
@@ -113,7 +137,10 @@ void main() {
       final service = _StubUpdateService(
         onCheck: () async => UpdateAvailable(_update()),
       );
-      final vm = UpdateViewModel(service: service);
+      final vm = UpdateViewModel(
+        service: service,
+        updateChannel: () => ReleaseChannel.stable,
+      );
 
       final found = await vm.checkSilently();
       expect(found, isTrue);
@@ -363,8 +390,12 @@ void main() {
     test('Loads current version information', () async {
       final vm = UpdateViewModel(service: _StubUpdateService());
       await vm.prepare();
-      expect(vm.currentVersion.value, isNotNull);
-      expect(vm.currentVersion.value, matches(RegExp(r'^\d+\.\d+\.\d+\+\d+$')));
+      if (ReleaseChannel.installed == ReleaseChannel.nightly) {
+        expect(vm.currentVersion.value, startsWith('Nightly 1.0.0'));
+        expect(vm.currentVersion.value, endsWith('(#628)'));
+      } else {
+        expect(vm.currentVersion.value, '1.0.0+628');
+      }
     });
   });
 
@@ -420,6 +451,7 @@ class _StubUpdateService extends UpdateService {
   Future<UpdateCheckResult> Function()? onCheck;
 
   int checkCalls = 0;
+  ReleaseChannel? lastTargetChannel;
   final bool prepareShouldFail;
   final bool includeStagedUpdater;
   _StubUpdateService({
@@ -430,10 +462,12 @@ class _StubUpdateService extends UpdateService {
 
   @override
   Future<UpdateCheckResult> checkForUpdates({
+    ReleaseChannel? targetChannel,
     String? installedVersion,
     String? installedBuildNumber,
   }) {
     checkCalls += 1;
+    lastTargetChannel = targetChannel;
     final callback = onCheck;
     if (callback == null) {
       throw StateError('unexpected checkForUpdates call');

@@ -1,3 +1,4 @@
+import 'package:foxy_core/src/database/database.dart';
 import 'package:foxy_core/src/database/migration/migration_202604260000.dart';
 import 'package:foxy_core/src/database/migration/migration_202604260001.dart';
 import 'package:foxy_core/src/database/migration/migration_202604270000.dart';
@@ -45,7 +46,7 @@ class MigrationRunner {
       // hint so users know extra grants on the foxy database are needed.
       LoggerUtil.instance.e(
         'Migration failed. Check that the database account has CREATE, ALTER, '
-        'and RENAME privileges on the foxy database.',
+        'and RENAME privileges on the ${Database.foxySchema} database.',
         error: error,
         stackTrace: stackTrace,
       );
@@ -71,20 +72,20 @@ class MigrationRunner {
     final schemaRows = await laconic
         .table('information_schema.schemata')
         .select(['default_collation_name as collation'])
-        .where('schema_name', 'foxy')
+        .where('schema_name', Database.foxySchema)
         .get();
     final dbCollation = schemaRows.isEmpty
         ? null
         : schemaRows.first.toMap()['collation'] as String?;
     if (dbCollation == null || !dbCollation.startsWith('utf8mb4')) {
       await laconic.statement(
-        'alter database foxy character set utf8mb4 collate utf8mb4_unicode_ci',
+        'alter database ${Database.foxySchema} character set utf8mb4 collate utf8mb4_unicode_ci',
       );
     }
     final rows = await laconic
         .table('information_schema.tables')
         .select(['table_name as name'])
-        .where('table_schema', 'foxy')
+        .where('table_schema', Database.foxySchema)
         .whereRaw('table_collation not like ?', ['utf8mb4%'])
         .get();
     for (final row in rows) {
@@ -103,7 +104,7 @@ class MigrationRunner {
     // declaration the foxy database/tables inherit latin1 and migrations
     // inserting non-ASCII text fail with 1366, blocking startup.
     await laconic.statement(
-      'create database if not exists foxy '
+      'create database if not exists ${Database.foxySchema} '
       'character set utf8mb4 collate utf8mb4_unicode_ci',
     );
     await laconic.statement(

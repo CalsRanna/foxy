@@ -20,8 +20,8 @@ void main() {
         '',
       ),
       _row('acore_world', 'gameobject_template', 'entry', 'int', 'PRI', '编号'),
-      _row('foxy', 'activity_log', 'id', 'int', 'PRI', '编号'),
-      _row('foxy', 'activity_log', 'module', 'varchar', '', '模块'),
+      _row(Database.foxySchema, 'activity_log', 'id', 'int', 'PRI', '编号'),
+      _row(Database.foxySchema, 'activity_log', 'module', 'varchar', '', '模块'),
     ], worldDatabase: 'acore_world');
 
     final creature = catalog.find('creature_template');
@@ -46,8 +46,8 @@ void main() {
   test('labels world *_dbc override tables separately from foxy.dbc_*', () {
     final catalog = AgentReadOnlyDataSource.buildCatalog([
       _row('acore_world', 'spell_dbc', 'ID', 'int', 'PRI', ''),
-      _row('foxy', 'dbc_spell', 'ID', 'int', 'PRI', ''),
-      _row('foxy', 'custom_dbc', 'id', 'int', 'PRI', ''),
+      _row(Database.foxySchema, 'dbc_spell', 'ID', 'int', 'PRI', ''),
+      _row(Database.foxySchema, 'custom_dbc', 'id', 'int', 'PRI', ''),
     ], worldDatabase: 'acore_world');
 
     expect(catalog.find('spell_dbc')!.label, 'DBC 服务端覆写表（通常为空）');
@@ -72,7 +72,7 @@ void main() {
       );
       expect(driver.queries.single.params, [
         'acore_world',
-        'foxy',
+        Database.foxySchema,
         'acore_characters',
         'acore_auth',
       ]);
@@ -83,8 +83,8 @@ void main() {
     'loads newly added tables and updated columns on the next read',
     () async {
       final driver = _ReadOnlyDriver([
-        _row('foxy', 'dbc_spell', 'ID', 'int', 'PRI', ''),
-        _row('foxy', 'dbc_spell', 'old_column', 'int', '', ''),
+        _row(Database.foxySchema, 'dbc_spell', 'ID', 'int', 'PRI', ''),
+        _row(Database.foxySchema, 'dbc_spell', 'old_column', 'int', '', ''),
       ]);
       final source = AgentReadOnlyDataSource(
         _AgentConfig({'database': 'acore_world'}),
@@ -100,8 +100,8 @@ void main() {
       driver.catalogRows
         ..removeLast()
         ..addAll([
-          _row('foxy', 'dbc_spell', 'SpellIconID', 'int', '', ''),
-          _row('foxy', 'dbc_spell_icon', 'ID', 'int', 'PRI', ''),
+          _row(Database.foxySchema, 'dbc_spell', 'SpellIconID', 'int', '', ''),
+          _row(Database.foxySchema, 'dbc_spell_icon', 'ID', 'int', 'PRI', ''),
         ]);
 
       final after = await source.getCatalog();
@@ -137,7 +137,7 @@ void main() {
       final catalog = await source.getCatalog();
       expect(driver.queries.single.params, [
         'world',
-        'foxy',
+        Database.foxySchema,
         'players',
         'login',
       ]);

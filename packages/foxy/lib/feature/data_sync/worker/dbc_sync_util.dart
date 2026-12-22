@@ -137,7 +137,7 @@ class DbcSyncUtil {
       // MariaDB keeps them lowercase, so only the alias is stable.
       final rows = await laconic.select(
         "select table_name as name from information_schema.tables "
-        "where table_schema = 'foxy' and table_name like 'dbc_%'",
+        "where table_schema = '${Database.foxySchema}' and table_name like 'dbc_%'",
       );
       existing.addAll(rows.map((row) => row['name'] as String));
     } catch (error) {
@@ -173,7 +173,7 @@ class DbcSyncUtil {
       final columnRows = await laconic.select(
         "select table_name as tbl, column_name as col "
         "from information_schema.columns "
-        "where table_schema = 'foxy' and table_name like 'dbc_%'",
+        "where table_schema = '${Database.foxySchema}' and table_name like 'dbc_%'",
       );
       final columnsByTable = <String, Set<String>>{};
       for (final row in columnRows) {

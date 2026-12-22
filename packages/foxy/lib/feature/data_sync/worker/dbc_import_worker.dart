@@ -55,20 +55,18 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
     DbcImportWorker._throwIfCancelled(cancelled);
     workerStage = 'preparing';
 
-    Laconic createConnection() => Laconic(
-      MysqlDriver(
-        MysqlConfig(
-          host: host,
-          port: port,
-          database: database,
-          username: username,
-          password: password,
-          useSsl: useSsl,
-          // Non-TLS needs RSA public-key retrieval for MySQL 8's
-          // caching_sha2_password (laconic_mysql 3.2.0 disables it by
-          // default).
-          allowPublicKeyRetrieval: !useSsl,
-        ),
+    Laconic createConnection() => Database.open(
+      MysqlConfig(
+        host: host,
+        port: port,
+        database: database,
+        username: username,
+        password: password,
+        useSsl: useSsl,
+        // Non-TLS needs RSA public-key retrieval for MySQL 8's
+        // caching_sha2_password (laconic_mysql 3.2.0 disables it by
+        // default).
+        allowPublicKeyRetrieval: !useSsl,
       ),
     );
 
@@ -79,7 +77,7 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
     // MariaDB keeps them lowercase, so only the alias is stable.
     final existingRows = await connection.select(
       "select table_name as name from information_schema.tables "
-      "where table_schema = 'foxy' and table_name like 'dbc_%'",
+      "where table_schema = '${Database.foxySchema}' and table_name like 'dbc_%'",
     );
     final existingTables = {
       for (final row in existingRows) row['name'] as String,
@@ -348,7 +346,7 @@ abstract final class DbcImportWorker {
   ) async {
     final rows = await laconic.select(
       "select column_name from information_schema.columns "
-      "where table_schema = 'foxy' and table_name = '$tableShort' "
+      "where table_schema = '${Database.foxySchema}' and table_name = '$tableShort' "
       "and column_name = '${DbcRowOrder.column}'",
     );
     if (rows.isEmpty) {
@@ -559,7 +557,7 @@ abstract final class DbcImportWorker {
   ) async {
     final rows = await connection.select(
       "select column_name as col from information_schema.columns "
-      "where table_schema = 'foxy' and table_name = '$tableShort'",
+      "where table_schema = '${Database.foxySchema}' and table_name = '$tableShort'",
     );
     final actual = {
       for (final row in rows) (row['col'] as String).toLowerCase(),

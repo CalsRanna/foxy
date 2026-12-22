@@ -146,6 +146,8 @@ abstract final class FeatureDi {
     getIt.registerSingleton(SetupStatusViewModel());
     getIt.registerSingleton(
       UpdateViewModel(
+        updateChannel: () =>
+            getIt.get<FoxyStateViewModel>().updateChannel.value,
         autoCheckEnabled: () =>
             getIt.get<FoxyStateViewModel>().autoUpdateCheckEnabled.value,
       ),

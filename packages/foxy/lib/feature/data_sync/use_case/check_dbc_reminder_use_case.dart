@@ -16,8 +16,10 @@ import 'package:get_it/get_it.dart';
 ///   set is unchanged → no repeated nagging.
 class CheckDbcReminderUseCase {
   /// Config key holding the table names that were missing at the last
-  /// reminder.
-  static const notifiedKey = 'dbc_missing_notified';
+  /// reminder for this build's metadata database.
+  static const notifiedKey = ReleaseChannel.installed == ReleaseChannel.nightly
+      ? 'nightly_dbc_missing_notified'
+      : 'dbc_missing_notified';
 
   /// Config key switching the startup reminder on or off (default on).
   static const reminderEnabledKey = 'dbc_reminder_enabled';
