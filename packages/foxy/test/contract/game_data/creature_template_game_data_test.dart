@@ -209,34 +209,45 @@ void main() {
     expect(CreatureTemplateModelRepository.nextAvailableIdx({0, 1, 2, 3}), 4);
   });
 
-  test('Related tabs are disabled until persisted, and loot tabs require non-zero loot IDs', () {
-    expect(CreatureTemplateDetailPage.disabledTabIndexes(null, 15), {
-      for (var index = 1; index < 15; index++) index,
-    });
-    expect(CreatureTemplateDetailPage.disabledTabIndexes(0, 15), {
-      for (var index = 1; index < 15; index++) index,
-    });
-    expect(CreatureTemplateDetailPage.disabledTabIndexes(1, 15), {11, 12, 13});
-    expect(
-      CreatureTemplateDetailPage.disabledTabIndexes(
-        1,
-        15,
-        template: const CreatureTemplateEntity(entry: 1, lootId: 100),
-      ),
-      {12, 13},
-    );
-    expect(
-      CreatureTemplateDetailPage.disabledTabIndexes(
-        1,
-        15,
-        template: const CreatureTemplateEntity(
-          entry: 1,
-          lootId: 100,
-          pickpocketLoot: 200,
-          skinLoot: 300,
+  test(
+    'Waypoint and loot tabs require saved parents and their own positive IDs',
+    () {
+      expect(
+        CreatureTemplateDetailPage.disabledTabIndexes(null, 19, pathId: 0),
+        {for (var index = 1; index < 19; index++) index},
+      );
+      expect(CreatureTemplateDetailPage.disabledTabIndexes(0, 19, pathId: 0), {
+        for (var index = 1; index < 19; index++) index,
+      });
+      expect(CreatureTemplateDetailPage.disabledTabIndexes(1, 19, pathId: 0), {
+        2,
+        12,
+        13,
+        14,
+      });
+      expect(
+        CreatureTemplateDetailPage.disabledTabIndexes(
+          1,
+          19,
+          pathId: 420,
+          template: const CreatureTemplateEntity(entry: 1, lootId: 100),
         ),
-      ),
-      isEmpty,
-    );
-  });
+        {13, 14},
+      );
+      expect(
+        CreatureTemplateDetailPage.disabledTabIndexes(
+          1,
+          19,
+          pathId: 420,
+          template: const CreatureTemplateEntity(
+            entry: 1,
+            lootId: 100,
+            pickpocketLoot: 200,
+            skinLoot: 300,
+          ),
+        ),
+        isEmpty,
+      );
+    },
+  );
 }

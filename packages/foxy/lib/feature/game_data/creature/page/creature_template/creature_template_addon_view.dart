@@ -11,27 +11,13 @@ import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
-import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// Creature-template addon tab
-class CreatureTemplateAddonView extends StatefulWidget {
-  final int creatureId;
+class CreatureTemplateAddonView extends StatelessWidget {
+  final CreatureTemplateAddonLinkedDetailViewModel viewModel;
 
-  const CreatureTemplateAddonView({super.key, required this.creatureId});
-
-  @override
-  State<CreatureTemplateAddonView> createState() =>
-      _CreatureTemplateAddonViewState();
-}
-
-class _CreatureTemplateAddonViewState extends State<CreatureTemplateAddonView>
-    with DialogErrorState {
-  final viewModel = GetIt.instance
-      .get<CreatureTemplateAddonLinkedDetailViewModel>();
-
-  @override
-  ReadonlySignal<String?> get dialogError => viewModel.refreshError;
+  const CreatureTemplateAddonView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +26,7 @@ class _CreatureTemplateAddonViewState extends State<CreatureTemplateAddonView>
       loading: viewModel.loading,
       submitting: viewModel.submitting,
       errorMessage: viewModel.errorMessage,
-      onSave: _persist,
+      onSave: () => _persist(context),
       child: SignalBuilder(
         builder: (_) => SingleChildScrollView(
           padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingLg),
@@ -165,42 +151,13 @@ class _CreatureTemplateAddonViewState extends State<CreatureTemplateAddonView>
     );
   }
 
-  @override
-  void didUpdateWidget(covariant CreatureTemplateAddonView oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.creatureId != widget.creatureId) {
-      _initialize();
-    }
-  }
-
-  @override
-  void dispose() {
-    viewModel.dispose();
-    super.dispose();
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _initialize();
-  }
-
-  Future<void> _initialize() async {
-    try {
-      await viewModel.initSignals(linkKey: widget.creatureId);
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
-    }
-  }
-
-  Future<void> _persist() async {
+  Future<void> _persist(BuildContext context) async {
     try {
       await viewModel.persist();
-      if (!mounted) return;
+      if (!context.mounted) return;
       DialogUtil.instance.success('保存成功');
     } catch (error) {
-      if (!mounted) return;
+      if (!context.mounted) return;
       DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
     }
   }

@@ -10,4 +10,18 @@ part 'waypoint_data_point_detail_view_model.g.dart';
 
 @FoxyDetailViewModel(enums: {'moveType', 'smoothTransition'})
 class WaypointDataPointDetailViewModel
-    with FieldControllerMixin, _WaypointDataPointDetailViewModelMixin {}
+    with FieldControllerMixin, _WaypointDataPointDetailViewModelMixin {
+  Future<void> createForPath(int pathId) async {
+    loading.value = true;
+    errorMessage.value = null;
+    try {
+      final blank = await _repository.createWaypointDataPoint(pathId: pathId);
+      if (isDisposed) return;
+      entity.value = blank;
+      _applyCandidate(blank);
+      persistedKey.value = null;
+    } finally {
+      loading.value = false;
+    }
+  }
+}

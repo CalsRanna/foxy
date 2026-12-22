@@ -3,6 +3,24 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 void main() {
+  testWidgets('visiting an earlier tab retains the later tab state', (
+    tester,
+  ) async {
+    Widget stack(int index) => MaterialApp(
+      home: Scaffold(
+        body: FoxyLazyIndexedStack(
+          index: index,
+          children: const [Text('First'), TextField()],
+        ),
+      ),
+    );
+    await tester.pumpWidget(stack(1));
+    await tester.enterText(find.byType(TextField), 'draft');
+    await tester.pumpWidget(stack(0));
+    await tester.pumpWidget(stack(1));
+    expect(find.text('draft'), findsOneWidget);
+  });
+
   testWidgets(
     'FoxyLazyIndexedStack excludes focus and disables tickers on offstage tabs',
     (tester) async {

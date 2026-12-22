@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/creature/page/creature/creature_addon_view.dart';
 import 'package:foxy/feature/game_data/creature/page/creature/creature_formation_view.dart';
 import 'package:foxy/feature/game_data/creature/page/creature/creature_view.dart';
+import 'package:foxy/feature/game_data/creature/page/waypoint_data/waypoint_data_list_page.dart';
+import 'package:foxy/feature/game_data/creature/view_model/creature_addon_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -19,21 +21,34 @@ class CreatureDetailPage extends StatefulWidget {
   @override
   State<CreatureDetailPage> createState() => _CreatureDetailPageState();
 
-  static Set<int> disabledTabIndexes(int? id, int tabCount) {
-    if (id != null && id > 0) return const {};
+  static Set<int> disabledTabIndexes(
+    int? id,
+    int tabCount, {
+    required int pathId,
+  }) {
+    if (id != null && id > 0) return {if (pathId <= 0) 2};
     return {for (var index = 1; index < tabCount; index++) index};
   }
 }
 
-class _CreatureDetailPageState extends State<CreatureDetailPage> {
+class _CreatureDetailPageState extends State<CreatureDetailPage>
+    with DialogErrorState {
   final viewModel = GetIt.instance.get<CreatureDetailViewModel>();
+  final addon = GetIt.instance.get<CreatureAddonLinkedDetailViewModel>();
+  late final VoidCallback _unsubscribeKey;
+
+  @override
+  ReadonlySignal<String?> get dialogError => addon.refreshError;
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [Text('基本信息'), Text('附加属性'), Text('生物编队')];
+    const tabs = [Text('基本信息'), Text('附加属性'), Text('路径点'), Text('生物编队')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
+        final pathId = addon.editingKey.value == key
+            ? addon.entity.value?.pathId ?? 0
+            : 0;
         return FoxyDetailPageLayout(
           title: '生物实例详情',
           recordKey: key == null ? null : '#$key',
@@ -43,7 +58,11 @@ class _CreatureDetailPageState extends State<CreatureDetailPage> {
             tabs: tabs,
             contents: [
               CreatureView(key: ValueKey('main-$key'), viewModel: viewModel),
-              CreatureAddonView(key: ValueKey('addon-$key'), guid: key ?? 0),
+              CreatureAddonView(key: ValueKey('addon-$key'), viewModel: addon),
+              WaypointDataListView(
+                key: ValueKey('waypoints-$key-$pathId'),
+                pathId: pathId,
+              ),
               CreatureFormationView(
                 key: ValueKey('formation-$key'),
                 guid: key ?? 0,
@@ -52,6 +71,7 @@ class _CreatureDetailPageState extends State<CreatureDetailPage> {
             disabledIndexes: CreatureDetailPage.disabledTabIndexes(
               key,
               tabs.length,
+              pathId: pathId,
             ),
           ),
         );
@@ -61,6 +81,8 @@ class _CreatureDetailPageState extends State<CreatureDetailPage> {
 
   @override
   void dispose() {
+    _unsubscribeKey();
+    addon.dispose();
     viewModel.dispose();
     super.dispose();
   }
@@ -68,6 +90,9 @@ class _CreatureDetailPageState extends State<CreatureDetailPage> {
   @override
   void initState() {
     super.initState();
+    _unsubscribeKey = viewModel.persistedKey.subscribe((key) {
+      if (key != null && key > 0) addon.setLinkKey(key);
+    });
     _initialize();
   }
 

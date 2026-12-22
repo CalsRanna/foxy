@@ -51,6 +51,11 @@ abstract final class FoxyFeatureCatalog {
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
+          label: '路径点',
+          table: 'waypoint_data',
+          kind: FoxyFeatureTabKind.table,
+        ),
+        FoxyFeatureTab(
           label: '生物编队',
           table: 'creature_formations',
           kind: FoxyFeatureTabKind.table,
@@ -70,6 +75,11 @@ abstract final class FoxyFeatureCatalog {
           label: '模板补充',
           table: 'creature_template_addon',
           kind: FoxyFeatureTabKind.form,
+        ),
+        FoxyFeatureTab(
+          label: '路径点',
+          table: 'waypoint_data',
+          kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
           label: '外观模型',

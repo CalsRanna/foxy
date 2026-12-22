@@ -9,6 +9,63 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
+class WaypointDataDialogForm extends StatelessWidget {
+  final WaypointDataPointDetailViewModel viewModel;
+
+  const WaypointDataDialogForm({super.key, required this.viewModel});
+
+  @override
+  Widget build(BuildContext context) {
+    final fields = _WaypointFields(viewModel);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: FoxyTheme.spacingLg,
+      children: [
+        Row(
+          spacing: FoxyTheme.spacingSm,
+          children: [
+            Expanded(child: fields.id),
+            Expanded(child: fields.point),
+            Expanded(child: fields.wpguid),
+          ],
+        ),
+        Row(
+          spacing: FoxyTheme.spacingSm,
+          children: [
+            Expanded(child: fields.positionX),
+            Expanded(child: fields.positionY),
+            Expanded(child: fields.positionZ),
+          ],
+        ),
+        Row(
+          spacing: FoxyTheme.spacingSm,
+          children: [
+            Expanded(child: fields.orientation),
+            Expanded(child: fields.velocity),
+            Expanded(child: fields.delay),
+          ],
+        ),
+        Row(
+          spacing: FoxyTheme.spacingSm,
+          children: [
+            Expanded(child: fields.moveType),
+            Expanded(child: fields.smoothTransition),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+        Row(
+          spacing: FoxyTheme.spacingSm,
+          children: [
+            Expanded(child: fields.action),
+            Expanded(child: fields.actionChance),
+            const Expanded(child: SizedBox()),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
 class WaypointDataView extends StatelessWidget {
   final WaypointDataPointDetailViewModel viewModel;
 
@@ -38,62 +95,23 @@ class WaypointDataView extends StatelessWidget {
   }
 
   Widget _buildActionSection() {
+    final fields = _WaypointFields(viewModel);
     return FoxyFormSection(
       title: '移动与触发',
       children: [
         Row(
           spacing: FoxyTheme.spacingSm,
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '移动速度',
-                child: FoxyNumberInput<double>(
-                  controller: viewModel.velocityController,
-                  placeholder: 'velocity',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '停留时间',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.delayController,
-                  placeholder: 'delay',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '触发动作',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.actionController,
-                  placeholder: 'action',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '触发概率',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.actionChanceController,
-                  placeholder: 'action_chance',
-                ),
-              ),
-            ),
+            Expanded(child: fields.velocity),
+            Expanded(child: fields.delay),
+            Expanded(child: fields.action),
+            Expanded(child: fields.actionChance),
           ],
         ),
         Row(
           spacing: FoxyTheme.spacingSm,
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '节点 GUID',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.wpguidController,
-                  placeholder: 'wpguid',
-                ),
-              ),
-            ),
+            Expanded(child: fields.wpguid),
             const Expanded(child: SizedBox()),
             const Expanded(child: SizedBox()),
             const Expanded(child: SizedBox()),
@@ -104,52 +122,17 @@ class WaypointDataView extends StatelessWidget {
   }
 
   Widget _buildBasicSection() {
+    final fields = _WaypointFields(viewModel);
     return FoxyFormSection(
       title: '基本信息',
       children: [
         Row(
           spacing: FoxyTheme.spacingSm,
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '路径 ID',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.idController,
-                  placeholder: 'id',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '点序号',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.pointController,
-                  placeholder: 'point',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '移动方式',
-                child: FoxyEnumPicker<int>(
-                  title: '移动方式',
-                  controller: viewModel.moveTypeController,
-                  options: WaypointConstants.moveTypes,
-                  placeholder: 'move_type',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '平滑过渡',
-                child: FoxyEnumPicker<int>(
-                  title: '平滑过渡',
-                  controller: viewModel.smoothTransitionController,
-                  options: WaypointConstants.smoothTransitionOptions,
-                  placeholder: 'smoothTransition',
-                ),
-              ),
-            ),
+            Expanded(child: fields.id),
+            Expanded(child: fields.point),
+            Expanded(child: fields.moveType),
+            Expanded(child: fields.smoothTransition),
           ],
         ),
       ],
@@ -157,48 +140,17 @@ class WaypointDataView extends StatelessWidget {
   }
 
   Widget _buildPositionSection() {
+    final fields = _WaypointFields(viewModel);
     return FoxyFormSection(
       title: '空间坐标',
       children: [
         Row(
           spacing: FoxyTheme.spacingSm,
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: 'X 坐标',
-                child: FoxyNumberInput<double>(
-                  controller: viewModel.positionXController,
-                  placeholder: 'position_x',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: 'Y 坐标',
-                child: FoxyNumberInput<double>(
-                  controller: viewModel.positionYController,
-                  placeholder: 'position_y',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: 'Z 坐标',
-                child: FoxyNumberInput<double>(
-                  controller: viewModel.positionZController,
-                  placeholder: 'position_z',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '朝向',
-                child: FoxyStringInput(
-                  controller: viewModel.orientationController,
-                  placeholder: 'orientation',
-                ),
-              ),
-            ),
+            Expanded(child: fields.positionX),
+            Expanded(child: fields.positionY),
+            Expanded(child: fields.positionZ),
+            Expanded(child: fields.orientation),
           ],
         ),
       ],
@@ -215,4 +167,118 @@ class WaypointDataView extends StatelessWidget {
       DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
     }
   }
+}
+
+class _WaypointFields {
+  final WaypointDataPointDetailViewModel viewModel;
+
+  const _WaypointFields(this.viewModel);
+
+  FoxyFormItem get action => FoxyFormItem(
+    label: '触发动作',
+    child: FoxyNumberInput<int>(
+      controller: viewModel.actionController,
+      placeholder: 'action',
+    ),
+  );
+
+  FoxyFormItem get actionChance => FoxyFormItem(
+    label: '触发概率',
+    child: FoxyNumberInput<int>(
+      controller: viewModel.actionChanceController,
+      placeholder: 'action_chance',
+    ),
+  );
+
+  FoxyFormItem get delay => FoxyFormItem(
+    label: '停留时间',
+    child: FoxyNumberInput<int>(
+      controller: viewModel.delayController,
+      placeholder: 'delay',
+    ),
+  );
+
+  FoxyFormItem get id => FoxyFormItem(
+    label: '路径 ID',
+    child: FoxyNumberInput<int>(
+      controller: viewModel.idController,
+      placeholder: 'id',
+    ),
+  );
+
+  FoxyFormItem get moveType => FoxyFormItem(
+    label: '移动方式',
+    child: FoxyEnumPicker<int>(
+      title: '移动方式',
+      controller: viewModel.moveTypeController,
+      options: WaypointConstants.moveTypes,
+      placeholder: 'move_type',
+    ),
+  );
+
+  FoxyFormItem get orientation => FoxyFormItem(
+    label: '朝向',
+    child: FoxyStringInput(
+      controller: viewModel.orientationController,
+      placeholder: 'orientation',
+    ),
+  );
+
+  FoxyFormItem get point => FoxyFormItem(
+    label: '点序号',
+    child: FoxyNumberInput<int>(
+      controller: viewModel.pointController,
+      placeholder: 'point',
+    ),
+  );
+
+  FoxyFormItem get positionX => FoxyFormItem(
+    label: 'X 坐标',
+    child: FoxyNumberInput<double>(
+      controller: viewModel.positionXController,
+      placeholder: 'position_x',
+    ),
+  );
+
+  FoxyFormItem get positionY => FoxyFormItem(
+    label: 'Y 坐标',
+    child: FoxyNumberInput<double>(
+      controller: viewModel.positionYController,
+      placeholder: 'position_y',
+    ),
+  );
+
+  FoxyFormItem get positionZ => FoxyFormItem(
+    label: 'Z 坐标',
+    child: FoxyNumberInput<double>(
+      controller: viewModel.positionZController,
+      placeholder: 'position_z',
+    ),
+  );
+
+  FoxyFormItem get smoothTransition => FoxyFormItem(
+    label: '平滑过渡',
+    child: FoxyEnumPicker<int>(
+      title: '平滑过渡',
+      controller: viewModel.smoothTransitionController,
+      options: WaypointConstants.smoothTransitionOptions,
+      placeholder: 'smoothTransition',
+    ),
+  );
+
+  FoxyFormItem get velocity => FoxyFormItem(
+    label: '移动速度',
+    child: FoxyNumberInput<double>(
+      controller: viewModel.velocityController,
+      placeholder: 'velocity',
+    ),
+  );
+
+  FoxyFormItem get wpguid => FoxyFormItem(
+    label: '节点 GUID',
+    child: FoxyNumberInput<int>(
+      controller: viewModel.wpguidController,
+      placeholder: 'wpguid',
+    ),
+  );
 }

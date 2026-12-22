@@ -4,8 +4,11 @@ import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/creature/entity/waypoint_data_point_entity.dart';
+import 'package:foxy/feature/game_data/creature/page/waypoint_data/waypoint_data_view.dart';
+import 'package:foxy/feature/game_data/creature/view_model/waypoint_data_point_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/waypoint_data_point_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
@@ -14,22 +17,35 @@ import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
 
 @RoutePage()
-class WaypointDataListPage extends StatefulWidget {
+class WaypointDataListPage extends StatelessWidget {
   const WaypointDataListPage({super.key});
 
   @override
-  State<WaypointDataListPage> createState() => _WaypointDataListPageState();
+  Widget build(BuildContext context) => const WaypointDataListView();
 }
 
-class _WaypointDataListPageState extends State<WaypointDataListPage>
+class WaypointDataListView extends StatefulWidget {
+  final int? pathId;
+
+  const WaypointDataListView({super.key, this.pathId});
+
+  @override
+  State<WaypointDataListView> createState() => _WaypointDataListViewState();
+}
+
+class _WaypointDataListViewState extends State<WaypointDataListView>
     with DialogErrorState {
   final viewModel = GetIt.instance.get<WaypointDataPointListViewModel>();
+  WaypointDataPointDetailViewModel? _editor;
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
 
   @override
   Widget build(BuildContext context) {
+    if (widget.pathId != null) {
+      return SignalBuilder(builder: (_) => _buildTable());
+    }
     return FoxyListPageLayout(
       title: '路径点列表',
       filters: _buildFilters(),
@@ -41,6 +57,7 @@ class _WaypointDataListPageState extends State<WaypointDataListPage>
 
   @override
   void dispose() {
+    _editor?.dispose();
     viewModel.dispose();
     super.dispose();
   }
@@ -48,6 +65,11 @@ class _WaypointDataListPageState extends State<WaypointDataListPage>
   @override
   void initState() {
     super.initState();
+    final pathId = widget.pathId;
+    if (pathId != null) {
+      if (pathId <= 0) return;
+      viewModel.idController.init(pathId);
+    }
     viewModel.initSignals();
   }
 
@@ -74,7 +96,9 @@ class _WaypointDataListPageState extends State<WaypointDataListPage>
   Widget _buildTable() {
     final items = viewModel.items.value;
     return FoxyTableSection(
-      onCreate: _navigateToDetail,
+      card: widget.pathId == null,
+      onCreate: _openEditor,
+      createEnabled: widget.pathId == null || widget.pathId! > 0,
       page: viewModel.page.value,
       total: viewModel.total.value,
       onPageChange: viewModel.paginate,
@@ -84,11 +108,12 @@ class _WaypointDataListPageState extends State<WaypointDataListPage>
         pinnedRowCount: 1,
         rows: items,
         columns: [
-          FoxyTableColumn.fixed(
-            label: '路径 ID',
-            width: 120,
-            cell: (_, item) => Text(item.id.toString()),
-          ),
+          if (widget.pathId == null)
+            FoxyTableColumn.fixed(
+              label: '路径 ID',
+              width: 120,
+              cell: (_, item) => Text(item.id.toString()),
+            ),
           FoxyTableColumn.fixed(
             label: '点序号',
             width: 120,
@@ -122,12 +147,12 @@ class _WaypointDataListPageState extends State<WaypointDataListPage>
             cell: (_, item) => Text(item.action.toString()),
           ),
         ],
-        onRowDoubleTap: (item) => _navigateToDetail(key: item.key),
+        onRowDoubleTap: (item) => _openEditor(key: item.key),
         onRowSecondaryTapDownWithDetails: (item, details) {
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            onEdit: () => _navigateToDetail(key: item.key),
+            onEdit: () => _openEditor(key: item.key),
             onCopy: () => _copy(item.key),
             onDelete: () => _destroy(item.key),
             busy: viewModel.submitting.value,
@@ -172,10 +197,51 @@ class _WaypointDataListPageState extends State<WaypointDataListPage>
     }
   }
 
-  void _navigateToDetail({WaypointDataPointKey? key}) {
-    GetIt.instance.get<RouterFacade>().navigateToDetail(
-      route: WaypointDataDetailRoute(waypointDataPointKey: key),
-      parentMenu: RouterMenu.waypointData,
+  Future<void> _openEditor({WaypointDataPointKey? key}) async {
+    final pathId = widget.pathId;
+    if (pathId == null) {
+      GetIt.instance.get<RouterFacade>().navigateToDetail(
+        route: WaypointDataDetailRoute(waypointDataPointKey: key),
+        parentMenu: RouterMenu.waypointData,
+      );
+      return;
+    }
+
+    final editor = _editor ??= GetIt.instance
+        .get<WaypointDataPointDetailViewModel>();
+    if (editor.loading.value || editor.submitting.value) return;
+    try {
+      if (key == null) {
+        await editor.createForPath(pathId);
+      } else {
+        await editor.initSignals(key: key);
+      }
+    } catch (error) {
+      if (mounted) {
+        DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+      }
+      return;
+    }
+    if (!mounted) return;
+    await DialogUtil.show<void>(
+      context: context,
+      builder: (dialogContext) => FoxyFormDialog(
+        title: key == null ? '新增路径点' : '编辑路径点',
+        actions: FoxyFormDialog.saveActions(
+          context: dialogContext,
+          submitting: editor.submitting,
+          editing: key != null,
+          onSubmit: () async {
+            await editor.persist();
+            if (!mounted) return;
+            if (key != null && editor.persistedKey.value?.id != pathId) {
+              viewModel.normalizePageAfterDelete(viewModel.total.value - 1);
+            }
+            await viewModel.paginate(viewModel.page.value);
+          },
+        ),
+        child: WaypointDataDialogForm(viewModel: editor),
+      ),
     );
   }
 }

@@ -17,6 +17,8 @@ import 'package:foxy/feature/game_data/creature/page/creature_template/creature_
 import 'package:foxy/feature/game_data/creature/page/creature_template/npc_vendor_view.dart';
 import 'package:foxy/feature/game_data/creature/page/creature_template/pickpocketing_loot_template_view.dart';
 import 'package:foxy/feature/game_data/creature/page/creature_template/skinning_loot_template_view.dart';
+import 'package:foxy/feature/game_data/creature/page/waypoint_data/waypoint_data_list_page.dart';
+import 'package:foxy/feature/game_data/creature/view_model/creature_template_addon_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_template_detail_view_model.dart';
 import 'package:foxy/feature/game_data/quest/page/quest_template/entity_quest_relation_view.dart';
 import 'package:foxy/feature/game_data/rule/page/smart_script/entity_smart_script_view.dart';
@@ -39,28 +41,37 @@ class CreatureTemplateDetailPage extends StatefulWidget {
   static Set<int> disabledTabIndexes(
     int? entry,
     int tabCount, {
+    required int pathId,
     CreatureTemplateEntity? template,
   }) {
     if (entry == null || entry <= 0) {
       return {for (var index = 1; index < tabCount; index++) index};
     }
     return {
-      if ((template?.lootId ?? 0) <= 0) 11,
-      if ((template?.pickpocketLoot ?? 0) <= 0) 12,
-      if ((template?.skinLoot ?? 0) <= 0) 13,
+      if (pathId <= 0) 2,
+      if ((template?.lootId ?? 0) <= 0) 12,
+      if ((template?.pickpocketLoot ?? 0) <= 0) 13,
+      if ((template?.skinLoot ?? 0) <= 0) 14,
     };
   }
 }
 
-class _CreatureTemplateDetailPageState
-    extends State<CreatureTemplateDetailPage> {
+class _CreatureTemplateDetailPageState extends State<CreatureTemplateDetailPage>
+    with DialogErrorState {
   final viewModel = GetIt.instance.get<CreatureTemplateDetailViewModel>();
+  final addon = GetIt.instance
+      .get<CreatureTemplateAddonLinkedDetailViewModel>();
+  late final VoidCallback _unsubscribeKey;
+
+  @override
+  ReadonlySignal<String?> get dialogError => addon.refreshError;
 
   @override
   Widget build(BuildContext context) {
     const tabs = [
       Text('基本信息'),
       Text('模板补充'),
+      Text('路径点'),
       Text('外观模型'),
       Text('移动方式'),
       Text('击杀声望'),
@@ -81,6 +92,9 @@ class _CreatureTemplateDetailPageState
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
+        final pathId = addon.editingKey.value == key
+            ? addon.entity.value?.pathId ?? 0
+            : 0;
         final template = viewModel.entity.value;
         final creatureId = key ?? 0;
         return FoxyDetailPageLayout(
@@ -95,7 +109,14 @@ class _CreatureTemplateDetailPageState
                 key: ValueKey('main-$key'),
                 viewModel: viewModel,
               ),
-              CreatureTemplateAddonView(creatureId: creatureId),
+              CreatureTemplateAddonView(
+                key: ValueKey('addon-$key'),
+                viewModel: addon,
+              ),
+              WaypointDataListView(
+                key: ValueKey('waypoints-$key-$pathId'),
+                pathId: pathId,
+              ),
               CreatureTemplateModelView(creatureId: creatureId),
               CreatureTemplateMovementView(creatureId: creatureId),
               CreatureOnKillReputationView(creatureId: creatureId),
@@ -124,6 +145,7 @@ class _CreatureTemplateDetailPageState
             disabledIndexes: CreatureTemplateDetailPage.disabledTabIndexes(
               key,
               tabs.length,
+              pathId: pathId,
               template: template,
             ),
           ),
@@ -134,6 +156,8 @@ class _CreatureTemplateDetailPageState
 
   @override
   void dispose() {
+    _unsubscribeKey();
+    addon.dispose();
     viewModel.dispose();
     super.dispose();
   }
@@ -141,6 +165,9 @@ class _CreatureTemplateDetailPageState
   @override
   void initState() {
     super.initState();
+    _unsubscribeKey = viewModel.persistedKey.subscribe((key) {
+      if (key != null && key > 0) addon.setLinkKey(key);
+    });
     _initialize();
   }
 

@@ -38,6 +38,7 @@ class _FoxyLazyIndexedStackState extends State<FoxyLazyIndexedStack> {
         for (int i = 0; i < widget.children.length; i++)
           if (_visited.contains(i))
             ExcludeFocus(
+              key: ValueKey(i),
               excluding: i != widget.index,
               child: TickerMode(
                 enabled: i == widget.index,

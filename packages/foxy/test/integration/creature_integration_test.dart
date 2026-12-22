@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/creature/entity/creature_addon_entity.dar
 import 'package:foxy/feature/game_data/creature/entity/creature_entity.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_addon_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_repository.dart';
+import 'package:foxy/feature/game_data/creature/repository/waypoint_data_point_repository.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_addon_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_detail_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -61,6 +62,52 @@ void main() {
   setUp(() async {
     await Database.instance.laconic.statement('delete from creature_addon');
     await Database.instance.laconic.statement('delete from creature');
+  });
+
+  test('waypoint creation, paging, copy and deletion stay scoped to the selected path', () async {
+    final db = Database.instance.laconic;
+    await db.statement('''create table waypoint_data (
+      id int unsigned, point int unsigned, position_x float default 0,
+      position_y float default 0, position_z float default 0, orientation float,
+      velocity float default 0, delay int default 0, smoothTransition int default 0,
+      move_type int default 0, action int default 0, action_chance int default 100,
+      wpguid int default 0, primary key (id, point)
+    )''');
+    addTearDown(() => db.statement('drop table waypoint_data'));
+    final points = WaypointDataPointRepository();
+    final rows = List.generate(points.kPageSize, (i) => '(800,${i + 2})');
+    await db.statement(
+      'insert into waypoint_data (id,point) values ${rows.join(',')}, (900,101)',
+    );
+    const filter = WaypointDataPointFilter(id: 800);
+    expect((await points.createWaypointDataPoint()).id, 901);
+    expect((await points.createWaypointDataPoint(pathId: 700)).point, 1);
+    final next = await points.createWaypointDataPoint(pathId: 800);
+    expect(next.id, 800);
+    expect(next.point, points.kPageSize + 2);
+    await points.storeWaypointDataPoint(next);
+    final page = await points.getBriefWaypointDataPoints(
+      page: 2,
+      filter: filter,
+    );
+    expect(page.single.point, next.point);
+    final copy = await points.copyWaypointDataPoint(page.single.key);
+    expect(copy.id, 800);
+    expect(copy.point, next.point + 1);
+    await points.updateWaypointDataPoint(
+      copy,
+      next.copyWith(id: 700, point: 1),
+    );
+    await points.destroyWaypointDataPoint(page.single.key);
+    expect(
+      await points.countWaypointDataPoints(filter: filter),
+      points.kPageSize,
+    );
+    expect(
+      await points.countWaypointDataPoints(filter: filter.copyWith(id: 700)),
+      1,
+    );
+    expect((await points.createWaypointDataPoint(pathId: 900)).point, 102);
   });
 
   test('Template and GUID filters agree across maps and pages', () async {

@@ -19,22 +19,16 @@ class WaypointDataPointRepository
     if (source == null) {
       throw const RecordNotFoundException('record not found');
     }
-    final nextPoint = await nextMaxPlusOne(
-      _table,
-      'point',
-      where: {'id': source.id},
-    );
-    final candidate = source.copyWith(point: nextPoint);
+    final candidate = source.copyWith(point: await _nextPoint(source.id));
     await storeWaypointDataPoint(candidate);
     return WaypointDataPointKey.fromEntity(candidate);
   }
 
   @override
-  Future<WaypointDataPointEntity> createWaypointDataPoint() async {
+  Future<WaypointDataPointEntity> createWaypointDataPoint({int? pathId}) async {
     return WaypointDataPointEntity(
-      id: await nextMaxPlusOne(_table, 'id'),
-      point: 1,
-      actionChance: 100,
+      id: pathId ?? await nextMaxPlusOne(_table, 'id'),
+      point: pathId == null ? 1 : await _nextPoint(pathId),
     );
   }
 
@@ -58,4 +52,7 @@ class WaypointDataPointRepository
     }
     return super.prepareWriteJson(normalized);
   }
+
+  Future<int> _nextPoint(int pathId) =>
+      nextMaxPlusOne(_table, 'point', where: {'id': pathId});
 }
