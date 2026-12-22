@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/creature/page/creature/creature_view.dart
 import 'package:foxy/feature/game_data/creature/page/waypoint_data/waypoint_data_list_page.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_addon_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_detail_view_model.dart';
+import 'package:foxy/feature/game_data/rule/page/smart_script/entity_smart_script_view.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -42,7 +43,13 @@ class _CreatureDetailPageState extends State<CreatureDetailPage>
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [Text('基本信息'), Text('附加属性'), Text('路径点'), Text('生物编队')];
+    const tabs = [
+      Text('基本信息'),
+      Text('附加属性'),
+      Text('路径点'),
+      Text('生物编队'),
+      Text('内建脚本'),
+    ];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
@@ -67,6 +74,7 @@ class _CreatureDetailPageState extends State<CreatureDetailPage>
                 key: ValueKey('formation-$key'),
                 guid: key ?? 0,
               ),
+              EntitySmartScriptView(entryOrGuid: -(key ?? 0), sourceType: 0),
             ],
             disabledIndexes: CreatureDetailPage.disabledTabIndexes(
               key,

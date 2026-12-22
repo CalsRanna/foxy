@@ -4,6 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
+import 'package:foxy/feature/game_data/rule/entity/smart_script_entity.dart';
+import 'package:foxy/feature/game_data/rule/repository/smart_script_repository.dart';
+import 'package:foxy/feature/game_data/rule/view_model/smart_script_list_view_model.dart';
 import 'package:foxy/feature/game_data/world/entity/game_object_addon_entity.dart';
 import 'package:foxy/feature/game_data/world/entity/game_object_entity.dart';
 import 'package:foxy/feature/game_data/world/entity/game_object_template_entity.dart';
@@ -133,6 +136,25 @@ void main() {
     },
   );
 
+  testWidgets('game object scripts open by the GUID from the first save', (
+    tester,
+  ) async {
+    GetIt.instance
+      ..registerSingleton<SmartScriptRepository>(_Scripts())
+      ..registerFactory(SmartScriptListViewModel.new);
+    await _pump(tester, const GameObjectDetailPage());
+    await _tap(tester, '内建脚本');
+    expect(_number<int>('guid').hitTestable(), findsOneWidget);
+    await tester.enterText(_number<int>('guid'), '82');
+    await _tap(tester, '保存');
+    await _tap(tester, '内建脚本');
+    await tester.tap(find.text('打开宝箱'));
+    await tester.pump(const Duration(milliseconds: 60));
+    await _tap(tester, '打开宝箱');
+    final route = router.path.value.last.route as SmartScriptDetailRoute;
+    expect(route.args!.scriptKey, _Scripts.row.key);
+  });
+
   test('both tables resolve to the instance by GUID', () {
     for (final table in ['gameobject', 'gameobject_addon']) {
       final result = const RouteResolver().resolveDetail(table, {'guid': 80});
@@ -214,6 +236,30 @@ class _GameObjects extends GameObjectRepository {
     this.originalKey = originalKey;
     saved = gameObject;
   }
+}
+
+class _Scripts extends SmartScriptRepository {
+  static const row = BriefSmartScriptEntity(
+    entryOrGuid: -82,
+    sourceType: 1,
+    id: 3,
+    link: 1,
+    comment: '打开宝箱',
+  );
+
+  @override
+  Future<int> countSmartScripts({SmartScriptFilter? filter}) async =>
+      _matches(filter) ? 1 : 0;
+
+  @override
+  Future<List<BriefSmartScriptEntity>> getBriefSmartScripts({
+    int page = 1,
+    SmartScriptFilter? filter,
+  }) async => _matches(filter) ? const [row] : const [];
+
+  bool _matches(SmartScriptFilter? filter) =>
+      filter?.entryOrGuid == row.entryOrGuid &&
+      filter?.sourceType == row.sourceType;
 }
 
 class _Templates extends GameObjectTemplateRepository {

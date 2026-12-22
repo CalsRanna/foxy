@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/feature/game_data/rule/page/smart_script/entity_smart_script_view.dart';
 import 'package:foxy/feature/game_data/world/page/game_object/game_object_addon_view.dart';
 import 'package:foxy/feature/game_data/world/page/game_object/game_object_view.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_object_addon_linked_detail_view_model.dart';
@@ -31,7 +32,7 @@ class _GameObjectDetailPageState extends State<GameObjectDetailPage>
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [Text('基本信息'), Text('附加属性')];
+    const tabs = [Text('基本信息'), Text('附加属性'), Text('内建脚本')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
@@ -48,8 +49,9 @@ class _GameObjectDetailPageState extends State<GameObjectDetailPage>
                 key: ValueKey('addon-$key'),
                 viewModel: addon,
               ),
+              EntitySmartScriptView(entryOrGuid: -(key ?? 0), sourceType: 1),
             ],
-            disabledIndexes: key == null || key <= 0 ? {1} : {},
+            disabledIndexes: key == null || key <= 0 ? {1, 2} : {},
           ),
         );
       },

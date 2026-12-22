@@ -60,6 +60,11 @@ abstract final class FoxyFeatureCatalog {
           table: 'creature_formations',
           kind: FoxyFeatureTabKind.table,
         ),
+        FoxyFeatureTab(
+          label: '内建脚本',
+          table: 'smart_scripts',
+          kind: FoxyFeatureTabKind.table,
+        ),
       ],
     ),
     'creatureLootTemplate': FoxyFeatureModule(
@@ -265,6 +270,11 @@ abstract final class FoxyFeatureCatalog {
           label: '附加属性',
           table: 'gameobject_addon',
           kind: FoxyFeatureTabKind.form,
+        ),
+        FoxyFeatureTab(
+          label: '内建脚本',
+          table: 'smart_scripts',
+          kind: FoxyFeatureTabKind.table,
         ),
       ],
     ),

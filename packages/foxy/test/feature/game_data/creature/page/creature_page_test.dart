@@ -18,6 +18,9 @@ import 'package:foxy/feature/game_data/creature/view_model/creature_addon_linked
 import 'package:foxy/feature/game_data/creature/view_model/creature_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_formation_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_list_view_model.dart';
+import 'package:foxy/feature/game_data/rule/entity/smart_script_entity.dart';
+import 'package:foxy/feature/game_data/rule/repository/smart_script_repository.dart';
+import 'package:foxy/feature/game_data/rule/view_model/smart_script_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
@@ -182,15 +185,36 @@ void main() {
     expect(editor.persistedKey.value, 81);
   });
 
-  testWidgets('Unsaved spawns cannot open addon or formation tabs', (
-    tester,
-  ) async {
+  testWidgets('Unsaved spawns cannot open linked tabs', (tester) async {
     await _pump(tester, const CreatureDetailPage());
-    for (final tab in ['附加属性', '生物编队']) {
+    for (final tab in ['附加属性', '生物编队', '内建脚本']) {
       await _tap(tester, tab);
       expect(_guidInput.hitTestable(), findsOneWidget);
     }
     expect(formations.queries, isEmpty);
+  });
+
+  testWidgets('creature scripts follow GUID changes only after saving', (
+    tester,
+  ) async {
+    final scripts = _Scripts();
+    GetIt.instance
+      ..registerSingleton<SmartScriptRepository>(scripts)
+      ..registerFactory(SmartScriptListViewModel.new);
+    await _pump(tester, const CreatureDetailPage(creatureKey: 80));
+    await tester.enterText(_guidInput, '81');
+    await _tap(tester, '内建脚本');
+    expect(scripts.filter.entryOrGuid, -80);
+    expect(scripts.filter.sourceType, 0);
+
+    await _tap(tester, '基本信息');
+    await _tap(tester, '保存');
+    await _tap(tester, '内建脚本');
+    expect(scripts.filter.entryOrGuid, -81);
+    await _tap(tester, '新增');
+    final route = router.path.value.last.route as SmartScriptDetailRoute;
+    expect(route.args!.initialEntryOrGuid, -81);
+    expect(route.args!.initialSourceType, 0);
   });
 
   testWidgets(
@@ -444,6 +468,22 @@ class _Formations extends CreatureFormationRepository {
   ) async {
     rows[rows.indexWhere((row) => row.memberGuid == originalKey)] =
         creatureFormation;
+  }
+}
+
+class _Scripts extends SmartScriptRepository {
+  late SmartScriptFilter filter;
+
+  @override
+  Future<int> countSmartScripts({SmartScriptFilter? filter}) async => 0;
+
+  @override
+  Future<List<BriefSmartScriptEntity>> getBriefSmartScripts({
+    int page = 1,
+    SmartScriptFilter? filter,
+  }) async {
+    this.filter = filter!;
+    return const [];
   }
 }
 
