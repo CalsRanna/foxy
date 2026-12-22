@@ -44,7 +44,7 @@
 /// version+buildNumber are replaced); without it, or on parse failure,
 /// only the current entry is written. Structure aligned with the app-side
 /// `UpdateManifestInfo.fromMap`
-/// (`lib/infrastructure/update/update_service.dart`).
+/// (`lib/shared/platform/update_service.dart`).
 library;
 
 import 'dart:io';

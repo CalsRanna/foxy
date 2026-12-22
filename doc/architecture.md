@@ -73,7 +73,7 @@ flowchart TB
 
 ### 1.2 竖切结构
 
-图看起来密，是因为它是**竖切**：166 张表每张都贯穿四层，任何横向视图都会出现几百条线。下图只走一张表，用来解释线的密度从哪来。
+图看起来密，是因为它是**竖切**：每张生成表都贯穿四层（各自位于所属业务域 `feature/game_data/<domain>/` 的 `entity/`、`repository/`、`view_model/`、`page/<module>/` 目录），任何横向视图都会出现几百条线。下图只走一张表，用来解释线的密度从哪来。
 
 ```mermaid
 flowchart LR
@@ -85,7 +85,7 @@ flowchart LR
   A4 --> DB[("world.creature_template")]
   A4 --> SUB["loot · quest · vendor<br/>… 子表模块"]
 
-  SCALE["全包合计（166 张表 × 四层）<br/>entity 167 · repository 171<br/>view_model 184 · page 256"]
+  SCALE["全包合计（全部生成表 × 四层）<br/>entity · repository · view_model · page"]
   SCALE -.-> one
 ```
 
@@ -145,7 +145,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-  APP["app/<br/>foxy_app · di · router · catalog · theme"]
+  APP["app/<br/>foxy_app · di · router · catalog"]
   SHELL["feature/shell/<br/>bootstrap · scaffold · dashboard · more · setting"]
   AGENT["feature/agent/<br/>model · storage · semantics · tool · use_case · view_model · page"]
   INT["feature/integrity/<br/>model · use_case · page（Where Used）"]
@@ -206,14 +206,14 @@ flowchart TB
 
 ## 4. 代码生成流水线
 
-160 余张表的样板不手写，由注解与源码结构驱动 5 组 `SharedPartBuilder`（产出 `.g.dart` part）与 1 组 `LibraryBuilder`（产出 `.routes.g.dart` 独立库）。
+百余张表的样板不手写，由注解与源码结构驱动 5 组 `SharedPartBuilder`（产出 `.g.dart` part）与 1 组 `LibraryBuilder`（产出 `.routes.g.dart` 独立库）。
 
 ```mermaid
 flowchart LR
   subgraph hand["手写源（唯一真相）"]
-    H1["entity/*_entity.dart<br/>Brief · Full · Field · FieldMeaning"]
-    H2["repository/*_repository.dart<br/>Repository · Filter"]
-    H3["view_model/*_view_model.dart<br/>List · Detail · LinkedList · LinkedDetail"]
+    H1["feature/game_data/&lt;domain&gt;/entity/*_entity.dart<br/>Brief · Full · Field · FieldMeaning"]
+    H2["feature/game_data/&lt;domain&gt;/repository/*_repository.dart<br/>Repository · Filter"]
+    H3["feature/game_data/&lt;domain&gt;/view_model/*_view_model.dart<br/>List · Detail · LinkedList · LinkedDetail"]
     H4["feature/agent/semantics/<br/>agent_field_semantics.dart"]
     H5["app/catalog/<br/>foxy_feature_catalog.dart"]
     H6["app/router/<br/>route_resolver.dart"]
@@ -285,23 +285,23 @@ sequenceDiagram
 
 - 列表分页固定 `kPageSize = 50`，筛选走生成的 `XxxFilter`。
 - locale 表联查由 `LocaleQuerySettings.localeEnabled` 开关控制。
-- 活动日志是唯一横切写入口，位于 `use_case/activity_log/`，不在生成的 Repository 里。
+- 活动日志是唯一横切写入口：生成的 ViewModel `_logActivity` 发布 `EntityWrittenEvent`，由 `packages/foxy_core/lib/src/activity/` 的 `ActivityLogListener` 订阅落库（在 `app/di/shared_di.dart` 装配），不在生成的 Repository 里。
 
 ### 5.2 博学者链路
 
 ```mermaid
 flowchart LR
-  UI["page/agent<br/>对话 · 输入区 · Markdown"] --> AVM["AgentViewModel"]
-  AVM --> AUC["use_case/agent<br/>AgentChatUseCase"]
+  UI["feature/agent/page<br/>对话 · 输入区 · Markdown"] --> AVM["AgentViewModel"]
+  AVM --> AUC["feature/agent/use_case<br/>AgentChatUseCase"]
   AUC --> PKG["foxy_agent<br/>Responses 客户端 · SSE"]
   PKG -->|HTTPS /responses| LLM[("模型服务商")]
   PKG --> TOOL{"只读工具"}
-  TOOL -->|query_sql · list_tables| DS["ReadOnlyDataSource<br/>复用 SELECT 权限"]
+  TOOL -->|query_sql · list_tables| DS["AgentReadOnlyDataSource<br/>复用 SELECT 权限"]
   TOOL -->|find_foxy_feature| CAT["FoxyFeatureCatalog + foxy.features"]
   TOOL -->|list_foxy_table_coverage| COV["表覆盖统计"]
-  TOOL -->|字段语义| SEM["agent_field_semantics"]
+  TOOL -->|字段语义| SEM["feature/agent/semantics<br/>agent_field_semantics"]
   DS --> DB[("MySQL<br/>world · characters · auth · foxy")]
-  AVM --> SESS["AgentSessionStore<br/>data/session/"]
+  AVM --> SESS["feature/agent/storage<br/>AgentSessionStore · data/session/"]
 ```
 
 只有 `SELECT`；认证库 `account` 的凭据字段不进目录。
@@ -356,7 +356,7 @@ flowchart LR
 
 ## 6. 页面模块地图
 
-`lib/page/` 共 60 个模块目录、250 余个页面文件。列表页统一用 `FoxyListPageLayout`，详情页由「主表单 + 若干子表 Tab」组成。
+游戏数据页面位于 `lib/feature/game_data/<domain>/page/<module>/`（9 个业务域，每个模块一个目录），壳页面位于 `lib/feature/shell/page/`。列表页统一用 `FoxyListPageLayout`，详情页由「主表单 + 若干子表 Tab」组成。
 
 ```mermaid
 flowchart TB
@@ -406,16 +406,16 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-  subgraph infra["infrastructure/"]
-    I1["database<br/>连接 · 事务 · 迁移 · 错误映射"]
-    I2["config · preferences<br/>config.yaml"]
-    I3["dbc · mpq<br/>sync util · isolate workers"]
-    I4["agent<br/>AgentSessionStore"]
-    I5["update · window · font · cover · server"]
-    I6["logging<br/>data/error.log"]
+  subgraph infra["foxy_core · shared · feature 适配层"]
+    I1["foxy_core database<br/>连接 · 事务 · 迁移 · 错误映射"]
+    I2["foxy_core config · shared Preferences<br/>config.yaml · 目录 · 封面"]
+    I3["feature/data_sync/worker · foxy_game asset<br/>DBC/MPQ 同步与 isolate worker"]
+    I4["feature/agent/storage<br/>AgentSessionStore"]
+    I5["shared/platform<br/>update · window · font"]
+    I6["foxy_core logging<br/>data/error.log"]
   end
 
-  subgraph di["di.dart（get_it 显式装配）"]
+  subgraph di["app/di（get_it 显式装配：di · shared_di · feature_di · game_data_di 与各域 &lt;domain&gt;_di）"]
     D1["LazySingleton<br/>Repository · UseCase"]
     D2["Singleton<br/>跨页面状态 · 工作流 VM"]
     D3["Factory<br/>页面级列表 / 详情 / 对话 VM"]

@@ -2,7 +2,7 @@
 
 本文逐个生成器拆解 **reader / model / emitter / generator** 四层。按生成链路上游到下游排列:Entity → Repository(+Filter)→ Form → List → Linked List → Linked Detail，以及三个跨文件聚合生成器（Semantics、FeatureCatalog、RouteRegistry）。
 
-约定:每层文件都位于 `packages/foxy_generator/lib/src/`;`*_generator.dart` 是 source_gen 入口,`*_reader.dart` 读注解做校验产出模型,`*_model.dart` 是纯数据结构,`*_emitter.dart` 拼字符串产代码。所有 `_fail` 抛 `InvalidGenerationSourceError`(message + todo 均为英文,`todo` 以 `Fix:` 开头)。
+约定:文件都位于 `packages/foxy_generator/lib/src/`，并按 `shared/`、`entity/`、`repository/`、`view_model/`、`catalog/`、`semantics/` 分组;`*_generator.dart` 是 source_gen 入口,`*_reader.dart` 读注解做校验产出模型,`*_model.dart` 是纯数据结构,`*_emitter.dart` 拼字符串产代码。所有 `_fail` 抛 `InvalidGenerationSourceError`(message + todo 均为英文,`todo` 以 `Fix:` 开头)。
 
 ---
 
@@ -32,9 +32,9 @@ Entity / Repository / Filter 三个 emitter 都要把常量值写回 Dart 源码
 
 ### `entity_resolver.dart` — 推导类名的解析
 
-推导出的类名没有注解 `typeValue` 可用,需要按约定路径(`lib/<层>/<snake_case(类名)>.dart`)解析出真实 `ClassElement`:
+推导出的类名没有注解 `typeValue` 可用,需要按约定文件名(`<snake_case(类名)>.dart`)在 `lib/` 下找到唯一文件（约定位于所属业务域的 `feature/game_data/<domain>/<层>/`）并解析出真实 `ClassElement`:
 
-- `resolveClass(buildStep, errorElement, className, directory, context)`:canRead 文件 → `resolver.libraryFor` → 按类名取 ClassElement;失败抛 `InvalidGenerationSourceError`(带修复文案)。
+- `resolveClass(buildStep, errorElement, className, directory, context)`:经 `findUniqueAssetByFileName` 优先尝试 `lib/<directory>/<文件名>`，否则扫描 `lib/**/<文件名>`（多份同名文件报错）→ `resolver.libraryFor` → 按类名取 ClassElement;失败抛 `InvalidGenerationSourceError`(带修复文案)。
 - `resolveFullEntity(...)`:在 `resolveClass` 之上校验 `@FoxyFullEntity` 唯一,并读物理表名(`table:` 省略时回退 `tableNameOf` 推导)。
 
 ---
@@ -102,7 +102,7 @@ EntityGenerationModel
 
 ### Reader([repository_filter_reader.dart])→ `RepositoryFilterGenerationModel`
 
-- 只能标注以 `Repository` 结尾的 class;文件位置必须 `lib/repository/<snake_case>.dart`;必须有 `part 'xxx.g.dart';`。
+- 只能标注以 `Repository` 结尾的 class;文件名必须为 `<snake_case(类名)>.dart`（约定放在所属业务域的 `feature/game_data/<domain>/repository/`）;必须有 `part 'xxx.g.dart';`。
 - 每个 `@FoxyFilter` 注解读 `name` / `type`(enum index→`FoxyFilterType`)/ `defaultValue`(类型强匹配)/ `column`(可省略,省略时由 Repository 生成器从 Entity 推断)。
 - 字段名必须匹配 `^[a-z][A-Za-z0-9]*_?$`(lowerCamelCase;Dart 保留字允许追加单个 `_`,如 `class_`)。
 
@@ -121,7 +121,7 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWi
 - **主表仓库**(有 List ViewModel):完整查询层 + `_applyFilter`。
 - **子表仓库**(声明 `linkKey`):关联键子集查询层(无 `_applyFilter`、无全量列表)。
 
-两者由 `queryLayerEnabled = listViewModelPresent || declaredLinkKeys.isNotEmpty` 决定是否生成查询层;`listViewModelPresent` 通过 `buildStep.canRead` 探测 `lib/view_model/<base>_list_view_model.dart` 是否存在。
+两者由 `queryLayerEnabled = listViewModelPresent || declaredLinkKeys.isNotEmpty` 决定是否生成查询层;`listViewModelPresent` 通过 `findUniqueAssetByFileName` 查找唯一的 `<base>_list_view_model.dart`（约定位于 `view_model/`），并用语法 AST 确认该文件含 `@FoxyListViewModel` 注解。
 
 ### Reader([repository_reader.dart])→ `RepositoryGenerationModel`
 
@@ -174,14 +174,14 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWi
 
 ### Reader([form_reader.dart])→ `FormGenerationModel`
 
-- 只能标注 `XxxViewModel`;文件位置正确;`part`;必须混入 `_XxxViewModelMixin`,且 `FieldControllerMixin` 必须在 `with` 列表里**位于** `_XxxViewModelMixin` **之前**(mixin 解析顺序,否则生成的 `registerController` 调用无法解析)。
+- 只能标注 `XxxViewModel`;文件名必须为 `<snake_case(类名)>.dart`;`part`;必须混入 `_XxxViewModelMixin`,且 `FieldControllerMixin` 必须在 `with` 列表里**位于** `_XxxViewModelMixin` **之前**(mixin 解析顺序,否则生成的 `registerController` 调用无法解析)。
 - **绑定实体**:`entity:` 显式传入时校验;省略时按 `convention.entityClassNameOfViewModel` 推导(最长后缀剥离,所以 `@FoxyDetailViewModel` 标在手写 `*LinkedListViewModel` 类上也能正确解析),再经 `resolveFullEntity` 解析。
 - 实体必须有 unnamed generative 构造;从构造参数(仅 named initializing formal)读字段,顺序 = 构造参数顺序。
 - **例外集合读取 + 互斥校验**:`enums`(Map 显式 fallback **或** Set 推导 fallback,见下)/ `flags` / `groups` / `exclude`(Set);`nullable` 已删除——`String?` 类型本身就是声明;一个字段只能属于一个集合;所有例外字段名必须真实存在于实体(拼错即报错)。
 - **类型推断**(`_readField`):`groups` 只支持 `int`;`String?` 与 `String` 共用 `StringFieldController`;`enums` Set 形态的 fallback 从实体构造器同名参数常量默认值推导(`_deriveEnumFallback`,取不到报错提示改用 Map);`flags` 只支持 `int`;其余必须 ∈ {int, double, String, bool}。
 - **枚举字段模型**:`enums` 声明读取为 `FormFieldKind.enumValue`,默认值保存在 `FormFieldModel.enumFallback`;Emitter 通过 `_enumExpression` 生成对应类型的 `EnumFieldController`。
 - **Key 推断**(`_readEntityKeyField`):从 `@FoxyFullField(key: true)`;单 key 返回 (类型, 名),复合 key 返回 (`XxxKey`, null)——后者不能用于 Linked Detail。
-- **repository 推导 + 骨架开关**:`repository:` 显式传入时 `skeletonEnabled = true`;省略时探测同名 `lib/repository/<base>_repository.dart` 是否存在且含 `@FoxyRepository`(约定:存在即启用行为骨架);`skeleton: false` 显式关闭(与 `repository:` 互斥,构建期校验)——只读/特殊持久化表单的出口。
+- **repository 推导 + 骨架开关**:`repository:` 显式传入时 `skeletonEnabled = true`;省略时查找唯一同名 `<base>_repository.dart`（约定位于 `repository/`）是否存在且含 `@FoxyRepository`(约定:存在即启用行为骨架);`skeleton: false` 显式关闭(与 `repository:` 互斥,构建期校验)——只读/特殊持久化表单的出口。
 
 ### Emitter([form_emitter.dart])→ `_XxxViewModelMixin on FieldControllerMixin`
 
@@ -298,7 +298,7 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 
 - 入口文件：`lib/app/catalog/foxy_feature_catalog.dart` → `foxy_feature_catalog.g.dart`。
 - 刻意采用**纯语法 AST 解析（`parseString`）**，不依赖 Flutter SDK 或 `router.gr.dart` 解析结果，避免 clean build 时的循环依赖。
-- 跨 `lib/feature/game_data/` 与 `lib/shared/ui/picker/locale/foxy_locale_picker_delegates.dart` 聚合每个 `RouterMenu` 数据模块的主物理表、列表筛选框 placeholder、详情子 Tab（表/表单形态）及可编辑 locale 表，供博学者 `find_foxy_feature` 与 `list_foxy_table_coverage` 工具消费（由 `router_menu_in_feature_catalog` 与 `locale_picker_use_central_delegates` lint 规则守护同步性）。
+- 跨 `lib/feature/game_data/` 与各业务域的 `lib/feature/game_data/<domain>/picker/<domain>_locale_picker_delegates.dart`（`lib/**/*_locale_picker_delegates.dart`）聚合每个 `RouterMenu` 数据模块的主物理表、列表筛选框 placeholder、详情子 Tab（表/表单形态）及可编辑 locale 表，供博学者 `find_foxy_feature` 与 `list_foxy_table_coverage` 工具消费（由 `router_menu_in_feature_catalog` 与 `locale_picker_use_central_delegates` lint 规则守护同步性）。
 
 ### `FoxyRouteRegistryGenerator`（[route_registry_generator.dart]）
 
