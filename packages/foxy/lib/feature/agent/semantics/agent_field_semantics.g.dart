@@ -664,6 +664,28 @@ abstract final class AgentFieldSemantics {
         reference: ColumnReference(table: 'item_template', column: 'entry'),
       ),
     },
+    'creature_formations': {
+      'groupAI': ColumnSemantics.flags(
+        label: '编队行为',
+        flags: [
+          ColumnFlag(value: 1, label: '成员协助队长'),
+          ColumnFlag(value: 2, label: '队长协助成员'),
+          ColumnFlag(value: 4, label: '共同脱战'),
+          ColumnFlag(value: 8, label: '脱战时重生'),
+          ColumnFlag(value: 16, label: '脱战时队长不重生'),
+          ColumnFlag(value: 32, label: '脱战时寻找新目标'),
+          ColumnFlag(value: 512, label: '跟随队长'),
+        ],
+      ),
+      'leaderGUID': ColumnSemantics.reference(
+        label: '队长实例',
+        reference: ColumnReference(table: 'creature', column: 'guid'),
+      ),
+      'memberGUID': ColumnSemantics.reference(
+        label: '成员实例',
+        reference: ColumnReference(table: 'creature', column: 'guid'),
+      ),
+    },
     'creature_immunities': {
       'MechanicsMask': ColumnSemantics.flags(
         label: '机制免疫掩码',

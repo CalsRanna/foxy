@@ -45,6 +45,13 @@ final class DuplicateKeyException extends FoxyException {
   const DuplicateKeyException(super.message);
 }
 
+final class FormationMemberConflictException extends FoxyException {
+  final int leaderGuid;
+
+  const FormationMemberConflictException(this.leaderGuid)
+    : super('creature is already in a formation');
+}
+
 /// Base class of Foxy business exceptions.
 ///
 /// [message] is an English diagnostic for log tracing only; user-facing
@@ -72,6 +79,8 @@ abstract final class FoxyExceptions {
     ActivityDatabaseException() => '无法确认该动态属于当前世界数据库，操作已停止',
     RecordNotFoundException() => '记录不存在，可能已被其他操作修改或删除',
     DuplicateKeyException() => '相同主键的记录已存在',
+    FormationMemberConflictException(:final leaderGuid) =>
+      '该生物实例已在队长 #$leaderGuid 的编队中，请先移出原编队',
     InvalidPrimaryKeyException() => '主键必须在新建时显式分配',
     BusyException() => '操作正在执行，请稍候',
     LinkNotLoadedException() => '关联记录尚未加载',

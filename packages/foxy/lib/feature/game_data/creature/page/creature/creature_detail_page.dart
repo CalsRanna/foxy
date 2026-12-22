@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/creature/page/creature/creature_addon_view.dart';
+import 'package:foxy/feature/game_data/creature/page/creature/creature_formation_view.dart';
 import 'package:foxy/feature/game_data/creature/page/creature/creature_view.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -29,7 +30,7 @@ class _CreatureDetailPageState extends State<CreatureDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [Text('基本信息'), Text('附加属性')];
+    const tabs = [Text('基本信息'), Text('附加属性'), Text('生物编队')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
@@ -43,6 +44,10 @@ class _CreatureDetailPageState extends State<CreatureDetailPage> {
             contents: [
               CreatureView(key: ValueKey('main-$key'), viewModel: viewModel),
               CreatureAddonView(key: ValueKey('addon-$key'), guid: key ?? 0),
+              CreatureFormationView(
+                key: ValueKey('formation-$key'),
+                guid: key ?? 0,
+              ),
             ],
             disabledIndexes: CreatureDetailPage.disabledTabIndexes(
               key,

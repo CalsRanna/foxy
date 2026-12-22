@@ -1,13 +1,16 @@
 import 'package:foxy/feature/game_data/creature/entity/brief_waypoint_data_entity.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_display_info_entity.dart';
+import 'package:foxy/feature/game_data/creature/entity/creature_entity.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_immunity_entity.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_movement_info_entity.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_spell_data_entity.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_template_entity.dart';
 import 'package:foxy/feature/game_data/creature/entity/trainer_entity.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_display_info_repository.dart';
+import 'package:foxy/feature/game_data/creature/repository/creature_formation_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_immunity_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_movement_info_repository.dart';
+import 'package:foxy/feature/game_data/creature/repository/creature_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_spell_data_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_template_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/trainer_repository.dart';
@@ -19,6 +22,8 @@ import 'package:get_it/get_it.dart';
 /// Entity picker delegates for the `creature` game-data domain.
 class CreatureEntityPickerDelegates {
   static final instance = CreatureEntityPickerDelegates._();
+  static final creature = _spawnPicker(leadersOnly: false);
+  static final formationLeader = _spawnPicker(leadersOnly: true);
 
   static FoxyEntityPickerDelegate<BriefCreatureDisplayInfoEntity>
   get creatureDisplayInfo => instance._creatureDisplayInfo;
@@ -332,4 +337,63 @@ class CreatureEntityPickerDelegates {
   );
 
   CreatureEntityPickerDelegates._();
+
+  static FoxyEntityPickerDelegate<BriefCreatureEntity> _spawnPicker({
+    required bool leadersOnly,
+  }) {
+    CreatureFilter filter(FoxyEntityPickerValues values) =>
+        CreatureFilter(guid: values.integer(0), id: values.integer(1));
+
+    return FoxyEntityPickerDelegate<BriefCreatureEntity>(
+      title: leadersOnly ? '编队队长' : '生物实例',
+      errorLabel: '搜索生物实例失败',
+      filters: const [
+        FoxyEntityPickerFilter.integer('GUID'),
+        FoxyEntityPickerFilter.integer('生物模板 ID'),
+      ],
+      columns: [
+        FoxyEntityPickerColumn(
+          header: 'GUID',
+          width: 120,
+          text: (spawn) => spawn.guid.toString(),
+        ),
+        FoxyEntityPickerColumn(
+          header: '模板编号',
+          width: 120,
+          text: (spawn) => spawn.id.toString(),
+        ),
+        FoxyEntityPickerColumn(
+          header: '地图',
+          width: 120,
+          text: (spawn) => spawn.mapId.toString(),
+        ),
+        FoxyEntityPickerColumn(
+          header: '坐标（X, Y, Z）',
+          text: (spawn) =>
+              '${spawn.positionX.toStringAsFixed(2)}, '
+              '${spawn.positionY.toStringAsFixed(2)}, '
+              '${spawn.positionZ.toStringAsFixed(2)}',
+        ),
+      ],
+      idOf: (spawn) => spawn.guid,
+      fetch: (page, v) => leadersOnly
+          ? GetIt.instance.get<CreatureFormationRepository>().getLeaders(
+              v.integer(0),
+              v.integer(1),
+              page,
+            )
+          : GetIt.instance.get<CreatureRepository>().getBriefCreatures(
+              page: page,
+              filter: filter(v),
+            ),
+      count: (v) => leadersOnly
+          ? GetIt.instance.get<CreatureFormationRepository>().countLeaders(
+              v.integer(0),
+              v.integer(1),
+            )
+          : GetIt.instance.get<CreatureRepository>().countCreatures(
+              filter: filter(v),
+            ),
+    );
+  }
 }

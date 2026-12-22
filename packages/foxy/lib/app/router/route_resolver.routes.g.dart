@@ -896,6 +896,10 @@ abstract final class RouteRegistry {
           parentTable: 'creature_template',
           parentColumn: 'CreatureID',
         ),
+        'creature_formations': GeneratedSingleParentFallbackSpec(
+          parentTable: 'creature',
+          parentColumn: 'memberGUID',
+        ),
         'creature_onkill_reputation': GeneratedSingleParentFallbackSpec(
           parentTable: 'creature_template',
           parentColumn: 'creature_id',

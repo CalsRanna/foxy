@@ -4,6 +4,17 @@
 import 'package:foxy_game/src/definition/flag_item.dart';
 
 abstract final class CreatureFlags {
+  /// GroupAIFlags in AzerothCore's CreatureGroups.h.
+  static const formationOptions = [
+    FlagItem(0x001, '成员协助队长'),
+    FlagItem(0x002, '队长协助成员'),
+    FlagItem(0x004, '共同脱战'),
+    FlagItem(0x008, '脱战时重生'),
+    FlagItem(0x010, '脱战时队长不重生'),
+    FlagItem(0x020, '脱战时寻找新目标'),
+    FlagItem(0x200, '跟随队长'),
+  ];
+
   /// Unit-flag options
   static const unitFlagOptions = [
     FlagItem(0x00000001, '服务器控制'), // Server Controlled

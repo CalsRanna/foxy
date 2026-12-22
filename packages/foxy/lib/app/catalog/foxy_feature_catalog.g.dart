@@ -50,6 +50,11 @@ abstract final class FoxyFeatureCatalog {
           table: 'creature_addon',
           kind: FoxyFeatureTabKind.form,
         ),
+        FoxyFeatureTab(
+          label: '生物编队',
+          table: 'creature_formations',
+          kind: FoxyFeatureTabKind.table,
+        ),
       ],
     ),
     'creatureLootTemplate': FoxyFeatureModule(

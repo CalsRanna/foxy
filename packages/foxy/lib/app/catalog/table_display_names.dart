@@ -9,6 +9,7 @@ abstract final class TableDisplayNames {
     'conditions': '条件',
     'creature_default_trainer': '生物训练师',
     'creature_equip_template': '生物装备',
+    'creature_formations': '生物编队',
     'creature_loot_template': '生物击杀掉落',
     'creature_onkill_reputation': '生物击杀声望',
     'creature_questender': '生物交付任务',
