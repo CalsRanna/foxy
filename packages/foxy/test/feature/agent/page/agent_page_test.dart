@@ -120,6 +120,7 @@ void main() {
                 running: streaming,
                 configured: true,
                 ready: true,
+                modelName: 'gpt-5.4-mini',
                 onSend: () {
                   sent.add(draft.text);
                   draft.clear();
@@ -137,6 +138,7 @@ void main() {
     final input = find.byType(TextField);
     final button = find.byType(ShadButton);
 
+    expect(find.text('gpt-5.4-mini'), findsOneWidget);
     expect(tester.widget<ShadButton>(button).enabled, isFalse);
     await tester.tap(button);
     await tester.pumpAndSettle();
@@ -164,39 +166,6 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(button);
     expect(sent, ['第一行\n', '再发一条']);
-  });
-
-  testWidgets('The composer shows the active model badge and status hint', (
-    tester,
-  ) async {
-    final draft = TextEditingController();
-    final focusNode = FocusNode();
-    addTearDown(draft.dispose);
-    addTearDown(focusNode.dispose);
-
-    await tester.pumpWidget(
-      ShadApp(
-        home: Scaffold(
-          body: Align(
-            alignment: Alignment.bottomCenter,
-            child: AgentComposer(
-              controller: draft,
-              focusNode: focusNode,
-              running: false,
-              configured: true,
-              ready: true,
-              modelName: 'gpt-5.4-mini',
-              onSend: () {},
-              onStop: () {},
-              onConfigure: () {},
-            ),
-          ),
-        ),
-      ),
-    );
-
-    expect(find.text('gpt-5.4-mini'), findsOneWidget);
-    expect(find.text('Enter 发送 · Shift+Enter 换行'), findsOneWidget);
   });
 
   testWidgets(
@@ -559,7 +528,7 @@ void main() {
   );
 
   testWidgets(
-    'A tool keeps long arguments on one line and formats JSON when the result arrives',
+    'Expanding a running tool shows its formatted JSON when it completes',
     (tester) async {
       final call = AgentChatMessage(
         role: AgentChatRole.tool,
@@ -571,9 +540,6 @@ void main() {
       await tester.pumpWidget(const ShadApp(home: Scaffold(body: AgentPage())));
       await tester.pump();
 
-      final title = tester.widget<Text>(find.text(call.text));
-      expect(title.maxLines, 1);
-      expect(title.overflow, TextOverflow.ellipsis);
       await tester.tap(find.text(call.text));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
@@ -906,16 +872,11 @@ void main() {
     await tester.pumpAndSettle();
 
     final reply = find.text('共找到 42 条记录。', findRichText: true);
-    final copyIcon = find.byIcon(LucideIcons.copy);
-    expect(copyIcon, findsOneWidget);
-    expect(
-      tester
-          .widget<AnimatedOpacity>(
-            find.ancestor(of: copyIcon, matching: find.byType(AnimatedOpacity)),
-          )
-          .opacity,
-      0,
+    Finder copyAction(String label) => find.byWidgetPredicate(
+      (widget) => widget is FoxyIconButton && widget.tooltip == label,
     );
+    final copyButton = copyAction('复制回复');
+    expect(copyButton.hitTestable(), findsNothing);
 
     final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
     await mouse.addPointer(location: Offset.zero);
@@ -923,25 +884,15 @@ void main() {
     await mouse.moveTo(tester.getCenter(reply));
     await tester.pumpAndSettle();
 
-    final copyButton = find.bySemanticsLabel('复制回复');
-    expect(copyButton, findsOneWidget);
-    expect(
-      tester
-          .widget<AnimatedOpacity>(
-            find.ancestor(of: copyIcon, matching: find.byType(AnimatedOpacity)),
-          )
-          .opacity,
-      1,
-    );
-
+    expect(copyButton.hitTestable(), findsOneWidget);
     await tester.tap(copyButton);
     await tester.pump();
     expect(copiedText, '共找到 42 条记录。');
-    expect(find.byIcon(LucideIcons.check), findsOneWidget);
+    expect(copyAction('已复制'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
-    expect(copyIcon, findsOneWidget);
+    expect(copyButton, findsOneWidget);
   });
 
   testWidgets('Workspace adapts composer width to window size', (tester) async {

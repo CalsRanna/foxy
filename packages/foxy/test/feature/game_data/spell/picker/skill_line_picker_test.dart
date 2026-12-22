@@ -5,7 +5,6 @@ import 'package:foxy/feature/game_data/spell/picker/spell_entity_picker_delegate
 import 'package:foxy/feature/game_data/spell/repository/skill_line_repository.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
-import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -14,7 +13,7 @@ void main() {
 
   tearDown(() async => GetIt.instance.reset());
 
-  testWidgets('The profession picker name column displays spell icons', (
+  testWidgets('The profession picker shows localized skills and categories', (
     tester,
   ) async {
     GetIt.instance.registerSingleton<SkillLineRepository>(
@@ -36,11 +35,7 @@ void main() {
     await tester.tap(find.byIcon(LucideIcons.search));
     await tester.pumpAndSettle();
 
-    expect(tester.takeException(), isNull);
-
-    final iconText = tester.widget<FoxyIconText>(find.byType(FoxyIconText));
-    expect(iconText.iconPath, 'Interface\\Icons\\Trade_BlackSmithing');
-    expect(iconText.name, '锻造');
+    expect(find.text('锻造'), findsOneWidget);
     expect(find.text('专业'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());

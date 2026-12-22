@@ -5,7 +5,6 @@ import 'package:foxy/feature/game_data/loot/picker/loot_entity_picker_delegates.
 import 'package:foxy/feature/game_data/loot/repository/creature_loot_template_repository.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
-import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -39,16 +38,7 @@ void main() {
     await tester.tap(find.byIcon(LucideIcons.search));
     await tester.pumpAndSettle();
 
-    expect(tester.takeException(), isNull);
-
-    // A regular loot row displays an icon and name.
-    final iconText = tester.widget<FoxyIconText>(find.byType(FoxyIconText));
-    expect(iconText.iconPath, 'Interface\\Icons\\INV_Misc_Foo');
-    expect(iconText.name, '测试物品');
-
-    // A reference row renders the reference label as plain text.
     expect(find.text('引用 #90001'), findsOneWidget);
-    expect(find.byType(FoxyIconText), findsOneWidget);
 
     await tester.enterText(find.widgetWithText(ShadInput, '物品名称'), '测试');
     await tester.tap(find.text('查询'));

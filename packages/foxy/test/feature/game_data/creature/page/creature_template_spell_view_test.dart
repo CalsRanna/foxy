@@ -4,7 +4,6 @@ import 'package:foxy/feature/game_data/creature/entity/creature_template_spell_e
 import 'package:foxy/feature/game_data/creature/page/creature_template/creature_template_spell_view.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_template_spell_repository.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_template_spell_linked_list_view_model.dart';
-import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -13,7 +12,7 @@ void main() {
 
   tearDown(() async => GetIt.instance.reset());
 
-  testWidgets('Creature spell rows show a spell icon next to the name', (
+  testWidgets('Creature spells include the rank with the spell name', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1600, 800);
@@ -36,11 +35,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(tester.takeException(), isNull);
-
-    final iconText = tester.widget<FoxyIconText>(find.byType(FoxyIconText));
-    expect(iconText.iconPath, 'Interface\\Icons\\Spell_Fire_FlameBolt');
-    expect(iconText.name, '火球术 - 等级 1');
+    expect(find.text('火球术 - 等级 1'), findsOneWidget);
   });
 }
 

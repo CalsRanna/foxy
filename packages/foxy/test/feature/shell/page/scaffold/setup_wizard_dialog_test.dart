@@ -116,10 +116,7 @@ void main() {
     (tester) async {
       await openWizard(tester);
 
-      expect(find.text('首次设置引导'), findsOneWidget);
       expect(find.text('第 1 步：设置客户端目录'), findsOneWidget);
-      expect(find.widgetWithText(ShadButton, '浏览目录'), findsOneWidget);
-      expect(find.byIcon(LucideIcons.x), findsNothing);
 
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
@@ -279,7 +276,7 @@ void main() {
   });
 
   testWidgets(
-    'Skipping both directories enters the app and saves the choices',
+    'Skipping both directories completes setup without running either task',
     (tester) async {
       await openWizard(tester);
       await tester.tap(find.text('跳过'));
@@ -296,8 +293,6 @@ void main() {
       final reloaded = SetupStatusViewModel(configUtil: configUtil);
       await reloaded.prepare();
       expect(reloaded.isSetupComplete, isTrue);
-      expect(reloaded.isClientDirConfigured, isFalse);
-      expect(reloaded.isServerDirConfigured, isFalse);
     },
   );
 

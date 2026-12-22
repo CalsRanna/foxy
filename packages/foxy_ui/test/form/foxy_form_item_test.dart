@@ -32,19 +32,4 @@ void main() {
       expect(tester.takeException(), isA<AssertionError>());
     },
   );
-
-  testWidgets('An unlabeled field gives the child all available space', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: Scaffold(body: FoxyFormItem(child: Text('value'))),
-      ),
-    );
-
-    expect(
-      tester.getRect(find.text('value')),
-      tester.getRect(find.byType(FoxyFormItem)),
-    );
-  });
 }

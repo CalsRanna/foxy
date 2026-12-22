@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
-import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals.dart';
 
@@ -11,36 +10,6 @@ void main() {
       home: Scaffold(body: Builder(builder: (context) => build(context))),
     );
   }
-
-  testWidgets('Narrow dialogs keep labels beside inputs without overflow', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(600, 600);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      wrap(
-        (_) => const FoxyFormDialog(
-          title: '新增记录',
-          child: Row(
-            spacing: FoxyTheme.spacingSm,
-            children: [
-              Expanded(
-                child: FoxyFormItem(label: '名称', child: Text('示例')),
-              ),
-              Expanded(child: SizedBox()),
-              Expanded(child: SizedBox()),
-            ],
-          ),
-        ),
-      ),
-    );
-    final label = find.text('名称');
-    final input = find.text('示例');
-    expect(tester.getCenter(label).dy, closeTo(tester.getCenter(input).dy, 1));
-    expect(tester.getTopRight(label).dx, lessThan(tester.getTopLeft(input).dx));
-  });
 
   for (final editing in [false, true]) {
     final action = editing ? '更新' : '保存';

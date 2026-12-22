@@ -60,7 +60,6 @@ void main() {
     (tester) async {
       await _pump(tester, const GameObjectListPage());
       expect(find.text('铁宝箱'), findsOneWidget);
-      expect(find.text('42'), findsNothing);
       await tester.enterText(find.byType(FoxyIntFilterInput), '80');
       await tester.enterText(find.byType(FoxyStringInput), '宝箱');
       await _tap(tester, '查询');

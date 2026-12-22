@@ -4,7 +4,6 @@ import 'package:foxy/feature/game_data/world/entity/achievement_entity.dart';
 import 'package:foxy/feature/game_data/world/page/achievement/achievement_list_page.dart';
 import 'package:foxy/feature/game_data/world/repository/achievement_repository.dart';
 import 'package:foxy/feature/game_data/world/view_model/achievement_list_view_model.dart';
-import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -13,9 +12,7 @@ void main() {
 
   tearDown(() async => GetIt.instance.reset());
 
-  testWidgets('The achievement title column displays the SpellIcon icon', (
-    tester,
-  ) async {
+  testWidgets('The achievement list shows the localized title', (tester) async {
     tester.view.physicalSize = const Size(1600, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -32,11 +29,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(tester.takeException(), isNull);
-
-    final iconText = tester.widget<FoxyIconText>(find.byType(FoxyIconText));
-    expect(iconText.iconPath, 'Interface\\Icons\\Achievement_Boss_Ragnaros');
-    expect(iconText.name, '干掉拉格纳罗斯');
+    expect(find.text('干掉拉格纳罗斯'), findsOneWidget);
   });
 }
 

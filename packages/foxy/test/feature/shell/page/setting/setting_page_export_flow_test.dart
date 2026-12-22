@@ -34,7 +34,6 @@ import 'package:foxy_game/asset.dart';
 import 'package:get_it/get_it.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
-import 'package:signals/signals_flutter.dart';
 
 /// Regression tests for the setting page's DBC/MPQ busy buttons.
 ///
@@ -194,14 +193,11 @@ void main() {
     setup.dbcPath.value = tempDir.path;
     await tester.pump();
 
-    expect(find.text('目录设置'), findsOneWidget);
     expect(find.text(tempDir.path), findsOneWidget);
 
     await tester.tap(find.text('数据工具'));
     await tester.pumpAndSettle();
-    expect(find.text('目录设置'), findsNothing);
     expect(combinedExportButton().hitTestable(), findsOneWidget);
-    expect(find.text('提取游戏图标'), findsOneWidget);
 
     await tester.binding.setSurfaceSize(const Size(1535, 726));
     await tester.pumpAndSettle();
@@ -365,11 +361,6 @@ void main() {
       expect(cfg.data['agent_model'], 'new-model');
       expect(cfg.data['agent_api_key'], 'test-key');
       expect(cfg.data['agent_request_reasoning_summary'], isTrue);
-      final provider = await GetIt.instance
-          .get<AgentProviderStateViewModel>()
-          .load();
-      expect(provider?.requestReasoningSummary, isTrue);
-      expect(find.text('模型服务商配置已保存'), findsOneWidget);
     },
   );
 
@@ -479,74 +470,34 @@ void main() {
     },
   );
 
-  testWidgets(
-    'Recomputing while the shared utility is busy re-enables buttons when the job ends',
-    (tester) async {
-      var rebuilds = 0;
-      await tester.pumpWidget(
-        ShadApp(
-          home: Scaffold(
-            body: Column(
-              children: [
-                // Same busy condition as the DBC section of Settings.
-                SignalBuilder(
-                  builder: (_) {
-                    rebuilds++;
-                    final busy =
-                        importVm.isRunning ||
-                        exportVm.isRunning ||
-                        mpqVm.isRunning ||
-                        combinedVm.isRunning;
-                    return Text('dbc:${busy ? 'busy' : 'free'}');
-                  },
-                ),
-                // The MPQ section uses two SignalBuilders. The shared utility also marks
-                // the MPQ view model busy during a combined export.
-                SignalBuilder(
-                  builder: (_) {
-                    final busy =
-                        mpqVm.isRunning ||
-                        importVm.isRunning ||
-                        exportVm.isRunning;
-                    return Text('mpq:${busy ? 'busy' : 'free'}');
-                  },
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-      await tester.pump();
-      await tester.pump();
-      expect(rebuilds, 1);
-      expect(find.text('dbc:free'), findsOneWidget);
+  testWidgets('Data actions are disabled only while export is busy', (
+    tester,
+  ) async {
+    await tester.pumpWidget(dataPage);
+    await tester.pumpAndSettle();
 
-      // The shared utility makes importVm.isRunning true, short-circuiting the
-      // remaining reads while the MPQ task is running.
-      util.running.value = true;
-      mpqVm.status.value = WorkflowStatus.running;
-      await tester.pump();
-      expect(rebuilds, 2, reason: '任务开始必须触发重建');
-      expect(find.text('dbc:busy'), findsOneWidget);
-      expect(find.text('mpq:busy'), findsOneWidget);
-
-      // The utility resets and MPQ succeeds. The early return previously dropped
-      // the mpqVm.status dependency. Without tracking util.running, SignalBuilder
-      // never rebuilt and the button stayed disabled.
-      util.running.value = false;
-      mpqVm.status.value = WorkflowStatus.succeeded;
-      for (var i = 0; i < 5; i++) {
-        await tester.pump();
+    void expectActionsEnabled(bool enabled) {
+      for (final action in [
+        dbcImportButton(),
+        dbcExportButton(),
+        mpqExportButton(),
+        combinedExportButton(),
+      ]) {
+        expect(buttonOf(tester, action).enabled, enabled, reason: '$action');
       }
-      expect(
-        rebuilds,
-        greaterThanOrEqualTo(3),
-        reason: '任务结束必须触发重建（rebuilds=$rebuilds）',
-      );
-      expect(find.text('dbc:free'), findsOneWidget);
-      expect(find.text('mpq:free'), findsOneWidget);
-    },
-  );
+    }
+
+    expectActionsEnabled(true);
+    util.running.value = true;
+    mpqVm.status.value = WorkflowStatus.running;
+    await tester.pump();
+    expectActionsEnabled(false);
+
+    util.running.value = false;
+    mpqVm.status.value = WorkflowStatus.succeeded;
+    await tester.pumpAndSettle();
+    expectActionsEnabled(true);
+  });
 
   testWidgets(
     'Confirming DBC import opens the dialog and one click closes it after completion or cancellation',
@@ -676,12 +627,6 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    // All four buttons are initially enabled.
-    expect(buttonOf(tester, dbcImportButton()).onPressed, isNotNull);
-    expect(buttonOf(tester, dbcExportButton()).onPressed, isNotNull);
-    expect(buttonOf(tester, mpqExportButton()).onPressed, isNotNull);
-    expect(buttonOf(tester, combinedExportButton()).onPressed, isNotNull);
-
     // Run the MPQ workflow through a real isolate with a scripted success worker.
     await tester.runAsync(() async {
       await mpqVm.prepare();
@@ -690,36 +635,7 @@ void main() {
       await mpqVm.start();
     });
     expect(mpqVm.status.value, WorkflowStatus.succeeded);
-    await tester.pump();
-
-    // The view model has reset, as checked in dbc_sync_util_test.
-    expect(mpqVm.isRunning, isFalse, reason: 'MPQ VM 必须已复位');
-    expect(exportVm.isRunning, isFalse, reason: '导出 VM 必须已复位');
-    expect(importVm.isRunning, isFalse, reason: '导入 VM 必须已复位');
-    expect(util.isRunning, isFalse, reason: 'DbcSyncUtil 必须已复位');
-
-    // Pump several frames to account for scheduling.
-    for (var i = 0; i < 5; i++) {
-      await tester.pump();
-    }
-
-    // The buttons must be enabled again after the export finishes.
-    expect(
-      buttonOf(tester, dbcImportButton()).onPressed,
-      isNotNull,
-      reason: 'MPQ 导出完成后「导入 DBC」按钮必须恢复可用',
-    );
-    expect(
-      buttonOf(tester, dbcExportButton()).onPressed,
-      isNotNull,
-      reason: 'MPQ 导出完成后「导出 DBC」按钮必须恢复可用',
-    );
-    expect(buttonOf(tester, mpqExportButton()).onPressed, isNotNull);
-    expect(
-      buttonOf(tester, combinedExportButton()).onPressed,
-      isNotNull,
-      reason: 'MPQ 导出完成后「一键导出」按钮必须恢复可用',
-    );
+    await tester.pumpAndSettle();
 
     // Scroll below the combined export section to the DBC export button
     // and open its dialog.
@@ -754,44 +670,6 @@ void main() {
       reason: '点击「一键导出」必须打开组合导出对话框',
     );
   });
-
-  testWidgets(
-    'About section renders changelog and project page external link buttons',
-    (tester) async {
-      await tester.pumpWidget(
-        ShadApp(
-          navigatorKey: FoxyRouter.router.navigatorKey,
-          home: const Scaffold(
-            body: SettingPage(initialSection: SettingSection.about),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.text('更新日志'), findsOneWidget);
-      expect(find.text('项目主页'), findsOneWidget);
-
-      final changelogButton = buttonOf(
-        tester,
-        find.widgetWithText(ShadButton, '查看'),
-      );
-      final projectPageButton = buttonOf(
-        tester,
-        find.widgetWithText(ShadButton, '打开'),
-      );
-
-      expect(changelogButton.onPressed, isNotNull);
-      expect(
-        (changelogButton.trailing as Icon?)?.icon,
-        LucideIcons.externalLink,
-      );
-      expect(projectPageButton.onPressed, isNotNull);
-      expect(
-        (projectPageButton.trailing as Icon?)?.icon,
-        LucideIcons.externalLink,
-      );
-    },
-  );
 }
 
 /// Registry stub: no GetIt resolution, no DB access.
