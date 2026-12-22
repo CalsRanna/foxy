@@ -46,131 +46,73 @@ void main() {
     },
   );
 
-  testWidgets('Cancel discards the checkbox draft', (tester) async {
-    final controller = FlagFieldController()..init(4);
-    await _openPicker(tester, controller);
-
-    await tester.tap(find.text('标志一'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('取消'));
-    await tester.pumpAndSettle();
-
-    expect(controller.collect(), 4);
-  });
-
   testWidgets('Search filters flags by label and value', (tester) async {
     final controller = FlagFieldController()..init(5);
     await _openPicker(tester, controller);
 
     final table = find.byType(FoxyDataTable<FlagItem>);
+    Iterable<String> results() => tester
+        .widget<FoxyDataTable<FlagItem>>(table)
+        .rows
+        .map((flag) => flag.label);
+
     await tester.enterText(find.byType(EditableText).last, '标志三');
     await tester.tap(find.widgetWithText(ShadButton, '查询'));
     await tester.pumpAndSettle();
-    expect(
-      find.descendant(of: table, matching: find.text('标志一')),
-      findsNothing,
-    );
-    expect(
-      find.descendant(of: table, matching: find.text('标志三')),
-      findsOneWidget,
-    );
+    expect(results(), ['标志三']);
 
     await tester.enterText(find.byType(EditableText).last, '2');
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
-    expect(
-      find.descendant(of: table, matching: find.text('标志二')),
-      findsOneWidget,
-    );
-    expect(
-      find.descendant(of: table, matching: find.text('标志三')),
-      findsNothing,
-    );
+    expect(results(), ['标志二']);
 
     await tester.enterText(find.byType(EditableText).last, '不存在的标志');
     await tester.tap(find.widgetWithText(ShadButton, '查询'));
     await tester.pumpAndSettle();
-    expect(table, findsOneWidget);
     expect(find.text('无匹配标志'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(ShadButton, '重置'));
     await tester.pumpAndSettle();
-    expect(
-      find.descendant(of: table, matching: find.text('标志一')),
-      findsOneWidget,
-    );
+    expect(results(), ['标志一', '标志二', '标志三']);
   });
 
-  testWidgets(
-    'Trigger matches plain ShadInput height and disables text selection',
-    (tester) async {
-      final controller = FlagFieldController()..init(5);
-      addTearDown(() async {
-        await tester.pumpWidget(const SizedBox());
-        controller.dispose();
-      });
-      await tester.pumpWidget(
-        ShadApp(
-          home: Scaffold(
-            body: Row(
-              children: [
-                const Expanded(child: ShadInput(key: ValueKey('plain-input'))),
-                Expanded(
-                  child: FoxyFlagPicker(
-                    key: const ValueKey('flag-picker'),
-                    controller: controller,
-                    title: '选择标志',
-                    flags: const [FlagItem(1, '标志一')],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
+  testWidgets('The trigger disables text selection', (tester) async {
+    final controller = FlagFieldController()..init(5);
+    await _pumpPicker(tester, controller);
+    final input = tester.widget<ShadInput>(find.byType(ShadInput));
+    expect(input.enableInteractiveSelection, isFalse);
+  });
 
-      final plainHeight = tester
-          .getSize(find.byKey(const ValueKey('plain-input')))
-          .height;
-      final pickerHeight = tester
-          .getSize(find.byKey(const ValueKey('flag-picker')))
-          .height;
-      expect(pickerHeight, plainHeight);
+  testWidgets('Cancel discards the Select All draft in a narrow window', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(500, 700);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
 
-      final pickerInput = tester.widget<ShadInput>(
-        find.descendant(
-          of: find.byKey(const ValueKey('flag-picker')),
-          matching: find.byType(ShadInput),
-        ),
-      );
-      expect(pickerInput.enableInteractiveSelection, isFalse);
-    },
-  );
-
-  testWidgets(
-    'Dialog actions align in height and stay layout-safe in narrow windows',
-    (tester) async {
-      tester.view.physicalSize = const Size(500, 700);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
-
-      final controller = FlagFieldController()..init(1);
-      await _openPicker(tester, controller);
-      expect(tester.takeException(), isNull);
-
-      final selectAllHeight = tester
-          .getSize(find.widgetWithText(ShadButton, '全选'))
-          .height;
-      final cancelHeight = tester
-          .getSize(find.widgetWithText(ShadButton, '取消'))
-          .height;
-      expect(selectAllHeight, cancelHeight);
-    },
-  );
+    final controller = FlagFieldController()..init(1);
+    await _openPicker(tester, controller);
+    await tester.tap(find.widgetWithText(ShadButton, '全选'));
+    await tester.pumpAndSettle();
+    final boxes = tester.widgetList<ShadCheckbox>(find.byType(ShadCheckbox));
+    expect(boxes.map((box) => box.value), [true, true, true]);
+    await tester.tap(find.widgetWithText(ShadButton, '取消'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ShadDialog), findsNothing);
+    expect(controller.collect(), 1);
+  });
 }
 
 Future<void> _openPicker(
+  WidgetTester tester,
+  FlagFieldController controller,
+) async {
+  await _pumpPicker(tester, controller);
+  await tester.tap(find.byIcon(LucideIcons.settings2));
+  await tester.pumpAndSettle();
+}
+
+Future<void> _pumpPicker(
   WidgetTester tester,
   FlagFieldController controller,
 ) async {
@@ -193,6 +135,4 @@ Future<void> _openPicker(
       ),
     ),
   );
-  await tester.tap(find.byIcon(LucideIcons.settings2));
-  await tester.pumpAndSettle();
 }

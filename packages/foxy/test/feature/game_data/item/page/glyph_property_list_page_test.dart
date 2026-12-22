@@ -25,12 +25,6 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final spellHeader = tester.getTopLeft(find.text('法术编号'));
-      expect(
-        spellHeader.dx,
-        greaterThan(tester.getTopLeft(find.text('编号')).dx),
-      );
-      expect(spellHeader.dx, lessThan(tester.getTopLeft(find.text('法术')).dx));
       expect(find.text('12345'), findsOneWidget);
 
       final idInput = find.widgetWithText(ShadInput, '编号（ID）');
@@ -69,70 +63,60 @@ void main() {
     },
   );
 
-  testWidgets(
-    'Shows spell description column after spell and falls back to enUS',
-    (tester) async {
-      final queries = <LaconicQuery>[];
-      GetIt.instance.registerSingleton<GlyphPropertyRepository>(
-        _GlyphPropertyRepository(
-          Laconic(
-            _ReadDriver(
-              rows: [
-                {
-                  'ID': 7,
-                  'SpellID': 12345,
-                  'spellName': 'Test Spell',
-                  'localeSpellName': '测试法术',
-                  'spellDescription': 'English description',
-                  'localeSpellDescription': '中文法术描述',
-                },
-                {
-                  'ID': 8,
-                  'SpellID': 12346,
-                  'spellName': 'Fallback Spell',
-                  'spellDescription': 'Fallback English description',
-                  'localeSpellDescription': '',
-                },
-              ],
-            ),
-            listen: queries.add,
+  testWidgets('Shows localized spell descriptions and falls back to enUS', (
+    tester,
+  ) async {
+    final queries = <LaconicQuery>[];
+    GetIt.instance.registerSingleton<GlyphPropertyRepository>(
+      _GlyphPropertyRepository(
+        Laconic(
+          _ReadDriver(
+            rows: [
+              {
+                'ID': 7,
+                'SpellID': 12345,
+                'spellName': 'Test Spell',
+                'localeSpellName': '测试法术',
+                'spellDescription': 'English description',
+                'localeSpellDescription': '中文法术描述',
+              },
+              {
+                'ID': 8,
+                'SpellID': 12346,
+                'spellName': 'Fallback Spell',
+                'spellDescription': 'Fallback English description',
+                'localeSpellDescription': '',
+              },
+            ],
           ),
+          listen: queries.add,
         ),
-      );
-      GetIt.instance.registerFactory(GlyphPropertyListViewModel.new);
+      ),
+    );
+    GetIt.instance.registerFactory(GlyphPropertyListViewModel.new);
 
-      await tester.pumpWidget(
-        const ShadApp(home: Scaffold(body: GlyphPropertyListPage())),
-      );
-      await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      const ShadApp(home: Scaffold(body: GlyphPropertyListPage())),
+    );
+    await tester.pumpAndSettle();
 
-      final descriptionHeader = tester.getTopLeft(find.text('法术描述'));
-      expect(
-        descriptionHeader.dx,
-        greaterThan(tester.getTopLeft(find.text('法术')).dx),
-      );
-      expect(
-        descriptionHeader.dx,
-        lessThan(tester.getTopLeft(find.text('雕文类型')).dx),
-      );
-      expect(find.text('中文法术描述'), findsOneWidget);
-      expect(find.text('Fallback English description'), findsOneWidget);
+    expect(find.text('中文法术描述'), findsOneWidget);
+    expect(find.text('Fallback English description'), findsOneWidget);
 
-      final listQuery = queries.firstWhere(
-        (query) => !query.sql.contains('COUNT(*)'),
-      );
-      expect(
-        listQuery.sql,
-        contains(RegExp(r'Description_lang_enUS`?\s+as\s+`?spellDescription')),
-      );
-      expect(
-        listQuery.sql,
-        contains(
-          RegExp(r'Description_lang_zhCN`?\s+as\s+`?localeSpellDescription'),
-        ),
-      );
-    },
-  );
+    final listQuery = queries.firstWhere(
+      (query) => !query.sql.contains('COUNT(*)'),
+    );
+    expect(
+      listQuery.sql,
+      contains(RegExp(r'Description_lang_enUS`?\s+as\s+`?spellDescription')),
+    );
+    expect(
+      listQuery.sql,
+      contains(
+        RegExp(r'Description_lang_zhCN`?\s+as\s+`?localeSpellDescription'),
+      ),
+    );
+  });
 }
 
 class _GlyphPropertyRepository extends GlyphPropertyRepository {

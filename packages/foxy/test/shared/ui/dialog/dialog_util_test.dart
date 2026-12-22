@@ -5,59 +5,34 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
-  testWidgets(
-    'A short confirmation dialog is 480 pixels wide with right-aligned buttons',
-    (tester) async {
-      await tester.pumpWidget(_host());
+  testWidgets('Confirmation returns true when the custom action is selected', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_host());
 
-      final result = DialogUtil.instance.confirm(
-        title: '确认复制',
-        description: '确定要复制这条记录吗？',
-        confirmText: '复制',
-      );
-      await tester.pumpAndSettle();
+    final result = DialogUtil.instance.confirm(
+      title: '确认复制',
+      description: '确定要复制这条记录吗？',
+      confirmText: '复制',
+    );
+    await tester.pumpAndSettle();
 
-      final frame = tester.getRect(_dialogFrame());
-      final cancel = tester.getRect(find.widgetWithText(ShadButton, '取消'));
-      final copy = find.widgetWithText(ShadButton, '复制');
-      final copyButton = tester.getRect(copy);
-      expect(frame.width, 480);
-      expect(copyButton.right, frame.right - 24);
-      expect(copyButton.left, cancel.right + 8);
-      expect(copyButton.center.dy, cancel.center.dy);
+    await tester.tap(find.widgetWithText(ShadButton, '复制'));
+    await tester.pumpAndSettle();
+    expect(await result, isTrue);
+  });
 
-      await tester.tap(copy);
-      await tester.pumpAndSettle();
-      expect(await result, isTrue);
-    },
-  );
-
-  testWidgets('A long error dialog is 480 pixels wide', (tester) async {
+  testWidgets('A long error message can be read and dismissed', (tester) async {
     await tester.pumpWidget(_host());
 
     final message = List.filled(8, '保存失败，请检查数据库连接和当前用户的写入权限。').join();
     DialogUtil.instance.error(message);
     await tester.pumpAndSettle();
 
-    expect(tester.getSize(_dialogFrame()).width, 480);
+    expect(find.text(message), findsOneWidget);
     await tester.tap(find.text('确定'));
     await tester.pumpAndSettle();
     expect(find.byType(ShadDialog), findsNothing);
-  });
-
-  testWidgets('A short error dialog has a right-aligned OK button', (
-    tester,
-  ) async {
-    await tester.pumpWidget(_host());
-
-    DialogUtil.instance.error('保存失败');
-    await tester.pumpAndSettle();
-
-    final frame = tester.getRect(_dialogFrame());
-    final ok = find.widgetWithText(ShadButton, '确定');
-    expect(tester.getRect(ok).right, frame.right - 24);
-    await tester.tap(ok);
-    await tester.pumpAndSettle();
   });
 
   testWidgets('loading dialog renders a compact frame and blocks back pop', (

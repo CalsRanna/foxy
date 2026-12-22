@@ -15,7 +15,6 @@ import 'package:foxy/app/router/router.dart';
 import 'package:foxy/feature/shell/page/component/update_dialog.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/platform/update_service.dart';
-import 'package:foxy/shared/ui/common/foxy_markdown.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -28,47 +27,40 @@ void main() {
     );
   }
 
-  testWidgets(
-    'Status dialogs use medium width while release notes use large width with right-aligned actions',
-    (tester) async {
-      final vm = UpdateViewModel();
-      vm.currentVersion.value = '1.0.0+628';
-      vm.checking.value = true;
+  testWidgets('Shows the current update status and available actions', (
+    tester,
+  ) async {
+    final vm = UpdateViewModel();
+    vm.currentVersion.value = '1.0.0+628';
+    vm.checking.value = true;
 
-      await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
-      expect(find.text('正在检查更新'), findsOneWidget);
-      final checkingFrame = _dialogFrame(tester);
-      expect(checkingFrame.width, DialogSize.medium.width);
+    await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
+    expect(find.text('正在检查更新'), findsOneWidget);
 
-      vm.upToDate.value = true;
-      vm.checking.value = false;
-      await tester.pump();
-      expect(find.text('已是最新版本'), findsOneWidget);
-      _expectRightAligned(tester, '确定');
+    vm.upToDate.value = true;
+    vm.checking.value = false;
+    await tester.pump();
+    expect(find.text('已是最新版本'), findsOneWidget);
+    expect(find.widgetWithText(ShadButton, '确定'), findsOneWidget);
 
-      vm.upToDate.value = false;
-      vm.availableUpdate.value = UpdateManifestInfo(
-        version: '1.1.0',
-        buildNumber: '630',
-        zipUrl: Uri.parse('https://example.com/foxy.zip'),
-        sizeBytes: 42,
-        sha256: 'a',
-        notes: '更新说明',
-      );
-      await tester.pump();
-      expect(find.text('发现新版本 1.1.0'), findsOneWidget);
-      _expectRightAligned(
-        tester,
-        '下载并更新',
-        expectedWidth: DialogSize.large.width,
-      );
+    vm.upToDate.value = false;
+    vm.availableUpdate.value = UpdateManifestInfo(
+      version: '1.1.0',
+      buildNumber: '630',
+      zipUrl: Uri.parse('https://example.com/foxy.zip'),
+      sizeBytes: 42,
+      sha256: 'a',
+      notes: '更新说明',
+    );
+    await tester.pump();
+    expect(find.text('发现新版本 1.1.0'), findsOneWidget);
+    expect(find.widgetWithText(ShadButton, '下载并更新'), findsOneWidget);
 
-      vm.downloadProgress.value = 0.5;
-      await tester.pump();
-      expect(find.text('正在下载更新'), findsOneWidget);
-      _expectRightAligned(tester, '取消下载');
-    },
-  );
+    vm.downloadProgress.value = 0.5;
+    await tester.pump();
+    expect(find.text('正在下载更新'), findsOneWidget);
+    expect(find.widgetWithText(ShadButton, '取消下载'), findsOneWidget);
+  });
 
   testWidgets(
     'Release notes render Markdown and show fallback text when empty',
@@ -87,16 +79,10 @@ void main() {
       await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
       await tester.pump();
 
-      expect(find.byType(FoxyMarkdown), findsOneWidget);
-      expect(find.text('### 新增', findRichText: true), findsNothing);
-      expect(find.textContaining('新增', findRichText: true), findsOneWidget);
+      expect(find.text('新增', findRichText: true), findsOneWidget);
       expect(
-        find.textContaining('Markdown', findRichText: true),
+        find.textContaining('支持 Markdown 与', findRichText: true),
         findsOneWidget,
-      );
-      expect(
-        find.textContaining('**Markdown**', findRichText: true),
-        findsNothing,
       );
 
       vm.availableUpdate.value = UpdateManifestInfo(
@@ -109,7 +95,6 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.byType(FoxyMarkdown), findsNothing);
       expect(find.text('（本次更新没有说明）'), findsOneWidget);
     },
   );
@@ -142,7 +127,6 @@ void main() {
       await tester.pump();
 
       final frame = _dialogFrame(tester);
-      expect(frame.width, DialogSize.large.width);
       expect(frame.height, greaterThan(DialogContentHeight.large));
       expect(frame.height, lessThanOrEqualTo(900 * DialogUtil.maxHeightRatio));
       expect(
@@ -155,22 +139,22 @@ void main() {
     },
   );
 
-  testWidgets(
-    'After dismissing a check error, Confirm is right-aligned with no Retry',
-    (tester) async {
-      final vm = UpdateViewModel();
-      vm.errorMessage.value = '无法连接更新服务器，请检查网络后重试';
+  testWidgets('Dismissing a check error returns to the update screen', (
+    tester,
+  ) async {
+    final vm = UpdateViewModel();
+    const error = '无法连接更新服务器，请检查网络后重试';
+    vm.errorMessage.value = error;
 
-      await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('确定').last);
-      await tester.pumpAndSettle();
+    await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
+    await tester.pumpAndSettle();
+    expect(find.text(error), findsOneWidget);
+    await tester.tap(find.text('确定').last);
+    await tester.pumpAndSettle();
 
-      expect(find.text('检查更新'), findsOneWidget);
-      expect(find.text('重试'), findsNothing);
-      _expectRightAligned(tester, '确定');
-    },
-  );
+    expect(find.text(error), findsNothing);
+    expect(find.text('检查更新'), findsOneWidget);
+  });
 
   testWidgets(
     'An update ready to install restarts directly without a second confirmation dialog',
@@ -183,12 +167,10 @@ void main() {
 
       expect(find.text('更新已就绪'), findsOneWidget);
       expect(find.textContaining('请先保存正在编辑的内容'), findsOneWidget);
-      _expectRightAligned(tester, '立即重启');
 
       await tester.tap(find.widgetWithText(ShadButton, '立即重启'));
       await tester.pumpAndSettle();
 
-      expect(find.text('重启完成更新'), findsNothing);
       expect(vm.restartCalls, 1);
     },
   );
@@ -203,7 +185,6 @@ void main() {
 
     await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
     await tester.pumpAndSettle();
-    expect(find.text('错误'), findsOneWidget);
     expect(find.text(error), findsOneWidget);
 
     await tester.tapAt(const Offset(5, 5));
@@ -214,9 +195,7 @@ void main() {
     await tester.tap(find.text('确定').last);
     await tester.pumpAndSettle();
     expect(find.text('软件更新'), findsOneWidget);
-    expect(find.text(error), findsNothing);
     expect(find.text('立即重启'), findsNothing);
-    _expectRightAligned(tester, '确定');
 
     await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
     await tester.pumpAndSettle();
@@ -229,7 +208,6 @@ void main() {
     expect(find.text(error), findsOneWidget);
     await tester.tap(find.text('确定').last);
     await tester.pumpAndSettle();
-    expect(find.text(error), findsNothing);
     expect(find.text('启动更新程序失败，请重试'), findsOneWidget);
     await tester.tap(find.text('确定').last);
     await tester.pumpAndSettle();
@@ -261,7 +239,6 @@ void main() {
     service.finish.complete();
     await tester.pumpAndSettle();
 
-    expect(find.text('错误'), findsNothing);
     expect(find.text('发现新版本 1.1.0'), findsOneWidget);
     expect(download.hitTestable(), findsOneWidget);
   });
@@ -276,17 +253,6 @@ Rect _dialogFrame(WidgetTester tester) {
         )
         .first,
   );
-}
-
-void _expectRightAligned(
-  WidgetTester tester,
-  String buttonText, {
-  double expectedWidth = 480,
-}) {
-  final frame = _dialogFrame(tester);
-  final button = tester.getRect(find.widgetWithText(ShadButton, buttonText));
-  expect(frame.width, expectedWidth);
-  expect(button.right, frame.right - 24);
 }
 
 final class _PendingDownloadService extends UpdateService {

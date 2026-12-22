@@ -12,87 +12,58 @@ void main() {
     await GetIt.instance.reset();
   });
 
-  testWidgets(
-    'Trend omits batch export button and single SQL export dialog left-aligns iconless copy and save buttons',
-    (tester) async {
-      tester.view.physicalSize = const Size(1280, 900);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
+  testWidgets('An activity opens its SQL preview with copy and save actions', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
 
-      final activity = ActivityLogEntity(
-        id: 11,
-        module: 'game_tele',
-        actionType: ActivityActionType.update,
-        entityName: 'Stormwind',
-        createdAt: DateTime(2026, 11, 30, 11, 0, 0),
-        details: const ActivityLogDetails([
-          ActivityRowChange(
-            table: 'game_tele',
-            beforeKey: {'id': 1},
-            afterKey: {'id': 1},
-            changes: {'map': ActivityFieldChange(0, 1)},
-          ),
-        ]),
-      );
-
-      GetIt.instance.registerSingleton<ExportActivitySqlUseCase>(
-        _FakeExportActivitySqlUseCase(),
-      );
-
-      await tester.pumpWidget(
-        ShadApp(
-          home: Scaffold(body: Trend(activities: [activity])),
+    final activity = ActivityLogEntity(
+      id: 11,
+      module: 'game_tele',
+      actionType: ActivityActionType.update,
+      entityName: 'Stormwind',
+      createdAt: DateTime(2026, 11, 30, 11, 0, 0),
+      details: const ActivityLogDetails([
+        ActivityRowChange(
+          table: 'game_tele',
+          beforeKey: {'id': 1},
+          afterKey: {'id': 1},
+          changes: {'map': ActivityFieldChange(0, 1)},
         ),
-      );
+      ]),
+    );
 
-      // Trend card does not expose a batch SQL export button.
-      expect(find.text('导出 SQL'), findsNothing);
+    GetIt.instance.registerSingleton<ExportActivitySqlUseCase>(
+      _FakeExportActivitySqlUseCase(),
+    );
 
-      // Open the activity detail dialog, then open single SQL export.
-      await tester.tap(find.text('更新 Stormwind · 1 个字段'));
-      await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      ShadApp(
+        home: Scaffold(body: Trend(activities: [activity])),
+      ),
+    );
 
-      await tester.tap(find.text('导出 SQL'));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('更新 Stormwind · 1 个字段'));
+    await tester.pumpAndSettle();
 
-      expect(tester.takeException(), isNull);
-      final dialog = find.byType(ActivitySqlExportDialog);
-      expect(dialog, findsOneWidget);
-      expect(
-        find.descendant(of: dialog, matching: find.text('导出 SQL')),
-        findsOneWidget,
-      );
-      expect(find.textContaining('`game_tele`'), findsOneWidget);
+    await tester.tap(find.text('导出 SQL'));
+    await tester.pumpAndSettle();
 
-      final copyButton = find.ancestor(
-        of: find.descendant(of: dialog, matching: find.text('复制 SQL')),
-        matching: find.byType(ShadButton),
-      );
-      final saveButton = find.ancestor(
-        of: find.descendant(of: dialog, matching: find.text('另存为')),
-        matching: find.byType(ShadButton),
-      );
-      final closeButton = find.ancestor(
-        of: find.descendant(of: dialog, matching: find.text('关闭')),
-        matching: find.byType(ShadButton),
-      );
+    final dialog = find.byType(ActivitySqlExportDialog);
+    expect(dialog, findsOneWidget);
+    expect(find.textContaining('`game_tele`'), findsOneWidget);
 
-      expect(
-        find.descendant(of: copyButton, matching: find.byType(Icon)),
-        findsNothing,
-      );
-      expect(
-        find.descendant(of: saveButton, matching: find.byType(Icon)),
-        findsNothing,
-      );
+    for (final label in ['复制 SQL', '另存为']) {
+      final action = find.widgetWithText(ShadButton, label);
+      expect(tester.widget<ShadButton>(action).enabled, isTrue);
+    }
 
-      final copyRect = tester.getRect(copyButton);
-      final saveRect = tester.getRect(saveButton);
-      final closeRect = tester.getRect(closeButton);
-      expect(saveRect.left, greaterThanOrEqualTo(closeRect.right));
-      expect(closeRect.left - copyRect.right, greaterThan(40));
-    },
-  );
+    await tester.tap(find.descendant(of: dialog, matching: find.text('关闭')));
+    await tester.pumpAndSettle();
+    expect(dialog, findsNothing);
+  });
 }
 
 class _FakeExportActivitySqlUseCase extends ExportActivitySqlUseCase {

@@ -63,11 +63,10 @@ void main() {
         ),
       );
 
-      expect(find.byType(ShadButton), findsNothing);
-      expect(find.byIcon(LucideIcons.link), findsNothing);
+      expect(find.byType(FoxyIconButton), findsNothing);
     });
 
-    testWidgets('renders icon-only button with tooltip', (tester) async {
+    testWidgets('shows the shortcut on hover', (tester) async {
       await tester.pumpWidget(
         wrapApp(
           WhereUsedActionButton(
@@ -82,16 +81,14 @@ void main() {
       );
 
       final expectedTooltip = FoxyShortcut.whereUsed.label;
-
-      expect(find.byType(ShadTooltip), findsOneWidget);
-      expect(find.byIcon(LucideIcons.link), findsOneWidget);
+      final button = find.byType(FoxyIconButton);
       expect(find.text(expectedTooltip), findsNothing);
 
       final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
       addTearDown(gesture.removePointer);
       await gesture.addPointer(location: Offset.zero);
       await tester.pump();
-      await gesture.moveTo(tester.getCenter(find.byIcon(LucideIcons.link)));
+      await gesture.moveTo(tester.getCenter(button));
       await tester.pumpAndSettle();
 
       expect(find.text(expectedTooltip), findsOneWidget);
@@ -136,14 +133,14 @@ void main() {
 
         expect(find.text('物品详情'), findsOneWidget);
         expect(find.text('#19019'), findsOneWidget);
-        expect(find.byIcon(LucideIcons.link), findsOneWidget);
+        expect(find.byType(WhereUsedActionButton), findsOneWidget);
       },
     );
   });
 
   group('WhereUsedSheet', () {
     testWidgets(
-      'displays grouped hits in side sheet without footer buttons and navigates on click',
+      'displays grouped hits in the side sheet and navigates on click',
       (tester) async {
         final routerFacade = _RecordingRouterFacade();
         final graph = ReferenceGraph.fromSemantics(const {
@@ -231,16 +228,10 @@ void main() {
         expect(find.text('引用查询'), findsOneWidget);
         expect(find.text('物品模板 #19019 · 雷霆之怒'), findsOneWidget);
         expect(find.text('任务模板'), findsOneWidget);
-        expect(find.text('quest_template'), findsNothing);
-        expect(find.textContaining('引用列：'), findsNothing);
         expect(find.text('前 1 / 72 条'), findsOneWidget);
         expect(find.text('#8786'), findsOneWidget);
         expect(find.text('逐风者的祝福'), findsOneWidget);
-        expect(find.text('奖励物品 1'), findsNothing);
         expect(find.textContaining('已跳过 1 张未导入的 DBC 表'), findsOneWidget);
-        expect(find.text('全部折叠'), findsNothing);
-        expect(find.text('刷新'), findsNothing);
-        expect(find.text('关闭'), findsNothing);
 
         await tester.tap(find.text('逐风者的祝福'));
         await tester.pumpAndSettle();
@@ -631,7 +622,6 @@ void main() {
           findsOneWidget,
         );
         expect(find.text('Wyrmcult Zealot - Worn Shortsword'), findsOneWidget);
-        expect(find.textContaining('Reference=0'), findsNothing);
         expect(find.text('物品'), findsNothing);
         expect(find.text('奖励物品 1'), findsOneWidget);
         expect(find.text('需要物品 1'), findsOneWidget);

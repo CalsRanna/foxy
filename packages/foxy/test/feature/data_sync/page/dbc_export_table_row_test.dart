@@ -43,25 +43,24 @@ void main() {
     },
   );
 
-  testWidgets('DbcTableSelectList aligns header label with row file name', (
+  testWidgets('Selecting a DBC file notifies the list with its item', (
     tester,
   ) async {
+    final selected = <DbcExportItem>[];
     final item = DbcExportItem(definition: DbcDefinitions.all.first);
     await tester.pumpWidget(
       ShadApp(
         home: Scaffold(
           body: SizedBox(
             width: 600,
-            child: DbcTableSelectList(items: [item], onToggle: (_) {}),
+            child: DbcTableSelectList(items: [item], onToggle: selected.add),
           ),
         ),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(
-      tester.getTopLeft(find.text('文件')).dx,
-      tester.getTopLeft(find.text(item.dbcFileName)).dx,
-    );
+    await tester.tap(find.text(item.dbcFileName));
+    expect(selected, [item]);
   });
 }

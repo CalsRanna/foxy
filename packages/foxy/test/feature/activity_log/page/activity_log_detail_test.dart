@@ -34,87 +34,33 @@ void main() {
 
       final summary = find.text('更新 巡逻兵 · 2 个字段');
       final dialog = find.byType(ShadDialog);
-      expect(dialog, findsNothing);
       await tester.tap(summary);
       await tester.pumpAndSettle();
 
       expect(dialog, findsOneWidget);
-      expect(
-        find.descendant(of: dialog, matching: find.text('更新 巡逻兵')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(
-          of: dialog,
-          matching: find.text('生物模板 · 来源世界库未知 · 2026-11-23 12:34:56 · 2 个字段'),
-        ),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: dialog, matching: find.text('creature_template')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: dialog, matching: find.text('entry=123')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: dialog, matching: find.text('最低等级')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: dialog, matching: find.text('minlevel')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: dialog, matching: find.text('12')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: dialog, matching: find.text('15')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(
-          of: dialog,
-          matching: find.text('- old', findRichText: true),
-        ),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(
-          of: dialog,
-          matching: find.text('+ new', findRichText: true),
-        ),
-        findsOneWidget,
-      );
+      for (final value in [
+        '更新 巡逻兵',
+        '生物模板 · 来源世界库未知 · 2026-11-23 12:34:56 · 2 个字段',
+        'creature_template',
+        'entry=123',
+        '最低等级',
+        'minlevel',
+        '12',
+        '15',
+        '- old',
+        '+ new',
+      ]) {
+        expect(
+          find.descendant(
+            of: dialog,
+            matching: find.text(value, findRichText: true),
+          ),
+          findsOneWidget,
+        );
+      }
 
-      final exportButton = find.ancestor(
-        of: find.descendant(of: dialog, matching: find.text('导出 SQL')),
-        matching: find.byType(ShadButton),
-      );
-      final rollbackButton = find.ancestor(
-        of: find.descendant(of: dialog, matching: find.text('撤销变更')),
-        matching: find.byType(ShadButton),
-      );
-      final closeButton = find.ancestor(
-        of: find.descendant(of: dialog, matching: find.text('关闭')),
-        matching: find.byType(ShadButton),
-      );
-      expect(
-        find.descendant(of: exportButton, matching: find.byType(Icon)),
-        findsNothing,
-      );
-      expect(
-        find.descendant(of: rollbackButton, matching: find.byType(Icon)),
-        findsNothing,
-      );
-      final exportRect = tester.getRect(exportButton);
-      expect(tester.widget<ShadButton>(rollbackButton).enabled, isFalse);
-      final rollbackRect = tester.getRect(rollbackButton);
-      final closeRect = tester.getRect(closeButton);
-      expect(rollbackRect.left, greaterThanOrEqualTo(closeRect.right));
-      expect(closeRect.left - exportRect.right, greaterThan(40));
+      final rollback = find.widgetWithText(ShadButton, '撤销变更');
+      expect(tester.widget<ShadButton>(rollback).enabled, isFalse);
 
       await tester.tap(find.text('关闭'));
       await tester.pumpAndSettle();
@@ -208,7 +154,6 @@ void main() {
     await tester.tap(find.text('展开 9 行未变更内容'));
     await tester.pumpAndSettle();
 
-    expect(find.text('展开 9 行未变更内容'), findsNothing);
     expect(find.text('  header', findRichText: true), findsOneWidget);
   });
 

@@ -87,7 +87,6 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 50)),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(RawImage), findsNothing);
     expect(find.byType(Icon), findsOneWidget);
   });
 

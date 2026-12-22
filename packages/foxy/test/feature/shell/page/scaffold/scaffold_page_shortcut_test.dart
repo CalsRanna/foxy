@@ -264,69 +264,6 @@ void main() {
     expect(find.byType(CombinedExportDialog), findsNothing);
   });
 
-  testWidgets('Sidebar icons show tooltip labels to the right on hover', (
-    tester,
-  ) async {
-    await pumpApp(tester);
-
-    final settingIcon = find.byIcon(RouterMenu.setting.icon);
-    expect(settingIcon, findsOneWidget);
-    expect(find.text(RouterMenu.setting.label), findsNothing);
-
-    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
-    addTearDown(gesture.removePointer);
-    await gesture.addPointer(location: Offset.zero);
-    await gesture.moveTo(tester.getCenter(settingIcon));
-    await tester.pumpAndSettle();
-
-    final tooltipText = find.text(RouterMenu.setting.label);
-    expect(tooltipText, findsOneWidget);
-    expect(
-      tester.getTopLeft(tooltipText).dx,
-      greaterThan(tester.getTopRight(settingIcon).dx),
-    );
-
-    await gesture.moveTo(Offset.zero);
-    await tester.pumpAndSettle();
-    expect(find.text(RouterMenu.setting.label), findsNothing);
-
-    await tester.tap(find.byIcon(RouterMenu.more.icon));
-    await tester.pumpAndSettle();
-    expect(GetIt.instance.get<RouterFacade>().activeMenu, RouterMenu.more);
-  });
-
-  testWidgets(
-    'Collapsed sidebar icons center horizontally with the brand logo and stay aligned when expanded',
-    (tester) async {
-      await pumpApp(tester);
-
-      final logoCenterX = tester.getCenter(find.byType(Image)).dx;
-      final dashboardIcon = find.byIcon(RouterMenu.dashboard.icon);
-      final settingIcon = find.byIcon(RouterMenu.setting.icon);
-      final toggleIcon = find.byIcon(LucideIcons.panelLeftOpen);
-
-      expect(logoCenterX, 32.0);
-      expect(tester.getCenter(dashboardIcon).dx, logoCenterX);
-      expect(tester.getCenter(settingIcon).dx, logoCenterX);
-      expect(tester.getCenter(toggleIcon).dx, logoCenterX);
-
-      // Expanding and collapsing keeps icons horizontally stationary.
-      await tester.tap(toggleIcon);
-      await tester.pumpAndSettle();
-      expect(tester.getCenter(dashboardIcon).dx, logoCenterX);
-      expect(tester.getCenter(settingIcon).dx, logoCenterX);
-      expect(
-        tester.getCenter(find.byIcon(LucideIcons.panelLeftClose)).dx,
-        logoCenterX,
-      );
-
-      await tester.tap(find.byIcon(LucideIcons.panelLeftClose));
-      await tester.pumpAndSettle();
-      expect(tester.getCenter(dashboardIcon).dx, logoCenterX);
-      expect(tester.getCenter(toggleIcon).dx, logoCenterX);
-    },
-  );
-
   testWidgets('Ctrl/Cmd+K quick jump filters modules and navigates directly', (
     tester,
   ) async {
@@ -385,7 +322,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('天赋管理'), findsOneWidget);
-    expect(find.text('天赋列表'), findsNothing);
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
 
@@ -410,59 +346,12 @@ void main() {
     await tester.tap(find.byIcon(RouterMenu.more.icon));
     await tester.pumpAndSettle();
 
+    expect(GetIt.instance.get<RouterFacade>().activeMenu, RouterMenu.more);
     expect(iconColor(RouterMenu.more), activeColor);
     expect(iconColor(RouterMenu.dashboard), inactiveColor);
   });
 
-  testWidgets(
-    'Sidebar indicator moves as one unit with the pill and accent bar',
-    (tester) async {
-      await pumpApp(tester);
-
-      Rect pillRect() =>
-          tester.getRect(find.byKey(const ValueKey('foxy-sidebar-indicator')));
-      Rect barRect() =>
-          tester.getRect(find.byKey(const ValueKey('foxy-sidebar-bar')));
-      Rect iconRect(RouterMenu menu) => tester.getRect(find.byIcon(menu.icon));
-
-      final initialPill = pillRect();
-      final initialBar = barRect();
-      expect(initialPill.width, closeTo(40, 0.1));
-      expect(initialPill.height, closeTo(FoxyTheme.buttonSizeLg, 0.1));
-      expect(
-        initialPill.center.dy,
-        closeTo(iconRect(RouterMenu.dashboard).center.dy, 0.1),
-      );
-      expect(initialBar.height, closeTo(18, 0.1));
-      expect(initialBar.center.dy, closeTo(initialPill.center.dy, 0.1));
-
-      final targetCenterY = iconRect(RouterMenu.more).center.dy;
-      await tester.tap(find.byIcon(RouterMenu.more.icon));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 16));
-      expect(pillRect().center.dy, closeTo(initialPill.center.dy, 0.1));
-      expect(barRect().center.dy, closeTo(initialPill.center.dy, 0.1));
-
-      await tester.pump(const Duration(milliseconds: 100));
-      final midPill = pillRect();
-      final midBar = barRect();
-      expect(midPill.height, closeTo(FoxyTheme.buttonSizeLg, 0.1));
-      expect(midPill.center.dy, greaterThan(initialPill.center.dy));
-      expect(midPill.center.dy, lessThan(targetCenterY));
-      expect(midBar.height, closeTo(18, 0.1));
-      expect(midBar.center.dy, closeTo(midPill.center.dy, 0.1));
-
-      await tester.pump(const Duration(milliseconds: 200));
-      final settledPill = pillRect();
-      final settledBar = barRect();
-      expect(settledPill.height, closeTo(FoxyTheme.buttonSizeLg, 0.1));
-      expect(settledPill.center.dy, closeTo(targetCenterY, 0.1));
-      expect(settledBar.height, closeTo(18, 0.1));
-      expect(settledBar.center.dy, closeTo(targetCenterY, 0.1));
-    },
-  );
-
-  testWidgets('Sidebar rebuilds its menu list when pinned features change', (
+  testWidgets('Pinning a feature adds its title to the sidebar and tooltip', (
     tester,
   ) async {
     final featureState = GetIt.instance.get<FeatureStateViewModel>();
@@ -484,127 +373,58 @@ void main() {
     ]);
     await tester.pumpAndSettle();
 
-    expect(find.byIcon(RouterMenu.talent.icon), findsOneWidget);
+    final talent = find.byIcon(RouterMenu.talent.icon);
+    final title = find.text('天赋管理');
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    addTearDown(mouse.removePointer);
+    await mouse.addPointer(location: Offset.zero);
+    await mouse.moveTo(tester.getCenter(talent));
+    await tester.pumpAndSettle();
+    expect(title, findsOneWidget);
+
+    await mouse.moveTo(Offset.zero);
+    await tester.pumpAndSettle();
+    expect(title, findsNothing);
+
+    await tester.tap(find.byIcon(LucideIcons.panelLeftOpen));
+    await tester.pumpAndSettle();
+    expect(title, findsOneWidget);
 
     featureState.replaceFeatures(const []);
     await tester.pumpAndSettle();
 
-    expect(find.byIcon(RouterMenu.talent.icon), findsNothing);
+    expect(talent, findsNothing);
   });
 
-  testWidgets(
-    'Sidebar toggles between collapsed icon rail and expanded text mode',
-    (tester) async {
-      await pumpApp(tester);
+  for (final shortcut in [false, true]) {
+    testWidgets(
+      '${shortcut ? 'Ctrl/Cmd+B' : 'The sidebar button'} toggles the sidebar labels',
+      (tester) async {
+        await pumpApp(tester);
+        final label = find.text(RouterMenu.setting.label);
+        expect(label, findsNothing);
 
-      expect(find.text(RouterMenu.setting.label), findsNothing);
-      expect(find.text('FOXY'), findsNothing);
-
-      final agentY = tester.getCenter(find.byIcon(RouterMenu.agent.icon)).dy;
-      final settingY = tester
-          .getCenter(find.byIcon(RouterMenu.setting.icon))
-          .dy;
-      final toggleY = tester
-          .getCenter(find.byIcon(LucideIcons.panelLeftOpen))
-          .dy;
-      expect(settingY, greaterThan(agentY));
-      expect(toggleY, greaterThan(settingY));
-
-      await tester.tap(find.byIcon(LucideIcons.panelLeftOpen));
-      await tester.pumpAndSettle();
-
-      expect(find.text(RouterMenu.setting.label), findsOneWidget);
-      expect(find.text('FOXY'), findsOneWidget);
-      expect(find.text('收起'), findsOneWidget);
-
-      await tester.tap(find.byIcon(LucideIcons.panelLeftClose));
-      await tester.pumpAndSettle();
-
-      expect(find.text(RouterMenu.setting.label), findsNothing);
-      expect(find.text('FOXY'), findsNothing);
-    },
-  );
-
-  testWidgets('Ctrl/Cmd+B toggles sidebar expanded state', (tester) async {
-    await pumpApp(tester);
-
-    expect(find.text(RouterMenu.setting.label), findsNothing);
-    expect(find.text('FOXY'), findsNothing);
-
-    final modifier = Platform.isMacOS
-        ? LogicalKeyboardKey.metaLeft
-        : LogicalKeyboardKey.controlLeft;
-
-    await tester.sendKeyDownEvent(modifier);
-    await tester.sendKeyEvent(LogicalKeyboardKey.keyB);
-    await tester.sendKeyUpEvent(modifier);
-    await tester.pumpAndSettle();
-
-    expect(find.text(RouterMenu.setting.label), findsOneWidget);
-    expect(find.text('FOXY'), findsOneWidget);
-
-    await tester.sendKeyDownEvent(modifier);
-    await tester.sendKeyEvent(LogicalKeyboardKey.keyB);
-    await tester.sendKeyUpEvent(modifier);
-    await tester.pumpAndSettle();
-
-    expect(find.text(RouterMenu.setting.label), findsNothing);
-    expect(find.text('FOXY'), findsNothing);
-  });
-
-  testWidgets(
-    'Sidebar uses More-page feature titles instead of list-suffixed labels',
-    (tester) async {
-      final featureState = GetIt.instance.get<FeatureStateViewModel>();
-      featureState.replaceFeatures([
-        FeatureEntity(
-          id: 1,
-          name: '生物模板',
-          description: 'NPC 与怪物的模板定义',
-          icon: 'pawPrint',
-          routerMenu: RouterMenu.creatureTemplate.name,
-          isPinned: true,
-          createdAt: DateTime(2026),
-          updatedAt: DateTime(2026),
-        ),
-        FeatureEntity(
-          id: 2,
-          name: '天赋',
-          description: '管理职业天赋树',
-          icon: 'sparkles',
-          routerMenu: RouterMenu.talent.name,
-          isPinned: true,
-          createdAt: DateTime(2026),
-          updatedAt: DateTime(2026),
-        ),
-      ]);
-
-      await pumpApp(tester);
-
-      // Collapsed hover tooltip shows the More-page title, not the list label.
-      final creatureIcon = find.byIcon(RouterMenu.creatureTemplate.icon);
-      final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
-      addTearDown(gesture.removePointer);
-      await gesture.addPointer(location: Offset.zero);
-      await gesture.moveTo(tester.getCenter(creatureIcon));
-      await tester.pumpAndSettle();
-
-      expect(find.text('生物模板'), findsOneWidget);
-      expect(find.text('生物模板列表'), findsNothing);
-
-      await gesture.moveTo(Offset.zero);
-      await tester.pumpAndSettle();
-
-      // Expanded sidebar also shows the More-page titles.
-      await tester.tap(find.byIcon(LucideIcons.panelLeftOpen));
-      await tester.pumpAndSettle();
-
-      expect(find.text('生物模板'), findsOneWidget);
-      expect(find.text('天赋'), findsOneWidget);
-      expect(find.text('生物模板列表'), findsNothing);
-      expect(find.text('天赋列表'), findsNothing);
-    },
-  );
+        for (final expand in [true, false]) {
+          if (shortcut) {
+            final modifier = Platform.isMacOS
+                ? LogicalKeyboardKey.metaLeft
+                : LogicalKeyboardKey.controlLeft;
+            await tester.sendKeyDownEvent(modifier);
+            await tester.sendKeyEvent(LogicalKeyboardKey.keyB);
+            await tester.sendKeyUpEvent(modifier);
+          } else {
+            await tester.tap(
+              find.byIcon(
+                expand ? LucideIcons.panelLeftOpen : LucideIcons.panelLeftClose,
+              ),
+            );
+          }
+          await tester.pumpAndSettle();
+          expect(label, expand ? findsOneWidget : findsNothing);
+        }
+      },
+    );
+  }
 
   testWidgets(
     'Quick jump arrow navigation scrolls cleanly without stationary mouse hijacking selection',

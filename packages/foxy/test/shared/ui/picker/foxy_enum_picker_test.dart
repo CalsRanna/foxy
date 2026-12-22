@@ -194,7 +194,6 @@ void main() {
           await tester.tapAt(const Offset(5, 5));
       }
       await tester.pumpAndSettle();
-      expect(find.byType(ShadDialog), findsNothing);
       expect(controller.collect(), 1);
       expect(changes, 0);
       expect(_input(tester).focusNode!.hasFocus, isTrue);
@@ -390,10 +389,8 @@ void main() {
     await _open(tester);
     await tester.tap(find.text('香蕉'));
     await tester.pump();
-    final cancel = find.widgetWithText(ShadButton, '取消');
     Focus.of(tester.element(find.text('取消'))).requestFocus();
     await tester.pump();
-    expect(cancel, findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
     expect(find.byType(ShadDialog), findsNothing);

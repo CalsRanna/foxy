@@ -249,7 +249,6 @@ void main() {
       await tester.tap(find.widgetWithText(ShadButton, '取消'));
       await tester.pumpAndSettle();
       expect(Database.instance.config, isNotNull);
-      expect(find.text('连接页面'), findsNothing);
       expect(GetIt.instance.get<IntegrityCheckViewModel>(), same(integrity));
       expect(integrity.report.value, isNotNull);
       expect(integrity.query.value, 'loot');

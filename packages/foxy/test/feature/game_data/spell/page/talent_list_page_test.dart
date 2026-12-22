@@ -11,76 +11,70 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 void main() {
   tearDown(() => GetIt.instance.reset());
 
-  testWidgets(
-    'Shows spell description column at the end and falls back to enUS',
-    (tester) async {
-      final queries = <LaconicQuery>[];
-      GetIt.instance.registerSingleton<TalentRepository>(
-        _TalentRepository(
-          Laconic(
-            _ReadDriver(
-              rows: [
-                {
-                  'ID': 10,
-                  'TabID': 1,
-                  'TierID': 0,
-                  'ColumnIndex': 1,
-                  'SpellRank0': 1001,
-                  'tabNameZhCN': '武器',
-                  'spellNameEnUS': 'Test Talent',
-                  'spellNameZhCN': '测试天赋',
-                  'spellDescriptionEnUS': 'English talent description',
-                  'spellDescriptionZhCN': '中文天赋描述',
-                },
-                {
-                  'ID': 11,
-                  'TabID': 1,
-                  'TierID': 0,
-                  'ColumnIndex': 2,
-                  'SpellRank0': 1002,
-                  'tabNameZhCN': '武器',
-                  'spellNameEnUS': 'Fallback Talent',
-                  'spellDescriptionEnUS': 'Fallback English talent description',
-                  'spellDescriptionZhCN': '',
-                },
-              ],
-            ),
-            listen: queries.add,
+  testWidgets('Shows localized spell descriptions and falls back to enUS', (
+    tester,
+  ) async {
+    final queries = <LaconicQuery>[];
+    GetIt.instance.registerSingleton<TalentRepository>(
+      _TalentRepository(
+        Laconic(
+          _ReadDriver(
+            rows: [
+              {
+                'ID': 10,
+                'TabID': 1,
+                'TierID': 0,
+                'ColumnIndex': 1,
+                'SpellRank0': 1001,
+                'tabNameZhCN': '武器',
+                'spellNameEnUS': 'Test Talent',
+                'spellNameZhCN': '测试天赋',
+                'spellDescriptionEnUS': 'English talent description',
+                'spellDescriptionZhCN': '中文天赋描述',
+              },
+              {
+                'ID': 11,
+                'TabID': 1,
+                'TierID': 0,
+                'ColumnIndex': 2,
+                'SpellRank0': 1002,
+                'tabNameZhCN': '武器',
+                'spellNameEnUS': 'Fallback Talent',
+                'spellDescriptionEnUS': 'Fallback English talent description',
+                'spellDescriptionZhCN': '',
+              },
+            ],
           ),
+          listen: queries.add,
         ),
-      );
-      GetIt.instance.registerFactory(TalentListViewModel.new);
+      ),
+    );
+    GetIt.instance.registerFactory(TalentListViewModel.new);
 
-      await tester.pumpWidget(
-        const ShadApp(home: Scaffold(body: TalentListPage())),
-      );
-      await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      const ShadApp(home: Scaffold(body: TalentListPage())),
+    );
+    await tester.pumpAndSettle();
 
-      final descriptionHeader = tester.getTopLeft(find.text('法术描述'));
-      expect(
-        descriptionHeader.dx,
-        greaterThan(tester.getTopLeft(find.text('法术')).dx),
-      );
-      expect(find.text('中文天赋描述'), findsOneWidget);
-      expect(find.text('Fallback English talent description'), findsOneWidget);
+    expect(find.text('中文天赋描述'), findsOneWidget);
+    expect(find.text('Fallback English talent description'), findsOneWidget);
 
-      final listQuery = queries.firstWhere(
-        (query) => !query.sql.contains('COUNT(*)'),
-      );
-      expect(
-        listQuery.sql,
-        contains(
-          RegExp(r'Description_lang_enUS`?\s+as\s+`?spellDescriptionEnUS'),
-        ),
-      );
-      expect(
-        listQuery.sql,
-        contains(
-          RegExp(r'Description_lang_zhCN`?\s+as\s+`?spellDescriptionZhCN'),
-        ),
-      );
-    },
-  );
+    final listQuery = queries.firstWhere(
+      (query) => !query.sql.contains('COUNT(*)'),
+    );
+    expect(
+      listQuery.sql,
+      contains(
+        RegExp(r'Description_lang_enUS`?\s+as\s+`?spellDescriptionEnUS'),
+      ),
+    );
+    expect(
+      listQuery.sql,
+      contains(
+        RegExp(r'Description_lang_zhCN`?\s+as\s+`?spellDescriptionZhCN'),
+      ),
+    );
+  });
 }
 
 class _ReadDriver implements DatabaseDriver {

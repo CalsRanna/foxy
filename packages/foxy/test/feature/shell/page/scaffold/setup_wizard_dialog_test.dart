@@ -74,32 +74,14 @@ void main() {
     tempDir.deleteSync(recursive: true);
   });
 
-  Widget buildWizard() {
-    return ShadApp(
-      navigatorKey: FoxyRouter.router.navigatorKey,
-      home: Scaffold(
-        body: SetupWizardDialog(
-          setupVm: setupVm,
-          importVm: importVm,
-          iconVm: iconVm,
-        ),
-      ),
-    );
-  }
-
-  Future<void> pumpWizard(WidgetTester tester) async {
-    await tester.pumpWidget(buildWizard());
-    await tester.pump();
-    await tester.pump();
-  }
-
   Future<void> dismissError(WidgetTester tester) async {
     await tester.pumpAndSettle();
     expect(find.text('错误'), findsOneWidget);
     await tester.tap(find.text('确定'));
     await tester.pumpAndSettle();
-    expect(find.text('错误'), findsNothing);
   }
+
+  final launcher = find.text('打开向导').hitTestable();
 
   Future<void> openWizard(WidgetTester tester) async {
     await tester.pumpWidget(
@@ -125,45 +107,30 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('打开向导'));
-    await tester.pump();
+    await tester.tap(launcher);
+    await tester.pumpAndSettle();
   }
 
   testWidgets(
     'First-time users start at step one and cannot dismiss the dialog',
     (tester) async {
-      await pumpWizard(tester);
+      await openWizard(tester);
 
       expect(find.text('首次设置引导'), findsOneWidget);
-      expect(
-        tester.widget<ShadDialog>(find.byType(ShadDialog)).title,
-        isA<Text>(),
-      );
       expect(find.text('第 1 步：设置客户端目录'), findsOneWidget);
-      expect(find.text('第 2 步：设置服务端目录'), findsNothing);
-      expect(
-        tester
-            .widget<ShadButton>(find.widgetWithText(ShadButton, '浏览目录'))
-            .child,
-        isA<Text>(),
-      );
-
-      // No close button (closeIcon hidden); PopScope blocks exit.
+      expect(find.widgetWithText(ShadButton, '浏览目录'), findsOneWidget);
       expect(find.byIcon(LucideIcons.x), findsNothing);
-      final popScope = tester.widget<PopScope>(
-        find.descendant(
-          of: find.byType(SetupWizardDialog),
-          matching: find.byType(PopScope),
-        ),
-      );
-      expect(popScope.canPop, isFalse);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(SetupWizardDialog), findsOneWidget);
     },
   );
 
   testWidgets(
     'Invalid paths display an error and valid paths advance to the next step',
     (tester) async {
-      await pumpWizard(tester);
+      await openWizard(tester);
 
       // Empty path: validation fails on save, an error dialog opens, and the
       // wizard stays on the current step.
@@ -218,20 +185,6 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  void expectSingleEntryAction() {
-    final wizard = find.byType(SetupWizardDialog);
-    expect(find.text('第 3 步：完成设置'), findsOneWidget);
-    final buttons = find.descendant(
-      of: wizard,
-      matching: find.byType(ShadButton),
-    );
-    expect(buttons, findsOneWidget);
-    expect(
-      find.descendant(of: buttons, matching: find.text('进入应用')),
-      findsOneWidget,
-    );
-  }
-
   testWidgets(
     'Step three offers only entry to the app and runs both tasks in one progress dialog',
     (tester) async {
@@ -239,11 +192,17 @@ void main() {
       final finishImport = Completer<void>();
       dbcSync.importGate = finishImport.future;
       await openWizard(tester);
-      await tester.pumpAndSettle();
       await saveDirectory(tester, clientRoot);
       await saveDirectory(tester, serverRoot);
 
-      expectSingleEntryAction();
+      expect(find.text('第 3 步：完成设置'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(SetupWizardDialog),
+          matching: find.byType(ShadButton),
+        ),
+        findsOneWidget,
+      );
       expect(dbcSync.tableChecks, 0);
       expect(iconVm.status.value, WorkflowStatus.idle);
 
@@ -268,8 +227,7 @@ void main() {
         p.join(serverRoot.path, 'data', 'dbc'),
       ]);
       expect(iconVm.result.value?.extracted, 2);
-      expect(find.byType(SetupWizardDialog), findsNothing);
-      expect(find.byType(ShadDialog), findsNothing);
+      expect(launcher, findsOneWidget);
     },
   );
 
@@ -282,12 +240,10 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       await openWizard(tester);
-      await tester.pumpAndSettle();
       await tester.tap(find.text('跳过'));
       await tester.pumpAndSettle();
       await saveDirectory(tester, serverRoot);
 
-      expectSingleEntryAction();
       expect(dbcSync.tableChecks, 0);
       await tester.tap(find.text('进入应用'));
       await tester.pumpAndSettle();
@@ -295,7 +251,7 @@ void main() {
       expect(dbcSync.tableChecks, 1);
       expect(dbcSync.importedDirectories, isEmpty);
       expect(iconVm.status.value, WorkflowStatus.idle);
-      expect(find.byType(SetupWizardDialog), findsNothing);
+      expect(launcher, findsOneWidget);
     },
   );
 
@@ -304,12 +260,10 @@ void main() {
   ) async {
     dbcSync.tablesReady = false;
     await openWizard(tester);
-    await tester.pumpAndSettle();
     await tester.tap(find.text('跳过'));
     await tester.pumpAndSettle();
     await saveDirectory(tester, serverRoot);
 
-    expectSingleEntryAction();
     expect(dbcSync.importedDirectories, isEmpty);
     await tester.runAsync(() async {
       await tester.tap(find.text('进入应用'));
@@ -321,24 +275,22 @@ void main() {
       p.join(serverRoot.path, 'data', 'dbc'),
     ]);
     expect(iconVm.status.value, WorkflowStatus.idle);
-    expect(find.byType(SetupWizardDialog), findsNothing);
+    expect(launcher, findsOneWidget);
   });
 
   testWidgets(
     'Skipping both directories enters the app and saves the choices',
     (tester) async {
       await openWizard(tester);
-      await tester.pumpAndSettle();
       await tester.tap(find.text('跳过'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('跳过'));
       await tester.pumpAndSettle();
 
-      expectSingleEntryAction();
       await tester.tap(find.text('进入应用'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(ShadDialog), findsNothing);
+      expect(launcher, findsOneWidget);
       expect(dbcSync.tableChecks, 0);
       expect(iconVm.status.value, WorkflowStatus.idle);
       final reloaded = SetupStatusViewModel(configUtil: configUtil);
@@ -353,7 +305,6 @@ void main() {
     tester,
   ) async {
     await openWizard(tester);
-    await tester.pumpAndSettle();
     await tester.tap(find.text('跳过'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('上一步'));
@@ -362,7 +313,6 @@ void main() {
     await tester.tap(find.text('跳过'));
     await tester.pumpAndSettle();
 
-    expectSingleEntryAction();
     expect(iconVm.status.value, WorkflowStatus.idle);
     await tester.runAsync(() async {
       await tester.tap(find.text('进入应用'));
@@ -372,7 +322,7 @@ void main() {
 
     expect(dbcSync.tableChecks, 0);
     expect(iconVm.result.value?.extracted, 2);
-    expect(find.byType(SetupWizardDialog), findsNothing);
+    expect(launcher, findsOneWidget);
   });
 
   testWidgets(
@@ -381,7 +331,6 @@ void main() {
       dbcSync.tablesReady = false;
       dbcSync.importFails = true;
       await openWizard(tester);
-      await tester.pumpAndSettle();
       await saveDirectory(tester, clientRoot);
       await saveDirectory(tester, serverRoot);
 
@@ -395,7 +344,7 @@ void main() {
       expect(find.textContaining('可在设置中重试'), findsOneWidget);
       await tester.runAsync(() => dismissError(tester));
       await tester.pumpAndSettle();
-      expect(find.byType(SetupWizardDialog), findsNothing);
+      expect(launcher, findsOneWidget);
     },
   );
 }

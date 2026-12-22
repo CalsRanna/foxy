@@ -26,21 +26,19 @@ void main() {
         ),
       );
 
-      expect(find.byIcon(LucideIcons.x), findsNothing);
-
       await tester.enterText(find.byType(EditableText), '拉格纳罗斯');
       await tester.pump();
-      expect(find.byIcon(LucideIcons.x), findsOneWidget);
 
       await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pump();
       expect(submitted, ['拉格纳罗斯']);
 
-      await tester.tap(find.byIcon(LucideIcons.x));
+      final clear = find.bySemanticsLabel('清除');
+      await tester.tap(clear);
       await tester.pump();
       expect(controller.controller.text, isEmpty);
       expect(changed.last, isEmpty);
-      expect(find.byIcon(LucideIcons.x), findsNothing);
+      expect(clear, findsNothing);
     },
   );
 }

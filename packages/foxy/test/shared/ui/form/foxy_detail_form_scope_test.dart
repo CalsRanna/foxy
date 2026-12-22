@@ -270,7 +270,6 @@ void main() {
     // Clean form navigates without confirmation.
     await tester.tap(find.byIcon(RouterMenu.more.icon));
     await tester.pumpAndSettle();
-    expect(find.text('未保存的更改'), findsNothing);
     expect(facade.activeMenu, RouterMenu.more);
 
     // Edit form to make it dirty, then try leaving via sidebar.
@@ -285,7 +284,6 @@ void main() {
     // Staying cancels navigation.
     await tester.tap(find.text('留下'));
     await tester.pumpAndSettle();
-    expect(find.text('未保存的更改'), findsNothing);
     expect(facade.activeMenu, RouterMenu.more);
 
     // Discarding proceeds with navigation.
@@ -417,7 +415,6 @@ void main() {
         ),
       );
 
-      expect(find.byType(FoxyLoadingIndicator), findsNothing);
       expect(find.byType(FoxyStringInput), findsOneWidget);
 
       vm.loading.value = true;

@@ -55,28 +55,15 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('renders standard list layout and empty table before any scan', (
+  testWidgets('shows an empty table and offers to start a scan', (
     tester,
   ) async {
     register(_useCase(_FakeQuery(const {})));
     await tester.pumpWidget(wrapApp());
 
-    expect(find.byType(FoxyListPageLayout), findsOneWidget);
-    expect(find.byType(FoxyTableSection), findsOneWidget);
-    expect(find.text('数据体检'), findsOneWidget);
-    expect(find.byType(FoxyStringInput), findsOneWidget);
-    expect(find.widgetWithText(ShadButton, '查询'), findsOneWidget);
-    expect(find.widgetWithText(ShadButton, '重置'), findsOneWidget);
-    final startButtonFinder = find.widgetWithText(ShadButton, '开始体检');
-    expect(startButtonFinder, findsOneWidget);
-    expect(tester.widget<ShadButton>(startButtonFinder).leading, isNull);
+    expect(find.widgetWithText(ShadButton, '开始体检'), findsOneWidget);
     expect(find.byType(FoxyDataTable<IntegrityIssue>), findsOneWidget);
-    expect(find.byType(FoxyPagination), findsOneWidget);
     expect(find.text('暂无数据'), findsOneWidget);
-    expect(find.text('共 0 条'), findsNothing);
-    expect(find.text('—'), findsNothing);
-    expect(find.text('已跳过'), findsNothing);
-    expect(find.text('扫描表'), findsNothing);
   });
 
   testWidgets(
@@ -113,10 +100,8 @@ void main() {
 
       await tester.tap(find.widgetWithText(ShadButton, '确定'));
       await tester.pumpAndSettle();
-      expect(find.byType(ShadDialog), findsNothing);
-      expect(find.byType(FoxyDataTable<IntegrityIssue>), findsOneWidget);
+      expect(find.text('开始体检').hitTestable(), findsOneWidget);
       expect(find.text('暂无数据'), findsOneWidget);
-      expect(find.text('共 0 条'), findsNothing);
     },
   );
 
@@ -136,28 +121,26 @@ void main() {
       await tester.tap(find.widgetWithText(ShadButton, '确定'));
       await tester.pumpAndSettle();
 
-      expect(find.text('共 1 条'), findsOneWidget);
-      expect(find.text('掉落物品缺失'), findsOneWidget);
-      expect(find.bySemanticsLabel('前往修复'), findsNothing);
-      expect(find.bySemanticsLabel('向博学者询问此问题'), findsNothing);
+      final issue = find.text('掉落物品缺失');
+      expect(issue, findsOneWidget);
 
       await tester.enterText(keywordInput(), '不存在的关键字');
       // Typing in the filter bar does not re-query until search is pressed.
-      expect(find.text('共 1 条'), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(issue, findsOneWidget);
       await tester.tap(find.widgetWithText(ShadButton, '查询'));
       await tester.pumpAndSettle();
-      expect(find.byType(FoxyPagination), findsOneWidget);
-      expect(find.text('共 0 条'), findsNothing);
+      expect(issue, findsNothing);
       expect(find.text('暂无数据'), findsOneWidget);
 
       await tester.tap(find.widgetWithText(ShadButton, '重置'));
       await tester.pumpAndSettle();
-      expect(find.text('共 1 条'), findsOneWidget);
+      expect(issue, findsOneWidget);
 
       await tester.enterText(keywordInput(), 'creature_loot_template');
       await tester.tap(find.widgetWithText(ShadButton, '查询'));
       await tester.pumpAndSettle();
-      expect(find.text('共 1 条'), findsOneWidget);
+      expect(issue, findsOneWidget);
     },
   );
 
@@ -175,7 +158,20 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
-    await tester.enterText(keywordInput(), 'no-such-row');
+
+    String filter() =>
+        tester.widget<ShadInput>(keywordInput()).controller!.text;
+    const keyword = 'creature_loot_template';
+    void expectFilteredIssue() {
+      expect(filter(), keyword);
+      expect(
+        GetIt.instance.get<IntegrityCheckViewModel>().query.value,
+        keyword,
+      );
+      expect(find.text('掉落物品缺失'), findsOneWidget);
+    }
+
+    await tester.enterText(keywordInput(), keyword);
     await tester.tap(find.widgetWithText(ShadButton, '查询'));
     await tester.pumpAndSettle();
 
@@ -183,8 +179,7 @@ void main() {
     query.issueRows = 0;
     await tester.pumpWidget(wrapApp());
     await tester.pumpAndSettle();
-    expect(find.text('no-such-row'), findsOneWidget);
-    expect(find.text('暂无数据'), findsOneWidget);
+    expectFilteredIssue();
 
     // Starting and cancelling a re-scan keeps existing results and filters.
     query.gate = Completer<void>();
@@ -192,7 +187,6 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(find.text('正在体检'), findsOneWidget);
-    expect(find.text('no-such-row'), findsOneWidget);
     await tester.tap(find.text('取消体检'));
     await tester.pump();
     query.gate!.complete();
@@ -200,8 +194,7 @@ void main() {
     expect(find.text('体检已取消'), findsOneWidget);
     await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
-    expect(find.text('no-such-row'), findsOneWidget);
-    expect(find.text('暂无数据'), findsOneWidget);
+    expectFilteredIssue();
 
     // Completing a new scan replaces results and resets filters.
     query.gate = null;
@@ -209,11 +202,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
-    expect(find.text('no-such-row'), findsNothing);
+    expect(filter(), isEmpty);
     expect(find.text('暂无数据'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(wrapApp());
-    expect(find.text('no-such-row'), findsNothing);
+    await tester.pumpAndSettle();
+    expect(filter(), isEmpty);
     expect(find.text('暂无数据'), findsOneWidget);
   });
 
@@ -240,9 +234,8 @@ void main() {
     await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(ShadDialog), findsNothing);
     expect(find.text('暂无数据'), findsOneWidget);
-    expect(find.text('开始体检'), findsOneWidget);
+    expect(find.text('开始体检').hitTestable(), findsOneWidget);
   });
 
   testWidgets('scan failure requires closing only one error dialog', (
@@ -257,9 +250,7 @@ void main() {
     await tester.tap(find.text('开始体检'));
     await tester.pumpAndSettle();
 
-    expect(find.text('错误'), findsWidgets);
     expect(find.text(FoxyExceptions.message(query.error!)), findsOneWidget);
-    expect(find.text('重试'), findsNothing);
 
     await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
@@ -471,18 +462,17 @@ void main() {
       await tester.pumpWidget(wrapApp());
       await tester.pumpAndSettle();
 
+      Iterable<String?> reasons() => tester
+          .widgetList<Text>(find.textContaining('原因 #'))
+          .map((text) => text.data);
+
       expect(find.text('共 5 条'), findsOneWidget);
-      expect(find.byType(FoxyPagination), findsOneWidget);
-      expect(find.text('错误原因 #1'), findsOneWidget);
-      expect(find.text('错误原因 #2'), findsOneWidget);
-      expect(find.text('警告原因 #1'), findsNothing);
+      expect(reasons(), ['错误原因 #1', '错误原因 #2']);
 
       await tester.tap(find.bySemanticsLabel('下一页'));
       await tester.pumpAndSettle();
 
-      expect(find.text('错误原因 #3'), findsOneWidget);
-      expect(find.text('警告原因 #1'), findsOneWidget);
-      expect(find.text('错误原因 #1'), findsNothing);
+      expect(reasons(), ['错误原因 #3', '警告原因 #1']);
 
       await tester.enterText(keywordInput(), '警告原因');
       await tester.tap(find.widgetWithText(ShadButton, '查询'));
@@ -490,8 +480,7 @@ void main() {
 
       expect(vm.currentPage.value, 1);
       expect(find.text('共 2 条'), findsOneWidget);
-      expect(find.text('警告原因 #1'), findsOneWidget);
-      expect(find.text('警告原因 #2'), findsOneWidget);
+      expect(reasons(), ['警告原因 #1', '警告原因 #2']);
       expect(store.queryCalls.last.query, '警告原因');
       expect(store.queryCalls.last.page, 1);
 

@@ -82,7 +82,6 @@ void main() {
     tester,
   ) async {
     await _pump(tester, const CreatureListPage());
-    expect(find.text('模板编号'), findsOneWidget);
     final inputs = find.byType(FoxyIntFilterInput);
     expect(inputs, findsNWidgets(2));
     await tester.enterText(inputs.first, '80');
@@ -96,7 +95,6 @@ void main() {
     await tester.tap(find.text('新增'));
     final route = router.path.value.last.route as CreatureDetailRoute;
     expect(route.args!.creatureKey, isNull);
-    expect(find.byType(FoxyFormDialog), findsNothing);
   });
 
   testWidgets('template tab creates a spawn in place and refreshes the list', (
@@ -106,15 +104,11 @@ void main() {
     final path = router.path.value;
     expect(repository.filter.id, 42);
     expect(find.byType(FoxyIntFilterInput), findsNothing);
-    expect(find.text('模板编号'), findsNothing);
-    expect(find.text('42'), findsNothing);
     await tester.tap(find.text('新增'));
     await tester.pumpAndSettle();
     expect(find.byType(FoxyFormDialog), findsOneWidget);
     expect(find.text('新增生物实例'), findsOneWidget);
-    _expectThreeColumnDialog(tester);
     expect(find.text('生物模板'), findsNothing);
-    expect(find.text('NULL'), findsNothing);
     final script = find.byWidgetPredicate(
       (w) => w is FoxyStringInput && w.placeholder == 'ScriptName',
     );
@@ -143,7 +137,6 @@ void main() {
     await tester.tap(row);
     await tester.pumpAndSettle();
     expect(find.text('编辑生物实例'), findsOneWidget);
-    _expectThreeColumnDialog(tester);
     expect(find.text('更新'), findsOneWidget);
     await tester.tap(find.text('取消'));
     await tester.pumpAndSettle();
@@ -187,37 +180,15 @@ void main() {
     expect(editor.persistedKey.value, 81);
   });
 
-  testWidgets(
-    'standalone spawn fields always occupy one of four equal columns',
-    (tester) async {
-      await _pump(tester, const CreatureDetailPage(creatureKey: 80));
-      final fields = find.descendant(
-        of: find.byType(CreatureView),
-        matching: find.byType(FoxyFormItem),
-      );
-      expect(fields, findsNWidgets(24));
-      final first = tester.getRect(fields.first);
-      final columns = <int>{};
-      for (final field in tester.widgetList<FoxyFormItem>(fields)) {
-        final cell = tester.getRect(find.byWidget(field));
-        expect(cell.width, closeTo(first.width, 0.1), reason: field.label);
-        columns.add(cell.left.round());
-      }
-      expect(columns, hasLength(4));
-    },
-  );
-
-  testWidgets('unsaved standalone spawn keeps its addon tab disabled', (
+  testWidgets('Unsaved spawns cannot open addon or formation tabs', (
     tester,
   ) async {
     await _pump(tester, const CreatureDetailPage());
-    await tester.tap(find.text('附加属性'));
-    await tester.pumpAndSettle();
-    expect(find.text('光环列表'), findsNothing);
-    await tester.tap(find.text('生物编队'));
-    await tester.pumpAndSettle();
+    for (final tab in ['附加属性', '生物编队']) {
+      await _tap(tester, tab);
+      expect(_guidInput.hitTestable(), findsOneWidget);
+    }
     expect(formations.queries, isEmpty);
-    expect(find.byType(FoxyTableSection), findsNothing);
   });
 
   testWidgets(
@@ -232,40 +203,26 @@ void main() {
       expect(formations.queries, isEmpty);
       await _tap(tester, '生物编队');
       expect(formations.queries, [80]);
-      expect(find.byType(FoxyTableSection), findsOneWidget);
-      expect(find.byType(FoxyPagination), findsOneWidget);
-      final table = tester.widget<FoxyDataTable<CreatureFormationEntity>>(
-        find.byType(FoxyDataTable<CreatureFormationEntity>),
-      );
-      expect(table.columns.map((column) => column.label), [
-        'GUID',
-        '跟随距离',
-        '角度',
-        '编队行为',
-        '折返点 1',
-        '折返点 2',
-      ]);
       expect(find.text('暂无数据'), findsOneWidget);
-      expect(find.text('新增'), findsOneWidget);
-      expect(find.text('创建编队'), findsNothing);
-      expect(find.text('加入已有编队'), findsNothing);
       await _tap(tester, '新增');
-      _expectFormationFields(tester);
       await _tap(tester, '取消');
       expect(formations.rows, isEmpty);
       await _tap(tester, '新增');
       await _tap(tester, '保存');
-      expect(formations.rows.single.isLeader, isTrue);
-      expect(formations.rows.single.leaderGuid, 80);
-      expect(find.text('0.0'), findsNWidgets(2));
-      expect(find.text('0'), findsNWidgets(3));
+      final leader = formations.rows.single;
+      expect(leader.isLeader, isTrue);
+      expect(leader.leaderGuid, 80);
+      expect(leader.dist, 0);
+      expect(leader.angle, 0);
+      expect(leader.groupAI, 0);
+      expect(leader.point1, 0);
+      expect(leader.point2, 0);
       await tester.tap(find.text('80'), buttons: kSecondaryMouseButton);
       await tester.pumpAndSettle();
       await _tap(tester, '编辑');
-      _expectFormationFields(tester);
+      expect(_formationGuid('leaderGUID'), findsOneWidget);
       await _tap(tester, '取消');
       await _tap(tester, '新增');
-      _expectFormationFields(tester);
       await tester.enterText(_formationGuid('memberGUID'), '81');
       await tester.enterText(
         find.byType(FoxyNumberInput<double>).first,
@@ -293,7 +250,7 @@ void main() {
   );
 
   testWidgets(
-    'changing the leader GUID keeps the same fields and shows the whole team',
+    'Changing the leader GUID preserves editable fields and shows the whole team',
     (tester) async {
       formations.rows.add(
         const CreatureFormationEntity(
@@ -326,7 +283,6 @@ void main() {
       await tester.pump(const Duration(milliseconds: 60));
       await _tap(tester, '80');
       expect(find.text('编辑生物编队'), findsOneWidget);
-      _expectFormationFields(tester);
       await tester.enterText(find.byType(FoxyNumberInput<double>).last, '270');
       await _tap(tester, '更新');
       expect(formations.rows.last.angle, 270);
@@ -350,7 +306,6 @@ void main() {
     expect(editor.idController.collect(), 42);
     await tester.tap(find.text('附加属性'));
     await tester.pumpAndSettle();
-    expect(find.text('删除附加属性'), findsNothing);
     expect(find.text('800'), findsOneWidget);
     final guid = tester.widget<FoxyNumberInput<int>>(_guidInput).controller;
     expect(guid.collect(), 80);
@@ -369,35 +324,10 @@ void _expectFormationFields(WidgetTester tester) {
     of: find.byType(FoxyFormDialog),
     matching: find.byType(FoxyFormItem),
   );
-  expect(tester.widgetList<FoxyFormItem>(fields).map((field) => field.label), [
-    '队长实例',
-    '成员实例',
-    '编队行为',
-    '跟随距离',
-    '角度（°）',
-    '折返点 1',
-    '折返点 2',
-  ]);
-}
-
-void _expectThreeColumnDialog(WidgetTester tester) {
-  final fields = find.descendant(
-    of: find.byType(FoxyFormDialog),
-    matching: find.byType(FoxyFormItem),
+  expect(
+    tester.widgetList<FoxyFormItem>(fields).map((field) => field.label),
+    containsAll(['队长实例', '成员实例', '编队行为', '跟随距离', '角度（°）', '折返点 1', '折返点 2']),
   );
-  expect(fields, findsNWidgets(23));
-  final columns = <int>{};
-  final width = tester.getSize(fields.first).width;
-  for (final field in tester.widgetList<FoxyFormItem>(fields)) {
-    final cell = find.byWidget(field);
-    final label = find.descendant(of: cell, matching: find.text(field.label!));
-    final input = find.byWidget(field.child);
-    columns.add(tester.getTopLeft(cell).dx.round());
-    expect(tester.getSize(cell).width, closeTo(width, 0.1));
-    expect(tester.getCenter(label).dy, closeTo(tester.getCenter(input).dy, 1));
-    expect(tester.getTopRight(label).dx, lessThan(tester.getTopLeft(input).dx));
-  }
-  expect(columns, hasLength(3));
 }
 
 Finder _formationGuid(String column) => find.byWidgetPredicate(

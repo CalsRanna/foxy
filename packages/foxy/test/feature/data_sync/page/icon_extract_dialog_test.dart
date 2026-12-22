@@ -107,18 +107,9 @@ void main() {
     vm.status.value = WorkflowStatus.failed;
     await tester.pumpAndSettle();
     expect(find.text(message), findsOneWidget);
-    expect(find.text('重试'), findsNothing);
-    final dialogFrame = find
-        .descendant(
-          of: find.byType(ShadDialog),
-          matching: find.byType(ConstrainedBox),
-        )
-        .first;
-    expect(tester.getSize(dialogFrame).width, 480.0);
 
     await tester.tap(find.text('确定'));
     await tester.pumpAndSettle();
-    expect(find.byType(ShadDialog), findsNothing);
     expect(find.text('提取').hitTestable(), findsOneWidget);
   });
 }

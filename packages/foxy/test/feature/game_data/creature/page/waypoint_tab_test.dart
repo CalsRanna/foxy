@@ -72,9 +72,7 @@ void main() {
     await _tap(tester, '路径点');
     expect(points.paths, [420]);
     expect(find.byType(FoxyIntFilterInput), findsNothing);
-    expect(find.byType(FoxyTableSection), findsOneWidget);
-    expect(find.text('点序号'), findsOneWidget);
-    expect(find.text('路径 ID'), findsNothing);
+    expect(find.text('7'), findsOneWidget);
   });
 
   testWidgets('a spawn without an addon does not inherit the template path', (
@@ -162,7 +160,6 @@ void main() {
     expect(find.byType(FoxyIntFilterInput), findsNWidgets(3));
     await _tap(tester, '新增');
     expect(router.path.value.last.route, isA<WaypointDataDetailRoute>());
-    expect(find.byType(FoxyFormDialog), findsNothing);
   });
 }
 

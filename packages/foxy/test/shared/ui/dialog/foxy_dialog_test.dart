@@ -11,48 +11,55 @@ void main() {
     );
   }
 
-  testWidgets('Dismissible FoxyDialog shows close icon and description', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      wrap(
-        (context) => const FoxyDialog(
-          title: '导出设置',
-          description: '选择需要导出的内容。',
-          child: SizedBox(height: 40),
-        ),
-      ),
+  Future<void> openDialog(WidgetTester tester, WidgetBuilder builder) async {
+    await tester.pumpWidget(const ShadApp(home: Scaffold()));
+    DialogUtil.show<void>(
+      context: tester.element(find.byType(Scaffold)),
+      builder: builder,
     );
     await tester.pump();
+  }
 
+  testWidgets('Back closes a dismissible dialog', (tester) async {
+    await openDialog(
+      tester,
+      (_) => const FoxyDialog(
+        title: '导出设置',
+        description: '选择需要导出的内容。',
+        child: SizedBox(height: 40),
+      ),
+    );
+    await tester.pumpAndSettle();
     expect(find.text('导出设置'), findsOneWidget);
     expect(find.text('选择需要导出的内容。'), findsOneWidget);
     expect(find.byIcon(LucideIcons.x), findsOneWidget);
-    expect(find.byType(PopScope), findsNothing);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(FoxyDialog), findsNothing);
   });
 
-  testWidgets('Non-dismissible FoxyDialog hides close icon and blocks pop', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      wrap(
-        (context) => FoxyDialog(
-          size: DialogSize.medium,
-          title: '正在导入',
-          dismissible: false,
-          child: FoxyDialog.loadingPanel(
-            context,
-            label: '正在读取',
-            detail: '当前版本 1.0.0',
-          ),
+  testWidgets('A non-dismissible dialog stays open on Back', (tester) async {
+    await openDialog(
+      tester,
+      (context) => FoxyDialog(
+        size: DialogSize.medium,
+        title: '正在导入',
+        dismissible: false,
+        child: FoxyDialog.loadingPanel(
+          context,
+          label: '正在读取',
+          detail: '当前版本 1.0.0',
         ),
       ),
     );
-    await tester.pump();
-
     expect(find.byIcon(LucideIcons.x), findsNothing);
-    final popScope = tester.widget<PopScope>(find.byType(PopScope));
-    expect(popScope.canPop, isFalse);
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    expect(
+      tester.state<NavigatorState>(find.byType(Navigator)).canPop(),
+      isTrue,
+    );
     expect(find.text('正在读取'), findsOneWidget);
     expect(find.text('当前版本 1.0.0'), findsOneWidget);
   });

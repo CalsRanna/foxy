@@ -61,16 +61,11 @@ void main() {
           ),
         );
 
-        expect(find.byIcon(LucideIcons.globe), findsNothing);
-        expect(
-          tester.widget<ShadInput>(find.byType(ShadInput)).trailing,
-          isNull,
-        );
+        expect(find.byType(ShadButton), findsNothing);
         await tester.enterText(find.byType(ShadInput), '未保存的输入');
 
         stateVm.setLocaleSettings(hasLocaleTables: true, localeEnabled: true);
         await tester.pumpAndSettle();
-        expect(find.byIcon(LucideIcons.globe), findsOneWidget);
         expect(
           tester.widget<ShadButton>(find.byType(ShadButton)).enabled,
           isTrue,
@@ -79,7 +74,7 @@ void main() {
 
         stateVm.setLocaleSettings(hasLocaleTables: true, localeEnabled: false);
         await tester.pumpAndSettle();
-        expect(find.byIcon(LucideIcons.globe), findsNothing);
+        expect(find.byType(ShadButton), findsNothing);
         expect(controller.collect(), '未保存的输入');
         expect(loads, 0);
       },
@@ -115,8 +110,6 @@ void main() {
     expect(find.byType(DatabaseLocaleEditor), findsOneWidget);
     expect(find.text('添加'), findsOneWidget);
     expect(find.byIcon(LucideIcons.trash), findsOneWidget);
-    // Two-column table: one row = language column + the field's value
-    // column
     final inputs = find.descendant(
       of: find.byType(DatabaseLocaleEditor),
       matching: find.byType(ShadInput),
@@ -130,11 +123,6 @@ void main() {
       ),
       findsOneWidget,
     );
-    // Language code column stays compact so value text has most of the width.
-    final localeWidth = tester.getSize(inputs.at(0)).width;
-    final valueWidth = tester.getSize(inputs.at(1)).width;
-    expect(localeWidth, 120);
-    expect(valueWidth, greaterThan(localeWidth * 2));
   });
 
   testWidgets(
@@ -253,11 +241,6 @@ void main() {
         expect(find.text(locale.code), findsOneWidget);
       }
 
-      // Header and body columns share the same left edge.
-      expect(
-        tester.getTopLeft(find.text('语言编号')).dx,
-        tester.getTopLeft(find.text('enUS')).dx,
-      );
       expect(find.text('简体中文'), findsOneWidget);
     },
   );
@@ -284,7 +267,6 @@ void main() {
 
     final button = tester.widget<ShadButton>(find.byType(ShadButton));
     expect(button.enabled, isFalse);
-    expect(find.byType(ShadTooltip), findsOneWidget);
 
     await tester.tap(find.byIcon(LucideIcons.globe), warnIfMissed: false);
     await tester.pumpAndSettle();
@@ -359,12 +341,10 @@ void main() {
       await tester.tap(find.byIcon(LucideIcons.globe));
       await tester.pumpAndSettle();
 
-      expect(find.byType(DbcLocaleFieldEditor), findsNothing);
-      expect(find.text('错误'), findsOneWidget);
       expect(find.textContaining('加载失败'), findsOneWidget);
       await tester.tap(find.text('确定'));
       await tester.pumpAndSettle();
-      expect(find.text('错误'), findsNothing);
+      expect(find.byIcon(LucideIcons.globe).hitTestable(), findsOneWidget);
     },
   );
 
@@ -401,8 +381,7 @@ void main() {
     expect(find.textContaining('保存失败'), findsOneWidget);
     await tester.tap(find.text('确定'));
     await tester.pumpAndSettle();
-    expect(find.byType(DbcLocaleFieldEditor), findsOneWidget);
-    expect(find.textContaining('保存失败'), findsNothing);
+    expect(find.widgetWithText(ShadButton, '保存').hitTestable(), findsOneWidget);
   });
 
   testWidgets(

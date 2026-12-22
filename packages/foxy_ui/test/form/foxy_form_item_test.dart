@@ -33,7 +33,7 @@ void main() {
     },
   );
 
-  testWidgets('Omitting label renders child directly without spacer row', (
+  testWidgets('An unlabeled field gives the child all available space', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -42,13 +42,9 @@ void main() {
       ),
     );
 
-    expect(find.text('value'), findsOneWidget);
     expect(
-      find.descendant(
-        of: find.byType(FoxyFormItem),
-        matching: find.byType(Row),
-      ),
-      findsNothing,
+      tester.getRect(find.text('value')),
+      tester.getRect(find.byType(FoxyFormItem)),
     );
   });
 }
