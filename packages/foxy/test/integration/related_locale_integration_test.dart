@@ -2,8 +2,11 @@
 library;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/feature/game_data/quest/repository/creature_quest_starter_repository.dart';
+import 'package:foxy/feature/game_data/quest/repository/game_object_quest_starter_repository.dart';
 import 'package:foxy/feature/game_data/reference/entity/point_of_interest_entity.dart';
 import 'package:foxy/feature/game_data/reference/repository/point_of_interest_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/spell_area_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_event_creature_quest_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_event_game_object_quest_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_event_npc_vendor_repository.dart';
@@ -33,7 +36,10 @@ void main() {
       "insert into creature_template values (10, 'Trader')",
       'create temporary table gameobject_template (entry int primary key, name text)',
       "insert into gameobject_template values (20, 'Gate')",
-      'create temporary table quest_template (ID int primary key, LogTitle text)',
+      // spell_area references quest_template and its locale twice in one
+      // query, which MySQL forbids for temporary tables.
+      'drop table if exists quest_template',
+      'create table quest_template (ID int primary key, LogTitle text)',
       "insert into quest_template values (1,'Fair'), (2,'Race'), (3,'Hunt'), (4,'Trip'), (5,'Rest'), (6,'Return')",
       'create temporary table game_event_creature_quest (eventEntry int, id int, quest int)',
       'insert into game_event_creature_quest values (1,10,1)',
@@ -53,12 +59,37 @@ void main() {
       'insert into game_event_npc_vendor (eventEntry, guid, slot, item) values (1,30,0,40), (1,30,1,41)',
       'create temporary table points_of_interest (ID int primary key, Name text)',
       "insert into points_of_interest values (1,'Port'), (2,'Inn'), (3,'Bank')",
+      'create temporary table creature_queststarter (id int, quest int)',
+      'insert into creature_queststarter values (10,1), (10,2), (10,3)',
+      'create temporary table creature_questender (id int, quest int)',
+      'insert into creature_questender values (10,4)',
+      'create temporary table gameobject_queststarter (id int, quest int)',
+      'insert into gameobject_queststarter values (20,2)',
+      'create temporary table gameobject_questender (id int, quest int)',
+      'insert into gameobject_questender values (20,5)',
+      '''create temporary table spell_area (
+        spell int, area int, quest_start int, quest_end int, aura_spell int,
+        racemask int, gender int, quest_start_status int, quest_end_status int, autocast int
+      )''',
+      '''insert into spell_area (spell, area, quest_start, quest_end, aura_spell, gender, quest_start_status, quest_end_status)
+        values (12,1,1,2,100,2,64,11), (12,1,2,5,102,2,64,11),
+          (12,1,3,4,101,2,64,11), (12,1,4,6,103,2,64,11)''',
+      'create database if not exists ${Database.foxySchema}',
+      'create temporary table foxy.dbc_area_table (ID int primary key, AreaName_lang_zhCN text, AreaName_lang_enUS text)',
+      "insert into foxy.dbc_area_table values (1, '艾尔文森林', 'Elwynn Forest')",
+      'create temporary table foxy.dbc_spell (ID int primary key, Name_lang_zhCN text, Name_lang_enUS text, SpellIconID int)',
+      """insert into foxy.dbc_spell values
+        (100,' \t','Fireball',1), (101,'火球术','Fireball II',1),
+        (102,'','Frostbolt',1), (103,null,'Blink',1)""",
+      'create temporary table foxy.dbc_spell_icon (ID int primary key, TextureFilename text)',
+      "insert into foxy.dbc_spell_icon values (1, 'icon.tga')",
       if (withLocales) ...[
         'create temporary table creature_template_locale (entry int, locale char(4), Name text)',
         "insert into creature_template_locale values (10,'zhCN','商人')",
         'create temporary table gameobject_template_locale (entry int, locale char(4), name text)',
         "insert into gameobject_template_locale values (20,'zhCN','大门')",
-        'create temporary table quest_template_locale (ID int, locale char(4), Title text)',
+        'drop table if exists quest_template_locale',
+        'create table quest_template_locale (ID int, locale char(4), Title text)',
         """insert into quest_template_locale values
           (1,'zhCN',' 集市 '), (2,'zhCN',' \t\n'), (3,'zhCN',null), (4,'zhCN',''), (5,'zhTW','休息')""",
         'create temporary table item_template_locale (ID int, locale char(4), Name text)',
@@ -98,6 +129,70 @@ void main() {
       (trader, 'Ring'),
     ]);
   }
+
+  test(
+    'quest relations and spell areas fall back when zhCN is blank',
+    () async {
+      await connect();
+      final creatureStarter = CreatureQuestStarterRepository();
+      final objectStarter = GameObjectQuestStarterRepository();
+      final spellAreas = SpellAreaRepository();
+
+      final creature = await creatureStarter.getQuestRelationsForCreature(10);
+      expect(
+        creature.map(
+          (row) => (row.questId, row.questTitle, row.isStarter, row.isEnder),
+        ),
+        [
+          (1, ' 集市 ', true, false),
+          (2, 'Race', true, false),
+          (3, 'Hunt', true, false),
+          (4, 'Trip', false, true),
+        ],
+      );
+      final object = await objectStarter.getQuestRelationsForGameObject(20);
+      expect(
+        object.map(
+          (row) => (row.questId, row.questTitle, row.isStarter, row.isEnder),
+        ),
+        [(2, 'Race', true, false), (5, 'Rest', false, true)],
+      );
+      expect(
+        (await spellAreas.getBriefSpellAreas(12)).map(
+          (row) => (row.questStartTitle, row.questEndTitle, row.auraSpellName),
+        ),
+        [
+          (' 集市 ', 'Race', 'Fireball'),
+          ('Race', 'Rest', 'Frostbolt'),
+          ('Hunt', 'Trip', '火球术'),
+          ('Trip', 'Return', 'Blink'),
+        ],
+      );
+
+      settings.update(localeEnabled: false);
+      expect(
+        (await creatureStarter.getQuestRelationsForCreature(10))
+            .map((row) => row.questTitle),
+        ['Fair', 'Race', 'Hunt', 'Trip'],
+      );
+      expect(
+        (await objectStarter.getQuestRelationsForGameObject(20))
+            .map((row) => row.questTitle),
+        ['Race', 'Rest'],
+      );
+      expect(
+        (await spellAreas.getBriefSpellAreas(12)).map(
+          (row) => (row.questStartTitle, row.questEndTitle, row.auraSpellName),
+        ),
+        [
+          ('Fair', 'Race', 'Fireball'),
+          ('Race', 'Rest', 'Frostbolt'),
+          ('Hunt', 'Trip', '火球术'),
+          ('Trip', 'Return', 'Blink'),
+        ],
+      );
+    },
+  );
 
   Future<void> checkPoints(String name, List<int> ids, {int id = 0}) async {
     final filter = PointOfInterestFilter(name: name, id: id);

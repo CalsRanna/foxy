@@ -44,12 +44,12 @@ class SpellAreaRepository with RepositoryMixin, _SpellAreaRepositoryMixin {
           'sa.quest_end_status',
           "COALESCE(NULLIF(a.AreaName_lang_zhCN, ''), a.AreaName_lang_enUS) as areaName",
           localized
-              ? "COALESCE(NULLIF(qsl.Title, ''), qs.LogTitle) as questStartTitle"
+              ? "${LocalizedTextSql.preferredOrFallback('qsl.Title', 'qs.LogTitle')} as questStartTitle"
               : 'qs.LogTitle as questStartTitle',
           localized
-              ? "COALESCE(NULLIF(qel.Title, ''), qe.LogTitle) as questEndTitle"
+              ? "${LocalizedTextSql.preferredOrFallback('qel.Title', 'qe.LogTitle')} as questEndTitle"
               : 'qe.LogTitle as questEndTitle',
-          'ds.Name_lang_zhCN as auraSpellName',
+          '${LocalizedTextSql.preferredOrFallback('ds.Name_lang_zhCN', 'ds.Name_lang_enUS')} as auraSpellName',
           'dsi.TextureFilename as auraSpellTextureFilename',
         ])
         .leftJoin(

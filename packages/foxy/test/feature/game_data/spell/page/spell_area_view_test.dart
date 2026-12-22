@@ -30,6 +30,24 @@ void main() {
     expect(queries.first.bindings, [12]);
     final list = queries.last;
     expect(list.bindings.take(3), ['zhCN', 'zhCN', 12]);
+    expect(
+      list.sql,
+      contains(
+        "IF(qsl.Title REGEXP '[^[:space:]]', qsl.Title, qs.LogTitle) as questStartTitle",
+      ),
+    );
+    expect(
+      list.sql,
+      contains(
+        "IF(qel.Title REGEXP '[^[:space:]]', qel.Title, qe.LogTitle) as questEndTitle",
+      ),
+    );
+    expect(
+      list.sql,
+      contains(
+        "IF(ds.Name_lang_zhCN REGEXP '[^[:space:]]', ds.Name_lang_zhCN, ds.Name_lang_enUS) as auraSpellName",
+      ),
+    );
     expect(find.text('#42 艾尔文森林'), findsOneWidget);
     expect(find.text('#11 启程'), findsOneWidget);
     expect(find.text('#22 Return'), findsOneWidget);
@@ -50,6 +68,12 @@ void main() {
     expect(query.sql, isNot(contains('quest_template_locale')));
     expect(query.sql, contains('qs.LogTitle as questStartTitle'));
     expect(query.sql, contains('qe.LogTitle as questEndTitle'));
+    expect(
+      query.sql,
+      contains(
+        "IF(ds.Name_lang_zhCN REGEXP '[^[:space:]]', ds.Name_lang_zhCN, ds.Name_lang_enUS) as auraSpellName",
+      ),
+    );
     expect(query.bindings.first, 12);
   });
 }

@@ -60,7 +60,7 @@ class CreatureQuestStarterRepository
   ) async {
     if (creatureId <= 0) return const [];
     final titleSelect = localeEnabled
-        ? "COALESCE(NULLIF(qtl.Title, ''), qt.LogTitle, '') AS questTitle"
+        ? "${LocalizedTextSql.preferredOrFallback('qtl.Title', 'qt.LogTitle')} AS questTitle"
         : "COALESCE(qt.LogTitle, '') AS questTitle";
     final localeJoin = localeEnabled
         ? "LEFT JOIN quest_template_locale AS qtl "

@@ -1,3 +1,4 @@
+import 'package:foxy_core/foxy_core.dart';
 import 'package:laconic/laconic.dart';
 
 extension QuestTitleQuery on QueryBuilder {
@@ -12,7 +13,7 @@ extension QuestTitleQuery on QueryBuilder {
       'quest_template_locale as qtl',
       (join) => join.on('qt.ID', 'qtl.ID').where('qtl.locale', 'zhCN'),
     ).addSelect([
-      "IF(qtl.Title REGEXP '[^[:space:]]', qtl.Title, qt.LogTitle) as questTitle",
+      '${LocalizedTextSql.preferredOrFallback('qtl.Title', 'qt.LogTitle')} as questTitle',
     ]);
   }
 }

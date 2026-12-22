@@ -13,6 +13,7 @@ export 'package:foxy_core/src/database/database.dart';
 export 'package:foxy_core/src/database/database_transaction.dart';
 export 'package:foxy_core/src/database/dbc_locale_repository_mixin.dart';
 export 'package:foxy_core/src/database/locale_query_settings.dart';
+export 'package:foxy_core/src/database/localized_text_sql.dart';
 export 'package:foxy_core/src/database/migration_runner.dart';
 export 'package:foxy_core/src/database/mysql_error_util.dart';
 export 'package:foxy_core/src/database/parse_util.dart';
