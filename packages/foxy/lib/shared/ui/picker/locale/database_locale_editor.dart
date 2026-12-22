@@ -270,7 +270,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
                   child: FoxyIconButton.ghost(
                     icon: LucideIcons.trash,
                     size: FoxyIconButtonSize.md,
-                    tooltip: '删除',
+                    semanticLabel: '删除',
                     enabled: !_saving,
                     foregroundColor: colors.mutedForeground,
                     hoverForegroundColor: colors.destructive,

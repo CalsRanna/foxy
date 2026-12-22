@@ -76,7 +76,7 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
             icon: LucideIcons.globe,
             size: FoxyIconButtonSize.xs,
             enabled: canOpen,
-            tooltip: canOpen ? '编辑多语言' : '保存记录后可编辑多语言',
+            semanticLabel: canOpen ? '编辑多语言' : '保存记录后可编辑多语言',
             foregroundColor: colors.mutedForeground,
             onPressed: _openLocaleDialog,
           );

@@ -47,34 +47,29 @@ class _WindowActionButtonState extends State<_WindowActionButton> {
         ? colors.foreground
         : colors.mutedForeground;
 
-    return ShadTooltip(
-      builder: (_) => Text(widget.label),
-      child: ShadGestureDetector(
-        child: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          onEnter: (_) => setState(() => _hovered = true),
-          onExit: (_) => setState(() => _hovered = false),
-          child: Semantics(
-            button: true,
-            label: widget.label,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: widget.onPressed,
-              child: AnimatedContainer(
-                duration: FoxyTheme.motionFast,
-                width: 32,
-                height: 28,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: background,
-                  borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-                ),
-                child: Icon(
-                  widget.icon,
-                  size: FoxyTheme.iconSizeSm,
-                  color: foreground,
-                ),
-              ),
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: Semantics(
+        button: true,
+        label: widget.label,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onPressed,
+          child: AnimatedContainer(
+            duration: FoxyTheme.motionFast,
+            width: 32,
+            height: 28,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: background,
+              borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
+            ),
+            child: Icon(
+              widget.icon,
+              size: FoxyTheme.iconSizeSm,
+              color: foreground,
             ),
           ),
         ),

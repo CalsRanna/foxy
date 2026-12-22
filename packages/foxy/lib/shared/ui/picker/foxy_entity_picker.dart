@@ -364,7 +364,7 @@ class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
       trailing: FoxyIconButton.ghost(
         icon: LucideIcons.search,
         size: FoxyIconButtonSize.xs,
-        tooltip: '搜索选择',
+        semanticLabel: '搜索选择',
         foregroundColor: colors.mutedForeground,
         onPressed: _openDialog,
       ),

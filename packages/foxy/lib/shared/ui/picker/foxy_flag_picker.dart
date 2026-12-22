@@ -227,7 +227,7 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
         trailing: FoxyIconButton.ghost(
           icon: LucideIcons.settings2,
           size: FoxyIconButtonSize.xs,
-          tooltip: '配置标志位',
+          semanticLabel: '配置标志位',
           foregroundColor: colors.mutedForeground,
           onPressed: _openDialog,
         ),
