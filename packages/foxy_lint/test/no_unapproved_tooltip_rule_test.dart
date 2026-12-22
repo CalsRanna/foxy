@@ -22,25 +22,6 @@ class NoUnapprovedTooltipRuleTest extends AnalysisRuleTest {
     super.setUp();
   }
 
-  void test_tooltipWidgets_report() async {
-    const code = r'''
-class ShadTooltip {}
-class Tooltip {}
-class RawTooltip {}
-typedef Hint = Tooltip;
-final a = Tooltip();
-final b = ShadTooltip();
-final c = RawTooltip();
-final d = Hint();
-''';
-    await assertDiagnostics(code, [
-      lint(code.indexOf('Tooltip()'), 'Tooltip'.length),
-      lint(code.indexOf('ShadTooltip()'), 'ShadTooltip'.length),
-      lint(code.indexOf('RawTooltip()'), 'RawTooltip'.length),
-      lint(code.indexOf('Hint()'), 'Hint'.length),
-    ]);
-  }
-
   void test_literalAndForwardedTooltips_report() async {
     const code = r'''
 class FoxyIconButton {
@@ -64,6 +45,25 @@ class FoxyIconButton {
 const a = FoxyIconButton.ghost(semanticLabel: 'Copy');
 const b = FoxyIconButton.ghost(tooltip: null);
 ''');
+  }
+
+  void test_tooltipWidgets_report() async {
+    const code = r'''
+class ShadTooltip {}
+class Tooltip {}
+class RawTooltip {}
+typedef Hint = Tooltip;
+final a = Tooltip();
+final b = ShadTooltip();
+final c = RawTooltip();
+final d = Hint();
+''';
+    await assertDiagnostics(code, [
+      lint(code.indexOf('Tooltip()'), 'Tooltip'.length),
+      lint(code.indexOf('ShadTooltip()'), 'ShadTooltip'.length),
+      lint(code.indexOf('RawTooltip()'), 'RawTooltip'.length),
+      lint(code.indexOf('Hint()'), 'Hint'.length),
+    ]);
   }
 }
 
