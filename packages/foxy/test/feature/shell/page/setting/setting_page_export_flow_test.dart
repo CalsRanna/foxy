@@ -466,18 +466,21 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> selectChannel(WidgetTester tester, ReleaseChannel target) async {
-    final nightly = target == ReleaseChannel.nightly;
-    await tester.tap(find.text(nightly ? 'Nightly' : '正式版'));
+  Future<void> selectChannel(
+    WidgetTester tester,
+    ReleaseChannel target, {
+    bool confirm = true,
+  }) async {
+    final label = target == ReleaseChannel.nightly ? 'Nightly' : '稳定版';
+    await tester.tap(find.text(label));
     await tester.pumpAndSettle();
-    if (nightly && target != ReleaseChannel.installed) {
-      await tester.tap(find.text('检查 Nightly'));
-      await tester.pumpAndSettle();
-    }
+    expect(find.text('将更新渠道切换为「$label」？'), findsOneWidget);
+    await tester.tap(find.text(confirm ? '保存' : '取消'));
+    await tester.pumpAndSettle();
   }
 
   for (final previous in ReleaseChannel.values) {
-    testWidgets('A failed check keeps the ${previous.name} preference', (
+    testWidgets('Switching from ${previous.name} only saves locally', (
       tester,
     ) async {
       cfg.data['update_channel'] = previous.name;
@@ -485,17 +488,34 @@ void main() {
       final target = previous == ReleaseChannel.stable
           ? ReleaseChannel.nightly
           : ReleaseChannel.stable;
-      final client = MockClient((_) async => http.Response('', 503));
+      var requests = 0;
+      final client = MockClient((_) async {
+        requests++;
+        return http.Response('', 503);
+      });
       await pumpUpdateSettings(tester, client);
 
+      await selectChannel(tester, target, confirm: false);
+      expect(stateVm.updateChannel.value, previous);
+      expect(cfg.data['update_channel'], previous.name);
+      expect(requests, 0);
+
       await selectChannel(tester, target);
+      expect(requests, 0);
+      expect(find.byType(ShadDialog), findsNothing);
+      expect(stateVm.updateChannel.value, target);
+      expect(cfg.data['update_channel'], target.name);
+
+      await tester.tap(find.text('检查更新'));
+      await tester.pumpAndSettle();
+      expect(requests, 1);
       expect(find.text('无法连接更新服务器，请检查网络后重试'), findsOneWidget);
       await tester.tap(find.text('确定'));
       await tester.pumpAndSettle();
 
       expect(find.byType(ShadDialog), findsNothing);
-      expect(stateVm.updateChannel.value, previous);
-      expect(cfg.data['update_channel'], previous.name);
+      expect(stateVm.updateChannel.value, target);
+      expect(cfg.data['update_channel'], target.name);
     });
   }
 
@@ -537,17 +557,17 @@ releases:
 
     cfg.failUpdate = false;
     await selectChannel(tester, target);
-    expect(find.text('已是最新版本'), findsOneWidget);
+    expect(find.byType(ShadDialog), findsNothing);
     expect(stateVm.updateChannel.value, target);
     expect(cfg.data['update_channel'], target.name);
   });
 
   testWidgets(
-    'Switching checks the target without changing the running schema',
+    'Manual checks use the saved channel without changing the running schema',
     (tester) async {
       const toNightly = ReleaseChannel.installed == ReleaseChannel.stable;
       const target = toNightly ? ReleaseChannel.nightly : ReleaseChannel.stable;
-      const label = toNightly ? 'Nightly' : '正式版';
+      const label = toNightly ? 'Nightly' : '稳定版';
       final requests = <Uri>[];
       final client = MockClient((request) async {
         requests.add(request.url);
@@ -555,16 +575,11 @@ releases:
       });
       await pumpUpdateSettings(tester, client);
       expect(stateVm.updateChannel.value, ReleaseChannel.installed);
-      if (toNightly) {
-        await tester.tap(find.text(label));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('取消'));
-        await tester.pumpAndSettle();
-        expect(cfg.data['update_channel'], isNull);
-        expect(requests, isEmpty);
-      }
 
       await selectChannel(tester, target);
+      expect(requests, isEmpty);
+      await tester.tap(find.text('检查更新'));
+      await tester.pumpAndSettle();
       expect(
         requests.single.path,
         endsWith(

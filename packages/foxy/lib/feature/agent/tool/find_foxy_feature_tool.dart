@@ -287,7 +287,7 @@ final class FindFoxyFeatureTool extends AgentTool {
         '在「${entry.title}」点击「${entry.actionLabel}」，填写服务商的 Base URL、模型名称和 API Key。',
       SettingEntry.appUpdates => '点击「${entry.actionLabel}」查看 Foxy 是否有新版本。',
       SettingEntry.updateChannel =>
-        '选择正式版或 Nightly 后会检查目标渠道，下载并重启后才会切换程序和 Foxy 数据库。',
+        '选择稳定版或 Nightly 并确认后，仅在本地保存渠道。下次检查更新时使用所选渠道，下载并重启后才会切换程序和 Foxy 数据库。',
       SettingEntry.changelog =>
         '在「${entry.title}」点击「${entry.actionLabel}」，前往 GitHub Releases 查看各版本的发布说明与变更记录。',
       SettingEntry.projectPage =>
@@ -332,7 +332,7 @@ final class FindFoxyFeatureTool extends AgentTool {
       SettingEntry.fontFamily => const ['字体', '切换字体', '系统字体', '默认字体', 'font'],
       SettingEntry.aiModel => const ['配置模型', '模型服务商', 'API Key'],
       SettingEntry.appUpdates => const ['应用更新'],
-      SettingEntry.updateChannel => const ['正式版', '每日测试版', 'Stable', 'Nightly'],
+      SettingEntry.updateChannel => const ['稳定版', '每日测试版', 'Stable', 'Nightly'],
       SettingEntry.changelog => const [
         '更新记录',
         '版本记录',

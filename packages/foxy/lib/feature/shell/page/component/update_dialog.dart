@@ -156,7 +156,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
         if (update != null) {
           final switching = update.channel != ReleaseChannel.installed.name;
           final nightly = update.channel == ReleaseChannel.nightly.name;
-          final target = nightly ? 'Nightly' : '正式版';
+          final target = nightly ? 'Nightly' : '稳定版';
           final notice = nightly
               ? '重启后使用 foxy_nightly 库，首次使用需重新导入 DBC。'
               : '重启后使用 foxy 库，部分测试功能可能不可用。';

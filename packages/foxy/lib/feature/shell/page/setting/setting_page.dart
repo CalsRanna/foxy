@@ -72,6 +72,7 @@ class _SettingPageState extends State<SettingPage> {
   bool _savingLocale = false;
   bool _savingThemeMode = false;
   bool _savingThemePreset = false;
+  bool _savingUpdateChannel = false;
   List<SystemFont> _systemFonts = const [];
   final agentProviderState = GetIt.instance.get<AgentProviderStateViewModel>();
   final setupViewModel = GetIt.instance.get<SetupStatusViewModel>();
@@ -473,7 +474,8 @@ class _SettingPageState extends State<SettingPage> {
               description: version == null ? '应用更新' : '当前版本 $version',
               trailing: ShadButton.outline(
                 size: ShadButtonSize.sm,
-                enabled: !updateViewModel.checking.value,
+                enabled:
+                    !_savingUpdateChannel && !updateViewModel.checking.value,
                 onPressed: () {
                   updateViewModel.checkManually();
                   _showUpdateDialog();
@@ -486,15 +488,16 @@ class _SettingPageState extends State<SettingPage> {
         SignalBuilder(
           builder: (_) => SettingItem(
             title: SettingEntry.updateChannel.title,
-            description: '选择后立即检查，下载并重启后生效。两个渠道的 DBC、收藏和活动日志独立保存，世界库仍共享。',
+            description: '下次检查更新时使用所选渠道。两个渠道的 DBC、收藏和活动日志独立保存，世界库仍共享。',
             trailing: FoxySegmentedControl<ReleaseChannel>(
               value: stateViewModel.updateChannel.value,
               enabled:
+                  !_savingUpdateChannel &&
                   !updateViewModel.checking.value &&
                   updateViewModel.downloadProgress.value == null &&
                   !updateViewModel.restarting.value,
               options: const [
-                FoxySegmentedOption(value: ReleaseChannel.stable, label: '正式版'),
+                FoxySegmentedOption(value: ReleaseChannel.stable, label: '稳定版'),
                 FoxySegmentedOption(
                   value: ReleaseChannel.nightly,
                   label: 'Nightly',
@@ -766,29 +769,37 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Future<void> _setUpdateChannel(ReleaseChannel channel) async {
-    if (updateViewModel.checking.value ||
+    if (_savingUpdateChannel ||
+        updateViewModel.checking.value ||
         channel == stateViewModel.updateChannel.value) {
       return;
     }
-    if (channel == ReleaseChannel.nightly &&
-        ReleaseChannel.installed != channel) {
-      final confirmed = await DialogUtil.instance.confirm(
-        context: context,
-        title: '检查 Nightly 测试版？',
-        description:
-            'Nightly 可能不稳定。首次连接会初始化独立的 foxy_nightly 数据库，需重新导入 DBC。'
-            '对同一世界库的编辑会影响正式版，请先备份数据。',
-        confirmText: '检查 Nightly',
-      );
-      if (!confirmed || !mounted) return;
-    }
-    updateViewModel.switchChannel(channel, () async {
+    final nightly = channel == ReleaseChannel.nightly;
+    final label = nightly ? 'Nightly' : '稳定版';
+    final warning = nightly && ReleaseChannel.installed != channel
+        ? '\n\nNightly 可能不稳定。首次连接会初始化独立的 foxy_nightly 数据库，需重新导入 DBC。'
+              '对同一世界库的编辑会影响稳定版，请先备份数据。'
+        : '';
+    final confirmed = await DialogUtil.instance.confirm(
+      context: context,
+      title: '将更新渠道切换为「$label」？',
+      description: '仅在本地保存选择，不会立即检查更新或更改当前版本。$warning',
+      confirmText: '保存',
+    );
+    if (!confirmed || !mounted) return;
+
+    setState(() => _savingUpdateChannel = true);
+    try {
       await GetIt.instance.get<ConfigUtil>().update({
         FoxyStateViewModel.updateChannelConfigKey: channel.name,
       });
       stateViewModel.updateChannel.value = channel;
-    });
-    _showUpdateDialog();
+    } catch (error) {
+      if (!mounted) return;
+      DialogUtil.instance.error('保存更新渠道失败：${FoxyExceptions.message(error)}');
+    } finally {
+      if (mounted) setState(() => _savingUpdateChannel = false);
+    }
   }
 
   Future<void> _showAgentProviderDialog() async {
