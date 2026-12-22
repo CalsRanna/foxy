@@ -33,7 +33,7 @@ class _ScalingStatDistributionListPageState
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '属性缩放分布列表',
+      title: '装备属性分配列表',
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

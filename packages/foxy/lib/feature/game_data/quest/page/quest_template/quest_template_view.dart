@@ -55,9 +55,9 @@ class QuestTemplateView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '任务方式',
+              label: '完成方式',
               child: FoxyEnumPicker<int>(
-                title: '任务方式',
+                title: '完成方式',
                 controller: vm.questTypeController,
                 options: QuestEnums.questMethodOptions,
                 placeholder: 'QuestType',
@@ -115,7 +115,7 @@ class QuestTemplateView extends StatelessWidget {
         children: [
           Expanded(
             child: FoxyFormItem(
-              label: '任务分类',
+              label: '区域或分类',
               // AzerothCore convention: QuestSortID positive = area
               // (AreaTable), negative = quest sort (QuestSort).
               child: FoxySignedEntityPicker(
@@ -128,7 +128,7 @@ class QuestTemplateView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '任务信息',
+              label: '任务类型',
               child: FoxyEntityPicker(
                 delegate: QuestEntityPickerDelegates.questInfo,
                 controller: vm.questInfoIdController,
@@ -148,7 +148,7 @@ class QuestTemplateView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '允许时间',
+              label: '任务时限(s)',
               child: FoxyNumberInput<int>(
                 placeholder: 'TimeAllowed',
                 controller: vm.timeAllowedController,
@@ -195,7 +195,7 @@ class QuestTemplateView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '阵营值 1',
+              label: '所需声望 1',
               child: FoxyNumberInput<int>(
                 placeholder: 'RequiredFactionValue1',
                 controller: vm.requiredFactionValue1Controller,
@@ -214,7 +214,7 @@ class QuestTemplateView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '阵营值 2',
+              label: '所需声望 2',
               child: FoxyNumberInput<int>(
                 placeholder: 'RequiredFactionValue2',
                 controller: vm.requiredFactionValue2Controller,
@@ -232,7 +232,7 @@ class QuestTemplateView extends StatelessWidget {
         children: [
           Expanded(
             child: FoxyFormItem(
-              label: '需要NPC/GO 1',
+              label: '生物或物体 1',
               child: FoxySignedEntityPicker(
                 controller: vm.requiredNpcOrGo1Controller,
                 placeholder: 'RequiredNpcOrGo1',
@@ -252,7 +252,7 @@ class QuestTemplateView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '需要NPC/GO 2',
+              label: '生物或物体 2',
               child: FoxySignedEntityPicker(
                 controller: vm.requiredNpcOrGo2Controller,
                 placeholder: 'RequiredNpcOrGo2',
@@ -277,7 +277,7 @@ class QuestTemplateView extends StatelessWidget {
         children: [
           Expanded(
             child: FoxyFormItem(
-              label: '需要NPC/GO 3',
+              label: '生物或物体 3',
               child: FoxySignedEntityPicker(
                 controller: vm.requiredNpcOrGo3Controller,
                 placeholder: 'RequiredNpcOrGo3',
@@ -297,7 +297,7 @@ class QuestTemplateView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '需要NPC/GO 4',
+              label: '生物或物体 4',
               child: FoxySignedEntityPicker(
                 controller: vm.requiredNpcOrGo4Controller,
                 placeholder: 'RequiredNpcOrGo4',

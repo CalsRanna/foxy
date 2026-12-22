@@ -29,7 +29,7 @@ class _GossipMenuDetailPageState extends State<GossipMenuDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '对话详情',
+          title: '对话菜单详情',
           recordKey: key == null ? null : '#${key.menuId}:${key.textId}',
           isNew: key == null,
           child: FoxyTab(

@@ -128,8 +128,8 @@ void main() {
       for (final pair in const {
         '生物': '生物模板',
         '游戏对象': '游戏对象模板',
-        'creature_template_addon': '生物模板补充',
-        'gameobject_template_addon': '游戏对象模板补充',
+        'creature_template_addon': '生物模板附加属性',
+        'gameobject_template_addon': '游戏对象模板附加属性',
         'creature_text': '生物台词',
       }.entries) {
         expect(await catalog.call({'query': pair.key}), {
@@ -267,9 +267,9 @@ void main() {
         expect(await combined.call({'query': 'quest_offer_reward_locale'}), {
           'features': [
             {
-              'name': '任务发放奖励本地化',
-              'path': ['更多', '任务', '任务列表', '任务详情', '发放奖励', '本地化'],
-              'steps': allOf(contains('发放奖励'), contains('本地化按钮')),
+              'name': '任务奖励对话本地化',
+              'path': ['更多', '任务', '任务列表', '任务详情', '奖励对话', '本地化'],
+              'steps': allOf(contains('奖励对话'), contains('本地化按钮')),
             },
           ],
         });

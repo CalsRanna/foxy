@@ -86,7 +86,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '槽位',
+                label: '商品排序',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.slotController,
                   placeholder: 'slot',
@@ -110,7 +110,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '最大库存',
+                label: '库存上限',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.maxcountController,
                   placeholder: 'maxcount',
@@ -119,7 +119,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '补货秒数',
+                label: '补货间隔(s)',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.incrtimeController,
                   placeholder: 'incrtime',
@@ -133,7 +133,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '扩展价格',
+                label: '购买条件 ID',
                 child: FoxyEntityPicker(
                   delegate: ItemEntityPickerDelegates.itemExtendedCost,
                   controller: viewModel.extendedCostController,
@@ -188,13 +188,13 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '最大库存',
+            label: '库存上限',
             width: 120,
             cell: (_, item) =>
                 Text(item.maxcount == 0 ? '无限' : item.maxcount.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '扩展价格',
+            label: '购买条件 ID',
             width: 120,
             cell: (_, item) => Text(
               item.extendedCost == 0 ? '-' : item.extendedCost.toString(),
@@ -267,7 +267,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '新增节日商品',
+        title: '新增事件商品',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -282,7 +282,7 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '编辑节日商品',
+        title: '编辑事件商品',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

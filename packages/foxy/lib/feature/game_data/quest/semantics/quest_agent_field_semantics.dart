@@ -19,7 +19,7 @@ abstract final class QuestAgentFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: '负数：任务排序分类',
+        label: '负数：任务分类',
         when: [ColumnSemanticCondition.lessThan(column, 0)],
         semantics: const ColumnSemantics.reference(
           label: '任务分类',

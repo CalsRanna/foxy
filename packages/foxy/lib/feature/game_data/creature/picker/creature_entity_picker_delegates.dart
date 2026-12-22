@@ -96,7 +96,7 @@ class CreatureEntityPickerDelegates {
         errorLabel: '搜索生物免疫配置失败',
         filters: const [
           FoxyEntityPickerFilter.integer('配置 ID'),
-          FoxyEntityPickerFilter('注释'),
+          FoxyEntityPickerFilter('备注'),
         ],
         columns: [
           FoxyEntityPickerColumn(
@@ -121,7 +121,7 @@ class CreatureEntityPickerDelegates {
                 '${t.immuneAoE} / ${t.immuneChain}',
           ),
           FoxyEntityPickerColumn(
-            header: '注释',
+            header: '备注',
             text: (BriefCreatureImmunityEntity t) => t.comment,
           ),
         ],

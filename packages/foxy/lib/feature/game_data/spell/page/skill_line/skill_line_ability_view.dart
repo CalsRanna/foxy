@@ -71,7 +71,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '专业技能',
+                label: '技能线',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.skillLineController,
                   placeholder: 'SkillLine',
@@ -360,7 +360,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '新增技能能力',
+        title: '新增关联法术',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -375,7 +375,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '编辑技能能力',
+        title: '编辑关联法术',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

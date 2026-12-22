@@ -120,18 +120,18 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
     final inventoryTypeInput = FoxyFormItem(
-      label: '佩戴位置',
+      label: '装备部位',
       child: FoxyEnumPicker<int>(
-        title: '佩戴位置',
+        title: '装备部位',
         controller: viewModel.inventoryTypeController,
         options: _inventoryTypeOptions,
         placeholder: 'InventoryType',
       ),
     );
     final sheathInput = FoxyFormItem(
-      label: '挂载类型',
+      label: '武器收纳方式',
       child: FoxyEnumPicker<int>(
-        title: '挂载类型',
+        title: '武器收纳方式',
         controller: viewModel.sheathController,
         options: ItemEnums.itemSheathOptions,
         placeholder: 'sheath',
@@ -224,21 +224,21 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
     final buyCountInput = FoxyFormItem(
-      label: '购买数量',
+      label: '每次购买数量',
       child: FoxyNumberInput<int>(
         placeholder: 'BuyCount',
         controller: viewModel.buyCountController,
       ),
     );
     final maxcountInput = FoxyFormItem(
-      label: '最大数量',
+      label: '持有上限',
       child: FoxyNumberInput<int>(
         placeholder: 'maxcount',
         controller: viewModel.maxcountController,
       ),
     );
     final stackableInput = FoxyFormItem(
-      label: '堆叠数',
+      label: '每格堆叠上限',
       child: FoxyNumberInput<int>(
         placeholder: 'stackable',
         controller: viewModel.stackableController,
@@ -397,29 +397,29 @@ class ItemTemplateView extends StatelessWidget {
 
     /// ==================== Card 3: Flags ====================
     final flagsInput = FoxyFormItem(
-      label: '物品标识',
+      label: '物品标志',
       child: FoxyFlagPicker(
         controller: viewModel.flagsController,
         flags: ItemFlags.itemFlagOptions,
-        title: '物品标识',
+        title: '物品标志',
         placeholder: 'Flags',
       ),
     );
     final flagsExtraInput = FoxyFormItem(
-      label: '额外标识',
+      label: '额外标志',
       child: FoxyFlagPicker(
         controller: viewModel.flagsExtraController,
         flags: ItemFlags.itemFlagsExtraOptions,
-        title: '额外标识',
+        title: '额外标志',
         placeholder: 'FlagsExtra',
       ),
     );
     final flagsCustomInput = FoxyFormItem(
-      label: '自定义标识',
+      label: '自定义标志',
       child: FoxyFlagPicker(
         controller: viewModel.flagsCustomController,
         flags: ItemFlags.itemFlagsCustomOptions,
-        title: '自定义标识',
+        title: '自定义标志',
         placeholder: 'flagsCustom',
       ),
     );
@@ -452,7 +452,7 @@ class ItemTemplateView extends StatelessWidget {
             FoxyFormSection(title: '套装与随机', children: setRows),
             FoxyFormSection(title: '价格与数量', children: pricingRows),
             FoxyFormSection(title: '容器与杂项', children: containerMiscRows),
-            FoxyFormSection(title: '标识', children: flagsRows),
+            FoxyFormSection(title: '标志', children: flagsRows),
             ItemTemplateCombatSectionView(viewModel: viewModel),
             // Save/cancel buttons
           ],

@@ -521,7 +521,7 @@ void main() {
         });
         expect(castSpell['status'], 'resolved');
         expect(castSpell['branch'], {
-          'label': 'CAST',
+          'label': contains('CAST'),
           'when': [
             {'column': 'action_type', 'operator': 'equals', 'value': 11},
           ],

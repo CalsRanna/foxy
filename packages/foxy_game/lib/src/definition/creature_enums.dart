@@ -15,7 +15,7 @@ abstract final class CreatureEnums {
   static const unitClassOptions = {
     1: '战士', // Warrior
     2: '圣骑士', // Paladin
-    4: '盗贼', // Rogue
+    4: '潜行者', // Rogue
     8: '法师', // Mage
   };
 
@@ -48,7 +48,7 @@ abstract final class CreatureEnums {
     1: '战士', // Warrior
     2: '圣骑士', // Paladin
     3: '猎人', // Hunter
-    4: '盗贼', // Rogue
+    4: '潜行者', // Rogue
     5: '牧师', // Priest
     6: '死亡骑士', // Death Knight
     7: '萨满祭司', // Shaman

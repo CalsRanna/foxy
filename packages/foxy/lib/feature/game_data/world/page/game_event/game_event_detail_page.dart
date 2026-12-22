@@ -42,7 +42,7 @@ class _GameEventDetailPageState extends State<GameEventDetailPage> {
       Text('事件物体'),
       Text('生物任务'),
       Text('物体任务'),
-      Text('节日商人'),
+      Text('事件商品'),
       Text('刷新池'),
       Text('季节任务'),
       Text('前置事件'),

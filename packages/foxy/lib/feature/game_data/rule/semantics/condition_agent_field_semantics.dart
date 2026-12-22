@@ -61,7 +61,7 @@ abstract final class ConditionAgentFieldSemantics {
     (7, '研磨掉落', 'milling_loot_template'),
     (8, '偷窃掉落', 'pickpocketing_loot_template'),
     (9, '选矿掉落', 'prospecting_loot_template'),
-    (10, '引用掉落', 'reference_loot_template'),
+    (10, '引用掉落模板', 'reference_loot_template'),
     (11, '剥皮掉落', 'skinning_loot_template'),
     (12, '法术掉落', 'spell_loot_template'),
   ];
@@ -140,7 +140,7 @@ abstract final class ConditionAgentFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: '智能事件（生物）',
+        label: 'SmartAI 事件（生物）',
         when: [
           ColumnSemanticCondition.equals(typeColumn, 22),
           ColumnSemanticCondition.equals(sourceIdColumn, 0),
@@ -155,7 +155,7 @@ abstract final class ConditionAgentFieldSemantics {
         ),
       ),
       ColumnSemanticBranch(
-        label: '智能事件（游戏对象）',
+        label: 'SmartAI 事件（游戏对象）',
         when: [
           ColumnSemanticCondition.equals(typeColumn, 22),
           ColumnSemanticCondition.equals(sourceIdColumn, 1),
@@ -218,7 +218,7 @@ abstract final class ConditionAgentFieldSemantics {
           label: label,
           when: [ColumnSemanticCondition.equals(typeColumn, type)],
           semantics: ColumnSemantics.reference(
-            label: '来源$label模板',
+            label: label.endsWith('模板') ? '来源$label' : '来源$label模板',
             reference: ColumnReference(table: table, column: 'Entry'),
           ),
         ),

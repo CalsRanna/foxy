@@ -112,11 +112,11 @@ class SpellEntityPickerDelegates {
       );
 
   late final _skillLine = FoxyEntityPickerDelegate<BriefSkillLineEntity>(
-    title: '专业技能',
-    errorLabel: '搜索专业技能失败',
+    title: '技能线',
+    errorLabel: '搜索技能线失败',
     filters: const [
-      FoxyEntityPickerFilter.integer('专业技能 ID'),
-      FoxyEntityPickerFilter('专业技能名称'),
+      FoxyEntityPickerFilter.integer('技能线 ID'),
+      FoxyEntityPickerFilter('技能线名称'),
     ],
     columns: [
       FoxyEntityPickerColumn(
@@ -149,8 +149,8 @@ class SpellEntityPickerDelegates {
 
   late final _skillLineCategory =
       FoxyEntityPickerDelegate<BriefSkillLineCategoryEntity>(
-        title: '专业技能分类',
-        errorLabel: '搜索专业技能分类失败',
+        title: '技能线分类',
+        errorLabel: '搜索技能线分类失败',
         filters: const [
           FoxyEntityPickerFilter.integer('分类 ID'),
           FoxyEntityPickerFilter('分类名称'),
@@ -214,8 +214,8 @@ class SpellEntityPickerDelegates {
   );
 
   late final _spell = FoxyEntityPickerDelegate<BriefSpellEntity>(
-    title: '技能',
-    errorLabel: '搜索技能失败',
+    title: '法术',
+    errorLabel: '搜索法术失败',
     filters: const [
       FoxyEntityPickerFilter.integer('编号'),
       FoxyEntityPickerFilter('名称'),
@@ -410,8 +410,8 @@ class SpellEntityPickerDelegates {
 
   late final _spellItemEnchantment =
       FoxyEntityPickerDelegate<BriefSpellItemEnchantmentEntity>(
-        title: '法术物品附魔',
-        errorLabel: '搜索法术物品附魔失败',
+        title: '物品附魔',
+        errorLabel: '搜索物品附魔失败',
         filters: const [
           FoxyEntityPickerFilter.integer('ID'),
           FoxyEntityPickerFilter('名称'),

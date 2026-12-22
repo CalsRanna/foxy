@@ -32,7 +32,7 @@ class _ItemExtendedCostListPageState extends State<ItemExtendedCostListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '扩展价格列表',
+      title: '扩展购买条件列表',
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

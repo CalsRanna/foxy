@@ -47,13 +47,13 @@ class _SpellDetailPageState extends State<SpellDetailPage> {
                   : spell.nameLangEnUS);
         const tabs = [
           Text('基本信息'),
-          Text('奖励系数'),
+          Text('加成系数'),
           Text('自定义属性'),
           Text('触发配置'),
-          Text('区域技能'),
-          Text('链接技能'),
+          Text('区域施法条件'),
+          Text('关联法术'),
           Text('法术等阶'),
-          Text('技能掉落'),
+          Text('法术掉落'),
         ];
         return FoxyDetailPageLayout(
           title: '法术详情',

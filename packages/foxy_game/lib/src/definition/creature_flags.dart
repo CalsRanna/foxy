@@ -107,7 +107,7 @@ abstract final class CreatureFlags {
     FlagItem(0x00020000, '银行', '服务'), // Banker
     FlagItem(0x00040000, '公会请愿人', '服务'), // Petitioner
     FlagItem(0x00080000, '公会徽章设计师', '服务'), // Tabard Designer
-    FlagItem(0x00100000, '战场军需官', '服务'), // Battlemaster
+    FlagItem(0x00100000, '战场军官', '服务'), // Battlemaster
     FlagItem(0x00200000, '拍卖师', '服务'), // Auctioneer
     FlagItem(0x00400000, '兽栏管理员', '服务'), // Stable Master
     FlagItem(0x00800000, '公会银行', '服务'), // Guild Banker

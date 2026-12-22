@@ -17,8 +17,8 @@ abstract final class SpellFlags {
 
   /// Proc flags mask (ProcFlags)
   static const spellProcFlagsOptions = [
-    FlagItem(0x00000001, '击杀目标(被杀)'),
-    FlagItem(0x00000002, '击杀目标(获得荣誉/经验)'),
+    FlagItem(0x00000001, '自身被击杀'),
+    FlagItem(0x00000002, '击杀目标'),
     FlagItem(0x00000004, '造成近战自动攻击'),
     FlagItem(0x00000008, '受到近战自动攻击'),
     FlagItem(0x00000010, '造成近战类法术伤害'),
@@ -41,7 +41,7 @@ abstract final class SpellFlags {
     FlagItem(0x00200000, '陷阱激活'),
     FlagItem(0x00400000, '造成主手攻击'),
     FlagItem(0x00800000, '造成副手攻击'),
-    FlagItem(0x01000000, '死亡'),
+    FlagItem(0x01000000, '自身死亡（任意原因）'),
   ];
 
   /// Spell proc spell-type mask (SpellMgr.h ProcFlagsSpellType)

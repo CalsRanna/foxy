@@ -31,7 +31,7 @@ void main() {
       await tester.pump();
 
       expect(tester.takeException(), isNull);
-      expect(find.text('内建脚本列表'), findsOneWidget);
+      expect(find.text('SmartAI 脚本列表'), findsOneWidget);
     },
   );
 }

@@ -24,7 +24,6 @@ final class FindFoxyFeatureTool extends AgentTool {
   /// `EntityQuestRelationView`) whose tables cannot be inferred from a single
   /// ViewModel class.
   static const _tabOverrides = <(RouterMenu, String), _TabOverride>{
-    (RouterMenu.creatureTemplate, '模板补充'): _TabOverride(name: '生物模板补充'),
     (RouterMenu.creatureTemplate, '生物台词'): _TabOverride(name: '生物台词'),
     (RouterMenu.creatureTemplate, '商人'): _TabOverride(
       name: 'NPC 商人',
@@ -40,18 +39,19 @@ final class FindFoxyFeatureTool extends AgentTool {
     (RouterMenu.creatureTemplate, '剥皮掉落'): _TabOverride(
       precondition: '需先在「基本信息」配置大于 0 的剥皮掉落 ID（skinloot），否则该标签处于禁用状态。',
     ),
-    (RouterMenu.creatureTemplate, '内建脚本'): _TabOverride(
+    (RouterMenu.creatureTemplate, 'SmartAI 脚本'): _TabOverride(
       keywords: ['SmartAI', '生物脚本'],
     ),
     (RouterMenu.creatureTemplate, '关联任务'): _TabOverride(
       tables: ['creature_queststarter', 'creature_questender'],
       keywords: ['NPC任务'],
     ),
-    (RouterMenu.gameObjectTemplate, '模板补充'): _TabOverride(name: '游戏对象模板补充'),
-    (RouterMenu.gameObjectTemplate, '物品掉落'): _TabOverride(
+    (RouterMenu.gameObjectTemplate, '对象掉落'): _TabOverride(
       precondition: '仅在游戏对象类型为宝箱或鱼点且配置了大于 0 的 Data1 时启用。',
     ),
-    (RouterMenu.gameObjectTemplate, '内建脚本'): _TabOverride(keywords: ['物体脚本']),
+    (RouterMenu.gameObjectTemplate, 'SmartAI 脚本'): _TabOverride(
+      keywords: ['物体脚本'],
+    ),
     (RouterMenu.gameObjectTemplate, '关联任务'): _TabOverride(
       tables: ['gameobject_queststarter', 'gameobject_questender'],
       keywords: ['物体任务'],

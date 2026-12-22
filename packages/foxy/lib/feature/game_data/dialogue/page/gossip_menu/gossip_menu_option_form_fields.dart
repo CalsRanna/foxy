@@ -63,7 +63,7 @@ class GossipMenuOptionFormFields extends StatelessWidget {
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '编号',
+                label: '选项 ID',
                 child: FoxyNumberInput<int>(
                   controller: optionIdController,
                   placeholder: 'OptionID',
@@ -72,7 +72,7 @@ class GossipMenuOptionFormFields extends StatelessWidget {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '对话编号',
+                label: '菜单 ID',
                 child: FoxyNumberInput<int>(
                   controller: menuIdController,
                   placeholder: 'MenuID',
@@ -108,18 +108,18 @@ class GossipMenuOptionFormFields extends StatelessWidget {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: 'NPC标识',
+                label: '所需 NPC 标志',
                 child: FoxyFlagPicker(
                   controller: optionNpcFlagController,
                   flags: CreatureFlags.npcFlagOptions,
-                  title: 'Npc标识编辑器',
+                  title: '所需 NPC 标志',
                   placeholder: 'OptionNpcFlag',
                 ),
               ),
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '子选项编号',
+                label: '目标菜单 ID',
                 child: FoxyEntityPicker(
                   delegate: DialogueEntityPickerDelegates.gossipMenu,
                   controller: actionMenuIdController,
@@ -144,9 +144,9 @@ class GossipMenuOptionFormFields extends StatelessWidget {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '输入密码',
+                label: '需要输入文本',
                 child: FoxyEnumPicker<int>(
-                  title: '输入密码',
+                  title: '需要输入文本',
                   controller: boxCodedController,
                   options: GossipMenuOptionConstants.gossipBooleanOptions,
                   placeholder: 'BoxCoded',

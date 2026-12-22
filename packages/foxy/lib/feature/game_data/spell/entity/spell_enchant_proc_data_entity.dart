@@ -9,7 +9,7 @@ part 'spell_enchant_proc_data_entity.g.dart';
 class SpellEnchantProcDataEntity with _SpellEnchantProcDataEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '法术附魔',
+    '物品附魔',
     table: 'foxy.dbc_spell_item_enchantment',
     column: 'ID',
   )

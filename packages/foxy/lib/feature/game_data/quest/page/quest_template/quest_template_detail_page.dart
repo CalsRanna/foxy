@@ -43,14 +43,14 @@ class _QuestTemplateDetailPageState extends State<QuestTemplateDetailPage> {
         final questId = key ?? 0;
         const tabs = [
           Text('基本信息'),
-          Text('模板补充'),
+          Text('附加属性'),
           Text('接取表情'),
-          Text('提交物品'),
-          Text('发放奖励'),
-          Text('开始生物'),
-          Text('结束生物'),
-          Text('开始物体'),
-          Text('结束物体'),
+          Text('交付对话'),
+          Text('奖励对话'),
+          Text('接取 NPC'),
+          Text('交付 NPC'),
+          Text('接取物体'),
+          Text('交付物体'),
         ];
         return FoxyDetailPageLayout(
           title: '任务详情',

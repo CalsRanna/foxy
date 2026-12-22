@@ -143,11 +143,11 @@ void main() {
       ..registerSingleton<SmartScriptRepository>(_Scripts())
       ..registerFactory(SmartScriptListViewModel.new);
     await _pump(tester, const GameObjectDetailPage());
-    await _tap(tester, '内建脚本');
+    await _tap(tester, 'SmartAI 脚本');
     expect(_number<int>('guid').hitTestable(), findsOneWidget);
     await tester.enterText(_number<int>('guid'), '82');
     await _tap(tester, '保存');
-    await _tap(tester, '内建脚本');
+    await _tap(tester, 'SmartAI 脚本');
     await tester.tap(find.text('打开宝箱'));
     await tester.pump(const Duration(milliseconds: 60));
     await _tap(tester, '打开宝箱');

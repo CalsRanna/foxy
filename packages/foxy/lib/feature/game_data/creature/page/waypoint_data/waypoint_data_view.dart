@@ -191,7 +191,7 @@ class _WaypointFields {
   );
 
   FoxyFormItem get delay => FoxyFormItem(
-    label: '停留时间',
+    label: '停留时间(ms)',
     child: FoxyNumberInput<int>(
       controller: viewModel.delayController,
       placeholder: 'delay',

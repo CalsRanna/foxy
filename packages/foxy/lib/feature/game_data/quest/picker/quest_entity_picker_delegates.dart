@@ -16,10 +16,10 @@ class QuestEntityPickerDelegates {
       instance._questTemplate;
 
   late final _questInfo = FoxyEntityPickerDelegate<BriefQuestInfoEntity>(
-    title: '任务信息',
-    errorLabel: '搜索任务信息失败',
+    title: '任务类型',
+    errorLabel: '搜索任务类型失败',
     filters: const [
-      FoxyEntityPickerFilter.integer('任务信息ID'),
+      FoxyEntityPickerFilter.integer('任务类型 ID'),
       FoxyEntityPickerFilter('信息名称'),
     ],
     columns: [

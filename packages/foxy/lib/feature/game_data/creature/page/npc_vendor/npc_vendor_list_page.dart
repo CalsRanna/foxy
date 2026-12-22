@@ -67,7 +67,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
       ),
       FoxyIntFilterInput(
         controller: viewModel.filterExtendedCostController,
-        placeholder: '扩展价格（ExtendedCost）',
+        placeholder: '购买条件 ID（ExtendedCost）',
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -86,7 +86,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
         rows: viewModel.items.value,
         columns: [
           FoxyTableColumn.fixed(
-            label: '生物 ID',
+            label: '生物模板 ID',
             width: 120,
             cell: (_, item) => Text(item.entry.toString()),
           ),
@@ -98,7 +98,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '插槽',
+            label: '商品排序',
             width: 120,
             cell: (_, item) => Text(item.slot.toString()),
           ),
@@ -123,13 +123,13 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
             },
           ),
           FoxyTableColumn.fixed(
-            label: '限量',
+            label: '库存上限',
             width: 120,
             cell: (_, item) =>
                 Text(item.maxcount == 0 ? '无限' : item.maxcount.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '扩展价格',
+            label: '购买条件 ID',
             width: 120,
             cell: (_, item) => Text(
               item.extendedCost > 0 ? item.extendedCost.toString() : '-',

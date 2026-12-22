@@ -61,11 +61,11 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                         ),
                         Expanded(
                           child: FoxyFormItem(
-                            label: '法术学派',
+                            label: '法术学派掩码',
                             child: FoxyFlagPicker(
                               controller: viewModel.schoolMaskController,
                               flags: SpellFlags.spellSchoolMaskOptions,
-                              title: '法术学派',
+                              title: '法术学派掩码',
                               placeholder: 'SchoolMask',
                             ),
                           ),
@@ -236,7 +236,7 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                         ),
                         Expanded(
                           child: FoxyFormItem(
-                            label: '内置冷却',
+                            label: '内置冷却(ms)',
                             child: FoxyNumberInput<int>(
                               controller: viewModel.cooldownController,
                               placeholder: 'Cooldown',

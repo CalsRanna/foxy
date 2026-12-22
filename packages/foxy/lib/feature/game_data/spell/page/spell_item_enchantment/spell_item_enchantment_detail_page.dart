@@ -46,7 +46,7 @@ class _SpellItemEnchantmentDetailPageState
                   ? entity.nameLangZhCN
                   : entity.nameLangEnUS);
         return FoxyDetailPageLayout(
-          title: '法术附魔详情',
+          title: '物品附魔详情',
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

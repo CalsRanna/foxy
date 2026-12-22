@@ -33,7 +33,7 @@ class _QuestInfoDetailPageState extends State<QuestInfoDetailPage> {
                   ? entity.infoNameLangZhCN
                   : entity.infoNameLangEnUS);
         return FoxyDetailPageLayout(
-          title: '任务信息详情',
+          title: '任务类型详情',
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

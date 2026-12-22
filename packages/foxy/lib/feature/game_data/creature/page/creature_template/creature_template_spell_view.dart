@@ -89,7 +89,7 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '技能',
+                label: '法术',
                 child: FoxyEntityPicker(
                   delegate: SpellEntityPickerDelegates.spell,
                   controller: viewModel.spellController,
@@ -139,7 +139,7 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
             cell: (_, spell) => Text(spell.index.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '技能名称',
+            label: '法术名称',
             cell: (_, spell) => FoxyIconText(
               iconPath: spell.textureFilename,
               name: spell.displayName,
@@ -236,7 +236,7 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '新增技能',
+        title: '新增生物法术',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -252,7 +252,7 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '编辑技能',
+        title: '编辑生物法术',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

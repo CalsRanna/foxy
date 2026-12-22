@@ -225,13 +225,13 @@ class DbcLocaleFields {
   static final skillLineDisplayName = DbcLocaleFieldDefinition(
     tableName: 'dbc_skill_line',
     columnPrefix: 'DisplayName_lang',
-    label: '专业技能名称',
+    label: '技能线名称',
   );
 
   static final skillLineDescription = DbcLocaleFieldDefinition(
     tableName: 'dbc_skill_line',
     columnPrefix: 'Description_lang',
-    label: '专业技能描述',
+    label: '技能线描述',
     multiline: true,
   );
   static final skillLineAlternateVerb = DbcLocaleFieldDefinition(
@@ -242,7 +242,7 @@ class DbcLocaleFields {
   static final skillLineCategoryName = DbcLocaleFieldDefinition(
     tableName: 'dbc_skill_line_category',
     columnPrefix: 'Name_lang',
-    label: '专业技能分类名称',
+    label: '技能线分类名称',
   );
   // --- talent_tab ---
   static final talentTabName = DbcLocaleFieldDefinition(

@@ -1045,7 +1045,7 @@ void main() {
       );
       const secondContext = AgentRecordContext(
         table: 'smart_scripts',
-        tableLabel: '内建脚本',
+        tableLabel: 'SmartAI 脚本',
         recordKey: '#10184:0',
         keyValues: {'entryorguid': 10184, 'source_type': 0, 'id': 0, 'link': 0},
       );
@@ -1086,7 +1086,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('当前记录'), findsOneWidget);
-      expect(find.text('内建脚本 #10184:0'), findsOneWidget);
+      expect(find.text('SmartAI 脚本 #10184:0'), findsOneWidget);
     },
   );
 

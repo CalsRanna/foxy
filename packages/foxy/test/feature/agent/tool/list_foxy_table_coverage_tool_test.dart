@@ -65,8 +65,8 @@ void main() {
           {
             'menu': 'creatureTemplate',
             'kind': 'tab_form',
-            'tab': '模板补充',
-            'path': ['生物模板列表', '生物模板详情', '模板补充'],
+            'tab': '附加属性',
+            'path': ['生物模板列表', '生物模板详情', '附加属性'],
           },
         ]);
         expect(byTable['creature_template_locale'], [
@@ -80,8 +80,8 @@ void main() {
           {
             'menu': 'questTemplate',
             'kind': 'locale',
-            'tab': '发放奖励',
-            'path': ['更多', '任务', '任务列表', '任务详情', '发放奖励', '本地化'],
+            'tab': '奖励对话',
+            'path': ['更多', '任务', '任务列表', '任务详情', '奖励对话', '本地化'],
           },
         ]);
         expect(byTable['npc_vendor'], [
@@ -107,8 +107,8 @@ void main() {
           {
             'menu': 'questTemplate',
             'kind': 'tab_table',
-            'tab': '开始生物',
-            'path': ['更多', '任务', '任务列表', '任务详情', '开始生物'],
+            'tab': '接取 NPC',
+            'path': ['更多', '任务', '任务列表', '任务详情', '接取 NPC'],
           },
         ]);
       },

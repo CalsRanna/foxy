@@ -89,7 +89,7 @@ class _EntitySmartScriptViewState extends State<EntitySmartScriptView>
               ),
             ),
             FoxyTableColumn.flex(
-              label: '注释',
+              label: '备注',
               cell: (_, item) => Text(
                 item.comment.isNotEmpty ? item.comment : '-',
                 maxLines: 1,

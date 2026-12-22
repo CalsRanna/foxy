@@ -32,7 +32,7 @@ class _GameObjectDetailPageState extends State<GameObjectDetailPage>
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [Text('基本信息'), Text('附加属性'), Text('内建脚本')];
+    const tabs = [Text('基本信息'), Text('附加属性'), Text('SmartAI 脚本')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;

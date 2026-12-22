@@ -108,7 +108,7 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
               );
               return item.reference != 0
                   ? Text(
-                      '关联掉落',
+                      '引用掉落模板',
                       style: TextStyle(
                         color: FoxyTheme.colorsOf(context).mutedForeground,
                       ),

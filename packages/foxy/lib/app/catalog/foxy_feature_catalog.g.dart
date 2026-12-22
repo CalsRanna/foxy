@@ -61,7 +61,7 @@ abstract final class FoxyFeatureCatalog {
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: '内建脚本',
+          label: 'SmartAI 脚本',
           table: 'smart_scripts',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -77,7 +77,7 @@ abstract final class FoxyFeatureCatalog {
       filters: ['编号（entry）', '名称（name）'],
       tabs: [
         FoxyFeatureTab(
-          label: '模板补充',
+          label: '附加属性',
           table: 'creature_template_addon',
           kind: FoxyFeatureTabKind.form,
         ),
@@ -107,7 +107,7 @@ abstract final class FoxyFeatureCatalog {
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: '技能',
+          label: '生物法术',
           table: 'creature_template_spell',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -153,7 +153,7 @@ abstract final class FoxyFeatureCatalog {
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: '内建脚本',
+          label: 'SmartAI 脚本',
           table: 'smart_scripts',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -241,7 +241,7 @@ abstract final class FoxyFeatureCatalog {
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: '节日商人',
+          label: '事件商品',
           table: 'game_event_npc_vendor',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -272,7 +272,7 @@ abstract final class FoxyFeatureCatalog {
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: '内建脚本',
+          label: 'SmartAI 脚本',
           table: 'smart_scripts',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -288,7 +288,7 @@ abstract final class FoxyFeatureCatalog {
       filters: ['编号（entry）', '名称（name）'],
       tabs: [
         FoxyFeatureTab(
-          label: '模板补充',
+          label: '附加属性',
           table: 'gameobject_template_addon',
           kind: FoxyFeatureTabKind.form,
         ),
@@ -298,12 +298,12 @@ abstract final class FoxyFeatureCatalog {
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: '物品掉落',
+          label: '对象掉落',
           table: 'gameobject_loot_template',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: '内建脚本',
+          label: 'SmartAI 脚本',
           table: 'smart_scripts',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -342,7 +342,7 @@ abstract final class FoxyFeatureCatalog {
     'gossipMenuOption': FoxyFeatureModule(
       primaryTable: 'gossip_menu_option',
       localeTable: 'gossip_menu_option_locale',
-      filters: ['菜单编号（MenuID）', '选项文本（OptionText）', '跳转菜单（ActionMenuID）'],
+      filters: ['菜单 ID（MenuID）', '选项文本（OptionText）', '目标菜单 ID（ActionMenuID）'],
     ),
     'holiday': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_holidays',
@@ -378,7 +378,7 @@ abstract final class FoxyFeatureCatalog {
       filters: ['编号（entry）', '名称（name）'],
       tabs: [
         FoxyFeatureTab(
-          label: '物品掉落',
+          label: '开启掉落',
           table: 'item_loot_template',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -408,7 +408,7 @@ abstract final class FoxyFeatureCatalog {
       filters: [
         '生物编号或名称（entry / name）',
         '物品编号或名称（item / name）',
-        '扩展价格（ExtendedCost）',
+        '购买条件 ID（ExtendedCost）',
       ],
     ),
     'pageText': FoxyFeatureModule(
@@ -495,7 +495,7 @@ abstract final class FoxyFeatureCatalog {
       filters: ['编号（ID）', '标题（LogTitle）'],
       tabs: [
         FoxyFeatureTab(
-          label: '模板补充',
+          label: '附加属性',
           table: 'quest_template_addon',
           kind: FoxyFeatureTabKind.form,
         ),
@@ -505,34 +505,34 @@ abstract final class FoxyFeatureCatalog {
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: '提交物品',
+          label: '交付对话',
           table: 'quest_request_items',
           localeTable: 'quest_request_items_locale',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: '发放奖励',
+          label: '奖励对话',
           table: 'quest_offer_reward',
           localeTable: 'quest_offer_reward_locale',
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: '开始生物',
+          label: '接取 NPC',
           table: 'creature_queststarter',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: '结束生物',
+          label: '交付 NPC',
           table: 'creature_questender',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: '开始物体',
+          label: '接取物体',
           table: 'gameobject_queststarter',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: '结束物体',
+          label: '交付物体',
           table: 'gameobject_questender',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -555,12 +555,12 @@ abstract final class FoxyFeatureCatalog {
       filters: ['编号（ID）', '名称（DisplayName_lang_zhCN）'],
       tabs: [
         FoxyFeatureTab(
-          label: '技能能力',
+          label: '关联法术',
           table: 'foxy.dbc_skill_line_ability',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: '种族职业',
+          label: '种族与职业限制',
           table: 'foxy.dbc_skill_race_class_info',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -579,7 +579,7 @@ abstract final class FoxyFeatureCatalog {
       filters: ['编号（ID）', '名称（Name_lang_zhCN）'],
       tabs: [
         FoxyFeatureTab(
-          label: '奖励系数',
+          label: '加成系数',
           table: 'spell_bonus_data',
           kind: FoxyFeatureTabKind.form,
         ),
@@ -594,12 +594,12 @@ abstract final class FoxyFeatureCatalog {
           kind: FoxyFeatureTabKind.form,
         ),
         FoxyFeatureTab(
-          label: '区域技能',
+          label: '区域施法条件',
           table: 'spell_area',
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: '链接技能',
+          label: '关联法术',
           table: 'spell_linked_spell',
           kind: FoxyFeatureTabKind.table,
         ),
@@ -609,7 +609,7 @@ abstract final class FoxyFeatureCatalog {
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(
-          label: '技能掉落',
+          label: '法术掉落',
           table: 'spell_loot_template',
           kind: FoxyFeatureTabKind.table,
         ),

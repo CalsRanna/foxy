@@ -25,7 +25,7 @@ class GemPropertyView extends StatelessWidget {
       ),
     );
     final enchantIdInput = FoxyFormItem(
-      label: '法术物品附魔',
+      label: '物品附魔',
       child: FoxyEntityPicker(
         placeholder: 'Enchant_ID',
         controller: viewModel.enchantIdController,

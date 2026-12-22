@@ -31,7 +31,7 @@ class _ScalingStatValueListPageState extends State<ScalingStatValueListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '缩放属性值列表',
+      title: '装备成长数值列表',
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

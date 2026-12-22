@@ -182,7 +182,7 @@ class _GameObjectQuestStarterViewState extends State<GameObjectQuestStarterView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '新增开始物体',
+        title: '新增接取物体',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -197,7 +197,7 @@ class _GameObjectQuestStarterViewState extends State<GameObjectQuestStarterView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '编辑开始物体',
+        title: '编辑接取物体',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

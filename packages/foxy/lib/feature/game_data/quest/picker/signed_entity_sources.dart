@@ -60,8 +60,8 @@ class SignedEntitySources {
   );
 
   late final _questSort = SignedEntitySource(
-    title: '任务排序',
-    errorLabel: '搜索任务排序失败',
+    title: '任务分类',
+    errorLabel: '搜索任务分类失败',
     fetch: (page, id, name) async {
       final repo = GetIt.instance.get<QuestSortRepository>();
       final items = await repo.getBriefQuestSorts(

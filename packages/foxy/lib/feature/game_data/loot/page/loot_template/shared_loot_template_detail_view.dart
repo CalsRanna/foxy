@@ -57,7 +57,7 @@ class SharedLootTemplateDetailView extends StatelessWidget {
             ),
     );
     final referenceInput = FoxyFormItem(
-      label: '关联模板 ID',
+      label: '引用模板 ID',
       child: FoxyEntityPicker(
         delegate: LootEntityPickerDelegates.referenceLoot,
         placeholder: 'Reference',
@@ -184,7 +184,7 @@ class SharedLootTemplateDetailView extends StatelessWidget {
         cell: (context, row) {
           if (row.reference > 0) {
             return Text(
-              '(R) 关联掉落 #${row.reference}',
+              '(R) 引用掉落模板 #${row.reference}',
               style: TextStyle(
                 color: FoxyTheme.colorsOf(context).mutedForeground,
               ),
@@ -202,7 +202,7 @@ class SharedLootTemplateDetailView extends StatelessWidget {
         },
       ),
       FoxyTableColumn.fixed(
-        label: '关联模板',
+        label: '引用模板',
         width: 120,
         cell: (_, row) =>
             Text(row.reference > 0 ? row.reference.toString() : '-'),

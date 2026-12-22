@@ -33,6 +33,7 @@ void main() {
     'migration_202612220000',
     'migration_202612220001',
     'migration_202612220002',
+    'migration_202612220003',
   ];
 
   setUpAll(() async {
@@ -95,7 +96,18 @@ void main() {
             .cast<String>();
     expect(
       names,
-      containsAll(['生物模板', '生物实例', '游戏对象模板', '游戏对象实例', '物品', '任务']),
+      containsAll([
+        '生物模板',
+        '生物实例',
+        '游戏对象模板',
+        '游戏对象实例',
+        '物品',
+        '任务',
+        '任务分类',
+        '任务类型',
+        '技能线',
+        'SmartAI 脚本',
+      ]),
     );
     expect(names, isNot(contains('生物')));
     expect(names, isNot(contains('游戏对象')));

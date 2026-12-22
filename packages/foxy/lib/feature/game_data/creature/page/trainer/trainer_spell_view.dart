@@ -110,7 +110,7 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '需要专业技能',
+                label: '需要技能线',
                 child: FoxyEntityPicker(
                   delegate: SpellEntityPickerDelegates.skillLine,
                   controller: viewModel.reqSkillLineController,
@@ -221,12 +221,12 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
             cell: (_, trainer) => Text(trainer.moneyCost.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '专业技能 ID',
+            label: '技能线 ID',
             width: 120,
             cell: (_, trainer) => Text(trainer.reqSkillLine.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '专业技能名称',
+            label: '技能线名称',
             width: 160,
             cell: (_, trainer) => trainer.reqSkillLine <= 0
                 ? const Text('-')

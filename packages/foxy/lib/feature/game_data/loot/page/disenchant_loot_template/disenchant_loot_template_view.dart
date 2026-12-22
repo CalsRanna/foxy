@@ -53,7 +53,7 @@ class DisenchantLootTemplateView extends StatelessWidget {
             ),
     );
     final referenceInput = FoxyFormItem(
-      label: '关联模板 ID',
+      label: '引用模板 ID',
       child: FoxyEntityPicker(
         delegate: LootEntityPickerDelegates.referenceLoot,
         placeholder: 'Reference',

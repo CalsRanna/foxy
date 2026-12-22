@@ -43,7 +43,7 @@ class NpcVendorDetailView extends StatelessWidget {
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '商人 ID',
+                label: '生物模板 ID',
                 child: FoxyEntityPicker(
                   delegate: CreatureEntityPickerDelegates.creatureTemplate,
                   controller: viewModel.entryController,
@@ -53,7 +53,7 @@ class NpcVendorDetailView extends StatelessWidget {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '插槽',
+                label: '商品排序',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.slotController,
                   placeholder: 'slot',
@@ -72,7 +72,7 @@ class NpcVendorDetailView extends StatelessWidget {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '最大数量',
+                label: '库存上限',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.maxcountController,
                   placeholder: 'maxcount',
@@ -86,7 +86,7 @@ class NpcVendorDetailView extends StatelessWidget {
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '补货时间',
+                label: '补货间隔(s)',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.incrtimeController,
                   placeholder: 'incrtime',
@@ -95,7 +95,7 @@ class NpcVendorDetailView extends StatelessWidget {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '扩展价格',
+                label: '购买条件 ID',
                 child: FoxyEntityPicker(
                   delegate: ItemEntityPickerDelegates.itemExtendedCost,
                   controller: viewModel.extendedCostController,

@@ -8,7 +8,7 @@ abstract final class ConditionTypes {
     1: '光环', // CONDITION_AURA
     2: '物品', // CONDITION_ITEM
     3: '已装备物品', // CONDITION_ITEM_EQUIPPED
-    4: '区域', // CONDITION_ZONEID
+    4: '区域（Zone）', // CONDITION_ZONEID
     5: '声望等级', // CONDITION_REPUTATION_RANK
     6: '阵营', // CONDITION_TEAM
     7: '技能', // CONDITION_SKILL
@@ -27,7 +27,7 @@ abstract final class ConditionTypes {
     20: '性别', // CONDITION_GENDER
     21: '单位状态', // CONDITION_UNIT_STATE
     22: '地图', // CONDITION_MAPID
-    23: '区域ID', // CONDITION_AREAID
+    23: '子区域（Area）', // CONDITION_AREAID
     24: '生物类型', // CONDITION_CREATURE_TYPE
     25: '法术', // CONDITION_SPELL
     26: '相位掩码', // CONDITION_PHASEMASK

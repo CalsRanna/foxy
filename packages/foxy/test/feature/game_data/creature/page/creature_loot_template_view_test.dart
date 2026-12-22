@@ -44,7 +44,7 @@ void main() {
       expect(iconText.name, '测试物品');
 
       // A reference row displays gray placeholder text.
-      expect(find.text('关联掉落'), findsOneWidget);
+      expect(find.text('引用掉落模板'), findsOneWidget);
       expect(find.byType(FoxyIconText), findsOneWidget);
     },
   );

@@ -105,7 +105,7 @@ class _CreatureLootTemplateViewState extends State<CreatureLootTemplateView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '关联ID',
+                label: '引用模板 ID',
                 child: FoxyEntityPicker(
                   delegate: LootEntityPickerDelegates.referenceLoot,
                   controller: viewModel.referenceController,
@@ -233,7 +233,7 @@ class _CreatureLootTemplateViewState extends State<CreatureLootTemplateView>
               );
               return loot.reference != 0
                   ? Text(
-                      '关联掉落',
+                      '引用掉落模板',
                       style: TextStyle(
                         color: FoxyTheme.colorsOf(context).mutedForeground,
                       ),

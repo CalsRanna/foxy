@@ -187,7 +187,7 @@ void main() {
 
   testWidgets('Unsaved spawns cannot open linked tabs', (tester) async {
     await _pump(tester, const CreatureDetailPage());
-    for (final tab in ['附加属性', '生物编队', '内建脚本']) {
+    for (final tab in ['附加属性', '生物编队', 'SmartAI 脚本']) {
       await _tap(tester, tab);
       expect(_guidInput.hitTestable(), findsOneWidget);
     }
@@ -203,13 +203,13 @@ void main() {
       ..registerFactory(SmartScriptListViewModel.new);
     await _pump(tester, const CreatureDetailPage(creatureKey: 80));
     await tester.enterText(_guidInput, '81');
-    await _tap(tester, '内建脚本');
+    await _tap(tester, 'SmartAI 脚本');
     expect(scripts.filter.entryOrGuid, -80);
     expect(scripts.filter.sourceType, 0);
 
     await _tap(tester, '基本信息');
     await _tap(tester, '保存');
-    await _tap(tester, '内建脚本');
+    await _tap(tester, 'SmartAI 脚本');
     expect(scripts.filter.entryOrGuid, -81);
     await _tap(tester, '新增');
     final route = router.path.value.last.route as SmartScriptDetailRoute;

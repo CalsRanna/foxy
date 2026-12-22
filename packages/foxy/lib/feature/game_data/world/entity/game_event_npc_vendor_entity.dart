@@ -38,7 +38,7 @@ class GameEventNpcVendorEntity with _GameEventNpcVendorEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '扩展价格',
+    '购买条件 ID',
     table: 'foxy.dbc_item_extended_cost',
     column: 'ID',
   )

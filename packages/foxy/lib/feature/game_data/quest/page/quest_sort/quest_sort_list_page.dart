@@ -31,7 +31,7 @@ class _QuestSortListPageState extends State<QuestSortListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '任务排序列表',
+      title: '任务分类列表',
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

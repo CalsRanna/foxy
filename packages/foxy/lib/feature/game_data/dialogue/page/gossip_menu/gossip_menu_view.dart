@@ -16,7 +16,7 @@ class GossipMenuView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final menuIdInput = FoxyFormItem(
-      label: '编号',
+      label: '菜单 ID',
       child: FoxyNumberInput<int>(
         controller: viewModel.menuIdController,
         placeholder: 'MenuID',

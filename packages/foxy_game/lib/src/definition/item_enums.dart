@@ -58,7 +58,7 @@ abstract final class ItemEnums {
   static const itemSpellTriggerOptions = {
     0: '使用', // Use
     1: '装备', // Equip
-    2: '击中时可能', // Chance on Hit
+    2: '命中时有几率触发', // Chance on Hit
     4: '灵魂石', // Soul Stone
     5: '使用无延迟', // Use No Delay
     6: '学习法术', // Learn Spell
@@ -105,7 +105,7 @@ abstract final class ItemEnums {
     0: '消耗品',
     1: '容器',
     2: '武器',
-    3: '珠宝',
+    3: '宝石',
     4: '护甲',
     5: '施法材料',
     6: '弹药',

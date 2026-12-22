@@ -242,8 +242,8 @@ class LootEntityPickerDelegates {
 
   late final _referenceLoot =
       FoxyEntityPickerDelegate<BriefReferenceLootTemplateEntity>(
-        title: '关联掉落模板',
-        errorLabel: '搜索关联掉落模板失败',
+        title: '引用掉落模板',
+        errorLabel: '搜索引用掉落模板失败',
         filters: const [
           FoxyEntityPickerFilter.integer('模板 ID'),
           FoxyEntityPickerFilter('物品名称'),

@@ -61,10 +61,10 @@ class _GameObjectTemplateDetailPageState
         final lootId = GameObjectTemplateDetailPage.lootTemplateId(template);
         const tabs = [
           Text('基本信息'),
-          Text('模板补充'),
+          Text('附加属性'),
           Text('任务物品'),
-          Text('物品掉落'),
-          Text('内建脚本'),
+          Text('对象掉落'),
+          Text('SmartAI 脚本'),
           Text('关联任务'),
           Text('刷新实例'),
         ];

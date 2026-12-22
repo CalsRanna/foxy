@@ -70,13 +70,13 @@ class _CreatureTemplateDetailPageState extends State<CreatureTemplateDetailPage>
   Widget build(BuildContext context) {
     const tabs = [
       Text('基本信息'),
-      Text('模板补充'),
+      Text('附加属性'),
       Text('路径点'),
       Text('外观模型'),
       Text('移动方式'),
       Text('击杀声望'),
       Text('抗性'),
-      Text('技能'),
+      Text('生物法术'),
       Text('装备模板'),
       Text('任务物品'),
       Text('商人'),
@@ -85,7 +85,7 @@ class _CreatureTemplateDetailPageState extends State<CreatureTemplateDetailPage>
       Text('偷窃掉落'),
       Text('剥皮掉落'),
       Text('生物台词'),
-      Text('内建脚本'),
+      Text('SmartAI 脚本'),
       Text('关联任务'),
       Text('刷新实例'),
     ];

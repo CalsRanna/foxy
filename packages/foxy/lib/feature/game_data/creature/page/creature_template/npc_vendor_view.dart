@@ -77,7 +77,7 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '插槽',
+            label: '商品排序',
             width: 120,
             cell: (_, vendor) => Text(vendor.slot.toString()),
           ),
@@ -96,19 +96,19 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
             },
           ),
           FoxyTableColumn.fixed(
-            label: '最大数量',
+            label: '库存上限',
             width: 120,
             cell: (_, vendor) =>
                 Text(vendor.maxcount == 0 ? '无限' : vendor.maxcount.toString()),
           ),
           FoxyTableColumn.fixed(
-            label: '补货时间',
+            label: '补货间隔(s)',
             width: 120,
             cell: (_, vendor) =>
                 Text(vendor.incrtime == 0 ? '-' : '${vendor.incrtime}s'),
           ),
           FoxyTableColumn.fixed(
-            label: '扩展价格',
+            label: '购买条件 ID',
             width: 120,
             cell: (_, vendor) => Text(
               vendor.extendedCost == 0 ? '-' : vendor.extendedCost.toString(),

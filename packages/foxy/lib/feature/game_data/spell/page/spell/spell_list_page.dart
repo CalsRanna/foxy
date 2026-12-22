@@ -104,7 +104,7 @@ class _SpellListPageState extends State<SpellListPage> with DialogErrorState {
             ),
           ),
           FoxyTableColumn.flex(
-            label: 'Buff描述',
+            label: '光环描述',
             cell: (_, spell) => Text(
               spell.displayAuraDescription,
               maxLines: 1,

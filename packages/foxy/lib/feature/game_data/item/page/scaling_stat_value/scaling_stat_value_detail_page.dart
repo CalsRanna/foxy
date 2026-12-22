@@ -29,7 +29,7 @@ class _ScalingStatValueDetailPageState
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '缩放属性值详情',
+          title: '装备成长数值详情',
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(

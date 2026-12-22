@@ -86,7 +86,7 @@ class _GemPropertyListPageState extends State<GemPropertyListPage>
             cell: (_, item) => Text(item.id.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '法术物品附魔',
+            label: '物品附魔',
             cell: (_, item) => Text(
               item.displayEnchantName.isNotEmpty
                   ? item.displayEnchantName

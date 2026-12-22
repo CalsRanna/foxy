@@ -29,7 +29,7 @@ class _ItemExtendedCostDetailPageState
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '扩展价格详情',
+          title: '扩展购买条件详情',
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(

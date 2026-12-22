@@ -48,7 +48,7 @@ class _CreatureDetailPageState extends State<CreatureDetailPage>
       Text('附加属性'),
       Text('路径点'),
       Text('生物编队'),
-      Text('内建脚本'),
+      Text('SmartAI 脚本'),
     ];
     return SignalBuilder(
       builder: (_) {

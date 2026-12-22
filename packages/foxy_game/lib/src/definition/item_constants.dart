@@ -40,8 +40,8 @@ abstract final class ItemConstants {
       '双手剑', // Sword 2H
       '弃用', // Obsolete
       '法杖', // Staff
-      '外来的', // Exotic
-      '外来的', // Exotic
+      '异种武器（11）', // Exotic
+      '异种武器（12）', // Exotic
       '拳套', // Fist Weapon
       '杂项', // Misc
       '匕首', // Dagger
@@ -155,10 +155,10 @@ abstract final class ItemConstants {
       '战士', // Warrior
       '圣骑士', // Paladin
       '猎人', // Hunter
-      '盗贼', // Rogue
+      '潜行者', // Rogue
       '牧师', // Priest
       '死亡骑士', // Death Knight
-      '萨满', // Shaman
+      '萨满祭司', // Shaman
       '法师', // Mage
       '术士', // Warlock
       '无', // None
@@ -204,7 +204,7 @@ abstract final class ItemConstants {
     '消耗品', // Consumable
     '容器', // Container
     '武器', // Weapon
-    '珠宝', // Gem
+    '宝石', // Gem
     '护甲', // Armor
     '施法材料', // Reagent
     '弹药', // Ammo

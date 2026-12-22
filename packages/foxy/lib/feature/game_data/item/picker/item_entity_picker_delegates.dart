@@ -323,8 +323,8 @@ class ItemEntityPickerDelegates {
 
   late final _itemExtendedCost =
       FoxyEntityPickerDelegate<BriefItemExtendedCostEntity>(
-        title: '扩展价格',
-        errorLabel: '搜索扩展价格失败',
+        title: '扩展购买条件',
+        errorLabel: '搜索扩展购买条件失败',
         filters: const [FoxyEntityPickerFilter.integer('编号')],
         columns: [
           FoxyEntityPickerColumn(
@@ -650,7 +650,7 @@ class ItemEntityPickerDelegates {
 
   late final _scalingStatDistribution =
       FoxyEntityPickerDelegate<BriefScalingStatDistributionEntity>(
-        title: '属性缩放分布',
+        title: '装备属性分配',
         errorLabel: '搜索缩放分布失败',
         filters: const [FoxyEntityPickerFilter.integer('编号')],
         columns: [

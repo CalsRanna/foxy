@@ -247,7 +247,7 @@ void main() {
         );
         expect(
           ActivityLogPresentation.tableDisplayName('game_event_npc_vendor'),
-          '事件节日商人',
+          '事件商品',
         );
         expect(
           ActivityLogPresentation.tableDisplayName('game_event_pool'),

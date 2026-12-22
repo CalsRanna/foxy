@@ -57,7 +57,7 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
     return [
       FoxyStringInput(
         controller: viewModel.filterMenuIdController,
-        placeholder: '菜单编号（MenuID）',
+        placeholder: '菜单 ID（MenuID）',
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
@@ -67,7 +67,7 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
       ),
       FoxyStringInput(
         controller: viewModel.filterActionMenuIdController,
-        placeholder: '跳转菜单（ActionMenuID）',
+        placeholder: '目标菜单 ID（ActionMenuID）',
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -117,7 +117,7 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
             },
           ),
           FoxyTableColumn.fixed(
-            label: '跳转菜单',
+            label: '目标菜单 ID',
             width: 120,
             cell: (_, item) => Text(
               item.actionMenuId > 0 ? item.actionMenuId.toString() : '-',

@@ -43,7 +43,7 @@ abstract final class ItemFlags {
   static const itemFlagsExtraOptions = [
     FlagItem(1, '部落'), // Horde
     FlagItem(2, '联盟'), // Alliance
-    FlagItem(4, '扩展价格仍需金币'),
+    FlagItem(4, '有扩展购买条件时仍需金币'),
     FlagItem(8, '按施法物品分类'),
     FlagItem(16, '按物理物品分类'),
     FlagItem(32, '所有人可需求'),
@@ -156,10 +156,10 @@ abstract final class ItemFlags {
     FlagItem(1, '战士'), // Warrior
     FlagItem(2, '圣骑士'), // Paladin
     FlagItem(4, '猎人'), // Hunter
-    FlagItem(8, '盗贼'), // Rogue
+    FlagItem(8, '潜行者'), // Rogue
     FlagItem(16, '牧师'), // Priest
     FlagItem(32, '死亡骑士'), // Death Knight
-    FlagItem(64, '萨满'), // Shaman
+    FlagItem(64, '萨满祭司'), // Shaman
     FlagItem(128, '法师'), // Mage
     FlagItem(256, '术士'), // Warlock
     FlagItem(1024, '德鲁伊'), // Druid

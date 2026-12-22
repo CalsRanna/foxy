@@ -83,7 +83,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final auraDescriptionInput = FoxyFormItem(
-      label: 'Buff描述',
+      label: '光环描述',
       child: SignalBuilder(
         builder: (_) {
           final entry = vm.persistedKey.value;
@@ -168,11 +168,11 @@ class SpellView extends StatelessWidget {
       ),
     );
     final schoolMaskInput = FoxyFormItem(
-      label: '法术类型掩码',
+      label: '法术学派掩码',
       child: FoxyFlagPicker(
         controller: vm.schoolMaskFlagController,
         flags: SpellFlags.spellSchoolMaskOptions,
-        title: '法术类型掩码',
+        title: '法术学派掩码',
         placeholder: 'SchoolMask',
       ),
     );
@@ -401,16 +401,16 @@ class SpellView extends StatelessWidget {
 
     // === Power cost ===
     final powerDisplayIDInput = FoxyFormItem(
-      label: '能量显示',
+      label: '资源显示',
       child: FoxyNumberInput<int>(
         placeholder: 'PowerDisplayID',
         controller: vm.powerDisplayIDController,
       ),
     );
     final powerTypeInput = FoxyFormItem(
-      label: '能量类型',
+      label: '资源类型',
       child: FoxyEnumPicker<int>(
-        title: '能量类型',
+        title: '资源类型',
         controller: vm.powerTypeController,
         options: SpellEnums.spellPowerTypeOptions,
         placeholder: 'PowerType',
@@ -424,35 +424,35 @@ class SpellView extends StatelessWidget {
       ),
     );
     final manaCostInput = FoxyFormItem(
-      label: '法力消耗',
+      label: '基础消耗',
       child: FoxyNumberInput<int>(
         placeholder: 'ManaCost',
         controller: vm.manaCostController,
       ),
     );
     final manaCostPctInput = FoxyFormItem(
-      label: '法力消耗率',
+      label: '消耗百分比',
       child: FoxyNumberInput<int>(
         placeholder: 'ManaCostPct',
         controller: vm.manaCostPctController,
       ),
     );
     final manaCostPerLevelInput = FoxyFormItem(
-      label: '每级法力消耗',
+      label: '每级消耗',
       child: FoxyNumberInput<int>(
         placeholder: 'ManaCostPerLevel',
         controller: vm.manaCostPerLevelController,
       ),
     );
     final manaPerSecondInput = FoxyFormItem(
-      label: '每秒法力',
+      label: '每秒消耗',
       child: FoxyNumberInput<int>(
         placeholder: 'ManaPerSecond',
         controller: vm.manaPerSecondController,
       ),
     );
     final manaPerSecondPerLevelInput = FoxyFormItem(
-      label: '每秒每级法力',
+      label: '每秒每级消耗',
       child: FoxyNumberInput<int>(
         placeholder: 'ManaPerSecondPerLevel',
         controller: vm.manaPerSecondPerLevelController,
@@ -899,7 +899,7 @@ class SpellView extends StatelessWidget {
               title: '施法需求',
               children: [...requiredRows, ...equipRows],
             ),
-            FoxyFormSection(title: '能量消耗', children: powerRows),
+            FoxyFormSection(title: '资源消耗', children: powerRows),
             FoxyFormSection(title: '标志位', children: attributeFlagRows),
             FoxyFormSection(title: '触发', children: procRows),
             SpellEffectSectionView(

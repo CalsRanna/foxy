@@ -33,7 +33,7 @@ class _ReferenceLootTemplateDetailPageState
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '关联掉落详情',
+          title: '引用掉落模板详情',
           recordKey: key == null ? null : '#${key.entry}:${key.item}',
           isNew: key == null,
           child: FoxyTab(

@@ -135,12 +135,12 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
         rows: items,
         columns: [
           FoxyTableColumn.fixed(
-            label: '链接技能',
+            label: '关联法术',
             width: 120,
             cell: (_, item) => Text(item.spellEffect.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '技能名称',
+            label: '法术名称',
             cell: (_, item) => FoxyIconText(
               iconPath: item.effectSpellTextureFilename,
               name: item.effectSpellName,
@@ -152,7 +152,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
             cell: (_, item) => Text(item.typeLabel),
           ),
           FoxyTableColumn.flex(
-            label: '注解',
+            label: '备注',
             cell: (_, item) => Text(item.comment),
           ),
         ],
@@ -240,7 +240,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '新增链接技能',
+        title: '新增关联法术',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -255,7 +255,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '编辑链接技能',
+        title: '编辑关联法术',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

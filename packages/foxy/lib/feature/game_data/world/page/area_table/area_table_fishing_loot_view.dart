@@ -53,7 +53,7 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
               cell: (context, item) {
                 if (item.reference > 0) {
                   return Text(
-                    '(R) 关联掉落 #${item.reference}',
+                    '(R) 引用掉落模板 #${item.reference}',
                     style: TextStyle(
                       color: FoxyTheme.colorsOf(context).mutedForeground,
                     ),
@@ -77,7 +77,7 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
               },
             ),
             FoxyTableColumn.fixed(
-              label: '关联模板',
+              label: '引用模板',
               width: 120,
               cell: (_, item) =>
                   Text(item.reference > 0 ? item.reference.toString() : '-'),

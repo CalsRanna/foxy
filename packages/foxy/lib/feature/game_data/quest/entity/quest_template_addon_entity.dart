@@ -54,7 +54,7 @@ class QuestTemplateAddonEntity with _QuestTemplateAddonEntityMixin {
   final int rewardMailDelay;
 
   @FoxyFieldMeaning.reference(
-    '需求专业技能',
+    '需求技能线',
     table: 'foxy.dbc_skill_line',
     column: 'ID',
   )

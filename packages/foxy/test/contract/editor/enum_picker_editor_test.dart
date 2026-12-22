@@ -108,13 +108,13 @@ void main() {
       await vm.initSignals();
       await _pumpEditor(tester, SpellView(viewModel: vm));
       await _pick(tester, '效果 0 · 类型', 30);
-      expect(_picker('效果 0 · 能量类型'), findsOneWidget);
-      await _pick(tester, '效果 0 · 能量类型', 1, confirm: false);
+      expect(_picker('效果 0 · 资源类型'), findsOneWidget);
+      await _pick(tester, '效果 0 · 资源类型', 1, confirm: false);
       expect(vm.effectMiscValue0Controller.collect(), 0);
-      await _pick(tester, '效果 0 · 能量类型', 1);
+      await _pick(tester, '效果 0 · 资源类型', 1);
       expect(vm.effectMiscValue0Controller.collect(), 1);
       await _pick(tester, '效果 0 · 类型', 0);
-      expect(_picker('效果 0 · 能量类型'), findsNothing);
+      expect(_picker('效果 0 · 资源类型'), findsNothing);
       expect(vm.effectMiscValue0Controller.collect(), 1);
       await tester.pumpWidget(const SizedBox());
       vm.dispose();
@@ -152,7 +152,7 @@ void main() {
 
       // Aura 182 (MOD_RESISTANCE_OF_STAT_PERCENT): MiscValue is school mask, MiscValueB is Stats.
       await _pick(tester, '效果 0 · 光环', 182);
-      expect(_flagPicker('效果 0 · 法术类型掩码'), findsOneWidget);
+      expect(_flagPicker('效果 0 · 法术学派掩码'), findsOneWidget);
       final miscBPicker = tester.widget<FoxyEnumPicker<int>>(
         _picker('效果 0 · 属性ID'),
       );

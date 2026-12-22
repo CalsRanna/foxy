@@ -1396,7 +1396,7 @@ final class _IntegrityScan {
         // The reason identifies the source type; keep both id and link visible.
         displayColumns: const ['entryorguid', 'id', 'link'],
         reasonBuilder: (value, _) =>
-            '内建脚本所属的${edge.targetTableLabel} GUID ${_asInt(value)!.abs()} 不存在',
+            'SmartAI 脚本所属的${edge.targetTableLabel} GUID ${_asInt(value)!.abs()} 不存在',
       );
     }
     return false;

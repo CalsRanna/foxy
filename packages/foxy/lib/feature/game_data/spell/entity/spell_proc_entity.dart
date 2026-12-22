@@ -16,7 +16,7 @@ class SpellProcEntity with _SpellProcEntityMixin {
   @FoxyFullField('SpellId', key: true)
   final int spellId;
 
-  @FoxyFieldMeaning.flags('法术学派', flags: SpellFlags.spellSchoolMaskOptions)
+  @FoxyFieldMeaning.flags('法术学派掩码', flags: SpellFlags.spellSchoolMaskOptions)
   @FoxyFullField('SchoolMask')
   final int schoolMask;
 

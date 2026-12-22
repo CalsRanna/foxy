@@ -28,7 +28,7 @@ void main() {
       );
       expect(driver.sqlLog, contains(contains('create table if not exists')));
       // All migrations run and are recorded in foxy.migrations.
-      expect(driver.appliedMigrations, hasLength(24));
+      expect(driver.appliedMigrations, hasLength(25));
       expect(
         driver.appliedMigrations,
         containsAll([
@@ -53,6 +53,7 @@ void main() {
           'migration_202612220000',
           'migration_202612220001',
           'migration_202612220002',
+          'migration_202612220003',
         ]),
       );
       // With an empty information_schema driver, 202607190000 takes the
@@ -94,7 +95,7 @@ void main() {
           .length;
       // A second run produces no INSERTs (all skipped).
       expect(insertCountAfterSecondRun, insertCountAfterFirstRun);
-      expect(driver.appliedMigrations, hasLength(24));
+      expect(driver.appliedMigrations, hasLength(25));
     });
 
     test('Bootstrap converts existing non-utf8mb4 tables and completes the migrations', () async {
@@ -114,7 +115,7 @@ void main() {
       expect(converts.first, contains('`features`'));
       expect(converts.last, contains('`activity_log`'));
       // Existing legacy tables do not affect migration execution.
-      expect(driver.appliedMigrations, hasLength(24));
+      expect(driver.appliedMigrations, hasLength(25));
     });
 
     test('A failed migration leaves its version unrecorded and stops subsequent migrations', () async {

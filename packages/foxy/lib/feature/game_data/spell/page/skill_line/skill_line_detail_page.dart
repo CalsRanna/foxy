@@ -30,7 +30,7 @@ class _SkillLineDetailPageState extends State<SkillLineDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [Text('基本信息'), Text('技能能力'), Text('种族职业')];
+    const tabs = [Text('基本信息'), Text('关联法术'), Text('种族与职业限制')];
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
@@ -42,7 +42,7 @@ class _SkillLineDetailPageState extends State<SkillLineDetailPage> {
                   ? entity.displayNameLangZhCN
                   : entity.displayNameLangEnUS);
         return FoxyDetailPageLayout(
-          title: '专业技能详情',
+          title: '技能线详情',
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

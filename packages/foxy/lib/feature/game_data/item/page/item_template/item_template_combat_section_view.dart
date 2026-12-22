@@ -39,7 +39,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
   Widget build(BuildContext context) {
     /// ==================== Card 4: Damage/armor ====================
     final delayInput = FoxyFormItem(
-      label: '攻击延迟',
+      label: '攻击间隔(ms)',
       child: FoxyNumberInput<int>(
         placeholder: 'delay',
         controller: viewModel.delayController,
@@ -170,7 +170,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
 
     /// ==================== Card 5: Scaling ====================
     final scalingStatDistributionInput = FoxyFormItem(
-      label: '缩放分布',
+      label: '装备属性分配',
       child: FoxyEntityPicker(
         delegate: ItemEntityPickerDelegates.scalingStatDistribution,
         controller: viewModel.scalingStatDistributionController,
@@ -768,7 +768,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
         children: [
           Expanded(
             child: FoxyFormItem(
-              label: '冷却',
+              label: '法术冷却(ms)',
               child: FoxyNumberInput<int>(
                 placeholder: 'spellcooldown_$number',
                 controller: cooldownController,

@@ -12,6 +12,7 @@ import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Reward, faction, text, and miscellaneous sections of [QuestTemplateView].
 class QuestTemplateRewardSectionView extends StatelessWidget {
@@ -40,9 +41,9 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '经验难度',
+              label: '经验奖励档位',
               child: FoxyEnumPicker<int>(
-                title: '经验难度',
+                title: '经验奖励档位',
                 controller: vm.rewardXpDifficultyController,
                 options: QuestEnums.questRewardDifficultyOptions,
                 placeholder: 'RewardXPDifficulty',
@@ -51,18 +52,21 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '铜币奖励',
-              child: FoxyNumberInput<int>(
-                placeholder: 'RewardMoney',
-                controller: vm.rewardMoneyController,
+              label: '铜币收支',
+              child: ShadTooltip(
+                builder: (_) => const Text('正数表示奖励铜币，负数表示玩家需支付的铜币。'),
+                child: FoxyNumberInput<int>(
+                  placeholder: 'RewardMoney',
+                  controller: vm.rewardMoneyController,
+                ),
               ),
             ),
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '金钱奖励难度',
+              label: '金钱奖励档位',
               child: FoxyEnumPicker<int>(
-                title: '金钱奖励难度',
+                title: '金钱奖励档位',
                 controller: vm.rewardMoneyDifficultyController,
                 options: QuestEnums.questRewardDifficultyOptions,
                 placeholder: 'RewardMoneyDifficulty',
@@ -105,7 +109,7 @@ class QuestTemplateRewardSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '荣誉倍率',
+              label: '荣誉击杀数',
               child: FoxyNumberInput<double>(
                 placeholder: 'RewardKillHonor',
                 controller: vm.rewardKillHonorController,

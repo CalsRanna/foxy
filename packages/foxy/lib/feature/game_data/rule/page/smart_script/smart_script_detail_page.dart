@@ -35,7 +35,7 @@ class _SmartScriptDetailPageState extends State<SmartScriptDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '内建脚本详情',
+          title: 'SmartAI 脚本详情',
           recordKey: key == null ? null : '#${key.entryOrGuid}:${key.id}',
           isNew: key == null,
           child: FoxyTab(

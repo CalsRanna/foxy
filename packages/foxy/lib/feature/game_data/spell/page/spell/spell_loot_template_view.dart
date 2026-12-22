@@ -103,7 +103,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '关联',
+                label: '引用模板',
                 child: FoxyEntityPicker(
                   delegate: LootEntityPickerDelegates.referenceLoot,
                   controller: viewModel.referenceController,
@@ -231,7 +231,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
               );
               return item.reference != 0
                   ? Text(
-                      '关联掉落',
+                      '引用掉落模板',
                       style: TextStyle(
                         color: FoxyTheme.colorsOf(context).mutedForeground,
                       ),
@@ -348,7 +348,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '新增技能掉落',
+        title: '新增法术掉落',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -363,7 +363,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '编辑技能掉落',
+        title: '编辑法术掉落',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

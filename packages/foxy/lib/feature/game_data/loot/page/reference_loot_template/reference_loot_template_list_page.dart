@@ -33,7 +33,7 @@ class _ReferenceLootTemplateListPageState
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '关联掉落列表',
+      title: '引用掉落模板列表',
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -107,7 +107,7 @@ class _ReferenceLootTemplateListPageState
             },
           ),
           FoxyTableColumn.fixed(
-            label: '关联',
+            label: '引用模板',
             width: 120,
             cell: (_, template) => Text(
               template.reference > 0 ? template.reference.toString() : '-',

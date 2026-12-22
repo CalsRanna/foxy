@@ -482,7 +482,7 @@ class SpellEffectSectionView extends StatelessWidget {
     if (effect == 0) return '杂项值';
     if (_isAuraEffect(effect)) {
       return switch (aura) {
-        13 || 87 || 174 || 182 || 237 || 238 => '法术类型掩码',
+        13 || 87 || 174 || 182 || 237 || 238 => '法术学派掩码',
         22 || 83 || 101 || 142 || 143 => '抗性掩码',
         29 || 80 || 137 || 175 || 212 || 219 || 268 => '属性ID',
         30 || 98 => '技能ID',
@@ -495,7 +495,7 @@ class SpellEffectSectionView extends StatelessWidget {
     }
     return switch (effect) {
       28 => '生物ID',
-      30 => '能量类型',
+      30 => '资源类型',
       38 => '驱散类型',
       44 => '技能ID',
       56 => '宠物ID',

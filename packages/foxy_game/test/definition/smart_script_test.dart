@@ -15,7 +15,7 @@ void main() {
     expect(SmartScriptConstants.eventTypesForSource(2).keys.toSet(), {46, 61});
     expect(
       SmartScriptConstants.eventTypesForSource(1),
-      containsPair(70, 'GO_STATE_CHANGED'),
+      containsPair(70, contains('GO_STATE_CHANGED')),
     );
     expect(SmartScriptConstants.eventTypesForSource(1), isNot(contains(4)));
     expect(

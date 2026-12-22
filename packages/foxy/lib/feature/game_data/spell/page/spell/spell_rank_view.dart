@@ -65,7 +65,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '起始技能',
+                label: '首阶法术',
                 child: FoxyEntityPicker(
                   delegate: SpellEntityPickerDelegates.spell,
                   controller: viewModel.firstSpellIdController,
@@ -75,7 +75,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '技能',
+                label: '当前法术',
                 child: FoxyEntityPicker(
                   delegate: SpellEntityPickerDelegates.spell,
                   controller: viewModel.spellIdController,
@@ -85,7 +85,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '法术等级',
+                label: '法术等阶',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.rankController,
                   placeholder: 'rank',
@@ -113,7 +113,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
         rows: items,
         columns: [
           FoxyTableColumn.flex(
-            label: '起始技能',
+            label: '首阶法术',
             cell: (_, item) {
               final firstDisplay = item.firstSpellSubtext.isNotEmpty
                   ? '${item.firstSpellName} - ${item.firstSpellSubtext}'
@@ -125,7 +125,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
             },
           ),
           FoxyTableColumn.flex(
-            label: '技能',
+            label: '当前法术',
             cell: (_, item) {
               final spellDisplay = item.spellSubtext.isNotEmpty
                   ? '${item.spellName} - ${item.spellSubtext}'
@@ -137,7 +137,7 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
             },
           ),
           FoxyTableColumn.fixed(
-            label: '法术等级',
+            label: '法术等阶',
             width: 120,
             cell: (_, item) => Text(item.rank.toString()),
           ),

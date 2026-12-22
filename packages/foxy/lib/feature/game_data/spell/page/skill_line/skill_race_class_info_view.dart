@@ -75,7 +75,7 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '专业技能',
+                label: '技能线',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.skillIdController,
                   placeholder: 'SkillID',
@@ -309,7 +309,7 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '新增种族职业限制',
+        title: '新增种族与职业限制',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,
@@ -324,7 +324,7 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
     DialogUtil.show(
       context: context,
       builder: (dialogContext) => FoxyFormDialog(
-        title: '编辑种族职业限制',
+        title: '编辑种族与职业限制',
         actions: FoxyFormDialog.saveActions(
           context: dialogContext,
           submitting: viewModel.submitting,

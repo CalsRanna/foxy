@@ -112,7 +112,7 @@ class _ItemTemplateListPageState extends State<ItemTemplateListPage>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: '佩戴位置',
+            label: '装备部位',
             width: 120,
             cell: (_, item) =>
                 Text(ItemHelpers.getItemInventoryTypeName(item.inventoryType)),

@@ -117,7 +117,7 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
             },
           ),
           FoxyTableColumn.fixed(
-            label: '关联',
+            label: '引用模板',
             width: 120,
             cell: (_, template) => Text(template.reference.toString()),
           ),

@@ -62,7 +62,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('InventoryType')
   final int inventoryType;
 
-  @FoxyFieldMeaning.enumValues('收起方式', values: ItemEnums.itemSheathOptions)
+  @FoxyFieldMeaning.enumValues('武器收纳方式', values: ItemEnums.itemSheathOptions)
   @FoxyFullField('sheath')
   final int sheath;
 
@@ -208,7 +208,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   final int block;
 
   @FoxyFieldMeaning.reference(
-    '属性缩放分布',
+    '装备属性分配',
     table: 'foxy.dbc_scaling_stat_distribution',
     column: 'ID',
   )

@@ -199,7 +199,7 @@ class ConditionView extends StatelessWidget {
                         ),
                       ),
                       FoxyFormItem(
-                        label: '注释',
+                        label: '备注',
                         child: FoxyStringInput(
                           controller: viewModel.commentController,
                           placeholder: 'Comment',
@@ -351,9 +351,9 @@ class ConditionView extends StatelessWidget {
   }) {
     if (!referenceTemplate && sourceType == 22) {
       return FoxyFormItem(
-        label: 'SmartAI类型',
+        label: 'SmartAI 类型',
         child: FoxyEnumPicker<int>(
-          title: 'SmartAI类型',
+          title: 'SmartAI 类型',
           controller: viewModel.sourceIdController.enumController,
           options: SmartScriptConstants.sourceTypes,
           placeholder: 'SourceId',

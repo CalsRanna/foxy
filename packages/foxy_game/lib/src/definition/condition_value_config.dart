@@ -265,7 +265,7 @@ class ConditionValueConfig {
       ),
       23 => _config(
         IntegerReferenceFieldSpec<ConditionValueReference>(
-          '区域 ID',
+          '子区域 ID',
           reference: ConditionValueReference.area,
         ),
       ),

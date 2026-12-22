@@ -33,7 +33,7 @@ class _ScalingStatDistributionDetailPageState
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '属性缩放分布详情',
+          title: '装备属性分配详情',
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(

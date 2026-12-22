@@ -90,7 +90,7 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
         rows: options,
         columns: [
           FoxyTableColumn.fixed(
-            label: '编号',
+            label: '选项 ID',
             width: 120,
             cell: (_, o) => Text(o.optionId.toString()),
           ),
@@ -119,12 +119,12 @@ class _GossipMenuOptionViewState extends State<GossipMenuOptionView>
             ),
           ),
           FoxyTableColumn.fixed(
-            label: 'NPC标识',
+            label: '所需 NPC 标志',
             width: 120,
             cell: (_, o) => Text(o.optionNpcFlagLabel),
           ),
           FoxyTableColumn.fixed(
-            label: '子选项',
+            label: '目标菜单 ID',
             width: 120,
             cell: (_, o) => Text(o.actionMenuId.toString()),
           ),

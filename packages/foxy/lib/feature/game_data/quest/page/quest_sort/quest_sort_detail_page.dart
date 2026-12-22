@@ -33,7 +33,7 @@ class _QuestSortDetailPageState extends State<QuestSortDetailPage> {
                   ? entity.sortNameLangZhCN
                   : entity.sortNameLangEnUS);
         return FoxyDetailPageLayout(
-          title: '任务排序详情',
+          title: '任务分类详情',
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

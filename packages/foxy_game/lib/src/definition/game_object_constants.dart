@@ -35,7 +35,7 @@ abstract final class GameObjectConstants {
     7: '椅子',
     8: '法术焦点',
     9: '文本',
-    10: 'Goober',
+    10: '可交互机关（Goober）',
     11: '运输装置',
     12: '区域伤害',
     13: '相机',

@@ -37,7 +37,7 @@ class NpcVendorEntity with _NpcVendorEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '兑换费用',
+    '购买条件 ID',
     table: 'foxy.dbc_item_extended_cost',
     column: 'ID',
   )

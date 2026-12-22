@@ -32,7 +32,7 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '内建脚本列表',
+      title: 'SmartAI 脚本列表',
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

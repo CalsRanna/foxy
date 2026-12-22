@@ -12,7 +12,7 @@ class SkillRaceClassInfoEntity with _SkillRaceClassInfoEntityMixin {
   final int id;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('技能', table: 'foxy.dbc_skill_line', column: 'ID')
+  @FoxyFieldMeaning.reference('技能线', table: 'foxy.dbc_skill_line', column: 'ID')
   @FoxyFullField('SkillID', key: true)
   final int skillId;
 
