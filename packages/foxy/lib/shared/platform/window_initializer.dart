@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy/shared/platform/shared_preferences_util.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:window_manager/window_manager.dart';
@@ -41,6 +42,7 @@ class WindowInitializer with WindowListener {
       center: true,
       minimumSize: const Size(_defaultWidth, _defaultHeight),
       size: savedSize,
+      title: FoxyBuild.isNightly ? 'Foxy Nightly' : null,
       titleBarStyle: TitleBarStyle.hidden,
       windowButtonVisibility: false,
     );

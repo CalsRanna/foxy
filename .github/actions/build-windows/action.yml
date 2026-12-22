@@ -1,0 +1,58 @@
+name: Build Windows ZIP
+description: Build the portable Foxy app and updater together.
+inputs:
+  zip:
+    description: Output file name in packages/foxy
+    required: true
+  nightly-label:
+    description: Date and short commit SHA for nightly builds only
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - uses: subosito/flutter-action@v2
+      with:
+        channel: stable
+        flutter-version: '3.47.8'
+        cache: true
+
+    - name: Resolve dependencies
+      working-directory: packages/foxy
+      shell: pwsh
+      run: flutter pub get
+
+    - name: Build Windows release
+      working-directory: packages/foxy
+      shell: pwsh
+      env:
+        NIGHTLY_LABEL: ${{ inputs.nightly-label }}
+      run: |
+        $buildArgs = @()
+        if ($env:NIGHTLY_LABEL) {
+          $buildArgs = @(
+            "--build-number=$env:GITHUB_RUN_NUMBER"
+            "--dart-define=FOXY_CHANNEL=nightly"
+            "--dart-define=FOXY_NIGHTLY_LABEL=$env:NIGHTLY_LABEL"
+          )
+        }
+        flutter build windows --release @buildArgs
+
+    - name: Build updater helper
+      working-directory: packages/foxy
+      shell: pwsh
+      run: >-
+        dart compile exe tool/updater/updater_main.dart
+        -o build/windows/x64/runner/Release/foxy_updater.exe
+
+    - name: Package zip
+      working-directory: packages/foxy
+      shell: pwsh
+      env:
+        ZIP_NAME: ${{ inputs.zip }}
+      run: >-
+        Compress-Archive
+        -Path build/windows/x64/runner/Release/*
+        -DestinationPath $env:ZIP_NAME
+        -CompressionLevel Optimal

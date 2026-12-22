@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:foxy/app/catalog/feature_repository.dart';
 import 'package:foxy/feature/shell/repository/version_repository.dart';
+import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -74,8 +75,7 @@ class DashboardReadViewModel {
       coreVersion.value = version.coreVersion;
       coreRevision.value = version.coreRevision;
       databaseVersion.value = version.dbVersion;
-      softwareVersion.value =
-          '${packageInfo.version}+${packageInfo.buildNumber}';
+      softwareVersion.value = FoxyBuild.versionLabel(packageInfo);
       recentActivities.value = activities;
       featureCount.value = featureTotal;
       activityCount.value = activityTotal;

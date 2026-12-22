@@ -8,6 +8,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
+import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy/shared/ui/common/foxy_markdown.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
@@ -109,7 +110,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
             child: FoxyDialog.progressPanel(
               context,
               ratio: progress,
-              label: '正在下载 Foxy ${update?.version ?? ''}',
+              label: '正在下载 Foxy ${update?.displayVersion ?? ''}',
               detail: '下载完成后需要重启应用以完成更新',
             ),
           );
@@ -144,7 +145,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
               child: FoxyDialog.body(
                 restartFailed
                     ? '未能启动自动更新程序，请稍后重试。'
-                    : '新版本 ${update?.version ?? ''} 已下载并校验完毕。'
+                    : '新版本 ${update?.displayVersion ?? ''} 已下载并校验完毕。'
                           '点击「立即重启」将关闭 Foxy 并自动完成更新，请先保存正在编辑的内容。',
               ),
             ),
@@ -154,7 +155,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
         if (update != null) {
           return FoxyDialog(
             size: DialogSize.large,
-            title: '发现新版本 ${update.version}',
+            title: '发现新版本 ${update.displayVersion}',
             description:
                 '当前版本 ${_currentVersion.value ?? '未知'} → '
                 '新版本 ${update.version}（${update.buildNumber}）',
@@ -232,7 +233,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
     try {
       final info = await PackageInfo.fromPlatform();
       if (!mounted) return;
-      _currentVersion.value = '${info.version}+${info.buildNumber}';
+      _currentVersion.value = FoxyBuild.versionLabel(info);
     } catch (_) {
       // When the view layer has no version number, only the "current
       // version" row is omitted.

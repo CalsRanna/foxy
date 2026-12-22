@@ -26,6 +26,7 @@ import 'package:foxy/feature/shell/page/setting/setting_theme_controls.dart';
 import 'package:foxy/feature/shell/use_case/global_entity_search_use_case.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
+import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy/shared/platform/system_font.dart';
 import 'package:foxy/shared/platform/system_font_service.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
@@ -608,7 +609,11 @@ class _SettingPageState extends State<SettingPage> {
 
   Future<void> _openChangelog() {
     return _openExternalUrl(
-      Uri.parse('https://github.com/CalsRanna/foxy/releases'),
+      Uri.parse(
+        FoxyBuild.isNightly
+            ? 'https://github.com/CalsRanna/foxy/releases/tag/nightly'
+            : 'https://github.com/CalsRanna/foxy/releases',
+      ),
       '无法打开更新日志',
     );
   }

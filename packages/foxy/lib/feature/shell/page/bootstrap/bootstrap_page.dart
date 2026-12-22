@@ -7,6 +7,8 @@ import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/feature/shell/page/bootstrap/bootstrap_simulator_form.dart';
 import 'package:foxy/feature/shell/page/bootstrap/bootstrap_window_header.dart';
 import 'package:foxy/feature/shell/view_model/bootstrap_workflow_view_model.dart';
+import 'package:foxy/shared/platform/foxy_build.dart';
+import 'package:foxy/shared/platform/shared_preferences_util.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -29,6 +31,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
   /// back to the built-in asset.
   File? _coverFile;
   var _connecting = false;
+  var _noticePending = FoxyBuild.isNightly;
 
   @override
   Widget build(BuildContext context) {
@@ -72,6 +75,9 @@ class _BootstrapPageState extends State<BootstrapPage> {
       _coverFile == null ? CoverSelector.defaultDirPath : _coverFile!.path,
     );
     _prepare();
+    if (_noticePending) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _showNightlyNotice());
+    }
   }
 
   /// Built-in fallback when no user cover is available or decoding fails.
@@ -147,6 +153,7 @@ class _BootstrapPageState extends State<BootstrapPage> {
       builder: (_) {
         final status = viewModel.status.value;
         final busy =
+            _noticePending ||
             _connecting ||
             status == WorkflowStatus.preparing ||
             status == WorkflowStatus.running ||
@@ -217,6 +224,22 @@ class _BootstrapPageState extends State<BootstrapPage> {
     } catch (_) {
       if (!mounted) return;
       DialogUtil.instance.error(viewModel.errorMessage.value ?? '加载连接配置失败');
+    }
+  }
+
+  Future<void> _showNightlyNotice() async {
+    final preferences = SharedPreferencesUtil.instance;
+    try {
+      if (await preferences.getNightlyNoticeSeen() || !mounted) return;
+      await DialogUtil.instance.alert(
+        title: '欢迎使用 Foxy Nightly',
+        message:
+            '这是每日测试版。连接时会自动迁移 foxy 数据库，切回正式版不会撤销迁移。'
+            '建议使用独立的 MySQL 测试实例，并在连接前备份数据。',
+      );
+      await preferences.setNightlyNoticeSeen();
+    } finally {
+      if (mounted) setState(() => _noticePending = false);
     }
   }
 }

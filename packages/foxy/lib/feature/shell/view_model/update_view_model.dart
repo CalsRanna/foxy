@@ -9,6 +9,7 @@ library;
 
 import 'dart:io';
 
+import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy/shared/platform/shared_preferences_util.dart';
 import 'package:foxy/shared/platform/update_service.dart';
 import 'package:foxy/shared/platform/update_swapper.dart';
@@ -153,7 +154,7 @@ class UpdateViewModel {
     if (currentVersion.value != null) return;
     try {
       final info = await PackageInfo.fromPlatform();
-      currentVersion.value = '${info.version}+${info.buildNumber}';
+      currentVersion.value = FoxyBuild.versionLabel(info);
     } catch (error) {
       LoggerUtil.instance.w('Failed to read version information: $error');
     }

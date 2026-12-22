@@ -1,3 +1,4 @@
+import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferencesUtil {
@@ -6,7 +7,10 @@ class SharedPreferencesUtil {
   final _keyWindowHeight = 'window_height';
 
   final _keyWindowWidth = 'window_width';
-  final _keyLastUpdateCheckAt = 'last_update_check_at';
+  final _keyLastUpdateCheckAt = FoxyBuild.isNightly
+      ? 'nightly_last_update_check_at'
+      : 'last_update_check_at';
+  final _keyNightlyNotice = 'nightly_notice_seen';
   SharedPreferencesUtil._();
 
   /// Fetched via [SharedPreferences.getInstance] each time: the instance is
@@ -22,6 +26,10 @@ class SharedPreferencesUtil {
     return DateTime.tryParse(raw);
   }
 
+  Future<bool> getNightlyNoticeSeen() async {
+    return (await _preferences).getBool(_keyNightlyNotice) ?? false;
+  }
+
   Future<double> getWindowHeight() async {
     return (await _preferences).getDouble(_keyWindowHeight) ?? 750.0;
   }
@@ -35,6 +43,10 @@ class SharedPreferencesUtil {
       _keyLastUpdateCheckAt,
       time.toIso8601String(),
     );
+  }
+
+  Future<void> setNightlyNoticeSeen() async {
+    await (await _preferences).setBool(_keyNightlyNotice, true);
   }
 
   Future<void> setWindowHeight(double height) async {

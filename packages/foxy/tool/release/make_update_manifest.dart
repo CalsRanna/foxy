@@ -1,5 +1,5 @@
-/// Generates the update manifest `latest.yaml` and the GitHub Release
-/// notes `release_notes.md`.
+/// Generates the update manifest (`latest.yaml` or `nightly.yaml`) and
+/// optionally the GitHub Release notes `release_notes.md`.
 ///
 /// Invoked by the release pipeline (`.github/workflows/release.yml`) after
 /// the zip is built:
@@ -11,7 +11,10 @@
 ///   [--existing latest.yaml]
 /// ```
 ///
-/// Data sources:
+/// For `--tag nightly`, pass `--build-number` and `--notes-file` from
+/// the workflow instead of reading the build and notes from the repository.
+///
+/// Stable release data sources:
 /// - version: `pubspec.yaml`'s `version` field (must match the `--tag`
 ///   major version);
 /// - notes: the `## <tag>` section of `CHANGELOG.md` (prerelease tags fall
@@ -47,6 +50,7 @@ library;
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
+import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
 Future<void> main(List<String> args) => MakeUpdateManifest.run(args);
@@ -68,29 +72,42 @@ abstract final class MakeUpdateManifest {
     if (zipPath == null || tag == null || outPath == null) {
       stderr.writeln(
         'Usage: dart run tool/release/make_update_manifest.dart '
-        '--zip <zip> --tag <vX.Y.Z> --out <latest.yaml> '
-        '[--notes-out <notes.md>] [--existing <latest.yaml>]',
+        '--zip <zip> --out <manifest.yaml> '
+        '(--tag <vX.Y.Z> [--notes-out <notes.md>] [--existing <latest.yaml>] '
+        'or --tag nightly --build-number <number> --notes-file <notes.md>)',
       );
       exit(2);
     }
 
-    // 1. Version: pubspec and tag major versions must match (single source
-    //    of truth). The tag may carry a prerelease suffix (e.g.
-    //    v1.1.0-beta); the suffix never enters pubspec and only marks test
-    //    releases: the app side skips prerelease updates on that basis (see
-    //    `UpdateManifestInfo.isPrerelease`).
+    // 1. Only versioned tags need to match pubspec. Nightly rolls forward
+    // independently of version bumps and handwritten changelog entries.
+    final nightly = tag == 'nightly';
     final version = _readPubspecVersion();
     final mainTag = _stripPrereleaseSuffix(tag);
-    if (!mainTag.startsWith('v') || mainTag.substring(1) != version) {
+    if (!nightly &&
+        (!mainTag.startsWith('v') || mainTag.substring(1) != version)) {
       stderr.writeln('Tag $tag does not match pubspec version $version.');
       exit(1);
     }
-    final isPrerelease = mainTag != tag;
-    final buildNumber = _readPubspecBuildNumber();
+    final isPrerelease = nightly || mainTag != tag;
 
-    // 2. Notes: the `## <tag>` section of CHANGELOG.md (prerelease falls
-    //    back to the major-version section).
-    final notes = _readChangelogSection(tag);
+    // 2. Read the build number and notes for this channel.
+    final String buildNumber;
+    final String notes;
+    if (nightly) {
+      final build = int.tryParse(options['--build-number'] ?? '');
+      final notesPath = options['--notes-file'];
+      if (build == null || build < 1 || notesPath == null) {
+        throw ArgumentError(
+          'Nightly requires a positive --build-number and --notes-file.',
+        );
+      }
+      buildNumber = build.toString();
+      notes = (await File(notesPath).readAsString()).trim();
+    } else {
+      buildNumber = _readPubspecBuildNumber();
+      notes = _readChangelogSection(tag);
+    }
 
     // 3. zip checksum.
     final zipFile = File(zipPath);
@@ -108,16 +125,17 @@ abstract final class MakeUpdateManifest {
     final current = <String, Object?>{
       'version': version,
       'buildNumber': buildNumber,
+      if (nightly) 'channel': 'nightly',
       'isPrerelease': isPrerelease,
       'zipUrl':
-          'https://github.com/$_repo/releases/download/$tag/foxy-$version.zip',
+          'https://github.com/$_repo/releases/download/$tag/${p.basename(zipPath)}',
       'sizeBytes': sizeBytes,
       'sha256': sha256Hex,
       'notes': notes,
       'releasedAt': DateTime.now().toUtc().toIso8601String(),
     };
     final releases = <Map<String, Object?>>[current];
-    if (existingPath != null && File(existingPath).existsSync()) {
+    if (!nightly && existingPath != null && File(existingPath).existsSync()) {
       final existing = _readExistingReleases(
         existingPath,
         version,
@@ -127,7 +145,7 @@ abstract final class MakeUpdateManifest {
     }
     final kept = releases.take(keepReleases).toList();
 
-    // 5. Write latest.yaml.
+    // 5. Write the manifest.
     await File(outPath).writeAsString(_dumpYaml(kept));
 
     // 6. Write the GitHub Release notes (optional).
@@ -136,7 +154,7 @@ abstract final class MakeUpdateManifest {
     }
 
     stdout.writeln(
-      'Generated latest.yaml: version=$version build=$buildNumber '
+      'Generated $outPath: version=$version build=$buildNumber '
       'isPrerelease=$isPrerelease releases=${kept.length} '
       'size=$sizeBytes sha256=${sha256Hex.substring(0, 12)}…',
     );
@@ -154,6 +172,9 @@ abstract final class MakeUpdateManifest {
     for (final release in releases) {
       buffer.writeln('  - version: "${release['version']}"');
       buffer.writeln('    buildNumber: "${release['buildNumber']}"');
+      if (release['channel'] == 'nightly') {
+        buffer.writeln('    channel: nightly');
+      }
       buffer.writeln('    isPrerelease: ${release['isPrerelease']}');
       buffer.writeln('    zipUrl: ${release['zipUrl']}');
       buffer.writeln('    sizeBytes: ${release['sizeBytes']}');

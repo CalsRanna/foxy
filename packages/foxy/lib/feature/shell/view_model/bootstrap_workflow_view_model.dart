@@ -1,5 +1,6 @@
 import 'package:foxy/feature/shell/use_case/bootstrap_application_use_case.dart';
 import 'package:foxy/shared/form/field_controller.dart';
+import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -63,7 +64,7 @@ class BootstrapWorkflowViewModel with FieldControllerMixin {
       passwordController.init(config['password']?.toString() ?? '');
       final packageInfo = await PackageInfo.fromPlatform();
       if (token != _attemptToken) return;
-      version.value = '${packageInfo.version}+${packageInfo.buildNumber}';
+      version.value = FoxyBuild.versionLabel(packageInfo);
       status.value = WorkflowStatus.idle;
     } catch (error) {
       if (token != _attemptToken) return;

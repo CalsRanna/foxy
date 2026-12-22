@@ -2,6 +2,10 @@
 
 Foxy 是面向 AzerothCore（WoW 3.3.5）的桌面数据库编辑器，支持编辑世界数据、同步客户端 DBC、生成 MPQ 补丁和提取游戏图标。可通过 AI 助手「博学者」用自然语言查询游戏数据。
 
+Windows 便携版下载 · [正式版](https://github.com/CalsRanna/foxy/releases/latest) · [Nightly 每日测试版](https://github.com/CalsRanna/foxy/releases/tag/nightly)
+
+**试用 Nightly 前请备份数据。** 将 ZIP 解压到独立目录，建议连接单独的 MySQL 测试实例。Foxy 连接时会自动迁移同一实例上的 `foxy` 数据库，换目录或切回正式版不会撤销迁移。
+
 ## 功能特性
 
 - **数据表管理**。编辑生物、物品、任务、法术、游戏对象、对话菜单、SmartAI、掉落模板、条件及 DBC 数据。支持分页筛选、详情表单、关联子表、复制、删除和复合主键。
@@ -222,9 +226,15 @@ client_setup_skipped: true
 
 `.github/workflows/ci.yml` 在推送到 `main` 或发起指向 `main` 的 PR 时运行。Windows 作业对整个工作区运行格式检查与 `dart analyze`，对应用、组件、底座、助手核心和游戏包运行测试，并以 `dart test -j 1` 执行生成器和 lint 测试。Linux 作业在 MySQL 8 容器上运行数据库集成测试。
 
-更新入口为 `releases/latest/download/latest.yaml`。进入工作台时会自动检查，检查成功后至少间隔 24 小时。也可在「设置 → 关于 Foxy」手动检查更新，或直接跳转 GitHub Releases 查看更新日志。
+正式版从 `releases/latest/download/latest.yaml` 检查更新。两个渠道进入工作台时各自自动检查，检查成功后至少间隔 24 小时。也可在「设置 → 关于 Foxy」手动检查更新，或直接跳转 GitHub Releases 查看更新日志。
 
 新版更新器会保留 `config.yaml`、`data/azerothcore/`、`data/session/`、`data/icon/`、`data/cover/`、`data/error.log` 和旧 `session/`。从会话仍存放在运行目录 `session/` 的旧版升级时，请先退出 Foxy 并备份该目录，再将新版 ZIP 覆盖解压到原目录。如果 `data/session/` 尚未创建，新版首次打开助手时会迁移旧目录。
+
+### Nightly 每日测试版
+
+[`nightly.yml`](.github/workflows/nightly.yml) 计划于北京时间每天 03:17 运行，也可在 GitHub Actions 的 **Nightly Windows → Run workflow** 选择 `main` 手动触发。只构建当前 `main` 上通过推送 CI 且尚未发布为 Nightly 的最新提交。首次发布从最近正式版起收集提交说明，后续从上一次 Nightly 起收集，无需修改版本文件或更新日志。
+
+工作流更新固定的 `nightly` 预发布，保留最近三个 Windows ZIP 供手动回退。下载页的「下载本次 Windows 构建」指向最新 ZIP。Nightly 仅从 `releases/download/nightly/nightly.yaml` 检查更新，按工作流运行编号比较新旧。两个渠道不会自动互换。反馈问题时请附上「关于 Foxy」中的日期、短提交 SHA 和构建号。
 
 ## 文档
 

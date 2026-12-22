@@ -48,6 +48,94 @@ void main() {
   });
 
   group('checkForUpdates', () {
+    test(
+      'Nightly uses its own URL and orders builds independently of semver',
+      () async {
+        final service = UpdateService(
+          nightly: true,
+          client: MockClient((request) async {
+            expect(
+              request.url.toString(),
+              'https://github.com/CalsRanna/foxy/releases/download/nightly/nightly.yaml',
+            );
+            return http.Response.bytes(
+              utf8.encode(
+                _manifestYaml(
+                  releases: [
+                    _releaseMap(
+                      version: '1.5.1',
+                      buildNumber: '12',
+                      isPrerelease: true,
+                    )..['channel'] = 'nightly',
+                  ],
+                ),
+              ),
+              200,
+            );
+          }),
+        );
+        final result = await service.checkForUpdates(
+          installedVersion: '2.0.0',
+          installedBuildNumber: '11',
+        );
+        expect((result as UpdateAvailable).update.buildNumber, '12');
+        for (final build in ['12', '13', 'invalid']) {
+          expect(
+            await service.checkForUpdates(
+              installedVersion: '1.0.0',
+              installedBuildNumber: build,
+            ),
+            isA<UpToDate>(),
+          );
+        }
+      },
+    );
+
+    test('Nightly never accepts stable, beta or unmarked builds', () async {
+      final service = UpdateService(
+        nightly: true,
+        client: _clientReturning(
+          _manifestYaml(
+            releases: [
+              _releaseMap(),
+              _releaseMap(isPrerelease: true),
+              _releaseMap()..['channel'] = 'nightly',
+            ],
+          ),
+        ),
+      );
+      expect(
+        await service.checkForUpdates(
+          installedVersion: '1.0.0',
+          installedBuildNumber: '1',
+        ),
+        isA<UpToDate>(),
+      );
+    });
+
+    test(
+      'Stable ignores nightly entries even without a prerelease flag',
+      () async {
+        final service = UpdateService(
+          client: _clientReturning(
+            _manifestYaml(
+              releases: [
+                _releaseMap(isPrerelease: true)..['channel'] = 'nightly',
+                _releaseMap()..['channel'] = 'nightly',
+              ],
+            ),
+          ),
+        );
+        expect(
+          await service.checkForUpdates(
+            installedVersion: '1.0.0',
+            installedBuildNumber: '1',
+          ),
+          isA<UpToDate>(),
+        );
+      },
+    );
+
     test('A newer manifest version returns UpdateAvailable', () async {
       final service = UpdateService(client: _clientReturning(_manifestYaml()));
       final result = await service.checkForUpdates(
@@ -671,6 +759,11 @@ String _manifestYaml({
     buffer
       ..writeln('  - version: "${release['version']}"')
       ..writeln('    buildNumber: "${release['buildNumber']}"')
+      ..write(
+        release.containsKey('channel')
+            ? '    channel: ${release['channel']}\n'
+            : '',
+      )
       ..writeln('    isPrerelease: ${release['isPrerelease'] ?? false}')
       ..writeln('    zipUrl: ${release['zipUrl']}')
       ..writeln('    sizeBytes: ${release['sizeBytes']}')

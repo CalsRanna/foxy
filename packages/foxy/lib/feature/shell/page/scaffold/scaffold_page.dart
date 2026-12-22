@@ -26,6 +26,7 @@ import 'package:foxy/feature/shell/page/scaffold/server_dir_reminder_dialog.dart
 import 'package:foxy/feature/shell/page/scaffold/setup_wizard_dialog.dart';
 import 'package:foxy/feature/shell/use_case/global_entity_search_use_case.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
+import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/common/window_button.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -360,6 +361,8 @@ class _ScaffoldPageState extends State<ScaffoldPage>
                 ),
               ),
             ),
+            if (FoxyBuild.isNightly)
+              const ShadBadge.secondary(child: Text('Nightly')),
             _QuickJumpTrigger(onPressed: _showQuickJumpDialog),
             const WindowButton(),
           ],

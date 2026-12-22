@@ -44,21 +44,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # cache: true caches the Flutter SDK and the pub dependency cache
-      # (keyed on the workspace pubspec.lock), so both runner setups in the
-      # old two-job design were replaced by one setup with cache hits.
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: '3.47.8'
-          cache: true
-
-      # Monorepo: the Flutter app lives under packages/foxy (Dart pub
-      # workspace root at the repo root).
-      - name: Resolve dependencies
-        working-directory: packages/foxy
-        run: flutter pub get
-
       - name: Determine version
         id: version
         shell: pwsh
@@ -81,27 +66,9 @@ jobs:
           Write-Output "zip-version=$zipVersion" >> $env:GITHUB_OUTPUT
           Write-Output "is-prerelease=$($mainTag -ne $tag)" >> $env:GITHUB_OUTPUT
 
-      - name: Build Windows release
-        working-directory: packages/foxy
-        run: flutter build windows --release
-
-      - name: Build updater helper
-        working-directory: packages/foxy
-        run: >-
-          dart compile exe tool/updater/updater_main.dart
-          -o build/windows/x64/runner/Release/foxy_updater.exe
-
-      # Run the packaging and manifest steps in packages/foxy.
-      # The zip, latest.yaml, and release notes are written there.
-      # Publish release reads those files from the same directory.
-      - name: Package zip
-        working-directory: packages/foxy
-        shell: pwsh
-        run: >-
-          Compress-Archive
-          -Path build/windows/x64/runner/Release/*
-          -DestinationPath foxy-${{ steps.version.outputs.zip-version }}.zip
-          -CompressionLevel Optimal
+      - uses: ./.github/actions/build-windows
+        with:
+          zip: foxy-${{ steps.version.outputs.zip-version }}.zip
 
       - name: Fetch previous manifest (for release history)
         working-directory: packages/foxy
@@ -153,4 +120,4 @@ jobs:
           foxy-${{ steps.version.outputs.zip-version }}.zip latest.yaml
           --title "Foxy ${{ steps.version.outputs.version }}"
           --notes-file release_notes.md
-          $(if (${{ steps.version.outputs.is-prerelease }} -eq 'true') { '--prerelease' })
+          $(if ('${{ steps.version.outputs.is-prerelease }}' -eq 'true') { '--prerelease' })

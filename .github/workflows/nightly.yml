@@ -1,0 +1,116 @@
+name: Nightly Windows
+
+on:
+  schedule:
+    # 03:17 in China, away from the top of the hour.
+    - cron: '17 19 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: nightly-windows
+  cancel-in-progress: false
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  nightly:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check main and collect changes
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $previous = git tag --list nightly
+          if ($previous -and (git rev-parse 'nightly^{commit}') -eq $env:GITHUB_SHA) {
+            Write-Output 'This commit has already been published.'
+            return
+          }
+          $head = gh api "repos/$env:GITHUB_REPOSITORY/commits/main" --jq .sha
+          $ci = gh run list --workflow ci.yml --branch main --event push `
+            --commit $env:GITHUB_SHA --limit 1 --json conclusion --jq '.[0].conclusion'
+          if ($head -ne $env:GITHUB_SHA -or $ci -ne 'success') {
+            Write-Output 'Skipping a stale commit or one without a successful CI run.'
+            return
+          }
+
+          $date = [DateTime]::UtcNow.AddHours(8).ToString('yyyyMMdd')
+          $short = $env:GITHUB_SHA.Substring(0, 7)
+          $zip = "foxy-nightly-$date-$short.zip"
+          $base = if ($previous) { 'nightly' } else {
+            gh api "repos/$env:GITHUB_REPOSITORY/releases/latest" --jq .tag_name
+          }
+          $changes = git log --format='- %s (%h)' "$base..HEAD"
+          @(
+            "## Foxy Nightly · $date · $short (#$env:GITHUB_RUN_NUMBER)"
+            ''
+            '每日测试版。请解压到独立目录，使用测试用 MySQL 实例并在连接前备份数据。切回正式版不会撤销数据库迁移。'
+            ''
+            "[下载本次 Windows 构建](https://github.com/$env:GITHUB_REPOSITORY/releases/download/nightly/$zip)"
+            ''
+            $changes
+          ) | Set-Content packages/foxy/release_notes.md -Encoding utf8
+          "zip=$zip" >> $env:GITHUB_OUTPUT
+          "label=$date · $short" >> $env:GITHUB_OUTPUT
+          "previous=$previous" >> $env:GITHUB_OUTPUT
+
+      - uses: ./.github/actions/build-windows
+        if: steps.prepare.outputs.zip != ''
+        with:
+          zip: ${{ steps.prepare.outputs.zip }}
+          nightly-label: ${{ steps.prepare.outputs.label }}
+
+      - name: Generate nightly manifest
+        if: steps.prepare.outputs.zip != ''
+        working-directory: packages/foxy
+        shell: pwsh
+        run: >-
+          dart run tool/release/make_update_manifest.dart
+          --zip ${{ steps.prepare.outputs.zip }} --tag nightly
+          --build-number $env:GITHUB_RUN_NUMBER --notes-file release_notes.md
+          --out nightly.yaml
+
+      - name: Publish rolling prerelease
+        if: steps.prepare.outputs.zip != ''
+        working-directory: packages/foxy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP_NAME: ${{ steps.prepare.outputs.zip }}
+          PREVIOUS: ${{ steps.prepare.outputs.previous }}
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $releaseArgs = @('--title', 'Foxy Nightly', '--prerelease', '--latest=false', '--notes-file', 'release_notes.md')
+          if (!$env:PREVIOUS) {
+            gh release create nightly $env:ZIP_NAME nightly.yaml --target $env:GITHUB_SHA @releaseArgs
+            return
+          }
+
+          # Keep the old ZIP available throughout. A failed --clobber can
+          # remove the manifest, so save a copy before switching builds.
+          gh release download nightly --pattern nightly.yaml --dir previous
+          gh release upload nightly $env:ZIP_NAME --clobber
+          try {
+            gh release upload nightly nightly.yaml --clobber
+            gh release edit nightly @releaseArgs
+            gh api --method PATCH "repos/$env:GITHUB_REPOSITORY/git/refs/tags/nightly" `
+              -f "sha=$env:GITHUB_SHA" -F force=true --silent
+          } catch {
+            gh release upload nightly previous/nightly.yaml --clobber
+            throw
+          }
+
+          # Only prune old nightly ZIPs after the new release is live.
+          $assets = gh release view nightly --json assets --jq '.assets | sort_by(.createdAt) | reverse | .[].name'
+          $assets | Where-Object { $_ -like 'foxy-nightly-*.zip' -and $_ -ne $env:ZIP_NAME } |
+            Select-Object -Skip 2 | ForEach-Object { gh release delete-asset nightly $_ --yes }
