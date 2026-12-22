@@ -1,4 +1,5 @@
 import 'package:foxy/feature/game_data/world/entity/pool_quest_entity.dart';
+import 'package:foxy/feature/game_data/world/repository/quest_title_query.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:laconic/laconic.dart';
@@ -31,20 +32,8 @@ class PoolQuestRepository with RepositoryMixin, _PoolQuestRepositoryMixin {
   }) async {
     final rows = await laconic
         .table('$_table as pq')
-        .select([
-          'pq.entry',
-          'pq.pool_entry',
-          'pq.description',
-          'COALESCE(NULLIF(qtl.Title, ""), qt.LogTitle, "") as questTitle',
-        ])
-        .leftJoin(
-          'quest_template as qt',
-          (join) => join.on('pq.entry', 'qt.ID'),
-        )
-        .leftJoin(
-          'quest_template_locale as qtl',
-          (join) => join.on('qt.ID', 'qtl.ID').where('qtl.locale', 'zhCN'),
-        )
+        .select(['pq.entry', 'pq.pool_entry', 'pq.description'])
+        .withQuestTitle('pq.entry', localeEnabled: localeEnabled)
         .where('pq.pool_entry', poolEntry)
         .orderBy('pq.entry')
         .limit(kPageSize)

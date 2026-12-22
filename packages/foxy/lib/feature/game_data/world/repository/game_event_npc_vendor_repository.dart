@@ -48,7 +48,9 @@ class GameEventNpcVendorRepository
           localeEnabled
               ? "COALESCE(NULLIF(ctl.Name, ''), ct.name) as creatureName"
               : 'ct.name as creatureName',
-          'COALESCE(NULLIF(itl.Name, ""), it.name, "") as itemName',
+          localeEnabled
+              ? "IF(itl.Name REGEXP '[^[:space:]]', itl.Name, it.name) as itemName"
+              : 'it.name as itemName',
         ])
         .leftJoin('creature as c', (join) => join.on('genv.guid', 'c.guid'))
         .leftJoin(
@@ -67,9 +69,12 @@ class GameEventNpcVendorRepository
           'item_template as it',
           (join) => join.on('genv.item', 'it.entry'),
         )
-        .leftJoin(
-          'item_template_locale as itl',
-          (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
+        .when(
+          localeEnabled,
+          (query) => query.leftJoin(
+            'item_template_locale as itl',
+            (join) => join.on('it.entry', 'itl.ID').where('itl.locale', 'zhCN'),
+          ),
         )
         .where('genv.eventEntry', eventEntry)
         .orderBy('genv.guid')

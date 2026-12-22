@@ -21,10 +21,12 @@ class PointOfInterestRepository
     return storePointOfInterest(copied);
   }
 
-  Future<int> countPointsOfInterest({PointOfInterestFilter? filter}) async {
+  Future<int> countPointsOfInterest({PointOfInterestFilter? filter}) {
     var builder = laconic.table('$_table as poi');
-    builder = _applyFilter(builder, filter);
-    return builder.count();
+    if (localeEnabled && filter != null && filter.name.isNotEmpty) {
+      builder = _joinLocale(builder);
+    }
+    return _applyFilter(builder, filter).count();
   }
 
   Future<PointOfInterestEntity> createPointOfInterest() async {
@@ -40,12 +42,7 @@ class PointOfInterestRepository
       'poi.Name',
       if (localeEnabled) 'poil.Name as localeName',
     ]);
-    if (localeEnabled) {
-      builder = builder.leftJoin(
-        '$_localeTable as poil',
-        (join) => join.on('poi.ID', 'poil.ID').where('poil.locale', 'zhCN'),
-      );
-    }
+    if (localeEnabled) builder = _joinLocale(builder);
     builder = _applyFilter(builder, filter);
     final results = await builder
         .orderBy('poi.ID')
@@ -73,12 +70,17 @@ class PointOfInterestRepository
       builder = builder.where('poi.ID', filter.id);
     }
     if (filter.name.isNotEmpty) {
-      builder = builder.where(
-        'poi.Name',
+      builder = builder.whereAny(
+        ['poi.Name', if (localeEnabled) 'poil.Name'],
         '%${ParseUtil.escapeLike(filter.name)}%',
         comparator: 'like',
       );
     }
     return builder;
   }
+
+  QueryBuilder _joinLocale(QueryBuilder builder) => builder.leftJoin(
+    '$_localeTable as poil',
+    (join) => join.on('poi.ID', 'poil.ID').where('poil.locale', 'zhCN'),
+  );
 }

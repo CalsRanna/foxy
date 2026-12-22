@@ -1,4 +1,5 @@
 import 'package:foxy/feature/game_data/world/entity/game_event_seasonal_quest_relation_entity.dart';
+import 'package:foxy/feature/game_data/world/repository/quest_title_query.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:laconic/laconic.dart';
@@ -36,19 +37,8 @@ class GameEventSeasonalQuestRelationRepository
   }) async {
     final rows = await laconic
         .table('$_table as gesq')
-        .select([
-          'gesq.questId',
-          'gesq.eventEntry',
-          'COALESCE(NULLIF(qtl.Title, ""), qt.LogTitle, "") as questTitle',
-        ])
-        .leftJoin(
-          'quest_template as qt',
-          (join) => join.on('gesq.questId', 'qt.ID'),
-        )
-        .leftJoin(
-          'quest_template_locale as qtl',
-          (join) => join.on('qt.ID', 'qtl.ID').where('qtl.locale', 'zhCN'),
-        )
+        .select(['gesq.questId', 'gesq.eventEntry'])
+        .withQuestTitle('gesq.questId', localeEnabled: localeEnabled)
         .where('gesq.eventEntry', eventEntry)
         .orderBy('gesq.questId')
         .limit(kPageSize)

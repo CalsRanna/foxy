@@ -44,5 +44,5 @@ class PointOfInterestEntity with _PointOfInterestEntityMixin {
 }
 
 extension BriefPointOfInterestEntityDisplay on BriefPointOfInterestEntity {
-  String get displayName => localeName.isNotEmpty ? localeName : name;
+  String get displayName => localeName.trim().isNotEmpty ? localeName : name;
 }

@@ -1,4 +1,5 @@
 import 'package:foxy/feature/game_data/world/entity/game_event_game_object_quest_entity.dart';
+import 'package:foxy/feature/game_data/world/repository/quest_title_query.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:laconic/laconic.dart';
@@ -38,26 +39,23 @@ class GameEventGameObjectQuestRepository
           'gegq.eventEntry',
           'gegq.id',
           'gegq.quest',
-          'COALESCE(NULLIF(gtl.name, ""), gt.name, "") as gameObjectName',
-          'COALESCE(NULLIF(qtl.Title, ""), qt.LogTitle, "") as questTitle',
+          localeEnabled
+              ? "IF(gtl.name REGEXP '[^[:space:]]', gtl.name, gt.name) as gameObjectName"
+              : 'gt.name as gameObjectName',
         ])
         .leftJoin(
           'gameobject_template as gt',
           (join) => join.on('gegq.id', 'gt.entry'),
         )
-        .leftJoin(
-          'gameobject_template_locale as gtl',
-          (join) =>
-              join.on('gt.entry', 'gtl.entry').where('gtl.locale', 'zhCN'),
+        .when(
+          localeEnabled,
+          (query) => query.leftJoin(
+            'gameobject_template_locale as gtl',
+            (join) =>
+                join.on('gt.entry', 'gtl.entry').where('gtl.locale', 'zhCN'),
+          ),
         )
-        .leftJoin(
-          'quest_template as qt',
-          (join) => join.on('gegq.quest', 'qt.ID'),
-        )
-        .leftJoin(
-          'quest_template_locale as qtl',
-          (join) => join.on('qt.ID', 'qtl.ID').where('qtl.locale', 'zhCN'),
-        )
+        .withQuestTitle('gegq.quest', localeEnabled: localeEnabled)
         .where('gegq.eventEntry', eventEntry)
         .orderBy('gegq.id')
         .orderBy('gegq.quest')
