@@ -1142,10 +1142,10 @@ packages:
     dependency: "direct dev"
     description:
       name: sort_members
-      sha256: "60552143e82bb9158e9809ff8434001fb2f1cad5017bb27c59cf73b0ecad78cf"
+      sha256: "020402d5ba192adb5a5daf5246c85f9d592e1d3abcfcfa47c1e863c965869f66"
       url: "https://pub.dev"
     source: hosted
-    version: "0.1.0"
+    version: "0.2.0"
   source_gen:
     dependency: transitive
     description:

@@ -6,7 +6,7 @@ environment:
   sdk: ^3.13.0
 
 dev_dependencies:
-  sort_members: ^0.1.0
+  sort_members: ^0.2.0
 
 workspace:
   - packages/foxy
