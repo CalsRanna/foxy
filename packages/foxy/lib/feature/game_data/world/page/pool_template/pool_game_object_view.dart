@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/world/entity/pool_game_object_entity.dart';
+import 'package:foxy/feature/game_data/world/picker/world_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/world/view_model/pool_game_object_linked_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
+import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -66,7 +68,8 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
             Expanded(
               child: FoxyFormItem(
                 label: '物体 GUID',
-                child: FoxyNumberInput<int>(
+                child: FoxyEntityPicker(
+                  delegate: WorldEntityPickerDelegates.gameObject,
                   controller: viewModel.guidController,
                   placeholder: 'guid',
                 ),

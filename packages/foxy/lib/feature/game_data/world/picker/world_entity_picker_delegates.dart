@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/world/entity/destructible_model_data_enti
 import 'package:foxy/feature/game_data/world/entity/game_event_entity.dart';
 import 'package:foxy/feature/game_data/world/entity/game_object_art_kit_entity.dart';
 import 'package:foxy/feature/game_data/world/entity/game_object_display_info_entity.dart';
+import 'package:foxy/feature/game_data/world/entity/game_object_entity.dart';
 import 'package:foxy/feature/game_data/world/entity/game_object_template_entity.dart';
 import 'package:foxy/feature/game_data/world/entity/holiday_entity.dart';
 import 'package:foxy/feature/game_data/world/entity/pool_template_entity.dart';
@@ -19,6 +20,7 @@ import 'package:foxy/feature/game_data/world/repository/destructible_model_data_
 import 'package:foxy/feature/game_data/world/repository/game_event_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_object_art_kit_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_object_display_info_repository.dart';
+import 'package:foxy/feature/game_data/world/repository/game_object_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_object_template_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/holiday_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/pool_template_repository.dart';
@@ -50,6 +52,9 @@ class WorldEntityPickerDelegates {
 
   static FoxyEntityPickerDelegate<BriefGameEventEntity> get gameEvent =>
       instance._gameEvent;
+
+  static FoxyEntityPickerDelegate<BriefGameObjectEntity> get gameObject =>
+      instance._gameObject;
 
   static FoxyEntityPickerDelegate<BriefGameObjectArtKitEntity>
   get gameObjectArtKit => instance._gameObjectArtKit;
@@ -347,6 +352,46 @@ class WorldEntityPickerDelegates {
         ),
     count: (v) => GetIt.instance.get<GameEventRepository>().countGameEvents(
       filter: GameEventFilter(eventEntry: v.integer(0), description: v.text(1)),
+    ),
+  );
+
+  late final _gameObject = FoxyEntityPickerDelegate<BriefGameObjectEntity>(
+    title: '游戏对象实例',
+    errorLabel: '搜索游戏对象实例失败',
+    prefillId: false,
+    filters: const [FoxyEntityPickerFilter.integer('游戏对象模板 ID')],
+    columns: [
+      FoxyEntityPickerColumn(
+        header: 'GUID',
+        width: 120,
+        text: (spawn) => spawn.guid.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '模板编号',
+        width: 120,
+        text: (spawn) => spawn.id.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '地图',
+        width: 120,
+        text: (spawn) => spawn.mapId.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '坐标（X, Y, Z）',
+        text: (spawn) =>
+            '${spawn.positionX.toStringAsFixed(2)}, '
+            '${spawn.positionY.toStringAsFixed(2)}, '
+            '${spawn.positionZ.toStringAsFixed(2)}',
+      ),
+    ],
+    idOf: (spawn) => spawn.guid,
+    fetch: (page, v) =>
+        GetIt.instance.get<GameObjectRepository>().getBriefGameObjects(
+          page: page,
+          filter: GameObjectFilter(id: v.integer(0)),
+        ),
+    count: (v) => GetIt.instance.get<GameObjectRepository>().countGameObjects(
+      filter: GameObjectFilter(id: v.integer(0)),
     ),
   );
 

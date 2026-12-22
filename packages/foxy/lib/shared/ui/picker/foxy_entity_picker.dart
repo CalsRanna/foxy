@@ -52,6 +52,9 @@ class FoxyEntityPickerColumn<T> {
 class FoxyEntityPickerDelegate<T> {
   final String title;
   final String errorLabel;
+
+  /// Disable when the first filter searches a different key than [idOf].
+  final bool prefillId;
   final List<FoxyEntityPickerFilter> filters;
   final List<FoxyEntityPickerColumn<T>> columns;
   final int Function(T) idOf;
@@ -67,6 +70,7 @@ class FoxyEntityPickerDelegate<T> {
     required this.idOf,
     required this.fetch,
     required this.count,
+    this.prefillId = true,
     this.emptyText,
   }) : assert(
          filters.length >= 1 && filters.length <= 2,
@@ -387,7 +391,7 @@ class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
         context: context,
         builder: (context) => _EntityPickerDialog<T>(
           delegate: widget.delegate,
-          initialValue: currentId,
+          initialValue: widget.delegate.prefillId ? currentId : 0,
         ),
       );
       if (!mounted) return;

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:foxy/feature/game_data/creature/picker/creature_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/world/entity/game_event_creature_entity.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_event_creature_linked_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -69,7 +71,8 @@ class _GameEventCreatureViewState extends State<GameEventCreatureView>
         Expanded(
           child: FoxyFormItem(
             label: '生物 GUID',
-            child: FoxyNumberInput<int>(
+            child: FoxyEntityPicker(
+              delegate: CreatureEntityPickerDelegates.creature,
               controller: viewModel.guidController,
               placeholder: 'guid',
             ),

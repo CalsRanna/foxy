@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foxy/feature/game_data/creature/picker/creature_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/world/entity/game_event_npc_vendor_entity.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_event_npc_vendor_linked_list_view_model.dart';
@@ -76,7 +77,8 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
             Expanded(
               child: FoxyFormItem(
                 label: '商人 GUID',
-                child: FoxyNumberInput<int>(
+                child: FoxyEntityPicker(
+                  delegate: CreatureEntityPickerDelegates.creature,
                   controller: viewModel.guidController,
                   placeholder: 'guid',
                 ),
