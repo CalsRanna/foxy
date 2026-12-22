@@ -68,6 +68,8 @@ abstract final class TableDisplayNames {
     'gameobject_questender': '游戏对象交付任务',
     'gameobject_questitem': '游戏对象任务物品',
     'gameobject_queststarter': '游戏对象接取任务',
+    'gameobject': '游戏对象实例',
+    'gameobject_addon': '游戏对象实例附加属性',
     'gameobject_template': '游戏对象模板',
     'gameobject_template_addon': '游戏对象模板附加属性',
     'gossip_menu': '对话菜单',

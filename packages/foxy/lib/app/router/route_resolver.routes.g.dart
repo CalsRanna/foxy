@@ -535,6 +535,10 @@ abstract final class RouteRegistry {
       table: 'game_event',
       keyColumns: ['eventEntry'],
     ),
+    'GameObjectDetailRoute': GeneratedRouteTarget(
+      table: 'gameobject',
+      keyColumns: ['guid'],
+    ),
     'GameObjectLootTemplateDetailRoute': GeneratedRouteTarget(
       table: 'gameobject_loot_template',
       keyColumns: ['Entry', 'Item'],
@@ -835,6 +839,11 @@ abstract final class RouteRegistry {
       keyColumn: 'id',
       buildRoute: (id) => GameTeleDetailRoute(gameTeleKey: id),
     ),
+    'gameobject': GeneratedSingleKeyRouteSpec(
+      menu: RouterMenu.gameObject,
+      keyColumn: 'guid',
+      buildRoute: (id) => GameObjectDetailRoute(gameObjectKey: id),
+    ),
     'gameobject_template': GeneratedSingleKeyRouteSpec(
       menu: RouterMenu.gameObjectTemplate,
       keyColumn: 'entry',
@@ -979,6 +988,10 @@ abstract final class RouteRegistry {
         'game_event_seasonal_questrelation': GeneratedSingleParentFallbackSpec(
           parentTable: 'game_event',
           parentColumn: 'eventEntry',
+        ),
+        'gameobject_addon': GeneratedSingleParentFallbackSpec(
+          parentTable: 'gameobject',
+          parentColumn: 'guid',
         ),
         'gameobject_questender': GeneratedSingleParentFallbackSpec(
           parentTable: 'quest_template',

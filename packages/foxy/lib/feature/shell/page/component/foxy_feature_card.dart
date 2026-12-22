@@ -10,6 +10,7 @@ class FoxyFeatureCard extends StatefulWidget {
     'swords': LucideIcons.swords,
     'badgeQuestionMark': LucideIcons.badgeQuestionMark,
     'mapPin': LucideIcons.mapPin,
+    'mapPinned': LucideIcons.mapPinned,
     'messageCircle': LucideIcons.messageCircle,
     'code': LucideIcons.code,
     'shell': LucideIcons.shell,

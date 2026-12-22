@@ -5,6 +5,24 @@ abstract final class GameObjectConstants {
   static const unusedGameObjectDataField =
       IntegerNumberFieldSpec<GameObjectDataReference>('未使用');
 
+  /// GameObjectData.h::GOState
+  static const stateOptions = <int, String>{0: '已激活', 1: '就绪', 2: '替代激活'};
+
+  static const invisibilityTypeOptions = <int, String>{
+    0: '通用',
+    1: '未知 1',
+    2: '未知 2',
+    3: '陷阱',
+    4: '未知 4',
+    5: '未知 5',
+    6: '醉酒',
+    7: '未知 7',
+    8: '未知 8',
+    9: '未知 9',
+    10: '未知 10',
+    11: '未知 11',
+  };
+
   /// `SharedDefines.h::GameobjectTypes`, 0..35 in 3.3.5a.
   static const gameObjectTypeOptions = <int, String>{
     0: '门',

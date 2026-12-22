@@ -23,6 +23,7 @@ class FoxyRouter extends RootStackRouter {
       AutoRoute(page: CreatureListRoute.page),
       AutoRoute(page: ItemTemplateListRoute.page),
       AutoRoute(page: GameObjectTemplateListRoute.page),
+      AutoRoute(page: GameObjectListRoute.page),
       AutoRoute(page: QuestTemplateListRoute.page),
       AutoRoute(page: GossipMenuListRoute.page),
       AutoRoute(page: SmartScriptListRoute.page),
@@ -44,6 +45,7 @@ class FoxyRouter extends RootStackRouter {
 
       /// GameObject Template
       AutoRoute(page: GameObjectTemplateDetailRoute.page),
+      AutoRoute(page: GameObjectDetailRoute.page),
 
       /// Gossip Menu
       AutoRoute(page: GossipMenuDetailRoute.page),

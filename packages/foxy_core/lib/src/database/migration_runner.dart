@@ -21,6 +21,7 @@ import 'package:foxy_core/src/database/migration/migration_202612140000.dart';
 import 'package:foxy_core/src/database/migration/migration_202612210000.dart';
 import 'package:foxy_core/src/database/migration/migration_202612220000.dart';
 import 'package:foxy_core/src/database/migration/migration_202612220001.dart';
+import 'package:foxy_core/src/database/migration/migration_202612220002.dart';
 import 'package:foxy_core/src/logging/logger_util.dart';
 import 'package:laconic/laconic.dart';
 
@@ -146,6 +147,7 @@ class MigrationRunner {
       Migration202612210000(),
       Migration202612220000(),
       Migration202612220001(),
+      Migration202612220002(),
     ];
 
     for (final migration in migrations) {

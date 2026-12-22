@@ -84,6 +84,7 @@ enum FeatureDomain {
       RouterMenu.fishingLootTemplate ||
       RouterMenu.mailLootTemplate => FeatureDomain.loot,
       RouterMenu.gameObjectTemplate ||
+      RouterMenu.gameObject ||
       RouterMenu.areaTable ||
       RouterMenu.gameTele ||
       RouterMenu.poolTemplate ||

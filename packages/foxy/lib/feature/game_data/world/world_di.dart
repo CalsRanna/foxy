@@ -16,9 +16,11 @@ import 'package:foxy/feature/game_data/world/repository/game_event_pool_reposito
 import 'package:foxy/feature/game_data/world/repository/game_event_prerequisite_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_event_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_event_seasonal_quest_relation_repository.dart';
+import 'package:foxy/feature/game_data/world/repository/game_object_addon_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_object_art_kit_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_object_display_info_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_object_quest_item_repository.dart';
+import 'package:foxy/feature/game_data/world/repository/game_object_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_object_template_addon_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_object_template_locale_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_object_template_repository.dart';
@@ -55,6 +57,9 @@ import 'package:foxy/feature/game_data/world/view_model/game_event_npc_vendor_li
 import 'package:foxy/feature/game_data/world/view_model/game_event_pool_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_event_prerequisite_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_event_seasonal_quest_relation_linked_list_view_model.dart';
+import 'package:foxy/feature/game_data/world/view_model/game_object_addon_linked_detail_view_model.dart';
+import 'package:foxy/feature/game_data/world/view_model/game_object_detail_view_model.dart';
+import 'package:foxy/feature/game_data/world/view_model/game_object_list_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_object_quest_item_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_object_template_addon_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_object_template_detail_view_model.dart';
@@ -83,6 +88,9 @@ abstract final class WorldDi {
     getIt.registerFactory(() => GameObjectTemplateListViewModel());
     getIt.registerFactory(() => GameObjectTemplateDetailViewModel());
     getIt.registerFactory(() => GameObjectTemplateAddonLinkedDetailViewModel());
+    getIt.registerFactory(() => GameObjectListViewModel());
+    getIt.registerFactory(() => GameObjectDetailViewModel());
+    getIt.registerFactory(() => GameObjectAddonLinkedDetailViewModel());
     getIt.registerFactory(() => GameObjectQuestItemLinkedListViewModel());
     getIt.registerFactory(() => GameTeleListViewModel());
     getIt.registerFactory(() => GameTeleDetailViewModel());
@@ -137,6 +145,8 @@ abstract final class WorldDi {
     getIt.registerLazySingleton(() => GameObjectArtKitRepository());
     getIt.registerLazySingleton(() => GameObjectDisplayInfoRepository());
     getIt.registerLazySingleton(() => GameObjectQuestItemRepository());
+    getIt.registerLazySingleton(() => GameObjectAddonRepository());
+    getIt.registerLazySingleton(() => GameObjectRepository());
     getIt.registerLazySingleton(() => GameObjectTemplateAddonRepository());
     getIt.registerLazySingleton(() => GameObjectTemplateLocaleRepository());
     getIt.registerLazySingleton(() => GameObjectTemplateRepository());

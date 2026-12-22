@@ -4148,6 +4148,63 @@ abstract final class AgentFieldSemantics {
         reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
     },
+    'gameobject': {
+      'areaId': ColumnSemantics.reference(
+        label: '子区域',
+        reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
+      ),
+      'id': ColumnSemantics.reference(
+        label: '游戏对象模板',
+        reference: ColumnReference(
+          table: 'gameobject_template',
+          column: 'entry',
+        ),
+      ),
+      'map': ColumnSemantics.reference(
+        label: '地图',
+        reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
+      ),
+      'spawnMask': ColumnSemantics.flags(
+        label: '刷新难度',
+        flags: [
+          ColumnFlag(value: 1, label: '普通 / 10人普通'),
+          ColumnFlag(value: 2, label: '英雄 / 25人普通'),
+          ColumnFlag(value: 4, label: '10人英雄'),
+          ColumnFlag(value: 8, label: '25人英雄'),
+        ],
+      ),
+      'state': ColumnSemantics.enumValues(
+        label: '对象状态',
+        values: {0: '已激活', 1: '就绪', 2: '替代激活'},
+      ),
+      'zoneId': ColumnSemantics.reference(
+        label: '区域',
+        reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
+      ),
+    },
+    'gameobject_addon': {
+      'guid': ColumnSemantics.reference(
+        label: '游戏对象实例',
+        reference: ColumnReference(table: 'gameobject', column: 'guid'),
+      ),
+      'invisibilityType': ColumnSemantics.enumValues(
+        label: '隐形类型',
+        values: {
+          0: '通用',
+          1: '未知 1',
+          2: '未知 2',
+          3: '陷阱',
+          4: '未知 4',
+          5: '未知 5',
+          6: '醉酒',
+          7: '未知 7',
+          8: '未知 8',
+          9: '未知 9',
+          10: '未知 10',
+          11: '未知 11',
+        },
+      ),
+    },
     'gameobject_loot_template': {
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',

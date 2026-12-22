@@ -388,9 +388,11 @@ flowchart TB
   S3 -->|导入导出 · MPQ · 图标| dbc
 ```
 
-模块明细：`creature_template`、`creature`、`item`、`quest`、`spell`、`game_object`、`gossip_menu`、`condition`、`smart_script` 各自带列表页、详情页与子表编辑视图（如 `creature_loot_template`、`creature_quest_starter`、`item_random_properties`）。
+模块明细：`creature_template`、`creature`、`item`、`quest`、`spell`、`gameobject_template`、`gameobject`、`gossip_menu`、`condition`、`smart_script` 各自带列表页、详情页与子表编辑视图（如 `creature_loot_template`、`creature_quest_starter`、`item_random_properties`）。
 
 生物实例（`creature`）的独立列表通过详情页新增和编辑实例，按 `creature.guid` 绑定一对一附加属性（`creature_addon`）。生物模板的「刷新实例」标签按 `creature.id` 筛选并隐藏模板编号列，在 `FoxyFormDialog` 中新增和编辑实例。两个入口复用同一套表单字段和保存逻辑。
+
+游戏对象实例（`gameobject`）的独立列表仅按游戏对象模板 ID（`gameobject.id`）筛选，详情页按 `guid` 绑定一对一附加属性（`gameobject_addon`）。游戏对象模板的「刷新实例」标签按已保存的模板编号筛选 `gameobject.id`，复用实例列表，在弹窗中新增和编辑。
 
 生物模板和生物实例的「路径点」标签分别读取「模板补充」和「附加属性」已保存的 `path_id`，未配置时禁用，实例不回退到模板。两个标签与独立路径点模块共用 `waypoint_data` 列表与编辑字段。独立入口新增时默认创建新路径，标签内新增时默认追加到当前路径。修改同一路径的节点会影响所有引用该路径的记录。
 

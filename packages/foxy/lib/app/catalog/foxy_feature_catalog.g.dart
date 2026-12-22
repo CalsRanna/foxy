@@ -257,6 +257,17 @@ abstract final class FoxyFeatureCatalog {
         ),
       ],
     ),
+    'gameObject': FoxyFeatureModule(
+      primaryTable: 'gameobject',
+      filters: ['游戏对象模板 ID（id）'],
+      tabs: [
+        FoxyFeatureTab(
+          label: '附加属性',
+          table: 'gameobject_addon',
+          kind: FoxyFeatureTabKind.form,
+        ),
+      ],
+    ),
     'gameObjectLootTemplate': FoxyFeatureModule(
       primaryTable: 'gameobject_loot_template',
       filters: ['模板编号（Entry）', '物品名称（name）'],
@@ -287,6 +298,11 @@ abstract final class FoxyFeatureCatalog {
           kind: FoxyFeatureTabKind.table,
         ),
         FoxyFeatureTab(label: '关联任务', kind: FoxyFeatureTabKind.table),
+        FoxyFeatureTab(
+          label: '刷新实例',
+          table: 'gameobject',
+          kind: FoxyFeatureTabKind.table,
+        ),
       ],
     ),
     'gameTele': FoxyFeatureModule(

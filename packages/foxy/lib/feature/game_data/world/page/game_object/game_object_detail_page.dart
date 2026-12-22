@@ -1,0 +1,84 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:foxy/feature/game_data/world/page/game_object/game_object_addon_view.dart';
+import 'package:foxy/feature/game_data/world/page/game_object/game_object_view.dart';
+import 'package:foxy/feature/game_data/world/view_model/game_object_addon_linked_detail_view_model.dart';
+import 'package:foxy/feature/game_data/world/view_model/game_object_detail_view_model.dart';
+import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_ui/foxy_ui.dart';
+import 'package:get_it/get_it.dart';
+import 'package:signals_flutter/signals_flutter.dart';
+
+@RoutePage()
+class GameObjectDetailPage extends StatefulWidget {
+  final int? gameObjectKey;
+
+  const GameObjectDetailPage({super.key, this.gameObjectKey});
+
+  @override
+  State<GameObjectDetailPage> createState() => _GameObjectDetailPageState();
+}
+
+class _GameObjectDetailPageState extends State<GameObjectDetailPage>
+    with DialogErrorState {
+  final viewModel = GetIt.instance.get<GameObjectDetailViewModel>();
+  final addon = GetIt.instance.get<GameObjectAddonLinkedDetailViewModel>();
+  late final VoidCallback _unsubscribeKey;
+
+  @override
+  ReadonlySignal<String?> get dialogError => addon.refreshError;
+
+  @override
+  Widget build(BuildContext context) {
+    const tabs = [Text('基本信息'), Text('附加属性')];
+    return SignalBuilder(
+      builder: (_) {
+        final key = viewModel.persistedKey.value;
+        return FoxyDetailPageLayout(
+          title: '游戏对象实例详情',
+          recordKey: key == null ? null : '#$key',
+          recordName: key == null ? null : '模板 #${viewModel.entity.value?.id}',
+          isNew: key == null,
+          child: FoxyTab(
+            tabs: tabs,
+            contents: [
+              GameObjectView(key: ValueKey('main-$key'), viewModel: viewModel),
+              GameObjectAddonView(
+                key: ValueKey('addon-$key'),
+                viewModel: addon,
+              ),
+            ],
+            disabledIndexes: key == null || key <= 0 ? {1} : {},
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _unsubscribeKey();
+    addon.dispose();
+    viewModel.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _unsubscribeKey = viewModel.persistedKey.subscribe((key) {
+      if (key != null && key > 0) addon.setLinkKey(key);
+    });
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    try {
+      await viewModel.initSignals(key: widget.gameObjectKey);
+    } catch (error) {
+      if (!mounted) return;
+      DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
+    }
+  }
+}

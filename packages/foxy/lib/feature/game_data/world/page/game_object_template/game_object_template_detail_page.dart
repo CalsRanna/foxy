@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/quest/page/quest_template/entity_quest_relation_view.dart';
 import 'package:foxy/feature/game_data/rule/page/smart_script/entity_smart_script_view.dart';
 import 'package:foxy/feature/game_data/world/entity/game_object_template_entity.dart';
+import 'package:foxy/feature/game_data/world/page/game_object/game_object_list_page.dart';
 import 'package:foxy/feature/game_data/world/page/game_object_template/game_object_loot_template_view.dart';
 import 'package:foxy/feature/game_data/world/page/game_object_template/game_object_quest_item_view.dart';
 import 'package:foxy/feature/game_data/world/page/game_object_template/game_object_template_addon_view.dart';
@@ -65,6 +66,7 @@ class _GameObjectTemplateDetailPageState
           Text('物品掉落'),
           Text('内建脚本'),
           Text('关联任务'),
+          Text('刷新实例'),
         ];
         return FoxyDetailPageLayout(
           title: '游戏对象模板详情',
@@ -80,6 +82,10 @@ class _GameObjectTemplateDetailPageState
               GameObjectLootTemplateView(linkKey: lootId),
               EntitySmartScriptView(entryOrGuid: entry ?? 0, sourceType: 1),
               EntityQuestRelationView(entityId: entry ?? 0, isGameObject: true),
+              GameObjectListView(
+                key: ValueKey('spawns-$entry'),
+                templateId: entry ?? 0,
+              ),
             ],
             disabledIndexes: GameObjectTemplateDetailPage.disabledTabIndexes(
               key,

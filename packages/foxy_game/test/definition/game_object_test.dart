@@ -2,6 +2,14 @@ import 'package:foxy_game/definition.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Spawn states and invisibility types cover the server values', () {
+    expect(GameObjectConstants.stateOptions.keys.toSet(), {0, 1, 2});
+    expect(
+      GameObjectConstants.invisibilityTypeOptions.keys.toSet(),
+      _range(0, 11),
+    );
+  });
+
   test('GameobjectTypes covers the full AzerothCore range from 0 to 35', () {
     expect(GameObjectConstants.gameObjectTypeOptions.keys.toSet(), {
       for (var type = 0; type <= 35; type++) type,
