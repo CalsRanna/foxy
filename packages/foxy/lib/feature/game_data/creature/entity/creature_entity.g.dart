@@ -12,6 +12,7 @@ final class BriefCreatureEntity {
   final double positionY;
   final double positionZ;
   final int spawnTimeSecs;
+  final String templateName;
 
   const BriefCreatureEntity({
     this.guid = 0,
@@ -23,6 +24,7 @@ final class BriefCreatureEntity {
     this.positionY = 0.0,
     this.positionZ = 0.0,
     this.spawnTimeSecs = 120,
+    this.templateName = '',
   });
 
   factory BriefCreatureEntity.fromJson(Map<String, dynamic> json) {
@@ -60,6 +62,7 @@ final class BriefCreatureEntity {
           : json['spawntimesecs'] == false
           ? 0
           : (json['spawntimesecs'] as num?)?.toInt() ?? 120,
+      templateName: json['templateName']?.toString() ?? '',
     );
   }
 
@@ -74,6 +77,7 @@ final class BriefCreatureEntity {
     positionY,
     positionZ,
     spawnTimeSecs,
+    templateName,
   ]);
 
   int get key => guid;
@@ -90,7 +94,8 @@ final class BriefCreatureEntity {
             positionX == other.positionX &&
             positionY == other.positionY &&
             positionZ == other.positionZ &&
-            spawnTimeSecs == other.spawnTimeSecs;
+            spawnTimeSecs == other.spawnTimeSecs &&
+            templateName == other.templateName;
   }
 
   @override
@@ -104,7 +109,8 @@ final class BriefCreatureEntity {
         'positionX: $positionX, '
         'positionY: $positionY, '
         'positionZ: $positionZ, '
-        'spawnTimeSecs: $spawnTimeSecs'
+        'spawnTimeSecs: $spawnTimeSecs, '
+        'templateName: $templateName'
         ')';
   }
 }

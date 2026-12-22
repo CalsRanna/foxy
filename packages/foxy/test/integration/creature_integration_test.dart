@@ -21,8 +21,12 @@ void main() {
   setUpAll(() async {
     // AzerothCore 2026_06_16_00 moved the primary template from id1 to id.
     await connectIntegrationWorldDatabase([
-      'create table creature_template (entry int unsigned primary key)',
-      'insert into creature_template values (42), (43)',
+      'create table creature_template (entry int unsigned primary key, name varchar(64))',
+      "insert into creature_template values (42, 'City Guard'), (43, 'Farmer')",
+      '''create table creature_template_locale (
+        entry int unsigned, locale char(4), Name varchar(64), primary key (entry, locale)
+      )''',
+      "insert into creature_template_locale values (42, 'zhCN', '城市卫兵'), (43, 'zhTW', '城市卫兵')",
       '''create table creature (
         guid int unsigned primary key auto_increment, id int unsigned not null,
         map smallint unsigned default 0, zoneId smallint unsigned default 0,
@@ -53,7 +57,7 @@ void main() {
       bus.destroy();
       await GetIt.instance.reset();
       await Database.instance.laconic.statement(
-        'drop table creature_addon, creature, creature_template',
+        'drop table creature_addon, creature, creature_template_locale, creature_template',
       );
       await Database.instance.close();
     });
@@ -110,7 +114,7 @@ void main() {
     expect((await points.createWaypointDataPoint(pathId: 900)).point, 102);
   });
 
-  test('Template and GUID filters agree across maps and pages', () async {
+  test('Template name and GUID filters agree across maps and pages', () async {
     final rows = List.generate(
       creatures.kPageSize + 1,
       (i) => '(${i + 1},42,${i % 2})',
@@ -120,13 +124,26 @@ void main() {
       'insert into creature (guid,id,map) values '
       '${rows.join(',')}, ($otherGuid,43,0)',
     );
-    const filter = CreatureFilter(id: 42);
+    const filter = CreatureFilter(templateName: '卫兵');
     expect(await creatures.countCreatures(filter: filter), rows.length);
     final first = await creatures.getBriefCreatures(filter: filter);
     final last = await creatures.getBriefCreatures(page: 2, filter: filter);
     expect(first, hasLength(creatures.kPageSize));
     expect(first.first.guid, 1);
     expect(last.single.guid, rows.length);
+    expect(last.single.templateName, '城市卫兵');
+    final fallback = await creatures.getBriefCreatures(
+      filter: CreatureFilter(guid: otherGuid),
+    );
+    expect(fallback.single.templateName, 'Farmer');
+    expect(
+      await creatures.countCreatures(filter: const CreatureFilter(id: 42)),
+      rows.length,
+    );
+    final match = await creatures.getBriefCreatures(
+      filter: const CreatureFilter(guid: 1, templateName: 'Guard'),
+    );
+    expect(match.single.guid, 1);
     expect(
       await creatures.countCreatures(filter: CreatureFilter(guid: otherGuid)),
       1,

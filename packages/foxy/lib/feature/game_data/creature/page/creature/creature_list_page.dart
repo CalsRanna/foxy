@@ -10,6 +10,7 @@ import 'package:foxy/feature/game_data/creature/view_model/creature_list_view_mo
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
+import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -79,9 +80,9 @@ class _CreatureListViewState extends State<CreatureListView>
         placeholder: 'GUID（guid）',
         onSubmitted: (_) => viewModel.search(),
       ),
-      FoxyIntFilterInput(
-        controller: viewModel.idController,
-        placeholder: '生物模板 ID（id）',
+      FoxyStringInput(
+        controller: viewModel.templateNameController,
+        placeholder: '模板名称（name）',
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -108,10 +109,11 @@ class _CreatureListViewState extends State<CreatureListView>
             cell: (_, creature) => Text(creature.guid.toString()),
           ),
           if (widget.templateId == null)
-            FoxyTableColumn.fixed(
-              label: '模板编号',
-              width: 120,
-              cell: (_, creature) => Text(creature.id.toString()),
+            FoxyTableColumn.flex(
+              label: '模板名称',
+              cell: (_, creature) => Text(
+                creature.templateName.isEmpty ? '-' : creature.templateName,
+              ),
             ),
           FoxyTableColumn.fixed(
             label: '地图',

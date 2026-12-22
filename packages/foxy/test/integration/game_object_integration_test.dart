@@ -18,8 +18,12 @@ void main() {
 
   setUpAll(() async {
     await connectIntegrationWorldDatabase([
-      'create table gameobject_template (entry int unsigned primary key)',
-      'insert into gameobject_template values (42), (43)',
+      'create table gameobject_template (entry int unsigned primary key, name varchar(64))',
+      "insert into gameobject_template values (42, 'Iron Chest'), (43, 'Mailbox')",
+      '''create table gameobject_template_locale (
+        entry int unsigned, locale char(4), name varchar(64), primary key (entry, locale)
+      )''',
+      "insert into gameobject_template_locale values (42, 'zhCN', '铁宝箱'), (43, 'zhTW', '铁宝箱')",
       '''create table gameobject (
         guid int unsigned primary key auto_increment, id int unsigned not null,
         map smallint unsigned default 0, zoneId smallint unsigned default 0,
@@ -48,7 +52,7 @@ void main() {
       bus.destroy();
       await GetIt.instance.reset();
       await Database.instance.laconic.statement(
-        'drop table gameobject_addon, gameobject, gameobject_template',
+        'drop table gameobject_addon, gameobject, gameobject_template_locale, gameobject_template',
       );
       await Database.instance.close();
     });
@@ -59,29 +63,39 @@ void main() {
     await Database.instance.laconic.statement('delete from gameobject');
   });
 
-  test(
-    'template filter counts and pages spawns across maps and zones',
-    () async {
-      final rows = List.generate(
-        gameObjects.kPageSize,
-        (i) => '(${i + 1},42,0,12)',
-      );
-      await Database.instance.laconic.statement(
-        'insert into gameobject (guid,id,map,zoneId) values '
-        "${rows.join(',')}, (10001,43,0,12), (10002,42,1,0)",
-      );
-      const filter = GameObjectFilter(id: 42);
-      expect(
-        await gameObjects.countGameObjects(filter: filter),
-        rows.length + 1,
-      );
-      final last = await gameObjects.getBriefGameObjects(
-        page: 2,
-        filter: filter,
-      );
-      expect(last.single.guid, 10002);
-    },
-  );
+  test('template name and GUID filters agree across maps and pages', () async {
+    final rows = List.generate(
+      gameObjects.kPageSize,
+      (i) => '(${i + 1},42,0,12)',
+    );
+    await Database.instance.laconic.statement(
+      'insert into gameobject (guid,id,map,zoneId) values '
+      "${rows.join(',')}, (10001,43,0,12), (10002,42,1,0)",
+    );
+    const filter = GameObjectFilter(templateName: '宝箱');
+    expect(await gameObjects.countGameObjects(filter: filter), rows.length + 1);
+    final last = await gameObjects.getBriefGameObjects(page: 2, filter: filter);
+    expect(last.single.guid, 10002);
+    expect(last.single.templateName, '铁宝箱');
+    final fallback = await gameObjects.getBriefGameObjects(
+      filter: const GameObjectFilter(guid: 10001),
+    );
+    expect(fallback.single.templateName, 'Mailbox');
+    expect(
+      await gameObjects.countGameObjects(
+        filter: const GameObjectFilter(id: 42),
+      ),
+      rows.length + 1,
+    );
+    final match = await gameObjects.getBriefGameObjects(
+      filter: const GameObjectFilter(guid: 10002, templateName: 'Chest'),
+    );
+    expect(match.single.guid, 10002);
+    expect(
+      await gameObjects.countGameObjects(filter: filter.copyWith(guid: 10001)),
+      0,
+    );
+  });
 
   test(
     'spawn edits retain build data and signed values through copy and delete',

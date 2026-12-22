@@ -21,6 +21,7 @@ import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
+import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -52,14 +53,19 @@ void main() {
   tearDown(() => GetIt.instance.reset());
 
   testWidgets(
-    'standalone list filters by template ID, resets and opens details',
+    'standalone list filters by GUID and template name, resets and opens details',
     (tester) async {
       await _pump(tester, const GameObjectListPage());
-      await tester.enterText(find.byType(FoxyIntFilterInput), '42');
+      expect(find.text('铁宝箱'), findsOneWidget);
+      expect(find.text('42'), findsNothing);
+      await tester.enterText(find.byType(FoxyIntFilterInput), '80');
+      await tester.enterText(find.byType(FoxyStringInput), '宝箱');
       await _tap(tester, '查询');
-      expect(repository.filter.id, 42);
+      expect(repository.filter.guid, 80);
+      expect(repository.filter.templateName, '宝箱');
       await _tap(tester, '重置');
-      expect(repository.filter.id, 0);
+      expect(repository.filter.guid, 0);
+      expect(repository.filter.templateName, isEmpty);
       await tester.tap(find.text('80'));
       await tester.pump(const Duration(milliseconds: 60));
       await _tap(tester, '80');
@@ -187,7 +193,7 @@ class _GameObjects extends GameObjectRepository {
   }) async {
     queries++;
     this.filter = filter!;
-    return const [BriefGameObjectEntity(guid: 80, id: 42)];
+    return const [BriefGameObjectEntity(guid: 80, id: 42, templateName: '铁宝箱')];
   }
 
   @override

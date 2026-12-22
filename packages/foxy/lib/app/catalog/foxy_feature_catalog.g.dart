@@ -43,7 +43,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'creature': FoxyFeatureModule(
       primaryTable: 'creature',
-      filters: ['GUID（guid）', '生物模板 ID（id）'],
+      filters: ['GUID（guid）', '模板名称（name）'],
       tabs: [
         FoxyFeatureTab(
           label: '附加属性',
@@ -259,7 +259,7 @@ abstract final class FoxyFeatureCatalog {
     ),
     'gameObject': FoxyFeatureModule(
       primaryTable: 'gameobject',
-      filters: ['游戏对象模板 ID（id）'],
+      filters: ['GUID（guid）', '模板名称（name）'],
       tabs: [
         FoxyFeatureTab(
           label: '附加属性',

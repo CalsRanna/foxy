@@ -10,6 +10,7 @@ import 'package:foxy/feature/game_data/world/view_model/game_object_list_view_mo
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
+import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -75,8 +76,13 @@ class _GameObjectListViewState extends State<GameObjectListView>
   List<Widget> _buildFilters() {
     return [
       FoxyIntFilterInput(
-        controller: viewModel.idController,
-        placeholder: '游戏对象模板 ID（id）',
+        controller: viewModel.guidController,
+        placeholder: 'GUID（guid）',
+        onSubmitted: (_) => viewModel.search(),
+      ),
+      FoxyStringInput(
+        controller: viewModel.templateNameController,
+        placeholder: '模板名称（name）',
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -103,10 +109,11 @@ class _GameObjectListViewState extends State<GameObjectListView>
             cell: (_, gameObject) => Text(gameObject.guid.toString()),
           ),
           if (widget.templateId == null)
-            FoxyTableColumn.fixed(
-              label: '模板编号',
-              width: 120,
-              cell: (_, gameObject) => Text(gameObject.id.toString()),
+            FoxyTableColumn.flex(
+              label: '模板名称',
+              cell: (_, gameObject) => Text(
+                gameObject.templateName.isEmpty ? '-' : gameObject.templateName,
+              ),
             ),
           FoxyTableColumn.fixed(
             label: '地图',

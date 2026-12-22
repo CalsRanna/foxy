@@ -12,6 +12,7 @@ final class BriefGameObjectEntity {
   final double positionY;
   final double positionZ;
   final int spawnTimeSecs;
+  final String templateName;
 
   const BriefGameObjectEntity({
     this.guid = 0,
@@ -23,6 +24,7 @@ final class BriefGameObjectEntity {
     this.positionY = 0.0,
     this.positionZ = 0.0,
     this.spawnTimeSecs = 0,
+    this.templateName = '',
   });
 
   factory BriefGameObjectEntity.fromJson(Map<String, dynamic> json) {
@@ -60,6 +62,7 @@ final class BriefGameObjectEntity {
           : json['spawntimesecs'] == false
           ? 0
           : (json['spawntimesecs'] as num?)?.toInt() ?? 0,
+      templateName: json['templateName']?.toString() ?? '',
     );
   }
 
@@ -74,6 +77,7 @@ final class BriefGameObjectEntity {
     positionY,
     positionZ,
     spawnTimeSecs,
+    templateName,
   ]);
 
   int get key => guid;
@@ -90,7 +94,8 @@ final class BriefGameObjectEntity {
             positionX == other.positionX &&
             positionY == other.positionY &&
             positionZ == other.positionZ &&
-            spawnTimeSecs == other.spawnTimeSecs;
+            spawnTimeSecs == other.spawnTimeSecs &&
+            templateName == other.templateName;
   }
 
   @override
@@ -104,7 +109,8 @@ final class BriefGameObjectEntity {
         'positionX: $positionX, '
         'positionY: $positionY, '
         'positionZ: $positionZ, '
-        'spawnTimeSecs: $spawnTimeSecs'
+        'spawnTimeSecs: $spawnTimeSecs, '
+        'templateName: $templateName'
         ')';
   }
 }

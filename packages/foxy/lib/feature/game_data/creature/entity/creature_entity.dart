@@ -4,6 +4,7 @@ import 'package:foxy_game/definition.dart';
 part 'creature_entity.g.dart';
 
 @FoxyBriefEntity()
+@FoxyBriefField.text('templateName')
 @FoxyFullEntity()
 class CreatureEntity with _CreatureEntityMixin {
   @FoxyBriefField()

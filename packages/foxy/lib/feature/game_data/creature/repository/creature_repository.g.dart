@@ -5,22 +5,28 @@ part of 'creature_repository.dart';
 final class CreatureFilter {
   final int guid;
   final int id;
+  final String templateName;
 
-  const CreatureFilter({this.guid = 0, this.id = 0});
+  const CreatureFilter({this.guid = 0, this.id = 0, this.templateName = ''});
 
   factory CreatureFilter.fromJson(Map<String, dynamic> json) {
     return CreatureFilter(
       guid: (json['guid'] as num?)?.toInt() ?? 0,
       id: (json['id'] as num?)?.toInt() ?? 0,
+      templateName: json['templateName']?.toString() ?? '',
     );
   }
 
-  CreatureFilter copyWith({int? guid, int? id}) {
-    return CreatureFilter(guid: guid ?? this.guid, id: id ?? this.id);
+  CreatureFilter copyWith({int? guid, int? id, String? templateName}) {
+    return CreatureFilter(
+      guid: guid ?? this.guid,
+      id: id ?? this.id,
+      templateName: templateName ?? this.templateName,
+    );
   }
 
   Map<String, dynamic> toJson() {
-    return {'guid': guid, 'id': id};
+    return {'guid': guid, 'id': id, 'templateName': templateName};
   }
 }
 
@@ -161,6 +167,13 @@ mixin _CreatureRepositoryMixin on RepositoryMixin {
     }
     if (filter.id != 0) {
       builder = builder.where('`id`', filter.id);
+    }
+    if (filter.templateName.isNotEmpty) {
+      builder = builder.where(
+        '`t`.`name`',
+        '%${ParseUtil.escapeLike(filter.templateName)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

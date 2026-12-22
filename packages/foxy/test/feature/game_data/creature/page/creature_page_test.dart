@@ -78,20 +78,22 @@ void main() {
     },
   );
 
-  testWidgets('standalone list filters only by GUID and template ID', (
+  testWidgets('standalone list filters by GUID and template name', (
     tester,
   ) async {
     await _pump(tester, const CreatureListPage());
-    final inputs = find.byType(FoxyIntFilterInput);
-    expect(inputs, findsNWidgets(2));
-    await tester.enterText(inputs.first, '80');
-    await tester.enterText(inputs.last, '42');
+    expect(find.text('城市卫兵'), findsOneWidget);
+    expect(find.text('42'), findsNothing);
+    await tester.enterText(find.byType(FoxyIntFilterInput), '80');
+    await tester.enterText(find.byType(FoxyStringInput), '卫兵');
     await tester.tap(find.text('查询'));
     await tester.pumpAndSettle();
-    expect(repository.filter.toJson(), {'guid': 80, 'id': 42});
+    expect(repository.filter.guid, 80);
+    expect(repository.filter.templateName, '卫兵');
     await tester.tap(find.text('重置'));
     await tester.pumpAndSettle();
-    expect(repository.filter.toJson(), {'guid': 0, 'id': 0});
+    expect(repository.filter.guid, 0);
+    expect(repository.filter.templateName, isEmpty);
     await tester.tap(find.text('新增'));
     final route = router.path.value.last.route as CreatureDetailRoute;
     expect(route.args!.creatureKey, isNull);
@@ -376,7 +378,7 @@ class _Creatures extends CreatureRepository {
   }) async {
     queries++;
     this.filter = filter!;
-    return const [BriefCreatureEntity(guid: 80, id: 42)];
+    return const [BriefCreatureEntity(guid: 80, id: 42, templateName: '城市卫兵')];
   }
 
   @override

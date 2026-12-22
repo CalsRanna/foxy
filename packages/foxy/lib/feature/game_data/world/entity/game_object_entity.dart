@@ -4,6 +4,7 @@ import 'package:foxy_game/definition.dart';
 part 'game_object_entity.g.dart';
 
 @FoxyBriefEntity()
+@FoxyBriefField.text('templateName')
 @FoxyFullEntity(table: 'gameobject')
 class GameObjectEntity with _GameObjectEntityMixin {
   @FoxyBriefField()

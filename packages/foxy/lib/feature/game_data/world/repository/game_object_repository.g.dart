@@ -3,20 +3,30 @@
 part of 'game_object_repository.dart';
 
 final class GameObjectFilter {
+  final int guid;
   final int id;
+  final String templateName;
 
-  const GameObjectFilter({this.id = 0});
+  const GameObjectFilter({this.guid = 0, this.id = 0, this.templateName = ''});
 
   factory GameObjectFilter.fromJson(Map<String, dynamic> json) {
-    return GameObjectFilter(id: (json['id'] as num?)?.toInt() ?? 0);
+    return GameObjectFilter(
+      guid: (json['guid'] as num?)?.toInt() ?? 0,
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      templateName: json['templateName']?.toString() ?? '',
+    );
   }
 
-  GameObjectFilter copyWith({int? id}) {
-    return GameObjectFilter(id: id ?? this.id);
+  GameObjectFilter copyWith({int? guid, int? id, String? templateName}) {
+    return GameObjectFilter(
+      guid: guid ?? this.guid,
+      id: id ?? this.id,
+      templateName: templateName ?? this.templateName,
+    );
   }
 
   Map<String, dynamic> toJson() {
-    return {'id': id};
+    return {'guid': guid, 'id': id, 'templateName': templateName};
   }
 }
 
@@ -157,8 +167,18 @@ mixin _GameObjectRepositoryMixin on RepositoryMixin {
 
   QueryBuilder _applyFilter(QueryBuilder builder, GameObjectFilter? filter) {
     if (filter == null) return builder;
+    if (filter.guid != 0) {
+      builder = builder.where('`guid`', filter.guid);
+    }
     if (filter.id != 0) {
       builder = builder.where('`id`', filter.id);
+    }
+    if (filter.templateName.isNotEmpty) {
+      builder = builder.where(
+        '`t`.`name`',
+        '%${ParseUtil.escapeLike(filter.templateName)}%',
+        comparator: 'like',
+      );
     }
     return builder;
   }

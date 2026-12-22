@@ -27,6 +27,10 @@ mixin _CreatureListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
     IntFilterFieldController(fallback: 0),
   );
 
+  late final templateNameController = registerController(
+    StringFieldController(),
+  );
+
   int _refreshToken = 0;
 
   Future<void> copy(int key) => EntityWrittenEvent.capture(() async {
@@ -83,6 +87,7 @@ mixin _CreatureListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
   Future<void> reset() async {
     guidController.clear();
     idController.clear();
+    templateNameController.init('');
     page.value = 1;
     markQueryVersion();
     await _refresh();
@@ -98,6 +103,7 @@ mixin _CreatureListViewModelMixin on FieldControllerMixin, QueryVersionMixin {
     return CreatureFilter(
       guid: guidController.collect(),
       id: idController.collect(),
+      templateName: templateNameController.collect(),
     );
   }
 
