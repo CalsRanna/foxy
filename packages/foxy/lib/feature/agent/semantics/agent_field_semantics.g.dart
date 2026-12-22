@@ -4057,6 +4057,10 @@ abstract final class AgentFieldSemantics {
         label: '世界事件',
         reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
       ),
+      'guid': ColumnSemantics.reference(
+        label: '生物实例',
+        reference: ColumnReference(table: 'creature', column: 'guid'),
+      ),
     },
     'game_event_creature_quest': {
       'eventEntry': ColumnSemantics.reference(
@@ -4076,6 +4080,10 @@ abstract final class AgentFieldSemantics {
       'eventEntry': ColumnSemantics.reference(
         label: '世界事件',
         reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
+      ),
+      'guid': ColumnSemantics.reference(
+        label: '游戏对象实例',
+        reference: ColumnReference(table: 'gameobject', column: 'guid'),
       ),
     },
     'game_event_gameobject_quest': {
@@ -4106,6 +4114,10 @@ abstract final class AgentFieldSemantics {
       'eventEntry': ColumnSemantics.reference(
         label: '世界事件',
         reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
+      ),
+      'guid': ColumnSemantics.reference(
+        label: '商人实例',
+        reference: ColumnReference(table: 'creature', column: 'guid'),
       ),
       'item': ColumnSemantics.reference(
         label: '物品',
@@ -5775,12 +5787,20 @@ abstract final class AgentFieldSemantics {
       ),
     },
     'pool_creature': {
+      'guid': ColumnSemantics.reference(
+        label: '生物实例',
+        reference: ColumnReference(table: 'creature', column: 'guid'),
+      ),
       'pool_entry': ColumnSemantics.reference(
         label: '刷新池',
         reference: ColumnReference(table: 'pool_template', column: 'entry'),
       ),
     },
     'pool_gameobject': {
+      'guid': ColumnSemantics.reference(
+        label: '游戏对象实例',
+        reference: ColumnReference(table: 'gameobject', column: 'guid'),
+      ),
       'pool_entry': ColumnSemantics.reference(
         label: '刷新池',
         reference: ColumnReference(table: 'pool_template', column: 'entry'),

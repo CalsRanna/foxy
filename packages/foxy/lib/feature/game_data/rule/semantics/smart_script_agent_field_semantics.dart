@@ -63,8 +63,8 @@ abstract final class SmartScriptAgentFieldSemantics {
   static List<ColumnSemanticBranch> actionParam6(List<String> dependsOn) =>
       _actionParam(dependsOn.single, 6);
 
-  /// Positive `entryorguid` references a creature/gameobject template entry when
-  /// `source_type` is `0` (CREATURE) or `1` (GAMEOBJECT).
+  /// For creatures and game objects, positive keys identify templates and
+  /// negative keys identify spawns by their negated GUID.
   static List<ColumnSemanticBranch> entryOrGuid(List<String> dependsOn) {
     final sourceTypeColumn = dependsOn[0];
     final entryColumn = dependsOn[1];
@@ -95,6 +95,28 @@ abstract final class SmartScriptAgentFieldSemantics {
             table: 'gameobject_template',
             column: 'entry',
           ),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: 'CREATURE 实例脚本',
+        when: [
+          ColumnSemanticCondition.equals(sourceTypeColumn, 0),
+          ColumnSemanticCondition.lessThan(entryColumn, 0),
+        ],
+        semantics: const ColumnSemantics.reference(
+          label: '所属生物实例',
+          reference: ColumnReference(table: 'creature', column: 'guid'),
+        ),
+      ),
+      ColumnSemanticBranch(
+        label: 'GAMEOBJECT 实例脚本',
+        when: [
+          ColumnSemanticCondition.equals(sourceTypeColumn, 1),
+          ColumnSemanticCondition.lessThan(entryColumn, 0),
+        ],
+        semantics: const ColumnSemantics.reference(
+          label: '所属游戏对象实例',
+          reference: ColumnReference(table: 'gameobject', column: 'guid'),
         ),
       ),
     ];

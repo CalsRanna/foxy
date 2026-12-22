@@ -9,6 +9,7 @@ part 'pool_game_object_entity.g.dart';
 @FoxyFullEntity(table: 'pool_gameobject')
 class PoolGameObjectEntity with _PoolGameObjectEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('游戏对象实例', table: 'gameobject', column: 'guid')
   @FoxyFullField('guid', key: true)
   final int guid;
 

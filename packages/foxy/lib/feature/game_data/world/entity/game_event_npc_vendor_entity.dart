@@ -15,6 +15,7 @@ class GameEventNpcVendorEntity with _GameEventNpcVendorEntityMixin {
   final int eventEntry;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('商人实例', table: 'creature', column: 'guid')
   @FoxyFullField('guid', key: true)
   final int guid;
 

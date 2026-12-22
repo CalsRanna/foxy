@@ -15,6 +15,7 @@ class GameEventCreatureEntity with _GameEventCreatureEntityMixin {
   final int eventEntry;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('生物实例', table: 'creature', column: 'guid')
   @FoxyFullField('guid', key: true)
   final int guid;
 

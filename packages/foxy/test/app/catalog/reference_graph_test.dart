@@ -276,6 +276,49 @@ void main() {
       );
     });
 
+    test('pool and event GUIDs reference the correct spawn type', () {
+      for (final (source, target) in const [
+        ('pool_creature', 'creature'),
+        ('pool_gameobject', 'gameobject'),
+        ('game_event_creature', 'creature'),
+        ('game_event_gameobject', 'gameobject'),
+        ('game_event_npc_vendor', 'creature'),
+      ]) {
+        final edge = graph
+            .outgoingEdges(source)
+            .singleWhere((edge) => edge.sourceColumn == 'guid');
+        expect(
+          (edge.targetTable, edge.targetColumn),
+          (target, 'guid'),
+          reason: source,
+        );
+        expect(edge.matchMode, ReferenceMatchMode.exact);
+      }
+    });
+
+    test('SmartAI owners distinguish same-number spawns and templates', () {
+      final owners = graph
+          .outgoingEdges('smart_scripts')
+          .where((edge) => edge.sourceColumn == 'entryorguid');
+
+      for (final (type, table) in const [(0, 'creature'), (1, 'gameobject')]) {
+        ReferenceEdge owner(int key) {
+          final row = {'source_type': type, 'entryorguid': key};
+          return owners.singleWhere(
+            (edge) =>
+                edge.conditions.every((condition) => condition.matches(row)),
+          );
+        }
+
+        final spawn = owner(-8101);
+        expect((spawn.targetTable, spawn.targetColumn), (table, 'guid'));
+        expect(spawn.matchMode, ReferenceMatchMode.negated);
+        final template = owner(8101);
+        expect(template.targetTable, '${table}_template');
+        expect(template.matchMode, ReferenceMatchMode.exact);
+      }
+    });
+
     test('marks signed game_event foreign keys with signed match mode', () {
       final edges = graph.incomingEdges(
         'game_event',
