@@ -477,6 +477,41 @@ void main() {
   );
 
   testWidgets(
+    'Waiting before and after tool calls adds no standalone thinking status',
+    (tester) async {
+      final viewModel = _TestAgentViewModel(ConfigUtil());
+      viewModel.activeSessionId.value = 'session';
+      viewModel.runningIds.value = {'session'};
+      final question = AgentChatMessage(role: AgentChatRole.user, text: '查一下');
+      final reply = AgentChatMessage(role: AgentChatRole.assistant, text: '');
+      viewModel.messages.value = [question, reply];
+      GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
+      await tester.pumpWidget(const ShadApp(home: Scaffold(body: AgentPage())));
+      await tester.pump();
+
+      final thinking = find.text('思考中');
+      expect(thinking, findsNothing);
+      expect(find.text('（无回复）', findRichText: true), findsNothing);
+
+      reply.text = '我来查一下。';
+      viewModel.messages.value = [question, reply];
+      await tester.pump();
+      expect(find.text(reply.text, findRichText: true), findsOneWidget);
+      expect(thinking, findsNothing);
+
+      final tool = AgentChatMessage(
+        role: AgentChatRole.tool,
+        text: '调用 query_rows',
+        toolResult: (output: '[]', isError: false),
+      );
+      viewModel.messages.value = [question, reply, tool];
+      await tester.pump();
+      expect(find.text(tool.text), findsOneWidget);
+      expect(thinking, findsNothing);
+    },
+  );
+
+  testWidgets(
     'Reasoning starts collapsed, streams when expanded, and preserves the final text',
     (tester) async {
       final reasoning = AgentChatMessage(
@@ -1134,6 +1169,9 @@ class _TestAgentViewModel extends AgentViewModel {
   AgentChatMessage? activeReasoning;
   AgentChatMessage? activeTool;
   final runningIds = signal(<String>{});
+  late final _running = computed(
+    () => runningIds.value.contains(activeSessionId.value),
+  );
   final deletedIds = <String>[];
 
   _TestAgentViewModel(ConfigUtil configUtil)
@@ -1150,6 +1188,9 @@ class _TestAgentViewModel extends AgentViewModel {
       ) {
     ready.value = true;
   }
+
+  @override
+  Computed<bool> get running => _running;
 
   @override
   Iterable<String> get runningSessionIds => runningIds.value;

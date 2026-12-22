@@ -663,6 +663,38 @@ void main() {
     expect((await store.loadLatestReport())?.scanId, 'previous-scan');
   });
 
+  test('orphaned addons retain their GUID without a broken repair link', () async {
+    final db = _FakeDb(
+      {
+        'creature_addon': ['guid', 'path_id'],
+        'creature': ['guid'],
+        'gameobject_addon': ['guid'],
+      },
+      handler: (sql, params, db) => [
+        {'guid': 8101},
+      ],
+    );
+    final store = InMemoryIntegrityIssueStore();
+    final scan = _useCase(
+      db,
+      store: store,
+      rules: const [IntegrityRuleId.spawnReferenceBroken],
+    );
+    final report = await scan.execute();
+    // Missing target tables must not turn every row into a dangling reference.
+    expect(report.errorCount, 1);
+    final page = await scan.queryPage(
+      scanId: report.scanId,
+      page: 1,
+      pageSize: 10,
+      query: '8101',
+    );
+    final issue = page.items.single;
+    expect(issue.table, 'creature_addon');
+    expect(issue.recordKey, '8101');
+    expect(issue.canLocate, isFalse);
+  });
+
   test('supports dense composite keys in keyValues for routing', () async {
     final db = _FakeDb(
       _allTables(),

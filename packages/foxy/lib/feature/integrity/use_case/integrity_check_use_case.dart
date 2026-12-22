@@ -504,6 +504,8 @@ final class _IntegrityScan {
     String? extraWhereSql,
     List<Object?> extraParams = const [],
     List<String> displayColumns = const [],
+    bool requiredKey = false,
+    String? canLocateSql,
   }) async {
     final sourceSql = _tables[sourceTable];
     final targetSql = _tables[targetTable];
@@ -556,7 +558,9 @@ final class _IntegrityScan {
     };
     switch (matchMode) {
       case ReferenceMatchMode.exact:
-        whereParts.add('t.${_q(srcCol)} > 0');
+        whereParts.add(
+          't.${_q(srcCol)} ${requiredKey ? 'IS NOT NULL' : '> 0'}',
+        );
       case ReferenceMatchMode.signed:
         whereParts.add('t.${_q(srcCol)} <> 0');
       case ReferenceMatchMode.negated:
@@ -596,8 +600,13 @@ final class _IntegrityScan {
         'FROM $sourceSql t '
         'WHERE ${whereParts.join(' AND ')} '
         'AND ${notExistsClauses.join(' AND ')}';
-    final selectList = selectCols.map((c) => 't.${_q(c)}').join(', ');
-    final orderCols = keyCols.isNotEmpty ? keyCols : [srcCol];
+    // An orphaned sub-table row still needs a display key, but its parent
+    // must not be offered as a repair destination.
+    final selectList = [
+      for (final column in selectCols) 't.${_q(column)}',
+      if (canLocateSql != null) '$canLocateSql AS can_locate',
+    ].join(', ');
+    final orderCols = {...keyCols, ...displayCols, if (keyCols.isEmpty) srcCol};
     final orderBy = orderCols.map((c) => 't.${_q(c)}').join(', ');
     final recordKeyCols = displayCols.isNotEmpty ? displayCols : keyCols;
 
@@ -614,7 +623,10 @@ final class _IntegrityScan {
             rule: rule,
             table: sourceTable,
             reason: reasonBuilder(value, lowered),
-            keyValues: _keyValues(keyCols, lowered),
+            keyValues:
+                canLocateSql == null || _asInt(lowered['can_locate']) == 1
+                ? _keyValues(keyCols, lowered)
+                : const {},
             recordKey: _formatRecordKey(
               recordKeyCols.isEmpty ? [srcCol] : recordKeyCols,
               lowered,
@@ -916,6 +928,13 @@ final class _IntegrityScan {
     return rows;
   }
 
+  String _reachableParentSql(String table, String column, String valueSql) {
+    final parent = _tables[table];
+    final key = _col(table, column);
+    if (parent == null || key == null) return 'FALSE';
+    return 'EXISTS (SELECT 1 FROM $parent p WHERE p.${_q(key)} = $valueSql)';
+  }
+
   void _recordScanned(String table) {
     if (_hasTable(table)) _scannedTables.add(table);
   }
@@ -946,7 +965,15 @@ final class _IntegrityScan {
       'game_event_creature_quest',
       'game_event_gameobject_quest',
       'game_event_seasonal_questrelation',
+      'creature',
+      'creature_addon',
+      'creature_formations',
       'creature_template',
+      'gameobject',
+      'gameobject_addon',
+      'gameobject_template',
+      'waypoint_data',
+      'smart_scripts',
       'gossip_menu',
       'pool_template',
       'pool_pool',
@@ -954,6 +981,8 @@ final class _IntegrityScan {
       'pool_gameobject',
       'pool_quest',
       'game_event',
+      'game_event_creature',
+      'game_event_gameobject',
       'game_event_pool',
       'game_event_prerequisite',
       'foxy.dbc_item',
@@ -1155,20 +1184,60 @@ final class _IntegrityScan {
       'entry',
       (value) => '子刷新池 pool_id = $value 在 pool_template 中不存在',
     );
-    await check(
+    for (final table in const [
       'pool_creature',
-      'pool_entry',
-      'pool_template',
-      'entry',
-      (value) => '刷新池 pool_entry = $value 在 pool_template 中不存在',
-    );
-    await check(
       'pool_gameobject',
-      'pool_entry',
-      'pool_template',
-      'entry',
-      (value) => '刷新池 pool_entry = $value 在 pool_template 中不存在',
-    );
+      'game_event_creature',
+      'game_event_gameobject',
+      'game_event_npc_vendor',
+    ]) {
+      final pool = table.startsWith('pool_');
+      final parentKey = pool ? 'pool_entry' : 'eventEntry';
+      final columns = [
+        parentKey,
+        'guid',
+        if (table == 'game_event_npc_vendor') 'item',
+      ];
+      if (pool) {
+        await _checkReference(
+          rule: IntegrityRuleId.poolEventBroken,
+          sourceTable: table,
+          sourceColumn: parentKey,
+          targetTable: 'pool_template',
+          targetColumn: 'entry',
+          displayColumns: columns,
+          canLocateSql: 'FALSE',
+          reasonBuilder: (value, _) =>
+              '刷新池 pool_entry = $value 在 pool_template 中不存在',
+        );
+      }
+      if (_col(table, parentKey) == null) continue;
+      for (final edge in useCase.graph.outgoingEdges(table)) {
+        if (edge.sourceColumn != 'guid') continue;
+        final parent = pool ? '刷新池' : '事件';
+        final parentSql = pool
+            ? _reachableParentSql('pool_template', 'entry', 't.`pool_entry`')
+            : _reachableParentSql(
+                'game_event',
+                'eventEntry',
+                table == 'game_event_npc_vendor'
+                    ? 't.`eventEntry`'
+                    : 'ABS(t.`eventEntry`)',
+              );
+        await _checkReference(
+          rule: IntegrityRuleId.poolEventBroken,
+          sourceTable: table,
+          sourceColumn: edge.sourceColumn,
+          targetTable: edge.targetTable,
+          targetColumn: edge.targetColumn,
+          requiredKey: true,
+          displayColumns: columns,
+          canLocateSql: parentSql,
+          reasonBuilder: (value, row) =>
+              '$parent ${row[parentKey.toLowerCase()]} 引用的${edge.fieldLabel} GUID $value 不存在',
+        );
+      }
+    }
     await check(
       'pool_quest',
       'pool_entry',
@@ -1249,6 +1318,90 @@ final class _IntegrityScan {
     return false;
   }
 
+  Future<bool> _ruleSpawnReferenceBroken() async {
+    const rule = IntegrityRuleId.spawnReferenceBroken;
+    for (final table in const ['creature', 'gameobject']) {
+      final label = _tableLabel(table);
+      await _checkReference(
+        rule: rule,
+        sourceTable: table,
+        sourceColumn: 'id',
+        targetTable: '${table}_template',
+        targetColumn: 'entry',
+        requiredKey: true,
+        reasonBuilder: (value, _) => '$label引用的模板 $value 不存在',
+      );
+      await _checkReference(
+        rule: rule,
+        sourceTable: '${table}_addon',
+        sourceColumn: 'guid',
+        targetTable: table,
+        targetColumn: 'guid',
+        requiredKey: true,
+        canLocateSql: 'FALSE',
+        reasonBuilder: (value, _) => '附加属性所属的$label GUID $value 不存在',
+      );
+    }
+
+    if (_col('creature_addon', 'guid') != null) {
+      await _checkReference(
+        rule: rule,
+        sourceTable: 'creature_addon',
+        sourceColumn: 'path_id',
+        targetTable: 'waypoint_data',
+        targetColumn: 'id',
+        extraWhereSql: _reachableParentSql('creature', 'guid', 't.`guid`'),
+        reasonBuilder: (value, _) => '路径 $value 在 waypoint_data 中没有节点',
+      );
+    }
+
+    const formation = 'creature_formations';
+    const keys = ['leaderGUID', 'memberGUID'];
+    if (keys.every((column) => _col(formation, column) != null)) {
+      for (final column in keys) {
+        final leader = column == 'leaderGUID';
+        await _checkReference(
+          rule: rule,
+          sourceTable: formation,
+          sourceColumn: column,
+          targetTable: 'creature',
+          targetColumn: 'guid',
+          requiredKey: true,
+          displayColumns: keys,
+          // The leader's own membership is already checked as a member.
+          extraWhereSql: leader ? 't.`leaderGUID` <> t.`memberGUID`' : null,
+          canLocateSql: leader
+              ? _reachableParentSql('creature', 'guid', 't.`memberGUID`')
+              : 'FALSE',
+          reasonBuilder: (value, _) =>
+              '编队${leader ? '队长' : '成员'}对应的生物实例 GUID $value 不存在',
+        );
+      }
+    }
+
+    for (final edge in useCase.graph.outgoingEdges('smart_scripts')) {
+      if (edge.sourceColumn != 'entryorguid' ||
+          edge.matchMode != ReferenceMatchMode.negated ||
+          !const {'creature', 'gameobject'}.contains(edge.targetTable)) {
+        continue;
+      }
+      await _checkReference(
+        rule: rule,
+        sourceTable: edge.sourceTable,
+        sourceColumn: edge.sourceColumn,
+        targetTable: edge.targetTable,
+        targetColumn: edge.targetColumn,
+        matchMode: edge.matchMode,
+        conditions: edge.conditions,
+        // The reason identifies the source type; keep both id and link visible.
+        displayColumns: const ['entryorguid', 'id', 'link'],
+        reasonBuilder: (value, _) =>
+            '内建脚本所属的${edge.targetTableLabel} GUID ${_asInt(value)!.abs()} 不存在',
+      );
+    }
+    return false;
+  }
+
   Future<bool> _ruleVendorItemMissing() async {
     const tables = ['npc_vendor', 'game_event_npc_vendor'];
     for (final table in tables) {
@@ -1311,6 +1464,7 @@ final class _IntegrityScan {
       IntegrityRuleId.vendorItemMissing => _ruleVendorItemMissing(),
       IntegrityRuleId.questRelationMissing => _ruleQuestRelationMissing(),
       IntegrityRuleId.creatureConfigBroken => _ruleCreatureConfigBroken(),
+      IntegrityRuleId.spawnReferenceBroken => _ruleSpawnReferenceBroken(),
       IntegrityRuleId.lootGroupChanceExceeded => _ruleLootGroupChanceExceeded(),
       IntegrityRuleId.poolEventBroken => _rulePoolEventBroken(),
       IntegrityRuleId.referenceLootBroken => _ruleReferenceLootBroken(),

@@ -5,7 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router.gr.dart';
+import 'package:foxy/feature/agent/semantics/agent_field_semantics.dart';
 import 'package:foxy/feature/game_data/loot/repository/creature_loot_template_repository.dart';
+import 'package:foxy/feature/game_data/rule/entity/smart_script_entity.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -14,6 +16,146 @@ import '../feature/integrity/support/in_memory_integrity_issue_store.dart';
 import 'integration_mysql.dart';
 
 void main() {
+  test('spawn references stay type-specific, routable and repairable', () async {
+    addTearDown(Database.instance.close);
+    await connectIntegrationWorldDatabase([
+      'create table creature_template (entry int primary key)',
+      'create table gameobject_template (entry int primary key)',
+      'create table creature (guid int primary key, id int)',
+      'create table gameobject (guid int primary key, id int)',
+      'create table creature_addon (guid int primary key, path_id int)',
+      'create table gameobject_addon (guid int primary key)',
+      'create table creature_formations (leaderGUID int, memberGUID int primary key)',
+      'create table waypoint_data (id int, point int)',
+      'create table smart_scripts (entryorguid int, source_type int, id int, link int)',
+      'create table pool_template (entry int primary key)',
+      'create table pool_creature (pool_entry int, guid int)',
+      'create table pool_gameobject (pool_entry int, guid int)',
+      'create table game_event (eventEntry int primary key)',
+      'create table game_event_creature (eventEntry int, guid int)',
+      'create table game_event_gameobject (eventEntry int, guid int)',
+      'create table game_event_npc_vendor (eventEntry int, guid int, item int)',
+    ], schema: '${integrationWorldMysqlConfig().database}_spawn_integrity');
+    final db = Database.instance.laconic;
+    addTearDown(
+      () => db.statement(
+        'drop table creature_template, gameobject_template, creature, gameobject, '
+        'creature_addon, gameobject_addon, creature_formations, waypoint_data, '
+        'smart_scripts, pool_template, pool_creature, pool_gameobject, game_event, '
+        'game_event_creature, game_event_gameobject, game_event_npc_vendor',
+      ),
+    );
+    for (final values in [
+      'creature_template values (42)',
+      'gameobject_template values (52)',
+      'creature values (80,42),(81,52),(82,42),(83,42)',
+      'gameobject values (90,52),(91,42)',
+      'creature_addon values (80,800),(81,0),(82,NULL),(83,830),(90,900)',
+      'waypoint_data values (830,1),(830,2)',
+      'gameobject_addon values (80)',
+      'creature_formations values (80,80),(90,81),(80,90),(93,93)',
+      'smart_scripts values (-80,0,0,0),(-90,1,0,0),(-90,0,3,1),'
+          '(-80,1,4,2),(90,0,1,0),(-90,2,0,0),(0,0,0,0)',
+      'pool_template values (2)',
+      'pool_creature values (2,90),(2,80)',
+      'pool_gameobject values (2,80),(2,90)',
+      'game_event values (12)',
+      'game_event_creature values (-12,90),(-12,80)',
+      'game_event_gameobject values (12,80),(-13,80)',
+      'game_event_npc_vendor values (12,90,77),(12,80,77)',
+    ]) {
+      await db.statement('insert into $values');
+    }
+
+    const resolver = RouteResolver();
+    final store = InMemoryIntegrityIssueStore();
+    final scan = IntegrityCheckUseCase(
+      graph: ReferenceGraph.fromSemantics(AgentFieldSemantics.values),
+      routeKeyColumnsFor: resolver.routeKeyColumns,
+      issueStore: store,
+    );
+    final report = await scan.execute();
+    final issues = store.issuesFor(report.scanId);
+    List<IntegrityIssue> from(String table) =>
+        issues.where((issue) => issue.table == table).toList();
+    Object? route(IntegrityIssue issue) =>
+        resolver.resolveDetail(issue.table, issue.keyValues)?.route;
+
+    expect(report.errorCount, 16);
+    expect(
+      {
+        for (final result in report.ruleResults)
+          if (result.totalCount > 0) result.rule: result.totalCount,
+      },
+      {
+        IntegrityRuleId.spawnReferenceBroken: 10,
+        IntegrityRuleId.poolEventBroken: 6,
+      },
+    );
+    expect(
+      route(from('creature').single),
+      CreatureDetailRoute(creatureKey: 81),
+    );
+    expect(
+      route(from('gameobject').single),
+      GameObjectDetailRoute(gameObjectKey: 91),
+    );
+    final addon = from('creature_addon');
+    expect(addon, hasLength(2));
+    expect(addon.singleWhere((i) => !i.canLocate).recordKey, '90');
+    final path = addon.singleWhere((i) => i.canLocate);
+    expect(path.reason, contains('800'));
+    expect(route(path), CreatureDetailRoute(creatureKey: 80));
+    expect(from('gameobject_addon').single.canLocate, isFalse);
+
+    final formation = from('creature_formations');
+    expect(formation, hasLength(3));
+    expect(
+      route(formation.singleWhere((i) => i.canLocate)),
+      CreatureDetailRoute(creatureKey: 81),
+    );
+    expect(formation.where((i) => i.recordKey.contains('93')), hasLength(1));
+    expect(
+      from('smart_scripts')
+          .map((i) => (route(i) as SmartScriptDetailRoute).args!.scriptKey),
+      unorderedEquals([
+        const SmartScriptKey(entryOrGuid: -90, sourceType: 0, id: 3, link: 1),
+        const SmartScriptKey(entryOrGuid: -80, sourceType: 1, id: 4, link: 2),
+      ]),
+    );
+    for (final table in ['pool_creature', 'pool_gameobject']) {
+      expect(
+        route(from(table).single),
+        PoolTemplateDetailRoute(poolTemplateKey: 2),
+      );
+    }
+    final event = from('game_event_creature').single;
+    expect(event.recordKey, contains('-12'));
+    expect(route(event), GameEventDetailRoute(gameEventKey: 12));
+    final objects = from('game_event_gameobject');
+    expect(objects.singleWhere((i) => !i.canLocate).recordKey, contains('-13'));
+    expect(
+      route(objects.singleWhere((i) => i.canLocate)),
+      GameEventDetailRoute(gameEventKey: 12),
+    );
+    final vendor = from('game_event_npc_vendor').single;
+    expect(vendor.recordKey, contains('77'));
+    expect(route(vendor), GameEventDetailRoute(gameEventKey: 12));
+
+    await db.statement('insert into creature values (90,42),(93,42)');
+    await db.statement('insert into gameobject values (80,52)');
+    await db.statement('insert into game_event values (13)');
+    await db.statement('insert into waypoint_data values (800,1),(900,1)');
+    final remaining = store.issuesFor((await scan.execute()).scanId);
+    expect(
+      remaining.map((issue) => issue.table),
+      unorderedEquals(['creature', 'gameobject']),
+    );
+    await db.statement('insert into creature_template values (52)');
+    await db.statement('insert into gameobject_template values (42)');
+    expect((await scan.execute()).totalIssueCount, 0);
+  });
+
   test('mixed loot warning opens a row in the offending group', () async {
     addTearDown(Database.instance.close);
     await connectIntegrationWorldDatabase([

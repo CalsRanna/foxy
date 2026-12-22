@@ -377,9 +377,6 @@ class _AgentPageState extends State<AgentPage> {
           ),
         );
       case AgentChatRole.assistant:
-        if (message.text.isEmpty && viewModel.running.value) {
-          return _buildStepStatus('思考中', active: true);
-        }
         final text = message.text.isEmpty ? '（无回复）' : message.text;
         return AgentAssistantReply(
           key: ValueKey(('assistant', message)),
@@ -482,12 +479,18 @@ class _AgentPageState extends State<AgentPage> {
         if (messages.isEmpty) {
           return _buildEmptyState(viewModel.provider.value != null);
         }
+        final running = viewModel.running.value;
         final copyableReplies = _copyableAssistantMessages(
           messages,
-          running: viewModel.running.value,
+          running: running,
         );
         final groups = <List<AgentChatMessage>>[];
         for (final message in messages) {
+          if (running &&
+              message.role == AgentChatRole.assistant &&
+              message.text.isEmpty) {
+            continue;
+          }
           if (_isStep(message) &&
               groups.isNotEmpty &&
               _isStep(groups.last.first)) {
@@ -496,10 +499,6 @@ class _AgentPageState extends State<AgentPage> {
             groups.add([message]);
           }
         }
-        final showPendingThinking =
-            viewModel.running.value &&
-            !_hasVisibleActivityIndicator(messages, groups);
-        final itemCount = groups.length + (showPendingThinking ? 1 : 0);
         return Stack(
           children: [
             Positioned.fill(
@@ -522,16 +521,11 @@ class _AgentPageState extends State<AgentPage> {
                   child: ListView.builder(
                     key: ValueKey(sessionId),
                     controller: scrollController,
-                    itemCount: itemCount,
-                    itemBuilder: (context, index) {
-                      if (index == groups.length) {
-                        return _buildStepStatus('思考中', active: true);
-                      }
-                      return _buildMessageGroup(
-                        groups[index],
-                        copyableReplies: copyableReplies,
-                      );
-                    },
+                    itemCount: groups.length,
+                    itemBuilder: (context, index) => _buildMessageGroup(
+                      groups[index],
+                      copyableReplies: copyableReplies,
+                    ),
                     padding: EdgeInsets.symmetric(
                       horizontal: horizontalPadding,
                       vertical: FoxyTheme.spacingLg,
@@ -967,23 +961,6 @@ class _AgentPageState extends State<AgentPage> {
     if (scheme == 'http' || scheme == 'https') {
       unawaited(_openExternalLink(uri));
     }
-  }
-
-  bool _hasVisibleActivityIndicator(
-    List<AgentChatMessage> messages,
-    List<List<AgentChatMessage>> groups,
-  ) {
-    if (messages.isEmpty || groups.isEmpty) return false;
-    final lastMessage = messages.last;
-    if (lastMessage.role == AgentChatRole.assistant &&
-        lastMessage.text.isEmpty) {
-      return true;
-    }
-    return groups.last.any(
-      (message) =>
-          viewModel.isReasoningInProgress(message) ||
-          viewModel.isToolInProgress(message),
-    );
   }
 
   bool _isStep(AgentChatMessage message) =>
