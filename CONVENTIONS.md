@@ -55,7 +55,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 规则同时由自身测试（`packages/foxy_lint/test/`，官方 `analyzer_testing` 框架）端到端保证。
 - 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 8 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。极少数合法例外在目标代码行就地使用 `// ignore: foxy_lint/<rule>` 并附英文原因说明。
 
-已启用的 65 条原子规则：
+已启用的 66 条原子规则：
 
 | 规则 | 含义 |
 | --- | --- |
@@ -99,6 +99,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `no_redundant_dialog_width_constraint` | 含 `FoxyFormDialog` 的页面禁止再套冗余 `ConstrainedBox(maxWidth: ...)` |
 | `no_repository_delete_guard` | Repository 不得在删除前根据关联记录的查询结果拒绝删除，保留影响行数检查 |
 | `no_sized_box_spacing` | 禁止使用无 `child:` 的单轴数字 `SizedBox` 做元素间距（改用 `spacing:` / `runSpacing:`） |
+| `no_unapproved_tooltip` | UI 源码禁止新增 `Tooltip`、`RawTooltip`、`ShadTooltip` 或传入 `tooltip:` 参数（显式 `null` 除外）。图标的无障碍描述使用 `semanticLabel` |
 | `picker_field_requires_meaning` | 绑定到 Entity 字段的 `FoxyEnumPicker` / `FoxyFlagPicker` 若未在 `*_view.dart` 中使用编译期常量 `options`/`flags`，必须在 Entity 字段上声明 `@FoxyFieldMeaning` |
 | `primary_key_must_be_editable` | 普通详情表单和一对一关联表单均须保留 `@FoxyFullField(key: true)` 对应的输入框，编辑时不得隐藏、禁用或改为只读 |
 | `repository_no_save` | Repository 不得暴露裸 `save*`，改用生成的 store/update/destroy |
@@ -146,7 +147,8 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
   - **对话框内容与搜索**：内容区遵循 8px 网格两档间距——组内紧凑 `8`（筛选行 ↔ 表格、小节标题 ↔ 内容、横排控件、`loadingPanel`/`progressPanel` 内部）、区块标准 `16`（正文顶层区块、表单行距、段落/步骤/分节之间）。文字层级对齐 `foxy_ui`：小节标题用 `FoxyDialog.sectionTitle`（14px w600 + `Semantics(header: true)`，对齐 `FoxyFormSection`）、正文用 `FoxyDialog.body`（行高 1.5）、局部辅助说明用 `FoxyDialog.hint`（muted 12px）、内嵌表头对齐 `FoxyDataTable`（muted 12px w600，`padding: 12×8`）；展示/结果/错误正文一律包 `SelectionArea` 可复制。内嵌圆角容器用 `FoxyDialog.panel`（圆角 8、1px `border`，交互表格用 `card` 底色、只读预览设 `readOnly: true` 用 `muted(0.28)` 底色）；加载占位与进度流统一用 `FoxyDialog.loadingPanel` / `FoxyDialog.progressPanel`。所有带列表搜索的弹窗（选择器、导出表选择）统一用 `FoxyDialog.filterBar` + `FoxyDialog.filterInput`：固定 3 列等宽网格（1～2 个输入框 + `[查询, 重置]` 按钮组，空列占位），无左侧放大镜、回车/点击查询触发、右侧清除 `×` 仅清当前框、`placeholder` 直接写简短字段名。单列设置弹窗文本输入框用 `FoxyFormItem`；子表表单不得再包冗余 `ConstrainedBox(maxWidth: ...)`。由 lint `no_bare_shad_dialog`、`no_redundant_dialog_width_constraint` 与 `dialog_filter_bar_use_filter_input` 强制守护。
   - **对话框 footer**：按钮一律放 `ShadDialog.actions`（含进度态的「取消 XX」），不要写在 `child` 内部；错误模态统一为单按钮「确定」，不提供「重试」按钮。对齐与排布统一为横向占满右对齐（`actionsAxis: Axis.horizontal`、`actionsMainAxisSize: MainAxisSize.max`、`expandActionsWhenTiny: false`）：常规 1～2 按钮全部右对齐（取消/次要在左、主操作在右）；含辅助/导航动作或紧凑分页条（`FoxyPagination(compact: true)`）时用 `Spacer()` 分为左右两组（左侧放辅助/导航/分页，右侧放 `[取消/关闭, 主操作]`）。按钮统一默认尺寸；主操作与单按钮提示框用 `ShadButton`（单按钮文案「确定」），破坏性操作用 `ShadButton.destructive`，取消/关闭/辅助用 `ShadButton.outline`。提交中不得隐藏按钮；子表增删改用 `FoxyFormDialog.saveActions(...)`，文案新增态「保存 / 保存中」、编辑态「更新 / 更新中」，保存失败走阻塞错误模态、成功 toast 后关闭（由 lint `foxy_form_dialog_use_save_actions` 守护）。
   - **按钮体系**：
-    - **入口边界**：文本/图文按钮用 `ShadButton`，纯图标按钮统一用 `FoxyIconButton`（`xs` 20 / `sm` 28 / `md` 32，非空 `onPressed` + `enabled:` + 可选 `tooltip`），单选分段切换统一用 `FoxySegmentedControl`；禁止使用 Material/Cupertino 原生按钮、裸 `ShadIconButton` 及 `ShadButton.secondary` / `ShadButton.link`（由 lint `no_disallowed_button` 守护）。列表行与侧栏导航项不拿 `ShadButton` 硬改（禁止在按钮内嵌套可点击控件）。
+    - **入口边界**：文本/图文按钮用 `ShadButton`，纯图标按钮统一用 `FoxyIconButton`（`xs` 20 / `sm` 28 / `md` 32，非空 `onPressed` + `enabled:` + 可选 `semanticLabel`），单选分段切换统一用 `FoxySegmentedControl`；禁止使用 Material/Cupertino 原生按钮、裸 `ShadIconButton` 及 `ShadButton.secondary` / `ShadButton.link`（由 lint `no_disallowed_button` 守护）。列表行与侧栏导航项不拿 `ShadButton` 硬改（禁止在按钮内嵌套可点击控件）。
+    - **悬浮提示**：默认不加 Tooltip。仅保留记录详情的询问与查看引用、模块卡片的固定与收藏、收起侧栏的模块名与展开按钮。上述 6 处及其转发和渲染代码逐行注明原因，不豁免整个组件或文件（`no_unapproved_tooltip`）。
     - **变体与主题**：`ShadButton`（主 CTA，每组最多 1 个）、`ShadButton.destructive`（高风险/不可逆）、`ShadButton.outline`（标准次要/弹窗取消/行尾动作）、`ShadButton.ghost`（低干扰重置/表单底栏取消/轻量图标）。`FoxyTheme` 显式收口 `outlineButtonTheme` / `ghostButtonTheme` 的中性前景色（`foreground`）与统一 hover 背景色（`accent`），业务代码禁止覆写 `hoverBackgroundColor` 或传入 `padding:`（由 lint `shad_button_no_style_override` 守护）。
     - **尺寸与禁用**：文本按钮仅使用默认 `regular`（36px，含所有与输入框并排的查询/重置/浏览按钮）与 `ShadButtonSize.sm`（32px，非输入行紧凑按钮），禁止手动传 `height:` 或非 `double.infinity` 的 `width:`（由 lint `use_foxy_button_size` 守护）；全项目所有 `ShadButton` 禁用一律使用 `enabled:`，禁止 `onPressed: condition ? null : ...`（由 lint `shad_button_use_enabled` 守护）。收起的侧栏图标配 `ShadTooltip`。
   - **视觉基础档位与原子组件**（全部视觉 Token 与主题色统一收口在 `foxy_ui` 的 `FoxyTheme` 中：颜色通过 `FoxyTheme.of(context).colors` / `FoxyTheme.colorsOf(context)`，静态档位通过 `FoxyTheme.alpha*` / `button*` / `fontSize*` / `fontWeight*` / `lineHeight*` / `motion*` / `spacing*` / `radius*` / `iconSize*` / `cardShadow` / `elevatedShadow` / `transparent`，由 lint `use_foxy_alpha` / `use_foxy_button_size` / `use_foxy_color` / `use_foxy_font_size` / `use_foxy_font_weight` / `use_foxy_line_height` / `use_foxy_motion` / `no_letter_spacing` / `use_foxy_spacing` / `use_foxy_padding` / `use_foxy_radius` / `use_foxy_icon_size` / `no_sized_box_spacing` / `no_page_brightness_branch` / `no_bare_shad_badge` 强制守护）：

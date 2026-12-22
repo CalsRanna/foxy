@@ -1207,6 +1207,8 @@ class _SidebarTileState extends State<_SidebarTile> {
 
     if (expanded) return tile;
 
+    // The collapsed sidebar hides the module name.
+    // ignore: foxy_lint/no_unapproved_tooltip
     return ShadTooltip(
       anchor: const ShadAnchor(
         childAlignment: Alignment.centerLeft,
@@ -1322,6 +1324,8 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
 
     if (expanded) return tile;
 
+    // The collapsed sidebar hides the expand action label.
+    // ignore: foxy_lint/no_unapproved_tooltip
     return ShadTooltip(
       anchor: const ShadAnchor(
         childAlignment: Alignment.centerLeft,

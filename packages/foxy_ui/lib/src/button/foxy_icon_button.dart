@@ -148,6 +148,8 @@ class _FoxyIconTooltipState extends State<_FoxyIconTooltip> {
 
   @override
   Widget build(BuildContext context) {
+    // Render labels approved at individual FoxyIconButton call sites.
+    // ignore: foxy_lint/no_unapproved_tooltip
     return ShadTooltip(
       controller: _controller,
       builder: (_) => Text(widget.label),

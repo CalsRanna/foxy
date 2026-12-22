@@ -113,6 +113,8 @@ class _CardActionIcon extends StatelessWidget {
     return FoxyIconButton.ghost(
       icon: icon,
       size: FoxyIconButtonSize.sm,
+      // Forward the approved pin and favorite labels.
+      // ignore: foxy_lint/no_unapproved_tooltip
       tooltip: tooltip,
       foregroundColor: color,
       onPressed: handler,
@@ -240,6 +242,8 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
                   color: widget.feature.isPinned
                       ? colors.primary
                       : colors.mutedForeground,
+                  // Identify the sidebar as the pin destination.
+                  // ignore: foxy_lint/no_unapproved_tooltip
                   tooltip: widget.feature.isPinned ? '取消固定' : '钉到侧边栏',
                   onTap: widget.onTogglePinned,
                 ),
@@ -249,6 +253,8 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
                   color: widget.feature.isFavorite
                       ? favoriteColor
                       : colors.mutedForeground,
+                  // Identify the home page as the favorite destination.
+                  // ignore: foxy_lint/no_unapproved_tooltip
                   tooltip: widget.feature.isFavorite ? '取消收藏' : '收藏到首页',
                   onTap: widget.onToggleFavorite,
                 ),

@@ -40,6 +40,7 @@ import 'package:foxy_lint/src/rules/no_readonly_in_view.dart';
 import 'package:foxy_lint/src/rules/no_redundant_dialog_width_constraint.dart';
 import 'package:foxy_lint/src/rules/no_repository_delete_guard.dart';
 import 'package:foxy_lint/src/rules/no_sized_box_spacing.dart';
+import 'package:foxy_lint/src/rules/no_unapproved_tooltip.dart';
 import 'package:foxy_lint/src/rules/picker_field_requires_meaning.dart';
 import 'package:foxy_lint/src/rules/primary_key_must_be_editable.dart';
 import 'package:foxy_lint/src/rules/repository_no_save.dart';
@@ -118,6 +119,7 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(NoRedundantDialogWidthConstraint())
       ..registerWarningRule(NoRepositoryDeleteGuard())
       ..registerWarningRule(NoSizedBoxSpacing())
+      ..registerWarningRule(NoUnapprovedTooltip())
       ..registerWarningRule(PickerFieldRequiresMeaning())
       ..registerWarningRule(PrimaryKeyMustBeEditable())
       ..registerWarningRule(RepositoryNoSave())

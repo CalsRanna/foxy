@@ -72,6 +72,7 @@ plugins:
       no_redundant_dialog_width_constraint: true
       no_repository_delete_guard: true
       no_sized_box_spacing: true
+      no_unapproved_tooltip: true
       picker_field_requires_meaning: true
       primary_key_must_be_editable: true
       repository_no_save: true

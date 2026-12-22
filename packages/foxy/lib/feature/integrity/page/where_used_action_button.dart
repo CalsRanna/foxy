@@ -80,6 +80,8 @@ class _WhereUsedActionButtonState extends State<WhereUsedActionButton> {
     return FoxyIconButton.outline(
       icon: LucideIcons.link,
       size: FoxyIconButtonSize.sm,
+      // Distinguish incoming references from opening a link.
+      // ignore: foxy_lint/no_unapproved_tooltip
       tooltip: label,
       onPressed: _openSheet,
     );

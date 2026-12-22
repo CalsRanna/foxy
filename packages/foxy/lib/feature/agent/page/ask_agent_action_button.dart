@@ -57,6 +57,8 @@ class _AskAgentActionButtonState extends State<AskAgentActionButton> {
     return FoxyIconButton.outline(
       icon: LucideIcons.astroid,
       size: FoxyIconButtonSize.sm,
+      // The icon alone does not convey asking about the current record.
+      // ignore: foxy_lint/no_unapproved_tooltip
       tooltip: label,
       onPressed: _openAgent,
     );
