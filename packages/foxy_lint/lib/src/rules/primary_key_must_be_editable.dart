@@ -75,7 +75,6 @@ class _Bindings extends RecursiveAstVisitor<void> {
   Set<String> _keys(InterfaceType vm) {
     final model = vm.element;
     return _controllers.putIfAbsent(model, () {
-      if (isLinkedDetail(vm)) return {};
       final type = model
           .lookUpGetter(name: 'entity', library: model.library)
           ?.returnType;

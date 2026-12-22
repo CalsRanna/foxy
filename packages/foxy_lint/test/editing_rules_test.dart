@@ -262,13 +262,14 @@ class PrimaryKeyMustBeEditableTest extends AnalysisRuleTest {
     super.setUp();
   }
 
-  void test_editableKeyAndLinkedParent() async {
+  void test_editableKeysOnMainAndLinkedForms() async {
     await assertNoDiagnostics('''
 $_form
 Object build(SpawnDetailViewModel vm, SpawnLinkedDetailViewModel child) => [
   FoxyDetailFormScope(viewModel: vm, child: input(vm)),
   FoxyNumberInput(controller: vm.templateIdController, enabled: false),
-  FoxyDetailFormScope(viewModel: child, child: SelectableText('parent')),
+  FoxyDetailFormScope(viewModel: child,
+      child: FoxyNumberInput(controller: child.guidController)),
 ];
 Object input(SpawnDetailViewModel vm) =>
     FoxyNumberInput(controller: vm.guidController);
@@ -306,6 +307,34 @@ Object build(SpawnDetailViewModel vm) {
         source.lastIndexOf('FoxyDetailFormScope'),
         'FoxyDetailFormScope'.length,
       ),
+    ]);
+  }
+
+  void test_linkedKeyReplacedWithParentText() async {
+    const source =
+        '''
+$_form
+Object build(SpawnLinkedDetailViewModel vm, int parentGuid) =>
+    FoxyDetailFormScope(viewModel: vm, child: SelectableText(parentGuid.toString()));
+''';
+    await assertDiagnostics(source, [
+      lint(
+        source.lastIndexOf('FoxyDetailFormScope'),
+        'FoxyDetailFormScope'.length,
+      ),
+    ]);
+  }
+
+  void test_linkedReadOnlyKey() async {
+    const source =
+        '''
+$_form
+Object build(SpawnLinkedDetailViewModel vm) => FoxyDetailFormScope(
+  viewModel: vm,
+  child: FoxyNumberInput(controller: vm.guidController, readOnly: true));
+''';
+    await assertDiagnostics(source, [
+      lint(source.lastIndexOf('guidController'), 'guidController'.length),
     ]);
   }
 

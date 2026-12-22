@@ -22,4 +22,14 @@ class CreatureAddonRepository
       throw const ValidationException('creature spawn not found');
     }
   }
+
+  @override
+  Future<void> _beforeUpdate(
+    int originalKey,
+    CreatureAddonEntity creatureAddon,
+  ) async {
+    if (creatureAddon.guid != originalKey) {
+      await _beforeStore(creatureAddon);
+    }
+  }
 }

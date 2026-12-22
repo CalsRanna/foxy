@@ -352,13 +352,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('删除附加属性'), findsNothing);
     expect(find.text('800'), findsOneWidget);
+    final guid = tester.widget<FoxyNumberInput<int>>(_guidInput).controller;
+    expect(guid.collect(), 80);
+    await tester.enterText(_guidInput, '81');
+    expect(guid.collect(), 81);
+    expect(editor.guidController.collect(), 80);
   });
 }
 
-Finder _formationGuid(String column) => find.byWidgetPredicate(
-  (widget) =>
-      widget is FoxyEntityPicker<BriefCreatureEntity> &&
-      widget.placeholder == column,
+Finder get _guidInput => find.byWidgetPredicate(
+  (widget) => widget is FoxyNumberInput<int> && widget.placeholder == 'guid',
 );
 
 void _expectFormationFields(WidgetTester tester) {
@@ -376,10 +379,6 @@ void _expectFormationFields(WidgetTester tester) {
     '折返点 2',
   ]);
 }
-
-Finder get _guidInput => find.byWidgetPredicate(
-  (widget) => widget is FoxyNumberInput<int> && widget.placeholder == 'guid',
-);
 
 void _expectThreeColumnDialog(WidgetTester tester) {
   final fields = find.descendant(
@@ -400,6 +399,12 @@ void _expectThreeColumnDialog(WidgetTester tester) {
   }
   expect(columns, hasLength(3));
 }
+
+Finder _formationGuid(String column) => find.byWidgetPredicate(
+  (widget) =>
+      widget is FoxyEntityPicker<BriefCreatureEntity> &&
+      widget.placeholder == column,
+);
 
 Future<void> _pump(WidgetTester tester, Widget child) async {
   tester.view.physicalSize = const Size(1440, 900);

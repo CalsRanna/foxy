@@ -90,6 +90,32 @@ void main() {
     );
   });
 
+  test(
+    'editing an addon GUID moves only the addon to an existing spawn',
+    () async {
+      for (final guid in [80, 81]) {
+        await creatures.storeCreature(CreatureEntity(guid: guid, id: 42));
+      }
+      await addons.storeCreatureAddon(
+        const CreatureAddonEntity(guid: 80, pathId: 800),
+      );
+      final addon = CreatureAddonLinkedDetailViewModel();
+      addTearDown(addon.dispose);
+      await addon.initSignals(linkKey: 80);
+      addon.guidController.init(99);
+      await expectLater(addon.persist(), throwsA(isA<ValidationException>()));
+      expect((await addons.getCreatureAddon(80))!.pathId, 800);
+
+      addon.guidController.init(81);
+      await addon.persist();
+      expect(await addons.getCreatureAddon(80), isNull);
+      expect((await addons.getCreatureAddon(81))!.pathId, 800);
+      expect((await creatures.getCreature(80))!.id, 42);
+      expect(addon.guidController.collect(), 80);
+      expect(addon.editingKey.value, isNull);
+    },
+  );
+
   test('spawn updates use the new GUID after a change', () async {
     await creatures.storeCreature(const CreatureEntity(guid: 80, id: 42));
     final editor = CreatureDetailViewModel();

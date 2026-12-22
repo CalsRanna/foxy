@@ -54,7 +54,10 @@ class _CreatureAddonViewState extends State<CreatureAddonView>
                       Expanded(
                         child: FoxyFormItem(
                           label: 'GUID',
-                          child: SelectableText(widget.guid.toString()),
+                          child: FoxyNumberInput<int>(
+                            controller: viewModel.guidController,
+                            placeholder: 'guid',
+                          ),
                         ),
                       ),
                       Expanded(

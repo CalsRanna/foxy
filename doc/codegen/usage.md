@@ -151,7 +151,7 @@ class CreatureTemplateAddonLinkedDetailViewModel
     with FieldControllerMixin, _CreatureTemplateAddonLinkedDetailViewModelMixin {}
 ```
 
-实体的唯一主键由父记录决定。仓储必须显式标记关联键，例如 `@FoxyRepository(linkKey: ['entry'])`。生成器保留单行读写方法，重复新增时抛出 `DuplicateKeyException`。关联键不能同时声明为 `autoIncrementKey`。没有记录时，`_refresh` 调用手写的 `create*` 预建默认行。
+实体的唯一主键由父记录预填，表单须保留可编辑的主键输入框。修改它会改变子记录的归属，不会修改父记录的主键。保存后仍按当前父记录刷新。仓储必须显式标记关联键，例如 `@FoxyRepository(linkKey: ['entry'])`。生成器保留单行读写方法，重复新增时抛出 `DuplicateKeyException`。关联键不能同时声明为 `autoIncrementKey`。没有记录时，`_refresh` 调用手写的 `create*` 预建默认行。
 
 ### 形态 5:复合键子表(手写,不走生成)
 
