@@ -120,6 +120,39 @@ class _Creatures extends CreatureRepository {
   }) async => const [BriefCreatureEntity(guid: 801, id: 42)];
 }
 
+class _GameEventCreature extends GameEventCreatureRepository {
+  @override
+  Future<int> countGameEventCreatures(int eventEntry) async => 0;
+
+  @override
+  Future<List<BriefGameEventCreatureEntity>> getBriefGameEventCreatures(
+    int eventEntry, {
+    int page = 1,
+  }) async => const [];
+}
+
+class _GameEventGameObject extends GameEventGameObjectRepository {
+  @override
+  Future<int> countGameEventGameObjects(int eventEntry) async => 0;
+
+  @override
+  Future<List<BriefGameEventGameObjectEntity>> getBriefGameEventGameObjects(
+    int eventEntry, {
+    int page = 1,
+  }) async => const [];
+}
+
+class _GameEventNpcVendor extends GameEventNpcVendorRepository {
+  @override
+  Future<int> countGameEventNpcVendors(int eventEntry) async => 0;
+
+  @override
+  Future<List<BriefGameEventNpcVendorEntity>> getBriefGameEventNpcVendors(
+    int eventEntry, {
+    int page = 1,
+  }) async => const [];
+}
+
 class _GameObjects extends GameObjectRepository {
   GameObjectFilter filter = const GameObjectFilter();
 
@@ -157,39 +190,6 @@ class _PoolGameObject extends PoolGameObjectRepository {
   @override
   Future<List<BriefPoolGameObjectEntity>> getBriefPoolGameObjects(
     int poolEntry, {
-    int page = 1,
-  }) async => const [];
-}
-
-class _GameEventCreature extends GameEventCreatureRepository {
-  @override
-  Future<int> countGameEventCreatures(int eventEntry) async => 0;
-
-  @override
-  Future<List<BriefGameEventCreatureEntity>> getBriefGameEventCreatures(
-    int eventEntry, {
-    int page = 1,
-  }) async => const [];
-}
-
-class _GameEventGameObject extends GameEventGameObjectRepository {
-  @override
-  Future<int> countGameEventGameObjects(int eventEntry) async => 0;
-
-  @override
-  Future<List<BriefGameEventGameObjectEntity>> getBriefGameEventGameObjects(
-    int eventEntry, {
-    int page = 1,
-  }) async => const [];
-}
-
-class _GameEventNpcVendor extends GameEventNpcVendorRepository {
-  @override
-  Future<int> countGameEventNpcVendors(int eventEntry) async => 0;
-
-  @override
-  Future<List<BriefGameEventNpcVendorEntity>> getBriefGameEventNpcVendors(
-    int eventEntry, {
     int page = 1,
   }) async => const [];
 }
