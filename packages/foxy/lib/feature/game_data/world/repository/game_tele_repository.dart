@@ -43,7 +43,7 @@ class GameTeleRepository with RepositoryMixin, _GameTeleRepositoryMixin {
           'gt.orientation',
           'gt.map',
           'gt.name',
-          "coalesce(nullif(m.MapName_lang_zhCN, ''), m.MapName_lang_enUS) as mapName",
+          '${LocalizedTextSql.preferredOrFallback('m.MapName_lang_zhCN', 'm.MapName_lang_enUS')} as mapName',
         ])
         .orderBy('gt.id')
         .limit(kPageSize)

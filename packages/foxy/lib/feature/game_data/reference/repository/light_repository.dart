@@ -38,7 +38,7 @@ class LightRepository with RepositoryMixin, _LightRepositoryMixin {
           'l.GameCoords0',
           'l.GameCoords1',
           'l.GameCoords2',
-          "coalesce(nullif(m.MapName_lang_zhCN, ''), m.MapName_lang_enUS) as mapName",
+          '${LocalizedTextSql.preferredOrFallback('m.MapName_lang_zhCN', 'm.MapName_lang_enUS')} as mapName',
         ])
         .orderBy('l.ID')
         .limit(kPageSize)

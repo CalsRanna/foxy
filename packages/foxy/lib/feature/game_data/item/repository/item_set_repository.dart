@@ -44,7 +44,7 @@ class ItemSetRepository
           's.Name_lang_zhCN',
           's.RequiredSkill',
           's.RequiredSkillRank',
-          "coalesce(nullif(sl.DisplayName_lang_zhCN, ''), sl.DisplayName_lang_enUS) as requiredSkillName",
+          '${LocalizedTextSql.preferredOrFallback('sl.DisplayName_lang_zhCN', 'sl.DisplayName_lang_enUS')} as requiredSkillName',
         ])
         .leftJoin(
           'foxy.dbc_skill_line as sl',

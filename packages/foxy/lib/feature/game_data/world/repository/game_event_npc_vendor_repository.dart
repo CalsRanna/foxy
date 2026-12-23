@@ -46,10 +46,10 @@ class GameEventNpcVendorRepository
           'genv.ExtendedCost',
           'COALESCE(c.id, 0) as creatureId',
           localeEnabled
-              ? "COALESCE(NULLIF(ctl.Name, ''), ct.name) as creatureName"
+              ? "${LocalizedTextSql.preferredOrFallback('ctl.Name', 'ct.name')} as creatureName"
               : 'ct.name as creatureName',
           localeEnabled
-              ? "IF(itl.Name REGEXP '[^[:space:]]', itl.Name, it.name) as itemName"
+              ? "${LocalizedTextSql.preferredOrFallback('itl.Name', 'it.name')} as itemName"
               : 'it.name as itemName',
         ])
         .leftJoin('creature as c', (join) => join.on('genv.guid', 'c.guid'))

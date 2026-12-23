@@ -44,7 +44,7 @@ class GameObjectRepository with RepositoryMixin, _GameObjectRepositoryMixin {
       '$_table.position_z',
       '$_table.spawntimesecs',
       localeEnabled
-          ? "COALESCE(NULLIF(tl.name, ''), t.name) as templateName"
+          ? "${LocalizedTextSql.preferredOrFallback('tl.name', 't.name')} as templateName"
           : 't.name as templateName',
     ]);
     final rows = await _applyFilter(builder, filter)

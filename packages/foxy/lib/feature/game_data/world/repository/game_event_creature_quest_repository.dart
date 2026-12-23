@@ -40,7 +40,7 @@ class GameEventCreatureQuestRepository
           'gecq.id',
           'gecq.quest',
           localeEnabled
-              ? "IF(ctl.Name REGEXP '[^[:space:]]', ctl.Name, ct.name) as creatureName"
+              ? "${LocalizedTextSql.preferredOrFallback('ctl.Name', 'ct.name')} as creatureName"
               : 'ct.name as creatureName',
         ])
         .leftJoin(

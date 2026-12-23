@@ -44,7 +44,7 @@ class CreatureRepository with RepositoryMixin, _CreatureRepositoryMixin {
       '$_table.position_z',
       '$_table.spawntimesecs',
       localeEnabled
-          ? "COALESCE(NULLIF(tl.Name, ''), t.name) as templateName"
+          ? "${LocalizedTextSql.preferredOrFallback('tl.Name', 't.name')} as templateName"
           : 't.name as templateName',
     ]);
     final rows = await _applyFilter(builder, filter)

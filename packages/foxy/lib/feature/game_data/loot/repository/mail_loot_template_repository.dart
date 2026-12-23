@@ -45,7 +45,7 @@ class MailLootTemplateRepository
     var builder = _query(filter);
     final fields = <String>[
       ..._briefFields('lt'),
-      "coalesce(nullif(mt.Subject_lang_zhCN, ''), mt.Subject_lang_enUS) as subject",
+      '${LocalizedTextSql.preferredOrFallback('mt.Subject_lang_zhCN', 'mt.Subject_lang_enUS')} as subject',
       'it.name as itemName',
       if (localeEnabled) 'itl.Name as itemLocaleName',
       'it.Quality as itemQuality',

@@ -33,7 +33,7 @@ void main() {
     addTearDown(Database.instance.close);
     await connectIntegrationWorldDatabase([
       'create temporary table creature_template (entry int primary key, name text)',
-      "insert into creature_template values (10, 'Trader')",
+      "insert into creature_template values (10, 'Trader'), (11, 'Smith')",
       'create temporary table gameobject_template (entry int primary key, name text)',
       "insert into gameobject_template values (20, 'Gate')",
       // spell_area references quest_template and its locale twice in one
@@ -50,13 +50,13 @@ void main() {
       'create temporary table pool_quest (pool_entry int, entry int, description text)',
       "insert into pool_quest values (1,1,''), (1,2,'')",
       'create temporary table creature (guid int primary key, id int)',
-      'insert into creature values (30,10)',
+      'insert into creature values (30,10), (31,11)',
       'create temporary table item_template (entry int primary key, name text)',
       "insert into item_template values (40,'Rod'), (41,'Ring')",
       '''create temporary table game_event_npc_vendor (
         eventEntry int, guid int, slot int, item int, maxcount int, incrtime int, ExtendedCost int
       )''',
-      'insert into game_event_npc_vendor (eventEntry, guid, slot, item) values (1,30,0,40), (1,30,1,41)',
+      'insert into game_event_npc_vendor (eventEntry, guid, slot, item) values (1,30,0,40), (1,30,1,41), (1,31,0,40)',
       'create temporary table points_of_interest (ID int primary key, Name text)',
       "insert into points_of_interest values (1,'Port'), (2,'Inn'), (3,'Bank')",
       'create temporary table creature_queststarter (id int, quest int)',
@@ -73,10 +73,11 @@ void main() {
       )''',
       '''insert into spell_area (spell, area, quest_start, quest_end, aura_spell, gender, quest_start_status, quest_end_status)
         values (12,1,1,2,100,2,64,11), (12,1,2,5,102,2,64,11),
-          (12,1,3,4,101,2,64,11), (12,1,4,6,103,2,64,11)''',
+          (12,1,3,4,101,2,64,11), (12,2,4,6,103,2,64,11)''',
       'create database if not exists ${Database.foxySchema}',
       'create temporary table foxy.dbc_area_table (ID int primary key, AreaName_lang_zhCN text, AreaName_lang_enUS text)',
-      "insert into foxy.dbc_area_table values (1, '艾尔文森林', 'Elwynn Forest')",
+      """insert into foxy.dbc_area_table values
+        (1,' 艾尔文森林 ','Elwynn Forest'), (2,' \t\n','Westfall')""",
       'create temporary table foxy.dbc_spell (ID int primary key, Name_lang_zhCN text, Name_lang_enUS text, SpellIconID int)',
       """insert into foxy.dbc_spell values
         (100,' \t','Fireball',1), (101,'火球术','Fireball II',1),
@@ -85,7 +86,7 @@ void main() {
       "insert into foxy.dbc_spell_icon values (1, 'icon.tga')",
       if (withLocales) ...[
         'create temporary table creature_template_locale (entry int, locale char(4), Name text)',
-        "insert into creature_template_locale values (10,'zhCN','商人')",
+        "insert into creature_template_locale values (10,'zhCN','商人'), (11,'zhCN',' \t')",
         'create temporary table gameobject_template_locale (entry int, locale char(4), name text)',
         "insert into gameobject_template_locale values (20,'zhCN','大门')",
         'drop table if exists quest_template_locale',
@@ -127,6 +128,7 @@ void main() {
     expect(items.map((item) => (item.creatureName, item.itemName)), [
       (trader, localized ? '钓竿' : 'Rod'),
       (trader, 'Ring'),
+      ('Smith', localized ? '钓竿' : 'Rod'),
     ]);
   }
 
@@ -157,8 +159,11 @@ void main() {
         ),
         [(2, 'Race', true, false), (5, 'Rest', false, true)],
       );
+      final areas = await spellAreas.getBriefSpellAreas(12);
+      expect(areas.first.areaName, ' 艾尔文森林 ');
+      expect(areas.last.areaName, 'Westfall');
       expect(
-        (await spellAreas.getBriefSpellAreas(12)).map(
+        areas.map(
           (row) => (row.questStartTitle, row.questEndTitle, row.auraSpellName),
         ),
         [

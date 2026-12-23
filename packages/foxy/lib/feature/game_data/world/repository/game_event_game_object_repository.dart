@@ -44,7 +44,7 @@ class GameEventGameObjectRepository
           'geg.guid',
           'COALESCE(g.id, 0) as gameObjectId',
           localeEnabled
-              ? "COALESCE(NULLIF(gtl.name, ''), gt.name) as gameObjectName"
+              ? "${LocalizedTextSql.preferredOrFallback('gtl.name', 'gt.name')} as gameObjectName"
               : 'gt.name as gameObjectName',
         ])
         .leftJoin('gameobject as g', (join) => join.on('geg.guid', 'g.guid'))

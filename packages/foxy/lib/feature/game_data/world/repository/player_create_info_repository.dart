@@ -41,8 +41,8 @@ class PlayerCreateInfoRepository
           'pci.position_y',
           'pci.position_z',
           'pci.orientation',
-          "coalesce(nullif(m.MapName_lang_zhCN, ''), m.MapName_lang_enUS) as mapName",
-          "coalesce(nullif(a.AreaName_lang_zhCN, ''), a.AreaName_lang_enUS) as zoneName",
+          '${LocalizedTextSql.preferredOrFallback('m.MapName_lang_zhCN', 'm.MapName_lang_enUS')} as mapName',
+          '${LocalizedTextSql.preferredOrFallback('a.AreaName_lang_zhCN', 'a.AreaName_lang_enUS')} as zoneName',
         ])
         .leftJoin('foxy.dbc_map as m', (join) => join.on('pci.map', 'm.ID'))
         .leftJoin(

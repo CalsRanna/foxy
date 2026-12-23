@@ -48,7 +48,7 @@ class CurrencyTypeRepository
       if (joinLocale) 'itl.Name as localeItemName',
       'it.Quality as itemQuality',
       'didi.InventoryIcon0 as itemIcon',
-      "coalesce(nullif(cc.Name_lang_zhCN, ''), cc.Name_lang_enUS) as categoryName",
+      '${LocalizedTextSql.preferredOrFallback('cc.Name_lang_zhCN', 'cc.Name_lang_enUS')} as categoryName',
     ]);
     builder = builder.leftJoin(
       'item_template as it',

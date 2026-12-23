@@ -49,7 +49,7 @@ class FishingLootTemplateRepository
     var builder = _query(filter);
     final fields = <String>[
       ..._briefFields('lt'),
-      "coalesce(nullif(at.AreaName_lang_zhCN, ''), at.AreaName_lang_enUS) as areaName",
+      '${LocalizedTextSql.preferredOrFallback('at.AreaName_lang_zhCN', 'at.AreaName_lang_enUS')} as areaName',
       'it.name as itemName',
       if (localeEnabled) 'itl.Name as itemLocaleName',
       'it.Quality as itemQuality',

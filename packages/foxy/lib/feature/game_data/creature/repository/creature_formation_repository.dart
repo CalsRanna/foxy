@@ -11,7 +11,7 @@ part 'creature_formation_repository.g.dart';
 class CreatureFormationRepository
     with RepositoryMixin, _CreatureFormationRepositoryMixin {
   String get _templateName => localeEnabled
-      ? "COALESCE(NULLIF(tl.Name, ''), t.name) as templateName"
+      ? "${LocalizedTextSql.preferredOrFallback('tl.Name', 't.name')} as templateName"
       : 't.name as templateName';
 
   Future<int> countLeaders(int guid, String templateName) =>

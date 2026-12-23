@@ -43,9 +43,9 @@ class PlayerCreateInfoActionRepository
           'pca.button',
           'pca.action',
           'pca.type',
-          "coalesce(nullif(ds.Name_lang_zhCN, ''), ds.Name_lang_enUS) as spellName",
+          '${LocalizedTextSql.preferredOrFallback('ds.Name_lang_zhCN', 'ds.Name_lang_enUS')} as spellName',
           localeEnabled
-              ? "coalesce(nullif(itl.Name, ''), it.name) as itemName"
+              ? "${LocalizedTextSql.preferredOrFallback('itl.Name', 'it.name')} as itemName"
               : 'it.name as itemName',
         ])
         .leftJoin(

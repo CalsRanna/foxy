@@ -42,7 +42,7 @@ class SpellAreaRepository with RepositoryMixin, _SpellAreaRepositoryMixin {
           'sa.gender',
           'sa.quest_start_status',
           'sa.quest_end_status',
-          "COALESCE(NULLIF(a.AreaName_lang_zhCN, ''), a.AreaName_lang_enUS) as areaName",
+          '${LocalizedTextSql.preferredOrFallback('a.AreaName_lang_zhCN', 'a.AreaName_lang_enUS')} as areaName',
           localized
               ? "${LocalizedTextSql.preferredOrFallback('qsl.Title', 'qs.LogTitle')} as questStartTitle"
               : 'qs.LogTitle as questStartTitle',

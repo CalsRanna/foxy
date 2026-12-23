@@ -40,7 +40,7 @@ class GameEventGameObjectQuestRepository
           'gegq.id',
           'gegq.quest',
           localeEnabled
-              ? "IF(gtl.name REGEXP '[^[:space:]]', gtl.name, gt.name) as gameObjectName"
+              ? "${LocalizedTextSql.preferredOrFallback('gtl.name', 'gt.name')} as gameObjectName"
               : 'gt.name as gameObjectName',
         ])
         .leftJoin(

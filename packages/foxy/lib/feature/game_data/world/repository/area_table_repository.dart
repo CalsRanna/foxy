@@ -52,7 +52,7 @@ class AreaTableRepository
           'a.ExplorationLevel',
           'a.AreaName_lang_zhCN',
           'a.MinElevation',
-          "coalesce(nullif(m.MapName_lang_zhCN, ''), m.MapName_lang_enUS) as mapName",
+          '${LocalizedTextSql.preferredOrFallback('m.MapName_lang_zhCN', 'm.MapName_lang_enUS')} as mapName',
           'zm.SetName as zoneMusicName',
         ])
         .leftJoin(

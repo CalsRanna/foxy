@@ -39,7 +39,7 @@ class PoolCreatureRepository
           'pc.description',
           'COALESCE(c.id, 0) as creatureId',
           localeEnabled
-              ? "COALESCE(NULLIF(ctl.Name, ''), ct.name) as creatureName"
+              ? "${LocalizedTextSql.preferredOrFallback('ctl.Name', 'ct.name')} as creatureName"
               : 'ct.name as creatureName',
         ])
         .leftJoin('creature as c', (join) => join.on('pc.guid', 'c.guid'))
