@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Foxy · 16–32 px</title>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#393033"/>
+      <stop offset="1" stop-color="#19171b"/>
+    </linearGradient>
+    <linearGradient id="fire" x2="0" y2="1">
+      <stop stop-color="#ffb039"/>
+      <stop offset=".56" stop-color="#ff7211"/>
+      <stop offset="1" stop-color="#ff4900"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="231" fill="url(#bg)"/>
+  <path fill="url(#fire)" fill-rule="evenodd" d="
+    M512 244 Q543 244 574 251 Q710 179 815 67 Q881 210 804 405 Q828 460 905 460 L894 403
+    C1010 518 934 708 753 766 Q651 799 568 893 Q609 758 732 693 Q864 624 882 517
+    C848 571 800 585 718 612 C593 652 564 764 512 962 C460 764 431 652 306 612
+    C224 585 176 571 142 517 Q160 624 292 693 Q415 758 456 893 Q373 799 271 766
+    C90 708 14 518 130 403 L119 460 Q196 460 220 405 Q143 210 209 67 Q314 179 450 251 Q481 244 512 244 Z
+    M238 455 Q401 431 454 626 Q396 586 342 574 Q260 551 238 455 Z
+    M786 455 Q623 431 570 626 Q628 586 682 574 Q764 551 786 455 Z"/>
+  <path fill="#b83e06" d="
+    M512 283 Q543 353 596 394 Q543 437 512 512
+    Q481 437 428 394 Q481 353 512 283 Z"/>
+</svg>

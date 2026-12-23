@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foxy — 面向 AzerothCore (WoW 3.3.5) 的现代桌面数据库编辑器</title>
+  <meta name="description" content="Foxy 是面向 AzerothCore（WoW 3.3.5）的开源桌面数据库编辑器，支持世界数据编辑、博学者 AI 查询、数据体检、DBC 同步与 MPQ 补丁导出。提供官方下载与 SHA-256 校验清单。" />
+  <meta name="theme-color" content="#F8F7F6" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Foxy — AzerothCore 桌面数据库编辑器" />
+  <meta property="og:description" content="面向 WoW 3.3.5 (AzerothCore) 的现代开源桌面数据库编辑器：56+ 数据模块、博学者 AI 查库、数据体检、DBC 同步与一键 MPQ 导出。" />
+  <meta property="og:url" content="https://calsranna.github.io/foxy/" />
+  <meta property="og:image" content="https://calsranna.github.io/foxy/assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root {
+      /* Official Foxy Light Warm-Stone Tokens (foxy_theme.dart) */
+      --bg: #F8F7F6;
+      --shell: #F3F1EF;
+      --card: #FFFFFF;
+      --secondary: #F2F0EE;
+      --accent-surface: #EEECE9;
+      --border: #E6E2DE;
+      --border-strong: #D5CEC8;
+      --fg: #1A1716;
+      --fg-secondary: #4E4945;
+      --muted: #716B66;
+      --primary: #C24A12;
+      --primary-hover: #A93E0D;
+      --primary-soft: #FDF1EB;
+      --primary-border: #F4CBB5;
+      --indigo: #4F46E5;
+      --indigo-soft: #EEF2FF;
+      --success: #15803D;
+      --success-soft: #ECFDF3;
+      --warning: #B45309;
+      --warning-soft: #FEF7EC;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --shadow-xs: 0 1px 2px rgba(26, 23, 22, 0.04);
+      --shadow-sm: 0 4px 14px rgba(26, 23, 22, 0.05);
+      --shadow-lg: 0 20px 56px rgba(26, 23, 22, 0.09);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", Menlo, Consolas, ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: light; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 247, 246, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--fg);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.015em;
+    }
+    .ver-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .nav a:hover { color: var(--fg); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 7px; }
+    .btn-lg { padding: 11px 20px; font-size: 14.5px; border-radius: 9px; }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(194, 74, 18, 0.2);
+    }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--card);
+      color: var(--fg);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-outline:hover { background: var(--secondary); border-color: #C4BBB3; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--fg-secondary);
+    }
+    .btn-ghost:hover { background: var(--secondary); color: var(--fg); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 46px;
+      text-align: center;
+      background: radial-gradient(ellipse 68% 48% at 50% 0%, rgba(194, 74, 18, 0.075), transparent 70%);
+    }
+    .release-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px 5px 7px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+      text-decoration: none;
+      color: var(--fg-secondary);
+      font-size: 12.5px;
+      margin-bottom: 22px;
+      transition: border-color 0.15s ease;
+    }
+    .release-pill:hover { border-color: var(--primary-border); }
+    .release-pill .tag {
+      background: var(--primary);
+      color: #FFF;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 50px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.16;
+      max-width: 780px;
+      margin: 0 auto 16px;
+      color: var(--fg);
+    }
+    .hero h1 .hl { color: var(--primary); }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .hero-sha-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      box-shadow: var(--shadow-xs);
+    }
+    .hero-sha-strip code {
+      font-family: var(--font-mono);
+      color: var(--fg-secondary);
+      font-size: 12px;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* Hero KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 36px;
+      text-align: left;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .kpi-card strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--fg);
+      margin-bottom: 2px;
+    }
+    .kpi-card span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Section scaffold */
+    section.sec {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+    section.sec.tinted { background: var(--shell); }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .sec-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sync-pill {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--success);
+      background: var(--success-soft);
+      border: 1px solid #BBF7D0;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    .sync-pill.live { display: inline-flex; }
+    .sync-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+    .sec-title {
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+    .sec-desc {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      max-width: 620px;
+    }
+
+    /* Interface Preview */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .feature-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .feat-item {
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      position: relative;
+    }
+    .feat-item:hover { border-color: var(--border-strong); }
+    .feat-item.active {
+      border-color: var(--primary);
+      background: #FFFFFF;
+      box-shadow: var(--shadow-sm), inset 3px 0 0 var(--primary);
+    }
+    .feat-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .feat-item strong { font-size: 14px; color: var(--fg); font-weight: 700; }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .feat-item p { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+    /* App Window */
+    .win-shell {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      --w-bg: #F8F7F6;
+      --w-sb: #F3F1EF;
+      --w-card: #FFFFFF;
+      --w-border: #E6E2DE;
+      --w-fg: #1A1716;
+      --w-muted: #716B66;
+      --w-primary: #C24A12;
+      --w-soft: #FDF1EB;
+      --w-q5: #D97706;
+      --w-q4: #9333EA;
+      --w-q3: #0066CC;
+      --w-q2: #15803D;
+    }
+    .win-shell.is-dark {
+      background: #141211;
+      border-color: #332E2B;
+      --w-bg: #1A1716;
+      --w-sb: #141211;
+      --w-card: #231F1E;
+      --w-border: #332E2B;
+      --w-fg: #F5F3F1;
+      --w-muted: #A69E98;
+      --w-primary: #F07332;
+      --w-soft: rgba(240, 115, 50, 0.16);
+      --w-q5: #FF8000;
+      --w-q4: #C06BFF;
+      --w-q3: #3B9EFF;
+      --w-q2: #22C55E;
+    }
+    .win-bar {
+      height: 38px;
+      background: var(--w-sb);
+      border-bottom: 1px solid var(--w-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-size: 12px;
+      color: var(--w-muted);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #F87171; }
+    .dots i:nth-child(2) { background: #FBBF24; }
+    .dots i:nth-child(3) { background: #4ADE80; }
+    .win-bar-actions { display: flex; align-items: center; gap: 6px; }
+    .win-mini-btn {
+      background: var(--w-card);
+      border: 1px solid var(--w-border);
+      color: var(--w-fg);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .win-real-shot {
+      display: none;
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      object-position: top left;
+      background: var(--w-bg);
+    }
+    .win-real-shot.visible { display: block; }
+    .win-content {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      flex: 1;
+      min-height: 410px;
+      background: var(--w-bg);
+      color: var(--w-fg);
+    }
+    .win-content.hidden { display: none; }
+    .win-sb {
+      background: var(--w-sb);
+      border-right: 1px solid var(--w-border);
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12px;
+    }
+    .wsb-item { padding: 6px 9px; border-radius: 6px; color: var(--w-muted); }
+    .wsb-item.active {
+      background: var(--w-soft);
+      color: var(--w-primary);
+      font-weight: 600;
+    }
+    .win-stage { padding: 16px; display: flex; flex-direction: column; }
+    .w-scene { display: none; flex-direction: column; gap: 12px; height: 100%; }
+    .w-scene.active { display: flex; }
+    .w-card {
+      background: var(--w-card);
+      border: 1px solid var(--w-border);
+      border-radius: 9px;
+      padding: 12px;
+    }
+    .w-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .w-table th {
+      text-align: left;
+      font-size: 11px;
+      color: var(--w-muted);
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--w-border);
+    }
+    .w-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--w-border);
+      color: var(--w-fg);
+    }
+    .w-table tr:last-child td { border-bottom: none; }
+    .w-table tr.hi { background: var(--w-soft); }
+    .mono { font-family: var(--font-mono); }
+
+    /* Download Matrix */
+    .dl-matrix {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .dl-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .dl-box.recommended {
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); border: 1px solid #C7D2FE; }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-amber { background: var(--warning-soft); color: var(--warning); }
+
+    .dl-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .dl-specs > div { min-width: 0; }
+    .dl-specs span { display: block; color: var(--muted); font-size: 11px; }
+    .dl-specs strong {
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .notice-box {
+      background: var(--warning-soft);
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    /* Checksum Table */
+    .cs-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .seg {
+      display: inline-flex;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: var(--shadow-xs);
+    }
+    .search-input {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      color: var(--fg);
+      width: min(290px, 100%);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-xs);
+    }
+    .cs-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .cs-table th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .cs-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .cs-table tr:last-child td { border-bottom: none; }
+    .cs-table tr.matched { background: var(--success-soft); }
+    .sha-cell {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--fg-secondary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      max-width: 420px;
+      word-break: break-all;
+      user-select: all;
+    }
+    .verify-drawer {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .verify-inline { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .verify-inline input {
+      flex: 1;
+      min-width: min(240px, 100%);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--fg);
+      outline: none;
+    }
+    .verify-inline input:focus { border-color: var(--primary); background: #FFF; }
+    .v-msg { display: none; font-size: 12.5px; padding: 8px 12px; border-radius: 7px; }
+    .v-msg.ok { display: block; background: var(--success-soft); color: var(--success); border: 1px solid #BBF7D0; }
+    .v-msg.bad { display: block; background: var(--danger-soft); color: var(--danger); border: 1px solid #FECACA; }
+
+    details.guide { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+    details.guide summary { cursor: pointer; font-weight: 600; color: var(--fg-secondary); }
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .cmd-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--fg-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .cmd-box span {
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+
+    /* Split Changelog Reader */
+    .cl-reader {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .cl-index {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cl-nav-btn {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .cl-nav-btn:hover { background: var(--bg); }
+    .cl-nav-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+    .cl-nav-btn strong {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--fg);
+    }
+    .cl-nav-btn span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-family: var(--font-mono);
+    }
+    .cl-detail {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-xs);
+    }
+    .cl-detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .cl-section { margin-bottom: 16px; }
+    .cl-section:last-child { margin-bottom: 0; }
+    .cl-section h4 {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: inline-flex;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .h-add { background: var(--success-soft); color: var(--success); }
+    .h-imp { background: var(--indigo-soft); color: var(--indigo); }
+    .h-fix { background: var(--warning-soft); color: var(--warning); }
+    .h-other { background: var(--secondary); color: var(--fg-secondary); }
+    .cl-ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .cl-ul li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 13.5px;
+      color: var(--fg-secondary);
+      line-height: 1.66;
+    }
+    .cl-ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .cl-ul code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--secondary);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--fg);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      padding: 32px 0 40px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { color: var(--fg-secondary); text-decoration: none; }
+    .footer-links a:hover { color: var(--primary); }
+
+    /* Toast & Lightbox */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 100;
+      background: #1A1716;
+      color: #FFF;
+      padding: 10px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      box-shadow: 0 12px 30px rgba(26, 23, 22, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.18s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(26, 23, 22, 0.62);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-box { width: min(1080px, 100%); max-height: 92vh; overflow: auto; }
+
+    @media (max-width: 960px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .studio-grid { grid-template-columns: 1fr; }
+      .dl-matrix { grid-template-columns: 1fr; }
+      .cl-reader { grid-template-columns: 1fr; }
+      .cl-index { flex-direction: row; overflow-x: auto; }
+      .cl-nav-btn { min-width: 148px; }
+      .cmd-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .nav { display: none; }
+      .win-content { grid-template-columns: 1fr; }
+      .win-sb { display: none; }
+      .dl-specs { grid-template-columns: 1fr; }
+      .hero { padding: 42px 0 32px; }
+      section.sec { padding: 46px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <svg width="26" height="26" viewBox="0 0 1024 1024" aria-hidden="true">
+          <path fill="#C24A12" fill-rule="evenodd" d="M512 282 Q536 282 562 290 C662 226 767 140 812 34 C866 143 868 258 806 412 C815 462 859 493 905 493 Q905 451 875 404 C1009 501 980 707 764 773 C657 806 593 839 544 939 C573 803 634 749 727 708 C841 658 891 602 900 517 C873 588 794 611 715 636 C567 683 554 777 512 990 C470 777 457 683 309 636 C230 611 151 588 124 517 C133 602 183 658 297 708 C390 749 451 803 480 939 C431 839 367 806 260 773 C44 707 15 501 149 404 Q119 451 119 493 C165 493 209 462 218 412 C156 258 158 143 212 34 C257 140 362 226 462 290 Q488 282 512 282 Z M512 325 Q531 396 574 427 Q531 459 512 535 Q493 459 450 427 Q493 396 512 325 Z M259 508 C334 480 439 544 461 676 C431 636 397 623 359 614 Q277 593 259 508 Z M765 508 C690 480 585 544 563 676 C593 636 627 623 665 614 Q747 593 765 508 Z"/>
+        </svg>
+        <span>Foxy</span>
+        <span class="ver-chip" id="navVer">v1.5.1</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#screenshots">界面预览</a>
+        <a href="#download">版本下载</a>
+        <a href="#checksums">SHA-256 校验</a>
+        <a href="#changelog">更新日志</a>
+      </nav>
+      <div class="nav-right">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/CalsRanna/foxy" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" id="navDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.1/foxy-1.5.1.zip" target="_blank" rel="noopener">下载便携版</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <a href="#changelog" class="release-pill" id="heroPill">
+          <span class="tag" id="heroPillTag">v1.5.1</span>
+          <span id="heroPillText">新增「数据体检」与跨模块快速跳转 · 2026-12-21 发布 →</span>
+        </a>
+        <h1>面向 AzerothCore 的<br /><span class="hl">现代桌面数据库编辑器</span></h1>
+        <p class="hero-sub">
+          专为 WoW 3.3.5 (WLK) 服务端与内容创作者打造。一站式管理 56+ 世界库与 DBC 表，支持「博学者」AI 自然语言查库、反向引用追踪、数据一致性体检与一键导出 MPQ 补丁。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" id="heroDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.1/foxy-1.5.1.zip" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="heroDlText">下载 Windows 便携版 v1.5.1（25.3 MB）</span>
+          </a>
+          <a class="btn btn-outline btn-lg" href="https://github.com/CalsRanna/foxy/releases" target="_blank" rel="noopener">
+            前往 GitHub Releases ↗
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#download">试用 Nightly 构建</a>
+        </div>
+
+        <div class="hero-sha-strip">
+          <span id="heroShaLabel">v1.5.1 SHA-256:</span>
+          <code id="heroShaPreview">02b59f1e21163090…96cdb24eea0b1625</code>
+          <button class="link-btn" id="heroShaCopyBtn" onclick="copyLatestSha()">一键复制</button>
+          <span style="color:var(--border-strong)">|</span>
+          <a class="link-btn" href="#checksums">完整校验清单 ↓</a>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <strong>56+ 数据模块</strong>
+            <span>覆盖生物、物品、任务、法术与 DBC</span>
+          </div>
+          <div class="kpi-card">
+            <strong>博学者 AI 查库</strong>
+            <span>只读自然语言查询，<code>foxy://</code> 双向直达</span>
+          </div>
+          <div class="kpi-card">
+            <strong>事务回滚 &amp; SQL 导出</strong>
+            <span>活动日志字段级 Diff，一键导出补丁</span>
+          </div>
+          <div class="kpi-card">
+            <strong>MIT 开源便携</strong>
+            <span>解压即用，内置 SHA-256 校验自动更新</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interface Preview -->
+    <section id="screenshots" class="sec tinted">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-label">Interface Preview</div>
+            <h2 class="sec-title">产品截图与核心界面一览</h2>
+            <p class="sec-desc">采用 Flutter Desktop + Shadcn UI 桌面规范与「狐橙暖石」配色体系，高密度表单与多表关联同样保持清晰易读。</p>
+          </div>
+          <div id="winModeSwitcher" style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)">
+            <span>应用视图模式：</span>
+            <div class="seg">
+              <button class="active" onclick="setWinMode('light', this)">浅色暖石</button>
+              <button onclick="setWinMode('dark', this)">深色暖石</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <div class="feature-rail" role="tablist">
+            <button class="feat-item active" onclick="pickFeature('items', this)">
+              <div class="feat-item-top">
+                <strong>世界数据与反向引用</strong>
+                <span class="kbd">Ctrl+U</span>
+              </div>
+              <p>分页筛选、中文本地化优先展示，基于外键图谱一键反查世界库与 DBC 全部引用位置。</p>
+            </button>
+            <button class="feat-item" onclick="pickFeature('agent', this)">
+              <div class="feat-item-top">
+                <strong>「博学者」AI 只读助手</strong>
+                <span class="kbd">Ctrl+L</span>
+              </div>
+              <p>挂载当前记录上下文直接提问，跨表检索实体与活动变更，回复链接直达详情页。</p>
+            </button>
+            <button class="feat-item" onclick="pickFeature('health', this)">
+              <div class="feat-item-top">
+                <strong>数据体检（v1.5.1 新）</strong>
+                <span class="kbd">只读扫描</span>
+              </div>
+              <p>快速定位断链物品、掉落概率超 100%、Item.dbc 未同步与刷新池循环引用问题。</p>
+            </button>
+            <button class="feat-item" onclick="pickFeature('mpq', this)">
+              <div class="feat-item-top">
+                <strong>DBC 同步与 MPQ 打包</strong>
+                <span class="kbd">Ctrl+Shift+E</span>
+              </div>
+              <p>后台 isolate 执行，单次读库同时输出服务端 DBC 与客户端 MPQ，并提取 BLP 图标。</p>
+            </button>
+          </div>
+
+          <div class="win-shell" id="winShell">
+            <div class="win-bar">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <span class="mono" id="winTitle" style="font-size:11.5px">Foxy 1.5.1 — acore_world (localhost:3306)</span>
+              <div class="win-bar-actions">
+                <span id="winCaption" style="font-size:11px;opacity:.8">交互预览</span>
+                <button class="win-mini-btn" onclick="openLightbox()">放大 ⤢</button>
+              </div>
+            </div>
+
+            <!-- Real screenshot image slot (automatically used when SCREENSHOTS_CONFIG[id] is set) -->
+            <img id="winRealShot" class="win-real-shot" alt="Foxy 应用界面截图" />
+
+            <div class="win-content" id="winMockContent">
+              <div class="win-sb">
+                <div class="wsb-item" data-wsb="dash">工作台</div>
+                <div class="wsb-item" data-wsb="health">数据体检</div>
+                <div class="wsb-item" data-wsb="agent">博学者</div>
+                <div style="height:1px;background:var(--w-border);margin:6px 4px"></div>
+                <div class="wsb-item" data-wsb="creature">生物模板</div>
+                <div class="wsb-item active" data-wsb="items">物品列表</div>
+                <div class="wsb-item" data-wsb="quest">任务列表</div>
+                <div class="wsb-item" data-wsb="spell">法术列表</div>
+                <div class="wsb-item" data-wsb="smart">SmartAI 脚本</div>
+                <div class="wsb-item" data-wsb="mpq">DBC 与 MPQ</div>
+              </div>
+
+              <div class="win-stage">
+                <div class="w-scene active" id="w-items">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                    <div>
+                      <div style="font-size:11px;color:var(--w-muted)">世界库 / item_template + item_template_locale</div>
+                      <strong style="font-size:15px">物品列表 &amp; 引用查询面板</strong>
+                    </div>
+                    <span class="badge badge-primary">Ctrl+K 跨模块搜索</span>
+                  </div>
+                  <div class="w-card">
+                    <table class="w-table">
+                      <thead><tr><th>ID</th><th>名称</th><th>等级</th><th>品质</th><th>同步状态</th></tr></thead>
+                      <tbody>
+                        <tr class="hi"><td class="mono">#49623</td><td style="color:var(--w-q5);font-weight:700">影之哀伤</td><td class="mono">284</td><td>传说</td><td style="color:var(--w-q2)">Item.dbc 已同步</td></tr>
+                        <tr><td class="mono">#19019</td><td style="color:var(--w-q5);font-weight:700">雷霆之怒，逐风者的祝福之剑</td><td class="mono">80</td><td>传说</td><td style="color:var(--w-q2)">Item.dbc 已同步</td></tr>
+                        <tr><td class="mono">#50730</td><td style="color:var(--w-q4);font-weight:600">格罗萨格，白银之手骑士团圣剑</td><td class="mono">284</td><td>史诗</td><td style="color:var(--w-q2)">Item.dbc 已同步</td></tr>
+                        <tr><td class="mono">#43102</td><td style="color:var(--w-q3);font-weight:600">冰冻宝珠</td><td class="mono">80</td><td>精良</td><td style="color:var(--w-q2)">Item.dbc 已同步</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="w-card" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px">
+                    <div><div class="mono" style="color:var(--w-muted);font-size:11px">quest_template</div><strong>#24748 影之哀伤</strong></div>
+                    <div><div class="mono" style="color:var(--w-muted);font-size:11px">creature_loot_template</div><strong>#36597 巫妖王 (25H)</strong></div>
+                    <div><div class="mono" style="color:var(--w-muted);font-size:11px">activity_log</div><strong>可导出 SQL / 一键撤销</strong></div>
+                  </div>
+                </div>
+
+                <div class="w-scene" id="w-agent">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <strong style="font-size:15px">博学者 · 只读数据库助手</strong>
+                    <span class="badge badge-indigo">上下文：item_template #49623</span>
+                  </div>
+                  <div class="w-card" style="display:flex;flex-direction:column;gap:10px;flex:1">
+                    <div style="align-self:flex-end;background:var(--w-soft);color:var(--w-fg);padding:8px 12px;border-radius:8px;font-size:12.5px;border:1px solid var(--w-border)">
+                      查询「暗影冰霜碎片」在冰冠堡垒 25 人英雄模式下的掉落表与掉率。
+                    </div>
+                    <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--w-muted);padding:7px 10px;border-radius:7px;background:var(--w-bg);border:1px solid var(--w-border)">
+                      ✓ search_game_entities("暗影冰霜碎片") · 142ms &nbsp;|&nbsp; ✓ query_readonly_sql · 218ms
+                    </div>
+                    <div style="font-size:12.5px;line-height:1.65">
+                      已定位物品 <code style="color:var(--w-primary);font-weight:600">foxy://item/50274</code>，共命中 12 个 25H 首领掉落：
+                      <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                        <div style="padding:7px 10px;border:1px solid var(--w-border);border-radius:7px">玛洛加尔领主 · <strong class="mono">55.00%</strong></div>
+                        <div style="padding:7px 10px;border:1px solid var(--w-border);border-radius:7px">巫妖王 · <strong class="mono">100.00%</strong></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="w-scene" id="w-health">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <strong style="font-size:15px">数据体检报告</strong>
+                    <span class="badge badge-green">已扫描 56 张表 · 1.84s</span>
+                  </div>
+                  <div class="w-card" style="flex:1">
+                    <table class="w-table">
+                      <thead><tr><th>类型</th><th>位置</th><th>说明</th></tr></thead>
+                      <tbody>
+                        <tr><td><span class="badge" style="background:var(--danger-soft);color:var(--danger)">断链</span></td><td class="mono">npc_vendor #29611</td><td>引用不存在物品 ID <code>99001</code></td></tr>
+                        <tr><td><span class="badge badge-amber">概率</span></td><td class="mono">creature_loot #36597</td><td>GroupId=2 概率合计 <code>115.00%</code></td></tr>
+                        <tr><td><span class="badge badge-amber">DBC</span></td><td class="mono">item_template #50912</td><td>尚未同步至 <code>Item.dbc</code></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="w-scene" id="w-mpq">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <strong style="font-size:15px">一键导出服务端 DBC + 客户端 MPQ</strong>
+                    <span class="badge badge-primary">单次读库</span>
+                  </div>
+                  <div class="w-card" style="flex:1;display:flex;flex-direction:column;gap:10px">
+                    <div style="display:flex;justify-content:space-between;font-size:12.5px">
+                      <span>输出目标：<code>patch-zhCN-9.MPQ</code> &amp; <code>server/dbc/</code></span>
+                      <strong class="mono" style="color:var(--w-q2)">18 / 18 通过 WDBC 校验</strong>
+                    </div>
+                    <div style="height:8px;border-radius:999px;background:var(--w-bg);overflow:hidden;border:1px solid var(--w-border)">
+                      <div style="height:100%;width:100%;background:var(--w-primary)"></div>
+                    </div>
+                    <table class="w-table">
+                      <thead><tr><th>文件</th><th>记录数</th><th>状态</th></tr></thead>
+                      <tbody>
+                        <tr><td class="mono">Item.dbc</td><td class="mono">41,286</td><td style="color:var(--w-q2)">已写入 MPQ 与服务端</td></tr>
+                        <tr><td class="mono">Spell.dbc</td><td class="mono">49,839</td><td style="color:var(--w-q2)">已写入 MPQ 与服务端</td></tr>
+                        <tr><td class="mono">SpellCastTimes.dbc</td><td class="mono">128</td><td style="color:var(--w-q2)">已写入 MPQ 与服务端</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Matrix -->
+    <section id="download" class="sec">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-label">Downloads <span class="sync-pill" id="dlSyncPill">已同步 GitHub Releases</span></div>
+            <h2 class="sec-title">选择适合你的发行渠道</h2>
+            <p class="sec-desc">所有安装包均由 GitHub Actions 自动构建并托管于 GitHub Releases，无第三方网盘中转。</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="https://github.com/CalsRanna/foxy/releases" target="_blank" rel="noopener">全部 GitHub Releases ↗</a>
+        </div>
+
+        <div class="dl-matrix">
+          <article class="dl-box recommended">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <span class="badge badge-primary">推荐 · 稳定版 Stable</span>
+              <span class="mono" id="stableDate" style="font-size:12px;color:var(--muted)">2026-12-21</span>
+            </div>
+            <div>
+              <h3 id="stableTitle" style="font-size:21px;font-weight:800">Foxy v1.5.1</h3>
+              <p style="font-size:13.5px;color:var(--muted);margin-top:4px">适合正式维护与日常内容制作，升级保留本地配置、会话历史与图标缓存。</p>
+            </div>
+            <div class="dl-specs">
+              <div><span>安装包</span><strong id="stableFile">foxy-1.5.1.zip</strong></div>
+              <div><span>文件大小</span><strong id="stableSize">25.3 MB</strong></div>
+              <div><span>元数据库</span><strong>foxy</strong></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+              <a class="btn btn-primary" id="stableDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.1/foxy-1.5.1.zip" target="_blank" rel="noopener">下载 v1.5.1 ZIP</a>
+              <a class="btn btn-outline" id="stableRelBtn" href="https://github.com/CalsRanna/foxy/releases/latest" target="_blank" rel="noopener">Release 详情 ↗</a>
+              <button class="btn btn-ghost" onclick="copyLatestSha()">复制 SHA-256</button>
+            </div>
+          </article>
+
+          <article class="dl-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <span class="badge badge-indigo">每日测试版 Nightly</span>
+              <span class="mono" id="nightlyDate" style="font-size:12px;color:var(--muted)">2026-12-23</span>
+            </div>
+            <div>
+              <h3 id="nightlyTitle" style="font-size:21px;font-weight:800">Nightly · 20261223-7c01564</h3>
+              <p style="font-size:13.5px;color:var(--muted);margin-top:4px">每日 03:17 基于通过 CI 的主分支构建，体验生物/物体实例管理等最新进展。</p>
+            </div>
+            <div class="dl-specs">
+              <div><span>安装包</span><strong id="nightlyFile" title="foxy-nightly-20261223-7c01564.zip">foxy-nightly-20261223-7c01564.zip</strong></div>
+              <div><span>文件大小</span><strong id="nightlySize">25.4 MB</strong></div>
+              <div><span>元数据库</span><strong>foxy_nightly</strong></div>
+            </div>
+            <div class="notice-box">
+              试用前请备份数据：Nightly 与稳定版仍共享所连接的 AzerothCore 世界库，切回稳定版不会撤销编辑，建议使用测试库。
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+              <a class="btn btn-outline" id="nightlyDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/nightly/foxy-nightly-20261223-7c01564.zip" target="_blank" rel="noopener">下载 Nightly ZIP</a>
+              <a class="btn btn-ghost" href="https://github.com/CalsRanna/foxy/releases/tag/nightly" target="_blank" rel="noopener">查看 Nightly 页面 ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHA-256 Checksum Table -->
+    <section id="checksums" class="sec tinted">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-label">SHA-256 Verification <span class="sync-pill" id="csSyncPill">实时校验源</span></div>
+            <h2 class="sec-title">SHA-256 校验值清单</h2>
+            <p class="sec-desc">接替原网盘发布流程中的校验清单，确保你下载的便携版压缩包与 GitHub Releases 官方构建逐字节一致。</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="https://github.com/CalsRanna/foxy/releases/latest/download/latest.yaml" target="_blank" rel="noopener">下载 latest.yaml ↗</a>
+        </div>
+
+        <div class="cs-toolbar">
+          <div class="seg" role="group" aria-label="渠道筛选">
+            <button class="active" onclick="setChannel('all', this)">全部</button>
+            <button onclick="setChannel('stable', this)">稳定版</button>
+            <button onclick="setChannel('nightly', this)">Nightly</button>
+          </div>
+          <input id="csSearch" class="search-input" type="search" placeholder="搜索版本或文件名，如 1.5.1 / nightly…" oninput="renderTable()" />
+        </div>
+
+        <div class="table-wrap">
+          <table class="cs-table">
+            <thead>
+              <tr>
+                <th>版本 / 渠道</th>
+                <th>文件名与体积</th>
+                <th>SHA-256 校验值</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="csTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="verify-drawer">
+          <div class="verify-inline">
+            <strong style="font-size:13px">本地哈希快速比对：</strong>
+            <input id="pasteHash" type="text" placeholder="粘贴本地算出的 64 位 SHA-256，自动高亮匹配版本…" oninput="checkPasted()" />
+            <button class="btn btn-outline btn-sm" onclick="copyLatestPsCmd()">复制校验命令</button>
+          </div>
+          <div id="pasteMsg" class="v-msg" role="status"></div>
+          <details class="guide">
+            <summary>如何在 Windows / macOS 上计算本地文件 SHA-256？</summary>
+            <div class="cmd-grid">
+              <div class="cmd-box">
+                <span id="psGuideText">PowerShell: Get-FileHash .\foxy-1.5.1.zip -Algorithm SHA256</span>
+                <button class="link-btn" onclick="copyLatestPsCmd()">复制</button>
+              </div>
+              <div class="cmd-box">
+                <span id="cmdGuideText">CMD: certutil -hashfile foxy-1.5.1.zip SHA256</span>
+                <button class="link-btn" onclick="copyLatestCertCmd()">复制</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Changelog Reader -->
+    <section id="changelog" class="sec">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-label">Release Notes <span class="sync-pill" id="clSyncPill">已同步 Releases</span></div>
+            <h2 class="sec-title">更新日志</h2>
+            <p class="sec-desc">按版本切换阅读完整变更记录，内容同步自仓库 <code>packages/foxy/CHANGELOG.md</code> 与 GitHub Releases。</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="https://github.com/CalsRanna/foxy/blob/main/packages/foxy/CHANGELOG.md" target="_blank" rel="noopener">完整 CHANGELOG.md ↗</a>
+        </div>
+
+        <div class="cl-reader">
+          <div class="cl-index" id="clIndex" role="tablist"></div>
+          <article class="cl-detail" id="clDetail"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <strong style="color:var(--fg)">Foxy</strong> · MIT License © 2026 Cals Ranna · 面向 AzerothCore (WoW 3.3.5) 的开源桌面编辑器，与 Blizzard Entertainment 无隶属关系。
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/CalsRanna/foxy" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/CalsRanna/foxy/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/CalsRanna/foxy/blob/main/doc/roadmap.md" target="_blank" rel="noopener">路线图</a>
+        <a href="https://github.com/CalsRanna/foxy/issues" target="_blank" rel="noopener">反馈问题</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lb" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-box" id="lbBox"></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * 实机截图替换入口：
+     * 将真实 Windows/macOS 截图放到 ./assets/screenshots/ 下并填入相对路径即可自动替换对应标签的交互预览。
+     * 例：items: './assets/screenshots/items.png'
+     */
+    const SCREENSHOTS_CONFIG = {
+      items: '',
+      agent: '',
+      health: '',
+      mpq: ''
+    };
+
+    const REPO = 'CalsRanna/foxy';
+
+    // 内置最新快照（首屏瞬时渲染 + 离线/API限流兜底）
+    let latestStable = {
+      version: 'v1.5.1',
+      date: '2026-12-21',
+      file: 'foxy-1.5.1.zip',
+      size: '25.3 MB',
+      sha256: '02b59f1e21163090e3b8f80c0b30f28fe4dab4ba5320dec396cdb24eea0b1625',
+      downloadUrl: 'https://github.com/CalsRanna/foxy/releases/download/v1.5.1/foxy-1.5.1.zip',
+      releaseUrl: 'https://github.com/CalsRanna/foxy/releases/latest',
+      summary: '新增「数据体检」与跨模块快速跳转'
+    };
+
+    let latestNightly = {
+      title: 'Nightly · 20261223-7c01564',
+      date: '2026-12-23',
+      file: 'foxy-nightly-20261223-7c01564.zip',
+      size: '25.4 MB',
+      downloadUrl: 'https://github.com/CalsRanna/foxy/releases/download/nightly/foxy-nightly-20261223-7c01564.zip'
+    };
+
+    let CHECKSUMS = [
+      { version: 'v1.5.1', channel: 'stable', tag: '最新稳定版', date: '2026-12-21', file: 'foxy-1.5.1.zip', size: '25.3 MB', sha256: '02b59f1e21163090e3b8f80c0b30f28fe4dab4ba5320dec396cdb24eea0b1625', url: 'https://github.com/CalsRanna/foxy/releases/download/v1.5.1/foxy-1.5.1.zip' },
+      { version: 'v1.5.1', channel: 'stable', tag: '更新元数据', date: '2026-12-21', file: 'latest.yaml', size: '7.8 KB', sha256: '72df19a93c7ad66bdd623b3de81f6c7efb9a5c81632fb83ca78f107985158967', url: 'https://github.com/CalsRanna/foxy/releases/download/v1.5.1/latest.yaml' },
+      { version: 'nightly', channel: 'nightly', tag: '每日构建 · 7c01564', date: '2026-12-23', file: 'foxy-nightly-20261223-7c01564.zip', size: '25.4 MB', sha256: '8d6ee8b745eaacfd92f87631a07ea867a55bd4f074c023900d7d69c93af70ee0', url: 'https://github.com/CalsRanna/foxy/releases/download/nightly/foxy-nightly-20261223-7c01564.zip' },
+      { version: 'nightly', channel: 'nightly', tag: 'Nightly 元数据', date: '2026-12-23', file: 'nightly.yaml', size: '3.9 KB', sha256: '797729beb9e26c23513a2c9d1d23391ee469861cd762125c84215059c485f879', url: 'https://github.com/CalsRanna/foxy/releases/download/nightly/nightly.yaml' },
+      { version: 'v1.5.0', channel: 'stable', tag: '稳定版', date: '2026-12-14', file: 'foxy-1.5.0.zip', size: '25.2 MB', sha256: '61e35ce16ed664e02a86d43f60a81b248fd4d3105615cad21169f1e1f0ce4dc9', url: 'https://github.com/CalsRanna/foxy/releases/download/v1.5.0/foxy-1.5.0.zip' },
+      { version: 'v1.4.6', channel: 'stable', tag: '稳定版', date: '2026-12-09', file: 'foxy-1.4.6.zip', size: '25.1 MB', sha256: '4a6fe80615cad6837cf8b05dce6b8884be2bee1a22bc81948de723ae74111649', url: 'https://github.com/CalsRanna/foxy/releases/download/v1.4.6/foxy-1.4.6.zip' },
+      { version: 'v1.4.5', channel: 'stable', tag: '稳定版', date: '2026-12-08', file: 'foxy-1.4.5.zip', size: '25.1 MB', sha256: '2f1d37ddace2aa0d365cf9983b7c1c41f40b13af3339305235ee1c6ddd9782db', url: 'https://github.com/CalsRanna/foxy/releases/download/v1.4.5/foxy-1.4.5.zip' },
+      { version: 'v1.4.4', channel: 'stable', tag: '稳定版', date: '2026-12-07', file: 'foxy-1.4.4.zip', size: '25.0 MB', sha256: 'a3c14bce71767d853793012cefdab6a874f342dadc2a9a328cdf539bafa5e596', url: 'https://github.com/CalsRanna/foxy/releases/download/v1.4.4/foxy-1.4.4.zip' }
+    ];
+
+    let RELEASES = [
+      {
+        id: 'v1.5.1', title: 'Foxy v1.5.1', badge: '最新稳定版', badgeClass: 'badge-primary', date: '2026-12-21',
+        releaseUrl: 'https://github.com/CalsRanna/foxy/releases/tag/v1.5.1',
+        downloadUrl: 'https://github.com/CalsRanna/foxy/releases/download/v1.5.1/foxy-1.5.1.zip',
+        sections: [
+          { kind: 'add', label: '新增', items: [
+            '新增「数据体检」，对世界库与已导入的 DBC 数据执行只读扫描。可查出断链物品、任务关联缺失、掉落分组概率超 100%、物品未同步至 <code>Item.dbc</code> 及循环引用，并支持按表名/异常原因搜索分页与右键向「博学者」询问。',
+            '「快速跳转」（<code>⌘K</code> / <code>Ctrl+K</code>）新增跨模块搜索，输入编号或中英文名称直达物品、生物、任务与法术详情页。',
+            '「设置 → 关于 Foxy」新增自动检查更新开关，「设置 → 数据工具」新增 DBC 缺失启动提醒开关。'
+          ]},
+          { kind: 'imp', label: '改进', items: [
+            '「博学者」工具输出与失败信息归入对应调用步骤下可展开保留，支持右键删除历史会话。',
+            '「引用查询」精简复合主键显示；DBC 导入与图标提取增加开始前确认，MPQ 导出记忆上次成功文件名。',
+            '更新桌面应用图标与深浅色主题配色，改善侧栏、标签页、表格动画及键盘焦点提示。'
+          ]},
+          { kind: 'fix', label: '修复', items: [
+            '修复掉落模板引用行误显示为物品编号的问题，掉落几率统一以两位小数百分比显示。',
+            '修复「博学者」附带字段超 80 字符截断、过长字体名/模型名溢出以及重复触发快捷键打开多个弹窗的问题。'
+          ]}
+        ]
+      },
+      {
+        id: 'nightly', title: 'Nightly · 20261223', badge: '每日测试版', badgeClass: 'badge-indigo', date: '2026-12-23',
+        releaseUrl: 'https://github.com/CalsRanna/foxy/releases/tag/nightly',
+        downloadUrl: 'https://github.com/CalsRanna/foxy/releases/download/nightly/foxy-nightly-20261223-7c01564.zip',
+        sections: [
+          { kind: 'add', label: '新增', items: [
+            '新增生物与游戏对象刷新实例管理、生物编队、关联路径点与实例级 SmartAI / 移动覆盖标签。',
+            '支持设置页在 Stable 与 Nightly 更新渠道间切换，新增刷新 GUID 外键引用语义与完整性校验。'
+          ]},
+          { kind: 'fix', label: '修复', items: [
+            '统一任务标题与光环法术名称的本地化回退逻辑（<code>7c01564</code>），并在保存更新渠道前增加合法性校验。'
+          ]}
+        ]
+      },
+      {
+        id: 'v1.5.0', title: 'Foxy v1.5.0', badge: '稳定版', badgeClass: 'badge-green', date: '2026-12-14',
+        releaseUrl: 'https://github.com/CalsRanna/foxy/releases/tag/v1.5.0',
+        downloadUrl: 'https://github.com/CalsRanna/foxy/releases/download/v1.5.0/foxy-1.5.0.zip',
+        sections: [
+          { kind: 'add', label: '新增', items: [
+            '新增「引用查询」（Where Used）反向引用抽屉（<code>⌘U</code> / <code>Ctrl+U</code>），实时扫描世界库与已导入 DBC 中的关联引用并一键直达。',
+            '详情页与「博学者」双向联动：支持 <code>⌘L</code> / <code>Ctrl+L</code> 挂载记录上下文提问，回复中的 <code>foxy://</code> 链接直接跳转应用内页面。',
+            '新增 <code>SpellCastTimes.dbc</code> 支持，法术施法时间升级为实体选择器。'
+          ]},
+          { kind: 'fix', label: '修复', items: [
+            '新增活动日志按当前世界库隔离，回滚前加锁校验；修复多层详情导航误触发未保存离开确认及 MariaDB 大小写兼容问题。'
+          ]}
+        ]
+      },
+      {
+        id: 'v1.4.6', title: 'Foxy v1.4.6', badge: '稳定版', badgeClass: 'badge-green', date: '2026-12-09',
+        releaseUrl: 'https://github.com/CalsRanna/foxy/releases/tag/v1.4.6',
+        downloadUrl: 'https://github.com/CalsRanna/foxy/releases/download/v1.4.6/foxy-1.4.6.zip',
+        sections: [
+          { kind: 'imp', label: '改进', items: [
+            '列表页文本筛选统一升级为子串匹配（自动转义通配符），编号筛选改为整数专用控件。'
+          ]},
+          { kind: 'fix', label: '修复', items: [
+            '修复自动更新时更新程序替换自身二进制失败的问题；扩展「博学者」对认证库敏感列的过滤覆盖范围。'
+          ]}
+        ]
+      },
+      {
+        id: 'v1.4.5', title: 'Foxy v1.4.5', badge: '稳定版', badgeClass: 'badge-green', date: '2026-12-08',
+        releaseUrl: 'https://github.com/CalsRanna/foxy/releases/tag/v1.4.5',
+        downloadUrl: 'https://github.com/CalsRanna/foxy/releases/download/v1.4.5/foxy-1.4.5.zip',
+        sections: [
+          { kind: 'add', label: '新增', items: [
+            '法术触发新增 <code>DisableEffectsMask</code> 字段支持；全局禁用、世界事件与 SmartAI 补全多项 AzerothCore 枚举与参数定义。'
+          ]},
+          { kind: 'fix', label: '修复', items: [
+            '集中校正多处位掩码与枚举映射（生物免疫掩码、法术装备槽位、光环杂项选择器、任务描述本地化映射）。'
+          ]}
+        ]
+      }
+    ];
+
+    let curChannel = 'all';
+    let curRelId = 'v1.5.1';
+    let curFeatureId = 'items';
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function formatInlineMd(text) {
+      return esc(text)
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return '—';
+      if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + ' MB';
+      return (bytes / 1024).toFixed(1) + ' KB';
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '';
+      return String(iso).slice(0, 10);
+    }
+
+    function shortSha(sha) {
+      if (!sha || sha.length < 32) return sha || '';
+      return sha.slice(0, 16) + '…' + sha.slice(-16);
+    }
+
+    function parseReleaseBody(body, isNightly) {
+      if (!body) return [];
+      const lines = body.replace(/\r\n/g, '\n').split('\n');
+      const sections = [];
+      let current = null;
+
+      function kindFor(heading) {
+        if (/新增|feat/i.test(heading)) return 'add';
+        if (/改进|优化|性能|refactor|perf/i.test(heading)) return 'imp';
+        if (/修复|fix/i.test(heading)) return 'fix';
+        return 'other';
+      }
+
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line || line.startsWith('## ') || line.startsWith('[下载本次')) continue;
+        const h3 = line.match(/^###\s+(.+)/);
+        if (h3) {
+          current = { kind: kindFor(h3[1]), label: h3[1].trim(), items: [] };
+          sections.push(current);
+          continue;
+        }
+        const bullet = line.match(/^[-*]\s+(.+)/);
+        if (bullet) {
+          if (!current) {
+            current = { kind: isNightly ? 'imp' : 'other', label: isNightly ? '本轮提交记录' : '更新内容', items: [] };
+            sections.push(current);
+          }
+          if (!isNightly || current.items.length < 14) {
+            current.items.push(formatInlineMd(bullet[1]));
+          }
+        }
+      }
+      return sections.filter(s => s.items.length > 0);
+    }
+
+    function syncHeaderAndDownloads() {
+      document.getElementById('navVer').textContent = latestStable.version;
+      document.getElementById('navDlBtn').href = latestStable.downloadUrl;
+      document.getElementById('heroPillTag').textContent = latestStable.version;
+      document.getElementById('heroPillText').textContent = `${latestStable.summary} · ${latestStable.date} 发布 →`;
+      document.getElementById('heroDlBtn').href = latestStable.downloadUrl;
+      document.getElementById('heroDlText').textContent = `下载 Windows 便携版 ${latestStable.version}（${latestStable.size}）`;
+      document.getElementById('heroShaLabel').textContent = `${latestStable.version} SHA-256:`;
+      document.getElementById('heroShaPreview').textContent = shortSha(latestStable.sha256);
+
+      document.getElementById('stableDate').textContent = latestStable.date;
+      document.getElementById('stableTitle').textContent = `Foxy ${latestStable.version}`;
+      document.getElementById('stableFile').textContent = latestStable.file;
+      document.getElementById('stableSize').textContent = latestStable.size;
+      document.getElementById('stableDlBtn').href = latestStable.downloadUrl;
+      document.getElementById('stableDlBtn').textContent = `下载 ${latestStable.version} ZIP`;
+      document.getElementById('stableRelBtn').href = latestStable.releaseUrl;
+
+      document.getElementById('nightlyDate').textContent = latestNightly.date;
+      document.getElementById('nightlyTitle').textContent = latestNightly.title;
+      document.getElementById('nightlyFile').textContent = latestNightly.file;
+      document.getElementById('nightlyFile').title = latestNightly.file;
+      document.getElementById('nightlySize').textContent = latestNightly.size;
+      document.getElementById('nightlyDlBtn').href = latestNightly.downloadUrl;
+
+      document.getElementById('psGuideText').textContent = `PowerShell: Get-FileHash .\\${latestStable.file} -Algorithm SHA256`;
+      document.getElementById('cmdGuideText').textContent = `CMD: certutil -hashfile ${latestStable.file} SHA256`;
+      document.getElementById('winTitle').textContent = `Foxy ${latestStable.version.replace(/^v/, '')} — acore_world (localhost:3306)`;
+    }
+
+    async function hydrateFromGitHub() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=10`, {
+          headers: { Accept: 'application/vnd.github+json' }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) return;
+
+        const validReleases = data.filter(r => !r.draft);
+        const stableRel = validReleases.find(r => !r.prerelease);
+        const nightlyRel = validReleases.find(r => r.tag_name === 'nightly');
+
+        if (stableRel) {
+          const zip = (stableRel.assets || []).find(a => a.name.endsWith('.zip'));
+          if (zip) {
+            const sha = (zip.digest || '').replace(/^sha256:/i, '');
+            latestStable = {
+              version: stableRel.tag_name,
+              date: formatDate(stableRel.published_at),
+              file: zip.name,
+              size: formatBytes(zip.size),
+              sha256: sha || latestStable.sha256,
+              downloadUrl: zip.browser_download_url,
+              releaseUrl: stableRel.html_url,
+              summary: stableRel.tag_name === 'v1.5.1' ? '新增「数据体检」与跨模块快速跳转' : '查看最新版本更新日志'
+            };
+          }
+        }
+
+        if (nightlyRel) {
+          const zips = (nightlyRel.assets || []).filter(a => a.name.endsWith('.zip')).sort((a, b) => b.name.localeCompare(a.name));
+          const latestZip = zips[0];
+          if (latestZip) {
+            const m = latestZip.name.match(/foxy-nightly-(\d{8})-([0-9a-f]+)/i);
+            latestNightly = {
+              title: m ? `Nightly · ${m[1]}-${m[2]}` : (nightlyRel.name || 'Foxy Nightly'),
+              date: formatDate(nightlyRel.published_at),
+              file: latestZip.name,
+              size: formatBytes(latestZip.size),
+              downloadUrl: latestZip.browser_download_url
+            };
+          }
+        }
+
+        // Rebuild live checksum list from assets with digest
+        const liveChecksums = [];
+        for (const r of validReleases.slice(0, 7)) {
+          const isNightly = r.prerelease || r.tag_name === 'nightly';
+          const isLatestStable = stableRel && r.tag_name === stableRel.tag_name;
+          const date = formatDate(r.published_at);
+          for (const a of (r.assets || [])) {
+            const sha = (a.digest || '').replace(/^sha256:/i, '');
+            if (!sha) continue;
+            // Keep YAML manifests only for latest stable & nightly to keep table scannable
+            if (a.name.endsWith('.yaml') && !isLatestStable && !isNightly) continue;
+            let tag = isNightly ? '每日构建' : (isLatestStable ? '最新稳定版' : '稳定版');
+            if (a.name.endsWith('.yaml')) tag = isNightly ? 'Nightly 元数据' : '更新元数据';
+            liveChecksums.push({
+              version: r.tag_name,
+              channel: isNightly ? 'nightly' : 'stable',
+              tag,
+              date,
+              file: a.name,
+              size: formatBytes(a.size),
+              sha256: sha,
+              url: a.browser_download_url
+            });
+          }
+        }
+        if (liveChecksums.length > 0) {
+          // Put latest stable first, then nightly, then older stable
+          liveChecksums.sort((a, b) => {
+            const rank = item => {
+              if (stableRel && item.version === stableRel.tag_name) return 0;
+              if (item.channel === 'nightly') return 1;
+              return 2;
+            };
+            const d = rank(a) - rank(b);
+            if (d !== 0) return d;
+            return b.date.localeCompare(a.date);
+          });
+          CHECKSUMS = liveChecksums;
+        }
+
+        // Rebuild live changelog list
+        const liveReleases = [];
+        const ordered = [];
+        if (stableRel) ordered.push(stableRel);
+        if (nightlyRel) ordered.push(nightlyRel);
+        for (const r of validReleases) {
+          if (r !== stableRel && r !== nightlyRel && !r.prerelease && ordered.length < 6) {
+            ordered.push(r);
+          }
+        }
+        for (const r of ordered) {
+          const isNightly = r.prerelease || r.tag_name === 'nightly';
+          const zip = (r.assets || []).find(a => a.name.endsWith('.zip'));
+          const sections = parseReleaseBody(r.body, isNightly);
+          if (!sections.length) continue;
+          const isLatest = stableRel && r.tag_name === stableRel.tag_name;
+          liveReleases.push({
+            id: r.tag_name,
+            title: isNightly ? latestNightly.title : (r.name || `Foxy ${r.tag_name}`),
+            badge: isLatest ? '最新稳定版' : (isNightly ? '每日测试版' : '稳定版'),
+            badgeClass: isLatest ? 'badge-primary' : (isNightly ? 'badge-indigo' : 'badge-green'),
+            date: formatDate(r.published_at),
+            releaseUrl: r.html_url,
+            downloadUrl: zip ? zip.browser_download_url : r.html_url,
+            sections
+          });
+        }
+        if (liveReleases.length > 0) {
+          RELEASES = liveReleases;
+          if (!RELEASES.some(r => r.id === curRelId)) curRelId = RELEASES[0].id;
+        }
+
+        syncHeaderAndDownloads();
+        renderTable();
+        renderChangelog();
+        ['dlSyncPill', 'csSyncPill', 'clSyncPill'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('live');
+        });
+      } catch {
+        // Silent fallback to built-in snapshot
+      }
+    }
+
+    function setChannel(ch, btn) {
+      curChannel = ch;
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = (document.getElementById('csSearch').value || '').trim().toLowerCase();
+      const pasted = (document.getElementById('pasteHash').value || '').trim().toLowerCase().replace(/^sha256:/, '');
+      const rows = CHECKSUMS.filter(r => {
+        if (curChannel !== 'all' && r.channel !== curChannel) return false;
+        if (q && !(r.version.toLowerCase().includes(q) || r.file.toLowerCase().includes(q) || r.tag.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      const tbody = document.getElementById('csTbody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:26px">没有匹配的构建产物</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(r => {
+        const hit = pasted.length >= 16 && r.sha256.toLowerCase() === pasted;
+        const bCls = r.channel === 'nightly' ? 'badge-indigo' : (r.version === latestStable.version && r.file.endsWith('.zip') ? 'badge-primary' : 'badge-green');
+        const cmd = `Get-FileHash .\\${r.file} -Algorithm SHA256`;
+        return `
+          <tr class="${hit ? 'matched' : ''}">
+            <td>
+              <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">
+                <span class="badge ${bCls}">${esc(r.version)} · ${esc(r.tag)}</span>
+                <span class="mono" style="font-size:11.5px;color:var(--muted)">${esc(r.date)}</span>
+              </div>
+            </td>
+            <td>
+              <div class="mono" style="font-weight:700;font-size:13px">${esc(r.file)}</div>
+              <div style="font-size:12px;color:var(--muted)">${esc(r.size)}</div>
+            </td>
+            <td><span class="sha-cell">${esc(r.sha256)}</span></td>
+            <td>
+              <div style="display:flex;gap:6px;flex-wrap:nowrap">
+                <button class="btn btn-outline btn-sm" onclick="copyText('${esc(r.sha256)}', '已复制 ${esc(r.file)} 的 SHA-256')">复制哈希</button>
+                <button class="btn btn-ghost btn-sm" onclick="copyText('${esc(cmd).replace(/\\/g, '\\\\')}', '已复制 PowerShell 命令')">命令</button>
+                <a class="btn btn-ghost btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener">下载 ↗</a>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function checkPasted() {
+      const val = (document.getElementById('pasteHash').value || '').trim().toLowerCase().replace(/^sha256:/, '');
+      const msg = document.getElementById('pasteMsg');
+      renderTable();
+      if (!val) { msg.className = 'v-msg'; msg.textContent = ''; return; }
+      const hit = CHECKSUMS.find(c => c.sha256.toLowerCase() === val);
+      if (hit) {
+        msg.className = 'v-msg ok';
+        msg.innerHTML = `<strong>✓ 校验通过</strong>：完全匹配官方产物 <code>${esc(hit.file)}</code>（${esc(hit.version)} · ${esc(hit.date)}），已在上方表格高亮标出。`;
+      } else if (val.length < 64) {
+        msg.className = 'v-msg bad';
+        msg.textContent = `当前长度 ${val.length} / 64 位，请粘贴完整的 64 位 SHA-256 值。`;
+      } else {
+        msg.className = 'v-msg bad';
+        msg.innerHTML = '<strong>✗ 校验不匹配</strong>：未在官方发布清单中匹配到该哈希值，请检查下载文件完整性。';
+      }
+    }
+
+    function renderChangelog() {
+      const idx = document.getElementById('clIndex');
+      idx.innerHTML = RELEASES.map(r => `
+        <button class="cl-nav-btn ${r.id === curRelId ? 'active' : ''}" onclick="selectRelease('${esc(r.id)}')">
+          <strong>${esc(r.id)} <span class="badge ${r.badgeClass}" style="font-size:10.5px;padding:1px 6px">${esc(r.badge)}</span></strong>
+          <span>${esc(r.date)}</span>
+        </button>
+      `).join('');
+
+      const rel = RELEASES.find(r => r.id === curRelId) || RELEASES[0];
+      document.getElementById('clDetail').innerHTML = `
+        <div class="cl-detail-head">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <h3 style="font-size:21px;font-weight:800">${esc(rel.title)}</h3>
+              <span class="badge ${rel.badgeClass}">${esc(rel.badge)}</span>
+            </div>
+            <div class="mono" style="font-size:12px;color:var(--muted);margin-top:4px">发布日期：${esc(rel.date)}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-primary btn-sm" href="${esc(rel.downloadUrl)}" target="_blank" rel="noopener">下载此版本</a>
+            <a class="btn btn-outline btn-sm" href="${esc(rel.releaseUrl)}" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+          </div>
+        </div>
+        ${rel.sections.map(s => `
+          <div class="cl-section">
+            <h4 class="h-${s.kind}">${esc(s.label)}</h4>
+            <ul class="cl-ul">
+              ${s.items.map(i => `<li>${i}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function selectRelease(id) {
+      curRelId = id;
+      renderChangelog();
+    }
+
+    function pickFeature(id, btn) {
+      curFeatureId = id;
+      document.querySelectorAll('.feat-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const realImg = SCREENSHOTS_CONFIG[id];
+      const imgEl = document.getElementById('winRealShot');
+      const mockEl = document.getElementById('winMockContent');
+      const capEl = document.getElementById('winCaption');
+
+      if (realImg) {
+        imgEl.src = realImg;
+        imgEl.classList.add('visible');
+        mockEl.classList.add('hidden');
+        capEl.textContent = '实机截图';
+      } else {
+        imgEl.classList.remove('visible');
+        mockEl.classList.remove('hidden');
+        capEl.textContent = '交互预览';
+        document.querySelectorAll('.w-scene').forEach(s => s.classList.remove('active'));
+        document.getElementById('w-' + id).classList.add('active');
+        document.querySelectorAll('.wsb-item').forEach(i => i.classList.toggle('active', i.dataset.wsb === id));
+      }
+    }
+
+    function setWinMode(mode, btn) {
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('winShell').classList.toggle('is-dark', mode === 'dark');
+    }
+
+    function openLightbox() {
+      const lb = document.getElementById('lb');
+      const box = document.getElementById('lbBox');
+      box.innerHTML = '';
+      const clone = document.getElementById('winShell').cloneNode(true);
+      const b = clone.querySelector('.win-mini-btn');
+      if (b) { b.textContent = '关闭 ✕'; b.onclick = closeLightbox; }
+      const img = clone.querySelector('.win-real-shot');
+      if (img && img.classList.contains('visible')) { img.style.height = 'auto'; }
+      box.appendChild(clone);
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lb').classList.remove('open');
+    }
+
+    function copyLatestSha() {
+      copyText(latestStable.sha256, `已复制 ${latestStable.version} 完整 SHA-256`);
+    }
+    function copyLatestPsCmd() {
+      copyText(`Get-FileHash .\\${latestStable.file} -Algorithm SHA256`, '已复制 PowerShell 校验命令');
+    }
+    function copyLatestCertCmd() {
+      copyText(`certutil -hashfile ${latestStable.file} SHA256`, '已复制 certutil 校验命令');
+    }
+
+    let toastTimer;
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+      const el = document.getElementById('toast');
+      el.textContent = msg || '已复制';
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    syncHeaderAndDownloads();
+    renderTable();
+    renderChangelog();
+    hydrateFromGitHub();
+  </script>
+</body>
+</html>
