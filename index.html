@@ -45,8 +45,8 @@
       --danger: #DC2626;
       --danger-soft: #FEF2F2;
       --shadow-xs: 0 1px 2px rgba(26, 23, 22, 0.04);
-      --shadow-sm: 0 4px 14px rgba(26, 23, 22, 0.05);
-      --shadow-lg: 0 20px 56px rgba(26, 23, 22, 0.09);
+      --shadow-sm: 0 4px 16px rgba(26, 23, 22, 0.06);
+      --shadow-window: 0 24px 64px -12px rgba(26, 23, 22, 0.16), 0 4px 16px -4px rgba(26, 23, 22, 0.07);
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 14px;
@@ -76,13 +76,13 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(248, 247, 246, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(248, 247, 246, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(230, 226, 222, 0.85);
     }
     .topbar-inner {
-      height: 60px;
+      height: 58px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -95,8 +95,8 @@
       text-decoration: none;
       color: var(--fg);
       font-weight: 700;
-      font-size: 17px;
-      letter-spacing: -0.015em;
+      font-size: 16.5px;
+      letter-spacing: -0.02em;
     }
     .ver-chip {
       font-family: var(--font-mono);
@@ -111,7 +111,7 @@
     .nav {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 28px;
     }
     .nav a {
       text-decoration: none;
@@ -141,17 +141,21 @@
       border: 1px solid transparent;
       text-decoration: none;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
       white-space: nowrap;
     }
     .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 7px; }
-    .btn-lg { padding: 11px 20px; font-size: 14.5px; border-radius: 9px; }
+    .btn-lg { padding: 11px 20px; font-size: 14.5px; border-radius: 10px; }
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(180deg, #CF5217 0%, #B8420E 100%);
       color: #FFFFFF;
-      box-shadow: 0 1px 2px rgba(194, 74, 18, 0.2);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 2px 6px rgba(194, 74, 18, 0.24);
     }
-    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #C24A12 0%, #A2390A 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset, 0 6px 16px rgba(194, 74, 18, 0.28);
+    }
     .btn-outline {
       background: var(--card);
       color: var(--fg);
@@ -159,59 +163,98 @@
       box-shadow: var(--shadow-xs);
     }
     .btn-outline:hover { background: var(--secondary); border-color: #C4BBB3; }
-    .btn-ghost {
-      background: transparent;
-      color: var(--fg-secondary);
-    }
+    .btn-ghost { background: transparent; color: var(--fg-secondary); }
     .btn-ghost:hover { background: var(--secondary); color: var(--fg); }
 
-    /* Hero */
-    .hero {
-      padding: 64px 0 46px;
+    /* ============================================================
+       HERO: Architectural Warm-Stone + Immediate Product Stage
+       ============================================================ */
+    .hero-wrap {
+      position: relative;
+      overflow: hidden;
+      padding: 44px 0 56px;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 52% at 50% -10%, rgba(214, 102, 42, 0.11), transparent 68%),
+        radial-gradient(circle, rgba(26, 23, 22, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+    }
+    .hero-wrap::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 180px;
+      background: linear-gradient(to bottom, transparent, var(--bg));
+      pointer-events: none;
+    }
+    .hero-top {
+      position: relative;
+      z-index: 2;
       text-align: center;
-      background: radial-gradient(ellipse 68% 48% at 50% 0%, rgba(194, 74, 18, 0.075), transparent 70%);
+      max-width: 780px;
+      margin: 0 auto 30px;
     }
     .release-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 5px 12px 5px 7px;
+      padding: 4px 12px 4px 9px;
       border-radius: 999px;
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-xs);
       text-decoration: none;
       color: var(--fg-secondary);
       font-size: 12.5px;
-      margin-bottom: 22px;
-      transition: border-color 0.15s ease;
+      margin-bottom: 18px;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .release-pill:hover { border-color: var(--primary-border); }
-    .release-pill .tag {
+    .release-pill:hover { border-color: var(--primary-border); background: #FFFFFF; }
+    .release-pill .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
       background: var(--primary);
-      color: #FFF;
+      box-shadow: 0 0 0 3px rgba(194, 74, 18, 0.16);
+    }
+    .release-pill .ver-txt {
       font-family: var(--font-mono);
-      font-size: 11px;
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
+      color: var(--primary);
+      font-size: 12px;
     }
-    .hero h1 {
-      font-size: clamp(32px, 4.4vw, 50px);
+    .hero-title {
+      font-size: clamp(32px, 4.2vw, 48px);
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.032em;
       line-height: 1.16;
-      max-width: 780px;
-      margin: 0 auto 16px;
       color: var(--fg);
+      margin-bottom: 14px;
     }
-    .hero h1 .hl { color: var(--primary); }
+    .hero-title .accent-word {
+      position: relative;
+      display: inline-block;
+      color: var(--fg);
+      z-index: 1;
+    }
+    .hero-title .accent-word::after {
+      content: "";
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      bottom: 3px;
+      height: 10px;
+      background: linear-gradient(90deg, rgba(240, 115, 50, 0.28), rgba(194, 74, 18, 0.16));
+      border-radius: 4px;
+      z-index: -1;
+    }
     .hero-sub {
-      font-size: 16px;
+      font-size: 15.5px;
       color: var(--muted);
-      max-width: 650px;
-      margin: 0 auto 28px;
-      line-height: 1.7;
+      max-width: 580px;
+      margin: 0 auto 22px;
+      line-height: 1.68;
+      text-wrap: balance;
     }
     .hero-actions {
       display: flex;
@@ -219,26 +262,26 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
-    .hero-sha-strip {
-      display: inline-flex;
+    .hero-meta-line {
+      display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
       justify-content: center;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 7px 12px;
+      flex-wrap: wrap;
+      gap: 6px 12px;
       font-size: 12px;
       color: var(--muted);
-      box-shadow: var(--shadow-xs);
     }
-    .hero-sha-strip code {
+    .hero-meta-line .sep { color: var(--border-strong); }
+    .hero-meta-line code {
       font-family: var(--font-mono);
       color: var(--fg-secondary);
-      font-size: 12px;
+      font-size: 11.5px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
     }
     .link-btn {
       background: none;
@@ -252,31 +295,305 @@
     }
     .link-btn:hover { text-decoration: underline; }
 
-    /* Hero KPI Strip */
-    .kpi-strip {
+    /* Elevated Warm-Stone Product Showcase Stage (Inside First Viewport!) */
+    .stage-tray {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(238, 234, 229, 0.85) 0%, rgba(231, 226, 220, 0.72) 100%);
+      border: 1px solid rgba(213, 206, 200, 0.9);
+      border-radius: 20px;
+      padding: 14px 14px 16px;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 24px 60px -20px rgba(26, 23, 22, 0.14);
+    }
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 2px 4px 12px;
+    }
+    .scene-tabs {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(213, 206, 200, 0.85);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .scene-tab {
+      border: none;
+      background: transparent;
+      color: var(--fg-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .scene-tab:hover { color: var(--fg); }
+    .scene-tab.active {
+      background: #FFFFFF;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(26, 23, 22, 0.08);
+    }
+    .scene-tab .kbd {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--secondary);
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .scene-tab.active .kbd {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Desktop App Window */
+    .win-shell {
+      background: #FFFFFF;
+      border: 1px solid rgba(26, 23, 22, 0.11);
+      border-radius: 13px;
+      box-shadow: var(--shadow-window);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      --w-bg: #F8F7F6;
+      --w-sb: #F3F1EF;
+      --w-card: #FFFFFF;
+      --w-border: #E6E2DE;
+      --w-fg: #1A1716;
+      --w-muted: #716B66;
+      --w-primary: #C24A12;
+      --w-soft: #FDF1EB;
+      --w-q5: #D97706;
+      --w-q4: #9333EA;
+      --w-q3: #0066CC;
+      --w-q2: #15803D;
+    }
+    .win-shell.is-dark {
+      background: #141211;
+      border-color: #332E2B;
+      --w-bg: #1A1716;
+      --w-sb: #141211;
+      --w-card: #231F1E;
+      --w-border: #332E2B;
+      --w-fg: #F5F3F1;
+      --w-muted: #A69E98;
+      --w-primary: #F07332;
+      --w-soft: rgba(240, 115, 50, 0.16);
+      --w-q5: #FF8000;
+      --w-q4: #C06BFF;
+      --w-q3: #3B9EFF;
+      --w-q2: #22C55E;
+    }
+    .win-bar {
+      height: 40px;
+      background: var(--w-sb);
+      border-bottom: 1px solid var(--w-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 12px;
+      color: var(--w-muted);
+      gap: 10px;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #F87171; }
+    .dots i:nth-child(2) { background: #FBBF24; }
+    .dots i:nth-child(3) { background: #4ADE80; }
+    .win-addr {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--w-card);
+      border: 1px solid var(--w-border);
+      padding: 3px 11px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--w-muted);
+    }
+    .win-addr .online-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22C55E;
+    }
+    .win-bar-actions { display: flex; align-items: center; gap: 8px; }
+    .win-mini-btn {
+      background: var(--w-card);
+      border: 1px solid var(--w-border);
+      color: var(--w-fg);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .win-real-shot {
+      display: none;
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      object-position: top left;
+      background: var(--w-bg);
+    }
+    .win-real-shot.visible { display: block; }
+    .win-content {
+      display: grid;
+      grid-template-columns: 196px minmax(0, 1fr);
+      min-height: 432px;
+      background: var(--w-bg);
+      color: var(--w-fg);
+    }
+    .win-content.hidden { display: none; }
+    .win-sb {
+      background: var(--w-sb);
+      border-right: 1px solid var(--w-border);
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12.5px;
+    }
+    .wsb-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px 10px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--w-fg);
+    }
+    .wsb-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 7px;
+      color: var(--w-muted);
+    }
+    .wsb-item svg { width: 14px; height: 14px; opacity: 0.72; flex-shrink: 0; }
+    .wsb-item.active {
+      background: var(--w-soft);
+      color: var(--w-primary);
+      font-weight: 600;
+    }
+    .wsb-item.active svg { opacity: 1; }
+    .wsb-footer {
+      margin-top: auto;
+      padding: 8px 9px;
+      border-radius: 7px;
+      background: var(--w-card);
+      border: 1px solid var(--w-border);
+      font-size: 11px;
+      color: var(--w-muted);
+      font-family: var(--font-mono);
+    }
+    .win-stage { padding: 18px 20px; display: flex; flex-direction: column; }
+    .w-scene { display: none; flex-direction: column; gap: 13px; height: 100%; }
+    .w-scene.active { display: flex; }
+    .w-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(240px, 0.82fr);
+      gap: 13px;
+      flex: 1;
+    }
+    .w-card {
+      background: var(--w-card);
+      border: 1px solid var(--w-border);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+    .w-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .w-table th {
+      text-align: left;
+      font-size: 11px;
+      color: var(--w-muted);
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--w-border);
+    }
+    .w-table td {
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--w-border);
+      color: var(--w-fg);
+    }
+    .w-table tr:last-child td { border-bottom: none; }
+    .w-table tr.hi { background: var(--w-soft); }
+    .w-ref-box {
+      background: var(--w-bg);
+      border: 1px solid var(--w-border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+    .w-ref-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--w-muted);
+      margin-bottom: 4px;
+    }
+    .w-ref-link {
+      display: flex;
+      justify-content: space-between;
+      color: var(--w-fg);
+      font-weight: 500;
+    }
+    .w-ref-link span:last-child { color: var(--w-primary); font-size: 11px; }
+    .mono { font-family: var(--font-mono); }
+
+    /* Compact Capabilities Bar (Clean editorial hairline, no bulky boxes) */
+    .cap-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 36px;
-      text-align: left;
+      gap: 24px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 2;
     }
-    .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 15px 16px;
-      box-shadow: var(--shadow-xs);
+    .cap-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .kpi-card strong {
-      display: block;
-      font-size: 17px;
-      font-weight: 800;
+    .cap-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 700;
       color: var(--fg);
-      margin-bottom: 2px;
     }
-    .kpi-card span {
+    .cap-head svg {
+      width: 15px;
+      height: 15px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .cap-item p {
       font-size: 12.5px;
       color: var(--muted);
+      line-height: 1.55;
     }
 
     /* Section scaffold */
@@ -340,177 +657,6 @@
       margin-top: 6px;
       max-width: 620px;
     }
-
-    /* Interface Preview */
-    .studio-grid {
-      display: grid;
-      grid-template-columns: 310px minmax(0, 1fr);
-      gap: 20px;
-      align-items: stretch;
-    }
-    .feature-rail {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .feat-item {
-      text-align: left;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 15px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      font-family: inherit;
-      position: relative;
-    }
-    .feat-item:hover { border-color: var(--border-strong); }
-    .feat-item.active {
-      border-color: var(--primary);
-      background: #FFFFFF;
-      box-shadow: var(--shadow-sm), inset 3px 0 0 var(--primary);
-    }
-    .feat-item-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-    .feat-item strong { font-size: 14px; color: var(--fg); font-weight: 700; }
-    .kbd {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: var(--secondary);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .feat-item p { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
-
-    /* App Window */
-    .win-shell {
-      background: #FFFFFF;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      --w-bg: #F8F7F6;
-      --w-sb: #F3F1EF;
-      --w-card: #FFFFFF;
-      --w-border: #E6E2DE;
-      --w-fg: #1A1716;
-      --w-muted: #716B66;
-      --w-primary: #C24A12;
-      --w-soft: #FDF1EB;
-      --w-q5: #D97706;
-      --w-q4: #9333EA;
-      --w-q3: #0066CC;
-      --w-q2: #15803D;
-    }
-    .win-shell.is-dark {
-      background: #141211;
-      border-color: #332E2B;
-      --w-bg: #1A1716;
-      --w-sb: #141211;
-      --w-card: #231F1E;
-      --w-border: #332E2B;
-      --w-fg: #F5F3F1;
-      --w-muted: #A69E98;
-      --w-primary: #F07332;
-      --w-soft: rgba(240, 115, 50, 0.16);
-      --w-q5: #FF8000;
-      --w-q4: #C06BFF;
-      --w-q3: #3B9EFF;
-      --w-q2: #22C55E;
-    }
-    .win-bar {
-      height: 38px;
-      background: var(--w-sb);
-      border-bottom: 1px solid var(--w-border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      font-size: 12px;
-      color: var(--w-muted);
-    }
-    .dots { display: flex; gap: 6px; }
-    .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
-    .dots i:nth-child(1) { background: #F87171; }
-    .dots i:nth-child(2) { background: #FBBF24; }
-    .dots i:nth-child(3) { background: #4ADE80; }
-    .win-bar-actions { display: flex; align-items: center; gap: 6px; }
-    .win-mini-btn {
-      background: var(--w-card);
-      border: 1px solid var(--w-border);
-      color: var(--w-fg);
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-    .win-real-shot {
-      display: none;
-      width: 100%;
-      height: 410px;
-      object-fit: cover;
-      object-position: top left;
-      background: var(--w-bg);
-    }
-    .win-real-shot.visible { display: block; }
-    .win-content {
-      display: grid;
-      grid-template-columns: 168px minmax(0, 1fr);
-      flex: 1;
-      min-height: 410px;
-      background: var(--w-bg);
-      color: var(--w-fg);
-    }
-    .win-content.hidden { display: none; }
-    .win-sb {
-      background: var(--w-sb);
-      border-right: 1px solid var(--w-border);
-      padding: 10px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      font-size: 12px;
-    }
-    .wsb-item { padding: 6px 9px; border-radius: 6px; color: var(--w-muted); }
-    .wsb-item.active {
-      background: var(--w-soft);
-      color: var(--w-primary);
-      font-weight: 600;
-    }
-    .win-stage { padding: 16px; display: flex; flex-direction: column; }
-    .w-scene { display: none; flex-direction: column; gap: 12px; height: 100%; }
-    .w-scene.active { display: flex; }
-    .w-card {
-      background: var(--w-card);
-      border: 1px solid var(--w-border);
-      border-radius: 9px;
-      padding: 12px;
-    }
-    .w-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .w-table th {
-      text-align: left;
-      font-size: 11px;
-      color: var(--w-muted);
-      padding: 6px 8px;
-      border-bottom: 1px solid var(--w-border);
-    }
-    .w-table td {
-      padding: 7px 8px;
-      border-bottom: 1px solid var(--w-border);
-      color: var(--w-fg);
-    }
-    .w-table tr:last-child td { border-bottom: none; }
-    .w-table tr.hi { background: var(--w-soft); }
-    .mono { font-family: var(--font-mono); }
 
     /* Download Matrix */
     .dl-matrix {
@@ -601,9 +747,9 @@
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: 6px;
       cursor: pointer;
     }
@@ -712,10 +858,7 @@
       gap: 8px;
       min-width: 0;
     }
-    .cmd-box span {
-      overflow-wrap: anywhere;
-      min-width: 0;
-    }
+    .cmd-box span { overflow-wrap: anywhere; min-width: 0; }
 
     /* Split Changelog Reader */
     .cl-reader {
@@ -874,8 +1017,8 @@
     .lightbox-box { width: min(1080px, 100%); max-height: 92vh; overflow: auto; }
 
     @media (max-width: 960px) {
-      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
-      .studio-grid { grid-template-columns: 1fr; }
+      .cap-strip { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .w-split { grid-template-columns: 1fr; }
       .dl-matrix { grid-template-columns: 1fr; }
       .cl-reader { grid-template-columns: 1fr; }
       .cl-index { flex-direction: row; overflow-x: auto; }
@@ -886,8 +1029,11 @@
       .nav { display: none; }
       .win-content { grid-template-columns: 1fr; }
       .win-sb { display: none; }
+      .win-addr { display: none; }
       .dl-specs { grid-template-columns: 1fr; }
-      .hero { padding: 42px 0 32px; }
+      .cap-strip { grid-template-columns: 1fr; }
+      .hero-wrap { padding: 30px 0 40px; }
+      .stage-tray { padding: 10px; border-radius: 14px; }
       section.sec { padding: 46px 0; }
     }
   </style>
@@ -896,14 +1042,14 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#" class="brand">
-        <svg width="26" height="26" viewBox="0 0 1024 1024" aria-hidden="true">
+        <svg width="25" height="25" viewBox="0 0 1024 1024" aria-hidden="true">
           <path fill="#C24A12" fill-rule="evenodd" d="M512 282 Q536 282 562 290 C662 226 767 140 812 34 C866 143 868 258 806 412 C815 462 859 493 905 493 Q905 451 875 404 C1009 501 980 707 764 773 C657 806 593 839 544 939 C573 803 634 749 727 708 C841 658 891 602 900 517 C873 588 794 611 715 636 C567 683 554 777 512 990 C470 777 457 683 309 636 C230 611 151 588 124 517 C133 602 183 658 297 708 C390 749 451 803 480 939 C431 839 367 806 260 773 C44 707 15 501 149 404 Q119 451 119 493 C165 493 209 462 218 412 C156 258 158 143 212 34 C257 140 362 226 462 290 Q488 282 512 282 Z M512 325 Q531 396 574 427 Q531 459 512 535 Q493 459 450 427 Q493 396 512 325 Z M259 508 C334 480 439 544 461 676 C431 636 397 623 359 614 Q277 593 259 508 Z M765 508 C690 480 585 544 563 676 C593 636 627 623 665 614 Q747 593 765 508 Z"/>
         </svg>
         <span>Foxy</span>
         <span class="ver-chip" id="navVer">v1.5.1</span>
       </a>
       <nav class="nav" aria-label="主导航">
-        <a href="#screenshots">界面预览</a>
+        <a href="#screenshots">产品预览</a>
         <a href="#download">版本下载</a>
         <a href="#checksums">SHA-256 校验</a>
         <a href="#changelog">更新日志</a>
@@ -916,114 +1062,66 @@
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero">
+    <!-- Hero + Immediate Elevated Product Stage -->
+    <section class="hero-wrap" id="screenshots">
       <div class="container">
-        <a href="#changelog" class="release-pill" id="heroPill">
-          <span class="tag" id="heroPillTag">v1.5.1</span>
-          <span id="heroPillText">新增「数据体检」与跨模块快速跳转 · 2026-12-21 发布 →</span>
-        </a>
-        <h1>面向 AzerothCore 的<br /><span class="hl">现代桌面数据库编辑器</span></h1>
-        <p class="hero-sub">
-          专为 WoW 3.3.5 (WLK) 服务端与内容创作者打造。一站式管理 56+ 世界库与 DBC 表，支持「博学者」AI 自然语言查库、反向引用追踪、数据一致性体检与一键导出 MPQ 补丁。
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" id="heroDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.1/foxy-1.5.1.zip" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span id="heroDlText">下载 Windows 便携版 v1.5.1（25.3 MB）</span>
+        <div class="hero-top">
+          <a href="#changelog" class="release-pill" id="heroPill">
+            <span class="live-dot"></span>
+            <span class="ver-txt" id="heroPillTag">v1.5.1</span>
+            <span id="heroPillText">新增「数据体检」与跨模块快速跳转 · 2026-12-21 →</span>
           </a>
-          <a class="btn btn-outline btn-lg" href="https://github.com/CalsRanna/foxy/releases" target="_blank" rel="noopener">
-            前往 GitHub Releases ↗
-          </a>
-          <a class="btn btn-ghost btn-lg" href="#download">试用 Nightly 构建</a>
-        </div>
-
-        <div class="hero-sha-strip">
-          <span id="heroShaLabel">v1.5.1 SHA-256:</span>
-          <code id="heroShaPreview">02b59f1e21163090…96cdb24eea0b1625</code>
-          <button class="link-btn" id="heroShaCopyBtn" onclick="copyLatestSha()">一键复制</button>
-          <span style="color:var(--border-strong)">|</span>
-          <a class="link-btn" href="#checksums">完整校验清单 ↓</a>
-        </div>
-
-        <div class="kpi-strip">
-          <div class="kpi-card">
-            <strong>56+ 数据模块</strong>
-            <span>覆盖生物、物品、任务、法术与 DBC</span>
+          <h1 class="hero-title">为 AzerothCore 打造的<span class="accent-word">桌面数据库工作台</span></h1>
+          <p class="hero-sub">
+            一站式管理 WoW 3.3.5 世界库与 DBC 数据，集成「博学者」AI 查库、反向引用追踪、数据一致性体检与一键 MPQ 补丁导出。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" id="heroDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.1/foxy-1.5.1.zip" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="heroDlText">下载 Windows 便携版 v1.5.1</span>
+            </a>
+            <a class="btn btn-outline btn-lg" href="https://github.com/CalsRanna/foxy/releases" target="_blank" rel="noopener">
+              GitHub Releases ↗
+            </a>
           </div>
-          <div class="kpi-card">
-            <strong>博学者 AI 查库</strong>
-            <span>只读自然语言查询，<code>foxy://</code> 双向直达</span>
-          </div>
-          <div class="kpi-card">
-            <strong>事务回滚 &amp; SQL 导出</strong>
-            <span>活动日志字段级 Diff，一键导出补丁</span>
-          </div>
-          <div class="kpi-card">
-            <strong>MIT 开源便携</strong>
-            <span>解压即用，内置 SHA-256 校验自动更新</span>
+          <div class="hero-meta-line">
+            <span id="heroMetaSize">Windows 便携版 · 25.3 MB</span>
+            <span class="sep">·</span>
+            <span>MIT 开源</span>
+            <span class="sep">·</span>
+            <span>SHA-256 <code id="heroShaPreview">02b59f1e…0b1625</code> <button class="link-btn" onclick="copyLatestSha()">复制</button></span>
+            <span class="sep">·</span>
+            <a class="link-btn" href="#download">试用 Nightly</a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Interface Preview -->
-    <section id="screenshots" class="sec tinted">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <div class="sec-label">Interface Preview</div>
-            <h2 class="sec-title">产品截图与核心界面一览</h2>
-            <p class="sec-desc">采用 Flutter Desktop + Shadcn UI 桌面规范与「狐橙暖石」配色体系，高密度表单与多表关联同样保持清晰易读。</p>
-          </div>
-          <div id="winModeSwitcher" style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)">
-            <span>应用视图模式：</span>
-            <div class="seg">
-              <button class="active" onclick="setWinMode('light', this)">浅色暖石</button>
-              <button onclick="setWinMode('dark', this)">深色暖石</button>
+        <!-- Product Stage directly visible in Hero -->
+        <div class="stage-tray">
+          <div class="stage-bar">
+            <div class="scene-tabs" role="tablist" aria-label="切换产品界面场景">
+              <button class="scene-tab active" role="tab" onclick="pickFeature('items', this)">世界数据与引用 <span class="kbd">Ctrl+U</span></button>
+              <button class="scene-tab" role="tab" onclick="pickFeature('agent', this)">博学者 AI <span class="kbd">Ctrl+L</span></button>
+              <button class="scene-tab" role="tab" onclick="pickFeature('health', this)">数据体检 <span class="kbd">v1.5.1</span></button>
+              <button class="scene-tab" role="tab" onclick="pickFeature('mpq', this)">DBC 与 MPQ <span class="kbd">Ctrl+Shift+E</span></button>
             </div>
-          </div>
-        </div>
-
-        <div class="studio-grid">
-          <div class="feature-rail" role="tablist">
-            <button class="feat-item active" onclick="pickFeature('items', this)">
-              <div class="feat-item-top">
-                <strong>世界数据与反向引用</strong>
-                <span class="kbd">Ctrl+U</span>
+            <div class="stage-controls">
+              <div class="seg" aria-label="切换应用预览主题">
+                <button class="active" onclick="setWinMode('light', this)">浅色暖石</button>
+                <button onclick="setWinMode('dark', this)">深色暖石</button>
               </div>
-              <p>分页筛选、中文本地化优先展示，基于外键图谱一键反查世界库与 DBC 全部引用位置。</p>
-            </button>
-            <button class="feat-item" onclick="pickFeature('agent', this)">
-              <div class="feat-item-top">
-                <strong>「博学者」AI 只读助手</strong>
-                <span class="kbd">Ctrl+L</span>
-              </div>
-              <p>挂载当前记录上下文直接提问，跨表检索实体与活动变更，回复链接直达详情页。</p>
-            </button>
-            <button class="feat-item" onclick="pickFeature('health', this)">
-              <div class="feat-item-top">
-                <strong>数据体检（v1.5.1 新）</strong>
-                <span class="kbd">只读扫描</span>
-              </div>
-              <p>快速定位断链物品、掉落概率超 100%、Item.dbc 未同步与刷新池循环引用问题。</p>
-            </button>
-            <button class="feat-item" onclick="pickFeature('mpq', this)">
-              <div class="feat-item-top">
-                <strong>DBC 同步与 MPQ 打包</strong>
-                <span class="kbd">Ctrl+Shift+E</span>
-              </div>
-              <p>后台 isolate 执行，单次读库同时输出服务端 DBC 与客户端 MPQ，并提取 BLP 图标。</p>
-            </button>
+              <button class="btn btn-outline btn-sm" onclick="openLightbox()">放大预览 ⤢</button>
+            </div>
           </div>
 
           <div class="win-shell" id="winShell">
             <div class="win-bar">
               <div class="dots"><i></i><i></i><i></i></div>
-              <span class="mono" id="winTitle" style="font-size:11.5px">Foxy 1.5.1 — acore_world (localhost:3306)</span>
+              <div class="win-addr">
+                <span class="online-dot"></span>
+                <span id="winTitle">Foxy 1.5.1 — acore_world (localhost:3306)</span>
+              </div>
               <div class="win-bar-actions">
-                <span id="winCaption" style="font-size:11px;opacity:.8">交互预览</span>
-                <button class="win-mini-btn" onclick="openLightbox()">放大 ⤢</button>
+                <span id="winCaption" style="font-size:11px;opacity:.75">交互预览 · 实机截图可替换</span>
               </div>
             </div>
 
@@ -1031,94 +1129,158 @@
             <img id="winRealShot" class="win-real-shot" alt="Foxy 应用界面截图" />
 
             <div class="win-content" id="winMockContent">
-              <div class="win-sb">
-                <div class="wsb-item" data-wsb="dash">工作台</div>
-                <div class="wsb-item" data-wsb="health">数据体检</div>
-                <div class="wsb-item" data-wsb="agent">博学者</div>
+              <aside class="win-sb">
+                <div class="wsb-brand">
+                  <span style="display:inline-flex;align-items:center;gap:6px">
+                    <svg width="15" height="15" viewBox="0 0 1024 1024"><path fill="var(--w-primary)" fill-rule="evenodd" d="M512 282 Q536 282 562 290 C662 226 767 140 812 34 C866 143 868 258 806 412 C815 462 859 493 905 493 Q905 451 875 404 C1009 501 980 707 764 773 C657 806 593 839 544 939 C573 803 634 749 727 708 C841 658 891 602 900 517 C873 588 794 611 715 636 C567 683 554 777 512 990 C470 777 457 683 309 636 C230 611 151 588 124 517 C133 602 183 658 297 708 C390 749 451 803 480 939 C431 839 367 806 260 773 C44 707 15 501 149 404 Q119 451 119 493 C165 493 209 462 218 412 C156 258 158 143 212 34 C257 140 362 226 462 290 Q488 282 512 282 Z"/></svg>
+                    Foxy
+                  </span>
+                  <span class="mono" style="font-size:10.5px;color:var(--w-muted)">3.3.5</span>
+                </div>
+                <div class="wsb-item" data-wsb="dash">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                  工作台
+                </div>
+                <div class="wsb-item" data-wsb="health">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  数据体检
+                </div>
+                <div class="wsb-item" data-wsb="agent">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+                  博学者
+                </div>
                 <div style="height:1px;background:var(--w-border);margin:6px 4px"></div>
-                <div class="wsb-item" data-wsb="creature">生物模板</div>
-                <div class="wsb-item active" data-wsb="items">物品列表</div>
-                <div class="wsb-item" data-wsb="quest">任务列表</div>
-                <div class="wsb-item" data-wsb="spell">法术列表</div>
-                <div class="wsb-item" data-wsb="smart">SmartAI 脚本</div>
-                <div class="wsb-item" data-wsb="mpq">DBC 与 MPQ</div>
-              </div>
+                <div class="wsb-item" data-wsb="creature">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/></svg>
+                  生物模板列表
+                </div>
+                <div class="wsb-item active" data-wsb="items">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/></svg>
+                  物品列表
+                </div>
+                <div class="wsb-item" data-wsb="quest">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  任务列表
+                </div>
+                <div class="wsb-item" data-wsb="spell">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2"/></svg>
+                  法术列表
+                </div>
+                <div class="wsb-item" data-wsb="smart">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  SmartAI 脚本
+                </div>
+                <div class="wsb-item" data-wsb="mpq">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                  DBC 与 MPQ
+                </div>
+                <div class="wsb-footer">
+                  库：foxy · utf8mb4
+                </div>
+              </aside>
 
               <div class="win-stage">
+                <!-- Scene: items -->
                 <div class="w-scene active" id="w-items">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
                     <div>
                       <div style="font-size:11px;color:var(--w-muted)">世界库 / item_template + item_template_locale</div>
-                      <strong style="font-size:15px">物品列表 &amp; 引用查询面板</strong>
+                      <strong style="font-size:15.5px">物品列表 · 41,286 条记录</strong>
                     </div>
-                    <span class="badge badge-primary">Ctrl+K 跨模块搜索</span>
-                  </div>
-                  <div class="w-card">
-                    <table class="w-table">
-                      <thead><tr><th>ID</th><th>名称</th><th>等级</th><th>品质</th><th>同步状态</th></tr></thead>
-                      <tbody>
-                        <tr class="hi"><td class="mono">#49623</td><td style="color:var(--w-q5);font-weight:700">影之哀伤</td><td class="mono">284</td><td>传说</td><td style="color:var(--w-q2)">Item.dbc 已同步</td></tr>
-                        <tr><td class="mono">#19019</td><td style="color:var(--w-q5);font-weight:700">雷霆之怒，逐风者的祝福之剑</td><td class="mono">80</td><td>传说</td><td style="color:var(--w-q2)">Item.dbc 已同步</td></tr>
-                        <tr><td class="mono">#50730</td><td style="color:var(--w-q4);font-weight:600">格罗萨格，白银之手骑士团圣剑</td><td class="mono">284</td><td>史诗</td><td style="color:var(--w-q2)">Item.dbc 已同步</td></tr>
-                        <tr><td class="mono">#43102</td><td style="color:var(--w-q3);font-weight:600">冰冻宝珠</td><td class="mono">80</td><td>精良</td><td style="color:var(--w-q2)">Item.dbc 已同步</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div class="w-card" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px">
-                    <div><div class="mono" style="color:var(--w-muted);font-size:11px">quest_template</div><strong>#24748 影之哀伤</strong></div>
-                    <div><div class="mono" style="color:var(--w-muted);font-size:11px">creature_loot_template</div><strong>#36597 巫妖王 (25H)</strong></div>
-                    <div><div class="mono" style="color:var(--w-muted);font-size:11px">activity_log</div><strong>可导出 SQL / 一键撤销</strong></div>
-                  </div>
-                </div>
-
-                <div class="w-scene" id="w-agent">
-                  <div style="display:flex;justify-content:space-between;align-items:center">
-                    <strong style="font-size:15px">博学者 · 只读数据库助手</strong>
-                    <span class="badge badge-indigo">上下文：item_template #49623</span>
-                  </div>
-                  <div class="w-card" style="display:flex;flex-direction:column;gap:10px;flex:1">
-                    <div style="align-self:flex-end;background:var(--w-soft);color:var(--w-fg);padding:8px 12px;border-radius:8px;font-size:12.5px;border:1px solid var(--w-border)">
-                      查询「暗影冰霜碎片」在冰冠堡垒 25 人英雄模式下的掉落表与掉率。
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                      <span class="badge badge-primary">Ctrl+K 跨模块跳转</span>
+                      <span class="badge badge-green">*_locale 中文优先</span>
                     </div>
-                    <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--w-muted);padding:7px 10px;border-radius:7px;background:var(--w-bg);border:1px solid var(--w-border)">
-                      ✓ search_game_entities("暗影冰霜碎片") · 142ms &nbsp;|&nbsp; ✓ query_readonly_sql · 218ms
+                  </div>
+                  <div class="w-split">
+                    <div class="w-card">
+                      <table class="w-table">
+                        <thead><tr><th>ID</th><th>物品名称</th><th>装等</th><th>类型</th></tr></thead>
+                        <tbody>
+                          <tr class="hi"><td class="mono">#49623</td><td style="color:var(--w-q5);font-weight:700">影之哀伤</td><td class="mono">284</td><td>双手斧</td></tr>
+                          <tr><td class="mono">#19019</td><td style="color:var(--w-q5);font-weight:700">雷霆之怒，逐风者的祝福之剑</td><td class="mono">80</td><td>单手剑</td></tr>
+                          <tr><td class="mono">#50730</td><td style="color:var(--w-q4);font-weight:600">格罗萨格，白银之手骑士团圣剑</td><td class="mono">284</td><td>双手剑</td></tr>
+                          <tr><td class="mono">#45620</td><td style="color:var(--w-q4);font-weight:600">星辰碎片之刃</td><td class="mono">252</td><td>匕首</td></tr>
+                          <tr><td class="mono">#43102</td><td style="color:var(--w-q3);font-weight:600">冰冻宝珠</td><td class="mono">80</td><td>商品</td></tr>
+                          <tr><td class="mono">#36913</td><td style="color:var(--w-q2);font-weight:600">萨隆邪铁锭</td><td class="mono">75</td><td>矿石</td></tr>
+                        </tbody>
+                      </table>
                     </div>
-                    <div style="font-size:12.5px;line-height:1.65">
-                      已定位物品 <code style="color:var(--w-primary);font-weight:600">foxy://item/50274</code>，共命中 12 个 25H 首领掉落：
-                      <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
-                        <div style="padding:7px 10px;border:1px solid var(--w-border);border-radius:7px">玛洛加尔领主 · <strong class="mono">55.00%</strong></div>
-                        <div style="padding:7px 10px;border:1px solid var(--w-border);border-radius:7px">巫妖王 · <strong class="mono">100.00%</strong></div>
+                    <div class="w-card">
+                      <div style="display:flex;justify-content:space-between;align-items:center">
+                        <strong style="font-size:13px">引用查询 · #49623</strong>
+                        <span class="mono" style="font-size:11px;color:var(--w-primary)">3 表 · 5 引用</span>
+                      </div>
+                      <div class="w-ref-box">
+                        <div class="w-ref-head"><span>quest_template</span><span>RewardItem1</span></div>
+                        <div class="w-ref-link"><span>#24748 影之哀伤</span><span>直达 →</span></div>
+                      </div>
+                      <div class="w-ref-box">
+                        <div class="w-ref-head"><span>creature_loot_template</span><span>Item</span></div>
+                        <div class="w-ref-link"><span>#36597 巫妖王 (25H)</span><span>直达 →</span></div>
+                      </div>
+                      <div class="w-ref-box">
+                        <div class="w-ref-head"><span>dbc_item</span><span>ID · 已同步</span></div>
+                        <div class="w-ref-link"><span>DisplayID #65595</span><span>直达 →</span></div>
                       </div>
                     </div>
                   </div>
                 </div>
 
+                <!-- Scene: agent -->
+                <div class="w-scene" id="w-agent">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <strong style="font-size:15.5px">博学者 · 只读数据库助手</strong>
+                    <span class="badge badge-indigo">上下文：item_template #49623</span>
+                  </div>
+                  <div class="w-card" style="display:flex;flex-direction:column;gap:11px;flex:1">
+                    <div style="align-self:flex-end;background:var(--w-soft);color:var(--w-fg);padding:9px 13px;border-radius:9px;font-size:12.5px;border:1px solid var(--w-border)">
+                      查询「暗影冰霜碎片」在冰冠堡垒 25 人英雄模式下的掉落表与掉率。
+                    </div>
+                    <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--w-muted);padding:8px 11px;border-radius:7px;background:var(--w-bg);border:1px solid var(--w-border)">
+                      ✓ search_game_entities("暗影冰霜碎片") · 142ms &nbsp;|&nbsp; ✓ query_readonly_sql · 218ms
+                    </div>
+                    <div style="font-size:13px;line-height:1.68">
+                      已定位物品 <code style="color:var(--w-primary);font-weight:600">foxy://item/50274</code>（暗影冰霜碎片），共命中 12 个 25H 首领掉落：
+                      <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                        <div style="padding:8px 11px;border:1px solid var(--w-border);border-radius:7px;background:var(--w-bg)">玛洛加尔领主 (25H) · <strong class="mono">55.00%</strong></div>
+                        <div style="padding:8px 11px;border:1px solid var(--w-border);border-radius:7px;background:var(--w-bg)">巫妖王 (25H) · <strong class="mono">100.00%</strong></div>
+                      </div>
+                    </div>
+                    <div style="margin-top:auto;font-size:11.5px;color:var(--w-muted);border-top:1px solid var(--w-border);padding-top:9px">
+                      支持只读 CTE / UNION 查询与认证库敏感字段脱敏，点击回复中的 <code>foxy://</code> 链接直达应用详情页。
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Scene: health -->
                 <div class="w-scene" id="w-health">
                   <div style="display:flex;justify-content:space-between;align-items:center">
-                    <strong style="font-size:15px">数据体检报告</strong>
+                    <strong style="font-size:15.5px">数据体检报告 · v1.5.1 新增</strong>
                     <span class="badge badge-green">已扫描 56 张表 · 1.84s</span>
                   </div>
                   <div class="w-card" style="flex:1">
                     <table class="w-table">
-                      <thead><tr><th>类型</th><th>位置</th><th>说明</th></tr></thead>
+                      <thead><tr><th>类型</th><th>数据表与记录</th><th>异常原因</th><th>操作</th></tr></thead>
                       <tbody>
-                        <tr><td><span class="badge" style="background:var(--danger-soft);color:var(--danger)">断链</span></td><td class="mono">npc_vendor #29611</td><td>引用不存在物品 ID <code>99001</code></td></tr>
-                        <tr><td><span class="badge badge-amber">概率</span></td><td class="mono">creature_loot #36597</td><td>GroupId=2 概率合计 <code>115.00%</code></td></tr>
-                        <tr><td><span class="badge badge-amber">DBC</span></td><td class="mono">item_template #50912</td><td>尚未同步至 <code>Item.dbc</code></td></tr>
+                        <tr><td><span class="badge" style="background:var(--danger-soft);color:var(--danger)">断链</span></td><td class="mono">npc_vendor #29611</td><td>引用不存在物品 ID <code>99001</code></td><td style="color:var(--w-primary)">前往 · 问博学者</td></tr>
+                        <tr><td><span class="badge badge-amber">概率</span></td><td class="mono">creature_loot #36597</td><td>GroupId=2 概率合计 <code>115.00%</code></td><td style="color:var(--w-primary)">前往 · 问博学者</td></tr>
+                        <tr><td><span class="badge badge-amber">DBC</span></td><td class="mono">item_template #50912</td><td>尚未同步至 <code>Item.dbc</code>，客户端显示问号</td><td style="color:var(--w-primary)">导出 DBC →</td></tr>
                       </tbody>
                     </table>
                   </div>
                 </div>
 
+                <!-- Scene: mpq -->
                 <div class="w-scene" id="w-mpq">
                   <div style="display:flex;justify-content:space-between;align-items:center">
-                    <strong style="font-size:15px">一键导出服务端 DBC + 客户端 MPQ</strong>
-                    <span class="badge badge-primary">单次读库</span>
+                    <strong style="font-size:15.5px">一键导出服务端 DBC + 客户端 MPQ</strong>
+                    <span class="badge badge-primary">单次读库 · 后台 Isolate</span>
                   </div>
-                  <div class="w-card" style="flex:1;display:flex;flex-direction:column;gap:10px">
+                  <div class="w-card" style="flex:1;display:flex;flex-direction:column;gap:11px">
                     <div style="display:flex;justify-content:space-between;font-size:12.5px">
                       <span>输出目标：<code>patch-zhCN-9.MPQ</code> &amp; <code>server/dbc/</code></span>
-                      <strong class="mono" style="color:var(--w-q2)">18 / 18 通过 WDBC 校验</strong>
+                      <strong class="mono" style="color:var(--w-q2)">18 / 18 通过 WDBC 头校验</strong>
                     </div>
                     <div style="height:8px;border-radius:999px;background:var(--w-bg);overflow:hidden;border:1px solid var(--w-border)">
                       <div style="height:100%;width:100%;background:var(--w-primary)"></div>
@@ -1129,6 +1291,7 @@
                         <tr><td class="mono">Item.dbc</td><td class="mono">41,286</td><td style="color:var(--w-q2)">已写入 MPQ 与服务端</td></tr>
                         <tr><td class="mono">Spell.dbc</td><td class="mono">49,839</td><td style="color:var(--w-q2)">已写入 MPQ 与服务端</td></tr>
                         <tr><td class="mono">SpellCastTimes.dbc</td><td class="mono">128</td><td style="color:var(--w-q2)">已写入 MPQ 与服务端</td></tr>
+                        <tr><td class="mono">ItemDisplayInfo.dbc</td><td class="mono">65,120</td><td style="color:var(--w-q2)">已写入 MPQ 与服务端</td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -1137,11 +1300,43 @@
             </div>
           </div>
         </div>
+
+        <!-- Clean inline capability bar -->
+        <div class="cap-strip">
+          <div class="cap-item">
+            <div class="cap-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+              <span>56+ 数据模块</span>
+            </div>
+            <p>覆盖生物、物品、任务、法术、SmartAI、掉落模板与 16 语种 DBC。</p>
+          </div>
+          <div class="cap-item">
+            <div class="cap-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+              <span>博学者 AI 查库</span>
+            </div>
+            <p>只读自然语言检索四库数据，<code>foxy://</code> 链接双向直达编辑页。</p>
+          </div>
+          <div class="cap-item">
+            <div class="cap-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Diff 日志与回滚</span>
+            </div>
+            <p>记录每次字段级变更，支持一键导出可重放 SQL 补丁与事务撤销。</p>
+          </div>
+          <div class="cap-item">
+            <div class="cap-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              <span>便携与安全更新</span>
+            </div>
+            <p>解压即用，内置更新器自动校验 SHA-256 并保留全部本地配置与缓存。</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Download Matrix -->
-    <section id="download" class="sec">
+    <section id="download" class="sec tinted">
       <div class="container">
         <div class="sec-head">
           <div>
@@ -1201,7 +1396,7 @@
     </section>
 
     <!-- SHA-256 Checksum Table -->
-    <section id="checksums" class="sec tinted">
+    <section id="checksums" class="sec">
       <div class="container">
         <div class="sec-head">
           <div>
@@ -1260,7 +1455,7 @@
     </section>
 
     <!-- Split Changelog Reader -->
-    <section id="changelog" class="sec">
+    <section id="changelog" class="sec tinted">
       <div class="container">
         <div class="sec-head">
           <div>
@@ -1313,7 +1508,6 @@
 
     const REPO = 'CalsRanna/foxy';
 
-    // 内置最新快照（首屏瞬时渲染 + 离线/API限流兜底）
     let latestStable = {
       version: 'v1.5.1',
       date: '2026-12-21',
@@ -1394,63 +1588,29 @@
             '新增活动日志按当前世界库隔离，回滚前加锁校验；修复多层详情导航误触发未保存离开确认及 MariaDB 大小写兼容问题。'
           ]}
         ]
-      },
-      {
-        id: 'v1.4.6', title: 'Foxy v1.4.6', badge: '稳定版', badgeClass: 'badge-green', date: '2026-12-09',
-        releaseUrl: 'https://github.com/CalsRanna/foxy/releases/tag/v1.4.6',
-        downloadUrl: 'https://github.com/CalsRanna/foxy/releases/download/v1.4.6/foxy-1.4.6.zip',
-        sections: [
-          { kind: 'imp', label: '改进', items: [
-            '列表页文本筛选统一升级为子串匹配（自动转义通配符），编号筛选改为整数专用控件。'
-          ]},
-          { kind: 'fix', label: '修复', items: [
-            '修复自动更新时更新程序替换自身二进制失败的问题；扩展「博学者」对认证库敏感列的过滤覆盖范围。'
-          ]}
-        ]
-      },
-      {
-        id: 'v1.4.5', title: 'Foxy v1.4.5', badge: '稳定版', badgeClass: 'badge-green', date: '2026-12-08',
-        releaseUrl: 'https://github.com/CalsRanna/foxy/releases/tag/v1.4.5',
-        downloadUrl: 'https://github.com/CalsRanna/foxy/releases/download/v1.4.5/foxy-1.4.5.zip',
-        sections: [
-          { kind: 'add', label: '新增', items: [
-            '法术触发新增 <code>DisableEffectsMask</code> 字段支持；全局禁用、世界事件与 SmartAI 补全多项 AzerothCore 枚举与参数定义。'
-          ]},
-          { kind: 'fix', label: '修复', items: [
-            '集中校正多处位掩码与枚举映射（生物免疫掩码、法术装备槽位、光环杂项选择器、任务描述本地化映射）。'
-          ]}
-        ]
       }
     ];
 
     let curChannel = 'all';
     let curRelId = 'v1.5.1';
-    let curFeatureId = 'items';
 
     function esc(str) {
       return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
-
     function formatInlineMd(text) {
       return esc(text)
         .replace(/`([^`]+)`/g, '<code>$1</code>')
         .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     }
-
     function formatBytes(bytes) {
       if (!bytes || bytes <= 0) return '—';
       if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + ' MB';
       return (bytes / 1024).toFixed(1) + ' KB';
     }
-
-    function formatDate(iso) {
-      if (!iso) return '';
-      return String(iso).slice(0, 10);
-    }
-
+    function formatDate(iso) { return iso ? String(iso).slice(0, 10) : ''; }
     function shortSha(sha) {
-      if (!sha || sha.length < 32) return sha || '';
-      return sha.slice(0, 16) + '…' + sha.slice(-16);
+      if (!sha || sha.length < 16) return sha || '';
+      return sha.slice(0, 8) + '…' + sha.slice(-6);
     }
 
     function parseReleaseBody(body, isNightly) {
@@ -1458,14 +1618,7 @@
       const lines = body.replace(/\r\n/g, '\n').split('\n');
       const sections = [];
       let current = null;
-
-      function kindFor(heading) {
-        if (/新增|feat/i.test(heading)) return 'add';
-        if (/改进|优化|性能|refactor|perf/i.test(heading)) return 'imp';
-        if (/修复|fix/i.test(heading)) return 'fix';
-        return 'other';
-      }
-
+      const kindFor = h => /新增|feat/i.test(h) ? 'add' : (/改进|优化|性能|refactor|perf/i.test(h) ? 'imp' : (/修复|fix/i.test(h) ? 'fix' : 'other'));
       for (const raw of lines) {
         const line = raw.trim();
         if (!line || line.startsWith('## ') || line.startsWith('[下载本次')) continue;
@@ -1481,9 +1634,7 @@
             current = { kind: isNightly ? 'imp' : 'other', label: isNightly ? '本轮提交记录' : '更新内容', items: [] };
             sections.push(current);
           }
-          if (!isNightly || current.items.length < 14) {
-            current.items.push(formatInlineMd(bullet[1]));
-          }
+          if (!isNightly || current.items.length < 14) current.items.push(formatInlineMd(bullet[1]));
         }
       }
       return sections.filter(s => s.items.length > 0);
@@ -1493,10 +1644,10 @@
       document.getElementById('navVer').textContent = latestStable.version;
       document.getElementById('navDlBtn').href = latestStable.downloadUrl;
       document.getElementById('heroPillTag').textContent = latestStable.version;
-      document.getElementById('heroPillText').textContent = `${latestStable.summary} · ${latestStable.date} 发布 →`;
+      document.getElementById('heroPillText').textContent = `${latestStable.summary} · ${latestStable.date} →`;
       document.getElementById('heroDlBtn').href = latestStable.downloadUrl;
-      document.getElementById('heroDlText').textContent = `下载 Windows 便携版 ${latestStable.version}（${latestStable.size}）`;
-      document.getElementById('heroShaLabel').textContent = `${latestStable.version} SHA-256:`;
+      document.getElementById('heroDlText').textContent = `下载 Windows 便携版 ${latestStable.version}`;
+      document.getElementById('heroMetaSize').textContent = `Windows 便携版 · ${latestStable.size}`;
       document.getElementById('heroShaPreview').textContent = shortSha(latestStable.sha256);
 
       document.getElementById('stableDate').textContent = latestStable.date;
@@ -1564,7 +1715,6 @@
           }
         }
 
-        // Rebuild live checksum list from assets with digest
         const liveChecksums = [];
         for (const r of validReleases.slice(0, 7)) {
           const isNightly = r.prerelease || r.tag_name === 'nightly';
@@ -1573,46 +1723,30 @@
           for (const a of (r.assets || [])) {
             const sha = (a.digest || '').replace(/^sha256:/i, '');
             if (!sha) continue;
-            // Keep YAML manifests only for latest stable & nightly to keep table scannable
             if (a.name.endsWith('.yaml') && !isLatestStable && !isNightly) continue;
             let tag = isNightly ? '每日构建' : (isLatestStable ? '最新稳定版' : '稳定版');
             if (a.name.endsWith('.yaml')) tag = isNightly ? 'Nightly 元数据' : '更新元数据';
             liveChecksums.push({
               version: r.tag_name,
               channel: isNightly ? 'nightly' : 'stable',
-              tag,
-              date,
-              file: a.name,
-              size: formatBytes(a.size),
-              sha256: sha,
-              url: a.browser_download_url
+              tag, date, file: a.name, size: formatBytes(a.size), sha256: sha, url: a.browser_download_url
             });
           }
         }
         if (liveChecksums.length > 0) {
-          // Put latest stable first, then nightly, then older stable
           liveChecksums.sort((a, b) => {
-            const rank = item => {
-              if (stableRel && item.version === stableRel.tag_name) return 0;
-              if (item.channel === 'nightly') return 1;
-              return 2;
-            };
-            const d = rank(a) - rank(b);
-            if (d !== 0) return d;
-            return b.date.localeCompare(a.date);
+            const rank = item => (stableRel && item.version === stableRel.tag_name) ? 0 : (item.channel === 'nightly' ? 1 : 2);
+            return (rank(a) - rank(b)) || b.date.localeCompare(a.date);
           });
           CHECKSUMS = liveChecksums;
         }
 
-        // Rebuild live changelog list
         const liveReleases = [];
         const ordered = [];
         if (stableRel) ordered.push(stableRel);
         if (nightlyRel) ordered.push(nightlyRel);
         for (const r of validReleases) {
-          if (r !== stableRel && r !== nightlyRel && !r.prerelease && ordered.length < 6) {
-            ordered.push(r);
-          }
+          if (r !== stableRel && r !== nightlyRel && !r.prerelease && ordered.length < 6) ordered.push(r);
         }
         for (const r of ordered) {
           const isNightly = r.prerelease || r.tag_name === 'nightly';
@@ -1643,9 +1777,7 @@
           const el = document.getElementById(id);
           if (el) el.classList.add('live');
         });
-      } catch {
-        // Silent fallback to built-in snapshot
-      }
+      } catch {}
     }
 
     function setChannel(ch, btn) {
@@ -1750,14 +1882,10 @@
       `;
     }
 
-    function selectRelease(id) {
-      curRelId = id;
-      renderChangelog();
-    }
+    function selectRelease(id) { curRelId = id; renderChangelog(); }
 
     function pickFeature(id, btn) {
-      curFeatureId = id;
-      document.querySelectorAll('.feat-item').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.scene-tab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
       const realImg = SCREENSHOTS_CONFIG[id];
@@ -1773,7 +1901,7 @@
       } else {
         imgEl.classList.remove('visible');
         mockEl.classList.remove('hidden');
-        capEl.textContent = '交互预览';
+        capEl.textContent = '交互预览 · 实机截图可替换';
         document.querySelectorAll('.w-scene').forEach(s => s.classList.remove('active'));
         document.getElementById('w-' + id).classList.add('active');
         document.querySelectorAll('.wsb-item').forEach(i => i.classList.toggle('active', i.dataset.wsb === id));
@@ -1791,26 +1919,21 @@
       const box = document.getElementById('lbBox');
       box.innerHTML = '';
       const clone = document.getElementById('winShell').cloneNode(true);
-      const b = clone.querySelector('.win-mini-btn');
-      if (b) { b.textContent = '关闭 ✕'; b.onclick = closeLightbox; }
+      const closeBtn = document.createElement('button');
+      closeBtn.className = 'win-mini-btn';
+      closeBtn.textContent = '关闭 ✕';
+      closeBtn.onclick = closeLightbox;
+      clone.querySelector('.win-bar-actions').appendChild(closeBtn);
       const img = clone.querySelector('.win-real-shot');
       if (img && img.classList.contains('visible')) { img.style.height = 'auto'; }
       box.appendChild(clone);
       lb.classList.add('open');
     }
-    function closeLightbox() {
-      document.getElementById('lb').classList.remove('open');
-    }
+    function closeLightbox() { document.getElementById('lb').classList.remove('open'); }
 
-    function copyLatestSha() {
-      copyText(latestStable.sha256, `已复制 ${latestStable.version} 完整 SHA-256`);
-    }
-    function copyLatestPsCmd() {
-      copyText(`Get-FileHash .\\${latestStable.file} -Algorithm SHA256`, '已复制 PowerShell 校验命令');
-    }
-    function copyLatestCertCmd() {
-      copyText(`certutil -hashfile ${latestStable.file} SHA256`, '已复制 certutil 校验命令');
-    }
+    function copyLatestSha() { copyText(latestStable.sha256, `已复制 ${latestStable.version} 完整 SHA-256`); }
+    function copyLatestPsCmd() { copyText(`Get-FileHash .\\${latestStable.file} -Algorithm SHA256`, '已复制 PowerShell 校验命令'); }
+    function copyLatestCertCmd() { copyText(`certutil -hashfile ${latestStable.file} SHA256`, '已复制 certutil 校验命令'); }
 
     let toastTimer;
     function copyText(text, msg) {
