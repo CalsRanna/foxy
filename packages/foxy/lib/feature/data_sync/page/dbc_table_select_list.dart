@@ -29,6 +29,9 @@ class DbcTableSelectList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = FoxyTheme.of(context);
+    final itemIndexByTableName = {
+      for (final (index, item) in items.indexed) item.tableName: index,
+    };
     return FoxyDialog.panel(
       context,
       height: DialogUtil.listHeight(
@@ -66,13 +69,15 @@ class DbcTableSelectList extends StatelessWidget {
                   )
                 : ListView.separated(
                     itemCount: items.length,
+                    findItemIndexCallback: (key) {
+                      if (key is! ValueKey<String>) return null;
+                      return itemIndexByTableName[key.value];
+                    },
                     separatorBuilder: (_, _) => const Divider(height: 1),
                     itemBuilder: (context, index) {
                       final item = items[index];
                       return DbcExportTableRow(
-                        key: ValueKey(
-                          '${item.tableName}:${item.selected}:${item.recordCountLabel}',
-                        ),
+                        key: ValueKey<String>(item.tableName),
                         item: item,
                         onChanged: (value) => onToggle(item),
                       );
