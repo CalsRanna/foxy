@@ -224,6 +224,7 @@ void main() {
 
       expect(report.cancelled, isFalse);
       expect(report.scannedTableCount, 2);
+      expect(report.hitTableCount, 2);
       expect(report.totalHitCount, 66);
       expect(report.skippedDbcTables, hasLength(1));
       expect(report.skippedDbcTables.single.table, 'foxy.dbc_currency_types');
@@ -252,6 +253,78 @@ void main() {
         ),
         isTrue,
       );
+    });
+
+    test('counts full matches and caps each preview at 50 rows', () async {
+      const counts = {'exact': 50, 'over': 51, 'empty': 0, 'failed': 3};
+      final graph = ReferenceGraph.fromSemantics({
+        for (final table in counts.keys)
+          table: const {
+            'item': ColumnSemantics.reference(
+              label: '物品',
+              reference: ColumnReference(
+                table: 'item_template',
+                column: 'entry',
+              ),
+            ),
+          },
+      }, matchModeOverrides: const {});
+      final queries = <String>[];
+      final useCase = WhereUsedQueryUseCase(
+        graph: graph,
+        routeKeyColumnsFor: (_) => const ['id'],
+        query: (sql, _) async {
+          if (sql.contains('information_schema.columns')) {
+            return [
+              for (final table in counts.keys)
+                for (final column in ['id', 'item'])
+                  {
+                    'TABLE_SCHEMA': 'acore_world',
+                    'TABLE_NAME': table,
+                    'COLUMN_NAME': column,
+                  },
+            ];
+          }
+          final table = counts.keys.singleWhere(
+            (name) => sql.contains('`$name`'),
+          );
+          if (sql.startsWith('SELECT COUNT(*)')) {
+            return [
+              {'total': counts[table]},
+            ];
+          }
+          queries.add(sql);
+          if (table == 'failed') throw StateError('preview unavailable');
+          return [
+            for (var i = 1; i <= 50; i++) {'id': i, 'item': 42},
+          ];
+        },
+      );
+
+      final report = await useCase.execute(
+        const WhereUsedTarget(table: 'item_template', id: 42, recordKey: '#42'),
+      );
+      expect(WhereUsedQueryUseCase.previewLimit, 50);
+      expect(queries, hasLength(3));
+      expect(queries, everyElement(endsWith('LIMIT 50')));
+      expect(report.scannedTableCount, 4);
+      expect(report.groups, hasLength(3));
+      expect(report.hitTableCount, 2);
+      expect(report.totalHitCount, 101);
+      final groups = {
+        for (final group in report.groups) group.sourceTable: group,
+      };
+      expect(groups['empty'], isNull);
+      expect(groups['exact']!.records, hasLength(50));
+      expect(groups['exact']!.hasMore, isFalse);
+      expect(groups['over']!.totalCount, 51);
+      expect(groups['over']!.records, hasLength(50));
+      expect(groups['over']!.records.last.displayKey, '#50');
+      expect(groups['over']!.hasMore, isTrue);
+      expect(groups['failed']!.errorMessage, isNotEmpty);
+      expect(groups['failed']!.totalCount, 0);
+      expect(groups['failed']!.records, isEmpty);
+      expect(groups['failed']!.hasMore, isFalse);
     });
 
     test(
@@ -405,6 +478,8 @@ void main() {
         );
 
         expect(report.groups, hasLength(2));
+        expect(report.hitTableCount, 1);
+        expect(report.totalHitCount, 1);
         final failed = report.groups.singleWhere(
           (group) => group.sourceTable == 'achievement_reward',
         );
