@@ -302,18 +302,16 @@ class SpellItemEnchantmentView extends StatelessWidget {
       listenable: typeController.controller,
       builder: (context, child) {
         final type = typeController.collect();
-        if (type == 1 || type == 3 || type == 7) {
-          return FoxyFormItem(
+        return switch ((argumentController.editor, type)) {
+          (IntegerFieldEditor.reference, _) => FoxyFormItem(
             label: '法术 $slot',
             child: FoxyEntityPicker(
               controller: argumentController.numberController,
               delegate: SpellEntityPickerDelegates.spell,
               placeholder: 'EffectArg$slot',
             ),
-          );
-        }
-        if (type == 4) {
-          return FoxyFormItem(
+          ),
+          (IntegerFieldEditor.enumValue, 4) => FoxyFormItem(
             label: '抗性系别 $slot',
             child: FoxyEnumPicker<int>(
               title: '抗性系别 $slot',
@@ -322,10 +320,8 @@ class SpellItemEnchantmentView extends StatelessWidget {
                   .spellItemEnchantmentSchoolOptions,
               placeholder: 'EffectArg$slot',
             ),
-          );
-        }
-        if (type == 5) {
-          return FoxyFormItem(
+          ),
+          (IntegerFieldEditor.enumValue, 5) => FoxyFormItem(
             label: '附魔属性 $slot',
             child: FoxyEnumPicker<int>(
               title: '附魔属性 $slot',
@@ -334,15 +330,15 @@ class SpellItemEnchantmentView extends StatelessWidget {
                   SpellItemEnchantmentConstants.spellItemEnchantmentStatOptions,
               placeholder: 'EffectArg$slot',
             ),
-          );
-        }
-        return FoxyFormItem(
-          label: '效果参数 $slot',
-          child: FoxyNumberInput<int>(
-            placeholder: 'EffectArg$slot',
-            controller: argumentController.numberController,
           ),
-        );
+          _ => FoxyFormItem(
+            label: '效果参数 $slot',
+            child: FoxyNumberInput<int>(
+              placeholder: 'EffectArg$slot',
+              controller: argumentController.numberController,
+            ),
+          ),
+        };
       },
     );
   }
