@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
@@ -85,13 +87,16 @@ class DatabaseLocaleEditor extends StatefulWidget {
 final class _DatabaseLocaleEditingRow {
   final String? originalLocale;
   final List<TextEditingController> controllers;
+  final FocusNode localeFocusNode;
 
   _DatabaseLocaleEditingRow({
     required this.originalLocale,
     required this.controllers,
-  });
+    FocusNode? localeFocusNode,
+  }) : localeFocusNode = localeFocusNode ?? FocusNode();
 
   void dispose() {
+    localeFocusNode.dispose();
     for (final controller in controllers) {
       controller.dispose();
     }
@@ -102,8 +107,10 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
   static const _localeColumnWidth = 120.0;
   static const _actionColumnWidth = FoxyTheme.buttonSizeLg;
 
+  final _scrollController = ScrollController();
   late List<_DatabaseLocaleEditingRow> _rows;
   late Set<String> _initialLocales;
+  _DatabaseLocaleEditingRow? _pendingFocusRow;
   bool _saving = false;
 
   @override
@@ -146,6 +153,8 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
 
   @override
   void dispose() {
+    _pendingFocusRow = null;
+    _scrollController.dispose();
     for (var row in _rows) {
       row.dispose();
     }
@@ -172,15 +181,16 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
   }
 
   void _addRow() {
+    final row = _DatabaseLocaleEditingRow(
+      originalLocale: null,
+      controllers: widget.fields.map((_) => TextEditingController()).toList(),
+    );
+    _pendingFocusRow = row;
     setState(() {
-      _rows.add(
-        _DatabaseLocaleEditingRow(
-          originalLocale: null,
-          controllers: widget.fields
-              .map((_) => TextEditingController())
-              .toList(),
-        ),
-      );
+      _rows.add(row);
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(_revealAndFocusRow(row));
     });
   }
 
@@ -237,12 +247,14 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
       );
     }
     return ListView.builder(
+      controller: _scrollController,
       shrinkWrap: true,
       padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingXs),
       itemCount: _rows.length,
       itemBuilder: (context, index) {
         final row = _rows[index];
         return Padding(
+          key: ObjectKey(row),
           padding: const EdgeInsets.symmetric(
             horizontal: FoxyTheme.spacingMd,
             vertical: FoxyTheme.spacingXs,
@@ -254,6 +266,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
                 width: _localeColumnWidth,
                 child: ShadInput(
                   controller: row.controllers[0],
+                  focusNode: row.localeFocusNode,
                   enabled: !_saving,
                   placeholder: const Text('如 zhCN'),
                 ),
@@ -285,11 +298,77 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
     );
   }
 
+  void _focusRowWhenReady(
+    _DatabaseLocaleEditingRow row, {
+    int remainingFrames = 2,
+  }) {
+    if (!mounted ||
+        _saving ||
+        !identical(_pendingFocusRow, row) ||
+        !_rows.contains(row)) {
+      return;
+    }
+    if (_scrollController.hasClients) {
+      final maxExtent = _scrollController.position.maxScrollExtent;
+      if (_scrollController.offset < maxExtent) {
+        _scrollController.jumpTo(maxExtent);
+        if (remainingFrames > 0) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            _focusRowWhenReady(row, remainingFrames: remainingFrames - 1);
+          });
+          return;
+        }
+      }
+    }
+    if (row.localeFocusNode.context != null) {
+      row.localeFocusNode.requestFocus();
+      _pendingFocusRow = null;
+      return;
+    }
+    if (remainingFrames > 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _focusRowWhenReady(row, remainingFrames: remainingFrames - 1);
+      });
+      return;
+    }
+    _pendingFocusRow = null;
+  }
+
   void _removeRow(int index) {
+    final removed = _rows[index];
+    if (identical(_pendingFocusRow, removed)) {
+      _pendingFocusRow = null;
+    }
     setState(() {
-      _rows[index].dispose();
+      removed.dispose();
       _rows.removeAt(index);
     });
+  }
+
+  Future<void> _revealAndFocusRow(_DatabaseLocaleEditingRow row) async {
+    if (!mounted ||
+        _saving ||
+        !identical(_pendingFocusRow, row) ||
+        !_rows.contains(row)) {
+      return;
+    }
+    if (_scrollController.hasClients) {
+      final maxExtent = _scrollController.position.maxScrollExtent;
+      if (_scrollController.offset < maxExtent) {
+        final disableAnimations =
+            MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+        if (disableAnimations) {
+          _scrollController.jumpTo(maxExtent);
+        } else {
+          await _scrollController.animateTo(
+            maxExtent,
+            duration: FoxyTheme.motionNormal,
+            curve: FoxyTheme.motionCurve,
+          );
+        }
+      }
+    }
+    _focusRowWhenReady(row);
   }
 
   Future<void> _save() async {

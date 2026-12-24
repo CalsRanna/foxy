@@ -219,6 +219,67 @@ void main() {
     },
   );
 
+  testWidgets(
+    'movement overrides can clear all six nullable enums back to null while preserving explicit zero and cancel',
+    (tester) async {
+      final movement = _MovementOverrides()
+        ..saved = const CreatureMovementOverrideEntity(
+          spawnId: 81,
+          ground: 1,
+          swim: 0,
+          flight: 2,
+          rooted: 1,
+          chase: 1,
+          random: 1,
+        );
+      GetIt.instance
+        ..registerSingleton<CreatureMovementOverrideRepository>(movement)
+        ..registerFactory(CreatureMovementOverrideLinkedDetailViewModel.new);
+
+      await _pump(tester, const CreatureDetailPage(creatureKey: 81));
+      await _tap(tester, '移动覆盖');
+
+      Finder pickerFor(String placeholder) => find.byWidgetPredicate(
+        (w) => w is FoxyEnumPicker<int> && w.placeholder == placeholder,
+      );
+
+      // Cancel on Swim keeps explicit 0.
+      await tester.tap(pickerFor('Swim'));
+      await tester.pumpAndSettle();
+      await _tap(tester, '是');
+      await _tap(tester, '取消');
+
+      // Clear all six fields through the dialog Clear action without extra field icons.
+      expect(find.byIcon(LucideIcons.x), findsNothing);
+      for (final field in [
+        'Ground',
+        'Swim',
+        'Flight',
+        'Rooted',
+        'Chase',
+        'Random',
+      ]) {
+        await tester.tap(pickerFor(field));
+        await tester.pumpAndSettle();
+        await _tap(tester, '清空');
+      }
+
+      await _tap(tester, '保存');
+      expect(movement.saved, const CreatureMovementOverrideEntity(spawnId: 81));
+
+      // Explicit 0 can still be saved independently from null.
+      await tester.tap(pickerFor('Ground'));
+      await tester.pumpAndSettle();
+      await _tap(tester, '无');
+      await _tap(tester, '确定');
+      await _tap(tester, '保存');
+      expect(
+        movement.saved,
+        const CreatureMovementOverrideEntity(spawnId: 81, ground: 0),
+      );
+    },
+  );
+
   testWidgets('creature scripts follow GUID changes only after saving', (
     tester,
   ) async {
@@ -507,6 +568,14 @@ class _MovementOverrides extends CreatureMovementOverrideRepository {
   ) async {
     saved = row;
     return row.spawnId;
+  }
+
+  @override
+  Future<void> updateCreatureMovementOverride(
+    int originalKey,
+    CreatureMovementOverrideEntity row,
+  ) async {
+    saved = row;
   }
 }
 

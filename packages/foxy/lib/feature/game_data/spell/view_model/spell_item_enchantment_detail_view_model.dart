@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/spell/repository/spell_item_enchantment_r
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_game/definition.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 
@@ -33,6 +34,12 @@ part 'spell_item_enchantment_detail_view_model.g.dart';
 )
 class SpellItemEnchantmentDetailViewModel
     with FieldControllerMixin, _SpellItemEnchantmentDetailViewModelMixin {
+  SpellItemEnchantmentDetailViewModel() {
+    effect0Controller.addListener(_configureEffectArguments);
+    effect1Controller.addListener(_configureEffectArguments);
+    effect2Controller.addListener(_configureEffectArguments);
+  }
+
   StringFieldController get nameController => nameLangZhCNController;
 
   void applyNameLocales(List<DbcLocaleFieldValue> values) {
@@ -56,6 +63,11 @@ class SpellItemEnchantmentDetailViewModel
     );
     nameController.init(values.zhCN);
     syncCleanSnapshot(nameController);
+  }
+
+  @override
+  void _afterApplyCandidate(SpellItemEnchantmentEntity spellItemEnchantment) {
+    _configureEffectArguments();
   }
 
   @override
@@ -86,6 +98,24 @@ class SpellItemEnchantmentDetailViewModel
       requiredSkillId: requiredSkillIdController.collect(),
       requiredSkillRank: requiredSkillRankController.collect(),
       minLevel: minLevelController.collect(),
+    );
+  }
+
+  void _configureEffectArguments() {
+    effectArg0Controller.configure(
+      SpellItemEnchantmentConstants.effectArgEditor(
+        effect0Controller.collect(),
+      ),
+    );
+    effectArg1Controller.configure(
+      SpellItemEnchantmentConstants.effectArgEditor(
+        effect1Controller.collect(),
+      ),
+    );
+    effectArg2Controller.configure(
+      SpellItemEnchantmentConstants.effectArgEditor(
+        effect2Controller.collect(),
+      ),
     );
   }
 

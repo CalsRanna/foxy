@@ -159,7 +159,7 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
       description: '确定要复制这条记录吗？',
       confirmText: '复制',
     );
-    if (!confirmed) return;
+    if (!confirmed || !mounted) return;
     try {
       await viewModel.copy(key);
       if (!mounted) return;
@@ -177,7 +177,7 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
       confirmText: '删除',
       destructive: true,
     );
-    if (!confirmed) return;
+    if (!confirmed || !mounted) return;
     try {
       await viewModel.destroy(key);
       if (!mounted) return;

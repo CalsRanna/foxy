@@ -2,6 +2,7 @@ import 'package:foxy/feature/game_data/spell/entity/spell_entity.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_repository.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_game/definition.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 
@@ -231,11 +232,11 @@ class SpellDetailViewModel with FieldControllerMixin {
   late final implicitTargetB0Controller = registerController(
     EnumFieldController<int>(fallback: 0),
   );
-  late final effectMiscValue0Controller = registerController(
-    IntFieldController(),
+  late final effectMiscValue0Group = registerController(
+    IntFieldControllerGroup(),
   );
-  late final effectMiscValueB0Controller = registerController(
-    IntFieldController(),
+  late final effectMiscValueB0Group = registerController(
+    IntFieldControllerGroup(),
   );
   late final effectRadiusIndex0Controller = registerController(
     IntFieldController(),
@@ -298,11 +299,11 @@ class SpellDetailViewModel with FieldControllerMixin {
   late final implicitTargetB1Controller = registerController(
     EnumFieldController<int>(fallback: 0),
   );
-  late final effectMiscValue1Controller = registerController(
-    IntFieldController(),
+  late final effectMiscValue1Group = registerController(
+    IntFieldControllerGroup(),
   );
-  late final effectMiscValueB1Controller = registerController(
-    IntFieldController(),
+  late final effectMiscValueB1Group = registerController(
+    IntFieldControllerGroup(),
   );
   late final effectRadiusIndex1Controller = registerController(
     IntFieldController(),
@@ -365,11 +366,11 @@ class SpellDetailViewModel with FieldControllerMixin {
   late final implicitTargetB2Controller = registerController(
     EnumFieldController<int>(fallback: 0),
   );
-  late final effectMiscValue2Controller = registerController(
-    IntFieldController(),
+  late final effectMiscValue2Group = registerController(
+    IntFieldControllerGroup(),
   );
-  late final effectMiscValueB2Controller = registerController(
-    IntFieldController(),
+  late final effectMiscValueB2Group = registerController(
+    IntFieldControllerGroup(),
   );
   late final effectRadiusIndex2Controller = registerController(
     IntFieldController(),
@@ -481,7 +482,52 @@ class SpellDetailViewModel with FieldControllerMixin {
   late final shapeshiftExclude1Controller = registerController(
     FlagFieldController(),
   );
-  bool _effectSignalsWired = false;
+
+  SpellDetailViewModel() {
+    _bindEffect(
+      effect0Controller,
+      effectAura0Controller,
+      effect0Signal,
+      effectAura0Signal,
+      effectMiscValue0Group,
+      effectMiscValueB0Group,
+    );
+    _bindEffect(
+      effect1Controller,
+      effectAura1Controller,
+      effect1Signal,
+      effectAura1Signal,
+      effectMiscValue1Group,
+      effectMiscValueB1Group,
+    );
+    _bindEffect(
+      effect2Controller,
+      effectAura2Controller,
+      effect2Signal,
+      effectAura2Signal,
+      effectMiscValue2Group,
+      effectMiscValueB2Group,
+    );
+  }
+
+  // Keep the original numeric bindings for the existing page adapters.
+  IntFieldController get effectMiscValue0Controller =>
+      effectMiscValue0Group.numberController;
+
+  IntFieldController get effectMiscValue1Controller =>
+      effectMiscValue1Group.numberController;
+
+  IntFieldController get effectMiscValue2Controller =>
+      effectMiscValue2Group.numberController;
+
+  IntFieldController get effectMiscValueB0Controller =>
+      effectMiscValueB0Group.numberController;
+
+  IntFieldController get effectMiscValueB1Controller =>
+      effectMiscValueB1Group.numberController;
+
+  IntFieldController get effectMiscValueB2Controller =>
+      effectMiscValueB2Group.numberController;
 
   void applyAuraDescriptionLocales(List<DbcLocaleFieldValue> values) {
     entity.value = entity.value!.copyWith(
@@ -588,7 +634,6 @@ class SpellDetailViewModel with FieldControllerMixin {
         if (isDisposed) return;
         entity.value = blank;
         _applyCandidate(blank);
-        _wireEffectSignals();
         persistedKey.value = null;
         return;
       }
@@ -600,7 +645,6 @@ class SpellDetailViewModel with FieldControllerMixin {
       entity.value = result;
       _applyCandidate(result);
       persistedKey.value = key;
-      _wireEffectSignals();
     } catch (error, stackTrace) {
       errorMessage.value = FoxyExceptions.message(error);
       LoggerUtil.instance.e(
@@ -758,8 +802,8 @@ class SpellDetailViewModel with FieldControllerMixin {
     effectAmplitude0Controller.init(template.effectAmplitude0);
     implicitTargetA0Controller.init(template.implicitTargetA0);
     implicitTargetB0Controller.init(template.implicitTargetB0);
-    effectMiscValue0Controller.init(template.effectMiscValue0);
-    effectMiscValueB0Controller.init(template.effectMiscValueB0);
+    effectMiscValue0Group.init(template.effectMiscValue0);
+    effectMiscValueB0Group.init(template.effectMiscValueB0);
     effectRadiusIndex0Controller.init(template.effectRadiusIndex0);
     effectChainAmplitude0Controller.init(template.effectChainAmplitude0);
     effectBonusCoefficient0Controller.init(template.effectBonusCoefficient0);
@@ -784,8 +828,8 @@ class SpellDetailViewModel with FieldControllerMixin {
     effectAmplitude1Controller.init(template.effectAmplitude1);
     implicitTargetA1Controller.init(template.implicitTargetA1);
     implicitTargetB1Controller.init(template.implicitTargetB1);
-    effectMiscValue1Controller.init(template.effectMiscValue1);
-    effectMiscValueB1Controller.init(template.effectMiscValueB1);
+    effectMiscValue1Group.init(template.effectMiscValue1);
+    effectMiscValueB1Group.init(template.effectMiscValueB1);
     effectRadiusIndex1Controller.init(template.effectRadiusIndex1);
     effectChainAmplitude1Controller.init(template.effectChainAmplitude1);
     effectBonusCoefficient1Controller.init(template.effectBonusCoefficient1);
@@ -810,8 +854,8 @@ class SpellDetailViewModel with FieldControllerMixin {
     effectAmplitude2Controller.init(template.effectAmplitude2);
     implicitTargetA2Controller.init(template.implicitTargetA2);
     implicitTargetB2Controller.init(template.implicitTargetB2);
-    effectMiscValue2Controller.init(template.effectMiscValue2);
-    effectMiscValueB2Controller.init(template.effectMiscValueB2);
+    effectMiscValue2Group.init(template.effectMiscValue2);
+    effectMiscValueB2Group.init(template.effectMiscValueB2);
     effectRadiusIndex2Controller.init(template.effectRadiusIndex2);
     effectChainAmplitude2Controller.init(template.effectChainAmplitude2);
     effectBonusCoefficient2Controller.init(template.effectBonusCoefficient2);
@@ -867,6 +911,29 @@ class SpellDetailViewModel with FieldControllerMixin {
     shapeshiftMask1Controller.init(template.shapeshiftMask1);
     shapeshiftExclude0Controller.init(template.shapeshiftExclude0);
     shapeshiftExclude1Controller.init(template.shapeshiftExclude1);
+  }
+
+  void _bindEffect(
+    EnumFieldController<int> effect,
+    EnumFieldController<int> aura,
+    Signal<int> effectSignal,
+    Signal<int> auraSignal,
+    IntFieldControllerGroup misc,
+    IntFieldControllerGroup miscB,
+  ) {
+    void sync() {
+      final type = effect.collect();
+      final auraType = aura.collect();
+      final (editor, editorB) = SpellEnums.miscValueEditors(type, auraType);
+      // Restore partial drafts before the page observes the new mode.
+      misc.configure(editor);
+      miscB.configure(editorB);
+      effectSignal.value = type;
+      auraSignal.value = auraType;
+    }
+
+    effect.addListener(sync);
+    aura.addListener(sync);
   }
 
   SpellEntity _collectCandidate() {
@@ -982,8 +1049,8 @@ class SpellDetailViewModel with FieldControllerMixin {
       effectAmplitude0: effectAmplitude0Controller.collect(),
       implicitTargetA0: implicitTargetA0Controller.collect(),
       implicitTargetB0: implicitTargetB0Controller.collect(),
-      effectMiscValue0: effectMiscValue0Controller.collect(),
-      effectMiscValueB0: effectMiscValueB0Controller.collect(),
+      effectMiscValue0: effectMiscValue0Group.collect(),
+      effectMiscValueB0: effectMiscValueB0Group.collect(),
       effectRadiusIndex0: effectRadiusIndex0Controller.collect(),
       effectChainAmplitude0: effectChainAmplitude0Controller.collect(),
       effectBonusCoefficient0: effectBonusCoefficient0Controller.collect(),
@@ -1006,8 +1073,8 @@ class SpellDetailViewModel with FieldControllerMixin {
       effectAmplitude1: effectAmplitude1Controller.collect(),
       implicitTargetA1: implicitTargetA1Controller.collect(),
       implicitTargetB1: implicitTargetB1Controller.collect(),
-      effectMiscValue1: effectMiscValue1Controller.collect(),
-      effectMiscValueB1: effectMiscValueB1Controller.collect(),
+      effectMiscValue1: effectMiscValue1Group.collect(),
+      effectMiscValueB1: effectMiscValueB1Group.collect(),
       effectRadiusIndex1: effectRadiusIndex1Controller.collect(),
       effectChainAmplitude1: effectChainAmplitude1Controller.collect(),
       effectBonusCoefficient1: effectBonusCoefficient1Controller.collect(),
@@ -1030,8 +1097,8 @@ class SpellDetailViewModel with FieldControllerMixin {
       effectAmplitude2: effectAmplitude2Controller.collect(),
       implicitTargetA2: implicitTargetA2Controller.collect(),
       implicitTargetB2: implicitTargetB2Controller.collect(),
-      effectMiscValue2: effectMiscValue2Controller.collect(),
-      effectMiscValueB2: effectMiscValueB2Controller.collect(),
+      effectMiscValue2: effectMiscValue2Group.collect(),
+      effectMiscValueB2: effectMiscValueB2Group.collect(),
       effectRadiusIndex2: effectRadiusIndex2Controller.collect(),
       effectChainAmplitude2: effectChainAmplitude2Controller.collect(),
       effectBonusCoefficient2: effectBonusCoefficient2Controller.collect(),
@@ -1098,25 +1165,5 @@ class SpellDetailViewModel with FieldControllerMixin {
       createdAt: DateTime.now(),
     );
     EntityWrittenEvent.publish(GetIt.instance.get<EventBus>(), log);
-  }
-
-  /// Listens to EnumFieldController changes and syncs them to a signal.
-  ///
-  /// Uses [EnumFieldController.addListener] to observe linkage changes.
-  void _wireEffectSignals() {
-    if (_effectSignalsWired) return;
-    _effectSignalsWired = true;
-
-    void sync<T>(FieldController<T> ctrl, Signal<T> sig) {
-      sig.value = ctrl.collect();
-      ctrl.addListener(() => sig.value = ctrl.collect());
-    }
-
-    sync(effect0Controller, effect0Signal);
-    sync(effect1Controller, effect1Signal);
-    sync(effect2Controller, effect2Signal);
-    sync(effectAura0Controller, effectAura0Signal);
-    sync(effectAura1Controller, effectAura1Signal);
-    sync(effectAura2Controller, effectAura2Signal);
   }
 }

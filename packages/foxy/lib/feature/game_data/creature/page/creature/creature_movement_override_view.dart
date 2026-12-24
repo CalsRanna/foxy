@@ -70,6 +70,7 @@ class _CreatureMovementOverrideViewState
                               options:
                                   CreatureEnums.creatureGroundMovementOptions,
                               placeholder: 'Ground',
+                              nullable: true,
                             ),
                           ),
                         ),
@@ -81,6 +82,7 @@ class _CreatureMovementOverrideViewState
                               controller: viewModel.swimController,
                               options: CreatureEnums.booleanOptions,
                               placeholder: 'Swim',
+                              nullable: true,
                             ),
                           ),
                         ),
@@ -93,6 +95,7 @@ class _CreatureMovementOverrideViewState
                               options:
                                   CreatureEnums.creatureFlightMovementOptions,
                               placeholder: 'Flight',
+                              nullable: true,
                             ),
                           ),
                         ),
@@ -109,6 +112,7 @@ class _CreatureMovementOverrideViewState
                               controller: viewModel.rootedController,
                               options: CreatureEnums.booleanOptions,
                               placeholder: 'Rooted',
+                              nullable: true,
                             ),
                           ),
                         ),
@@ -121,6 +125,7 @@ class _CreatureMovementOverrideViewState
                               options:
                                   CreatureEnums.creatureChaseMovementOptions,
                               placeholder: 'Chase',
+                              nullable: true,
                             ),
                           ),
                         ),
@@ -133,6 +138,7 @@ class _CreatureMovementOverrideViewState
                               options:
                                   CreatureEnums.creatureRandomMovementOptions,
                               placeholder: 'Random',
+                              nullable: true,
                             ),
                           ),
                         ),

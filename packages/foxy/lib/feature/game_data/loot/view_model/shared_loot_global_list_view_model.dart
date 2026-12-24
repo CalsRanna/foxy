@@ -36,7 +36,7 @@ class SharedLootGlobalListViewModel
   final page = signal(1);
 
   late final filterEntryController = registerController(
-    StringFieldController(),
+    IntFilterFieldController(fallback: 0),
   );
   late final filterNameController = registerController(StringFieldController());
 
@@ -126,25 +126,15 @@ class SharedLootGlobalListViewModel
 
   Future<void> initSignals() => _refresh();
 
-  Future<void> paginate(int nextPage) async {
-    page.value = nextPage;
-    markQueryVersion();
-    await _refresh();
-  }
+  Future<void> paginate(int nextPage) => _refresh(nextPage: nextPage);
 
-  Future<void> reset() async {
-    filterEntryController.init('');
+  Future<void> reset() {
+    filterEntryController.clear();
     filterNameController.init('');
-    page.value = 1;
-    markQueryVersion();
-    await _refresh();
+    return search();
   }
 
-  Future<void> search() async {
-    page.value = 1;
-    markQueryVersion();
-    await _refresh();
-  }
+  Future<void> search() => _refresh(nextPage: 1);
 
   void _logActivity(ActivityActionType action, String entityName) {
     try {
@@ -160,25 +150,24 @@ class SharedLootGlobalListViewModel
     } catch (_) {}
   }
 
-  Future<void> _refresh() async {
+  Future<void> _refresh({int? nextPage}) async {
     final token = ++_refreshToken;
+    final currentPage = nextPage ?? page.value;
     loading.value = true;
     refreshError.value = null;
-    final entry = filterEntryController.collect().trim();
-    final name = filterNameController.collect().trim();
     try {
+      final entry = filterEntryController.collectOptional() ?? 0;
+      final name = filterNameController.collect().trim();
       final int count;
       final List<SharedLootBriefRow> rows;
       switch (kind) {
         case SharedLootKind.creature:
-          final filter = CreatureLootTemplateFilter(
-            entry: int.tryParse(entry) ?? 0,
-            name: name,
-          );
+          final filter = CreatureLootTemplateFilter(entry: entry, name: name);
           count = await _creatureRepo.countLootTemplateRows(filter: filter);
+          if (token != _refreshToken || isDisposed) return;
           final list = await _creatureRepo.getBriefLootTemplateRows(
             filter: filter,
-            page: page.value,
+            page: currentPage,
           );
           rows = list
               .map(
@@ -199,13 +188,14 @@ class SharedLootGlobalListViewModel
               .toList();
         case SharedLootKind.pickpocketing:
           final filter = PickpocketingLootTemplateFilter(
-            entry: int.tryParse(entry) ?? 0,
+            entry: entry,
             name: name,
           );
           count = await _pickpocketRepo.countLootTemplateRows(filter: filter);
+          if (token != _refreshToken || isDisposed) return;
           final list = await _pickpocketRepo.getBriefLootTemplateRows(
             filter: filter,
-            page: page.value,
+            page: currentPage,
           );
           rows = list
               .map(
@@ -225,14 +215,12 @@ class SharedLootGlobalListViewModel
               )
               .toList();
         case SharedLootKind.skinning:
-          final filter = SkinningLootTemplateFilter(
-            entry: int.tryParse(entry) ?? 0,
-            name: name,
-          );
+          final filter = SkinningLootTemplateFilter(entry: entry, name: name);
           count = await _skinningRepo.countLootTemplateRows(filter: filter);
+          if (token != _refreshToken || isDisposed) return;
           final list = await _skinningRepo.getBriefLootTemplateRows(
             filter: filter,
-            page: page.value,
+            page: currentPage,
           );
           rows = list
               .map(
@@ -252,14 +240,12 @@ class SharedLootGlobalListViewModel
               )
               .toList();
         case SharedLootKind.gameObject:
-          final filter = GameObjectLootTemplateFilter(
-            entry: int.tryParse(entry) ?? 0,
-            name: name,
-          );
+          final filter = GameObjectLootTemplateFilter(entry: entry, name: name);
           count = await _gameObjectRepo.countLootTemplateRows(filter: filter);
+          if (token != _refreshToken || isDisposed) return;
           final list = await _gameObjectRepo.getBriefLootTemplateRows(
             filter: filter,
-            page: page.value,
+            page: currentPage,
           );
           rows = list
               .map(
@@ -280,6 +266,10 @@ class SharedLootGlobalListViewModel
               .toList();
       }
       if (token != _refreshToken || isDisposed) return;
+      if (nextPage != null) {
+        page.value = nextPage;
+        markQueryVersion();
+      }
       total.value = count;
       items.value = rows;
     } catch (error) {
