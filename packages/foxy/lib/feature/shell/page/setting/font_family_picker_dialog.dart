@@ -133,6 +133,8 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
                 pinnedRowCount: 1,
                 queryVersion: _queryVersion,
                 emptyText: '未找到匹配字体',
+                keyOf: (row) => row.value,
+                selectedKey: _selectedValue,
                 onRowTap: (row) => _selectionController.value = row.value,
                 onRowDoubleTap: (row) => Navigator.of(context).pop(row.value),
                 columns: [
@@ -258,6 +260,5 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
       _rows = _allOptions.where((row) => row.matchesQuery(query)).toList();
       _queryVersion++;
     });
-    if (!_hasSelection) _selectionController.value = null;
   }
 }
