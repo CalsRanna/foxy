@@ -301,10 +301,11 @@ class ItemEntityPickerDelegates {
           ),
           FoxyEntityPickerColumn(
             header: '图标',
-            cell: (BriefItemDisplayInfoEntity t) => FoxyIconText(
-              iconPath: t.inventoryIcon0,
-              name: t.inventoryIcon0,
-            ),
+            cell: (BriefItemDisplayInfoEntity t) {
+              final icon = t.inventoryIcon0.trim();
+              if (icon.isEmpty) return const SizedBox.shrink();
+              return FoxyIconText(iconPath: icon, name: icon);
+            },
           ),
         ],
         idOf: (BriefItemDisplayInfoEntity t) => t.id,
@@ -343,8 +344,10 @@ class ItemEntityPickerDelegates {
             text: (BriefItemExtendedCostEntity t) => t.arenaPoints.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '竞技场等级',
-            text: (BriefItemExtendedCostEntity t) => t.arenaBracket.toString(),
+            header: '竞技场赛制',
+            text: (BriefItemExtendedCostEntity t) =>
+                ItemExtendedCostConstants.arenaSlotOptions[t.arenaBracket] ??
+                t.arenaBracket.toString(),
           ),
         ],
         idOf: (BriefItemExtendedCostEntity t) => t.id,
