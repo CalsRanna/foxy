@@ -212,7 +212,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(controller.controller.value, 0);
       expect(_input(tester).controller!.text, '否');
-      expect(find.byIcon(LucideIcons.x), findsOneWidget);
+      // Input keeps a single trigger icon without an extra inline clear icon.
+      expect(find.byIcon(LucideIcons.x), findsNothing);
 
       // Open with explicit 0, change draft to 1, cancel: explicit 0 is preserved.
       await _open(tester);
@@ -228,17 +229,6 @@ void main() {
       // Open with explicit 0 and click Clear: resets back to null.
       await _open(tester);
       await tester.tap(find.widgetWithText(ShadButton, '清空'));
-      await tester.pumpAndSettle();
-      expect(find.byType(ShadDialog), findsNothing);
-      expect(controller.controller.value, isNull);
-      expect(_input(tester).controller!.text, isEmpty);
-      expect(find.byIcon(LucideIcons.x), findsNothing);
-
-      // Set explicit 0 again and use inline clear icon without opening dialog.
-      controller.init(0);
-      await tester.pumpAndSettle();
-      expect(find.byIcon(LucideIcons.x), findsOneWidget);
-      await tester.tap(find.byIcon(LucideIcons.x));
       await tester.pumpAndSettle();
       expect(find.byType(ShadDialog), findsNothing);
       expect(controller.controller.value, isNull);

@@ -249,21 +249,19 @@ void main() {
       await _tap(tester, '是');
       await _tap(tester, '取消');
 
-      // Clear Ground, Swim, and Flight through dialog Clear action.
-      for (final field in ['Ground', 'Swim', 'Flight']) {
+      // Clear all six fields through the dialog Clear action without extra field icons.
+      expect(find.byIcon(LucideIcons.x), findsNothing);
+      for (final field in [
+        'Ground',
+        'Swim',
+        'Flight',
+        'Rooted',
+        'Chase',
+        'Random',
+      ]) {
         await tester.tap(pickerFor(field));
         await tester.pumpAndSettle();
         await _tap(tester, '清空');
-      }
-
-      // Clear Rooted, Chase, and Random through inline clear button.
-      for (final field in ['Rooted', 'Chase', 'Random']) {
-        final clearIcon = find.descendant(
-          of: pickerFor(field),
-          matching: find.byIcon(LucideIcons.x),
-        );
-        await tester.tap(clearIcon);
-        await tester.pumpAndSettle();
       }
 
       await _tap(tester, '保存');
