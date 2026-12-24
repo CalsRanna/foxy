@@ -67,7 +67,7 @@ Foxy 致力于成为面向 AzerothCore（WoW 3.3.5a）的开源游戏内容开�
 | 交付 | 验收场景 |
 | --- | --- |
 | **表单字段中文说明** | 把 `@FoxyFieldMeaning` 语义从 `AgentFieldSemantics` 渲染为表单字段旁的说明气泡，覆盖世界库与 DBC 表单；悬停或点击可见，未标注语义的字段不显示空气泡，文案只取自既有语义、不新增硬编码映射 |
-| **DBC 引用选择器补全** | `Spell.dbc` 的 `RecoveryTime`、`CategoryRecoveryTime`、`StartRecoveryTime` 改为 `SpellCastTimes.dbc` 实体选择器，与 `CastingTimeIndex` 等已有选择器保持同一模式；显示实体名并可搜索选择，旧数据不丢原值 |
+| **恢复时间字段秒数预览** | `Spell.dbc` 的 `RecoveryTime`、`CategoryRecoveryTime`、`StartRecoveryTime` 直接存储毫秒数，不是 `SpellCastTimes.dbc` 的引用（只有 `CastingTimeIndex` 查那张表）；三个字段保留数值输入框，旁边实时预览秒数（如 `1500` 显示 1.5 秒）并提供常用时长快捷选项，保存仍写入原毫秒值，旧数据原值不变 |
 | **端字段版本校验** | 按核心版本标注字段存在性；连接的端缺少某字段时（如 AC 2025-08 已删除的 `item_template.statsCount`）打开表单即提示并阻止保存，字段存在性来源可配置，字段齐备的端不受影响。完整抽象层归 `v1.6.0` |
 | **导出后引导清单** | DBC/MPQ 导出成功后出现引导面板：可一键复制的 `.reload <table>` 命令、客户端 Cache 清理路径、服务端 DBC 目录与客户端 `Data\zhCN` 的同步顺序、补丁名优先级（`patch-zhCN-5.MPQ` 相对既有 `-Z` 补丁）；清单按服务端到客户端顺序编号，导出失败时不展示 |
 | **MariaDB 兼容与迁移幂等** | `foxy.migrations` 已存在时校验版本并续跑，不再报 `Table 'foxy.migrations' already exists`；README 数据库要求写明支持 MySQL 5.7 / 8.x 与 MariaDB 10.x |
