@@ -66,6 +66,7 @@ class _DbcFactionTemplateDetailPageState
   Future<void> _initialize() async {
     try {
       await viewModel.initSignals(key: widget.dbcFactionTemplateKey);
+      if (!mounted) return;
       if (widget.dbcFactionTemplateKey == null &&
           widget.initialFaction != null &&
           widget.initialFaction! > 0) {

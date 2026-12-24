@@ -9,6 +9,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// close-icon/PopScope coupling, and right-aligned footer actions.
 class FoxyDialog extends StatelessWidget {
   final String title;
+  final Widget? titleTrailing;
   final String? description;
   final DialogSize size;
   final bool scrollable;
@@ -19,6 +20,7 @@ class FoxyDialog extends StatelessWidget {
   const FoxyDialog({
     super.key,
     required this.title,
+    this.titleTrailing,
     this.description,
     this.size = DialogSize.large,
     this.scrollable = true,
@@ -29,10 +31,31 @@ class FoxyDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final titleWidget = titleTrailing == null
+        ? Text(title, maxLines: 2, overflow: TextOverflow.ellipsis)
+        : Row(
+            spacing: FoxyTheme.spacingMd,
+            children: [
+              Flexible(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              DefaultTextStyle.merge(
+                style: const TextStyle(
+                  fontSize: FoxyTheme.fontSizeBody,
+                  fontWeight: FoxyTheme.fontWeightRegular,
+                ),
+                child: titleTrailing!,
+              ),
+            ],
+          );
     // FoxyDialog is the sanctioned app wrapper around ShadDialog.
     // ignore: foxy_lint/no_bare_shad_dialog
     final dialog = ShadDialog(
-      title: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),
+      title: titleWidget,
       description: description != null ? Text(description!) : null,
       titlePinned: true,
       descriptionPinned: true,

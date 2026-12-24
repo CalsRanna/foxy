@@ -315,25 +315,16 @@ class DialogueLocalePickerDelegates {
     GossipMenuOptionKey key,
   ) async {
     final repo = GetIt.instance.get<GossipMenuOptionLocaleRepository>();
-    final locale = await repo.getGossipMenuOptionLocale(
-      GossipMenuOptionLocaleKey(
-        menuId: key.menuId,
-        optionId: key.optionId,
-        locale: 'zhCN',
-      ),
-    );
-    if (locale == null) {
-      // No zhCN row yet: an empty editor with a placeholder new row is the
-      // natural entry point.
-      return const [];
-    }
-    return [
-      DatabaseLocaleRow.persisted({
-        'locale': locale.locale,
-        'optionText': locale.optionText,
-        'boxText': locale.boxText,
-      }),
-    ];
+    final locales = await repo.getGossipMenuOptionLocalesForOption(key);
+    return locales
+        .map(
+          (locale) => DatabaseLocaleRow.persisted({
+            'locale': locale.locale,
+            'optionText': locale.optionText,
+            'boxText': locale.boxText,
+          }),
+        )
+        .toList();
   }
 
   static Future<List<DatabaseLocaleRow>> _loadNpcTextLocaleRows(

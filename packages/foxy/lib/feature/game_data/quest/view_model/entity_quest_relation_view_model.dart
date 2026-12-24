@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:foxy/feature/game_data/quest/entity/creature_quest_ender_entity.dart';
 import 'package:foxy/feature/game_data/quest/entity/creature_quest_starter_entity.dart';
 import 'package:foxy/feature/game_data/quest/entity/game_object_quest_ender_entity.dart';
@@ -32,6 +34,13 @@ class EntityQuestRelationViewModel
   @override
   final page = signal(1);
 
+  late final pageItems = computed(
+    () => items.value
+        .skip((page.value - 1) * pageSize)
+        .take(pageSize)
+        .toList(growable: false),
+  );
+
   late final questIdController = registerController(IntFieldController());
   late final roleController = registerController(
     EnumFieldController<int>(fallback: 3),
@@ -40,6 +49,8 @@ class EntityQuestRelationViewModel
   bool _isGameObject = false;
   int _entityId = 0;
   int _refreshToken = 0;
+
+  int get total => items.value.length;
 
   void dispose() {
     _refreshToken++;
@@ -50,9 +61,22 @@ class EntityQuestRelationViewModel
     required int entityId,
     required bool isGameObject,
   }) async {
-    _entityId = entityId;
-    _isGameObject = isGameObject;
+    if (_entityId != entityId || _isGameObject != isGameObject) {
+      _entityId = entityId;
+      _isGameObject = isGameObject;
+      items.value = const [];
+      page.value = 1;
+      markQueryVersion();
+    }
     await refresh();
+  }
+
+  void paginate(int nextPage) {
+    final lastPage = max(1, (total / pageSize).ceil());
+    final target = nextPage.clamp(1, lastPage);
+    if (target == page.value) return;
+    page.value = target;
+    markQueryVersion();
   }
 
   void prepareCreate() {
@@ -61,20 +85,20 @@ class EntityQuestRelationViewModel
   }
 
   Future<void> refresh() async {
+    final token = ++_refreshToken;
+    refreshError.value = null;
     if (_entityId <= 0) {
-      items.value = const [];
+      loading.value = false;
       return;
     }
-    final token = ++_refreshToken;
     loading.value = true;
-    refreshError.value = null;
     try {
       final rows = _isGameObject
           ? await _goStarterRepo.getQuestRelationsForGameObject(_entityId)
           : await _creatureStarterRepo.getQuestRelationsForCreature(_entityId);
       if (token != _refreshToken || isDisposed) return;
       items.value = rows;
-      markQueryVersion();
+      normalizePageAfterDelete(rows.length);
     } catch (error) {
       if (token != _refreshToken || isDisposed) return;
       refreshError.value = FoxyExceptions.message(error);

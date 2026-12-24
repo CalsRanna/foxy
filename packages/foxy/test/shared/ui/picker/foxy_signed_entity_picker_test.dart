@@ -121,7 +121,15 @@ void main() {
 
       await tester.tap(find.byIcon(LucideIcons.search));
       await tester.pumpAndSettle();
-      expect(find.text('生物模板'), findsOneWidget);
+      expect(
+        tester
+            .widget<FoxySegmentedControl<bool>>(
+              find.byType(FoxySegmentedControl<bool>),
+            )
+            .value,
+        isTrue,
+      );
+      expect(find.text('选择后写入正值'), findsOneWidget);
 
       await tester.tap(find.text('某某生物'));
       await tester.pumpAndSettle();
@@ -149,7 +157,15 @@ void main() {
 
       await tester.tap(find.byIcon(LucideIcons.search));
       await tester.pumpAndSettle();
-      expect(find.text('游戏对象模板'), findsOneWidget);
+      expect(
+        tester
+            .widget<FoxySegmentedControl<bool>>(
+              find.byType(FoxySegmentedControl<bool>),
+            )
+            .value,
+        isFalse,
+      );
+      expect(find.text('选择后写入负值'), findsOneWidget);
 
       await tester.tap(find.text('某某门'));
       await tester.pumpAndSettle();
@@ -157,6 +173,227 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(controller.collect(), -555);
+    },
+  );
+
+  testWidgets(
+    'Zero, positive, and negative initial values can switch sources under field title and search after switching',
+    (tester) async {
+      final creatureQueries = <(int, String)>[];
+      final goQueries = <(int, String)>[];
+      final positiveSource = SignedEntitySource(
+        title: '生物模板',
+        errorLabel: '搜索生物模板失败',
+        fetch: (_, id, name) async {
+          creatureQueries.add((id, name));
+          if (name.contains('狼')) {
+            return const [SignedEntityBrief(id: 299, name: '年轻的狼')];
+          }
+          return const [SignedEntityBrief(id: 2034, name: '某某生物')];
+        },
+        count: (_, _) async => 1,
+      );
+      final negativeSource = SignedEntitySource(
+        title: '游戏对象模板',
+        errorLabel: '搜索游戏对象模板失败',
+        fetch: (_, id, name) async {
+          goQueries.add((id, name));
+          if (name.contains('草')) {
+            return const [SignedEntityBrief(id: 1617, name: '银叶草')];
+          }
+          return const [SignedEntityBrief(id: 555, name: '某某门')];
+        },
+        count: (_, _) async => 1,
+      );
+
+      final controller = IntFieldController()..init(0);
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox());
+        controller.dispose();
+      });
+      await tester.pumpWidget(
+        _wrap(
+          FoxyFormItem(
+            label: '生物或物体 1',
+            child: FoxySignedEntityPicker(
+              controller: controller,
+              positiveSource: positiveSource,
+              negativeSource: negativeSource,
+            ),
+          ),
+        ),
+      );
+
+      // 1. Initial value 0 -> defaults to positive, switch to negative, search, confirm negative.
+      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.pumpAndSettle();
+      expect(find.text('生物或物体 1选择器'), findsOneWidget);
+      expect(find.text('生物模板'), findsOneWidget);
+      expect(find.text('游戏对象模板'), findsOneWidget);
+      expect(find.text('选择后写入正值'), findsOneWidget);
+      // Source switcher sits inline right after the dialog title on the same row.
+      final titleRect = tester.getRect(find.text('生物或物体 1选择器'));
+      final switcherRect = tester.getRect(
+        find.byType(FoxySegmentedControl<bool>),
+      );
+      expect(switcherRect.left, greaterThanOrEqualTo(titleRect.right));
+      expect((switcherRect.center.dy - titleRect.center.dy).abs(), lessThan(6));
+      expect(creatureQueries, [(0, '')]);
+
+      await tester.tap(find.text('游戏对象模板'));
+      await tester.pumpAndSettle();
+      expect(find.text('选择后写入负值'), findsOneWidget);
+      expect(goQueries, [(0, '')]);
+      expect(find.text('某某门'), findsOneWidget);
+
+      final filters = find.descendant(
+        of: find.byType(ShadDialog),
+        matching: find.byType(EditableText),
+      );
+      await tester.enterText(filters.at(1), '草');
+      await tester.tap(find.widgetWithText(ShadButton, '查询'));
+      await tester.pumpAndSettle();
+      expect(goQueries, [(0, ''), (0, '草')]);
+      expect(find.text('银叶草'), findsOneWidget);
+
+      await tester.tap(find.text('银叶草'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ShadButton, '确定'));
+      await tester.pumpAndSettle();
+      expect(controller.collect(), -1617);
+
+      // 2. Initial negative value -> opens negative, switch to positive clears prefilled id, search, confirm positive.
+      creatureQueries.clear();
+      goQueries.clear();
+      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.pumpAndSettle();
+      expect(find.text('选择后写入负值'), findsOneWidget);
+      expect(goQueries, [(1617, '')]);
+
+      await tester.tap(find.text('生物模板'));
+      await tester.pumpAndSettle();
+      expect(find.text('选择后写入正值'), findsOneWidget);
+      expect(creatureQueries, [(0, '')]);
+      expect(
+        tester.widget<EditableText>(filters.at(0)).controller.text,
+        isEmpty,
+      );
+
+      await tester.enterText(filters.at(1), '狼');
+      await tester.tap(find.widgetWithText(ShadButton, '查询'));
+      await tester.pumpAndSettle();
+      expect(creatureQueries, [(0, ''), (0, '狼')]);
+      await tester.tap(find.text('年轻的狼'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ShadButton, '确定'));
+      await tester.pumpAndSettle();
+      expect(controller.collect(), 299);
+
+      // 3. Initial positive value -> switch to negative, select, then cancel keeps original positive value.
+      creatureQueries.clear();
+      goQueries.clear();
+      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.pumpAndSettle();
+      expect(creatureQueries, [(299, '')]);
+      await tester.tap(find.text('游戏对象模板'));
+      await tester.pumpAndSettle();
+      expect(goQueries, [(0, '')]);
+      await tester.tap(find.text('某某门'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ShadButton, '取消'));
+      await tester.pumpAndSettle();
+      expect(controller.collect(), 299);
+    },
+  );
+
+  testWidgets(
+    'Rapid source switching ignores late results from superseded source requests',
+    (tester) async {
+      final positivePending = <Completer<List<SignedEntityBrief>>>[];
+      final negativePending = <Completer<List<SignedEntityBrief>>>[];
+      final positiveSource = SignedEntitySource(
+        title: '生物模板',
+        errorLabel: '搜索生物模板失败',
+        fetch: (_, _, _) {
+          final c = Completer<List<SignedEntityBrief>>();
+          positivePending.add(c);
+          return c.future;
+        },
+        count: (_, _) async => 1,
+      );
+      final negativeSource = SignedEntitySource(
+        title: '游戏对象模板',
+        errorLabel: '搜索游戏对象模板失败',
+        fetch: (_, _, _) {
+          final c = Completer<List<SignedEntityBrief>>();
+          negativePending.add(c);
+          return c.future;
+        },
+        count: (_, _) async => 1,
+      );
+
+      final controller = IntFieldController()..init(0);
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox());
+        controller.dispose();
+      });
+      await tester.pumpWidget(
+        _wrap(
+          FoxyFormItem(
+            label: '生物或物体 1',
+            child: FoxySignedEntityPicker(
+              controller: controller,
+              positiveSource: positiveSource,
+              negativeSource: negativeSource,
+            ),
+          ),
+        ),
+      );
+
+      // Open on positive (P0 pending), immediately switch to negative (N0 pending).
+      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(positivePending.length, 1);
+
+      await tester.tap(find.text('游戏对象模板'));
+      await tester.pump();
+      expect(negativePending.length, 1);
+
+      // Complete N0 first, then stale P0 arrives late and must be ignored.
+      negativePending[0].complete(const [
+        SignedEntityBrief(id: 555, name: '某某门'),
+      ]);
+      await tester.pumpAndSettle();
+      expect(find.text('某某门'), findsOneWidget);
+
+      positivePending[0].complete(const [
+        SignedEntityBrief(id: 2034, name: '延迟返回的生物'),
+      ]);
+      await tester.pumpAndSettle();
+      expect(find.text('某某门'), findsOneWidget);
+      expect(find.text('延迟返回的生物'), findsNothing);
+
+      // Switch back to positive (P1), then quickly back to negative (N1); stale P1 error is ignored.
+      await tester.tap(find.text('生物模板'));
+      await tester.pump();
+      expect(positivePending.length, 2);
+      await tester.tap(find.text('游戏对象模板'));
+      await tester.pump();
+      expect(negativePending.length, 2);
+
+      positivePending[1].completeError(StateError('stale failure'));
+      await tester.pump();
+      negativePending[1].complete(const [
+        SignedEntityBrief(id: 777, name: '最新物体'),
+      ]);
+      await tester.pumpAndSettle();
+      expect(find.text('最新物体'), findsOneWidget);
+      await tester.tap(find.text('最新物体'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ShadButton, '确定'));
+      await tester.pumpAndSettle();
+      expect(controller.collect(), -777);
     },
   );
 

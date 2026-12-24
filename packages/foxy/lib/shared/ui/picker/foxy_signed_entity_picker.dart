@@ -11,9 +11,10 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 /// the sign of the input value to the matching data source.
 ///
 /// Encoding convention: positive → [positiveSource] (e.g. creatures),
-/// negative → [negativeSource] (e.g. game objects). The dialog is a
-/// standard paginated table with no type switching. The input shows the
-/// encoded value itself (sign included).
+/// negative → [negativeSource] (e.g. game objects). The dialog opens on the
+/// source matching the initial sign (defaulting to [positiveSource] for 0) and
+/// lets the user switch between the two sources inside the dialog. The input
+/// shows the encoded value itself (sign included).
 class FoxySignedEntityPicker extends StatefulWidget {
   final IntFieldController controller;
   final SignedEntitySource positiveSource;
@@ -136,6 +137,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
   Widget build(BuildContext context) {
     return FoxyDialog(
       title: widget.formTitle ?? _source.title,
+      titleTrailing: _buildSourceSwitcher(context),
       scrollable: false,
       actions: [
         if (_total > 0) ...[
@@ -215,6 +217,30 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
     );
   }
 
+  Widget _buildSourceSwitcher(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: FoxyTheme.spacingSm,
+      children: [
+        FoxySegmentedControl<bool>(
+          value: _isPositive,
+          onChanged: _switchSource,
+          options: [
+            FoxySegmentedOption(
+              value: true,
+              label: widget.positiveSource.title,
+            ),
+            FoxySegmentedOption(
+              value: false,
+              label: widget.negativeSource.title,
+            ),
+          ],
+        ),
+        FoxyDialog.hint(context, _isPositive ? '选择后写入正值' : '选择后写入负值'),
+      ],
+    );
+  }
+
   Widget _buildTable() {
     return FoxyDataTable<SignedEntityBrief>(
       loading: _loading,
@@ -287,14 +313,16 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
   }
 
   Future<void> _search() async {
+    final source = _source;
+    final isPositive = _isPositive;
     final id = int.tryParse(_idController.text.trim()) ?? 0;
     final name = _nameController.text;
     final seq = ++_searchSeq;
     setState(() => _loading = true);
     try {
       final (result, count) = await (
-        _source.fetch(_page, id, name),
-        _source.count(id, name),
+        source.fetch(_page, id, name),
+        source.count(id, name),
       ).wait;
       if (!mounted || seq != _searchSeq) return;
       setState(() {
@@ -308,7 +336,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
       });
     } catch (e) {
       LoggerUtil.instance.e(
-        'Failed to search signed entities (positive=$_isPositive): $e',
+        'Failed to search signed entities (positive=$isPositive): $e',
       );
       if (!mounted || seq != _searchSeq) return;
       setState(() {
@@ -317,8 +345,25 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
         _userSelected = false;
       });
       DialogUtil.instance.error(
-        '${_source.errorLabel}：${FoxyExceptions.message(e)}',
+        '${source.errorLabel}：${FoxyExceptions.message(e)}',
       );
     }
+  }
+
+  void _switchSource(bool positive) {
+    if (positive == _isPositive) return;
+    _idController.clear();
+    _nameController.clear();
+    setState(() {
+      _isPositive = positive;
+      _source = positive ? widget.positiveSource : widget.negativeSource;
+      _page = 1;
+      _queryVersion++;
+      _items = [];
+      _total = 0;
+      _selectedId = null;
+      _userSelected = false;
+    });
+    _search();
   }
 }

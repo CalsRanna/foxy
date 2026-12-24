@@ -12,6 +12,7 @@ class FoxyEnumPicker<T> extends StatefulWidget {
   final Map<T, String> options;
   final String title;
   final String? placeholder;
+  final bool nullable;
 
   const FoxyEnumPicker({
     super.key,
@@ -19,6 +20,7 @@ class FoxyEnumPicker<T> extends StatefulWidget {
     required this.options,
     required this.title,
     this.placeholder,
+    this.nullable = false,
   });
 
   @override
@@ -29,11 +31,13 @@ class _EnumPickerDialog<T> extends StatefulWidget {
   final String title;
   final Map<T, String> options;
   final T? initialValue;
+  final bool nullable;
 
   const _EnumPickerDialog({
     required this.title,
     required this.options,
     required this.initialValue,
+    required this.nullable,
   });
 
   @override
@@ -56,6 +60,14 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
       title: widget.title,
       scrollable: false,
       actions: [
+        if (widget.nullable) ...[
+          ShadButton.outline(
+            enabled: widget.initialValue != null || _selectedValue != null,
+            onPressed: _clear,
+            child: const Text('清空'),
+          ),
+          const Spacer(),
+        ],
         ShadButton.outline(
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('取消'),
@@ -90,8 +102,12 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
                 pinnedRowCount: 1,
                 queryVersion: _queryVersion,
                 emptyText: '无匹配选项',
+                keyOf: (row) => row.key,
+                selectedKey: _selectedValue,
                 onRowTap: (row) => _selectionController.value = row.key,
-                onRowDoubleTap: (row) => Navigator.of(context).pop(row.key),
+                onRowDoubleTap: (row) =>
+                    Navigator.of(context)
+                        .pop(_EnumPickerResult<T>.value(row.key)),
                 columns: [
                   FoxyTableColumn.selection(
                     cell: (_, row) => ShadRadioGroup<T>(
@@ -147,9 +163,14 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
     _selectionController.addListener(_onSelectionChanged);
   }
 
+  void _clear() {
+    Navigator.of(context).pop(_EnumPickerResult<T>.cleared());
+  }
+
   void _confirm() {
     if (_hasSelection) {
-      Navigator.of(context).pop(_selectedValue);
+      Navigator.of(context)
+          .pop(_EnumPickerResult<T>.value(_selectedValue as T));
     }
   }
 
@@ -174,8 +195,16 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
           .toList();
       _queryVersion++;
     });
-    if (!_hasSelection) _selectionController.value = null;
   }
+}
+
+class _EnumPickerResult<T> {
+  final T? value;
+  final bool cleared;
+
+  const _EnumPickerResult.cleared() : value = null, cleared = true;
+
+  const _EnumPickerResult.value(T this.value) : cleared = false;
 }
 
 class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
@@ -236,17 +265,24 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
     if (_dialogOpen) return;
     _dialogOpen = true;
     final formTitle = DialogUtil.formPickerTitle(context);
-    final result = await DialogUtil.show<T>(
+    final result = await DialogUtil.show<_EnumPickerResult<T>>(
       context: context,
       builder: (context) => _EnumPickerDialog<T>(
         title: formTitle ?? widget.title,
         options: widget.options,
         initialValue: widget.controller.controller.value,
+        nullable: widget.nullable,
       ),
     );
     if (!mounted) return;
     _dialogOpen = false;
-    if (result != null) widget.controller.init(result);
+    if (result != null) {
+      if (result.cleared) {
+        widget.controller.controller.value = null;
+      } else {
+        widget.controller.init(result.value as T);
+      }
+    }
     _focusNode.requestFocus();
   }
 

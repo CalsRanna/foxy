@@ -26,9 +26,9 @@ class GossipMenuOptionRepository
   }
 
   Future<int> countAllGossipMenuOptions({
-    String menuId = '',
+    int? menuId,
     String optionText = '',
-    String actionMenuId = '',
+    int? actionMenuId,
   }) async {
     var builder = laconic.table('$_table as gmo');
     if (optionText.isNotEmpty && localeEnabled) {
@@ -61,9 +61,9 @@ class GossipMenuOptionRepository
   }
 
   Future<List<BriefGossipMenuOptionEntity>> getAllBriefGossipMenuOptions({
-    String menuId = '',
+    int? menuId,
     String optionText = '',
-    String actionMenuId = '',
+    int? actionMenuId,
     int page = 1,
   }) async {
     final fields = <String>[
@@ -149,18 +149,15 @@ class GossipMenuOptionRepository
 
   QueryBuilder _applyGlobalFilter(
     QueryBuilder builder, {
-    required String menuId,
+    required int? menuId,
     required String optionText,
-    required String actionMenuId,
+    required int? actionMenuId,
   }) {
-    if (menuId.isNotEmpty) {
-      builder = builder.where('gmo.MenuID', int.tryParse(menuId) ?? 0);
+    if (menuId != null) {
+      builder = builder.where('gmo.MenuID', menuId);
     }
-    if (actionMenuId.isNotEmpty) {
-      builder = builder.where(
-        'gmo.ActionMenuID',
-        int.tryParse(actionMenuId) ?? 0,
-      );
+    if (actionMenuId != null) {
+      builder = builder.where('gmo.ActionMenuID', actionMenuId);
     }
     if (optionText.isNotEmpty) {
       final escaped = ParseUtil.escapeLike(optionText);

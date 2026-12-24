@@ -167,7 +167,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
       confirmText: '删除',
       destructive: true,
     );
-    if (!confirmed) return;
+    if (!confirmed || !mounted) return;
     try {
       await viewModel.destroy(key);
       if (!mounted) return;
