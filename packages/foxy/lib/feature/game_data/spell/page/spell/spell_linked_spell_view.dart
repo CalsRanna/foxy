@@ -120,6 +120,21 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
     );
   }
 
+  Widget _buildEffectSpellCell(BriefSpellLinkedSpellEntity item) {
+    final name = item.effectSpellName.trim();
+    final iconPath = item.effectSpellTextureFilename.trim();
+    if (item.spellEffect == 0 || (name.isEmpty && iconPath.isEmpty)) {
+      return const SizedBox.shrink();
+    }
+    if (iconPath.isEmpty) {
+      return Text(item.effectSpellName);
+    }
+    return FoxyIconText(
+      iconPath: item.effectSpellTextureFilename,
+      name: item.effectSpellName,
+    );
+  }
+
   Widget _buildTable() {
     final items = viewModel.items.value;
     return FoxyTableSection(
@@ -141,10 +156,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
           ),
           FoxyTableColumn.flex(
             label: '法术名称',
-            cell: (_, item) => FoxyIconText(
-              iconPath: item.effectSpellTextureFilename,
-              name: item.effectSpellName,
-            ),
+            cell: (_, item) => _buildEffectSpellCell(item),
           ),
           FoxyTableColumn.fixed(
             label: '类型',
@@ -157,23 +169,25 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
           ),
         ],
         onRowDoubleTap: (item) async {
-          viewModel.selectedKey.value = item.key;
-          if (!await _load(viewModel.selectedKey.value!)) return;
+          final key = item.key;
+          viewModel.selectedKey.value = key;
+          if (!await _load(key)) return;
           if (!mounted) return;
           _showEditDialog(context);
         },
         onRowSecondaryTapDownWithDetails: (item, details) {
-          viewModel.selectedKey.value = item.key;
+          final key = item.key;
+          viewModel.selectedKey.value = key;
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
             onEdit: () async {
-              if (!await _load(viewModel.selectedKey.value!)) return;
+              if (!await _load(key)) return;
               if (!mounted) return;
               _showEditDialog(context);
             },
-            onCopy: () => _copy(viewModel.selectedKey.value!),
-            onDelete: () => _destroy(viewModel.selectedKey.value!),
+            onCopy: () => _copy(key),
+            onDelete: () => _destroy(key),
             busy: viewModel.submitting.value,
           );
         },
@@ -187,7 +201,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
       description: '确定要复制这条记录吗？',
       confirmText: '复制',
     );
-    if (!confirmed) return;
+    if (!confirmed || !mounted) return;
     try {
       await viewModel.copy(key);
       if (!mounted) return;
@@ -205,7 +219,7 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
       confirmText: '删除',
       destructive: true,
     );
-    if (!confirmed) return;
+    if (!confirmed || !mounted) return;
     try {
       await viewModel.destroy(key);
       if (!mounted) return;
