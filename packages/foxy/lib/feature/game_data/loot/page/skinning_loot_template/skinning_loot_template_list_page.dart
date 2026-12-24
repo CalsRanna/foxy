@@ -8,6 +8,7 @@ import 'package:foxy/feature/game_data/loot/model/shared_loot_kind.dart';
 import 'package:foxy/feature/game_data/loot/page/loot_template/shared_loot_template_detail_view.dart';
 import 'package:foxy/feature/game_data/loot/view_model/shared_loot_global_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -58,7 +59,7 @@ class _SkinningLootTemplateListPageState
 
   List<Widget> _buildFilters() {
     return [
-      FoxyStringInput(
+      FoxyIntFilterInput(
         controller: viewModel.filterEntryController,
         placeholder: '模板编号（Entry）',
         onSubmitted: (_) => viewModel.search(),
