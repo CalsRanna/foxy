@@ -402,6 +402,13 @@ class IntFilterFieldController extends TextBackedFieldController<int> {
   /// Clears the visible text; the next [collect] returns [fallback].
   void clear() => controller.text = '';
 
+  /// Returns null only for a blank filter. Unlike [collect], this throws
+  /// [FormatException] for invalid drafts and preserves an explicit zero.
+  int? collectOptional() {
+    final text = controller.text.trim();
+    return text.isEmpty ? null : int.parse(text);
+  }
+
   @override
   String format(int value) => value.toString();
 

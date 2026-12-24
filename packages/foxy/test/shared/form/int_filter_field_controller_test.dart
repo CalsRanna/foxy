@@ -29,6 +29,26 @@ void main() {
       expect(controller.collect(), 42);
     });
 
+    test(
+      'optional collection distinguishes blanks, zero and invalid drafts',
+      () {
+        final controller = IntFilterFieldController(fallback: -1);
+        addTearDown(controller.dispose);
+
+        controller.controller.text = '  ';
+        expect(controller.collectOptional(), isNull);
+        controller.controller.text = ' 0 ';
+        expect(controller.collectOptional(), 0);
+        controller.controller.text = ' -1 ';
+        expect(controller.collectOptional(), -1);
+        for (final draft in ['-', '1.5', 'abc', '99999999999999999999']) {
+          controller.controller.text = draft;
+          expect(controller.collectOptional, throwsFormatException);
+          expect(controller.collect(), -1);
+        }
+      },
+    );
+
     test('init formats the value and clear restores the fallback', () {
       final controller = IntFilterFieldController(fallback: -1)..init(7);
       addTearDown(controller.dispose);

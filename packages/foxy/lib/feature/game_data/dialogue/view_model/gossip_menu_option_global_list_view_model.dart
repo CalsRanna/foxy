@@ -26,13 +26,13 @@ class GossipMenuOptionGlobalListViewModel
   final page = signal(1);
 
   late final filterMenuIdController = registerController(
-    StringFieldController(),
+    IntFilterFieldController(fallback: 0),
   );
   late final filterOptionTextController = registerController(
     StringFieldController(),
   );
   late final filterActionMenuIdController = registerController(
-    StringFieldController(),
+    IntFilterFieldController(fallback: 0),
   );
 
   int _refreshToken = 0;
@@ -71,47 +71,43 @@ class GossipMenuOptionGlobalListViewModel
 
   Future<void> initSignals() => _refresh();
 
-  Future<void> paginate(int nextPage) async {
-    page.value = nextPage;
-    markQueryVersion();
-    await _refresh();
-  }
+  Future<void> paginate(int nextPage) => _refresh(nextPage: nextPage);
 
-  Future<void> reset() async {
-    filterMenuIdController.init('');
+  Future<void> reset() {
+    filterMenuIdController.clear();
     filterOptionTextController.init('');
-    filterActionMenuIdController.init('');
-    page.value = 1;
-    markQueryVersion();
-    await _refresh();
+    filterActionMenuIdController.clear();
+    return search();
   }
 
-  Future<void> search() async {
-    page.value = 1;
-    markQueryVersion();
-    await _refresh();
-  }
+  Future<void> search() => _refresh(nextPage: 1);
 
-  Future<void> _refresh() async {
+  Future<void> _refresh({int? nextPage}) async {
     final token = ++_refreshToken;
+    final currentPage = nextPage ?? page.value;
     loading.value = true;
     refreshError.value = null;
-    final menuId = filterMenuIdController.collect().trim();
-    final optionText = filterOptionTextController.collect().trim();
-    final actionMenuId = filterActionMenuIdController.collect().trim();
     try {
+      final menuId = filterMenuIdController.collectOptional();
+      final optionText = filterOptionTextController.collect().trim();
+      final actionMenuId = filterActionMenuIdController.collectOptional();
       final count = await _repository.countAllGossipMenuOptions(
         menuId: menuId,
         optionText: optionText,
         actionMenuId: actionMenuId,
       );
+      if (token != _refreshToken || isDisposed) return;
       final rows = await _repository.getAllBriefGossipMenuOptions(
         menuId: menuId,
         optionText: optionText,
         actionMenuId: actionMenuId,
-        page: page.value,
+        page: currentPage,
       );
       if (token != _refreshToken || isDisposed) return;
+      if (nextPage != null) {
+        page.value = nextPage;
+        markQueryVersion();
+      }
       total.value = count;
       items.value = rows;
     } catch (error) {
