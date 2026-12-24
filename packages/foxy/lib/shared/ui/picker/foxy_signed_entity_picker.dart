@@ -137,6 +137,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
   Widget build(BuildContext context) {
     return FoxyDialog(
       title: widget.formTitle ?? _source.title,
+      titleTrailing: _buildSourceSwitcher(context),
       scrollable: false,
       actions: [
         if (_total > 0) ...[
@@ -161,10 +162,8 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
       ],
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
         spacing: FoxyTheme.spacingSm,
         children: [
-          _buildSourceBar(context),
           _buildFilter(),
           Flexible(
             child: SizedBox(
@@ -218,9 +217,10 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
     );
   }
 
-  Widget _buildSourceBar(BuildContext context) {
+  Widget _buildSourceSwitcher(BuildContext context) {
     return Row(
-      spacing: FoxyTheme.spacingMd,
+      mainAxisSize: MainAxisSize.min,
+      spacing: FoxyTheme.spacingSm,
       children: [
         FoxySegmentedControl<bool>(
           value: _isPositive,
@@ -236,9 +236,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
             ),
           ],
         ),
-        Flexible(
-          child: FoxyDialog.hint(context, _isPositive ? '选择后写入正值' : '选择后写入负值'),
-        ),
+        FoxyDialog.hint(context, _isPositive ? '选择后写入正值' : '选择后写入负值'),
       ],
     );
   }

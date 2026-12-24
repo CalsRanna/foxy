@@ -215,13 +215,6 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
-    final openButton = FoxyIconButton.ghost(
-      icon: LucideIcons.chevronsUpDown,
-      size: FoxyIconButtonSize.xs,
-      semanticLabel: '选择',
-      foregroundColor: colors.mutedForeground,
-      onPressed: _openDialog,
-    );
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: ShadInput(
@@ -232,26 +225,13 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
         showCursor: false,
         enableInteractiveSelection: false,
         onPressed: _openDialog,
-        trailing: widget.nullable
-            ? ValueListenableBuilder<T?>(
-                valueListenable: widget.controller.controller,
-                builder: (_, value, _) => Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: FoxyTheme.spacingXs,
-                  children: [
-                    if (value != null)
-                      FoxyIconButton.ghost(
-                        icon: LucideIcons.x,
-                        size: FoxyIconButtonSize.xs,
-                        semanticLabel: '清空',
-                        foregroundColor: colors.mutedForeground,
-                        onPressed: _clearValue,
-                      ),
-                    openButton,
-                  ],
-                ),
-              )
-            : openButton,
+        trailing: FoxyIconButton.ghost(
+          icon: LucideIcons.chevronsUpDown,
+          size: FoxyIconButtonSize.xs,
+          semanticLabel: '选择',
+          foregroundColor: colors.mutedForeground,
+          onPressed: _openDialog,
+        ),
       ),
     );
   }
@@ -279,11 +259,6 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
     super.initState();
     widget.controller.addListener(_syncText);
     _syncText();
-  }
-
-  void _clearValue() {
-    widget.controller.controller.value = null;
-    _focusNode.requestFocus();
   }
 
   Future<void> _openDialog() async {

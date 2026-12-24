@@ -231,6 +231,13 @@ void main() {
       expect(find.text('生物模板'), findsOneWidget);
       expect(find.text('游戏对象模板'), findsOneWidget);
       expect(find.text('选择后写入正值'), findsOneWidget);
+      // Source switcher sits inline right after the dialog title on the same row.
+      final titleRect = tester.getRect(find.text('生物或物体 1选择器'));
+      final switcherRect = tester.getRect(
+        find.byType(FoxySegmentedControl<bool>),
+      );
+      expect(switcherRect.left, greaterThanOrEqualTo(titleRect.right));
+      expect((switcherRect.center.dy - titleRect.center.dy).abs(), lessThan(6));
       expect(creatureQueries, [(0, '')]);
 
       await tester.tap(find.text('游戏对象模板'));
