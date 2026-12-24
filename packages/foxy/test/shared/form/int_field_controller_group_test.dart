@@ -120,6 +120,24 @@ void main() {
       group.dispose();
     });
 
+    test('An invalid flag draft survives only until the editor changes', () {
+      final group = IntFieldControllerGroup()..init(7);
+      addTearDown(group.dispose);
+      group.configure(IntegerFieldEditor.flags);
+      group.flagController.init(33);
+      group.flagController.controller.text = '-';
+      group.configure(IntegerFieldEditor.flags);
+      expect(group.collect, throwsFormatException);
+
+      group.configure(IntegerFieldEditor.enumValue);
+      expect(group.collect(), 33);
+      group.numberController.controller.text = '-';
+      group.configure(IntegerFieldEditor.reference);
+      expect(group.collect(), 33);
+      group.configure(IntegerFieldEditor.flags);
+      expect(group.collect(), 33);
+    });
+
     test('Repeated configuration does not duplicate notifications', () {
       final group = IntFieldControllerGroup()..init(0);
       var notified = 0;

@@ -270,6 +270,16 @@ class IntFieldControllerGroup extends FieldController<int> {
 
   IntegerFieldEditor get editor => _editor;
 
+  int? get _flagValue {
+    final text = flagController.controller.text.trim();
+    return text.isEmpty ? 0 : int.tryParse(text.split(' ').first);
+  }
+
+  int? get _numberValue {
+    final text = numberController.controller.text.trim();
+    return text.isEmpty ? 0 : int.tryParse(text);
+  }
+
   @override
   void addListener(VoidCallback listener) => _listeners.add(listener);
 
@@ -289,20 +299,14 @@ class IntFieldControllerGroup extends FieldController<int> {
   /// no text state — a GameObject-type switch calls this on all 24 groups,
   /// so drafts the user is typing in other fields must not be cleared.
   ///
-  /// When the editor truly changes and the old editor was a number input
-  /// holding an invalid transient text (e.g. a bare minus `-`), drop that
-  /// draft and restore the last valid integer. This is the only
-  /// predictable behavior, since invalid text is not a persistable field
-  /// value.
+  /// A hidden controller may still hold a partial draft. On a real switch,
+  /// restore the last valid integer before any adapter can read that draft.
   void configure(IntegerFieldEditor editor) {
     if (editor == _editor) return;
-    if (_editor == IntegerFieldEditor.number ||
-        _editor == IntegerFieldEditor.reference) {
-      final text = numberController.controller.text.trim();
-      final valid = text.isEmpty ? 0 : int.tryParse(text);
-      if (valid == null) _setAll(_lastValidValue);
-    }
+    final previous = snapshot();
+    if (_numberValue == null || _flagValue == null) _setAll(_lastValidValue);
     _editor = editor;
+    if (previous != snapshot()) _notify();
   }
 
   @override
@@ -327,7 +331,8 @@ class IntFieldControllerGroup extends FieldController<int> {
   Object? snapshot() => switch (_editor) {
     IntegerFieldEditor.number ||
     IntegerFieldEditor.reference => numberController.snapshot(),
-    IntegerFieldEditor.enumValue => enumController.snapshot(),
+    // Compare the same integer equally across text and enum editors.
+    IntegerFieldEditor.enumValue => enumController.collect().toString(),
     IntegerFieldEditor.flags => flagController.snapshot(),
   };
 
@@ -344,16 +349,14 @@ class IntFieldControllerGroup extends FieldController<int> {
 
   void _onFlagChanged() {
     if (_syncing) return;
-    final text = flagController.controller.text.trim();
-    final value = text.isEmpty ? 0 : int.tryParse(text.split(' ').first);
+    final value = _flagValue;
     if (value == null) return;
     _syncFromValue(value);
   }
 
   void _onNumberChanged() {
     if (_syncing) return;
-    final text = numberController.controller.text.trim();
-    final value = text.isEmpty ? 0 : int.tryParse(text);
+    final value = _numberValue;
     // Invalid non-empty text (e.g. `-`) is an edit draft: not synced, not
     // notified; collect() on save still throws FormatException, caught by
     // the validation layer.

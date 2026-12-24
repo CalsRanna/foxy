@@ -1,4 +1,5 @@
 import 'package:foxy_game/src/definition/flag_item.dart';
+import 'package:foxy_game/src/definition/integer_field_spec.dart';
 
 abstract final class SpellItemEnchantmentConstants {
   /// `ItemModType` values handled by Player::ApplyEnchantment for type 5.
@@ -68,5 +69,11 @@ abstract final class SpellItemEnchantmentConstants {
     6: '图腾武器伤害',
     7: '使用法术',
     8: '棱彩插槽',
+  };
+
+  static IntegerFieldEditor effectArgEditor(int effect) => switch (effect) {
+    1 || 3 || 7 => IntegerFieldEditor.reference,
+    4 || 5 => IntegerFieldEditor.enumValue,
+    _ => IntegerFieldEditor.number,
   };
 }

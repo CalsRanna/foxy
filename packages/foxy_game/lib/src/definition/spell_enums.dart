@@ -1,5 +1,7 @@
 // Spell enum constant definitions
 
+import 'package:foxy_game/src/definition/integer_field_spec.dart';
+
 abstract final class SpellEnums {
   /// Stats enum with `-1` wildcard for all stats (SharedDefines.h `enum Stats`).
   /// Used by Aura 29 (MOD_STAT), 80 (MOD_PERCENT_STAT), and
@@ -866,6 +868,52 @@ abstract final class SpellEnums {
     22: '未知22',
     23: '生命高于75%',
   };
+
+  static bool isAuraEffect(int effect) => switch (effect) {
+    6 || 27 || 35 || 65 || 119 || 128 || 129 || 143 => true,
+    _ => false,
+  };
+
+  /// Editors for (EffectMiscValue, EffectMiscValueB) in one effect slot.
+  static (IntegerFieldEditor, IntegerFieldEditor) miscValueEditors(
+    int effect,
+    int aura,
+  ) {
+    const number = IntegerFieldEditor.number;
+    const choice = IntegerFieldEditor.enumValue;
+    const flags = IntegerFieldEditor.flags;
+    if (!isAuraEffect(effect)) {
+      return switch (effect) {
+        30 || 38 => (choice, number),
+        74 => (IntegerFieldEditor.reference, number),
+        _ => (number, number),
+      };
+    }
+    return switch (aura) {
+      174 || 182 => (flags, choice),
+      220 => (number, choice),
+      13 ||
+      22 ||
+      83 ||
+      87 ||
+      101 ||
+      142 ||
+      143 ||
+      237 ||
+      238 => (flags, number),
+      29 ||
+      36 ||
+      80 ||
+      107 ||
+      108 ||
+      137 ||
+      175 ||
+      212 ||
+      219 ||
+      268 => (choice, number),
+      _ => (number, number),
+    };
+  }
 }
 
 // Source: AzerothCore SharedDefines.h, SpellDefines.h, SpellAuraDefines.h,

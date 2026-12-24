@@ -3,6 +3,7 @@ import 'package:foxy/feature/game_data/spell/entity/spell_item_enchantment_entit
 import 'package:foxy/feature/game_data/spell/repository/spell_item_enchantment_repository.dart';
 import 'package:foxy/feature/game_data/spell/view_model/spell_item_enchantment_detail_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_game/definition.dart';
 import 'package:get_it/get_it.dart';
 import 'package:laconic/laconic.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
@@ -87,6 +88,87 @@ void main() {
     expect(events.last.log.module, 'dbc_spell_item_enchantment');
     expect(events.last.log.entityName, 'edited zhCN');
   });
+
+  test(
+    'Loading and resetting configure all arguments without stale drafts',
+    () async {
+      final vm = await form(key: 1);
+      expect(vm.effectArg0Controller.editor, IntegerFieldEditor.reference);
+      expect(vm.effectArg1Controller.editor, IntegerFieldEditor.enumValue);
+      expect(vm.effectArg2Controller.editor, IntegerFieldEditor.enumValue);
+
+      vm.effect0Controller.init(2);
+      vm.effectArg0Controller.numberController.controller.text = '-';
+      vm.effect1Controller.init(6);
+      vm.effectArg1Controller.numberController.controller.text = '-';
+      vm.effect2Controller.init(1);
+      expect(vm.effectArg0Controller.numberController.controller.text, '-');
+      expect(vm.effectArg1Controller.numberController.controller.text, '-');
+
+      await vm.initSignals(key: 1);
+      expect(vm.effectArg0Controller.editor, IntegerFieldEditor.reference);
+      expect(vm.effectArg1Controller.editor, IntegerFieldEditor.enumValue);
+      expect(vm.effectArg2Controller.editor, IntegerFieldEditor.enumValue);
+      await vm.persist();
+      expect(driver.updates.single, [..._source.toJson().values, 1]);
+    },
+  );
+
+  for (var slot = 0; slot < 3; slot++) {
+    test(
+      'EffectArg$slot validates only its active editor across saves',
+      () async {
+        final vm = await form(key: 1);
+        final (effect, arg) = [
+          (vm.effect0Controller, vm.effectArg0Controller),
+          (vm.effect1Controller, vm.effectArg1Controller),
+          (vm.effect2Controller, vm.effectArg2Controller),
+        ][slot];
+        final text = arg.numberController.controller;
+        effect.init(2);
+        text.text = '-17';
+        text.text = '-';
+        effect.init(6);
+        expect(arg.editor, IntegerFieldEditor.number);
+        expect(text.text, '-');
+        await expectLater(vm.persist(), throwsFormatException);
+        expect(driver.updates, isEmpty);
+
+        effect.init(4);
+        expect(arg.editor, IntegerFieldEditor.enumValue);
+        expect(arg.collect(), -17);
+        arg.enumController.init(3);
+        effect.init(5);
+        expect(arg.collect(), 3);
+        arg.enumController.init(48);
+        text.text = '-';
+        await vm.persist();
+        effect.init(1);
+        expect(arg.collect(), 48);
+        await vm.initSignals(key: 1);
+        expect(effect.collect(), 5);
+        expect(arg.editor, IntegerFieldEditor.enumValue);
+        expect(arg.collect(), 48);
+
+        effect.init(1);
+        expect(arg.editor, IntegerFieldEditor.reference);
+        text.text = '321';
+        effect.init(3);
+        expect(arg.editor, IntegerFieldEditor.reference);
+        effect.init(7);
+        expect(arg.editor, IntegerFieldEditor.reference);
+        await vm.persist();
+        await vm.initSignals(key: 1);
+        expect(arg.collect(), 321);
+        effect.init(99);
+        expect(arg.editor, IntegerFieldEditor.number);
+        text.text = '-9';
+        await vm.persist();
+        await vm.initSignals(key: 1);
+        expect(arg.collect(), -9);
+      },
+    );
+  }
 
   test('Creation updates the key after a collision and uses the assigned key on the next save', () async {
     driver.collide = true;
