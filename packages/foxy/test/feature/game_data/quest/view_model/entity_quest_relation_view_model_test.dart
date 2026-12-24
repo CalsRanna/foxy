@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/game_data/quest/entity/creature_quest_ender_entity.dart';
 import 'package:foxy/feature/game_data/quest/entity/creature_quest_starter_entity.dart';
@@ -39,6 +41,95 @@ void main() {
   });
 
   tearDown(() => GetIt.instance.reset());
+
+  List<EntityQuestRelation> relations(int count) => List.generate(
+    count,
+    (index) => EntityQuestRelation(
+      questId: index + 1,
+      questTitle: 'Quest ${index + 1}',
+      isStarter: true,
+      isEnder: false,
+    ),
+  );
+
+  for (final isGameObject in [false, true]) {
+    final kind = isGameObject ? 'game object' : 'creature';
+    test(
+      'Pages 0, 50 and 51 $kind relations locally and clamps after deletion',
+      () async {
+        final rows = isGameObject
+            ? goStarterRepo.rows
+            : creatureStarterRepo.rows;
+        await viewModel.initSignals(entityId: 197, isGameObject: isGameObject);
+        viewModel.paginate(2);
+        expect(viewModel.page.value, 1);
+        expect(viewModel.total, 0);
+        expect(viewModel.pageItems.value, isEmpty);
+
+        rows.addAll(relations(50));
+        await viewModel.refresh();
+        viewModel.paginate(2);
+        expect(viewModel.page.value, 1);
+        expect(viewModel.total, 50);
+        expect(viewModel.pageItems.value, hasLength(50));
+
+        rows.add(relations(51).last);
+        await viewModel.refresh();
+        expect(viewModel.items.value, hasLength(51));
+        expect(viewModel.total, 51);
+        expect(viewModel.pageItems.value.last.questId, 50);
+        final version = viewModel.queryVersion.value;
+        viewModel.paginate(2);
+        expect(viewModel.page.value, 2);
+        expect(viewModel.pageItems.value.single.questId, 51);
+        expect(viewModel.queryVersion.value, version + 1);
+        viewModel.paginate(0);
+        expect(viewModel.page.value, 1);
+        viewModel.paginate(99);
+        expect(viewModel.page.value, 2);
+        expect(creatureStarterRepo.reads + goStarterRepo.reads, 3);
+
+        await viewModel.refresh();
+        expect(viewModel.page.value, 2);
+        final beforeDelete = viewModel.queryVersion.value;
+        await viewModel.removeRelation(viewModel.pageItems.value.single);
+        expect(viewModel.page.value, 1);
+        expect(viewModel.total, 50);
+        expect(viewModel.pageItems.value.last.questId, 50);
+        expect(viewModel.queryVersion.value, beforeDelete + 1);
+      },
+    );
+  }
+
+  test('Changing the ID or entity kind starts at page one', () async {
+    creatureStarterRepo.rows.addAll(relations(51));
+    goStarterRepo.rows.addAll(relations(51));
+    await viewModel.initSignals(entityId: 1, isGameObject: false);
+    viewModel.paginate(2);
+    await viewModel.initSignals(entityId: 2, isGameObject: false);
+    expect(viewModel.page.value, 1);
+    viewModel.paginate(2);
+    await viewModel.initSignals(entityId: 2, isGameObject: true);
+    expect(viewModel.page.value, 1);
+    expect(viewModel.pageItems.value.first.questId, 1);
+  });
+
+  test(
+    'Switching to an unsaved entity invalidates an outstanding load',
+    () async {
+      final pending = Completer<List<EntityQuestRelation>>();
+      creatureStarterRepo.pending = pending;
+      final oldLoad = viewModel.initSignals(entityId: 197, isGameObject: false);
+      await viewModel.initSignals(entityId: 0, isGameObject: true);
+      expect(viewModel.loading.value, isFalse);
+      pending.complete(relations(51));
+      await oldLoad;
+      expect(viewModel.page.value, 1);
+      expect(viewModel.total, 0);
+      expect(viewModel.items.value, isEmpty);
+      expect(viewModel.pageItems.value, isEmpty);
+    },
+  );
 
   test('Stores and removes creature starter/ender quest relations', () async {
     await viewModel.initSignals(entityId: 197, isGameObject: false);
@@ -132,19 +223,25 @@ class _FakeCreatureEnderRepo extends CreatureQuestEnderRepository {
 }
 
 class _FakeCreatureStarterRepo extends CreatureQuestStarterRepository {
+  final rows = <EntityQuestRelation>[];
+  int reads = 0;
+  Completer<List<EntityQuestRelation>>? pending;
   final stored = <CreatureQuestStarterEntity>[];
   final destroyed = <CreatureQuestStarterKey>[];
 
   @override
   Future<void> destroyCreatureQuestStarter(CreatureQuestStarterKey key) async {
     destroyed.add(key);
+    rows.removeWhere((row) => row.questId == key.quest);
   }
 
   @override
   Future<List<EntityQuestRelation>> getQuestRelationsForCreature(
     int creatureId,
   ) async {
-    return const [];
+    reads++;
+    if (pending != null) return pending!.future;
+    return List.of(rows);
   }
 
   @override
@@ -175,6 +272,8 @@ class _FakeGameObjectEnderRepo extends GameObjectQuestEnderRepository {
 }
 
 class _FakeGameObjectStarterRepo extends GameObjectQuestStarterRepository {
+  final rows = <EntityQuestRelation>[];
+  int reads = 0;
   final stored = <GameObjectQuestStarterEntity>[];
   final destroyed = <GameObjectQuestStarterKey>[];
 
@@ -183,13 +282,15 @@ class _FakeGameObjectStarterRepo extends GameObjectQuestStarterRepository {
     GameObjectQuestStarterKey key,
   ) async {
     destroyed.add(key);
+    rows.removeWhere((row) => row.questId == key.quest);
   }
 
   @override
   Future<List<EntityQuestRelation>> getQuestRelationsForGameObject(
     int gameObjectId,
   ) async {
-    return const [];
+    reads++;
+    return List.of(rows);
   }
 
   @override
