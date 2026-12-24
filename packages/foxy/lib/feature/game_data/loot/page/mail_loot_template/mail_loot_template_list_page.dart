@@ -99,11 +99,19 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
           FoxyTableColumn.flex(
             label: '物品/行标识',
             cell: (context, template) {
+              if (template.reference > 0) {
+                return Text(
+                  '(R) 引用掉落模板 #${template.reference}',
+                  style: TextStyle(
+                    color: FoxyTheme.colorsOf(context).mutedForeground,
+                  ),
+                );
+              }
               final qualityColor = FoxyTheme.itemQualityColorOf(
                 context,
                 template.itemQuality,
               );
-              if (template.reference != 0 || template.displayName.isEmpty) {
+              if (template.displayName.isEmpty) {
                 return Text(
                   template.item.toString(),
                   style: TextStyle(color: qualityColor),
@@ -119,7 +127,9 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
           FoxyTableColumn.fixed(
             label: '引用模板',
             width: 120,
-            cell: (_, template) => Text(template.reference.toString()),
+            cell: (_, template) => template.reference > 0
+                ? Text(template.reference.toString())
+                : const SizedBox.shrink(),
           ),
           FoxyTableColumn.fixed(
             label: '几率',
