@@ -59,6 +59,21 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
     viewModel.initSignals(linkKey: widget.spellId);
   }
 
+  Widget _buildAuraSpellCell(BriefSpellAreaEntity item) {
+    final name = item.auraSpellName.trim();
+    final iconPath = item.auraSpellTextureFilename.trim();
+    if (item.auraSpell == 0 || (name.isEmpty && iconPath.isEmpty)) {
+      return const SizedBox.shrink();
+    }
+    if (iconPath.isEmpty) {
+      return Text(item.auraSpellName);
+    }
+    return FoxyIconText(
+      iconPath: item.auraSpellTextureFilename,
+      name: item.auraSpellName,
+    );
+  }
+
   Widget _buildDialogForm() {
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -231,12 +246,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
           FoxyTableColumn.fixed(
             label: '光环名称',
             width: 120,
-            cell: (_, item) => item.auraSpell <= 0
-                ? Text('-')
-                : FoxyIconText(
-                    iconPath: item.auraSpellTextureFilename,
-                    name: item.auraSpellName,
-                  ),
+            cell: (_, item) => _buildAuraSpellCell(item),
           ),
           FoxyTableColumn.fixed(
             label: '开始任务掩码',
@@ -249,45 +259,29 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
           ),
         ],
         onRowDoubleTap: (item) async {
-          viewModel.selectedKey.value = item.key;
-          if (!await _load(viewModel.selectedKey.value!)) return;
+          final key = item.key;
+          viewModel.selectedKey.value = key;
+          if (!await _load(key)) return;
           if (!mounted) return;
           _showEditDialog(context);
         },
         onRowSecondaryTapDownWithDetails: (item, details) {
-          viewModel.selectedKey.value = item.key;
+          final key = item.key;
+          viewModel.selectedKey.value = key;
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
             onEdit: () async {
-              if (!await _load(viewModel.selectedKey.value!)) return;
+              if (!await _load(key)) return;
               if (!mounted) return;
               _showEditDialog(context);
             },
-            onCopy: () => _copy(item.key),
-            onDelete: () => _destroy(viewModel.selectedKey.value!),
+            onDelete: () => _destroy(key),
             busy: viewModel.submitting.value,
           );
         },
       ),
     );
-  }
-
-  Future<void> _copy(SpellAreaKey key) async {
-    final confirmed = await DialogUtil.instance.confirm(
-      title: '确认复制',
-      description: '确定要复制这条记录吗？',
-      confirmText: '复制',
-    );
-    if (!confirmed) return;
-    try {
-      await viewModel.copy(key);
-      if (!mounted) return;
-      DialogUtil.instance.success('复制成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('复制失败：${FoxyExceptions.message(error)}');
-    }
   }
 
   Future<void> _destroy(SpellAreaKey key) async {
@@ -297,7 +291,7 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
       confirmText: '删除',
       destructive: true,
     );
-    if (!confirmed) return;
+    if (!confirmed || !mounted) return;
     try {
       await viewModel.destroy(key);
       if (!mounted) return;
