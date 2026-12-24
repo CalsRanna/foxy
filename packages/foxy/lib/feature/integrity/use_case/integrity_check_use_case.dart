@@ -287,6 +287,10 @@ final class _IntegrityScan {
   /// Normalized table name -> lowercase column names that allow NULL.
   final _nullableColumns = <String, Set<String>>{};
 
+  /// Normalized table name -> non-null indexed columns that can partition
+  /// scans when no usable unique index exists.
+  final _partitionColumns = <String, List<String>>{};
+
   var _completedRules = 0;
   var _totalRules = 0;
   var _currentRuleIndex = 0;
@@ -388,6 +392,10 @@ final class _IntegrityScan {
     }
   }
 
+  /// ORDER BY selected aliases for DISTINCT/GROUP BY projections.
+  String _aliasOrderBy(List<String> columns) =>
+      'ORDER BY ${columns.map(_q).join(', ')}';
+
   IntegrityReport _buildReport({bool cancelled = false}) {
     final skipped = _skippedDbc.values.toList()
       ..sort((left, right) => left.fileName.compareTo(right.fileName));
@@ -410,6 +418,9 @@ final class _IntegrityScan {
     if (eventCol == null || preCol == null) return;
 
     final cursorCols = _cursorKeyFor(table);
+    final projectionCursor = cursorCols == null
+        ? _nonNullableCursorColumns(table, [eventCol, preCol])
+        : null;
     final selectParts = [
       't.${_q(eventCol)} AS ${_q(eventCol)}',
       't.${_q(preCol)} AS ${_q(preCol)}',
@@ -422,7 +433,9 @@ final class _IntegrityScan {
         }
       }
     }
-    final selectSql = 'SELECT ${selectParts.join(', ')}';
+    final selectSql = projectionCursor != null
+        ? 'SELECT DISTINCT ${selectParts.join(', ')}'
+        : 'SELECT ${selectParts.join(', ')}';
     final edges = <int, Set<int>>{};
     void handleRow(Map<String, Object?> row) {
       final event = _asInt(row[eventCol.toLowerCase()]);
@@ -441,6 +454,21 @@ final class _IntegrityScan {
         null,
         cursorCols,
         _cursorOrderBy('t', cursorCols),
+        (rows) async {
+          for (final row in rows) {
+            handleRow(_lowerRow(row));
+          }
+        },
+      );
+    } else if (projectionCursor != null) {
+      await _forEachCursorPage(
+        selectSql,
+        'FROM $tableSql t',
+        '',
+        const [],
+        null,
+        projectionCursor,
+        _aliasOrderBy(projectionCursor),
         (rows) async {
           for (final row in rows) {
             handleRow(_lowerRow(row));
@@ -489,6 +517,9 @@ final class _IntegrityScan {
     if (motherCol == null || childCol == null) return;
 
     final cursorCols = _cursorKeyFor(table);
+    final projectionCursor = cursorCols == null
+        ? _nonNullableCursorColumns(table, [motherCol, childCol])
+        : null;
     final selectParts = [
       't.${_q(motherCol)} AS ${_q(motherCol)}',
       't.${_q(childCol)} AS ${_q(childCol)}',
@@ -501,7 +532,9 @@ final class _IntegrityScan {
         }
       }
     }
-    final selectSql = 'SELECT ${selectParts.join(', ')}';
+    final selectSql = projectionCursor != null
+        ? 'SELECT DISTINCT ${selectParts.join(', ')}'
+        : 'SELECT ${selectParts.join(', ')}';
     final edges = <int, Set<int>>{};
     void handleRow(Map<String, Object?> row) {
       final mother = _asInt(row[motherCol.toLowerCase()]);
@@ -520,6 +553,21 @@ final class _IntegrityScan {
         null,
         cursorCols,
         _cursorOrderBy('t', cursorCols),
+        (rows) async {
+          for (final row in rows) {
+            handleRow(_lowerRow(row));
+          }
+        },
+      );
+    } else if (projectionCursor != null) {
+      await _forEachCursorPage(
+        selectSql,
+        'FROM $tableSql t',
+        '',
+        const [],
+        null,
+        projectionCursor,
+        _aliasOrderBy(projectionCursor),
         (rows) async {
           for (final row in rows) {
             handleRow(_lowerRow(row));
@@ -624,6 +672,9 @@ final class _IntegrityScan {
     for (final column in cursorCols ?? const <String>[]) {
       addSelect(column);
     }
+    final partitionCol = cursorCols == null
+        ? _partitionColumnFor(sourceTable, [...keyCols, srcCol, ...displayCols])
+        : null;
 
     final whereParts = <String>[];
     final params = <Object?>[];
@@ -704,6 +755,8 @@ final class _IntegrityScan {
       }
     }
 
+    final orderCols = {...keyCols, ...displayCols, if (keyCols.isEmpty) srcCol};
+    final orderBy = orderCols.map((c) => 't.${_q(c)}').join(', ');
     if (cursorCols != null) {
       await _forEachCursorPage(
         'SELECT $selectList',
@@ -715,13 +768,17 @@ final class _IntegrityScan {
         _cursorOrderBy('t', cursorCols),
         handleRows,
       );
+    } else if (partitionCol != null) {
+      await _forEachPartitionPage(
+        selectSql: 'SELECT $selectList',
+        fromSql: sourceFromSql,
+        whereSql: sourceWhereSql,
+        params: params,
+        partitionColumn: partitionCol,
+        orderBySql: 'ORDER BY $orderBy',
+        onBatch: handleRows,
+      );
     } else {
-      final orderCols = {
-        ...keyCols,
-        ...displayCols,
-        if (keyCols.isEmpty) srcCol,
-      };
-      final orderBy = orderCols.map((c) => 't.${_q(c)}').join(', ');
       await _forEachPage(
         'SELECT $selectList $sourceFromSql WHERE $sourceWhereSql',
         'ORDER BY $orderBy',
@@ -743,6 +800,9 @@ final class _IntegrityScan {
     if (entryCol == null || itemCol == null || refCol == null) return;
 
     final cursorCols = _cursorKeyFor(table);
+    final projectionCursor = cursorCols == null
+        ? _nonNullableCursorColumns(table, [entryCol, refCol])
+        : null;
     final selectParts = [
       't.${_q(entryCol)} AS ${_q(entryCol)}',
       't.${_q(itemCol)} AS ${_q(itemCol)}',
@@ -781,6 +841,25 @@ final class _IntegrityScan {
         null,
         cursorCols,
         _cursorOrderBy('t', cursorCols),
+        (rows) async {
+          for (final row in rows) {
+            handleRow(_lowerRow(row));
+          }
+        },
+      );
+    } else if (projectionCursor != null) {
+      final projectionSql =
+          'SELECT t.${_q(entryCol)} AS ${_q(entryCol)}, '
+          't.${_q(refCol)} AS ${_q(refCol)}, '
+          'MIN(t.${_q(itemCol)}) AS ${_q(itemCol)}';
+      await _forEachCursorPage(
+        projectionSql,
+        'FROM $tableSql t',
+        't.${_q(refCol)} > 0',
+        const [],
+        'GROUP BY t.${_q(entryCol)}, t.${_q(refCol)}',
+        projectionCursor,
+        _aliasOrderBy(projectionCursor),
         (rows) async {
           for (final row in rows) {
             handleRow(_lowerRow(row));
@@ -904,7 +983,6 @@ final class _IntegrityScan {
     if (_cancelled) throw const _IntegrityCancelled();
   }
 
-  /// Build the graph as pages arrive instead of retaining the full result set.
   /// Streams pages using a keyset cursor on [cursorColumns].
   ///
   /// [selectSql] must include every cursor column. [whereSql] and [params]
@@ -951,6 +1029,7 @@ final class _IntegrityScan {
     }
   }
 
+  /// Build the graph as pages arrive instead of retaining the full result set.
   Future<void> _forEachCycleRow(
     String selectSql,
     String orderBy,
@@ -991,6 +1070,49 @@ final class _IntegrityScan {
       if (rows.length < batch) break;
       offset += batch;
     }
+  }
+
+  /// Streams a keyless source table in partition-key chunks.
+  ///
+  /// The distinct partition keys are paginated with a keyset cursor, then each
+  /// chunk is scanned with the existing query. OFFSET is limited to one chunk
+  /// instead of the whole table.
+  Future<void> _forEachPartitionPage({
+    required String selectSql,
+    required String fromSql,
+    required String whereSql,
+    required List<Object?> params,
+    required String partitionColumn,
+    required String orderBySql,
+    required Future<void> Function(List<Map<String, Object?>> rows) onBatch,
+  }) async {
+    await _forEachCursorPage(
+      'SELECT DISTINCT t.${_q(partitionColumn)} AS ${_q(partitionColumn)}',
+      fromSql,
+      '',
+      const [],
+      null,
+      [partitionColumn],
+      _aliasOrderBy([partitionColumn]),
+      (keyRows) async {
+        final values = [
+          for (final row in keyRows)
+            _lowerRow(row)[partitionColumn.toLowerCase()],
+        ];
+        if (values.isEmpty) return;
+        final placeholders = List.filled(values.length, '?').join(', ');
+        final partitionWhere = [
+          if (whereSql.isNotEmpty) '($whereSql)',
+          't.${_q(partitionColumn)} IN ($placeholders)',
+        ].join(' AND ');
+        await _forEachPage(
+          '$selectSql $fromSql WHERE $partitionWhere',
+          orderBySql,
+          [...params, ...values],
+          onBatch,
+        );
+      },
+    );
   }
 
   String _formatRecordKey(
@@ -1120,19 +1242,19 @@ final class _IntegrityScan {
       }
     }
 
-    final uniqueRows = await _query(
+    final indexRows = await _query(
       'SELECT TABLE_SCHEMA AS s, TABLE_NAME AS t, INDEX_NAME AS i, '
-      'COLUMN_NAME AS c, SEQ_IN_INDEX AS o, SUB_PART AS p '
+      'COLUMN_NAME AS c, SEQ_IN_INDEX AS o, SUB_PART AS p, NON_UNIQUE AS u '
       'FROM information_schema.statistics '
       'WHERE (TABLE_SCHEMA = DATABASE() OR TABLE_SCHEMA = ?) '
       'AND TABLE_NAME IN ($existingPlaceholders) '
-      'AND NON_UNIQUE = 0 '
       'ORDER BY TABLE_SCHEMA, TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX',
       [_foxySchema, ...existingBare],
     );
     final indexColumns = <String, Map<String, List<String>>>{};
+    final uniqueIndexes = <String>{};
     final unusableIndexes = <String>{};
-    for (final row in uniqueRows) {
+    for (final row in indexRows) {
       final lowered = _lowerRow(row);
       final schema = _stringValue(lowered['s'])?.toLowerCase();
       final table = _stringValue(lowered['t']);
@@ -1144,6 +1266,9 @@ final class _IntegrityScan {
       if (isFoxyTable && schema != _foxySchema) continue;
       if (!isFoxyTable && schema == _foxySchema) continue;
       final indexKey = '$normalized\u0000$index';
+      if (_asInt(lowered['u']) == 0) {
+        uniqueIndexes.add(indexKey);
+      }
       final column = _stringValue(lowered['c']);
       if (column == null ||
           lowered['p'] != null ||
@@ -1166,22 +1291,37 @@ final class _IntegrityScan {
           if (index.toUpperCase() != 'PRIMARY') index,
       ];
       for (final index in candidates) {
-        if (unusableIndexes.contains('$table\u0000$index')) continue;
-        final columns = <String>[];
-        var usable = true;
-        for (final column in indexes[index]!) {
-          final actual = _columns[table]?[column.toLowerCase()];
-          if (actual == null ||
-              (_nullableColumns[table]?.contains(column.toLowerCase()) ??
-                  false)) {
-            usable = false;
-            break;
+        final indexKey = '$table\u0000$index';
+        if (unusableIndexes.contains(indexKey)) continue;
+        if (uniqueIndexes.contains(indexKey)) {
+          final columns = <String>[];
+          var usable = true;
+          for (final column in indexes[index]!) {
+            final actual = _columns[table]?[column.toLowerCase()];
+            if (actual == null ||
+                (_nullableColumns[table]?.contains(column.toLowerCase()) ??
+                    false)) {
+              usable = false;
+              break;
+            }
+            columns.add(actual);
           }
-          columns.add(actual);
+          if (usable && columns.isNotEmpty && !_cursorKeys.containsKey(table)) {
+            _cursorKeys[table] = columns;
+          }
         }
-        if (usable && columns.isNotEmpty) {
-          _cursorKeys[table] = columns;
-          break;
+        // Any full-column index can partition scans by its leading column,
+        // even when the table has no usable unique index.
+        final leading = indexes[index]!.first;
+        final actualLeading = _columns[table]?[leading.toLowerCase()];
+        if (actualLeading == null ||
+            (_nullableColumns[table]?.contains(leading.toLowerCase()) ??
+                false)) {
+          continue;
+        }
+        final partitionColumns = _partitionColumns.putIfAbsent(table, () => []);
+        if (!partitionColumns.contains(actualLeading)) {
+          partitionColumns.add(actualLeading);
         }
       }
     }
@@ -1200,6 +1340,19 @@ final class _IntegrityScan {
       actualColumns.add(actual);
     }
     return actualColumns.isEmpty ? null : actualColumns;
+  }
+
+  /// Picks a non-null indexed partition column for [table], preferring the
+  /// columns in [preferred] order.
+  String? _partitionColumnFor(String table, List<String> preferred) {
+    final candidates = _partitionColumns[table];
+    if (candidates == null || candidates.isEmpty) return null;
+    final candidateSet = candidates.toSet();
+    for (final column in preferred) {
+      final actual = _col(table, column);
+      if (actual != null && candidateSet.contains(actual)) return actual;
+    }
+    return candidates.first;
   }
 
   String _q(String identifier) {

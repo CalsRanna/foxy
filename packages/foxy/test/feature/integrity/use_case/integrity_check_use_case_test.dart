@@ -234,8 +234,7 @@ void main() {
       handler: (sql, params, db) {
         if (sql.contains("FROM `reference_loot_template` t") &&
             sql.contains('t.`Reference` > 0') &&
-            !sql.contains('NOT EXISTS') &&
-            !sql.contains('GROUP BY')) {
+            !sql.contains('NOT EXISTS')) {
           return [
             {'Entry': 100, 'Item': 1, 'Reference': 300},
             {'Entry': 100, 'Item': 4, 'Reference': 200},
@@ -393,16 +392,13 @@ void main() {
         handler: (sql, params, db) {
           if (sql.contains("FROM `reference_loot_template` t") &&
               sql.contains('t.`Reference` > 0') &&
-              !sql.contains('NOT EXISTS') &&
-              sql.contains('OFFSET')) {
-            final offset = int.parse(
-              RegExp(r'OFFSET (\d+)').firstMatch(sql)!.group(1)!,
-            );
+              !sql.contains('NOT EXISTS')) {
+            final start = params.isEmpty ? 1 : (params.first as int) + 1;
             referencePages++;
             // Only the last two nodes form a cycle.
-            final last = (offset + batch).clamp(0, chainLength + 2);
+            final last = (start + batch - 1).clamp(0, chainLength + 2);
             return [
-              for (var i = offset + 1; i <= last; i++)
+              for (var i = start; i <= last; i++)
                 {
                   'Entry': i,
                   'Item': 1,
@@ -976,7 +972,7 @@ void main() {
         'creature_loot_template': ['Entry', 'Item'],
       },
       nullableColumns: const {
-        'creature_loot_template': {'Item'},
+        'creature_loot_template': {'Entry', 'Item'},
       },
       handler: (sql, params, db) {
         if (sql.contains('FROM `creature_loot_template` t') &&
@@ -1056,6 +1052,150 @@ void main() {
     expect(calls.last.sql, contains('(t.`mother_pool`, t.`pool_id`) > (?, ?)'));
     expect(calls.last.sql, isNot(contains('OFFSET')));
     expect(calls.last.params, [batch, batch + 1]);
+  });
+
+  test('pages keyless cycle scans with a distinct projection cursor', () async {
+    const batch = IntegrityCheckUseCase.cycleScanBatchSize;
+    var pages = 0;
+    final db = _FakeDb(
+      {
+        'pool_pool': const ['mother_pool', 'pool_id'],
+      },
+      handler: (sql, params, db) {
+        if (!sql.contains('FROM `pool_pool` t')) return const [];
+        pages++;
+        if (pages == 1) {
+          return [
+            for (var i = 0; i < batch; i++)
+              {'mother_pool': i + 1, 'pool_id': i + 2},
+          ];
+        }
+        if (pages == 2) {
+          return [
+            {'mother_pool': 2000, 'pool_id': 2001},
+            {'mother_pool': 2001, 'pool_id': 2000},
+          ];
+        }
+        return const [];
+      },
+    );
+    final store = InMemoryIntegrityIssueStore();
+    final report = await _useCase(
+      db,
+      store: store,
+      rules: const [IntegrityRuleId.poolEventBroken],
+    ).execute();
+
+    final cycles = store
+        .issuesFor(report.scanId)
+        .where((issue) => issue.reason.contains('循环'))
+        .toList();
+    expect(cycles.map((issue) => issue.keyValues['mother_pool']), [2000, 2001]);
+    final calls = db
+        .dataCalls()
+        .where((call) => call.sql.contains('FROM `pool_pool` t'))
+        .toList();
+    expect(calls, hasLength(2));
+    expect(calls.first.sql, contains('SELECT DISTINCT'));
+    expect(calls.last.sql, contains('SELECT DISTINCT'));
+    expect(calls.last.sql, contains('(t.`mother_pool`, t.`pool_id`) > (?, ?)'));
+    expect(calls.last.sql, isNot(contains('OFFSET')));
+    expect(calls.last.params, [batch, batch + 1]);
+  });
+
+  test('keysets keyless reference loot cycles by grouped edge keys', () async {
+    final db = _FakeDb(
+      _allTables(),
+      handler: (sql, params, db) {
+        if (sql.contains("FROM `reference_loot_template` t") &&
+            sql.contains('t.`Reference` > 0') &&
+            !sql.contains('NOT EXISTS')) {
+          return [
+            {'Entry': 100, 'Item': 4, 'Reference': 200},
+            {'Entry': 200, 'Item': 2, 'Reference': 100},
+          ];
+        }
+        return const [];
+      },
+    );
+    final store = InMemoryIntegrityIssueStore();
+    final report = await _useCase(
+      db,
+      store: store,
+      rules: const [IntegrityRuleId.referenceLootBroken],
+    ).execute();
+
+    expect(report.ruleResults.single.totalCount, 2);
+    final call = db.dataCalls().firstWhere(
+      (call) =>
+          call.sql.contains("FROM `reference_loot_template` t") &&
+          call.sql.contains('t.`Reference` > 0') &&
+          !call.sql.contains('NOT EXISTS'),
+    );
+    expect(call.sql, contains('MIN(t.`Item`) AS `Item`'));
+    expect(call.sql, contains('GROUP BY t.`Entry`, t.`Reference`'));
+    expect(call.sql, isNot(contains('OFFSET')));
+  });
+
+  test('partitions keyless reference scans by an indexed column', () async {
+    final db = _FakeDb(
+      {
+        'creature_loot_template': const [
+          'Entry',
+          'Item',
+          'Reference',
+          'Chance',
+          'GroupId',
+        ],
+        'item_template': const ['entry'],
+      },
+      indexes: const {
+        'creature_loot_template': ['Entry'],
+      },
+      handler: (sql, params, db) {
+        if (sql.contains('SELECT DISTINCT t.`Entry`') &&
+            sql.contains('FROM `creature_loot_template` t')) {
+          return [
+            {'Entry': 1},
+            {'Entry': 2},
+          ];
+        }
+        if (sql.contains('FROM `creature_loot_template` t') &&
+            sql.contains('NOT EXISTS') &&
+            sql.contains('t.`Entry` IN (?, ?)')) {
+          return [
+            {'Entry': 1, 'Item': 10},
+            {'Entry': 2, 'Item': 20},
+          ];
+        }
+        return const [];
+      },
+    );
+    final store = InMemoryIntegrityIssueStore();
+    final report = await _useCase(
+      db,
+      store: store,
+      rules: const [IntegrityRuleId.lootItemMissing],
+    ).execute();
+
+    expect(report.ruleResults.single.totalCount, 2);
+    final issues = store.issuesFor(report.scanId);
+    expect(issues.map((issue) => issue.keyValues['Entry']), [1, 2]);
+    final outer = db.dataCalls().firstWhere(
+      (call) => call.sql.contains('SELECT DISTINCT t.`Entry`'),
+    );
+    expect(outer.sql, contains("ORDER BY `Entry`"));
+    expect(outer.sql, isNot(contains('OFFSET')));
+    final inner = db.dataCalls().firstWhere(
+      (call) =>
+          call.sql.contains('NOT EXISTS') &&
+          call.sql.contains('t.`Entry` IN (?, ?)'),
+    );
+    expect(inner.params, [1, 2]);
+    expect(
+      inner.sql,
+      contains('LIMIT ${IntegrityCheckUseCase.scanBatchSize} OFFSET 0'),
+    );
   });
 }
 
@@ -1221,6 +1361,9 @@ final class _FakeDb {
   /// Optional bare table name -> primary-key columns in index order.
   final Map<String, List<String>> uniqueKeys;
 
+  /// Optional bare table name -> non-unique index columns in index order.
+  final Map<String, List<String>> indexes;
+
   /// Optional bare table name -> nullable column names.
   final Map<String, Set<String>> nullableColumns;
 
@@ -1237,6 +1380,7 @@ final class _FakeDb {
   _FakeDb(
     this.tables, {
     this.uniqueKeys = const {},
+    this.indexes = const {},
     this.nullableColumns = const {},
     this.handler,
   });
@@ -1277,7 +1421,7 @@ final class _FakeDb {
     if (sql.contains('FROM information_schema.statistics')) {
       final names = params.skip(1).cast<String>();
       return [
-        for (final name in names)
+        for (final name in names) ...[
           for (final (index, column)
               in (uniqueKeys[name] ?? const <String>[]).indexed)
             {
@@ -1287,7 +1431,20 @@ final class _FakeDb {
               'c': column,
               'o': index + 1,
               'p': null,
+              'u': 0,
             },
+          for (final (index, column)
+              in (indexes[name] ?? const <String>[]).indexed)
+            {
+              's': name.startsWith('dbc_') ? _schema : 'world',
+              't': name,
+              'i': 'idx_1',
+              'c': column,
+              'o': index + 1,
+              'p': null,
+              'u': 1,
+            },
+        ],
       ];
     }
     return handler?.call(sql, params, this) ?? const [];
