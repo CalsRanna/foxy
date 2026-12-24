@@ -123,14 +123,18 @@ class FoxyEntityPickerValues {
 }
 
 class _EntityPickerDialog<T> extends StatefulWidget {
+  final String? formTitle;
   final FoxyEntityPickerDelegate<T> delegate;
   final int initialValue;
 
-  _EntityPickerDialog({required this.delegate, required this.initialValue})
-    : assert(
-        delegate.filters.isNotEmpty && delegate.filters.length <= 2,
-        'FoxyEntityPickerDelegate.filters accepts 1 or 2 filters',
-      );
+  _EntityPickerDialog({
+    required this.formTitle,
+    required this.delegate,
+    required this.initialValue,
+  }) : assert(
+         delegate.filters.isNotEmpty && delegate.filters.length <= 2,
+         'FoxyEntityPickerDelegate.filters accepts 1 or 2 filters',
+       );
 
   @override
   State<_EntityPickerDialog<T>> createState() => _EntityPickerDialogState<T>();
@@ -166,7 +170,7 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
   @override
   Widget build(BuildContext context) {
     return FoxyDialog(
-      title: widget.delegate.title,
+      title: widget.formTitle ?? widget.delegate.title,
       scrollable: false,
       actions: [
         if (_total > 0) ...[
@@ -387,9 +391,11 @@ class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
     if (!mounted) return;
     _dialogOpen = true;
     try {
+      final formTitle = DialogUtil.formPickerTitle(context);
       final result = await DialogUtil.show<int>(
         context: context,
         builder: (context) => _EntityPickerDialog<T>(
+          formTitle: formTitle,
           delegate: widget.delegate,
           initialValue: widget.delegate.prefillId ? currentId : 0,
         ),

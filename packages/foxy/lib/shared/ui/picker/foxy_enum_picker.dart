@@ -235,10 +235,11 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
   Future<void> _openDialog() async {
     if (_dialogOpen) return;
     _dialogOpen = true;
+    final formTitle = DialogUtil.formPickerTitle(context);
     final result = await DialogUtil.show<T>(
       context: context,
       builder: (context) => _EnumPickerDialog<T>(
-        title: widget.title,
+        title: formTitle ?? widget.title,
         options: widget.options,
         initialValue: widget.controller.controller.value,
       ),
