@@ -104,16 +104,13 @@ void main() {
   );
 
   testWidgets(
-    'Radio indicates the sole selection and clicking it or its row only edits the draft',
+    'Radio and row highlight indicate selection and clicking only edits the draft',
     (tester) async {
       final controller = EnumFieldController<int>(fallback: 0)..init(1);
       await _pumpPicker(tester, controller);
       await _open(tester);
 
-      final table = tester.widget<FoxyDataTable<MapEntry<int, String>>>(
-        find.byType(FoxyDataTable<MapEntry<int, String>>),
-      );
-      expect(table.selectedKey, isNull);
+      expect(_table(tester).selectedKey, 1);
       expect(find.byType(ShadRadio<int>), findsNWidgets(3));
       expect(_selectedRadioValues(tester), [1]);
 
@@ -122,11 +119,13 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(_selectedRadioValues(tester), [21]);
+      expect(_table(tester).selectedKey, 21);
       expect(controller.collect(), 1);
 
       await tester.tap(find.text('菠萝'));
       await tester.pumpAndSettle();
       expect(_selectedRadioValues(tester), [3]);
+      expect(_table(tester).selectedKey, 3);
       expect(controller.collect(), 1);
 
       await tester.tap(find.text('确定'));
@@ -137,29 +136,137 @@ void main() {
   );
 
   testWidgets(
-    'Filtering out a selected item disables confirmation and clearing the filter does not restore it',
+    'Filtering out a selected item blocks confirmation and resetting restores selection and highlight',
     (tester) async {
       final controller = EnumFieldController<int>(fallback: 0)..init(1);
       await _pumpPicker(tester, controller);
       await _open(tester);
 
+      // Filter to another option so the selected item is hidden.
       await tester.enterText(_search, '香蕉');
       await tester.tap(find.widgetWithText(ShadButton, '查询'));
       await tester.pumpAndSettle();
       expect(_confirmButton(tester).enabled, isFalse);
       await tester.tap(find.text('确定'), warnIfMissed: false);
+      await tester.pumpAndSettle();
       expect(find.byType(ShadDialog), findsOneWidget);
 
+      // Filter to zero matches.
+      await tester.enterText(_search, '不存在');
+      await tester.tap(find.widgetWithText(ShadButton, '查询'));
+      await tester.pumpAndSettle();
+      expect(find.text('无匹配选项'), findsOneWidget);
+      expect(_confirmButton(tester).enabled, isFalse);
+      await tester.tap(find.text('确定'), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(find.byType(ShadDialog), findsOneWidget);
+
+      // Reset restores all options with the original selection visible and highlighted.
       await tester.tap(find.widgetWithText(ShadButton, '重置'));
       await tester.pumpAndSettle();
-      expect(_selectedRadioValues(tester), isEmpty);
+      expect(_selectedRadioValues(tester), [1]);
+      expect(_table(tester).selectedKey, 1);
+      expect(_confirmButton(tester).enabled, isTrue);
+
+      // Selecting another draft, hiding it, resetting, and canceling preserves the initial value.
+      await tester.tap(find.text('香蕉'));
+      await tester.pumpAndSettle();
+      expect(_selectedRadioValues(tester), [21]);
+      await tester.enterText(_search, '999');
+      await tester.tap(find.widgetWithText(ShadButton, '查询'));
+      await tester.pumpAndSettle();
       expect(_confirmButton(tester).enabled, isFalse);
+      await tester.tap(find.widgetWithText(ShadButton, '重置'));
+      await tester.pumpAndSettle();
+      expect(_selectedRadioValues(tester), [21]);
+      expect(_table(tester).selectedKey, 21);
+
       await tester.tap(find.text('取消'));
       await tester.pumpAndSettle();
       expect(controller.collect(), 1);
       await _dispose(tester, controller);
     },
   );
+
+  testWidgets(
+    'Nullable enum picker distinguishes cancel, explicit zero, and clear',
+    (tester) async {
+      final controller = EnumFieldController<int>(fallback: 0);
+      await _pumpPicker(
+        tester,
+        controller,
+        options: const {0: '否', 1: '是'},
+        nullable: true,
+      );
+      expect(controller.controller.value, isNull);
+      expect(find.byIcon(LucideIcons.x), findsNothing);
+
+      // Open when null: Clear is disabled, selecting explicit 0 commits 0.
+      await _open(tester);
+      expect(_clearButton(tester).enabled, isFalse);
+      expect(_confirmButton(tester).enabled, isFalse);
+      await tester.tap(find.text('否'));
+      await tester.pumpAndSettle();
+      expect(_clearButton(tester).enabled, isTrue);
+      await tester.tap(find.text('确定'));
+      await tester.pumpAndSettle();
+      expect(controller.controller.value, 0);
+      expect(_input(tester).controller!.text, '否');
+      expect(find.byIcon(LucideIcons.x), findsOneWidget);
+
+      // Open with explicit 0, change draft to 1, cancel: explicit 0 is preserved.
+      await _open(tester);
+      expect(_clearButton(tester).enabled, isTrue);
+      expect(_selectedRadioValues(tester), [0]);
+      await tester.tap(find.text('是'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('取消'));
+      await tester.pumpAndSettle();
+      expect(controller.controller.value, 0);
+      expect(_input(tester).controller!.text, '否');
+
+      // Open with explicit 0 and click Clear: resets back to null.
+      await _open(tester);
+      await tester.tap(find.widgetWithText(ShadButton, '清空'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ShadDialog), findsNothing);
+      expect(controller.controller.value, isNull);
+      expect(_input(tester).controller!.text, isEmpty);
+      expect(find.byIcon(LucideIcons.x), findsNothing);
+
+      // Set explicit 0 again and use inline clear icon without opening dialog.
+      controller.init(0);
+      await tester.pumpAndSettle();
+      expect(find.byIcon(LucideIcons.x), findsOneWidget);
+      await tester.tap(find.byIcon(LucideIcons.x));
+      await tester.pumpAndSettle();
+      expect(find.byType(ShadDialog), findsNothing);
+      expect(controller.controller.value, isNull);
+      expect(_input(tester).controller!.text, isEmpty);
+
+      // Unknown non-null value can also be cleared via dialog Clear.
+      controller.init(99);
+      await tester.pumpAndSettle();
+      await _open(tester);
+      expect(_confirmButton(tester).enabled, isFalse);
+      expect(_clearButton(tester).enabled, isTrue);
+      await tester.tap(find.widgetWithText(ShadButton, '清空'));
+      await tester.pumpAndSettle();
+      expect(controller.controller.value, isNull);
+      await _dispose(tester, controller);
+    },
+  );
+
+  testWidgets('Required enum picker omits clear controls', (tester) async {
+    final controller = EnumFieldController<int>(fallback: 0)..init(1);
+    await _pumpPicker(tester, controller);
+    expect(find.byIcon(LucideIcons.x), findsNothing);
+    await _open(tester);
+    expect(find.widgetWithText(ShadButton, '清空'), findsNothing);
+    await tester.tap(find.text('取消'));
+    await tester.pumpAndSettle();
+    await _dispose(tester, controller);
+  });
 
   testWidgets('Double-click commits the selected value', (tester) async {
     final controller = EnumFieldController<int>(fallback: 0)..init(1);
@@ -500,6 +607,9 @@ Finder get _search => find.descendant(
   matching: find.byType(EditableText),
 );
 
+ShadButton _clearButton(WidgetTester tester) =>
+    tester.widget<ShadButton>(find.widgetWithText(ShadButton, '清空'));
+
 ShadButton _confirmButton(WidgetTester tester) =>
     tester.widget<ShadButton>(find.widgetWithText(ShadButton, '确定'));
 
@@ -525,6 +635,7 @@ Future<void> _pumpPicker<T>(
   EnumFieldController<T> controller, {
   Map<T, String>? options,
   double width = 280,
+  bool nullable = false,
 }) async {
   await tester.pumpWidget(
     ShadApp(
@@ -537,6 +648,7 @@ Future<void> _pumpPicker<T>(
               options: options ?? _options as Map<T, String>,
               title: '选择类型',
               placeholder: '请选择',
+              nullable: nullable,
             ),
           ),
         ),
@@ -556,3 +668,8 @@ List<int> _selectedRadioValues(WidgetTester tester) => tester
     })
     .map((element) => (element.widget as ShadRadio<int>).value)
     .toList();
+
+FoxyDataTable<MapEntry<int, String>> _table(WidgetTester tester) =>
+    tester.widget<FoxyDataTable<MapEntry<int, String>>>(
+      find.byType(FoxyDataTable<MapEntry<int, String>>),
+    );
