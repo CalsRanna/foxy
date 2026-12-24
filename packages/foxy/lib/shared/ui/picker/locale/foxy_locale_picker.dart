@@ -61,6 +61,8 @@ class FoxyLocalePicker extends StatefulWidget {
 }
 
 class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
+  var _dialogOpen = false;
+
   @override
   Widget build(BuildContext context) {
     return SignalBuilder(
@@ -91,67 +93,74 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
   }
 
   Future<void> _openLocaleDialog() async {
+    if (_dialogOpen) return;
     final entry = widget.entry;
     final ownerKey = widget.ownerKey;
     if (entry == null && ownerKey == null) return;
 
-    switch (widget.delegate) {
-      case CompositeKeyLocaleEditorDelegate(
-        :final fields,
-        :final fieldLabels,
-        :final onLoad,
-        :final onSave,
-      ):
-        final owningKey = ownerKey;
-        if (owningKey == null) return;
-        await DatabaseLocaleEditor.show(
-          context,
-          title: widget.title,
-          entry: 0,
-          fields: fields,
-          fieldLabels: fieldLabels,
-          onLoad: () => onLoad(owningKey),
-          onSave: (changes) => onSave(owningKey, changes),
-        );
-      case DatabaseLocaleEditorDelegate(
-        :final fields,
-        :final fieldLabels,
-        :final onLoad,
-        :final onSave,
-      ):
-        if (entry == null) return;
-        await DatabaseLocaleEditor.show(
-          context,
-          title: widget.title,
-          entry: entry,
-          fields: fields,
-          fieldLabels: fieldLabels,
-          onLoad: () => onLoad(entry),
-          onSave: (changes) => onSave(entry, changes),
-        );
-      case DbcLocaleFieldEditorDelegate(
-        :final field,
-        :final onLoad,
-        :final onSave,
-      ):
-        if (entry == null) return;
-        final saved = await DbcLocaleFieldEditor.show(
-          context,
-          title: widget.title,
-          entry: entry,
-          field: field,
-          // Merge the main-input draft: avoids "main box edited but not
-          // saved → dialog only changes other languages → old zhCN from the
-          // DB is written back and wipes the main box".
-          onLoad: () async {
-            final loaded = await onLoad(entry);
-            return loaded.withPrimaryDraft(widget.controller.collect());
-          },
-          onSave: (values) => onSave(entry, values),
-        );
-        if (saved != null) {
-          widget.onSaved?.call(saved);
-        }
+    _dialogOpen = true;
+    try {
+      switch (widget.delegate) {
+        case CompositeKeyLocaleEditorDelegate(
+          :final fields,
+          :final fieldLabels,
+          :final onLoad,
+          :final onSave,
+        ):
+          final owningKey = ownerKey;
+          if (owningKey == null) return;
+          await DatabaseLocaleEditor.show(
+            context,
+            title: widget.title,
+            entry: 0,
+            fields: fields,
+            fieldLabels: fieldLabels,
+            onLoad: () => onLoad(owningKey),
+            onSave: (changes) => onSave(owningKey, changes),
+          );
+        case DatabaseLocaleEditorDelegate(
+          :final fields,
+          :final fieldLabels,
+          :final onLoad,
+          :final onSave,
+        ):
+          if (entry == null) return;
+          await DatabaseLocaleEditor.show(
+            context,
+            title: widget.title,
+            entry: entry,
+            fields: fields,
+            fieldLabels: fieldLabels,
+            onLoad: () => onLoad(entry),
+            onSave: (changes) => onSave(entry, changes),
+          );
+        case DbcLocaleFieldEditorDelegate(
+          :final field,
+          :final onLoad,
+          :final onSave,
+        ):
+          if (entry == null) return;
+          final saved = await DbcLocaleFieldEditor.show(
+            context,
+            title: widget.title,
+            entry: entry,
+            field: field,
+            // Merge the main-input draft: avoids "main box edited but not
+            // saved → dialog only changes other languages → old zhCN from the
+            // DB is written back and wipes the main box".
+            onLoad: () async {
+              final loaded = await onLoad(entry);
+              return loaded.withPrimaryDraft(widget.controller.collect());
+            },
+            onSave: (values) => onSave(entry, values),
+          );
+          if (!mounted) return;
+          if (saved != null) {
+            widget.onSaved?.call(saved);
+          }
+      }
+    } finally {
+      _dialogOpen = false;
     }
   }
 }
