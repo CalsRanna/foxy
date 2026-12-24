@@ -65,7 +65,7 @@ class SpellLinkedSpellRepository
         ])
         .leftJoin(
           'foxy.dbc_spell as ds',
-          (join) => join.on('spell_effect', 'ds.ID'),
+          (join) => join.on('ABS(spell_effect)', 'ds.ID'),
         )
         .leftJoin(
           'foxy.dbc_spell_icon as dsi',

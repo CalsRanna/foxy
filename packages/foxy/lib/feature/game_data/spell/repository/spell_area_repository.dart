@@ -66,7 +66,7 @@ class SpellAreaRepository with RepositoryMixin, _SpellAreaRepositoryMixin {
         )
         .leftJoin(
           'foxy.dbc_spell as ds',
-          (join) => join.on('sa.aura_spell', 'ds.ID'),
+          (join) => join.on('ABS(sa.aura_spell)', 'ds.ID'),
         )
         .leftJoin(
           'foxy.dbc_spell_icon as dsi',
