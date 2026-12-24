@@ -6,7 +6,10 @@ import 'package:foxy/feature/game_data/quest/repository/creature_quest_starter_r
 import 'package:foxy/feature/game_data/quest/repository/game_object_quest_starter_repository.dart';
 import 'package:foxy/feature/game_data/reference/entity/point_of_interest_entity.dart';
 import 'package:foxy/feature/game_data/reference/repository/point_of_interest_repository.dart';
+import 'package:foxy/feature/game_data/spell/entity/spell_area_entity.dart';
+import 'package:foxy/feature/game_data/spell/entity/spell_linked_spell_entity.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_area_repository.dart';
+import 'package:foxy/feature/game_data/spell/repository/spell_linked_spell_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_event_creature_quest_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_event_game_object_quest_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_event_npc_vendor_repository.dart';
@@ -81,7 +84,7 @@ void main() {
       'create temporary table foxy.dbc_spell (ID int primary key, Name_lang_zhCN text, Name_lang_enUS text, SpellIconID int)',
       """insert into foxy.dbc_spell values
         (100,' \t','Fireball',1), (101,'火球术','Fireball II',1),
-        (102,'','Frostbolt',1), (103,null,'Blink',1)""",
+        (102,'','Frostbolt',1), (103,null,'Blink',1), (104,'暴风雪','Blizzard',2)""",
       'create temporary table foxy.dbc_spell_icon (ID int primary key, TextureFilename text)',
       "insert into foxy.dbc_spell_icon values (1, 'icon.tga')",
       if (withLocales) ...[
@@ -196,6 +199,94 @@ void main() {
           ('Trip', 'Return', 'Blink'),
         ],
       );
+    },
+  );
+
+  test(
+    'spell areas resolve signed auras without changing their keys',
+    () async {
+      await connect();
+      final repository = SpellAreaRepository();
+      const expected = [
+        (-999, '', ''),
+        (-104, '暴风雪', ''),
+        (-101, '火球术', 'icon.tga'),
+        (-100, 'Fireball', 'icon.tga'),
+        (0, '', ''),
+        (101, '火球术', 'icon.tga'),
+      ];
+      const base = SpellAreaEntity(spell: 13, area: 1, questStart: 1);
+      final areas = expected.map((row) => base.copyWith(auraSpell: row.$1));
+      for (final area in areas) {
+        await repository.storeSpellArea(area);
+      }
+
+      expect(await repository.countSpellAreas(13), areas.length);
+      for (final localized in [true, false]) {
+        settings.update(localeEnabled: localized);
+        final rows = await repository.getBriefSpellAreas(13);
+        expect(rows.map((row) => row.key), areas.map(SpellAreaKey.fromEntity));
+        expect(
+          rows.map(
+            (r) => (r.auraSpell, r.auraSpellName, r.auraSpellTextureFilename),
+          ),
+          expected,
+        );
+      }
+    },
+  );
+
+  test(
+    'linked spells resolve signed effects for both trigger directions',
+    () async {
+      await connect();
+      await Database.instance.laconic.statement('''
+        create temporary table spell_linked_spell (
+          spell_trigger int, spell_effect int, type int, comment text,
+          primary key (spell_trigger, spell_effect, type)
+        )''');
+      final repository = SpellLinkedSpellRepository();
+      const expected = [
+        (-12, -101, '火球术', 'icon.tga'),
+        (12, -999, '', ''),
+        (12, -104, '暴风雪', ''),
+        (12, -101, '火球术', 'icon.tga'),
+        (12, 0, '', ''),
+        (12, 101, '火球术', 'icon.tga'),
+      ];
+      final links = expected.map(
+        (row) => SpellLinkedSpellEntity(
+          spellTrigger: row.$1,
+          spellEffect: row.$2,
+          type: 1,
+        ),
+      );
+      for (final link in links) {
+        await repository.storeSpellLinkedSpell(link);
+      }
+      await repository.storeSpellLinkedSpell(
+        const SpellLinkedSpellEntity(spellTrigger: 13, spellEffect: 101),
+      );
+
+      for (final trigger in [12, -12]) {
+        expect(await repository.countSpellLinkedSpells(trigger), links.length);
+        final rows = await repository.getBriefSpellLinkedSpells(trigger);
+        expect(
+          rows.map((row) => row.key),
+          links.map(SpellLinkedSpellKey.fromEntity),
+        );
+        expect(
+          rows.map(
+            (row) => (
+              row.spellTrigger,
+              row.spellEffect,
+              row.effectSpellName,
+              row.effectSpellTextureFilename,
+            ),
+          ),
+          expected,
+        );
+      }
     },
   );
 
