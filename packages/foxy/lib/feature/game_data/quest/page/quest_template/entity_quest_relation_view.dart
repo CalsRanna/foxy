@@ -42,19 +42,18 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (_) {
-        final rows = viewModel.items.value;
         return FoxyTableSection(
           card: false,
           onCreate: _showCreateDialog,
           createEnabled: widget.entityId > 0,
-          page: 1,
-          total: rows.length,
-          onPageChange: (_) {},
+          page: viewModel.page.value,
+          total: viewModel.total,
+          onPageChange: viewModel.paginate,
           table: FoxyDataTable<EntityQuestRelation>(
             queryVersion: viewModel.queryVersion.value,
             loading: viewModel.loading.value,
             pinnedRowCount: 1,
-            rows: rows,
+            rows: viewModel.pageItems.value,
             columns: [
               FoxyTableColumn.fixed(
                 label: '任务 ID',

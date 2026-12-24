@@ -64,12 +64,9 @@ class _QuestFactionRewardListPageState extends State<QuestFactionRewardListPage>
   Widget _buildTable() {
     final rewards = viewModel.items.value;
     final total = viewModel.total.value;
-    // Fixed 2-row table (id 1/2): the total count is authoritative,
-    // unlike a per-page check that misses rows on other pages.
-    final canCreate = total < 2;
     return FoxyTableSection(
       onCreate: _navigateToDetail,
-      createEnabled: canCreate,
+      createEnabled: viewModel.canCreate,
       page: viewModel.page.value,
       total: total,
       onPageChange: viewModel.paginate,
@@ -131,7 +128,7 @@ class _QuestFactionRewardListPageState extends State<QuestFactionRewardListPage>
             context: context,
             position: details.globalPosition,
             onEdit: () => _navigateToDetail(key: item.key),
-            onCopy: () => _copy(item.key),
+            onCopy: viewModel.canCopy ? () => _copy(item.key) : null,
             onDelete: () => _destroy(item.key),
             busy: viewModel.submitting.value,
           );
