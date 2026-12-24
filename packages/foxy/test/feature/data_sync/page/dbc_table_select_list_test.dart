@@ -601,6 +601,41 @@ void main() {
   );
 }
 
+final class _FakeDbcExportRegistry implements DbcExportRegistry {
+  final Map<String, int> counts;
+
+  _FakeDbcExportRegistry(this.counts);
+
+  @override
+  bool contains(String tableName) => true;
+
+  @override
+  Future<DbcExportCountResult> countRows(String tableName) async =>
+      DbcExportCountResult.success(counts[tableName] ?? 1);
+
+  @override
+  Future<List<Map<String, dynamic>>> loadRows(String tableName) async => [
+    {'ID': 1},
+  ];
+}
+
+final class _MemoryConfigUtil extends ConfigUtil {
+  final Map<String, dynamic> data;
+
+  _MemoryConfigUtil(this.data);
+
+  @override
+  String get configPath => 'memory:config.yaml';
+
+  @override
+  Future<Map<String, dynamic>> load() async => Map<String, dynamic>.of(data);
+
+  @override
+  Future<void> update(Map<String, dynamic> values) async {
+    data.addAll(values);
+  }
+}
+
 class _TableSelectListHarness extends StatefulWidget {
   final List<DbcExportItem> initialItems;
 
@@ -614,6 +649,32 @@ class _TableSelectListHarness extends StatefulWidget {
 class _TableSelectListHarnessState extends State<_TableSelectListHarness> {
   late List<DbcExportItem> _items;
   String _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final visibleItems = _query.isEmpty
+        ? _items
+        : _items
+              .where(
+                (item) =>
+                    item.dbcFileName.toLowerCase().contains(_query) ||
+                    item.tableName.toLowerCase().contains(_query),
+              )
+              .toList();
+    return ShadApp(
+      theme: FoxyTheme.light(),
+      home: Scaffold(
+        body: SizedBox(
+          width: 600,
+          child: DbcTableSelectList(
+            items: visibleItems,
+            totalCount: _items.length,
+            onToggle: _toggle,
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   void initState() {
@@ -654,66 +715,5 @@ class _TableSelectListHarnessState extends State<_TableSelectListHarness> {
           )
           .toList();
     });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final visibleItems = _query.isEmpty
-        ? _items
-        : _items
-              .where(
-                (item) =>
-                    item.dbcFileName.toLowerCase().contains(_query) ||
-                    item.tableName.toLowerCase().contains(_query),
-              )
-              .toList();
-    return ShadApp(
-      theme: FoxyTheme.light(),
-      home: Scaffold(
-        body: SizedBox(
-          width: 600,
-          child: DbcTableSelectList(
-            items: visibleItems,
-            totalCount: _items.length,
-            onToggle: _toggle,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-final class _FakeDbcExportRegistry implements DbcExportRegistry {
-  final Map<String, int> counts;
-
-  _FakeDbcExportRegistry(this.counts);
-
-  @override
-  bool contains(String tableName) => true;
-
-  @override
-  Future<DbcExportCountResult> countRows(String tableName) async =>
-      DbcExportCountResult.success(counts[tableName] ?? 1);
-
-  @override
-  Future<List<Map<String, dynamic>>> loadRows(String tableName) async => [
-    {'ID': 1},
-  ];
-}
-
-final class _MemoryConfigUtil extends ConfigUtil {
-  final Map<String, dynamic> data;
-
-  _MemoryConfigUtil(this.data);
-
-  @override
-  String get configPath => 'memory:config.yaml';
-
-  @override
-  Future<Map<String, dynamic>> load() async => Map<String, dynamic>.of(data);
-
-  @override
-  Future<void> update(Map<String, dynamic> values) async {
-    data.addAll(values);
   }
 }
