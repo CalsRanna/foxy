@@ -152,23 +152,32 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
           ),
         ],
         onRowDoubleTap: (spell) async {
-          viewModel.selectedKey.value = spell.key;
-          if (!await _load(viewModel.selectedKey.value!)) return;
+          final key = spell.key;
+          viewModel.selectedKey.value = key;
+          if (!await _load(key)) return;
           if (!mounted) return;
           _showEditDialog(context);
         },
         onRowSecondaryTapDownWithDetails: (spell, details) {
-          viewModel.selectedKey.value = spell.key;
+          final key = spell.key;
+          viewModel.selectedKey.value = key;
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
             onEdit: () async {
-              if (!await _load(viewModel.selectedKey.value!)) return;
+              viewModel.selectedKey.value = key;
+              if (!await _load(key)) return;
               if (!mounted) return;
               _showEditDialog(context);
             },
-            onCopy: () => _copy(viewModel.selectedKey.value!),
-            onDelete: () => _destroy(viewModel.selectedKey.value!),
+            onCopy: () {
+              viewModel.selectedKey.value = key;
+              _copy(key);
+            },
+            onDelete: () {
+              viewModel.selectedKey.value = key;
+              _destroy(key);
+            },
             busy: viewModel.submitting.value,
           );
         },
@@ -182,7 +191,7 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
       description: '确定要复制这条记录吗？',
       confirmText: '复制',
     );
-    if (!confirmed) return;
+    if (!confirmed || !mounted) return;
     try {
       await viewModel.copy(key);
       if (!mounted) return;
@@ -200,7 +209,7 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
       confirmText: '删除',
       destructive: true,
     );
-    if (!confirmed) return;
+    if (!confirmed || !mounted) return;
     try {
       await viewModel.destroy(key);
       if (!mounted) return;

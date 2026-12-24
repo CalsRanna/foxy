@@ -26,6 +26,7 @@ class EmoteTextDetailPage extends StatefulWidget {
 
 class _EmoteTextDetailPageState extends State<EmoteTextDetailPage> {
   final viewModel = GetIt.instance.get<EmoteTextDetailViewModel>();
+  int _activeTabIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -40,9 +41,17 @@ class _EmoteTextDetailPageState extends State<EmoteTextDetailPage> {
           isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
+            onTabChanged: (index) {
+              if (_activeTabIndex != index) {
+                setState(() => _activeTabIndex = index);
+              }
+            },
             contents: [
               EmoteTextView(viewModel: viewModel),
-              EmoteTextDataSubView(emoteTextViewModel: viewModel),
+              EmoteTextDataSubView(
+                emoteTextViewModel: viewModel,
+                active: _activeTabIndex == 1,
+              ),
             ],
             disabledIndexes: EmoteTextDetailPage.disabledTabIndexes(
               key,

@@ -116,22 +116,28 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
           ),
         ],
         onRowDoubleTap: (vendor) async {
-          viewModel.selectedKey.value = vendor.key;
-          if (!await _load(viewModel.selectedKey.value!)) return;
+          final key = vendor.key;
+          viewModel.selectedKey.value = key;
+          if (!await _load(key)) return;
           if (!mounted) return;
           _showEditDialog();
         },
         onRowSecondaryTapDownWithDetails: (vendor, details) {
-          viewModel.selectedKey.value = vendor.key;
+          final key = vendor.key;
+          viewModel.selectedKey.value = key;
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
             onEdit: () async {
-              if (!await _load(viewModel.selectedKey.value!)) return;
+              viewModel.selectedKey.value = key;
+              if (!await _load(key)) return;
               if (!mounted) return;
               _showEditDialog();
             },
-            onDelete: () => _destroy(viewModel.selectedKey.value!),
+            onDelete: () {
+              viewModel.selectedKey.value = key;
+              _destroy(key);
+            },
             busy: viewModel.submitting.value,
           );
         },
@@ -146,7 +152,7 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
       confirmText: '删除',
       destructive: true,
     );
-    if (!confirmed) return;
+    if (!confirmed || !mounted) return;
     try {
       await viewModel.destroy(key);
       if (!mounted) return;
