@@ -114,17 +114,17 @@ class SpellEffectSectionView extends StatelessWidget {
           2 => viewModel.implicitTargetB2Controller,
           _ => viewModel.implicitTargetB0Controller,
         };
-        final miscValueCtrl = switch (i) {
-          0 => viewModel.effectMiscValue0Controller,
-          1 => viewModel.effectMiscValue1Controller,
-          2 => viewModel.effectMiscValue2Controller,
-          _ => viewModel.effectMiscValue0Controller,
+        final miscValueGroup = switch (i) {
+          0 => viewModel.effectMiscValue0Group,
+          1 => viewModel.effectMiscValue1Group,
+          2 => viewModel.effectMiscValue2Group,
+          _ => viewModel.effectMiscValue0Group,
         };
-        final miscValueBCtrl = switch (i) {
-          0 => viewModel.effectMiscValueB0Controller,
-          1 => viewModel.effectMiscValueB1Controller,
-          2 => viewModel.effectMiscValueB2Controller,
-          _ => viewModel.effectMiscValueB0Controller,
+        final miscValueBGroup = switch (i) {
+          0 => viewModel.effectMiscValueB0Group,
+          1 => viewModel.effectMiscValueB1Group,
+          2 => viewModel.effectMiscValueB2Group,
+          _ => viewModel.effectMiscValueB0Group,
         };
         final radiusCtrl = switch (i) {
           0 => viewModel.effectRadiusIndex0Controller,
@@ -319,7 +319,7 @@ class SpellEffectSectionView extends StatelessWidget {
                       title:
                           '$title · ${_miscValueLabel(effectValue, auraValue)}',
                       placeholder: 'EffectMiscValue$i',
-                      controller: miscValueCtrl,
+                      group: miscValueGroup,
                       options: miscOptions,
                     ),
                   ),
@@ -331,7 +331,7 @@ class SpellEffectSectionView extends StatelessWidget {
                       title:
                           '$title · ${_miscValueBLabel(effectValue, auraValue)}',
                       placeholder: 'EffectMiscValueB$i',
-                      controller: miscValueBCtrl,
+                      group: miscValueBGroup,
                       options: miscBOptions,
                     ),
                   ),
@@ -456,7 +456,7 @@ class SpellEffectSectionView extends StatelessWidget {
   /// Dynamic label for MiscValueB
   String _miscValueBLabel(int effect, int aura) {
     if (effect == 0) return '杂项值B';
-    if (_isAuraEffect(effect)) {
+    if (SpellEnums.isAuraEffect(effect)) {
       return switch (aura) {
         174 || 182 || 220 => '属性ID',
         _ => '杂项值B',
@@ -468,7 +468,7 @@ class SpellEffectSectionView extends StatelessWidget {
   /// Returns the enum options for MiscValueB
   _MiscValueOptions? _miscValueBOptions(int effect, int aura) {
     if (effect == 0) return null;
-    if (_isAuraEffect(effect)) {
+    if (SpellEnums.isAuraEffect(effect)) {
       return switch (aura) {
         174 || 182 || 220 => _MiscValueEnumPicker(SpellEnums.statsEnumOptions),
         _ => null,
@@ -480,7 +480,7 @@ class SpellEffectSectionView extends StatelessWidget {
   /// Returns the dynamic MiscValue label for the Effect/EffectAura pair
   String _miscValueLabel(int effect, int aura) {
     if (effect == 0) return '杂项值';
-    if (_isAuraEffect(effect)) {
+    if (SpellEnums.isAuraEffect(effect)) {
       return switch (aura) {
         13 || 87 || 174 || 182 || 237 || 238 => '法术学派掩码',
         22 || 83 || 101 || 142 || 143 => '抗性掩码',
@@ -510,7 +510,7 @@ class SpellEffectSectionView extends StatelessWidget {
   /// Returns the enum options for MiscValue.
   _MiscValueOptions? _miscValueOptions(int effect, int aura) {
     if (effect == 0) return null;
-    if (_isAuraEffect(effect)) {
+    if (SpellEnums.isAuraEffect(effect)) {
       return switch (aura) {
         13 ||
         22 ||
@@ -545,12 +545,6 @@ class SpellEffectSectionView extends StatelessWidget {
       _ => null,
     };
   }
-
-  /// Whether [effect] applies an aura (`SpellEffectInfo::IsAura()` in AC).
-  static bool _isAuraEffect(int effect) => switch (effect) {
-    6 || 27 || 35 || 65 || 119 || 128 || 129 || 143 => true,
-    _ => false,
-  };
 }
 
 class _MiscValueEntityPicker extends _MiscValueOptions {
@@ -568,123 +562,49 @@ class _MiscValueFlagPicker extends _MiscValueOptions {
   const _MiscValueFlagPicker(this.flags);
 }
 
-/// Dynamically switches between number input / EnumPicker / FlagPicker by
-/// context.
-///
-/// The data source is always the VM's [IntFieldController]; Enum/Flag
-/// modes use a local adapter controller that writes the int back through a
-/// listener.
-class _MiscValueInput extends StatefulWidget {
+/// Dynamically switches between number input, EnumPicker, FlagPicker, and
+/// EntityPicker based on the ViewModel group's active editor mode.
+class _MiscValueInput extends StatelessWidget {
   final String title;
-  final IntFieldController controller;
+  final IntFieldControllerGroup group;
   final _MiscValueOptions? options;
   final String placeholder;
 
   const _MiscValueInput({
     required this.title,
     required this.placeholder,
-    required this.controller,
+    required this.group,
     this.options,
   });
 
   @override
-  State<_MiscValueInput> createState() => _MiscValueInputState();
-}
-
-class _MiscValueInputState extends State<_MiscValueInput> {
-  EnumFieldController<int>? _enumController;
-  FlagFieldController? _flagController;
-
-  bool get _isEnumMode => widget.options is _MiscValueEnumPicker;
-
-  bool get _isFlagMode => widget.options is _MiscValueFlagPicker;
-
-  @override
   Widget build(BuildContext context) {
-    if (_isFlagMode) {
-      return FoxyFlagPicker(
-        controller: _flagController!,
-        flags: (widget.options! as _MiscValueFlagPicker).flags,
-        title: widget.title,
-        placeholder: widget.placeholder,
-      );
-    }
-    if (_isEnumMode) {
-      return FoxyEnumPicker<int>(
-        title: widget.title,
-        controller: _enumController!,
-        options: (widget.options! as _MiscValueEnumPicker).items,
-        placeholder: widget.placeholder,
-      );
-    }
-    if (widget.options is _MiscValueEntityPicker) {
-      final options = widget.options! as _MiscValueEntityPicker;
-      return FoxyEntityPicker<BriefGlyphPropertyEntity>(
-        controller: widget.controller,
-        delegate: options.delegate,
-        placeholder: widget.placeholder,
-      );
-    }
-    return FoxyNumberInput<int>(
-      placeholder: widget.placeholder,
-      controller: widget.controller,
-    );
-  }
-
-  @override
-  void didUpdateWidget(_MiscValueInput oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.options.runtimeType != widget.options.runtimeType ||
-        oldWidget.controller != widget.controller) {
-      _disposeAdapters();
-      _ensureAdapters();
-    }
-  }
-
-  @override
-  void dispose() {
-    _disposeAdapters();
-    super.dispose();
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _ensureAdapters();
-  }
-
-  void _disposeAdapters() {
-    _enumController?.removeListener(_onEnumChanged);
-    _enumController?.dispose();
-    _enumController = null;
-    _flagController?.removeListener(_onFlagChanged);
-    _flagController?.dispose();
-    _flagController = null;
-  }
-
-  void _ensureAdapters() {
-    if (_isEnumMode && _enumController == null) {
-      _enumController = EnumFieldController<int>(fallback: 0);
-      _enumController!.init(widget.controller.collect());
-      _enumController!.addListener(_onEnumChanged);
-    }
-    if (_isFlagMode && _flagController == null) {
-      _flagController = FlagFieldController();
-      _flagController!.init(widget.controller.collect());
-      _flagController!.addListener(_onFlagChanged);
-    }
-  }
-
-  void _onEnumChanged() {
-    final enumController = _enumController;
-    if (enumController == null) return;
-    widget.controller.init(enumController.collect());
-  }
-
-  void _onFlagChanged() {
-    final flag = _flagController;
-    if (flag == null) return;
-    widget.controller.init(flag.collect());
+    return switch ((group.editor, options)) {
+      (IntegerFieldEditor.flags, _MiscValueFlagPicker(:final flags)) =>
+        FoxyFlagPicker(
+          controller: group.flagController,
+          flags: flags,
+          title: title,
+          placeholder: placeholder,
+        ),
+      (IntegerFieldEditor.enumValue, _MiscValueEnumPicker(:final items)) =>
+        FoxyEnumPicker<int>(
+          title: title,
+          controller: group.enumController,
+          options: items,
+          placeholder: placeholder,
+        ),
+      (IntegerFieldEditor.reference, _MiscValueEntityPicker(:final delegate)) =>
+        FoxyEntityPicker<BriefGlyphPropertyEntity>(
+          controller: group.numberController,
+          delegate: delegate,
+          placeholder: placeholder,
+        ),
+      _ => FoxyNumberInput<int>(
+        placeholder: placeholder,
+        controller: group.numberController,
+      ),
+    };
   }
 }
 
