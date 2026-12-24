@@ -285,6 +285,13 @@ class DialogUtil {
     );
   }
 
+  /// Read the field label before opening the separate dialog route.
+  static String? formPickerTitle(BuildContext context) {
+    final label = context.findAncestorWidgetOfExactType<FoxyFormItem>()?.label;
+    if (label == null || label.isEmpty) return null;
+    return label.endsWith('选择器') ? label : '$label选择器';
+  }
+
   /// Computes a stable list-panel height from the unfiltered [totalCount],
   /// clamped between [DialogContentHeight.small] (120) and
   /// [DialogContentHeight.large] (360) so small lists stay compact and

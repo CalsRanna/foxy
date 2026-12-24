@@ -10,6 +10,47 @@ import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
+  testWidgets('A reused entity picker reads the current field label on open', (
+    tester,
+  ) async {
+    final controller = IntFieldController();
+    final picker = FoxyEntityPicker<int>(
+      controller: controller,
+      delegate: FoxyEntityPickerDelegate<int>(
+        title: '物品',
+        errorLabel: '查询失败',
+        filters: const [FoxyEntityPickerFilter('ID')],
+        columns: [
+          FoxyEntityPickerColumn(header: '编号', text: (id) => id.toString()),
+        ],
+        idOf: (id) => id,
+        fetch: (_, _) async => const [],
+        count: (_) async => 0,
+      ),
+    );
+    for (final (label, title) in [
+      ('奖励物品', '奖励物品选择器'),
+      ('起始物品 2', '起始物品 2选择器'),
+      ('物品选择器', '物品选择器'),
+      (null, '物品'),
+    ]) {
+      await tester.pumpWidget(
+        ShadApp(
+          home: Scaffold(
+            body: FoxyFormItem(label: label, child: picker),
+          ),
+        ),
+      );
+      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(ShadDialog, title), findsOneWidget);
+      await tester.tap(find.text('取消'));
+      await tester.pumpAndSettle();
+    }
+    await tester.pumpWidget(const SizedBox());
+    controller.dispose();
+  });
+
   for (final kind in [
     'Entity picker',
     'Positive entity picker',
@@ -62,7 +103,13 @@ void main() {
           await tester.pumpWidget(const SizedBox());
           controller.dispose();
         });
-        await tester.pumpWidget(ShadApp(home: Scaffold(body: picker)));
+        await tester.pumpWidget(
+          ShadApp(
+            home: Scaffold(
+              body: FoxyFormItem(label: '生物或物体 1', child: picker),
+            ),
+          ),
+        );
         await tester.tap(find.byIcon(LucideIcons.search));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
@@ -70,6 +117,7 @@ void main() {
 
         pending[0].complete([111]);
         await tester.pumpAndSettle();
+        expect(find.text('生物或物体 1选择器'), findsOneWidget);
         expect(_confirmButton(tester).enabled, isFalse);
         await tester.tap(find.text('记录111'));
         await tester.pumpAndSettle();

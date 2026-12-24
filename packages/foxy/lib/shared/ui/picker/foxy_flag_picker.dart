@@ -254,11 +254,12 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
   Future<void> _openDialog() async {
     if (_dialogOpen) return;
     _dialogOpen = true;
+    final formTitle = DialogUtil.formPickerTitle(context);
     final result = await DialogUtil.show<int>(
       context: context,
       builder: (context) {
         return _FlagPickerDialog(
-          title: widget.title,
+          title: formTitle ?? widget.title,
           flags: widget.flags,
           initialValue: _currentValue,
         );

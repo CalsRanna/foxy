@@ -160,7 +160,17 @@ void main() {
 
       // Aura 22 (MOD_RESISTANCE): MiscValue is school mask, not single school index.
       await _pick(tester, '效果 0 · 光环', 22);
-      expect(_flagPicker('效果 0 · 抗性掩码'), findsOneWidget);
+      final mask = _flagPicker('效果 0 · 抗性掩码');
+      expect(mask, findsOneWidget);
+      await tester.ensureVisible(mask);
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(of: mask, matching: find.byIcon(LucideIcons.settings2)),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('抗性掩码选择器'), findsOneWidget);
+      await tester.tap(find.widgetWithText(ShadButton, '取消'));
+      await tester.pumpAndSettle();
 
       await tester.pumpWidget(const SizedBox());
       vm.dispose();
@@ -179,6 +189,9 @@ Future<void> _pick(
   bool confirm = true,
 }) async {
   final picker = _picker(title);
+  final field = tester.widget<FoxyFormItem>(
+    find.ancestor(of: picker, matching: find.byType(FoxyFormItem)),
+  );
   final label = tester.widget<FoxyEnumPicker<int>>(picker).options[value]!;
   await tester.ensureVisible(picker);
   await tester.pumpAndSettle();
@@ -189,6 +202,7 @@ Future<void> _pick(
     ),
   );
   await tester.pumpAndSettle();
+  expect(find.text('${field.label}选择器'), findsOneWidget);
   await tester.enterText(
     find.descendant(
       of: find.byType(ShadDialog),

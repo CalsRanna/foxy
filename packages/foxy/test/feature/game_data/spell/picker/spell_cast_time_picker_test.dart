@@ -51,7 +51,7 @@ void main() {
     await tester.ensureVisible(search);
     await tester.tap(search);
     await tester.pumpAndSettle();
-    expect(tester.widget<FoxyDialog>(find.byType(FoxyDialog)).title, '施法时间');
+    expect(tester.widget<FoxyDialog>(find.byType(FoxyDialog)).title, '施法时间选择器');
     expect(driver.filters, [3, 3]);
     await tester.tap(find.text('重置'));
     await tester.pumpAndSettle();

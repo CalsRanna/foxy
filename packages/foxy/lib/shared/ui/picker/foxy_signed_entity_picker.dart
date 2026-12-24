@@ -67,9 +67,11 @@ class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
     if (!mounted) return;
     _dialogOpen = true;
     try {
+      final formTitle = DialogUtil.formPickerTitle(context);
       final result = await DialogUtil.show<int>(
         context: context,
         builder: (context) => _SignedEntityDialog(
+          formTitle: formTitle,
           positiveSource: widget.positiveSource,
           negativeSource: widget.negativeSource,
           initialValue: currentValue,
@@ -86,11 +88,13 @@ class _FoxySignedEntityPickerState extends State<FoxySignedEntityPicker> {
 }
 
 class _SignedEntityDialog extends StatefulWidget {
+  final String? formTitle;
   final SignedEntitySource positiveSource;
   final SignedEntitySource negativeSource;
   final int initialValue;
 
   const _SignedEntityDialog({
+    required this.formTitle,
     required this.positiveSource,
     required this.negativeSource,
     required this.initialValue,
@@ -131,7 +135,7 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
   @override
   Widget build(BuildContext context) {
     return FoxyDialog(
-      title: _source.title,
+      title: widget.formTitle ?? _source.title,
       scrollable: false,
       actions: [
         if (_total > 0) ...[
