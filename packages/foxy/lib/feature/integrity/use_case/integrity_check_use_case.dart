@@ -278,6 +278,15 @@ final class _IntegrityScan {
   /// Normalized table name -> lower-case column name -> actual column name.
   final _columns = <String, Map<String, String>>{};
 
+  /// Normalized table name -> lowercase column names of the keyset cursor.
+  ///
+  /// Only tables with a non-nullable unique index get an entry; other tables
+  /// keep the OFFSET fallback.
+  final _cursorKeys = <String, List<String>>{};
+
+  /// Normalized table name -> lowercase column names that allow NULL.
+  final _nullableColumns = <String, Set<String>>{};
+
   var _completedRules = 0;
   var _totalRules = 0;
   var _currentRuleIndex = 0;
@@ -400,19 +409,51 @@ final class _IntegrityScan {
     final preCol = _col(table, 'prerequisite_event');
     if (eventCol == null || preCol == null) return;
 
+    final cursorCols = _cursorKeyFor(table);
+    final selectParts = [
+      't.${_q(eventCol)} AS ${_q(eventCol)}',
+      't.${_q(preCol)} AS ${_q(preCol)}',
+    ];
+    if (cursorCols != null) {
+      final selected = {eventCol.toLowerCase(), preCol.toLowerCase()};
+      for (final column in cursorCols) {
+        if (selected.add(column.toLowerCase())) {
+          selectParts.add('t.${_q(column)}');
+        }
+      }
+    }
+    final selectSql = 'SELECT ${selectParts.join(', ')}';
     final edges = <int, Set<int>>{};
-    await _forEachCycleRow(
-      'SELECT t.${_q(eventCol)} AS ${_q(eventCol)}, '
-          't.${_q(preCol)} AS ${_q(preCol)} FROM $tableSql t',
-      'ORDER BY t.${_q(eventCol)}, t.${_q(preCol)}',
-      (row) {
-        final event = _asInt(row[eventCol.toLowerCase()]);
-        final prerequisite = _asInt(row[preCol.toLowerCase()]);
-        if (event == null || prerequisite == null) return;
-        if (event == 0 || prerequisite == 0) return;
-        (edges[event] ??= <int>{}).add(prerequisite);
-      },
-    );
+    void handleRow(Map<String, Object?> row) {
+      final event = _asInt(row[eventCol.toLowerCase()]);
+      final prerequisite = _asInt(row[preCol.toLowerCase()]);
+      if (event == null || prerequisite == null) return;
+      if (event == 0 || prerequisite == 0) return;
+      (edges[event] ??= <int>{}).add(prerequisite);
+    }
+
+    if (cursorCols != null) {
+      await _forEachCursorPage(
+        selectSql,
+        'FROM $tableSql t',
+        '',
+        const [],
+        null,
+        cursorCols,
+        _cursorOrderBy('t', cursorCols),
+        (rows) async {
+          for (final row in rows) {
+            handleRow(_lowerRow(row));
+          }
+        },
+      );
+    } else {
+      await _forEachCycleRow(
+        '$selectSql FROM $tableSql t',
+        'ORDER BY t.${_q(eventCol)}, t.${_q(preCol)}',
+        handleRow,
+      );
+    }
     _recordScanned(table);
     final cycles = await _findCycleEdges(edges);
     _addCount(cycles.length);
@@ -447,19 +488,51 @@ final class _IntegrityScan {
     final childCol = _col(table, 'pool_id');
     if (motherCol == null || childCol == null) return;
 
+    final cursorCols = _cursorKeyFor(table);
+    final selectParts = [
+      't.${_q(motherCol)} AS ${_q(motherCol)}',
+      't.${_q(childCol)} AS ${_q(childCol)}',
+    ];
+    if (cursorCols != null) {
+      final selected = {motherCol.toLowerCase(), childCol.toLowerCase()};
+      for (final column in cursorCols) {
+        if (selected.add(column.toLowerCase())) {
+          selectParts.add('t.${_q(column)}');
+        }
+      }
+    }
+    final selectSql = 'SELECT ${selectParts.join(', ')}';
     final edges = <int, Set<int>>{};
-    await _forEachCycleRow(
-      'SELECT t.${_q(motherCol)} AS ${_q(motherCol)}, '
-          't.${_q(childCol)} AS ${_q(childCol)} FROM $tableSql t',
-      'ORDER BY t.${_q(motherCol)}, t.${_q(childCol)}',
-      (row) {
-        final mother = _asInt(row[motherCol.toLowerCase()]);
-        final child = _asInt(row[childCol.toLowerCase()]);
-        if (mother == null || child == null) return;
-        if (mother == 0 || child == 0) return;
-        (edges[mother] ??= <int>{}).add(child);
-      },
-    );
+    void handleRow(Map<String, Object?> row) {
+      final mother = _asInt(row[motherCol.toLowerCase()]);
+      final child = _asInt(row[childCol.toLowerCase()]);
+      if (mother == null || child == null) return;
+      if (mother == 0 || child == 0) return;
+      (edges[mother] ??= <int>{}).add(child);
+    }
+
+    if (cursorCols != null) {
+      await _forEachCursorPage(
+        selectSql,
+        'FROM $tableSql t',
+        '',
+        const [],
+        null,
+        cursorCols,
+        _cursorOrderBy('t', cursorCols),
+        (rows) async {
+          for (final row in rows) {
+            handleRow(_lowerRow(row));
+          }
+        },
+      );
+    } else {
+      await _forEachCycleRow(
+        '$selectSql FROM $tableSql t',
+        'ORDER BY t.${_q(motherCol)}, t.${_q(childCol)}',
+        handleRow,
+      );
+    }
     _recordScanned(table);
     final cycles = await _findCycleEdges(edges);
     _addCount(cycles.length);
@@ -547,6 +620,10 @@ final class _IntegrityScan {
     for (final column in displayCols) {
       addSelect(column);
     }
+    final cursorCols = _cursorKeyFor(sourceTable);
+    for (final column in cursorCols ?? const <String>[]) {
+      addSelect(column);
+    }
 
     final whereParts = <String>[];
     final params = <Object?>[];
@@ -596,9 +673,9 @@ final class _IntegrityScan {
       );
     }
 
-    final fromSql =
-        'FROM $sourceSql t '
-        'WHERE ${whereParts.join(' AND ')} '
+    final sourceFromSql = 'FROM $sourceSql t';
+    final sourceWhereSql =
+        '${whereParts.join(' AND ')} '
         'AND ${notExistsClauses.join(' AND ')}';
     // An orphaned sub-table row still needs a display key, but its parent
     // must not be offered as a repair destination.
@@ -606,35 +683,52 @@ final class _IntegrityScan {
       for (final column in selectCols) 't.${_q(column)}',
       if (canLocateSql != null) '$canLocateSql AS can_locate',
     ].join(', ');
-    final orderCols = {...keyCols, ...displayCols, if (keyCols.isEmpty) srcCol};
-    final orderBy = orderCols.map((c) => 't.${_q(c)}').join(', ');
     final recordKeyCols = displayCols.isNotEmpty ? displayCols : keyCols;
+    Future<void> handleRows(List<Map<String, Object?>> rows) async {
+      _addCount(rows.length);
+      for (final row in rows) {
+        final lowered = _lowerRow(row);
+        final value = lowered[srcCol.toLowerCase()];
+        await _addIssue(
+          rule: rule,
+          table: sourceTable,
+          reason: reasonBuilder(value, lowered),
+          keyValues: canLocateSql == null || _asInt(lowered['can_locate']) == 1
+              ? _keyValues(keyCols, lowered)
+              : const {},
+          recordKey: _formatRecordKey(
+            recordKeyCols.isEmpty ? [srcCol] : recordKeyCols,
+            lowered,
+          ),
+        );
+      }
+    }
 
-    await _forEachPage(
-      'SELECT $selectList $fromSql',
-      'ORDER BY $orderBy',
-      params,
-      (rows) async {
-        _addCount(rows.length);
-        for (final row in rows) {
-          final lowered = _lowerRow(row);
-          final value = lowered[srcCol.toLowerCase()];
-          await _addIssue(
-            rule: rule,
-            table: sourceTable,
-            reason: reasonBuilder(value, lowered),
-            keyValues:
-                canLocateSql == null || _asInt(lowered['can_locate']) == 1
-                ? _keyValues(keyCols, lowered)
-                : const {},
-            recordKey: _formatRecordKey(
-              recordKeyCols.isEmpty ? [srcCol] : recordKeyCols,
-              lowered,
-            ),
-          );
-        }
-      },
-    );
+    if (cursorCols != null) {
+      await _forEachCursorPage(
+        'SELECT $selectList',
+        sourceFromSql,
+        sourceWhereSql,
+        params,
+        null,
+        cursorCols,
+        _cursorOrderBy('t', cursorCols),
+        handleRows,
+      );
+    } else {
+      final orderCols = {
+        ...keyCols,
+        ...displayCols,
+        if (keyCols.isEmpty) srcCol,
+      };
+      final orderBy = orderCols.map((c) => 't.${_q(c)}').join(', ');
+      await _forEachPage(
+        'SELECT $selectList $sourceFromSql WHERE $sourceWhereSql',
+        'ORDER BY $orderBy',
+        params,
+        handleRows,
+      );
+    }
     _recordScanned(sourceTable);
   }
 
@@ -648,29 +742,64 @@ final class _IntegrityScan {
     final groupCol = _col(table, 'GroupId');
     if (entryCol == null || itemCol == null || refCol == null) return;
 
-    final orderColumns = [
-      entryCol,
-      itemCol,
-      refCol,
-      ?groupCol,
-    ].map((c) => 't.${_q(c)}').join(', ');
+    final cursorCols = _cursorKeyFor(table);
+    final selectParts = [
+      't.${_q(entryCol)} AS ${_q(entryCol)}',
+      't.${_q(itemCol)} AS ${_q(itemCol)}',
+      't.${_q(refCol)} AS ${_q(refCol)}',
+    ];
+    if (cursorCols != null) {
+      final selected = {
+        entryCol.toLowerCase(),
+        itemCol.toLowerCase(),
+        refCol.toLowerCase(),
+      };
+      for (final column in cursorCols) {
+        if (selected.add(column.toLowerCase())) {
+          selectParts.add('t.${_q(column)}');
+        }
+      }
+    }
+    final selectSql = 'SELECT ${selectParts.join(', ')}';
     final edges = <int, Set<int>>{};
     final samples = <(int, int), Map<String, Object?>>{};
-    await _forEachCycleRow(
-      'SELECT t.${_q(entryCol)} AS ${_q(entryCol)}, '
-          't.${_q(itemCol)} AS ${_q(itemCol)}, '
-          't.${_q(refCol)} AS ${_q(refCol)} '
-          'FROM $tableSql t WHERE t.${_q(refCol)} > 0',
-      'ORDER BY $orderColumns',
-      (row) {
-        final entry = _asInt(row[entryCol.toLowerCase()]);
-        final reference = _asInt(row[refCol.toLowerCase()]);
-        if (entry == null || reference == null) return;
-        if (entry <= 0 || reference <= 0) return;
-        (edges[entry] ??= <int>{}).add(reference);
-        samples.putIfAbsent((entry, reference), () => row);
-      },
-    );
+    void handleRow(Map<String, Object?> row) {
+      final entry = _asInt(row[entryCol.toLowerCase()]);
+      final reference = _asInt(row[refCol.toLowerCase()]);
+      if (entry == null || reference == null) return;
+      if (entry <= 0 || reference <= 0) return;
+      (edges[entry] ??= <int>{}).add(reference);
+      samples.putIfAbsent((entry, reference), () => row);
+    }
+
+    if (cursorCols != null) {
+      await _forEachCursorPage(
+        selectSql,
+        'FROM $tableSql t',
+        't.${_q(refCol)} > 0',
+        const [],
+        null,
+        cursorCols,
+        _cursorOrderBy('t', cursorCols),
+        (rows) async {
+          for (final row in rows) {
+            handleRow(_lowerRow(row));
+          }
+        },
+      );
+    } else {
+      final orderColumns = [
+        entryCol,
+        itemCol,
+        refCol,
+        ?groupCol,
+      ].map((c) => 't.${_q(c)}').join(', ');
+      await _forEachCycleRow(
+        '$selectSql FROM $tableSql t WHERE t.${_q(refCol)} > 0',
+        'ORDER BY $orderColumns',
+        handleRow,
+      );
+    }
     _recordScanned(table);
     final cycles = await _findCycleEdges(edges);
     _addCount(cycles.length);
@@ -699,6 +828,17 @@ final class _IntegrityScan {
 
   String? _col(String table, String column) =>
       _columns[table]?[column.toLowerCase()];
+
+  /// Cursor columns for [table], or null when the OFFSET fallback is required.
+  List<String>? _cursorKeyFor(String table) {
+    final columns = _cursorKeys[table];
+    return columns == null || columns.isEmpty ? null : columns;
+  }
+
+  /// ORDER BY clause matching [columns] so the cursor predicate can use the
+  /// index range and pages stay strictly ascending.
+  String _cursorOrderBy(String alias, List<String> columns) =>
+      'ORDER BY ${columns.map((column) => '$alias.${_q(column)}').join(', ')}';
 
   String _dbcFileName(String normalizedTable) {
     final definition = DbcDefinitions.byTable[_bareName(normalizedTable)];
@@ -765,6 +905,52 @@ final class _IntegrityScan {
   }
 
   /// Build the graph as pages arrive instead of retaining the full result set.
+  /// Streams pages using a keyset cursor on [cursorColumns].
+  ///
+  /// [selectSql] must include every cursor column. [whereSql] and [params]
+  /// form the base filter; the cursor predicate is appended inside the same
+  /// WHERE clause so grouped queries filter before GROUP BY. [orderBySql] must
+  /// order by the cursor columns.
+  Future<void> _forEachCursorPage(
+    String selectSql,
+    String fromSql,
+    String whereSql,
+    List<Object?> params,
+    String? groupBySql,
+    List<String> cursorColumns,
+    String orderBySql,
+    Future<void> Function(List<Map<String, Object?>> rows) onBatch,
+  ) async {
+    const batch = IntegrityCheckUseCase.scanBatchSize;
+    List<Object?>? cursor;
+    while (true) {
+      final predicate = cursor == null
+          ? null
+          : _keysetPredicate('t', cursorColumns, cursor);
+      final whereParts = <String>[
+        if (whereSql.isNotEmpty) '($whereSql)',
+        if (predicate != null) predicate.sql,
+      ];
+      final sql = StringBuffer('$selectSql $fromSql');
+      if (whereParts.isNotEmpty) {
+        sql.write(' WHERE ${whereParts.join(' AND ')}');
+      }
+      if (groupBySql != null) sql.write(' $groupBySql');
+      sql.write(' $orderBySql LIMIT $batch');
+      final rows = await _query(sql.toString(), [
+        ...params,
+        if (predicate != null) ...predicate.params,
+      ]);
+      if (rows.isEmpty) break;
+      await onBatch(rows);
+      if (rows.length < batch) break;
+      final loweredLast = _lowerRow(rows.last);
+      cursor = [
+        for (final column in cursorColumns) loweredLast[column.toLowerCase()],
+      ];
+    }
+  }
+
   Future<void> _forEachCycleRow(
     String selectSql,
     String orderBy,
@@ -835,6 +1021,22 @@ final class _IntegrityScan {
 
   bool _hasTable(String table) => _tables.containsKey(table);
 
+  /// Builds the keyset predicate for [alias] and [columns].
+  ///
+  /// Single column: ``t.`a` > ?``. Composite: ``(t.`a`, t.`b`) > (?, ?)``.
+  ({String sql, List<Object?> params}) _keysetPredicate(
+    String alias,
+    List<String> columns,
+    List<Object?> values,
+  ) {
+    final qualified = [for (final column in columns) '$alias.${_q(column)}'];
+    if (qualified.length == 1) {
+      return (sql: '${qualified.single} > ?', params: [values.single]);
+    }
+    final placeholders = List.filled(qualified.length, '?').join(', ');
+    return (sql: '(${qualified.join(', ')}) > ($placeholders)', params: values);
+  }
+
   // ---------------------------------------------------------------------------
   // Issue helpers
   // ---------------------------------------------------------------------------
@@ -889,7 +1091,8 @@ final class _IntegrityScan {
       '?',
     ).join(', ');
     final columnRows = await _query(
-      'SELECT TABLE_SCHEMA AS s, TABLE_NAME AS t, COLUMN_NAME AS c '
+      'SELECT TABLE_SCHEMA AS s, TABLE_NAME AS t, COLUMN_NAME AS c, '
+      'IS_NULLABLE AS n '
       'FROM information_schema.columns '
       'WHERE (TABLE_SCHEMA = DATABASE() OR TABLE_SCHEMA = ?) '
       'AND TABLE_NAME IN ($existingPlaceholders)',
@@ -908,7 +1111,95 @@ final class _IntegrityScan {
       if (isFoxyTable && schema != _foxySchema) continue;
       if (!isFoxyTable && schema == _foxySchema) continue;
       _columns.putIfAbsent(normalized, () => {})[column.toLowerCase()] = column;
+      // Treat missing/unknown nullability metadata as nullable so the cursor
+      // path only runs when the database explicitly guarantees NOT NULL.
+      if (_stringValue(lowered['n'])?.toUpperCase() != 'NO') {
+        _nullableColumns
+            .putIfAbsent(normalized, () => {})
+            .add(column.toLowerCase());
+      }
     }
+
+    final uniqueRows = await _query(
+      'SELECT TABLE_SCHEMA AS s, TABLE_NAME AS t, INDEX_NAME AS i, '
+      'COLUMN_NAME AS c, SEQ_IN_INDEX AS o, SUB_PART AS p '
+      'FROM information_schema.statistics '
+      'WHERE (TABLE_SCHEMA = DATABASE() OR TABLE_SCHEMA = ?) '
+      'AND TABLE_NAME IN ($existingPlaceholders) '
+      'AND NON_UNIQUE = 0 '
+      'ORDER BY TABLE_SCHEMA, TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX',
+      [_foxySchema, ...existingBare],
+    );
+    final indexColumns = <String, Map<String, List<String>>>{};
+    final unusableIndexes = <String>{};
+    for (final row in uniqueRows) {
+      final lowered = _lowerRow(row);
+      final schema = _stringValue(lowered['s'])?.toLowerCase();
+      final table = _stringValue(lowered['t']);
+      final index = _stringValue(lowered['i']);
+      if (schema == null || table == null || index == null) continue;
+      final normalized = ReferenceGraph.normalizeTableName(table);
+      if (!_tables.containsKey(normalized)) continue;
+      final isFoxyTable = normalized.startsWith('foxy.');
+      if (isFoxyTable && schema != _foxySchema) continue;
+      if (!isFoxyTable && schema == _foxySchema) continue;
+      final indexKey = '$normalized\u0000$index';
+      final column = _stringValue(lowered['c']);
+      if (column == null ||
+          lowered['p'] != null ||
+          !_safeIdentifier.hasMatch(column)) {
+        unusableIndexes.add(indexKey);
+        continue;
+      }
+      indexColumns
+          .putIfAbsent(normalized, () => {})
+          .putIfAbsent(index, () => [])
+          .add(column);
+    }
+    for (final entry in indexColumns.entries) {
+      final table = entry.key;
+      final indexes = entry.value;
+      final candidates = [
+        for (final index in indexes.keys)
+          if (index.toUpperCase() == 'PRIMARY') index,
+        for (final index in indexes.keys)
+          if (index.toUpperCase() != 'PRIMARY') index,
+      ];
+      for (final index in candidates) {
+        if (unusableIndexes.contains('$table\u0000$index')) continue;
+        final columns = <String>[];
+        var usable = true;
+        for (final column in indexes[index]!) {
+          final actual = _columns[table]?[column.toLowerCase()];
+          if (actual == null ||
+              (_nullableColumns[table]?.contains(column.toLowerCase()) ??
+                  false)) {
+            usable = false;
+            break;
+          }
+          columns.add(actual);
+        }
+        if (usable && columns.isNotEmpty) {
+          _cursorKeys[table] = columns;
+          break;
+        }
+      }
+    }
+  }
+
+  /// Returns actual column names when every column in [columns] exists and is
+  /// guaranteed NOT NULL; otherwise null so callers use the OFFSET fallback.
+  List<String>? _nonNullableCursorColumns(String table, List<String> columns) {
+    final actualColumns = <String>[];
+    for (final column in columns) {
+      final actual = _col(table, column);
+      if (actual == null) return null;
+      if (_nullableColumns[table]?.contains(actual.toLowerCase()) ?? false) {
+        return null;
+      }
+      actualColumns.add(actual);
+    }
+    return actualColumns.isEmpty ? null : actualColumns;
   }
 
   String _q(String identifier) {
@@ -1045,29 +1336,55 @@ final class _IntegrityScan {
     if (itemSql == null || dbcSql == null) return false;
     if (entryCol == null || idCol == null) return false;
 
-    final fromSql =
-        'FROM $itemSql t WHERE NOT EXISTS (SELECT 1 FROM $dbcSql d '
+    final whereSql =
+        'NOT EXISTS (SELECT 1 FROM $dbcSql d '
         'WHERE d.${_q(idCol)} = t.${_q(entryCol)})';
-    final dbcFile = _dbcFileName(dbcTable);
-    await _forEachPage(
-      'SELECT t.${_q(entryCol)} AS ${_q(entryCol)} $fromSql',
-      'ORDER BY t.${_q(entryCol)}',
-      const [],
-      (rows) async {
-        _addCount(rows.length);
-        for (final row in rows) {
-          final lowered = _lowerRow(row);
-          final entry = lowered[entryCol.toLowerCase()];
-          await _addIssue(
-            rule: IntegrityRuleId.itemNotSyncedDbc,
-            table: 'item_template',
-            reason: '世界库中存在，$dbcFile 中没有对应记录',
-            keyValues: {entryCol: entry},
-            recordKey: '$entry',
-          );
+    final cursorCols = _cursorKeyFor('item_template');
+    final selectParts = ['t.${_q(entryCol)} AS ${_q(entryCol)}'];
+    if (cursorCols != null) {
+      final selected = {entryCol.toLowerCase()};
+      for (final column in cursorCols) {
+        if (selected.add(column.toLowerCase())) {
+          selectParts.add('t.${_q(column)}');
         }
-      },
-    );
+      }
+    }
+    final selectSql = 'SELECT ${selectParts.join(', ')}';
+    final dbcFile = _dbcFileName(dbcTable);
+    Future<void> handleRows(List<Map<String, Object?>> rows) async {
+      _addCount(rows.length);
+      for (final row in rows) {
+        final lowered = _lowerRow(row);
+        final entry = lowered[entryCol.toLowerCase()];
+        await _addIssue(
+          rule: IntegrityRuleId.itemNotSyncedDbc,
+          table: 'item_template',
+          reason: '世界库中存在，$dbcFile 中没有对应记录',
+          keyValues: {entryCol: entry},
+          recordKey: '$entry',
+        );
+      }
+    }
+
+    if (cursorCols != null) {
+      await _forEachCursorPage(
+        selectSql,
+        'FROM $itemSql t',
+        whereSql,
+        const [],
+        null,
+        cursorCols,
+        _cursorOrderBy('t', cursorCols),
+        handleRows,
+      );
+    } else {
+      await _forEachPage(
+        '$selectSql FROM $itemSql t WHERE $whereSql',
+        'ORDER BY t.${_q(entryCol)}',
+        const [],
+        handleRows,
+      );
+    }
     _recordScanned('item_template');
     return false;
   }
@@ -1104,32 +1421,52 @@ final class _IntegrityScan {
       ];
 
       final totalAlias = 'total_chance';
-      await _forEachPage(
-        'SELECT ${selectParts.join(', ')}, '
-            'SUM(t.${_q(chanceCol)}) AS $totalAlias '
-            'FROM $tableSql t WHERE t.$groupId > 0 '
-            'GROUP BY t.$entry, t.$groupId '
-            'HAVING SUM(t.${_q(chanceCol)}) > '
-            '${IntegrityCheckUseCase.lootGroupChanceLimit}',
-        'ORDER BY t.$entry, t.$groupId',
-        const [],
-        (rows) async {
-          _addCount(rows.length);
-          for (final row in rows) {
-            final lowered = _lowerRow(row);
-            final total = _parseNum(lowered[totalAlias.toLowerCase()]);
-            final formatted = total == null ? '?' : _formatNumber(total);
-            final group = lowered[groupCol.toLowerCase()];
-            await _addIssue(
-              rule: IntegrityRuleId.lootGroupChanceExceeded,
-              table: table,
-              reason: '分组 $group 概率合计 $formatted%，超过 100%',
-              keyValues: _keyValues(effectiveKeyCols, lowered),
-              recordKey: _formatRecordKey([entryCol, groupCol], lowered),
-            );
-          }
-        },
-      );
+      final selectSql =
+          'SELECT ${selectParts.join(', ')}, '
+          'SUM(t.${_q(chanceCol)}) AS $totalAlias';
+      final whereSql = 't.$groupId > 0';
+      final groupBySql =
+          'GROUP BY t.$entry, t.$groupId '
+          'HAVING SUM(t.${_q(chanceCol)}) > '
+          '${IntegrityCheckUseCase.lootGroupChanceLimit}';
+      final orderBySql = 'ORDER BY t.$entry, t.$groupId';
+      Future<void> handleRows(List<Map<String, Object?>> rows) async {
+        _addCount(rows.length);
+        for (final row in rows) {
+          final lowered = _lowerRow(row);
+          final total = _parseNum(lowered[totalAlias.toLowerCase()]);
+          final formatted = total == null ? '?' : _formatNumber(total);
+          final group = lowered[groupCol.toLowerCase()];
+          await _addIssue(
+            rule: IntegrityRuleId.lootGroupChanceExceeded,
+            table: table,
+            reason: '分组 $group 概率合计 $formatted%，超过 100%',
+            keyValues: _keyValues(effectiveKeyCols, lowered),
+            recordKey: _formatRecordKey([entryCol, groupCol], lowered),
+          );
+        }
+      }
+
+      final cursorCols = _nonNullableCursorColumns(table, [entryCol, groupCol]);
+      if (cursorCols != null) {
+        await _forEachCursorPage(
+          selectSql,
+          'FROM $tableSql t',
+          whereSql,
+          const [],
+          groupBySql,
+          cursorCols,
+          orderBySql,
+          handleRows,
+        );
+      } else {
+        await _forEachPage(
+          '$selectSql FROM $tableSql t WHERE $whereSql $groupBySql',
+          orderBySql,
+          const [],
+          handleRows,
+        );
+      }
       _recordScanned(table);
     }
     return false;

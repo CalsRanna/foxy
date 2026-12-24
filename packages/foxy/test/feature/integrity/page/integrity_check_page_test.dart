@@ -543,6 +543,9 @@ final class _FakeQuery {
             {'s': 'world', 't': name, 'c': column},
       ];
     }
+    if (sql.contains('FROM information_schema.statistics')) {
+      return const [];
+    }
     final gate = this.gate;
     if (gate != null) await gate.future;
     if (issueRows <= 0) return const [];

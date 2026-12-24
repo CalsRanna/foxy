@@ -786,6 +786,277 @@ void main() {
       ]);
     },
   );
+
+  test(
+    'uses a composite keyset cursor for multi-page reference scans',
+    () async {
+      const batch = IntegrityCheckUseCase.scanBatchSize;
+      var pages = 0;
+      final db = _FakeDb(
+        {
+          'creature_loot_template': const [
+            'Entry',
+            'Item',
+            'Reference',
+            'Chance',
+            'GroupId',
+          ],
+          'item_template': const ['entry'],
+        },
+        uniqueKeys: const {
+          'creature_loot_template': ['Entry', 'Item'],
+        },
+        handler: (sql, params, db) {
+          if (!sql.contains('FROM `creature_loot_template` t') ||
+              !sql.contains('NOT EXISTS')) {
+            return const [];
+          }
+          pages++;
+          if (pages == 1) {
+            return [
+              for (var i = 0; i < batch; i++) {'Entry': 1, 'Item': i + 1},
+            ];
+          }
+          if (pages == 2) {
+            return [
+              {'Entry': 2, 'Item': 1},
+              {'Entry': 2, 'Item': 2},
+            ];
+          }
+          return const [];
+        },
+      );
+      final store = InMemoryIntegrityIssueStore();
+      final report = await _useCase(
+        db,
+        store: store,
+        rules: const [IntegrityRuleId.lootItemMissing],
+      ).execute();
+
+      expect(report.ruleResults.single.totalCount, batch + 2);
+      final calls = db
+          .dataCalls()
+          .where(
+            (call) =>
+                call.sql.contains('FROM `creature_loot_template` t') &&
+                call.sql.contains('NOT EXISTS'),
+          )
+          .toList();
+      expect(calls, hasLength(2));
+      expect(calls.first.sql, isNot(contains('OFFSET')));
+      expect(calls.first.sql, isNot(contains(') > (')));
+      expect(calls.last.sql, contains('(t.`Entry`, t.`Item`) > (?, ?)'));
+      expect(calls.last.sql, isNot(contains('OFFSET')));
+      expect(calls.last.params, [1, batch]);
+    },
+  );
+
+  test('uses a keyset cursor for item/DBC sync scans', () async {
+    const batch = IntegrityCheckUseCase.scanBatchSize;
+    var pages = 0;
+    final db = _FakeDb(
+      {
+        'item_template': const ['entry'],
+        'dbc_item': const ['ID'],
+      },
+      uniqueKeys: const {
+        'item_template': ['entry'],
+      },
+      handler: (sql, params, db) {
+        if (!sql.contains('FROM `item_template` t') ||
+            !sql.contains('NOT EXISTS') ||
+            !sql.contains('dbc_item')) {
+          return const [];
+        }
+        pages++;
+        if (pages == 1) {
+          return [
+            for (var i = 0; i < batch; i++) {'entry': i + 1},
+          ];
+        }
+        return const [];
+      },
+    );
+    final store = InMemoryIntegrityIssueStore();
+    final report = await _useCase(
+      db,
+      store: store,
+      rules: const [IntegrityRuleId.itemNotSyncedDbc],
+    ).execute();
+
+    expect(report.ruleResults.single.totalCount, batch);
+    final calls = db
+        .dataCalls()
+        .where(
+          (call) =>
+              call.sql.contains('FROM `item_template` t') &&
+              call.sql.contains('NOT EXISTS'),
+        )
+        .toList();
+    expect(calls, hasLength(2));
+    expect(calls.first.sql, contains('ORDER BY t.`entry`'));
+    expect(calls.first.sql, isNot(contains('OFFSET')));
+    expect(calls.last.sql, contains('t.`entry` > ?'));
+    expect(calls.last.sql, isNot(contains('OFFSET')));
+    expect(calls.last.params, [batch]);
+  });
+
+  test('keysets grouped loot scans before GROUP BY', () async {
+    const batch = IntegrityCheckUseCase.scanBatchSize;
+    var pages = 0;
+    final db = _FakeDb(
+      {
+        'creature_loot_template': const [
+          'Entry',
+          'Item',
+          'Reference',
+          'Chance',
+          'GroupId',
+        ],
+      },
+      handler: (sql, params, db) {
+        if (!sql.contains('FROM `creature_loot_template` t') ||
+            !sql.contains('HAVING SUM')) {
+          return const [];
+        }
+        pages++;
+        if (pages == 1) {
+          return [
+            for (var i = 1; i <= batch; i++)
+              {'Entry': i, 'GroupId': 1, 'Item': 1, 'total_chance': 101},
+          ];
+        }
+        if (pages == 2) {
+          return [
+            {'Entry': batch + 1, 'GroupId': 2, 'Item': 1, 'total_chance': 102},
+          ];
+        }
+        return const [];
+      },
+    );
+    final store = InMemoryIntegrityIssueStore();
+    final report = await _useCase(
+      db,
+      store: store,
+      rules: const [IntegrityRuleId.lootGroupChanceExceeded],
+    ).execute();
+
+    expect(report.ruleResults.single.totalCount, batch + 1);
+    final calls = db
+        .dataCalls()
+        .where(
+          (call) =>
+              call.sql.contains('FROM `creature_loot_template` t') &&
+              call.sql.contains('HAVING SUM'),
+        )
+        .toList();
+    expect(calls, hasLength(2));
+    final sql = calls.last.sql;
+    const predicate = '(t.`Entry`, t.`GroupId`) > (?, ?)';
+    expect(sql, contains(predicate));
+    expect(sql.indexOf(predicate), lessThan(sql.indexOf('GROUP BY')));
+    expect(sql.indexOf('GROUP BY'), lessThan(sql.indexOf('HAVING')));
+    expect(sql, isNot(contains('OFFSET')));
+    expect(calls.last.params, [batch, 1]);
+  });
+
+  test('falls back to OFFSET when a unique key column is nullable', () async {
+    final db = _FakeDb(
+      {
+        'creature_loot_template': const [
+          'Entry',
+          'Item',
+          'Reference',
+          'Chance',
+          'GroupId',
+        ],
+        'item_template': const ['entry'],
+      },
+      uniqueKeys: const {
+        'creature_loot_template': ['Entry', 'Item'],
+      },
+      nullableColumns: const {
+        'creature_loot_template': {'Item'},
+      },
+      handler: (sql, params, db) {
+        if (sql.contains('FROM `creature_loot_template` t') &&
+            sql.contains('NOT EXISTS')) {
+          return [
+            {'Entry': 1, 'Item': 2},
+          ];
+        }
+        return const [];
+      },
+    );
+    final store = InMemoryIntegrityIssueStore();
+    final report = await _useCase(
+      db,
+      store: store,
+      rules: const [IntegrityRuleId.lootItemMissing],
+    ).execute();
+
+    expect(report.ruleResults.single.totalCount, 1);
+    final call = db.dataCalls().firstWhere(
+      (call) =>
+          call.sql.contains('FROM `creature_loot_template` t') &&
+          call.sql.contains('NOT EXISTS'),
+    );
+    expect(
+      call.sql,
+      contains('LIMIT ${IntegrityCheckUseCase.scanBatchSize} OFFSET 0'),
+    );
+    expect(call.sql, isNot(contains(') > (')));
+  });
+
+  test('pages cycle scans with a composite keyset cursor', () async {
+    const batch = IntegrityCheckUseCase.cycleScanBatchSize;
+    var pages = 0;
+    final db = _FakeDb(
+      {
+        'pool_pool': const ['mother_pool', 'pool_id'],
+      },
+      uniqueKeys: const {
+        'pool_pool': ['mother_pool', 'pool_id'],
+      },
+      handler: (sql, params, db) {
+        if (!sql.contains('FROM `pool_pool` t')) return const [];
+        pages++;
+        if (pages == 1) {
+          return [
+            for (var i = 0; i < batch; i++)
+              {'mother_pool': i + 1, 'pool_id': i + 2},
+          ];
+        }
+        if (pages == 2) {
+          return [
+            {'mother_pool': 2000, 'pool_id': 2001},
+            {'mother_pool': 2001, 'pool_id': 2000},
+          ];
+        }
+        return const [];
+      },
+    );
+    final store = InMemoryIntegrityIssueStore();
+    final report = await _useCase(
+      db,
+      store: store,
+      rules: const [IntegrityRuleId.poolEventBroken],
+    ).execute();
+
+    final cycles = store
+        .issuesFor(report.scanId)
+        .where((issue) => issue.reason.contains('循环'))
+        .toList();
+    expect(cycles.map((issue) => issue.keyValues['mother_pool']), [2000, 2001]);
+    final calls = db
+        .dataCalls()
+        .where((call) => call.sql.contains('FROM `pool_pool` t'))
+        .toList();
+    expect(calls, hasLength(2));
+    expect(calls.last.sql, contains('(t.`mother_pool`, t.`pool_id`) > (?, ?)'));
+    expect(calls.last.sql, isNot(contains('OFFSET')));
+    expect(calls.last.params, [batch, batch + 1]);
+  });
 }
 
 const _schema = Database.foxySchema;
@@ -947,6 +1218,12 @@ final class _FakeDb {
   /// Bare physical table name -> columns.
   final Map<String, List<String>> tables;
 
+  /// Optional bare table name -> primary-key columns in index order.
+  final Map<String, List<String>> uniqueKeys;
+
+  /// Optional bare table name -> nullable column names.
+  final Map<String, Set<String>> nullableColumns;
+
   /// Optional handler for non-metadata queries; returns rows.
   final List<Map<String, Object?>> Function(
     String sql,
@@ -957,7 +1234,12 @@ final class _FakeDb {
 
   final calls = <_QueryCall>[];
 
-  _FakeDb(this.tables, {this.handler});
+  _FakeDb(
+    this.tables, {
+    this.uniqueKeys = const {},
+    this.nullableColumns = const {},
+    this.handler,
+  });
 
   List<_QueryCall> dataCalls() => [
     for (final call in calls)
@@ -986,6 +1268,25 @@ final class _FakeDb {
               's': name.startsWith('dbc_') ? _schema : 'world',
               't': name,
               'c': column,
+              'n': (nullableColumns[name]?.contains(column) ?? false)
+                  ? 'YES'
+                  : 'NO',
+            },
+      ];
+    }
+    if (sql.contains('FROM information_schema.statistics')) {
+      final names = params.skip(1).cast<String>();
+      return [
+        for (final name in names)
+          for (final (index, column)
+              in (uniqueKeys[name] ?? const <String>[]).indexed)
+            {
+              's': name.startsWith('dbc_') ? _schema : 'world',
+              't': name,
+              'i': 'PRIMARY',
+              'c': column,
+              'o': index + 1,
+              'p': null,
             },
       ];
     }
