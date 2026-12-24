@@ -31,7 +31,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
   late final searchController = registerController(StringFieldController());
 
   IntegrityCancelToken? _cancelToken;
-  var _disposed = false;
+  IntegrityReport? _pendingReport;
   var _initialLoadAttempted = false;
   var _pageRequestId = 0;
 
@@ -62,7 +62,7 @@ class IntegrityCheckViewModel with FieldControllerMixin {
   }
 
   void dispose() {
-    _disposed = true;
+    _invalidatePage();
     _cancelToken?.cancel();
     _cancelToken = null;
     disposeControllers();
@@ -70,75 +70,24 @@ class IntegrityCheckViewModel with FieldControllerMixin {
 
   /// Queries the active page from the database for the current [report] and
   /// filters. Out-of-order responses are discarded.
-  Future<void> loadCurrentPage() async {
-    refreshError.value = null;
-    final scanId = report.value?.scanId ?? '';
-    if (scanId.isEmpty) {
-      pagedIssues.value = const [];
-      filteredCount.value = 0;
-      loadingPage.value = false;
-      return;
-    }
-    final requestId = ++_pageRequestId;
-    loadingPage.value = true;
-    try {
-      final result = await _useCase.queryPage(
-        scanId: scanId,
-        query: query.value,
-        page: page.value,
-        pageSize: pageSize,
-      );
-      if (_disposed || requestId != _pageRequestId) return;
-      pagedIssues.value = result.items;
-      filteredCount.value = result.totalCount;
-      page.value = result.page;
-      loadingPage.value = false;
-      queryVersion.value++;
-    } catch (error) {
-      if (_disposed || requestId != _pageRequestId) return;
-      loadingPage.value = false;
-      refreshError.value = '查询失败：${FoxyExceptions.message(error)}';
-      LoggerUtil.instance.w('Failed to load integrity issue page: $error');
-    }
-  }
+  Future<void> loadCurrentPage() => _loadPage();
 
   /// Loads the latest persisted scan report and its first page once on initial
   /// page entry. Failures (e.g. disconnected database) are ignored quietly so
   /// the page remains in its idle state until the user starts a scan.
   Future<void> loadLatest() async {
-    if (_disposed ||
+    if (isDisposed ||
         _initialLoadAttempted ||
         isScanning ||
         report.value != null) {
       return;
     }
     _initialLoadAttempted = true;
-    final requestId = ++_pageRequestId;
-    try {
-      final latest = await _useCase.loadLatestReport();
-      if (_disposed || requestId != _pageRequestId || isScanning) return;
-      if (latest == null) return;
-      final firstPage = await _useCase.queryPage(
-        scanId: latest.scanId,
-        page: 1,
-        pageSize: pageSize,
-      );
-      if (_disposed || requestId != _pageRequestId || isScanning) return;
-      query.value = '';
-      page.value = firstPage.page;
-      searchController.init('');
-      report.value = latest;
-      pagedIssues.value = firstPage.items;
-      filteredCount.value = firstPage.totalCount;
-      loadingPage.value = false;
-      state.value = IntegrityScanState.done;
-      queryVersion.value++;
-    } catch (error) {
-      LoggerUtil.instance.w('Failed to load latest integrity report: $error');
-    }
+    await _loadPage(initial: true);
   }
 
   void reset() {
+    if (isDisposed || isScanning) return;
     searchController.init('');
     query.value = '';
     page.value = 1;
@@ -146,12 +95,14 @@ class IntegrityCheckViewModel with FieldControllerMixin {
   }
 
   void search() {
+    if (isDisposed || isScanning) return;
     query.value = searchController.collect();
     page.value = 1;
     unawaited(loadCurrentPage());
   }
 
   void setPage(int value) {
+    if (isDisposed || isScanning) return;
     final clamped = value.clamp(1, totalPages.value);
     if (page.value == clamped) return;
     page.value = clamped;
@@ -161,8 +112,9 @@ class IntegrityCheckViewModel with FieldControllerMixin {
   /// Starts a full scan; returns the new report on completion, or `null` when
   /// the scan was cancelled, failed, or already running.
   Future<IntegrityReport?> startScan() async {
-    if (state.value == IntegrityScanState.scanning) return null;
+    if (isDisposed || isScanning) return null;
     _initialLoadAttempted = true;
+    _invalidatePage();
     final token = IntegrityCancelToken();
     _cancelToken = token;
     cancelling.value = false;
@@ -173,34 +125,29 @@ class IntegrityCheckViewModel with FieldControllerMixin {
       final result = await _useCase.execute(
         cancelToken: token,
         onProgress: (value) {
-          if (_disposed || !identical(_cancelToken, token)) return;
+          if (isDisposed || !identical(_cancelToken, token)) return;
           progress.value = value;
         },
       );
-      if (_disposed || !identical(_cancelToken, token)) return null;
+      if (isDisposed || !identical(_cancelToken, token)) return null;
       if (result.cancelled) return null;
-      final requestId = ++_pageRequestId;
       final firstPage = await _useCase.queryPage(
         scanId: result.scanId,
         page: 1,
         pageSize: pageSize,
       );
-      if (_disposed || requestId != _pageRequestId) return null;
+      if (isDisposed || !identical(_cancelToken, token)) return null;
       query.value = '';
-      page.value = firstPage.page;
       searchController.init('');
-      report.value = result;
-      pagedIssues.value = firstPage.items;
-      filteredCount.value = firstPage.totalCount;
-      loadingPage.value = false;
-      queryVersion.value++;
+      refreshError.value = null;
+      _applyPage(result, firstPage);
       return result;
     } catch (error) {
-      if (_disposed || !identical(_cancelToken, token)) return null;
+      if (isDisposed || !identical(_cancelToken, token)) return null;
       errorMessage.value = FoxyExceptions.message(error);
       return null;
     } finally {
-      if (!_disposed && identical(_cancelToken, token)) {
+      if (!isDisposed && identical(_cancelToken, token)) {
         _cancelToken = null;
         cancelling.value = false;
         progress.value = null;
@@ -208,6 +155,55 @@ class IntegrityCheckViewModel with FieldControllerMixin {
             ? IntegrityScanState.idle
             : IntegrityScanState.done;
       }
+    }
+  }
+
+  void _applyPage(IntegrityReport snapshot, IntegrityIssuePage result) {
+    report.value = snapshot;
+    pagedIssues.value = result.items;
+    filteredCount.value = result.totalCount;
+    page.value = result.page;
+    queryVersion.value++;
+  }
+
+  void _invalidatePage() {
+    _pageRequestId++;
+    _pendingReport = null;
+    loadingPage.value = false;
+  }
+
+  Future<void> _loadPage({bool initial = false}) async {
+    if (isDisposed || isScanning) return;
+    // Before metadata arrives the initial read will use the latest filter.
+    // After that, a new filter can supersede the first page immediately.
+    final current = report.value ?? _pendingReport;
+    if (!initial && current == null) return;
+    final requestId = ++_pageRequestId;
+    loadingPage.value = true;
+    refreshError.value = null;
+    try {
+      final snapshot = current ?? await _useCase.loadLatestReport();
+      if (requestId != _pageRequestId || snapshot == null) return;
+      // Retain metadata for retries until a page succeeds or a scan takes over.
+      if (initial) _pendingReport = snapshot;
+      final result = await _useCase.queryPage(
+        scanId: snapshot.scanId,
+        query: query.value,
+        page: page.value,
+        pageSize: pageSize,
+      );
+      if (requestId != _pageRequestId) return;
+      _pendingReport = null;
+      _applyPage(snapshot, result);
+      state.value = IntegrityScanState.done;
+    } catch (error) {
+      if (requestId != _pageRequestId) return;
+      if (!initial) {
+        refreshError.value = '查询失败：${FoxyExceptions.message(error)}';
+      }
+      LoggerUtil.instance.w('Failed to load integrity issue page: $error');
+    } finally {
+      if (requestId == _pageRequestId) loadingPage.value = false;
     }
   }
 }

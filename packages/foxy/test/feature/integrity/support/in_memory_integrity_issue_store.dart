@@ -19,6 +19,8 @@ final class InMemoryIntegrityIssueStore implements IntegrityIssueStore {
       >[];
 
   String? latestScanId;
+  Future<void>? reportGate;
+  Future<void>? pageGate;
   Object? queryError;
 
   @override
@@ -48,8 +50,9 @@ final class InMemoryIntegrityIssueStore implements IntegrityIssueStore {
   @override
   Future<IntegrityReport?> loadLatestReport() async {
     final id = latestScanId;
-    if (id == null) return null;
-    return reportsByScan[id];
+    final report = reportsByScan[id];
+    if (reportGate != null) await reportGate;
+    return report;
   }
 
   @override
@@ -77,6 +80,7 @@ final class InMemoryIntegrityIssueStore implements IntegrityIssueStore {
       page: page,
       pageSize: effectivePageSize,
     ));
+    if (pageGate != null) await pageGate;
     final all = issuesByScan[scanId] ?? const <IntegrityIssue>[];
     final text = query.trim().toLowerCase();
     final matched = [
