@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/creature/entity/brief_waypoint_data_entity.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_display_info_entity.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_entity.dart';
@@ -192,23 +193,35 @@ class CreatureEntityPickerDelegates {
           ),
           FoxyEntityPickerColumn(
             header: '技能0',
-            cell: (BriefCreatureSpellDataEntity t) =>
-                FoxyIconText(iconPath: t.textureFilename1, name: t.spellName1),
+            cell: (BriefCreatureSpellDataEntity t) => _buildSpellSlot(
+              spellId: t.spells0,
+              spellName: t.spellName1,
+              textureFilename: t.textureFilename1,
+            ),
           ),
           FoxyEntityPickerColumn(
             header: '技能1',
-            cell: (BriefCreatureSpellDataEntity t) =>
-                FoxyIconText(iconPath: t.textureFilename2, name: t.spellName2),
+            cell: (BriefCreatureSpellDataEntity t) => _buildSpellSlot(
+              spellId: t.spells1,
+              spellName: t.spellName2,
+              textureFilename: t.textureFilename2,
+            ),
           ),
           FoxyEntityPickerColumn(
             header: '技能2',
-            cell: (BriefCreatureSpellDataEntity t) =>
-                FoxyIconText(iconPath: t.textureFilename3, name: t.spellName3),
+            cell: (BriefCreatureSpellDataEntity t) => _buildSpellSlot(
+              spellId: t.spells2,
+              spellName: t.spellName3,
+              textureFilename: t.textureFilename3,
+            ),
           ),
           FoxyEntityPickerColumn(
             header: '技能3',
-            cell: (BriefCreatureSpellDataEntity t) =>
-                FoxyIconText(iconPath: t.textureFilename4, name: t.spellName4),
+            cell: (BriefCreatureSpellDataEntity t) => _buildSpellSlot(
+              spellId: t.spells3,
+              spellName: t.spellName4,
+              textureFilename: t.textureFilename4,
+            ),
           ),
         ],
         idOf: (BriefCreatureSpellDataEntity t) => t.id,
@@ -337,6 +350,25 @@ class CreatureEntityPickerDelegates {
   );
 
   CreatureEntityPickerDelegates._();
+
+  static Widget _buildSpellSlot({
+    required int spellId,
+    required String spellName,
+    required String textureFilename,
+  }) {
+    final name = spellName.trim();
+    final iconPath = textureFilename.trim();
+    if (spellId == 0 && name.isEmpty && iconPath.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final displayName = name.isNotEmpty
+        ? name
+        : (spellId != 0 ? '#$spellId' : '');
+    if (iconPath.isEmpty && name.isEmpty) {
+      return Text(displayName);
+    }
+    return FoxyIconText(iconPath: iconPath, name: displayName);
+  }
 
   static FoxyEntityPickerDelegate<BriefCreatureEntity> _spawnPicker({
     required bool leadersOnly,

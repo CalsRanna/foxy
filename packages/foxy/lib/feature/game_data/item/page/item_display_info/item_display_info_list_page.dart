@@ -87,10 +87,11 @@ class _ItemDisplayInfoListPageState extends State<ItemDisplayInfoListPage>
           ),
           FoxyTableColumn.flex(
             label: '物品图标',
-            cell: (_, item) => FoxyIconText(
-              iconPath: item.inventoryIcon0,
-              name: item.inventoryIcon0,
-            ),
+            cell: (_, item) {
+              final icon = item.inventoryIcon0.trim();
+              if (icon.isEmpty) return const SizedBox.shrink();
+              return FoxyIconText(iconPath: icon, name: icon);
+            },
           ),
           FoxyTableColumn.flex(
             label: '模型名称',
