@@ -117,8 +117,16 @@ final class WhereUsedReport {
     this.cancelled = false,
   });
 
+  /// Number of source tables with confirmed hits, excluding failed queries.
+  int get hitTableCount => _hitGroups.length;
+
+  /// Total matching rows across successful tables, including unpreviewed rows.
   int get totalHitCount =>
-      groups.fold(0, (sum, group) => sum + group.totalCount);
+      _hitGroups.fold(0, (sum, group) => sum + group.totalCount);
+
+  Iterable<WhereUsedGroupResult> get _hitGroups => groups.where(
+    (group) => group.errorMessage == null && group.totalCount > 0,
+  );
 }
 
 /// Optional `foxy.dbc_*` source table skipped because it has not been imported.
