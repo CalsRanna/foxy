@@ -69,6 +69,30 @@ void main() {
     expect(find.widgetWithText(ShadButton, '取消下载'), findsOneWidget);
   });
 
+  testWidgets('Nightly updates display the date and short SHA label', (
+    tester,
+  ) async {
+    final vm = UpdateViewModel();
+    vm.currentVersion.value = '1.0.0+628';
+    vm.availableUpdate.value = UpdateManifestInfo(
+      channel: ReleaseChannel.nightly.name,
+      isPrerelease: true,
+      version: '1.5.1',
+      buildNumber: '42',
+      label: '20261224 · f8ec600',
+      zipUrl: Uri.parse('https://example.com/foxy.zip'),
+      sizeBytes: 42,
+      sha256: 'a',
+      notes: '- feat: 新功能',
+    );
+
+    await tester.pumpWidget(wrap(UpdateDialog(vm: vm)));
+    await tester.pump();
+
+    expect(find.textContaining('Nightly 20261224 · f8ec600'), findsOneWidget);
+    expect(find.textContaining('1.5.1'), findsNothing);
+  });
+
   testWidgets(
     'Release notes render Markdown and show fallback text when empty',
     (tester) async {

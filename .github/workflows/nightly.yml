@@ -51,15 +51,7 @@ jobs:
             gh api "repos/$env:GITHUB_REPOSITORY/releases/latest" --jq .tag_name
           }
           $changes = git log --format='- %s (%h)' "$base..HEAD"
-          @(
-            "## Foxy Nightly · $date · $short (#$env:GITHUB_RUN_NUMBER)"
-            ''
-            '每日测试版。Nightly 使用独立的 `foxy_nightly` 库，首次使用需重新导入 DBC。两个渠道仍共享所连接的世界库，切回正式版不会撤销编辑。请先备份数据，建议使用测试实例。'
-            ''
-            "[下载本次 Windows 构建](https://github.com/$env:GITHUB_REPOSITORY/releases/download/nightly/$zip)"
-            ''
-            $changes
-          ) | Set-Content packages/foxy/release_notes.md -Encoding utf8
+          $changes | Set-Content packages/foxy/release_notes.md -Encoding utf8
           "zip=$zip" >> $env:GITHUB_OUTPUT
           "label=$date · $short" >> $env:GITHUB_OUTPUT
           "previous=$previous" >> $env:GITHUB_OUTPUT
@@ -73,12 +65,14 @@ jobs:
       - name: Generate nightly manifest
         if: steps.prepare.outputs.zip != ''
         working-directory: packages/foxy
+        env:
+          NIGHTLY_LABEL: ${{ steps.prepare.outputs.label }}
         shell: pwsh
         run: >-
           dart run tool/release/make_update_manifest.dart
           --zip ${{ steps.prepare.outputs.zip }} --tag nightly
-          --build-number $env:GITHUB_RUN_NUMBER --notes-file release_notes.md
-          --out nightly.yaml
+          --build-number $env:GITHUB_RUN_NUMBER --label "$env:NIGHTLY_LABEL"
+          --notes-file release_notes.md --out nightly.yaml
 
       - name: Publish rolling prerelease
         if: steps.prepare.outputs.zip != ''

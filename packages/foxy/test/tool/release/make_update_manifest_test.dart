@@ -26,6 +26,8 @@ void main() {
         zip.path,
         '--build-number',
         '42',
+        '--label',
+        '20261224 · f8ec600',
         '--notes-file',
         notes.path,
         '--out',
@@ -39,6 +41,8 @@ void main() {
       expect(update.channel, 'nightly');
       expect(update.isPrerelease, isTrue);
       expect(update.buildNumber, '42');
+      expect(update.label, '20261224 · f8ec600');
+      expect(update.displayVersion, 'Nightly 20261224 · f8ec600');
       expect(
         update.zipUrl.toString(),
         'https://github.com/CalsRanna/foxy/releases/download/nightly/$name',

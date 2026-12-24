@@ -56,6 +56,9 @@ class UpdateManifestInfo {
   /// Pubspec build number for stable, workflow run number for nightly.
   final String buildNumber;
 
+  /// Nightly display label (`<date> · <short sha>`); empty for stable.
+  final String label;
+
   /// Older manifests omit the channel. Beta tags are not nightly builds.
   final String channel;
 
@@ -76,6 +79,7 @@ class UpdateManifestInfo {
   const UpdateManifestInfo({
     required this.version,
     required this.buildNumber,
+    this.label = '',
     required this.zipUrl,
     required this.sizeBytes,
     required this.sha256,
@@ -92,6 +96,7 @@ class UpdateManifestInfo {
   factory UpdateManifestInfo.fromMap(Map<dynamic, dynamic> map) {
     final version = map['version'];
     final buildNumber = map['buildNumber'];
+    final label = map['label'] ?? '';
     final zipUrl = map['zipUrl'];
     final sizeBytes = map['sizeBytes'];
     final sha256 = map['sha256'];
@@ -100,6 +105,7 @@ class UpdateManifestInfo {
     final isPrerelease = map['isPrerelease'];
     if (version is! String ||
         buildNumber is! String ||
+        label is! String ||
         zipUrl is! String ||
         sizeBytes is! int ||
         sha256 is! String ||
@@ -111,6 +117,7 @@ class UpdateManifestInfo {
     return UpdateManifestInfo(
       version: version,
       buildNumber: buildNumber,
+      label: label,
       channel: channel,
       isPrerelease: isPrerelease == true,
       zipUrl: Uri.parse(zipUrl),
@@ -120,8 +127,9 @@ class UpdateManifestInfo {
     );
   }
 
-  String get displayVersion =>
-      channel == 'nightly' ? 'Nightly #$buildNumber' : version;
+  String get displayVersion => channel == 'nightly'
+      ? 'Nightly ${label.isNotEmpty ? label : '#$buildNumber'}'
+      : version;
 }
 
 class UpdateService {

@@ -157,6 +157,9 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
           final switching = update.channel != ReleaseChannel.installed.name;
           final nightly = update.channel == ReleaseChannel.nightly.name;
           final target = nightly ? 'Nightly' : '稳定版';
+          final versionText = nightly
+              ? update.displayVersion
+              : '${update.version}（${update.buildNumber}）';
           final notice = nightly
               ? '重启后使用 foxy_nightly 库，首次使用需重新导入 DBC。'
               : '重启后使用 foxy 库，部分测试功能可能不可用。';
@@ -164,11 +167,12 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
             size: DialogSize.large,
             title: switching ? '切换至 $target' : '发现新版本 ${update.displayVersion}',
             description: switching
-                ? '当前版本 ${_currentVersion.value ?? '未知'} → $target ${update.version}（${update.buildNumber}）\n'
+                ? '当前版本 ${_currentVersion.value ?? '未知'} → '
+                      '${nightly ? versionText : '$target $versionText'}\n'
                       '$notice'
                       '对共享世界库的改动会保留。'
                 : '当前版本 ${_currentVersion.value ?? '未知'} → '
-                      '新版本 ${update.version}（${update.buildNumber}）',
+                      '新版本 $versionText',
             scrollable: false,
             actions: [
               ShadButton.outline(

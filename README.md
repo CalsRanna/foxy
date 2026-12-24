@@ -239,7 +239,7 @@ Windows 版可在「设置 → 关于 Foxy → 更新渠道」选择稳定版或
 
 [`nightly.yml`](.github/workflows/nightly.yml) 计划于北京时间每天 03:17 运行，也可在 GitHub Actions 的 **Nightly Windows → Run workflow** 选择 `main` 手动触发。只构建当前 `main` 上通过推送 CI 且尚未发布为 Nightly 的最新提交。首次发布从最近稳定版起收集提交说明，后续从上一次 Nightly 起收集，无需修改版本文件或更新日志。
 
-工作流更新固定的 `nightly` 预发布，保留最近三个 Windows ZIP 供手动回退。下载页的「下载本次 Windows 构建」指向最新 ZIP。选择 Nightly 后从 `releases/download/nightly/nightly.yaml` 检查更新，同渠道按工作流运行编号比较新旧。反馈问题时请附上「关于 Foxy」中的日期、短提交 SHA 和构建号。
+工作流更新固定的 `nightly` 预发布，保留最近三个 Windows ZIP 供手动回退，更新日志仅包含本次提交列表。选择 Nightly 后从 `releases/download/nightly/nightly.yaml` 检查更新，同渠道按工作流运行编号比较新旧。反馈问题时请附上「关于 Foxy」中的日期、短提交 SHA 和构建号。
 
 ## 文档
 

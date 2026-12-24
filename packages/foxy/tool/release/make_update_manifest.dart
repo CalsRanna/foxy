@@ -11,8 +11,9 @@
 ///   [--existing latest.yaml]
 /// ```
 ///
-/// For `--tag nightly`, pass `--build-number` and `--notes-file` from
-/// the workflow instead of reading the build and notes from the repository.
+/// For `--tag nightly`, pass `--build-number`, `--label` and `--notes-file`
+/// from the workflow instead of reading the build and notes from the
+/// repository.
 ///
 /// Stable release data sources:
 /// - version: `pubspec.yaml`'s `version` field (must match the `--tag`
@@ -30,6 +31,7 @@
 /// releases:
 ///   - version: "1.1.0"
 ///     buildNumber: "630"
+///     label: "20261224 · f8ec600"   # nightly only
 ///     isPrerelease: false
 ///     zipUrl: https://github.com/CalsRanna/foxy/releases/download/v1.1.0/foxy-1.1.0.zip
 ///     sizeBytes: 23760804
@@ -74,7 +76,8 @@ abstract final class MakeUpdateManifest {
         'Usage: dart run tool/release/make_update_manifest.dart '
         '--zip <zip> --out <manifest.yaml> '
         '(--tag <vX.Y.Z> [--notes-out <notes.md>] [--existing <latest.yaml>] '
-        'or --tag nightly --build-number <number> --notes-file <notes.md>)',
+        'or --tag nightly --build-number <number> --label <label> '
+        '--notes-file <notes.md>)',
       );
       exit(2);
     }
@@ -93,19 +96,28 @@ abstract final class MakeUpdateManifest {
 
     // 2. Read the build number and notes for this channel.
     final String buildNumber;
+    final String label;
     final String notes;
     if (nightly) {
       final build = int.tryParse(options['--build-number'] ?? '');
+      final nightlyLabel = options['--label'];
       final notesPath = options['--notes-file'];
-      if (build == null || build < 1 || notesPath == null) {
+      if (build == null ||
+          build < 1 ||
+          nightlyLabel == null ||
+          nightlyLabel.isEmpty ||
+          notesPath == null) {
         throw ArgumentError(
-          'Nightly requires a positive --build-number and --notes-file.',
+          'Nightly requires a positive --build-number, --label and '
+          '--notes-file.',
         );
       }
       buildNumber = build.toString();
+      label = nightlyLabel;
       notes = (await File(notesPath).readAsString()).trim();
     } else {
       buildNumber = _readPubspecBuildNumber();
+      label = '';
       notes = _readChangelogSection(tag);
     }
 
@@ -126,6 +138,7 @@ abstract final class MakeUpdateManifest {
       'version': version,
       'buildNumber': buildNumber,
       if (nightly) 'channel': 'nightly',
+      if (nightly) 'label': label,
       'isPrerelease': isPrerelease,
       'zipUrl':
           'https://github.com/$_repo/releases/download/$tag/${p.basename(zipPath)}',
@@ -174,6 +187,7 @@ abstract final class MakeUpdateManifest {
       buffer.writeln('    buildNumber: "${release['buildNumber']}"');
       if (release['channel'] == 'nightly') {
         buffer.writeln('    channel: nightly');
+        buffer.writeln('    label: "${release['label']}"');
       }
       buffer.writeln('    isPrerelease: ${release['isPrerelease']}');
       buffer.writeln('    zipUrl: ${release['zipUrl']}');
