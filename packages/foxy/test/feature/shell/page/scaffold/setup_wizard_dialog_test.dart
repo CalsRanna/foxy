@@ -183,7 +183,7 @@ void main() {
   }
 
   testWidgets(
-    'Step three offers only entry to the app and runs both tasks in one progress dialog',
+    'Step three offers going back or entering the app and runs both tasks in one progress dialog',
     (tester) async {
       dbcSync.tablesReady = false;
       final finishImport = Completer<void>();
@@ -198,8 +198,10 @@ void main() {
           of: find.byType(SetupWizardDialog),
           matching: find.byType(ShadButton),
         ),
-        findsOneWidget,
+        findsNWidgets(2),
       );
+      expect(find.widgetWithText(ShadButton, '上一步'), findsOneWidget);
+      expect(find.widgetWithText(ShadButton, '进入应用'), findsOneWidget);
       expect(dbcSync.tableChecks, 0);
       expect(iconVm.status.value, WorkflowStatus.idle);
 
@@ -319,6 +321,69 @@ void main() {
     expect(iconVm.result.value?.extracted, 2);
     expect(launcher, findsOneWidget);
   });
+
+  testWidgets(
+    'Step three can navigate back to previous steps while preserving entered paths',
+    (tester) async {
+      await openWizard(tester);
+      await saveDirectory(tester, clientRoot);
+      await saveDirectory(tester, serverRoot);
+
+      expect(find.text('第 3 步：完成设置'), findsOneWidget);
+      await tester.tap(find.widgetWithText(ShadButton, '上一步'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('第 2 步：设置服务端目录'), findsOneWidget);
+      expect(
+        tester.widget<ShadInput>(find.byType(ShadInput)).controller?.text,
+        serverRoot.path,
+      );
+
+      await tester.tap(find.widgetWithText(ShadButton, '上一步'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('第 1 步：设置客户端目录'), findsOneWidget);
+      expect(
+        tester.widget<ShadInput>(find.byType(ShadInput)).controller?.text,
+        clientRoot.path,
+      );
+
+      // Re-advancing without editing keeps both values and does not run tasks.
+      await tester.runAsync(() async {
+        await tester.tap(find.widgetWithText(ShadButton, '下一步'));
+        final deadline = DateTime.now().add(const Duration(seconds: 5));
+        while (find.text('第 2 步：设置服务端目录').evaluate().isEmpty) {
+          if (DateTime.now().isAfter(deadline)) {
+            fail('Timed out advancing to step 2');
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 50));
+          await tester.pump();
+        }
+      });
+      await tester.pumpAndSettle();
+      expect(find.text('第 2 步：设置服务端目录'), findsOneWidget);
+      expect(
+        tester.widget<ShadInput>(find.byType(ShadInput)).controller?.text,
+        serverRoot.path,
+      );
+      await tester.runAsync(() async {
+        await tester.tap(find.widgetWithText(ShadButton, '下一步'));
+        final deadline = DateTime.now().add(const Duration(seconds: 5));
+        while (find.text('第 3 步：完成设置').evaluate().isEmpty) {
+          if (DateTime.now().isAfter(deadline)) {
+            fail('Timed out advancing to step 3');
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 50));
+          await tester.pump();
+        }
+      });
+      await tester.pumpAndSettle();
+      expect(find.text('第 3 步：完成设置'), findsOneWidget);
+      expect(dbcSync.tableChecks, 0);
+      expect(dbcSync.importedDirectories, isEmpty);
+      expect(iconVm.status.value, WorkflowStatus.idle);
+    },
+  );
 
   testWidgets(
     'Icon extraction is attempted after import failure and acknowledging the error allows entry',
