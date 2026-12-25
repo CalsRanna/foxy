@@ -27,7 +27,6 @@ class _MorePageState extends State<MorePage> {
   final viewModel = GetIt.instance.get<MoreReadViewModel>();
   final featureState = GetIt.instance.get<FeatureStateViewModel>();
   final routerFacade = GetIt.instance.get<RouterFacade>();
-  void Function()? _featureSubscription;
 
   @override
   Widget build(BuildContext context) {
@@ -49,19 +48,8 @@ class _MorePageState extends State<MorePage> {
 
   @override
   void dispose() {
-    _featureSubscription?.call();
     viewModel.dispose();
     super.dispose();
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    viewModel.setFeatures(featureState.allFeatures.value);
-    viewModel.initSignals();
-    _featureSubscription = featureState.allFeatures.subscribe(
-      viewModel.setFeatures,
-    );
   }
 
   Widget _buildCategoryFilter() {
@@ -165,6 +153,7 @@ class _MorePageState extends State<MorePage> {
     var searchInput = FoxyStringInput(
       controller: viewModel.searchController,
       placeholder: '搜索模块名称或说明',
+      onChanged: (_) => viewModel.search(),
       onSubmitted: (_) => viewModel.search(),
     );
     var searchButton = ShadButton(

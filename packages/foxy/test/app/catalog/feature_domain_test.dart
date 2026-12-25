@@ -8,6 +8,7 @@ import 'package:foxy/feature/game_data/quest/model/entity_quest_relation.dart';
 import 'package:foxy/feature/game_data/world/page/area_table/area_table_detail_page.dart';
 import 'package:foxy/feature/game_data/world/page/dbc_faction/dbc_faction_detail_page.dart';
 import 'package:foxy/feature/shell/view_model/more_read_view_model.dart';
+import 'package:signals/signals.dart';
 
 void main() {
   final timestamp = DateTime(2026);
@@ -38,10 +39,8 @@ void main() {
 
   test(
     'MoreReadViewModel filters by category and FeatureDomain groups modules',
-    () async {
-      final viewModel = MoreReadViewModel();
-      addTearDown(viewModel.dispose);
-      viewModel.setFeatures([
+    () {
+      final features = signal([
         FeatureEntity(
           id: 1,
           name: '生物',
@@ -73,7 +72,8 @@ void main() {
           updatedAt: timestamp,
         ),
       ]);
-      await viewModel.initSignals();
+      final viewModel = MoreReadViewModel(features);
+      addTearDown(viewModel.dispose);
 
       final initialGroups = FeatureDomain.groupFeatures(
         viewModel.filteredModules.value,
@@ -85,7 +85,6 @@ void main() {
       expect(initialGroups.first.features, hasLength(2));
 
       viewModel.setCategory('dbc');
-      await viewModel.refresh();
       expect(
         FeatureDomain.groupFeatures(viewModel.filteredModules.value)
             .map((g) => g.domain),
@@ -93,7 +92,6 @@ void main() {
       );
 
       viewModel.reset();
-      await viewModel.refresh();
       expect(viewModel.selectedCategory.value, isNull);
       expect(viewModel.filteredModules.value, hasLength(3));
     },

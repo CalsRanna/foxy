@@ -187,6 +187,8 @@ abstract final class FeatureDi {
     );
     getIt.registerFactory(() => BootstrapWorkflowViewModel());
     getIt.registerFactory(() => DashboardReadViewModel());
-    getIt.registerFactory(() => MoreReadViewModel());
+    getIt.registerFactory(
+      () => MoreReadViewModel(getIt.get<FeatureStateViewModel>().allFeatures),
+    );
   }
 }
