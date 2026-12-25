@@ -121,4 +121,66 @@ void main() {
       expect(find.text('菜单项 B'), findsNothing);
     },
   );
+
+  testWidgets(
+    'FoxyContextMenu.showRecordActions disables Edit, Copy, and Delete while busy',
+    (tester) async {
+      var edited = 0;
+      var copied = 0;
+      var deleted = 0;
+      var busy = true;
+
+      await tester.pumpWidget(
+        ShadApp(
+          theme: FoxyTheme.light(),
+          materialThemeBuilder: FoxyTheme.materialTheme,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) {
+                return Center(
+                  child: ShadButton(
+                    onPressed: () => FoxyContextMenu.showRecordActions(
+                      context: context,
+                      position: const Offset(100, 100),
+                      busy: busy,
+                      onEdit: () => edited++,
+                      onCopy: () => copied++,
+                      onDelete: () => deleted++,
+                    ),
+                    child: const Text('打开菜单'),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('打开菜单'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('编辑'), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('复制'), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('删除'), warnIfMissed: false);
+      await tester.pumpAndSettle();
+
+      expect(edited, 0);
+      expect(copied, 0);
+      expect(deleted, 0);
+
+      FoxyContextMenu.dismiss();
+      await tester.pumpAndSettle();
+
+      // Reopen with busy=false and confirm Edit fires normally.
+      busy = false;
+      await tester.tap(find.text('打开菜单'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('编辑'));
+      await tester.pumpAndSettle();
+      expect(edited, 1);
+    },
+  );
 }

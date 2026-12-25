@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -126,5 +127,54 @@ void main() {
     } finally {
       handle.dispose();
     }
+  });
+
+  testWidgets(
+    'FoxyDialog.progressPanel falls back to indeterminate spinner on NaN and non-finite ratios',
+    (tester) async {
+      for (final ratio in [
+        double.nan,
+        double.infinity,
+        double.negativeInfinity,
+      ]) {
+        await tester.pumpWidget(
+          wrap(
+            (context) => FoxyDialog.progressPanel(
+              context,
+              ratio: ratio,
+              label: '',
+              detail: '计算进度中',
+            ),
+          ),
+        );
+        await tester.pump();
+
+        expect(tester.takeException(), isNull);
+        expect(find.byType(FoxyLoadingIndicator), findsOneWidget);
+        expect(find.byType(LinearProgressIndicator), findsNothing);
+        expect(find.text('正在准备'), findsOneWidget);
+        expect(find.textContaining('NaN'), findsNothing);
+      }
+    },
+  );
+
+  testWidgets('FoxyDialog.progressPanel clamps finite ratios to [0, 1]', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      wrap(
+        (context) => FoxyDialog.progressPanel(
+          context,
+          ratio: 1.5,
+          label: '正在导出',
+          detail: '已完成',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    expect(find.text('100%'), findsOneWidget);
   });
 }
