@@ -273,17 +273,17 @@ class SpellEntityPickerDelegates {
             text: (BriefSpellCastTimeEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '基础时间',
+            header: '基础时间(ms)',
             width: 120,
             text: (BriefSpellCastTimeEntity t) => t.base.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '每级变化',
+            header: '每级变化(ms)',
             width: 120,
             text: (BriefSpellCastTimeEntity t) => t.perLevel.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '最短时间',
+            header: '最短时间(ms)',
             text: (BriefSpellCastTimeEntity t) => t.minimum.toString(),
           ),
         ],
@@ -311,17 +311,17 @@ class SpellEntityPickerDelegates {
             text: (BriefSpellDurationEntity t) => t.id.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '持续时间',
+            header: '持续时间(ms)',
             width: 120,
             text: (BriefSpellDurationEntity t) => t.duration.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '每级增加值',
+            header: '每级增加(ms)',
             width: 120,
             text: (BriefSpellDurationEntity t) => t.durationPerLevel.toString(),
           ),
           FoxyEntityPickerColumn(
-            header: '最大持续时间',
+            header: '最大持续时间(ms)',
             text: (BriefSpellDurationEntity t) => t.maxDuration.toString(),
           ),
         ],
@@ -340,7 +340,7 @@ class SpellEntityPickerDelegates {
   late final _spellFocusObject =
       FoxyEntityPickerDelegate<BriefSpellFocusObjectEntity>(
         title: '法术焦点对象',
-        errorLabel: '搜索 SpellFocusObject.dbc 失败',
+        errorLabel: '搜索法术焦点对象失败',
         filters: const [
           FoxyEntityPickerFilter.integer('焦点 ID'),
           FoxyEntityPickerFilter('名称'),
@@ -450,7 +450,7 @@ class SpellEntityPickerDelegates {
   late final _spellItemEnchantmentCondition =
       FoxyEntityPickerDelegate<BriefSpellItemEnchantmentConditionEntity>(
         title: '附魔条件',
-        errorLabel: '搜索 SpellItemEnchantmentCondition.dbc 失败',
+        errorLabel: '搜索附魔条件失败',
         filters: const [FoxyEntityPickerFilter.integer('ID')],
         columns: [
           FoxyEntityPickerColumn(
@@ -518,7 +518,7 @@ class SpellEntityPickerDelegates {
 
   late final _talent = FoxyEntityPickerDelegate<BriefTalentEntity>(
     title: '天赋',
-    errorLabel: '搜索 Talent.dbc 天赋失败',
+    errorLabel: '搜索天赋失败',
     filters: const [
       FoxyEntityPickerFilter.integer('天赋 ID'),
       FoxyEntityPickerFilter('法术 ID 或名称'),
@@ -561,7 +561,7 @@ class SpellEntityPickerDelegates {
 
   late final _talentTab = FoxyEntityPickerDelegate<BriefTalentTabEntity>(
     title: '天赋页',
-    errorLabel: '搜索 TalentTab.dbc 天赋页失败',
+    errorLabel: '搜索天赋页失败',
     filters: const [
       FoxyEntityPickerFilter.integer('天赋页 ID'),
       FoxyEntityPickerFilter('天赋页名称'),

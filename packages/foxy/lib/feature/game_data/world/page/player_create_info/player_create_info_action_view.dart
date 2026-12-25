@@ -152,12 +152,6 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
             children: [
               Expanded(
                 child: FoxyFormItem(
-                  label: '动作',
-                  child: SignalBuilder(builder: (_) => _buildActionInput()),
-                ),
-              ),
-              Expanded(
-                child: FoxyFormItem(
                   label: '类型',
                   child: FoxyEnumPicker<int>(
                     title: '类型',
@@ -166,6 +160,12 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
                         PlayerCreateInfoConstants.playerActionButtonTypeOptions,
                     placeholder: 'type',
                   ),
+                ),
+              ),
+              Expanded(
+                child: FoxyFormItem(
+                  label: '动作',
+                  child: SignalBuilder(builder: (_) => _buildActionInput()),
                 ),
               ),
               const Expanded(child: SizedBox()),
@@ -191,12 +191,12 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
           cell: (_, item) => Text(item.button.toString()),
         ),
         FoxyTableColumn.flex(
-          label: '动作',
-          cell: (_, item) => Text(item.actionLabel),
-        ),
-        FoxyTableColumn.flex(
           label: '类型',
           cell: (_, item) => Text(item.typeLabel),
+        ),
+        FoxyTableColumn.flex(
+          label: '动作',
+          cell: (_, item) => Text(item.actionLabel),
         ),
       ],
       onRowDoubleTap: (item) async {

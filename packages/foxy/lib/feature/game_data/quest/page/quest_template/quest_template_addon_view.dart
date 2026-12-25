@@ -216,7 +216,7 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '奖励邮件延迟',
+              label: '邮件延迟(s)',
               child: FoxyNumberInput<int>(
                 controller: vm.rewardMailDelayController,
                 placeholder: 'RewardMailDelay',

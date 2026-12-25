@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/spell/picker/spell_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/spell/view_model/spell_detail_view_model.dart';
+import 'package:foxy/feature/game_data/world/picker/world_entity_picker_delegates.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
@@ -53,7 +54,8 @@ class SpellReagentSectionView extends StatelessWidget {
     );
     final reagent0Input = FoxyFormItem(
       label: '施法材料 0',
-      child: FoxyNumberInput<int>(
+      child: FoxyEntityPicker(
+        delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent0',
         controller: vm.reagent0Controller,
       ),
@@ -67,7 +69,8 @@ class SpellReagentSectionView extends StatelessWidget {
     );
     final reagent1Input = FoxyFormItem(
       label: '施法材料 1',
-      child: FoxyNumberInput<int>(
+      child: FoxyEntityPicker(
+        delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent1',
         controller: vm.reagent1Controller,
       ),
@@ -81,7 +84,8 @@ class SpellReagentSectionView extends StatelessWidget {
     );
     final reagent2Input = FoxyFormItem(
       label: '施法材料 2',
-      child: FoxyNumberInput<int>(
+      child: FoxyEntityPicker(
+        delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent2',
         controller: vm.reagent2Controller,
       ),
@@ -95,7 +99,8 @@ class SpellReagentSectionView extends StatelessWidget {
     );
     final reagent3Input = FoxyFormItem(
       label: '施法材料 3',
-      child: FoxyNumberInput<int>(
+      child: FoxyEntityPicker(
+        delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent3',
         controller: vm.reagent3Controller,
       ),
@@ -109,7 +114,8 @@ class SpellReagentSectionView extends StatelessWidget {
     );
     final reagent4Input = FoxyFormItem(
       label: '施法材料 4',
-      child: FoxyNumberInput<int>(
+      child: FoxyEntityPicker(
+        delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent4',
         controller: vm.reagent4Controller,
       ),
@@ -123,7 +129,8 @@ class SpellReagentSectionView extends StatelessWidget {
     );
     final reagent5Input = FoxyFormItem(
       label: '施法材料 5',
-      child: FoxyNumberInput<int>(
+      child: FoxyEntityPicker(
+        delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent5',
         controller: vm.reagent5Controller,
       ),
@@ -137,7 +144,8 @@ class SpellReagentSectionView extends StatelessWidget {
     );
     final reagent6Input = FoxyFormItem(
       label: '施法材料 6',
-      child: FoxyNumberInput<int>(
+      child: FoxyEntityPicker(
+        delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent6',
         controller: vm.reagent6Controller,
       ),
@@ -151,7 +159,8 @@ class SpellReagentSectionView extends StatelessWidget {
     );
     final reagent7Input = FoxyFormItem(
       label: '施法材料 7',
-      child: FoxyNumberInput<int>(
+      child: FoxyEntityPicker(
+        delegate: ItemEntityPickerDelegates.itemTemplate,
         placeholder: 'Reagent7',
         controller: vm.reagent7Controller,
       ),
@@ -182,7 +191,8 @@ class SpellReagentSectionView extends StatelessWidget {
     );
     final minFactionIDInput = FoxyFormItem(
       label: '最低声望阵营',
-      child: FoxyNumberInput<int>(
+      child: FoxyEntityPicker(
+        delegate: WorldEntityPickerDelegates.dbcFaction,
         placeholder: 'MinFactionID',
         controller: vm.minFactionIDController,
       ),
@@ -205,7 +215,8 @@ class SpellReagentSectionView extends StatelessWidget {
     );
     final modalNextSpellInput = FoxyFormItem(
       label: '后续关联法术',
-      child: FoxyNumberInput<int>(
+      child: FoxyEntityPicker(
+        delegate: SpellEntityPickerDelegates.spell,
         placeholder: 'ModalNextSpell',
         controller: vm.modalNextSpellController,
       ),

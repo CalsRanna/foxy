@@ -73,7 +73,7 @@ class WorldEntityPickerDelegates {
 
   late final _achievement = FoxyEntityPickerDelegate<BriefAchievementEntity>(
     title: '成就',
-    errorLabel: '搜索 Achievement.dbc 成就失败',
+    errorLabel: '搜索成就失败',
     filters: const [
       FoxyEntityPickerFilter.integer('成就 ID'),
       FoxyEntityPickerFilter('成就名称'),
@@ -117,7 +117,7 @@ class WorldEntityPickerDelegates {
   late final _achievementCategory =
       FoxyEntityPickerDelegate<BriefAchievementCategoryEntity>(
         title: '成就分类',
-        errorLabel: '搜索 Achievement_Category.dbc 分类失败',
+        errorLabel: '搜索成就分类失败',
         filters: const [
           FoxyEntityPickerFilter.integer('分类 ID'),
           FoxyEntityPickerFilter('分类名称'),
@@ -274,7 +274,7 @@ class WorldEntityPickerDelegates {
   late final _destructibleModelData =
       FoxyEntityPickerDelegate<BriefDestructibleModelDataEntity>(
         title: '可破坏模型数据',
-        errorLabel: '搜索 DestructibleModelData.dbc 失败',
+        errorLabel: '搜索可破坏模型数据失败',
         filters: const [FoxyEntityPickerFilter.integer('模型数据 ID')],
         columns: [
           FoxyEntityPickerColumn(
@@ -393,10 +393,10 @@ class WorldEntityPickerDelegates {
 
   late final _gameObjectArtKit =
       FoxyEntityPickerDelegate<BriefGameObjectArtKitEntity>(
-        title: '游戏对象 ArtKit',
-        errorLabel: '搜索 GameObjectArtKit.dbc 失败',
+        title: '游戏对象外观套件',
+        errorLabel: '搜索游戏对象外观套件失败',
         filters: const [
-          FoxyEntityPickerFilter.integer('ArtKit ID'),
+          FoxyEntityPickerFilter.integer('外观套件 ID'),
           FoxyEntityPickerFilter('资源路径'),
         ],
         columns: [
@@ -437,7 +437,7 @@ class WorldEntityPickerDelegates {
   late final _gameObjectDisplayInfo =
       FoxyEntityPickerDelegate<BriefGameObjectDisplayInfoEntity>(
         title: '游戏对象显示信息',
-        errorLabel: '搜索 GameObjectDisplayInfo.dbc 失败',
+        errorLabel: '搜索游戏对象显示信息失败',
         filters: const [
           FoxyEntityPickerFilter.integer('显示 ID'),
           FoxyEntityPickerFilter('模型名称'),

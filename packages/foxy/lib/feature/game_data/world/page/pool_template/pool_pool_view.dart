@@ -85,7 +85,7 @@ class _PoolPoolViewState extends State<PoolPoolView> with DialogErrorState {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '权重几率',
+                label: '权重几率(%)',
                 child: FoxyNumberInput<double>(
                   controller: viewModel.chanceController,
                   placeholder: 'chance',

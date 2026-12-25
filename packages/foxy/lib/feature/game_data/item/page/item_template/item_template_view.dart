@@ -294,7 +294,7 @@ class ItemTemplateView extends StatelessWidget {
       ),
     );
     final durationInput = FoxyFormItem(
-      label: '持续时间',
+      label: '持续时间(s)',
       child: FoxyNumberInput<int>(
         placeholder: 'duration',
         controller: viewModel.durationController,

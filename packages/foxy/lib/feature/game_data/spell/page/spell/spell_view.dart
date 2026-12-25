@@ -285,21 +285,21 @@ class SpellView extends StatelessWidget {
       ),
     );
     final startRecoveryTimeInput = FoxyFormItem(
-      label: '公共冷却时间',
+      label: '公共冷却(ms)',
       child: FoxyNumberInput<int>(
         placeholder: 'StartRecoveryTime',
         controller: vm.startRecoveryTimeController,
       ),
     );
     final recoveryTimeInput = FoxyFormItem(
-      label: '冷却时间',
+      label: '冷却时间(ms)',
       child: FoxyNumberInput<int>(
         placeholder: 'RecoveryTime',
         controller: vm.recoveryTimeController,
       ),
     );
     final categoryRecoveryTimeInput = FoxyFormItem(
-      label: '分类冷却时间',
+      label: '分类冷却(ms)',
       child: FoxyNumberInput<int>(
         placeholder: 'CategoryRecoveryTime',
         controller: vm.categoryRecoveryTimeController,
@@ -384,7 +384,8 @@ class SpellView extends StatelessWidget {
     );
     final requiresSpellFocusInput = FoxyFormItem(
       label: '需求法术焦点',
-      child: FoxyNumberInput<int>(
+      child: FoxyEntityPicker(
+        delegate: SpellEntityPickerDelegates.spellFocusObject,
         placeholder: 'RequiresSpellFocus',
         controller: vm.requiresSpellFocusController,
       ),
@@ -431,7 +432,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final manaCostPctInput = FoxyFormItem(
-      label: '消耗百分比',
+      label: '消耗比例(%)',
       child: FoxyNumberInput<int>(
         placeholder: 'ManaCostPct',
         controller: vm.manaCostPctController,
@@ -571,7 +572,7 @@ class SpellView extends StatelessWidget {
       ),
     );
     final procChanceInput = FoxyFormItem(
-      label: '触发几率',
+      label: '触发几率(%)',
       child: FoxyNumberInput<int>(
         placeholder: 'ProcChance',
         controller: vm.procChanceController,
