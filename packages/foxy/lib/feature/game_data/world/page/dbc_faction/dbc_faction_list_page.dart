@@ -31,7 +31,7 @@ class _DbcFactionListPageState extends State<DbcFactionListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '阵营列表',
+      title: RouterMenu.dbcFaction.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

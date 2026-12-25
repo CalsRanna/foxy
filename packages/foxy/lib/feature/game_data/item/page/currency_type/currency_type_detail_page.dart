@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/item/page/currency_type/currency_type_view.dart';
 import 'package:foxy/feature/game_data/item/view_model/currency_type_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -27,7 +28,7 @@ class _CurrencyTypeDetailPageState extends State<CurrencyTypeDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '货币详情',
+          title: RouterMenu.currencyType.detailLabel,
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(

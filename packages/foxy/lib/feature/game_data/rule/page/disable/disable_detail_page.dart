@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/rule/entity/disable_entity.dart';
 import 'package:foxy/feature/game_data/rule/page/disable/disable_view.dart';
 import 'package:foxy/feature/game_data/rule/view_model/disable_detail_view_model.dart';
@@ -29,7 +30,7 @@ class _DisableDetailPageState extends State<DisableDetailPage> {
         final key = viewModel.persistedKey.value;
         final entity = viewModel.entity.value;
         return FoxyDetailPageLayout(
-          title: '全局禁用详情',
+          title: RouterMenu.disable.detailLabel,
           recordKey: key == null ? null : '#${key.sourceType}:${key.entry}',
           recordName: entity?.comment,
           isNew: key == null,

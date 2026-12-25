@@ -14,7 +14,7 @@ void main() {
   final modules = [
     _module(RouterMenu.creatureTemplate, '生物模板', isPinned: true),
     _module(RouterMenu.npcVendor, 'NPC 商人'),
-    _module(RouterMenu.questTemplate, '任务'),
+    FeatureEntity(menu: RouterMenu.questTemplate),
     _module(RouterMenu.spell, '法术'),
   ];
   final catalog = TableCatalog([
@@ -81,7 +81,7 @@ void main() {
             'menu': 'questTemplate',
             'kind': 'locale',
             'tab': '奖励对话',
-            'path': ['更多', '任务', '任务列表', '任务详情', '奖励对话', '本地化'],
+            'path': ['更多', '任务模板', '任务模板列表', '任务模板详情', '奖励对话', '本地化'],
           },
         ]);
         expect(byTable['npc_vendor'], [
@@ -108,7 +108,7 @@ void main() {
             'menu': 'questTemplate',
             'kind': 'tab_table',
             'tab': '接取 NPC',
-            'path': ['更多', '任务', '任务列表', '任务详情', '接取 NPC'],
+            'path': ['更多', '任务模板', '任务模板列表', '任务模板详情', '接取 NPC'],
           },
         ]);
       },
@@ -259,14 +259,10 @@ http.Response _completedResponse(List<Map<String, Object?>> output) {
 
 FeatureEntity _module(RouterMenu menu, String name, {bool isPinned = false}) =>
     FeatureEntity(
-      id: menu.index,
       name: name,
       description: '测试模块',
-      icon: '',
-      routerMenu: menu.name,
+      menu: menu,
       isPinned: isPinned,
-      createdAt: DateTime(2026),
-      updatedAt: DateTime(2026),
     );
 
 TableInfo _table(

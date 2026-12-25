@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/spell/page/talent/talent_view.dart';
 import 'package:foxy/feature/game_data/spell/view_model/talent_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -27,7 +28,7 @@ class _TalentDetailPageState extends State<TalentDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '天赋详情',
+          title: RouterMenu.talent.detailLabel,
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(

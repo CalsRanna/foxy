@@ -32,7 +32,7 @@ class _BroadcastTextListPageState extends State<BroadcastTextListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '广播文本列表',
+      title: RouterMenu.broadcastText.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

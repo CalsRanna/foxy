@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/world/page/game_tele/game_tele_view.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_tele_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -28,7 +29,7 @@ class _GameTeleDetailPageState extends State<GameTeleDetailPage> {
         final key = viewModel.persistedKey.value;
         final entity = viewModel.entity.value;
         return FoxyDetailPageLayout(
-          title: '传送点详情',
+          title: RouterMenu.gameTele.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: entity?.name,
           isNew: key == null,

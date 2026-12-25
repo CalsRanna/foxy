@@ -153,7 +153,10 @@ void main() {
         });
         expect(await pinned.call(query), {
           'features': [
-            containsPair('path', ['宝石属性列表']),
+            allOf(
+              containsPair('path', ['宝石属性列表']),
+              containsPair('steps', startsWith('在侧栏打开「宝石属性配置」。')),
+            ),
           ],
         });
         expect(
@@ -236,7 +239,7 @@ void main() {
     test(
       'uses generated list filter placeholders in lookup guidance',
       () async {
-        final quest = _module(RouterMenu.questTemplate, '任务');
+        final quest = FeatureEntity(menu: RouterMenu.questTemplate);
         final questTool = FindFoxyFeatureTool([quest]);
         expect(await questTool.call({'query': 'quest_template'}), {
           'features': [
@@ -252,7 +255,7 @@ void main() {
     test(
       'finds inline locale tables for primary modules and sub-tabs',
       () async {
-        final quest = _module(RouterMenu.questTemplate, '任务');
+        final quest = FeatureEntity(menu: RouterMenu.questTemplate);
         final combined = FindFoxyFeatureTool([creature, quest]);
 
         expect(await combined.call({'query': 'creature_template_locale'}), {
@@ -267,8 +270,8 @@ void main() {
         expect(await combined.call({'query': 'quest_offer_reward_locale'}), {
           'features': [
             {
-              'name': '任务奖励对话本地化',
-              'path': ['更多', '任务', '任务列表', '任务详情', '奖励对话', '本地化'],
+              'name': '任务模板奖励对话本地化',
+              'path': ['更多', '任务模板', '任务模板列表', '任务模板详情', '奖励对话', '本地化'],
               'steps': allOf(contains('奖励对话'), contains('本地化按钮')),
             },
           ],
@@ -446,14 +449,7 @@ http.Response _completedResponse(List<Map<String, Object?>> output) {
   );
 }
 
-FeatureEntity _module(RouterMenu menu, String name) => FeatureEntity(
-  id: menu.index,
-  name: name,
-  description: '测试模块',
-  icon: '',
-  routerMenu: menu.name,
-  createdAt: DateTime(2026),
-  updatedAt: DateTime(2026),
-);
+FeatureEntity _module(RouterMenu menu, String name) =>
+    FeatureEntity(name: name, description: '测试模块', menu: menu);
 
 class _UnusedSqlDataSource extends Fake implements ReadOnlyDataSource {}

@@ -30,7 +30,7 @@ class _SpellListPageState extends State<SpellListPage> with DialogErrorState {
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '法术列表',
+      title: RouterMenu.spell.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

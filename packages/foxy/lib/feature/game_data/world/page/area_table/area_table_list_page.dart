@@ -31,7 +31,7 @@ class _AreaTableListPageState extends State<AreaTableListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '区域列表',
+      title: RouterMenu.areaTable.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

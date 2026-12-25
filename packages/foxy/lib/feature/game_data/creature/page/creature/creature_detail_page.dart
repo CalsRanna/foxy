@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/creature/page/creature/creature_addon_view.dart';
 import 'package:foxy/feature/game_data/creature/page/creature/creature_formation_view.dart';
 import 'package:foxy/feature/game_data/creature/page/creature/creature_movement_override_view.dart';
@@ -59,7 +60,7 @@ class _CreatureDetailPageState extends State<CreatureDetailPage>
             ? addon.entity.value?.pathId ?? 0
             : 0;
         return FoxyDetailPageLayout(
-          title: '生物实例详情',
+          title: RouterMenu.creature.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: key == null ? null : '模板 #${viewModel.entity.value?.id}',
           isNew: key == null,

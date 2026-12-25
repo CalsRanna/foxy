@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/creature/entity/waypoint_data_point_entity.dart';
 import 'package:foxy/feature/game_data/creature/page/waypoint_data/waypoint_data_view.dart';
 import 'package:foxy/feature/game_data/creature/view_model/waypoint_data_point_detail_view_model.dart';
@@ -28,7 +29,7 @@ class _WaypointDataDetailPageState extends State<WaypointDataDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '路径点详情',
+          title: RouterMenu.waypointData.detailLabel,
           recordKey: key == null ? null : '#${key.id}:${key.point}',
           isNew: key == null,
           child: FoxyTab(

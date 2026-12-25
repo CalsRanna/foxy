@@ -32,7 +32,7 @@ class _ItemTemplateListPageState extends State<ItemTemplateListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '物品列表',
+      title: RouterMenu.itemTemplate.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

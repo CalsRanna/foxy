@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:foxy/app/catalog/feature_repository.dart';
 import 'package:foxy/feature/shell/repository/version_repository.dart';
 import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -12,14 +11,12 @@ class DashboardReadViewModel {
   final _repository = GetIt.instance.get<VersionRepository>();
   final _activityRepo = GetIt.instance.get<ActivityLogRepository>();
   final _eventBus = GetIt.instance.get<EventBus>();
-  final _featureRepository = GetIt.instance.get<FeatureRepository>();
 
   final coreVersion = signal('');
   final coreRevision = signal('');
   final databaseVersion = signal('');
   final softwareVersion = signal('');
   final recentActivities = signal(<ActivityLogEntity>[]);
-  final featureCount = signal(0);
   final activityCount = signal(0);
   final loading = signal(false);
   final errorMessage = signal<String?>(null);
@@ -58,17 +55,10 @@ class DashboardReadViewModel {
     loading.value = true;
     errorMessage.value = null;
     try {
-      final (
-        version,
-        packageInfo,
-        activities,
-        featureTotal,
-        activityTotal,
-      ) = await (
+      final (version, packageInfo, activities, activityTotal) = await (
         _repository.getVersion(),
         PackageInfo.fromPlatform(),
         _activityRepo.getActivityLogs(),
-        _featureRepository.countFeatures(),
         _activityRepo.countActivityLogs(),
       ).wait;
       if (token != _refreshToken) return;
@@ -77,7 +67,6 @@ class DashboardReadViewModel {
       databaseVersion.value = version.dbVersion;
       softwareVersion.value = FoxyBuild.versionLabel(packageInfo);
       recentActivities.value = activities;
-      featureCount.value = featureTotal;
       activityCount.value = activityTotal;
     } catch (error) {
       if (token == _refreshToken) {

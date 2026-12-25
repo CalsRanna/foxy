@@ -30,7 +30,7 @@ class _ConditionListPageState extends State<ConditionListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '条件列表',
+      title: RouterMenu.condition.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

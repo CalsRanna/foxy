@@ -984,7 +984,7 @@ class _AgentPageState extends State<AgentPage> {
         .get<FeatureStateViewModel>()
         .pinnedFeatures
         .value
-        .any((feature) => feature.routerMenu == menu.name);
+        .any((feature) => feature.menu == menu);
     return pinned ? null : RouterMenu.more;
   }
 

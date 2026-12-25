@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/world/page/pool_template/pool_creature_view.dart';
 import 'package:foxy/feature/game_data/world/page/pool_template/pool_game_object_view.dart';
 import 'package:foxy/feature/game_data/world/page/pool_template/pool_pool_view.dart';
@@ -44,7 +45,7 @@ class _PoolTemplateDetailPageState extends State<PoolTemplateDetailPage> {
         final key = viewModel.persistedKey.value;
         final poolEntry = key ?? 0;
         return FoxyDetailPageLayout(
-          title: '刷新池详情',
+          title: RouterMenu.poolTemplate.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.description,
           isNew: key == null,

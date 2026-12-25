@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/quest/page/quest_template/entity_quest_relation_view.dart';
 import 'package:foxy/feature/game_data/rule/page/smart_script/entity_smart_script_view.dart';
 import 'package:foxy/feature/game_data/world/entity/game_object_template_entity.dart';
@@ -69,7 +70,7 @@ class _GameObjectTemplateDetailPageState
           Text('刷新实例'),
         ];
         return FoxyDetailPageLayout(
-          title: '游戏对象模板详情',
+          title: RouterMenu.gameObjectTemplate.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: template?.name,
           isNew: key == null,

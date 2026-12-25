@@ -47,7 +47,7 @@ class _CreatureListViewState extends State<CreatureListView>
       return SignalBuilder(builder: (_) => _buildTable());
     }
     return FoxyListPageLayout(
-      title: '生物实例列表',
+      title: RouterMenu.creature.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

@@ -1,32 +1,57 @@
 import 'package:foxy/app/catalog/feature_entity.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy_core/foxy_core.dart';
 
 class FeatureRepository with RepositoryMixin {
   static const _table = 'foxy.features';
 
-  Future<int> countFeatures() async {
-    return laconic.table(_table).count();
-  }
-
   Future<List<FeatureEntity>> getFeatures() async {
-    final rows = await laconic
-        .table(_table)
-        .select(['*'])
-        .orderBy('category')
-        .orderBy('router_menu')
-        .get();
-    return rows.map((row) => FeatureEntity.fromJson(row.toMap())).toList();
-  }
-
-  Future<void> updateFavorite(int id, bool favorite) async {
-    await laconic.table(_table).where('id', id).update({
-      'is_favorite': favorite ? 1 : 0,
+    final rows = await laconic.table(_table).select([
+      'router_menu',
+      'name',
+      'description',
+      'is_pinned',
+      'is_favorite',
+      'sort_order',
+    ]).get();
+    final preferences = {
+      for (final row in rows) row['router_menu']: row.toMap(),
+    };
+    final features = [
+      for (final menu in RouterMenu.modules)
+        if (preferences[menu.name] case final row?)
+          FeatureEntity.fromPreferences(menu, row)
+        else
+          FeatureEntity(menu: menu),
+    ];
+    // Unordered modules stay in registration order, including after first pin.
+    return features..sort((a, b) {
+      if (a.sortOrder == b.sortOrder) {
+        return a.menu.index.compareTo(b.menu.index);
+      }
+      if (a.sortOrder == null) return 1;
+      if (b.sortOrder == null) return -1;
+      return a.sortOrder!.compareTo(b.sortOrder!);
     });
   }
 
-  Future<void> updatePinned(int id, bool pinned) async {
-    await laconic.table(_table).where('id', id).update({
-      'is_pinned': pinned ? 1 : 0,
-    });
+  Future<void> updateFavorite(RouterMenu menu, bool favorite) =>
+      _savePreference(menu, 'is_favorite', favorite);
+
+  Future<void> updatePinned(RouterMenu menu, bool pinned) =>
+      _savePreference(menu, 'is_pinned', pinned);
+
+  Future<void> _savePreference(
+    RouterMenu menu,
+    String field,
+    bool value,
+  ) async {
+    // Required legacy text columns stay empty for new preferences.
+    final flag = value ? 1 : 0;
+    await laconic.statement(
+      "insert into $_table (router_menu, name, description, icon, $field) "
+      "values (?, '', '', '', ?) on duplicate key update $field = ?",
+      [menu.name, flag, flag],
+    );
   }
 }

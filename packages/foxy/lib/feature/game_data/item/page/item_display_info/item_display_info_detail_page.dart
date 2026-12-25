@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/item/page/item_display_info/item_display_info_view.dart';
 import 'package:foxy/feature/game_data/item/view_model/item_display_info_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -34,7 +35,7 @@ class _ItemDisplayInfoDetailPageState extends State<ItemDisplayInfoDetailPage> {
                   ? entity.inventoryIcon0
                   : entity.modelName0);
         return FoxyDetailPageLayout(
-          title: '物品外观详情',
+          title: RouterMenu.itemDisplayInfo.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

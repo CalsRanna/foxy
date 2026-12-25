@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/item/page/item_extended_cost/item_extended_cost_view.dart';
 import 'package:foxy/feature/game_data/item/view_model/item_extended_cost_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -29,7 +30,7 @@ class _ItemExtendedCostDetailPageState
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '扩展购买条件详情',
+          title: RouterMenu.itemExtendedCost.detailLabel,
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(

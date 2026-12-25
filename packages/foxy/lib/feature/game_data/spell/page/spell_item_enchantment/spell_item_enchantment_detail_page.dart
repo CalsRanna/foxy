@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/spell/page/spell_item_enchantment/spell_enchant_proc_data_view.dart';
 import 'package:foxy/feature/game_data/spell/page/spell_item_enchantment/spell_item_enchantment_view.dart';
 import 'package:foxy/feature/game_data/spell/view_model/spell_item_enchantment_detail_view_model.dart';
@@ -46,7 +47,7 @@ class _SpellItemEnchantmentDetailPageState
                   ? entity.nameLangZhCN
                   : entity.nameLangEnUS);
         return FoxyDetailPageLayout(
-          title: '物品附魔详情',
+          title: RouterMenu.spellItemEnchantment.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

@@ -31,7 +31,7 @@ class _AchievementListPageState extends State<AchievementListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '成就列表',
+      title: RouterMenu.achievement.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

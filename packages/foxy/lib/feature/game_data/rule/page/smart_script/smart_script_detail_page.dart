@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/rule/entity/smart_script_entity.dart';
 import 'package:foxy/feature/game_data/rule/page/smart_script/smart_script_view.dart';
 import 'package:foxy/feature/game_data/rule/view_model/smart_script_detail_view_model.dart';
@@ -35,7 +36,7 @@ class _SmartScriptDetailPageState extends State<SmartScriptDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: 'SmartAI 脚本详情',
+          title: RouterMenu.smartScript.detailLabel,
           recordKey: key == null ? null : '#${key.entryOrGuid}:${key.id}',
           isNew: key == null,
           child: FoxyTab(

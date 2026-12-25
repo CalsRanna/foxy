@@ -32,7 +32,7 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '雕文属性列表',
+      title: RouterMenu.glyphProperty.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

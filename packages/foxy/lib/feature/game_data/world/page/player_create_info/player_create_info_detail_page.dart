@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/world/entity/player_create_info_entity.dart';
 import 'package:foxy/feature/game_data/world/page/player_create_info/player_create_info_action_view.dart';
 import 'package:foxy/feature/game_data/world/page/player_create_info/player_create_info_cast_spell_view.dart';
@@ -47,7 +48,7 @@ class _PlayerCreateInfoDetailPageState
         Text('登录施法'),
       ];
       return FoxyDetailPageLayout(
-        title: '出生信息详情',
+        title: RouterMenu.playerCreateInfo.detailLabel,
         recordKey: key == null ? null : '#${key.race}:${key.class_}',
         isNew: key == null,
         child: FoxyTab(

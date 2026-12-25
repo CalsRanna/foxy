@@ -31,7 +31,7 @@ class _NpcTextListPageState extends State<NpcTextListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: 'NPC 文本列表',
+      title: RouterMenu.npcText.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/rule/page/smart_script/entity_smart_script_view.dart';
 import 'package:foxy/feature/game_data/world/page/game_object/game_object_addon_view.dart';
 import 'package:foxy/feature/game_data/world/page/game_object/game_object_view.dart';
@@ -37,7 +38,7 @@ class _GameObjectDetailPageState extends State<GameObjectDetailPage>
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '游戏对象实例详情',
+          title: RouterMenu.gameObject.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: key == null ? null : '模板 #${viewModel.entity.value?.id}',
           isNew: key == null,

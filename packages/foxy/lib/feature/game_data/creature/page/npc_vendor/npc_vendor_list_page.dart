@@ -33,7 +33,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: 'NPC 商人列表',
+      title: RouterMenu.npcVendor.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

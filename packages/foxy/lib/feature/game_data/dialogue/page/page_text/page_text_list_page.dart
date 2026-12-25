@@ -31,7 +31,7 @@ class _PageTextListPageState extends State<PageTextListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '页面文本列表',
+      title: RouterMenu.pageText.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

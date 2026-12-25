@@ -32,7 +32,7 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '邮件掉落列表',
+      title: RouterMenu.mailLootTemplate.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

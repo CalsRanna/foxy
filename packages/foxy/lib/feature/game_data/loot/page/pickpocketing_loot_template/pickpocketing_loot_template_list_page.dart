@@ -37,7 +37,7 @@ class _PickpocketingLootTemplateListPageState
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: SharedLootKind.pickpocketing.title,
+      title: RouterMenu.pickpocketingLootTemplate.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

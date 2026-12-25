@@ -65,14 +65,14 @@
 
 ## 5. 完成注册
 
-- [ ] 新物理表在 [TableDisplayNames](../packages/foxy/lib/app/catalog/table_display_names.dart) 用不含 schema 的表名登记中文名。
+- [ ] 独立模块的主表直接使用菜单标题。仅对没有独立入口的新表，在 [TableDisplayNames](../packages/foxy/lib/app/catalog/table_display_names.dart) 用不含 schema 的表名登记中文名。
 - [ ] 在所属业务域 `<domain>_di.dart` 中，页面和子表 ViewModel 用 `registerFactory`，仓库和 UseCase 用 `registerLazySingleton`。已有域由 [game_data_di.dart](../packages/foxy/lib/app/di/game_data_di.dart) 汇总。参考 [dialogue_di.dart](../packages/foxy/lib/feature/game_data/dialogue/dialogue_di.dart)。
 
 **仅新增独立入口时**，再核对以下三项。纯子表直接进入第 6 节。
 
-- [ ] 在 [router.dart](../packages/foxy/lib/app/router/router.dart) 为列表和详情分别注册 `AutoRoute`。在 [RouterMenu](../packages/foxy/lib/app/router/router_menu.dart) 添加枚举值和 `route` 分支，选一个其他菜单未使用的图标。在 [FeatureDomain.ofMenu](../packages/foxy/lib/app/catalog/feature_domain.dart) 指定「更多」页分组。
-- [ ] 为**功能卡片**在 [migration/](../packages/foxy_core/lib/src/database/migration/) 追加编号大于现有最大值的 `migration_YYYYMMDDNNNN.dart`。照[插入示例](../packages/foxy_core/lib/src/database/migration/migration_202612220002.dart) 写入 `foxy.features`。确保 `router_menu` 等于枚举名，`category` 按模块选 `database` 或 `dbc`，`sort_order` 接续已有值，`icon` 能在 [FoxyFeatureCard](../packages/foxy/lib/feature/shell/page/component/foxy_feature_card.dart) 的映射中找到。
-- [ ] 在 [MigrationRunner](../packages/foxy_core/lib/src/database/migration_runner.dart) 导入并按序**注册迁移**。[迁移测试](../packages/foxy_core/test/database/migration_runner_test.dart)按文件名核对执行顺序，新增版本无需修改历史清单。[MySQL 集成测试](../packages/foxy/test/integration/migration_runner_integration_test.dart)核对新库的功能卡片与功能目录是否一一对应。涉及旧数据转换时，补充升级前后的数据断言。
+- [ ] 在 [router.dart](../packages/foxy/lib/app/router/router.dart) 为列表和详情分别注册 `AutoRoute`。在 [RouterMenu](../packages/foxy/lib/app/router/router_menu.dart) 添加 `xxx.module(...)` 和 `route` 分支，填写主表中文名 `title`、说明 `description`、未占用的图标 `icon` 和「更多」分组 `domain`。
+- [ ] 列表页和详情页标题分别使用 `RouterMenu.xxx.label`、`RouterMenu.xxx.detailLabel`。生成的主表名决定分类，`foxy.dbc_*` 归为 `dbc`，其余归为 `database`。
+- [ ] 验证模块在没有偏好记录时也能显示。新增入口无需向 `foxy.features` 插入记录。修改旧模块的默认文案时，将历史迁移最终写入的原文分别保留为 `legacyTitle` 或 `legacyDescription`，验证自定义文案仍然生效。
 
 ## 6. 一次生成，统一验收
 
@@ -90,7 +90,7 @@ git diff --check
 生成失败时先处理首条错误，按[常见错误与修复](codegen/usage.md#常见错误与修复)检查命名、注解和依赖，修正后再生成。仅在需要定位生成依赖问题时逐层排查。
 
 - [ ] 检查**生成结果**中新增、修改和删除的文件。除各层 `.g.dart` 外，按改动核对 `router.gr.dart`、`route_resolver.routes.g.dart`、`foxy_feature_catalog.g.dart` 和 `agent_field_semantics.g.dart`。核对主表、筛选顺序、完整键及父页子 Tab 映射。相关产物随源码提交，禁止手改。
-- [ ] 从「更多」打开**独立模块**，核对分组和图标，固定后检查侧边栏。验证筛选、分页、新建、编辑和取消。
+- [ ] 从「更多」打开**独立模块**，核对标题、分组和图标。固定并收藏后重新连接，检查侧边栏和工作台。验证筛选、分页、新建、编辑和取消。
 - [ ] 确认**子表**在父记录首次保存后解锁，关联键正确回填，切换父记录后只显示对应的子记录。
 - [ ] 保存后重读记录，检查活动日志中的记录名称。支持**复制或删除**时，分别验证确认和取消。涉及多语言时检查 zhCN 展示和其他语言的保留情况。
-- [ ] 本地默认跳过**真实数据库集成测试**。涉及迁移、事务或 DBC 往返时，按 [README 测试说明](../README.md#测试)在一次性 MySQL 实例上验证。新增迁移需覆盖新库初始化和已有库升级。
+- [ ] 本地默认跳过**真实数据库集成测试**。涉及迁移、事务或 DBC 往返时，按 [README 测试说明](../README.md#测试)在一次性 MySQL 实例上验证。若需变更库表，在 [MigrationRunner](../packages/foxy_core/lib/src/database/migration_runner.dart) 按序注册迁移，并用 [MySQL 集成测试](../packages/foxy/test/integration/migration_runner_integration_test.dart) 覆盖新库初始化和已有库升级。

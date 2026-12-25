@@ -30,7 +30,7 @@ class _TalentListPageState extends State<TalentListPage> with DialogErrorState {
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '天赋列表',
+      title: RouterMenu.talent.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

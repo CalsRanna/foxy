@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/rule/entity/condition_entity.dart';
 import 'package:foxy/feature/game_data/rule/page/condition/condition_view.dart';
 import 'package:foxy/feature/game_data/rule/view_model/condition_detail_view_model.dart';
@@ -28,7 +29,7 @@ class _ConditionDetailPageState extends State<ConditionDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '条件详情',
+          title: RouterMenu.condition.detailLabel,
           recordKey: key == null
               ? null
               : '#${key.sourceTypeOrReferenceId}:${key.sourceEntry}',

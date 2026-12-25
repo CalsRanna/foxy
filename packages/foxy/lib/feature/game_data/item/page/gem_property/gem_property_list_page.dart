@@ -32,7 +32,7 @@ class _GemPropertyListPageState extends State<GemPropertyListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '宝石属性列表',
+      title: RouterMenu.gemProperty.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

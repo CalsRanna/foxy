@@ -47,7 +47,7 @@ class _GameObjectListViewState extends State<GameObjectListView>
       return SignalBuilder(builder: (_) => _buildTable());
     }
     return FoxyListPageLayout(
-      title: '游戏对象实例列表',
+      title: RouterMenu.gameObject.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

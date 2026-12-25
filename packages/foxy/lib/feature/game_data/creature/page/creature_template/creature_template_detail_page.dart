@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_template_entity.dart';
 import 'package:foxy/feature/game_data/creature/page/creature/creature_list_page.dart';
 import 'package:foxy/feature/game_data/creature/page/creature_template/creature_default_trainer_view.dart';
@@ -98,7 +99,7 @@ class _CreatureTemplateDetailPageState extends State<CreatureTemplateDetailPage>
         final template = viewModel.entity.value;
         final creatureId = key ?? 0;
         return FoxyDetailPageLayout(
-          title: '生物模板详情',
+          title: RouterMenu.creatureTemplate.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: template?.name,
           isNew: key == null,

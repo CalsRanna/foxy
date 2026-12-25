@@ -71,15 +71,11 @@ void main() {
     featureVm = FeatureStateViewModel(repository: FeatureRepository())
       ..replaceFeatures([
         FeatureEntity(
-          id: 1,
           name: '生物模板',
           description: '生物模板管理',
-          icon: 'pawPrint',
-          routerMenu: 'creatureTemplate',
+          menu: RouterMenu.creatureTemplate,
           isPinned: true,
           isFavorite: true,
-          createdAt: DateTime(2026),
-          updatedAt: DateTime(2026),
         ),
       ]);
     GetIt.instance.registerSingleton(featureVm);

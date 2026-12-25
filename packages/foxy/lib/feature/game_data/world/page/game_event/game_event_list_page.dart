@@ -32,7 +32,7 @@ class _GameEventListPageState extends State<GameEventListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '世界事件列表',
+      title: RouterMenu.gameEvent.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

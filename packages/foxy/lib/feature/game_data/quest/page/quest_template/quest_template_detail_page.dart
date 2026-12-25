@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/quest/page/quest_template/creature_quest_ender_view.dart';
 import 'package:foxy/feature/game_data/quest/page/quest_template/creature_quest_starter_view.dart';
 import 'package:foxy/feature/game_data/quest/page/quest_template/game_object_quest_ender_view.dart';
@@ -53,7 +54,7 @@ class _QuestTemplateDetailPageState extends State<QuestTemplateDetailPage> {
           Text('交付物体'),
         ];
         return FoxyDetailPageLayout(
-          title: '任务详情',
+          title: RouterMenu.questTemplate.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.logTitle,
           isNew: key == null,

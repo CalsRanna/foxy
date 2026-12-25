@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/item/page/scaling_stat_distribution/scaling_stat_distribution_view.dart';
 import 'package:foxy/feature/game_data/item/view_model/scaling_stat_distribution_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -33,7 +34,7 @@ class _ScalingStatDistributionDetailPageState
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '装备属性分配详情',
+          title: RouterMenu.scalingStatDistribution.detailLabel,
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(

@@ -31,7 +31,7 @@ class _SkillLineListPageState extends State<SkillLineListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '技能线列表',
+      title: RouterMenu.skillLine.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

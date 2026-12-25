@@ -47,7 +47,7 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
       return SignalBuilder(builder: (_) => _buildTable());
     }
     return FoxyListPageLayout(
-      title: '路径点列表',
+      title: RouterMenu.waypointData.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

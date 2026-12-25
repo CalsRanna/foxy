@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_entity.dart';
 import 'package:foxy/feature/game_data/dialogue/page/gossip_menu/gossip_menu_option_view.dart';
 import 'package:foxy/feature/game_data/dialogue/page/gossip_menu/gossip_menu_view.dart';
@@ -29,7 +30,7 @@ class _GossipMenuDetailPageState extends State<GossipMenuDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '对话菜单详情',
+          title: RouterMenu.gossipMenu.detailLabel,
           recordKey: key == null ? null : '#${key.menuId}:${key.textId}',
           isNew: key == null,
           child: FoxyTab(

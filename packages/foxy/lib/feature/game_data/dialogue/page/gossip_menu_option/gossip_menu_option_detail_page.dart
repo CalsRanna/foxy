@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_option_entity.dart';
 import 'package:foxy/feature/game_data/dialogue/page/gossip_menu_option/gossip_menu_option_detail_view.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/gossip_menu_option_detail_view_model.dart';
@@ -34,7 +35,7 @@ class _GossipMenuOptionDetailPageState
             ? entity.optionText
             : null;
         return FoxyDetailPageLayout(
-          title: '对话选项详情',
+          title: RouterMenu.gossipMenuOption.detailLabel,
           recordKey: key == null ? null : '#${key.menuId}:${key.optionId}',
           recordName: recordName,
           isNew: key == null,

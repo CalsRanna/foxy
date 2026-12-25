@@ -297,7 +297,7 @@ flowchart LR
   PKG -->|HTTPS /responses| LLM[("模型服务商")]
   PKG --> TOOL{"只读工具"}
   TOOL -->|query_sql · list_tables| DS["AgentReadOnlyDataSource<br/>复用 SELECT 权限"]
-  TOOL -->|find_foxy_feature| CAT["FoxyFeatureCatalog + foxy.features"]
+  TOOL -->|find_foxy_feature| CAT["RouterMenu + FoxyFeatureCatalog<br/>叠加模块偏好"]
   TOOL -->|list_foxy_table_coverage| COV["表覆盖统计"]
   TOOL -->|字段语义| SEM["feature/agent/semantics<br/>agent_field_semantics"]
   DS --> DB[("MySQL<br/>world · characters · auth · foxy")]
@@ -355,6 +355,8 @@ flowchart LR
 ---
 
 ## 6. 页面模块地图
+
+`RouterMenu.module` 定义默认标题、说明、图标和业务分组。`FoxyFeatureCatalog` 从页面和实体生成主表、筛选项与详情标签页。`FeatureRepository` 按枚举名合并 `foxy.features` 中的偏好，忽略已移除的入口。已设置非零 `sort_order` 的模块优先按该值升序排列，其余模块按注册顺序追加。没有记录的模块在首次固定或收藏时写入偏好。
 
 游戏数据页面位于 `lib/feature/game_data/<domain>/page/<module>/`（9 个业务域，每个模块一个目录），壳页面位于 `lib/feature/shell/page/`。列表页统一用 `FoxyListPageLayout`，详情页由「主表单 + 若干子表 Tab」组成。
 

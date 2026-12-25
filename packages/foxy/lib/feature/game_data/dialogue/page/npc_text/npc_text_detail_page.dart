@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/dialogue/page/npc_text/npc_text_view.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/npc_text_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -31,7 +32,7 @@ class _NpcTextDetailPageState extends State<NpcTextDetailPage> {
             ? null
             : (entity.text00.isNotEmpty ? entity.text00 : entity.text01);
         return FoxyDetailPageLayout(
-          title: 'NPC 文本详情',
+          title: RouterMenu.npcText.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

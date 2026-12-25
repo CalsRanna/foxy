@@ -31,7 +31,7 @@ class _PoolTemplateListPageState extends State<PoolTemplateListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '刷新池列表',
+      title: RouterMenu.poolTemplate.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

@@ -31,7 +31,7 @@ class _QuestTemplateListPageState extends State<QuestTemplateListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '任务列表',
+      title: RouterMenu.questTemplate.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
