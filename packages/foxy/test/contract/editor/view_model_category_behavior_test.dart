@@ -60,20 +60,28 @@ void main() {
     });
   });
 
-  test('ReadViewModel refresh, filtering, reset, and disposal share one state source', () async {
-    final viewModel = MoreReadViewModel();
-    await viewModel.initSignals();
-    viewModel.setFeatures([_feature(1, 'Alpha'), _feature(2, 'Beta')]);
-    viewModel.searchController.init('alp');
-    await viewModel.refresh();
+  test('ReadViewModel applies active filters to the latest features', () {
+    final state = FeatureStateViewModel(repository: _FeatureRepository([]));
+    final viewModel = MoreReadViewModel(state.allFeatures);
+    addTearDown(viewModel.dispose);
+    final alpha = _feature(1, 'Alpha');
+    final beta = _feature(2, 'Beta').copyWith(description: 'Alpha preview');
+    final dbc = _feature(3, 'Alpha DBC').copyWith(category: 'dbc');
+    state.replaceFeatures([alpha, beta, dbc]);
 
-    expect(viewModel.filteredModules.value.map((item) => item.name), ['Alpha']);
+    viewModel.searchController.init('  aLP  ');
+    viewModel.search();
+    viewModel.setCategory('database');
+    expect(viewModel.filteredModules.value, [alpha, beta]);
+
+    final pinned = beta.copyWith(isPinned: true);
+    state.replaceFeatures([dbc, pinned, _feature(4, 'Gamma')]);
+    expect(viewModel.filteredModules.value, [pinned]);
+
     viewModel.reset();
-    await viewModel.refresh();
-    expect(viewModel.filteredModules.value, hasLength(2));
-
-    viewModel.dispose();
-    expect(viewModel.loading.value, isFalse);
+    expect(viewModel.searchController.collect(), isEmpty);
+    expect(viewModel.selectedCategory.value, isNull);
+    expect(viewModel.filteredModules.value, state.allFeatures.value);
   });
 
   test('StateViewModel updates atomically on success and retains its state on failure', () async {

@@ -135,7 +135,9 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 
 - 状态用 **signals / signals_flutter**（VM 暴露公开 `signal(...)` 字段，页面用 `SignalBuilder`）；禁止 Provider / Riverpod / Bloc。
   - **UseCase 层不持有响应式状态**：`use_case/` 禁止导入 `signals` / `signals_flutter`（由 lint `layer_dependency_boundary` 守护）；跨页面共享的响应式配置/状态放全局状态 ViewModel（如 `AgentProviderStateViewModel`）。
-  - **派生状态边界**：需要记忆化缓存或作为 `ReadonlySignal` 暴露的集合过滤/复合状态使用 `late final x = computed(...)`（如 `FeatureStateViewModel.pinnedFeatures`、`AgentViewModel.running`）；轻量布尔判断与投影直接写普通 Dart getter，由 `SignalBuilder` 自动追踪上游依赖。
+  - **本地派生状态**直接从已有数据和输入条件计算。集合筛选、排序或需要缓存的统计用 `computed`，轻量判断用普通 getter。共享数据通过 `ReadonlySignal` 传入，避免复制列表、手动订阅和异步刷新。参考 [MoreReadViewModel](packages/foxy/lib/feature/shell/view_model/more_read_view_model.dart)。
+  - **异步查询**访问数据库或外部服务时，维护加载和错误状态。请求可能重叠时，用请求版本号防止旧结果覆盖新结果。参考 [DashboardReadViewModel](packages/foxy/lib/feature/shell/view_model/dashboard_read_view_model.dart)。
+  - **长任务**按执行阶段维护状态和进度，按需提供取消、重试和重置。参考 [DbcImportWorkflowViewModel](packages/foxy/lib/feature/data_sync/view_model/dbc_import_workflow_view_model.dart)。
 - 组件用 shadcn_ui + lucide_icons_flutter；中文界面。
 - UI 一致性约定（audit 2026-08 后确立）：
   - **错误提示一律阻塞模态，且严禁行内警告/提示横幅**：错误提示统一使用 `DialogUtil.instance.error('失败类型：${FoxyExceptions.message(error)}')`（标题"错误"，需手动确认）；**禁止**非阻塞错误 toast、对话框内联错误，以及页面/子表/表单中的任何行内警告、提示或告警横幅（`ShadAlert`、`MaterialBanner` 或自建 `*Banner` 条，如共享模板提醒条等；由 lint `no_inline_banner` 强制守护）。成功提示才用 `DialogUtil.instance.success(...)`（唯一 toast 入口，全库禁止裸 `ShadSonner.of`）。
