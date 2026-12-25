@@ -5,30 +5,20 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 
-/// Bans top-level variables and functions in `lib/` (the project keeps
-/// every symbol inside a class), except `main` and isolate-worker entry
-/// points (`run*Worker`), which the Dart language requires to be
-/// top-level.
-///
-/// Top-level declarations pollute the package namespace and make
-/// dependencies implicit; every migrated symbol should live in its
-/// domain class.
+/// Keep public APIs and shared state in their owning classes. Library-private
+/// helpers and constants can live alongside the code that uses them.
 class AvoidTopLevelDeclarations extends AnalysisRule {
   static const LintCode code = LintCode(
     'avoid_top_level_declarations',
-    'Top-level declarations are banned; put the symbol inside a class.',
-    correctionMessage:
-        'Move the declaration into its domain class (e.g. an '
-        '`abstract final class` namespace).',
+    'Only private helpers, private constants and entry points may be top-level.',
+    correctionMessage: 'Move this declaration into its owning class or make the helper or constant private.',
     severity: DiagnosticSeverity.WARNING,
   );
 
   AvoidTopLevelDeclarations()
     : super(
         name: 'avoid_top_level_declarations',
-        description:
-            'Top-level variables/functions are banned; every symbol '
-            'must live in a class.',
+        description: 'Keeps public helpers and shared state inside classes.',
       );
 
   @override
@@ -58,16 +48,18 @@ class _Visitor extends SimpleAstVisitor<void> {
   void visitCompilationUnit(CompilationUnit node) {
     if (!_isLibPath(context.definingUnit.file.path)) return;
     for (final declaration in node.declarations) {
-      final name = switch (declaration) {
-        TopLevelVariableDeclaration() =>
-          declaration.variables.variables.first.name.lexeme,
-        FunctionDeclaration() => declaration.name.lexeme,
-        _ => null,
-      };
-      if (name == null) continue;
-      if (name == 'main') continue; // app entry (language requirement)
-      if (name.startsWith('run') && name.endsWith('Worker')) {
-        continue; // isolate entry (language requirement)
+      if (declaration is FunctionDeclaration) {
+        final name = declaration.name.lexeme;
+        if (name.startsWith('_') || name == 'main') continue;
+        if (name.startsWith('run') && name.endsWith('Worker')) continue;
+      } else if (declaration is TopLevelVariableDeclaration) {
+        final list = declaration.variables;
+        if (list.isConst &&
+            list.variables.every((v) => v.name.lexeme.startsWith('_'))) {
+          continue;
+        }
+      } else {
+        continue;
       }
       rule.reportAtNode(declaration);
     }

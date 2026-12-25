@@ -20,7 +20,7 @@ class NoKPrefixedStaticMemberRuleTest extends AnalysisRuleTest {
     super.setUp();
   }
 
-  void testInstanceFieldKPrefixDoesNotReport() async {
+  void test_instanceFieldKPrefixDoesNotReport() async {
     await assertNoDiagnostics(r'''
 class Foo {
   final kBar = 1;
@@ -28,7 +28,7 @@ class Foo {
 ''');
   }
 
-  void testStaticConstKPrefixReports() async {
+  void test_staticConstKPrefixReports() async {
     await assertDiagnostics(
       r'''
 abstract final class QuestFlags {
@@ -39,7 +39,7 @@ abstract final class QuestFlags {
     );
   }
 
-  void testStaticConstNoKDoesNotReport() async {
+  void test_staticConstNoKDoesNotReport() async {
     await assertNoDiagnostics(r'''
 abstract final class QuestFlags {
   static const flagOptions = 1;
@@ -47,7 +47,7 @@ abstract final class QuestFlags {
 ''');
   }
 
-  void testStaticFieldKPrefixReports() async {
+  void test_staticFieldKPrefixReports() async {
     await assertDiagnostics(
       r'''
 class Foo {

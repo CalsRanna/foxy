@@ -24,7 +24,7 @@ class ClassFileNameMatchRuleTest extends AnalysisRuleTest {
     super.setUp();
   }
 
-  void testNamespaceClassMatchingNameDoesNotReport() async {
+  void test_namespaceClassMatchingNameDoesNotReport() async {
     await assertNoDiagnostics(r'''
 abstract final class QuestFlags {
   static const flagOptions = 1;
@@ -32,7 +32,7 @@ abstract final class QuestFlags {
 ''');
   }
 
-  void testNamespaceClassWrongNameReports() async {
+  void test_namespaceClassWrongNameReports() async {
     await assertDiagnostics(
       r'''
 abstract final class Flags {
@@ -43,7 +43,7 @@ abstract final class Flags {
     );
   }
 
-  void testRegularClassDoesNotReport() async {
+  void test_regularClassDoesNotReport() async {
     await assertNoDiagnostics(r'''
 class FlagItem {
   final int value;
@@ -52,7 +52,7 @@ class FlagItem {
 ''');
   }
 
-  void testSingletonClassDoesNotReport() async {
+  void test_singletonClassDoesNotReport() async {
     await assertNoDiagnostics(r'''
 class QuestFlags {
   static final instance = QuestFlags._();

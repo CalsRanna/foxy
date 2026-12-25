@@ -20,7 +20,7 @@ class AvoidTopLevelDeclarationsRuleTest extends AnalysisRuleTest {
     super.setUp();
   }
 
-  void testClassMemberDoesNotReport() async {
+  void test_classMemberDoesNotReport() async {
     await assertNoDiagnostics(r'''
 abstract final class QuestFlags {
   static const flagOptions = 1;
@@ -29,7 +29,7 @@ abstract final class QuestFlags {
 ''');
   }
 
-  void testMainDoesNotReport() async {
+  void test_mainDoesNotReport() async {
     await assertNoDiagnostics(r'''
 void main() {
   print('hello');
@@ -37,7 +37,39 @@ void main() {
 ''');
   }
 
-  void testTopLevelConstReports() async {
+  void test_mixedPrivateAndPublicConstantsReport() async {
+    await assertDiagnostics(
+      r'''
+const _a = 1, publicValue = _a;
+''',
+      [lint(0, 31)],
+    );
+  }
+
+  void test_privateHelperAndConstantDoNotReport() async {
+    await assertNoDiagnostics(r'''
+const _prefix = '#';
+String _format(int id) => '$_prefix$id';
+class Row {
+  String label(int id) => _format(id);
+}
+''');
+  }
+
+  void test_privateMutableStateReports() async {
+    await assertDiagnostics(
+      r'''
+int _counter = 0;
+final _ids = <int>[];
+class Row {
+  void add() => _ids.add(_counter++);
+}
+''',
+      [lint(0, 17), lint(18, 21)],
+    );
+  }
+
+  void test_topLevelConstReports() async {
     await assertDiagnostics(
       r'''
 const kFoo = 1;
@@ -46,7 +78,7 @@ const kFoo = 1;
     );
   }
 
-  void testTopLevelFunctionReports() async {
+  void test_topLevelFunctionReports() async {
     await assertDiagnostics(
       r'''
 String formatFoo(int x) => '$x';
@@ -55,7 +87,7 @@ String formatFoo(int x) => '$x';
     );
   }
 
-  void testWorkerEntryDoesNotReport() async {
+  void test_workerEntryDoesNotReport() async {
     await assertNoDiagnostics(r'''
 Future<void> runDbcImportWorker(dynamic args) async {}
 ''');
