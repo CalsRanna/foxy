@@ -9,20 +9,20 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 @immutable
 class FoxyColorScheme {
   static const _lightItemQualityColors = <int, Color>{
-    0: Color(0xFF78716C),
-    2: Color(0xFF15803D),
-    3: Color(0xFF0066CC),
-    4: Color(0xFF9333EA),
-    5: Color(0xFFD97706),
-    6: Color(0xFFA17A2A),
-    7: Color(0xFF0284C7),
+    0: Color(0xFF66615C),
+    2: Color(0xFF137336),
+    3: Color(0xFF0060C0),
+    4: Color(0xFF882BE0),
+    5: Color(0xFFAE4200),
+    6: Color(0xFF7B5E14),
+    7: Color(0xFF0A6E8A),
   };
 
   static const _darkItemQualityColors = <int, Color>{
     0: Color(0xFF9D9D9D),
     2: Color(0xFF1EFF00),
-    3: Color(0xFF0070DD),
-    4: Color(0xFFA335EE),
+    3: Color(0xFF57A6FF),
+    4: Color(0xFFC682FF),
     5: Color(0xFFFF8000),
     6: Color(0xFFE6CC80),
     7: Color(0xFF00CCFF),
