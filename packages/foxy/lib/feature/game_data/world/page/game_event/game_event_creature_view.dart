@@ -145,12 +145,7 @@ class _GameEventCreatureViewState extends State<GameEventCreatureView>
   }
 
   Future<void> _destroy(GameEventCreatureKey key) async {
-    final confirmed = await DialogUtil.instance.confirm(
-      title: '确认删除',
-      description: '确定要删除这条记录吗？此操作不可撤销。',
-      confirmText: '删除',
-      destructive: true,
-    );
+    final confirmed = await DialogUtil.instance.confirmDelete();
     if (!confirmed) return;
     try {
       await viewModel.destroy(key);

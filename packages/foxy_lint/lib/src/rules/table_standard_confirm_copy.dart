@@ -4,27 +4,26 @@ import 'package:analyzer/analysis_rule/rule_visitor_registry.dart';
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
+import 'package:foxy_lint/src/editing.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 import 'package:foxy_lint/src/ui_ast.dart';
 
-/// Table delete and copy confirmations via `DialogUtil.instance.confirm` must
-/// use the project's standard confirmation descriptions.
+/// Table pages and sub-tables must use the standard record confirmations.
 class TableStandardConfirmCopy extends AnalysisRule {
   static const LintCode code = LintCode(
     'table_standard_confirm_copy',
-    'Use the standard delete or copy confirmation description.',
+    'Use DialogUtil.instance.confirmDelete() or '
+        'DialogUtil.instance.confirmCopy() for table records.',
     correctionMessage:
-        'Use the standard confirmation description for delete/copy record '
-        'dialogs defined in CONVENTIONS.md.',
+        'Replace the generic confirm call with the matching parameterless '
+        'helper and keep the cancellation check.',
     severity: DiagnosticSeverity.WARNING,
   );
 
   TableStandardConfirmCopy()
     : super(
         name: 'table_standard_confirm_copy',
-        description:
-            'Enforces standard delete/copy confirmation copy in table pages '
-            'and views.',
+        description: 'Requires standard delete and copy dialogs in tables.',
       );
 
   @override
@@ -40,44 +39,16 @@ class TableStandardConfirmCopy extends AnalysisRule {
 }
 
 class _Checker extends RecursiveAstVisitor<void> {
-  static const _expectedDescriptions = {
-    '\u786e\u8ba4\u5220\u9664':
-        '\u786e\u5b9a\u8981\u5220\u9664\u8fd9\u6761\u8bb0\u5f55\u5417\uff1f'
-        '\u6b64\u64cd\u4f5c\u4e0d\u53ef\u64a4\u9500\u3002',
-    '\u786e\u8ba4\u590d\u5236':
-        '\u786e\u5b9a\u8981\u590d\u5236\u8fd9\u6761\u8bb0\u5f55\u5417\uff1f',
-  };
-
   final TableStandardConfirmCopy rule;
 
   _Checker(this.rule);
 
   @override
-  void visitMethodInvocation(MethodInvocation node) {
-    if (node.methodName.name == 'confirm' &&
-        node.target?.toSource() == 'DialogUtil.instance') {
-      String? title;
-      NamedArgument? descriptionArg;
-      for (final arg in node.argumentList.arguments) {
-        if (arg is! NamedArgument) continue;
-        if (arg.name.lexeme == 'title' &&
-            arg.argumentExpression is StringLiteral) {
-          title = (arg.argumentExpression as StringLiteral).stringValue;
-        } else if (arg.name.lexeme == 'description') {
-          descriptionArg = arg;
-        }
-      }
-      final expected = _expectedDescriptions[title];
-      if (expected != null) {
-        final actual = descriptionArg?.argumentExpression is StringLiteral
-            ? (descriptionArg!.argumentExpression as StringLiteral).stringValue
-            : null;
-        if (actual != expected) {
-          rule.reportAtNode(descriptionArg ?? node);
-        }
-      }
+  void visitSimpleIdentifier(SimpleIdentifier node) {
+    if (node.name == 'confirm' &&
+        memberTarget(node)?.staticType?.element?.name == 'DialogUtil') {
+      rule.reportAtNode(node);
     }
-    super.visitMethodInvocation(node);
   }
 }
 

@@ -259,6 +259,8 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
 
   Future<void> _remove(CreatureFormationEntity row) async {
     final action = row.isLeader ? '解散编队' : '移出成员';
+    // Explain whether the whole formation or only one membership is removed.
+    // ignore: foxy_lint/table_standard_confirm_copy
     final confirmed = await DialogUtil.instance.confirm(
       context: context,
       title: action,

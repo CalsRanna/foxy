@@ -215,10 +215,10 @@ class XxxLinkedListViewModel
 - `@RoutePage() class XxxListPage extends StatefulWidget`;`initState` 调 `viewModel.initSignals()`;`dispose` 调 `viewModel.dispose()`。
 - 结构:`FoxyListPageLayout(title: 'X列表', filters: _buildFilters(), onSearch: viewModel.search, onReset: viewModel.reset, child: SignalBuilder(builder: (_) => _buildTable()))`；`_buildTable()` 返回 `FoxyTableSection` 包 `FoxyDataTable<BriefXxxEntity>`。
 - 表格列:`FoxyTableColumn.fixed(label, width, cell)` / `.flex`;长内容列注意 `min_table_column_width` lint 规则(列宽给足)。
-- 交互三件套(照抄 `skill_line_list_page.dart` 171-210 行):
+- 交互三件套(参照 `skill_line_list_page.dart` 的 `_buildTable`、`_copy` 和 `_destroy`):
   - 点击「新增」按钮、双击行、右键「编辑」一律 → `_navigateToDetail(...)` 进入本模块详情页(**双入口模块作为独立列表页存在时同样如此,禁止弹 `FoxyFormDialog`**);
   - 右键 `FoxyContextMenu.showRecordActions(...)` → 编辑/复制/删除（删除项自动红色样式）；
-  - 复制/删除前 `DialogUtil.instance.confirm(...)`（统一文案「确定要复制这条记录吗？」/「确定要删除这条记录吗？此操作不可撤销。」）,成功后 `DialogUtil.instance.success(...)`,失败 `DialogUtil.instance.error('失败类型：${FoxyExceptions.message(error)}')` —— **错误一律阻塞模态,禁止 toast**(UI 一致性约定)。
+  - 列表和子表复制前调用 `await DialogUtil.instance.confirmCopy()`，删除前调用 `await DialogUtil.instance.confirmDelete()`。返回 `false` 时立即退出，保留页面的 `mounted` 检查。成功后 `DialogUtil.instance.success(...)`,失败 `DialogUtil.instance.error('失败类型：${FoxyExceptions.message(error)}')` —— **错误一律阻塞模态,禁止 toast**(UI 一致性约定)。
 - 导航:`GetIt.instance.get<RouterFacade>().navigateToDetail(route: XxxDetailRoute(key: key), parentMenu: RouterMenu.xxx)`。
 
 ### 4.2 Detail page 要点

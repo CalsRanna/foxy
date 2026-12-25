@@ -7,11 +7,24 @@ import 'package:test_reflective_loader/test_reflective_loader.dart';
 void main() {
   defineReflectiveSuite(() {
     defineReflectiveTests(TableStandardConfirmCopyRuleTest);
+    defineReflectiveTests(TableStandardConfirmCopyViewTest);
   });
 }
 
 @reflectiveTest
 class TableStandardConfirmCopyRuleTest extends AnalysisRuleTest {
+  static const _types = '''
+class FoxyDataTable<T> {
+  const FoxyDataTable();
+}
+class DialogUtil {
+  static final instance = DialogUtil();
+  void confirm({required String title, String? description}) {}
+  void confirmCopy() {}
+  void confirmDelete() {}
+}
+''';
+
   @override
   String get testFileName => 'page/sample/sample_list_page.dart';
 
@@ -21,44 +34,75 @@ class TableStandardConfirmCopyRuleTest extends AnalysisRuleTest {
     super.setUp();
   }
 
-  void test_nonStandardDeleteCopy_reports() async {
-    await assertDiagnostics(
-      '''
-class FoxyDataTable<T> {
-  const FoxyDataTable();
-}
-class DialogUtil {
-  static final instance = DialogUtil();
-  void confirm({required String title, required String description}) {}
-}
-void build() {
+  void test_aliasAndTearOff_report() async {
+    const source =
+        '''
+$_types
+void build(String title) {
   const FoxyDataTable<int>();
-  DialogUtil.instance.confirm(
-    title: '\u786e\u8ba4\u5220\u9664',
-    description: '\u5220\u9664\uff1f',
-  );
+  final dialogs = DialogUtil.instance;
+  dialogs.confirm(title: title);
+  final ask = DialogUtil.instance.confirm;
+  ask(title: title);
 }
-''',
-      [lint(284, 18)],
-    );
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf('confirm(title:'), 7),
+      lint(source.indexOf('confirm;'), 7),
+    ]);
   }
 
-  void test_standardDeleteCopy_doesNotReport() async {
-    await assertNoDiagnostics('''
-class FoxyDataTable<T> {
-  const FoxyDataTable();
-}
-class DialogUtil {
-  static final instance = DialogUtil();
-  void confirm({required String title, required String description}) {}
-}
+  void test_directCallsWithStandardText_report() async {
+    const source =
+        '''
+$_types
 void build() {
   const FoxyDataTable<int>();
   DialogUtil.instance.confirm(
-    title: '\u786e\u8ba4\u5220\u9664',
-    description: '\u786e\u5b9a\u8981\u5220\u9664\u8fd9\u6761\u8bb0\u5f55\u5417\uff1f\u6b64\u64cd\u4f5c\u4e0d\u53ef\u64a4\u9500\u3002',
+    title: '确认删除',
+    description: '确定要删除这条记录吗？此操作不可撤销。',
   );
+  DialogUtil.instance.confirm(
+    title: '确认复制',
+    description: '确定要复制这条记录吗？',
+  );
+}
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf('confirm(\n'), 7),
+      lint(source.lastIndexOf('confirm(\n'), 7),
+    ]);
+  }
+
+  void test_nonTableConfirmation_doesNotReport() async {
+    await assertNoDiagnostics('''
+$_types
+void build() {
+  DialogUtil.instance.confirm(title: 'Disconnect');
 }
 ''');
   }
+
+  void test_wrappersAndUnrelatedConfirm_doNotReport() async {
+    await assertNoDiagnostics('''
+$_types
+class Other {
+  void confirm() {}
+}
+void build() {
+  const FoxyDataTable<int>();
+  DialogUtil.instance.confirmCopy();
+  DialogUtil.instance.confirmDelete();
+  Other().confirm();
+}
+''');
+  }
+}
+
+@reflectiveTest
+class TableStandardConfirmCopyViewTest
+    extends TableStandardConfirmCopyRuleTest {
+  @override
+  String get testFileName =>
+      'feature/game_data/sample/page/sample_sub_view.dart';
 }
