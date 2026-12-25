@@ -9,10 +9,13 @@ import 'package:signals_flutter/signals_flutter.dart';
 /// Uniform shell for business form dialogs (sub-table create/edit).
 ///
 /// Thin specialization of [FoxyDialog] that pairs standard form dialog layout
-/// with [saveActions]. Use it as the `builder` result of [DialogUtil.show].
-class FoxyFormDialog extends StatelessWidget {
+/// with [saveActions] and automatically locks dialog dismissal while a save is
+/// in flight. Use it as the `builder` result of [DialogUtil.show].
+class FoxyFormDialog extends StatefulWidget {
   final String title;
   final String? description;
+  final ReadonlySignal<bool>? submitting;
+  final bool dismissible;
 
   /// Dialog footer, rendered by [ShadDialog.actions]: right-aligned, pinned
   /// to the bottom while the content scrolls.
@@ -27,30 +30,14 @@ class FoxyFormDialog extends StatelessWidget {
     super.key,
     required this.title,
     this.description,
+    this.submitting,
+    this.dismissible = true,
     this.actions = const [],
     required this.child,
   });
 
   @override
-  Widget build(BuildContext context) {
-    return FoxyDialog(
-      title: title,
-      description: description,
-      actions: actions,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          // Keep the three fields inline even when the viewport shrinks.
-          const minWidth =
-              3 * FoxyFormItem.minInlineWidth + 2 * FoxyTheme.spacingSm;
-          if (constraints.maxWidth >= minWidth) return child;
-          return SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: SizedBox(width: minWidth, child: child),
-          );
-        },
-      ),
-    );
-  }
+  State<FoxyFormDialog> createState() => _FoxyFormDialogState();
 
   /// Footer for the standard "cancel + save" sub-table dialog.
   ///
@@ -58,9 +45,9 @@ class FoxyFormDialog extends StatelessWidget {
   /// toast, so every sub-table dialog ends the same way instead of each
   /// view re-implementing the try/catch/pop sequence.
   ///
-  /// A failed save is reported even when the dialog was dismissed while it
-  /// ran: the write did fail, and a silently swallowed error would leave
-  /// the user believing it succeeded.
+  /// Coordinates with an enclosing [FoxyFormDialog] to lock dismissal and
+  /// prevent duplicate submissions while [onSubmit] is running, restoring all
+  /// actions and dismiss behavior if the save fails.
   static List<Widget> saveActions({
     /// Context of the dialog itself; used to close it.
     required BuildContext context,
@@ -69,37 +56,207 @@ class FoxyFormDialog extends StatelessWidget {
     bool editing = false,
   }) {
     return [
-      SignalBuilder(
-        builder: (_) => ShadButton.outline(
-          enabled: !submitting.value,
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Text('取消'),
-        ),
+      _FoxyFormDialogCancelAction(
+        dialogContext: context,
+        submitting: submitting,
       ),
-      SignalBuilder(
+      _FoxyFormDialogSubmitAction(
+        dialogContext: context,
+        submitting: submitting,
+        onSubmit: onSubmit,
+        editing: editing,
+      ),
+    ];
+  }
+}
+
+abstract interface class _FoxyFormDialogAction {
+  ReadonlySignal<bool> get submitting;
+}
+
+class _FoxyFormDialogCancelAction extends StatelessWidget
+    implements _FoxyFormDialogAction {
+  final BuildContext dialogContext;
+  @override
+  final ReadonlySignal<bool> submitting;
+
+  const _FoxyFormDialogCancelAction({
+    required this.dialogContext,
+    required this.submitting,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = _FoxyFormDialogScope.maybeOf(context);
+    return SignalBuilder(
+      builder: (_) {
+        final busy = submitting.value || (scope?.inFlight.value ?? false);
+        return ShadButton.outline(
+          enabled: !busy,
+          onPressed: () {
+            if (submitting.peek() || (scope?.inFlight.peek() ?? false)) return;
+            Navigator.of(dialogContext).pop();
+          },
+          child: const Text('取消'),
+        );
+      },
+    );
+  }
+}
+
+class _FoxyFormDialogScope extends InheritedWidget {
+  final ReadonlySignal<bool> inFlight;
+  final ValueChanged<bool> setInFlight;
+
+  const _FoxyFormDialogScope({
+    required this.inFlight,
+    required this.setInFlight,
+    required super.child,
+  });
+
+  @override
+  bool updateShouldNotify(_FoxyFormDialogScope oldWidget) {
+    return inFlight != oldWidget.inFlight ||
+        setInFlight != oldWidget.setInFlight;
+  }
+
+  static _FoxyFormDialogScope? maybeOf(BuildContext context) {
+    return context.dependOnInheritedWidgetOfExactType<_FoxyFormDialogScope>();
+  }
+}
+
+class _FoxyFormDialogState extends State<FoxyFormDialog> {
+  final _inFlight = signal(false);
+
+  ReadonlySignal<bool>? get _effectiveSubmitting {
+    return widget.submitting ??
+        widget.actions
+            .whereType<_FoxyFormDialogAction>()
+            .firstOrNull
+            ?.submitting;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final externalSubmitting = _effectiveSubmitting;
+    return _FoxyFormDialogScope(
+      inFlight: _inFlight,
+      setInFlight: _setInFlight,
+      child: SignalBuilder(
         builder: (_) {
-          final busy = submitting.value;
-          return ShadButton(
-            enabled: !busy,
-            onPressed: () async {
-              try {
-                await onSubmit();
-              } catch (error) {
-                DialogUtil.instance.error(
-                  '保存失败：${FoxyExceptions.message(error)}',
+          final busy = _inFlight.value || (externalSubmitting?.value ?? false);
+          return FoxyDialog(
+            title: widget.title,
+            description: widget.description,
+            dismissible: widget.dismissible && !busy,
+            actions: widget.actions,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // Keep the three fields inline even when the viewport shrinks.
+                const minWidth =
+                    3 * FoxyFormItem.minInlineWidth + 2 * FoxyTheme.spacingSm;
+                if (constraints.maxWidth >= minWidth) return widget.child;
+                return SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: SizedBox(width: minWidth, child: widget.child),
                 );
-                return;
-              }
-              if (!context.mounted) return;
-              DialogUtil.instance.success('保存成功');
-              Navigator.of(context).pop();
-            },
-            child: Text(
-              busy ? (editing ? '更新中' : '保存中') : (editing ? '更新' : '保存'),
+              },
             ),
           );
         },
       ),
-    ];
+    );
+  }
+
+  @override
+  void dispose() {
+    _inFlight.dispose();
+    super.dispose();
+  }
+
+  void _setInFlight(bool value) {
+    if (!mounted) return;
+    _inFlight.value = value;
+  }
+}
+
+class _FoxyFormDialogSubmitAction extends StatefulWidget
+    implements _FoxyFormDialogAction {
+  final BuildContext dialogContext;
+  @override
+  final ReadonlySignal<bool> submitting;
+  final Future<void> Function() onSubmit;
+  final bool editing;
+
+  const _FoxyFormDialogSubmitAction({
+    required this.dialogContext,
+    required this.submitting,
+    required this.onSubmit,
+    required this.editing,
+  });
+
+  @override
+  State<_FoxyFormDialogSubmitAction> createState() =>
+      _FoxyFormDialogSubmitActionState();
+}
+
+class _FoxyFormDialogSubmitActionState
+    extends State<_FoxyFormDialogSubmitAction> {
+  final _localInFlight = signal(false);
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = _FoxyFormDialogScope.maybeOf(context);
+    final inFlight = scope?.inFlight ?? _localInFlight;
+    return SignalBuilder(
+      builder: (_) {
+        final busy = widget.submitting.value || inFlight.value;
+        return ShadButton(
+          enabled: !busy,
+          onPressed: () => _handleSubmit(scope),
+          child: Text(
+            busy
+                ? (widget.editing ? '更新中' : '保存中')
+                : (widget.editing ? '更新' : '保存'),
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _localInFlight.dispose();
+    super.dispose();
+  }
+
+  Future<void> _handleSubmit(_FoxyFormDialogScope? scope) async {
+    final inFlight = scope?.inFlight ?? _localInFlight;
+    if (widget.submitting.peek() || inFlight.peek()) return;
+    _setInFlight(scope, true);
+    var succeeded = false;
+    try {
+      await widget.onSubmit();
+      succeeded = true;
+    } catch (error) {
+      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
+      return;
+    } finally {
+      if (!succeeded) {
+        _setInFlight(scope, false);
+      }
+    }
+    if (!widget.dialogContext.mounted) return;
+    DialogUtil.instance.success('保存成功');
+    Navigator.of(widget.dialogContext).pop();
+  }
+
+  void _setInFlight(_FoxyFormDialogScope? scope, bool value) {
+    if (scope != null) {
+      scope.setInFlight(value);
+      return;
+    }
+    if (!mounted) return;
+    _localInFlight.value = value;
   }
 }
