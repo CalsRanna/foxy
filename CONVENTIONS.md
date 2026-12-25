@@ -50,7 +50,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 
 `packages/foxy_lint` 是项目专属 analyzer 插件。
 
-- 插件由**分析服务器**加载：从 Dart 3.10 / Flutter 3.38 起，`flutter analyze` / `dart analyze` CLI 也会执行插件（CLI 内部会启动分析服务器），因此 CI 的 analyze 关卡同样覆盖这些规则；`check.sh` 与 CI 同时校验 `dart analyze` 输出，防止插件解析失败时静默跳过。
+- 从 Dart 3.10 / Flutter 3.38 起，`flutter analyze` 和 `dart analyze` 也会启动**分析服务器**加载插件。本地和 CI 统一通过 `check.sh` 校验 `dart analyze` 的退出码和输出，防止插件解析失败时静默跳过。
 - 每次分析服务器启动时，插件管理器都会在 `~/.dartServer/.plugin_manager/<hash>/` 的合成包里执行 `dart pub upgrade` 解析插件依赖，这需要能访问 pub；解析失败时 CLI 会打印 `An error occurred while executing an analyzer plugin ...` 并跳过插件继续分析。
 - 规则同时由自身测试（`packages/foxy_lint/test/`，官方 `analyzer_testing` 框架）端到端保证。
 - 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 8 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。极少数合法例外在目标代码行就地使用 `// ignore: foxy_lint/<rule>` 并附英文原因说明。

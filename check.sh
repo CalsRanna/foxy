@@ -16,15 +16,28 @@ if grep -q "An error occurred while executing an analyzer plugin" <<< "$analyze_
   exit 1
 fi
 
+test_package() (
+  cd "packages/$1"
+  echo "Testing $1"
+  shift
+  "$@"
+)
+
+flutter_args=(--dart-define=FOXY_LOG_STACK_TRACES=false)
+if [[ $GITHUB_ACTIONS == true ]]; then
+  # CI resolves the workspace once up front and keeps stack traces enabled.
+  flutter_args=(--no-pub)
+fi
+
 for package in foxy foxy_ui; do
-  (cd "packages/$package" && flutter test --dart-define=FOXY_LOG_STACK_TRACES=false)
+  test_package "$package" flutter test "${flutter_args[@]}"
 done
 
 for package in foxy_agent foxy_core foxy_game; do
-  (cd "packages/$package" && dart test)
+  test_package "$package" dart test
 done
 
-# The generator and lint suites share an SDK cache and run serially in CI.
+# Serial execution avoids Windows file-lock races in the build_resolvers SDK cache.
 for package in foxy_generator foxy_lint; do
-  (cd "packages/$package" && dart test -j 1)
+  test_package "$package" dart test -j 1
 done
