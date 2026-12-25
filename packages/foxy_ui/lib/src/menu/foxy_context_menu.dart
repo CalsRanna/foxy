@@ -107,6 +107,7 @@ abstract final class FoxyContextMenu {
       position: position,
       items: [
         ShadContextMenuItem(
+          enabled: !busy,
           leading: const Icon(
             LucideIcons.squarePen,
             size: FoxyTheme.iconSizeMd,

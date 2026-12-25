@@ -31,7 +31,9 @@ class _FoxyLazyIndexedStackState extends State<FoxyLazyIndexedStack> {
 
   @override
   Widget build(BuildContext context) {
-    _visited.add(widget.index);
+    if (widget.index >= 0 && widget.index < widget.children.length) {
+      _visited.add(widget.index);
+    }
     return Stack(
       fit: StackFit.loose,
       children: [
