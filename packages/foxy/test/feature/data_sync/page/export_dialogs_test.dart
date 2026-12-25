@@ -192,7 +192,13 @@ void main() {
           operation: DbcSyncOperation.export,
           completed: 2,
           skipped: 0,
-          errors: [],
+          errors: [
+            DbcSyncError(
+              fileName: 'Achievement.dbc',
+              stage: DbcSyncStage.committing,
+              message: 'copy failed',
+            ),
+          ],
           cancelled: true,
         );
         vm.status.value = WorkflowStatus.cancelled;
@@ -200,7 +206,8 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('导出已取消'), findsOneWidget);
-        expect(find.text('DBC 导出已取消，已写入 2 个文件。'), findsOneWidget);
+        expect(find.text('DBC 导出已取消。'), findsOneWidget);
+        expect(find.textContaining('已写入'), findsNothing);
 
         // Return to table selection with previous selection intact.
         await tester.tap(find.widgetWithText(ShadButton, '重新选择'));
@@ -466,11 +473,14 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.text('导出已取消'), findsOneWidget);
-        expect(find.text('一键导出已取消，已写入 1 个 DBC 文件，未生成 MPQ 补丁。'), findsOneWidget);
+        expect(find.text('一键导出已取消。'), findsOneWidget);
+        expect(find.textContaining('已写入'), findsNothing);
+        expect(find.textContaining('未生成 MPQ'), findsNothing);
 
         // Return to selection, trigger failure, then dismiss error.
         await tester.tap(find.widgetWithText(ShadButton, '重新选择'));
         await tester.pumpAndSettle();
+        expect(find.text('已选 1 / 4 张表'), findsOneWidget);
         mode = 'fail';
         await tester.tap(find.widgetWithText(ShadButton, '导出'));
         await tester.pumpAndSettle();
