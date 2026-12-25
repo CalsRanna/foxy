@@ -873,6 +873,7 @@ class _SettingPageState extends State<SettingPage> {
       title: '导入 DBC 文件',
       description: '将从服务端目录读取 DBC 文件，并覆盖 Foxy 数据库中的对应表，此操作无法撤销。',
       confirmText: '开始导入',
+      destructive: true,
     );
     if (!confirmed || !mounted || importViewModel.isRunning) return;
     DialogUtil.show(

@@ -170,6 +170,104 @@ void main() {
     },
   );
 
+  testWidgets(
+    'Long release notes remain readable via scrolling and action buttons stay reachable on shorter windows',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final longNotes = [
+        '### 更新内容',
+        '- 首条更新说明：用于验证顶部内容可见。',
+        for (var i = 1; i <= 50; i++) '- 第 $i 项详细更新说明，涵盖桌面端界面、交互反馈与稳定性改进。',
+        '- 末条更新说明：滚动到底部后应清晰可读。',
+      ].join('\n');
+
+      final vm = UpdateViewModel();
+      vm.currentVersion.value = '1.5.3+1200';
+      vm.availableUpdate.value = UpdateManifestInfo(
+        channel: ReleaseChannel.nightly.name,
+        isPrerelease: true,
+        version: '1.5.4',
+        buildNumber: '1250',
+        label: '20261225 · abc1234',
+        zipUrl: Uri.parse('https://example.com/foxy.zip'),
+        sizeBytes: 42,
+        sha256: 'a',
+        notes: longNotes,
+      );
+
+      await tester.pumpWidget(
+        ShadApp(
+          navigatorKey: FoxyRouter.router.navigatorKey,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => Center(
+                child: ShadButton(
+                  onPressed: () => DialogUtil.show<void>(
+                    context: context,
+                    barrierDismissible: false,
+                    builder: (_) => UpdateDialog(vm: vm),
+                  ),
+                  child: const Text('打开更新'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('打开更新'));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      final frame = _dialogFrame(tester);
+      expect(frame.height, lessThanOrEqualTo(600 * DialogUtil.maxHeightRatio));
+
+      expect(find.textContaining('首条更新说明', findRichText: true), findsOneWidget);
+
+      final notesScroll = find.descendant(
+        of: find.byType(UpdateDialog),
+        matching: find.byType(SingleChildScrollView),
+      );
+      expect(notesScroll, findsOneWidget);
+      final scrollState = tester.widget<SingleChildScrollView>(notesScroll);
+      expect(scrollState.child, isNotNull);
+
+      // Scroll inside the release-notes panel to verify the final item is readable.
+      await tester.drag(notesScroll, const Offset(0, -3000));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('末条更新说明', findRichText: true).hitTestable(),
+        findsOneWidget,
+      );
+
+      // Both action buttons remain visible inside the dialog and reachable.
+      final laterButton = find.widgetWithText(ShadButton, '稍后再说');
+      final actionButton = find.widgetWithText(
+        ShadButton,
+        ReleaseChannel.installed == ReleaseChannel.nightly ? '下载并更新' : '下载并切换',
+      );
+      expect(laterButton.hitTestable(), findsOneWidget);
+      expect(actionButton.hitTestable(), findsOneWidget);
+      expect(
+        tester.getRect(laterButton).bottom,
+        lessThanOrEqualTo(frame.bottom),
+      );
+      expect(
+        tester.getRect(actionButton).bottom,
+        lessThanOrEqualTo(frame.bottom),
+      );
+
+      // Dismissing via the defer button closes the dialog without starting a download.
+      await tester.tap(laterButton);
+      await tester.pumpAndSettle();
+      expect(find.byType(UpdateDialog), findsNothing);
+      expect(vm.downloadProgress.value, isNull);
+    },
+  );
+
   testWidgets('A failed check needs only one confirmation', (tester) async {
     final vm = UpdateViewModel();
     const error = '无法连接更新服务器，请检查网络后重试';
