@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:foxy/app/router/route_resolver.dart';
@@ -349,6 +350,31 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                       showMatchRole: showMatchRole,
                     ),
                   ],
+                  if (group.hasMore) ...[
+                    const Divider(height: 1),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: FoxyTheme.spacingMd,
+                        vertical: FoxyTheme.spacingSm,
+                      ),
+                      child: Row(
+                        spacing: FoxyTheme.spacingXs,
+                        children: [
+                          Icon(
+                            LucideIcons.info,
+                            size: FoxyTheme.iconSizeSm,
+                            color: colors.mutedForeground,
+                          ),
+                          Expanded(
+                            child: FoxyDialog.hint(
+                              context,
+                              '仅预览前 ${group.records.length} 条，共 ${group.totalCount} 条引用（剩余 ${group.totalCount - group.records.length} 条未展开）',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ],
               ),
           ],
@@ -377,30 +403,44 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
     final showRole = showMatchRole && matchSummary.isNotEmpty;
 
     final titleWidget = hasPreview
-        ? Row(
-            spacing: FoxyTheme.spacingSm,
-            children: [
-              Text(
-                compactKey,
-                style: TextStyle(
-                  color: colors.mutedForeground,
-                  fontSize: FoxyTheme.fontSizeSmall,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
-              ),
-              Expanded(
-                child: Text(
-                  preview,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: colors.foreground,
-                    fontSize: FoxyTheme.fontSizeSmall,
-                    fontWeight: FoxyTheme.fontWeightMedium,
+        ? LayoutBuilder(
+            builder: (_, constraints) {
+              // Cap the key width so long composite keys ellipsize cleanly
+              // without overflowing or starving the preview text.
+              final maxKeyWidth =
+                  math.max(0.0, constraints.maxWidth - FoxyTheme.spacingSm) *
+                  0.45;
+              return Row(
+                spacing: FoxyTheme.spacingSm,
+                children: [
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: maxKeyWidth),
+                    child: Text(
+                      compactKey,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: colors.mutedForeground,
+                        fontSize: FoxyTheme.fontSizeSmall,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
                   ),
-                ),
-              ),
-            ],
+                  Expanded(
+                    child: Text(
+                      preview,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: colors.foreground,
+                        fontSize: FoxyTheme.fontSizeSmall,
+                        fontWeight: FoxyTheme.fontWeightMedium,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
           )
         : Text(
             compactKey,
@@ -487,16 +527,17 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
     final hasMultipleGroups = report.groups.length > 1;
     final allExpanded =
         hasMultipleGroups && _expandedTables.length == report.groups.length;
+    final failedTableCount = report.groups
+        .where((group) => group.errorMessage != null)
+        .length;
+    final summary = failedTableCount > 0
+        ? '共 ${report.totalHitCount} 条引用 · ${report.hitTableCount} 张命中表 · $failedTableCount 张查询失败'
+        : '共 ${report.totalHitCount} 条引用 · ${report.hitTableCount} 张命中表';
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       spacing: FoxyTheme.spacingSm,
       children: [
-        Expanded(
-          child: FoxyDialog.hint(
-            context,
-            '共 ${report.totalHitCount} 条引用 · ${report.groups.length} 张表',
-          ),
-        ),
+        Expanded(child: FoxyDialog.hint(context, summary)),
         if (hasMultipleGroups)
           ShadButton.ghost(
             size: ShadButtonSize.sm,
@@ -557,6 +598,11 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
           ..addAll(
             report.groups
                 .take(_initialExpandedGroups)
+                .map((group) => group.sourceTable),
+          )
+          ..addAll(
+            report.groups
+                .where((group) => group.errorMessage != null)
                 .map((group) => group.sourceTable),
           );
       });
