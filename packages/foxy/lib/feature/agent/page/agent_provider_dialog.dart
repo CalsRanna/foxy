@@ -50,6 +50,7 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
             child: FoxyStringInput(
               controller: _baseUrlController,
               placeholder: 'https://api.openai.com/v1',
+              onSubmitted: (_) => _submit(),
             ),
           ),
           FoxyFormItem(
@@ -57,6 +58,7 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
             child: FoxyStringInput(
               controller: _modelController,
               placeholder: '例如 gpt-4o',
+              onSubmitted: (_) => _submit(),
             ),
           ),
           FoxyFormItem(
@@ -65,20 +67,19 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
               controller: _apiKeyController,
               placeholder: '本地服务可留空',
               obscureText: true,
+              onSubmitted: (_) => _submit(),
             ),
           ),
           FoxyFormItem(
             label: '推理摘要',
-            child: Row(
-              spacing: FoxyTheme.spacingSm,
-              children: [
-                ShadSwitch(
-                  value: _requestReasoningSummary,
-                  onChanged: (value) =>
-                      setState(() => _requestReasoningSummary = value),
-                ),
-                Expanded(child: FoxyDialog.hint(context, '请求推理摘要（仅支持的模型）')),
-              ],
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: ShadSwitch(
+                value: _requestReasoningSummary,
+                onChanged: (value) =>
+                    setState(() => _requestReasoningSummary = value),
+                label: FoxyDialog.hint(context, '请求推理摘要（仅支持的模型）'),
+              ),
             ),
           ),
         ],
@@ -107,6 +108,17 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
     final model = _modelController.collect().trim();
     if (baseUrl.isEmpty || model.isEmpty) {
       DialogUtil.instance.error('请填写 Base URL 和模型名称');
+      return;
+    }
+    final uri = Uri.tryParse(baseUrl);
+    final validBaseUrl =
+        uri != null &&
+        !baseUrl.contains(RegExp(r'\s')) &&
+        (uri.scheme == 'http' || uri.scheme == 'https') &&
+        uri.hasAuthority &&
+        uri.host.isNotEmpty;
+    if (!validBaseUrl) {
+      DialogUtil.instance.error('Base URL 必须以 http:// 或 https:// 开头并包含有效地址');
       return;
     }
     Navigator.of(context).pop(
