@@ -101,6 +101,23 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           );
         }
 
+        if (workflowStatus == WorkflowStatus.cancelled) {
+          return FoxyDialog(
+            title: '导出已取消',
+            actions: [
+              ShadButton.outline(
+                onPressed: _vm.reset,
+                child: const Text('重新选择'),
+              ),
+              ShadButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                child: const Text('确定'),
+              ),
+            ],
+            child: SelectionArea(child: FoxyDialog.body('DBC 导出已取消。')),
+          );
+        }
+
         if (exporting) {
           // While a task is in flight, block every way out (Esc, back
           // gesture): closing the dialog mid-run would leave the task
@@ -128,15 +145,26 @@ class _DbcExportDialogState extends State<DbcExportDialog>
         }
 
         final items = _filterItems(allItems);
+        final hasQuery = _query.value.isNotEmpty;
         final selectedCount = allItems
             .where((item) => item.selected && item.canSelect)
             .length;
         final selectableCount = allItems.where((item) => item.canSelect).length;
-        final allSelected =
-            selectableCount > 0 &&
-            allItems
-                .where((item) => item.canSelect)
-                .every((item) => item.selected);
+        final visibleSelectable = items
+            .where((item) => item.canSelect)
+            .toList();
+        final visibleSelectedCount = visibleSelectable
+            .where((item) => item.selected)
+            .length;
+        final allVisibleSelected =
+            visibleSelectable.isNotEmpty &&
+            visibleSelectedCount == visibleSelectable.length;
+        final selectAllLabel = hasQuery
+            ? (allVisibleSelected ? '取消匹配项' : '全选匹配项')
+            : (allVisibleSelected ? '取消全选' : '全选');
+        final selectionSummary = hasQuery
+            ? '已选 $selectedCount / $selectableCount 张表 · 匹配 ${items.length} 张（已选 $visibleSelectedCount）'
+            : '已选 $selectedCount / $selectableCount 张表';
         final hasOutputDirectory = _vm.outputDirectory.value != null;
 
         return FoxyDialog(
@@ -144,11 +172,26 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           scrollable: false,
           actions: [
             ShadButton.outline(
-              enabled: selectableCount > 0,
-              onPressed: () => _vm.setAllSelectableSelected(!allSelected),
-              child: Text(allSelected ? '取消全选' : '全选'),
+              enabled: visibleSelectable.isNotEmpty,
+              onPressed: () => _toggleVisibleSelection(
+                visibleSelectable,
+                !allVisibleSelected,
+                filtered: hasQuery,
+              ),
+              child: Text(selectAllLabel),
             ),
-            const Spacer(),
+            Expanded(
+              child: Text(
+                selectionSummary,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: FoxyTheme.colorsOf(context).mutedForeground,
+                  fontSize: FoxyTheme.fontSizeSmall,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
             ShadButton.outline(
               onPressed: () => Navigator.of(context).maybePop(),
               child: const Text('取消'),
@@ -256,5 +299,23 @@ class _DbcExportDialogState extends State<DbcExportDialog>
   void _reset() {
     _searchController.clear();
     _query.value = '';
+  }
+
+  void _toggleVisibleSelection(
+    List<DbcExportItem> visibleSelectable,
+    bool selected, {
+    required bool filtered,
+  }) {
+    if (!filtered) {
+      _vm.setAllSelectableSelected(selected);
+      return;
+    }
+    batch(() {
+      for (final item in visibleSelectable) {
+        if (item.selected != selected) {
+          _vm.setItemSelected(item.tableName, selected);
+        }
+      }
+    });
   }
 }
