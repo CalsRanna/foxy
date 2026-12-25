@@ -76,6 +76,21 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
           spacing: FoxyTheme.spacingLg,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (!eligibility.canRollback && eligibility.reason != null)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                spacing: FoxyTheme.spacingXs,
+                children: [
+                  Icon(
+                    LucideIcons.info,
+                    size: FoxyTheme.iconSizeSm,
+                    color: FoxyTheme.colorsOf(context).mutedForeground,
+                  ),
+                  Expanded(
+                    child: FoxyDialog.hint(context, eligibility.reason!),
+                  ),
+                ],
+              ),
             if (source != null) _CopySourceRow(sourceKey: source),
             if (rows.isEmpty)
               const _EmptyDetailState()

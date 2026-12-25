@@ -255,4 +255,98 @@ void main() {
       expect(find.byType(ShadDialog), findsNothing);
     },
   );
+
+  testWidgets(
+    'Displays rollback ineligibility reason when disabled and omits it when eligible',
+    (tester) async {
+      final missingWorld = ActivityLogEntity(
+        module: 'creature_template',
+        actionType: ActivityActionType.update,
+        entityName: '巡逻兵',
+        createdAt: DateTime(2026, 11, 23),
+        details: const ActivityLogDetails([
+          ActivityRowChange(
+            table: 'creature_template',
+            beforeKey: {'entry': 123},
+            afterKey: {'entry': 123},
+            changes: {'minlevel': ActivityFieldChange(12, 15)},
+          ),
+        ]),
+      );
+      await tester.pumpWidget(
+        ShadApp(
+          home: Scaffold(body: ActivityLogDetail(activity: missingWorld)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('历史动态未记录来源世界库，无法撤销'), findsOneWidget);
+      expect(
+        tester
+            .widget<ShadButton>(find.widgetWithText(ShadButton, '撤销变更'))
+            .enabled,
+        isFalse,
+      );
+
+      final missingSnapshot = ActivityLogEntity(
+        worldDatabase: 'acore_world',
+        module: 'creature_template',
+        actionType: ActivityActionType.create,
+        entityName: '新卫兵',
+        createdAt: DateTime(2026, 11, 23),
+        details: const ActivityLogDetails([
+          ActivityRowChange(
+            table: 'creature_template',
+            beforeKey: null,
+            afterKey: {'entry': 124},
+          ),
+        ]),
+      );
+      await tester.pumpWidget(
+        ShadApp(
+          home: Scaffold(body: ActivityLogDetail(activity: missingSnapshot)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('该条动态缺少新增时的快照，无法安全撤销'), findsOneWidget);
+      expect(
+        tester
+            .widget<ShadButton>(find.widgetWithText(ShadButton, '撤销变更'))
+            .enabled,
+        isFalse,
+      );
+
+      final eligible = ActivityLogEntity(
+        worldDatabase: 'acore_world',
+        module: 'creature_template',
+        actionType: ActivityActionType.update,
+        entityName: '巡逻兵',
+        createdAt: DateTime(2026, 11, 23),
+        details: const ActivityLogDetails([
+          ActivityRowChange(
+            table: 'creature_template',
+            beforeKey: {'entry': 123},
+            afterKey: {'entry': 123},
+            changes: {'minlevel': ActivityFieldChange(12, 15)},
+          ),
+        ]),
+      );
+      await tester.pumpWidget(
+        ShadApp(
+          home: Scaffold(body: ActivityLogDetail(activity: eligible)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('历史动态未记录来源世界库，无法撤销'), findsNothing);
+      expect(find.text('该条动态缺少新增时的快照，无法安全撤销'), findsNothing);
+      expect(
+        tester
+            .widget<ShadButton>(find.widgetWithText(ShadButton, '撤销变更'))
+            .enabled,
+        isTrue,
+      );
+    },
+  );
 }
