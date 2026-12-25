@@ -68,8 +68,7 @@ class FoxyDialog extends StatelessWidget {
       actions: actions,
       child: child,
     );
-    if (dismissible) return dialog;
-    return PopScope(canPop: false, child: dialog);
+    return PopScope(canPop: dismissible, child: dialog);
   }
 
   /// Standard body paragraph with uniform line height.
@@ -208,14 +207,17 @@ class FoxyDialog extends StatelessWidget {
     required String detail,
     String idleText = '正在准备',
   }) {
+    final effectiveRatio = ratio != null && ratio.isFinite
+        ? ratio.clamp(0.0, 1.0)
+        : null;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: FoxyTheme.spacingSm,
       children: [
-        if (ratio != null)
+        if (effectiveRatio != null)
           TweenAnimationBuilder<double>(
-            tween: Tween<double>(begin: 0, end: ratio.clamp(0.0, 1.0)),
+            tween: Tween<double>(begin: 0, end: effectiveRatio),
             duration: FoxyTheme.motionNormal,
             curve: FoxyTheme.motionCurve,
             builder: (context, value, _) => Column(
@@ -245,7 +247,7 @@ class FoxyDialog extends StatelessWidget {
             style: const TextStyle(fontWeight: FoxyTheme.fontWeightMedium),
           ),
         if (detail.isNotEmpty) hint(context, detail),
-        if (ratio == null && label.isEmpty) hint(context, idleText),
+        if (effectiveRatio == null && label.isEmpty) hint(context, idleText),
       ],
     );
   }

@@ -143,7 +143,11 @@ class _AgentPageState extends State<AgentPage> {
     _handledLaunchToken = widget.contextLaunchToken;
     viewModel.startSessionWithContext(recordContext);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _composerFocus.requestFocus();
+      if (mounted &&
+          viewModel.ready.peek() &&
+          viewModel.provider.peek() != null) {
+        _composerFocus.requestFocus();
+      }
     });
   }
 
@@ -472,7 +476,9 @@ class _AgentPageState extends State<AgentPage> {
   Widget _buildMessageList(double horizontalPadding) {
     return SignalBuilder(
       builder: (_) {
-        if (!viewModel.ready.value) return const SizedBox.shrink();
+        if (!viewModel.ready.value) {
+          return const Center(child: FoxyLoadingIndicator());
+        }
 
         final sessionId = viewModel.activeSessionId.value;
         final messages = viewModel.messages.value;
@@ -631,7 +637,9 @@ class _AgentPageState extends State<AgentPage> {
           final activeId = viewModel.activeSessionId.value;
           final runningIds = viewModel.runningSessionIds;
           if (sessions.isEmpty) {
-            if (!viewModel.ready.value) return const SizedBox.shrink();
+            if (!viewModel.ready.value) {
+              return const Center(child: FoxyLoadingIndicator());
+            }
             return Center(
               child: Padding(
                 padding: const EdgeInsets.symmetric(
@@ -969,7 +977,13 @@ class _AgentPageState extends State<AgentPage> {
 
   Future<void> _openExternalLink(Uri uri) async {
     try {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
+      final launched = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+      if (!launched && mounted) {
+        DialogUtil.instance.error('无法打开链接：$uri');
+      }
     } catch (_) {
       if (mounted) DialogUtil.instance.error('无法打开链接：$uri');
     }
@@ -1052,7 +1066,9 @@ class _AgentPageState extends State<AgentPage> {
 
   void _startNewSession() {
     viewModel.startNewSession();
-    _composerFocus.requestFocus();
+    if (viewModel.ready.peek() && viewModel.provider.peek() != null) {
+      _composerFocus.requestFocus();
+    }
   }
 
   static Set<AgentChatMessage> _copyableAssistantMessages(
