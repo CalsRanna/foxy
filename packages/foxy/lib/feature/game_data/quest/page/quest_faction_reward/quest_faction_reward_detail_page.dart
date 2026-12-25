@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/quest/page/quest_faction_reward/quest_faction_reward_view.dart';
 import 'package:foxy/feature/game_data/quest/view_model/quest_faction_reward_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -29,7 +30,7 @@ class _QuestFactionRewardDetailPageState
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '任务声望详情',
+          title: RouterMenu.questFactionReward.detailLabel,
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(

@@ -37,7 +37,7 @@ class _GameObjectLootTemplateListPageState
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: SharedLootKind.gameObject.title,
+      title: RouterMenu.gameObjectLootTemplate.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

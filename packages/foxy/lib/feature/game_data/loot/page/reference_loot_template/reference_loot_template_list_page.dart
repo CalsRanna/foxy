@@ -33,7 +33,7 @@ class _ReferenceLootTemplateListPageState
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '引用掉落模板列表',
+      title: RouterMenu.referenceLootTemplate.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

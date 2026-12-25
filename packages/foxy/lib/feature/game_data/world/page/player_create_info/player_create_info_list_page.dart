@@ -31,7 +31,7 @@ class _PlayerCreateInfoListPageState extends State<PlayerCreateInfoListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '出生信息列表',
+      title: RouterMenu.playerCreateInfo.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

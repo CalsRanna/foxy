@@ -4,65 +4,6 @@ import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class FoxyFeatureCard extends StatefulWidget {
-  static const _featureIconMap = <String, IconData>{
-    'pawPrint': LucideIcons.pawPrint,
-    'crosshair': LucideIcons.crosshair,
-    'swords': LucideIcons.swords,
-    'badgeQuestionMark': LucideIcons.badgeQuestionMark,
-    'mapPin': LucideIcons.mapPin,
-    'mapPinned': LucideIcons.mapPinned,
-    'messageCircle': LucideIcons.messageCircle,
-    'code': LucideIcons.code,
-    'shell': LucideIcons.shell,
-    'list': LucideIcons.list,
-    'bookOpen': LucideIcons.bookOpen,
-    'listFilter': LucideIcons.listFilter,
-    'userPlus': LucideIcons.userPlus,
-    'map': LucideIcons.map,
-    'laugh': LucideIcons.laugh,
-    'trophy': LucideIcons.trophy,
-    'arrowUpDown': LucideIcons.arrowUpDown,
-    'trendingUp': LucideIcons.trendingUp,
-    'info': LucideIcons.info,
-    'coins': LucideIcons.coins,
-    'wand': LucideIcons.wand,
-    'gem': LucideIcons.gem,
-    'triangle': LucideIcons.triangle,
-    'award': LucideIcons.award,
-    'banknote': LucideIcons.banknote,
-    'layers': LucideIcons.layers,
-    'ruler': LucideIcons.ruler,
-    'sparkles': LucideIcons.sparkles,
-    'hammer': LucideIcons.hammer,
-    'graduationCap': LucideIcons.graduationCap,
-    'boxes': LucideIcons.boxes,
-    'flame': LucideIcons.flame,
-    'wandSparkles': LucideIcons.wandSparkles,
-    'messageSquareText': LucideIcons.messageSquareText,
-    'messageSquareQuote': LucideIcons.messageSquareQuote,
-    'megaphone': LucideIcons.megaphone,
-    'messagesSquare': LucideIcons.messagesSquare,
-    'shuffle': LucideIcons.shuffle,
-    'tag': LucideIcons.tag,
-    'shirt': LucideIcons.shirt,
-    'ban': LucideIcons.ban,
-    'compass': LucideIcons.compass,
-    'fish': LucideIcons.fish,
-    'mail': LucideIcons.mail,
-    'flag': LucideIcons.flag,
-    'shield': LucideIcons.shield,
-    'route': LucideIcons.route,
-    'network': LucideIcons.network,
-    'calendar': LucideIcons.calendar,
-    'calendarClock': LucideIcons.calendarClock,
-    'store': LucideIcons.store,
-    'messageSquarePlus': LucideIcons.messageSquarePlus,
-    'skull': LucideIcons.skull,
-    'handCoins': LucideIcons.handCoins,
-    'scissors': LucideIcons.scissors,
-    'packageOpen': LucideIcons.packageOpen,
-  };
-
   final FeatureEntity feature;
   final bool seamless;
   final bool showStatusIcons;
@@ -174,9 +115,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
     FoxyColorScheme colors,
     Color favoriteColor,
   ) {
-    final iconData =
-        FoxyFeatureCard._featureIconMap[widget.feature.icon] ??
-        LucideIcons.circleAlert;
+    final iconData = widget.feature.menu.icon;
     final accent = _categoryAccent(widget.feature.category, colors);
 
     final iconBadge = Container(

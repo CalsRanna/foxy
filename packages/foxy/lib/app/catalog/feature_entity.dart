@@ -1,85 +1,52 @@
+import 'package:foxy/app/router/router_menu.dart';
+
+/// A registered module with this database's display and navigation preferences.
 class FeatureEntity {
-  final int id;
+  final RouterMenu menu;
   final String name;
   final String description;
-  final String icon;
-  final String routerMenu;
-  final String category;
   final bool isPinned;
   final bool isFavorite;
-  final int sortOrder;
-  final DateTime createdAt;
-  final DateTime updatedAt;
+  final int? sortOrder;
 
-  const FeatureEntity({
-    required this.id,
-    required this.name,
-    required this.description,
-    required this.icon,
-    required this.routerMenu,
-    this.category = 'database',
-    this.isPinned = false,
-    this.isFavorite = false,
-    this.sortOrder = 0,
-    required this.createdAt,
-    required this.updatedAt,
-  });
-
-  factory FeatureEntity.fromJson(Map<String, dynamic> json) {
-    return FeatureEntity(
-      id: json['id'] as int,
-      name: json['name'] as String,
-      description: json['description'] as String,
-      icon: json['icon'] as String,
-      routerMenu: json['router_menu'] as String,
-      category: (json['category'] as String?) ?? 'database',
-      isPinned: json['is_pinned'] == 1 || json['is_pinned'] == true,
-      isFavorite: json['is_favorite'] == 1 || json['is_favorite'] == true,
-      sortOrder: (json['sort_order'] as int?) ?? 0,
-      createdAt: DateTime.parse(json['created_at'] as String),
-      updatedAt: DateTime.parse(json['updated_at'] as String),
-    );
-  }
-
-  FeatureEntity copyWith({
-    int? id,
+  FeatureEntity({
+    required this.menu,
     String? name,
     String? description,
-    String? icon,
-    String? routerMenu,
-    String? category,
-    bool? isPinned,
-    bool? isFavorite,
-    int? sortOrder,
-    DateTime? createdAt,
-    DateTime? updatedAt,
-  }) {
+    this.isPinned = false,
+    this.isFavorite = false,
+    this.sortOrder,
+  }) : name = name ?? menu.title,
+       description = description ?? menu.description;
+
+  factory FeatureEntity.fromPreferences(
+    RouterMenu menu,
+    Map<String, dynamic> row,
+  ) {
+    final name = row['name'] as String;
+    final description = row['description'] as String;
     return FeatureEntity(
-      id: id ?? this.id,
-      name: name ?? this.name,
-      description: description ?? this.description,
-      icon: icon ?? this.icon,
-      routerMenu: routerMenu ?? this.routerMenu,
-      category: category ?? this.category,
-      isPinned: isPinned ?? this.isPinned,
-      isFavorite: isFavorite ?? this.isFavorite,
-      sortOrder: sortOrder ?? this.sortOrder,
-      createdAt: createdAt ?? this.createdAt,
-      updatedAt: updatedAt ?? this.updatedAt,
+      menu: menu,
+      name: name.isEmpty || name == menu.legacyTitle ? null : name,
+      description: description.isEmpty || description == menu.legacyDescription
+          ? null
+          : description,
+      isPinned: row['is_pinned'] == 1 || row['is_pinned'] == true,
+      isFavorite: row['is_favorite'] == 1 || row['is_favorite'] == true,
+      sortOrder: row['sort_order'] == 0 ? null : row['sort_order'] as int?,
     );
   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'description': description,
-      'icon': icon,
-      'router_menu': routerMenu,
-      'category': category,
-      'is_pinned': isPinned ? 1 : 0,
-      'is_favorite': isFavorite ? 1 : 0,
-      'sort_order': sortOrder,
-    };
+  String get category => menu.category;
+
+  FeatureEntity copyWith({bool? isPinned, bool? isFavorite}) {
+    return FeatureEntity(
+      menu: menu,
+      name: name,
+      description: description,
+      isPinned: isPinned ?? this.isPinned,
+      isFavorite: isFavorite ?? this.isFavorite,
+      sortOrder: sortOrder,
+    );
   }
 }

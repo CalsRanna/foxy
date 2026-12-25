@@ -32,7 +32,7 @@ class _ItemRandomSuffixListPageState extends State<ItemRandomSuffixListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '随机后缀列表',
+      title: RouterMenu.itemRandomSuffix.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

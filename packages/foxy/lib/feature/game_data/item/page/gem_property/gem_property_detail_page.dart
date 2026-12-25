@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/item/page/gem_property/gem_property_view.dart';
 import 'package:foxy/feature/game_data/item/view_model/gem_property_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -27,7 +28,7 @@ class _GemPropertyDetailPageState extends State<GemPropertyDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '宝石属性详情',
+          title: RouterMenu.gemProperty.detailLabel,
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(

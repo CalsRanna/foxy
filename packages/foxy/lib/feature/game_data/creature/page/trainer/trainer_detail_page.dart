@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/creature/page/trainer/trainer_spell_view.dart';
 import 'package:foxy/feature/game_data/creature/page/trainer/trainer_view.dart';
 import 'package:foxy/feature/game_data/creature/view_model/trainer_detail_view_model.dart';
@@ -35,7 +36,7 @@ class _TrainerDetailPageState extends State<TrainerDetailPage> {
         final key = viewModel.persistedKey.value;
         final trainerId = key ?? 0;
         return FoxyDetailPageLayout(
-          title: '训练师详情',
+          title: RouterMenu.trainer.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.greeting,
           isNew: key == null,

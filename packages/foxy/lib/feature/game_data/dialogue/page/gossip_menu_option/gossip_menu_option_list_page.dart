@@ -34,7 +34,7 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '对话选项列表',
+      title: RouterMenu.gossipMenuOption.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

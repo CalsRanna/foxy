@@ -33,7 +33,7 @@ class _FishingLootTemplateListPageState
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '钓鱼掉落列表',
+      title: RouterMenu.fishingLootTemplate.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

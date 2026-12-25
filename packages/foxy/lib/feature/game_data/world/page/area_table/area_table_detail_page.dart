@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/world/page/area_table/area_table_fishing_loot_view.dart';
 import 'package:foxy/feature/game_data/world/page/area_table/area_table_view.dart';
 import 'package:foxy/feature/game_data/world/view_model/area_table_detail_view_model.dart';
@@ -40,7 +41,7 @@ class _AreaTableDetailPageState extends State<AreaTableDetailPage> {
                   ? entity.areaNameLangZhCN
                   : entity.areaNameLangEnUS);
         return FoxyDetailPageLayout(
-          title: '区域详情',
+          title: RouterMenu.areaTable.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

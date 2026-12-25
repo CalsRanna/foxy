@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/dialogue/page/page_text/page_text_view.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/page_text_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -27,7 +28,7 @@ class _PageTextDetailPageState extends State<PageTextDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '页面文本详情',
+          title: RouterMenu.pageText.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.text,
           isNew: key == null,

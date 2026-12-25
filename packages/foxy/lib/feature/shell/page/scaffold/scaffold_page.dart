@@ -441,12 +441,10 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     final activeMenu = routerFacade.activeMenu;
     final pinnedFeatures = featureState.pinnedFeatures.value;
     final featureLabels = {
-      for (final feature in pinnedFeatures) feature.routerMenu: feature.name,
+      for (final feature in pinnedFeatures) feature.menu: feature.name,
     };
     final menus = RouterMenu.sidebarMenus(
-      pinnedFeatures.map(
-        (feature) => RouterMenu.values.byName(feature.routerMenu),
-      ),
+      pinnedFeatures.map((feature) => feature.menu),
     );
     final bottomSet = const {
       RouterMenu.integrityCheck,
@@ -615,9 +613,9 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     RouterMenu menu,
     bool showText,
     RouterMenu active,
-    Map<String, String> featureLabels,
+    Map<RouterMenu, String> featureLabels,
   ) {
-    final featureName = featureLabels[menu.name];
+    final featureName = featureLabels[menu];
     final label = (featureName != null && featureName.isNotEmpty)
         ? featureName
         : menu.title;

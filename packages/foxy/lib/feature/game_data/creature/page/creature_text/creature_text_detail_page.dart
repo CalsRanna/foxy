@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_text_entity.dart';
 import 'package:foxy/feature/game_data/creature/page/creature_text/creature_text_view.dart';
 import 'package:foxy/feature/game_data/creature/view_model/creature_text_detail_view_model.dart';
@@ -32,7 +33,7 @@ class _CreatureTextDetailPageState extends State<CreatureTextDetailPage> {
             ? null
             : (entity.comment.isNotEmpty ? entity.comment : entity.text);
         return FoxyDetailPageLayout(
-          title: '生物台词详情',
+          title: RouterMenu.creatureText.detailLabel,
           recordKey: key == null
               ? null
               : '#${key.creatureId}:${key.groupId}:${key.id}',

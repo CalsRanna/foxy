@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/world/page/holiday/holiday_view.dart';
 import 'package:foxy/feature/game_data/world/view_model/holiday_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -31,7 +32,7 @@ class _HolidayDetailPageState extends State<HolidayDetailPage> {
             ? null
             : entity.textureFileName;
         return FoxyDetailPageLayout(
-          title: '节日详情',
+          title: RouterMenu.holiday.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

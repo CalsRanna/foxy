@@ -33,7 +33,7 @@ class _DisenchantLootTemplateListPageState
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '分解掉落列表',
+      title: RouterMenu.disenchantLootTemplate.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

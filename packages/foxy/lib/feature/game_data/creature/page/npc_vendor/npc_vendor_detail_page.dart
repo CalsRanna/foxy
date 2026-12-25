@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/creature/entity/npc_vendor_entity.dart';
 import 'package:foxy/feature/game_data/creature/page/npc_vendor/npc_vendor_detail_view.dart';
 import 'package:foxy/feature/game_data/creature/view_model/npc_vendor_detail_view_model.dart';
@@ -28,7 +29,7 @@ class _NpcVendorDetailPageState extends State<NpcVendorDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: 'NPC 商人详情',
+          title: RouterMenu.npcVendor.detailLabel,
           recordKey: key == null
               ? null
               : '#${key.entry}:${key.item}:${key.extendedCost}',

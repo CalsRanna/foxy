@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/feature_domain.dart';
 import 'package:foxy/app/catalog/feature_entity.dart';
+import 'package:foxy/app/catalog/foxy_feature_catalog.dart';
+import 'package:foxy/app/catalog/table_display_names.dart';
 import 'package:foxy/app/router/router.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/dialogue/page/emote_text/emote_text_detail_page.dart';
@@ -11,66 +13,54 @@ import 'package:foxy/feature/shell/view_model/more_read_view_model.dart';
 import 'package:signals/signals.dart';
 
 void main() {
-  final timestamp = DateTime(2026);
+  test('Module menus, primary tables and page titles share a single name', () {
+    expect(
+      RouterMenu.modules.map((menu) => menu.name),
+      unorderedEquals(FoxyFeatureCatalog.modules.keys),
+    );
+    for (final menu in RouterMenu.modules) {
+      expect(menu.domain, isNotNull, reason: menu.name);
+      expect(menu.description.trim(), isNotEmpty, reason: menu.name);
+      expect(
+        TableDisplayNames.of(menu.primaryTable),
+        menu.title,
+        reason: menu.name,
+      );
+      expect(menu.label, '${menu.title}列表');
+      expect(menu.detailLabel, '${menu.title}详情');
+    }
+  });
 
-  test(
-    'FeatureDomain maps every non-shell RouterMenu to a business domain',
-    () {
-      const shellMenus = {
-        RouterMenu.dashboard,
-        RouterMenu.integrityCheck,
-        RouterMenu.agent,
-        RouterMenu.more,
-        RouterMenu.setting,
-      };
-      for (final menu in RouterMenu.values) {
-        if (shellMenus.contains(menu)) {
-          expect(FeatureDomain.ofMenu(menu), isNull);
-        } else {
-          expect(
-            FeatureDomain.ofMenu(menu),
-            isNotNull,
-            reason: '${menu.name} must belong to a FeatureDomain',
-          );
-        }
-      }
-    },
-  );
+  test('Original seed names follow the physical table display names', () {
+    for (final (menu, oldName, title) in const [
+      (RouterMenu.creatureLootTemplate, '击杀掉落', '生物击杀掉落'),
+      (RouterMenu.gameObjectLootTemplate, '物体掉落', '游戏对象掉落'),
+      (RouterMenu.itemEnchantmentTemplate, '随机附魔', '物品随机附魔'),
+      (RouterMenu.itemTemplate, '物品', '物品模板'),
+      (RouterMenu.questTemplate, '任务', '任务模板'),
+      (RouterMenu.spellGroup, '法术组', '法术组叠加规则'),
+    ]) {
+      final feature = FeatureEntity.fromPreferences(menu, {
+        'name': oldName,
+        'description': '自定义说明',
+        'is_pinned': 1,
+      });
+      expect(feature.name, title);
+      expect(feature.description, '自定义说明');
+      expect(feature.isPinned, isTrue);
+      expect(TableDisplayNames.of(menu.primaryTable), title);
+    }
+    expect(TableDisplayNames.of('spell_group'), '法术分组');
+    expect(TableDisplayNames.of('world.quest_template_locale'), '任务模板本地化');
+  });
 
   test(
     'MoreReadViewModel filters by category and FeatureDomain groups modules',
     () {
       final features = signal([
-        FeatureEntity(
-          id: 1,
-          name: '生物',
-          description: '生物模板',
-          icon: 'pawPrint',
-          routerMenu: 'creatureTemplate',
-          category: 'database',
-          createdAt: timestamp,
-          updatedAt: timestamp,
-        ),
-        FeatureEntity(
-          id: 2,
-          name: 'NPC 商人',
-          description: '售卖列表',
-          icon: 'store',
-          routerMenu: 'npcVendor',
-          category: 'database',
-          createdAt: timestamp,
-          updatedAt: timestamp,
-        ),
-        FeatureEntity(
-          id: 3,
-          name: '法术',
-          description: 'DBC 法术',
-          icon: 'shell',
-          routerMenu: 'spell',
-          category: 'dbc',
-          createdAt: timestamp,
-          updatedAt: timestamp,
-        ),
+        FeatureEntity(menu: RouterMenu.creatureTemplate),
+        FeatureEntity(menu: RouterMenu.npcVendor),
+        FeatureEntity(menu: RouterMenu.spell),
       ]);
       final viewModel = MoreReadViewModel(features);
       addTearDown(viewModel.dispose);

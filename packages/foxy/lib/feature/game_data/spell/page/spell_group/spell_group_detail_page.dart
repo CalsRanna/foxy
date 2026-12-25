@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/spell/page/spell_group/spell_group_member_view.dart';
 import 'package:foxy/feature/game_data/spell/page/spell_group/spell_group_stack_rule_view.dart';
 import 'package:foxy/feature/game_data/spell/view_model/spell_group_stack_rule_detail_view_model.dart';
@@ -35,7 +36,7 @@ class _SpellGroupDetailPageState extends State<SpellGroupDetailPage> {
         final key = viewModel.persistedKey.value;
         final groupId = key ?? 0;
         return FoxyDetailPageLayout(
-          title: '法术组详情',
+          title: RouterMenu.spellGroup.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.description,
           isNew: key == null,

@@ -31,7 +31,7 @@ class _QuestFactionRewardListPageState extends State<QuestFactionRewardListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '任务声望列表',
+      title: RouterMenu.questFactionReward.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

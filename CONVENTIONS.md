@@ -29,7 +29,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - `foxy_ui` 放项目共用的无业务依赖视觉主题与 UI 组件（统一入口 `FoxyTheme`、`FoxyThemeData`、`FoxyColorScheme`、`FoxyThemeTransition`、布局含 `FoxyDetailPageLayout` 与 `FoxyListPageLayout`、表格含 `FoxyTableLayoutUtil`、分页、表单布局、上下文菜单与游戏图标显示），UI 层通过 `package:foxy_ui/foxy_ui.dart` 使用，非 UI 配置/状态层通过纯 Dart 入口 `package:foxy_ui/theme_model.dart` 导入 `FoxyThemeMode` / `FoxyThemePreset`，禁止跨包导入其 `src/`。文件名以 `foxy_` 开头，公开类以 `Foxy` 开头、私有类以 `_Foxy` 开头。
 - `foxy_annotation` / `foxy_generator` / `foxy_lint` 为纯 Dart 注解、代码生成与静态分析插件包（`foxy_generator/lib/src/` 按 `shared/`、`entity/`、`repository/`、`view_model/`、`catalog/`、`semantics/` 分组）。
 - 主应用 `packages/foxy/lib/` 分为 `main.dart` 与 3 个顶层分区：
-  - `app/`：应用外壳 `foxy_app.dart`、模块化装配 `app/di/`（`di.dart`、`shared_di.dart`、`feature_di.dart`、`game_data_di.dart`）、纯路由 `app/router/`、全局功能目录与元信息 `app/catalog/`（`FoxyFeatureCatalog`、`FeatureDomain`、`FoxyShortcut`、`SettingSection`、`TableDisplayNames` 等）。
+  - `app/`：应用外壳 `foxy_app.dart`、模块化装配 `app/di/`（`di.dart`、`shared_di.dart`、`feature_di.dart`、`game_data_di.dart`）、路由与菜单定义 `app/router/`、全局功能目录与元信息 `app/catalog/`（`FoxyFeatureCatalog`、`FeatureDomain`、`FoxyShortcut`、`SettingSection`、`TableDisplayNames` 等）。
   - `shared/`：绑定 Flutter / Signals / 桌面插件的应用共享层，严禁依赖 `feature/` 或业务 `repository`/`use_case`。细分为 `shared/form/`（`FieldController`、`QueryVersionMixin`）、`shared/state/`（`FoxyStateViewModel`）、`shared/platform/`（`SharedPreferencesUtil`、`SystemFontService`、`UpdateService`、`UpdateSwapper`、`WindowInitializer`）、`shared/ui/`（`dialog/`、`form/`、`picker/`、`common/`）。
   - `feature/`：所有垂直业务模块：
     - `feature/shell/`：壳页面与全局视图（`bootstrap`、`scaffold`、`dashboard`、`more`、`setting` 及壳页专用组件）。
@@ -174,6 +174,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 
 - `Database.instance` 单例（`packages/foxy_core/lib/src/database/database.dart`）：`connect(MysqlConfig)` → `Laconic(MysqlDriver)`。配置来自运行目录的 `config.yaml`，经 `ConfigUtil` 读取（原子重写，损坏文件自愈到 `.bak`）。
 - **两个命名空间**：AzerothCore `world` 表（无前缀，如 `creature_template`）与应用自有 **`foxy` 元库**（`foxy.features` / `foxy.migrations` / `foxy.activity_log` / `foxy.dbc_*` 镜像表）。
+- 功能模块的默认标题、说明、图标和业务分组统一在 `RouterMenu.module` 声明。主表显示名、列表和详情标题从这里派生。`foxy.features` 按 `router_menu` 保存固定、收藏和排序偏好，兼容既有自定义名称和说明。新增模块或修改默认文案无需新增迁移。
 - **迁移**：`packages/foxy_core/lib/src/database/migration/migration_YYYYMMDDNNNN.dart`（日期 + 4 位序号），按时间顺序追加到 `packages/foxy_core/lib/src/database/migration_runner.dart` 的列表。Runner 还会强制建 `foxy` 库为 utf8mb4，并幂等地把非 utf8mb4 表转为 utf8mb4。
 - **依赖装配全部显式**：`lib/app/di/`（`di.dart` 汇总 `shared_di.dart`、`feature_di.dart`、`game_data_di.dart`，各游戏数据域再由 `feature/game_data/<domain>/<domain>_di.dart` 注册）用 get_it 显式注册（无服务定位器魔法），生命周期划分统一遵循：Repository 与 UseCase 一律 `registerLazySingleton`；跨页面共享状态与全部导入/导出/图标提取工作流 ViewModel 注册为 `registerSingleton`（页面 `dispose()` 不得销毁全局单例 VM）；页面级交互 ViewModel（列表/详情/子表/对话/仪表盘等）注册为 `registerFactory`。
 - **活动日志**：编辑入口按一次用户操作收集记录变更。在事务中锁定更新前的记录，写入后读回并比较实际变化的列。提交后经 `EventBus` 发布 `EntityWrittenEvent`，由 `ActivityLogListener` 尽力落库。`foxy.activity_log.details` 保存 JSON 文本，包括记录的完整主键与字段旧值、新值。没有实际变化的更新跳过日志。

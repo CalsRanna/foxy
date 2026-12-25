@@ -33,7 +33,7 @@ class _SpellItemEnchantmentListPageState
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '物品附魔列表',
+      title: RouterMenu.spellItemEnchantment.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

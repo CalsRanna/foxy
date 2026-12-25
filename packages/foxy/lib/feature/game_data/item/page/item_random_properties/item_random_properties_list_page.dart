@@ -33,7 +33,7 @@ class _ItemRandomPropertiesListPageState
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '随机属性列表',
+      title: RouterMenu.itemRandomProperties.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

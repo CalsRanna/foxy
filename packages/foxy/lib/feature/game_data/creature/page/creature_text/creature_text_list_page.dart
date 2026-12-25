@@ -31,7 +31,7 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '生物台词列表',
+      title: RouterMenu.creatureText.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

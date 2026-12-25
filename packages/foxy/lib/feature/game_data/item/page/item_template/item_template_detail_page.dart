@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/item/page/item_template/item_loot_template_view.dart';
 import 'package:foxy/feature/game_data/item/page/item_template/item_template_view.dart';
 import 'package:foxy/feature/game_data/item/page/item_template/milling_loot_template_view.dart';
@@ -38,7 +39,7 @@ class _ItemTemplateDetailPageState extends State<ItemTemplateDetailPage> {
         final template = viewModel.entity.value;
         final entry = key ?? 0;
         return FoxyDetailPageLayout(
-          title: '物品详情',
+          title: RouterMenu.itemTemplate.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: template?.name,
           isNew: key == null,

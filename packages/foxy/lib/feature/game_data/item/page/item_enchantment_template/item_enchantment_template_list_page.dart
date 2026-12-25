@@ -33,7 +33,7 @@ class _ItemEnchantmentTemplateListPageState
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '随机附魔列表',
+      title: RouterMenu.itemEnchantmentTemplate.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

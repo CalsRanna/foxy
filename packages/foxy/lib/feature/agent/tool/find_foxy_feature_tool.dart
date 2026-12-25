@@ -129,20 +129,9 @@ final class FindFoxyFeatureTool extends AgentTool {
   }
 
   static List<_FeatureEntry> _buildEntries(List<FeatureEntity> modules) {
-    final modulesByMenu = {
-      for (final module in modules) module.routerMenu: module,
-    };
-    final fixedMenus = RouterMenu.sidebarMenus(const []);
     return [
-      ...fixedMenus.map(_sidebarEntry),
-      ...RouterMenu.values.where((menu) => !fixedMenus.contains(menu)).expand((
-        menu,
-      ) {
-        final module = modulesByMenu[menu.name];
-        return module == null
-            ? const <_FeatureEntry>[]
-            : _moduleEntries(menu, module);
-      }),
+      ...RouterMenu.sidebarMenus(const []).map(_sidebarEntry),
+      for (final module in modules) ..._moduleEntries(module),
       ...SettingSection.values.map(
         (section) => _FeatureEntry(section.label, [
           RouterMenu.setting.label,
@@ -213,19 +202,17 @@ final class FindFoxyFeatureTool extends AgentTool {
     return '按$head或${quoted.last}查询，双击结果。';
   }
 
-  static List<_FeatureEntry> _moduleEntries(
-    RouterMenu menu,
-    FeatureEntity module,
-  ) {
-    final catalog = FoxyFeatureCatalog.modules[menu.name];
+  static List<_FeatureEntry> _moduleEntries(FeatureEntity module) {
+    final menu = module.menu;
+    final catalog = menu.catalog;
     final path = [
       if (!module.isPinned) ...[RouterMenu.more.label, module.name],
       menu.label,
     ];
     final open = module.isPinned
-        ? '在侧栏打开「${menu.label}」。'
+        ? '在侧栏打开「${module.name}」。'
         : '在「${RouterMenu.more.label}」搜索并打开「${module.name}」。';
-    final lookup = _formatLookup(catalog?.filters ?? const []);
+    final lookup = _formatLookup(catalog.filters);
     return [
       _FeatureEntry(
         module.name,
@@ -236,11 +223,11 @@ final class FindFoxyFeatureTool extends AgentTool {
           menu.name,
           menu.route.routeName,
           menu.detailLabel,
-          if (catalog != null) _stripDatabasePrefix(catalog.primaryTable),
+          _stripDatabasePrefix(catalog.primaryTable),
           ...?_moduleKeywords[menu],
         ],
       ),
-      if (catalog?.localeTable case final localeTable?)
+      if (catalog.localeTable case final localeTable?)
         _FeatureEntry(
           '${module.name}本地化',
           [...path, menu.detailLabel, '本地化'],
@@ -251,7 +238,7 @@ final class FindFoxyFeatureTool extends AgentTool {
             '${module.name}翻译',
           ],
         ),
-      ...(catalog?.tabs ?? const <FoxyFeatureTab>[]).expand(
+      ...catalog.tabs.expand(
         (tab) => _tabEntries(menu, path, open, lookup, tab),
       ),
     ];

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/loot/entity/mail_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/loot/page/mail_loot_template/mail_loot_template_view.dart';
 import 'package:foxy/feature/game_data/loot/view_model/mail_loot_template_detail_view_model.dart';
@@ -30,7 +31,7 @@ class _MailLootTemplateDetailPageState
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '邮件掉落详情',
+          title: RouterMenu.mailLootTemplate.detailLabel,
           recordKey: key == null ? null : '#${key.entry}:${key.item}',
           isNew: key == null,
           child: FoxyTab(

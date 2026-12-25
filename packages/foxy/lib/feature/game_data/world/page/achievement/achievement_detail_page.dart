@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/world/page/achievement/achievement_criteria_view.dart';
 import 'package:foxy/feature/game_data/world/page/achievement/achievement_reward_view.dart';
 import 'package:foxy/feature/game_data/world/page/achievement/achievement_view.dart';
@@ -42,7 +43,7 @@ class _AchievementDetailPageState extends State<AchievementDetailPage> {
                   ? entity.titleLangZhCN
                   : entity.titleLangEnUS);
         return FoxyDetailPageLayout(
-          title: '成就详情',
+          title: RouterMenu.achievement.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

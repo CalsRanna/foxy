@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/quest/page/quest_info/quest_info_view.dart';
 import 'package:foxy/feature/game_data/quest/view_model/quest_info_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -33,7 +34,7 @@ class _QuestInfoDetailPageState extends State<QuestInfoDetailPage> {
                   ? entity.infoNameLangZhCN
                   : entity.infoNameLangEnUS);
         return FoxyDetailPageLayout(
-          title: '任务类型详情',
+          title: RouterMenu.questInfo.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

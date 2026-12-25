@@ -32,7 +32,7 @@ class _DisableListPageState extends State<DisableListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '全局禁用列表',
+      title: RouterMenu.disable.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

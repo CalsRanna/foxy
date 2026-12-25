@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/loot/entity/fishing_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/loot/page/fishing_loot_template/fishing_loot_template_view.dart';
 import 'package:foxy/feature/game_data/loot/view_model/fishing_loot_template_detail_view_model.dart';
@@ -35,7 +36,7 @@ class _FishingLootTemplateDetailPageState
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '钓鱼掉落详情',
+          title: RouterMenu.fishingLootTemplate.detailLabel,
           recordKey: key == null ? null : '#${key.entry}:${key.item}',
           isNew: key == null,
           child: FoxyTab(

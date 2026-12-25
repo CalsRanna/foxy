@@ -31,7 +31,7 @@ class _SpellGroupListPageState extends State<SpellGroupListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '法术组列表',
+      title: RouterMenu.spellGroup.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

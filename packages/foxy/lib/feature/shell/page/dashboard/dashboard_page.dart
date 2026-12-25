@@ -43,7 +43,7 @@ class _DashboardPageRoute extends State<DashboardPage> {
           SignalBuilder(
             builder: (context) => Welcome(
               activityLogCount: viewModel.activityCount.value,
-              featureCount: viewModel.featureCount.value,
+              featureCount: featureState.allFeatures.value.length,
               loading: viewModel.loading.value,
             ),
           ),
@@ -139,7 +139,7 @@ class _DashboardPageRoute extends State<DashboardPage> {
 
   void _navigateToMenu(RouterMenu menu) {
     final feature = featureState.allFeatures.value
-        .where((feature) => feature.routerMenu == menu.name)
+        .where((feature) => feature.menu == menu)
         .firstOrNull;
     routerFacade.navigateToMenu(
       menu,

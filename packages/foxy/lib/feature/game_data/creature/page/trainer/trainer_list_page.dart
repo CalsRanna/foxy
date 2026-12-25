@@ -31,7 +31,7 @@ class _TrainerListPageState extends State<TrainerListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '训练师列表',
+      title: RouterMenu.trainer.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/spell/page/spell/spell_area_view.dart';
 import 'package:foxy/feature/game_data/spell/page/spell/spell_bonus_data_view.dart';
 import 'package:foxy/feature/game_data/spell/page/spell/spell_custom_attr_view.dart';
@@ -56,7 +57,7 @@ class _SpellDetailPageState extends State<SpellDetailPage> {
           Text('法术掉落'),
         ];
         return FoxyDetailPageLayout(
-          title: '法术详情',
+          title: RouterMenu.spell.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

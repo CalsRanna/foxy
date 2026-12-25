@@ -32,7 +32,7 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: 'SmartAI 脚本列表',
+      title: RouterMenu.smartScript.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

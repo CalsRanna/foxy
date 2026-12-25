@@ -31,7 +31,7 @@ class _GameTeleListPageState extends State<GameTeleListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '传送点列表',
+      title: RouterMenu.gameTele.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

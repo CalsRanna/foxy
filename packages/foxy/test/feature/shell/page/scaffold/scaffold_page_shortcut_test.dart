@@ -270,24 +270,16 @@ void main() {
     final featureState = GetIt.instance.get<FeatureStateViewModel>();
     featureState.replaceFeatures([
       FeatureEntity(
-        id: 1,
         name: '天赋管理',
         description: '管理职业天赋树',
-        icon: 'sparkles',
-        routerMenu: RouterMenu.talent.name,
+        menu: RouterMenu.talent,
         isPinned: false,
-        createdAt: DateTime(2026),
-        updatedAt: DateTime(2026),
       ),
       FeatureEntity(
-        id: 2,
         name: '生物模板',
         description: '管理世界生物',
-        icon: 'pawPrint',
-        routerMenu: RouterMenu.creatureTemplate.name,
+        menu: RouterMenu.creatureTemplate,
         isPinned: true,
-        createdAt: DateTime(2026),
-        updatedAt: DateTime(2026),
       ),
     ]);
 
@@ -361,14 +353,10 @@ void main() {
 
     featureState.replaceFeatures([
       FeatureEntity(
-        id: 1,
         name: '天赋管理',
         description: '管理职业天赋树',
-        icon: 'sparkles',
-        routerMenu: RouterMenu.talent.name,
+        menu: RouterMenu.talent,
         isPinned: true,
-        createdAt: DateTime(2026),
-        updatedAt: DateTime(2026),
       ),
     ]);
     await tester.pumpAndSettle();

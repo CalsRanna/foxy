@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/item/page/item_set/item_set_view.dart';
 import 'package:foxy/feature/game_data/item/view_model/item_set_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -33,7 +34,7 @@ class _ItemSetDetailPageState extends State<ItemSetDetailPage> {
                   ? entity.nameLangZhCN
                   : entity.nameLangEnUS);
         return FoxyDetailPageLayout(
-          title: '套装详情',
+          title: RouterMenu.itemSet.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

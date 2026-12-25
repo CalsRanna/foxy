@@ -37,7 +37,7 @@ class _SkinningLootTemplateListPageState
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: SharedLootKind.skinning.title,
+      title: RouterMenu.skinningLootTemplate.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

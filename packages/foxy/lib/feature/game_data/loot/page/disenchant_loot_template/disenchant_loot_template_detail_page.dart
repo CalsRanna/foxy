@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/loot/entity/disenchant_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/loot/page/disenchant_loot_template/disenchant_loot_template_view.dart';
 import 'package:foxy/feature/game_data/loot/view_model/disenchant_loot_template_detail_view_model.dart';
@@ -33,7 +34,7 @@ class _DisenchantLootTemplateDetailPageState
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '分解掉落详情',
+          title: RouterMenu.disenchantLootTemplate.detailLabel,
           recordKey: key == null ? null : '#${key.entry}:${key.item}',
           isNew: key == null,
           child: FoxyTab(

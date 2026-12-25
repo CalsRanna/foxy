@@ -37,7 +37,7 @@ class _CreatureLootTemplateListPageState
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: SharedLootKind.creature.title,
+      title: RouterMenu.creatureLootTemplate.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

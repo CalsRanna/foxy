@@ -2,7 +2,9 @@
 library;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/app/catalog/feature_repository.dart';
 import 'package:foxy/app/catalog/foxy_feature_catalog.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy_core/foxy_core.dart';
 
 import 'integration_mysql.dart';
@@ -127,7 +129,7 @@ void main() {
     expect(await _featureRows(), featuresBefore);
   });
 
-  test('Chinese feature names round trip through utf8mb4 unchanged', () async {
+  test('Historical seed names round trip through utf8mb4 unchanged', () async {
     final names =
         (await Database.instance.laconic.table('foxy.features').pluck('name'))
             .cast<String>();
@@ -151,7 +153,7 @@ void main() {
   });
 
   test(
-    'A fresh database seeds exactly one feature per catalog module',
+    'A fresh database shows the registered modules with current defaults',
     () async {
       if (!allowDropFoxyDatabase) {
         // Deliberately not `skip:` — the documented local command uses
@@ -167,13 +169,106 @@ void main() {
       await MigrationRunner(Database.instance.laconic).run();
 
       expect(await _appliedMigrations(), containsAll(knownMigrations));
-      final features = await _featureRows();
+      final features = await FeatureRepository().getFeatures();
       expect(
-        features.map((row) => row['router_menu']),
+        features.map((feature) => feature.menu.name),
         unorderedEquals(FoxyFeatureCatalog.modules.keys),
       );
+      for (final feature in features) {
+        expect(feature.name, feature.menu.title, reason: feature.menu.name);
+        expect(
+          feature.description,
+          feature.menu.description,
+          reason: feature.menu.name,
+        );
+      }
+      final item = features.singleWhere(
+        (f) => f.menu == RouterMenu.itemTemplate,
+      );
+      expect(item.isPinned, isTrue);
+      expect(item.isFavorite, isTrue);
     },
   );
+
+  test('Upgrade preserves overrides and saves preferences for an unseeded module', () async {
+    if (!allowDropFoxyDatabase) {
+      markTestSkipped(
+        'set FOXY_TEST_MYSQL_ALLOW_DROP=1 to rebuild the test schema',
+      );
+      return;
+    }
+    final db = Database.instance.laconic;
+    addTearDown(() async {
+      await db.statement('drop database if exists ${Database.foxySchema}');
+      await MigrationRunner(db).run();
+    });
+
+    // Reconstruct the previous schema with independent customizations and
+    // a retired menu in place of the new module.
+    await db.statement(
+      'alter table foxy.features drop index features_router_menu_unique',
+    );
+    await db.statement(
+      "delete from foxy.migrations where name = 'migration_202612250000'",
+    );
+    await db.statement(
+      "update foxy.features set name = '我的任务', is_pinned = 0, sort_order = -1 "
+      "where router_menu = 'questTemplate'",
+    );
+    await db.statement(
+      "update foxy.features set description = '自定义说明', is_favorite = 0 "
+      "where router_menu = 'itemTemplate'",
+    );
+    await db.statement(
+      "update foxy.features set router_menu = 'retired' where router_menu = 'spellGroup'",
+    );
+    final before = await _featureRows();
+    await MigrationRunner(db).run();
+
+    final repository = FeatureRepository();
+    final features = await repository.getFeatures();
+    expect(await _featureRows(), before);
+    expect(
+      features.map((f) => f.menu.name),
+      unorderedEquals(FoxyFeatureCatalog.modules.keys),
+    );
+    final quest = features.first;
+    expect(quest.menu, RouterMenu.questTemplate);
+    expect(quest.name, '我的任务');
+    expect(quest.description, RouterMenu.questTemplate.description);
+    expect(quest.isPinned, isFalse);
+    expect(quest.isFavorite, isTrue);
+    final item = features.singleWhere((f) => f.menu == RouterMenu.itemTemplate);
+    expect(item.name, '物品模板');
+    expect(item.description, '自定义说明');
+    expect(item.isFavorite, isFalse);
+    const menu = RouterMenu.spellGroup;
+    final added = features.singleWhere((f) => f.menu == menu);
+    expect(added.name, '法术组叠加规则');
+    expect(added.isPinned, isFalse);
+    expect(added.isFavorite, isFalse);
+
+    await Future.wait([
+      repository.updatePinned(menu, true),
+      repository.updateFavorite(menu, true),
+    ]);
+    final saved = await repository.getFeatures();
+    expect(
+      saved.map((f) => f.menu),
+      orderedEquals(features.map((f) => f.menu)),
+    );
+    final savedFeature = saved.singleWhere((f) => f.menu == menu);
+    expect(savedFeature.isPinned, isTrue);
+    expect(savedFeature.isFavorite, isTrue);
+    expect(savedFeature.name, menu.title);
+    expect(savedFeature.description, menu.description);
+    final row = (await _featureRows()).singleWhere(
+      (row) => row['router_menu'] == menu.name,
+    );
+    expect(row['name'], isEmpty);
+    expect(row['description'], isEmpty);
+    expect(row['icon'], isEmpty);
+  });
 }
 
 /// Applied migration names, sorted so repeated reads compare reliably

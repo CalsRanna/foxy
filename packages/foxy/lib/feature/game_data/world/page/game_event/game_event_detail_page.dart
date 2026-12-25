@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/world/page/game_event/game_event_creature_quest_view.dart';
 import 'package:foxy/feature/game_data/world/page/game_event/game_event_creature_view.dart';
 import 'package:foxy/feature/game_data/world/page/game_event/game_event_game_object_quest_view.dart';
@@ -52,7 +53,7 @@ class _GameEventDetailPageState extends State<GameEventDetailPage> {
         final key = viewModel.persistedKey.value;
         final eventEntry = key ?? 0;
         return FoxyDetailPageLayout(
-          title: '世界事件详情',
+          title: RouterMenu.gameEvent.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.description,
           isNew: key == null,

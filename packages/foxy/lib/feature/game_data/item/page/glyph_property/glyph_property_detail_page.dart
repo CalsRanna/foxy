@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/item/page/glyph_property/glyph_property_view.dart';
 import 'package:foxy/feature/game_data/item/view_model/glyph_property_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -28,7 +29,7 @@ class _GlyphPropertyDetailPageState extends State<GlyphPropertyDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '雕文属性详情',
+          title: RouterMenu.glyphProperty.detailLabel,
           recordKey: key == null ? null : '#$key',
           isNew: key == null,
           child: FoxyTab(

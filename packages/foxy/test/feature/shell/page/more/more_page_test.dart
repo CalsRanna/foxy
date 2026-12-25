@@ -4,6 +4,7 @@ import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy/app/catalog/feature_repository.dart';
 import 'package:foxy/app/catalog/feature_state_view_model.dart';
 import 'package:foxy/app/router/router_facade.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/shell/page/more/more_page.dart';
 import 'package:foxy/feature/shell/view_model/more_read_view_model.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -21,22 +22,8 @@ void main() {
     getIt.registerFactory(() => MoreReadViewModel(state.allFeatures));
     addTearDown(() => getIt.reset());
 
-    final creature = FeatureEntity(
-      id: 1,
-      name: '生物模板',
-      description: 'NPC',
-      icon: 'pawPrint',
-      routerMenu: 'creatureTemplate',
-      createdAt: DateTime(2026),
-      updatedAt: DateTime(2026),
-    );
-    final spell = creature.copyWith(
-      id: 2,
-      name: '法术',
-      description: '技能',
-      routerMenu: 'spell',
-      category: 'dbc',
-    );
+    final creature = FeatureEntity(menu: RouterMenu.creatureTemplate);
+    final spell = FeatureEntity(menu: RouterMenu.spell);
     await tester.pumpWidget(
       ShadApp(
         theme: FoxyTheme.light(),
@@ -46,6 +33,7 @@ void main() {
     state.replaceFeatures([creature, spell]);
     await tester.pumpAndSettle();
     expect(find.text('生物模板'), findsOneWidget);
+    expect(find.byIcon(RouterMenu.creatureTemplate.icon), findsOneWidget);
     expect(find.text('法术'), findsOneWidget);
 
     final input = find.byType(EditableText);

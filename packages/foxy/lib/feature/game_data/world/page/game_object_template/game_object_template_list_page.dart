@@ -32,7 +32,7 @@ class _GameObjectTemplateListPageState extends State<GameObjectTemplateListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '游戏对象模板列表',
+      title: RouterMenu.gameObjectTemplate.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

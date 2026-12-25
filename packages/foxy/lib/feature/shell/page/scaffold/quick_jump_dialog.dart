@@ -789,22 +789,22 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
   ) {
     final fixedMenus = RouterMenu.sidebarMenus(const []).toSet();
     final featureByMenu = {
-      for (final feature in features) feature.routerMenu: feature,
+      for (final feature in features) feature.menu: feature,
     };
     return RouterMenu.values.map((menu) {
-      final feature = featureByMenu[menu.name];
+      final feature = featureByMenu[menu];
       final isFixed = fixedMenus.contains(menu);
       final isPinned = isFixed || (feature?.isPinned ?? false);
       final featureName = feature?.name;
       final title = (featureName != null && featureName.isNotEmpty)
           ? featureName
           : menu.title;
-      final subtitle = feature?.description ?? '';
+      final subtitle = feature?.description ?? menu.description;
       return _QuickJumpModuleEntry(
         menu: menu,
         title: title,
         subtitle: subtitle,
-        category: feature?.category ?? '',
+        category: isFixed ? '' : menu.category,
         parentMenu: isPinned ? null : RouterMenu.more,
       );
     }).toList();

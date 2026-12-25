@@ -64,10 +64,7 @@ class FrequentModuleComponent extends StatelessWidget {
         child: FoxyFeatureCard(
           feature: feature,
           showStatusIcons: false,
-          onTap: () {
-            final menu = RouterMenu.values.byName(feature.routerMenu);
-            onMenuTap?.call(menu);
-          },
+          onTap: () => onMenuTap?.call(feature.menu),
         ),
       );
     }).toList();

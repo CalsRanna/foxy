@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/dialogue/page/broadcast_text/broadcast_text_view.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/broadcast_text_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -29,7 +30,7 @@ class _BroadcastTextDetailPageState extends State<BroadcastTextDetailPage> {
         final key = viewModel.persistedKey.value;
         final entity = viewModel.entity.value;
         return FoxyDetailPageLayout(
-          title: '广播文本详情',
+          title: RouterMenu.broadcastText.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: entity?.displayText,
           isNew: key == null,

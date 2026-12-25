@@ -181,7 +181,7 @@ class _MorePageState extends State<MorePage> {
 
   void _navigateToModule(FeatureEntity module) {
     routerFacade.navigateToMenu(
-      RouterMenu.values.byName(module.routerMenu),
+      module.menu,
       parentMenu: module.isPinned ? null : RouterMenu.more,
     );
   }
@@ -217,7 +217,7 @@ class _MorePageState extends State<MorePage> {
 
   Future<void> _toggleFavorite(FeatureEntity feature) async {
     try {
-      await featureState.toggleFavorite(feature.id);
+      await featureState.toggleFavorite(feature.menu);
     } catch (error) {
       if (!mounted) return;
       DialogUtil.instance.error('更新收藏状态失败：${FoxyExceptions.message(error)}');
@@ -226,7 +226,7 @@ class _MorePageState extends State<MorePage> {
 
   Future<void> _togglePinned(FeatureEntity feature) async {
     try {
-      await featureState.togglePinned(feature.id);
+      await featureState.togglePinned(feature.menu);
     } catch (error) {
       if (!mounted) return;
       DialogUtil.instance.error('更新固定状态失败：${FoxyExceptions.message(error)}');

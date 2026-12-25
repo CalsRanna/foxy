@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/dialogue/page/emote_text/emote_text_data_sub_view.dart';
 import 'package:foxy/feature/game_data/dialogue/page/emote_text/emote_text_view.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/emote_text_detail_view_model.dart';
@@ -35,7 +36,7 @@ class _EmoteTextDetailPageState extends State<EmoteTextDetailPage> {
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '表情文本详情',
+          title: RouterMenu.emoteText.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.name,
           isNew: key == null,

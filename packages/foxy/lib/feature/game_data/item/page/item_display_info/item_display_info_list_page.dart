@@ -32,7 +32,7 @@ class _ItemDisplayInfoListPageState extends State<ItemDisplayInfoListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '物品外观列表',
+      title: RouterMenu.itemDisplayInfo.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/world/page/dbc_faction/dbc_faction_template_sub_view.dart';
 import 'package:foxy/feature/game_data/world/page/dbc_faction/dbc_faction_view.dart';
 import 'package:foxy/feature/game_data/world/view_model/dbc_faction_detail_view_model.dart';
@@ -40,7 +41,7 @@ class _DbcFactionDetailPageState extends State<DbcFactionDetailPage> {
                   ? entity.nameLangZhCN
                   : entity.nameLangEnUS);
         return FoxyDetailPageLayout(
-          title: '阵营详情',
+          title: RouterMenu.dbcFaction.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

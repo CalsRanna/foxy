@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/loot/entity/pickpocketing_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/loot/model/shared_loot_kind.dart';
 import 'package:foxy/feature/game_data/loot/page/loot_template/shared_loot_template_detail_view.dart';
@@ -36,7 +37,7 @@ class _PickpocketingLootTemplateDetailPageState
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: SharedLootKind.pickpocketing.detailTitle,
+          title: RouterMenu.pickpocketingLootTemplate.detailLabel,
           recordKey: viewModel.recordKey,
           isNew: key == null,
           child: FoxyTab(

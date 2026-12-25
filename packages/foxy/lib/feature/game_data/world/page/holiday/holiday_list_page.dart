@@ -31,7 +31,7 @@ class _HolidayListPageState extends State<HolidayListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '节日列表',
+      title: RouterMenu.holiday.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

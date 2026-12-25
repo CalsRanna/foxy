@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy/app/catalog/feature_repository.dart';
 import 'package:foxy/app/catalog/feature_state_view_model.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/data_sync/use_case/import_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
@@ -64,9 +65,16 @@ void main() {
     final state = FeatureStateViewModel(repository: _FeatureRepository([]));
     final viewModel = MoreReadViewModel(state.allFeatures);
     addTearDown(viewModel.dispose);
-    final alpha = _feature(1, 'Alpha');
-    final beta = _feature(2, 'Beta').copyWith(description: 'Alpha preview');
-    final dbc = _feature(3, 'Alpha DBC').copyWith(category: 'dbc');
+    final alpha = FeatureEntity(
+      menu: RouterMenu.creatureTemplate,
+      name: 'Alpha',
+    );
+    final beta = FeatureEntity(
+      menu: RouterMenu.itemTemplate,
+      name: 'Beta',
+      description: 'Alpha preview',
+    );
+    final dbc = FeatureEntity(menu: RouterMenu.spell, name: 'Alpha DBC');
     state.replaceFeatures([alpha, beta, dbc]);
 
     viewModel.searchController.init('  aLP  ');
@@ -75,7 +83,11 @@ void main() {
     expect(viewModel.filteredModules.value, [alpha, beta]);
 
     final pinned = beta.copyWith(isPinned: true);
-    state.replaceFeatures([dbc, pinned, _feature(4, 'Gamma')]);
+    state.replaceFeatures([
+      dbc,
+      pinned,
+      FeatureEntity(menu: RouterMenu.questTemplate, name: 'Gamma'),
+    ]);
     expect(viewModel.filteredModules.value, [pinned]);
 
     viewModel.reset();
@@ -85,15 +97,20 @@ void main() {
   });
 
   test('StateViewModel updates atomically on success and retains its state on failure', () async {
-    final repository = _FeatureRepository([_feature(1, 'Alpha')]);
+    final repository = _FeatureRepository([
+      FeatureEntity(menu: RouterMenu.creatureTemplate, name: 'Alpha'),
+    ]);
     final viewModel = FeatureStateViewModel(repository: repository);
     await viewModel.initSignals();
 
-    await viewModel.toggleFavorite(1);
+    await viewModel.toggleFavorite(RouterMenu.creatureTemplate);
     expect(viewModel.allFeatures.value.single.isFavorite, isTrue);
 
     repository.failFavorite = true;
-    await expectLater(viewModel.toggleFavorite(1), throwsStateError);
+    await expectLater(
+      viewModel.toggleFavorite(RouterMenu.creatureTemplate),
+      throwsStateError,
+    );
     expect(viewModel.allFeatures.value.single.isFavorite, isTrue);
     expect(viewModel.errorMessage.value, '内部状态异常，请重试');
   });
@@ -136,19 +153,6 @@ const _conditionKey = ConditionKey(
   conditionValue2: 0,
   conditionValue3: 0,
 );
-
-FeatureEntity _feature(int id, String name) {
-  final timestamp = DateTime(2026);
-  return FeatureEntity(
-    id: id,
-    name: name,
-    description: '',
-    icon: '',
-    routerMenu: name.toLowerCase(),
-    createdAt: timestamp,
-    updatedAt: timestamp,
-  );
-}
 
 final class _ActivityLogRepository extends ActivityLogRepository {
   @override
@@ -198,7 +202,7 @@ final class _FeatureRepository extends FeatureRepository {
   Future<List<FeatureEntity>> getFeatures() async => List.of(features);
 
   @override
-  Future<void> updateFavorite(int id, bool favorite) async {
+  Future<void> updateFavorite(RouterMenu menu, bool favorite) async {
     if (failFavorite) throw StateError('favorite failed');
   }
 }

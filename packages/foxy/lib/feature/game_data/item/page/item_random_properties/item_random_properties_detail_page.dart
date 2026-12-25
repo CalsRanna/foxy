@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/item/page/item_random_properties/item_random_properties_view.dart';
 import 'package:foxy/feature/game_data/item/view_model/item_random_properties_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
@@ -38,7 +39,7 @@ class _ItemRandomPropertiesDetailPageState
                   ? entity.nameLangZhCN
                   : entity.name);
         return FoxyDetailPageLayout(
-          title: '随机属性详情',
+          title: RouterMenu.itemRandomProperties.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

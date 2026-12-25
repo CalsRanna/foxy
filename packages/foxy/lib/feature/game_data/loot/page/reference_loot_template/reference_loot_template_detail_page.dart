@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/loot/entity/reference_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/loot/page/reference_loot_template/reference_loot_template_view.dart';
 import 'package:foxy/feature/game_data/loot/view_model/reference_loot_template_detail_view_model.dart';
@@ -33,7 +34,7 @@ class _ReferenceLootTemplateDetailPageState
       builder: (_) {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
-          title: '引用掉落模板详情',
+          title: RouterMenu.referenceLootTemplate.detailLabel,
           recordKey: key == null ? null : '#${key.entry}:${key.item}',
           isNew: key == null,
           child: FoxyTab(

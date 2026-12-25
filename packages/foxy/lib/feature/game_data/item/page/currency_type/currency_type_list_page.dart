@@ -31,7 +31,7 @@ class _CurrencyTypeListPageState extends State<CurrencyTypeListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '货币列表',
+      title: RouterMenu.currencyType.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,

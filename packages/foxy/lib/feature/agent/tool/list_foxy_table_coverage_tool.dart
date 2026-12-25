@@ -121,21 +121,9 @@ final class ListFoxyTableCoverageTool extends AgentTool {
     List<FeatureEntity> modules, {
     required bool includeLocale,
   }) {
-    final modulesByMenu = {
-      for (final module in modules) module.routerMenu: module,
-    };
-    final fixedMenus = RouterMenu.sidebarMenus(const []);
     final pairs = <(String, _TableCoverageEntry)>[
-      for (final menu in RouterMenu.values)
-        if (!fixedMenus.contains(menu))
-          if (modulesByMenu[menu.name] case final module?)
-            if (FoxyFeatureCatalog.modules[menu.name] case final catalog?)
-              ..._moduleTableEntries(
-                menu,
-                module,
-                catalog,
-                includeLocale: includeLocale,
-              ),
+      for (final module in modules)
+        ..._moduleTableEntries(module, includeLocale: includeLocale),
     ];
 
     final grouped = <String, List<_TableCoverageEntry>>{};
@@ -153,11 +141,11 @@ final class ListFoxyTableCoverageTool extends AgentTool {
       };
 
   static List<(String, _TableCoverageEntry)> _moduleTableEntries(
-    RouterMenu menu,
-    FeatureEntity module,
-    FoxyFeatureModule catalog, {
+    FeatureEntity module, {
     required bool includeLocale,
   }) {
+    final menu = module.menu;
+    final catalog = menu.catalog;
     final path = [
       if (!module.isPinned) ...[RouterMenu.more.label, module.name],
       menu.label,

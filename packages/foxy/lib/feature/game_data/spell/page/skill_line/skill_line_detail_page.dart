@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/spell/page/skill_line/skill_line_ability_view.dart';
 import 'package:foxy/feature/game_data/spell/page/skill_line/skill_line_view.dart';
 import 'package:foxy/feature/game_data/spell/page/skill_line/skill_race_class_info_view.dart';
@@ -42,7 +43,7 @@ class _SkillLineDetailPageState extends State<SkillLineDetailPage> {
                   ? entity.displayNameLangZhCN
                   : entity.displayNameLangEnUS);
         return FoxyDetailPageLayout(
-          title: '技能线详情',
+          title: RouterMenu.skillLine.detailLabel,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
           isNew: key == null,

@@ -31,7 +31,7 @@ class _EmoteTextListPageState extends State<EmoteTextListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: '表情文本列表',
+      title: RouterMenu.emoteText.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
