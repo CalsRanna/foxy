@@ -73,8 +73,6 @@ void main() {
   test(
     'Default serialization covers all required fields for every DBC table',
     () {
-      expect(DbcDefinitions.all, hasLength(67));
-
       for (final definition in DbcDefinitions.all) {
         final json = _emptyEntityJson(definition.tableName);
         final missing = <String>[];
@@ -92,9 +90,13 @@ void main() {
   );
 
   test('DBC serialization and deserialization preserve field values for every table', () {
+    expect(
+      DbcDefinitions.all.map((definition) => definition.tableName),
+      unorderedEquals(_roundTrips.keys),
+    );
     for (final definition in DbcDefinitions.all) {
       final sample = _sampleRow(definition);
-      final json = _roundTrip(definition.tableName, sample);
+      final json = _roundTrips[definition.tableName]!(sample);
       for (final field in definition.schema.fields) {
         if (field.type.isSkip || field.type == FieldType.sort) continue;
         expect(
@@ -106,6 +108,112 @@ void main() {
     }
   });
 }
+
+final _roundTrips =
+    <String, Map<String, dynamic> Function(Map<String, dynamic>)>{
+      'dbc_achievement': (row) => AchievementEntity.fromJson(row).toJson(),
+      'dbc_achievement_category': (row) =>
+          AchievementCategoryEntity.fromJson(row).toJson(),
+      'dbc_achievement_criteria': (row) =>
+          AchievementCriteriaEntity.fromJson(row).toJson(),
+      'dbc_area_table': (row) => AreaTableEntity.fromJson(row).toJson(),
+      'dbc_char_titles': (row) => CharTitleEntity.fromJson(row).toJson(),
+      'dbc_cinematic_sequences': (row) =>
+          CinematicSequenceEntity.fromJson(row).toJson(),
+      'dbc_creature_display_info': (row) =>
+          CreatureDisplayInfoEntity.fromJson(row).toJson(),
+      'dbc_creature_model_data': (row) =>
+          CreatureModelDataEntity.fromJson(row).toJson(),
+      'dbc_creature_movement_info': (row) =>
+          CreatureMovementInfoEntity.fromJson(row).toJson(),
+      'dbc_creature_spell_data': (row) =>
+          CreatureSpellDataEntity.fromJson(row).toJson(),
+      'dbc_currency_types': (row) => CurrencyTypeEntity.fromJson(row).toJson(),
+      'dbc_currency_category': (row) =>
+          CurrencyCategoryEntity.fromJson(row).toJson(),
+      'dbc_destructible_model_data': (row) =>
+          DestructibleModelDataEntity.fromJson(row).toJson(),
+      'dbc_emotes_text': (row) => EmoteTextEntity.fromJson(row).toJson(),
+      'dbc_emotes_text_data': (row) =>
+          EmoteTextDataEntity.fromJson(row).toJson(),
+      'dbc_emotes': (row) => DbcEmoteEntity.fromJson(row).toJson(),
+      'dbc_faction': (row) => DbcFactionEntity.fromJson(row).toJson(),
+      'dbc_faction_template': (row) =>
+          DbcFactionTemplateEntity.fromJson(row).toJson(),
+      'dbc_gem_properties': (row) => GemPropertyEntity.fromJson(row).toJson(),
+      'dbc_glyph_properties': (row) =>
+          GlyphPropertyEntity.fromJson(row).toJson(),
+      'dbc_game_object_art_kit': (row) =>
+          GameObjectArtKitEntity.fromJson(row).toJson(),
+      'dbc_game_object_display_info': (row) =>
+          GameObjectDisplayInfoEntity.fromJson(row).toJson(),
+      'dbc_holidays': (row) => HolidayEntity.fromJson(row).toJson(),
+      'dbc_item_display_info': (row) =>
+          ItemDisplayInfoEntity.fromJson(row).toJson(),
+      'dbc_item': (row) => DbcItemEntity.fromJson(row).toJson(),
+      'dbc_item_bag_family': (row) =>
+          ItemBagFamilyEntity.fromJson(row).toJson(),
+      'dbc_item_extended_cost': (row) =>
+          ItemExtendedCostEntity.fromJson(row).toJson(),
+      'dbc_item_purchase_group': (row) =>
+          ItemPurchaseGroupEntity.fromJson(row).toJson(),
+      'dbc_item_limit_category': (row) =>
+          ItemLimitCategoryEntity.fromJson(row).toJson(),
+      'dbc_item_random_properties': (row) =>
+          ItemRandomPropertiesEntity.fromJson(row).toJson(),
+      'dbc_item_random_suffix': (row) =>
+          ItemRandomSuffixEntity.fromJson(row).toJson(),
+      'dbc_item_set': (row) => ItemSetEntity.fromJson(row).toJson(),
+      'dbc_item_visual_effects': (row) =>
+          ItemVisualEffectEntity.fromJson(row).toJson(),
+      'dbc_item_visuals': (row) => ItemVisualsEntity.fromJson(row).toJson(),
+      'dbc_lock': (row) => LockEntity.fromJson(row).toJson(),
+      'dbc_light': (row) => LightEntity.fromJson(row).toJson(),
+      'dbc_liquid_type': (row) => LiquidTypeEntity.fromJson(row).toJson(),
+      'dbc_mail_template': (row) => MailTemplateEntity.fromJson(row).toJson(),
+      'dbc_map': (row) => MapInfoEntity.fromJson(row).toJson(),
+      'dbc_quest_faction_reward': (row) =>
+          QuestFactionRewardEntity.fromJson(row).toJson(),
+      'dbc_quest_info': (row) => QuestInfoEntity.fromJson(row).toJson(),
+      'dbc_quest_sort': (row) => QuestSortEntity.fromJson(row).toJson(),
+      'dbc_scaling_stat_distribution': (row) =>
+          ScalingStatDistributionEntity.fromJson(row).toJson(),
+      'dbc_scaling_stat_values': (row) =>
+          ScalingStatValueEntity.fromJson(row).toJson(),
+      'dbc_spell': (row) => SpellEntity.fromJson(row).toJson(),
+      'dbc_spell_cast_times': (row) =>
+          SpellCastTimeEntity.fromJson(row).toJson(),
+      'dbc_spell_focus_object': (row) =>
+          SpellFocusObjectEntity.fromJson(row).toJson(),
+      'dbc_spell_duration': (row) => SpellDurationEntity.fromJson(row).toJson(),
+      'dbc_spell_icon': (row) => SpellIconEntity.fromJson(row).toJson(),
+      'dbc_spell_item_enchantment': (row) =>
+          SpellItemEnchantmentEntity.fromJson(row).toJson(),
+      'dbc_spell_item_enchantment_condition': (row) =>
+          SpellItemEnchantmentConditionEntity.fromJson(row).toJson(),
+      'dbc_spell_range': (row) => SpellRangeEntity.fromJson(row).toJson(),
+      'dbc_skill_line': (row) => SkillLineEntity.fromJson(row).toJson(),
+      'dbc_skill_line_ability': (row) =>
+          SkillLineAbilityEntity.fromJson(row).toJson(),
+      'dbc_skill_line_category': (row) =>
+          SkillLineCategoryEntity.fromJson(row).toJson(),
+      'dbc_skill_costs_data': (row) =>
+          SkillCostsDataEntity.fromJson(row).toJson(),
+      'dbc_skill_tiers': (row) => SkillTiersEntity.fromJson(row).toJson(),
+      'dbc_skill_race_class_info': (row) =>
+          SkillRaceClassInfoEntity.fromJson(row).toJson(),
+      'dbc_sound_ambience': (row) => SoundAmbienceEntity.fromJson(row).toJson(),
+      'dbc_sound_provider_preferences': (row) =>
+          SoundProviderPreferencesEntity.fromJson(row).toJson(),
+      'dbc_talent': (row) => TalentEntity.fromJson(row).toJson(),
+      'dbc_talent_tab': (row) => TalentTabEntity.fromJson(row).toJson(),
+      'dbc_taxi_path': (row) => TaxiPathEntity.fromJson(row).toJson(),
+      'dbc_totem_category': (row) => TotemCategoryEntity.fromJson(row).toJson(),
+      'dbc_vehicle': (row) => VehicleEntity.fromJson(row).toJson(),
+      'dbc_zone_intro_music_table': (row) =>
+          ZoneIntroMusicEntity.fromJson(row).toJson(),
+      'dbc_zone_music': (row) => ZoneMusicEntity.fromJson(row).toJson(),
+    };
 
 Map<String, dynamic> _emptyEntityJson(String tableName) {
   return switch (tableName) {
@@ -189,104 +297,6 @@ Map<String, dynamic> _emptyEntityJson(String tableName) {
     'dbc_vehicle' => const VehicleEntity().toJson(),
     'dbc_zone_intro_music_table' => const ZoneIntroMusicEntity().toJson(),
     'dbc_zone_music' => const ZoneMusicEntity().toJson(),
-    _ => throw StateError('uncovered export table: $tableName'),
-  };
-}
-
-Map<String, dynamic> _roundTrip(String tableName, Map<String, dynamic> row) {
-  return switch (tableName) {
-    'dbc_achievement' => AchievementEntity.fromJson(row).toJson(),
-    'dbc_achievement_category' => AchievementCategoryEntity.fromJson(
-      row,
-    ).toJson(),
-    'dbc_achievement_criteria' => AchievementCriteriaEntity.fromJson(
-      row,
-    ).toJson(),
-    'dbc_area_table' => AreaTableEntity.fromJson(row).toJson(),
-    'dbc_char_titles' => CharTitleEntity.fromJson(row).toJson(),
-    'dbc_cinematic_sequences' => CinematicSequenceEntity.fromJson(row).toJson(),
-    'dbc_creature_display_info' => CreatureDisplayInfoEntity.fromJson(
-      row,
-    ).toJson(),
-    'dbc_creature_model_data' => CreatureModelDataEntity.fromJson(row).toJson(),
-    'dbc_creature_movement_info' => CreatureMovementInfoEntity.fromJson(
-      row,
-    ).toJson(),
-    'dbc_creature_spell_data' => CreatureSpellDataEntity.fromJson(row).toJson(),
-    'dbc_currency_types' => CurrencyTypeEntity.fromJson(row).toJson(),
-    'dbc_currency_category' => CurrencyCategoryEntity.fromJson(row).toJson(),
-    'dbc_destructible_model_data' => DestructibleModelDataEntity.fromJson(
-      row,
-    ).toJson(),
-    'dbc_emotes_text' => EmoteTextEntity.fromJson(row).toJson(),
-    'dbc_emotes_text_data' => EmoteTextDataEntity.fromJson(row).toJson(),
-    'dbc_emotes' => DbcEmoteEntity.fromJson(row).toJson(),
-    'dbc_faction' => DbcFactionEntity.fromJson(row).toJson(),
-    'dbc_faction_template' => DbcFactionTemplateEntity.fromJson(row).toJson(),
-    'dbc_gem_properties' => GemPropertyEntity.fromJson(row).toJson(),
-    'dbc_glyph_properties' => GlyphPropertyEntity.fromJson(row).toJson(),
-    'dbc_game_object_art_kit' => GameObjectArtKitEntity.fromJson(row).toJson(),
-    'dbc_game_object_display_info' => GameObjectDisplayInfoEntity.fromJson(
-      row,
-    ).toJson(),
-    'dbc_holidays' => HolidayEntity.fromJson(row).toJson(),
-    'dbc_item_display_info' => ItemDisplayInfoEntity.fromJson(row).toJson(),
-    'dbc_item' => DbcItemEntity.fromJson(row).toJson(),
-    'dbc_item_bag_family' => ItemBagFamilyEntity.fromJson(row).toJson(),
-    'dbc_item_extended_cost' => ItemExtendedCostEntity.fromJson(row).toJson(),
-    'dbc_item_purchase_group' => ItemPurchaseGroupEntity.fromJson(row).toJson(),
-    'dbc_item_limit_category' => ItemLimitCategoryEntity.fromJson(row).toJson(),
-    'dbc_item_random_properties' => ItemRandomPropertiesEntity.fromJson(
-      row,
-    ).toJson(),
-    'dbc_item_random_suffix' => ItemRandomSuffixEntity.fromJson(row).toJson(),
-    'dbc_item_set' => ItemSetEntity.fromJson(row).toJson(),
-    'dbc_item_visual_effects' => ItemVisualEffectEntity.fromJson(row).toJson(),
-    'dbc_item_visuals' => ItemVisualsEntity.fromJson(row).toJson(),
-    'dbc_lock' => LockEntity.fromJson(row).toJson(),
-    'dbc_light' => LightEntity.fromJson(row).toJson(),
-    'dbc_liquid_type' => LiquidTypeEntity.fromJson(row).toJson(),
-    'dbc_mail_template' => MailTemplateEntity.fromJson(row).toJson(),
-    'dbc_map' => MapInfoEntity.fromJson(row).toJson(),
-    'dbc_quest_faction_reward' => QuestFactionRewardEntity.fromJson(
-      row,
-    ).toJson(),
-    'dbc_quest_info' => QuestInfoEntity.fromJson(row).toJson(),
-    'dbc_quest_sort' => QuestSortEntity.fromJson(row).toJson(),
-    'dbc_scaling_stat_distribution' => ScalingStatDistributionEntity.fromJson(
-      row,
-    ).toJson(),
-    'dbc_scaling_stat_values' => ScalingStatValueEntity.fromJson(row).toJson(),
-    'dbc_spell' => SpellEntity.fromJson(row).toJson(),
-    'dbc_spell_cast_times' => SpellCastTimeEntity.fromJson(row).toJson(),
-    'dbc_spell_focus_object' => SpellFocusObjectEntity.fromJson(row).toJson(),
-    'dbc_spell_duration' => SpellDurationEntity.fromJson(row).toJson(),
-    'dbc_spell_icon' => SpellIconEntity.fromJson(row).toJson(),
-    'dbc_spell_item_enchantment' => SpellItemEnchantmentEntity.fromJson(
-      row,
-    ).toJson(),
-    'dbc_spell_item_enchantment_condition' =>
-      SpellItemEnchantmentConditionEntity.fromJson(row).toJson(),
-    'dbc_spell_range' => SpellRangeEntity.fromJson(row).toJson(),
-    'dbc_skill_line' => SkillLineEntity.fromJson(row).toJson(),
-    'dbc_skill_line_ability' => SkillLineAbilityEntity.fromJson(row).toJson(),
-    'dbc_skill_line_category' => SkillLineCategoryEntity.fromJson(row).toJson(),
-    'dbc_skill_costs_data' => SkillCostsDataEntity.fromJson(row).toJson(),
-    'dbc_skill_tiers' => SkillTiersEntity.fromJson(row).toJson(),
-    'dbc_skill_race_class_info' => SkillRaceClassInfoEntity.fromJson(
-      row,
-    ).toJson(),
-    'dbc_sound_ambience' => SoundAmbienceEntity.fromJson(row).toJson(),
-    'dbc_sound_provider_preferences' => SoundProviderPreferencesEntity.fromJson(
-      row,
-    ).toJson(),
-    'dbc_talent' => TalentEntity.fromJson(row).toJson(),
-    'dbc_talent_tab' => TalentTabEntity.fromJson(row).toJson(),
-    'dbc_taxi_path' => TaxiPathEntity.fromJson(row).toJson(),
-    'dbc_totem_category' => TotemCategoryEntity.fromJson(row).toJson(),
-    'dbc_vehicle' => VehicleEntity.fromJson(row).toJson(),
-    'dbc_zone_intro_music_table' => ZoneIntroMusicEntity.fromJson(row).toJson(),
-    'dbc_zone_music' => ZoneMusicEntity.fromJson(row).toJson(),
     _ => throw StateError('uncovered export table: $tableName'),
   };
 }

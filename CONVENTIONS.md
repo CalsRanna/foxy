@@ -183,6 +183,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 
 ## 8. 测试
 
+- **集合断言**优先核对实际内容。注册项与独立来源逐项比对，执行顺序有意义时保留顺序，检查重复时保留每次写入。分页上限、固定语言槽位等数量本身属于业务约束时，直接断言数量。
 - 分类与位置：
   - 核心底座测试（`packages/foxy_core/test/`）：数据库事务、迁移、异常文案、配置读写、日志、解析与格式化，纯 Dart `dart test` 运行。
   - 主应用源码镜像单测（`packages/foxy/test/app/`、`test/shared/`、`test/feature/{shell,agent,data_sync,activity_log,game_data}/`）：与 `lib/` 分区一一对应。

@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'dart:isolate';
+
 import 'package:foxy_core/foxy_core.dart';
 import 'package:laconic/laconic.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
@@ -5,35 +8,33 @@ import 'package:test/test.dart';
 
 void main() {
   group('MigrationRunner', () {
-    test('Initial migration creates the database and tables and records each migration in order', () async {
-      final driver = _FakeDriver();
-      await MigrationRunner(Laconic(driver)).run();
+    late List<String> versions;
 
-      expect(
-        driver.sqlLog,
-        contains(contains('create database if not exists')),
+    setUpAll(() async {
+      // Derive the inventory independently of the runner's registration list.
+      final directory = await Isolate.resolvePackageUri(
+        Uri.parse('package:foxy_core/src/database/migration/'),
       );
-      // Database creation must explicitly pin utf8mb4, otherwise old
-      // servers default to latin1 and migrations inserting non-ASCII text
-      // fail with 1366.
+      final files = Directory.fromUri(directory!).listSync().whereType<File>();
+      final migrationFile = RegExp(r'^(migration_\d{12})\.dart$');
+      versions = [
+        for (final file in files)
+          if (migrationFile.firstMatch(file.uri.pathSegments.last)
+              case final match?)
+            match[1]!,
+      ]..sort();
+    });
+
+    test('Previously shipped migrations remain available for upgrades', () {
+      // Fixed historical baseline. New migrations are covered by the inventory.
       expect(
-        driver.sqlLog.firstWhere((sql) => sql.contains('create database')),
-        contains('character set utf8mb4'),
-      );
-      // New databases default to utf8mb4; self-healing skips ALTER
-      // DATABASE (no DDL).
-      expect(
-        driver.sqlLog.where((sql) => sql.contains('alter database')),
-        isEmpty,
-      );
-      expect(driver.sqlLog, contains(contains('create table if not exists')));
-      // All migrations run and are recorded in foxy.migrations.
-      expect(driver.appliedMigrations, hasLength(25));
-      expect(
-        driver.appliedMigrations,
+        versions,
         containsAll([
           'migration_202604260000',
+          'migration_202604260001',
           'migration_202604270000',
+          'migration_202604280000',
+          'migration_202605010000',
           'migration_202607190000',
           'migration_202608030000',
           'migration_202608090000',
@@ -56,19 +57,45 @@ void main() {
           'migration_202612220003',
         ]),
       );
+    });
+
+    test('Initial migration creates the database and tables and records each migration in order', () async {
+      final driver = _FakeDriver();
+      await MigrationRunner(Laconic(driver)).run();
+
+      expect(
+        driver.sqlLog,
+        contains(contains('create database if not exists')),
+      );
+      // Database creation must explicitly pin utf8mb4, otherwise old
+      // servers default to latin1 and migrations inserting non-ASCII text
+      // fail with 1366.
+      expect(
+        driver.sqlLog.firstWhere((sql) => sql.contains('create database')),
+        contains('character set utf8mb4'),
+      );
+      // New databases default to utf8mb4; self-healing skips ALTER
+      // DATABASE (no DDL).
+      expect(
+        driver.sqlLog.where((sql) => sql.contains('alter database')),
+        isEmpty,
+      );
+      expect(driver.sqlLog, contains(contains('create table if not exists')));
+      expect(driver.appliedMigrations, orderedEquals(versions));
       // With an empty information_schema driver, 202607190000 takes the
       // "column missing → skip" branch and produces no DROP COLUMN;
       // 202608030000 skips ALTER for never-imported DBC tables.
+      expect(driver.sqlLog, isNot(contains(contains('drop column entity_id'))));
       expect(
-        driver.sqlLog.where((sql) => sql.contains('drop column')),
-        isEmpty,
+        driver.sqlLog,
+        isNot(contains(startsWith('alter table foxy.`dbc_'))),
       );
       expect(
-        driver.sqlLog.where((sql) => sql.contains('alter table')).toList(),
-        [
+        driver.sqlLog,
+        containsAllInOrder([
           'alter table foxy.activity_log add column details longtext null',
           'alter table foxy.activity_log add column world_database varchar(64) collate utf8mb4_bin null',
-        ],
+        ]),
       );
       // Record order = create database → create table → migrations.
       final createDatabaseIndex = driver.sqlLog.indexWhere(
@@ -84,18 +111,17 @@ void main() {
       final driver = _FakeDriver();
       final runner = MigrationRunner(Laconic(driver));
       await runner.run();
-      final insertCountAfterFirstRun = driver.sqlLog
-          .where((sql) => sql.toLowerCase().contains('insert'))
-          .length;
+      final firstRun = driver.appliedMigrations.toList();
+      driver.sqlLog.clear();
 
       await runner.run();
 
-      final insertCountAfterSecondRun = driver.sqlLog
-          .where((sql) => sql.toLowerCase().contains('insert'))
-          .length;
-      // A second run produces no INSERTs (all skipped).
-      expect(insertCountAfterSecondRun, insertCountAfterFirstRun);
-      expect(driver.appliedMigrations, hasLength(25));
+      final writes = RegExp(
+        r'^\s*(insert|update|delete|replace|alter|drop|truncate)\b',
+        caseSensitive: false,
+      );
+      expect(driver.appliedMigrations, firstRun);
+      expect(driver.sqlLog.where(writes.hasMatch), isEmpty);
     });
 
     test('Bootstrap converts existing non-utf8mb4 tables and completes the migrations', () async {
@@ -111,52 +137,49 @@ void main() {
       final converts = driver.sqlLog.where(
         (sql) => sql.contains('convert to character set utf8mb4'),
       );
-      expect(converts, hasLength(2));
-      expect(converts.first, contains('`features`'));
-      expect(converts.last, contains('`activity_log`'));
+      expect(
+        converts,
+        unorderedEquals([contains('`features`'), contains('`activity_log`')]),
+      );
       // Existing legacy tables do not affect migration execution.
-      expect(driver.appliedMigrations, hasLength(25));
+      expect(driver.appliedMigrations, orderedEquals(versions));
     });
 
-    test('A failed migration leaves its version unrecorded and stops subsequent migrations', () async {
-      // 'drop column' only appears in 202607190000 (the activity_log
-      // migration); simulate the entity_id column existing so that
-      // migration really executes DDL and the failure lands on the 6th
-      // migration.
-      final driver = _FakeDriver(
-        failOnSql: 'drop column',
-        hasEntityIdColumn: true,
-      );
-      await expectLater(
-        MigrationRunner(Laconic(driver)).run(),
-        throwsA(isA<StateError>()),
-      );
-      // The 5 migrations before the failing one ran and were recorded;
-      // neither the failing migration nor any later one is recorded.
-      expect(driver.appliedMigrations, hasLength(5));
-      expect(
-        driver.appliedMigrations,
-        isNot(contains('migration_202607190000')),
-      );
-      expect(
-        driver.appliedMigrations,
-        isNot(contains('migration_202608030000')),
-      );
-    });
+    test(
+      'A failed migration stops the run and is retried before later migrations',
+      () async {
+        const failed = 'migration_202607190000';
+        const dropColumn =
+            'alter table foxy.activity_log drop column entity_id';
+        final driver = _FakeDriver(
+          failOnSql: dropColumn,
+          hasEntityIdColumn: true,
+        );
+        final runner = MigrationRunner(Laconic(driver));
+        await expectLater(runner.run(), throwsStateError);
+        expect(driver.sqlLog.last, dropColumn);
+        expect(
+          driver.appliedMigrations,
+          orderedEquals(versions.takeWhile((version) => version != failed)),
+        );
+
+        driver.failOnSql = null;
+        driver.sqlLog.clear();
+        await runner.run();
+
+        expect(driver.sqlLog, contains(dropColumn));
+        expect(driver.appliedMigrations, orderedEquals(versions));
+      },
+    );
   });
 }
 
-/// In-memory driver simulating the foxy.migrations table state:
-/// - records all SQL;
-/// - `insert` parses params to maintain the applied-version set;
-/// - `count` queries return from that set (repeated runs are skipped);
-/// - information_schema queries return empty (table/column-missing
-///   branches).
+/// Retain insertion order and duplicates so repeated writes remain observable.
 final class _FakeDriver implements DatabaseDriver {
   @override
   final SqlGrammar grammar = MysqlGrammar();
 
-  final String? failOnSql;
+  String? failOnSql;
 
   /// Simulates whether 202607190000's probed activity_log.entity_id column
   /// exists.
@@ -166,7 +189,7 @@ final class _FakeDriver implements DatabaseDriver {
   /// _ensureUtf8mb4.
   final List<String> latin1Tables;
   final sqlLog = <String>[];
-  final appliedMigrations = <String>{};
+  final appliedMigrations = <String>[];
 
   _FakeDriver({
     this.failOnSql,

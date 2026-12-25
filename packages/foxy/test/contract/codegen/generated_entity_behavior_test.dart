@@ -2,6 +2,7 @@ import 'package:foxy/feature/game_data/item/entity/glyph_property_entity.dart';
 import 'package:foxy/feature/game_data/loot/entity/pickpocketing_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/reference/entity/char_title_entity.dart';
 import 'package:test/test.dart';
+import 'package:warcrafty/warcrafty.dart';
 
 void main() {
   test('Generated Glyph preserves the full physical row, copyWith, and value semantics', () {
@@ -40,15 +41,19 @@ void main() {
     );
   });
 
-  test('Generated large DBC fixture preserves the order of all 37 fields and has value semantics', () {
-    const left = CharTitleEntity(id: 1, nameLangZhCN: '勇士', maskId: 37);
-    const right = CharTitleEntity(id: 1, nameLangZhCN: '勇士', maskId: 37);
+  test(
+    'Generated CharTitle preserves schema field order and value semantics',
+    () {
+      const left = CharTitleEntity(id: 1, nameLangZhCN: '勇士', maskId: 37);
+      const right = CharTitleEntity(id: 1, nameLangZhCN: '勇士', maskId: 37);
 
-    expect(left.toJson(), hasLength(37));
-    expect(left.toJson().keys.first, 'ID');
-    expect(left.toJson().keys.last, 'Mask_ID');
-    expect(left, right);
-    expect(left.hashCode, right.hashCode);
-    expect(left.toString(), contains('nameLangZhCN: 勇士'));
-  });
+      expect(
+        left.toJson().keys,
+        orderedEquals(Definitions.charTitles.fields.map((field) => field.name)),
+      );
+      expect(left, right);
+      expect(left.hashCode, right.hashCode);
+      expect(left.toString(), contains('nameLangZhCN: 勇士'));
+    },
+  );
 }

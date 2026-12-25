@@ -72,7 +72,7 @@
 
 - [ ] 在 [router.dart](../packages/foxy/lib/app/router/router.dart) 为列表和详情分别注册 `AutoRoute`。在 [RouterMenu](../packages/foxy/lib/app/router/router_menu.dart) 添加枚举值和 `route` 分支，选一个其他菜单未使用的图标。在 [FeatureDomain.ofMenu](../packages/foxy/lib/app/catalog/feature_domain.dart) 指定「更多」页分组。
 - [ ] 为**功能卡片**在 [migration/](../packages/foxy_core/lib/src/database/migration/) 追加编号大于现有最大值的 `migration_YYYYMMDDNNNN.dart`。照[插入示例](../packages/foxy_core/lib/src/database/migration/migration_202612220002.dart) 写入 `foxy.features`。确保 `router_menu` 等于枚举名，`category` 按模块选 `database` 或 `dbc`，`sort_order` 接续已有值，`icon` 能在 [FoxyFeatureCard](../packages/foxy/lib/feature/shell/page/component/foxy_feature_card.dart) 的映射中找到。
-- [ ] 在 [MigrationRunner](../packages/foxy_core/lib/src/database/migration_runner.dart) 导入并按序**注册迁移**，同步[迁移测试](../packages/foxy_core/test/database/migration_runner_test.dart)的版本名和全量数量断言。保留失败场景对已执行版本的独立断言。
+- [ ] 在 [MigrationRunner](../packages/foxy_core/lib/src/database/migration_runner.dart) 导入并按序**注册迁移**。[迁移测试](../packages/foxy_core/test/database/migration_runner_test.dart)按文件名核对执行顺序，新增版本无需修改历史清单。[MySQL 集成测试](../packages/foxy/test/integration/migration_runner_integration_test.dart)核对新库的功能卡片与功能目录是否一一对应。涉及旧数据转换时，补充升级前后的数据断言。
 
 ## 6. 一次生成，统一验收
 
