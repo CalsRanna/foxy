@@ -1,0 +1,526 @@
+// ignore_for_file: depend_on_referenced_packages
+
+import 'package:analyzer/dart/analysis/utilities.dart';
+import 'package:analyzer/dart/ast/ast.dart';
+import 'package:analyzer/dart/ast/visitor.dart';
+import 'package:build/build.dart';
+import 'package:foxy_generator/src/catalog/catalog_model.dart';
+import 'package:foxy_generator/src/shared/convention.dart';
+import 'package:glob/glob.dart';
+
+Annotation? findAnnotation(AnnotatedNode node, Set<String> names) {
+  for (final metadata in node.metadata) {
+    if (names.contains(metadata.name.name)) return metadata;
+  }
+  return null;
+}
+
+Expression? namedArgument(ArgumentList? argumentList, String argumentName) {
+  if (argumentList == null) return null;
+  for (final argument in argumentList.arguments) {
+    if (argument is NamedArgument && argument.name.lexeme == argumentName) {
+      return argument.argumentExpression;
+    }
+  }
+  return null;
+}
+
+String? namedIdentifierArgument(Annotation annotation, String argumentName) {
+  final value = namedArgument(annotation.arguments, argumentName);
+  return value is SimpleIdentifier ? value.name : null;
+}
+
+// With syntax-only parsing, implicit constructors appear as method calls.
+String? _constructorName(AstNode? node) {
+  if (node is InstanceCreationExpression) {
+    return node.constructorName.type.name.lexeme;
+  }
+  if (node is MethodInvocation && node.target == null) {
+    return node.methodName.name;
+  }
+  return null;
+}
+
+void _recordViewModel(MethodInvocation node, Set<String> names) {
+  final type = node.typeArguments?.arguments.firstOrNull;
+  if (type is NamedType && type.name.lexeme.endsWith('ViewModel')) {
+    names.add(type.name.lexeme);
+  }
+}
+
+/// Reads source syntax within one build step, without resolving Flutter or
+/// generated route classes. Only the feature catalog requests filter parsing.
+final class CatalogReader {
+  static const _viewModelAnnotations = {
+    'FoxyDetailViewModel',
+    'FoxyLinkedDetailViewModel',
+    'FoxyLinkedListViewModel',
+    'FoxyListViewModel',
+  };
+
+  static const _listViewModelAnnotations = {
+    'FoxyLinkedListViewModel',
+    'FoxyListViewModel',
+  };
+
+  final BuildStep _buildStep;
+
+  const CatalogReader(this._buildStep);
+
+  Future<List<AssetId>> assets(List<String> patterns) async {
+    final found = <AssetId>{};
+    for (final pattern in patterns) {
+      await for (final asset in _buildStep.findAssets(Glob(pattern))) {
+        found.add(asset);
+      }
+    }
+    return found.toList()..sort((a, b) => a.path.compareTo(b.path));
+  }
+
+  Future<CompilationUnit> parseAsset(AssetId asset) async {
+    final source = await _buildStep.readAsString(asset);
+    return parseString(
+      content: source,
+      path: asset.path,
+      throwIfDiagnostics: false,
+    ).unit;
+  }
+
+  Future<CatalogSources> read({
+    List<String> Function(
+      List<ArgumentList> layouts,
+      String pageName,
+      String path,
+    )?
+    readFilters,
+  }) async {
+    final entities = await _collectEntities();
+    final viewModels = await _collectViewModels(entities);
+    final views = <String, CatalogView>{};
+    final detailPages = <String, CatalogDetailPage>{};
+    final listPages = <CatalogListPage>[];
+
+    final pageAssets = await assets(const [
+      'lib/page/**/*.dart',
+      'lib/**/page/**/*.dart',
+    ]);
+    for (final asset in pageAssets) {
+      final unit = await parseAsset(asset);
+      _collectViewsFromUnit(unit, viewModels, views);
+      if (asset.path.endsWith('_detail_page.dart')) {
+        final page = _pageClass(unit, 'DetailPage');
+        if (page == null) continue;
+        final name = page.namePart.typeName.lexeme;
+        final visitor = _DetailTabVisitor();
+        unit.accept(visitor);
+        detailPages[name] = CatalogDetailPage(
+          className: name,
+          keyParamName: _extractDetailKeyParam(page),
+          tabs: visitor.tabs,
+        );
+      } else if (asset.path.endsWith('_list_page.dart')) {
+        final page = _pageClass(unit, 'ListPage');
+        if (page == null) continue;
+        final name = page.namePart.typeName.lexeme;
+        final visitor = _ListPageVisitor();
+        unit.accept(visitor);
+        final menu = visitor.menuName;
+        final detail = visitor.detailPageName;
+        if (menu == null || detail == null) continue;
+        listPages.add(
+          CatalogListPage(
+            className: name,
+            menuName: menu,
+            detailPageName: detail,
+            primaryEntity: _primaryEntity(
+              name,
+              visitor.viewModelNames,
+              viewModels,
+              entities,
+            ),
+            filters:
+                readFilters?.call(visitor.layouts, name, asset.path) ??
+                const [],
+          ),
+        );
+      }
+    }
+
+    return CatalogSources(
+      entities: entities,
+      listPages: listPages,
+      detailPages: detailPages,
+      views: views,
+    );
+  }
+
+  Future<Map<String, CatalogEntity>> _collectEntities() async {
+    final entities = <String, CatalogEntity>{};
+    for (final asset in await assets(const ['lib/**_entity.dart'])) {
+      final unit = await parseAsset(asset);
+      for (final declaration in unit.declarations) {
+        if (declaration is! ClassDeclaration) continue;
+        final annotation = findAnnotation(declaration, const {
+          'FoxyFullEntity',
+        });
+        if (annotation == null) continue;
+
+        final className = declaration.namePart.typeName.lexeme;
+        final explicitTable = _namedStringArgument(annotation, 'table');
+        final table = explicitTable ?? tableNameOf(className);
+        if (table.isEmpty) continue;
+
+        final keyFields = <CatalogKeyField>[];
+        final columnsByField = <String, String>{};
+        final body = declaration.body;
+        if (body is BlockClassBody) {
+          for (final member in body.members) {
+            if (member is! FieldDeclaration || member.isStatic) continue;
+            final fieldAnnotation = findAnnotation(member, const {
+              'FoxyFullField',
+            });
+            if (fieldAnnotation == null) continue;
+            final physicalColumn = _firstPositionalString(fieldAnnotation);
+            if (physicalColumn == null || physicalColumn.isEmpty) continue;
+            final isKey = _namedBoolArgument(fieldAnnotation, 'key') ?? false;
+            for (final variable in member.fields.variables) {
+              final fieldName = variable.name.lexeme;
+              columnsByField[fieldName] = physicalColumn;
+              if (isKey) {
+                keyFields.add(
+                  CatalogKeyField(fieldName: fieldName, column: physicalColumn),
+                );
+              }
+            }
+          }
+        }
+
+        final libRelativePath = asset.path.startsWith('lib/')
+            ? asset.path.substring(4)
+            : asset.path;
+        entities[className] = CatalogEntity(
+          className: className,
+          table: table,
+          libRelativePath: libRelativePath,
+          keyFields: keyFields,
+          columnsByField: columnsByField,
+        );
+      }
+    }
+    return entities;
+  }
+
+  Future<Map<String, CatalogViewModel>> _collectViewModels(
+    Map<String, CatalogEntity> entities,
+  ) async {
+    final viewModels = <String, CatalogViewModel>{};
+    for (final asset in await assets(const ['lib/**_view_model.dart'])) {
+      final unit = await parseAsset(asset);
+      for (final declaration in unit.declarations) {
+        if (declaration is! ClassDeclaration) continue;
+        final className = declaration.namePart.typeName.lexeme;
+        final annotation = findAnnotation(declaration, _viewModelAnnotations);
+        final explicitEntity = annotation == null
+            ? null
+            : namedIdentifierArgument(annotation, 'entity');
+        final entityName = explicitEntity ?? _entityNameFromVm(className);
+        final annotationName = annotation?.name.name;
+        final isTable =
+            (annotationName != null &&
+                _listViewModelAnnotations.contains(annotationName)) ||
+            className.endsWith('ListViewModel');
+        viewModels[className] = CatalogViewModel(
+          entity: entities[entityName],
+          isTable: isTable,
+        );
+      }
+    }
+    return viewModels;
+  }
+
+  void _collectViewsFromUnit(
+    CompilationUnit unit,
+    Map<String, CatalogViewModel> viewModels,
+    Map<String, CatalogView> out,
+  ) {
+    final widgetNames = <String>{};
+    final inspectors = <String, _ViewClassInspector>{};
+    for (final declaration in unit.declarations) {
+      if (declaration is! ClassDeclaration) continue;
+      final name = declaration.namePart.typeName.lexeme;
+      final superclass = declaration.extendsClause?.superclass;
+      final superName = superclass?.name.lexeme;
+
+      String? ownerWidget;
+      if (superName == 'StatefulWidget' || superName == 'StatelessWidget') {
+        widgetNames.add(name);
+        ownerWidget = name;
+      } else if (superName == 'State') {
+        final typeArg = superclass?.typeArguments?.arguments.firstOrNull;
+        if (typeArg is NamedType) {
+          ownerWidget = typeArg.name.lexeme;
+        }
+      }
+      if (ownerWidget == null) continue;
+
+      declaration.accept(
+        inspectors.putIfAbsent(ownerWidget, _ViewClassInspector.new),
+      );
+    }
+
+    for (final widgetName in widgetNames) {
+      final inspector = inspectors[widgetName]!;
+      // A sub-view's own GetIt models take priority over inherited fields.
+      final ordered = {
+        ...inspector.getItViewModelNames,
+        ...inspector.fieldViewModelNames,
+      };
+      out[widgetName] = CatalogView(
+        viewModels: [for (final name in ordered) ?viewModels[name]],
+        usesTableSection: inspector.usesTableSection,
+      );
+    }
+  }
+
+  static String? _entityNameFromVm(String className) {
+    // Handwritten global lists share the entity of the regular list.
+    final base = stripSuffix(className, 'GlobalListViewModel');
+    return base == className
+        ? entityClassNameOfViewModel(className)
+        : '${base}Entity';
+  }
+
+  static String? _extractDetailKeyParam(ClassDeclaration detailClass) {
+    final body = detailClass.body;
+    if (body is! BlockClassBody) return null;
+
+    final fieldTypes = <String, String>{};
+    for (final member in body.members) {
+      if (member is! FieldDeclaration || member.isStatic) continue;
+      final type = member.fields.type;
+      if (type is! NamedType) continue;
+      final typeName = '${type.name.lexeme}${type.question != null ? '?' : ''}';
+      for (final variable in member.fields.variables) {
+        fieldTypes[variable.name.lexeme] = typeName;
+      }
+    }
+
+    for (final member in body.members) {
+      if (member is! ConstructorDeclaration || member.name != null) continue;
+      final candidates = <String>[];
+      for (final parameter in member.parameters.parameters) {
+        final paramName = parameter.name?.lexeme;
+        if (paramName == null || paramName.startsWith('initial')) continue;
+        var typeName = fieldTypes[paramName];
+        if (typeName == null && parameter is RegularFormalParameter) {
+          final type = parameter.type;
+          if (type is NamedType) {
+            typeName = '${type.name.lexeme}${type.question != null ? '?' : ''}';
+          }
+        }
+        if (typeName == null) continue;
+        if (typeName == 'int?' || typeName.endsWith('Key?')) {
+          candidates.add(paramName);
+        }
+      }
+      if (candidates.length == 1) return candidates.single;
+    }
+    return null;
+  }
+
+  static String? _firstPositionalString(Annotation annotation) {
+    final args = annotation.arguments?.arguments;
+    if (args == null || args.isEmpty) return null;
+    final first = args.first;
+    return first is SimpleStringLiteral ? first.value : null;
+  }
+
+  static bool? _namedBoolArgument(Annotation annotation, String argumentName) {
+    final value = namedArgument(annotation.arguments, argumentName);
+    return value is BooleanLiteral ? value.value : null;
+  }
+
+  static String? _namedStringArgument(
+    Annotation annotation,
+    String argumentName,
+  ) {
+    final value = namedArgument(annotation.arguments, argumentName);
+    return value is SimpleStringLiteral ? value.value : null;
+  }
+
+  static ClassDeclaration? _pageClass(CompilationUnit unit, String suffix) {
+    for (final declaration in unit.declarations.whereType<ClassDeclaration>()) {
+      if (declaration.namePart.typeName.lexeme.endsWith(suffix)) {
+        return declaration;
+      }
+    }
+    return null;
+  }
+
+  static CatalogEntity? _primaryEntity(
+    String pageName,
+    Set<String> modelNames,
+    Map<String, CatalogViewModel> viewModels,
+    Map<String, CatalogEntity> entities,
+  ) {
+    for (final name in modelNames) {
+      final entity = viewModels[name]?.entity;
+      if (entity != null) return entity;
+    }
+    final base = stripSuffix(pageName, 'ListPage');
+    return base == pageName ? null : entities['${base}Entity'];
+  }
+}
+
+final class _DetailTabVisitor extends RecursiveAstVisitor<void> {
+  final List<CatalogTab> tabs = [];
+
+  final Map<String, ListLiteral> _localLists = {};
+
+  @override
+  void visitInstanceCreationExpression(InstanceCreationExpression node) {
+    _inspectInvocation(
+      node.constructorName.type.name.lexeme,
+      node.argumentList,
+    );
+    super.visitInstanceCreationExpression(node);
+  }
+
+  @override
+  void visitMethodDeclaration(MethodDeclaration node) {
+    _localLists.clear();
+    super.visitMethodDeclaration(node);
+  }
+
+  @override
+  void visitMethodInvocation(MethodInvocation node) {
+    _inspectInvocation(node.methodName.name, node.argumentList);
+    super.visitMethodInvocation(node);
+  }
+
+  @override
+  void visitVariableDeclaration(VariableDeclaration node) {
+    final initializer = node.initializer;
+    if (initializer is ListLiteral) {
+      _localLists[node.name.lexeme] = initializer;
+    }
+    super.visitVariableDeclaration(node);
+  }
+
+  void _inspectInvocation(String name, ArgumentList argumentList) {
+    if (name != 'FoxyTab' || tabs.isNotEmpty) return;
+
+    final labels = _resolveListLiteral(namedArgument(argumentList, 'tabs'));
+    final contents = _resolveListLiteral(
+      namedArgument(argumentList, 'contents'),
+    );
+    if (labels == null || contents == null) return;
+
+    // Skip index 0 (the primary record tab) and preserve positional pairing.
+    for (
+      var i = 1;
+      i < labels.elements.length && i < contents.elements.length;
+      i++
+    ) {
+      final label = _extractTextLabel(labels.elements[i]);
+      final widgetName = _constructorName(contents.elements[i]);
+      if (label != null && label.isNotEmpty && widgetName != null) {
+        tabs.add(CatalogTab(label: label, widgetName: widgetName));
+      }
+    }
+  }
+
+  ListLiteral? _resolveListLiteral(Expression? expression) {
+    if (expression is ListLiteral) return expression;
+    if (expression is SimpleIdentifier) return _localLists[expression.name];
+    return null;
+  }
+
+  static String? _extractTextLabel(CollectionElement element) {
+    if (element is! Expression) return null;
+    final ArgumentList? args;
+    if (element is InstanceCreationExpression &&
+        element.constructorName.type.name.lexeme == 'Text') {
+      args = element.argumentList;
+    } else if (element is MethodInvocation &&
+        element.methodName.name == 'Text') {
+      args = element.argumentList;
+    } else {
+      return null;
+    }
+    final first = args.arguments.firstOrNull;
+    return first is SimpleStringLiteral ? first.value : null;
+  }
+}
+
+final class _ListPageVisitor extends RecursiveAstVisitor<void> {
+  String? menuName;
+
+  String? detailPageName;
+
+  final viewModelNames = <String>{};
+
+  final layouts = <ArgumentList>[];
+
+  @override
+  void visitInstanceCreationExpression(InstanceCreationExpression node) {
+    if (node.constructorName.type.name.lexeme == 'FoxyListPageLayout') {
+      layouts.add(node.argumentList);
+    }
+    super.visitInstanceCreationExpression(node);
+  }
+
+  @override
+  void visitMethodInvocation(MethodInvocation node) {
+    final methodName = node.methodName.name;
+    if (methodName == 'get') {
+      _recordViewModel(node, viewModelNames);
+    } else if (methodName == 'navigateToDetail') {
+      final menu = namedArgument(node.argumentList, 'parentMenu');
+      if (menu is PrefixedIdentifier && menu.prefix.name == 'RouterMenu') {
+        menuName = menu.identifier.name;
+      }
+      final route = _constructorName(namedArgument(node.argumentList, 'route'));
+      if (route != null && route.endsWith('DetailRoute')) {
+        detailPageName = '${stripSuffix(route, 'Route')}Page';
+      }
+    } else if (methodName == 'FoxyListPageLayout') {
+      layouts.add(node.argumentList);
+    }
+    super.visitMethodInvocation(node);
+  }
+}
+
+final class _ViewClassInspector extends RecursiveAstVisitor<void> {
+  final getItViewModelNames = <String>{};
+  final fieldViewModelNames = <String>{};
+  bool usesTableSection = false;
+
+  @override
+  void visitFieldDeclaration(FieldDeclaration node) {
+    final type = node.fields.type;
+    if (type is NamedType && type.name.lexeme.endsWith('ViewModel')) {
+      fieldViewModelNames.add(type.name.lexeme);
+    }
+    super.visitFieldDeclaration(node);
+  }
+
+  @override
+  void visitInstanceCreationExpression(InstanceCreationExpression node) {
+    if (node.constructorName.type.name.lexeme == 'FoxyTableSection') {
+      usesTableSection = true;
+    }
+    super.visitInstanceCreationExpression(node);
+  }
+
+  @override
+  void visitMethodInvocation(MethodInvocation node) {
+    final name = node.methodName.name;
+    if (name == 'get') {
+      _recordViewModel(node, getItViewModelNames);
+    } else if (name == 'FoxyTableSection') {
+      usesTableSection = true;
+    }
+    super.visitMethodInvocation(node);
+  }
+}
