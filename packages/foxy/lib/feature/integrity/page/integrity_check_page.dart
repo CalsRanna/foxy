@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:foxy/app/catalog/feature_state_view_model.dart';
 import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router_facade.dart';
+import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/page/integrity_check_dialog.dart';
@@ -45,10 +50,9 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      viewModel.loadLatest();
-    });
+    // Trigger initial load synchronously so loadingPage is true on frame 1 and
+    // the empty state never flashes before persisted data arrives.
+    unawaited(viewModel.loadLatest());
   }
 
   AgentRecordContext _agentContextFor(IntegrityIssue issue) {
@@ -73,6 +77,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
     BuildContext context, {
     required String label,
     required String value,
+    Widget? trailing,
   }) {
     final colors = FoxyTheme.colorsOf(context);
     return Column(
@@ -80,12 +85,18 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingXs,
       children: [
-        Text(
-          label,
-          style: TextStyle(
-            color: colors.mutedForeground,
-            fontSize: FoxyTheme.fontSizeSmall,
-          ),
+        Row(
+          spacing: FoxyTheme.spacingXs,
+          children: [
+            Text(
+              label,
+              style: TextStyle(
+                color: colors.mutedForeground,
+                fontSize: FoxyTheme.fontSizeSmall,
+              ),
+            ),
+            ?trailing,
+          ],
         ),
         Text(
           value,
@@ -109,10 +120,68 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
     ];
   }
 
+  Widget _buildSummaryBar(BuildContext context, IntegrityReport report) {
+    final colors = FoxyTheme.colorsOf(context);
+    final skippedCount = report.skippedDbcTables.length;
+    final scopeText =
+        '已扫描 ${report.scannedTableCount} 张表 · ${report.scannedRuleCount} 条规则'
+        '${skippedCount > 0 ? ' · 跳过 $skippedCount 张未导入 DBC 表' : ''}';
+    return Wrap(
+      spacing: FoxyTheme.spacingSm,
+      runSpacing: FoxyTheme.spacingXs,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text(
+          '最近扫描',
+          style: TextStyle(
+            color: colors.mutedForeground,
+            fontSize: FoxyTheme.fontSizeSmall,
+            fontWeight: FoxyTheme.fontWeightMedium,
+          ),
+        ),
+        if (!report.hasIssues)
+          FoxyBadge.tinted(
+            '0 个问题',
+            color: colors.successAccent,
+            dot: true,
+            size: FoxyBadgeSize.compact,
+          )
+        else ...[
+          if (report.errorCount > 0)
+            FoxyBadge.tinted(
+              '${report.errorCount} 个错误',
+              color: colors.destructive,
+              dot: true,
+              size: FoxyBadgeSize.compact,
+            )
+          else
+            FoxyBadge.neutral('0 个错误', size: FoxyBadgeSize.compact),
+          if (report.warningCount > 0)
+            FoxyBadge.tinted(
+              '${report.warningCount} 个警告',
+              color: colors.warningAccent,
+              dot: true,
+              size: FoxyBadgeSize.compact,
+            )
+          else
+            FoxyBadge.neutral('0 个警告', size: FoxyBadgeSize.compact),
+        ],
+        Text(
+          scopeText,
+          style: TextStyle(
+            color: colors.mutedForeground,
+            fontSize: FoxyTheme.fontSizeSmall,
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildTable(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
+    final report = viewModel.report.value;
     final issues = viewModel.pagedIssues.value;
-    return FoxyTableSection(
+    final section = FoxyTableSection(
       createLabel: '开始体检',
       createEnabled: !viewModel.isScanning,
       onCreate: _showScanDialog,
@@ -124,6 +193,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         pinnedRowCount: 1,
         loading: viewModel.loadingPage.value,
         queryVersion: viewModel.queryVersion.value,
+        emptyText: _emptyTableText(report),
         rows: issues,
         onRowDoubleTap: _openIssue,
         onRowSecondaryTapDownWithDetails: (issue, details) {
@@ -160,11 +230,33 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         ],
       ),
     );
+    if (report == null) return section;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: FoxyTheme.spacingSm,
+      children: [
+        _buildSummaryBar(context, report),
+        Expanded(child: section),
+      ],
+    );
   }
 
   bool _canLocate(IntegrityIssue issue) {
     return issue.canLocate &&
         routeResolver.resolveDetail(issue.table, issue.keyValues) != null;
+  }
+
+  Future<void> _copyReason(String reason) async {
+    await Clipboard.setData(ClipboardData(text: reason));
+    if (!mounted) return;
+    DialogUtil.instance.success('已复制异常原因');
+  }
+
+  String _emptyTableText(IntegrityReport? report) {
+    if (report == null) return '尚未执行数据体检，点击「开始体检」开始扫描';
+    if (report.totalIssueCount == 0) return '最近体检未发现数据问题';
+    if (viewModel.filteredCount.value == 0) return '当前筛选条件下无匹配问题';
+    return '暂无数据';
   }
 
   void _openIssue(IntegrityIssue issue) {
@@ -178,6 +270,19 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
     _showIssueDetailDialog(issue);
   }
 
+  RouterMenu? _parentMenuFor(RouterMenu menu) {
+    if (RouterMenu.sidebarMenus(const []).contains(menu)) return null;
+    if (!GetIt.instance.isRegistered<FeatureStateViewModel>()) {
+      return RouterMenu.more;
+    }
+    final pinned = GetIt.instance
+        .get<FeatureStateViewModel>()
+        .pinnedFeatures
+        .value
+        .any((feature) => feature.menu == menu);
+    return pinned ? null : RouterMenu.more;
+  }
+
   void _showContextMenu(
     BuildContext context,
     IntegrityIssue issue,
@@ -188,13 +293,19 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
       context: context,
       position: position,
       items: [
-        ShadContextMenuItem(
-          leading: Icon(
-            canLocate ? LucideIcons.arrowUpRight : LucideIcons.eye,
-            size: FoxyTheme.iconSizeMd,
+        if (canLocate)
+          ShadContextMenuItem(
+            leading: const Icon(
+              LucideIcons.arrowUpRight,
+              size: FoxyTheme.iconSizeMd,
+            ),
+            onPressed: () => _openIssue(issue),
+            child: const Text('前往修复'),
           ),
-          onPressed: () => _openIssue(issue),
-          child: Text(canLocate ? '前往修复' : '查看详情'),
+        ShadContextMenuItem(
+          leading: const Icon(LucideIcons.eye, size: FoxyTheme.iconSizeMd),
+          onPressed: () => _showIssueDetailDialog(issue),
+          child: const Text('查看详情'),
         ),
         ShadContextMenuItem(
           leading: const Icon(LucideIcons.astroid, size: FoxyTheme.iconSizeMd),
@@ -206,6 +317,9 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
   }
 
   void _showIssueDetailDialog(IntegrityIssue issue) {
+    final detailRoute = issue.canLocate
+        ? routeResolver.resolveDetail(issue.table, issue.keyValues)
+        : null;
     final listRoute = routeResolver.resolveList(issue.table);
     final keyEntries = issue.keyValues.entries
         .map((entry) => '${entry.key} = ${entry.value}')
@@ -232,15 +346,29 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
               ShadButton.outline(
                 onPressed: () {
                   Navigator.of(dialogContext).pop();
-                  routerFacade.navigateToMenu(listRoute.menu);
+                  routerFacade.navigateToMenu(
+                    listRoute.menu,
+                    parentMenu: _parentMenuFor(listRoute.menu),
+                  );
                 },
                 child: Text('打开${listRoute.menu.title}'),
               ),
             const Spacer(),
-            ShadButton(
+            ShadButton.outline(
               onPressed: () => Navigator.of(dialogContext).pop(),
               child: const Text('关闭'),
             ),
+            if (detailRoute != null)
+              ShadButton(
+                onPressed: () {
+                  Navigator.of(dialogContext).pop();
+                  routerFacade.pushDetail(
+                    route: detailRoute.route,
+                    menu: detailRoute.menu,
+                  );
+                },
+                child: const Text('前往修复'),
+              ),
           ],
           child: SelectionArea(
             child: Column(
@@ -271,10 +399,11 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                     ),
                   ],
                 ),
-                FoxyDialog.hint(
-                  dialogContext,
-                  '该记录暂无独立详情编辑页，可查看下方定位信息或交给博学者进一步排查。',
-                ),
+                if (detailRoute == null)
+                  FoxyDialog.hint(
+                    dialogContext,
+                    '该记录暂无独立详情编辑页，可查看下方定位信息或交给博学者进一步排查。',
+                  ),
                 _buildDetailRow(
                   dialogContext,
                   label: '数据表',
@@ -289,6 +418,12 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                   dialogContext,
                   label: '异常原因',
                   value: issue.reason,
+                  trailing: FoxyIconButton.ghost(
+                    icon: LucideIcons.copy,
+                    size: FoxyIconButtonSize.xs,
+                    semanticLabel: '复制异常原因',
+                    onPressed: () => unawaited(_copyReason(issue.reason)),
+                  ),
                 ),
               ],
             ),
