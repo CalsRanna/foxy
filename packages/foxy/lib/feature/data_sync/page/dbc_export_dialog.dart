@@ -102,10 +102,6 @@ class _DbcExportDialogState extends State<DbcExportDialog>
         }
 
         if (workflowStatus == WorkflowStatus.cancelled) {
-          final completed = _vm.result.value?.completed ?? 0;
-          final message = completed > 0
-              ? 'DBC 导出已取消，已写入 $completed 个文件。'
-              : 'DBC 导出已取消。';
           return FoxyDialog(
             title: '导出已取消',
             actions: [
@@ -118,7 +114,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                 child: const Text('确定'),
               ),
             ],
-            child: SelectionArea(child: FoxyDialog.body(message)),
+            child: SelectionArea(child: FoxyDialog.body('DBC 导出已取消。')),
           );
         }
 

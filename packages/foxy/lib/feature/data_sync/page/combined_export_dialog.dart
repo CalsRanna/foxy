@@ -110,10 +110,6 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
         }
 
         if (workflowStatus == WorkflowStatus.cancelled) {
-          final completed = _vm.result.value?.completed ?? 0;
-          final message = completed > 0
-              ? '一键导出已取消，已写入 $completed 个 DBC 文件，未生成 MPQ 补丁。'
-              : '一键导出已取消。';
           return FoxyDialog(
             title: '导出已取消',
             actions: [
@@ -126,7 +122,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                 child: const Text('确定'),
               ),
             ],
-            child: SelectionArea(child: FoxyDialog.body(message)),
+            child: SelectionArea(child: FoxyDialog.body('一键导出已取消。')),
           );
         }
 
