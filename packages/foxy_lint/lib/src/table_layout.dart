@@ -12,24 +12,18 @@ bool hasStandardTableArgs(InstanceCreationExpression table) {
 
 class ListPageCollector extends RecursiveAstVisitor<void> {
   final dataTables = <InstanceCreationExpression>[];
-  final _layouts = <InstanceCreationExpression>[];
-  final _methods = <String, MethodDeclaration>{};
+  final filters = <InstanceCreationExpression>[];
+  final invalidFilters = <AstNode>[];
+  var hasLayout = false;
   var hasTableSection = false;
-
-  Iterable<CollectionElement> get filters sync* {
-    for (final layout in _layouts) {
-      final list = _resolveFilterList(namedArgument(layout, 'filters'));
-      if (list != null) yield* list.elements;
-    }
-  }
-
-  bool get hasLayout => _layouts.isNotEmpty;
 
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
     switch (node.constructorName.type.name.lexeme) {
       case 'FoxyListPageLayout':
-        _layouts.add(node);
+        hasLayout = true;
+        final expression = namedArgument(node, 'filters');
+        if (expression != null) _collectFilters(expression);
       case 'FoxyTableSection':
         hasTableSection = true;
       case 'FoxyDataTable':
@@ -38,28 +32,40 @@ class ListPageCollector extends RecursiveAstVisitor<void> {
     super.visitInstanceCreationExpression(node);
   }
 
-  @override
-  void visitMethodDeclaration(MethodDeclaration node) {
-    _methods[node.name.lexeme] = node;
-    super.visitMethodDeclaration(node);
-  }
-
-  ListLiteral? _resolveFilterList(Expression? expr) {
-    if (expr is ListLiteral) return expr;
-    if (expr is! MethodInvocation || expr.target != null) return null;
-    final body = _methods[expr.methodName.name]?.body;
-    if (body is ExpressionFunctionBody) {
-      final returned = body.expression;
-      return returned is ListLiteral ? returned : null;
+  void _collectFilters(Expression expression) {
+    final list = _resolveFilterList(expression);
+    if (list == null) {
+      invalidFilters.add(expression);
+      return;
     }
-    if (body is BlockFunctionBody) {
-      for (final statement in body.block.statements) {
-        if (statement is ReturnStatement &&
-            statement.expression is ListLiteral) {
-          return statement.expression as ListLiteral;
-        }
+    const inputs = {'FoxyStringInput', 'FoxyIntFilterInput'};
+    for (final element in list.elements) {
+      if (element is InstanceCreationExpression &&
+          inputs.contains(element.constructorName.type.name.lexeme)) {
+        filters.add(element);
+      } else {
+        invalidFilters.add(element);
       }
     }
-    return null;
+  }
+
+  // Keep the supported filter expressions in sync with FoxyFeatureCatalogGenerator.
+  ListLiteral? _resolveFilterList(Expression expr) {
+    if (expr is ListLiteral) return expr;
+    if (expr is! MethodInvocation || expr.target != null) return null;
+    final owner = expr.thisOrAncestorOfType<ClassDeclaration>();
+    final method = owner?.body.members
+        .whereType<MethodDeclaration>()
+        .where((m) => m.name.lexeme == expr.methodName.name)
+        .firstOrNull;
+    final value = switch (method?.body) {
+      ExpressionFunctionBody(:final expression) => expression,
+      BlockFunctionBody(
+        block: Block(statements: [ReturnStatement(:final expression)]),
+      ) =>
+        expression,
+      _ => null,
+    };
+    return value is ListLiteral ? value : null;
   }
 }

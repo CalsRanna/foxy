@@ -22,6 +22,7 @@ void main() {
                   contains("'creatureTemplate': FoxyFeatureModule("),
                   contains("primaryTable: 'creature_template'"),
                   contains("filters: ['编号（entry）', '名称（name）']"),
+                  isNot(contains('unrelated')),
                   contains("label: '模板补充'"),
                   contains("table: 'creature_template_addon'"),
                   contains('kind: FoxyFeatureTabKind.form'),
@@ -85,6 +86,61 @@ class FoxyLocalePickerDelegates {
       );
     },
   );
+
+  test('reads inline filters and ignores unconnected helpers', () async {
+    final assets = _assets(
+      layout: """const FoxyListPageLayout(filters: [
+        FoxyStringInput(placeholder: '名称（name）'),
+        FoxyIntFilterInput(placeholder: '编号（entry）'),
+      ])""",
+    );
+    await testBuilder(
+      foxyFeatureCatalogBuilder(BuilderOptions.empty),
+      assets,
+      isInput: (assetId) => assetId == _catalogInputAsset,
+      outputs: {
+        'foxy|lib/router/foxy_feature_catalog.foxy_feature_catalog.g.part':
+            decodedMatches(
+              allOf(
+                contains("filters: ['名称（name）', '编号（entry）']"),
+                isNot(contains("filters: ['编号（entry）'")),
+                isNot(contains('unrelated')),
+              ),
+            ),
+      },
+    );
+  });
+
+  for (final (reason, filters) in [
+    ('external builder', 'external.filters()'),
+    ('conditional returns', '_conditionalFields()'),
+    ('dynamic placeholder', '[FoxyStringInput(placeholder: label)]'),
+    (
+      'missing placeholder',
+      "[FoxyStringInput(placeholder: '名称（name）'), FoxyIntFilterInput()]",
+    ),
+    ('spread element', '[...otherFields]'),
+  ]) {
+    test('rejects list filters with $reason', () async {
+      final logs = <String>[];
+      await testBuilder(
+        foxyFeatureCatalogBuilder(BuilderOptions.empty),
+        _assets(layout: 'FoxyListPageLayout(filters: $filters)'),
+        isInput: (assetId) => assetId == _catalogInputAsset,
+        outputs: {},
+        onLog: (record) => logs.add(record.toString()),
+      );
+      expect(
+        logContains(
+          logs,
+          'Cannot extract filters for CreatureTemplateListPage',
+        ),
+        isTrue,
+      );
+      expect(logContains(logs, 'creature_template_list_page.dart'), isTrue);
+      expect(logContains(logs, 'FoxyListPageLayout.filters'), isTrue);
+    });
+  }
 
   test('fails when a list page primary table cannot be resolved', () async {
     final assets = {
@@ -151,7 +207,9 @@ const _catalogInputSource = '''
 part 'foxy_feature_catalog.g.dart';
 ''';
 
-Map<String, String> _assets() => {
+Map<String, String> _assets({
+  String layout = 'FoxyListPageLayout(filters: _searchFields())',
+}) => {
   annotationAsset: annotationSource,
   _catalogInputAsset: _catalogInputSource,
   'foxy|lib/entity/creature_template_entity.dart': '''
@@ -198,13 +256,21 @@ class NpcVendorLinkedListViewModel {}
   'foxy|lib/view_model/shared_loot_global_list_view_model.dart': '''
 class SharedLootGlobalListViewModel {}
 ''',
-  'foxy|lib/page/creature_template/creature_template_list_page.dart': '''
+  'foxy|lib/page/creature_template/creature_template_list_page.dart':
+      '''
 class CreatureTemplateListPage extends StatefulWidget {}
 class _CreatureTemplateListPageState extends State<CreatureTemplateListPage> {
   final viewModel = GetIt.instance.get<CreatureTemplateListViewModel>();
-  List<Widget> _buildFilters() {
+  Widget build() => $layout;
+  List<Widget> _buildFilters() => [FoxyStringInput(placeholder: 'unrelated')];
+  List<Widget> _conditionalFields() {
+    if (compact) return [];
+    return [FoxyStringInput(placeholder: '名称（name）')];
+  }
+  List<Widget> _searchFields() {
     return [
-      FoxyStringInput(controller: viewModel.entry, placeholder: '编号（entry）'),
+      FoxyIntFilterInput(controller: viewModel.entry, placeholder: '编号（entry）',
+          onSubmitted: (_) => log(placeholder: 'unrelated')),
       FoxyStringInput(controller: viewModel.name, placeholder: '名称（name）'),
     ];
   }
@@ -214,6 +280,9 @@ class _CreatureTemplateListPageState extends State<CreatureTemplateListPage> {
       parentMenu: RouterMenu.creatureTemplate,
     );
   }
+}
+class Other {
+  List<Widget> _searchFields() => [FoxyStringInput(placeholder: 'unrelated')];
 }
 ''',
   'foxy|lib/page/creature_template/creature_template_detail_page.dart': '''
@@ -276,9 +345,10 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView> {
 class CreatureLootTemplateListPage extends StatefulWidget {}
 class _CreatureLootTemplateListPageState extends State<CreatureLootTemplateListPage> {
   final viewModel = GetIt.instance.get<SharedLootGlobalListViewModel>();
-  List<Widget> _buildFilters() => [
+  List<Widget> _lootFilters() => [
     FoxyStringInput(placeholder: '掉落组编号（Entry）'),
   ];
+  Widget build() => FoxyListPageLayout(filters: _lootFilters());
   void _navigateToDetail() {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: CreatureLootTemplateDetailRoute(),

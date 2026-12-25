@@ -18,7 +18,7 @@ class StandardInputPlaceholder extends AnalysisRule {
     'standard_input_placeholder',
     'Input placeholder does not follow the project format convention.',
     correctionMessage:
-        'Use "ChineseLabel\uFF08column\uFF09" in list-page filters and '
+        'Use a "ChineseLabel\uFF08column\uFF09" string literal in list-page filters and '
         'English column names in detail/sub-table forms.',
     severity: DiagnosticSeverity.WARNING,
   );
@@ -72,13 +72,6 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
     node.accept(collector);
 
     for (final element in collector.filters) {
-      if (element is! InstanceCreationExpression) continue;
-      final typeName = element.constructorName.type.name.lexeme;
-      if (typeName != 'FoxyStringInput' &&
-          typeName != 'FoxyIntFilterInput' &&
-          typeName != 'ShadInput') {
-        continue;
-      }
       final placeholderArg = namedArgumentNode(
         element.argumentList,
         'placeholder',
@@ -87,11 +80,9 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
         rule.reportAtNode(element.constructorName);
         continue;
       }
-      final literal = _extractStringLiteral(placeholderArg.argumentExpression);
-      if (literal == null) continue;
-      final value = literal.stringValue;
-      if (value == null) continue;
-      if (!_listFilterPattern.hasMatch(value)) {
+      final expression = placeholderArg.argumentExpression;
+      final value = expression is StringLiteral ? expression.stringValue : null;
+      if (value == null || !_listFilterPattern.hasMatch(value)) {
         rule.reportAtNode(placeholderArg);
       }
     }
@@ -126,17 +117,6 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
         rule.reportAtNode(placeholderArg);
       }
     }
-  }
-
-  static StringLiteral? _extractStringLiteral(Expression expr) {
-    if (expr is StringLiteral) return expr;
-    if (expr is InstanceCreationExpression &&
-        expr.constructorName.type.name.lexeme == 'Text' &&
-        expr.argumentList.arguments.isNotEmpty) {
-      final first = expr.argumentList.arguments.first;
-      if (first is StringLiteral) return first;
-    }
-    return null;
   }
 }
 

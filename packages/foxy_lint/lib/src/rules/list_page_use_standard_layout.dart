@@ -21,7 +21,9 @@ class ListPageUseStandardLayout extends AnalysisRule {
         'filters with onSubmitted.',
     correctionMessage:
         'Use FoxyListPageLayout and FoxyTableSection, pass pinnedRowCount: 1, '
-        'loading, and queryVersion to FoxyDataTable, and provide '
+        'loading, and queryVersion to FoxyDataTable. Pass a list literal to '
+        'filters directly or use a method on the same class with => [...] '
+        'or a single return [...]; statement. Use '
         'FoxyStringInput (text) or FoxyIntFilterInput (integer) with '
         'onSubmitted for every filter.',
     severity: DiagnosticSeverity.WARNING,
@@ -80,19 +82,13 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
       }
     }
 
+    for (final invalid in collector.invalidFilters) {
+      rule.reportAtNode(invalid);
+    }
     for (final element in collector.filters) {
-      if (!_isValidFilterElement(element)) {
+      if (namedArgument(element, 'onSubmitted') == null) {
         rule.reportAtNode(element);
       }
     }
-  }
-
-  static bool _isValidFilterElement(CollectionElement element) {
-    if (element is! InstanceCreationExpression) return false;
-    final typeName = element.constructorName.type.name.lexeme;
-    if (typeName != 'FoxyStringInput' && typeName != 'FoxyIntFilterInput') {
-      return false;
-    }
-    return namedArgument(element, 'onSubmitted') != null;
   }
 }

@@ -22,6 +22,32 @@ class StandardInputPlaceholderListPageRuleTest extends AnalysisRuleTest {
     super.setUp();
   }
 
+  void test_dynamicFilterPlaceholder_reports() async {
+    const source = r'''
+class FoxyListPageLayout {
+  FoxyListPageLayout({List<Object>? filters});
+}
+class FoxyStringInput {
+  FoxyStringInput({String? placeholder});
+}
+class SampleListPage {
+  Object build() => FoxyListPageLayout(filters: _searchFields());
+  List<Object> _searchFields() => [
+    FoxyStringInput(placeholder: label),
+    FoxyStringInput(placeholder: '$label（name）'),
+  ];
+  String get label => '名称';
+}
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf('placeholder: label'), 'placeholder: label'.length),
+      lint(
+        source.indexOf(r"placeholder: '$label（name）'"),
+        r"placeholder: '$label（name）'".length,
+      ),
+    ]);
+  }
+
   void test_filterBuilderMissingPlaceholder_reports() async {
     const source = r'''
 class FoxyListPageLayout {

@@ -205,12 +205,12 @@ class FoxyStringInput {
   const FoxyStringInput({void Function(String)? onSubmitted});
 }
 class SampleListPage {
-  List<Object> _buildFilters() {
+  List<Object> fields() {
     return [FoxyStringInput(onSubmitted: (_) {})];
   }
 
   Object build() => FoxyListPageLayout(
-    filters: _buildFilters(),
+    filters: fields(),
     child: const FoxyTableSection(
       table: FoxyDataTable<int>(
         pinnedRowCount: 1,
@@ -220,6 +220,38 @@ class SampleListPage {
     ),
   );
 }
+class Other {
+  List<Object> fields() => [const FoxyStringInput()];
+}
 ''');
+  }
+
+  void test_unresolvedFilterList_reports() async {
+    const source = r'''
+class FoxyListPageLayout {
+  FoxyListPageLayout({List<Object>? filters, Object? child});
+}
+class FoxyTableSection {}
+class SampleListPage {
+  Object build(List<Object> fields, bool compact) => FoxyListPageLayout(
+    filters: fields,
+    child: FoxyListPageLayout(
+      filters: conditionalFields(compact),
+      child: FoxyTableSection(),
+    ),
+  );
+  List<Object> conditionalFields(bool compact) {
+    if (compact) return [Object()];
+    return [];
+  }
+}
+''';
+    await assertDiagnostics(source, [
+      lint(source.lastIndexOf('fields'), 6),
+      lint(
+        source.indexOf('conditionalFields(compact)'),
+        'conditionalFields(compact)'.length,
+      ),
+    ]);
   }
 }
