@@ -26,6 +26,7 @@ class ActivitySqlExportDialog extends StatefulWidget {
 class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
   ActivitySqlExportResult? _result;
   var _generating = false;
+  var _failed = false;
   var _saving = false;
   var _excludeDbc = false;
   var _idempotent = true;
@@ -33,7 +34,12 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final hasSql = _result != null && !_result!.isEmpty;
+    final result = _result;
+    final hasSql = result != null && !result.isEmpty;
+    final hasNotice =
+        !_generating &&
+        result != null &&
+        (result.skippedCount > 0 || result.warnings.isNotEmpty);
 
     return FoxyDialog(
       title: '导出 SQL',
@@ -63,6 +69,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
         spacing: FoxyTheme.spacingLg,
         children: [
           _buildOptionBar(),
+          if (hasNotice) _buildNoticeSection(context, result),
           Flexible(child: _buildPreviewPanel(context)),
         ],
       ),
@@ -75,8 +82,60 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
     _regenerateSql(initial: true);
   }
 
+  Widget _buildNoticeSection(
+    BuildContext context,
+    ActivitySqlExportResult result,
+  ) {
+    final colors = FoxyTheme.colorsOf(context);
+    final summary = result.skippedCount > 0
+        ? result.statementCount > 0
+              ? '已跳过 ${result.skippedCount} 条记录（已生成 ${result.statementCount} 条 SQL 语句）'
+              : '已跳过 ${result.skippedCount} 条记录，没有可导出的 SQL 语句'
+        : '导出包含 ${result.warnings.length} 条警告';
+    return SelectionArea(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: FoxyTheme.spacingSm,
+        children: [
+          Icon(
+            LucideIcons.alertTriangle,
+            size: FoxyTheme.iconSizeMd,
+            color: colors.warningAccent,
+          ),
+          Expanded(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxHeight: DialogContentHeight.small,
+              ),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: FoxyTheme.spacingXs,
+                  children: [
+                    Text(
+                      summary,
+                      style: TextStyle(
+                        fontSize: FoxyTheme.fontSizeSmall,
+                        fontWeight: FoxyTheme.fontWeightMedium,
+                        color: colors.foreground,
+                      ),
+                    ),
+                    ...result.warnings.map(
+                      (warning) => FoxyDialog.hint(context, warning),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildOptionBar() {
-    final enabled = !_saving && !_generating;
+    final enabled = !_saving && !_generating && !_failed;
     return Wrap(
       spacing: FoxyTheme.spacingLg,
       runSpacing: FoxyTheme.spacingSm,
@@ -121,6 +180,8 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
                   context,
                   result == null
                       ? 'SQL 生成失败，请关闭后重试。'
+                      : result.skippedCount > 0
+                      ? '所有变更均已跳过，当前没有可导出的 SQL 语句。'
                       : _excludeDbc
                       ? '当前条件下没有可导出的世界库 SQL 语句。'
                       : '当前记录没有可导出的 SQL 语句。',
@@ -154,10 +215,12 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
     final token = ++_generationToken;
     if (initial) {
       _generating = true;
+      _failed = false;
       _result = null;
     } else {
       setState(() {
         _generating = true;
+        _failed = false;
         _result = null;
       });
     }
@@ -177,7 +240,10 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
       });
     } catch (error) {
       if (!mounted || token != _generationToken) return;
-      setState(() => _generating = false);
+      setState(() {
+        _generating = false;
+        _failed = true;
+      });
       DialogUtil.instance.error('生成 SQL 失败：${FoxyExceptions.message(error)}');
     }
   }
