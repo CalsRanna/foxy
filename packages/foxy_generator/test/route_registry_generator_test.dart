@@ -4,6 +4,66 @@ import 'package:foxy_generator/builder.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('both builders resolve the same entities but classify tabs independently', () async {
+    const catalog = 'foxy|lib/app/catalog/foxy_feature_catalog.dart';
+    const creature = 'foxy|lib/feature/game_data/creature';
+    const pages = '$creature/page/creature_template';
+    final assets = {
+      ..._assets(),
+      catalog: "part 'foxy_feature_catalog.g.dart';",
+      '$creature/view_model/search_view_model.dart': '''
+@FoxyListViewModel(entity: CreatureTemplateEntity)
+class SearchViewModel {}
+''',
+      '$pages/creature_template_list_page.dart': '''
+class SearchListPage {
+  final model = GetIt.instance.get<SearchViewModel>();
+  void open() => router.navigateToDetail(
+    route: CreatureTemplateDetailRoute(),
+    parentMenu: RouterMenu.creatureTemplate,
+  );
+}
+''',
+      '$pages/creature_template_addon_view.dart': '''
+class CreatureTemplateAddonView extends StatefulWidget {
+  final SearchViewModel parent;
+}
+class _AddonState extends State<CreatureTemplateAddonView> {
+  final model = GetIt.instance.get<CreatureTemplateAddonLinkedDetailViewModel>();
+}
+''',
+    };
+
+    await testBuilder(
+      foxyFeatureCatalogBuilder(BuilderOptions.empty),
+      assets,
+      isInput: (id) => id == catalog,
+      outputs: {
+        'foxy|lib/app/catalog/foxy_feature_catalog.foxy_feature_catalog.g.part':
+            decodedMatches(
+              allOf(
+                contains("primaryTable: 'creature_template'"),
+                contains("table: 'creature_template_addon'"),
+                contains('kind: FoxyFeatureTabKind.form'),
+              ),
+            ),
+      },
+    );
+    await testBuilder(
+      foxyRoutesBuilder(BuilderOptions.empty),
+      assets,
+      isInput: (id) => id == _resolverInputAssetId,
+      outputs: {
+        'foxy|lib/app/router/route_resolver.routes.g.dart': decodedMatches(
+          allOf(
+            contains("'creature_template': GeneratedSingleKeyRouteSpec("),
+            contains("'creature_template_addon': RouterMenu.creatureTemplate,"),
+          ),
+        ),
+      },
+    );
+  });
+
   test('generates single-key, composite-key, and sub-table route registrations', () async {
     await testBuilder(
       foxyRoutesBuilder(BuilderOptions.empty),
@@ -108,6 +168,9 @@ class CreatureTemplateSpellLinkedListViewModel {}
   'foxy|lib/feature/game_data/creature/page/creature_template/creature_template_list_page.dart':
       '''
 class CreatureTemplateListPage extends StatefulWidget {
+  // Filter validation belongs to the feature catalog alone.
+  Widget build() => FoxyListPageLayout(filters: dynamicFilters);
+
   void open() {
     GetIt.instance.get<CreatureTemplateListViewModel>();
     router.navigateToDetail(

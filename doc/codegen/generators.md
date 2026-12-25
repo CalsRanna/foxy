@@ -294,17 +294,21 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 - 扫描所有 `@FoxyFullEntity` 文件的 `@FoxyFieldMeaning`（`.enumValues` / `.flags` / `.reference` / `.conditional`），同时推断 `*_view.dart` 中绑定到 Entity 字段的编译期常量 `FoxyEnumPicker` / `FoxyFlagPicker` 选项（与 `foxy_lint` 的 `picker_field_requires_meaning` 规则互补）。
 - 对于 `.conditional(dependsOn:, branches:)`，生成器把 Entity 字段名解析为物理列名，在生成代码中调用对应的静态分支构造方法，供博学者 `describe_table` / `describe_field_values` 与 `ReferenceGraph` 解释动态列。
 
+### 功能目录和路由共用的 `CatalogReader`
+
+两个 Builder 在各自的 `BuildStep` 中调用 [catalog_reader.dart](../../packages/foxy_generator/lib/src/catalog/catalog_reader.dart)，用 `parseString` 解析实体、ViewModel、列表页导航、详情页和子 Tab。解析结果由 [catalog_model.dart](../../packages/foxy_generator/lib/src/catalog/catalog_model.dart) 定义。读取源码时无需解析 Flutter SDK 或 `router.gr.dart`，避免首次构建时出现循环依赖。
+
+子视图优先关联通过 GetIt 获取的 ViewModel，再查找父页面传入的字段。功能目录根据匹配到实体的首个 ViewModel 和 `FoxyTableSection` 判断子 Tab 类型。路由推断父表回退时会检查该视图的全部 ViewModel。筛选框校验仅在功能目录生成时执行。
+
 ### `FoxyFeatureCatalogGenerator`（[feature_catalog_generator.dart]）
 
 - 入口文件：`lib/app/catalog/foxy_feature_catalog.dart` → `foxy_feature_catalog.g.dart`。
-- 刻意采用**纯语法 AST 解析（`parseString`）**，不依赖 Flutter SDK 或 `router.gr.dart` 解析结果，避免 clean build 时的循环依赖。
 - 从 `FoxyListPageLayout.filters` 按显示顺序读取 `FoxyStringInput` 和 `FoxyIntFilterInput` 的 `placeholder` 字符串字面量。支持内联列表和同一类中的方法调用（如 `filters: _searchFields()`），方法体须为 `=> [...]` 或 `{ return [...]; }`。遇到无法解析的列表、控件或占位文字时，生成器会报告页面、文件和修复建议。
 - 跨 `lib/feature/game_data/` 与各业务域的 `lib/feature/game_data/<domain>/picker/<domain>_locale_picker_delegates.dart`（`lib/**/*_locale_picker_delegates.dart`）聚合每个 `RouterMenu` 数据模块的主物理表、列表筛选框 placeholder、详情子 Tab（表/表单形态）及可编辑 locale 表，供博学者 `find_foxy_feature` 与 `list_foxy_table_coverage` 工具消费（由 `router_menu_in_feature_catalog` 与 `locale_picker_use_central_delegates` lint 规则守护同步性）。
 
 ### `FoxyRouteRegistryGenerator`（[route_registry_generator.dart]）
 
 - 入口文件：`lib/app/router/route_resolver.dart` → `route_resolver.routes.g.dart`（独立 `LibraryBuilder` 输出，不走 `combining_builder`）。
-- 同样采用**纯语法 AST 解析（`parseString`）**，避免 clean build 时与 `auto_route` 产出的 `router.gr.dart` 形成循环依赖。
 - 聚合 `@FoxyFullEntity` / `@FoxyFullField(..., key: true)`、`@FoxyRepository(linkKey: ...)`、ViewModel 注解以及 `*_list_page.dart` / `*_detail_page.dart` 的路由构造参数与子 Tab 关系，生成 `RouteRegistry`（单主键/复合主键路由映射、父表回退映射与路由名反查表），供 `RouteResolver` 统一服务 Where Used 跳转、博学者 `foxy://` 深链解析与详情页顶栏动作注入。
 
 ---
