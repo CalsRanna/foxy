@@ -120,7 +120,7 @@ class _CreatureLootTemplateViewState extends State<CreatureLootTemplateView>
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '掉落几率',
+                label: '掉落几率(%)',
                 child: FoxyNumberInput<double>(
                   controller: viewModel.chanceController,
                   placeholder: 'Chance',
@@ -233,7 +233,7 @@ class _CreatureLootTemplateViewState extends State<CreatureLootTemplateView>
               );
               return loot.reference != 0
                   ? Text(
-                      '引用掉落模板',
+                      '引用掉落模板 #${loot.reference}',
                       style: TextStyle(
                         color: FoxyTheme.colorsOf(context).mutedForeground,
                       ),

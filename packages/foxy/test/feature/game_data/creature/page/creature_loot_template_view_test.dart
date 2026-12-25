@@ -34,7 +34,8 @@ void main() {
     await tester.pump();
 
     expect(find.text('测试物品'), findsOneWidget);
-    expect(find.text('引用掉落模板'), findsOneWidget);
+    expect(find.text('1001 (R)'), findsOneWidget);
+    expect(find.text('引用掉落模板 #90001'), findsOneWidget);
   });
 }
 
@@ -56,6 +57,6 @@ class _FakeCreatureLootTemplateRepository
       itemQuality: 4,
       itemIcon: 'Interface\\Icons\\INV_Misc_Foo',
     ),
-    BriefCreatureLootTemplateEntity(entry: 1, item: 90001, reference: 90001),
+    BriefCreatureLootTemplateEntity(entry: 1, item: 1001, reference: 90001),
   ];
 }

@@ -227,7 +227,7 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                         ),
                         Expanded(
                           child: FoxyFormItem(
-                            label: '固定几率',
+                            label: '固定几率(%)',
                             child: FoxyNumberInput<double>(
                               controller: viewModel.chanceController,
                               placeholder: 'Chance',

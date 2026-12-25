@@ -37,7 +37,7 @@ class ItemEnchantmentTemplateView extends StatelessWidget {
     );
     final enchInput = _buildEnchInput(viewModel.referenceKind.value);
     final chanceInput = FoxyFormItem(
-      label: '几率',
+      label: '几率(%)',
       child: FoxyNumberInput<double>(
         placeholder: 'chance',
         controller: viewModel.chanceController,

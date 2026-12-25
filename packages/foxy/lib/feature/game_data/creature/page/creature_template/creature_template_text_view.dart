@@ -125,7 +125,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '几率',
+                label: '几率(%)',
                 child: FoxyNumberInput<double>(
                   controller: viewModel.probabilityController,
                   placeholder: 'Probability',
@@ -194,7 +194,7 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '持续时间',
+                label: '持续时间(ms)',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.durationController,
                   placeholder: 'Duration',

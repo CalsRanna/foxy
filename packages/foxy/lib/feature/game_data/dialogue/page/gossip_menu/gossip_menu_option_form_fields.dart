@@ -73,7 +73,8 @@ class GossipMenuOptionFormFields extends StatelessWidget {
             Expanded(
               child: FoxyFormItem(
                 label: '菜单 ID',
-                child: FoxyNumberInput<int>(
+                child: FoxyEntityPicker(
+                  delegate: DialogueEntityPickerDelegates.gossipMenu,
                   controller: menuIdController,
                   placeholder: 'MenuID',
                 ),

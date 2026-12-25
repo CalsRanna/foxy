@@ -164,7 +164,7 @@ class _GameObjectTemplateAddonViewState
 
   FoxyFormItem _artKitInput(int index, IntFieldController controller) {
     return FoxyFormItem(
-      label: 'ArtKit $index',
+      label: '外观套件 $index',
       child: FoxyEntityPicker(
         delegate: WorldEntityPickerDelegates.gameObjectArtKit,
         controller: controller,

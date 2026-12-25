@@ -65,7 +65,7 @@ class ReferenceLootTemplateView extends StatelessWidget {
       ),
     );
     final chanceInput = FoxyFormItem(
-      label: '掉落几率',
+      label: '掉落几率(%)',
       child: FoxyNumberInput<double>(
         placeholder: 'Chance',
         controller: viewModel.chanceController,
