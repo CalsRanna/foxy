@@ -165,36 +165,17 @@ void main() {
     });
   });
 
-  group('DbcLocaleFields coverage', () {
-    test('Every localized field in the schemas has a registered editor', () {
-      for (final definition in DbcDefinitions.all) {
-        final prefixes = DbcDefinitions.discoverColumnPrefixes(
+  test('Every localized schema field has exactly one registered editor', () {
+    final expected = [
+      for (final definition in DbcDefinitions.all)
+        for (final prefix in DbcDefinitions.discoverColumnPrefixes(
           definition.schema,
-        );
-        for (final prefix in prefixes) {
-          final registered = DbcLocaleFields.all.any(
-            (field) =>
-                field.tableName == definition.tableName &&
-                field.columnPrefix == prefix,
-          );
-          expect(
-            registered,
-            isTrue,
-            reason: 'Schema 含本地化前缀 ${definition.tableName}.$prefix 但未注册编辑器',
-          );
-        }
-      }
-    });
-
-    test('The number of registered fields matches the inventory', () {
-      expect(DbcLocaleFields.all, hasLength(39));
-    });
-
-    test('Registered field table and prefix pairs are unique', () {
-      final keys = DbcLocaleFields.all
-          .map((f) => '${f.tableName}.${f.columnPrefix}')
-          .toSet();
-      expect(keys, hasLength(DbcLocaleFields.all.length));
-    });
+        ))
+          (definition.tableName, prefix),
+    ];
+    final registered = DbcLocaleFields.all.map(
+      (field) => (field.tableName, field.columnPrefix),
+    );
+    expect(registered, unorderedEquals(expected));
   });
 }

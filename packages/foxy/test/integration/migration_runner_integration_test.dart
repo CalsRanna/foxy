@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/app/catalog/foxy_feature_catalog.dart';
 import 'package:foxy_core/foxy_core.dart';
 
 import 'integration_mysql.dart';
@@ -47,12 +48,19 @@ void main() {
     const schema = nightly ? 'foxy_nightly' : 'foxy';
     final db = Database.instance.laconic;
     final rows = await db.select(
-      "select count(*) as total from information_schema.tables "
-      "where table_schema = ? and table_name in ('features', 'migrations', "
-      "'activity_log', 'integrity_scans', 'integrity_issues')",
+      'select table_name as name from information_schema.tables where table_schema = ?',
       [schema],
     );
-    expect(rows.single['total'], 5);
+    expect(
+      rows.map((row) => row['name']),
+      containsAll([
+        'features',
+        'migrations',
+        'activity_log',
+        'integrity_scans',
+        'integrity_issues',
+      ]),
+    );
     await db.transaction(() async {
       await db.statement(
         'create temporary table $schema.channel_probe (id int, label varchar(64))',
@@ -99,26 +107,25 @@ void main() {
     },
   );
 
-  test('foxy.migrations records all migrations in order', () async {
-    final applied = await _appliedMigrations();
-    expect(applied, containsAll(knownMigrations));
-    expect(applied.length, greaterThanOrEqualTo(knownMigrations.length));
-    expect(applied.toSet(), hasLength(applied.length), reason: '同一迁移不应被记录两次');
-  });
-
   test(
-    'Rerunning creates no duplicate migration records or feature seed rows',
+    'foxy.migrations retains historical versions without duplicates',
     () async {
-      final migrationsBefore = await _appliedMigrations();
-      final featureCountBefore = await _featureCount();
-      expect(featureCountBefore, greaterThan(0), reason: 'features 种子应已写入');
-
-      await MigrationRunner(Database.instance.laconic).run();
-
-      expect(await _appliedMigrations(), migrationsBefore);
-      expect(await _featureCount(), featureCountBefore);
+      final applied = await _appliedMigrations();
+      expect(applied, containsAll(knownMigrations));
+      expect(applied.toSet(), hasLength(applied.length), reason: '同一迁移不应被记录两次');
     },
   );
+
+  test('Rerunning preserves migration records and every feature row', () async {
+    final migrationsBefore = await _appliedMigrations();
+    final featuresBefore = await _featureRows();
+    expect(featuresBefore, isNotEmpty);
+
+    await MigrationRunner(Database.instance.laconic).run();
+
+    expect(await _appliedMigrations(), migrationsBefore);
+    expect(await _featureRows(), featuresBefore);
+  });
 
   test('Chinese feature names round trip through utf8mb4 unchanged', () async {
     final names =
@@ -143,23 +150,30 @@ void main() {
     expect(names, isNot(contains('游戏对象')));
   });
 
-  test('Running from scratch recreates the foxy database and tables and runs every migration', () async {
-    if (!allowDropFoxyDatabase) {
-      // Deliberately not `skip:` — the documented local command uses
-      // `--run-skipped`, which would override a skip and wipe the foxy schema
-      // of a real instance.
-      markTestSkipped('set FOXY_TEST_MYSQL_ALLOW_DROP=1 to drop foxy first');
-      return;
-    }
+  test(
+    'A fresh database seeds exactly one feature per catalog module',
+    () async {
+      if (!allowDropFoxyDatabase) {
+        // Deliberately not `skip:` — the documented local command uses
+        // `--run-skipped`, which would override a skip and wipe the foxy schema
+        // of a real instance.
+        markTestSkipped('set FOXY_TEST_MYSQL_ALLOW_DROP=1 to drop foxy first');
+        return;
+      }
 
-    await Database.instance.laconic.statement(
-      'drop database if exists ${Database.foxySchema}',
-    );
-    await MigrationRunner(Database.instance.laconic).run();
+      await Database.instance.laconic.statement(
+        'drop database if exists ${Database.foxySchema}',
+      );
+      await MigrationRunner(Database.instance.laconic).run();
 
-    expect(await _appliedMigrations(), containsAll(knownMigrations));
-    expect(await _featureCount(), greaterThan(0));
-  });
+      expect(await _appliedMigrations(), containsAll(knownMigrations));
+      final features = await _featureRows();
+      expect(
+        features.map((row) => row['router_menu']),
+        unorderedEquals(FoxyFeatureCatalog.modules.keys),
+      );
+    },
+  );
 }
 
 /// Applied migration names, sorted so repeated reads compare reliably
@@ -172,5 +186,10 @@ Future<List<String>> _appliedMigrations() async {
   return names..sort();
 }
 
-Future<int> _featureCount() =>
-    Database.instance.laconic.table('foxy.features').count();
+Future<List<Map<String, dynamic>>> _featureRows() async {
+  final rows = await Database.instance.laconic
+      .table('foxy.features')
+      .orderBy('id')
+      .get();
+  return rows.map((row) => row.toMap()).toList();
+}
