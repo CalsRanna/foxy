@@ -139,11 +139,7 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
   }
 
   Future<void> _copy(FishingLootTemplateKey key) async {
-    final confirmed = await DialogUtil.instance.confirm(
-      title: '确认复制',
-      description: '确定要复制这条记录吗？',
-      confirmText: '复制',
-    );
+    final confirmed = await DialogUtil.instance.confirmCopy();
     if (!confirmed) return;
     try {
       await viewModel.copy(key);
@@ -156,12 +152,7 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
   }
 
   Future<void> _destroy(FishingLootTemplateKey key) async {
-    final confirmed = await DialogUtil.instance.confirm(
-      title: '确认删除',
-      description: '确定要删除这条记录吗？此操作不可撤销。',
-      confirmText: '删除',
-      destructive: true,
-    );
+    final confirmed = await DialogUtil.instance.confirmDelete();
     if (!confirmed) return;
     try {
       await viewModel.destroy(key);

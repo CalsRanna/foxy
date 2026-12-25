@@ -5,22 +5,43 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
-  testWidgets('Confirmation returns true when the custom action is selected', (
-    tester,
-  ) async {
-    await tester.pumpWidget(_host());
+  for (final (name, show, action, description, variant) in [
+    (
+      'Copy',
+      DialogUtil.instance.confirmCopy,
+      '复制',
+      '确定要复制这条记录吗？',
+      ShadButtonVariant.primary,
+    ),
+    (
+      'Delete',
+      DialogUtil.instance.confirmDelete,
+      '删除',
+      '确定要删除这条记录吗？此操作不可撤销。',
+      ShadButtonVariant.destructive,
+    ),
+  ]) {
+    testWidgets('$name confirmation uses standard text, style and results', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_host());
+      final cancelled = show();
+      await tester.pumpAndSettle();
+      expect(find.text('确认$action'), findsOneWidget);
+      expect(find.text(description), findsOneWidget);
+      await tester.tap(find.widgetWithText(ShadButton, '取消'));
+      await tester.pumpAndSettle();
+      expect(await cancelled, isFalse);
 
-    final result = DialogUtil.instance.confirm(
-      title: '确认复制',
-      description: '确定要复制这条记录吗？',
-      confirmText: '复制',
-    );
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.widgetWithText(ShadButton, '复制'));
-    await tester.pumpAndSettle();
-    expect(await result, isTrue);
-  });
+      final confirmed = show();
+      await tester.pumpAndSettle();
+      final button = find.widgetWithText(ShadButton, action);
+      expect(tester.widget<ShadButton>(button).variant, variant);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(await confirmed, isTrue);
+    });
+  }
 
   testWidgets('A long error message can be read and dismissed', (tester) async {
     await tester.pumpWidget(_host());
