@@ -29,47 +29,74 @@ class _WindowActionButton extends StatefulWidget {
 
 class _WindowActionButtonState extends State<_WindowActionButton> {
   var _hovered = false;
+  var _focused = false;
 
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
+    final active = _hovered || _focused;
     final hoverBackground = widget.destructive
         ? colors.destructive
         : colors.accent;
     // Match the target RGB with alpha 0 so AnimatedContainer fades cleanly
     // without interpolating through transparent black.
-    final background = _hovered
+    final background = active
         ? hoverBackground
         : hoverBackground.withValues(alpha: 0);
-    final foreground = _hovered && widget.destructive
+    final foreground = active && widget.destructive
         ? colors.destructiveForeground
-        : _hovered
+        : active
         ? colors.foreground
         : colors.mutedForeground;
 
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: Semantics(
-        button: true,
-        label: widget.label,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: widget.onPressed,
-          child: AnimatedContainer(
-            duration: FoxyTheme.motionFast,
-            width: 32,
-            height: 28,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: background,
-              borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-            ),
-            child: Icon(
-              widget.icon,
-              size: FoxyTheme.iconSizeSm,
-              color: foreground,
+    return FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      onShowFocusHighlight: (focused) {
+        if (_focused != focused) setState(() => _focused = focused);
+      },
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            widget.onPressed();
+            return null;
+          },
+        ),
+      },
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) {
+          if (!_hovered) setState(() => _hovered = true);
+        },
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: Semantics(
+          button: true,
+          label: widget.label,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onPressed,
+            child: AnimatedContainer(
+              duration: FoxyTheme.motionDuration(context, FoxyTheme.motionFast),
+              width: 32,
+              height: 28,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: background,
+                borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
+                border: _focused
+                    ? Border.all(
+                        color: colors.ring.withValues(
+                          alpha: FoxyTheme.alphaStrong,
+                        ),
+                      )
+                    : null,
+              ),
+              child: Icon(
+                widget.icon,
+                size: FoxyTheme.iconSizeSm,
+                color: foreground,
+              ),
             ),
           ),
         ),

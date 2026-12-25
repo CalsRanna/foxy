@@ -244,6 +244,7 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
   KeyEventResult _handleKeyEvent(FocusNode _, KeyEvent event) {
     if (event is KeyDownEvent &&
         (event.logicalKey == LogicalKeyboardKey.enter ||
+            event.logicalKey == LogicalKeyboardKey.numpadEnter ||
             event.logicalKey == LogicalKeyboardKey.space)) {
       _openDialog();
       return KeyEventResult.handled;

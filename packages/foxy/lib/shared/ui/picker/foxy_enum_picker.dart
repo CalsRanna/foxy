@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
@@ -209,7 +210,7 @@ class _EnumPickerResult<T> {
 
 class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
   final _textController = TextEditingController();
-  final _focusNode = FocusNode();
+  late final _focusNode = FocusNode(onKeyEvent: _handleKeyEvent);
   bool _dialogOpen = false;
 
   @override
@@ -261,29 +262,43 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
     _syncText();
   }
 
+  KeyEventResult _handleKeyEvent(FocusNode _, KeyEvent event) {
+    if (event is KeyDownEvent &&
+        (event.logicalKey == LogicalKeyboardKey.enter ||
+            event.logicalKey == LogicalKeyboardKey.numpadEnter ||
+            event.logicalKey == LogicalKeyboardKey.space)) {
+      _openDialog();
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
+
   Future<void> _openDialog() async {
     if (_dialogOpen) return;
     _dialogOpen = true;
-    final formTitle = DialogUtil.formPickerTitle(context);
-    final result = await DialogUtil.show<_EnumPickerResult<T>>(
-      context: context,
-      builder: (context) => _EnumPickerDialog<T>(
-        title: formTitle ?? widget.title,
-        options: widget.options,
-        initialValue: widget.controller.controller.value,
-        nullable: widget.nullable,
-      ),
-    );
-    if (!mounted) return;
-    _dialogOpen = false;
-    if (result != null) {
-      if (result.cleared) {
-        widget.controller.controller.value = null;
-      } else {
-        widget.controller.init(result.value as T);
+    try {
+      final formTitle = DialogUtil.formPickerTitle(context);
+      final result = await DialogUtil.show<_EnumPickerResult<T>>(
+        context: context,
+        builder: (context) => _EnumPickerDialog<T>(
+          title: formTitle ?? widget.title,
+          options: widget.options,
+          initialValue: widget.controller.controller.value,
+          nullable: widget.nullable,
+        ),
+      );
+      if (!mounted) return;
+      if (result != null) {
+        if (result.cleared) {
+          widget.controller.controller.value = null;
+        } else {
+          widget.controller.init(result.value as T);
+        }
       }
+      _focusNode.requestFocus();
+    } finally {
+      _dialogOpen = false;
     }
-    _focusNode.requestFocus();
   }
 
   void _syncText() {
