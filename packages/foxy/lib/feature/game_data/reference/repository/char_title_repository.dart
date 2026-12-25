@@ -1,4 +1,5 @@
 import 'package:foxy/feature/game_data/reference/entity/char_title_entity.dart';
+import 'package:foxy/feature/game_data/reference/repository/dbc_brief_text.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:laconic/laconic.dart';
@@ -41,7 +42,10 @@ class CharTitleRepository
   }) async {
     var offset = (page - 1) * kPageSize;
     var builder = laconic.table(_table);
-    builder = builder.select(['ID', 'Name_lang_zhCN']);
+    builder = builder.select([
+      'ID',
+      DbcLocaleFields.charTitlesName.briefTextSql,
+    ]);
     builder = _applyFilter(builder, filter);
     builder = builder.orderBy('ID');
     builder = builder.limit(kPageSize).offset(offset);
@@ -62,8 +66,8 @@ class CharTitleRepository
       builder = builder.where('ID', filter.id);
     }
     if (filter.name.isNotEmpty) {
-      builder = builder.where(
-        'Name_lang_zhCN',
+      builder = builder.whereAny(
+        DbcLocaleFields.charTitlesName.searchColumns,
         '%${ParseUtil.escapeLike(filter.name)}%',
         comparator: 'like',
       );
