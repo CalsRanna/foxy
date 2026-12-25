@@ -231,6 +231,67 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'FoxyTab snaps indicator immediately when reduced motion is enabled and animates otherwise',
+    (tester) async {
+      Widget buildHarness({required bool disableAnimations}) {
+        return MediaQuery(
+          data: MediaQueryData(disableAnimations: disableAnimations),
+          child: MaterialApp(
+            home: Scaffold(
+              body: FoxyTab(
+                tabs: const [Text('基础'), Text('扩展'), Text('高级')],
+                contents: const [
+                  SizedBox(key: ValueKey('tab-0')),
+                  SizedBox(key: ValueKey('tab-1')),
+                  SizedBox(key: ValueKey('tab-2')),
+                ],
+              ),
+            ),
+          ),
+        );
+      }
+
+      // Reduced motion: indicator jumps to the target tab on the first frame.
+      await tester.pumpWidget(buildHarness(disableAnimations: true));
+      await tester.pumpAndSettle();
+
+      final targetRectReduced = tester.getRect(find.text('高级'));
+      await tester.tap(find.text('高级'));
+      await tester.pump();
+      final indicatorReduced = tester.getRect(
+        find.byKey(const ValueKey('foxy-tab-indicator')),
+      );
+      expect(
+        indicatorReduced.center.dx,
+        inInclusiveRange(targetRectReduced.left, targetRectReduced.right),
+      );
+
+      // Normal motion: indicator starts animating instead of snapping on frame 0.
+      await tester.pumpWidget(buildHarness(disableAnimations: false));
+      await tester.pumpAndSettle();
+
+      final startIndicator = tester.getRect(
+        find.byKey(const ValueKey('foxy-tab-indicator')),
+      );
+      await tester.tap(find.text('基础'));
+      await tester.pump();
+      final firstFrameIndicator = tester.getRect(
+        find.byKey(const ValueKey('foxy-tab-indicator')),
+      );
+      expect(firstFrameIndicator.left, closeTo(startIndicator.left, 0.5));
+      await tester.pumpAndSettle();
+      final finalIndicator = tester.getRect(
+        find.byKey(const ValueKey('foxy-tab-indicator')),
+      );
+      final targetRectNormal = tester.getRect(find.text('基础'));
+      expect(
+        finalIndicator.center.dx,
+        inInclusiveRange(targetRectNormal.left, targetRectNormal.right),
+      );
+    },
+  );
 }
 
 class _FoxyDisabledTabsHarness extends StatefulWidget {

@@ -646,6 +646,129 @@ void main() {
       expect(args.initialRecordContext, recordContext);
     },
   );
+
+  testWidgets(
+    'Sidebar tiles, toggle tile, and quick jump trigger support keyboard focus, activation, and reduced motion',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final routerFacade = GetIt.instance.get<RouterFacade>();
+
+      Widget buildApp({required bool disableAnimations}) {
+        return MediaQuery(
+          data: MediaQueryData(disableAnimations: disableAnimations),
+          child: ShadApp.router(
+            theme: FoxyTheme.light(),
+            routerConfig: router.config(),
+          ),
+        );
+      }
+
+      // Reduced motion sets sidebar width/opacity animations to Duration.zero.
+      await tester.pumpWidget(buildApp(disableAnimations: true));
+      await tester.pumpAndSettle();
+
+      final sidebarContainerReduced = tester.widget<AnimatedContainer>(
+        find
+            .ancestor(
+              of: find.byKey(const ValueKey('foxy-sidebar-indicator')),
+              matching: find.byType(AnimatedContainer),
+            )
+            .first,
+      );
+      expect(sidebarContainerReduced.duration, Duration.zero);
+      for (final opacity in tester.widgetList<AnimatedOpacity>(
+        find.byType(AnimatedOpacity),
+      )) {
+        expect(opacity.duration, Duration.zero);
+      }
+
+      // Keyboard focus and Enter on sidebar toggle expands sidebar immediately under reduced motion.
+      final toggleSemantics = find.byWidgetPredicate(
+        (w) =>
+            w is Semantics &&
+            w.properties.button == true &&
+            w.properties.label == '展开侧栏',
+      );
+      Focus.of(tester.element(toggleSemantics)).requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pump();
+      expect(
+        find.descendant(
+          of: toggleSemantics,
+          matching: find.byWidgetPredicate(
+            (w) => w is Container && w.foregroundDecoration != null,
+          ),
+        ),
+        findsOneWidget,
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      expect(find.text('收起'), findsOneWidget);
+
+      // Focus a sidebar menu tile and activate once with Space.
+      final settingSemantics = find.byWidgetPredicate(
+        (w) =>
+            w is Semantics &&
+            w.properties.button == true &&
+            w.properties.label == RouterMenu.setting.title,
+      );
+      Focus.of(tester.element(settingSemantics)).requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pump();
+      expect(
+        find.descendant(
+          of: settingSemantics,
+          matching: find.byWidgetPredicate(
+            (w) => w is Container && w.foregroundDecoration != null,
+          ),
+        ),
+        findsOneWidget,
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pumpAndSettle();
+      expect(routerFacade.activeMenu, RouterMenu.setting);
+
+      // Focus quick jump trigger and press Enter to open QuickJumpDialog once.
+      final quickJumpSemantics = find.byWidgetPredicate(
+        (w) =>
+            w is Semantics &&
+            w.properties.button == true &&
+            w.properties.label == '快速跳转',
+      );
+      Focus.of(tester.element(quickJumpSemantics)).requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(find.byType(QuickJumpDialog), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.byType(QuickJumpDialog), findsNothing);
+
+      // Normal motion restores FoxyTheme.motionNormal and FoxyTheme.motionFast.
+      await tester.pumpWidget(buildApp(disableAnimations: false));
+      await tester.pumpAndSettle();
+      final sidebarContainerNormal = tester.widget<AnimatedContainer>(
+        find
+            .ancestor(
+              of: find.byKey(const ValueKey('foxy-sidebar-indicator')),
+              matching: find.byType(AnimatedContainer),
+            )
+            .first,
+      );
+      expect(sidebarContainerNormal.duration, FoxyTheme.motionNormal);
+      for (final opacity in tester.widgetList<AnimatedOpacity>(
+        find.byType(AnimatedOpacity),
+      )) {
+        expect(opacity.duration, FoxyTheme.motionFast);
+      }
+    },
+  );
 }
 
 class _CombinedExportUseCase extends CombinedExportUseCase {

@@ -177,4 +177,41 @@ void main() {
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
     expect(find.text('100%'), findsOneWidget);
   });
+
+  testWidgets('FoxyDialog.progressPanel respects reduced motion preference', (
+    tester,
+  ) async {
+    Widget buildPanel({required bool disableAnimations}) {
+      return MediaQuery(
+        data: MediaQueryData(disableAnimations: disableAnimations),
+        child: ShadApp(
+          theme: FoxyTheme.light(),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => FoxyDialog.progressPanel(
+                context,
+                ratio: 0.5,
+                label: '正在导出',
+                detail: '进度 50%',
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    await tester.pumpWidget(buildPanel(disableAnimations: true));
+    await tester.pump();
+    final reducedTween = tester.widget<TweenAnimationBuilder<double>>(
+      find.byType(TweenAnimationBuilder<double>),
+    );
+    expect(reducedTween.duration, Duration.zero);
+
+    await tester.pumpWidget(buildPanel(disableAnimations: false));
+    await tester.pump();
+    final normalTween = tester.widget<TweenAnimationBuilder<double>>(
+      find.byType(TweenAnimationBuilder<double>),
+    );
+    expect(normalTween.duration, FoxyTheme.motionNormal);
+  });
 }

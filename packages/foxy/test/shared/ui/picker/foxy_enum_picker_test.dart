@@ -398,10 +398,37 @@ void main() {
   });
 
   testWidgets(
-    'The primary input does not open the dialog through a separate shortcut',
+    'Focused input opens the dialog once on Enter, NumpadEnter, or Space and restores focus for Tab continuation',
     (tester) async {
       final controller = EnumFieldController<int>(fallback: 0)..init(1);
-      await _pumpPicker(tester, controller);
+      final nextFocusNode = FocusNode();
+      addTearDown(nextFocusNode.dispose);
+      await tester.pumpWidget(
+        ShadApp(
+          home: Scaffold(
+            body: Column(
+              children: [
+                SizedBox(
+                  width: 280,
+                  child: FoxyEnumPicker<int>(
+                    controller: controller,
+                    options: _options,
+                    title: '选择类型',
+                    placeholder: '请选择',
+                  ),
+                ),
+                ShadButton(
+                  focusNode: nextFocusNode,
+                  onPressed: () {},
+                  child: const Text('下一项'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
       for (final key in [
         LogicalKeyboardKey.enter,
         LogicalKeyboardKey.numpadEnter,
@@ -411,8 +438,21 @@ void main() {
         await tester.pump();
         await tester.sendKeyEvent(key);
         await tester.pumpAndSettle();
+        expect(find.byType(ShadDialog), findsOneWidget);
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
         expect(find.byType(ShadDialog), findsNothing);
+        expect(_input(tester).focusNode!.hasFocus, isTrue);
       }
+
+      // After closing, Tab continues forward through the trailing icon and onto the next control.
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(nextFocusNode.hasFocus, isTrue);
+
       expect(controller.collect(), 1);
       await _dispose(tester, controller);
     },

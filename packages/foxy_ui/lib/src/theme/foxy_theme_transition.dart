@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:foxy_ui/src/theme/foxy_theme.dart';
 
 /// Smoothly cross-fades between whole-app theme changes without color-lerp
 /// glitches.
@@ -97,6 +98,11 @@ class _FoxyThemeTransitionState extends State<FoxyThemeTransition>
   }
 
   void _startCrossFade() {
+    if (FoxyTheme.disableAnimationsOf(context)) {
+      _controller.stop();
+      _disposeSnapshot();
+      return;
+    }
     final renderObject = _boundaryKey.currentContext?.findRenderObject();
     if (renderObject is! RenderRepaintBoundary) return;
     if (!renderObject.hasSize || renderObject.size.isEmpty) return;

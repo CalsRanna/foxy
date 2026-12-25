@@ -58,9 +58,16 @@ class WhereUsedSheet extends StatefulWidget {
 
 class _WhereUsedHoverRow extends StatefulWidget {
   final VoidCallback onTap;
+  final String? semanticLabel;
+  final bool? expanded;
   final Widget child;
 
-  const _WhereUsedHoverRow({required this.onTap, required this.child});
+  const _WhereUsedHoverRow({
+    required this.onTap,
+    this.semanticLabel,
+    this.expanded,
+    required this.child,
+  });
 
   @override
   State<_WhereUsedHoverRow> createState() => _WhereUsedHoverRowState();
@@ -68,24 +75,57 @@ class _WhereUsedHoverRow extends StatefulWidget {
 
 class _WhereUsedHoverRowState extends State<_WhereUsedHoverRow> {
   var _hovered = false;
+  var _focused = false;
 
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: FoxyTheme.motionFast,
-          curve: FoxyTheme.motionCurve,
-          color: _hovered
-              ? colors.accent.withValues(alpha: FoxyTheme.alphaStrong)
-              : colors.accent.withValues(alpha: 0),
-          child: widget.child,
+    return FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      onShowFocusHighlight: (focused) {
+        if (_focused != focused) setState(() => _focused = focused);
+      },
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            widget.onTap();
+            return null;
+          },
+        ),
+      },
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) {
+          if (!_hovered) setState(() => _hovered = true);
+        },
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: Semantics(
+          button: true,
+          expanded: widget.expanded,
+          label: widget.semanticLabel,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onTap,
+            child: AnimatedContainer(
+              duration: FoxyTheme.motionDuration(context, FoxyTheme.motionFast),
+              curve: FoxyTheme.motionCurve,
+              color: _hovered || _focused
+                  ? colors.accent.withValues(alpha: FoxyTheme.alphaStrong)
+                  : colors.accent.withValues(alpha: 0),
+              foregroundDecoration: _focused
+                  ? BoxDecoration(
+                      border: Border.all(
+                        color: colors.ring.withValues(
+                          alpha: FoxyTheme.alphaStrong,
+                        ),
+                      ),
+                    )
+                  : null,
+              child: widget.child,
+            ),
+          ),
         ),
       ),
     );
@@ -274,6 +314,8 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
         children: [
           _WhereUsedHoverRow(
             onTap: () => _toggleGroup(group.sourceTable),
+            semanticLabel: group.sourceTableLabel,
+            expanded: expanded,
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: FoxyTheme.spacingMd,
@@ -495,6 +537,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
 
     return _WhereUsedHoverRow(
       onTap: () => _openRecord(resolved),
+      semanticLabel: hasPreview ? '$compactKey $preview' : compactKey,
       child: content,
     );
   }

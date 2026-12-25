@@ -917,6 +917,7 @@ class _SettingSectionTile extends StatefulWidget {
 
 class _SettingSectionTileState extends State<_SettingSectionTile> {
   var _hovered = false;
+  var _focused = false;
 
   @override
   Widget build(BuildContext context) {
@@ -924,45 +925,73 @@ class _SettingSectionTileState extends State<_SettingSectionTile> {
     final selected = widget.selected;
     final backgroundColor = selected
         ? colors.primary.withValues(alpha: FoxyTheme.alphaSubtle)
-        : (_hovered ? colors.accent : FoxyTheme.transparent);
+        : (_hovered || _focused ? colors.accent : FoxyTheme.transparent);
     final foregroundColor = selected
         ? colors.primary
-        : (_hovered ? colors.foreground : colors.mutedForeground);
+        : (_hovered || _focused ? colors.foreground : colors.mutedForeground);
 
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: Semantics(
-        button: true,
-        selected: selected,
-        label: widget.label,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: widget.onTap,
-          child: Container(
-            width: double.infinity,
-            constraints: const BoxConstraints(
-              minHeight: FoxyTheme.buttonSizeLg,
-            ),
-            alignment: Alignment.centerLeft,
-            padding: const EdgeInsets.symmetric(
-              horizontal: FoxyTheme.spacingMd,
-              vertical: FoxyTheme.spacingSm,
-            ),
-            decoration: BoxDecoration(
-              color: backgroundColor,
-              borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
-            ),
-            child: Text(
-              widget.label,
-              textAlign: TextAlign.start,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: FoxyTheme.fontSizeBody,
-                fontWeight: FoxyTheme.fontWeightMedium,
-                color: foregroundColor,
+    return FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      onShowFocusHighlight: (focused) {
+        if (_focused != focused) setState(() => _focused = focused);
+      },
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            widget.onTap();
+            return null;
+          },
+        ),
+      },
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) {
+          if (!_hovered) setState(() => _hovered = true);
+        },
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: Semantics(
+          button: true,
+          selected: selected,
+          label: widget.label,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onTap,
+            child: Container(
+              width: double.infinity,
+              constraints: const BoxConstraints(
+                minHeight: FoxyTheme.buttonSizeLg,
+              ),
+              alignment: Alignment.centerLeft,
+              padding: const EdgeInsets.symmetric(
+                horizontal: FoxyTheme.spacingMd,
+                vertical: FoxyTheme.spacingSm,
+              ),
+              decoration: BoxDecoration(
+                color: backgroundColor,
+                borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+              ),
+              foregroundDecoration: _focused
+                  ? BoxDecoration(
+                      borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+                      border: Border.all(
+                        color: colors.ring.withValues(
+                          alpha: FoxyTheme.alphaStrong,
+                        ),
+                      ),
+                    )
+                  : null,
+              child: Text(
+                widget.label,
+                textAlign: TextAlign.start,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: FoxyTheme.fontSizeBody,
+                  fontWeight: FoxyTheme.fontWeightMedium,
+                  color: foregroundColor,
+                ),
               ),
             ),
           ),

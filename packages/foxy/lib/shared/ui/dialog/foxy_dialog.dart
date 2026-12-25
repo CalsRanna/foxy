@@ -218,7 +218,7 @@ class FoxyDialog extends StatelessWidget {
         if (effectiveRatio != null)
           TweenAnimationBuilder<double>(
             tween: Tween<double>(begin: 0, end: effectiveRatio),
-            duration: FoxyTheme.motionNormal,
+            duration: FoxyTheme.motionDuration(context, FoxyTheme.motionNormal),
             curve: FoxyTheme.motionCurve,
             builder: (context, value, _) => Column(
               mainAxisSize: MainAxisSize.min,

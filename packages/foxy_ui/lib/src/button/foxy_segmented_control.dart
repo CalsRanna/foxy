@@ -223,8 +223,9 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
     final targetLeft = _offsetFor(targetIndex);
     final targetWidth = _widthAt(targetIndex);
     final current = _currentIndicatorGeometry();
+    final disableAnimations = FoxyTheme.disableAnimationsOf(context);
     _indicatorTargetIndex = targetIndex;
-    if (_indicatorReady && targetWidth > 0) {
+    if (!disableAnimations && _indicatorReady && targetWidth > 0) {
       _indicatorFromLeft = current.left;
       _indicatorFromWidth = current.width;
       _indicatorToLeft = targetLeft;
@@ -234,6 +235,7 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
       _indicatorFromLeft = _indicatorToLeft = targetLeft;
       _indicatorFromWidth = _indicatorToWidth = targetWidth;
       _indicatorReady = targetWidth > 0;
+      _indicatorController.stop();
       _indicatorController.value = 0;
     }
   }

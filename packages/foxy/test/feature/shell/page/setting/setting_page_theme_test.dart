@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/setting_section.dart';
 import 'package:foxy/feature/agent/use_case/agent_provider_config_use_case.dart';
@@ -21,6 +22,7 @@ import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy/feature/shell/page/setting/font_family_picker_dialog.dart';
 import 'package:foxy/feature/shell/page/setting/setting_page.dart';
+import 'package:foxy/feature/shell/page/setting/setting_theme_controls.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/platform/system_font.dart';
@@ -266,6 +268,119 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.text('默认字体'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'SettingThemePresetSelector supports keyboard Tab, focus border, single activation, and disabled skipping',
+    (tester) async {
+      final selected = <FoxyThemePreset>[];
+      var current = FoxyThemePreset.foxy;
+
+      await tester.pumpWidget(
+        ShadApp(
+          theme: FoxyTheme.light(),
+          home: Scaffold(
+            body: StatefulBuilder(
+              builder: (_, setState) => SettingThemePresetSelector(
+                value: current,
+                enabled: true,
+                onChanged: (preset) {
+                  selected.add(preset);
+                  setState(() => current = preset);
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Tab onto the first preset card, then second, and activate with Space.
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+
+      final secondCardContainer = tester.widget<Container>(
+        find
+            .ancestor(
+              of: find.text(FoxyThemePreset.values[1].label),
+              matching: find.byWidgetPredicate(
+                (w) => w is Container && w.foregroundDecoration != null,
+              ),
+            )
+            .first,
+      );
+      expect(secondCardContainer.foregroundDecoration, isNotNull);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pump();
+      expect(selected, [FoxyThemePreset.values[1]]);
+
+      // When disabled, preset cards skip Tab focus and ignore keyboard activation.
+      await tester.pumpWidget(
+        ShadApp(
+          theme: FoxyTheme.light(),
+          home: Scaffold(
+            body: Column(
+              children: [
+                SettingThemePresetSelector(
+                  value: current,
+                  enabled: false,
+                  onChanged: selected.add,
+                ),
+                ShadButton(onPressed: () {}, child: const Text('后续按钮')),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(Focus.of(tester.element(find.text('后续按钮'))).hasFocus, isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      expect(selected.length, 1);
+    },
+  );
+
+  testWidgets(
+    'SettingPage section tiles support keyboard focus and Enter/Space switching',
+    (tester) async {
+      await pumpAppearance(tester);
+
+      // Focus the first setting section tile and Tab to the second section.
+      final firstSectionFinder = find.ancestor(
+        of: find.text(SettingSection.values.first.label),
+        matching: find.byType(FocusableActionDetector),
+      );
+      Focus.of(
+        tester.element(
+          find.descendant(
+            of: firstSectionFinder.first,
+            matching: find.byType(GestureDetector),
+          ),
+        ),
+      ).requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+
+      final secondSection = SettingSection.values[1];
+      final focusedTile = find.ancestor(
+        of: find.text(secondSection.label),
+        matching: find.byWidgetPredicate(
+          (w) => w is Container && w.foregroundDecoration != null,
+        ),
+      );
+      expect(focusedTile, findsOneWidget);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(find.text(secondSection.label), findsWidgets);
     },
   );
 }

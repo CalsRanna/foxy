@@ -605,6 +605,11 @@ abstract final class FoxyTheme {
     );
   }
 
+  /// Whether the platform or surrounding [MediaQuery] prefers reduced motion.
+  static bool disableAnimationsOf(BuildContext context) {
+    return MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  }
+
   /// Elevated shadow for hovered cards and floating controls.
   static List<BoxShadow> elevatedShadow(FoxyColorScheme colors) {
     return [
@@ -655,6 +660,12 @@ abstract final class FoxyTheme {
       themeData: themeData,
       fallback: shadTheme?.textTheme.p.fontFamilyFallback,
     );
+  }
+
+  /// Returns [Duration.zero] when [disableAnimationsOf] is true, otherwise
+  /// [duration].
+  static Duration motionDuration(BuildContext context, Duration duration) {
+    return disableAnimationsOf(context) ? Duration.zero : duration;
   }
 
   /// Resolves the active [FoxyThemeData] from the widget tree.

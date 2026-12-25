@@ -101,6 +101,7 @@ class _TrendItem extends StatefulWidget {
 
 class _TrendItemState extends State<_TrendItem> {
   var _hovered = false;
+  var _focused = false;
 
   @override
   Widget build(BuildContext context) {
@@ -120,67 +121,106 @@ class _TrendItemState extends State<_TrendItem> {
 
     final hoverBg = colors.accent.withValues(alpha: FoxyTheme.alphaStrong);
 
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
-        key: ObjectKey(activity),
-        behavior: HitTestBehavior.opaque,
-        onTap: () => DialogUtil.show<void>(
-          context: context,
-          builder: (_) => ActivityLogDetail(activity: activity),
+    void openDetail() {
+      DialogUtil.show<void>(
+        context: context,
+        builder: (_) => ActivityLogDetail(activity: activity),
+      );
+    }
+
+    return FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      onShowFocusHighlight: (focused) {
+        if (_focused != focused) setState(() => _focused = focused);
+      },
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            openDetail();
+            return null;
+          },
         ),
-        child: AnimatedContainer(
-          duration: FoxyTheme.motionFast,
-          curve: FoxyTheme.motionCurve,
-          color: _hovered ? hoverBg : hoverBg.withValues(alpha: 0),
-          padding: const EdgeInsets.symmetric(
-            horizontal: FoxyTheme.spacingLg,
-            vertical: FoxyTheme.spacingSm,
-          ),
-          child: Row(
-            spacing: FoxyTheme.spacingSm,
-            children: [
-              Container(
-                width: 28,
-                height: 28,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: actionColor.withValues(alpha: FoxyTheme.alphaSubtle),
-                  borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
-                ),
-                child: Icon(
-                  ActivityLogPresentation.actionIcon(activity.actionType),
-                  size: FoxyTheme.iconSizeSm,
-                  color: actionColor,
-                ),
+      },
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) {
+          if (!_hovered) setState(() => _hovered = true);
+        },
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: Semantics(
+          button: true,
+          label: summary,
+          child: GestureDetector(
+            key: ObjectKey(activity),
+            behavior: HitTestBehavior.opaque,
+            onTap: openDetail,
+            child: AnimatedContainer(
+              duration: FoxyTheme.motionDuration(context, FoxyTheme.motionFast),
+              curve: FoxyTheme.motionCurve,
+              color: _hovered || _focused
+                  ? hoverBg
+                  : hoverBg.withValues(alpha: 0),
+              foregroundDecoration: _focused
+                  ? BoxDecoration(
+                      border: Border.all(
+                        color: colors.ring.withValues(
+                          alpha: FoxyTheme.alphaStrong,
+                        ),
+                      ),
+                    )
+                  : null,
+              padding: const EdgeInsets.symmetric(
+                horizontal: FoxyTheme.spacingLg,
+                vertical: FoxyTheme.spacingSm,
               ),
-              Expanded(
-                child: Text(
-                  summary,
-                  style: TextStyle(
-                    fontSize: FoxyTheme.fontSizeBody,
-                    fontWeight: FoxyTheme.fontWeightMedium,
-                    color: colors.foreground,
+              child: Row(
+                spacing: FoxyTheme.spacingSm,
+                children: [
+                  Container(
+                    width: 28,
+                    height: 28,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: actionColor.withValues(
+                        alpha: FoxyTheme.alphaSubtle,
+                      ),
+                      borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
+                    ),
+                    child: Icon(
+                      ActivityLogPresentation.actionIcon(activity.actionType),
+                      size: FoxyTheme.iconSizeSm,
+                      color: actionColor,
+                    ),
                   ),
-                  overflow: TextOverflow.ellipsis,
-                ),
+                  Expanded(
+                    child: Text(
+                      summary,
+                      style: TextStyle(
+                        fontSize: FoxyTheme.fontSizeBody,
+                        fontWeight: FoxyTheme.fontWeightMedium,
+                        color: colors.foreground,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  Text(
+                    ActivityLogPresentation.timeAgo(activity.createdAt),
+                    style: TextStyle(
+                      color: colors.mutedForeground,
+                      fontSize: FoxyTheme.fontSizeSmall,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                  Icon(
+                    LucideIcons.chevronRight,
+                    size: FoxyTheme.iconSizeSm,
+                    color: colors.mutedForeground,
+                  ),
+                ],
               ),
-              Text(
-                ActivityLogPresentation.timeAgo(activity.createdAt),
-                style: TextStyle(
-                  color: colors.mutedForeground,
-                  fontSize: FoxyTheme.fontSizeSmall,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
-              ),
-              Icon(
-                LucideIcons.chevronRight,
-                size: FoxyTheme.iconSizeSm,
-                color: colors.mutedForeground,
-              ),
-            ],
+            ),
           ),
         ),
       ),
