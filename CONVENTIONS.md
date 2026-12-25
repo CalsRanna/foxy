@@ -17,8 +17,8 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 
 - 类名 ↔ 文件名 snake_case：`XxxEntity` ↔ `xxx_entity.dart`，`XxxRepository` ↔ `xxx_repository.dart`，`XxxViewModel` ↔ `xxx_view_model.dart`；列表行 DTO 为 `BriefXxxEntity`。
 - 生成的方法名固定：`getBriefXxx` / `countXxx` / `getXxx` / `storeXxx` / `updateXxx` / `destroyXxx` / `createXxx` / `copyXxx`；过滤器类为 `XxxFilter`。
-- 手写类必须 `part 'xxx.g.dart';` + `with _XxxMixin`，实体还需保留委托工厂 `factory Xxx.fromJson(...) => _XxxMixin.fromJson(...);`（三件套缺一，构建期报错定位到元素）。
-- 生成器在 `packages/foxy_generator/build.yaml` 声明（`auto_apply: dependents`），主应用在 `packages/foxy/build.yaml` 的 `generate_for` 中限定扫描范围：`lib/**_entity.dart`、`lib/app/catalog/foxy_feature_catalog.dart`、`lib/**_repository.dart`、`lib/**_view_model.dart`、`lib/feature/agent/semantics/agent_field_semantics.dart`。注解类统一通过 `package:foxy_annotation/foxy_annotation.dart` 导入，放到不匹配的文件里会被**静默跳过**。
+- 参与生成的 Entity、Repository 和 ViewModel 必须声明 `part 'xxx.g.dart';` 并混入 `_XxxMixin`。实体还需保留委托工厂 `factory Xxx.fromJson(...) => _XxxMixin.fromJson(...);`。
+- 注解统一通过 `package:foxy_annotation/foxy_annotation.dart` 导入。生成器声明见 [foxy_generator/build.yaml](packages/foxy_generator/build.yaml)，扫描范围以 [foxy/build.yaml](packages/foxy/build.yaml) 的 `generate_for` 为准。范围外的文件会被**静默跳过**。
 - 物理列名只在 `@FoxyFullField('column')` 出现一次，其余从 Entity 派生。
 
 8 个 workspace 包与主应用三元分区职责：
@@ -41,10 +41,8 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 
 ## 3. 代码生成铁律
 
-- **禁止手改 `*.g.dart`**：它们是 `// GENERATED CODE - DO NOT MODIFY BY HAND` part 文件（提交入库）。要改就改手写文件的注解，再重跑生成。
-- 任何注解改动、或新增 entity/repository/view_model 文件后，必须先 `dart run build_runner build` 才能编译。
-- 生成物一律是 mixin（`_XxxMixin on RepositoryMixin` / `FieldControllerMixin`），通过 `with` 混入手写类；定制行为靠手写类覆写生成方法。
-- 改动注解或生成器**必须**补生成器测试（`packages/foxy_generator/test/`），见 `doc/codegen/extending.md`。
+- **禁止手改 `*.g.dart` 和 `*.gr.dart`**。修改生成输入后，编译前按[模块开发清单](doc/module-workflow.md)重新生成，相关产物随源码提交。定制行为在手写类中[覆写生成方法](doc/codegen/usage.md#覆写模式)。
+- 改动注解定义或生成器**必须**补[生成器测试](packages/foxy_generator/test/)，见[扩展指南](doc/codegen/extending.md)。
 
 ## 4. foxy_lint 规则
 
@@ -168,7 +166,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
     - **单独存在时**：与所有普通独立模块保持一致——列表页的「新增」按钮、双击行、右键菜单「编辑」一律通过 `RouterFacade.navigateToDetail` 进入本模块专属详情页（`*_detail_page.dart` + `FoxyDetailPageLayout` + `FoxyTab` + `FoxyDetailFormScope`），**禁止**在独立列表页内使用 `FoxyFormDialog` 原地弹窗新增或编辑。
     - **作为子 Tab 存在时**：嵌入父详情页 `FoxyTab` 内（`FoxyTableSection(card: false)`），常规子表使用 `FoxyFormDialog` 行内弹窗新增/编辑，保持在父页上下文内操作；仅当子表本身是复杂动态表单或直接复用独立详情页时，才通过 `RouterFacade.pushDetail` 跳入详情页并在返回时刷新子表。
   - **详情页响应式两模式并存，均正确**：大模块在详情页层 `SignalBuilder` 包 `FoxyTab` + 主视图 `ValueKey('main-$key')` + `disabledTabIndexes`；小模块在视图内 per-field `SignalBuilder`。新模块按规模选择，不必改造存量。
-  - **子表 linkKey 变化**：新代码统一在 `didUpdateWidget` 里调 `viewModel.setLinkKey(...)`（比依赖父页 ValueKey 重建更精确）。
+  - **子表关联键**由持有 ViewModel 的组件同步。子视图持有时，在 `didUpdateWidget` 里调 `viewModel.setLinkKey(...)`。父页持有时，由父页同步已保存的键并释放订阅。
 
 ## 7. 数据库层
 
@@ -193,4 +191,3 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
   - 游戏定义与资产测试（`packages/foxy_game/test/`）：`test/definition/` 验证枚举、标志位、参数定义和标签展开，`test/asset/` 测试 DBC 读写与文件校验、MPQ 打包读取和图标提取，使用纯 Dart 的 `dart test` 运行。
   - 集成测试（`packages/foxy/test/integration/`，标签 `integration`）：对真实 MySQL 跑应用启动链路与仓储读写。
 - 集成测试默认跳过（见 `dart_test.yaml`），普通 `flutter test` 不需要数据库；本地用 `flutter test --tags integration --run-skipped -j 1` 运行，DBC 用例还需 `FOXY_TEST_MYSQL_ALLOW_DBC_WRITE=1`。必须串行（`-j 1`），且绝不能指向 `foxy` schema 有意义的库。
-- 新增注解 / 生成器**必须**加生成器测试（`packages/foxy_generator/test/`，`dart test` 纯 Dart 运行）。

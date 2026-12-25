@@ -1,6 +1,6 @@
 # 使用指南:如何用生成器开发一个模块
 
-本文面向**业务开发者**——你不需要懂生成器内部实现,只需按本页的 5 种形态声明注解,再覆写默认行为。
+新增模块的流程见[模块开发清单](../module-workflow.md)。本文供业务开发者按需查阅注解和覆写方式。示例省略了导入、`part` 声明和部分业务字段与方法。
 
 ## 注解速查
 
@@ -38,12 +38,12 @@
   └─ Detail（详情页，表单 + 多 Tab）
         ├─ Linked List Tab（子表行编辑，如生物的掉落）
         └─ Linked Detail Tab（一对一子表表单，如模板补充）
-子表 Repository（linkKey 形态，无独立列表页）
+子表 Repository（linkKey 限定父记录范围，可另有全局列表入口）
 ```
 
 ### 形态 1:主表 List + Detail(生物、物品、任务……)
 
-需要 4 个文件。以 `CreatureTemplate` 为例:
+以 `CreatureTemplate` 为例，以下 4 个文件声明实体、仓库和 ViewModel。
 
 **`entity/creature_template_entity.dart`**
 ```dart
@@ -77,7 +77,7 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
 **`repository/creature_template_repository.dart`**
 ```dart
 @FoxyRepository()             // entity 推导为 CreatureTemplateEntity
-@FoxyFilter.text('entry')
+@FoxyFilter.integer('entry')
 @FoxyFilter.text('name')
 class CreatureTemplateRepository
     with RepositoryMixin, _CreatureTemplateRepositoryMixin {}
@@ -89,17 +89,13 @@ class CreatureTemplateRepository
 ```dart
 @FoxyListViewModel()          // entity/repository 都从类名推导
 class CreatureTemplateListViewModel
-    with FieldControllerMixin, QueryVersionMixin, _CreatureTemplateListViewModelMixin {
-  // 覆写点：记录复制/删除活动日志
-  @override
-  void _logActivity(ActivityActionType action, int key) { ... }
-}
+    with FieldControllerMixin, QueryVersionMixin, _CreatureTemplateListViewModelMixin {}
 ```
 
 **`view_model/creature_template_detail_view_model.dart`**
 ```dart
 @FoxyDetailViewModel(
-  enums: {'type', 'faction'},             // Set：fallback 从构造器默认值推导
+  enums: {'type', 'family'},              // Set：fallback 从构造器默认值推导
   flags: {'unitFlags', 'typeFlags'},        // 例外：FlagFieldController
   // repository 省略：同名仓库存在，行为骨架自动启用
 )
@@ -114,8 +110,9 @@ class CreatureTemplateDetailViewModel
 一对多子表的复合主键包含父级关联键。通过 `linkKey` 声明后，生成器会按关联键查询子集合。
 
 ```dart
-@FoxyRepository(linkKey: ['entry'])   // entity 推导；linkKey 必须显式
-@FoxyFilter.text('item')
+@FoxyRepository(linkKey: ['entry'], autoIncrementKey: 'item')
+@FoxyFilter.integer('entry')
+@FoxyFilter.text('name')
 class CreatureLootTemplateRepository
     with RepositoryMixin, _CreatureLootTemplateRepositoryMixin {}
 ```
@@ -129,14 +126,12 @@ Future<int> countCreatureLootTemplates(int entry)
 Future<CreatureLootTemplateEntity> createCreatureLootTemplate(int entry)
 ```
 
-子表新增时,关联键自动填入,自增 ID 按「同关联键下最大 +1」分配(`nextMaxPlusOne(..., where: {...})`)。
+生成的 `create*` 预填关联键，其他主键列默认按同一关联范围内的最大值加一。编号规则不适用时覆写该方法，参见 [CreatureLootTemplateRepository](../../packages/foxy/lib/feature/game_data/loot/repository/creature_loot_template_repository.dart)。
 
 ### 形态 3:Linked List Tab(子表行编辑)
 
 ```dart
-@FoxyLinkedListViewModel(
-  enums: {'item'},                       // Set：fallback 从构造器默认值推导
-)
+@FoxyLinkedListViewModel(flags: {'lootMode'})
 class CreatureLootTemplateLinkedListViewModel
     with FieldControllerMixin, _CreatureLootTemplateLinkedListViewModelMixin {}
 ```
@@ -146,16 +141,16 @@ class CreatureLootTemplateLinkedListViewModel
 ### 形态 4:Linked Detail Tab(一对一子表表单)
 
 ```dart
-@FoxyLinkedDetailViewModel()
+@FoxyLinkedDetailViewModel(enums: {'visibilityDistanceType'})
 class CreatureTemplateAddonLinkedDetailViewModel
     with FieldControllerMixin, _CreatureTemplateAddonLinkedDetailViewModelMixin {}
 ```
 
 实体的唯一主键由父记录预填，表单须保留可编辑的主键输入框。修改它会改变子记录的归属，不会修改父记录的主键。保存后仍按当前父记录刷新。仓储必须显式标记关联键，例如 `@FoxyRepository(linkKey: ['entry'])`。生成器保留单行读写方法，重复新增时抛出 `DuplicateKeyException`。关联键不能同时声明为 `autoIncrementKey`。没有记录时，`_refresh` 调用手写的 `create*` 预建默认行。
 
-### 形态 5:复合键子表(手写,不走生成)
+### 形态 5 多字段关联的子表
 
-`player_create_info` 系列按 `(race, class)` 双关联键,`@FoxyLinkedListViewModel` 只支持单关联键——这类保持手写 Linked List。
+选择列表实现时看 `linkKey`。只有一个整数关联字段时，即使子表主键有多列，也可以使用形态 3。出生物品按种族和职业关联，[仓库](../../packages/foxy/lib/feature/game_data/world/repository/player_create_info_item_repository.dart)用 `linkKey: ['race', 'class_']` 生成多参数查询。[ViewModel](../../packages/foxy/lib/feature/game_data/world/view_model/player_create_info_item_linked_list_view_model.dart) 用 `@FoxyDetailViewModel(skeleton: false)` 生成表单控制器，手写关联、分页和行编辑逻辑。
 
 ## 字段类型 → 控制器 推断规则
 
@@ -206,7 +201,7 @@ class CreatureTemplateAddonLinkedDetailViewModel
   - `Form._afterApplyCandidate`(加载实体后的联动,如编辑规格刷新);
   - `Form._logActivity` / `List._logActivity`(已有默认 EventBus 活动日志实现,可定制 entityName);
   - `List._refresh` 内部整体可覆写(不常见);
-- **别名列 / Brief 别名字段必须手写查询方法**:filter 用别名列(`@FoxyFilter.text('name', column: 'it.name')`)或实体有类级 `@FoxyBriefField.*` 别名字段时,count/getBrief 需要 JOIN,生成器无法表达——**必须**在 Repository 里手写 `countXxxs` / `getBriefXxxs`(否则构建期报错)。表名仍引用生成的 `_table`:`laconic.table('$_table as ct')`;
+- 涉及 **JOIN 查询**时，若主表列表使用带表别名的筛选列（如 `@FoxyFilter.text('name', column: 'it.name')`），手写 `countXxxs` 和 `getBriefXxxs`。按 `linkKey` 计数的子表无需为此覆写 `countXxxs`。仅用类级 `@FoxyBriefField.*` 添加展示别名时，查询层只要求覆写 `getBriefXxxs`。表名仍引用生成的 `_table`。
 - **给 Repository 混入 `DbcLocaleRepositoryMixin` 并声明 `dbcLocaleTableName`**:生成器检测到后生成 `get*Locales` / `update*Locales` 委托;
 - **保持手写方法不进生成范围**:Repository 里没被 `@FoxyRepository` 覆盖的私有方法照常可用(如 `CurrencyTypeRepository._applyLocaleFilter` / `_getNextId`)。
 
@@ -226,7 +221,7 @@ class CreatureTemplateAddonLinkedDetailViewModel
 | `XxxEntity has no physical primary key field` | 没有 `@FoxyFullField(key: true)` | 至少一个 key 字段 |
 | `XxxRepository must mix in _XxxRepositoryMixin` | 没混入 | `with RepositoryMixin, _XxxRepositoryMixin` |
 | `XxxRepository hand-writes _table ...` | 手写了 `static const _table` | 删除——表名由 Entity 注解推导,生成 mixin 提供实例 getter `_table` |
-| `countXxxs must be hand-written ...` / `getBriefXxxs must be hand-written ...` | filter 用了别名列(`column: 'it.name'`)或实体有类级 Brief 别名字段,生成器无法表达 JOIN | 在 Repository 里手写这些方法(带 JOIN) |
+| `countXxxs must be hand-written ...` / `getBriefXxxs must be hand-written ...` | 筛选或展示字段需要 JOIN | 按[覆写模式](#覆写模式)实现报错指明的查询 |
 | `Xxx is missing part 'xxx.g.dart'` | 缺 part | 补上 |
 | `Xxx must mix in FieldControllerMixin` / `...Mixin` | List VM 缺基座 | 加 `FieldControllerMixin, QueryVersionMixin` |
 | `... already hand-writes copyWith ... conflicting with the generated member` | 手写了生成成员 | 删手写,保留 Entity 特有业务方法 |

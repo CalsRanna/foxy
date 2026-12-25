@@ -116,12 +116,12 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWi
 
 ## 3. Repository 生成器(`FoxyRepositoryGenerator`)
 
-入口 [repository_generator.dart],基类 `GeneratorForAnnotation<FoxyRepository>`。**这是最复杂的生成器**,产出两类仓库:
+入口 [repository_generator.dart]，基类 `GeneratorForAnnotation<FoxyRepository>`。列表查询层由以下条件启用。
 
-- **主表仓库**(有 List ViewModel):完整查询层 + `_applyFilter`。
-- **子表仓库**(声明 `linkKey`):关联键子集查询层(无 `_applyFilter`、无全量列表)。
+- 同名的 `<base>_list_view_model.dart` 中有 `@FoxyListViewModel`。生成器用 `findUniqueAssetByFileName` 定位唯一文件，再用 AST 确认注解。
+- 或者实体有复合主键且仓库声明了 `linkKey`，生成按关联键限定范围的查询。
 
-两者由 `queryLayerEnabled = listViewModelPresent || declaredLinkKeys.isNotEmpty` 决定是否生成查询层;`listViewModelPresent` 通过 `findUniqueAssetByFileName` 查找唯一的 `<base>_list_view_model.dart`（约定位于 `view_model/`），并用语法 AST 确认该文件含 `@FoxyListViewModel` 注解。
+一对一子表以父键作为唯一主键，仅声明 `linkKey` 时只生成单行读写方法。
 
 ### Reader([repository_reader.dart])→ `RepositoryGenerationModel`
 

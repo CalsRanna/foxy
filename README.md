@@ -250,7 +250,7 @@ Windows 版可在「设置 → 关于 Foxy → 更新渠道」选择稳定版或
 - [doc/codegen/usage.md](doc/codegen/usage.md) — 模块开发指南
 - [doc/codegen/generators.md](doc/codegen/generators.md) — 生成器实现详解
 - [doc/codegen/extending.md](doc/codegen/extending.md) — 扩展生成器
-- [doc/module-workflow.md](doc/module-workflow.md) — 新增完整模块机械执行清单(逐步、可验证)
+- [doc/module-workflow.md](doc/module-workflow.md) — 按独立入口、父页子表或双入口选择模块开发与验收步骤
 - [packages/foxy/CHANGELOG.md](packages/foxy/CHANGELOG.md) — 版本更新记录
 
 ## 许可
