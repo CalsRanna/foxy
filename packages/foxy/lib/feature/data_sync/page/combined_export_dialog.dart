@@ -109,6 +109,23 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
           );
         }
 
+        if (workflowStatus == WorkflowStatus.cancelled) {
+          return FoxyDialog(
+            title: '导出已取消',
+            actions: [
+              ShadButton.outline(
+                onPressed: _vm.reset,
+                child: const Text('重新选择'),
+              ),
+              ShadButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                child: const Text('确定'),
+              ),
+            ],
+            child: SelectionArea(child: FoxyDialog.body('一键导出已取消。')),
+          );
+        }
+
         if (exporting) {
           // Block Esc/back while a task is in flight: closing mid-run would
           // leave the export running in the background with no visible
@@ -135,30 +152,57 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
         }
 
         final items = _filterItems(allItems);
+        final hasQuery = _query.value.isNotEmpty;
         final selectedCount = allItems
             .where((item) => item.selected && item.canSelect)
             .length;
         final selectableCount = allItems.where((item) => item.canSelect).length;
-        final allSelected =
-            selectableCount > 0 &&
-            allItems
-                .where((item) => item.canSelect)
-                .every((item) => item.selected);
+        final visibleSelectable = items
+            .where((item) => item.canSelect)
+            .toList();
+        final visibleSelectedCount = visibleSelectable
+            .where((item) => item.selected)
+            .length;
+        final allVisibleSelected =
+            visibleSelectable.isNotEmpty &&
+            visibleSelectedCount == visibleSelectable.length;
+        final selectAllLabel = hasQuery
+            ? (allVisibleSelected ? '取消匹配项' : '全选匹配项')
+            : (allVisibleSelected ? '取消全选' : '全选');
+        final selectionSummary = hasQuery
+            ? '已选 $selectedCount / $selectableCount 张表 · 匹配 ${items.length} 张（已选 $visibleSelectedCount）'
+            : '已选 $selectedCount / $selectableCount 张表';
         final hasOutputDirectories =
             _vm.dbcOutputDirectory.value != null &&
             _vm.mpqOutputDirectory.value != null;
-        final fileNameReady = _fileName.value.trim().isNotEmpty;
+        final fileNameBlank = _fileName.value.trim().isEmpty;
+        final fileNameReady = _vm.fileName.value.trim().isNotEmpty;
 
         return FoxyDialog(
           title: '一键导出 DBC + MPQ',
           scrollable: false,
           actions: [
             ShadButton.outline(
-              enabled: selectableCount > 0,
-              onPressed: () => _vm.setAllSelectableSelected(!allSelected),
-              child: Text(allSelected ? '取消全选' : '全选'),
+              enabled: visibleSelectable.isNotEmpty,
+              onPressed: () => _toggleVisibleSelection(
+                visibleSelectable,
+                !allVisibleSelected,
+                filtered: hasQuery,
+              ),
+              child: Text(selectAllLabel),
             ),
-            const Spacer(),
+            Expanded(
+              child: Text(
+                selectionSummary,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: FoxyTheme.colorsOf(context).mutedForeground,
+                  fontSize: FoxyTheme.fontSizeSmall,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
             ShadButton.outline(
               onPressed: () => Navigator.of(context).maybePop(),
               child: const Text('取消'),
@@ -184,17 +228,29 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
             children: [
               if (!hasOutputDirectories)
                 FoxyDialog.hint(context, '请在「设置 → 游戏环境」中配置服务端和客户端目录。'),
-              FoxyFormItem(
-                label: 'MPQ 文件名',
-                child: FoxyStringInput(
-                  controller: _fileNameController,
-                  placeholder: MpqExportWorkflowViewModel.defaultPatchFileName,
-                  onChanged: (value) {
-                    final trimmed = value.trim();
-                    _fileName.value = trimmed.isEmpty ? '' : trimmed;
-                    _vm.setFileName(value);
-                  },
-                ),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: FoxyTheme.spacingXs,
+                children: [
+                  FoxyFormItem(
+                    label: 'MPQ 文件名',
+                    child: FoxyStringInput(
+                      controller: _fileNameController,
+                      placeholder:
+                          MpqExportWorkflowViewModel.defaultPatchFileName,
+                      onChanged: (value) {
+                        _fileName.value = value.trim();
+                        _vm.setFileName(value);
+                      },
+                    ),
+                  ),
+                  if (fileNameBlank)
+                    FoxyDialog.hint(
+                      context,
+                      '留空将使用默认文件名 ${MpqExportWorkflowViewModel.defaultPatchFileName}',
+                    ),
+                ],
               ),
               Flexible(
                 child: Column(
@@ -280,5 +336,23 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
   void _reset() {
     _searchController.clear();
     _query.value = '';
+  }
+
+  void _toggleVisibleSelection(
+    List<DbcExportItem> visibleSelectable,
+    bool selected, {
+    required bool filtered,
+  }) {
+    if (!filtered) {
+      _vm.setAllSelectableSelected(selected);
+      return;
+    }
+    batch(() {
+      for (final item in visibleSelectable) {
+        if (item.selected != selected) {
+          _vm.setItemSelected(item.tableName, selected);
+        }
+      }
+    });
   }
 }
