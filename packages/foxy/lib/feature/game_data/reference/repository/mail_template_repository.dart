@@ -1,4 +1,5 @@
 import 'package:foxy/feature/game_data/reference/entity/mail_template_entity.dart';
+import 'package:foxy/feature/game_data/reference/repository/dbc_brief_text.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:laconic/laconic.dart';
@@ -42,8 +43,8 @@ class MailTemplateRepository
   }) async {
     var builder = laconic.table(_table).select([
       'ID',
-      'Subject_lang_zhCN',
-      'Body_lang_zhCN',
+      DbcLocaleFields.mailTemplateSubject.briefTextSql,
+      DbcLocaleFields.mailTemplateBody.briefTextSql,
     ]);
     builder = _applyFilter(builder, filter);
     final rows = await builder
@@ -67,8 +68,8 @@ class MailTemplateRepository
       builder = builder.where('ID', filter.id);
     }
     if (filter.subject.isNotEmpty) {
-      builder = builder.where(
-        'Subject_lang_zhCN',
+      builder = builder.whereAny(
+        DbcLocaleFields.mailTemplateSubject.searchColumns,
         '%${ParseUtil.escapeLike(filter.subject)}%',
         comparator: 'like',
       );
