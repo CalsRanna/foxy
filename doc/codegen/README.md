@@ -94,7 +94,7 @@ packages/foxy_generator/
 
 ### 为什么用「mixin」而不是「extends」
 
-生成的代码都是 `mixin _XxxMixin on ...`,手写类通过 `with` 混入。原因:
+参与生成的 Entity、Repository 和 ViewModel 通过 `with` 混入生成的 `_XxxMixin`。
 
 - 手写类可 `@override` 生成方法(如 `CurrencyTypeRepository` 覆写 `countCurrencyTypes`),mixin 的覆写语义是天然的「显式覆盖」钩子;
 - Repository part 包含 mixin 和按需生成的公开 Filter 类,表名由 mixin 的 `_table` getter 提供;`on` 子句(`on RepositoryMixin`)保证生成代码能调用基座成员;
@@ -111,13 +111,13 @@ packages/foxy_generator/
 2. **约定优于配置(Convention over Configuration)**
    - 命名约定:类名 ↔ 文件名(snake_case)、`XxxEntity` ↔ `XxxRepository` ↔ `XxxFilter` ↔ `BriefXxxEntity`、方法名 `getBriefXxxs`/`countXxxs`/`copyXxx`/`destroyXxx`;
    - 位置约定:每个业务域的生成文件位于 `lib/feature/game_data/<domain>/<层>/<snake_case>.dart`(如 `entity/`、`repository/`、`view_model/`),生成器校验类名与文件名一致，并按文件名在 `lib/` 下唯一解析;
-   - 结构约定:每个手写类必须混入生成的私有 mixin、声明 `part 'xxx.g.dart'`、Entity 还要有约定签名的 `factory fromJson` 委托;
+   - `part`、mixin 和 `fromJson` 委托遵循[命名与结构约定](../../CONVENTIONS.md#2-命名与结构)。
    - **推导链(annotation slimming)**:注解参数凡是能从类名/类型推导的都可以省略,推导规则集中在 `convention.dart`(表名 = `snake_case(类名去 Entity)`,仓库实体 = 类名互推,VM 实体/仓库 = 最长后缀剥离),由 `entity_resolver.dart` 把推导出的类名解析成真实 `ClassElement`;显式声明永远优先且与推导不一致时构建期报错。**不推导的边界**:表名偏离约定(DBC `foxy.` 前缀、复数表名)显式写 `table:`;`@FoxyBriefEntity` 是「表格行展示模型」声明,消费方含手写代码,必须显式;`linkKey`/`autoIncrementKey`/`autoIncrementScope` 是查询作用域语义,必须显式。
 
 3. **失败要早、信息要准**
    - 校验分两层:`Reader` 里做「结构校验」(注解用法、命名、文件位置、`part` 声明、mixin 混入与顺序、`factory fromJson` 委托、`_table` 是否手写残留),`EntityValidator` 做「模型校验」(表名非空、列名唯一、Brief 覆盖 key 等);
    - 结构校验基于 analyzer **语法级 AST**(`source_shape.dart` 的 `parseString` 助手),不依赖源码文本格式,与 `.g.dart` 是否已生成无关;跨文件「注解存在性」探测也通过 AST 检查实际类注解,不会把注释或字符串中的注解名当成声明;
-   - **生成器明知基线无法正确时强制覆写**:别名列 filter(`column: 'it.name'`)或类级 `@FoxyBriefField.*` 别名字段来自 JOIN 表,生成器无法表达 JOIN——此时构建期要求手写类必须自行声明 `countXxxs` / `getBriefXxxs`,否则报错;生成层仍保留完整基线(含合格的反引号限定符 `` `it`.`name` ``),由手写覆写接管;
+   - 生成器无法推导 JOIN 时，**强制覆写**受影响的仓库查询。筛选列和展示列各自需要覆写的方法见[覆写模式](usage.md#覆写模式)。
    - Reader/Validator 通过 `InvalidGenerationSourceError` 报告错误并附修复提示(英文),`build_runner` 会把错误钉到出错元素;运行期异常同理保持英文,用户文案统一经 `FoxyExceptions.message` 映射;
    - 生成代码的「运行时不变式」也尽量前移:例如 store 前校验主键 > 0、update 未命中 0 行抛 `RecordNotFoundException`,把数据库静默失败变成显式业务异常。
 
@@ -142,14 +142,6 @@ packages/foxy_generator/
 - `FoxyException` 家族(`foxy_core`, `src/exception/foxy_exceptions.dart`):生成代码抛的业务异常(`RecordNotFoundException` / `DuplicateKeyException` / `InvalidPrimaryKeyException` / `BusyException` / `LinkNotLoadedException` / `IdExhaustedException`);
 - `MysqlErrorUtil.isDuplicateEntry`(`foxy_core`, `src/database/mysql_error_util.dart`):把 MySQL duplicate entry 翻译成 `DuplicateKeyException`。
 
-## 跑起来
+## 生成与验证
 
-```bash
-# 重新生成全部 .g.dart(新增/修改注解后)
-dart run build_runner build
-
-# 生成后校验(可选,能查出部分手写端与生成端不一致)
-dart run build_runner build && flutter analyze
-```
-
-生成的文件都带 `// GENERATED CODE - DO NOT MODIFY BY HAND`,不要手改。
+业务模块按[模块开发清单](../module-workflow.md#6-一次生成统一验收)统一生成和验收。修改注解定义或生成器时，另按[扩展指南](extending.md)补充测试。
