@@ -166,7 +166,7 @@ final class FoxyFeatureCatalogGenerator implements Generator {
     return tables;
   }
 
-  _ListPageInfo? _collectListPageFromUnit(CompilationUnit unit) {
+  _ListPageInfo? _collectListPageFromUnit(CompilationUnit unit, String path) {
     String? listClassName;
     for (final declaration in unit.declarations) {
       if (declaration is! ClassDeclaration) continue;
@@ -189,7 +189,7 @@ final class FoxyFeatureCatalogGenerator implements Generator {
       menuName: menuName,
       detailPageName: detailPageName,
       viewModelNames: visitor.viewModelNames,
-      filters: visitor.filters,
+      filters: _readFilters(visitor.layouts, listClassName, path),
     );
   }
 
@@ -216,7 +216,7 @@ final class FoxyFeatureCatalogGenerator implements Generator {
         _collectDetailTabsFromUnit(unit, detailTabs);
       }
       if (asset.path.endsWith('_list_page.dart')) {
-        final listPage = _collectListPageFromUnit(unit);
+        final listPage = _collectListPageFromUnit(unit, asset.path);
         if (listPage != null) {
           listPages.add(listPage);
         }
@@ -374,6 +374,80 @@ final class FoxyFeatureCatalogGenerator implements Generator {
       path: asset.path,
       throwIfDiagnostics: false,
     ).unit;
+  }
+
+  List<String> _readFilters(
+    List<ArgumentList> layouts,
+    String pageName,
+    String path,
+  ) {
+    Never invalid(AstNode node, String fix) =>
+        throw InvalidGenerationSourceError(
+          'Cannot extract filters for $pageName in $path: ${node.toSource()}. '
+          'Fix: $fix',
+        );
+
+    final filters = <String>[];
+    for (final layout in layouts) {
+      final expression = _namedArgument(layout, 'filters');
+      if (expression == null) continue;
+      final list = _resolveFilterList(expression);
+      if (list == null) {
+        invalid(
+          expression,
+          'Pass a list literal to FoxyListPageLayout.filters '
+          'directly or use a method on the same class with '
+          '=> [...] or a single return [...]; statement.',
+        );
+      }
+      for (final element in list.elements) {
+        // parseString represents implicit constructors as method calls.
+        const inputs = {'FoxyStringInput', 'FoxyIntFilterInput'};
+        final args = switch (element) {
+          InstanceCreationExpression()
+              when inputs.contains(element.constructorName.type.name.lexeme) =>
+            element.argumentList,
+          MethodInvocation() when inputs.contains(element.methodName.name) =>
+            element.argumentList,
+          _ => invalid(
+            element,
+            'Use FoxyStringInput or FoxyIntFilterInput '
+            'directly in FoxyListPageLayout.filters.',
+          ),
+        };
+        final value = _namedArgument(args, 'placeholder');
+        final label = value is StringLiteral ? value.stringValue : null;
+        if (label == null || label.trim().isEmpty) {
+          invalid(
+            element,
+            'Give each input in FoxyListPageLayout.filters '
+            'a non-empty string literal placeholder.',
+          );
+        }
+        filters.add(label);
+      }
+    }
+    return filters;
+  }
+
+  // Keep the supported filter expressions in sync with foxy_lint's ListPageCollector.
+  ListLiteral? _resolveFilterList(Expression expr) {
+    if (expr is ListLiteral) return expr;
+    if (expr is! MethodInvocation || expr.target != null) return null;
+    final owner = expr.thisOrAncestorOfType<ClassDeclaration>();
+    final method = owner?.body.members
+        .whereType<MethodDeclaration>()
+        .where((m) => m.name.lexeme == expr.methodName.name)
+        .firstOrNull;
+    final value = switch (method?.body) {
+      ExpressionFunctionBody(:final expression) => expression,
+      BlockFunctionBody(
+        block: Block(statements: [ReturnStatement(:final expression)]),
+      ) =>
+        expression,
+      _ => null,
+    };
+    return value is ListLiteral ? value : null;
   }
 
   String? _resolvePrimaryTable(
@@ -669,26 +743,14 @@ final class _ListPageVisitor extends RecursiveAstVisitor<void> {
 
   final List<String> viewModelNames = [];
 
-  final List<String> filters = [];
-
-  bool _inBuildFilters = false;
+  final layouts = <ArgumentList>[];
 
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
-    if (_inBuildFilters) {
-      _extractPlaceholder(node.argumentList);
+    if (node.constructorName.type.name.lexeme == 'FoxyListPageLayout') {
+      layouts.add(node.argumentList);
     }
     super.visitInstanceCreationExpression(node);
-  }
-
-  @override
-  void visitMethodDeclaration(MethodDeclaration node) {
-    final previous = _inBuildFilters;
-    if (node.name.lexeme == '_buildFilters') {
-      _inBuildFilters = true;
-    }
-    super.visitMethodDeclaration(node);
-    _inBuildFilters = previous;
   }
 
   @override
@@ -719,21 +781,10 @@ final class _ListPageVisitor extends RecursiveAstVisitor<void> {
           }
         }
       }
-    } else if (_inBuildFilters) {
-      _extractPlaceholder(node.argumentList);
+    } else if (methodName == 'FoxyListPageLayout') {
+      layouts.add(node.argumentList);
     }
     super.visitMethodInvocation(node);
-  }
-
-  void _extractPlaceholder(ArgumentList argumentList) {
-    for (final argument in argumentList.arguments) {
-      if (argument is NamedArgument && argument.name.lexeme == 'placeholder') {
-        final value = argument.argumentExpression;
-        if (value is SimpleStringLiteral && value.value.isNotEmpty) {
-          filters.add(value.value);
-        }
-      }
-    }
   }
 
   static String? _routeClassName(Expression expression) {
