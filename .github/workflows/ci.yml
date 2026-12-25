@@ -8,9 +8,7 @@ on:
 
 jobs:
   analyze-and-test:
-    # Windows, to match the release workflow's build environment. The
-    # generator/lint suites also hit a Windows-only file-lock race unless
-    # serialized (see the `-j 1` note below).
+    # Match the Windows release environment.
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -27,59 +25,24 @@ jobs:
         working-directory: packages/foxy
         run: flutter pub get
 
-      - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed packages
-
-      # `dart format` does not reorder class members; sort_members does.
-      # Run it in check mode so the rule enforced by check.sh locally is
-      # also enforced here (write mode would silently pass).
-      - name: Check member sorting
-        run: dart run sort_members --check
-
-      - name: Analyze workspace
-        run: |
-          $output = dart analyze 2>&1 | Out-String
-          Write-Host $output
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if ($output -match 'An error occurred while executing an analyzer plugin') {
-            Write-Error 'Analyzer plugin failed to load.'
-            exit 1
-          }
-
-      - name: Test app package
+      - name: Check generated Dart files
         working-directory: packages/foxy
-        run: flutter test
+        shell: bash
+        run: |
+          # Start clean so outputs whose source was removed are detected too.
+          find lib -type f \( -name '*.g.dart' -o -name '*.gr.dart' \) -delete
+          dart run build_runner build
+          # Stage only in this disposable checkout to include new files and
+          # compare normalized line endings on Windows.
+          git -c core.safecrlf=false add -A -- lib
+          if ! git diff --cached --name-status --exit-code -- lib; then
+            echo "::error::Run 'dart run build_runner build' in packages/foxy and commit the generated file changes."
+            exit 1
+          fi
 
-      - name: Test widget package
-        working-directory: packages/foxy_ui
-        run: flutter test
-
-      - name: Test agent package
-        working-directory: packages/foxy_agent
-        run: dart test
-
-      - name: Test core package
-        working-directory: packages/foxy_core
-        run: dart test
-
-      - name: Test game package
-        working-directory: packages/foxy_game
-        run: dart test
-
-      # Workspace members: generator and lint plugin tests run as plain
-      # Dart (no Flutter runtime), so they have their own steps.
-      # `-j 1` serializes the test files: build_test suites initialize the
-      # build_resolvers SDK cache (`.dart_tool/build_resolvers/sdk.sum`)
-      # per test file, and parallel files hit a file-lock race on Windows
-      # (PathAccessException: Access is denied). `-j 1` removes the
-      # concurrency.
-      - name: Test generator package
-        working-directory: packages/foxy_generator
-        run: dart test -j 1
-
-      - name: Test lint package and check comment language
-        working-directory: packages/foxy_lint
-        run: dart test -j 1
+      - name: Check workspace and test packages
+        shell: bash
+        run: ./check.sh
 
   # Suites that talk to a real MySQL. They live in a separate Linux job
   # because GitHub-hosted Windows runners support neither service containers
@@ -131,5 +94,6 @@ jobs:
           FOXY_TEST_MYSQL_ALLOW_DROP: "1"
           FOXY_TEST_MYSQL_ALLOW_DBC_WRITE: "1"
         run: |
-          flutter test --tags integration --run-skipped -j 1
-          flutter test test/integration --tags integration --run-skipped -j 1 --dart-define=FOXY_CHANNEL=nightly
+          args=(--no-pub --tags integration --run-skipped -j 1)
+          flutter test "${args[@]}"
+          flutter test test/integration "${args[@]}" --dart-define=FOXY_CHANNEL=nightly

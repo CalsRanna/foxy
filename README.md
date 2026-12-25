@@ -50,7 +50,7 @@ foxy/
 │   ├── foxy_lint/            # 项目专属 analyzer 插件
 │   └── foxy_ui/          # Flutter 共用组件、游戏图标显示及其测试
 ├── doc/                      # 架构图、路线图、模块开发清单与代码生成系统文档
-├── check.sh                  # 本地全量检查脚本（排序成员、格式化、分析与测试）
+├── check.sh                  # 本地与 CI 共用的排序、格式、分析与分包测试
 ├── compose.yaml              # 本地 MySQL、AzerothCore 数据与 DBC 初始化
 └── pubspec.yaml              # workspace 根
 ```
@@ -229,7 +229,7 @@ Windows 版可在「设置 → 关于 Foxy → 更新渠道」选择稳定版或
 
 如需重跑发布，可删除该 tag 后重新推送。同一 tag 的新任务会取消仍在进行的发布任务。
 
-`.github/workflows/ci.yml` 在推送到 `main` 或发起指向 `main` 的 PR 时运行。Windows 作业对整个工作区运行格式检查与 `dart analyze`，对应用、组件、底座、助手核心和游戏包运行测试，并以 `dart test -j 1` 执行生成器和 lint 测试。Linux 作业在 MySQL 8 容器上运行数据库集成测试。
+[`ci.yml`](.github/workflows/ci.yml) 在推送到 `main` 或发起指向 `main` 的 PR 时运行。Windows 作业先在 CI 工作区清除并重新生成 `packages/foxy/lib` 下的 `*.g.dart` 和 `*.gr.dart`，如有新增、修改或删除的文件就会报错。通过后运行与本地相同的 [`check.sh`](check.sh)。Linux 作业在 MySQL 8 容器中分别验证稳定版和 Nightly 的数据库行为。
 
 稳定版从 `releases/latest/download/latest.yaml` 检查更新，依次比较版本号和构建号。启用自动检查后，进入工作台时只检查所选渠道。每个渠道检查成功后 24 小时内跳过自动检查。也可在「设置 → 关于 Foxy」手动检查更新，或直接跳转 GitHub Releases 查看更新日志。
 
