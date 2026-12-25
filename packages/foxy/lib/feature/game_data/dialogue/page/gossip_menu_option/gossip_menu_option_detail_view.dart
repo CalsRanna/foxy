@@ -50,7 +50,8 @@ class GossipMenuOptionDetailView extends StatelessWidget {
             Expanded(
               child: FoxyFormItem(
                 label: '菜单 ID',
-                child: FoxyNumberInput<int>(
+                child: FoxyEntityPicker(
+                  delegate: DialogueEntityPickerDelegates.gossipMenu,
                   controller: viewModel.menuIdController,
                   placeholder: 'MenuID',
                 ),

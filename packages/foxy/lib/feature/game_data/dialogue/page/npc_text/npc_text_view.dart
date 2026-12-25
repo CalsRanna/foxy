@@ -204,7 +204,7 @@ class NpcTextView extends StatelessWidget {
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '几率',
+                label: '几率(%)',
                 child: FoxyNumberInput<double>(
                   controller: probabilityController,
                   placeholder: 'Probability$index',

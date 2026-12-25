@@ -263,7 +263,7 @@ class SpellEffectSectionView extends StatelessWidget {
                 ),
                 Expanded(
                   child: FoxyFormItem(
-                    label: '光环周期',
+                    label: '光环周期(ms)',
                     child: FoxyNumberInput<int>(
                       placeholder: 'EffectAuraPeriod$i',
                       controller: auraPeriodCtrl,
@@ -489,7 +489,7 @@ class SpellEffectSectionView extends StatelessWidget {
         36 => '变形形态',
         75 => '语言ID',
         78 => '坐骑生物ID',
-        107 || 108 => 'SpellModOp',
+        107 || 108 => '法术修正操作',
         _ => '杂项值',
       };
     }

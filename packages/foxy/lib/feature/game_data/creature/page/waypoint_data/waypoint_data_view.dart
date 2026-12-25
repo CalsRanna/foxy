@@ -183,7 +183,7 @@ class _WaypointFields {
   );
 
   FoxyFormItem get actionChance => FoxyFormItem(
-    label: '触发概率',
+    label: '触发概率(%)',
     child: FoxyNumberInput<int>(
       controller: viewModel.actionChanceController,
       placeholder: 'action_chance',

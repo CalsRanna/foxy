@@ -11,6 +11,7 @@ import 'package:foxy/feature/game_data/world/page/player_create_info/player_crea
 import 'package:foxy/feature/game_data/world/view_model/player_create_info_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals_flutter/signals_flutter.dart';
@@ -39,6 +40,11 @@ class _PlayerCreateInfoDetailPageState
   Widget build(BuildContext context) => SignalBuilder(
     builder: (_) {
       final key = viewModel.persistedKey.value;
+      final recordName = key == null
+          ? null
+          : '${PlayerCreateInfoConstants.playerRaceOptions[key.race] ?? key.race}'
+                ' · '
+                '${PlayerCreateInfoConstants.playerClassOptions[key.class_] ?? key.class_}';
       const tabs = [
         Text('基本信息'),
         Text('动作按钮'),
@@ -50,6 +56,7 @@ class _PlayerCreateInfoDetailPageState
       return FoxyDetailPageLayout(
         title: RouterMenu.playerCreateInfo.detailLabel,
         recordKey: key == null ? null : '#${key.race}:${key.class_}',
+        recordName: recordName,
         isNew: key == null,
         child: FoxyTab(
           tabs: tabs,

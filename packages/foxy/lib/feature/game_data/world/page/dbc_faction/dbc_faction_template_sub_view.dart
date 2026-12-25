@@ -168,7 +168,9 @@ class _DbcFactionTemplateSubViewState extends State<DbcFactionTemplateSubView>
       ),
       menu: RouterMenu.dbcFactionTemplate,
       onPopped: () {
-        if (mounted && widget.factionId > 0) viewModel.search();
+        if (mounted && widget.factionId > 0) {
+          viewModel.paginate(viewModel.page.value);
+        }
       },
     );
   }

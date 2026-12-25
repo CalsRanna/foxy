@@ -118,7 +118,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
           children: [
             Expanded(
               child: FoxyFormItem(
-                label: '几率',
+                label: '几率(%)',
                 child: FoxyNumberInput<double>(
                   controller: viewModel.chanceController,
                   placeholder: 'Chance',
@@ -231,7 +231,7 @@ class _SpellLootTemplateViewState extends State<SpellLootTemplateView>
               );
               return item.reference != 0
                   ? Text(
-                      '引用掉落模板',
+                      '引用掉落模板 #${item.reference}',
                       style: TextStyle(
                         color: FoxyTheme.colorsOf(context).mutedForeground,
                       ),

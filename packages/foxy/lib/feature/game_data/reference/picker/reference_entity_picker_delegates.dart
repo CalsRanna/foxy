@@ -108,7 +108,7 @@ class ReferenceEntityPickerDelegates {
   late final _cinematicSequence =
       FoxyEntityPickerDelegate<BriefCinematicSequenceEntity>(
         title: '过场动画序列',
-        errorLabel: '搜索 CinematicSequences.dbc 失败',
+        errorLabel: '搜索过场动画序列失败',
         filters: const [FoxyEntityPickerFilter.integer('序列 ID')],
         columns: [
           FoxyEntityPickerColumn(
@@ -142,7 +142,7 @@ class ReferenceEntityPickerDelegates {
 
   late final _light = FoxyEntityPickerDelegate<BriefLightEntity>(
     title: '光照',
-    errorLabel: '搜索 Light.dbc 失败',
+    errorLabel: '搜索光照失败',
     filters: const [
       FoxyEntityPickerFilter.integer('光照 ID'),
       FoxyEntityPickerFilter('地图名称或编号'),
@@ -185,7 +185,7 @@ class ReferenceEntityPickerDelegates {
 
   late final _liquidType = FoxyEntityPickerDelegate<BriefLiquidTypeEntity>(
     title: '液体类型',
-    errorLabel: '搜索 LiquidType.dbc 失败',
+    errorLabel: '搜索液体类型失败',
     filters: const [
       FoxyEntityPickerFilter.integer('液体类型 ID'),
       FoxyEntityPickerFilter('名称'),
@@ -409,7 +409,7 @@ class ReferenceEntityPickerDelegates {
   late final _soundAmbience =
       FoxyEntityPickerDelegate<BriefSoundAmbienceEntity>(
         title: '环境声音',
-        errorLabel: '搜索 SoundAmbience.dbc 失败',
+        errorLabel: '搜索环境声音失败',
         filters: const [FoxyEntityPickerFilter.integer('环境声音 ID')],
         columns: [
           FoxyEntityPickerColumn(
@@ -444,7 +444,7 @@ class ReferenceEntityPickerDelegates {
   late final _soundProviderPreferences =
       FoxyEntityPickerDelegate<BriefSoundProviderPreferencesEntity>(
         title: '声音提供器偏好',
-        errorLabel: '搜索 SoundProviderPreferences.dbc 失败',
+        errorLabel: '搜索声音提供器偏好失败',
         filters: const [
           FoxyEntityPickerFilter.integer('偏好 ID'),
           FoxyEntityPickerFilter('描述'),
@@ -490,7 +490,7 @@ class ReferenceEntityPickerDelegates {
 
   late final _taxiPath = FoxyEntityPickerDelegate<BriefTaxiPathEntity>(
     title: '飞行路径',
-    errorLabel: '搜索 TaxiPath.dbc 失败',
+    errorLabel: '搜索飞行路径失败',
     filters: const [FoxyEntityPickerFilter.integer('路径 ID')],
     columns: [
       FoxyEntityPickerColumn(
@@ -556,7 +556,7 @@ class ReferenceEntityPickerDelegates {
   late final _zoneIntroMusic =
       FoxyEntityPickerDelegate<BriefZoneIntroMusicEntity>(
         title: '区域进入音乐',
-        errorLabel: '搜索 ZoneIntroMusicTable.dbc 失败',
+        errorLabel: '搜索区域进入音乐失败',
         filters: const [
           FoxyEntityPickerFilter.integer('进入音乐 ID'),
           FoxyEntityPickerFilter('名称'),
@@ -598,7 +598,7 @@ class ReferenceEntityPickerDelegates {
 
   late final _zoneMusic = FoxyEntityPickerDelegate<BriefZoneMusicEntity>(
     title: '区域音乐',
-    errorLabel: '搜索 ZoneMusic.dbc 失败',
+    errorLabel: '搜索区域音乐失败',
     filters: const [
       FoxyEntityPickerFilter.integer('音乐 ID'),
       FoxyEntityPickerFilter('集合名称'),
