@@ -15,6 +15,7 @@ import 'package:foxy/feature/integrity/page/where_used_action_button.dart';
 import 'package:foxy/feature/integrity/page/where_used_sheet.dart';
 import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
 import 'package:foxy_agent/foxy_agent.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -227,8 +228,10 @@ void main() {
         expect(find.byType(ShadSheet), findsOneWidget);
         expect(find.text('引用查询'), findsOneWidget);
         expect(find.text('物品模板 #19019 · 雷霆之怒'), findsOneWidget);
+        expect(find.text('共 72 条引用 · 1 张命中表'), findsOneWidget);
         expect(find.text('任务模板'), findsOneWidget);
         expect(find.text('前 1 / 72 条'), findsOneWidget);
+        expect(find.text('仅预览前 1 条，共 72 条引用（剩余 71 条未展开）'), findsOneWidget);
         expect(find.text('#8786'), findsOneWidget);
         expect(find.text('逐风者的祝福'), findsOneWidget);
         expect(find.textContaining('已跳过 1 张未导入的 DBC 表'), findsOneWidget);
@@ -625,6 +628,374 @@ void main() {
         expect(find.text('物品'), findsNothing);
         expect(find.text('奖励物品 1'), findsOneWidget);
         expect(find.text('需要物品 1'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'excludes failed tables from hit count, keeps errors inspectable, and explains truncation over 50 rows',
+      (tester) async {
+        tester.view.physicalSize = const Size(1280, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        final graph = ReferenceGraph.fromSemantics(const {
+          'quest_template': {
+            'RewardItem1': ColumnSemantics.reference(
+              label: '奖励物品 1',
+              reference: ColumnReference(
+                table: 'item_template',
+                column: 'entry',
+              ),
+            ),
+          },
+          'npc_vendor': {
+            'item': ColumnSemantics.reference(
+              label: '出售物品',
+              reference: ColumnReference(
+                table: 'item_template',
+                column: 'entry',
+              ),
+            ),
+          },
+          'creature_loot_template': {
+            'Item': ColumnSemantics.reference(
+              label: '掉落物品',
+              reference: ColumnReference(
+                table: 'item_template',
+                column: 'entry',
+              ),
+            ),
+          },
+          'skinning_loot_template': {
+            'Item': ColumnSemantics.reference(
+              label: '剥皮物品',
+              reference: ColumnReference(
+                table: 'item_template',
+                column: 'entry',
+              ),
+            ),
+          },
+        }, matchModeOverrides: const {});
+
+        final useCase = WhereUsedQueryUseCase(
+          graph: graph,
+          routeKeyColumnsFor: resolver.routeKeyColumns,
+          query: (sql, _) async {
+            if (sql.contains('information_schema.columns')) {
+              return const [
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'quest_template',
+                  'COLUMN_NAME': 'ID',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'quest_template',
+                  'COLUMN_NAME': 'LogTitle',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'quest_template',
+                  'COLUMN_NAME': 'RewardItem1',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'npc_vendor',
+                  'COLUMN_NAME': 'entry',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'npc_vendor',
+                  'COLUMN_NAME': 'item',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'creature_loot_template',
+                  'COLUMN_NAME': 'Entry',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'creature_loot_template',
+                  'COLUMN_NAME': 'Item',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'skinning_loot_template',
+                  'COLUMN_NAME': 'Entry',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'skinning_loot_template',
+                  'COLUMN_NAME': 'Item',
+                },
+              ];
+            }
+            if (sql.contains('`quest_template`')) {
+              if (sql.startsWith('SELECT COUNT(*)')) {
+                return const [
+                  {'total': 50},
+                ];
+              }
+              return [
+                for (var i = 1; i <= 50; i++)
+                  {'ID': i, 'LogTitle': '任务 $i', 'RewardItem1': 19019},
+              ];
+            }
+            if (sql.contains('`npc_vendor`')) {
+              if (sql.startsWith('SELECT COUNT(*)')) {
+                return const [
+                  {'total': 51},
+                ];
+              }
+              return [
+                for (var i = 1; i <= 50; i++)
+                  {'entry': 1000 + i, 'item': 19019},
+              ];
+            }
+            if (sql.contains('`creature_loot_template`')) {
+              return const [
+                {'total': 0},
+              ];
+            }
+            if (sql.contains('`skinning_loot_template`')) {
+              throw const DatabaseNotConnectedException(
+                'skinning_loot_template read timeout',
+              );
+            }
+            return const [];
+          },
+        );
+
+        await tester.pumpWidget(
+          wrapApp(
+            Builder(
+              builder: (context) => ShadButton(
+                onPressed: () => WhereUsedSheet.show(
+                  context,
+                  target: const WhereUsedTarget(
+                    table: 'item_template',
+                    column: 'entry',
+                    id: 19019,
+                    recordKey: '#19019',
+                    displayName: '雷霆之怒',
+                  ),
+                  queryUseCase: useCase,
+                  routeResolver: resolver,
+                  routerFacade: _RecordingRouterFacade(),
+                ),
+                child: const Text('打开'),
+              ),
+            ),
+          ),
+        );
+
+        await tester.tap(find.text('打开'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('共 101 条引用 · 2 张命中表 · 1 张查询失败'), findsOneWidget);
+        expect(find.text('50 条'), findsOneWidget);
+        expect(find.text('前 50 / 51 条'), findsOneWidget);
+        expect(find.text('查询异常'), findsOneWidget);
+        expect(find.text('仅预览前 50 条，共 51 条引用（剩余 1 条未展开）'), findsOneWidget);
+        expect(
+          find.text(
+            FoxyExceptions.message(
+              const DatabaseNotConnectedException(
+                'skinning_loot_template read timeout',
+              ),
+            ),
+          ),
+          findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets('shows zero hit tables when every group query fails', (
+      tester,
+    ) async {
+      const failure = DatabaseNotConnectedException('query failed');
+      final graph = ReferenceGraph.fromSemantics(const {
+        'skinning_loot_template': {
+          'Item': ColumnSemantics.reference(
+            label: '剥皮物品',
+            reference: ColumnReference(table: 'item_template', column: 'entry'),
+          ),
+        },
+      }, matchModeOverrides: const {});
+
+      final useCase = WhereUsedQueryUseCase(
+        graph: graph,
+        routeKeyColumnsFor: resolver.routeKeyColumns,
+        query: (sql, _) async {
+          if (sql.contains('information_schema.columns')) {
+            return const [
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'skinning_loot_template',
+                'COLUMN_NAME': 'Entry',
+              },
+              {
+                'TABLE_SCHEMA': 'acore_world',
+                'TABLE_NAME': 'skinning_loot_template',
+                'COLUMN_NAME': 'Item',
+              },
+            ];
+          }
+          throw failure;
+        },
+      );
+
+      await tester.pumpWidget(
+        wrapApp(
+          Builder(
+            builder: (context) => ShadButton(
+              onPressed: () => WhereUsedSheet.show(
+                context,
+                target: const WhereUsedTarget(
+                  table: 'item_template',
+                  column: 'entry',
+                  id: 19019,
+                  recordKey: '#19019',
+                ),
+                queryUseCase: useCase,
+                routeResolver: resolver,
+                routerFacade: _RecordingRouterFacade(),
+              ),
+              child: const Text('打开'),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('打开'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('共 0 条引用 · 0 张命中表 · 1 张查询失败'), findsOneWidget);
+      expect(find.text('查询异常'), findsOneWidget);
+      expect(find.text(FoxyExceptions.message(failure)), findsOneWidget);
+    });
+
+    testWidgets(
+      'handles very long compactKey alongside preview text without overflow',
+      (tester) async {
+        tester.view.physicalSize = const Size(420, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        final graph = ReferenceGraph.fromSemantics(const {
+          'smart_scripts': {
+            'action_param1': ColumnSemantics.reference(
+              label: '动作参数 1',
+              reference: ColumnReference(
+                table: 'item_template',
+                column: 'entry',
+              ),
+            ),
+          },
+        }, matchModeOverrides: const {});
+
+        final useCase = WhereUsedQueryUseCase(
+          graph: graph,
+          routeKeyColumnsFor: (_) => const [
+            'entryorguid',
+            'source_type',
+            'id',
+            'link',
+          ],
+          query: (sql, _) async {
+            if (sql.contains('information_schema.columns')) {
+              return const [
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'smart_scripts',
+                  'COLUMN_NAME': 'entryorguid',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'smart_scripts',
+                  'COLUMN_NAME': 'source_type',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'smart_scripts',
+                  'COLUMN_NAME': 'id',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'smart_scripts',
+                  'COLUMN_NAME': 'link',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'smart_scripts',
+                  'COLUMN_NAME': 'comment',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'smart_scripts',
+                  'COLUMN_NAME': 'action_param1',
+                },
+              ];
+            }
+            if (sql.startsWith('SELECT COUNT(*)')) {
+              return const [
+                {'total': 2},
+              ];
+            }
+            return const [
+              {
+                'entryorguid': 1234567890123456789,
+                'source_type': 1000000000001,
+                'id': 2000000000001,
+                'link': 3000000000001,
+                'comment': '超长脚本说明文本用于验证紧凑主键与预览文案并排时不会触发溢出错误',
+                'action_param1': 19019,
+              },
+              {
+                'entryorguid': 1234567890123456790,
+                'source_type': 1000000000002,
+                'id': 2000000000002,
+                'link': 3000000000002,
+                'comment': '第二条脚本说明文本',
+                'action_param1': 19019,
+              },
+            ];
+          },
+        );
+
+        await tester.pumpWidget(
+          wrapApp(
+            Builder(
+              builder: (context) => ShadButton(
+                onPressed: () => WhereUsedSheet.show(
+                  context,
+                  target: const WhereUsedTarget(
+                    table: 'item_template',
+                    column: 'entry',
+                    id: 19019,
+                    recordKey: '#19019',
+                  ),
+                  queryUseCase: useCase,
+                  routeResolver: resolver,
+                  routerFacade: _RecordingRouterFacade(),
+                ),
+                child: const Text('打开'),
+              ),
+            ),
+          ),
+        );
+
+        await tester.tap(find.text('打开'));
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(
+          find.text(
+            '#1234567890123456789:1000000000001:2000000000001:3000000000001',
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('超长脚本说明文本用于验证紧凑主键与预览文案并排时不会触发溢出错误'), findsOneWidget);
       },
     );
   });

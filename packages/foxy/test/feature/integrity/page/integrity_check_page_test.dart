@@ -2,7 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/app/catalog/feature_entity.dart';
+import 'package:foxy/app/catalog/feature_state_view_model.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/app/di/di.dart';
 import 'package:foxy/app/router/route_resolver.dart';
@@ -14,6 +17,7 @@ import 'package:foxy/feature/integrity/page/integrity_check_dialog.dart';
 import 'package:foxy/feature/integrity/page/integrity_check_page.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
+import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -55,23 +59,37 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('shows an empty table and offers to start a scan', (
-    tester,
-  ) async {
-    register(_useCase(_FakeQuery(const {})));
-    await tester.pumpWidget(wrapApp());
+  testWidgets(
+    'shows loading without flashing empty state, then unscanned empty state when no report exists',
+    (tester) async {
+      final gate = Completer<void>();
+      final store = InMemoryIntegrityIssueStore()..reportGate = gate.future;
+      register(_useCase(_FakeQuery(const {}), store: store));
+      await tester.pumpWidget(wrapApp());
 
-    expect(find.widgetWithText(ShadButton, '开始体检'), findsOneWidget);
-    expect(find.byType(FoxyDataTable<IntegrityIssue>), findsOneWidget);
-    expect(find.text('暂无数据'), findsOneWidget);
-  });
+      expect(find.widgetWithText(ShadButton, '开始体检'), findsOneWidget);
+      expect(find.byType(FoxyDataTable<IntegrityIssue>), findsOneWidget);
+      expect(find.byType(FoxyLoadingIndicator), findsOneWidget);
+      expect(find.text('尚未执行数据体检，点击「开始体检」开始扫描'), findsNothing);
+      expect(find.text('暂无数据'), findsNothing);
+      expect(find.text('最近扫描'), findsNothing);
+
+      gate.complete();
+      await tester.pumpAndSettle();
+
+      expect(find.byType(FoxyLoadingIndicator), findsNothing);
+      expect(find.text('尚未执行数据体检，点击「开始体检」开始扫描'), findsOneWidget);
+      expect(find.text('最近扫描'), findsNothing);
+    },
+  );
 
   testWidgets(
-    'shows scanning progress in a dialog without switching page content, then clean state after a clean scan',
+    'shows scanning progress in a dialog without switching page content, then clean summary and empty state after a clean scan',
     (tester) async {
       final query = _FakeQuery(_lootTable)..gate = Completer<void>();
       register(_useCase(query));
       await tester.pumpWidget(wrapApp());
+      await tester.pumpAndSettle();
       final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
 
       await tester.tap(find.text('开始体检'));
@@ -86,7 +104,7 @@ void main() {
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
       // Underlying page content stays unchanged while the dialog is open.
       expect(find.byType(FoxyDataTable<IntegrityIssue>), findsOneWidget);
-      expect(find.text('暂无数据'), findsOneWidget);
+      expect(find.text('尚未执行数据体检，点击「开始体检」开始扫描'), findsOneWidget);
 
       // Back/Esc is blocked while a scan is in flight.
       await nav.maybePop();
@@ -96,17 +114,26 @@ void main() {
       query.gate!.complete();
       await tester.pumpAndSettle();
       expect(find.text('体检完成'), findsOneWidget);
-      expect(find.textContaining('未发现数据问题'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(IntegrityCheckDialog),
+          matching: find.textContaining('未发现数据问题'),
+        ),
+        findsOneWidget,
+      );
 
       await tester.tap(find.widgetWithText(ShadButton, '确定'));
       await tester.pumpAndSettle();
       expect(find.text('开始体检').hitTestable(), findsOneWidget);
-      expect(find.text('暂无数据'), findsOneWidget);
+      expect(find.text('最近扫描'), findsOneWidget);
+      expect(find.text('0 个问题'), findsOneWidget);
+      expect(find.text('已扫描 1 张表 · 1 条规则'), findsOneWidget);
+      expect(find.text('最近体检未发现数据问题'), findsOneWidget);
     },
   );
 
   testWidgets(
-    'renders issues, filters by keyword on search, and resets cleanly',
+    'renders issues with scan summary, distinguishes no-match filter empty state, and resets cleanly',
     (tester) async {
       tester.view.physicalSize = const Size(1280, 800);
       tester.view.devicePixelRatio = 1.0;
@@ -115,6 +142,7 @@ void main() {
       final query = _FakeQuery(_lootTable)..issueRows = 1;
       register(_useCase(query));
       await tester.pumpWidget(wrapApp());
+      await tester.pumpAndSettle();
       await tester.tap(find.text('开始体检'));
       await tester.pumpAndSettle();
       expect(find.text('体检完成'), findsOneWidget);
@@ -123,6 +151,10 @@ void main() {
 
       final issue = find.text('掉落物品缺失');
       expect(issue, findsOneWidget);
+      expect(find.text('最近扫描'), findsOneWidget);
+      expect(find.text('1 个错误'), findsOneWidget);
+      expect(find.text('0 个警告'), findsOneWidget);
+      expect(find.text('已扫描 1 张表 · 1 条规则'), findsOneWidget);
 
       await tester.enterText(keywordInput(), '不存在的关键字');
       // Typing in the filter bar does not re-query until search is pressed.
@@ -131,7 +163,8 @@ void main() {
       await tester.tap(find.widgetWithText(ShadButton, '查询'));
       await tester.pumpAndSettle();
       expect(issue, findsNothing);
-      expect(find.text('暂无数据'), findsOneWidget);
+      expect(find.text('当前筛选条件下无匹配问题'), findsOneWidget);
+      expect(find.text('1 个错误'), findsOneWidget);
 
       await tester.tap(find.widgetWithText(ShadButton, '重置'));
       await tester.pumpAndSettle();
@@ -203,12 +236,12 @@ void main() {
     await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
     expect(filter(), isEmpty);
-    expect(find.text('暂无数据'), findsOneWidget);
+    expect(find.text('最近体检未发现数据问题'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(wrapApp());
     await tester.pumpAndSettle();
     expect(filter(), isEmpty);
-    expect(find.text('暂无数据'), findsOneWidget);
+    expect(find.text('最近体检未发现数据问题'), findsOneWidget);
   });
 
   testWidgets('cancel shows cancelled dialog and restores the idle state', (
@@ -217,6 +250,7 @@ void main() {
     final query = _FakeQuery(_lootTable)..gate = Completer<void>();
     register(_useCase(query));
     await tester.pumpWidget(wrapApp());
+    await tester.pumpAndSettle();
     await tester.tap(find.text('开始体检'));
     await tester.pump();
     await tester.pump();
@@ -234,7 +268,7 @@ void main() {
     await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
 
-    expect(find.text('暂无数据'), findsOneWidget);
+    expect(find.text('尚未执行数据体检，点击「开始体检」开始扫描'), findsOneWidget);
     expect(find.text('开始体检').hitTestable(), findsOneWidget);
   });
 
@@ -246,6 +280,7 @@ void main() {
     )..error = const DatabaseNotConnectedException('database is not connected');
     register(_useCase(query));
     await tester.pumpWidget(wrapApp());
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('开始体检'));
     await tester.pumpAndSettle();
@@ -255,7 +290,7 @@ void main() {
     await tester.tap(find.widgetWithText(ShadButton, '确定'));
     await tester.pumpAndSettle();
     expect(find.byType(ShadDialog), findsNothing);
-    expect(find.text('暂无数据'), findsOneWidget);
+    expect(find.text('尚未执行数据体检，点击「开始体检」开始扫描'), findsOneWidget);
   });
 
   testWidgets('first page failure shows an error and allows another scan', (
@@ -297,6 +332,7 @@ void main() {
 
     await rightClick(tester, find.text('掉落物品缺失'));
     expect(find.text('前往修复'), findsOneWidget);
+    expect(find.text('查看详情'), findsOneWidget);
     expect(find.text('向博学者询问'), findsOneWidget);
     await tester.tap(find.text('前往修复'));
     await tester.pumpAndSettle();
@@ -305,6 +341,167 @@ void main() {
     expect(lastNode.label, RouterMenu.creatureLootTemplate.detailLabel);
     expect(facade.activeMenu, RouterMenu.integrityCheck);
   });
+
+  testWidgets(
+    'locatable issue context menu opens detail dialog with outline close, copyable full reason, and parentMenu navigation',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      String? copiedText;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+            if (call.method == 'Clipboard.setData') {
+              copiedText = (call.arguments as Map?)?['text'] as String?;
+            }
+            return null;
+          });
+      addTearDown(
+        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(SystemChannels.platform, null),
+      );
+
+      final facade = RouterFacade()..navigateToMenu(RouterMenu.integrityCheck);
+      final store = InMemoryIntegrityIssueStore();
+      const longReason =
+          '掉落记录 Entry=409 Item=4828 引用的物品 4828 在 item_template 中不存在，'
+          '请核查掉落表配置或补建缺失的物品记录以避免掉落异常。';
+      await store.insertBatch(
+        scanId: 'scan-locatable',
+        issues: const [
+          IntegrityIssue(
+            rule: IntegrityRuleId.lootItemMissing,
+            table: 'creature_loot_template',
+            tableLabel: '生物击杀掉落',
+            recordKey: 'Entry=409 · Item=4828',
+            reason: longReason,
+            keyValues: {
+              'Entry': 409,
+              'Item': 4828,
+              'Reference': 0,
+              'GroupId': 1,
+            },
+          ),
+          IntegrityIssue(
+            rule: IntegrityRuleId.itemNotSyncedDbc,
+            table: 'item_template',
+            tableLabel: '物品模板',
+            recordKey: '19019',
+            reason: '物品 19019 尚未同步至 Item.dbc',
+            keyValues: {'entry': 19019},
+          ),
+        ],
+      );
+      await store.storeReport(
+        const IntegrityReport(
+          scanId: 'scan-locatable',
+          ruleResults: [
+            IntegrityRuleResult(
+              rule: IntegrityRuleId.lootItemMissing,
+              totalCount: 1,
+            ),
+            IntegrityRuleResult(
+              rule: IntegrityRuleId.itemNotSyncedDbc,
+              totalCount: 1,
+            ),
+          ],
+          skippedDbcTables: [
+            IntegritySkippedDbc(
+              table: 'foxy.dbc_spell',
+              label: '法术',
+              fileName: 'Spell.dbc',
+            ),
+          ],
+          scannedTableCount: 3,
+          scannedRuleCount: 2,
+        ),
+      );
+
+      register(_useCase(_FakeQuery(_lootTable), store: store), facade: facade);
+      GetIt.instance.get<FeatureStateViewModel>().replaceFeatures([
+        FeatureEntity(
+          menu: RouterMenu.itemTemplate,
+          name: RouterMenu.itemTemplate.title,
+          description: RouterMenu.itemTemplate.description,
+          isPinned: true,
+        ),
+        FeatureEntity(
+          menu: RouterMenu.creatureLootTemplate,
+          name: RouterMenu.creatureLootTemplate.title,
+          description: RouterMenu.creatureLootTemplate.description,
+          isPinned: false,
+        ),
+      ]);
+
+      await tester.pumpWidget(wrapApp());
+      await tester.pumpAndSettle();
+
+      expect(find.text('已扫描 3 张表 · 2 条规则 · 跳过 1 张未导入 DBC 表'), findsOneWidget);
+
+      await rightClick(tester, find.text('掉落物品缺失'));
+      expect(find.text('前往修复'), findsOneWidget);
+      expect(find.text('查看详情'), findsOneWidget);
+      await tester.tap(find.text('查看详情'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('体检问题详情'), findsOneWidget);
+      expect(find.textContaining('该记录暂无独立详情编辑页'), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byType(FoxyDialog),
+          matching: find.text(longReason),
+        ),
+        findsOneWidget,
+      );
+      final closeButton = tester.widget<ShadButton>(
+        find.widgetWithText(ShadButton, '关闭'),
+      );
+      expect(closeButton.variant, ShadButtonVariant.outline);
+      expect(find.widgetWithText(ShadButton, '前往修复'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('复制异常原因'));
+      await tester.pump();
+      expect(copiedText, longReason);
+
+      // Opening an unpinned module list from the detail dialog sets
+      // parentMenu to RouterMenu.more so sidebar highlight stays accurate.
+      await tester.tap(find.text('打开生物击杀掉落'));
+      await tester.pumpAndSettle();
+      expect(facade.path.value.map((node) => node.menu).toList(), [
+        RouterMenu.dashboard,
+        RouterMenu.more,
+        RouterMenu.creatureLootTemplate,
+      ]);
+      expect(facade.activeMenu, RouterMenu.more);
+
+      // Opening a pinned module list uses no parentMenu.
+      facade.navigateToMenu(RouterMenu.integrityCheck);
+      await rightClick(tester, find.text('物品未同步 Item.dbc'));
+      await tester.tap(find.text('查看详情'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('打开物品模板'));
+      await tester.pumpAndSettle();
+      expect(facade.path.value.map((node) => node.menu).toList(), [
+        RouterMenu.dashboard,
+        RouterMenu.itemTemplate,
+      ]);
+      expect(facade.activeMenu, RouterMenu.itemTemplate);
+
+      // Existing detail locate entry inside the detail dialog still works.
+      facade.navigateToMenu(RouterMenu.integrityCheck);
+      await rightClick(tester, find.text('掉落物品缺失'));
+      await tester.tap(find.text('查看详情'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ShadButton, '前往修复'));
+      await tester.pumpAndSettle();
+      expect(
+        facade.path.value.last.label,
+        RouterMenu.creatureLootTemplate.detailLabel,
+      );
+      expect(facade.activeMenu, RouterMenu.integrityCheck);
+    },
+  );
 
   testWidgets('context menu ask-agent navigates to agent with issue context', (
     tester,
@@ -387,6 +584,12 @@ void main() {
       expect(find.text('体检问题详情'), findsOneWidget);
       expect(find.text('自定义未映射表（custom_unmapped_table）'), findsOneWidget);
       expect(find.text('id = 9001'), findsOneWidget);
+      expect(find.textContaining('该记录暂无独立详情编辑页'), findsOneWidget);
+      expect(find.widgetWithText(ShadButton, '前往修复'), findsNothing);
+      final closeButton = tester.widget<ShadButton>(
+        find.widgetWithText(ShadButton, '关闭'),
+      );
+      expect(closeButton.variant, ShadButtonVariant.outline);
 
       await tester.tap(find.text('问博学者'));
       await tester.pumpAndSettle();
