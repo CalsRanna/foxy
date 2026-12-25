@@ -372,9 +372,10 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
     final current = _indicatorSpan.at(_indicatorController.value);
     final targetLeft = _offsetFor(targetIndex);
     final targetWidth = targetIndex < width.length ? width[targetIndex] : 0.0;
+    final disableAnimations = FoxyTheme.disableAnimationsOf(context);
     setState(() {
       index = targetIndex;
-      if (_indicatorReady && targetWidth > 0) {
+      if (!disableAnimations && _indicatorReady && targetWidth > 0) {
         _indicatorSpan = FoxyElasticSpan(
           fromLeft: current.left,
           fromWidth: current.width,
@@ -389,6 +390,7 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
           toLeft: targetLeft,
           toWidth: targetWidth,
         );
+        _indicatorController.stop();
         _indicatorController.value = 0;
       }
     });
@@ -426,7 +428,7 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
       Scrollable.ensureVisible(
         targetContext,
         alignment: 0.5,
-        duration: FoxyTheme.motionNormal,
+        duration: FoxyTheme.motionDuration(context, FoxyTheme.motionNormal),
         curve: FoxyTheme.motionCurve,
       ).then((_) {
         if (mounted) _scheduleMeasureTabWidths();

@@ -14,6 +14,9 @@ class FoxyStringInput extends StatelessWidget {
   final String? placeholder;
   final bool obscureText;
   final bool enabled;
+  final FocusNode? focusNode;
+  final TextInputAction? textInputAction;
+  final Widget? trailing;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
 
@@ -29,6 +32,9 @@ class FoxyStringInput extends StatelessWidget {
     this.placeholder,
     this.obscureText = false,
     this.enabled = true,
+    this.focusNode,
+    this.textInputAction,
+    this.trailing,
     this.maxLength,
     this.onChanged,
     this.onSubmitted,
@@ -37,15 +43,24 @@ class FoxyStringInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textController = controller.controller;
-    final clearable = onSubmitted != null && !obscureText;
+    final effectiveAction =
+        textInputAction ??
+        (onSubmitted != null ? TextInputAction.search : null);
+    final clearable =
+        trailing == null &&
+        onSubmitted != null &&
+        !obscureText &&
+        effectiveAction == TextInputAction.search;
     if (!clearable) {
       return ShadInput(
         controller: textController,
+        focusNode: focusNode,
         placeholder: Text(placeholder ?? ''),
         obscureText: obscureText,
         enabled: enabled,
         maxLength: maxLength,
-        textInputAction: onSubmitted != null ? TextInputAction.search : null,
+        textInputAction: effectiveAction,
+        trailing: trailing,
         onChanged: onChanged,
         onSubmitted: onSubmitted,
       );
@@ -57,6 +72,7 @@ class FoxyStringInput extends StatelessWidget {
         final colors = FoxyTheme.colorsOf(context);
         return ShadInput(
           controller: textController,
+          focusNode: focusNode,
           placeholder: Text(placeholder ?? ''),
           enabled: enabled,
           maxLength: maxLength,

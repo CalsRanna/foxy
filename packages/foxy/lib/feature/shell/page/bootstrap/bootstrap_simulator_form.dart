@@ -5,7 +5,7 @@ import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-class BootstrapSimulatorForm extends StatelessWidget {
+class BootstrapSimulatorForm extends StatefulWidget {
   final void Function()? onConnect;
   final StringFieldController hostController;
   final StringFieldController portController;
@@ -22,6 +22,46 @@ class BootstrapSimulatorForm extends StatelessWidget {
     required this.usernameController,
     required this.passwordController,
   });
+
+  @override
+  State<BootstrapSimulatorForm> createState() => _BootstrapSimulatorFormState();
+}
+
+class _BootstrapField extends StatelessWidget {
+  final String label;
+  final Widget child;
+
+  const _BootstrapField({required this.label, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = FoxyTheme.colorsOf(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      spacing: FoxyTheme.spacingXs,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: FoxyTheme.fontSizeSmall,
+            fontWeight: FoxyTheme.fontWeightMedium,
+            color: colors.foreground,
+          ),
+        ),
+        child,
+      ],
+    );
+  }
+}
+
+class _BootstrapSimulatorFormState extends State<BootstrapSimulatorForm> {
+  final _hostFocusNode = FocusNode();
+  final _portFocusNode = FocusNode();
+  final _databaseFocusNode = FocusNode();
+  final _usernameFocusNode = FocusNode();
+  final _passwordFocusNode = FocusNode();
+  var _obscurePassword = true;
 
   @override
   Widget build(BuildContext context) {
@@ -77,8 +117,11 @@ class BootstrapSimulatorForm extends StatelessWidget {
                         child: _BootstrapField(
                           label: '主机地址',
                           child: FoxyStringInput(
-                            controller: hostController,
+                            controller: widget.hostController,
+                            focusNode: _hostFocusNode,
                             placeholder: '127.0.0.1',
+                            textInputAction: TextInputAction.next,
+                            onSubmitted: (_) => _portFocusNode.requestFocus(),
                           ),
                         ),
                       ),
@@ -87,8 +130,12 @@ class BootstrapSimulatorForm extends StatelessWidget {
                         child: _BootstrapField(
                           label: '端口',
                           child: FoxyStringInput(
-                            controller: portController,
+                            controller: widget.portController,
+                            focusNode: _portFocusNode,
                             placeholder: '3306',
+                            textInputAction: TextInputAction.next,
+                            onSubmitted: (_) =>
+                                _databaseFocusNode.requestFocus(),
                           ),
                         ),
                       ),
@@ -97,32 +144,49 @@ class BootstrapSimulatorForm extends StatelessWidget {
                   _BootstrapField(
                     label: '世界数据库',
                     child: FoxyStringInput(
-                      controller: databaseController,
+                      controller: widget.databaseController,
+                      focusNode: _databaseFocusNode,
                       placeholder: 'acore_world',
+                      textInputAction: TextInputAction.next,
+                      onSubmitted: (_) => _usernameFocusNode.requestFocus(),
                     ),
                   ),
                   _BootstrapField(
                     label: '用户名',
                     child: FoxyStringInput(
-                      controller: usernameController,
+                      controller: widget.usernameController,
+                      focusNode: _usernameFocusNode,
                       placeholder: 'root',
+                      textInputAction: TextInputAction.next,
+                      onSubmitted: (_) => _passwordFocusNode.requestFocus(),
                     ),
                   ),
                   _BootstrapField(
                     label: '密码',
                     child: FoxyStringInput(
-                      controller: passwordController,
+                      controller: widget.passwordController,
+                      focusNode: _passwordFocusNode,
                       placeholder: '输入数据库密码',
-                      obscureText: true,
-                      onSubmitted: (_) => onConnect?.call(),
+                      obscureText: _obscurePassword,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => widget.onConnect?.call(),
+                      trailing: FoxyIconButton.ghost(
+                        icon: _obscurePassword
+                            ? LucideIcons.eye
+                            : LucideIcons.eyeOff,
+                        size: FoxyIconButtonSize.xs,
+                        semanticLabel: _obscurePassword ? '显示密码' : '隐藏密码',
+                        foregroundColor: colors.mutedForeground,
+                        onPressed: _togglePasswordVisibility,
+                      ),
                     ),
                   ),
                 ],
               ),
               ShadButton(
                 width: double.infinity,
-                enabled: onConnect != null,
-                onPressed: onConnect,
+                enabled: widget.onConnect != null,
+                onPressed: widget.onConnect,
                 child: const Text('连接数据库'),
               ),
             ],
@@ -131,32 +195,18 @@ class BootstrapSimulatorForm extends StatelessWidget {
       ),
     );
   }
-}
-
-class _BootstrapField extends StatelessWidget {
-  final String label;
-  final Widget child;
-
-  const _BootstrapField({required this.label, required this.child});
 
   @override
-  Widget build(BuildContext context) {
-    final colors = FoxyTheme.colorsOf(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      spacing: FoxyTheme.spacingXs,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: FoxyTheme.fontSizeSmall,
-            fontWeight: FoxyTheme.fontWeightMedium,
-            color: colors.foreground,
-          ),
-        ),
-        child,
-      ],
-    );
+  void dispose() {
+    _hostFocusNode.dispose();
+    _portFocusNode.dispose();
+    _databaseFocusNode.dispose();
+    _usernameFocusNode.dispose();
+    _passwordFocusNode.dispose();
+    super.dispose();
+  }
+
+  void _togglePasswordVisibility() {
+    setState(() => _obscurePassword = !_obscurePassword);
   }
 }

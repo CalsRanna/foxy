@@ -64,8 +64,6 @@ class _AgentPageState extends State<AgentPage> {
   var _settleFrames = 0;
   late bool _scrollScheduled = false;
   var _programmaticScroll = false;
-  var _newSessionHovered = false;
-  String? _hoveredSessionId;
   int? _handledLaunchToken;
 
   bool get _isMac => Theme.of(context).platform == TargetPlatform.macOS;
@@ -597,15 +595,12 @@ class _AgentPageState extends State<AgentPage> {
         FoxyTheme.spacingMd,
         0,
       ),
-      child: _buildSessionTileShell(
+      child: _AgentSessionTile(
         key: const ValueKey('new_session'),
         label: '新建会话',
         active: false,
-        hovered: _newSessionHovered,
         onTap: _startNewSession,
-        onHoverChange: (hovered) =>
-            setState(() => _newSessionHovered = hovered),
-        child: Row(
+        builder: (context, highlighted) => Row(
           spacing: FoxyTheme.spacingSm,
           children: [
             Icon(
@@ -624,7 +619,7 @@ class _AgentPageState extends State<AgentPage> {
                 ),
               ),
             ),
-            if (_newSessionHovered)
+            if (highlighted)
               FoxyKbd(FoxyShortcut.newAgentSession.displayLabel(isMac: _isMac)),
           ],
         ),
@@ -715,27 +710,18 @@ class _AgentPageState extends State<AgentPage> {
     required bool running,
   }) {
     final colors = FoxyTheme.colorsOf(context);
-    final hovered = _hoveredSessionId == meta.id;
     final foreground = active ? colors.primary : colors.foreground;
     return Padding(
       key: ValueKey(meta.id),
       padding: const EdgeInsets.only(bottom: FoxyTheme.spacingXs),
-      child: _buildSessionTileShell(
+      child: _AgentSessionTile(
         key: ValueKey(('tile', meta.id)),
         label: meta.title,
         active: active,
-        hovered: hovered,
         onTap: () => unawaited(viewModel.selectSession(meta.id)),
         onSecondaryTap: (position) =>
             _showSessionContextMenu(context, meta, position, running: running),
-        onHoverChange: (value) => setState(() {
-          if (value) {
-            _hoveredSessionId = meta.id;
-          } else if (_hoveredSessionId == meta.id) {
-            _hoveredSessionId = null;
-          }
-        }),
-        child: Row(
+        builder: (context, _) => Row(
           spacing: FoxyTheme.spacingXs,
           children: [
             Expanded(
@@ -760,52 +746,6 @@ class _AgentPageState extends State<AgentPage> {
                 ),
               ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSessionTileShell({
-    Key? key,
-    required String label,
-    required bool active,
-    required bool hovered,
-    required VoidCallback onTap,
-    void Function(Offset position)? onSecondaryTap,
-    required ValueChanged<bool> onHoverChange,
-    required Widget child,
-  }) {
-    final colors = FoxyTheme.colorsOf(context);
-    final backgroundColor = active
-        ? colors.primary.withValues(alpha: FoxyTheme.alphaSubtle)
-        : (hovered ? colors.accent : FoxyTheme.transparent);
-    return MouseRegion(
-      key: key,
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => onHoverChange(true),
-      onExit: (_) => onHoverChange(false),
-      child: Semantics(
-        button: true,
-        selected: active,
-        label: label,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
-          onSecondaryTapDown: onSecondaryTap != null
-              ? (details) => onSecondaryTap(details.globalPosition)
-              : null,
-          child: Container(
-            width: double.infinity,
-            height: FoxyTheme.buttonSizeLg,
-            padding: const EdgeInsets.symmetric(
-              horizontal: FoxyTheme.spacingMd,
-            ),
-            decoration: BoxDecoration(
-              color: backgroundColor,
-              borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
-            ),
-            child: child,
-          ),
         ),
       ),
     );
@@ -1111,5 +1051,96 @@ class _AgentPageState extends State<AgentPage> {
     final minutes = seconds ~/ 60;
     final remainder = seconds % 60;
     return remainder == 0 ? '已思考 $minutes 分' : '已思考 $minutes 分 $remainder 秒';
+  }
+}
+
+class _AgentSessionTile extends StatefulWidget {
+  final String label;
+  final bool active;
+  final VoidCallback onTap;
+  final void Function(Offset position)? onSecondaryTap;
+  final Widget Function(BuildContext context, bool highlighted) builder;
+
+  const _AgentSessionTile({
+    super.key,
+    required this.label,
+    required this.active,
+    required this.onTap,
+    this.onSecondaryTap,
+    required this.builder,
+  });
+
+  @override
+  State<_AgentSessionTile> createState() => _AgentSessionTileState();
+}
+
+class _AgentSessionTileState extends State<_AgentSessionTile> {
+  var _hovered = false;
+  var _focused = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = FoxyTheme.colorsOf(context);
+    final highlighted = _hovered || _focused;
+    final backgroundColor = widget.active
+        ? colors.primary.withValues(alpha: FoxyTheme.alphaSubtle)
+        : (highlighted ? colors.accent : FoxyTheme.transparent);
+    return FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      onShowFocusHighlight: (focused) {
+        if (_focused != focused) setState(() => _focused = focused);
+      },
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            widget.onTap();
+            return null;
+          },
+        ),
+      },
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) {
+          if (!_hovered) setState(() => _hovered = true);
+        },
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: Semantics(
+          button: true,
+          selected: widget.active,
+          label: widget.label,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onTap,
+            onSecondaryTapDown: widget.onSecondaryTap != null
+                ? (details) => widget.onSecondaryTap!(details.globalPosition)
+                : null,
+            child: Container(
+              width: double.infinity,
+              height: FoxyTheme.buttonSizeLg,
+              padding: const EdgeInsets.symmetric(
+                horizontal: FoxyTheme.spacingMd,
+              ),
+              decoration: BoxDecoration(
+                color: backgroundColor,
+                borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+              ),
+              foregroundDecoration: _focused
+                  ? BoxDecoration(
+                      borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+                      border: Border.all(
+                        color: colors.ring.withValues(
+                          alpha: FoxyTheme.alphaStrong,
+                        ),
+                      ),
+                    )
+                  : null,
+              child: widget.builder(context, highlighted),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

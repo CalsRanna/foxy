@@ -15,6 +15,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/agent/model/agent_chat_session.dart';
 import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy/feature/agent/page/agent_composer.dart';
+import 'package:foxy/feature/agent/page/agent_message_widgets.dart';
 import 'package:foxy/feature/agent/page/agent_page.dart';
 import 'package:foxy/feature/agent/page/ask_agent_action_button.dart';
 import 'package:foxy/feature/agent/storage/agent_session_store.dart';
@@ -1262,6 +1263,258 @@ void main() {
       '```',
     );
   });
+
+  testWidgets(
+    'AgentPage session rows support keyboard focus, visible focus border, and Enter/Space activation',
+    (tester) async {
+      final viewModel = _TestAgentViewModel(
+        _UnconfiguredAgentConfig(),
+        configured: true,
+      );
+      viewModel.sessions.value = [
+        AgentChatSessionMeta(
+          id: 's1',
+          title: '会话一',
+          updatedAt: DateTime(2026, 12, 24),
+        ),
+        AgentChatSessionMeta(
+          id: 's2',
+          title: '会话二',
+          updatedAt: DateTime(2026, 12, 25),
+        ),
+      ];
+      viewModel.activeSessionId.value = 's1';
+      GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
+
+      await tester.pumpWidget(
+        ShadApp(
+          theme: FoxyTheme.light(),
+          home: const Scaffold(body: AgentPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Focus the second session tile and press Enter to switch once.
+      final secondTile = find.byKey(const ValueKey(('tile', 's2')));
+      Focus.of(
+        tester.element(
+          find.descendant(
+            of: secondTile,
+            matching: find.byType(GestureDetector),
+          ),
+        ),
+      ).requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pump();
+      expect(
+        find.descendant(
+          of: secondTile,
+          matching: find.byWidgetPredicate(
+            (w) => w is Container && w.foregroundDecoration != null,
+          ),
+        ),
+        findsOneWidget,
+      );
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(viewModel.activeSessionId.value, 's2');
+
+      // Focus the new session row and press Space to start a fresh session.
+      final newSessionTile = find.byKey(const ValueKey('new_session'));
+      Focus.of(
+        tester.element(
+          find.descendant(
+            of: newSessionTile,
+            matching: find.byType(GestureDetector),
+          ),
+        ),
+      ).requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pumpAndSettle();
+      expect(viewModel.activeSessionId.value, isNull);
+    },
+  );
+
+  testWidgets(
+    'AgentStepDisclosure, AgentAssistantReply, AgentComposer, and AgentStepShimmer support keyboard toggle and reduced motion',
+    (tester) async {
+      final textController = TextEditingController();
+      final focusNode = FocusNode();
+      addTearDown(() {
+        textController.dispose();
+        focusNode.dispose();
+      });
+
+      Widget buildWidgets({required bool disableAnimations}) {
+        return MediaQuery(
+          data: MediaQueryData(disableAnimations: disableAnimations),
+          child: ShadApp(
+            theme: FoxyTheme.light(),
+            home: Scaffold(
+              body: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AgentStepDisclosure(
+                    key: const ValueKey('disclosure'),
+                    storageId: 'step-1',
+                    title: const Text('已思考 2 秒'),
+                    children: const [Text('推理详情内容')],
+                  ),
+                  const AgentAssistantReply(text: '回答正文', canCopy: true),
+                  AgentComposer(
+                    controller: textController,
+                    focusNode: focusNode,
+                    running: false,
+                    configured: true,
+                    ready: true,
+                    onSend: () {},
+                    onStop: () {},
+                    onConfigure: () {},
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      }
+
+      // Reduced motion sets all transition durations to Duration.zero.
+      await tester.pumpWidget(buildWidgets(disableAnimations: true));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<TweenAnimationBuilder<double>>(
+              find.descendant(
+                of: find.byType(AgentStepDisclosure),
+                matching: find.byType(TweenAnimationBuilder<double>),
+              ),
+            )
+            .duration,
+        Duration.zero,
+      );
+      expect(
+        tester
+            .widget<AnimatedRotation>(
+              find.descendant(
+                of: find.byType(AgentStepDisclosure),
+                matching: find.byType(AnimatedRotation),
+              ),
+            )
+            .duration,
+        Duration.zero,
+      );
+      expect(
+        tester
+            .widget<AnimatedOpacity>(
+              find.descendant(
+                of: find.byType(AgentAssistantReply),
+                matching: find.byType(AnimatedOpacity),
+              ),
+            )
+            .duration,
+        Duration.zero,
+      );
+      expect(
+        tester
+            .widget<AnimatedContainer>(
+              find.descendant(
+                of: find.byType(AgentComposer),
+                matching: find.byType(AnimatedContainer),
+              ),
+            )
+            .duration,
+        Duration.zero,
+      );
+
+      // Focus disclosure header and toggle via Space -> Enter.
+      final headerText = find.text('已思考 2 秒');
+      expect(find.text('推理详情内容'), findsNothing);
+      Focus.of(tester.element(headerText)).requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pump();
+      expect(
+        find.ancestor(
+          of: headerText,
+          matching: find.byWidgetPredicate(
+            (w) => w is Container && w.foregroundDecoration != null,
+          ),
+        ),
+        findsOneWidget,
+      );
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pumpAndSettle();
+      expect(find.text('推理详情内容'), findsOneWidget);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(find.text('推理详情内容'), findsNothing);
+
+      // Normal motion restores FoxyTheme motion tokens.
+      await tester.pumpWidget(buildWidgets(disableAnimations: false));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<TweenAnimationBuilder<double>>(
+              find.descendant(
+                of: find.byType(AgentStepDisclosure),
+                matching: find.byType(TweenAnimationBuilder<double>),
+              ),
+            )
+            .duration,
+        FoxyTheme.motionNormal,
+      );
+      expect(
+        tester
+            .widget<AnimatedRotation>(
+              find.descendant(
+                of: find.byType(AgentStepDisclosure),
+                matching: find.byType(AnimatedRotation),
+              ),
+            )
+            .duration,
+        FoxyTheme.motionNormal,
+      );
+      expect(
+        tester
+            .widget<AnimatedOpacity>(
+              find.descendant(
+                of: find.byType(AgentAssistantReply),
+                matching: find.byType(AnimatedOpacity),
+              ),
+            )
+            .duration,
+        FoxyTheme.motionFast,
+      );
+      expect(
+        tester
+            .widget<AnimatedContainer>(
+              find.descendant(
+                of: find.byType(AgentComposer),
+                matching: find.byType(AnimatedContainer),
+              ),
+            )
+            .duration,
+        FoxyTheme.motionFast,
+      );
+
+      // AgentStepShimmer handles absent MediaQuery and reduced motion cleanly.
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: AgentStepShimmer(
+            colors: FoxyTheme.colorsFor(FoxyThemePreset.foxy, Brightness.light),
+            child: const Text('思考中'),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
 
 class _DeferredSessionListStore extends AgentSessionStore {
