@@ -320,7 +320,7 @@ class CreatureTemplateView extends StatelessWidget {
       ),
     );
     final rangeAttackTimeInput = FoxyFormItem(
-      label: '远程攻击间隔',
+      label: '远程间隔(ms)',
       child: FoxyNumberInput<int>(
         controller: viewModel.rangeAttackTimeController,
         placeholder: 'RangeAttackTime',

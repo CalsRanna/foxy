@@ -172,7 +172,9 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
       ),
       menu: RouterMenu.fishingLootTemplate,
       onPopped: () {
-        if (mounted && widget.areaId > 0) viewModel.search();
+        if (mounted && widget.areaId > 0) {
+          viewModel.paginate(viewModel.page.value);
+        }
       },
     );
   }

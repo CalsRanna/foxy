@@ -86,7 +86,7 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
             ),
             Expanded(
               child: FoxyFormItem(
-                label: '权重几率',
+                label: '权重几率(%)',
                 child: FoxyNumberInput<double>(
                   controller: viewModel.chanceController,
                   placeholder: 'chance',

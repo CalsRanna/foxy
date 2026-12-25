@@ -94,7 +94,7 @@ class ItemEntityPickerDelegates {
   late final _currencyCategory =
       FoxyEntityPickerDelegate<BriefCurrencyCategoryEntity>(
         title: '货币分类',
-        errorLabel: '搜索 CurrencyCategory.dbc 货币分类失败',
+        errorLabel: '搜索货币分类失败',
         filters: const [
           FoxyEntityPickerFilter.integer('分类 ID'),
           FoxyEntityPickerFilter('分类名称'),
@@ -230,7 +230,7 @@ class ItemEntityPickerDelegates {
   late final _handEquippableDbcItem =
       FoxyEntityPickerDelegate<BriefDbcItemEntity>(
         title: '可持握物品',
-        errorLabel: '搜索 Item.dbc 物品失败',
+        errorLabel: '搜索可持握物品失败',
         filters: const [
           FoxyEntityPickerFilter.integer('物品 ID'),
           FoxyEntityPickerFilter('物品名称'),
@@ -503,7 +503,8 @@ class ItemEntityPickerDelegates {
           ),
           FoxyEntityPickerColumn(
             header: '名称',
-            text: (BriefItemRandomSuffixEntity t) => t.nameLangZhCN,
+            text: (BriefItemRandomSuffixEntity t) =>
+                t.nameLangZhCN.isNotEmpty ? t.nameLangZhCN : t.internalName,
           ),
           FoxyEntityPickerColumn(
             header: '内部名称',
@@ -601,7 +602,7 @@ class ItemEntityPickerDelegates {
 
   late final _itemVisuals = FoxyEntityPickerDelegate<BriefItemVisualsEntity>(
     title: '物品视觉',
-    errorLabel: '搜索 ItemVisuals.dbc 失败',
+    errorLabel: '搜索物品视觉失败',
     filters: const [FoxyEntityPickerFilter.integer('ID')],
     columns: [
       FoxyEntityPickerColumn(

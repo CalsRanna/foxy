@@ -71,6 +71,15 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
           children: [
             Expanded(
               child: FoxyFormItem(
+                label: '编号',
+                child: FoxyNumberInput<int>(
+                  controller: viewModel.idController,
+                  placeholder: 'ID',
+                ),
+              ),
+            ),
+            Expanded(
+              child: FoxyFormItem(
                 label: '技能线',
                 child: FoxyNumberInput<int>(
                   controller: viewModel.skillLineController,
@@ -88,6 +97,11 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
                 ),
               ),
             ),
+          ],
+        ),
+        Row(
+          spacing: FoxyTheme.spacingSm,
+          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '获得方式',
@@ -99,11 +113,6 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
                 ),
               ),
             ),
-          ],
-        ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '最低技能等级',
@@ -113,6 +122,21 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
                 ),
               ),
             ),
+            Expanded(
+              child: FoxyFormItem(
+                label: '取代法术',
+                child: FoxyEntityPicker(
+                  delegate: SpellEntityPickerDelegates.spell,
+                  controller: viewModel.supercededBySpellController,
+                  placeholder: 'SupercededBySpell',
+                ),
+              ),
+            ),
+          ],
+        ),
+        Row(
+          spacing: FoxyTheme.spacingSm,
+          children: [
             Expanded(
               child: FoxyFormItem(
                 label: '种族掩码',
@@ -135,6 +159,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
                 ),
               ),
             ),
+            const Expanded(child: SizedBox()),
           ],
         ),
         Row(
@@ -162,16 +187,7 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
                 ),
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '取代法术',
-                child: FoxyEntityPicker(
-                  delegate: SpellEntityPickerDelegates.spell,
-                  controller: viewModel.supercededBySpellController,
-                  placeholder: 'SupercededBySpell',
-                ),
-              ),
-            ),
+            const Expanded(child: SizedBox()),
           ],
         ),
         FoxyDialog.sectionTitle(context, '等级上限与点数'),

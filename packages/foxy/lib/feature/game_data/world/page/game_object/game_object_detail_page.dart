@@ -37,10 +37,13 @@ class _GameObjectDetailPageState extends State<GameObjectDetailPage>
     return SignalBuilder(
       builder: (_) {
         final key = viewModel.persistedKey.value;
+        final templateId = viewModel.entity.value?.id;
         return FoxyDetailPageLayout(
           title: RouterMenu.gameObject.detailLabel,
           recordKey: key == null ? null : '#$key',
-          recordName: key == null ? null : '模板 #${viewModel.entity.value?.id}',
+          recordName: key == null || templateId == null
+              ? null
+              : '模板 #$templateId',
           isNew: key == null,
           child: FoxyTab(
             tabs: tabs,

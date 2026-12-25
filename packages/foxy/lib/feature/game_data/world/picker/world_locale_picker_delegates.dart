@@ -130,7 +130,7 @@ class WorldLocalePickerDelegates {
 
   late final _gameObjectCaption = DatabaseLocaleEditorDelegate(
     fields: ['locale', 'castBarCaption'],
-    fieldLabels: ['语言', '使用说明'],
+    fieldLabels: ['语言', '读条显示文本'],
     onLoad: (entry) => _loadGameObjectTemplateLocaleRows(
       entry,
       (locale) => {

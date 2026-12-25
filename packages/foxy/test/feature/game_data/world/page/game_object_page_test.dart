@@ -160,6 +160,26 @@ void main() {
       expect((result!.route as GameObjectDetailRoute).args!.gameObjectKey, 80);
     }
   });
+
+  testWidgets('detail page never renders #null while entity is absent', (
+    tester,
+  ) async {
+    late GameObjectDetailViewModel capturedVm;
+    GetIt.instance.unregister<GameObjectDetailViewModel>();
+    GetIt.instance.registerFactory(() {
+      capturedVm = GameObjectDetailViewModel();
+      return capturedVm;
+    });
+
+    await _pump(tester, const GameObjectDetailPage(gameObjectKey: 80));
+    expect(find.text('模板 #42'), findsOneWidget);
+    expect(find.textContaining('#null'), findsNothing);
+
+    capturedVm.entity.value = null;
+    await tester.pump();
+    expect(find.textContaining('#null'), findsNothing);
+    expect(find.text('模板 #42'), findsNothing);
+  });
 }
 
 Finder _number<T extends num>(String column) => find.byWidgetPredicate(

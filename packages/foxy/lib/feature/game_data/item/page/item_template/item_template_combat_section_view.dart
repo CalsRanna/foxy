@@ -786,7 +786,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
           ),
           Expanded(
             child: FoxyFormItem(
-              label: '类别冷却',
+              label: '类别冷却(ms)',
               child: FoxyNumberInput<int>(
                 placeholder: 'spellcategorycooldown_$number',
                 controller: categoryCooldownController,
