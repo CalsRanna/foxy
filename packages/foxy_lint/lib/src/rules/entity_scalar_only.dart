@@ -6,12 +6,11 @@ import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 
-/// Entity fields must be scalar types (int/double/String/bool); collection
-/// types must be split into explicit per-column fields.
+/// Entity instance fields represent individual columns, even when inferred.
 class EntityScalarOnly extends AnalysisRule {
   static const LintCode code = LintCode(
     'entity_scalar_only',
-    'Entity fields must be scalar types (int/double/String/bool); got {0}.',
+    'Entity instance fields cannot store collections. Found {0}.',
     correctionMessage: 'Split the collection into explicit per-column fields.',
     severity: DiagnosticSeverity.WARNING,
   );
@@ -19,9 +18,7 @@ class EntityScalarOnly extends AnalysisRule {
   EntityScalarOnly()
     : super(
         name: 'entity_scalar_only',
-        description:
-            'Entity fields must be scalar types; collection types are '
-            'not allowed.',
+        description: 'Disallows collection-valued Entity instance fields.',
       );
 
   @override
@@ -45,23 +42,18 @@ class _Visitor extends SimpleAstVisitor<void> {
 
   @override
   void visitFieldDeclaration(FieldDeclaration node) {
-    if (!isEntityFile(context.definingUnit.file.path)) return;
-    // Members sit inside a BlockClassBody in the analyzer 10.x AST; older
-    // analyzers expose the class directly as the field's parent, so both
-    // shapes are tolerated.
-    final parent = node.parent;
-    ClassDeclaration? enclosingClass;
-    if (parent is ClassDeclaration) {
-      enclosingClass = parent;
-    } else if (parent is BlockClassBody && parent.parent is ClassDeclaration) {
-      enclosingClass = parent.parent as ClassDeclaration;
+    if (node.isStatic || !isEntityFile(currentFilePath(context))) return;
+    final owner = node.thisOrAncestorOfType<ClassDeclaration>();
+    if (owner == null || !owner.namePart.typeName.lexeme.endsWith('Entity')) {
+      return;
     }
-    if (enclosingClass == null) return;
-    if (!enclosingClass.namePart.typeName.lexeme.endsWith('Entity')) return;
-    final type = node.fields.type;
-    if (type is! NamedType) return;
-    if (!const {'List', 'Map', 'Set'}.contains(type.name.lexeme)) return;
-
-    rule.reportAtNode(node, arguments: [type.name.lexeme]);
+    for (final variable in node.fields.variables) {
+      final type = variable.declaredFragment?.element.type;
+      if (type == null) continue;
+      if (type.isDartCoreList || type.isDartCoreMap || type.isDartCoreSet) {
+        rule.reportAtNode(node, arguments: [type.getDisplayString()]);
+        return;
+      }
+    }
   }
 }

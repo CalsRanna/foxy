@@ -56,7 +56,6 @@ plugins:
       no_bare_shad_dialog: true
       no_bare_shad_sonner: true
       no_chinese_throw: true
-      no_collection_loops: true
       no_disallowed_button: true
       no_disallowed_state_management: true
       no_flex_in_view: true

@@ -43,13 +43,6 @@ final _packagePattern = RegExp(
   r'/(?:packages/)?(foxy(?:_[a-z_]+)?)/(?:lib|test)/',
 );
 
-String? collectionLoopScope(String path) {
-  if (isEntityFile(path)) return 'Entity';
-  if (isViewModelFile(path)) return 'ViewModel';
-  if (isViewFile(path)) return 'View';
-  return null;
-}
-
 /// Returns the path of the compilation unit currently being analyzed,
 /// preferring [RuleContext.currentUnit] so part files (like `*.g.dart`) report
 /// their own file path instead of the defining library's path.

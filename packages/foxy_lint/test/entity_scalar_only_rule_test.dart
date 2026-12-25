@@ -44,6 +44,36 @@ class Helper {
 ''');
   }
 
+  void test_inferredCollectionFields_report() async {
+    await assertDiagnostics(
+      r'''
+class SampleEntity {
+  final ids = List.generate(3, (i) => i);
+  final labels = {1: 'one'};
+  final tags = {1, 2};
+}
+''',
+      [lint(23, 39), lint(65, 26), lint(94, 20)],
+    );
+  }
+
+  void test_localCollectionsAndStaticLookup_doNotReport() async {
+    await assertNoDiagnostics(r'''
+class SampleEntity {
+  static const Map<int, int> weights = {0: 2};
+
+  int sum(int count) {
+    final ids = List.generate(count, (i) => i);
+    var total = 0;
+    for (final id in ids) {
+      total += weights[id] ?? 0;
+    }
+    return total;
+  }
+}
+''');
+  }
+
   void test_scalarField_inEntity_doesNotReport() async {
     await assertNoDiagnostics(r'''
 class SampleEntity {

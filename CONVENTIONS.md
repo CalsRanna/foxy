@@ -53,12 +53,12 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 - 规则同时由自身测试（`packages/foxy_lint/test/`，官方 `analyzer_testing` 框架）端到端保证。
 - 启用与否在**工作区根** `analysis_options.yaml` 的 `plugins.foxy_lint.diagnostics` 中显式声明，并由全部 8 个成员包通过 `include:` 继承（路径相对根文件解析，见 dart-lang/sdk#61477）。极少数合法例外在目标代码行就地使用 `// ignore: foxy_lint/<rule>` 并附英文原因说明。
 
-已启用的 64 条原子规则：
+当前启用的规则如下。
 
 | 规则 | 含义 |
 | --- | --- |
 | `annotation_file_mismatch` | `@Foxy*` 注解类必须位于对应生成器扫描的文件后缀中 |
-| `avoid_top_level_declarations` | 应用与数据/UI 包 `lib/` 禁止顶层变量与函数（`main` 和 `run*Worker` 除外；工具包与 `foxy_agent` 豁免） |
+| `avoid_top_level_declarations` | 应用与数据/UI 包的 `lib/` 允许顶层私有辅助函数、私有 `const` 和入口函数 `main`、`run*Worker`。其余顶层变量和函数放入所属类。工具包与 `foxy_agent` 豁免 |
 | `class_file_name_match` | 命名空间类名与所在文件名 PascalCase 保持一致 |
 | `detail_form_layout` | 独立详情表单每行固定 4 个等宽 `Expanded`，每个字段只占一列，空列用 `const Expanded(child: SizedBox())` 补齐 |
 | `detail_form_standard_copy` | 含 `FoxyDetailFormScope` 的详情表单视图禁止旧式 `...已保存` toast 与 `基础信息` 分节标题 |
@@ -67,7 +67,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `dialog_filter_bar_use_filter_input` | `FoxyDialog.filterBar` 的 `fields` 与自定义选择器弹窗必须统一使用 `FoxyDialog.filterInput` |
 | `english_comments` | Dart 代码注释（`//`、`///`、`/* ... */`）必须英文 |
 | `english_test_descriptions` | 测试与分组描述（`test`/`testWidgets`/`testGoldens`/`group`）必须英文 |
-| `entity_scalar_only` | Entity 只含标量字段（无 `List`/`Map`/`Set`） |
+| `entity_scalar_only` | Entity 的实例字段按列声明，显式或推断类型均不得为 `List`、`Map` 或 `Set`。静态查找表和局部计算可用集合 |
 | `foxy_filter_type_match` | `@FoxyFilter` 的构造器必须与目标列的 Dart 类型一致（`text`→`String`、`integer`→`int`、`decimal`→`double`、`boolean`→`bool`） |
 | `foxy_form_dialog_layout` | `FoxyFormDialog` 表单行固定 3 个等宽 `Expanded`，每格用 `FoxyFormItem` 将标签和输入框同行排列，不跨列。提前换行时用 `const Expanded(child: SizedBox())` 补齐空列。独立详情页不受此限制 |
 | `foxy_form_dialog_use_save_actions` | 含 `FoxyFormDialog` 的页面禁止手写取消弹窗与 `viewModel.persist()`，统一走 `FoxyFormDialog.saveActions` |
@@ -81,7 +81,6 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `no_bare_shad_dialog` | 业务代码禁止直接实例化裸 `ShadDialog`（统一使用 `FoxyDialog` / `FoxyFormDialog`） |
 | `no_bare_shad_sonner` | 业务代码禁止直接调用 `ShadSonner.of`（统一使用 `DialogUtil.instance.success`） |
 | `no_chinese_throw` | 异常消息必须英文 |
-| `no_collection_loops` | 禁止手写 `List.generate` / `for-in` 集合循环，改用 `map/where/...` |
 | `no_disallowed_button` | UI 源码禁止使用 Material/Cupertino 按钮、裸 `ShadIconButton` 及 `ShadButton.secondary`/`link` |
 | `no_disallowed_state_management` | 禁止导入 Provider / Riverpod / Bloc 状态管理包 |
 | `no_flex_in_view` | View 文件禁止 `flex:` 具名参数，等间距用 `Expanded` |

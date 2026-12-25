@@ -159,9 +159,6 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
   /// Unknown stat IDs are shown as numbers.
   static String formatStats(List<int> statIds, List<int> bonuses) {
     final result = StringBuffer();
-    // Runtime-value aggregation over the row's stat slots, not a field
-    // expansion.
-    // ignore: foxy_lint/no_collection_loops
     for (final (statId, bonus) in statEntries(statIds, bonuses)) {
       final name = ScalingStatDistributionConstants
           .scalingStatDistributionStatOptions[statId];
