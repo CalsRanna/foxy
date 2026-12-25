@@ -1,4 +1,5 @@
 import 'package:foxy/feature/game_data/reference/entity/map_info_entity.dart';
+import 'package:foxy/feature/game_data/reference/repository/dbc_brief_text.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:laconic/laconic.dart';
@@ -50,7 +51,7 @@ class MapInfoRepository
     var builder = laconic.table(_table);
     builder = builder.select([
       'ID',
-      'MapName_lang_zhCN',
+      DbcLocaleFields.mapMapName.briefTextSql,
       'InstanceType',
       'PVP',
     ]);
@@ -75,8 +76,8 @@ class MapInfoRepository
       builder = builder.where('ID', filter.id);
     }
     if (filter.name.isNotEmpty) {
-      builder = builder.where(
-        'MapName_lang_zhCN',
+      builder = builder.whereAny(
+        DbcLocaleFields.mapMapName.searchColumns,
         '%${ParseUtil.escapeLike(filter.name)}%',
         comparator: 'like',
       );
