@@ -56,13 +56,21 @@ void main() {
     GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
 
     final emptyState = find.text('配置 AI 模型');
+    final unconfiguredComposerHint = find.text('尚未配置模型服务商');
+    final configureButton = find.widgetWithText(ShadButton, '前往设置');
     final message = find.text('历史消息');
     await tester.pumpWidget(const ShadApp(home: Scaffold(body: AgentPage())));
     expect(emptyState, findsNothing);
+    expect(unconfiguredComposerHint, findsNothing);
+    expect(configureButton, findsNothing);
+    expect(find.byType(FoxyLoadingIndicator), findsNWidgets(2));
+    expect(tester.widget<TextField>(find.byType(TextField)).enabled, isFalse);
 
     await tester.pump();
     expect(find.text('已有会话'), findsOneWidget);
     expect(emptyState, findsNothing);
+    expect(unconfiguredComposerHint, findsNothing);
+    expect(configureButton, findsNothing);
 
     final session = AgentChatSession(id: 'existing', title: '已有会话');
     session.messages.add(
@@ -77,7 +85,147 @@ void main() {
     await tester.tap(find.text('新建会话'));
     await tester.pumpAndSettle();
     expect(emptyState, findsOneWidget);
+    expect(unconfiguredComposerHint, findsOneWidget);
+    expect(configureButton, findsOneWidget);
   });
+
+  testWidgets(
+    'Initial loading transitions to a configured state without flashing unconfigured copy',
+    (tester) async {
+      final configCompleter = Completer<Map<String, dynamic>>();
+      final sessionsCompleter = Completer<List<AgentChatSessionMeta>>();
+      final config = _PendingAgentConfig(configCompleter.future);
+      final store = _DeferredSessionListStore(sessionsCompleter.future);
+      final viewModel = AgentViewModel(
+        providerState: AgentProviderStateViewModel(
+          useCase: AgentProviderConfigUseCase(config),
+        ),
+        dataSource: AgentReadOnlyDataSource(config),
+        sessionStore: store,
+      );
+      GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
+
+      await tester.pumpWidget(const ShadApp(home: Scaffold(body: AgentPage())));
+      expect(find.byType(FoxyLoadingIndicator), findsNWidgets(2));
+      expect(find.text('配置 AI 模型'), findsNothing);
+      expect(find.text('尚未配置模型服务商'), findsNothing);
+      expect(find.widgetWithText(ShadButton, '前往设置'), findsNothing);
+      expect(tester.widget<TextField>(find.byType(TextField)).enabled, isFalse);
+
+      configCompleter.complete({
+        'agent_base_url': 'https://example.test/v1',
+        'agent_model': 'demo-model',
+        'agent_api_key': '',
+      });
+      sessionsCompleter.complete(const []);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(FoxyLoadingIndicator), findsNothing);
+      expect(find.text('冒险者，你想了解些什么？'), findsOneWidget);
+      expect(find.text('demo-model'), findsOneWidget);
+      expect(find.text('配置 AI 模型'), findsNothing);
+      expect(find.widgetWithText(ShadButton, '前往设置'), findsNothing);
+      final input = find.byType(TextField);
+      expect(tester.widget<TextField>(input).enabled, isTrue);
+      await tester.enterText(input, '测试输入');
+      expect(viewModel.draftController.collect(), '测试输入');
+    },
+  );
+
+  testWidgets(
+    'Unconfigured state disables typing and routes Configure to settings',
+    (tester) async {
+      final routerFacade = RouterFacade();
+      GetIt.instance.registerSingleton<RouterFacade>(routerFacade);
+      final viewModel = _TestAgentViewModel(ConfigUtil(), configured: false);
+      GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
+
+      await tester.pumpWidget(const ShadApp(home: Scaffold(body: AgentPage())));
+      await tester.pumpAndSettle();
+
+      expect(find.text('配置 AI 模型'), findsOneWidget);
+      expect(find.text('尚未配置模型服务商'), findsOneWidget);
+      final input = find.byType(TextField);
+      expect(tester.widget<TextField>(input).enabled, isFalse);
+
+      await tester.tap(input, warnIfMissed: false);
+      await tester.enterText(input, '未配置时不能输入');
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pumpAndSettle();
+      expect(viewModel.draftController.collect(), isEmpty);
+
+      await tester.tap(find.widgetWithText(ShadButton, '前往设置'));
+      await tester.pumpAndSettle();
+      expect(routerFacade.activeMenu, RouterMenu.setting);
+      expect(
+        routerFacade.path.value.last.route,
+        SettingRoute(initialSection: SettingSection.preferences),
+      );
+    },
+  );
+
+  testWidgets(
+    'External markdown links show an error when launchUrl returns false or throws',
+    (tester) async {
+      const channel = MethodChannel('plugins.flutter.io/url_launcher');
+      final messenger = tester.binding.defaultBinaryMessenger;
+      Object? outcome = false;
+      final launchedUrls = <String>[];
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'launch') {
+          final args = call.arguments as Map<Object?, Object?>;
+          launchedUrls.add(args['url'] as String);
+          if (outcome is Exception) throw outcome;
+          return outcome;
+        }
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+      final viewModel = _TestAgentViewModel(ConfigUtil());
+      viewModel.messages.value = [
+        AgentChatMessage(
+          role: AgentChatRole.assistant,
+          text: '[官方文档](https://example.test/docs)',
+        ),
+      ];
+      GetIt.instance.registerSingleton<AgentViewModel>(viewModel);
+
+      await tester.pumpWidget(
+        ShadApp(
+          theme: FoxyTheme.light(),
+          materialThemeBuilder: FoxyTheme.materialTheme,
+          navigatorKey: FoxyRouter.router.navigatorKey,
+          home: const Scaffold(body: AgentPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Returning false from launchUrl must report a visible error.
+      await tester.tap(find.text('官方文档', findRichText: true));
+      await tester.pumpAndSettle();
+      expect(launchedUrls, ['https://example.test/docs']);
+      expect(find.text('无法打开链接：https://example.test/docs'), findsOneWidget);
+      await tester.tap(find.widgetWithText(ShadButton, '确定'));
+      await tester.pumpAndSettle();
+
+      // Throwing from launchUrl must also report a visible error.
+      outcome = PlatformException(code: 'launch_failed');
+      await tester.tap(find.text('官方文档', findRichText: true));
+      await tester.pumpAndSettle();
+      expect(find.text('无法打开链接：https://example.test/docs'), findsOneWidget);
+      await tester.tap(find.widgetWithText(ShadButton, '确定'));
+      await tester.pumpAndSettle();
+
+      // Succeeding shows no error dialog.
+      outcome = true;
+      await tester.tap(find.text('官方文档', findRichText: true));
+      await tester.pumpAndSettle();
+      expect(find.text('无法打开链接：https://example.test/docs'), findsNothing);
+    },
+  );
 
   testWidgets('A failed conversation turn appears in the transcript', (
     tester,
@@ -180,7 +328,7 @@ void main() {
   testWidgets(
     'The new-conversation entry shows its shortcut and focuses the draft',
     (tester) async {
-      final viewModel = _TestAgentViewModel(ConfigUtil());
+      final viewModel = _TestAgentViewModel(ConfigUtil(), configured: true);
       viewModel.activeSessionId.value = 'existing';
       viewModel.sessions.value = [
         AgentChatSessionMeta(
@@ -1116,6 +1264,24 @@ void main() {
   });
 }
 
+class _DeferredSessionListStore extends AgentSessionStore {
+  final Future<List<AgentChatSessionMeta>> _sessions;
+
+  _DeferredSessionListStore(this._sessions);
+
+  @override
+  Future<List<AgentChatSessionMeta>> list() => _sessions;
+}
+
+class _PendingAgentConfig extends ConfigUtil {
+  final Future<Map<String, dynamic>> _config;
+
+  _PendingAgentConfig(this._config);
+
+  @override
+  Future<Map<String, dynamic>> load() => _config;
+}
+
 class _PendingAgentSessionStore extends AgentSessionStore {
   final loaded = Completer<AgentChatSession?>();
 
@@ -1141,7 +1307,7 @@ class _TestAgentViewModel extends AgentViewModel {
   );
   final deletedIds = <String>[];
 
-  _TestAgentViewModel(ConfigUtil configUtil)
+  _TestAgentViewModel(ConfigUtil configUtil, {bool configured = false})
     : super(
         providerState: AgentProviderStateViewModel(
           useCase: AgentProviderConfigUseCase(configUtil),
@@ -1153,6 +1319,13 @@ class _TestAgentViewModel extends AgentViewModel {
         ),
         sessionStore: AgentSessionStore(),
       ) {
+    if (configured) {
+      provider.value = const AgentProviderConfig(
+        baseUrl: 'https://example.test/v1',
+        apiKey: '',
+        model: 'test-model',
+      );
+    }
     ready.value = true;
   }
 

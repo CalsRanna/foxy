@@ -672,10 +672,16 @@ releases:
       await tester.ensureVisible(dbcImportButton());
       await tester.pumpAndSettle();
 
-      // Cancelling must not start the import.
+      // Cancelling must not start the import, and the confirm action uses
+      // destructive semantics because importing overwrites DBC tables.
       await tester.tap(dbcImportButton());
       await tester.pumpAndSettle();
-      expect(find.widgetWithText(ShadButton, '开始导入'), findsOneWidget);
+      final confirmImport = find.widgetWithText(ShadButton, '开始导入');
+      expect(confirmImport, findsOneWidget);
+      expect(
+        buttonOf(tester, confirmImport).variant,
+        ShadButtonVariant.destructive,
+      );
       await tester.tap(find.widgetWithText(ShadButton, '取消'));
       await tester.pumpAndSettle();
       expect(importVm.status.value, WorkflowStatus.idle);

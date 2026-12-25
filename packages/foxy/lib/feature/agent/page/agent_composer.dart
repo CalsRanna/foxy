@@ -39,11 +39,9 @@ class AgentComposer extends StatefulWidget {
 class _AgentComposerState extends State<AgentComposer> {
   var _hovered = false;
 
-  bool get _canSend =>
-      widget.configured &&
-      widget.ready &&
-      !widget.running &&
-      widget.controller.text.trim().isNotEmpty;
+  bool get _canEdit => widget.ready && widget.configured && !widget.running;
+
+  bool get _canSend => _canEdit && widget.controller.text.trim().isNotEmpty;
 
   @override
   Widget build(BuildContext context) {
@@ -56,14 +54,16 @@ class _AgentComposerState extends State<AgentComposer> {
       color: colors.foreground,
     );
     final recordContext = widget.recordContext;
-    final hintText = widget.running
+    final hintText = !widget.ready
+        ? '正在加载模型配置…'
+        : widget.running
         ? '正在生成回复，完成后可继续提问'
         : !widget.configured
         ? '先在设置中配置 AI 模型，即可向博学者提问'
         : recordContext != null
         ? '围绕「${recordContext.displayLabel}」补充你的问题'
         : '向博学者提问，如查询生物、物品、法术、任务或 Foxy 用法';
-    final hintColor = widget.running
+    final hintColor = !widget.ready || widget.running
         ? colors.mutedForeground.withValues(alpha: FoxyTheme.alphaMuted)
         : colors.mutedForeground;
     final input = Focus(
@@ -72,6 +72,7 @@ class _AgentComposerState extends State<AgentComposer> {
       child: TextField(
         controller: widget.controller,
         focusNode: widget.focusNode,
+        enabled: widget.ready && widget.configured,
         readOnly: widget.running,
         minLines: 2,
         maxLines: 7,
@@ -92,15 +93,15 @@ class _AgentComposerState extends State<AgentComposer> {
         listenable: Listenable.merge([widget.focusNode, widget.controller]),
         child: input,
         builder: (context, child) {
-          final focused = widget.focusNode.hasFocus;
+          final focused = _canEdit && widget.focusNode.hasFocus;
           final borderColor = focused
               ? colors.primary.withValues(alpha: FoxyTheme.alphaStrong)
-              : _hovered
+              : _hovered && _canEdit
               ? colors.mutedForeground.withValues(alpha: FoxyTheme.alphaMuted)
               : colors.border;
           return GestureDetector(
             behavior: HitTestBehavior.translucent,
-            onTap: widget.running ? null : widget.focusNode.requestFocus,
+            onTap: _canEdit ? widget.focusNode.requestFocus : null,
             child: AnimatedContainer(
               duration: FoxyTheme.motionFast,
               curve: FoxyTheme.motionCurve,
@@ -178,7 +179,7 @@ class _AgentComposerState extends State<AgentComposer> {
   }
 
   Widget _buildActionButton(FoxyColorScheme colors) {
-    if (!widget.configured && !widget.running) {
+    if (widget.ready && !widget.configured && !widget.running) {
       return ShadButton.outline(
         size: ShadButtonSize.sm,
         onPressed: widget.onConfigure,
@@ -205,8 +206,10 @@ class _AgentComposerState extends State<AgentComposer> {
   Widget _buildFooterMeta(FoxyThemeData theme) {
     final colors = theme.colors;
     final modelName = widget.modelName?.trim();
-    final hasModel = modelName != null && modelName.isNotEmpty;
-    final hint = !widget.configured && !widget.running
+    final hasModel = widget.ready && modelName != null && modelName.isNotEmpty;
+    final hint = !widget.ready
+        ? '正在加载模型配置'
+        : !widget.configured && !widget.running
         ? '尚未配置模型服务商'
         : widget.running
         ? '点击右侧按钮可随时停止'
@@ -315,7 +318,7 @@ class _AgentComposerState extends State<AgentComposer> {
   KeyEventResult _handleKey(KeyEvent event) {
     final key = event.logicalKey;
     final keyboard = HardwareKeyboard.instance;
-    if (widget.running ||
+    if (!_canEdit ||
         event is! KeyDownEvent ||
         (key != LogicalKeyboardKey.enter &&
             key != LogicalKeyboardKey.numpadEnter) ||

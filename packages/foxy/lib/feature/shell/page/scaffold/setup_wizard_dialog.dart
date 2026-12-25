@@ -99,6 +99,12 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
     final saving = _saving.value;
     if (step == 2) {
       return [
+        ShadButton.outline(
+          enabled: !saving,
+          onPressed: () => _step.value = 1,
+          child: const Text('上一步'),
+        ),
+        const Spacer(),
         ShadButton(
           enabled: !saving,
           onPressed: _enterApp,

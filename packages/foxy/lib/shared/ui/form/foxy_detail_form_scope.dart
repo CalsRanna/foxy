@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -62,6 +63,9 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
   void Function()? _unsubscribeSubmitting;
   bool _wasLoading = false;
   bool _wasSubmitting = false;
+  bool _hasContentBelow = false;
+  bool _pendingHasContentBelow = false;
+  bool _fadeUpdateScheduled = false;
 
   bool get _isVisible {
     if (ModalRoute.of(context)?.isCurrent != true) return false;
@@ -98,7 +102,52 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(child: body),
+              Expanded(
+                child: NotificationListener<ScrollNotification>(
+                  onNotification: _handleScrollNotification,
+                  child: NotificationListener<ScrollMetricsNotification>(
+                    onNotification: _handleScrollMetricsNotification,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        body,
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          height: FoxyTheme.spacingLg,
+                          child: IgnorePointer(
+                            child: SignalBuilder(
+                              builder: (_) {
+                                if (widget.loading.value || !_hasContentBelow) {
+                                  return const SizedBox.shrink();
+                                }
+                                final background = FoxyTheme.colorsOf(context)
+                                    .background;
+                                return DecoratedBox(
+                                  key: const ValueKey(
+                                    'foxy-detail-form-bottom-fade',
+                                  ),
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [
+                                        background.withValues(alpha: 0),
+                                        background,
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
               actionBar,
             ],
           );
@@ -147,52 +196,74 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
     final colors = FoxyTheme.colorsOf(context);
     final dirtyAccent = colors.warningAccent;
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: FoxyTheme.spacingLg),
-      padding: const EdgeInsets.symmetric(
-        horizontal: FoxyTheme.spacingLg,
-        vertical: FoxyTheme.spacingMd,
+    return Padding(
+      padding: const EdgeInsets.only(
+        top: FoxyTheme.spacingMd,
+        bottom: FoxyTheme.spacingLg,
       ),
-      decoration: BoxDecoration(
-        color: colors.card,
-        borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
-        border: Border.all(color: colors.border),
-        boxShadow: FoxyTheme.cardShadow(colors, offset: const Offset(0, -1)),
-      ),
-      child: Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          SignalBuilder(
-            builder: (_) {
-              final loading = widget.loading.value;
-              final submitting = widget.submitting.value;
-              return ShadButton(
-                enabled: !loading && !submitting,
-                onPressed: () => unawaited(widget.onSave()),
-                child: Text(submitting ? '保存中' : '保存'),
-              );
-            },
-          ),
-          if (GetIt.instance.isRegistered<RouterFacade>())
+      child: Container(
+        key: const ValueKey('foxy-detail-form-action-bar'),
+        padding: const EdgeInsets.symmetric(
+          horizontal: FoxyTheme.spacingLg,
+          vertical: FoxyTheme.spacingMd,
+        ),
+        decoration: BoxDecoration(
+          color: colors.card,
+          borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+          border: Border.all(color: colors.border),
+          boxShadow: FoxyTheme.cardShadow(colors, offset: const Offset(0, -1)),
+        ),
+        child: Row(
+          spacing: FoxyTheme.spacingSm,
+          children: [
             SignalBuilder(
-              builder: (_) => ShadButton.ghost(
-                enabled: !widget.submitting.value,
-                onPressed: () => GetIt.instance.get<RouterFacade>().goBack(),
-                child: const Text('取消'),
-              ),
+              builder: (_) {
+                final loading = widget.loading.value;
+                final submitting = widget.submitting.value;
+                return ShadButton(
+                  enabled: !loading && !submitting,
+                  onPressed: () => unawaited(widget.onSave()),
+                  child: Text(submitting ? '保存中' : '保存'),
+                );
+              },
             ),
-          ...widget.extraActions,
-          const Spacer(),
-          ValueListenableBuilder<bool>(
-            valueListenable: widget.viewModel.dirtyListenable,
-            builder: (_, dirty, _) {
-              if (!dirty) return const SizedBox.shrink();
-              return FoxyBadge.tinted('未保存', color: dirtyAccent, dot: true);
-            },
-          ),
-        ],
+            if (GetIt.instance.isRegistered<RouterFacade>())
+              SignalBuilder(
+                builder: (_) => ShadButton.ghost(
+                  enabled: !widget.submitting.value,
+                  onPressed: () => GetIt.instance.get<RouterFacade>().goBack(),
+                  child: const Text('取消'),
+                ),
+              ),
+            ...widget.extraActions,
+            const Spacer(),
+            ValueListenableBuilder<bool>(
+              valueListenable: widget.viewModel.dirtyListenable,
+              builder: (_, dirty, _) {
+                if (!dirty) return const SizedBox.shrink();
+                return FoxyBadge.tinted('未保存', color: dirtyAccent, dot: true);
+              },
+            ),
+          ],
+        ),
       ),
     );
+  }
+
+  bool _handleScrollMetricsNotification(
+    ScrollMetricsNotification notification,
+  ) {
+    if (notification.depth == 0) {
+      _updateHasContentBelow(notification.metrics);
+    }
+    return false;
+  }
+
+  bool _handleScrollNotification(ScrollNotification notification) {
+    if (notification.depth == 0) {
+      _updateHasContentBelow(notification.metrics);
+    }
+    return false;
   }
 
   void _subscribeSignals() {
@@ -202,6 +273,10 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
       widget.viewModel.markClean();
     }
     _unsubscribeLoading = widget.loading.subscribe((isLoading) {
+      if (isLoading && _hasContentBelow) {
+        _pendingHasContentBelow = false;
+        if (mounted) setState(() => _hasContentBelow = false);
+      }
       if (_wasLoading && !isLoading && widget.errorMessage.peek() == null) {
         widget.viewModel.markClean();
       }
@@ -222,5 +297,24 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
     _unsubscribeLoading = null;
     _unsubscribeSubmitting?.call();
     _unsubscribeSubmitting = null;
+  }
+
+  void _updateHasContentBelow(ScrollMetrics metrics) {
+    if (metrics.axis != Axis.vertical) return;
+    final next = metrics.hasContentDimensions && metrics.extentAfter > 1;
+    _pendingHasContentBelow = next;
+    if (next == _hasContentBelow) return;
+    if (SchedulerBinding.instance.schedulerPhase ==
+        SchedulerPhase.persistentCallbacks) {
+      if (_fadeUpdateScheduled) return;
+      _fadeUpdateScheduled = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _fadeUpdateScheduled = false;
+        if (!mounted || _pendingHasContentBelow == _hasContentBelow) return;
+        setState(() => _hasContentBelow = _pendingHasContentBelow);
+      });
+      return;
+    }
+    setState(() => _hasContentBelow = next);
   }
 }

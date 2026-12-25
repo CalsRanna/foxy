@@ -229,21 +229,30 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
     final innerBar = Stack(
       children: [
         listView,
-        Positioned(
-          bottom: 0,
-          left: 0,
+        Positioned.fill(
           child: IgnorePointer(
-            child: AnimatedBuilder(
-              animation: _indicatorController,
-              builder: (context, _) {
-                final geometry = _indicatorSpan.at(_indicatorController.value);
-                return Transform.translate(
-                  // The indicator lives in the Stack (viewport) coordinate
-                  // space, so its offset subtracts the tab bar's scroll offset.
-                  offset: Offset(geometry.left - _scrollOffset, 0),
-                  child: _FoxyTabIndicator(width: geometry.width),
-                );
-              },
+            child: ClipRect(
+              key: const ValueKey('foxy-tab-indicator-clip'),
+              child: Align(
+                alignment: Alignment.bottomLeft,
+                child: AnimatedBuilder(
+                  animation: _indicatorController,
+                  builder: (context, _) {
+                    if (index < 0) return const SizedBox.shrink();
+                    final geometry = _indicatorSpan.at(
+                      _indicatorController.value,
+                    );
+                    if (geometry.width <= 0) return const SizedBox.shrink();
+                    return Transform.translate(
+                      // The indicator lives in the Stack (viewport) coordinate
+                      // space, so its offset subtracts the tab bar's scroll
+                      // offset.
+                      offset: Offset(geometry.left - _scrollOffset, 0),
+                      child: _FoxyTabIndicator(width: geometry.width),
+                    );
+                  },
+                ),
+              ),
             ),
           ),
         ),
@@ -330,8 +339,20 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
   @override
   void didUpdateWidget(covariant FoxyTab oldWidget) {
     super.didUpdateWidget(oldWidget);
+    final previousIndex = index;
     if (widget.tabs.length != oldWidget.tabs.length) {
       _resetTabState();
+    } else if (!_isValidEnabledIndex(index)) {
+      index = _findFirstEnabledIndex();
+      _syncIndicatorForFallback();
+    }
+    if (index != previousIndex && index >= 0) {
+      final nextIndex = index;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || index != nextIndex) return;
+        _ensureTabVisible(nextIndex);
+        widget.onTabChanged?.call(nextIndex);
+      });
     }
     _scheduleMeasureTabWidths();
   }
@@ -344,21 +365,9 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
   }
 
   void handleTap(int targetIndex) {
-    if (targetIndex == index) return;
+    if (!_isValidEnabledIndex(targetIndex) || targetIndex == index) return;
 
-    final targetContext = keys[targetIndex].currentContext;
-    if (targetContext != null) {
-      unawaited(
-        Scrollable.ensureVisible(
-          targetContext,
-          alignment: 0.5,
-          duration: FoxyTheme.motionNormal,
-          curve: FoxyTheme.motionCurve,
-        ).then((_) {
-          if (mounted) _scheduleMeasureTabWidths();
-        }),
-      );
-    }
+    _ensureTabVisible(targetIndex);
 
     final current = _indicatorSpan.at(_indicatorController.value);
     final targetLeft = _offsetFor(targetIndex);
@@ -409,6 +418,29 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
     );
   }
 
+  void _ensureTabVisible(int targetIndex) {
+    if (targetIndex < 0 || targetIndex >= keys.length) return;
+    final targetContext = keys[targetIndex].currentContext;
+    if (targetContext == null) return;
+    unawaited(
+      Scrollable.ensureVisible(
+        targetContext,
+        alignment: 0.5,
+        duration: FoxyTheme.motionNormal,
+        curve: FoxyTheme.motionCurve,
+      ).then((_) {
+        if (mounted) _scheduleMeasureTabWidths();
+      }),
+    );
+  }
+
+  int _findFirstEnabledIndex() {
+    for (var i = 0; i < widget.tabs.length; i++) {
+      if (!widget.disabledIndexes.contains(i)) return i;
+    }
+    return -1;
+  }
+
   void _handlePointerSignal(PointerSignalEvent event) {
     if (event is! PointerScrollEvent || !_scrollController.hasClients) return;
     final position = _scrollController.position;
@@ -443,11 +475,17 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
     }
   }
 
+  bool _isValidEnabledIndex(int candidate) {
+    return candidate >= 0 &&
+        candidate < widget.tabs.length &&
+        !widget.disabledIndexes.contains(candidate);
+  }
+
   double _offsetFor(int targetIndex) {
-    return switch (targetIndex) {
-      0 => 0,
-      _ => width.sublist(0, targetIndex).reduce((a, b) => a + b),
-    };
+    if (targetIndex <= 0 || width.isEmpty) return 0;
+    final end = targetIndex.clamp(0, width.length);
+    if (end == 0) return 0;
+    return width.sublist(0, end).reduce((a, b) => a + b);
   }
 
   void _resetTabState() {
@@ -461,8 +499,9 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
       toLeft: 0,
       toWidth: 0,
     );
-    if (index >= widget.tabs.length) {
-      index = widget.tabs.isEmpty ? 0 : widget.tabs.length - 1;
+    _indicatorController.value = 0;
+    if (!_isValidEnabledIndex(index)) {
+      index = _findFirstEnabledIndex();
     }
   }
 
@@ -487,18 +526,24 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
       if (_scrollController.hasClients &&
           _scrollController.position.hasContentDimensions) {
         final position = _scrollController.position;
-        final nextLeft = position.pixels > 1;
-        final nextRight = position.pixels < position.maxScrollExtent - 1;
-        if (_canScrollLeft != nextLeft || _canScrollRight != nextRight) {
+        final nextOffset = position.pixels;
+        final nextLeft = nextOffset > 1;
+        final nextRight = nextOffset < position.maxScrollExtent - 1;
+        if (_scrollOffset != nextOffset ||
+            _canScrollLeft != nextLeft ||
+            _canScrollRight != nextRight) {
+          _scrollOffset = nextOffset;
           _canScrollLeft = nextLeft;
           _canScrollRight = nextRight;
           changed = true;
         }
       }
       if (!_indicatorController.isAnimating) {
-        final currentLeft = _offsetFor(index);
-        final currentWidth = index < width.length ? width[index] : 0.0;
-        final nextReady = currentWidth > 0;
+        final currentLeft = index >= 0 ? _offsetFor(index) : 0.0;
+        final currentWidth = index >= 0 && index < width.length
+            ? width[index]
+            : 0.0;
+        final nextReady = index >= 0 && currentWidth > 0;
         if (_indicatorSpan.toLeft != currentLeft ||
             _indicatorSpan.toWidth != currentWidth ||
             _indicatorReady != nextReady) {
@@ -517,5 +562,30 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
         setState(() {});
       }
     });
+  }
+
+  void _syncIndicatorForFallback() {
+    _indicatorController.stop();
+    if (index < 0) {
+      _indicatorReady = false;
+      _indicatorSpan = const FoxyElasticSpan(
+        fromLeft: 0,
+        fromWidth: 0,
+        toLeft: 0,
+        toWidth: 0,
+      );
+      _indicatorController.value = 0;
+      return;
+    }
+    final targetLeft = _offsetFor(index);
+    final targetWidth = index < width.length ? width[index] : 0.0;
+    _indicatorSpan = FoxyElasticSpan(
+      fromLeft: targetLeft,
+      fromWidth: targetWidth,
+      toLeft: targetLeft,
+      toWidth: targetWidth,
+    );
+    _indicatorReady = targetWidth > 0;
+    _indicatorController.value = 0;
   }
 }

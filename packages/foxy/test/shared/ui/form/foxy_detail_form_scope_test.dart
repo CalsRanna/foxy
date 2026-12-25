@@ -480,6 +480,149 @@ void main() {
     expect(tester.widget<ShadButton>(saveFinder).enabled, isTrue);
     expect(tester.widget<ShadButton>(cancelFinder).enabled, isTrue);
   });
+
+  testWidgets(
+    'FoxyDetailFormScope separates scrolling content from floating action bar and keeps the last row interactive at bottom',
+    (tester) async {
+      final vm = _FakeDetailViewModel();
+      final lastFieldController = vm.registerController(
+        StringFieldController(),
+      );
+      lastFieldController.init('末行原值');
+      addTearDown(vm.dispose);
+
+      final scrollController = ScrollController();
+      addTearDown(scrollController.dispose);
+
+      await pumpScaffold(
+        tester,
+        FoxyDetailPageLayout(
+          title: '物品详情',
+          recordKey: '#647',
+          recordName: 'Destiny',
+          child: FoxyTab(
+            tabs: const [Text('基本信息')],
+            contents: [
+              FoxyDetailFormScope(
+                viewModel: vm,
+                loading: vm.loading,
+                submitting: vm.submitting,
+                errorMessage: vm.errorMessage,
+                onSave: () async {},
+                child: SingleChildScrollView(
+                  key: const ValueKey('detail-form-scroll'),
+                  controller: scrollController,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: FoxyTheme.spacingLg,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: FoxyTheme.spacingLg,
+                    children: [
+                      for (var i = 0; i < 6; i++)
+                        FoxyFormSection(
+                          title: '分组 $i',
+                          children: [
+                            SizedBox(height: 180, child: Text('区域内容 $i')),
+                          ],
+                        ),
+                      FoxyFormSection(
+                        title: '末尾分组',
+                        children: [
+                          FoxyFormItem(
+                            key: const ValueKey('last-form-row'),
+                            label: '末行字段',
+                            child: FoxyStringInput(
+                              key: const ValueKey('last-form-input'),
+                              controller: lastFieldController,
+                              placeholder: 'last_field',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+
+      final scrollViewportRect = tester.getRect(
+        find.byKey(const ValueKey('detail-form-scroll')),
+      );
+      final actionBarRect = tester.getRect(
+        find.byKey(const ValueKey('foxy-detail-form-action-bar')),
+      );
+      // Floating action bar sits strictly below the scroll viewport with a
+      // clear spacingMd gap rather than touching or overlapping form cards.
+      expect(
+        actionBarRect.top - scrollViewportRect.bottom,
+        FoxyTheme.spacingMd,
+      );
+      // Overflowing scroll viewport shows the bottom fade scrim mid-scroll.
+      expect(
+        find.byKey(const ValueKey('foxy-detail-form-bottom-fade')),
+        findsOneWidget,
+      );
+
+      // Scroll all the way to the bottom and verify the fade clears and the
+      // last form row is completely visible and editable above the action bar.
+      scrollController.jumpTo(scrollController.position.maxScrollExtent);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey('foxy-detail-form-bottom-fade')),
+        findsNothing,
+      );
+      final lastRowRect = tester.getRect(
+        find.byKey(const ValueKey('last-form-row')),
+      );
+      expect(lastRowRect.bottom, lessThanOrEqualTo(actionBarRect.top));
+
+      final lastInput = find.descendant(
+        of: find.byKey(const ValueKey('last-form-input')),
+        matching: find.byType(EditableText),
+      );
+      await tester.tap(lastInput);
+      await tester.enterText(lastInput, '末行已更新');
+      await tester.pump();
+      expect(lastFieldController.controller.text, '末行已更新');
+      expect(vm.hasUnsavedChanges, isTrue);
+    },
+  );
+
+  testWidgets(
+    'FoxyDetailFormScope omits the bottom fade scrim when form content does not overflow',
+    (tester) async {
+      final vm = _FakeDetailViewModel()..nameController.init('短表单');
+      addTearDown(vm.dispose);
+
+      await pumpScaffold(
+        tester,
+        FoxyDetailFormScope(
+          viewModel: vm,
+          loading: vm.loading,
+          submitting: vm.submitting,
+          errorMessage: vm.errorMessage,
+          onSave: () async {},
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingLg),
+            child: FoxyStringInput(
+              controller: vm.nameController,
+              placeholder: 'name',
+            ),
+          ),
+        ),
+      );
+
+      expect(
+        find.byKey(const ValueKey('foxy-detail-form-bottom-fade')),
+        findsNothing,
+      );
+    },
+  );
 }
 
 class _CombinedExportUseCase extends CombinedExportUseCase {
