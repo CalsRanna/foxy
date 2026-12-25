@@ -87,7 +87,10 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
                   alignment: AlignmentDirectional.centerStart,
                   child: AnimatedOpacity(
                     opacity: visible ? 1 : 0,
-                    duration: FoxyTheme.motionFast,
+                    duration: FoxyTheme.motionDuration(
+                      context,
+                      FoxyTheme.motionFast,
+                    ),
                     child: IgnorePointer(
                       ignoring: !visible,
                       child: Focus(
@@ -144,6 +147,8 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
 
 class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
   var _expanded = false;
+  var _hovered = false;
+  var _focused = false;
   ScrollController? _contentScrollController;
 
   _AgentStepStorageId get _storageIdentifier =>
@@ -152,8 +157,8 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
-    final header = _buildHeader(colors);
-    final body = _buildAnimatedBody();
+    final header = _buildHeader(context, colors);
+    final body = _buildAnimatedBody(context);
     final column = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -186,7 +191,7 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
         true;
   }
 
-  Widget _buildAnimatedBody() {
+  Widget _buildAnimatedBody(BuildContext context) {
     Widget content = Padding(
       padding: const EdgeInsets.only(
         top: FoxyTheme.spacingXs,
@@ -214,7 +219,7 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
 
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: _expanded ? 1 : 0, end: _expanded ? 1 : 0),
-      duration: FoxyTheme.motionNormal,
+      duration: FoxyTheme.motionDuration(context, FoxyTheme.motionNormal),
       curve: FoxyTheme.motionCurve,
       builder: (context, factor, child) => factor == 0
           ? const SizedBox.shrink()
@@ -229,29 +234,76 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
     );
   }
 
-  Widget _buildHeader(FoxyColorScheme colors) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: _toggle,
-        child: Row(
-          spacing: FoxyTheme.spacingXs,
-          children: [
-            Flexible(child: widget.title),
-            AnimatedRotation(
-              turns: _expanded ? 0.25 : 0,
-              duration: FoxyTheme.motionNormal,
-              curve: FoxyTheme.motionCurve,
-              child: Icon(
-                LucideIcons.chevronRight,
-                size: FoxyTheme.iconSizeSm,
-                color: colors.mutedForeground.withValues(
-                  alpha: FoxyTheme.alphaStrong,
-                ),
+  Widget _buildHeader(BuildContext context, FoxyColorScheme colors) {
+    return FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      onShowFocusHighlight: (focused) {
+        if (_focused != focused) setState(() => _focused = focused);
+      },
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            _toggle();
+            return null;
+          },
+        ),
+      },
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) {
+          if (!_hovered) setState(() => _hovered = true);
+        },
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: Semantics(
+          button: true,
+          expanded: _expanded,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: _toggle,
+            child: Container(
+              decoration: _hovered || _focused
+                  ? BoxDecoration(
+                      color: colors.accent.withValues(
+                        alpha: FoxyTheme.alphaSubtle,
+                      ),
+                      borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
+                    )
+                  : null,
+              foregroundDecoration: _focused
+                  ? BoxDecoration(
+                      borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
+                      border: Border.all(
+                        color: colors.ring.withValues(
+                          alpha: FoxyTheme.alphaStrong,
+                        ),
+                      ),
+                    )
+                  : null,
+              child: Row(
+                spacing: FoxyTheme.spacingXs,
+                children: [
+                  Flexible(child: widget.title),
+                  AnimatedRotation(
+                    turns: _expanded ? 0.25 : 0,
+                    duration: FoxyTheme.motionDuration(
+                      context,
+                      FoxyTheme.motionNormal,
+                    ),
+                    curve: FoxyTheme.motionCurve,
+                    child: Icon(
+                      LucideIcons.chevronRight,
+                      size: FoxyTheme.iconSizeSm,
+                      color: colors.mutedForeground.withValues(
+                        alpha: FoxyTheme.alphaStrong,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -276,7 +328,7 @@ class _AgentStepShimmerState extends State<AgentStepShimmer>
 
   @override
   Widget build(BuildContext context) {
-    if (MediaQuery.disableAnimationsOf(context)) return widget.child;
+    if (FoxyTheme.disableAnimationsOf(context)) return widget.child;
     final colors = widget.colors;
     return AnimatedBuilder(
       animation: _animation,
@@ -303,7 +355,7 @@ class _AgentStepShimmerState extends State<AgentStepShimmer>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (FoxyTheme.disableAnimationsOf(context)) {
       _animation.stop();
     } else if (!_animation.isAnimating) {
       unawaited(_animation.repeat());

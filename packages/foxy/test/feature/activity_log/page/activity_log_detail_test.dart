@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/activity_log/page/activity_log_detail.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/trend.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -347,6 +349,132 @@ void main() {
             .enabled,
         isTrue,
       );
+    },
+  );
+
+  testWidgets(
+    'Trend item supports keyboard focus, visible focus border, single Enter open, and reduced motion',
+    (tester) async {
+      final activity = ActivityLogEntity(
+        module: 'creature_template',
+        actionType: ActivityActionType.update,
+        entityName: '巡逻兵',
+        createdAt: DateTime(2026, 11, 23, 12, 34, 56),
+        details: const ActivityLogDetails([
+          ActivityRowChange(
+            table: 'creature_template',
+            beforeKey: {'entry': 123},
+            afterKey: {'entry': 123},
+            changes: {'minlevel': ActivityFieldChange(12, 15)},
+          ),
+        ]),
+      );
+
+      Widget buildTrend({required bool disableAnimations}) {
+        return MediaQuery(
+          data: MediaQueryData(disableAnimations: disableAnimations),
+          child: ShadApp(
+            theme: FoxyTheme.light(),
+            home: Scaffold(body: Trend(activities: [activity])),
+          ),
+        );
+      }
+
+      await tester.pumpWidget(buildTrend(disableAnimations: true));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<AnimatedContainer>(find.byType(AnimatedContainer))
+            .duration,
+        Duration.zero,
+      );
+
+      await tester.pumpWidget(buildTrend(disableAnimations: false));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<AnimatedContainer>(find.byType(AnimatedContainer))
+            .duration,
+        FoxyTheme.motionFast,
+      );
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(
+        tester
+            .widget<AnimatedContainer>(find.byType(AnimatedContainer))
+            .foregroundDecoration,
+        isNotNull,
+      );
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(find.byType(ShadDialog), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Collapsed multiline diff toggle supports keyboard focus and Space expansion',
+    (tester) async {
+      final beforeLines = [
+        'header',
+        ...List.filled(10, 'same line'),
+        'before tail',
+      ];
+      final afterLines = [
+        'header',
+        ...List.filled(10, 'same line'),
+        'after tail',
+      ];
+      final activity = ActivityLogEntity(
+        module: 'quest_template',
+        actionType: ActivityActionType.update,
+        entityName: '测试任务',
+        createdAt: DateTime(2026, 11, 23),
+        details: ActivityLogDetails([
+          ActivityRowChange(
+            table: 'quest_template',
+            beforeKey: {'ID': 1},
+            afterKey: {'ID': 1},
+            changes: {
+              'LogDescription': ActivityFieldChange(
+                beforeLines.join('\n'),
+                afterLines.join('\n'),
+              ),
+            },
+          ),
+        ]),
+      );
+
+      await tester.pumpWidget(
+        ShadApp(
+          theme: FoxyTheme.light(),
+          home: Scaffold(body: ActivityLogDetail(activity: activity)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final toggleText = find.textContaining('展开');
+      expect(toggleText, findsOneWidget);
+
+      Focus.of(tester.element(toggleText)).requestFocus();
+      await tester.pump();
+      // Send a non-activating key to ensure traditional focus highlight mode.
+      await tester.sendKeyEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pump();
+      expect(
+        find.ancestor(
+          of: toggleText,
+          matching: find.byWidgetPredicate(
+            (w) => w is Container && w.foregroundDecoration != null,
+          ),
+        ),
+        findsOneWidget,
+      );
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('展开'), findsNothing);
     },
   );
 }

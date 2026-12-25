@@ -84,6 +84,7 @@ class _QuickJumpTrigger extends StatefulWidget {
 
 class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
   var _hovered = false;
+  var _focused = false;
 
   @override
   Widget build(BuildContext context) {
@@ -92,46 +93,68 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
       isMac: !kIsWeb && Platform.isMacOS,
     );
 
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: Semantics(
-        button: true,
-        label: '快速跳转',
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: widget.onPressed,
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(
-              FoxyTheme.spacingMd,
-              FoxyTheme.spacingXs,
-              FoxyTheme.spacingSm,
-              FoxyTheme.spacingXs,
-            ),
-            decoration: BoxDecoration(
-              color: _hovered ? colors.accent : colors.card,
-              borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
-              border: Border.all(color: colors.border),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: FoxyTheme.spacingSm,
-              children: [
-                Icon(
-                  LucideIcons.search,
-                  size: FoxyTheme.iconSizeSm,
-                  color: colors.mutedForeground,
+    return FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      onShowFocusHighlight: (focused) {
+        if (_focused != focused) setState(() => _focused = focused);
+      },
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            widget.onPressed();
+            return null;
+          },
+        ),
+      },
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) {
+          if (!_hovered) setState(() => _hovered = true);
+        },
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: Semantics(
+          button: true,
+          label: '快速跳转',
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onPressed,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(
+                FoxyTheme.spacingMd,
+                FoxyTheme.spacingXs,
+                FoxyTheme.spacingSm,
+                FoxyTheme.spacingXs,
+              ),
+              decoration: BoxDecoration(
+                color: _hovered || _focused ? colors.accent : colors.card,
+                borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+                border: Border.all(
+                  color: _focused
+                      ? colors.ring.withValues(alpha: FoxyTheme.alphaStrong)
+                      : colors.border,
                 ),
-                Text(
-                  '快速跳转',
-                  style: TextStyle(
-                    fontSize: FoxyTheme.fontSizeSmall,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: FoxyTheme.spacingSm,
+                children: [
+                  Icon(
+                    LucideIcons.search,
+                    size: FoxyTheme.iconSizeSm,
                     color: colors.mutedForeground,
                   ),
-                ),
-                FoxyKbd(shortcutLabel),
-              ],
+                  Text(
+                    '快速跳转',
+                    style: TextStyle(
+                      fontSize: FoxyTheme.fontSizeSmall,
+                      color: colors.mutedForeground,
+                    ),
+                  ),
+                  FoxyKbd(shortcutLabel),
+                ],
+              ),
             ),
           ),
         ),
@@ -479,7 +502,10 @@ class _ScaffoldPageState extends State<ScaffoldPage>
                 padding: const EdgeInsets.only(left: FoxyTheme.spacingSm),
                 child: AnimatedOpacity(
                   opacity: expanded ? 1 : 0,
-                  duration: FoxyTheme.motionFast,
+                  duration: FoxyTheme.motionDuration(
+                    context,
+                    FoxyTheme.motionFast,
+                  ),
                   child: showText
                       ? Text(
                           'FOXY',
@@ -545,7 +571,7 @@ class _ScaffoldPageState extends State<ScaffoldPage>
         },
         child: SizeChangedLayoutNotifier(
           child: AnimatedContainer(
-            duration: FoxyTheme.motionNormal,
+            duration: FoxyTheme.motionDuration(context, FoxyTheme.motionNormal),
             curve: FoxyTheme.motionCurve,
             width: expanded ? _expandedSidebarWidth : _collapsedSidebarWidth,
             onEnd: _handleSidebarAnimationEnd,
@@ -828,8 +854,12 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     final targetLeft = rect.top;
     if (_sidebarIndicatorMenu != active) {
       final current = _currentSidebarIndicator();
+      final disableAnimations = FoxyTheme.disableAnimationsOf(context);
       final canAnimate =
-          _sidebarIndicatorReady && !syncOnly && current.height > 0;
+          _sidebarIndicatorReady &&
+          !syncOnly &&
+          !disableAnimations &&
+          current.height > 0;
       setState(() {
         _sidebarIndicatorMenu = active;
         _sidebarIndicatorInTopMenu = inTopMenu;
@@ -1051,7 +1081,8 @@ class _ScaffoldPageState extends State<ScaffoldPage>
 
   void _toggleSidebarExpanded() {
     final next = !_sidebarExpanded;
-    setState(() => _sidebarAnimating = true);
+    final animating = !FoxyTheme.disableAnimationsOf(context);
+    setState(() => _sidebarAnimating = animating);
     if (_stateViewModel case final vm?) {
       vm.setSidebarExpanded(next);
     } else {
@@ -1120,6 +1151,7 @@ class _SidebarTile extends StatefulWidget {
 
 class _SidebarTileState extends State<_SidebarTile> {
   var _hovered = false;
+  var _focused = false;
 
   @override
   Widget build(BuildContext context) {
@@ -1127,74 +1159,107 @@ class _SidebarTileState extends State<_SidebarTile> {
     final active = widget.active;
     final expanded = widget.expanded;
     final hoverBackground = colors.accent;
-    final backgroundColor = !active && _hovered
+    final backgroundColor = !active && (_hovered || _focused)
         ? hoverBackground
         : FoxyTheme.transparent;
     final foregroundColor = active
         ? colors.primary
-        : _hovered
+        : _hovered || _focused
         ? colors.foreground
         : colors.mutedForeground;
 
     final tile = SizedBox(
       width: double.infinity,
       height: FoxyTheme.buttonSizeLg,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        onEnter: (_) => setState(() => _hovered = true),
-        onExit: (_) => setState(() => _hovered = false),
-        child: Semantics(
-          button: true,
-          selected: active,
-          label: widget.label,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: widget.onPressed,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: FoxyTheme.spacingMd,
-              ),
-              child: Container(
-                height: FoxyTheme.buttonSizeLg,
+      child: FocusableActionDetector(
+        mouseCursor: SystemMouseCursors.click,
+        onShowFocusHighlight: (focused) {
+          if (_focused != focused) setState(() => _focused = focused);
+        },
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              widget.onPressed();
+              return null;
+            },
+          ),
+        },
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          onEnter: (_) {
+            if (!_hovered) setState(() => _hovered = true);
+          },
+          onExit: (_) {
+            if (_hovered) setState(() => _hovered = false);
+          },
+          child: Semantics(
+            button: true,
+            selected: active,
+            label: widget.label,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: widget.onPressed,
+              child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: FoxyTheme.spacingMd,
                 ),
-                decoration: BoxDecoration(
-                  color: backgroundColor,
-                  borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      widget.menu.icon,
-                      size: FoxyTheme.iconSizeMd,
-                      color: foregroundColor,
-                      semanticLabel: expanded ? null : widget.label,
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                          left: FoxyTheme.spacingSm,
-                        ),
-                        child: AnimatedOpacity(
-                          opacity: expanded ? 1 : 0,
-                          duration: FoxyTheme.motionFast,
-                          child: widget.showText
-                              ? Text(
-                                  widget.label,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: FoxyTheme.fontSizeBody,
-                                    fontWeight: FoxyTheme.fontWeightMedium,
-                                    color: foregroundColor,
-                                  ),
-                                )
-                              : const SizedBox(),
+                child: Container(
+                  height: FoxyTheme.buttonSizeLg,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: FoxyTheme.spacingMd,
+                  ),
+                  decoration: BoxDecoration(
+                    color: backgroundColor,
+                    borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+                  ),
+                  foregroundDecoration: _focused
+                      ? BoxDecoration(
+                          borderRadius: BorderRadius.circular(
+                            FoxyTheme.radiusMd,
+                          ),
+                          border: Border.all(
+                            color: colors.ring.withValues(
+                              alpha: FoxyTheme.alphaStrong,
+                            ),
+                          ),
+                        )
+                      : null,
+                  child: Row(
+                    children: [
+                      Icon(
+                        widget.menu.icon,
+                        size: FoxyTheme.iconSizeMd,
+                        color: foregroundColor,
+                        semanticLabel: expanded ? null : widget.label,
+                      ),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                            left: FoxyTheme.spacingSm,
+                          ),
+                          child: AnimatedOpacity(
+                            opacity: expanded ? 1 : 0,
+                            duration: FoxyTheme.motionDuration(
+                              context,
+                              FoxyTheme.motionFast,
+                            ),
+                            child: widget.showText
+                                ? Text(
+                                    widget.label,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: FoxyTheme.fontSizeBody,
+                                      fontWeight: FoxyTheme.fontWeightMedium,
+                                      color: foregroundColor,
+                                    ),
+                                  )
+                                : const SizedBox(),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -1236,6 +1301,7 @@ class _SidebarToggleTile extends StatefulWidget {
 
 class _SidebarToggleTileState extends State<_SidebarToggleTile> {
   var _hovered = false;
+  var _focused = false;
 
   @override
   Widget build(BuildContext context) {
@@ -1247,71 +1313,104 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
         ? LucideIcons.panelLeftClose
         : LucideIcons.panelLeftOpen;
     final hoverBackground = colors.accent;
-    final backgroundColor = _hovered
+    final backgroundColor = _hovered || _focused
         ? hoverBackground
         : hoverBackground.withValues(alpha: 0);
-    final foregroundColor = _hovered
+    final foregroundColor = _hovered || _focused
         ? colors.foreground
         : colors.mutedForeground;
 
     final tile = SizedBox(
       width: double.infinity,
       height: FoxyTheme.buttonSizeLg,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        onEnter: (_) => setState(() => _hovered = true),
-        onExit: (_) => setState(() => _hovered = false),
-        child: Semantics(
-          button: true,
-          label: tooltipLabel,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: widget.onPressed,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: FoxyTheme.spacingMd,
-              ),
-              child: Container(
-                height: FoxyTheme.buttonSizeLg,
+      child: FocusableActionDetector(
+        mouseCursor: SystemMouseCursors.click,
+        onShowFocusHighlight: (focused) {
+          if (_focused != focused) setState(() => _focused = focused);
+        },
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              widget.onPressed();
+              return null;
+            },
+          ),
+        },
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          onEnter: (_) {
+            if (!_hovered) setState(() => _hovered = true);
+          },
+          onExit: (_) {
+            if (_hovered) setState(() => _hovered = false);
+          },
+          child: Semantics(
+            button: true,
+            label: tooltipLabel,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: widget.onPressed,
+              child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: FoxyTheme.spacingMd,
                 ),
-                decoration: BoxDecoration(
-                  color: backgroundColor,
-                  borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      icon,
-                      size: FoxyTheme.iconSizeMd,
-                      color: foregroundColor,
-                      semanticLabel: expanded ? null : tooltipLabel,
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                          left: FoxyTheme.spacingSm,
-                        ),
-                        child: AnimatedOpacity(
-                          opacity: expanded ? 1 : 0,
-                          duration: FoxyTheme.motionFast,
-                          child: widget.showText
-                              ? Text(
-                                  label,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: FoxyTheme.fontSizeBody,
-                                    fontWeight: FoxyTheme.fontWeightMedium,
-                                    color: foregroundColor,
-                                  ),
-                                )
-                              : const SizedBox(),
+                child: Container(
+                  height: FoxyTheme.buttonSizeLg,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: FoxyTheme.spacingMd,
+                  ),
+                  decoration: BoxDecoration(
+                    color: backgroundColor,
+                    borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+                  ),
+                  foregroundDecoration: _focused
+                      ? BoxDecoration(
+                          borderRadius: BorderRadius.circular(
+                            FoxyTheme.radiusMd,
+                          ),
+                          border: Border.all(
+                            color: colors.ring.withValues(
+                              alpha: FoxyTheme.alphaStrong,
+                            ),
+                          ),
+                        )
+                      : null,
+                  child: Row(
+                    children: [
+                      Icon(
+                        icon,
+                        size: FoxyTheme.iconSizeMd,
+                        color: foregroundColor,
+                        semanticLabel: expanded ? null : tooltipLabel,
+                      ),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                            left: FoxyTheme.spacingSm,
+                          ),
+                          child: AnimatedOpacity(
+                            opacity: expanded ? 1 : 0,
+                            duration: FoxyTheme.motionDuration(
+                              context,
+                              FoxyTheme.motionFast,
+                            ),
+                            child: widget.showText
+                                ? Text(
+                                    label,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: FoxyTheme.fontSizeBody,
+                                      fontWeight: FoxyTheme.fontWeightMedium,
+                                      color: foregroundColor,
+                                    ),
+                                  )
+                                : const SizedBox(),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

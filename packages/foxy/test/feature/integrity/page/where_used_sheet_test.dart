@@ -3,6 +3,7 @@ import 'dart:ui' show PointerDeviceKind;
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/foxy_shortcut.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
@@ -996,6 +997,147 @@ void main() {
           findsOneWidget,
         );
         expect(find.text('超长脚本说明文本用于验证紧凑主键与预览文案并排时不会触发溢出错误'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'WhereUsedSheet group headers and record rows support keyboard focus, Enter/Space activation, and reduced motion',
+      (tester) async {
+        final routerFacade = _RecordingRouterFacade();
+        final graph = ReferenceGraph.fromSemantics(const {
+          'quest_template': {
+            'RewardItem1': ColumnSemantics.reference(
+              label: '奖励物品 1',
+              reference: ColumnReference(
+                table: 'item_template',
+                column: 'entry',
+              ),
+            ),
+          },
+        }, matchModeOverrides: const {});
+        final useCase = WhereUsedQueryUseCase(
+          graph: graph,
+          routeKeyColumnsFor: (_) => const ['ID'],
+          query: (sql, _) async {
+            if (sql.contains('information_schema.columns')) {
+              return const [
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'quest_template',
+                  'COLUMN_NAME': 'ID',
+                },
+                {
+                  'TABLE_SCHEMA': 'acore_world',
+                  'TABLE_NAME': 'quest_template',
+                  'COLUMN_NAME': 'RewardItem1',
+                },
+              ];
+            }
+            if (sql.startsWith('SELECT COUNT(*)')) {
+              return const [
+                {'total': 1},
+              ];
+            }
+            return const [
+              {'ID': 8786, 'RewardItem1': 19019},
+            ];
+          },
+        );
+
+        Widget buildHost({required bool disableAnimations}) {
+          return MediaQuery(
+            data: MediaQueryData(disableAnimations: disableAnimations),
+            child: ShadApp(
+              theme: FoxyTheme.light(),
+              home: Scaffold(
+                body: Builder(
+                  builder: (context) => ShadButton(
+                    onPressed: () => WhereUsedSheet.show(
+                      context,
+                      target: const WhereUsedTarget(
+                        table: 'item_template',
+                        column: 'entry',
+                        id: 19019,
+                        recordKey: '#19019',
+                      ),
+                      queryUseCase: useCase,
+                      routeResolver: resolver,
+                      routerFacade: routerFacade,
+                    ),
+                    child: const Text('打开'),
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+
+        // Reduced motion disables AnimatedContainer transition duration.
+        await tester.pumpWidget(buildHost(disableAnimations: true));
+        await tester.tap(find.text('打开'));
+        await tester.pumpAndSettle();
+        final sheetRows = find.descendant(
+          of: find.byType(WhereUsedSheet),
+          matching: find.byType(AnimatedContainer),
+        );
+        expect(sheetRows, findsNWidgets(2));
+        for (final container in tester.widgetList<AnimatedContainer>(
+          sheetRows,
+        )) {
+          expect(container.duration, Duration.zero);
+        }
+
+        // Normal motion keeps FoxyTheme.motionFast.
+        await tester.pumpWidget(buildHost(disableAnimations: false));
+        await tester.pumpAndSettle();
+        for (final container in tester.widgetList<AnimatedContainer>(
+          sheetRows,
+        )) {
+          expect(container.duration, FoxyTheme.motionFast);
+        }
+
+        // Focus group header and toggle collapse/expand once via Space.
+        final groupHeaderText = find.text(
+          resolver.tableDisplayName('quest_template'),
+        );
+        expect(find.text('#8786'), findsOneWidget);
+        Focus.of(tester.element(groupHeaderText)).requestFocus();
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.shiftLeft);
+        await tester.pump();
+        expect(
+          find.ancestor(
+            of: groupHeaderText,
+            matching: find.byWidgetPredicate(
+              (w) => w is AnimatedContainer && w.foregroundDecoration != null,
+            ),
+          ),
+          findsOneWidget,
+        );
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.space);
+        await tester.pumpAndSettle();
+        expect(find.text('#8786'), findsNothing);
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        expect(find.text('#8786'), findsOneWidget);
+
+        // Tab to the record row and press Enter to navigate once.
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        expect(
+          find.ancestor(
+            of: find.text('#8786'),
+            matching: find.byWidgetPredicate(
+              (w) => w is AnimatedContainer && w.foregroundDecoration != null,
+            ),
+          ),
+          findsOneWidget,
+        );
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        expect(routerFacade.pushedRoutes.length, 1);
       },
     );
   });

@@ -165,6 +165,86 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
   }
 }
 
+class _CollapsedDiffToggle extends StatefulWidget {
+  final int count;
+  final VoidCallback onExpand;
+
+  const _CollapsedDiffToggle({required this.count, required this.onExpand});
+
+  @override
+  State<_CollapsedDiffToggle> createState() => _CollapsedDiffToggleState();
+}
+
+class _CollapsedDiffToggleState extends State<_CollapsedDiffToggle> {
+  var _hovered = false;
+  var _focused = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = FoxyTheme.colorsOf(context);
+    final label = '展开 ${widget.count} 行未变更内容';
+    final background = _hovered || _focused
+        ? colors.accent
+        : colors.muted.withValues(alpha: FoxyTheme.alphaStrong);
+    return FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      onShowFocusHighlight: (focused) {
+        if (_focused != focused) setState(() => _focused = focused);
+      },
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            widget.onExpand();
+            return null;
+          },
+        ),
+      },
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) {
+          if (!_hovered) setState(() => _hovered = true);
+        },
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: Semantics(
+          button: true,
+          label: label,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onExpand,
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: FoxyTheme.spacingMd,
+                vertical: FoxyTheme.spacingXs,
+              ),
+              decoration: BoxDecoration(color: background),
+              foregroundDecoration: _focused
+                  ? BoxDecoration(
+                      border: Border.all(
+                        color: colors.ring.withValues(
+                          alpha: FoxyTheme.alphaStrong,
+                        ),
+                      ),
+                    )
+                  : null,
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: FoxyTheme.fontSizeSmall,
+                  color: _hovered || _focused
+                      ? colors.foreground
+                      : colors.mutedForeground,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _CopySourceRow extends StatelessWidget {
   final Map<String, Object?> sourceKey;
 
@@ -586,29 +666,9 @@ class _MultilineDiffBlockState extends State<_MultilineDiffBlock> {
   }
 
   Widget _buildCollapsedToggle(BuildContext context, int index, int count) {
-    final colors = FoxyTheme.colorsOf(context);
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => setState(() => _expandedSections.add(index)),
-        child: ColoredBox(
-          color: colors.muted.withValues(alpha: FoxyTheme.alphaStrong),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: FoxyTheme.spacingMd,
-              vertical: FoxyTheme.spacingXs,
-            ),
-            child: Text(
-              '展开 $count 行未变更内容',
-              style: TextStyle(
-                fontSize: FoxyTheme.fontSizeSmall,
-                color: colors.mutedForeground,
-              ),
-            ),
-          ),
-        ),
-      ),
+    return _CollapsedDiffToggle(
+      count: count,
+      onExpand: () => setState(() => _expandedSections.add(index)),
     );
   }
 

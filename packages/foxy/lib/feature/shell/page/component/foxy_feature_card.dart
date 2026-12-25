@@ -64,50 +64,116 @@ class _CardActionIcon extends StatelessWidget {
 }
 
 class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
+  final _focusNode = FocusNode();
   var _hovered = false;
+  var _hasFocus = false;
+  var _showFocusHighlight = false;
+
+  bool get _cardFocused => _showFocusHighlight && _focusNode.hasPrimaryFocus;
 
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
     final favoriteColor = colors.warningAccent;
     final hoverSurface = colors.muted.withValues(alpha: FoxyTheme.alphaStrong);
+    final cardFocused = _cardFocused;
 
-    final child = GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: widget.onTap,
-      onSecondaryTapDown: widget.onSecondaryTap != null
-          ? (details) => widget.onSecondaryTap!(details.globalPosition)
-          : null,
-      child: widget.seamless
-          ? AnimatedContainer(
-              duration: FoxyTheme.motionFast,
-              decoration: BoxDecoration(
-                border: widget.border,
-                color: _hovered ? hoverSurface : colors.card,
+    final child = Semantics(
+      button: true,
+      label: widget.feature.name,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onTap,
+        onSecondaryTapDown: widget.onSecondaryTap != null
+            ? (details) => widget.onSecondaryTap!(details.globalPosition)
+            : null,
+        child: widget.seamless
+            ? AnimatedContainer(
+                duration: FoxyTheme.motionDuration(
+                  context,
+                  FoxyTheme.motionFast,
+                ),
+                decoration: BoxDecoration(
+                  border: widget.border,
+                  color: _hovered || cardFocused ? hoverSurface : colors.card,
+                ),
+                foregroundDecoration: cardFocused
+                    ? BoxDecoration(
+                        border: Border.all(
+                          color: colors.ring.withValues(
+                            alpha: FoxyTheme.alphaStrong,
+                          ),
+                        ),
+                      )
+                    : null,
+                padding: const EdgeInsets.all(FoxyTheme.spacingLg),
+                child: _buildContent(context, colors, favoriteColor),
+              )
+            : ShadCard(
+                backgroundColor: colors.card,
+                border: ShadBorder.all(
+                  color: cardFocused
+                      ? colors.ring.withValues(alpha: FoxyTheme.alphaStrong)
+                      : _hovered
+                      ? colors.primary.withValues(alpha: FoxyTheme.alphaMuted)
+                      : colors.border,
+                  width: 1,
+                ),
+                shadows: _hovered || cardFocused
+                    ? FoxyTheme.elevatedShadow(colors)
+                    : null,
+                padding: const EdgeInsets.all(FoxyTheme.spacingLg),
+                child: _buildContent(context, colors, favoriteColor),
               ),
-              padding: const EdgeInsets.all(FoxyTheme.spacingLg),
-              child: _buildContent(context, colors, favoriteColor),
-            )
-          : ShadCard(
-              backgroundColor: colors.card,
-              border: ShadBorder.all(
-                color: _hovered
-                    ? colors.primary.withValues(alpha: FoxyTheme.alphaMuted)
-                    : colors.border,
-                width: 1,
-              ),
-              shadows: _hovered ? FoxyTheme.elevatedShadow(colors) : null,
-              padding: const EdgeInsets.all(FoxyTheme.spacingLg),
-              child: _buildContent(context, colors, favoriteColor),
-            ),
+      ),
     );
 
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: child,
+    return FocusableActionDetector(
+      focusNode: _focusNode,
+      mouseCursor: SystemMouseCursors.click,
+      onFocusChange: (hasFocus) {
+        if (_hasFocus != hasFocus) setState(() => _hasFocus = hasFocus);
+      },
+      onShowFocusHighlight: (focused) {
+        if (_showFocusHighlight != focused) {
+          setState(() => _showFocusHighlight = focused);
+        }
+      },
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            if (_focusNode.hasPrimaryFocus) {
+              widget.onTap();
+            }
+            return null;
+          },
+        ),
+      },
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) {
+          if (!_hovered) setState(() => _hovered = true);
+        },
+        onExit: (_) {
+          if (_hovered) setState(() => _hovered = false);
+        },
+        child: child,
+      ),
     );
+  }
+
+  @override
+  void dispose() {
+    _focusNode
+      ..removeListener(_handleFocusChange)
+      ..dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _focusNode.addListener(_handleFocusChange);
   }
 
   Widget _buildContent(
@@ -153,16 +219,17 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
       ],
     );
 
+    final showActions = _hovered || _hasFocus;
     final showPin =
         widget.showStatusIcons &&
         !widget.seamless &&
         (widget.feature.isPinned ||
-            (_hovered && widget.onTogglePinned != null));
+            (showActions && widget.onTogglePinned != null));
     final showFavorite =
         widget.showStatusIcons &&
         !widget.seamless &&
         (widget.feature.isFavorite ||
-            (_hovered && widget.onToggleFavorite != null));
+            (showActions && widget.onToggleFavorite != null));
 
     final title = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -239,6 +306,10 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
       'dbc' => colors.secondaryAccent,
       _ => colors.neutralAccent,
     };
+  }
+
+  void _handleFocusChange() {
+    if (mounted) setState(() {});
   }
 
   /// The line height is determined by font metrics (ascent + descent + leading),
