@@ -138,11 +138,12 @@ void main() {
       ],
     );
     getIt.registerSingleton(search);
-    expect(await search.search('133'), isEmpty);
+    expect((await search.searchPage('133')).matches, isEmpty);
     await getIt.get<ImportDbcUseCase>().execute(
       ImportDbcInput(directory: dbcDir.path),
     );
-    expect((await search.search('133')).map((hit) => hit.name), ['Fireball']);
+    final page = await search.searchPage('133');
+    expect(page.matches.map((hit) => hit.name), ['Fireball']);
   });
 
   test(
