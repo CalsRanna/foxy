@@ -44,13 +44,13 @@ const style = TextStyle(fontSize: 14);
 
   void test_tokenConstant_doesNotReport() async {
     await assertNoDiagnostics(r'''
-abstract final class FoxyFontSize {
-  static const double body = 14;
+abstract final class FoxyTheme {
+  static const double fontSizeBody = 14;
 }
 class TextStyle {
   const TextStyle({double? fontSize});
 }
-const style = TextStyle(fontSize: FoxyFontSize.body);
+const style = TextStyle(fontSize: FoxyTheme.fontSizeBody);
 ''');
   }
 }

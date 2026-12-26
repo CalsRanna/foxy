@@ -14,8 +14,8 @@ class NoSizedBoxSpacing extends AnalysisRule {
     'no_sized_box_spacing',
     'Do not use SizedBox for element spacing.',
     correctionMessage:
-        'Use Row/Column/Wrap spacing or runSpacing with FoxySpacing tokens '
-        'instead.',
+        'Use Row/Column/Wrap spacing or runSpacing with a FoxyTheme.spacing* '
+        'token.',
     severity: DiagnosticSeverity.WARNING,
   );
 

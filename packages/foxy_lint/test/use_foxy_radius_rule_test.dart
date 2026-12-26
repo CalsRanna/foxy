@@ -36,13 +36,13 @@ final b = BorderRadius.circular(4);
 
   void test_tokenRadius_doesNotReport() async {
     await assertNoDiagnostics(r'''
-abstract final class FoxyRadius {
-  static const double md = 8;
+abstract final class FoxyTheme {
+  static const double radiusMd = 8;
 }
 class Radius {
   const Radius.circular(double radius);
 }
-const a = Radius.circular(FoxyRadius.md);
+const a = Radius.circular(FoxyTheme.radiusMd);
 ''');
   }
 }
