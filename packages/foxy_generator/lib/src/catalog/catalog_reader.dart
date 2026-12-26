@@ -119,10 +119,15 @@ final class CatalogReader {
 
     for (final page in detailPages.values) {
       for (final (index, tab) in page.tabs.indexed) {
-        if (!views.containsKey(tab.widgetName)) {
+        final view = views[tab.widgetName];
+        // A multi-table section can own a model without one primary entity.
+        if (view == null ||
+            view.viewModels.isEmpty ||
+            (view.primaryViewModel == null && !view.usesTableSection)) {
           throw InvalidGenerationSourceError(
-            'Cannot resolve FoxyTab.contents[${index + 1}] in ${page.path}. '
-            'Use the sub-view constructor directly.',
+            'Cannot resolve FoxyTab.contents[${index + 1}] '
+            '(${tab.widgetName}) in ${page.path}. '
+            'Pass the sub-view that owns the ViewModel directly, without a wrapper.',
           );
         }
       }

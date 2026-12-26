@@ -301,7 +301,7 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 
 每个 `*_list_page.dart` 在顶层声明一个 [FoxyListModule 常量](usage.md#列表页声明)。两个生成器直接读取 `menu` 和 `entity`，按 `XxxListPage` 对应 `XxxDetailPage`。页面获取 ViewModel 或调用导航的方式不影响主表和菜单。
 
-详情页的 `FoxyTab` 用等长的列表字面量或指向这些列表的局部变量传入 `tabs` 和 `contents`。首项之后的标题直接写成 `Text('子表名称')`，内容直接调用子视图构造器。无法识别时生成失败，避免漏掉目录和父页回退映射。
+详情页的 `FoxyTab` 用等长的列表字面量或指向这些列表的局部变量传入 `tabs` 和 `contents`。首项之后的标题直接写成 `Text('子表名称')`，内容直接调用持有业务 ViewModel 的子视图构造器。生成器不递归查找包装组件内的子视图。无法识别 ViewModel 时，错误会指出详情页文件、下标和视图名。没有单一实体的多表视图需直接使用 `FoxyTableSection`，参考「关联任务」。
 
 子视图优先关联通过 GetIt 获取的 ViewModel，再查找父页面传入的字段。功能目录根据匹配到实体的首个 ViewModel 和 `FoxyTableSection` 判断子 Tab 类型。路由推断父表回退时会检查该视图的全部 ViewModel。筛选框校验仅在功能目录生成时执行。
 

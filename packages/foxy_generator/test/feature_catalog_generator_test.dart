@@ -105,6 +105,26 @@ class CreatureLocalePickerDelegates {
     },
   );
 
+  test('a sub-view with no resolvable form model reports its tab', () async {
+    const view =
+        '$_creature/page/creature_template/creature_template_addon_view.dart';
+    final assets = _assets();
+    assets[view] = assets[view]!.replaceFirst(
+      'CreatureTemplateAddonLinkedDetailViewModel',
+      'EntityQuestRelationViewModel',
+    );
+    final logs = <String>[];
+    await testBuilder(
+      foxyFeatureCatalogBuilder(BuilderOptions.empty),
+      assets,
+      isInput: (assetId) => assetId == _catalogInputAsset,
+      outputs: {},
+      onLog: (record) => logs.add(record.toString()),
+    );
+    expect(logContains(logs, 'contents[1]'), isTrue);
+    expect(logContains(logs, 'CreatureTemplateAddonView'), isTrue);
+  });
+
   for (final (before, after, diagnostic) in [
     ("Text('模板补充')", 'Text(addonLabel)', 'tabs[1]'),
     ('CreatureTemplateAddonView(),', 'buildAddon(),', 'contents[1]'),
@@ -362,6 +382,9 @@ class _EmoteTextDataSubViewState extends State<EmoteTextDataSubView> {
     GetIt.instance.get<EmoteTextDataDetailViewModel>();
   }
 }
+''',
+  '$_gameData/quest/view_model/entity_quest_relation_view_model.dart': '''
+class EntityQuestRelationViewModel {}
 ''',
   '$_gameData/quest/page/quest/entity_quest_relation_view.dart': '''
 class EntityQuestRelationView extends StatefulWidget {}

@@ -43,6 +43,7 @@
 ### 父页子表
 
 - [ ] 在父模块的 `page/<parent>/` 下增加 `xxx_view.dart`，同步更新 `FoxyTab.tabs` 和 `contents`。主记录未保存时禁用子表。保存后用实际的 `persistedKey` 关联，避免使用尚未落库的输入值。
+- [ ] 子表标题直接写成 `Text('子表名称')`，内容直接传入持有业务 ViewModel 的子视图，不在外层套转发组件。核对生成的表名及父页回退，参考[生物模板法术路由测试](../packages/foxy/test/app/router/route_resolver_test.dart)。
 - [ ] 子视图持有 ViewModel 时，初始化传 `linkKey`，父键变化时在 `didUpdateWidget` 调 `setLinkKey`。父页持有时由父页同步键并释放订阅，参考 [CreatureTemplateDetailPage](../packages/foxy/lib/feature/game_data/creature/page/creature_template/creature_template_detail_page.dart)。
 - [ ] 一对一用内嵌表单。一对多用 `FoxyTableSection(card: false)`，行编辑用 `FoxyFormDialog` 和它的 `saveActions`。复用复杂详情页时调用 `RouterFacade` 实例的 `pushDetail`，在 `onPopped` 中刷新。
 
