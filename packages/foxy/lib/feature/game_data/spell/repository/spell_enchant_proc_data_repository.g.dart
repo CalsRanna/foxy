@@ -26,11 +26,7 @@ mixin _SpellEnchantProcDataRepositoryMixin on RepositoryMixin {
   Future<int> storeSpellEnchantProcData(
     SpellEnchantProcDataEntity spellEnchantProcData,
   ) async {
-    if (spellEnchantProcData.entry <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(spellEnchantProcData);
     await _beforeStore(spellEnchantProcData);
     final json = prepareWriteJson(spellEnchantProcData.toJson());
     try {
@@ -50,6 +46,7 @@ mixin _SpellEnchantProcDataRepositoryMixin on RepositoryMixin {
     int originalKey,
     SpellEnchantProcDataEntity spellEnchantProcData,
   ) async {
+    _validatePrimaryKey(spellEnchantProcData);
     await _beforeUpdate(originalKey, spellEnchantProcData);
     final values = spellEnchantProcData.toJson();
     final json = prepareWriteJson(values);
@@ -83,6 +80,12 @@ mixin _SpellEnchantProcDataRepositoryMixin on RepositoryMixin {
     int originalKey,
     SpellEnchantProcDataEntity spellEnchantProcData,
   ) async {}
+
+  void _validatePrimaryKey(SpellEnchantProcDataEntity spellEnchantProcData) {
+    if (spellEnchantProcData.entry <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'entry': key};
 

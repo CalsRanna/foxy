@@ -116,6 +116,21 @@ void main() {
       await GetIt.instance.reset();
     });
 
+    test('Only a changed parent discards rows when refreshing fails', () async {
+      repository.failCount = true;
+      await viewModel.setLinkKey(10);
+      expect(viewModel.refreshError.value, isNotNull);
+      expect(viewModel.items.value.single.creatureID, 10);
+      await viewModel.setLinkKey(12);
+      expect(viewModel.refreshError.value, isNotNull);
+      expect(viewModel.loading.value, isFalse);
+      expect(viewModel.linkKey.value, 12);
+      expect(viewModel.items.value, isEmpty);
+      expect(viewModel.total.value, 0);
+      expect(viewModel.editingKey.value, isNull);
+      expect(viewModel.selectedKey.value, isNull);
+    });
+
     test('Changing both key fields updates by the full old key and clears scoped state', () async {
       const originalKey = CreatureTemplateSpellKey(creatureID: 10, index: 2);
 
@@ -172,11 +187,13 @@ class _FakeCreatureTemplateSpellRepository
   @override
   final List<CreatureTemplateSpellEntity> rows;
   int storeCount = 0;
+  bool failCount = false;
 
   _FakeCreatureTemplateSpellRepository(this.rows);
 
   @override
   Future<int> countCreatureTemplateSpells(int creatureID) async {
+    if (failCount) throw StateError('count failed');
     return rows.where((row) => row.creatureID == creatureID).length;
   }
 

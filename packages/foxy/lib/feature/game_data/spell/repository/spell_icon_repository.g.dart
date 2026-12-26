@@ -46,11 +46,7 @@ mixin _SpellIconRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storeSpellIcon(SpellIconEntity spellIcon) async {
-    if (spellIcon.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(spellIcon);
     await _beforeStore(spellIcon);
     final json = prepareWriteJson(spellIcon.toJson());
     try {
@@ -87,6 +83,7 @@ mixin _SpellIconRepositoryMixin on RepositoryMixin {
     int originalKey,
     SpellIconEntity spellIcon,
   ) async {
+    _validatePrimaryKey(spellIcon);
     await _beforeUpdate(originalKey, spellIcon);
     final values = spellIcon.toJson();
     final json = prepareWriteJson(values);
@@ -118,6 +115,12 @@ mixin _SpellIconRepositoryMixin on RepositoryMixin {
     int originalKey,
     SpellIconEntity spellIcon,
   ) async {}
+
+  void _validatePrimaryKey(SpellIconEntity spellIcon) {
+    if (spellIcon.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

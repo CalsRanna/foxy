@@ -42,11 +42,7 @@ mixin _SkillTiersRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storeSkillTiers(SkillTiersEntity skillTiers) async {
-    if (skillTiers.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(skillTiers);
     await _beforeStore(skillTiers);
     final json = prepareWriteJson(skillTiers.toJson());
     try {
@@ -83,6 +79,7 @@ mixin _SkillTiersRepositoryMixin on RepositoryMixin {
     int originalKey,
     SkillTiersEntity skillTiers,
   ) async {
+    _validatePrimaryKey(skillTiers);
     await _beforeUpdate(originalKey, skillTiers);
     final values = skillTiers.toJson();
     final json = prepareWriteJson(values);
@@ -114,6 +111,12 @@ mixin _SkillTiersRepositoryMixin on RepositoryMixin {
     int originalKey,
     SkillTiersEntity skillTiers,
   ) async {}
+
+  void _validatePrimaryKey(SkillTiersEntity skillTiers) {
+    if (skillTiers.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

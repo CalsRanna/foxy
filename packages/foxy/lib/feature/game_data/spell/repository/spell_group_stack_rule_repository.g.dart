@@ -100,11 +100,7 @@ mixin _SpellGroupStackRuleRepositoryMixin on RepositoryMixin {
   Future<int> storeSpellGroupStackRule(
     SpellGroupStackRuleEntity spellGroupStackRule,
   ) async {
-    if (spellGroupStackRule.groupId <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(spellGroupStackRule);
     await _beforeStore(spellGroupStackRule);
     final json = prepareWriteJson(spellGroupStackRule.toJson());
     try {
@@ -143,6 +139,7 @@ mixin _SpellGroupStackRuleRepositoryMixin on RepositoryMixin {
     int originalKey,
     SpellGroupStackRuleEntity spellGroupStackRule,
   ) async {
+    _validatePrimaryKey(spellGroupStackRule);
     await _beforeUpdate(originalKey, spellGroupStackRule);
     final values = spellGroupStackRule.toJson();
     final json = prepareWriteJson(values);
@@ -194,6 +191,12 @@ mixin _SpellGroupStackRuleRepositoryMixin on RepositoryMixin {
     int originalKey,
     SpellGroupStackRuleEntity spellGroupStackRule,
   ) async {}
+
+  void _validatePrimaryKey(SpellGroupStackRuleEntity spellGroupStackRule) {
+    if (spellGroupStackRule.groupId <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'group_id': key};
 

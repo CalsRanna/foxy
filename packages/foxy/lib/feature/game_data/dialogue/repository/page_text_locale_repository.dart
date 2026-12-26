@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'page_text_locale_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(retryOnDuplicate: false)
 class PageTextLocaleRepository
     with RepositoryMixin, _PageTextLocaleRepositoryMixin {
   static const primaryKeyColumns = {'ID', 'locale'};

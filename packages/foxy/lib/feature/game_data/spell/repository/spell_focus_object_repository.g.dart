@@ -56,11 +56,7 @@ mixin _SpellFocusObjectRepositoryMixin
   Future<int> storeSpellFocusObject(
     SpellFocusObjectEntity spellFocusObject,
   ) async {
-    if (spellFocusObject.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(spellFocusObject);
     await _beforeStore(spellFocusObject);
     final json = prepareWriteJson(spellFocusObject.toJson());
     try {
@@ -99,6 +95,7 @@ mixin _SpellFocusObjectRepositoryMixin
     int originalKey,
     SpellFocusObjectEntity spellFocusObject,
   ) async {
+    _validatePrimaryKey(spellFocusObject);
     await _beforeUpdate(originalKey, spellFocusObject);
     final values = spellFocusObject.toJson();
     final json = prepareWriteJson(values);
@@ -140,6 +137,12 @@ mixin _SpellFocusObjectRepositoryMixin
     int originalKey,
     SpellFocusObjectEntity spellFocusObject,
   ) async {}
+
+  void _validatePrimaryKey(SpellFocusObjectEntity spellFocusObject) {
+    if (spellFocusObject.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

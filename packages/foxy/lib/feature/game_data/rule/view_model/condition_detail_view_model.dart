@@ -85,6 +85,9 @@ class ConditionDetailViewModel with FieldControllerMixin {
   late final commentController = registerController(StringFieldController());
   bool _listenersWired = false;
 
+  @override
+  bool get canSave => !loading.value && entity.value != null;
+
   void dispose() {
     if (_listenersWired) {
       sourceModeController.removeListener(_onSourceModeChange);
@@ -130,6 +133,7 @@ class ConditionDetailViewModel with FieldControllerMixin {
       _applyCandidate(result);
       persistedKey.value = key;
     } catch (error, stackTrace) {
+      entity.value = null;
       errorMessage.value = FoxyExceptions.message(error);
       LoggerUtil.instance.e(
         'Failed to load details',
@@ -143,6 +147,7 @@ class ConditionDetailViewModel with FieldControllerMixin {
   }
 
   Future<void> persist() => EntityWrittenEvent.capture(() async {
+    if (!canSave) throw RecordNotFoundException('detail not loaded');
     if (submitting.value) throw BusyException('operation already in progress');
     submitting.value = true;
     errorMessage.value = null;

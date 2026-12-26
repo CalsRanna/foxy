@@ -90,11 +90,7 @@ mixin _BroadcastTextRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storeBroadcastText(BroadcastTextEntity broadcastText) async {
-    if (broadcastText.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(broadcastText);
     await _beforeStore(broadcastText);
     final json = prepareWriteJson(broadcastText.toJson());
     try {
@@ -131,6 +127,7 @@ mixin _BroadcastTextRepositoryMixin on RepositoryMixin {
     int originalKey,
     BroadcastTextEntity broadcastText,
   ) async {
+    _validatePrimaryKey(broadcastText);
     await _beforeUpdate(originalKey, broadcastText);
     final values = broadcastText.toJson();
     final json = prepareWriteJson(values);
@@ -177,6 +174,12 @@ mixin _BroadcastTextRepositoryMixin on RepositoryMixin {
     int originalKey,
     BroadcastTextEntity broadcastText,
   ) async {}
+
+  void _validatePrimaryKey(BroadcastTextEntity broadcastText) {
+    if (broadcastText.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

@@ -95,30 +95,7 @@ mixin _CreatureTemplateSpellRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = creatureTemplateSpell.copyWith(
-        index: await nextMaxPlusOne(
-          _table,
-          '`Index`',
-          where: {'`CreatureID`': creatureTemplateSpell.creatureID},
-        ),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(CreatureTemplateSpellKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in creature_template_spell',
-          );
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in creature_template_spell');
     }
   }
 

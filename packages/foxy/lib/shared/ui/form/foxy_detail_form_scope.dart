@@ -218,7 +218,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
                 final loading = widget.loading.value;
                 final submitting = widget.submitting.value;
                 return ShadButton(
-                  enabled: !loading && !submitting,
+                  enabled: !loading && !submitting && widget.viewModel.canSave,
                   onPressed: () => unawaited(_save()),
                   child: Text(submitting ? '保存中' : '保存'),
                 );
@@ -264,7 +264,11 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
   }
 
   Future<void> _save() async {
-    if (widget.loading.peek() || widget.submitting.peek()) return;
+    if (widget.loading.peek() ||
+        widget.submitting.peek() ||
+        !widget.viewModel.canSave) {
+      return;
+    }
     try {
       await widget.viewModel.saveWithSnapshot(widget.onSave);
       if (!mounted) return;

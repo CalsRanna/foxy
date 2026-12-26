@@ -310,6 +310,8 @@ final class LinkedListEmitter {
       )
       ..writeln('    _interactionToken++;')
       ..writeln('    if (this.linkKey.value != linkKey) {')
+      ..writeln('      items.value = [];')
+      ..writeln('      total.value = 0;')
       ..writeln('      page.value = 1;')
       ..writeln('      queryVersion.value++;')
       ..writeln('    }')

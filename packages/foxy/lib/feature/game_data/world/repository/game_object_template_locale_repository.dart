@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'game_object_template_locale_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(retryOnDuplicate: false)
 class GameObjectTemplateLocaleRepository
     with RepositoryMixin, _GameObjectTemplateLocaleRepositoryMixin {
   static const primaryKeyColumns = {'entry', 'locale'};

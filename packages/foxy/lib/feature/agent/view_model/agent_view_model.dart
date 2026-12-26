@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:collection/collection.dart';
 import 'package:foxy/feature/agent/model/agent_chat_session.dart';
@@ -128,19 +129,17 @@ class AgentViewModel with FieldControllerMixin {
 
   Future<void> deleteSession(String id) async {
     if (_runs.value.containsKey(id)) return;
-    _loaded.remove(id);
-    sessions.value = sessions.value.where((meta) => meta.id != id).toList();
-    await _sessionStore.deleteSession(id);
-    if (id == activeSessionId.value) {
-      final next = sessions.value.firstOrNull;
-      if (next == null) {
-        startNewSession();
-      } else {
-        await selectSession(next.id);
+    try {
+      await _sessionStore.deleteSession(id);
+    } on FileSystemException {
+      // The transcript may already be gone if title removal failed.
+      final remaining = await _sessionStore.list();
+      if (!remaining.any((session) => session.id == id)) {
+        await _removeSession(id);
       }
+      rethrow;
     }
-    _drafts.remove(id);
-    _attachedContexts.remove(id);
+    await _removeSession(id);
   }
 
   void dispose() {
@@ -646,6 +645,21 @@ class AgentViewModel with FieldControllerMixin {
         inputItem: item,
       ),
     );
+  }
+
+  Future<void> _removeSession(String id) async {
+    _loaded.remove(id);
+    sessions.value = sessions.value.where((meta) => meta.id != id).toList();
+    if (id == activeSessionId.value) {
+      final next = sessions.value.firstOrNull;
+      if (next == null) {
+        startNewSession();
+      } else {
+        await selectSession(next.id);
+      }
+    }
+    _drafts.remove(id);
+    _attachedContexts.remove(id);
   }
 
   void _touch(AgentChatSession session) {

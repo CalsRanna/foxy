@@ -146,6 +146,9 @@ mixin FieldControllerMixin {
   /// controllers/signals.
   bool _disposed = false;
 
+  /// Detail editors require a successfully loaded record or new draft.
+  bool get canSave => true;
+
   /// Reactive dirty flag updated whenever tracked controllers change or the
   /// clean baseline is refreshed.
   ValueListenable<bool> get dirtyListenable => _dirty;

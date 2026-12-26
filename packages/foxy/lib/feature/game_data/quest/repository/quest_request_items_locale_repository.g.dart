@@ -44,26 +44,9 @@ mixin _QuestRequestItemsLocaleRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = questRequestItemsLocale.copyWith(
-        id: await nextMaxPlusOne(_table, '`ID`'),
+      throw DuplicateKeyException(
+        'duplicate key in quest_request_items_locale',
       );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(QuestRequestItemsLocaleKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in quest_request_items_locale',
-          );
-        }
-        rethrow;
-      }
     }
   }
 

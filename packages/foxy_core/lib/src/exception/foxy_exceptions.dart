@@ -81,7 +81,7 @@ abstract final class FoxyExceptions {
     DuplicateKeyException() => '相同主键的记录已存在',
     FormationMemberConflictException(:final leaderGuid) =>
       '该生物实例已在队长 #$leaderGuid 的编队中，请先移出原编队',
-    InvalidPrimaryKeyException() => '主键必须在新建时显式分配',
+    InvalidPrimaryKeyException() => '主键无效，请检查后重试',
     BusyException() => '操作正在执行，请稍候',
     LinkNotLoadedException() => '关联记录尚未加载',
     IdExhaustedException() => '记录 ID 已用尽，无法继续新增',

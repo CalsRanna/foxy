@@ -83,11 +83,7 @@ mixin _NpcTextRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storeNpcText(NpcTextEntity npcText) async {
-    if (npcText.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(npcText);
     await _beforeStore(npcText);
     final json = prepareWriteJson(npcText.toJson());
     try {
@@ -121,6 +117,7 @@ mixin _NpcTextRepositoryMixin on RepositoryMixin {
   }
 
   Future<void> updateNpcText(int originalKey, NpcTextEntity npcText) async {
+    _validatePrimaryKey(npcText);
     await _beforeUpdate(originalKey, npcText);
     final values = npcText.toJson();
     final json = prepareWriteJson(values);
@@ -164,6 +161,12 @@ mixin _NpcTextRepositoryMixin on RepositoryMixin {
   Future<void> _beforeStore(NpcTextEntity npcText) async {}
 
   Future<void> _beforeUpdate(int originalKey, NpcTextEntity npcText) async {}
+
+  void _validatePrimaryKey(NpcTextEntity npcText) {
+    if (npcText.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

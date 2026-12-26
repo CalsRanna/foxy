@@ -56,11 +56,7 @@ mixin _ItemPurchaseGroupRepositoryMixin
   Future<int> storeItemPurchaseGroup(
     ItemPurchaseGroupEntity itemPurchaseGroup,
   ) async {
-    if (itemPurchaseGroup.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(itemPurchaseGroup);
     await _beforeStore(itemPurchaseGroup);
     final json = prepareWriteJson(itemPurchaseGroup.toJson());
     try {
@@ -99,6 +95,7 @@ mixin _ItemPurchaseGroupRepositoryMixin
     int originalKey,
     ItemPurchaseGroupEntity itemPurchaseGroup,
   ) async {
+    _validatePrimaryKey(itemPurchaseGroup);
     await _beforeUpdate(originalKey, itemPurchaseGroup);
     final values = itemPurchaseGroup.toJson();
     final json = prepareWriteJson(values);
@@ -140,6 +137,12 @@ mixin _ItemPurchaseGroupRepositoryMixin
     int originalKey,
     ItemPurchaseGroupEntity itemPurchaseGroup,
   ) async {}
+
+  void _validatePrimaryKey(ItemPurchaseGroupEntity itemPurchaseGroup) {
+    if (itemPurchaseGroup.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

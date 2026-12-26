@@ -29,6 +29,8 @@ void main() {
                 contains('final editingKey = signal<ChildItemKey?>(null);'),
                 contains('final queryVersion = signal(0);'),
                 contains('queryVersion.value++;'),
+                contains('items.value = [];'),
+                contains('total.value = 0;'),
                 contains('Future<void> copy(ChildItemKey key) =>'),
                 contains('await _repository.copyChildItem(key);'),
                 contains('sourceKey: _repository.activityKey(key)'),

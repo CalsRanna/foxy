@@ -50,11 +50,7 @@ mixin _GameObjectArtKitRepositoryMixin on RepositoryMixin {
   Future<int> storeGameObjectArtKit(
     GameObjectArtKitEntity gameObjectArtKit,
   ) async {
-    if (gameObjectArtKit.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(gameObjectArtKit);
     await _beforeStore(gameObjectArtKit);
     final json = prepareWriteJson(gameObjectArtKit.toJson());
     try {
@@ -93,6 +89,7 @@ mixin _GameObjectArtKitRepositoryMixin on RepositoryMixin {
     int originalKey,
     GameObjectArtKitEntity gameObjectArtKit,
   ) async {
+    _validatePrimaryKey(gameObjectArtKit);
     await _beforeUpdate(originalKey, gameObjectArtKit);
     final values = gameObjectArtKit.toJson();
     final json = prepareWriteJson(values);
@@ -128,6 +125,12 @@ mixin _GameObjectArtKitRepositoryMixin on RepositoryMixin {
     int originalKey,
     GameObjectArtKitEntity gameObjectArtKit,
   ) async {}
+
+  void _validatePrimaryKey(GameObjectArtKitEntity gameObjectArtKit) {
+    if (gameObjectArtKit.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

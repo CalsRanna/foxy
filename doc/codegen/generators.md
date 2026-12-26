@@ -155,8 +155,8 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWi
 | | 子表:`(linkKey, {page})` | select 投影列 → where 关联键 → orderBy → limit/offset |
 | `getXxxs()` | 仅主表 | 按主键排序的全量列表 |
 | `get*Locales` / `update*Locales` | 仅 locale helpers | 委托 `loadDbcLocaleField` / `updateDbcLocaleField` |
-| `storeXxx(entity)` | 主/子表 | 单 int key 且 `<= 0` 抛 `InvalidPrimaryKeyException` → `_beforeStore` → `prepareWriteJson(toJson())` → insert;符合重分配规则的重复键重试一次,再次冲突抛 `DuplicateKeyException`;单 int key 返回实际写入 key,其他 key 返回 void |
-| `updateXxx(originalKey, entity)` | 主/子表 | `_beforeUpdate` → update,duplicate 翻译;**「未命中 0 行」判断在 try 之外**(否则会被 duplicate 分支重新检查)→ 抛 `RecordNotFoundException` |
+| `storeXxx(entity)` | 主/子表 | 单 int key 调用 `_validatePrimaryKey` → `_beforeStore` → `prepareWriteJson(toJson())` → insert;符合重分配规则的重复键重试一次,再次冲突抛 `DuplicateKeyException`;单 int key 返回实际写入 key,其他 key 返回 void |
+| `updateXxx(originalKey, entity)` | 主/子表 | 单 int key 调用 `_validatePrimaryKey` → `_beforeUpdate` → update,duplicate 翻译;**「未命中 0 行」判断在 try 之外**(否则会被 duplicate 分支重新检查)→ 抛 `RecordNotFoundException` |
 | `_applyFilter` | 仅主表 | 对每个 filter 字段:`bool/decimal/integer` 与默认值不等才生效;`text` 非空才生效;`builder.where('`col`', value)` |
 | `_beforeStore` / `_beforeUpdate` / `_beforeDestroy` | 恒生成 | 空实现覆写钩子 |
 | `_whereKey` | 恒生成 | 单 key:`.where('`col`', key)`;复合 key:链式 `.where(...)` |
@@ -165,7 +165,8 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWi
 
 - **列名反引号**:`_column` 把物理列名包反引号再写 Dart 字符串(`'`rank`'`),laconic 不转义标识符,反引号统一规避 MySQL 保留字(`index`、`rank`),无需白名单;**含 `.` 的列名按段加反引号**(`` `it`.`name` ``,而不是把 `it.name` 当成单个标识符)。
 - **`_table` getter**:表名单一来源在 Entity 注解,生成 mixin 提供 `String get _table => '...';`;生成代码与手写实例方法都引用这个 getter,无需重复声明表名。
-- **重复键重分配**默认只重试一次。显式 `autoIncrementKey` 指定重分配字段，未指定时仅在恰好有一个非关联的整型主键字段时重试。作用域由 `linkKey` 与 `autoIncrementScope` 合并。复合主键的 `store` 返回 `void`。掉落表用 `retryOnDuplicate: false` 保留用户填写的物品 ID 或引用行标识，插入冲突直接抛出 `DuplicateKeyException`。
+- **单个整型主键**的新增和更新共用 `_validatePrimaryKey`，默认拒绝非正数并抛出 `InvalidPrimaryKeyException`。允许负数代表所有等级的 `spell_proc` 覆盖该方法，仅拒绝 0。更新仍由原主键定位。
+- **重复键重分配**默认只重试一次。显式 `autoIncrementKey` 指定重分配字段，未指定时仅在恰好有一个非关联的整型主键字段时重试。作用域由 `linkKey` 与 `autoIncrementScope` 合并。复合主键的 `store` 返回 `void`。掉落表的物品 ID 或引用行标识、禁用规则目标、翻译所属记录和生物法术槽位用 `retryOnDuplicate: false` 保留原值，插入冲突直接抛出 `DuplicateKeyException`。
 - **子表 `copy` 关联键**:`copyXxx` 时 `create(linkKey)` 用 `source.linkKey`,保证复制仍落在同一关联键下。
 
 ---

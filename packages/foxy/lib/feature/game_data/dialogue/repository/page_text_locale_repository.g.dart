@@ -34,24 +34,7 @@ mixin _PageTextLocaleRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = pageTextLocale.copyWith(
-        id: await nextMaxPlusOne(_table, '`ID`'),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(PageTextLocaleKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException('duplicate key in page_text_locale');
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in page_text_locale');
     }
   }
 

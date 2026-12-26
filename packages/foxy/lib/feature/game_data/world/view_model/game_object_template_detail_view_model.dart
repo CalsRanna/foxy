@@ -80,6 +80,7 @@ class GameObjectTemplateDetailViewModel
       _applyCandidate(result);
       persistedKey.value = key;
     } catch (error, stackTrace) {
+      entity.value = null;
       errorMessage.value = FoxyExceptions.message(error);
       LoggerUtil.instance.e(
         'Failed to load details',

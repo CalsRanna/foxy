@@ -51,11 +51,7 @@ mixin _SpellRangeRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
   ) => loadDbcLocaleField(id, field);
 
   Future<int> storeSpellRange(SpellRangeEntity spellRange) async {
-    if (spellRange.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(spellRange);
     await _beforeStore(spellRange);
     final json = prepareWriteJson(spellRange.toJson());
     try {
@@ -92,6 +88,7 @@ mixin _SpellRangeRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     int originalKey,
     SpellRangeEntity spellRange,
   ) async {
+    _validatePrimaryKey(spellRange);
     await _beforeUpdate(originalKey, spellRange);
     final values = spellRange.toJson();
     final json = prepareWriteJson(values);
@@ -129,6 +126,12 @@ mixin _SpellRangeRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     int originalKey,
     SpellRangeEntity spellRange,
   ) async {}
+
+  void _validatePrimaryKey(SpellRangeEntity spellRange) {
+    if (spellRange.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

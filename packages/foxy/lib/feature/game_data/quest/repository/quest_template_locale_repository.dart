@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'quest_template_locale_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(retryOnDuplicate: false)
 class QuestTemplateLocaleRepository
     with RepositoryMixin, _QuestTemplateLocaleRepositoryMixin {
   static const primaryKeyColumns = {'ID', 'locale'};

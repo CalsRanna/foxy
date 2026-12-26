@@ -48,6 +48,12 @@ final class FormEmitter {
     }
     if (model.skeletonEnabled) {
       buffer.writeln();
+      buffer
+        ..writeln('  @override')
+        ..writeln(
+          '  bool get canSave => !loading.value && entity.value != null;',
+        )
+        ..writeln();
       _emitDispose(buffer, model);
       buffer.writeln();
       _emitInitSignals(buffer, model);
@@ -195,6 +201,7 @@ final class FormEmitter {
       ..writeln('      _applyCandidate(result);')
       ..writeln('      persistedKey.value = key;')
       ..writeln('    } catch (error, stackTrace) {')
+      ..writeln('      entity.value = null;')
       ..writeln('      errorMessage.value = FoxyExceptions.message(error);')
       ..writeln(
         "      LoggerUtil.instance.e('Failed to load details', error: error, stackTrace: stackTrace);",
@@ -250,6 +257,9 @@ final class FormEmitter {
       ..writeln(
         '  Future<void> persist() => EntityWrittenEvent.capture(() async {',
       )
+      ..writeln('    if (!canSave) {')
+      ..writeln("      throw RecordNotFoundException('detail not loaded');")
+      ..writeln('    }')
       ..writeln('    if (submitting.value) {')
       ..writeln("      throw BusyException('operation already in progress');")
       ..writeln('    }')

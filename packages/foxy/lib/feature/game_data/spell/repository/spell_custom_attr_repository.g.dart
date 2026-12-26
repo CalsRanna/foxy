@@ -26,11 +26,7 @@ mixin _SpellCustomAttrRepositoryMixin on RepositoryMixin {
   Future<int> storeSpellCustomAttr(
     SpellCustomAttrEntity spellCustomAttr,
   ) async {
-    if (spellCustomAttr.spellId <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(spellCustomAttr);
     await _beforeStore(spellCustomAttr);
     final json = prepareWriteJson(spellCustomAttr.toJson());
     try {
@@ -50,6 +46,7 @@ mixin _SpellCustomAttrRepositoryMixin on RepositoryMixin {
     int originalKey,
     SpellCustomAttrEntity spellCustomAttr,
   ) async {
+    _validatePrimaryKey(spellCustomAttr);
     await _beforeUpdate(originalKey, spellCustomAttr);
     final values = spellCustomAttr.toJson();
     final json = prepareWriteJson(values);
@@ -81,6 +78,12 @@ mixin _SpellCustomAttrRepositoryMixin on RepositoryMixin {
     int originalKey,
     SpellCustomAttrEntity spellCustomAttr,
   ) async {}
+
+  void _validatePrimaryKey(SpellCustomAttrEntity spellCustomAttr) {
+    if (spellCustomAttr.spellId <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'spell_id': key};
 

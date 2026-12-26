@@ -101,11 +101,7 @@ mixin _GameObjectTemplateRepositoryMixin on RepositoryMixin {
   Future<int> storeGameObjectTemplate(
     GameObjectTemplateEntity gameObjectTemplate,
   ) async {
-    if (gameObjectTemplate.entry <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(gameObjectTemplate);
     await _beforeStore(gameObjectTemplate);
     final json = prepareWriteJson(gameObjectTemplate.toJson());
     try {
@@ -142,6 +138,7 @@ mixin _GameObjectTemplateRepositoryMixin on RepositoryMixin {
     int originalKey,
     GameObjectTemplateEntity gameObjectTemplate,
   ) async {
+    _validatePrimaryKey(gameObjectTemplate);
     await _beforeUpdate(originalKey, gameObjectTemplate);
     final values = gameObjectTemplate.toJson();
     final json = prepareWriteJson(values);
@@ -193,6 +190,12 @@ mixin _GameObjectTemplateRepositoryMixin on RepositoryMixin {
     int originalKey,
     GameObjectTemplateEntity gameObjectTemplate,
   ) async {}
+
+  void _validatePrimaryKey(GameObjectTemplateEntity gameObjectTemplate) {
+    if (gameObjectTemplate.entry <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'entry': key};
 

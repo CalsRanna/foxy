@@ -97,11 +97,7 @@ mixin _GlyphPropertyRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storeGlyphProperty(GlyphPropertyEntity glyphProperty) async {
-    if (glyphProperty.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(glyphProperty);
     await _beforeStore(glyphProperty);
     final json = prepareWriteJson(glyphProperty.toJson());
     try {
@@ -140,6 +136,7 @@ mixin _GlyphPropertyRepositoryMixin on RepositoryMixin {
     int originalKey,
     GlyphPropertyEntity glyphProperty,
   ) async {
+    _validatePrimaryKey(glyphProperty);
     await _beforeUpdate(originalKey, glyphProperty);
     final values = glyphProperty.toJson();
     final json = prepareWriteJson(values);
@@ -190,6 +187,12 @@ mixin _GlyphPropertyRepositoryMixin on RepositoryMixin {
     int originalKey,
     GlyphPropertyEntity glyphProperty,
   ) async {}
+
+  void _validatePrimaryKey(GlyphPropertyEntity glyphProperty) {
+    if (glyphProperty.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

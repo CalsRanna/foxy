@@ -96,11 +96,7 @@ mixin _ItemTemplateRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storeItemTemplate(ItemTemplateEntity itemTemplate) async {
-    if (itemTemplate.entry <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(itemTemplate);
     await _beforeStore(itemTemplate);
     final json = prepareWriteJson(itemTemplate.toJson());
     try {
@@ -137,6 +133,7 @@ mixin _ItemTemplateRepositoryMixin on RepositoryMixin {
     int originalKey,
     ItemTemplateEntity itemTemplate,
   ) async {
+    _validatePrimaryKey(itemTemplate);
     await _beforeUpdate(originalKey, itemTemplate);
     final values = itemTemplate.toJson();
     final json = prepareWriteJson(values);
@@ -183,6 +180,12 @@ mixin _ItemTemplateRepositoryMixin on RepositoryMixin {
     int originalKey,
     ItemTemplateEntity itemTemplate,
   ) async {}
+
+  void _validatePrimaryKey(ItemTemplateEntity itemTemplate) {
+    if (itemTemplate.entry <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'entry': key};
 

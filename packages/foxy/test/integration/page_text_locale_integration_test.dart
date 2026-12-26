@@ -34,9 +34,6 @@ create table `page_text_locale` (
 
   final pageText = PageTextRepository();
   final locale = PageTextLocaleRepository();
-  const applyLocaleChanges = ApplyDatabaseLocaleChangesUseCase(
-    transaction: DatabaseTransaction(),
-  );
   final localeSettings = LocaleQuerySettings();
 
   setUpAll(() async {
@@ -248,6 +245,14 @@ create table `page_text` (
         const PageTextLocaleEntity(id: 5, locale: 'enUS', text: 'orig'),
       );
 
+      final bus = EventBus(sync: true);
+      addTearDown(bus.destroy);
+      final events = <EntityWrittenEvent>[];
+      bus.on<EntityWrittenEvent>().listen(events.add);
+      final applyLocaleChanges = ApplyDatabaseLocaleChangesUseCase(
+        transaction: const DatabaseTransaction(),
+        eventBus: bus,
+      );
       await applyLocaleChanges.execute(
         destroy: locale.destroyPageTextLocale,
         update: locale.updatePageTextLocale,
@@ -264,6 +269,40 @@ create table `page_text` (
       final applied = await locale.getBriefPageTextLocales(id: 5);
       expect(applied.map((row) => row.locale).toList(), ['frFR', 'zhCN']);
       expect(applied.last.text, '新');
+      expect(events.single.log.module, 'page_text_locale');
+      expect(events.single.log.details!.rows, hasLength(3));
+      events.clear();
+
+      await applyLocaleChanges.execute(
+        destroy: locale.destroyPageTextLocale,
+        update: locale.updatePageTextLocale,
+        store: locale.storePageTextLocale,
+        creations: const <PageTextLocaleEntity>[],
+        deletions: const <PageTextLocaleKey>[],
+        updates: {
+          const PageTextLocaleKey(id: 5, locale: 'zhCN'):
+              const PageTextLocaleEntity(id: 5, locale: 'zhCN', text: '新'),
+        },
+      );
+      expect(events, isEmpty, reason: 'No fields changed');
+
+      // A conflicting locale belongs to this page. Never retry on a new ID.
+      await expectLater(
+        applyLocaleChanges.execute(
+          destroy: locale.destroyPageTextLocale,
+          update: locale.updatePageTextLocale,
+          store: locale.storePageTextLocale,
+          creations: const [
+            PageTextLocaleEntity(id: 5, locale: 'zhCN', text: 'duplicate'),
+          ],
+          deletions: const [PageTextLocaleKey(id: 5, locale: 'frFR')],
+          updates: const <PageTextLocaleKey, PageTextLocaleEntity>{},
+        ),
+        throwsA(isA<DuplicateKeyException>()),
+      );
+      expect(events, isEmpty);
+      expect(await locale.countPageTextLocales(id: 5), 2);
+      expect(await locale.countPageTextLocales(id: 6), 0);
 
       // The update targets a missing key, so the whole batch must roll back —
       // including the deletion that ran before it.
@@ -287,6 +326,7 @@ create table `page_text` (
         ),
         throwsA(isA<RecordNotFoundException>()),
       );
+      expect(events, isEmpty);
       expect(
         (await locale.getBriefPageTextLocales(id: 5))
             .map((row) => row.locale)
@@ -298,6 +338,20 @@ create table `page_text` (
   });
 
   group('Page text business rules', () {
+    test('A page ID change cannot replace an existing page', () async {
+      const first = PageTextEntity(id: 10, text: 'first');
+      await pageText.storePageText(first);
+      await pageText.storePageText(
+        const PageTextEntity(id: 20, text: 'second'),
+      );
+      await expectLater(
+        pageText.updatePageText(10, first.copyWith(id: 20)),
+        throwsA(isA<DuplicateKeyException>()),
+      );
+      expect((await pageText.getPageText(10))!.text, 'first');
+      expect((await pageText.getPageText(20))!.text, 'second');
+    });
+
     test('A NextPageID pointing to a missing page is rejected', () async {
       await expectLater(
         pageText.storePageText(

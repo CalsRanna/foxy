@@ -56,11 +56,7 @@ mixin _SkillLineCategoryRepositoryMixin
   Future<int> storeSkillLineCategory(
     SkillLineCategoryEntity skillLineCategory,
   ) async {
-    if (skillLineCategory.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(skillLineCategory);
     await _beforeStore(skillLineCategory);
     final json = prepareWriteJson(skillLineCategory.toJson());
     try {
@@ -99,6 +95,7 @@ mixin _SkillLineCategoryRepositoryMixin
     int originalKey,
     SkillLineCategoryEntity skillLineCategory,
   ) async {
+    _validatePrimaryKey(skillLineCategory);
     await _beforeUpdate(originalKey, skillLineCategory);
     final values = skillLineCategory.toJson();
     final json = prepareWriteJson(values);
@@ -140,6 +137,12 @@ mixin _SkillLineCategoryRepositoryMixin
     int originalKey,
     SkillLineCategoryEntity skillLineCategory,
   ) async {}
+
+  void _validatePrimaryKey(SkillLineCategoryEntity skillLineCategory) {
+    if (skillLineCategory.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

@@ -89,11 +89,7 @@ mixin _TalentRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storeTalent(TalentEntity talent) async {
-    if (talent.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(talent);
     await _beforeStore(talent);
     final json = prepareWriteJson(talent.toJson());
     try {
@@ -125,6 +121,7 @@ mixin _TalentRepositoryMixin on RepositoryMixin {
   }
 
   Future<void> updateTalent(int originalKey, TalentEntity talent) async {
+    _validatePrimaryKey(talent);
     await _beforeUpdate(originalKey, talent);
     final values = talent.toJson();
     final json = prepareWriteJson(values);
@@ -168,6 +165,12 @@ mixin _TalentRepositoryMixin on RepositoryMixin {
   Future<void> _beforeStore(TalentEntity talent) async {}
 
   Future<void> _beforeUpdate(int originalKey, TalentEntity talent) async {}
+
+  void _validatePrimaryKey(TalentEntity talent) {
+    if (talent.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

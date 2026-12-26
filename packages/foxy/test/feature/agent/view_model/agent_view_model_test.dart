@@ -33,6 +33,51 @@ void main() {
     await tempDir.delete(recursive: true);
   });
 
+  test(
+    'A failed delete keeps the active session, messages and draft',
+    () async {
+      final failing = _FailingDeleteStore(root: tempDir);
+      await failing.createSession('prior');
+      await failing.appendMessage('prior', AgentChatRole.user, 'question');
+      final vm = _buildViewModel(_FakeChat(), failing);
+      addTearDown(vm.dispose);
+      await vm.initSignals();
+      final original = vm.activeSession!;
+      vm.draftController.init('draft');
+      await expectLater(
+        vm.deleteSession('prior'),
+        throwsA(isA<FileSystemException>()),
+      );
+      expect(vm.sessions.value.single.id, 'prior');
+      expect(vm.activeSession, same(original));
+      expect(vm.messages.value.single.text, 'question');
+      expect(vm.draftController.collect(), 'draft');
+      expect((await failing.list()).single.id, 'prior');
+    },
+  );
+
+  test(
+    'A deletion error after removing the transcript clears the missing session',
+    () async {
+      final failing = _FailingDeleteStore(root: tempDir, removeFirst: true);
+      await failing.createSession('prior');
+      await failing.appendMessage('prior', AgentChatRole.user, 'question');
+      final vm = _buildViewModel(_FakeChat(), failing);
+      addTearDown(vm.dispose);
+      await vm.initSignals();
+      vm.draftController.init('draft');
+      await expectLater(
+        vm.deleteSession('prior'),
+        throwsA(isA<FileSystemException>()),
+      );
+      expect(await failing.list(), isEmpty);
+      expect(vm.sessions.value, isEmpty);
+      expect(vm.activeSessionId.value, isNull);
+      expect(vm.messages.value, isEmpty);
+      expect(vm.draftController.collect(), isEmpty);
+    },
+  );
+
   test('the next send sees DBC tables added to the database', () async {
     final config = _MemoryConfigUtil();
     final driver = _CatalogDriver();
@@ -871,6 +916,18 @@ final class _CatalogDriver extends Fake implements DatabaseDriver {
           'DATA_TYPE': 'int',
         }),
     ];
+  }
+}
+
+final class _FailingDeleteStore extends AgentSessionStore {
+  final bool removeFirst;
+
+  _FailingDeleteStore({required super.root, this.removeFirst = false});
+
+  @override
+  Future<void> deleteSession(String id) async {
+    if (removeFirst) await super.deleteSession(id);
+    throw const FileSystemException('simulated deletion failure');
   }
 }
 

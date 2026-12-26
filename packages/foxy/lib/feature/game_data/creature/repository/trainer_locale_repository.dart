@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'trainer_locale_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(retryOnDuplicate: false)
 class TrainerLocaleRepository
     with RepositoryMixin, _TrainerLocaleRepositoryMixin {
   static const primaryKeyColumns = {'Id', 'locale'};

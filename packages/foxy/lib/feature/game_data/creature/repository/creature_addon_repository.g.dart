@@ -24,11 +24,7 @@ mixin _CreatureAddonRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storeCreatureAddon(CreatureAddonEntity creatureAddon) async {
-    if (creatureAddon.guid <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(creatureAddon);
     await _beforeStore(creatureAddon);
     final json = prepareWriteJson(creatureAddon.toJson());
     try {
@@ -48,6 +44,7 @@ mixin _CreatureAddonRepositoryMixin on RepositoryMixin {
     int originalKey,
     CreatureAddonEntity creatureAddon,
   ) async {
+    _validatePrimaryKey(creatureAddon);
     await _beforeUpdate(originalKey, creatureAddon);
     final values = creatureAddon.toJson();
     final json = prepareWriteJson(values);
@@ -79,6 +76,12 @@ mixin _CreatureAddonRepositoryMixin on RepositoryMixin {
     int originalKey,
     CreatureAddonEntity creatureAddon,
   ) async {}
+
+  void _validatePrimaryKey(CreatureAddonEntity creatureAddon) {
+    if (creatureAddon.guid <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'guid': key};
 

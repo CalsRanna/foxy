@@ -30,11 +30,7 @@ mixin _CreatureOnKillReputationRepositoryMixin on RepositoryMixin {
   Future<int> storeCreatureOnKillReputation(
     CreatureOnKillReputationEntity creatureOnKillReputation,
   ) async {
-    if (creatureOnKillReputation.creatureID <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(creatureOnKillReputation);
     await _beforeStore(creatureOnKillReputation);
     final json = prepareWriteJson(creatureOnKillReputation.toJson());
     try {
@@ -56,6 +52,7 @@ mixin _CreatureOnKillReputationRepositoryMixin on RepositoryMixin {
     int originalKey,
     CreatureOnKillReputationEntity creatureOnKillReputation,
   ) async {
+    _validatePrimaryKey(creatureOnKillReputation);
     await _beforeUpdate(originalKey, creatureOnKillReputation);
     final values = creatureOnKillReputation.toJson();
     final json = prepareWriteJson(values);
@@ -93,6 +90,14 @@ mixin _CreatureOnKillReputationRepositoryMixin on RepositoryMixin {
     int originalKey,
     CreatureOnKillReputationEntity creatureOnKillReputation,
   ) async {}
+
+  void _validatePrimaryKey(
+    CreatureOnKillReputationEntity creatureOnKillReputation,
+  ) {
+    if (creatureOnKillReputation.creatureID <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'creature_id': key};
 

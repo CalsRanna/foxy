@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'achievement_reward_locale_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(retryOnDuplicate: false)
 class AchievementRewardLocaleRepository
     with RepositoryMixin, _AchievementRewardLocaleRepositoryMixin {
   Future<List<AchievementRewardLocaleEntity>> getAchievementRewardLocales(

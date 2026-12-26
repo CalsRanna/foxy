@@ -223,6 +223,8 @@ mixin _SpellRankLinkedListViewModelMixin on FieldControllerMixin {
   Future<void> setLinkKey(int linkKey) async {
     _interactionToken++;
     if (this.linkKey.value != linkKey) {
+      items.value = [];
+      total.value = 0;
       page.value = 1;
       queryVersion.value++;
     }

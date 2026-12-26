@@ -56,11 +56,7 @@ mixin _DbcItemRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storeDbcItem(DbcItemEntity dbcItem) async {
-    if (dbcItem.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(dbcItem);
     await _beforeStore(dbcItem);
     final json = prepareWriteJson(dbcItem.toJson());
     try {
@@ -77,6 +73,7 @@ mixin _DbcItemRepositoryMixin on RepositoryMixin {
   }
 
   Future<void> updateDbcItem(int originalKey, DbcItemEntity dbcItem) async {
+    _validatePrimaryKey(dbcItem);
     await _beforeUpdate(originalKey, dbcItem);
     final values = dbcItem.toJson();
     final json = prepareWriteJson(values);
@@ -105,6 +102,12 @@ mixin _DbcItemRepositoryMixin on RepositoryMixin {
   Future<void> _beforeStore(DbcItemEntity dbcItem) async {}
 
   Future<void> _beforeUpdate(int originalKey, DbcItemEntity dbcItem) async {}
+
+  void _validatePrimaryKey(DbcItemEntity dbcItem) {
+    if (dbcItem.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

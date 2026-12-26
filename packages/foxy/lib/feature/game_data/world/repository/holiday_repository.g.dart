@@ -90,11 +90,7 @@ mixin _HolidayRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storeHoliday(HolidayEntity holiday) async {
-    if (holiday.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(holiday);
     await _beforeStore(holiday);
     final json = prepareWriteJson(holiday.toJson());
     try {
@@ -128,6 +124,7 @@ mixin _HolidayRepositoryMixin on RepositoryMixin {
   }
 
   Future<void> updateHoliday(int originalKey, HolidayEntity holiday) async {
+    _validatePrimaryKey(holiday);
     await _beforeUpdate(originalKey, holiday);
     final values = holiday.toJson();
     final json = prepareWriteJson(values);
@@ -171,6 +168,12 @@ mixin _HolidayRepositoryMixin on RepositoryMixin {
   Future<void> _beforeStore(HolidayEntity holiday) async {}
 
   Future<void> _beforeUpdate(int originalKey, HolidayEntity holiday) async {}
+
+  void _validatePrimaryKey(HolidayEntity holiday) {
+    if (holiday.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

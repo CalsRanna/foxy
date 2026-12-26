@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'quest_offer_reward_locale_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(retryOnDuplicate: false)
 class QuestOfferRewardLocaleRepository
     with RepositoryMixin, _QuestOfferRewardLocaleRepositoryMixin {
   static const primaryKeyColumns = {'ID', 'locale'};

@@ -44,26 +44,7 @@ mixin _AchievementRewardLocaleRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = achievementRewardLocale.copyWith(
-        id: await nextMaxPlusOne(_table, '`ID`'),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(AchievementRewardLocaleKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in achievement_reward_locale',
-          );
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in achievement_reward_locale');
     }
   }
 

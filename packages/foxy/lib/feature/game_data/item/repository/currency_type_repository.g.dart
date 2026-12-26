@@ -90,11 +90,7 @@ mixin _CurrencyTypeRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storeCurrencyType(CurrencyTypeEntity currencyType) async {
-    if (currencyType.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(currencyType);
     await _beforeStore(currencyType);
     final json = prepareWriteJson(currencyType.toJson());
     try {
@@ -133,6 +129,7 @@ mixin _CurrencyTypeRepositoryMixin on RepositoryMixin {
     int originalKey,
     CurrencyTypeEntity currencyType,
   ) async {
+    _validatePrimaryKey(currencyType);
     await _beforeUpdate(originalKey, currencyType);
     final values = currencyType.toJson();
     final json = prepareWriteJson(values);
@@ -179,6 +176,12 @@ mixin _CurrencyTypeRepositoryMixin on RepositoryMixin {
     int originalKey,
     CurrencyTypeEntity currencyType,
   ) async {}
+
+  void _validatePrimaryKey(CurrencyTypeEntity currencyType) {
+    if (currencyType.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

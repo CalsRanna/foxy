@@ -25,6 +25,9 @@ mixin _TrainerDetailViewModelMixin on FieldControllerMixin {
   late final greetingController = registerController(StringFieldController());
   late final verifiedBuildController = registerController(IntFieldController());
 
+  @override
+  bool get canSave => !loading.value && entity.value != null;
+
   void dispose() {
     disposeControllers();
   }
@@ -50,6 +53,7 @@ mixin _TrainerDetailViewModelMixin on FieldControllerMixin {
       _applyCandidate(result);
       persistedKey.value = key;
     } catch (error, stackTrace) {
+      entity.value = null;
       errorMessage.value = FoxyExceptions.message(error);
       LoggerUtil.instance.e(
         'Failed to load details',
@@ -63,6 +67,9 @@ mixin _TrainerDetailViewModelMixin on FieldControllerMixin {
   }
 
   Future<void> persist() => EntityWrittenEvent.capture(() async {
+    if (!canSave) {
+      throw RecordNotFoundException('detail not loaded');
+    }
     if (submitting.value) {
       throw BusyException('operation already in progress');
     }

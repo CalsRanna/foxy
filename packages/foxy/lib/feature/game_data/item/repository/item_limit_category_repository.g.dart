@@ -56,11 +56,7 @@ mixin _ItemLimitCategoryRepositoryMixin
   Future<int> storeItemLimitCategory(
     ItemLimitCategoryEntity itemLimitCategory,
   ) async {
-    if (itemLimitCategory.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(itemLimitCategory);
     await _beforeStore(itemLimitCategory);
     final json = prepareWriteJson(itemLimitCategory.toJson());
     try {
@@ -99,6 +95,7 @@ mixin _ItemLimitCategoryRepositoryMixin
     int originalKey,
     ItemLimitCategoryEntity itemLimitCategory,
   ) async {
+    _validatePrimaryKey(itemLimitCategory);
     await _beforeUpdate(originalKey, itemLimitCategory);
     final values = itemLimitCategory.toJson();
     final json = prepareWriteJson(values);
@@ -140,6 +137,12 @@ mixin _ItemLimitCategoryRepositoryMixin
     int originalKey,
     ItemLimitCategoryEntity itemLimitCategory,
   ) async {}
+
+  void _validatePrimaryKey(ItemLimitCategoryEntity itemLimitCategory) {
+    if (itemLimitCategory.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

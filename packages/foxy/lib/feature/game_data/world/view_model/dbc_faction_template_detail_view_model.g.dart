@@ -30,6 +30,9 @@ mixin _DbcFactionTemplateDetailViewModelMixin on FieldControllerMixin {
   late final friend2Controller = registerController(IntFieldController());
   late final friend3Controller = registerController(IntFieldController());
 
+  @override
+  bool get canSave => !loading.value && entity.value != null;
+
   void dispose() {
     disposeControllers();
   }
@@ -55,6 +58,7 @@ mixin _DbcFactionTemplateDetailViewModelMixin on FieldControllerMixin {
       _applyCandidate(result);
       persistedKey.value = key;
     } catch (error, stackTrace) {
+      entity.value = null;
       errorMessage.value = FoxyExceptions.message(error);
       LoggerUtil.instance.e(
         'Failed to load details',
@@ -68,6 +72,9 @@ mixin _DbcFactionTemplateDetailViewModelMixin on FieldControllerMixin {
   }
 
   Future<void> persist() => EntityWrittenEvent.capture(() async {
+    if (!canSave) {
+      throw RecordNotFoundException('detail not loaded');
+    }
     if (submitting.value) {
       throw BusyException('operation already in progress');
     }

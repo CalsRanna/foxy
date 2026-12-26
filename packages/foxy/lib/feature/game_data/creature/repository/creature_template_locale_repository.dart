@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'creature_template_locale_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(retryOnDuplicate: false)
 class CreatureTemplateLocaleRepository
     with RepositoryMixin, _CreatureTemplateLocaleRepositoryMixin {
   static const primaryKeyColumns = {'entry', 'locale'};

@@ -553,6 +553,45 @@ void main() {
     },
   );
 
+  testWidgets(
+    'Failed loading blocks both save paths until a successful reload',
+    (tester) async {
+      final vm = _FakeDetailViewModel();
+      addTearDown(vm.dispose);
+      vm.loaded.value = false;
+      vm.errorMessage.value = '记录不存在';
+      var saves = 0;
+      await pumpScaffold(
+        tester,
+        FoxyDetailFormScope(
+          viewModel: vm,
+          loading: vm.loading,
+          submitting: vm.submitting,
+          errorMessage: vm.errorMessage,
+          onSave: () async {
+            saves++;
+          },
+          child: const SizedBox.shrink(),
+        ),
+      );
+      final button = find.ancestor(
+        of: find.text('保存'),
+        matching: find.byType(ShadButton),
+      );
+      expect(tester.widget<ShadButton>(button).enabled, isFalse);
+      await pressSave(tester);
+      await tester.pump();
+      expect(saves, 0);
+      vm.loaded.value = true;
+      vm.errorMessage.value = null;
+      await tester.pump();
+      expect(tester.widget<ShadButton>(button).enabled, isTrue);
+      await pressSave(tester);
+      await tester.pump();
+      expect(saves, 1);
+    },
+  );
+
   testWidgets('FoxyDetailFormScope disables Save and Cancel while submitting', (
     tester,
   ) async {
@@ -769,6 +808,7 @@ class _CompleteSetupViewModel extends SetupStatusViewModel {
 }
 
 class _FakeDetailViewModel with FieldControllerMixin {
+  final loaded = signal(true);
   final loading = signal(false);
   final submitting = signal(false);
   final errorMessage = signal<String?>(null);
@@ -778,6 +818,9 @@ class _FakeDetailViewModel with FieldControllerMixin {
   late final enumController = registerController(
     EnumFieldController<int>(fallback: 0),
   );
+
+  @override
+  bool get canSave => loaded.value;
 
   void dispose() => disposeControllers();
 }

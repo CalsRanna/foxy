@@ -53,11 +53,7 @@ mixin _CreatureSpellDataRepositoryMixin on RepositoryMixin {
   Future<int> storeCreatureSpellData(
     CreatureSpellDataEntity creatureSpellData,
   ) async {
-    if (creatureSpellData.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(creatureSpellData);
     await _beforeStore(creatureSpellData);
     final json = prepareWriteJson(creatureSpellData.toJson());
     try {
@@ -96,6 +92,7 @@ mixin _CreatureSpellDataRepositoryMixin on RepositoryMixin {
     int originalKey,
     CreatureSpellDataEntity creatureSpellData,
   ) async {
+    _validatePrimaryKey(creatureSpellData);
     await _beforeUpdate(originalKey, creatureSpellData);
     final values = creatureSpellData.toJson();
     final json = prepareWriteJson(values);
@@ -131,6 +128,12 @@ mixin _CreatureSpellDataRepositoryMixin on RepositoryMixin {
     int originalKey,
     CreatureSpellDataEntity creatureSpellData,
   ) async {}
+
+  void _validatePrimaryKey(CreatureSpellDataEntity creatureSpellData) {
+    if (creatureSpellData.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

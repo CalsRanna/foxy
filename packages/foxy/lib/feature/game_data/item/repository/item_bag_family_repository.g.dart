@@ -32,11 +32,7 @@ mixin _ItemBagFamilyRepositoryMixin
   ) => loadDbcLocaleField(id, field);
 
   Future<int> storeItemBagFamily(ItemBagFamilyEntity itemBagFamily) async {
-    if (itemBagFamily.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(itemBagFamily);
     await _beforeStore(itemBagFamily);
     final json = prepareWriteJson(itemBagFamily.toJson());
     try {
@@ -75,6 +71,7 @@ mixin _ItemBagFamilyRepositoryMixin
     int originalKey,
     ItemBagFamilyEntity itemBagFamily,
   ) async {
+    _validatePrimaryKey(itemBagFamily);
     await _beforeUpdate(originalKey, itemBagFamily);
     final values = itemBagFamily.toJson();
     final json = prepareWriteJson(values);
@@ -116,6 +113,12 @@ mixin _ItemBagFamilyRepositoryMixin
     int originalKey,
     ItemBagFamilyEntity itemBagFamily,
   ) async {}
+
+  void _validatePrimaryKey(ItemBagFamilyEntity itemBagFamily) {
+    if (itemBagFamily.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

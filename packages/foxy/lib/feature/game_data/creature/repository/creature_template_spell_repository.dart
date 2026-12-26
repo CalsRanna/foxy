@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'creature_template_spell_repository.g.dart';
 
-@FoxyRepository(linkKey: ['creatureID'])
+@FoxyRepository(linkKey: ['creatureID'], retryOnDuplicate: false)
 class CreatureTemplateSpellRepository
     with RepositoryMixin, _CreatureTemplateSpellRepositoryMixin {
   static const maxIndex = 7;
@@ -89,6 +89,21 @@ class CreatureTemplateSpellRepository
     );
   }
 
+  @override
+  Future<void> _beforeStore(
+    CreatureTemplateSpellEntity creatureTemplateSpell,
+  ) async {
+    _validateIndex(creatureTemplateSpell.index);
+  }
+
+  @override
+  Future<void> _beforeUpdate(
+    CreatureTemplateSpellKey originalKey,
+    CreatureTemplateSpellEntity creatureTemplateSpell,
+  ) async {
+    _validateIndex(creatureTemplateSpell.index);
+  }
+
   static int nextAvailableIndex(Iterable<int> usedIndexes) {
     final used = usedIndexes.toSet();
     for (var index = minIndex; index <= maxIndex; index++) {
@@ -97,5 +112,13 @@ class CreatureTemplateSpellRepository
     throw ValidationException(
       'creature skill slots are full; only $minIndex-$maxIndex are allowed',
     );
+  }
+
+  static void _validateIndex(int index) {
+    if (index < minIndex || index > maxIndex) {
+      throw ValidationException(
+        'spell index must be between $minIndex and $maxIndex',
+      );
+    }
   }
 }

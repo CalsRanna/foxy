@@ -94,11 +94,7 @@ mixin _GemPropertyRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storeGemProperty(GemPropertyEntity gemProperty) async {
-    if (gemProperty.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(gemProperty);
     await _beforeStore(gemProperty);
     final json = prepareWriteJson(gemProperty.toJson());
     try {
@@ -137,6 +133,7 @@ mixin _GemPropertyRepositoryMixin on RepositoryMixin {
     int originalKey,
     GemPropertyEntity gemProperty,
   ) async {
+    _validatePrimaryKey(gemProperty);
     await _beforeUpdate(originalKey, gemProperty);
     final values = gemProperty.toJson();
     final json = prepareWriteJson(values);
@@ -183,6 +180,12 @@ mixin _GemPropertyRepositoryMixin on RepositoryMixin {
     int originalKey,
     GemPropertyEntity gemProperty,
   ) async {}
+
+  void _validatePrimaryKey(GemPropertyEntity gemProperty) {
+    if (gemProperty.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

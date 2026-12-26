@@ -47,6 +47,7 @@ final class RepositoryEmitter {
       _emitApplyFilter(buffer, model);
     }
     _emitWriteHooks(buffer, model);
+    _emitValidatePrimaryKey(buffer, model);
     _emitWhereKey(buffer, model);
     buffer.writeln('}');
     return buffer.toString();
@@ -361,17 +362,8 @@ final class RepositoryEmitter {
       '  $returnType store${model.baseName}'
       '(${model.entityClassName} $parameter) async {',
     );
-    if (model.keyFields.length == 1 &&
-        model.keyFields.single.dartType == 'int') {
-      buffer
-        ..writeln(
-          '    if ($parameter.${model.keyFields.single.dartName} <= 0) {',
-        )
-        ..writeln(
-          "      throw InvalidPrimaryKeyException("
-          "'primary key must be assigned before store');",
-        )
-        ..writeln('    }');
+    if (returnsKey) {
+      buffer.writeln('    _validatePrimaryKey($parameter);');
     }
     final retryScope = <String>{
       ...model.linkKeyFields.map((p) => p.dartName),
@@ -454,11 +446,14 @@ final class RepositoryEmitter {
 
   void _emitUpdate(StringBuffer buffer, RepositoryGenerationModel model) {
     final parameter = model.entityParameterName;
+    buffer.writeln(
+      '  Future<void> update${model.baseName}(${model.keyType} originalKey, '
+      '${model.entityClassName} $parameter) async {',
+    );
+    if (model.keyType == 'int') {
+      buffer.writeln('    _validatePrimaryKey($parameter);');
+    }
     buffer
-      ..writeln(
-        '  Future<void> update${model.baseName}(${model.keyType} originalKey, '
-        '${model.entityClassName} $parameter) async {',
-      )
       ..writeln('    await _beforeUpdate(originalKey, $parameter);')
       ..writeln('    final values = $parameter.toJson();')
       ..writeln('    final json = prepareWriteJson(values);')
@@ -507,6 +502,28 @@ final class RepositoryEmitter {
       )
       ..writeln('      updateDbcLocaleField(id, field, locales);')
       ..writeln();
+  }
+
+  void _emitValidatePrimaryKey(
+    StringBuffer buffer,
+    RepositoryGenerationModel model,
+  ) {
+    if (model.keyType == 'int') {
+      final parameter = model.entityParameterName;
+      buffer
+        ..writeln(
+          '  void _validatePrimaryKey(${model.entityClassName} $parameter) {',
+        )
+        ..writeln(
+          '    if ($parameter.${model.keyFields.single.dartName} <= 0) {',
+        )
+        ..writeln(
+          "      throw InvalidPrimaryKeyException('primary key must be positive');",
+        )
+        ..writeln('    }')
+        ..writeln('  }')
+        ..writeln();
+    }
   }
 
   void _emitWhereKey(StringBuffer buffer, RepositoryGenerationModel model) {

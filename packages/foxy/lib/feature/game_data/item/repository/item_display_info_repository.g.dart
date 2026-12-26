@@ -97,11 +97,7 @@ mixin _ItemDisplayInfoRepositoryMixin on RepositoryMixin {
   Future<int> storeItemDisplayInfo(
     ItemDisplayInfoEntity itemDisplayInfo,
   ) async {
-    if (itemDisplayInfo.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(itemDisplayInfo);
     await _beforeStore(itemDisplayInfo);
     final json = prepareWriteJson(itemDisplayInfo.toJson());
     try {
@@ -140,6 +136,7 @@ mixin _ItemDisplayInfoRepositoryMixin on RepositoryMixin {
     int originalKey,
     ItemDisplayInfoEntity itemDisplayInfo,
   ) async {
+    _validatePrimaryKey(itemDisplayInfo);
     await _beforeUpdate(originalKey, itemDisplayInfo);
     final values = itemDisplayInfo.toJson();
     final json = prepareWriteJson(values);
@@ -193,6 +190,12 @@ mixin _ItemDisplayInfoRepositoryMixin on RepositoryMixin {
     int originalKey,
     ItemDisplayInfoEntity itemDisplayInfo,
   ) async {}
+
+  void _validatePrimaryKey(ItemDisplayInfoEntity itemDisplayInfo) {
+    if (itemDisplayInfo.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

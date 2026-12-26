@@ -98,7 +98,7 @@ void main() {
         createRepository: _TestTrainerRepository.new,
         originalKey: originalKey,
         candidate: candidate,
-        missingCandidate: const TrainerEntity(),
+        missingCandidate: const TrainerEntity(id: originalKey),
         update: (repository, key, row) => repository.updateTrainer(key, row),
         destroy: (repository, key) => repository.destroyTrainer(key),
         expectedValues: candidate.toJson().values,
@@ -168,7 +168,9 @@ void main() {
         createRepository: _TestCreatureDefaultTrainerRepository.new,
         originalKey: originalKey,
         candidate: candidate,
-        missingCandidate: const CreatureDefaultTrainerEntity(),
+        missingCandidate: const CreatureDefaultTrainerEntity(
+          creatureId: originalKey,
+        ),
         update: (repository, key, row) =>
             repository.updateCreatureDefaultTrainer(key, row),
         destroy: (repository, key) =>

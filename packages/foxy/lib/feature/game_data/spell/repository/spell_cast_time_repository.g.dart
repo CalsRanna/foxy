@@ -44,11 +44,7 @@ mixin _SpellCastTimeRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storeSpellCastTime(SpellCastTimeEntity spellCastTime) async {
-    if (spellCastTime.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(spellCastTime);
     await _beforeStore(spellCastTime);
     final json = prepareWriteJson(spellCastTime.toJson());
     try {
@@ -87,6 +83,7 @@ mixin _SpellCastTimeRepositoryMixin on RepositoryMixin {
     int originalKey,
     SpellCastTimeEntity spellCastTime,
   ) async {
+    _validatePrimaryKey(spellCastTime);
     await _beforeUpdate(originalKey, spellCastTime);
     final values = spellCastTime.toJson();
     final json = prepareWriteJson(values);
@@ -122,6 +119,12 @@ mixin _SpellCastTimeRepositoryMixin on RepositoryMixin {
     int originalKey,
     SpellCastTimeEntity spellCastTime,
   ) async {}
+
+  void _validatePrimaryKey(SpellCastTimeEntity spellCastTime) {
+    if (spellCastTime.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

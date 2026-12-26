@@ -93,11 +93,7 @@ mixin _QuestInfoRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
   ) => loadDbcLocaleField(id, field);
 
   Future<int> storeQuestInfo(QuestInfoEntity questInfo) async {
-    if (questInfo.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(questInfo);
     await _beforeStore(questInfo);
     final json = prepareWriteJson(questInfo.toJson());
     try {
@@ -134,6 +130,7 @@ mixin _QuestInfoRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     int originalKey,
     QuestInfoEntity questInfo,
   ) async {
+    _validatePrimaryKey(questInfo);
     await _beforeUpdate(originalKey, questInfo);
     final values = questInfo.toJson();
     final json = prepareWriteJson(values);
@@ -186,6 +183,12 @@ mixin _QuestInfoRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     int originalKey,
     QuestInfoEntity questInfo,
   ) async {}
+
+  void _validatePrimaryKey(QuestInfoEntity questInfo) {
+    if (questInfo.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

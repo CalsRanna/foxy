@@ -94,11 +94,7 @@ mixin _DbcFactionRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
   ) => loadDbcLocaleField(id, field);
 
   Future<int> storeDbcFaction(DbcFactionEntity dbcFaction) async {
-    if (dbcFaction.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(dbcFaction);
     await _beforeStore(dbcFaction);
     final json = prepareWriteJson(dbcFaction.toJson());
     try {
@@ -135,6 +131,7 @@ mixin _DbcFactionRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     int originalKey,
     DbcFactionEntity dbcFaction,
   ) async {
+    _validatePrimaryKey(dbcFaction);
     await _beforeUpdate(originalKey, dbcFaction);
     final values = dbcFaction.toJson();
     final json = prepareWriteJson(values);
@@ -187,6 +184,12 @@ mixin _DbcFactionRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     int originalKey,
     DbcFactionEntity dbcFaction,
   ) async {}
+
+  void _validatePrimaryKey(DbcFactionEntity dbcFaction) {
+    if (dbcFaction.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

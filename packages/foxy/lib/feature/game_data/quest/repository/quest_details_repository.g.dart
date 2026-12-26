@@ -24,11 +24,7 @@ mixin _QuestDetailsRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storeQuestDetails(QuestDetailsEntity questDetails) async {
-    if (questDetails.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(questDetails);
     await _beforeStore(questDetails);
     final json = prepareWriteJson(questDetails.toJson());
     try {
@@ -48,6 +44,7 @@ mixin _QuestDetailsRepositoryMixin on RepositoryMixin {
     int originalKey,
     QuestDetailsEntity questDetails,
   ) async {
+    _validatePrimaryKey(questDetails);
     await _beforeUpdate(originalKey, questDetails);
     final values = questDetails.toJson();
     final json = prepareWriteJson(values);
@@ -79,6 +76,12 @@ mixin _QuestDetailsRepositoryMixin on RepositoryMixin {
     int originalKey,
     QuestDetailsEntity questDetails,
   ) async {}
+
+  void _validatePrimaryKey(QuestDetailsEntity questDetails) {
+    if (questDetails.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

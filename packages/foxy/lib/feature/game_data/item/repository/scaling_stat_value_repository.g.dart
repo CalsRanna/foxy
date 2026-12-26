@@ -105,11 +105,7 @@ mixin _ScalingStatValueRepositoryMixin on RepositoryMixin {
   Future<int> storeScalingStatValue(
     ScalingStatValueEntity scalingStatValue,
   ) async {
-    if (scalingStatValue.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(scalingStatValue);
     await _beforeStore(scalingStatValue);
     final json = prepareWriteJson(scalingStatValue.toJson());
     try {
@@ -148,6 +144,7 @@ mixin _ScalingStatValueRepositoryMixin on RepositoryMixin {
     int originalKey,
     ScalingStatValueEntity scalingStatValue,
   ) async {
+    _validatePrimaryKey(scalingStatValue);
     await _beforeUpdate(originalKey, scalingStatValue);
     final values = scalingStatValue.toJson();
     final json = prepareWriteJson(values);
@@ -197,6 +194,12 @@ mixin _ScalingStatValueRepositoryMixin on RepositoryMixin {
     int originalKey,
     ScalingStatValueEntity scalingStatValue,
   ) async {}
+
+  void _validatePrimaryKey(ScalingStatValueEntity scalingStatValue) {
+    if (scalingStatValue.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

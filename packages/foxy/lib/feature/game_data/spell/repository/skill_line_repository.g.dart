@@ -90,11 +90,7 @@ mixin _SkillLineRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
   ) => loadDbcLocaleField(id, field);
 
   Future<int> storeSkillLine(SkillLineEntity skillLine) async {
-    if (skillLine.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(skillLine);
     await _beforeStore(skillLine);
     final json = prepareWriteJson(skillLine.toJson());
     try {
@@ -131,6 +127,7 @@ mixin _SkillLineRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     int originalKey,
     SkillLineEntity skillLine,
   ) async {
+    _validatePrimaryKey(skillLine);
     await _beforeUpdate(originalKey, skillLine);
     final values = skillLine.toJson();
     final json = prepareWriteJson(values);
@@ -183,6 +180,12 @@ mixin _SkillLineRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     int originalKey,
     SkillLineEntity skillLine,
   ) async {}
+
+  void _validatePrimaryKey(SkillLineEntity skillLine) {
+    if (skillLine.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

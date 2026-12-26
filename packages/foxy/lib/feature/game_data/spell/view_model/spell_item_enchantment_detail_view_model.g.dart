@@ -69,6 +69,9 @@ mixin _SpellItemEnchantmentDetailViewModelMixin on FieldControllerMixin {
   );
   late final minLevelController = registerController(IntFieldController());
 
+  @override
+  bool get canSave => !loading.value && entity.value != null;
+
   void dispose() {
     disposeControllers();
   }
@@ -94,6 +97,7 @@ mixin _SpellItemEnchantmentDetailViewModelMixin on FieldControllerMixin {
       _applyCandidate(result);
       persistedKey.value = key;
     } catch (error, stackTrace) {
+      entity.value = null;
       errorMessage.value = FoxyExceptions.message(error);
       LoggerUtil.instance.e(
         'Failed to load details',
@@ -107,6 +111,9 @@ mixin _SpellItemEnchantmentDetailViewModelMixin on FieldControllerMixin {
   }
 
   Future<void> persist() => EntityWrittenEvent.capture(() async {
+    if (!canSave) {
+      throw RecordNotFoundException('detail not loaded');
+    }
     if (submitting.value) {
       throw BusyException('operation already in progress');
     }

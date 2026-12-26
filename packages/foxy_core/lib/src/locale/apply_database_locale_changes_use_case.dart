@@ -34,22 +34,30 @@ final class ApplyDatabaseLocaleChangesUseCase {
         await store(entity);
       }
       final eventBus = _eventBus;
-      final rows = ActivityLogCapture.current?.details?.rows;
-      if (eventBus == null || rows == null || rows.isEmpty) return;
-      final action = _inferAction(
-        creations: creations.length,
-        deletions: deletions.length,
-        updates: updates.length,
-      );
-      EntityWrittenEvent.publish(
-        eventBus,
-        ActivityLogEntity(
-          module: _stripFoxyPrefix(rows.first.table),
-          actionType: action,
-          entityName: _describeKey(rows.first.afterKey ?? rows.first.beforeKey),
-          createdAt: DateTime.now(),
-        ),
-      );
+      if (eventBus == null) return;
+      // Row writes register their capture callbacks first. Read the details
+      // after them, even when a caller owns the outer transaction.
+      final capture = ActivityLogCapture.current!;
+      DatabaseTransaction.afterCommit(() {
+        final details = capture.details;
+        if (details == null || details.rows.isEmpty) return;
+        final first = details.rows.first;
+        EntityWrittenEvent.publish(
+          eventBus,
+          ActivityLogEntity(
+            module: _stripFoxyPrefix(first.table),
+            actionType: _inferAction(
+              creations: creations.length,
+              deletions: deletions.length,
+              updates: updates.length,
+            ),
+            entityName: _describeKey(first.afterKey ?? first.beforeKey),
+            createdAt: DateTime.now(),
+            worldDatabase: capture.worldDatabase,
+            details: details,
+          ),
+        );
+      });
     }),
   );
 

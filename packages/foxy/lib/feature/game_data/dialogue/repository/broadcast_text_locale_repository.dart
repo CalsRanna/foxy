@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'broadcast_text_locale_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(retryOnDuplicate: false)
 class BroadcastTextLocaleRepository
     with RepositoryMixin, _BroadcastTextLocaleRepositoryMixin {
   static const primaryKeyColumns = {'ID', 'locale'};

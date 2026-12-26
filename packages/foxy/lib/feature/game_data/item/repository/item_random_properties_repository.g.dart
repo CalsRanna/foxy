@@ -108,11 +108,7 @@ mixin _ItemRandomPropertiesRepositoryMixin
   Future<int> storeItemRandomProperties(
     ItemRandomPropertiesEntity itemRandomProperties,
   ) async {
-    if (itemRandomProperties.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(itemRandomProperties);
     await _beforeStore(itemRandomProperties);
     final json = prepareWriteJson(itemRandomProperties.toJson());
     try {
@@ -151,6 +147,7 @@ mixin _ItemRandomPropertiesRepositoryMixin
     int originalKey,
     ItemRandomPropertiesEntity itemRandomProperties,
   ) async {
+    _validatePrimaryKey(itemRandomProperties);
     await _beforeUpdate(originalKey, itemRandomProperties);
     final values = itemRandomProperties.toJson();
     final json = prepareWriteJson(values);
@@ -212,6 +209,12 @@ mixin _ItemRandomPropertiesRepositoryMixin
     int originalKey,
     ItemRandomPropertiesEntity itemRandomProperties,
   ) async {}
+
+  void _validatePrimaryKey(ItemRandomPropertiesEntity itemRandomProperties) {
+    if (itemRandomProperties.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

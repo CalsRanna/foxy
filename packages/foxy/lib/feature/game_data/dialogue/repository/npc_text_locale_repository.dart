@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'npc_text_locale_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(retryOnDuplicate: false)
 class NpcTextLocaleRepository
     with RepositoryMixin, _NpcTextLocaleRepositoryMixin {
   static const primaryKeyColumns = {'ID', 'Locale'};

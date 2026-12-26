@@ -87,11 +87,7 @@ mixin _PageTextRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storePageText(PageTextEntity pageText) async {
-    if (pageText.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(pageText);
     await _beforeStore(pageText);
     final json = prepareWriteJson(pageText.toJson());
     try {
@@ -125,6 +121,7 @@ mixin _PageTextRepositoryMixin on RepositoryMixin {
   }
 
   Future<void> updatePageText(int originalKey, PageTextEntity pageText) async {
+    _validatePrimaryKey(pageText);
     await _beforeUpdate(originalKey, pageText);
     final values = pageText.toJson();
     final json = prepareWriteJson(values);
@@ -168,6 +165,12 @@ mixin _PageTextRepositoryMixin on RepositoryMixin {
   Future<void> _beforeStore(PageTextEntity pageText) async {}
 
   Future<void> _beforeUpdate(int originalKey, PageTextEntity pageText) async {}
+
+  void _validatePrimaryKey(PageTextEntity pageText) {
+    if (pageText.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

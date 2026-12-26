@@ -75,6 +75,7 @@ class ItemTemplateDetailViewModel
 
   @override
   Future<void> persist() async {
+    if (!canSave) throw RecordNotFoundException('detail not loaded');
     if (submitting.value) {
       throw BusyException('operation already in progress');
     }

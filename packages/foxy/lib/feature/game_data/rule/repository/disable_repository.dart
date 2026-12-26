@@ -5,11 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'disable_repository.g.dart';
 
-@FoxyRepository(
-  listQuery: true,
-  autoIncrementKey: 'entry',
-  autoIncrementScope: ['sourceType'],
-)
+@FoxyRepository(listQuery: true, retryOnDuplicate: false)
 @FoxyFilter.integer('sourceType', defaultValue: -1)
 @FoxyFilter.integer('entry')
 @FoxyFilter.text('comment')

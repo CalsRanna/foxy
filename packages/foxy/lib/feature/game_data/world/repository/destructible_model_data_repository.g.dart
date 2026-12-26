@@ -46,11 +46,7 @@ mixin _DestructibleModelDataRepositoryMixin on RepositoryMixin {
   Future<int> storeDestructibleModelData(
     DestructibleModelDataEntity destructibleModelData,
   ) async {
-    if (destructibleModelData.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(destructibleModelData);
     await _beforeStore(destructibleModelData);
     final json = prepareWriteJson(destructibleModelData.toJson());
     try {
@@ -89,6 +85,7 @@ mixin _DestructibleModelDataRepositoryMixin on RepositoryMixin {
     int originalKey,
     DestructibleModelDataEntity destructibleModelData,
   ) async {
+    _validatePrimaryKey(destructibleModelData);
     await _beforeUpdate(originalKey, destructibleModelData);
     final values = destructibleModelData.toJson();
     final json = prepareWriteJson(values);
@@ -126,6 +123,12 @@ mixin _DestructibleModelDataRepositoryMixin on RepositoryMixin {
     int originalKey,
     DestructibleModelDataEntity destructibleModelData,
   ) async {}
+
+  void _validatePrimaryKey(DestructibleModelDataEntity destructibleModelData) {
+    if (destructibleModelData.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

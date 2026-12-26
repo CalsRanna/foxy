@@ -51,11 +51,7 @@ mixin _CreatureImmunityRepositoryMixin on RepositoryMixin {
   Future<int> storeCreatureImmunity(
     CreatureImmunityEntity creatureImmunity,
   ) async {
-    if (creatureImmunity.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(creatureImmunity);
     await _beforeStore(creatureImmunity);
     final json = prepareWriteJson(creatureImmunity.toJson());
     try {
@@ -92,6 +88,7 @@ mixin _CreatureImmunityRepositoryMixin on RepositoryMixin {
     int originalKey,
     CreatureImmunityEntity creatureImmunity,
   ) async {
+    _validatePrimaryKey(creatureImmunity);
     await _beforeUpdate(originalKey, creatureImmunity);
     final values = creatureImmunity.toJson();
     final json = prepareWriteJson(values);
@@ -123,6 +120,12 @@ mixin _CreatureImmunityRepositoryMixin on RepositoryMixin {
     int originalKey,
     CreatureImmunityEntity creatureImmunity,
   ) async {}
+
+  void _validatePrimaryKey(CreatureImmunityEntity creatureImmunity) {
+    if (creatureImmunity.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

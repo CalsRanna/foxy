@@ -55,11 +55,7 @@ mixin _MailTemplateRepositoryMixin
   ) => loadDbcLocaleField(id, field);
 
   Future<int> storeMailTemplate(MailTemplateEntity mailTemplate) async {
-    if (mailTemplate.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(mailTemplate);
     await _beforeStore(mailTemplate);
     final json = prepareWriteJson(mailTemplate.toJson());
     try {
@@ -98,6 +94,7 @@ mixin _MailTemplateRepositoryMixin
     int originalKey,
     MailTemplateEntity mailTemplate,
   ) async {
+    _validatePrimaryKey(mailTemplate);
     await _beforeUpdate(originalKey, mailTemplate);
     final values = mailTemplate.toJson();
     final json = prepareWriteJson(values);
@@ -135,6 +132,12 @@ mixin _MailTemplateRepositoryMixin
     int originalKey,
     MailTemplateEntity mailTemplate,
   ) async {}
+
+  void _validatePrimaryKey(MailTemplateEntity mailTemplate) {
+    if (mailTemplate.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

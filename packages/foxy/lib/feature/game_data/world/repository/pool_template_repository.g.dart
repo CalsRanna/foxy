@@ -92,11 +92,7 @@ mixin _PoolTemplateRepositoryMixin on RepositoryMixin {
   }
 
   Future<int> storePoolTemplate(PoolTemplateEntity poolTemplate) async {
-    if (poolTemplate.entry <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(poolTemplate);
     await _beforeStore(poolTemplate);
     final json = prepareWriteJson(poolTemplate.toJson());
     try {
@@ -133,6 +129,7 @@ mixin _PoolTemplateRepositoryMixin on RepositoryMixin {
     int originalKey,
     PoolTemplateEntity poolTemplate,
   ) async {
+    _validatePrimaryKey(poolTemplate);
     await _beforeUpdate(originalKey, poolTemplate);
     final values = poolTemplate.toJson();
     final json = prepareWriteJson(values);
@@ -179,6 +176,12 @@ mixin _PoolTemplateRepositoryMixin on RepositoryMixin {
     int originalKey,
     PoolTemplateEntity poolTemplate,
   ) async {}
+
+  void _validatePrimaryKey(PoolTemplateEntity poolTemplate) {
+    if (poolTemplate.entry <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'entry': key};
 

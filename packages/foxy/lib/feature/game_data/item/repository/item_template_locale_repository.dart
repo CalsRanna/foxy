@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'item_template_locale_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(retryOnDuplicate: false)
 class ItemTemplateLocaleRepository
     with RepositoryMixin, _ItemTemplateLocaleRepositoryMixin {
   static const primaryKeyColumns = {'ID', 'locale'};

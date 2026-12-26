@@ -25,6 +25,7 @@ class DisenchantLootTemplateDetailViewModel
 
   @override
   Future<void> persist() => EntityWrittenEvent.capture(() async {
+    if (!canSave) throw RecordNotFoundException('detail not loaded');
     if (submitting.value) throw BusyException('operation already in progress');
     final originalKey = persistedKey.value;
     submitting.value = true;

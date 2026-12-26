@@ -26,11 +26,7 @@ mixin _QuestTemplateAddonRepositoryMixin on RepositoryMixin {
   Future<int> storeQuestTemplateAddon(
     QuestTemplateAddonEntity questTemplateAddon,
   ) async {
-    if (questTemplateAddon.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(questTemplateAddon);
     await _beforeStore(questTemplateAddon);
     final json = prepareWriteJson(questTemplateAddon.toJson());
     try {
@@ -50,6 +46,7 @@ mixin _QuestTemplateAddonRepositoryMixin on RepositoryMixin {
     int originalKey,
     QuestTemplateAddonEntity questTemplateAddon,
   ) async {
+    _validatePrimaryKey(questTemplateAddon);
     await _beforeUpdate(originalKey, questTemplateAddon);
     final values = questTemplateAddon.toJson();
     final json = prepareWriteJson(values);
@@ -83,6 +80,12 @@ mixin _QuestTemplateAddonRepositoryMixin on RepositoryMixin {
     int originalKey,
     QuestTemplateAddonEntity questTemplateAddon,
   ) async {}
+
+  void _validatePrimaryKey(QuestTemplateAddonEntity questTemplateAddon) {
+    if (questTemplateAddon.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

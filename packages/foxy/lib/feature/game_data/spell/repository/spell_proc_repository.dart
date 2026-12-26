@@ -49,39 +49,6 @@ class SpellProcRepository with RepositoryMixin, _SpellProcRepositoryMixin {
     return SpellProcEntity.fromJson(rankResults.first.toMap());
   }
 
-  @override
-  Future<int> storeSpellProc(SpellProcEntity spellProc) async {
-    if (spellProc.spellId == 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
-    await _beforeStore(spellProc);
-    final json = prepareWriteJson(spellProc.toJson());
-    try {
-      await trackActivityWrite(
-        _table,
-        afterKey: activityKey(spellProc.spellId),
-        write: () => laconic.table(_table).insert([json]),
-      );
-    } catch (error) {
-      if (MysqlErrorUtil.isDuplicateEntry(error)) {
-        throw DuplicateKeyException('duplicate key in spell_proc');
-      }
-      rethrow;
-    }
-    return spellProc.spellId;
-  }
-
-  @override
-  Future<void> _beforeUpdate(int originalKey, SpellProcEntity spellProc) async {
-    if (spellProc.spellId == 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before update',
-      );
-    }
-  }
-
   Future<int?> _getFirstSpellId(int spellId) async {
     final results = await laconic
         .table('spell_ranks')
@@ -95,5 +62,13 @@ class SpellProcRepository with RepositoryMixin, _SpellProcRepositoryMixin {
     if (value is num) return value.toInt() == 0 ? null : value.toInt();
     final parsed = int.tryParse('$value');
     return parsed == 0 ? null : parsed;
+  }
+
+  @override
+  void _validatePrimaryKey(SpellProcEntity spellProc) {
+    // Negative spell IDs refer to all ranks of the spell.
+    if (spellProc.spellId == 0) {
+      throw InvalidPrimaryKeyException('spell ID must not be zero');
+    }
   }
 }

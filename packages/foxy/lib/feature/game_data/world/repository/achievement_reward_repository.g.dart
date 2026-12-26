@@ -26,11 +26,7 @@ mixin _AchievementRewardRepositoryMixin on RepositoryMixin {
   Future<int> storeAchievementReward(
     AchievementRewardEntity achievementReward,
   ) async {
-    if (achievementReward.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(achievementReward);
     await _beforeStore(achievementReward);
     final json = prepareWriteJson(achievementReward.toJson());
     try {
@@ -50,6 +46,7 @@ mixin _AchievementRewardRepositoryMixin on RepositoryMixin {
     int originalKey,
     AchievementRewardEntity achievementReward,
   ) async {
+    _validatePrimaryKey(achievementReward);
     await _beforeUpdate(originalKey, achievementReward);
     final values = achievementReward.toJson();
     final json = prepareWriteJson(values);
@@ -81,6 +78,12 @@ mixin _AchievementRewardRepositoryMixin on RepositoryMixin {
     int originalKey,
     AchievementRewardEntity achievementReward,
   ) async {}
+
+  void _validatePrimaryKey(AchievementRewardEntity achievementReward) {
+    if (achievementReward.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

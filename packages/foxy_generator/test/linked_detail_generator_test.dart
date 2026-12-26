@@ -32,6 +32,11 @@ void main() {
                 ),
                 contains('await _repository.storeAddon(candidate);'),
                 contains(
+                  'bool get canSave => !loading.value && entity.value != null;',
+                ),
+                contains('if (linkSnapshot == null || !canSave)'),
+                contains('entity.value = null;'),
+                contains(
                   'originalKey == null && error is DuplicateKeyException',
                 ),
                 contains('await _repository.updateAddon('),

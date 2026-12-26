@@ -111,11 +111,7 @@ mixin _ItemExtendedCostRepositoryMixin on RepositoryMixin {
   Future<int> storeItemExtendedCost(
     ItemExtendedCostEntity itemExtendedCost,
   ) async {
-    if (itemExtendedCost.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(itemExtendedCost);
     await _beforeStore(itemExtendedCost);
     final json = prepareWriteJson(itemExtendedCost.toJson());
     try {
@@ -154,6 +150,7 @@ mixin _ItemExtendedCostRepositoryMixin on RepositoryMixin {
     int originalKey,
     ItemExtendedCostEntity itemExtendedCost,
   ) async {
+    _validatePrimaryKey(itemExtendedCost);
     await _beforeUpdate(originalKey, itemExtendedCost);
     final values = itemExtendedCost.toJson();
     final json = prepareWriteJson(values);
@@ -207,6 +204,12 @@ mixin _ItemExtendedCostRepositoryMixin on RepositoryMixin {
     int originalKey,
     ItemExtendedCostEntity itemExtendedCost,
   ) async {}
+
+  void _validatePrimaryKey(ItemExtendedCostEntity itemExtendedCost) {
+    if (itemExtendedCost.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

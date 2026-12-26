@@ -95,11 +95,7 @@ mixin _AchievementRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
   ) => loadDbcLocaleField(id, field);
 
   Future<int> storeAchievement(AchievementEntity achievement) async {
-    if (achievement.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(achievement);
     await _beforeStore(achievement);
     final json = prepareWriteJson(achievement.toJson());
     try {
@@ -136,6 +132,7 @@ mixin _AchievementRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     int originalKey,
     AchievementEntity achievement,
   ) async {
+    _validatePrimaryKey(achievement);
     await _beforeUpdate(originalKey, achievement);
     final values = achievement.toJson();
     final json = prepareWriteJson(values);
@@ -188,6 +185,12 @@ mixin _AchievementRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     int originalKey,
     AchievementEntity achievement,
   ) async {}
+
+  void _validatePrimaryKey(AchievementEntity achievement) {
+    if (achievement.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

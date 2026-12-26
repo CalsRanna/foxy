@@ -45,6 +45,7 @@ class GossipMenuDetailViewModel
       _applyCandidate(existing);
       persistedKey.value = key;
     } catch (error, stackTrace) {
+      entity.value = null;
       errorMessage.value = FoxyExceptions.message(error);
       LoggerUtil.instance.e(
         'Failed to load details',
@@ -59,6 +60,7 @@ class GossipMenuDetailViewModel
 
   @override
   Future<void> persist() async {
+    if (!canSave) throw RecordNotFoundException('detail not loaded');
     if (submitting.value) throw BusyException('operation already in progress');
     submitting.value = true;
     errorMessage.value = null;

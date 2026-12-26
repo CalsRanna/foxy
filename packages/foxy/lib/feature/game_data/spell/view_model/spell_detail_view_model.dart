@@ -510,6 +510,9 @@ class SpellDetailViewModel with FieldControllerMixin {
     );
   }
 
+  @override
+  bool get canSave => !loading.value && entity.value != null;
+
   // Keep the original numeric bindings for the existing page adapters.
   IntFieldController get effectMiscValue0Controller =>
       effectMiscValue0Group.numberController;
@@ -646,6 +649,7 @@ class SpellDetailViewModel with FieldControllerMixin {
       _applyCandidate(result);
       persistedKey.value = key;
     } catch (error, stackTrace) {
+      entity.value = null;
       errorMessage.value = FoxyExceptions.message(error);
       LoggerUtil.instance.e(
         'Failed to load details',
@@ -659,6 +663,7 @@ class SpellDetailViewModel with FieldControllerMixin {
   }
 
   Future<void> persist() => EntityWrittenEvent.capture(() async {
+    if (!canSave) throw RecordNotFoundException('detail not loaded');
     if (submitting.value) throw BusyException('operation already in progress');
     submitting.value = true;
     errorMessage.value = null;

@@ -44,7 +44,9 @@ void main() {
       createRepository: _TestRepository.new,
       originalKey: oldKey,
       candidate: candidate,
-      missingCandidate: const CreatureOnKillReputationEntity(),
+      missingCandidate: const CreatureOnKillReputationEntity(
+        creatureID: oldKey,
+      ),
       update: (repository, key, row) =>
           repository.updateCreatureOnKillReputation(key, row),
       destroy: (repository, key) =>

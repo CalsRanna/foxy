@@ -51,11 +51,7 @@ mixin _TalentTabRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
   ) => loadDbcLocaleField(id, field);
 
   Future<int> storeTalentTab(TalentTabEntity talentTab) async {
-    if (talentTab.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(talentTab);
     await _beforeStore(talentTab);
     final json = prepareWriteJson(talentTab.toJson());
     try {
@@ -92,6 +88,7 @@ mixin _TalentTabRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     int originalKey,
     TalentTabEntity talentTab,
   ) async {
+    _validatePrimaryKey(talentTab);
     await _beforeUpdate(originalKey, talentTab);
     final values = talentTab.toJson();
     final json = prepareWriteJson(values);
@@ -129,6 +126,12 @@ mixin _TalentTabRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     int originalKey,
     TalentTabEntity talentTab,
   ) async {}
+
+  void _validatePrimaryKey(TalentTabEntity talentTab) {
+    if (talentTab.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

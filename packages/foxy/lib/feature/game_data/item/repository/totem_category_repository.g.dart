@@ -52,11 +52,7 @@ mixin _TotemCategoryRepositoryMixin
   ) => loadDbcLocaleField(id, field);
 
   Future<int> storeTotemCategory(TotemCategoryEntity totemCategory) async {
-    if (totemCategory.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(totemCategory);
     await _beforeStore(totemCategory);
     final json = prepareWriteJson(totemCategory.toJson());
     try {
@@ -95,6 +91,7 @@ mixin _TotemCategoryRepositoryMixin
     int originalKey,
     TotemCategoryEntity totemCategory,
   ) async {
+    _validatePrimaryKey(totemCategory);
     await _beforeUpdate(originalKey, totemCategory);
     final values = totemCategory.toJson();
     final json = prepareWriteJson(values);
@@ -132,6 +129,12 @@ mixin _TotemCategoryRepositoryMixin
     int originalKey,
     TotemCategoryEntity totemCategory,
   ) async {}
+
+  void _validatePrimaryKey(TotemCategoryEntity totemCategory) {
+    if (totemCategory.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

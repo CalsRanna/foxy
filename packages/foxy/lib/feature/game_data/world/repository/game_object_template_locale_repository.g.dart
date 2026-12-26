@@ -44,28 +44,9 @@ mixin _GameObjectTemplateLocaleRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = gameObjectTemplateLocale.copyWith(
-        entry: await nextMaxPlusOne(_table, '`entry`'),
+      throw DuplicateKeyException(
+        'duplicate key in gameobject_template_locale',
       );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(
-            GameObjectTemplateLocaleKey.fromEntity(retried),
-          ),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in gameobject_template_locale',
-          );
-        }
-        rethrow;
-      }
     }
   }
 

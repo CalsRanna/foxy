@@ -98,6 +98,13 @@ void main() {
                 contains('Future<SampleEntity?> getSample(int key)'),
                 contains('Future<int> storeSample(SampleEntity sample)'),
                 contains('if (sample.id <= 0)'),
+                contains('void _validatePrimaryKey(SampleEntity sample)'),
+                contains(
+                  '_validatePrimaryKey(sample);\n    await _beforeStore(sample);',
+                ),
+                contains(
+                  '_validatePrimaryKey(sample);\n    await _beforeUpdate(originalKey, sample);',
+                ),
                 contains(
                   'Future<void> updateSample('
                   'int originalKey, SampleEntity sample)',

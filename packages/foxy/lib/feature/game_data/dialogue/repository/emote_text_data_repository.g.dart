@@ -54,11 +54,7 @@ mixin _EmoteTextDataRepositoryMixin
   ) => loadDbcLocaleField(id, field);
 
   Future<int> storeEmoteTextData(EmoteTextDataEntity emoteTextData) async {
-    if (emoteTextData.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(emoteTextData);
     await _beforeStore(emoteTextData);
     final json = prepareWriteJson(emoteTextData.toJson());
     try {
@@ -97,6 +93,7 @@ mixin _EmoteTextDataRepositoryMixin
     int originalKey,
     EmoteTextDataEntity emoteTextData,
   ) async {
+    _validatePrimaryKey(emoteTextData);
     await _beforeUpdate(originalKey, emoteTextData);
     final values = emoteTextData.toJson();
     final json = prepareWriteJson(values);
@@ -138,6 +135,12 @@ mixin _EmoteTextDataRepositoryMixin
     int originalKey,
     EmoteTextDataEntity emoteTextData,
   ) async {}
+
+  void _validatePrimaryKey(EmoteTextDataEntity emoteTextData) {
+    if (emoteTextData.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

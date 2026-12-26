@@ -97,6 +97,11 @@ void main() {
               ),
               contains("noteController.init(sample.note ?? '');"),
               contains("noteText.isEmpty && entity.value?.note != ''"),
+              contains(
+                'bool get canSave => !loading.value && entity.value != null;',
+              ),
+              contains('if (!canSave)'),
+              contains('entity.value = null;'),
               contains('name: nameController.collect(),'),
             ]),
           ),

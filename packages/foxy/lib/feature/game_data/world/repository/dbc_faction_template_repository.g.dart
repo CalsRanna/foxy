@@ -112,11 +112,7 @@ mixin _DbcFactionTemplateRepositoryMixin on RepositoryMixin {
   Future<int> storeDbcFactionTemplate(
     DbcFactionTemplateEntity dbcFactionTemplate,
   ) async {
-    if (dbcFactionTemplate.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(dbcFactionTemplate);
     await _beforeStore(dbcFactionTemplate);
     final json = prepareWriteJson(dbcFactionTemplate.toJson());
     try {
@@ -155,6 +151,7 @@ mixin _DbcFactionTemplateRepositoryMixin on RepositoryMixin {
     int originalKey,
     DbcFactionTemplateEntity dbcFactionTemplate,
   ) async {
+    _validatePrimaryKey(dbcFactionTemplate);
     await _beforeUpdate(originalKey, dbcFactionTemplate);
     final values = dbcFactionTemplate.toJson();
     final json = prepareWriteJson(values);
@@ -213,6 +210,12 @@ mixin _DbcFactionTemplateRepositoryMixin on RepositoryMixin {
     int originalKey,
     DbcFactionTemplateEntity dbcFactionTemplate,
   ) async {}
+
+  void _validatePrimaryKey(DbcFactionTemplateEntity dbcFactionTemplate) {
+    if (dbcFactionTemplate.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

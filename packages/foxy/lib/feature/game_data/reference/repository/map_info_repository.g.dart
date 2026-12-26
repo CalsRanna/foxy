@@ -51,11 +51,7 @@ mixin _MapInfoRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
   ) => loadDbcLocaleField(id, field);
 
   Future<int> storeMapInfo(MapInfoEntity mapInfo) async {
-    if (mapInfo.id <= 0) {
-      throw InvalidPrimaryKeyException(
-        'primary key must be assigned before store',
-      );
-    }
+    _validatePrimaryKey(mapInfo);
     await _beforeStore(mapInfo);
     final json = prepareWriteJson(mapInfo.toJson());
     try {
@@ -89,6 +85,7 @@ mixin _MapInfoRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
   }
 
   Future<void> updateMapInfo(int originalKey, MapInfoEntity mapInfo) async {
+    _validatePrimaryKey(mapInfo);
     await _beforeUpdate(originalKey, mapInfo);
     final values = mapInfo.toJson();
     final json = prepareWriteJson(values);
@@ -123,6 +120,12 @@ mixin _MapInfoRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
   Future<void> _beforeStore(MapInfoEntity mapInfo) async {}
 
   Future<void> _beforeUpdate(int originalKey, MapInfoEntity mapInfo) async {}
+
+  void _validatePrimaryKey(MapInfoEntity mapInfo) {
+    if (mapInfo.id <= 0) {
+      throw InvalidPrimaryKeyException('primary key must be positive');
+    }
+  }
 
   Map<String, Object?> activityKey(int key) => {'ID': key};
 

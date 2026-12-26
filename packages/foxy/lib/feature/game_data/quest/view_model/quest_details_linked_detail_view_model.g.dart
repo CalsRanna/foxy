@@ -63,6 +63,9 @@ mixin _QuestDetailsLinkedDetailViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _linkToken = 0;
 
+  @override
+  bool get canSave => !loading.value && entity.value != null;
+
   void dispose() {
     disposeControllers();
   }
@@ -76,7 +79,7 @@ mixin _QuestDetailsLinkedDetailViewModelMixin on FieldControllerMixin {
       throw BusyException('operation already in progress');
     }
     final linkSnapshot = linkKey.value;
-    if (linkSnapshot == null) {
+    if (linkSnapshot == null || !canSave) {
       throw LinkNotLoadedException('link record not loaded');
     }
     final linkToken = _linkToken;
@@ -164,6 +167,7 @@ mixin _QuestDetailsLinkedDetailViewModelMixin on FieldControllerMixin {
       _applyCandidate(candidate);
     } catch (error, stackTrace) {
       if (token != _refreshToken || isDisposed) return;
+      entity.value = null;
       errorMessage.value = FoxyExceptions.message(error);
       refreshError.value = errorMessage.value;
       LoggerUtil.instance.e(
