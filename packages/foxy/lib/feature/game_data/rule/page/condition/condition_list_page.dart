@@ -8,7 +8,6 @@ import 'package:foxy/feature/game_data/rule/entity/condition_entity.dart';
 import 'package:foxy/feature/game_data/rule/view_model/condition_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
-import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -128,31 +127,11 @@ class _ConditionListPageState extends State<ConditionListPage>
     );
   }
 
-  Future<void> _copy(ConditionKey key) async {
-    final confirmed = await DialogUtil.instance.confirmCopy();
-    if (!confirmed) return;
-    try {
-      await viewModel.copy(key);
-      if (!mounted) return;
-      DialogUtil.instance.success('复制成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('复制失败：${FoxyExceptions.message(error)}');
-    }
-  }
+  Future<void> _copy(ConditionKey key) =>
+      DialogUtil.instance.copyRecord(context, () => viewModel.copy(key));
 
-  Future<void> _destroy(ConditionKey key) async {
-    final confirmed = await DialogUtil.instance.confirmDelete();
-    if (!confirmed) return;
-    try {
-      await viewModel.destroy(key);
-      if (!mounted) return;
-      DialogUtil.instance.success('删除成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('删除失败：${FoxyExceptions.message(error)}');
-    }
-  }
+  Future<void> _destroy(ConditionKey key) =>
+      DialogUtil.instance.deleteRecord(context, () => viewModel.destroy(key));
 
   void _navigateToDetail({BriefConditionEntity? condition}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(

@@ -1,21 +1,24 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/router/router.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
-  for (final (name, show, action, description, variant) in [
+  for (final (name, run, action, description, variant) in [
     (
       'Copy',
-      DialogUtil.instance.confirmCopy,
+      DialogUtil.instance.copyRecord,
       '复制',
       '确定要复制这条记录吗？',
       ShadButtonVariant.primary,
     ),
     (
       'Delete',
-      DialogUtil.instance.confirmDelete,
+      DialogUtil.instance.deleteRecord,
       '删除',
       '确定要删除这条记录吗？此操作不可撤销。',
       ShadButtonVariant.destructive,
@@ -25,22 +28,98 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(_host());
-      final cancelled = show();
+      final context = tester.element(find.byType(Scaffold));
+      var writes = 0;
+      Future<void> write() async {
+        writes++;
+      }
+
+      final cancelled = run(context, write);
       await tester.pumpAndSettle();
       expect(find.text('确认$action'), findsOneWidget);
       expect(find.text(description), findsOneWidget);
       await tester.tap(find.widgetWithText(ShadButton, '取消'));
       await tester.pumpAndSettle();
-      expect(await cancelled, isFalse);
+      await cancelled;
+      expect(writes, 0);
+      expect(find.text('$action成功'), findsNothing);
 
-      final confirmed = show();
+      final confirmed = run(context, write);
       await tester.pumpAndSettle();
       final button = find.widgetWithText(ShadButton, action);
       expect(tester.widget<ShadButton>(button).variant, variant);
       await tester.tap(button);
       await tester.pumpAndSettle();
-      expect(await confirmed, isTrue);
+      await confirmed;
+      expect(writes, 1);
+      expect(find.text('$action成功'), findsOneWidget);
     });
+
+    testWidgets('$name shows the mapped error when the write fails', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_host());
+      final result = run(tester.element(find.byType(Scaffold)), () async {
+        throw const DuplicateKeyException('duplicate');
+      });
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ShadButton, action));
+      await tester.pumpAndSettle();
+      await result;
+      expect(find.text('$action成功'), findsNothing);
+      expect(find.text('$action失败：相同主键的记录已存在'), findsOneWidget);
+      await tester.tap(find.text('确定'));
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets(
+      '$name skips the write if the owner leaves during confirmation',
+      (tester) async {
+        await tester.pumpWidget(_host(body: const Text('owner')));
+        final context = tester.element(find.text('owner'));
+        var written = false;
+        final result = run(context, () async {
+          written = true;
+        });
+        await tester.pumpAndSettle();
+        await tester.pumpWidget(_host());
+        expect(context.mounted, isFalse);
+        await tester.tap(find.widgetWithText(ShadButton, action));
+        await tester.pumpAndSettle();
+        await result;
+        expect(written, isFalse);
+        expect(find.text('$action成功'), findsNothing);
+      },
+    );
+  }
+
+  for (final fails in [false, true]) {
+    testWidgets(
+      'Leaving during a write suppresses ${fails ? 'error' : 'success'} feedback',
+      (tester) async {
+        await tester.pumpWidget(_host(body: const Text('owner')));
+        final context = tester.element(find.text('owner'));
+        final pending = Completer<void>();
+        final result = DialogUtil.instance.deleteRecord(
+          context,
+          () => pending.future,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(ShadButton, '删除'));
+        await tester.pumpAndSettle();
+        await tester.pumpWidget(_host());
+        expect(context.mounted, isFalse);
+        if (fails) {
+          pending.completeError(const DuplicateKeyException('duplicate'));
+        } else {
+          pending.complete();
+        }
+        await result;
+        await tester.pumpAndSettle();
+        expect(find.text('删除成功'), findsNothing);
+        expect(find.byType(ShadDialog), findsNothing);
+      },
+    );
   }
 
   testWidgets('A long error message can be read and dismissed', (tester) async {
@@ -96,9 +175,9 @@ Finder _dialogFrame() {
       .first;
 }
 
-Widget _host() {
+Widget _host({Widget? body}) {
   return ShadApp(
     navigatorKey: FoxyRouter.router.navigatorKey,
-    home: const Scaffold(),
+    home: Scaffold(body: body),
   );
 }

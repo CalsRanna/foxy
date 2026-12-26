@@ -4,6 +4,7 @@ import 'dart:collection';
 import 'package:flutter/material.dart';
 import 'package:foxy/app/router/router.dart';
 import 'package:foxy/shared/ui/dialog/dialog_content_height.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals.dart';
@@ -149,14 +150,35 @@ class DialogUtil {
     return result ?? false;
   }
 
-  Future<bool> confirmCopy() =>
-      confirm(title: '确认复制', description: '确定要复制这条记录吗？', confirmText: '复制');
-
+  /// For multi-step operations that need their own validation and rollback.
+  /// Ordinary table rows use [deleteRecord].
   Future<bool> confirmDelete() => confirm(
     title: '确认删除',
     description: '确定要删除这条记录吗？此操作不可撤销。',
     confirmText: '删除',
     destructive: true,
+  );
+
+  Future<void> copyRecord(BuildContext context, Future<void> Function() copy) =>
+      _runRecordAction(
+        context,
+        copy,
+        action: '复制',
+        confirmation: confirm(
+          title: '确认复制',
+          description: '确定要复制这条记录吗？',
+          confirmText: '复制',
+        ),
+      );
+
+  Future<void> deleteRecord(
+    BuildContext context,
+    Future<void> Function() destroy,
+  ) => _runRecordAction(
+    context,
+    destroy,
+    action: '删除',
+    confirmation: confirmDelete(),
   );
 
   Future<void> dismiss() async {
@@ -218,6 +240,24 @@ class DialogUtil {
     // DialogUtil.success is the sole sanctioned toast entrypoint.
     // ignore: foxy_lint/no_bare_shad_sonner
     ShadSonner.of(context).show(ShadToast(description: Text(message)));
+  }
+
+  Future<void> _runRecordAction(
+    BuildContext context,
+    Future<void> Function() write, {
+    required String action,
+    required Future<bool> confirmation,
+  }) async {
+    if (!await confirmation || !context.mounted) return;
+    try {
+      await write();
+    } catch (exception) {
+      if (context.mounted) {
+        error('$action失败：${FoxyExceptions.message(exception)}');
+      }
+      return;
+    }
+    if (context.mounted) success('$action成功');
   }
 
   Future<void> _showErrors() async {

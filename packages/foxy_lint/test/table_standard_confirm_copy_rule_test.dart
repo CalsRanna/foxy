@@ -20,7 +20,8 @@ class FoxyDataTable<T> {
 class DialogUtil {
   static final instance = DialogUtil();
   void confirm({required String title, String? description}) {}
-  void confirmCopy() {}
+  void copyRecord(Object context, void Function() write) {}
+  void deleteRecord(Object context, void Function() write) {}
   void confirmDelete() {}
 }
 ''';
@@ -90,9 +91,10 @@ $_types
 class Other {
   void confirm() {}
 }
-void build() {
+void build(Object context) {
   const FoxyDataTable<int>();
-  DialogUtil.instance.confirmCopy();
+  DialogUtil.instance.copyRecord(context, () {});
+  DialogUtil.instance.deleteRecord(context, () {});
   DialogUtil.instance.confirmDelete();
   Other().confirm();
 }

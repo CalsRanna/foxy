@@ -9,7 +9,6 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
-import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -126,18 +125,8 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
     );
   }
 
-  Future<void> _remove(EntityQuestRelation relation) async {
-    final confirmed = await DialogUtil.instance.confirmDelete();
-    if (!confirmed) return;
-    try {
-      await viewModel.removeRelation(relation);
-      if (!mounted) return;
-      DialogUtil.instance.success('删除成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('删除失败：${FoxyExceptions.message(error)}');
-    }
-  }
+  Future<void> _remove(EntityQuestRelation relation) => DialogUtil.instance
+      .deleteRecord(context, () => viewModel.removeRelation(relation));
 
   void _showCreateDialog() {
     viewModel.prepareCreate();

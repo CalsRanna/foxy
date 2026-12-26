@@ -8,7 +8,6 @@ import 'package:foxy/feature/game_data/world/entity/player_create_info_entity.da
 import 'package:foxy/feature/game_data/world/view_model/player_create_info_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
-import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
@@ -129,31 +128,11 @@ class _PlayerCreateInfoListPageState extends State<PlayerCreateInfoListPage>
     );
   }
 
-  Future<void> _copy(PlayerCreateInfoKey key) async {
-    final confirmed = await DialogUtil.instance.confirmCopy();
-    if (!confirmed) return;
-    try {
-      await viewModel.copy(key);
-      if (!mounted) return;
-      DialogUtil.instance.success('复制成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('复制失败：${FoxyExceptions.message(error)}');
-    }
-  }
+  Future<void> _copy(PlayerCreateInfoKey key) =>
+      DialogUtil.instance.copyRecord(context, () => viewModel.copy(key));
 
-  Future<void> _destroy(PlayerCreateInfoKey key) async {
-    final confirmed = await DialogUtil.instance.confirmDelete();
-    if (!confirmed) return;
-    try {
-      await viewModel.destroy(key);
-      if (!mounted) return;
-      DialogUtil.instance.success('删除成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('删除失败：${FoxyExceptions.message(error)}');
-    }
-  }
+  Future<void> _destroy(PlayerCreateInfoKey key) =>
+      DialogUtil.instance.deleteRecord(context, () => viewModel.destroy(key));
 
   void _navigateToDetail({BriefPlayerCreateInfoEntity? info}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(

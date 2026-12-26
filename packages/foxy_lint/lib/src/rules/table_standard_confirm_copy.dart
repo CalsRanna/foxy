@@ -12,11 +12,10 @@ import 'package:foxy_lint/src/ui_ast.dart';
 class TableStandardConfirmCopy extends AnalysisRule {
   static const LintCode code = LintCode(
     'table_standard_confirm_copy',
-    'Use DialogUtil.instance.confirmDelete() or '
-        'DialogUtil.instance.confirmCopy() for table records.',
+    'Use DialogUtil.instance.deleteRecord or '
+        'DialogUtil.instance.copyRecord for table records.',
     correctionMessage:
-        'Replace the generic confirm call with the matching parameterless '
-        'helper and keep the cancellation check.',
+        'Pass the page context and the write callback to the record action.',
     severity: DiagnosticSeverity.WARNING,
   );
 

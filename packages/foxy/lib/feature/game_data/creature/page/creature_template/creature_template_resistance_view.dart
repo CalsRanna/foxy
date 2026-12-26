@@ -170,31 +170,11 @@ class _CreatureTemplateResistanceViewState
     );
   }
 
-  Future<void> _copy(CreatureTemplateResistanceKey key) async {
-    final confirmed = await DialogUtil.instance.confirmCopy();
-    if (!confirmed || !mounted) return;
-    try {
-      await viewModel.copy(key);
-      if (!mounted) return;
-      DialogUtil.instance.success('复制成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('复制失败：${FoxyExceptions.message(error)}');
-    }
-  }
+  Future<void> _copy(CreatureTemplateResistanceKey key) =>
+      DialogUtil.instance.copyRecord(context, () => viewModel.copy(key));
 
-  Future<void> _destroy(CreatureTemplateResistanceKey key) async {
-    final confirmed = await DialogUtil.instance.confirmDelete();
-    if (!confirmed || !mounted) return;
-    try {
-      await viewModel.destroy(key);
-      if (!mounted) return;
-      DialogUtil.instance.success('删除成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('删除失败：${FoxyExceptions.message(error)}');
-    }
-  }
+  Future<void> _destroy(CreatureTemplateResistanceKey key) =>
+      DialogUtil.instance.deleteRecord(context, () => viewModel.destroy(key));
 
   Future<bool> _load(CreatureTemplateResistanceKey key) async {
     try {

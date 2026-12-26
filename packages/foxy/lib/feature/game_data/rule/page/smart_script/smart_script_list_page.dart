@@ -9,7 +9,6 @@ import 'package:foxy/feature/game_data/rule/view_model/smart_script_list_view_mo
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
-import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -150,31 +149,11 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
     );
   }
 
-  Future<void> _copy(SmartScriptKey key) async {
-    final confirmed = await DialogUtil.instance.confirmCopy();
-    if (!confirmed) return;
-    try {
-      await viewModel.copy(key);
-      if (!mounted) return;
-      DialogUtil.instance.success('复制成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('复制失败：${FoxyExceptions.message(error)}');
-    }
-  }
+  Future<void> _copy(SmartScriptKey key) =>
+      DialogUtil.instance.copyRecord(context, () => viewModel.copy(key));
 
-  Future<void> _destroy(SmartScriptKey key) async {
-    final confirmed = await DialogUtil.instance.confirmDelete();
-    if (!confirmed) return;
-    try {
-      await viewModel.destroy(key);
-      if (!mounted) return;
-      DialogUtil.instance.success('删除成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('删除失败：${FoxyExceptions.message(error)}');
-    }
-  }
+  Future<void> _destroy(SmartScriptKey key) =>
+      DialogUtil.instance.deleteRecord(context, () => viewModel.destroy(key));
 
   void _navigateToDetail({SmartScriptKey? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(

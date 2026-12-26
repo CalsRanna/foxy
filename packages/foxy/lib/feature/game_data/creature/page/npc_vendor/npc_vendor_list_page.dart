@@ -9,7 +9,6 @@ import 'package:foxy/feature/game_data/creature/view_model/npc_vendor_global_lis
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
-import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -170,18 +169,8 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
     );
   }
 
-  Future<void> _destroy(NpcVendorKey key) async {
-    final confirmed = await DialogUtil.instance.confirmDelete();
-    if (!confirmed || !mounted) return;
-    try {
-      await viewModel.destroy(key);
-      if (!mounted) return;
-      DialogUtil.instance.success('删除成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('删除失败：${FoxyExceptions.message(error)}');
-    }
-  }
+  Future<void> _destroy(NpcVendorKey key) =>
+      DialogUtil.instance.deleteRecord(context, () => viewModel.destroy(key));
 
   void _navigateToDetail({NpcVendorKey? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(

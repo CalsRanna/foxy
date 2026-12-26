@@ -144,18 +144,8 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
     );
   }
 
-  Future<void> _destroy(NpcVendorKey key) async {
-    final confirmed = await DialogUtil.instance.confirmDelete();
-    if (!confirmed || !mounted) return;
-    try {
-      await viewModel.destroy(key);
-      if (!mounted) return;
-      DialogUtil.instance.success('删除成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('删除失败：${FoxyExceptions.message(error)}');
-    }
-  }
+  Future<void> _destroy(NpcVendorKey key) =>
+      DialogUtil.instance.deleteRecord(context, () => viewModel.destroy(key));
 
   Future<bool> _load(NpcVendorKey key) async {
     try {

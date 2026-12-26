@@ -264,18 +264,8 @@ class _ItemLootTemplateViewState extends State<ItemLootTemplateView>
     );
   }
 
-  Future<void> _destroy(ItemLootTemplateKey key) async {
-    final confirmed = await DialogUtil.instance.confirmDelete();
-    if (!confirmed) return;
-    try {
-      await viewModel.destroy(key);
-      if (!mounted) return;
-      DialogUtil.instance.success('删除成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('删除失败：${FoxyExceptions.message(error)}');
-    }
-  }
+  Future<void> _destroy(ItemLootTemplateKey key) =>
+      DialogUtil.instance.deleteRecord(context, () => viewModel.destroy(key));
 
   Future<bool> _load(ItemLootTemplateKey key) async {
     try {

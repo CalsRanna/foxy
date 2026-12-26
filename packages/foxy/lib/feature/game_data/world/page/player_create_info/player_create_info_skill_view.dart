@@ -130,18 +130,8 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
     );
   }
 
-  Future<void> _destroy(PlayerCreateInfoSkillKey key) async {
-    final confirmed = await DialogUtil.instance.confirmDelete();
-    if (!confirmed) return;
-    try {
-      await viewModel.destroy(key);
-      if (!mounted) return;
-      DialogUtil.instance.success('删除成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('删除失败：${FoxyExceptions.message(error)}');
-    }
-  }
+  Future<void> _destroy(PlayerCreateInfoSkillKey key) =>
+      DialogUtil.instance.deleteRecord(context, () => viewModel.destroy(key));
 
   Future<bool> _load(PlayerCreateInfoSkillKey key) async {
     try {
