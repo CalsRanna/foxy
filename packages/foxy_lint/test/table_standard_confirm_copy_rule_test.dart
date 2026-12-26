@@ -26,7 +26,8 @@ class DialogUtil {
 ''';
 
   @override
-  String get testFileName => 'page/sample/sample_list_page.dart';
+  String get testFileName =>
+      'feature/game_data/sample/page/sample/sample_list_page.dart';
 
   @override
   void setUp() {

@@ -1,27 +1,7 @@
 import 'package:analyzer/analysis_rule/rule_context.dart';
 import 'package:path/path.dart' as p;
 
-/// Legacy 13-layer directory names under `packages/foxy/lib/<layer>/`.
-///
-/// Retained during the incremental migration to `app/` + `shared/` +
-/// `feature/`; removed once all files have moved.
-const foxyLayers = {
-  'constant',
-  'entity',
-  'event',
-  'exception',
-  'infrastructure',
-  'model',
-  'page',
-  'repository',
-  'router',
-  'theme',
-  'use_case',
-  'view_model',
-  'widget',
-};
-
-/// Top-level zones of the target architecture under `packages/foxy/lib/`.
+/// Top-level zones under `packages/foxy/lib/`.
 const foxyZones = {'app', 'shared', 'feature'};
 
 const _featureRoles = {
@@ -65,17 +45,7 @@ String? foxyFeatureOf(String path) {
   return segments[1];
 }
 
-/// Returns the legacy layer name under `foxy/lib/<layer>/...`, or `null` if
-/// the file is outside the legacy layer directories.
-String? foxyLayerOf(String path) {
-  final segments = _foxyLibSegments(path);
-  if (segments == null || segments.length < 2) return null;
-  final layer = segments.first;
-  return foxyLayers.contains(layer) ? layer : null;
-}
-
-/// Returns the logical role for a file under the new `app/` / `shared/` /
-/// `feature/` layout, or `null` for legacy paths or root files.
+/// Returns the role under `app/`, `shared/` or `feature/`, or `null` outside these zones.
 String? foxyRoleOf(String path) {
   final segments = _foxyLibSegments(path);
   if (segments == null || segments.length < 2) return null;
@@ -118,7 +88,7 @@ String? foxyRoleOf(String path) {
   return null;
 }
 
-/// Returns the new top-level zone (`app`, `shared`, `feature`) under
+/// Returns the top-level zone (`app`, `shared`, `feature`) under
 /// `packages/foxy/lib/<zone>/...`, or `null`.
 String? foxyZoneOf(String path) {
   final segments = _foxyLibSegments(path);
@@ -168,26 +138,18 @@ bool isListPageFile(String path) {
 
 bool isPageFile(String path) {
   if (isGeneratedFile(path)) return false;
-  return foxyLayerOf(path) == 'page' || foxyRoleOf(path) == 'page';
+  return foxyRoleOf(path) == 'page';
 }
 
 bool isPageViewFile(String path) {
   return isPageFile(path) && p.basename(path).endsWith('_view.dart');
 }
 
-/// Whether [path] is a custom picker dialog widget file (not a delegate or
-/// locale sub-editor) under either `lib/widget/picker/` or
-/// `lib/shared/ui/picker/`.
+/// Custom picker dialogs exclude the nested locale editors.
 bool isPickerWidgetFile(String path) {
   final normalized = normalizePath(path);
-  final inLegacy =
-      normalized.contains('/lib/widget/picker/') &&
-      !normalized.contains('/lib/widget/picker/delegate/') &&
-      !normalized.contains('/lib/widget/picker/locale/');
-  final inShared =
-      normalized.contains('/lib/shared/ui/picker/') &&
+  return normalized.contains('/lib/shared/ui/picker/') &&
       !normalized.contains('/lib/shared/ui/picker/locale/');
-  return inLegacy || inShared;
 }
 
 bool isRepositoryFile(String path) {
@@ -196,11 +158,9 @@ bool isRepositoryFile(String path) {
 }
 
 /// Whether [path] is a UI file where keyboard shortcuts must use
-/// `FoxyShortcut` (pages and shared/widget UI).
+/// `FoxyShortcut` (pages and shared UI).
 bool isShortcutUiFile(String path) {
   if (isGeneratedFile(path) || isTestFile(path)) return false;
-  final layer = foxyLayerOf(path);
-  if (layer != null) return layer == 'page' || layer == 'widget';
   final role = foxyRoleOf(path);
   if (role != null) return role == 'page' || role == 'shared/ui';
   return true;

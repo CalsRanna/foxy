@@ -65,6 +65,6 @@ class _Visitor extends SimpleAstVisitor<void> {
   bool _inScope() {
     final path = currentFilePath(context);
     if (isGeneratedFile(path)) return false;
-    return foxyLayerOf(path) == 'repository' || isRepositoryFile(path);
+    return isRepositoryFile(path);
   }
 }

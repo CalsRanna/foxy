@@ -9,7 +9,6 @@ import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/page/combined_export_dialog.dart';
 import 'package:foxy/feature/data_sync/page/dbc_export_dialog.dart';
 import 'package:foxy/feature/data_sync/page/mpq_export_dialog.dart';
-import 'package:foxy/feature/data_sync/repository/dbc_export_registry.dart';
 import 'package:foxy/feature/data_sync/use_case/combined_export_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/export_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/mpq_export_use_case.dart';
@@ -22,6 +21,8 @@ import 'package:foxy_ui/foxy_ui.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:path/path.dart' as p;
 import 'package:shadcn_ui/shadcn_ui.dart';
+
+import '../support/fake_dbc_export_repository.dart';
 
 void main() {
   final achievementDef = DbcDefinitions.byTable['dbc_achievement']!;
@@ -594,19 +595,6 @@ final class _MemoryConfigUtil extends ConfigUtil {
   }
 }
 
-final class _NoopRegistry implements DbcExportRegistry {
-  @override
-  bool contains(String tableName) => false;
-
-  @override
-  Future<DbcExportCountResult> countRows(String tableName) async =>
-      const DbcExportCountResult.success(0);
-
-  @override
-  Future<List<Map<String, dynamic>>> loadRows(String tableName) async =>
-      const [];
-}
-
 final class _ScriptedDbcExportViewModel extends DbcExportWorkflowViewModel {
   final List<DbcExportItem> initialItems;
   final String? outputDir;
@@ -620,7 +608,7 @@ final class _ScriptedDbcExportViewModel extends DbcExportWorkflowViewModel {
     this.onCancel,
   }) : super(
          useCase: ExportDbcUseCase(
-           registry: _NoopRegistry(),
+           repository: FakeDbcExportRepository(defaultCount: 0),
            dbcSyncUtil: DbcSyncUtil(),
            mysqlConfigProvider: () =>
                const MysqlConfig(database: 'acore_world', password: ''),

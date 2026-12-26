@@ -256,7 +256,6 @@ final class FormReader {
         final assetId = await findUniqueAssetByFileName(
           buildStep,
           fileName,
-          preferredDirectory: 'repository',
           errorElement: element,
           context: className,
         );

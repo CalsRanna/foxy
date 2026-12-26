@@ -13,7 +13,8 @@ void main() {
 @reflectiveTest
 class DetailFormStandardCopyRuleTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'page/sample/sample_view.dart';
+  String get testFileName =>
+      'feature/game_data/sample/page/sample/sample_view.dart';
 
   @override
   void setUp() {

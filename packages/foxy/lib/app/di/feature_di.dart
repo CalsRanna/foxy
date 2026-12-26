@@ -15,7 +15,7 @@ import 'package:foxy/feature/agent/use_case/agent_read_only_data_source.dart';
 import 'package:foxy/feature/agent/use_case/load_record_context_summary_use_case.dart';
 import 'package:foxy/feature/agent/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/feature/agent/view_model/agent_view_model.dart';
-import 'package:foxy/feature/data_sync/repository/dbc_export_registry.dart';
+import 'package:foxy/feature/data_sync/repository/dbc_export_repository.dart';
 import 'package:foxy/feature/data_sync/use_case/check_dbc_reminder_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/combined_export_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/export_dbc_use_case.dart';
@@ -49,7 +49,7 @@ abstract final class FeatureDi {
     // Stores, workers, and repositories.
     getIt.registerLazySingleton(() => AgentSessionStore());
     getIt.registerLazySingleton(() => DbcSyncUtil());
-    getIt.registerLazySingleton(() => DbcExportRegistry());
+    getIt.registerLazySingleton(() => DbcExportRepository());
     getIt.registerLazySingleton(() => FeatureRepository());
     getIt.registerLazySingleton(() => SettingRepository());
     getIt.registerLazySingleton(() => VersionRepository());
@@ -79,19 +79,19 @@ abstract final class FeatureDi {
     );
     getIt.registerLazySingleton(
       () => ExportDbcUseCase(
-        registry: getIt.get<DbcExportRegistry>(),
+        repository: getIt.get<DbcExportRepository>(),
         dbcSyncUtil: getIt.get<DbcSyncUtil>(),
       ),
     );
     getIt.registerLazySingleton(
       () => MpqExportUseCase(
-        registry: getIt.get<DbcExportRegistry>(),
+        repository: getIt.get<DbcExportRepository>(),
         dbcSyncUtil: getIt.get<DbcSyncUtil>(),
       ),
     );
     getIt.registerLazySingleton(
       () => CombinedExportUseCase(
-        registry: getIt.get<DbcExportRegistry>(),
+        repository: getIt.get<DbcExportRepository>(),
         dbcSyncUtil: getIt.get<DbcSyncUtil>(),
       ),
     );

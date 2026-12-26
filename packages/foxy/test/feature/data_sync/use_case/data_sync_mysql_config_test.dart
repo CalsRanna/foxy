@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/di/di.dart';
 import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
-import 'package:foxy/feature/data_sync/repository/dbc_export_registry.dart';
 import 'package:foxy/feature/data_sync/use_case/combined_export_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/export_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/import_dbc_use_case.dart';
@@ -16,12 +15,14 @@ import 'package:get_it/get_it.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:path/path.dart' as p;
 
+import '../support/fake_dbc_export_repository.dart';
+
 void main() {
   late Directory tempDir;
   late Directory dbcDir;
   late Directory mpqDir;
   late _CapturingDbcSyncUtil syncUtil;
-  late _FakeRegistry registry;
+  late FakeDbcExportRepository repository;
 
   const activeConfig = MysqlConfig(
     host: '127.0.0.1',
@@ -38,7 +39,7 @@ void main() {
     dbcDir = Directory(p.join(tempDir.path, 'dbc'))..createSync();
     mpqDir = Directory(p.join(tempDir.path, 'mpq'))..createSync();
     syncUtil = _CapturingDbcSyncUtil();
-    registry = _FakeRegistry();
+    repository = FakeDbcExportRepository();
   });
 
   tearDown(() async {
@@ -70,7 +71,7 @@ void main() {
       expect(configUtil.data.containsKey('dbc_dir'), isFalse);
 
       final exportUseCase = ExportDbcUseCase(
-        registry: registry,
+        repository: repository,
         dbcSyncUtil: syncUtil,
       );
       await expectLater(
@@ -84,7 +85,7 @@ void main() {
       );
 
       final mpqUseCase = MpqExportUseCase(
-        registry: registry,
+        repository: repository,
         dbcSyncUtil: syncUtil,
       );
       await expectLater(
@@ -95,7 +96,7 @@ void main() {
       );
 
       final combinedUseCase = CombinedExportUseCase(
-        registry: registry,
+        repository: repository,
         dbcSyncUtil: syncUtil,
       );
       await expectLater(
@@ -167,7 +168,7 @@ void main() {
       expect(configUtil.data['dbc_dir'], dbcDir.path);
 
       final exportUseCase = ExportDbcUseCase(
-        registry: registry,
+        repository: repository,
         dbcSyncUtil: syncUtil,
       );
       await exportUseCase.execute(
@@ -176,7 +177,7 @@ void main() {
       expect(syncUtil.lastExportConfig, same(activeConfig));
 
       final mpqUseCase = MpqExportUseCase(
-        registry: registry,
+        repository: repository,
         dbcSyncUtil: syncUtil,
       );
       await mpqUseCase.execute(
@@ -186,7 +187,7 @@ void main() {
 
       syncUtil.lastExportConfig = null;
       final combinedUseCase = CombinedExportUseCase(
-        registry: registry,
+        repository: repository,
         dbcSyncUtil: syncUtil,
       );
       await combinedUseCase.execute(
@@ -270,20 +271,6 @@ final class _CapturingDbcSyncUtil extends DbcSyncUtil {
       ),
     );
   }
-}
-
-final class _FakeRegistry implements DbcExportRegistry {
-  @override
-  bool contains(String tableName) => true;
-
-  @override
-  Future<DbcExportCountResult> countRows(String tableName) async =>
-      const DbcExportCountResult.success(1);
-
-  @override
-  Future<List<Map<String, dynamic>>> loadRows(String tableName) async => const [
-    {'ID': 1},
-  ];
 }
 
 final class _MemoryConfigUtil extends ConfigUtil {

@@ -8,9 +8,7 @@ import 'package:path/path.dart' as p;
 
 /// Annotation name → (expected file-name suffix, glob shown in the message).
 ///
-/// Mirrors the `generate_for` globs in `packages/foxy/build.yaml`: the
-/// generators scan `lib/entity/**_entity.dart`, `lib/repository/**
-/// _repository.dart` and `lib/view_model/**_view_model.dart`.
+/// Mirrors the `generate_for` globs in `packages/foxy/build.yaml`.
 const _expectedFileName = <String, (String, String)>{
   'FoxyBriefEntity': ('_entity.dart', '**_entity.dart'),
   'FoxyFullEntity': ('_entity.dart', '**_entity.dart'),

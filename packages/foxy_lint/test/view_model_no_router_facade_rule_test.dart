@@ -38,9 +38,9 @@ class ViewModelNoRouterFacadeRuleTest extends AnalysisRuleTest {
   void test_routerFacadeImport_reports() async {
     await assertDiagnostics(
       r'''
-import 'package:foxy/router/router_facade.dart';
+import 'package:foxy/app/router/router_facade.dart';
 ''',
-      [lint(0, 48), error(_uriDoesNotExist(), 7, 40)],
+      [lint(0, 52), error(_uriDoesNotExist(), 7, 44)],
     );
   }
 
@@ -69,9 +69,9 @@ class ViewModelNoRouterFacadeScopeTest extends AnalysisRuleTest {
   void test_routerFacadeImport_outsideViewModelFile_doesNotReport() async {
     await assertDiagnostics(
       r'''
-import 'package:foxy/router/router_facade.dart';
+import 'package:foxy/app/router/router_facade.dart';
 ''',
-      [error(_uriDoesNotExist(), 7, 40)],
+      [error(_uriDoesNotExist(), 7, 44)],
     );
   }
 }

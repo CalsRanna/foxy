@@ -17,25 +17,14 @@ const _fullFieldChecker = TypeChecker.fromUrl(
 
 /// Finds a unique library asset named [fileName] anywhere under `lib/`.
 ///
-/// Checks `lib/<preferredDirectory>/<fileName>` first as a fast path for flat
-/// layouts and test fixtures, then falls back to scanning `lib/**/<fileName>`.
 /// Returns `null` when no matching file exists; throws when multiple files
 /// share [fileName].
 Future<AssetId?> findUniqueAssetByFileName(
   BuildStep buildStep,
   String fileName, {
-  String? preferredDirectory,
   required Element errorElement,
   String? context,
 }) async {
-  final package = buildStep.inputId.package;
-  if (preferredDirectory != null && preferredDirectory.isNotEmpty) {
-    final direct = AssetId(package, 'lib/$preferredDirectory/$fileName');
-    if (await buildStep.canRead(direct)) {
-      return direct;
-    }
-  }
-
   final matches = <AssetId>[];
   await for (final asset in buildStep.findAssets(Glob('lib/**/$fileName'))) {
     if (asset.path.endsWith('/$fileName')) {
@@ -90,12 +79,7 @@ List<String> logNameFieldsOf(ClassElement entityElement) {
   return candidates;
 }
 
-/// Resolves a class by its convention-derived file name
-/// (`<snake_case(class)>.dart`), located either under `lib/<directory>/` or
-/// nested inside any feature subdirectory under `lib/`.
-///
-/// `context` names the class in error messages; `directory` is the preferred
-/// layer folder (`entity`, `repository`, ...).
+/// Resolves a class by its convention-derived file name anywhere under `lib/`.
 Future<ClassElement> resolveClass(
   BuildStep buildStep,
   Element errorElement,
@@ -107,7 +91,6 @@ Future<ClassElement> resolveClass(
   final assetId = await findUniqueAssetByFileName(
     buildStep,
     fileName,
-    preferredDirectory: directory,
     errorElement: errorElement,
     context: context,
   );
@@ -115,8 +98,7 @@ Future<ClassElement> resolveClass(
     _fail(
       '$context derives file $fileName, but it does not exist.',
       errorElement,
-      'Create $fileName (e.g. under lib/$directory/ or a feature '
-          '$directory/ folder) and declare $className, '
+      'Create $fileName in the feature $directory/ folder and declare $className, '
           'or declare it explicitly in the annotation.',
     );
   }

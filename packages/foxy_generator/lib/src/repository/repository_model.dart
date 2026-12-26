@@ -8,7 +8,7 @@ final class RepositoryGenerationModel {
   final String mixinName;
   final List<String> briefProjectionColumns;
 
-  /// Whether `lib/view_model/<base>_list_view_model.dart` exists
+  /// Whether `<base>_list_view_model.dart` exists
   /// (main-table list page).
   /// Full-list `getXxxs` and `_applyFilter` are only generated for main-table
   /// repositories.

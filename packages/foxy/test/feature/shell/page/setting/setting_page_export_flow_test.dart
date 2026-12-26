@@ -10,7 +10,6 @@ import 'package:foxy/app/router/router.dart';
 import 'package:foxy/feature/agent/page/agent_provider_dialog.dart';
 import 'package:foxy/feature/agent/use_case/agent_provider_config_use_case.dart';
 import 'package:foxy/feature/agent/view_model/agent_provider_state_view_model.dart';
-import 'package:foxy/feature/data_sync/repository/dbc_export_registry.dart';
 import 'package:foxy/feature/data_sync/use_case/combined_export_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/export_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/extract_game_icons_use_case.dart';
@@ -39,6 +38,8 @@ import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../data_sync/support/fake_dbc_export_repository.dart';
 
 /// Regression tests for the setting page's DBC/MPQ busy buttons.
 ///
@@ -69,7 +70,7 @@ void main() {
       exportWorkerEntry: _SuccessWorker.run,
       mpqWorkerEntry: _SuccessMpqWorker.run,
     );
-    final registry = _FakeRegistry();
+    final repository = FakeDbcExportRepository();
 
     GetIt.instance.reset();
     GetIt.instance.registerSingleton<ConfigUtil>(cfg);
@@ -82,7 +83,6 @@ void main() {
     GetIt.instance.registerSingleton(stateVm);
     stateVm.setLocaleSettings(hasLocaleTables: true, localeEnabled: true);
     GetIt.instance.registerSingleton<DbcSyncUtil>(util);
-    GetIt.instance.registerSingleton<DbcExportRegistry>(registry);
 
     const mysqlConfig = MysqlConfig(database: 'acore_world', password: '');
     final importUseCase = ImportDbcUseCase(
@@ -91,17 +91,17 @@ void main() {
       mysqlConfigProvider: () => mysqlConfig,
     );
     final exportUseCase = ExportDbcUseCase(
-      registry: registry,
+      repository: repository,
       dbcSyncUtil: util,
       mysqlConfigProvider: () => mysqlConfig,
     );
     final mpqUseCase = MpqExportUseCase(
-      registry: registry,
+      repository: repository,
       dbcSyncUtil: util,
       mysqlConfigProvider: () => mysqlConfig,
     );
     final combinedUseCase = CombinedExportUseCase(
-      registry: registry,
+      repository: repository,
       dbcSyncUtil: util,
       mysqlConfigProvider: () => mysqlConfig,
     );
@@ -841,21 +841,6 @@ releases:
       reason: '点击「一键导出」必须打开组合导出对话框',
     );
   });
-}
-
-/// Registry stub: no GetIt resolution, no DB access.
-final class _FakeRegistry implements DbcExportRegistry {
-  @override
-  bool contains(String tableName) => true;
-
-  @override
-  Future<DbcExportCountResult> countRows(String tableName) async =>
-      const DbcExportCountResult.success(1);
-
-  @override
-  Future<List<Map<String, dynamic>>> loadRows(String tableName) async => [
-    {'ID': 1},
-  ];
 }
 
 /// In-memory ConfigUtil (no real IO), mirroring the wizard-test fake.

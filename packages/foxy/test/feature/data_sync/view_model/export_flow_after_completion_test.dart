@@ -2,7 +2,6 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:foxy/feature/data_sync/repository/dbc_export_registry.dart';
 import 'package:foxy/feature/data_sync/use_case/export_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/mpq_export_use_case.dart';
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
@@ -11,6 +10,8 @@ import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy/feature/data_sync/worker/mpq_export_worker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
+
+import '../support/fake_dbc_export_repository.dart';
 
 /// Reproduces the reported bug: after an MPQ export completes, the next
 /// DBC task must not be rejected as busy. Uses a real [DbcSyncUtil] with a
@@ -26,14 +27,14 @@ void main() {
       exportWorkerEntry: _SuccessExportWorker.run,
       mpqWorkerEntry: _SuccessMpqWorker.run,
     );
-    final registry = _FakeRegistry();
+    final repository = FakeDbcExportRepository();
     final cfg = _MemoryConfigUtil({
       'mpq_dir': tempDir.path,
       'dbc_dir': tempDir.path,
     });
 
     final mpqUseCase = MpqExportUseCase(
-      registry: registry,
+      repository: repository,
       dbcSyncUtil: util,
       mysqlConfigProvider: () =>
           const MysqlConfig(database: 'acore_world', password: ''),
@@ -59,7 +60,7 @@ void main() {
 
     // The next DBC export can start immediately.
     final dbcUseCase = ExportDbcUseCase(
-      registry: registry,
+      repository: repository,
       dbcSyncUtil: util,
       mysqlConfigProvider: () =>
           const MysqlConfig(database: 'acore_world', password: ''),
@@ -75,21 +76,6 @@ void main() {
     expect(result.success, isTrue);
     expect(util.isRunning, isFalse);
   });
-}
-
-/// Registry stub: no GetIt resolution, no DB access.
-final class _FakeRegistry implements DbcExportRegistry {
-  @override
-  bool contains(String tableName) => true;
-
-  @override
-  Future<DbcExportCountResult> countRows(String tableName) async =>
-      const DbcExportCountResult.success(1);
-
-  @override
-  Future<List<Map<String, dynamic>>> loadRows(String tableName) async => [
-    {'ID': 1},
-  ];
 }
 
 /// In-memory ConfigUtil (no real IO), mirroring the wizard-test fake.

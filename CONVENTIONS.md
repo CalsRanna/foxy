@@ -34,7 +34,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
   - `feature/`：所有垂直业务模块：
     - `feature/shell/`：壳页面与全局视图（`bootstrap`、`scaffold`、`dashboard`、`more`、`setting` 及壳页专用组件）。
     - `feature/agent/`：博学者完整闭环（`model/`、`storage/`、`semantics/`、`tool/` 全部 4 个内置工具、`use_case/`、`view_model/`、`page/`）。
-    - `feature/data_sync/`：DBC/MPQ/图标同步工具完整闭环（`repository/dbc_export_registry.dart`、`model/`、`worker/`、`use_case/`、`view_model/`、`page/`）。
+    - `feature/data_sync/`：DBC/MPQ/图标同步工具完整闭环（`repository/dbc_export_repository.dart`、`model/`、`worker/`、`use_case/`、`view_model/`、`page/`）。
     - `feature/activity_log/`：活动日志展示、SQL 导出与回滚用例（`use_case/`、`page/`）。
     - `feature/game_data/<domain>/`：全部游戏表按 9 个业务域归仓（`creature`、`item`、`quest`、`spell`、`loot`、`world`、`dialogue`、`rule`、`reference`），每域内部按 `<domain>_di.dart`、`entity/`、`repository/`、`view_model/`、`use_case/`（按需）、`semantics/`（按需）、`picker/`（`<domain>_entity_picker_delegates.dart` 与 `<domain>_locale_picker_delegates.dart`）、`page/` 统一组织。
 - Linux 与 Windows 的原生启动代码统一放各自的 `runner/`，平台根目录的 CMake 配置通过 `add_subdirectory("runner")` 引入；`flutter/` 保留 Flutter 管理的构建与插件注册文件。

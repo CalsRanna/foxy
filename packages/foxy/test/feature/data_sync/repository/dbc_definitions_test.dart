@@ -1,12 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:foxy/app/di/di.dart';
-import 'package:foxy/feature/data_sync/repository/dbc_export_registry.dart';
+import 'package:foxy/feature/data_sync/repository/dbc_export_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
-import 'package:get_it/get_it.dart';
+import 'package:laconic/laconic.dart';
+
+import '../../../contract/database_editing/recording_driver.dart';
 
 void main() {
-  setUpAll(DI.ensureInitialized);
-
   test('DBC definitions have unique table and file names', () {
     final tableNames = DbcDefinitions.all
         .map((definition) => definition.tableName)
@@ -73,16 +72,17 @@ void main() {
     }
   });
 
-  test('Every DBC definition has a registered export repository', () {
-    final registry = GetIt.instance.get<DbcExportRegistry>();
+  test('Each export count queries only the qualified DBC table', () async {
+    final driver = _CountDriver();
+    final repository = _TestDbcExportRepository(Laconic(driver));
 
     for (final definition in DbcDefinitions.all) {
-      expect(
-        registry.contains(definition.tableName),
-        isTrue,
-        reason: definition.tableName,
-      );
+      expect(await repository.countRows(definition.tableName), 17);
     }
+    expect(driver.queries, [
+      for (final definition in DbcDefinitions.all)
+        'select count(*) as aggregate from ${definition.qualifiedTableName}',
+    ]);
   });
 
   test('Every DBC definition has a nonempty schema and format', () {
@@ -101,11 +101,12 @@ void main() {
     }
   });
 
-  test('loadRows and countRows report a clear error for unregistered export tables', () async {
-    final registry = GetIt.instance.get<DbcExportRegistry>();
+  test('An unknown export table fails before querying the database', () async {
+    final driver = _CountDriver();
+    final repository = _TestDbcExportRepository(Laconic(driver));
 
     await expectLater(
-      registry.loadRows('dbc_not_registered_table'),
+      repository.countRows('dbc_not_registered_table'),
       throwsA(
         isA<StateError>().having(
           (error) => error.message,
@@ -114,10 +115,28 @@ void main() {
         ),
       ),
     );
-
-    final count = await registry.countRows('dbc_not_registered_table');
-    expect(count.success, isFalse);
-    expect(count.error, isA<StateError>());
-    expect(count.error.toString(), contains('unregistered DBC export table'));
+    expect(driver.queries, isEmpty);
   });
+}
+
+class _CountDriver extends RecordingDriver {
+  final queries = <String>[];
+
+  @override
+  Future<List<LaconicResult>> select(
+    String sql, [
+    List<Object?> params = const [],
+  ]) async {
+    queries.add(sql.toLowerCase().replaceAll('`', ''));
+    return [
+      LaconicResult.fromMap({'aggregate': 17}),
+    ];
+  }
+}
+
+class _TestDbcExportRepository extends DbcExportRepository {
+  @override
+  final Laconic laconic;
+
+  _TestDbcExportRepository(this.laconic);
 }

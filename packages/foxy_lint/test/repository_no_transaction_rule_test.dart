@@ -14,7 +14,8 @@ void main() {
 @reflectiveTest
 class RepositoryNoTransactionRuleTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'repository/sample_repository.dart';
+  String get testFileName =>
+      'feature/game_data/sample/repository/sample_repository.dart';
 
   @override
   void setUp() {
@@ -65,7 +66,7 @@ class SampleRepository {
 @reflectiveTest
 class RepositoryNoTransactionScopeTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'use_case/sample_use_case.dart';
+  String get testFileName => 'feature/shell/use_case/sample_use_case.dart';
 
   @override
   void setUp() {

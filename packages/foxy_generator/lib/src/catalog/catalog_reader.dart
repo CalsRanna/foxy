@@ -67,14 +67,9 @@ final class CatalogReader {
 
   const CatalogReader(this._buildStep);
 
-  Future<List<AssetId>> assets(List<String> patterns) async {
-    final found = <AssetId>{};
-    for (final pattern in patterns) {
-      await for (final asset in _buildStep.findAssets(Glob(pattern))) {
-        found.add(asset);
-      }
-    }
-    return found.toList()..sort((a, b) => a.path.compareTo(b.path));
+  Future<List<AssetId>> assets(String pattern) async {
+    final found = await _buildStep.findAssets(Glob(pattern)).toList();
+    return found..sort((a, b) => a.path.compareTo(b.path));
   }
 
   Future<CompilationUnit> parseAsset(AssetId asset) async {
@@ -100,10 +95,7 @@ final class CatalogReader {
     final detailPages = <String, CatalogDetailPage>{};
     final listPages = <CatalogListPage>[];
 
-    final pageAssets = await assets(const [
-      'lib/page/**/*.dart',
-      'lib/**/page/**/*.dart',
-    ]);
+    final pageAssets = await assets('lib/feature/**/page/**/*.dart');
     for (final asset in pageAssets) {
       final unit = await parseAsset(asset);
       _collectViewsFromUnit(unit, viewModels, views);
@@ -156,7 +148,7 @@ final class CatalogReader {
 
   Future<Map<String, CatalogEntity>> _collectEntities() async {
     final entities = <String, CatalogEntity>{};
-    for (final asset in await assets(const ['lib/**_entity.dart'])) {
+    for (final asset in await assets('lib/**_entity.dart')) {
       final unit = await parseAsset(asset);
       for (final declaration in unit.declarations) {
         if (declaration is! ClassDeclaration) continue;
@@ -214,7 +206,7 @@ final class CatalogReader {
     Map<String, CatalogEntity> entities,
   ) async {
     final viewModels = <String, CatalogViewModel>{};
-    for (final asset in await assets(const ['lib/**_view_model.dart'])) {
+    for (final asset in await assets('lib/**_view_model.dart')) {
       final unit = await parseAsset(asset);
       for (final declaration in unit.declarations) {
         if (declaration is! ClassDeclaration) continue;

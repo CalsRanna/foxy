@@ -15,10 +15,7 @@ import 'package:source_gen/source_gen.dart';
 /// decoupled from `router.gr.dart` and Flutter SDK resolution during clean
 /// builds.
 final class FoxyFeatureCatalogGenerator implements Generator {
-  static const _catalogInputPaths = {
-    'lib/router/foxy_feature_catalog.dart',
-    'lib/app/catalog/foxy_feature_catalog.dart',
-  };
+  static const _catalogInputPath = 'lib/app/catalog/foxy_feature_catalog.dart';
 
   static const _localeDelegatesGlob = 'lib/**/*_locale_picker_delegates.dart';
 
@@ -26,7 +23,7 @@ final class FoxyFeatureCatalogGenerator implements Generator {
 
   @override
   FutureOr<String?> generate(LibraryReader library, BuildStep buildStep) async {
-    if (!_catalogInputPaths.contains(buildStep.inputId.path)) return null;
+    if (buildStep.inputId.path != _catalogInputPath) return null;
 
     final reader = CatalogReader(buildStep);
     final sources = await reader.read(readFilters: _readFilters);
@@ -77,7 +74,7 @@ final class FoxyFeatureCatalogGenerator implements Generator {
     Map<String, CatalogEntity> entities,
   ) async {
     final localeTables = <String>{};
-    for (final asset in await reader.assets(const [_localeDelegatesGlob])) {
+    for (final asset in await reader.assets(_localeDelegatesGlob)) {
       final unit = await reader.parseAsset(asset);
       final inspector = _LocaleEntityReferenceInspector(entities);
       unit.accept(inspector);

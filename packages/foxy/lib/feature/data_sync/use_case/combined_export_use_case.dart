@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:foxy/feature/data_sync/model/dbc_export_table.dart';
 import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
-import 'package:foxy/feature/data_sync/repository/dbc_export_registry.dart';
+import 'package:foxy/feature/data_sync/repository/dbc_export_repository.dart';
 import 'package:foxy/feature/data_sync/use_case/dbc_export_shared.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -34,13 +34,13 @@ final class CombinedExportInput {
 /// still copies what was already written (same as the standalone DBC export)
 /// but skips the MPQ pack.
 class CombinedExportUseCase {
-  late final DbcExportRegistry _registry;
+  late final DbcExportRepository _repository;
   late final DbcSyncUtil _dbcSyncUtil;
   late final MysqlConfig Function()? _mysqlConfigProvider;
   var _cancelRequested = false;
 
   CombinedExportUseCase({
-    required this._registry,
+    required this._repository,
     required this._dbcSyncUtil,
     this._mysqlConfigProvider,
   });
@@ -159,5 +159,5 @@ class CombinedExportUseCase {
   }
 
   Future<List<DbcExportTable>> loadTables() =>
-      DbcExportShared.loadDbcExportTables(_registry);
+      DbcExportShared.loadDbcExportTables(_repository);
 }

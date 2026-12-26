@@ -54,7 +54,7 @@
 
 ### DBC 映射与导出
 
-- [ ] 显式声明 `@FoxyFullEntity(table: 'foxy.dbc_xxx')`。在 [DbcDefinitions](../packages/foxy_core/lib/src/dbc/dbc_definitions.dart) 核对 `dbc_xxx` 与 warcrafty schema 的映射，在 [DbcExportRegistry](../packages/foxy/lib/feature/data_sync/repository/dbc_export_registry.dart) 接入导出。核对[定义](../packages/foxy/test/feature/data_sync/repository/dbc_definitions_test.dart)和[导出字段](../packages/foxy/test/contract/codegen/dbc_entity_export_fields_test.dart)测试。
+- [ ] 显式声明 `@FoxyFullEntity(table: 'foxy.dbc_xxx')`。在 [DbcDefinitions](../packages/foxy_core/lib/src/dbc/dbc_definitions.dart) 核对 `dbc_xxx` 与 warcrafty schema 的映射，导出选择列表按该定义自动计数。核对[定义](../packages/foxy/test/feature/data_sync/repository/dbc_definitions_test.dart)和[导出字段](../packages/foxy/test/contract/codegen/dbc_entity_export_fields_test.dart)测试。
 - [ ] **含多语言列时**，在 [DbcLocaleFields](../packages/foxy_core/lib/src/dbc/dbc_locale_fields.dart) 注册字段组。实体保留全部语言和 flags，仓库混入 `DbcLocaleRepositoryMixin` 并提供 `dbcLocaleTableName`。按 [QuestSortDetailViewModel](../packages/foxy/lib/feature/game_data/quest/view_model/quest_sort_detail_view_model.dart) 排除非 zhCN 控制器并回填弹窗结果。验证[语言字段编解码](../packages/foxy/test/feature/data_sync/worker/dbc_locale_field_codec_test.dart)。
 
 ### 其他扩展

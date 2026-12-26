@@ -14,7 +14,8 @@ void main() {
 @reflectiveTest
 class StandardInputPlaceholderListPageRuleTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'page/sample/sample_list_page.dart';
+  String get testFileName =>
+      'feature/game_data/sample/page/sample/sample_list_page.dart';
 
   @override
   void setUp() {
@@ -127,7 +128,8 @@ Object build() => const FoxyListPageLayout(
 @reflectiveTest
 class StandardInputPlaceholderViewRuleTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'page/sample/sample_view.dart';
+  String get testFileName =>
+      'feature/game_data/sample/page/sample/sample_view.dart';
 
   @override
   void setUp() {

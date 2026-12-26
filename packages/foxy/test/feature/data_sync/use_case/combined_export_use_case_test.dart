@@ -2,7 +2,6 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:foxy/feature/data_sync/repository/dbc_export_registry.dart';
 import 'package:foxy/feature/data_sync/use_case/combined_export_use_case.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_export_worker.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
@@ -11,6 +10,8 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/asset.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:path/path.dart' as p;
+
+import '../support/fake_dbc_export_repository.dart';
 
 /// End-to-end tests of the combined DBC+MPQ export: a real [DbcSyncUtil]
 /// with scripted workers so the temp-dir handoff (DBC phase → copy phase →
@@ -90,7 +91,7 @@ void main() {
       mpqPackWorkerEntry: packWorker,
     );
     return CombinedExportUseCase(
-      registry: _FakeRegistry(),
+      repository: FakeDbcExportRepository(),
       dbcSyncUtil: util,
       mysqlConfigProvider: () => _testMysqlConfig,
     );
@@ -138,7 +139,7 @@ void main() {
       mpqPackWorkerEntry: packWorker,
     );
     final useCase = CombinedExportUseCase(
-      registry: _FakeRegistry(),
+      repository: FakeDbcExportRepository(),
       dbcSyncUtil: util,
       mysqlConfigProvider: () => _testMysqlConfig,
     );
@@ -197,7 +198,7 @@ void main() {
       mpqPackWorkerEntry: packWorker,
     );
     final useCase = CombinedExportUseCase(
-      registry: _FakeRegistry(),
+      repository: FakeDbcExportRepository(),
       dbcSyncUtil: util,
       mysqlConfigProvider: () => _testMysqlConfig,
     );
@@ -241,18 +242,3 @@ void main() {
 }
 
 const _testMysqlConfig = MysqlConfig(database: 'acore_world', password: '');
-
-/// Registry stub: no GetIt resolution, no DB access.
-final class _FakeRegistry implements DbcExportRegistry {
-  @override
-  bool contains(String tableName) => true;
-
-  @override
-  Future<DbcExportCountResult> countRows(String tableName) async =>
-      const DbcExportCountResult.success(1);
-
-  @override
-  Future<List<Map<String, dynamic>>> loadRows(String tableName) async => [
-    {'ID': 1},
-  ];
-}

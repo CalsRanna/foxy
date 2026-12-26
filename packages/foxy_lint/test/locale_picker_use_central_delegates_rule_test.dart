@@ -14,7 +14,7 @@ void main() {
 @reflectiveTest
 class LocalePickerUseCentralDelegatesRuleTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'page/sample_view.dart';
+  String get testFileName => 'feature/game_data/sample/page/sample_view.dart';
 
   @override
   void setUp() {
@@ -55,7 +55,7 @@ Object build() => DatabaseLocaleEditorDelegate();
 class LocalePickerUseCentralDelegatesScopeTest extends AnalysisRuleTest {
   @override
   String get testFileName =>
-      'widget/picker/delegate/foxy_locale_picker_delegates.dart';
+      'feature/game_data/sample/picker/sample_locale_picker_delegates.dart';
 
   @override
   void setUp() {

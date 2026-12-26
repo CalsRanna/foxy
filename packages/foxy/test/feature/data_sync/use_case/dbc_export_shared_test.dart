@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:foxy/feature/data_sync/repository/dbc_export_registry.dart';
+import 'package:foxy/feature/data_sync/repository/dbc_export_repository.dart';
 import 'package:foxy/feature/data_sync/use_case/dbc_export_shared.dart';
 import 'package:foxy/feature/data_sync/use_case/mpq_export_use_case.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
@@ -9,18 +9,18 @@ void main() {
   test(
     'Table counts run concurrently in batches within the configured limit',
     () async {
-      final registry = _CountingRegistry();
+      final repository = _CountingRepository();
 
-      final tables = await DbcExportShared.loadDbcExportTables(registry);
+      final tables = await DbcExportShared.loadDbcExportTables(repository);
 
       expect(tables, hasLength(DbcDefinitions.all.length));
-      expect(registry.calls, DbcDefinitions.all.length);
+      expect(repository.calls, DbcDefinitions.all.length);
       expect(
-        registry.maxActive,
+        repository.maxActive,
         DbcExportShared.countBatchSize,
         reason: '每批内并发，而批与批之间串行',
       );
-      expect(registry.maxActive, greaterThan(1), reason: '不再是逐表串行');
+      expect(repository.maxActive, greaterThan(1), reason: '不再是逐表串行');
     },
   );
 
@@ -28,9 +28,11 @@ void main() {
     'A failed count disables only that table and returns the remaining tables',
     () async {
       final failing = DbcDefinitions.all[3];
-      final registry = _CountingRegistry(failingTables: {failing.tableName});
+      final repository = _CountingRepository(
+        failingTables: {failing.tableName},
+      );
 
-      final tables = await DbcExportShared.loadDbcExportTables(registry);
+      final tables = await DbcExportShared.loadDbcExportTables(repository);
 
       final failed = tables.firstWhere((table) => table.definition == failing);
       expect(failed.countError, isNotNull);
@@ -44,7 +46,7 @@ void main() {
 
   test('Tables are returned in file name order', () async {
     final tables = await DbcExportShared.loadDbcExportTables(
-      _CountingRegistry(),
+      _CountingRepository(),
     );
 
     final fileNames = tables
@@ -54,47 +56,39 @@ void main() {
   });
 
   test('The MPQ use case uses the shared export entry point', () async {
-    final registry = _CountingRegistry();
+    final repository = _CountingRepository();
     final useCase = MpqExportUseCase(
-      registry: registry,
+      repository: repository,
       dbcSyncUtil: DbcSyncUtil(),
     );
 
     final tables = await useCase.loadTables();
 
     expect(tables, hasLength(DbcDefinitions.all.length));
-    expect(registry.calls, DbcDefinitions.all.length);
+    expect(repository.calls, DbcDefinitions.all.length);
   });
 }
 
 /// Counts `countRows` calls and tracks the peak in-flight count, so a
 /// regression to sequential counting (peak 1) is caught.
-final class _CountingRegistry implements DbcExportRegistry {
+final class _CountingRepository extends DbcExportRepository {
   final Set<String> failingTables;
 
   int calls = 0;
   int _active = 0;
   int maxActive = 0;
-  _CountingRegistry({this.failingTables = const {}});
+  _CountingRepository({this.failingTables = const {}});
 
   @override
-  bool contains(String tableName) => true;
-
-  @override
-  Future<DbcExportCountResult> countRows(String tableName) async {
+  Future<int> countRows(String tableName) async {
     calls++;
     _active++;
     if (_active > maxActive) maxActive = _active;
     await Future<void>.delayed(const Duration(milliseconds: 1));
     _active--;
     if (failingTables.contains(tableName)) {
-      return DbcExportCountResult.failure(StateError('count failed'));
+      throw StateError('count failed');
     }
-    return const DbcExportCountResult.success(1);
+    return 1;
   }
-
-  @override
-  Future<List<Map<String, dynamic>>> loadRows(String tableName) async => [
-    {'ID': 1},
-  ];
 }

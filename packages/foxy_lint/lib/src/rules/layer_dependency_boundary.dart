@@ -8,16 +8,8 @@ import 'package:foxy_lint/src/file_scopes.dart';
 
 /// Enforces architectural dependency boundaries across `packages/foxy/lib/`.
 ///
-/// Supports both the legacy 13-layer layout (`packages/foxy/lib/<layer>/`) and
-/// the target 3-zone layout (`app/`, `shared/`, `feature/`) during incremental
-/// migration:
-/// - Legacy layer matrix between `package:foxy/<layer>/...` imports.
-/// - Target zone/role boundaries (`shared/` isolated from `feature/`, feature
-///   role direction `entity -> repository -> use_case -> view_model -> page`,
-///   and vertical isolation of `feature/game_data/*`).
-/// - Banning UI/Flutter imports in data/model/entity/definition/worker roles.
-/// - Banning reactive `signals` imports in `use_case/` and `tool/`.
-/// - Limiting `package:foxy_ui/` to UI/theme/picker layers.
+/// Checks imports and exports across `app/`, `shared/` and `feature/`, including
+/// feature roles and the isolation of game data from application features.
 class LayerDependencyBoundary extends AnalysisRule {
   static const LintCode code = LintCode(
     'layer_dependency_boundary',
@@ -51,92 +43,20 @@ class LayerDependencyBoundary extends AnalysisRule {
 }
 
 class _Visitor extends SimpleAstVisitor<void> {
-  static const _allowedLegacyLayers = <String, Set<String>>{
-    'constant': {'constant', 'model'},
-    'entity': {'constant', 'entity', 'model'},
-    'event': {'entity', 'event', 'infrastructure', 'model'},
-    'exception': {'exception'},
-    'model': {'constant', 'model'},
-    'theme': {'model', 'theme'},
-    'infrastructure': {'constant', 'exception', 'infrastructure', 'model'},
-    'repository': {
-      'constant',
-      'entity',
-      'exception',
-      'infrastructure',
-      'model',
-      'repository',
-    },
-    'use_case': {
-      'constant',
-      'entity',
-      'event',
-      'exception',
-      'infrastructure',
-      'model',
-      'repository',
-      'use_case',
-    },
-    'view_model': {
-      'constant',
-      'entity',
-      'event',
-      'exception',
-      'infrastructure',
-      'model',
-      'repository',
-      'use_case',
-      'view_model',
-    },
-    'router': {'entity', 'model', 'page', 'router'},
-    'widget': {
-      'constant',
-      'entity',
-      'exception',
-      'infrastructure',
-      'model',
-      'router',
-      'theme',
-      'view_model',
-      'widget',
-    },
-    'page': {
-      'constant',
-      'entity',
-      'exception',
-      'infrastructure',
-      'model',
-      'page',
-      'router',
-      'theme',
-      'use_case',
-      'view_model',
-      'widget',
-    },
-  };
-
-  /// Allowed logical roles for each target-layout role.
-  static const _allowedNewRoles = <String, Set<String>>{
+  static const _allowedRoles = <String, Set<String>>{
     'app/theme': {'app/theme', 'model', 'shared/platform'},
     'app/router': {'app/router', 'app/catalog', 'entity', 'model', 'page'},
     'app/catalog': {
       'app/catalog',
       'app/router',
-      'constant',
       'entity',
       'model',
       'repository',
       'view_model',
     },
-    'shared/form': {'shared/form', 'model', 'constant'},
-    'shared/platform': {'shared/platform', 'app/theme', 'model', 'constant'},
-    'shared/state': {
-      'shared/state',
-      'shared/platform',
-      'app/theme',
-      'model',
-      'constant',
-    },
+    'shared/form': {'shared/form', 'model'},
+    'shared/platform': {'shared/platform', 'app/theme', 'model'},
+    'shared/state': {'shared/state', 'shared/platform', 'app/theme', 'model'},
     'shared/ui': {
       'shared/ui',
       'shared/form',
@@ -145,31 +65,17 @@ class _Visitor extends SimpleAstVisitor<void> {
       'app/theme',
       'app/router',
       'app/catalog',
-      'constant',
       'model',
       'entity',
-      'widget',
-      'theme',
-      'router',
-      'infrastructure',
-      'exception',
       'view_model',
     },
-    'entity': {'entity', 'model', 'definition', 'constant', 'semantics'},
-    'model': {'model', 'definition', 'constant', 'entity'},
-    'definition': {'definition', 'model', 'constant'},
-    'semantics': {'semantics', 'definition', 'model', 'constant', 'entity'},
-    'storage': {'storage', 'model', 'constant', 'definition'},
-    'worker': {'worker', 'definition', 'model', 'constant', 'infrastructure'},
-    'repository': {
-      'repository',
-      'entity',
-      'model',
-      'definition',
-      'constant',
-      'infrastructure',
-      'exception',
-    },
+    'entity': {'entity', 'model', 'definition', 'semantics'},
+    'model': {'model', 'definition', 'entity'},
+    'definition': {'definition', 'model'},
+    'semantics': {'semantics', 'definition', 'model', 'entity'},
+    'storage': {'storage', 'model', 'definition'},
+    'worker': {'worker', 'definition', 'model'},
+    'repository': {'repository', 'entity', 'model', 'definition'},
     'use_case': {
       'use_case',
       'repository',
@@ -180,10 +86,6 @@ class _Visitor extends SimpleAstVisitor<void> {
       'storage',
       'worker',
       'tool',
-      'constant',
-      'infrastructure',
-      'event',
-      'exception',
       'app/catalog',
     },
     'tool': {
@@ -194,7 +96,6 @@ class _Visitor extends SimpleAstVisitor<void> {
       'model',
       'definition',
       'semantics',
-      'constant',
       'app/catalog',
       'app/router',
     },
@@ -214,10 +115,6 @@ class _Visitor extends SimpleAstVisitor<void> {
       'shared/state',
       'app/catalog',
       'app/theme',
-      'constant',
-      'infrastructure',
-      'event',
-      'exception',
     },
     'picker': {
       'picker',
@@ -230,10 +127,6 @@ class _Visitor extends SimpleAstVisitor<void> {
       'shared/form',
       'shared/state',
       'app/theme',
-      'constant',
-      'widget',
-      'theme',
-      'exception',
     },
     'page': {
       'page',
@@ -251,12 +144,6 @@ class _Visitor extends SimpleAstVisitor<void> {
       'app/router',
       'app/catalog',
       'app/theme',
-      'constant',
-      'infrastructure',
-      'router',
-      'theme',
-      'widget',
-      'exception',
     },
   };
 
@@ -328,77 +215,6 @@ class _Visitor extends SimpleAstVisitor<void> {
     final uri = Uri.tryParse(rawUri);
     if (uri == null) return;
 
-    final zone = foxyZoneOf(path);
-    if (zone != null) {
-      _checkNewLayout(node, path, zone, uri, rawUri);
-      return;
-    }
-
-    final layer = foxyLayerOf(path) ?? (isEntityFile(path) ? 'entity' : null);
-    if (layer == null) return;
-    _checkLegacyLayout(node, path, layer, uri, rawUri);
-  }
-
-  void _checkLegacyLayout(
-    NamespaceDirective node,
-    String path,
-    String layer,
-    Uri uri,
-    String rawUri,
-  ) {
-    final baseAllowed = _allowedLegacyLayers[layer];
-    if (baseAllowed == null) return;
-
-    if (uri.scheme == 'dart') {
-      if ((layer == 'entity' || layer == 'model') && uri.path == 'ui') {
-        rule.reportAtNode(node, arguments: [layer, rawUri]);
-      }
-      return;
-    }
-
-    if (uri.scheme != 'package') return;
-    final segments = uri.pathSegments;
-    if (segments.isEmpty) return;
-    final targetPackage = segments.first;
-
-    if (targetPackage == 'foxy') {
-      if (segments.length < 2) {
-        rule.reportAtNode(node, arguments: [layer, rawUri]);
-        return;
-      }
-      final targetLayer = _legacyEquivalentLayerOf(segments);
-      if (targetLayer == null || !baseAllowed.contains(targetLayer)) {
-        rule.reportAtNode(node, arguments: [layer, rawUri]);
-      }
-      return;
-    }
-
-    if (targetPackage == 'foxy_ui') {
-      final allowsFoxyUi = baseAllowed.contains('widget') || layer == 'theme';
-      if (!allowsFoxyUi) {
-        rule.reportAtNode(node, arguments: [layer, rawUri]);
-      }
-      return;
-    }
-
-    if ((layer == 'entity' || layer == 'model') &&
-        _uiPackages.contains(targetPackage)) {
-      rule.reportAtNode(node, arguments: [layer, rawUri]);
-      return;
-    }
-
-    if (layer == 'use_case' && _signalPackages.contains(targetPackage)) {
-      rule.reportAtNode(node, arguments: [layer, rawUri]);
-    }
-  }
-
-  void _checkNewLayout(
-    NamespaceDirective node,
-    String path,
-    String zone,
-    Uri uri,
-    String rawUri,
-  ) {
     final role = foxyRoleOf(path);
     if (role == null || role == 'app/di' || role == 'di' || role == 'app') {
       return;
@@ -417,12 +233,8 @@ class _Visitor extends SimpleAstVisitor<void> {
     final targetPackage = segments.first;
 
     if (targetPackage == 'foxy') {
-      final targetPath = 'lib/${segments.skip(1).join('/')}';
-      final targetZone = _zoneOfTargetSegments(segments);
-      final targetFeature = _featureOfTargetSegments(segments);
-
-      // `shared/` must never depend on `feature/` or `app/di`.
-      if (zone == 'shared' && targetZone == 'feature') {
+      final targetPath = '/packages/foxy/lib/${segments.skip(1).join('/')}';
+      if (foxyZoneOf(path) == 'shared' && foxyZoneOf(targetPath) == 'feature') {
         rule.reportAtNode(node, arguments: [role, rawUri]);
         return;
       }
@@ -430,6 +242,7 @@ class _Visitor extends SimpleAstVisitor<void> {
       // Vertical isolation: `feature/game_data/*` must not depend on
       // non-game-data features (`agent`, `data_sync`, `shell`, `activity_log`).
       final sourceFeature = foxyFeatureOf(path);
+      final targetFeature = foxyFeatureOf(targetPath);
       if (sourceFeature != null &&
           sourceFeature.startsWith('game_data/') &&
           targetFeature != null &&
@@ -438,8 +251,8 @@ class _Visitor extends SimpleAstVisitor<void> {
         return;
       }
 
-      final targetRole = _roleOfTargetSegments(segments, targetPath);
-      final allowed = _allowedNewRoles[role];
+      final targetRole = foxyRoleOf(targetPath);
+      final allowed = _allowedRoles[role];
       if (allowed != null &&
           (targetRole == null || !allowed.contains(targetRole))) {
         rule.reportAtNode(node, arguments: [role, rawUri]);
@@ -469,87 +282,5 @@ class _Visitor extends SimpleAstVisitor<void> {
         _signalPackages.contains(targetPackage)) {
       rule.reportAtNode(node, arguments: [role, rawUri]);
     }
-  }
-
-  static String? _featureOfTargetSegments(List<String> segments) {
-    if (segments.length < 3 || segments[1] != 'feature') return null;
-    if (segments[2] == 'game_data') {
-      return segments.length >= 4 ? 'game_data/${segments[3]}' : 'game_data';
-    }
-    return segments[2];
-  }
-
-  /// Maps a target `package:foxy/...` import onto its legacy layer name so
-  /// legacy files can cleanly import already-migrated files during transition.
-  static String? _legacyEquivalentLayerOf(List<String> segments) {
-    final first = segments[1];
-    if (foxyLayers.contains(first)) return first;
-    final fileName = segments.last;
-    if (first == 'app' && segments.length >= 3) {
-      return switch (segments[2]) {
-        'theme' =>
-          fileName == 'foxy_theme_mode.dart' ||
-                  fileName == 'foxy_theme_preset.dart' ||
-                  fileName == 'system_font.dart'
-              ? 'model'
-              : 'theme',
-        'router' => 'router',
-        'catalog' =>
-          fileName.endsWith('_entity.dart')
-              ? 'entity'
-              : fileName.endsWith('_repository.dart')
-              ? 'repository'
-              : fileName.endsWith('_view_model.dart')
-              ? 'view_model'
-              : fileName == 'table_display_names.dart'
-              ? 'constant'
-              : 'router',
-        _ => null,
-      };
-    }
-    if (first == 'shared' && segments.length >= 3) {
-      return switch (segments[2]) {
-        'form' => 'view_model',
-        'state' => 'view_model',
-        'platform' => 'infrastructure',
-        'ui' => fileName == 'signed_entity_source.dart' ? 'model' : 'widget',
-        _ => null,
-      };
-    }
-    if (first == 'feature') {
-      final role = _roleOfTargetSegments(
-        segments,
-        'lib/${segments.skip(1).join('/')}',
-      );
-      return switch (role) {
-        'entity' => 'entity',
-        'model' => 'model',
-        'definition' || 'semantics' => 'constant',
-        'storage' || 'worker' => 'infrastructure',
-        'repository' => 'repository',
-        'use_case' || 'tool' => 'use_case',
-        'view_model' => 'view_model',
-        'picker' => 'widget',
-        'page' => 'page',
-        _ => null,
-      };
-    }
-    return null;
-  }
-
-  static String? _roleOfTargetSegments(
-    List<String> segments,
-    String syntheticPath,
-  ) {
-    if (segments.length < 2) return null;
-    final first = segments[1];
-    if (foxyLayers.contains(first)) return first;
-    return foxyRoleOf('/packages/foxy/$syntheticPath');
-  }
-
-  static String? _zoneOfTargetSegments(List<String> segments) {
-    if (segments.length < 2) return null;
-    final first = segments[1];
-    return foxyZones.contains(first) ? first : null;
   }
 }

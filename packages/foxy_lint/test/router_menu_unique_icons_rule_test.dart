@@ -13,7 +13,7 @@ void main() {
 @reflectiveTest
 class RouterMenuUniqueIconsRuleTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'router/router_menu.dart';
+  String get testFileName => 'app/router/router_menu.dart';
 
   @override
   void setUp() {

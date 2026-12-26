@@ -13,7 +13,7 @@ void main() {
 @reflectiveTest
 class DialogFilterBarUseFilterInputRuleTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'widget/picker/sample_picker.dart';
+  String get testFileName => 'shared/ui/picker/sample_picker.dart';
 
   @override
   void setUp() {

@@ -139,7 +139,6 @@ final class RepositoryReader {
     final listViewModelAssetId = await findUniqueAssetByFileName(
       buildStep,
       '${toSnakeCase(baseName)}_list_view_model.dart',
-      preferredDirectory: 'view_model',
       errorElement: element,
       context: repositoryClassName,
     );

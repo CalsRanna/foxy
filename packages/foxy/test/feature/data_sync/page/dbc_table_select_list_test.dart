@@ -6,7 +6,6 @@ import 'package:foxy/feature/data_sync/model/dbc_export_item.dart';
 import 'package:foxy/feature/data_sync/page/dbc_export_dialog.dart';
 import 'package:foxy/feature/data_sync/page/dbc_export_table_row.dart';
 import 'package:foxy/feature/data_sync/page/dbc_table_select_list.dart';
-import 'package:foxy/feature/data_sync/repository/dbc_export_registry.dart';
 import 'package:foxy/feature/data_sync/use_case/export_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_export_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
@@ -14,6 +13,8 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+
+import '../support/fake_dbc_export_repository.dart';
 
 void main() {
   final achievementDef = DbcDefinitions.byTable['dbc_achievement']!;
@@ -487,13 +488,15 @@ void main() {
   testWidgets(
     'Search filter, toggle, and restore in DbcExportDialog preserve row identity and untouched states',
     (tester) async {
-      final registry = _FakeDbcExportRegistry({
-        achievementDef.tableName: 12,
-        areaTableDef.tableName: 34,
-        spellDef.tableName: 56,
-      });
+      final repository = FakeDbcExportRepository(
+        counts: {
+          achievementDef.tableName: 12,
+          areaTableDef.tableName: 34,
+          spellDef.tableName: 56,
+        },
+      );
       final useCase = ExportDbcUseCase(
-        registry: registry,
+        repository: repository,
         dbcSyncUtil: DbcSyncUtil(),
         mysqlConfigProvider: () =>
             const MysqlConfig(database: 'acore_world', password: ''),
@@ -599,24 +602,6 @@ void main() {
       );
     },
   );
-}
-
-final class _FakeDbcExportRegistry implements DbcExportRegistry {
-  final Map<String, int> counts;
-
-  _FakeDbcExportRegistry(this.counts);
-
-  @override
-  bool contains(String tableName) => true;
-
-  @override
-  Future<DbcExportCountResult> countRows(String tableName) async =>
-      DbcExportCountResult.success(counts[tableName] ?? 1);
-
-  @override
-  Future<List<Map<String, dynamic>>> loadRows(String tableName) async => [
-    {'ID': 1},
-  ];
 }
 
 final class _MemoryConfigUtil extends ConfigUtil {

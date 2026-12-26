@@ -59,7 +59,8 @@ class SelectableText {
 @reflectiveTest
 class NoLinkedDetailDeleteActionTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'page/spawn/addon_view.dart';
+  String get testFileName =>
+      'feature/game_data/sample/page/spawn/addon_view.dart';
 
   @override
   void setUp() {
@@ -254,7 +255,8 @@ class SpawnRepository {
 @reflectiveTest
 class PrimaryKeyMustBeEditableTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'page/spawn/spawn_view.dart';
+  String get testFileName =>
+      'feature/game_data/sample/page/spawn/spawn_view.dart';
 
   @override
   void setUp() {

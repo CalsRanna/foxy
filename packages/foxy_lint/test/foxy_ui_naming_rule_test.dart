@@ -39,7 +39,7 @@ class FoxyCard {}
 @reflectiveTest
 class FoxyUiNamingOtherPackageTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'widget/custom_card.dart';
+  String get testFileName => 'shared/ui/custom_card.dart';
 
   @override
   String get testPackageRootPath => '$workspaceRootPath/packages/foxy';

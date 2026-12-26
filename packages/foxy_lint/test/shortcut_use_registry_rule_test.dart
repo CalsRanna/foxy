@@ -14,7 +14,7 @@ void main() {
 @reflectiveTest
 class ShortcutUseRegistryRuleTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'page/sample_page.dart';
+  String get testFileName => 'feature/game_data/sample/page/sample_page.dart';
 
   @override
   void setUp() {
@@ -47,7 +47,7 @@ Object build() => FoxyShortcut.activator();
 @reflectiveTest
 class ShortcutUseRegistryScopeTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'router/foxy_shortcut.dart';
+  String get testFileName => 'app/catalog/foxy_shortcut.dart';
 
   @override
   void setUp() {

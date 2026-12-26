@@ -14,7 +14,6 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/agent/use_case/agent_provider_config_use_case.dart';
 import 'package:foxy/feature/agent/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/feature/data_sync/model/dbc_export_table.dart';
-import 'package:foxy/feature/data_sync/repository/dbc_export_registry.dart';
 import 'package:foxy/feature/data_sync/use_case/combined_export_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/export_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/extract_game_icons_use_case.dart';
@@ -37,6 +36,7 @@ import 'package:get_it/get_it.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import '../../../data_sync/support/fake_dbc_export_repository.dart';
 import '../../../integrity/support/in_memory_integrity_issue_store.dart';
 
 void main() {
@@ -58,7 +58,7 @@ void main() {
 
     final config = _MemoryConfigUtil();
     final sync = DbcSyncUtil();
-    final registry = _EmptyRegistry();
+    final repository = FakeDbcExportRepository(defaultCount: 0);
 
     GetIt.instance.registerSingleton<ConfigUtil>(config);
     GetIt.instance.registerSingleton(
@@ -87,11 +87,11 @@ void main() {
       configUtil: config,
     );
     exportVm = DbcExportWorkflowViewModel(
-      useCase: ExportDbcUseCase(registry: registry, dbcSyncUtil: sync),
+      useCase: ExportDbcUseCase(repository: repository, dbcSyncUtil: sync),
       configUtil: config,
     );
     mpqVm = MpqExportWorkflowViewModel(
-      useCase: MpqExportUseCase(registry: registry, dbcSyncUtil: sync),
+      useCase: MpqExportUseCase(repository: repository, dbcSyncUtil: sync),
       configUtil: config,
     );
     combinedVm = CombinedExportWorkflowViewModel(
@@ -279,18 +279,6 @@ class _CombinedExportUseCase extends CombinedExportUseCase {
 
   @override
   Future<List<DbcExportTable>> loadTables() async => [];
-}
-
-class _EmptyRegistry implements DbcExportRegistry {
-  @override
-  bool contains(String tableName) => false;
-
-  @override
-  Future<DbcExportCountResult> countRows(String tableName) async =>
-      const DbcExportCountResult.success(0);
-
-  @override
-  Future<List<Map<String, dynamic>>> loadRows(String tableName) async => [];
 }
 
 class _MemoryConfigUtil extends ConfigUtil {

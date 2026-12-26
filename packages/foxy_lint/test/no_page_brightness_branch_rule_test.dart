@@ -13,7 +13,7 @@ void main() {
 @reflectiveTest
 class NoPageBrightnessBranchRuleTest extends AnalysisRuleTest {
   @override
-  String get testFileName => 'page/sample_view.dart';
+  String get testFileName => 'feature/game_data/sample/page/sample_view.dart';
 
   @override
   String get testPackageRootPath => '$workspaceRootPath/packages/foxy';

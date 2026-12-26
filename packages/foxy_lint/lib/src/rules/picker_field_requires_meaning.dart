@@ -56,11 +56,7 @@ class _Visitor extends SimpleAstVisitor<void> {
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
     final path = currentFilePath(context);
-    if (isGeneratedFile(path) || isTestFile(path)) return;
-    final layer = foxyLayerOf(path);
-    final role = foxyRoleOf(path);
-    if (layer != null && layer != 'page') return;
-    if (role != null && role != 'page') return;
+    if (!isPageFile(path) || isTestFile(path)) return;
     if (isListPageFile(path)) return;
 
     final typeName = node.constructorName.type.name.lexeme;

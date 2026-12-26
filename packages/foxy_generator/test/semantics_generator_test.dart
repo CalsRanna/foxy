@@ -14,7 +14,7 @@ void main() {
       _assets(_meaningEntitySource),
       isInput: (assetId) => assetId == _semanticsInputAsset,
       outputs: {
-        'foxy|lib/constant/agent_field_semantics.foxy_semantics.g.part':
+        'foxy|lib/feature/agent/semantics/agent_field_semantics.foxy_semantics.g.part':
             decodedMatches(
               allOf(<Matcher>[
                 contains('abstract final class AgentFieldSemantics'),
@@ -79,7 +79,8 @@ void main() {
   }
 }
 
-const _meaningEntityAsset = 'foxy|lib/entity/codegen_meaning_entity.dart';
+const _meaningEntityAsset =
+    'foxy|lib/feature/game_data/creature/entity/codegen_meaning_entity.dart';
 
 const _meaningEntitySource = r'''
 import 'package:foxy_annotation/src/entity_annotations.dart';
@@ -130,7 +131,8 @@ class CodegenBranches {
 }
 ''';
 
-const _semanticsInputAsset = 'foxy|lib/constant/agent_field_semantics.dart';
+const _semanticsInputAsset =
+    'foxy|lib/feature/agent/semantics/agent_field_semantics.dart';
 
 const _semanticsInputSource = '''
 import 'package:foxy_agent/foxy_agent.dart';
@@ -138,9 +140,11 @@ import 'package:foxy_agent/foxy_agent.dart';
 part 'agent_field_semantics.g.dart';
 ''';
 
-const _viewAsset = 'foxy|lib/page/codegen/codegen_view.dart';
+const _viewAsset =
+    'foxy|lib/feature/game_data/creature/page/codegen/codegen_view.dart';
 
-const _viewEntityAsset = 'foxy|lib/entity/codegen_view_entity.dart';
+const _viewEntityAsset =
+    'foxy|lib/feature/game_data/creature/entity/codegen_view_entity.dart';
 
 const _viewEntitySource = r'''
 import 'package:foxy_annotation/src/entity_annotations.dart';

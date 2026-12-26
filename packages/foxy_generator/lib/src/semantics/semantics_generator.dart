@@ -25,12 +25,8 @@ const _meaningChecker = TypeChecker.fromUrl(
   'package:foxy_annotation/src/semantic_annotations.dart#FoxyFieldMeaning',
 );
 
-/// The builder's synthetic input paths; view inference runs only for them so
-/// test builds (which run the builder on several inputs) stay single-output.
-const _semanticsInputPaths = {
-  'lib/constant/agent_field_semantics.dart',
-  'lib/feature/agent/semantics/agent_field_semantics.dart',
-};
+const _semanticsInputPath =
+    'lib/feature/agent/semantics/agent_field_semantics.dart';
 
 const _vmCheckers = [
   TypeChecker.fromUrl(
@@ -113,9 +109,7 @@ DartType? _receiverType(Expression expression) {
 /// Aggregates `@FoxyFieldMeaning` declarations across all entity files into a
 /// single runtime map consumed by non-UI consumers (the agent catalog).
 ///
-/// The builder's primary input is `lib/constant/agent_field_semantics.dart`;
-/// entity files are discovered through [BuildStep.findAssets], so the registry
-/// stays a code-generation product rather than a hand-maintained table.
+/// The builder discovers entity files through [BuildStep.findAssets].
 final class FoxySemanticsGenerator implements Generator {
   const FoxySemanticsGenerator();
 
@@ -123,7 +117,7 @@ final class FoxySemanticsGenerator implements Generator {
   FutureOr<String?> generate(LibraryReader library, BuildStep buildStep) async {
     // Entity scanning is global, so only the synthetic input emits the
     // registry (production wiring also limits the builder to this file).
-    if (!_semanticsInputPaths.contains(buildStep.inputId.path)) return null;
+    if (buildStep.inputId.path != _semanticsInputPath) return null;
     final stats = _InferenceStats();
     final tables = <String, Map<String, _ColumnMeaning>>{};
     await for (final asset in buildStep.findAssets(

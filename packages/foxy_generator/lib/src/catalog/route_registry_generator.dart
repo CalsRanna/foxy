@@ -17,16 +17,13 @@ import 'package:source_gen/source_gen.dart';
 /// Uses syntax-only AST parsing (`parseString`) so it stays decoupled from
 /// `router.gr.dart` and Flutter SDK resolution during clean builds.
 final class FoxyRouteRegistryGenerator implements Generator {
-  static const _resolverInputPaths = {
-    'lib/app/router/route_resolver.dart',
-    'lib/router/route_resolver.dart',
-  };
+  static const _resolverInputPath = 'lib/app/router/route_resolver.dart';
 
   const FoxyRouteRegistryGenerator();
 
   @override
   FutureOr<String?> generate(LibraryReader library, BuildStep buildStep) async {
-    if (!_resolverInputPaths.contains(buildStep.inputId.path)) return null;
+    if (buildStep.inputId.path != _resolverInputPath) return null;
 
     final packageName = buildStep.inputId.package;
     final reader = CatalogReader(buildStep);
@@ -200,7 +197,7 @@ final class FoxyRouteRegistryGenerator implements Generator {
     CatalogReader reader,
   ) async {
     final repositories = <String, _RepositoryInfo>{};
-    for (final asset in await reader.assets(const ['lib/**_repository.dart'])) {
+    for (final asset in await reader.assets('lib/**_repository.dart')) {
       final unit = await reader.parseAsset(asset);
       for (final declaration in unit.declarations) {
         if (declaration is! ClassDeclaration) continue;
