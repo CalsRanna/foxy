@@ -10,8 +10,6 @@ part 'milling_loot_template_repository.g.dart';
 @FoxyFilter.text('name')
 class MillingLootTemplateRepository
     with RepositoryMixin, _MillingLootTemplateRepositoryMixin {
-  static const primaryKeyColumns = {'Entry', 'Item'};
-
   @override
   Future<MillingLootTemplateKey> copyMillingLootTemplate(
     MillingLootTemplateKey key,
@@ -47,11 +45,6 @@ class MillingLootTemplateRepository
     }
     builder = _applyRowFilter(builder, filter);
     return builder.count();
-  }
-
-  @override
-  Future<int> countMillingLootTemplates(int entry) {
-    return laconic.table(_table).where('Entry', entry).count();
   }
 
   @override

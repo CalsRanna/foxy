@@ -7,10 +7,6 @@ final class WaypointDataFilter {
 
   const WaypointDataFilter({this.id = 0});
 
-  factory WaypointDataFilter.fromJson(Map<String, dynamic> json) {
-    return WaypointDataFilter(id: (json['id'] as num?)?.toInt() ?? 0);
-  }
-
   WaypointDataFilter copyWith({int? id}) {
     return WaypointDataFilter(id: id ?? this.id);
   }

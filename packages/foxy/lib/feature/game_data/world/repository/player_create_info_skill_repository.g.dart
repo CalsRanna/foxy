@@ -25,7 +25,7 @@ mixin _PlayerCreateInfoSkillRepositoryMixin on RepositoryMixin {
     return PlayerCreateInfoSkillKey.fromEntity(copied);
   }
 
-  Future<int> countPlayerCreateInfoSkills(int raceMask, int classMask) async {
+  Future<int> countPlayerCreateInfoSkills(int raceMask, int classMask) {
     return laconic
         .table(_table)
         .where('`raceMask`', raceMask)
@@ -112,33 +112,7 @@ mixin _PlayerCreateInfoSkillRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = playerCreateInfoSkill.copyWith(
-        skill: await nextMaxPlusOne(
-          _table,
-          '`skill`',
-          where: {
-            '`raceMask`': playerCreateInfoSkill.raceMask,
-            '`classMask`': playerCreateInfoSkill.classMask,
-          },
-        ),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(PlayerCreateInfoSkillKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in playercreateinfo_skills',
-          );
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in playercreateinfo_skills');
     }
   }
 

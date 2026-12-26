@@ -35,7 +35,12 @@ void main() {
         'FemaleText',
         'VerifiedBuild',
       });
-      expect(BroadcastTextLocaleRepository.primaryKeyColumns, {'ID', 'locale'});
+      expect(
+        BroadcastTextLocaleRepository().activityKey(
+          const BroadcastTextLocaleKey(id: 1, locale: 'zhCN'),
+        ),
+        {'ID': 1, 'locale': 'zhCN'},
+      );
     });
 
     test('BriefBroadcastTextEntity prefers localized text and falls back', () {
@@ -89,17 +94,23 @@ void main() {
         'Locale',
         'Text',
       });
-      expect(CreatureTextRepository.primaryKeyColumns, {
-        'CreatureID',
-        'GroupID',
-        'ID',
-      });
-      expect(CreatureTextLocaleRepository.primaryKeyColumns, {
-        'CreatureID',
-        'GroupID',
-        'ID',
-        'Locale',
-      });
+      expect(
+        CreatureTextRepository().activityKey(
+          const CreatureTextKey(creatureId: 1, groupId: 2, id: 3),
+        ),
+        {'CreatureID': 1, 'GroupID': 2, 'ID': 3},
+      );
+      expect(
+        CreatureTextLocaleRepository().activityKey(
+          const CreatureTextLocaleKey(
+            creatureId: 1,
+            groupId: 2,
+            id: 3,
+            locale: 'zhCN',
+          ),
+        ),
+        {'CreatureID': 1, 'GroupID': 2, 'ID': 3, 'Locale': 'zhCN'},
+      );
 
       final key = CreatureTextKey.fromEntity(entity);
       const brief = BriefCreatureTextEntity(creatureId: 6, groupId: 1, id: 2);

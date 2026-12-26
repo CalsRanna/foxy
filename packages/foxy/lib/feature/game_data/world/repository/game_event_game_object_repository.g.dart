@@ -21,7 +21,7 @@ mixin _GameEventGameObjectRepositoryMixin on RepositoryMixin {
     return GameEventGameObjectKey.fromEntity(copied);
   }
 
-  Future<int> countGameEventGameObjects(int eventEntry) async {
+  Future<int> countGameEventGameObjects(int eventEntry) {
     return laconic.table(_table).where('`eventEntry`', eventEntry).count();
   }
 
@@ -88,28 +88,7 @@ mixin _GameEventGameObjectRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = gameEventGameObject.copyWith(
-        guid: await nextMaxPlusOne(
-          _table,
-          '`guid`',
-          where: {'`eventEntry`': gameEventGameObject.eventEntry},
-        ),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(GameEventGameObjectKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException('duplicate key in game_event_gameobject');
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in game_event_gameobject');
     }
   }
 

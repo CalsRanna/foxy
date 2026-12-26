@@ -23,7 +23,7 @@ mixin _SpellAreaRepositoryMixin on RepositoryMixin {
     return SpellAreaKey.fromEntity(copied);
   }
 
-  Future<int> countSpellAreas(int spell) async {
+  Future<int> countSpellAreas(int spell) {
     return laconic.table(_table).where('`spell`', spell).count();
   }
 

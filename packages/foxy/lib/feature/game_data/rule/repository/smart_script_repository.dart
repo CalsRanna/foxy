@@ -14,8 +14,6 @@ part 'smart_script_repository.g.dart';
 @FoxyFilter.integer('sourceType', defaultValue: -1)
 @FoxyFilter.text('comment')
 class SmartScriptRepository with RepositoryMixin, _SmartScriptRepositoryMixin {
-  static const primaryKeyColumns = {'entryorguid', 'source_type', 'id', 'link'};
-
   @override
   Future<SmartScriptKey> copySmartScript(SmartScriptKey key) async {
     final script = await getSmartScript(key);
@@ -31,8 +29,7 @@ class SmartScriptRepository with RepositoryMixin, _SmartScriptRepositoryMixin {
       },
     );
     final candidate = script.copyWith(id: nextId);
-    await storeSmartScript(candidate);
-    return SmartScriptKey.fromEntity(candidate);
+    return storeSmartScript(candidate);
   }
 
   @override

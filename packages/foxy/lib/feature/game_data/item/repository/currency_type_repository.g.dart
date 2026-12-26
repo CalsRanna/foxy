@@ -8,13 +8,6 @@ final class CurrencyTypeFilter {
 
   const CurrencyTypeFilter({this.id = 0, this.name = ''});
 
-  factory CurrencyTypeFilter.fromJson(Map<String, dynamic> json) {
-    return CurrencyTypeFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   CurrencyTypeFilter copyWith({int? id, String? name}) {
     return CurrencyTypeFilter(id: id ?? this.id, name: name ?? this.name);
   }
@@ -81,12 +74,6 @@ mixin _CurrencyTypeRepositoryMixin on RepositoryMixin {
     return results
         .map((e) => BriefCurrencyTypeEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<CurrencyTypeEntity>> getCurrencyTypes() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => CurrencyTypeEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeCurrencyType(CurrencyTypeEntity currencyType) async {

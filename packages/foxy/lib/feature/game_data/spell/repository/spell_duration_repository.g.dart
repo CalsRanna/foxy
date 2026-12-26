@@ -7,10 +7,6 @@ final class SpellDurationFilter {
 
   const SpellDurationFilter({this.id = 0});
 
-  factory SpellDurationFilter.fromJson(Map<String, dynamic> json) {
-    return SpellDurationFilter(id: (json['id'] as num?)?.toInt() ?? 0);
-  }
-
   SpellDurationFilter copyWith({int? id}) {
     return SpellDurationFilter(id: id ?? this.id);
   }

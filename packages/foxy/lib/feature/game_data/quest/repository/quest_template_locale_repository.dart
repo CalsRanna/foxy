@@ -8,8 +8,6 @@ part 'quest_template_locale_repository.g.dart';
 @FoxyRepository(retryOnDuplicate: false)
 class QuestTemplateLocaleRepository
     with RepositoryMixin, _QuestTemplateLocaleRepositoryMixin {
-  static const primaryKeyColumns = {'ID', 'locale'};
-
   Future<int> countQuestTemplateLocales({required int id}) async {
     return laconic.table(_table).where('ID', id).count();
   }

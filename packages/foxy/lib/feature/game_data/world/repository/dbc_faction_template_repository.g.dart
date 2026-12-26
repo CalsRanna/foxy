@@ -13,14 +13,6 @@ final class DbcFactionTemplateFilter {
     this.name = '',
   });
 
-  factory DbcFactionTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return DbcFactionTemplateFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      faction: (json['faction'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   DbcFactionTemplateFilter copyWith({int? id, int? faction, String? name}) {
     return DbcFactionTemplateFilter(
       id: id ?? this.id,
@@ -98,14 +90,6 @@ mixin _DbcFactionTemplateRepositoryMixin on RepositoryMixin {
     final results = await builder.get();
     return results
         .map((e) => BriefDbcFactionTemplateEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<DbcFactionTemplateEntity>> getDbcFactionTemplates() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results
-        .map((e) => DbcFactionTemplateEntity.fromJson(e.toMap()))
         .toList();
   }
 

@@ -80,12 +80,6 @@ class NpcTextRepository with RepositoryMixin, _NpcTextRepositoryMixin {
   }
 
   @override
-  Future<List<NpcTextEntity>> getNpcTexts() async {
-    final results = await laconic.table(_table).get();
-    return results.map((row) => NpcTextEntity.fromJson(row.toMap())).toList();
-  }
-
-  @override
   QueryBuilder _applyFilter(QueryBuilder builder, NpcTextFilter? filter) {
     if (filter == null) return builder;
     if (filter.id != 0) {

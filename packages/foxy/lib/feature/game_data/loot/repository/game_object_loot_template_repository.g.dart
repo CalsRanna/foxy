@@ -8,13 +8,6 @@ final class GameObjectLootTemplateFilter {
 
   const GameObjectLootTemplateFilter({this.entry = 0, this.name = ''});
 
-  factory GameObjectLootTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return GameObjectLootTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   GameObjectLootTemplateFilter copyWith({int? entry, String? name}) {
     return GameObjectLootTemplateFilter(
       entry: entry ?? this.entry,
@@ -45,7 +38,7 @@ mixin _GameObjectLootTemplateRepositoryMixin on RepositoryMixin {
     return GameObjectLootTemplateKey.fromEntity(copied);
   }
 
-  Future<int> countGameObjectLootTemplates(int entry) async {
+  Future<int> countGameObjectLootTemplates(int entry) {
     return laconic.table(_table).where('`Entry`', entry).count();
   }
 

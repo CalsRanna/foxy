@@ -8,8 +8,6 @@ part 'game_object_template_locale_repository.g.dart';
 @FoxyRepository(retryOnDuplicate: false)
 class GameObjectTemplateLocaleRepository
     with RepositoryMixin, _GameObjectTemplateLocaleRepositoryMixin {
-  static const primaryKeyColumns = {'entry', 'locale'};
-
   Future<int> countGameObjectTemplateLocales({required int entry}) {
     return laconic.table(_table).where('entry', entry).count();
   }

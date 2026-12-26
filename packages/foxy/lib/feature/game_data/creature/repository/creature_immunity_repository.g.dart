@@ -8,13 +8,6 @@ final class CreatureImmunityFilter {
 
   const CreatureImmunityFilter({this.id = 0, this.comment = ''});
 
-  factory CreatureImmunityFilter.fromJson(Map<String, dynamic> json) {
-    return CreatureImmunityFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      comment: json['comment']?.toString() ?? '',
-    );
-  }
-
   CreatureImmunityFilter copyWith({int? id, String? comment}) {
     return CreatureImmunityFilter(
       id: id ?? this.id,

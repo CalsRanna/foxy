@@ -7,10 +7,6 @@ final class CinematicSequenceFilter {
 
   const CinematicSequenceFilter({this.id = 0});
 
-  factory CinematicSequenceFilter.fromJson(Map<String, dynamic> json) {
-    return CinematicSequenceFilter(id: (json['id'] as num?)?.toInt() ?? 0);
-  }
-
   CinematicSequenceFilter copyWith({int? id}) {
     return CinematicSequenceFilter(id: id ?? this.id);
   }

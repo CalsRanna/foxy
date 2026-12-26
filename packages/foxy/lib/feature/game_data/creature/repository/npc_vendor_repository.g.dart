@@ -20,7 +20,7 @@ mixin _NpcVendorRepositoryMixin on RepositoryMixin {
     return NpcVendorKey.fromEntity(copied);
   }
 
-  Future<int> countNpcVendors(int entry) async {
+  Future<int> countNpcVendors(int entry) {
     return laconic.table(_table).where('`entry`', entry).count();
   }
 

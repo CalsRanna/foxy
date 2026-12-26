@@ -504,12 +504,19 @@ class _FakeGossipMenuOptionRepository extends GossipMenuOptionRepository {
   }
 
   @override
-  Future<void> storeGossipMenuOption(GossipMenuOptionEntity model) async {
-    final key = GossipMenuOptionKey.fromEntity(model);
-    if (rows.any((row) => GossipMenuOptionKey.fromEntity(row) == key)) {
-      throw StateError('duplicate');
-    }
-    rows.add(model);
+  Future<GossipMenuOptionKey> storeGossipMenuOption(
+    GossipMenuOptionEntity model,
+  ) async {
+    final existing = await getGossipMenuOption(
+      GossipMenuOptionKey.fromEntity(model),
+    );
+    final stored = existing == null
+        ? model
+        : model.copyWith(
+            optionId: (await createGossipMenuOption(model.menuId)).optionId,
+          );
+    rows.add(stored);
+    return GossipMenuOptionKey.fromEntity(stored);
   }
 
   @override

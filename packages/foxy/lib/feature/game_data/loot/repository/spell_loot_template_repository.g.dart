@@ -18,7 +18,7 @@ mixin _SpellLootTemplateRepositoryMixin on RepositoryMixin {
     return SpellLootTemplateKey.fromEntity(copied);
   }
 
-  Future<int> countSpellLootTemplates(int entry) async {
+  Future<int> countSpellLootTemplates(int entry) {
     return laconic.table(_table).where('`Entry`', entry).count();
   }
 

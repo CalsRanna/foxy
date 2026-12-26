@@ -59,18 +59,6 @@ class ScalingStatValueRepository
   }
 
   @override
-  Future<List<ScalingStatValueEntity>> getScalingStatValues() async {
-    final rows = await laconic
-        .table(_table)
-        .orderBy('Charlevel')
-        .orderBy('ID')
-        .get();
-    return rows
-        .map((row) => ScalingStatValueEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
-  @override
   Future<void> _beforeStore(ScalingStatValueEntity scalingStatValue) =>
       _validateUniqueCharlevel(scalingStatValue);
 

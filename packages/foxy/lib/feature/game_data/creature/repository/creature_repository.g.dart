@@ -9,14 +9,6 @@ final class CreatureFilter {
 
   const CreatureFilter({this.guid = 0, this.id = 0, this.templateName = ''});
 
-  factory CreatureFilter.fromJson(Map<String, dynamic> json) {
-    return CreatureFilter(
-      guid: (json['guid'] as num?)?.toInt() ?? 0,
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      templateName: json['templateName']?.toString() ?? '',
-    );
-  }
-
   CreatureFilter copyWith({int? guid, int? id, String? templateName}) {
     return CreatureFilter(
       guid: guid ?? this.guid,
@@ -90,12 +82,6 @@ mixin _CreatureRepositoryMixin on RepositoryMixin {
     builder = builder.limit(kPageSize).offset(offset);
     final results = await builder.get();
     return results.map((e) => BriefCreatureEntity.fromJson(e.toMap())).toList();
-  }
-
-  Future<List<CreatureEntity>> getCreatures() async {
-    var builder = laconic.table(_table).orderBy('`guid`');
-    final results = await builder.get();
-    return results.map((e) => CreatureEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeCreature(CreatureEntity creature) async {

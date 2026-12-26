@@ -14,11 +14,10 @@ mixin _CreatureEquipTemplateRepositoryMixin on RepositoryMixin {
     }
     final blank = await createCreatureEquipTemplate(source.creatureID);
     final copied = source.copyWith(creatureID: blank.creatureID, id: blank.id);
-    await storeCreatureEquipTemplate(copied);
-    return CreatureEquipTemplateKey.fromEntity(copied);
+    return storeCreatureEquipTemplate(copied);
   }
 
-  Future<int> countCreatureEquipTemplates(int creatureID) async {
+  Future<int> countCreatureEquipTemplates(int creatureID) {
     return laconic.table(_table).where('`CreatureID`', creatureID).count();
   }
 
@@ -79,7 +78,7 @@ mixin _CreatureEquipTemplateRepositoryMixin on RepositoryMixin {
         .toList();
   }
 
-  Future<void> storeCreatureEquipTemplate(
+  Future<CreatureEquipTemplateKey> storeCreatureEquipTemplate(
     CreatureEquipTemplateEntity creatureEquipTemplate,
   ) async {
     await _beforeStore(creatureEquipTemplate);
@@ -95,12 +94,9 @@ mixin _CreatureEquipTemplateRepositoryMixin on RepositoryMixin {
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
       final retried = creatureEquipTemplate.copyWith(
-        id: await nextMaxPlusOne(
-          _table,
-          '`ID`',
-          where: {'`CreatureID`': creatureEquipTemplate.creatureID},
-        ),
+        id: await _nextSequence(creatureEquipTemplate),
       );
+      await _beforeStore(retried);
       try {
         await trackActivityWrite(
           _table,
@@ -109,7 +105,7 @@ mixin _CreatureEquipTemplateRepositoryMixin on RepositoryMixin {
             prepareWriteJson(retried.toJson()),
           ]),
         );
-        return;
+        return CreatureEquipTemplateKey.fromEntity(retried);
       } catch (retryError) {
         if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
           throw DuplicateKeyException(
@@ -119,6 +115,7 @@ mixin _CreatureEquipTemplateRepositoryMixin on RepositoryMixin {
         rethrow;
       }
     }
+    return CreatureEquipTemplateKey.fromEntity(creatureEquipTemplate);
   }
 
   Future<void> updateCreatureEquipTemplate(
@@ -160,6 +157,10 @@ mixin _CreatureEquipTemplateRepositoryMixin on RepositoryMixin {
     CreatureEquipTemplateKey originalKey,
     CreatureEquipTemplateEntity creatureEquipTemplate,
   ) async {}
+
+  Future<int> _nextSequence(CreatureEquipTemplateEntity row) async {
+    return (await createCreatureEquipTemplate(row.creatureID)).id;
+  }
 
   Map<String, Object?> activityKey(CreatureEquipTemplateKey key) => {
     'CreatureID': key.creatureID,

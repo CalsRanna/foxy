@@ -8,13 +8,6 @@ final class TalentFilter {
 
   const TalentFilter({this.id = 0, this.spell = ''});
 
-  factory TalentFilter.fromJson(Map<String, dynamic> json) {
-    return TalentFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      spell: json['spell']?.toString() ?? '',
-    );
-  }
-
   TalentFilter copyWith({int? id, String? spell}) {
     return TalentFilter(id: id ?? this.id, spell: spell ?? this.spell);
   }
@@ -80,12 +73,6 @@ mixin _TalentRepositoryMixin on RepositoryMixin {
     builder = builder.limit(kPageSize).offset(offset);
     final results = await builder.get();
     return results.map((e) => BriefTalentEntity.fromJson(e.toMap())).toList();
-  }
-
-  Future<List<TalentEntity>> getTalents() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => TalentEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeTalent(TalentEntity talent) async {

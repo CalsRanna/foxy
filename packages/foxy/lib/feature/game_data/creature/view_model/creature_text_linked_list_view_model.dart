@@ -180,14 +180,15 @@ class CreatureTextLinkedListViewModel
     if (link == null) {
       throw LinkNotLoadedException('link record not loaded');
     }
-    final candidate = _collectCandidate();
+    var candidate = _collectCandidate();
     final originalKey = editingKey.value;
     final token = ++_interactionToken;
     submitting.value = true;
     errorMessage.value = null;
     try {
       if (originalKey == null) {
-        await _repository.storeCreatureText(candidate);
+        final stored = await _repository.storeCreatureText(candidate);
+        candidate = candidate.copyWith(id: stored.id);
       } else {
         await _repository.updateCreatureText(originalKey, candidate);
       }

@@ -18,15 +18,6 @@ class PlayerCreateInfoActionRepository
   }
 
   @override
-  Future<int> countPlayerCreateInfoActions(int race, int class_) {
-    return laconic
-        .table(_table)
-        .where('race', race)
-        .where('class', class_)
-        .count();
-  }
-
-  @override
   Future<PlayerCreateInfoActionEntity> createPlayerCreateInfoAction(
     int race,
     int class_,
@@ -72,5 +63,28 @@ class PlayerCreateInfoActionRepository
     return results
         .map((row) => BriefPlayerCreateInfoActionEntity.fromJson(row.toMap()))
         .toList();
+  }
+
+  @override
+  Future<void> _beforeStore(
+    PlayerCreateInfoActionEntity playerCreateInfoAction,
+  ) async {
+    _validateButton(playerCreateInfoAction.button);
+  }
+
+  @override
+  Future<void> _beforeUpdate(
+    PlayerCreateInfoActionKey originalKey,
+    PlayerCreateInfoActionEntity playerCreateInfoAction,
+  ) async {
+    _validateButton(playerCreateInfoAction.button);
+  }
+
+  static void _validateButton(int button) {
+    if (button < 0 || button > 143) {
+      throw const ValidationException(
+        'player_create_info_action.button must be between 0 and 143',
+      );
+    }
   }
 }

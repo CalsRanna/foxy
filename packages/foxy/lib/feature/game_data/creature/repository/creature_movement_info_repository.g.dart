@@ -7,10 +7,6 @@ final class CreatureMovementInfoFilter {
 
   const CreatureMovementInfoFilter({this.id = 0});
 
-  factory CreatureMovementInfoFilter.fromJson(Map<String, dynamic> json) {
-    return CreatureMovementInfoFilter(id: (json['id'] as num?)?.toInt() ?? 0);
-  }
-
   CreatureMovementInfoFilter copyWith({int? id}) {
     return CreatureMovementInfoFilter(id: id ?? this.id);
   }

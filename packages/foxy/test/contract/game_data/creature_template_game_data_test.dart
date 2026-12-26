@@ -19,6 +19,8 @@ import 'package:foxy/feature/game_data/creature/repository/npc_trainer_repositor
 import 'package:foxy/feature/game_data/creature/repository/npc_vendor_repository.dart';
 import 'package:foxy/feature/game_data/item/repository/dbc_item_repository.dart';
 import 'package:foxy/feature/game_data/loot/entity/creature_loot_template_entity.dart';
+import 'package:foxy/feature/game_data/loot/entity/pickpocketing_loot_template_entity.dart';
+import 'package:foxy/feature/game_data/loot/entity/skinning_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/loot/repository/creature_loot_template_repository.dart';
 import 'package:foxy/feature/game_data/loot/repository/pickpocketing_loot_template_repository.dart';
 import 'package:foxy/feature/game_data/loot/repository/skinning_loot_template_repository.dart';
@@ -134,26 +136,41 @@ void main() {
   test(
     'Related tables use the same composite primary keys as AzerothCore SQL',
     () {
-      expect(NpcVendorRepository.primaryKeyColumns, {
-        'entry',
-        'item',
-        'ExtendedCost',
-      });
-      expect(NpcTrainerRepository.primaryKeyColumns, {'TrainerId', 'SpellId'});
-      expect(CreatureLootTemplateRepository.primaryKeyColumns, {
-        'Entry',
-        'Item',
-        'Reference',
-        'GroupId',
-      });
-      expect(PickpocketingLootTemplateRepository.primaryKeyColumns, {
-        'Entry',
-        'Item',
-      });
-      expect(SkinningLootTemplateRepository.primaryKeyColumns, {
-        'Entry',
-        'Item',
-      });
+      expect(
+        NpcVendorRepository().activityKey(
+          const NpcVendorKey(entry: 1, item: 2, extendedCost: 3),
+        ),
+        {'entry': 1, 'item': 2, 'ExtendedCost': 3},
+      );
+      expect(
+        NpcTrainerRepository().activityKey(
+          const NpcTrainerKey(trainerId: 1, spellId: 2),
+        ),
+        {'TrainerId': 1, 'SpellId': 2},
+      );
+      expect(
+        CreatureLootTemplateRepository().activityKey(
+          const CreatureLootTemplateKey(
+            entry: 1,
+            item: 2,
+            reference: 3,
+            groupId: 4,
+          ),
+        ),
+        {'Entry': 1, 'Item': 2, 'Reference': 3, 'GroupId': 4},
+      );
+      expect(
+        PickpocketingLootTemplateRepository().activityKey(
+          const PickpocketingLootTemplateKey(entry: 1, item: 2),
+        ),
+        {'Entry': 1, 'Item': 2},
+      );
+      expect(
+        SkinningLootTemplateRepository().activityKey(
+          const SkinningLootTemplateKey(entry: 1, item: 2),
+        ),
+        {'Entry': 1, 'Item': 2},
+      );
     },
   );
 

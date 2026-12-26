@@ -15,7 +15,6 @@ part 'creature_text_repository.g.dart';
 @FoxyFilter.text('comment', column: 'ct.comment')
 class CreatureTextRepository
     with RepositoryMixin, _CreatureTextRepositoryMixin {
-  static const primaryKeyColumns = {'CreatureID', 'GroupID', 'ID'};
   static const maxTextId = 255;
   static const _localeTable = 'creature_text_locale';
   static const _creatureTable = 'creature_template';
@@ -29,8 +28,7 @@ class CreatureTextRepository
     }
     final nextId = await getNextId(source.creatureId, source.groupId);
     final candidate = source.copyWith(id: nextId);
-    await storeCreatureText(candidate);
-    return CreatureTextKey.fromEntity(candidate);
+    return storeCreatureText(candidate);
   }
 
   @override
@@ -149,6 +147,19 @@ class CreatureTextRepository
     return builder;
   }
 
+  @override
+  Future<void> _beforeStore(CreatureTextEntity creatureText) async {
+    _validateId(creatureText.id);
+  }
+
+  @override
+  Future<void> _beforeUpdate(
+    CreatureTextKey originalKey,
+    CreatureTextEntity creatureText,
+  ) async {
+    _validateId(creatureText.id);
+  }
+
   QueryBuilder _buildBriefQuery({required bool includeCreatureName}) {
     var builder = laconic.table('$_table as ct');
     final fields = <String>[
@@ -197,6 +208,10 @@ class CreatureTextRepository
     );
   }
 
+  @override
+  Future<int> _nextSequence(CreatureTextEntity row) =>
+      getNextId(row.creatureId, row.groupId);
+
   static int nextAvailableId(Iterable<int> usedIds) {
     final used = usedIds.toSet();
     for (var id = 0; id <= maxTextId; id++) {
@@ -205,5 +220,13 @@ class CreatureTextRepository
     throw IdExhaustedException(
       'creature_text ID has reached the maximum range 0..$maxTextId',
     );
+  }
+
+  static void _validateId(int id) {
+    if (id < 0 || id > maxTextId) {
+      throw const ValidationException(
+        'creature_text.id must be between 0 and 255',
+      );
+    }
   }
 }

@@ -175,8 +175,11 @@ class _FakeGossipMenuOptionRepository extends GossipMenuOptionRepository {
   }) async => const [];
 
   @override
-  Future<void> storeGossipMenuOption(GossipMenuOptionEntity entity) async {
+  Future<GossipMenuOptionKey> storeGossipMenuOption(
+    GossipMenuOptionEntity entity,
+  ) async {
     stored = entity;
+    return GossipMenuOptionKey.fromEntity(entity);
   }
 }
 

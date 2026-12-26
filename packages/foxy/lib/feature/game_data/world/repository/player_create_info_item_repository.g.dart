@@ -22,7 +22,7 @@ mixin _PlayerCreateInfoItemRepositoryMixin on RepositoryMixin {
     return PlayerCreateInfoItemKey.fromEntity(copied);
   }
 
-  Future<int> countPlayerCreateInfoItems(int race, int class_) async {
+  Future<int> countPlayerCreateInfoItems(int race, int class_) {
     return laconic
         .table(_table)
         .where('`race`', race)
@@ -102,31 +102,7 @@ mixin _PlayerCreateInfoItemRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = playerCreateInfoItem.copyWith(
-        itemId: await nextMaxPlusOne(
-          _table,
-          '`itemid`',
-          where: {
-            '`race`': playerCreateInfoItem.race,
-            '`class`': playerCreateInfoItem.class_,
-          },
-        ),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(PlayerCreateInfoItemKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException('duplicate key in playercreateinfo_item');
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in playercreateinfo_item');
     }
   }
 

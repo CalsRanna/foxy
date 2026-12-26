@@ -8,13 +8,6 @@ final class AchievementFilter {
 
   const AchievementFilter({this.id = 0, this.title = ''});
 
-  factory AchievementFilter.fromJson(Map<String, dynamic> json) {
-    return AchievementFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      title: json['title']?.toString() ?? '',
-    );
-  }
-
   AchievementFilter copyWith({int? id, String? title}) {
     return AchievementFilter(id: id ?? this.id, title: title ?? this.title);
   }
@@ -81,12 +74,6 @@ mixin _AchievementRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     return results
         .map((e) => BriefAchievementEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<AchievementEntity>> getAchievements() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => AchievementEntity.fromJson(e.toMap())).toList();
   }
 
   Future<List<DbcLocaleFieldValue>> getAchievementLocales(

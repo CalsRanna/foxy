@@ -440,14 +440,13 @@ final class RepositoryReader {
     }
 
     if (annotation.read('retryOnDuplicate').boolValue) {
-      resolvedAutoIncrementKey ??= keyFields
-          .where(
-            (field) =>
-                field.dartType == 'int' &&
-                !declaredLinkKeys.contains(field.dartName),
-          )
-          .singleOrNull
-          ?.dartName;
+      // A non-parent integer in a composite key may be a user-selected
+      // reference or a fixed slot. Only an explicit sequence may change.
+      if (keyFields.length == 1 &&
+          keyFields.single.dartType == 'int' &&
+          declaredLinkKeys.isEmpty) {
+        resolvedAutoIncrementKey ??= keyFields.single.dartName;
+      }
     } else if (resolvedAutoIncrementKey != null ||
         declaredAutoIncrementScope.isNotEmpty) {
       _fail(

@@ -8,13 +8,6 @@ final class ItemRandomSuffixFilter {
 
   const ItemRandomSuffixFilter({this.id = 0, this.name = ''});
 
-  factory ItemRandomSuffixFilter.fromJson(Map<String, dynamic> json) {
-    return ItemRandomSuffixFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   ItemRandomSuffixFilter copyWith({int? id, String? name}) {
     return ItemRandomSuffixFilter(id: id ?? this.id, name: name ?? this.name);
   }
@@ -40,7 +33,7 @@ mixin _ItemRandomSuffixRepositoryMixin
     return storeItemRandomSuffix(copied);
   }
 
-  Future<int> countItemRandomSuffixs({ItemRandomSuffixFilter? filter}) async {
+  Future<int> countItemRandomSuffixes({ItemRandomSuffixFilter? filter}) async {
     return _applyFilter(laconic.table(_table), filter).count();
   }
 
@@ -68,7 +61,7 @@ mixin _ItemRandomSuffixRepositoryMixin
     return ItemRandomSuffixEntity.fromJson(results.first.toMap());
   }
 
-  Future<List<BriefItemRandomSuffixEntity>> getBriefItemRandomSuffixs({
+  Future<List<BriefItemRandomSuffixEntity>> getBriefItemRandomSuffixes({
     int page = 1,
     ItemRandomSuffixFilter? filter,
   }) async {
@@ -84,14 +77,6 @@ mixin _ItemRandomSuffixRepositoryMixin
     final results = await builder.get();
     return results
         .map((e) => BriefItemRandomSuffixEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<ItemRandomSuffixEntity>> getItemRandomSuffixs() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results
-        .map((e) => ItemRandomSuffixEntity.fromJson(e.toMap()))
         .toList();
   }
 

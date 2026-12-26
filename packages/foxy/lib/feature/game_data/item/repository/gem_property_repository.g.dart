@@ -8,13 +8,6 @@ final class GemPropertyFilter {
 
   const GemPropertyFilter({this.id = 0, this.enchantName = ''});
 
-  factory GemPropertyFilter.fromJson(Map<String, dynamic> json) {
-    return GemPropertyFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      enchantName: json['enchantName']?.toString() ?? '',
-    );
-  }
-
   GemPropertyFilter copyWith({int? id, String? enchantName}) {
     return GemPropertyFilter(
       id: id ?? this.id,
@@ -85,12 +78,6 @@ mixin _GemPropertyRepositoryMixin on RepositoryMixin {
     return results
         .map((e) => BriefGemPropertyEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<GemPropertyEntity>> getGemProperties() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => GemPropertyEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeGemProperty(GemPropertyEntity gemProperty) async {

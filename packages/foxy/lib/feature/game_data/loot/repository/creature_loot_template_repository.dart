@@ -10,8 +10,6 @@ part 'creature_loot_template_repository.g.dart';
 @FoxyFilter.text('name')
 class CreatureLootTemplateRepository
     with RepositoryMixin, _CreatureLootTemplateRepositoryMixin {
-  static const primaryKeyColumns = {'Entry', 'Item', 'Reference', 'GroupId'};
-
   @override
   Future<CreatureLootTemplateKey> copyCreatureLootTemplate(
     CreatureLootTemplateKey key,
@@ -23,11 +21,6 @@ class CreatureLootTemplateRepository
     final copied = source.copyWith(item: await getNextItemId(source.entry));
     await storeCreatureLootTemplate(copied);
     return CreatureLootTemplateKey.fromEntity(copied);
-  }
-
-  @override
-  Future<int> countCreatureLootTemplates(int entry) {
-    return laconic.table(_table).where('Entry', entry).count();
   }
 
   Future<int> countLootTemplateRows({

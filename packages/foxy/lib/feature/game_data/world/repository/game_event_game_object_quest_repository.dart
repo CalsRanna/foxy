@@ -19,11 +19,6 @@ class GameEventGameObjectQuestRepository
   }
 
   @override
-  Future<int> countGameEventGameObjectQuests(int eventEntry) {
-    return laconic.table(_table).where('eventEntry', eventEntry).count();
-  }
-
-  @override
   Future<GameEventGameObjectQuestEntity> createGameEventGameObjectQuest(
     int eventEntry,
   ) async {

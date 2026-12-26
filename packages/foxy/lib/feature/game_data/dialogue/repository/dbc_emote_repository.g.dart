@@ -8,13 +8,6 @@ final class DbcEmoteFilter {
 
   const DbcEmoteFilter({this.id = 0, this.command = ''});
 
-  factory DbcEmoteFilter.fromJson(Map<String, dynamic> json) {
-    return DbcEmoteFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      command: json['command']?.toString() ?? '',
-    );
-  }
-
   DbcEmoteFilter copyWith({int? id, String? command}) {
     return DbcEmoteFilter(id: id ?? this.id, command: command ?? this.command);
   }

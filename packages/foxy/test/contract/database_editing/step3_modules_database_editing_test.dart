@@ -21,7 +21,12 @@ void main() {
         'params_1',
         'comment',
       });
-      expect(DisableRepository.primaryKeyColumns, {'sourceType', 'entry'});
+      expect(
+        DisableRepository().activityKey(
+          const DisableKey(sourceType: 1, entry: 2),
+        ),
+        {'sourceType': 1, 'entry': 2},
+      );
 
       final key = DisableKey.fromEntity(entity);
       const brief = BriefDisableEntity(sourceType: 0, entry: 698);
@@ -63,11 +68,18 @@ void main() {
         const MailLootTemplateEntity().toJson().keys.toSet(),
         expectedColumns,
       );
-      expect(FishingLootTemplateRepository.primaryKeyColumns, {
-        'Entry',
-        'Item',
-      });
-      expect(MailLootTemplateRepository.primaryKeyColumns, {'Entry', 'Item'});
+      expect(
+        FishingLootTemplateRepository().activityKey(
+          const FishingLootTemplateKey(entry: 1, item: 2),
+        ),
+        {'Entry': 1, 'Item': 2},
+      );
+      expect(
+        MailLootTemplateRepository().activityKey(
+          const MailLootTemplateKey(entry: 1, item: 2),
+        ),
+        {'Entry': 1, 'Item': 2},
+      );
 
       const fishingBrief = BriefFishingLootTemplateEntity(
         entry: 1,

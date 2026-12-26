@@ -8,13 +8,6 @@ final class ItemLootTemplateFilter {
 
   const ItemLootTemplateFilter({this.entry = 0, this.name = ''});
 
-  factory ItemLootTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return ItemLootTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   ItemLootTemplateFilter copyWith({int? entry, String? name}) {
     return ItemLootTemplateFilter(
       entry: entry ?? this.entry,
@@ -43,7 +36,7 @@ mixin _ItemLootTemplateRepositoryMixin on RepositoryMixin {
     return ItemLootTemplateKey.fromEntity(copied);
   }
 
-  Future<int> countItemLootTemplates(int entry) async {
+  Future<int> countItemLootTemplates(int entry) {
     return laconic.table(_table).where('`Entry`', entry).count();
   }
 

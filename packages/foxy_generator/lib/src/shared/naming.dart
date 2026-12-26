@@ -90,10 +90,10 @@ String entityParameterName(String entityClassName) {
 
 /// Plural suffix for list methods: `GemProperty` → `GemProperties`.
 ///
-/// Matches the hand-written repositories' `getBrief*/count*` naming:
-/// consonant + y endings change y → ies (`GemPropertys` is a misspelling),
-/// everything else just gets an s.
+/// List pages and pickers share the existing Properties and Suffixes names.
 String pluralize(String name) {
+  if (name.endsWith('Properties')) return name;
+  if (name.endsWith('Suffix')) return '${name}es';
   if (name.length >= 2 &&
       name.endsWith('y') &&
       !_isVowel(name[name.length - 2])) {

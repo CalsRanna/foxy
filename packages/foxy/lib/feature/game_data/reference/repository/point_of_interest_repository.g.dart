@@ -8,13 +8,6 @@ final class PointOfInterestFilter {
 
   const PointOfInterestFilter({this.id = 0, this.name = ''});
 
-  factory PointOfInterestFilter.fromJson(Map<String, dynamic> json) {
-    return PointOfInterestFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   PointOfInterestFilter copyWith({int? id, String? name}) {
     return PointOfInterestFilter(id: id ?? this.id, name: name ?? this.name);
   }

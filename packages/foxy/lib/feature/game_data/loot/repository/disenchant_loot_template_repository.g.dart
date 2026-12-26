@@ -8,13 +8,6 @@ final class DisenchantLootTemplateFilter {
 
   const DisenchantLootTemplateFilter({this.entry = 0, this.name = ''});
 
-  factory DisenchantLootTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return DisenchantLootTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   DisenchantLootTemplateFilter copyWith({int? entry, String? name}) {
     return DisenchantLootTemplateFilter(
       entry: entry ?? this.entry,
@@ -104,15 +97,6 @@ mixin _DisenchantLootTemplateRepositoryMixin on RepositoryMixin {
     final results = await builder.get();
     return results
         .map((e) => BriefDisenchantLootTemplateEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<DisenchantLootTemplateEntity>>
-  getDisenchantLootTemplates() async {
-    var builder = laconic.table(_table).orderBy('`Entry`').orderBy('`Item`');
-    final results = await builder.get();
-    return results
-        .map((e) => DisenchantLootTemplateEntity.fromJson(e.toMap()))
         .toList();
   }
 

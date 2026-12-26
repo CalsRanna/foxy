@@ -15,11 +15,6 @@ class SpellAreaRepository with RepositoryMixin, _SpellAreaRepositoryMixin {
   }
 
   @override
-  Future<int> countSpellAreas(int spell) {
-    return laconic.table(_table).where('spell', spell).count();
-  }
-
-  @override
   Future<SpellAreaEntity> createSpellArea(int spell) async {
     return SpellAreaEntity(spell: spell);
   }

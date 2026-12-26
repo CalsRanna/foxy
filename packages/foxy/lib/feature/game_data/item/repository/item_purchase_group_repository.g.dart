@@ -8,13 +8,6 @@ final class ItemPurchaseGroupFilter {
 
   const ItemPurchaseGroupFilter({this.id = 0, this.name = ''});
 
-  factory ItemPurchaseGroupFilter.fromJson(Map<String, dynamic> json) {
-    return ItemPurchaseGroupFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   ItemPurchaseGroupFilter copyWith({int? id, String? name}) {
     return ItemPurchaseGroupFilter(id: id ?? this.id, name: name ?? this.name);
   }

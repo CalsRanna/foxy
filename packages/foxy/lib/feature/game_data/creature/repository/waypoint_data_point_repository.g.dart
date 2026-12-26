@@ -13,14 +13,6 @@ final class WaypointDataPointFilter {
     this.moveType = -1,
   });
 
-  factory WaypointDataPointFilter.fromJson(Map<String, dynamic> json) {
-    return WaypointDataPointFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      point: (json['point'] as num?)?.toInt() ?? 0,
-      moveType: (json['moveType'] as num?)?.toInt() ?? -1,
-    );
-  }
-
   WaypointDataPointFilter copyWith({int? id, int? point, int? moveType}) {
     return WaypointDataPointFilter(
       id: id ?? this.id,
@@ -46,8 +38,7 @@ mixin _WaypointDataPointRepositoryMixin on RepositoryMixin {
     }
     final blank = await createWaypointDataPoint();
     final copied = source.copyWith(id: blank.id, point: blank.point);
-    await storeWaypointDataPoint(copied);
-    return WaypointDataPointKey.fromEntity(copied);
+    return storeWaypointDataPoint(copied);
   }
 
   Future<int> countWaypointDataPoints({WaypointDataPointFilter? filter}) async {
@@ -105,15 +96,7 @@ mixin _WaypointDataPointRepositoryMixin on RepositoryMixin {
         .toList();
   }
 
-  Future<List<WaypointDataPointEntity>> getWaypointDataPoints() async {
-    var builder = laconic.table(_table).orderBy('`id`').orderBy('`point`');
-    final results = await builder.get();
-    return results
-        .map((e) => WaypointDataPointEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<void> storeWaypointDataPoint(
+  Future<WaypointDataPointKey> storeWaypointDataPoint(
     WaypointDataPointEntity waypointDataPoint,
   ) async {
     await _beforeStore(waypointDataPoint);
@@ -129,12 +112,9 @@ mixin _WaypointDataPointRepositoryMixin on RepositoryMixin {
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
       final retried = waypointDataPoint.copyWith(
-        point: await nextMaxPlusOne(
-          _table,
-          '`point`',
-          where: {'`id`': waypointDataPoint.id},
-        ),
+        point: await _nextSequence(waypointDataPoint),
       );
+      await _beforeStore(retried);
       try {
         await trackActivityWrite(
           _table,
@@ -143,7 +123,7 @@ mixin _WaypointDataPointRepositoryMixin on RepositoryMixin {
             prepareWriteJson(retried.toJson()),
           ]),
         );
-        return;
+        return WaypointDataPointKey.fromEntity(retried);
       } catch (retryError) {
         if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
           throw DuplicateKeyException('duplicate key in waypoint_data');
@@ -151,6 +131,7 @@ mixin _WaypointDataPointRepositoryMixin on RepositoryMixin {
         rethrow;
       }
     }
+    return WaypointDataPointKey.fromEntity(waypointDataPoint);
   }
 
   Future<void> updateWaypointDataPoint(
@@ -207,6 +188,10 @@ mixin _WaypointDataPointRepositoryMixin on RepositoryMixin {
     WaypointDataPointKey originalKey,
     WaypointDataPointEntity waypointDataPoint,
   ) async {}
+
+  Future<int> _nextSequence(WaypointDataPointEntity row) async {
+    return nextMaxPlusOne(_table, '`point`', where: {'`id`': row.id});
+  }
 
   Map<String, Object?> activityKey(WaypointDataPointKey key) => {
     'id': key.id,

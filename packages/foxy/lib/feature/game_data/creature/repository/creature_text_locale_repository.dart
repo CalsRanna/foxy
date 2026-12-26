@@ -9,8 +9,6 @@ part 'creature_text_locale_repository.g.dart';
 @FoxyRepository()
 class CreatureTextLocaleRepository
     with RepositoryMixin, _CreatureTextLocaleRepositoryMixin {
-  static const primaryKeyColumns = {'CreatureID', 'GroupID', 'ID', 'Locale'};
-
   Future<List<CreatureTextLocaleEntity>> getCreatureTextLocalesForText(
     CreatureTextKey key,
   ) async {

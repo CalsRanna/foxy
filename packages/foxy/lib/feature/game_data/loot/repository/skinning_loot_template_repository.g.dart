@@ -8,13 +8,6 @@ final class SkinningLootTemplateFilter {
 
   const SkinningLootTemplateFilter({this.entry = 0, this.name = ''});
 
-  factory SkinningLootTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return SkinningLootTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   SkinningLootTemplateFilter copyWith({int? entry, String? name}) {
     return SkinningLootTemplateFilter(
       entry: entry ?? this.entry,
@@ -43,7 +36,7 @@ mixin _SkinningLootTemplateRepositoryMixin on RepositoryMixin {
     return SkinningLootTemplateKey.fromEntity(copied);
   }
 
-  Future<int> countSkinningLootTemplates(int entry) async {
+  Future<int> countSkinningLootTemplates(int entry) {
     return laconic.table(_table).where('`Entry`', entry).count();
   }
 

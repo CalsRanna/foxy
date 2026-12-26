@@ -10,8 +10,6 @@ part 'disenchant_loot_template_repository.g.dart';
 @FoxyFilter.text('name', column: 'it.name')
 class DisenchantLootTemplateRepository
     with RepositoryMixin, _DisenchantLootTemplateRepositoryMixin {
-  static const primaryKeyColumns = {'Entry', 'Item'};
-
   @override
   Future<DisenchantLootTemplateKey> copyDisenchantLootTemplate(
     DisenchantLootTemplateKey key,

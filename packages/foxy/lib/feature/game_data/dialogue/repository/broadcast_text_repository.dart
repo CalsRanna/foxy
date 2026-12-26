@@ -38,11 +38,6 @@ class BroadcastTextRepository
   }
 
   @override
-  Future<BroadcastTextEntity> createBroadcastText() async {
-    return BroadcastTextEntity(id: await nextMaxPlusOne(_table, 'ID'));
-  }
-
-  @override
   Future<List<BriefBroadcastTextEntity>> getBriefBroadcastTexts({
     int page = 1,
     BroadcastTextFilter? filter,
@@ -74,14 +69,6 @@ class BroadcastTextRepository
         .get();
     return results
         .map((row) => BriefBroadcastTextEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
-  @override
-  Future<List<BroadcastTextEntity>> getBroadcastTexts() async {
-    final results = await laconic.table(_table).get();
-    return results
-        .map((row) => BroadcastTextEntity.fromJson(row.toMap()))
         .toList();
   }
 

@@ -220,9 +220,11 @@ class CreatureTemplateAddonLinkedDetailViewModel
 - **给 Repository 混入 `DbcLocaleRepositoryMixin` 并声明 `dbcLocaleTableName`**:生成器检测到后生成 `get*Locales` / `update*Locales` 委托;
 - **保持手写方法不进生成范围**:Repository 里没被 `@FoxyRepository` 覆盖的私有方法照常可用(如 `CurrencyTypeRepository._applyLocaleFilter` / `_getNextId`)。
 
-### 单整数主键写入结果
+### 主键写入结果
 
-`storeXxx` 返回实际写入的主键，重复键重试后可能与原值不同。生成的 `copyXxx` 直接返回这个结果。手写保存逻辑也要用它更新 `persistedKey` 和实体。主键变化时调用 `applyStoredKey` 同步表单。
+对于复合主键，只有可以重新分配的序号才声明 `autoIncrementKey`。例如路径点的 `point` 可以在同一路径内重分配。物品 ID、任务 ID、固定槽位等由用户指定的值，冲突时应抛出 `DuplicateKeyException`。
+
+单整数主键和声明了序号的复合主键，`storeXxx` 返回实际写入的主键，重复键重试后可能与原值不同。生成的 `copyXxx` 直接返回这个结果。手写保存逻辑也要用它更新 `persistedKey` 和实体。主键变化时调用 `applyStoredKey` 同步表单。
 
 `FoxyDetailFormScope` 调用 `saveWithSnapshot` 记录提交时的字段值。保存成功后，以实际写入的值作为基准。请求期间继续输入的内容仍算未保存，保存失败时沿用原基准。
 

@@ -175,11 +175,12 @@ class _FakeCreatureEquipTemplateRepository
       CreatureEquipTemplateKey.fromEntity(row);
 
   @override
-  Future<void> storeCreatureEquipTemplate(
+  Future<CreatureEquipTemplateKey> storeCreatureEquipTemplate(
     CreatureEquipTemplateEntity equip,
   ) async {
     storeCount++;
     rows.add(equip);
+    return CreatureEquipTemplateKey.fromEntity(equip);
   }
 
   @override

@@ -13,14 +13,6 @@ final class FishingLootTemplateFilter {
     this.name = '',
   });
 
-  factory FishingLootTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return FishingLootTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      areaName: json['areaName']?.toString() ?? '',
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   FishingLootTemplateFilter copyWith({
     int? entry,
     String? areaName,
@@ -108,14 +100,6 @@ mixin _FishingLootTemplateRepositoryMixin on RepositoryMixin {
     final results = await builder.get();
     return results
         .map((e) => BriefFishingLootTemplateEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<FishingLootTemplateEntity>> getFishingLootTemplates() async {
-    var builder = laconic.table(_table).orderBy('`Entry`').orderBy('`Item`');
-    final results = await builder.get();
-    return results
-        .map((e) => FishingLootTemplateEntity.fromJson(e.toMap()))
         .toList();
   }
 

@@ -53,14 +53,6 @@ class DbcFactionTemplateRepository
   }
 
   @override
-  Future<List<DbcFactionTemplateEntity>> getDbcFactionTemplates() async {
-    final results = await laconic.table(_table).get();
-    return results
-        .map((row) => DbcFactionTemplateEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
-  @override
   QueryBuilder _applyFilter(
     QueryBuilder builder,
     DbcFactionTemplateFilter? filter,

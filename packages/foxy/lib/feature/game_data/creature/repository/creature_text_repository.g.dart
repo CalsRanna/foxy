@@ -13,14 +13,6 @@ final class CreatureTextFilter {
     this.comment = '',
   });
 
-  factory CreatureTextFilter.fromJson(Map<String, dynamic> json) {
-    return CreatureTextFilter(
-      creature: json['creature']?.toString() ?? '',
-      text: json['text']?.toString() ?? '',
-      comment: json['comment']?.toString() ?? '',
-    );
-  }
-
   CreatureTextFilter copyWith({
     String? creature,
     String? text,
@@ -52,8 +44,7 @@ mixin _CreatureTextRepositoryMixin on RepositoryMixin {
       groupId: blank.groupId,
       id: blank.id,
     );
-    await storeCreatureText(copied);
-    return CreatureTextKey.fromEntity(copied);
+    return storeCreatureText(copied);
   }
 
   Future<int> countCreatureTexts({CreatureTextFilter? filter}) async {
@@ -114,17 +105,9 @@ mixin _CreatureTextRepositoryMixin on RepositoryMixin {
         .toList();
   }
 
-  Future<List<CreatureTextEntity>> getCreatureTexts() async {
-    var builder = laconic
-        .table(_table)
-        .orderBy('`CreatureID`')
-        .orderBy('`GroupID`')
-        .orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => CreatureTextEntity.fromJson(e.toMap())).toList();
-  }
-
-  Future<void> storeCreatureText(CreatureTextEntity creatureText) async {
+  Future<CreatureTextKey> storeCreatureText(
+    CreatureTextEntity creatureText,
+  ) async {
     await _beforeStore(creatureText);
     final json = prepareWriteJson(creatureText.toJson());
     try {
@@ -136,15 +119,9 @@ mixin _CreatureTextRepositoryMixin on RepositoryMixin {
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
       final retried = creatureText.copyWith(
-        id: await nextMaxPlusOne(
-          _table,
-          '`ID`',
-          where: {
-            '`CreatureID`': creatureText.creatureId,
-            '`GroupID`': creatureText.groupId,
-          },
-        ),
+        id: await _nextSequence(creatureText),
       );
+      await _beforeStore(retried);
       try {
         await trackActivityWrite(
           _table,
@@ -153,7 +130,7 @@ mixin _CreatureTextRepositoryMixin on RepositoryMixin {
             prepareWriteJson(retried.toJson()),
           ]),
         );
-        return;
+        return CreatureTextKey.fromEntity(retried);
       } catch (retryError) {
         if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
           throw DuplicateKeyException('duplicate key in creature_text');
@@ -161,6 +138,7 @@ mixin _CreatureTextRepositoryMixin on RepositoryMixin {
         rethrow;
       }
     }
+    return CreatureTextKey.fromEntity(creatureText);
   }
 
   Future<void> updateCreatureText(
@@ -224,6 +202,14 @@ mixin _CreatureTextRepositoryMixin on RepositoryMixin {
     CreatureTextKey originalKey,
     CreatureTextEntity creatureText,
   ) async {}
+
+  Future<int> _nextSequence(CreatureTextEntity row) async {
+    return nextMaxPlusOne(
+      _table,
+      '`ID`',
+      where: {'`CreatureID`': row.creatureId, '`GroupID`': row.groupId},
+    );
+  }
 
   Map<String, Object?> activityKey(CreatureTextKey key) => {
     'CreatureID': key.creatureId,

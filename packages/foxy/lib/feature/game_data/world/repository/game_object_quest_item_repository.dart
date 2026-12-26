@@ -8,8 +8,6 @@ part 'game_object_quest_item_repository.g.dart';
 @FoxyRepository(linkKey: ['gameObjectEntry'])
 class GameObjectQuestItemRepository
     with RepositoryMixin, _GameObjectQuestItemRepositoryMixin {
-  static const primaryKeyColumns = {'GameObjectEntry', 'Idx'};
-
   @override
   Future<GameObjectQuestItemKey> copyGameObjectQuestItem(
     GameObjectQuestItemKey key,
@@ -22,14 +20,6 @@ class GameObjectQuestItemRepository
     final candidate = source.copyWith(idx: blank.idx);
     await storeGameObjectQuestItem(candidate);
     return GameObjectQuestItemKey.fromEntity(candidate);
-  }
-
-  @override
-  Future<int> countGameObjectQuestItems(int gameObjectEntry) {
-    return laconic
-        .table(_table)
-        .where('GameObjectEntry', gameObjectEntry)
-        .count();
   }
 
   @override

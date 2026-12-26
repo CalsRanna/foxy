@@ -8,13 +8,6 @@ final class EmoteTextFilter {
 
   const EmoteTextFilter({this.id = 0, this.name = ''});
 
-  factory EmoteTextFilter.fromJson(Map<String, dynamic> json) {
-    return EmoteTextFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   EmoteTextFilter copyWith({int? id, String? name}) {
     return EmoteTextFilter(id: id ?? this.id, name: name ?? this.name);
   }
@@ -76,12 +69,6 @@ mixin _EmoteTextRepositoryMixin on RepositoryMixin {
     return results
         .map((e) => BriefEmoteTextEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<EmoteTextEntity>> getEmoteTexts() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => EmoteTextEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeEmoteText(EmoteTextEntity emoteText) async {

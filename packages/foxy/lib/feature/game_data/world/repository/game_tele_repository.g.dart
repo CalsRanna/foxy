@@ -9,14 +9,6 @@ final class GameTeleFilter {
 
   const GameTeleFilter({this.id = 0, this.name = '', this.map = ''});
 
-  factory GameTeleFilter.fromJson(Map<String, dynamic> json) {
-    return GameTeleFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-      map: json['map']?.toString() ?? '',
-    );
-  }
-
   GameTeleFilter copyWith({int? id, String? name, String? map}) {
     return GameTeleFilter(
       id: id ?? this.id,
@@ -88,12 +80,6 @@ mixin _GameTeleRepositoryMixin on RepositoryMixin {
     builder = builder.limit(kPageSize).offset(offset);
     final results = await builder.get();
     return results.map((e) => BriefGameTeleEntity.fromJson(e.toMap())).toList();
-  }
-
-  Future<List<GameTeleEntity>> getGameTeles() async {
-    var builder = laconic.table(_table).orderBy('`id`');
-    final results = await builder.get();
-    return results.map((e) => GameTeleEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeGameTele(GameTeleEntity gameTele) async {

@@ -8,13 +8,6 @@ final class CurrencyCategoryFilter {
 
   const CurrencyCategoryFilter({this.id = 0, this.name = ''});
 
-  factory CurrencyCategoryFilter.fromJson(Map<String, dynamic> json) {
-    return CurrencyCategoryFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   CurrencyCategoryFilter copyWith({int? id, String? name}) {
     return CurrencyCategoryFilter(id: id ?? this.id, name: name ?? this.name);
   }

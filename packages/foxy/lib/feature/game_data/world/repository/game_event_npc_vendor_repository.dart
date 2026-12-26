@@ -18,11 +18,6 @@ class GameEventNpcVendorRepository
   }
 
   @override
-  Future<int> countGameEventNpcVendors(int eventEntry) {
-    return laconic.table(_table).where('eventEntry', eventEntry).count();
-  }
-
-  @override
   Future<GameEventNpcVendorEntity> createGameEventNpcVendor(
     int eventEntry,
   ) async {

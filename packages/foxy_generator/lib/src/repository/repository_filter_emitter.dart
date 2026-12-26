@@ -21,17 +21,6 @@ final class RepositoryFilterEmitter {
     buffer
       ..writeln('  });')
       ..writeln()
-      ..writeln(
-        '  factory ${model.className}.fromJson(Map<String, dynamic> json) {',
-      )
-      ..writeln('    return ${model.className}(');
-    for (final field in model.fields) {
-      buffer.writeln('      ${field.name}: ${_fromJson(field)},');
-    }
-    buffer
-      ..writeln('    );')
-      ..writeln('  }')
-      ..writeln()
       ..writeln('  ${model.className} copyWith({');
     for (final field in model.fields) {
       buffer.writeln('    ${field.dartType}? ${field.name},');
@@ -58,16 +47,5 @@ final class RepositoryFilterEmitter {
       ..writeln('  }')
       ..writeln('}');
     return buffer.toString();
-  }
-
-  String _fromJson(RepositoryFilterFieldModel field) {
-    final key = "'${field.name}'";
-    final fallback = dartLiteral(field.defaultValue, asType: field.dartType);
-    return switch (field.dartType) {
-      'bool' => 'json[$key] as bool? ?? $fallback',
-      'double' => '(json[$key] as num?)?.toDouble() ?? $fallback',
-      'int' => '(json[$key] as num?)?.toInt() ?? $fallback',
-      _ => 'json[$key]?.toString() ?? $fallback',
-    };
   }
 }

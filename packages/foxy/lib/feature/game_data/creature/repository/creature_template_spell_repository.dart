@@ -10,8 +10,6 @@ class CreatureTemplateSpellRepository
     with RepositoryMixin, _CreatureTemplateSpellRepositoryMixin {
   static const maxIndex = 7;
   static const minIndex = 0;
-  static const primaryKeyColumns = {'CreatureID', 'Index'};
-
   @override
   Future<CreatureTemplateSpellKey> copyCreatureTemplateSpell(
     CreatureTemplateSpellKey key,
@@ -24,11 +22,6 @@ class CreatureTemplateSpellRepository
     final candidate = source.copyWith(index: blank.index);
     await storeCreatureTemplateSpell(candidate);
     return CreatureTemplateSpellKey.fromEntity(candidate);
-  }
-
-  @override
-  Future<int> countCreatureTemplateSpells(int creatureID) {
-    return laconic.table(_table).where('CreatureID', creatureID).count();
   }
 
   @override

@@ -5,12 +5,11 @@ import 'package:laconic/laconic.dart';
 
 part 'gossip_menu_option_repository.g.dart';
 
-@FoxyRepository(linkKey: ['menuId'])
+@FoxyRepository(linkKey: ['menuId'], autoIncrementKey: 'optionId')
 class GossipMenuOptionRepository
     with RepositoryMixin, _GossipMenuOptionRepositoryMixin {
+  static const maxOptionId = 31;
   static const _localeTable = 'gossip_menu_option_locale';
-  static const primaryKeyColumns = {'MenuID', 'OptionID'};
-
   @override
   Future<GossipMenuOptionKey> copyGossipMenuOption(
     GossipMenuOptionKey key,
@@ -21,8 +20,7 @@ class GossipMenuOptionRepository
     }
     final blank = await createGossipMenuOption(original.menuId);
     final candidate = original.copyWith(optionId: blank.optionId);
-    await storeGossipMenuOption(candidate);
-    return GossipMenuOptionKey.fromEntity(candidate);
+    return storeGossipMenuOption(candidate);
   }
 
   Future<int> countAllGossipMenuOptions({
@@ -47,11 +45,6 @@ class GossipMenuOptionRepository
       actionMenuId: actionMenuId,
     );
     return builder.count();
-  }
-
-  @override
-  Future<int> countGossipMenuOptions(int menuId) {
-    return laconic.table(_table).where('MenuID', menuId).count();
   }
 
   @override
@@ -178,6 +171,19 @@ class GossipMenuOptionRepository
     return builder;
   }
 
+  @override
+  Future<void> _beforeStore(GossipMenuOptionEntity gossipMenuOption) async {
+    _validateOptionId(gossipMenuOption.optionId);
+  }
+
+  @override
+  Future<void> _beforeUpdate(
+    GossipMenuOptionKey originalKey,
+    GossipMenuOptionEntity gossipMenuOption,
+  ) async {
+    _validateOptionId(gossipMenuOption.optionId);
+  }
+
   Future<int> _getNextOptionId(int menuId) async {
     final rows = await laconic
         .table(_table)
@@ -187,9 +193,17 @@ class GossipMenuOptionRepository
     final used = rows
         .map((row) => (row.toMap()['OptionID'] as num).toInt())
         .toSet();
-    for (var optionId = 0; optionId < 32; optionId++) {
+    for (var optionId = 0; optionId <= maxOptionId; optionId++) {
       if (!used.contains(optionId)) return optionId;
     }
     throw ValidationException('a gossip menu supports at most 32 options');
+  }
+
+  static void _validateOptionId(int optionId) {
+    if (optionId < 0 || optionId > maxOptionId) {
+      throw const ValidationException(
+        'gossip_menu_option.optionId must be between 0 and 31',
+      );
+    }
   }
 }

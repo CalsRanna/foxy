@@ -19,11 +19,6 @@ class GameEventSeasonalQuestRelationRepository
   }
 
   @override
-  Future<int> countGameEventSeasonalQuestRelations(int eventEntry) {
-    return laconic.table(_table).where('eventEntry', eventEntry).count();
-  }
-
-  @override
   Future<GameEventSeasonalQuestRelationEntity>
   createGameEventSeasonalQuestRelation(int eventEntry) async {
     return GameEventSeasonalQuestRelationEntity(eventEntry: eventEntry);

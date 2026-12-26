@@ -8,13 +8,6 @@ final class AchievementCategoryFilter {
 
   const AchievementCategoryFilter({this.id = 0, this.name = ''});
 
-  factory AchievementCategoryFilter.fromJson(Map<String, dynamic> json) {
-    return AchievementCategoryFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   AchievementCategoryFilter copyWith({int? id, String? name}) {
     return AchievementCategoryFilter(
       id: id ?? this.id,

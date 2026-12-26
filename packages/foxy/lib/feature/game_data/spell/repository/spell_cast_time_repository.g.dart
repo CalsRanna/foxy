@@ -7,10 +7,6 @@ final class SpellCastTimeFilter {
 
   const SpellCastTimeFilter({this.id = 0});
 
-  factory SpellCastTimeFilter.fromJson(Map<String, dynamic> json) {
-    return SpellCastTimeFilter(id: (json['id'] as num?)?.toInt() ?? 0);
-  }
-
   SpellCastTimeFilter copyWith({int? id}) {
     return SpellCastTimeFilter(id: id ?? this.id);
   }

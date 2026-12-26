@@ -26,40 +26,6 @@ class ItemRandomSuffixRepository
     return storeItemRandomSuffix(copied);
   }
 
-  Future<int> countItemRandomSuffixes({ItemRandomSuffixFilter? filter}) async {
-    var builder = laconic.table(_table);
-    builder = _applyFilter(builder, filter);
-    return builder.count();
-  }
-
-  @override
-  Future<ItemRandomSuffixEntity> createItemRandomSuffix() async {
-    return ItemRandomSuffixEntity(id: await nextMaxPlusOne(_table, 'ID'));
-  }
-
-  Future<List<BriefItemRandomSuffixEntity>> getBriefItemRandomSuffixes({
-    int page = 1,
-    ItemRandomSuffixFilter? filter,
-  }) async {
-    var offset = (page - 1) * kPageSize;
-    var builder = laconic.table(_table);
-    builder = builder.select(['ID', 'Name_lang_zhCN', 'InternalName']);
-    builder = _applyFilter(builder, filter);
-    builder = builder.orderBy('ID');
-    builder = builder.limit(kPageSize).offset(offset);
-    var results = await builder.get();
-    return results
-        .map((e) => BriefItemRandomSuffixEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<ItemRandomSuffixEntity>> getItemRandomSuffixes() async {
-    var results = await laconic.table(_table).get();
-    return results
-        .map((e) => ItemRandomSuffixEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
   @override
   QueryBuilder _applyFilter(
     QueryBuilder builder,

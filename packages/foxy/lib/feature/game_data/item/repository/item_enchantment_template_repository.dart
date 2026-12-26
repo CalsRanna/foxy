@@ -13,8 +13,6 @@ part 'item_enchantment_template_repository.g.dart';
 @FoxyFilter.text('ench')
 class ItemEnchantmentTemplateRepository
     with RepositoryMixin, _ItemEnchantmentTemplateRepositoryMixin {
-  static const primaryKeyColumns = {'entry', 'ench'};
-
   @override
   Future<ItemEnchantmentTemplateKey> copyItemEnchantmentTemplate(
     ItemEnchantmentTemplateKey key,

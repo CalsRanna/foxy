@@ -54,12 +54,6 @@ class SkillLineRepository
   }
 
   @override
-  Future<List<SkillLineEntity>> getSkillLines() async {
-    final rows = await laconic.table(_table).get();
-    return rows.map((row) => SkillLineEntity.fromJson(row.toMap())).toList();
-  }
-
-  @override
   QueryBuilder _applyFilter(QueryBuilder builder, SkillLineFilter? filter) {
     if (filter == null) return builder;
     if (filter.id != 0) {

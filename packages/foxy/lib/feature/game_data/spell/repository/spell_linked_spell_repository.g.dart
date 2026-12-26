@@ -22,7 +22,7 @@ mixin _SpellLinkedSpellRepositoryMixin on RepositoryMixin {
     return SpellLinkedSpellKey.fromEntity(copied);
   }
 
-  Future<int> countSpellLinkedSpells(int spellTrigger) async {
+  Future<int> countSpellLinkedSpells(int spellTrigger) {
     return laconic.table(_table).where('`spell_trigger`', spellTrigger).count();
   }
 

@@ -10,8 +10,6 @@ part 'game_object_loot_template_repository.g.dart';
 @FoxyFilter.text('name')
 class GameObjectLootTemplateRepository
     with RepositoryMixin, _GameObjectLootTemplateRepositoryMixin {
-  static const primaryKeyColumns = {'Entry', 'Item'};
-
   @override
   Future<GameObjectLootTemplateKey> copyGameObjectLootTemplate(
     GameObjectLootTemplateKey key,
@@ -23,11 +21,6 @@ class GameObjectLootTemplateRepository
     final copied = source.copyWith(item: await getNextItemId(source.entry));
     await storeGameObjectLootTemplate(copied);
     return GameObjectLootTemplateKey.fromEntity(copied);
-  }
-
-  @override
-  Future<int> countGameObjectLootTemplates(int entry) {
-    return laconic.table(_table).where('Entry', entry).count();
   }
 
   Future<int> countLootTemplateRows({

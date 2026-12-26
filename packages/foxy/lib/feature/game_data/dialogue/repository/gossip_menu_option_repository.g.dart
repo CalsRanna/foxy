@@ -17,11 +17,10 @@ mixin _GossipMenuOptionRepositoryMixin on RepositoryMixin {
       menuId: blank.menuId,
       optionId: blank.optionId,
     );
-    await storeGossipMenuOption(copied);
-    return GossipMenuOptionKey.fromEntity(copied);
+    return storeGossipMenuOption(copied);
   }
 
-  Future<int> countGossipMenuOptions(int menuId) async {
+  Future<int> countGossipMenuOptions(int menuId) {
     return laconic.table(_table).where('`MenuID`', menuId).count();
   }
 
@@ -79,7 +78,7 @@ mixin _GossipMenuOptionRepositoryMixin on RepositoryMixin {
         .toList();
   }
 
-  Future<void> storeGossipMenuOption(
+  Future<GossipMenuOptionKey> storeGossipMenuOption(
     GossipMenuOptionEntity gossipMenuOption,
   ) async {
     await _beforeStore(gossipMenuOption);
@@ -93,12 +92,9 @@ mixin _GossipMenuOptionRepositoryMixin on RepositoryMixin {
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
       final retried = gossipMenuOption.copyWith(
-        optionId: await nextMaxPlusOne(
-          _table,
-          '`OptionID`',
-          where: {'`MenuID`': gossipMenuOption.menuId},
-        ),
+        optionId: await _nextSequence(gossipMenuOption),
       );
+      await _beforeStore(retried);
       try {
         await trackActivityWrite(
           _table,
@@ -107,7 +103,7 @@ mixin _GossipMenuOptionRepositoryMixin on RepositoryMixin {
             prepareWriteJson(retried.toJson()),
           ]),
         );
-        return;
+        return GossipMenuOptionKey.fromEntity(retried);
       } catch (retryError) {
         if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
           throw DuplicateKeyException('duplicate key in gossip_menu_option');
@@ -115,6 +111,7 @@ mixin _GossipMenuOptionRepositoryMixin on RepositoryMixin {
         rethrow;
       }
     }
+    return GossipMenuOptionKey.fromEntity(gossipMenuOption);
   }
 
   Future<void> updateGossipMenuOption(
@@ -152,6 +149,10 @@ mixin _GossipMenuOptionRepositoryMixin on RepositoryMixin {
     GossipMenuOptionKey originalKey,
     GossipMenuOptionEntity gossipMenuOption,
   ) async {}
+
+  Future<int> _nextSequence(GossipMenuOptionEntity row) async {
+    return (await createGossipMenuOption(row.menuId)).optionId;
+  }
 
   Map<String, Object?> activityKey(GossipMenuOptionKey key) => {
     'MenuID': key.menuId,

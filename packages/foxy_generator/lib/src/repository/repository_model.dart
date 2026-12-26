@@ -55,6 +55,8 @@ final class RepositoryGenerationModel {
 
   String get keyType =>
       keyFields.length == 1 ? keyFields.single.dartType : '${baseName}Key';
+
+  bool get returnsStoredKey => keyType == 'int' || autoIncrementKey != null;
 }
 
 final class RepositoryKeyFieldModel {

@@ -8,13 +8,6 @@ final class ItemDisplayInfoFilter {
 
   const ItemDisplayInfoFilter({this.id = 0, this.name = ''});
 
-  factory ItemDisplayInfoFilter.fromJson(Map<String, dynamic> json) {
-    return ItemDisplayInfoFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   ItemDisplayInfoFilter copyWith({int? id, String? name}) {
     return ItemDisplayInfoFilter(id: id ?? this.id, name: name ?? this.name);
   }
@@ -83,14 +76,6 @@ mixin _ItemDisplayInfoRepositoryMixin on RepositoryMixin {
     final results = await builder.get();
     return results
         .map((e) => BriefItemDisplayInfoEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<ItemDisplayInfoEntity>> getItemDisplayInfos() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results
-        .map((e) => ItemDisplayInfoEntity.fromJson(e.toMap()))
         .toList();
   }
 

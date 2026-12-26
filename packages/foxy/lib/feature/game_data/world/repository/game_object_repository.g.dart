@@ -9,14 +9,6 @@ final class GameObjectFilter {
 
   const GameObjectFilter({this.guid = 0, this.id = 0, this.templateName = ''});
 
-  factory GameObjectFilter.fromJson(Map<String, dynamic> json) {
-    return GameObjectFilter(
-      guid: (json['guid'] as num?)?.toInt() ?? 0,
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      templateName: json['templateName']?.toString() ?? '',
-    );
-  }
-
   GameObjectFilter copyWith({int? guid, int? id, String? templateName}) {
     return GameObjectFilter(
       guid: guid ?? this.guid,
@@ -92,12 +84,6 @@ mixin _GameObjectRepositoryMixin on RepositoryMixin {
     return results
         .map((e) => BriefGameObjectEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<GameObjectEntity>> getGameObjects() async {
-    var builder = laconic.table(_table).orderBy('`guid`');
-    final results = await builder.get();
-    return results.map((e) => GameObjectEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeGameObject(GameObjectEntity gameObject) async {

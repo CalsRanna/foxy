@@ -8,13 +8,6 @@ final class PickpocketingLootTemplateFilter {
 
   const PickpocketingLootTemplateFilter({this.entry = 0, this.name = ''});
 
-  factory PickpocketingLootTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return PickpocketingLootTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   PickpocketingLootTemplateFilter copyWith({int? entry, String? name}) {
     return PickpocketingLootTemplateFilter(
       entry: entry ?? this.entry,
@@ -45,7 +38,7 @@ mixin _PickpocketingLootTemplateRepositoryMixin on RepositoryMixin {
     return PickpocketingLootTemplateKey.fromEntity(copied);
   }
 
-  Future<int> countPickpocketingLootTemplates(int entry) async {
+  Future<int> countPickpocketingLootTemplates(int entry) {
     return laconic.table(_table).where('`Entry`', entry).count();
   }
 

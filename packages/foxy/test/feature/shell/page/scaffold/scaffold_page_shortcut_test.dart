@@ -954,5 +954,7 @@ class _SmartScriptRepository extends SmartScriptRepository {
   );
 
   @override
-  Future<void> storeSmartScript(SmartScriptEntity smartScript) async {}
+  Future<SmartScriptKey> storeSmartScript(SmartScriptEntity smartScript) async {
+    return SmartScriptKey.fromEntity(smartScript);
+  }
 }

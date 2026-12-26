@@ -11,8 +11,6 @@ part 'mail_loot_template_repository.g.dart';
 @FoxyFilter.text('name', column: 'it.name')
 class MailLootTemplateRepository
     with RepositoryMixin, _MailLootTemplateRepositoryMixin {
-  static const primaryKeyColumns = {'Entry', 'Item'};
-
   @override
   Future<MailLootTemplateKey> copyMailLootTemplate(
     MailLootTemplateKey key,

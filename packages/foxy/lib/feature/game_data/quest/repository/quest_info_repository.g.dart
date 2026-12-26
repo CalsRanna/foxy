@@ -8,13 +8,6 @@ final class QuestInfoFilter {
 
   const QuestInfoFilter({this.id = 0, this.name = ''});
 
-  factory QuestInfoFilter.fromJson(Map<String, dynamic> json) {
-    return QuestInfoFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   QuestInfoFilter copyWith({int? id, String? name}) {
     return QuestInfoFilter(id: id ?? this.id, name: name ?? this.name);
   }
@@ -79,12 +72,6 @@ mixin _QuestInfoRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     return results
         .map((e) => BriefQuestInfoEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<QuestInfoEntity>> getQuestInfos() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => QuestInfoEntity.fromJson(e.toMap())).toList();
   }
 
   Future<List<DbcLocaleFieldValue>> getQuestInfoLocales(

@@ -18,11 +18,6 @@ class GameEventPrerequisiteRepository
   }
 
   @override
-  Future<int> countGameEventPrerequisites(int eventEntry) {
-    return laconic.table(_table).where('eventEntry', eventEntry).count();
-  }
-
-  @override
   Future<GameEventPrerequisiteEntity> createGameEventPrerequisite(
     int eventEntry,
   ) async {

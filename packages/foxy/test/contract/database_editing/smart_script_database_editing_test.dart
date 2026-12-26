@@ -194,9 +194,10 @@ class _FakeRepository extends SmartScriptRepository
   SmartScriptKey keyOf(SmartScriptEntity row) => SmartScriptKey.fromEntity(row);
 
   @override
-  Future<void> storeSmartScript(SmartScriptEntity script) async {
+  Future<SmartScriptKey> storeSmartScript(SmartScriptEntity script) async {
     stored.add(script);
     rows.add(script);
+    return SmartScriptKey.fromEntity(script);
   }
 
   @override

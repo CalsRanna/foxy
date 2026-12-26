@@ -8,13 +8,6 @@ part 'game_object_quest_ender_repository.g.dart';
 @FoxyRepository(linkKey: ['quest'])
 class GameObjectQuestEnderRepository
     with RepositoryMixin, _GameObjectQuestEnderRepositoryMixin {
-  static const primaryKeyColumns = {'id', 'quest'};
-
-  @override
-  Future<int> countGameObjectQuestEnders(int quest) {
-    return laconic.table(_table).where('quest', quest).count();
-  }
-
   @override
   Future<GameObjectQuestEnderEntity> createGameObjectQuestEnder(
     int quest,

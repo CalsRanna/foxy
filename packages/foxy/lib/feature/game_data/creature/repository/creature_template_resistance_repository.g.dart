@@ -23,7 +23,7 @@ mixin _CreatureTemplateResistanceRepositoryMixin on RepositoryMixin {
     return CreatureTemplateResistanceKey.fromEntity(copied);
   }
 
-  Future<int> countCreatureTemplateResistances(int creatureID) async {
+  Future<int> countCreatureTemplateResistances(int creatureID) {
     return laconic.table(_table).where('`CreatureID`', creatureID).count();
   }
 
@@ -97,32 +97,9 @@ mixin _CreatureTemplateResistanceRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = creatureTemplateResistance.copyWith(
-        school: await nextMaxPlusOne(
-          _table,
-          '`School`',
-          where: {'`CreatureID`': creatureTemplateResistance.creatureID},
-        ),
+      throw DuplicateKeyException(
+        'duplicate key in creature_template_resistance',
       );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(
-            CreatureTemplateResistanceKey.fromEntity(retried),
-          ),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in creature_template_resistance',
-          );
-        }
-        rethrow;
-      }
     }
   }
 

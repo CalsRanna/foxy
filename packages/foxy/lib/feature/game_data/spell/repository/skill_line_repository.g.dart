@@ -8,13 +8,6 @@ final class SkillLineFilter {
 
   const SkillLineFilter({this.id = 0, this.name = ''});
 
-  factory SkillLineFilter.fromJson(Map<String, dynamic> json) {
-    return SkillLineFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   SkillLineFilter copyWith({int? id, String? name}) {
     return SkillLineFilter(id: id ?? this.id, name: name ?? this.name);
   }
@@ -76,12 +69,6 @@ mixin _SkillLineRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     return results
         .map((e) => BriefSkillLineEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<SkillLineEntity>> getSkillLines() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => SkillLineEntity.fromJson(e.toMap())).toList();
   }
 
   Future<List<DbcLocaleFieldValue>> getSkillLineLocales(

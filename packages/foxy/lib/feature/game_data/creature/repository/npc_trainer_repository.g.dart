@@ -19,7 +19,7 @@ mixin _NpcTrainerRepositoryMixin on RepositoryMixin {
     return NpcTrainerKey.fromEntity(copied);
   }
 
-  Future<int> countNpcTrainers(int trainerId) async {
+  Future<int> countNpcTrainers(int trainerId) {
     return laconic.table(_table).where('`TrainerId`', trainerId).count();
   }
 
@@ -84,28 +84,7 @@ mixin _NpcTrainerRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = npcTrainer.copyWith(
-        spellId: await nextMaxPlusOne(
-          _table,
-          '`SpellId`',
-          where: {'`TrainerId`': npcTrainer.trainerId},
-        ),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(NpcTrainerKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException('duplicate key in trainer_spell');
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in trainer_spell');
     }
   }
 

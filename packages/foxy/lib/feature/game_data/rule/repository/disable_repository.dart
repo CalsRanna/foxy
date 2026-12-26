@@ -10,8 +10,6 @@ part 'disable_repository.g.dart';
 @FoxyFilter.integer('entry')
 @FoxyFilter.text('comment')
 class DisableRepository with RepositoryMixin, _DisableRepositoryMixin {
-  static const primaryKeyColumns = {'sourceType', 'entry'};
-
   @override
   Future<DisableKey> copyDisable(DisableKey key) async {
     final source = await getDisable(key);

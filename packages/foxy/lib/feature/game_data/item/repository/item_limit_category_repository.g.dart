@@ -8,13 +8,6 @@ final class ItemLimitCategoryFilter {
 
   const ItemLimitCategoryFilter({this.id = 0, this.name = ''});
 
-  factory ItemLimitCategoryFilter.fromJson(Map<String, dynamic> json) {
-    return ItemLimitCategoryFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   ItemLimitCategoryFilter copyWith({int? id, String? name}) {
     return ItemLimitCategoryFilter(id: id ?? this.id, name: name ?? this.name);
   }

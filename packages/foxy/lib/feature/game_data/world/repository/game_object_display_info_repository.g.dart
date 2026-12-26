@@ -8,13 +8,6 @@ final class GameObjectDisplayInfoFilter {
 
   const GameObjectDisplayInfoFilter({this.id = 0, this.modelName = ''});
 
-  factory GameObjectDisplayInfoFilter.fromJson(Map<String, dynamic> json) {
-    return GameObjectDisplayInfoFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      modelName: json['modelName']?.toString() ?? '',
-    );
-  }
-
   GameObjectDisplayInfoFilter copyWith({int? id, String? modelName}) {
     return GameObjectDisplayInfoFilter(
       id: id ?? this.id,

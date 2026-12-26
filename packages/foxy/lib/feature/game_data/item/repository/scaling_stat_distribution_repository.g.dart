@@ -7,12 +7,6 @@ final class ScalingStatDistributionFilter {
 
   const ScalingStatDistributionFilter({this.id = 0});
 
-  factory ScalingStatDistributionFilter.fromJson(Map<String, dynamic> json) {
-    return ScalingStatDistributionFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-    );
-  }
-
   ScalingStatDistributionFilter copyWith({int? id}) {
     return ScalingStatDistributionFilter(id: id ?? this.id);
   }
@@ -107,15 +101,6 @@ mixin _ScalingStatDistributionRepositoryMixin on RepositoryMixin {
     final results = await builder.get();
     return results
         .map((e) => BriefScalingStatDistributionEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<ScalingStatDistributionEntity>>
-  getScalingStatDistributions() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results
-        .map((e) => ScalingStatDistributionEntity.fromJson(e.toMap()))
         .toList();
   }
 

@@ -19,7 +19,7 @@ mixin _PoolPoolRepositoryMixin on RepositoryMixin {
     return PoolPoolKey.fromEntity(copied);
   }
 
-  Future<int> countPoolPools(int motherPool) async {
+  Future<int> countPoolPools(int motherPool) {
     return laconic.table(_table).where('`mother_pool`', motherPool).count();
   }
 
@@ -81,28 +81,7 @@ mixin _PoolPoolRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = poolPool.copyWith(
-        poolId: await nextMaxPlusOne(
-          _table,
-          '`pool_id`',
-          where: {'`mother_pool`': poolPool.motherPool},
-        ),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(PoolPoolKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException('duplicate key in pool_pool');
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in pool_pool');
     }
   }
 

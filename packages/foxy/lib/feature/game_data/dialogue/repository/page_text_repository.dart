@@ -20,7 +20,6 @@ class PageTextRepository with RepositoryMixin, _PageTextRepositoryMixin {
     }
     final nextId = await _getNextId();
     final copied = source.copyWith(id: nextId);
-    await _validateNextPage(copied.id, copied.nextPageId);
     return storePageText(copied);
   }
 
@@ -81,12 +80,6 @@ class PageTextRepository with RepositoryMixin, _PageTextRepositoryMixin {
     builder = builder.limit(kPageSize).offset(offset);
     var results = await builder.get();
     return results.map((e) => BriefPageTextEntity.fromJson(e.toMap())).toList();
-  }
-
-  @override
-  Future<List<PageTextEntity>> getPageTexts() async {
-    var results = await laconic.table(_table).get();
-    return results.map((e) => PageTextEntity.fromJson(e.toMap())).toList();
   }
 
   @override

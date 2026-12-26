@@ -8,13 +8,6 @@ final class ZoneMusicFilter {
 
   const ZoneMusicFilter({this.id = 0, this.name = ''});
 
-  factory ZoneMusicFilter.fromJson(Map<String, dynamic> json) {
-    return ZoneMusicFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   ZoneMusicFilter copyWith({int? id, String? name}) {
     return ZoneMusicFilter(id: id ?? this.id, name: name ?? this.name);
   }

@@ -8,13 +8,6 @@ final class GameObjectTemplateFilter {
 
   const GameObjectTemplateFilter({this.entry = 0, this.name = ''});
 
-  factory GameObjectTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return GameObjectTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   GameObjectTemplateFilter copyWith({int? entry, String? name}) {
     return GameObjectTemplateFilter(
       entry: entry ?? this.entry,
@@ -87,14 +80,6 @@ mixin _GameObjectTemplateRepositoryMixin on RepositoryMixin {
     final results = await builder.get();
     return results
         .map((e) => BriefGameObjectTemplateEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<GameObjectTemplateEntity>> getGameObjectTemplates() async {
-    var builder = laconic.table(_table).orderBy('`entry`');
-    final results = await builder.get();
-    return results
-        .map((e) => GameObjectTemplateEntity.fromJson(e.toMap()))
         .toList();
   }
 

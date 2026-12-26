@@ -8,13 +8,6 @@ final class LightFilter {
 
   const LightFilter({this.id = 0, this.map = ''});
 
-  factory LightFilter.fromJson(Map<String, dynamic> json) {
-    return LightFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      map: json['map']?.toString() ?? '',
-    );
-  }
-
   LightFilter copyWith({int? id, String? map}) {
     return LightFilter(id: id ?? this.id, map: map ?? this.map);
   }

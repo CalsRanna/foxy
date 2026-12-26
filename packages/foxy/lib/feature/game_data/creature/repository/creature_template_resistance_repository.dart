@@ -10,8 +10,6 @@ class CreatureTemplateResistanceRepository
     with RepositoryMixin, _CreatureTemplateResistanceRepositoryMixin {
   static const maxSchool = 6;
   static const minSchool = 1;
-  static const primaryKeyColumns = {'CreatureID', 'School'};
-
   @override
   Future<CreatureTemplateResistanceKey> copyCreatureTemplateResistance(
     CreatureTemplateResistanceKey key,
@@ -24,11 +22,6 @@ class CreatureTemplateResistanceRepository
     final candidate = source.copyWith(school: blank.school);
     await storeCreatureTemplateResistance(candidate);
     return CreatureTemplateResistanceKey.fromEntity(candidate);
-  }
-
-  @override
-  Future<int> countCreatureTemplateResistances(int creatureID) {
-    return laconic.table(_table).where('CreatureID', creatureID).count();
   }
 
   @override
@@ -72,6 +65,21 @@ class CreatureTemplateResistanceRepository
     );
   }
 
+  @override
+  Future<void> _beforeStore(
+    CreatureTemplateResistanceEntity creatureTemplateResistance,
+  ) async {
+    _validateSchool(creatureTemplateResistance.school);
+  }
+
+  @override
+  Future<void> _beforeUpdate(
+    CreatureTemplateResistanceKey originalKey,
+    CreatureTemplateResistanceEntity creatureTemplateResistance,
+  ) async {
+    _validateSchool(creatureTemplateResistance.school);
+  }
+
   static int nextAvailableSchool(Iterable<int> usedSchools) {
     final used = usedSchools.toSet();
     for (var school = minSchool; school <= maxSchool; school++) {
@@ -80,5 +88,13 @@ class CreatureTemplateResistanceRepository
     throw ValidationException(
       'creature resistance schools are full; only $minSchool-$maxSchool are allowed',
     );
+  }
+
+  static void _validateSchool(int school) {
+    if (school < minSchool || school > maxSchool) {
+      throw const ValidationException(
+        'creature_template_resistance.school must be between 1 and 6',
+      );
+    }
   }
 }

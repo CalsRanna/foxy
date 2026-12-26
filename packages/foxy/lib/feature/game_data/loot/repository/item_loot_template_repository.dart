@@ -10,8 +10,6 @@ part 'item_loot_template_repository.g.dart';
 @FoxyFilter.text('name')
 class ItemLootTemplateRepository
     with RepositoryMixin, _ItemLootTemplateRepositoryMixin {
-  static const primaryKeyColumns = {'Entry', 'Item'};
-
   @override
   Future<ItemLootTemplateKey> copyItemLootTemplate(
     ItemLootTemplateKey key,
@@ -23,11 +21,6 @@ class ItemLootTemplateRepository
     final copied = source.copyWith(item: await getNextItemId(source.entry));
     await storeItemLootTemplate(copied);
     return ItemLootTemplateKey.fromEntity(copied);
-  }
-
-  @override
-  Future<int> countItemLootTemplates(int entry) {
-    return laconic.table(_table).where('Entry', entry).count();
   }
 
   Future<int> countLootTemplateRows({ItemLootTemplateFilter? filter}) async {

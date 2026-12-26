@@ -19,7 +19,7 @@ mixin _GameEventPoolRepositoryMixin on RepositoryMixin {
     return GameEventPoolKey.fromEntity(copied);
   }
 
-  Future<int> countGameEventPools(int eventEntry) async {
+  Future<int> countGameEventPools(int eventEntry) {
     return laconic.table(_table).where('`eventEntry`', eventEntry).count();
   }
 
@@ -81,28 +81,7 @@ mixin _GameEventPoolRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = gameEventPool.copyWith(
-        poolEntry: await nextMaxPlusOne(
-          _table,
-          '`pool_entry`',
-          where: {'`eventEntry`': gameEventPool.eventEntry},
-        ),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(GameEventPoolKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException('duplicate key in game_event_pool');
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in game_event_pool');
     }
   }
 

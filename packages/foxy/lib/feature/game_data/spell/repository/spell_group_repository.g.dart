@@ -16,7 +16,7 @@ mixin _SpellGroupRepositoryMixin on RepositoryMixin {
     return SpellGroupKey.fromEntity(copied);
   }
 
-  Future<int> countSpellGroups(int id) async {
+  Future<int> countSpellGroups(int id) {
     return laconic.table(_table).where('`id`', id).count();
   }
 
@@ -71,28 +71,7 @@ mixin _SpellGroupRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = spellGroup.copyWith(
-        spellId: await nextMaxPlusOne(
-          _table,
-          '`spell_id`',
-          where: {'`id`': spellGroup.id},
-        ),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(SpellGroupKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException('duplicate key in spell_group');
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in spell_group');
     }
   }
 

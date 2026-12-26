@@ -8,13 +8,6 @@ final class ItemRandomPropertiesFilter {
 
   const ItemRandomPropertiesFilter({this.id = 0, this.name = ''});
 
-  factory ItemRandomPropertiesFilter.fromJson(Map<String, dynamic> json) {
-    return ItemRandomPropertiesFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   ItemRandomPropertiesFilter copyWith({int? id, String? name}) {
     return ItemRandomPropertiesFilter(
       id: id ?? this.id,
@@ -43,7 +36,7 @@ mixin _ItemRandomPropertiesRepositoryMixin
     return storeItemRandomProperties(copied);
   }
 
-  Future<int> countItemRandomPropertiess({
+  Future<int> countItemRandomProperties({
     ItemRandomPropertiesFilter? filter,
   }) async {
     return _applyFilter(laconic.table(_table), filter).count();
@@ -73,7 +66,7 @@ mixin _ItemRandomPropertiesRepositoryMixin
     return ItemRandomPropertiesEntity.fromJson(results.first.toMap());
   }
 
-  Future<List<BriefItemRandomPropertiesEntity>> getBriefItemRandomPropertiess({
+  Future<List<BriefItemRandomPropertiesEntity>> getBriefItemRandomProperties({
     int page = 1,
     ItemRandomPropertiesFilter? filter,
   }) async {
@@ -89,14 +82,6 @@ mixin _ItemRandomPropertiesRepositoryMixin
     final results = await builder.get();
     return results
         .map((e) => BriefItemRandomPropertiesEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<ItemRandomPropertiesEntity>> getItemRandomPropertiess() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results
-        .map((e) => ItemRandomPropertiesEntity.fromJson(e.toMap()))
         .toList();
   }
 

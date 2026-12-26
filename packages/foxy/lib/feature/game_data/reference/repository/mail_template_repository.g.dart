@@ -8,13 +8,6 @@ final class MailTemplateFilter {
 
   const MailTemplateFilter({this.id = 0, this.subject = ''});
 
-  factory MailTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return MailTemplateFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      subject: json['subject']?.toString() ?? '',
-    );
-  }
-
   MailTemplateFilter copyWith({int? id, String? subject}) {
     return MailTemplateFilter(
       id: id ?? this.id,

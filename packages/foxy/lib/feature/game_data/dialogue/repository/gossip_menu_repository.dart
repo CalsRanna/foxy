@@ -86,16 +86,6 @@ class GossipMenuRepository with RepositoryMixin, _GossipMenuRepositoryMixin {
         .toList();
   }
 
-  @override
-  Future<List<GossipMenuEntity>> getGossipMenus() async {
-    final results = await laconic
-        .table(_table)
-        .orderBy('MenuID')
-        .orderBy('TextID')
-        .get();
-    return results.map((e) => GossipMenuEntity.fromJson(e.toMap())).toList();
-  }
-
   Future<int> getNextMenuId() => nextMaxPlusOne(_table, 'MenuID');
 
   @override

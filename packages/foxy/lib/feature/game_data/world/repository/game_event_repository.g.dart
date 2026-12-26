@@ -13,14 +13,6 @@ final class GameEventFilter {
     this.holiday = -1,
   });
 
-  factory GameEventFilter.fromJson(Map<String, dynamic> json) {
-    return GameEventFilter(
-      eventEntry: (json['eventEntry'] as num?)?.toInt() ?? 0,
-      description: json['description']?.toString() ?? '',
-      holiday: (json['holiday'] as num?)?.toInt() ?? -1,
-    );
-  }
-
   GameEventFilter copyWith({
     int? eventEntry,
     String? description,
@@ -105,12 +97,6 @@ mixin _GameEventRepositoryMixin on RepositoryMixin {
     return results
         .map((e) => BriefGameEventEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<GameEventEntity>> getGameEvents() async {
-    var builder = laconic.table(_table).orderBy('`eventEntry`');
-    final results = await builder.get();
-    return results.map((e) => GameEventEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeGameEvent(GameEventEntity gameEvent) async {

@@ -17,11 +17,10 @@ mixin _CreatureTemplateModelRepositoryMixin on RepositoryMixin {
       creatureID: blank.creatureID,
       idx: blank.idx,
     );
-    await storeCreatureTemplateModel(copied);
-    return CreatureTemplateModelKey.fromEntity(copied);
+    return storeCreatureTemplateModel(copied);
   }
 
-  Future<int> countCreatureTemplateModels(int creatureID) async {
+  Future<int> countCreatureTemplateModels(int creatureID) {
     return laconic.table(_table).where('`CreatureID`', creatureID).count();
   }
 
@@ -82,7 +81,7 @@ mixin _CreatureTemplateModelRepositoryMixin on RepositoryMixin {
         .toList();
   }
 
-  Future<void> storeCreatureTemplateModel(
+  Future<CreatureTemplateModelKey> storeCreatureTemplateModel(
     CreatureTemplateModelEntity creatureTemplateModel,
   ) async {
     await _beforeStore(creatureTemplateModel);
@@ -98,12 +97,9 @@ mixin _CreatureTemplateModelRepositoryMixin on RepositoryMixin {
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
       final retried = creatureTemplateModel.copyWith(
-        idx: await nextMaxPlusOne(
-          _table,
-          '`Idx`',
-          where: {'`CreatureID`': creatureTemplateModel.creatureID},
-        ),
+        idx: await _nextSequence(creatureTemplateModel),
       );
+      await _beforeStore(retried);
       try {
         await trackActivityWrite(
           _table,
@@ -112,7 +108,7 @@ mixin _CreatureTemplateModelRepositoryMixin on RepositoryMixin {
             prepareWriteJson(retried.toJson()),
           ]),
         );
-        return;
+        return CreatureTemplateModelKey.fromEntity(retried);
       } catch (retryError) {
         if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
           throw DuplicateKeyException(
@@ -122,6 +118,7 @@ mixin _CreatureTemplateModelRepositoryMixin on RepositoryMixin {
         rethrow;
       }
     }
+    return CreatureTemplateModelKey.fromEntity(creatureTemplateModel);
   }
 
   Future<void> updateCreatureTemplateModel(
@@ -163,6 +160,10 @@ mixin _CreatureTemplateModelRepositoryMixin on RepositoryMixin {
     CreatureTemplateModelKey originalKey,
     CreatureTemplateModelEntity creatureTemplateModel,
   ) async {}
+
+  Future<int> _nextSequence(CreatureTemplateModelEntity row) async {
+    return (await createCreatureTemplateModel(row.creatureID)).idx;
+  }
 
   Map<String, Object?> activityKey(CreatureTemplateModelKey key) => {
     'CreatureID': key.creatureID,

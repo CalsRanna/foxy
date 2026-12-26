@@ -7,10 +7,6 @@ final class QuestFactionRewardFilter {
 
   const QuestFactionRewardFilter({this.id = 0});
 
-  factory QuestFactionRewardFilter.fromJson(Map<String, dynamic> json) {
-    return QuestFactionRewardFilter(id: (json['id'] as num?)?.toInt() ?? 0);
-  }
-
   QuestFactionRewardFilter copyWith({int? id}) {
     return QuestFactionRewardFilter(id: id ?? this.id);
   }
@@ -89,14 +85,6 @@ mixin _QuestFactionRewardRepositoryMixin on RepositoryMixin {
     final results = await builder.get();
     return results
         .map((e) => BriefQuestFactionRewardEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<QuestFactionRewardEntity>> getQuestFactionRewards() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results
-        .map((e) => QuestFactionRewardEntity.fromJson(e.toMap()))
         .toList();
   }
 

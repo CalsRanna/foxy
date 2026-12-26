@@ -8,10 +8,4 @@ part 'holiday_repository.g.dart';
 @FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('textureFileName', column: 'TextureFileName')
-class HolidayRepository with RepositoryMixin, _HolidayRepositoryMixin {
-  @override
-  Future<List<HolidayEntity>> getHolidays() async {
-    final rows = await laconic.table(_table).orderBy('ID').get();
-    return rows.map((row) => HolidayEntity.fromJson(row.toMap())).toList();
-  }
-}
+class HolidayRepository with RepositoryMixin, _HolidayRepositoryMixin {}

@@ -8,13 +8,6 @@ final class BroadcastTextFilter {
 
   const BroadcastTextFilter({this.id = 0, this.text = ''});
 
-  factory BroadcastTextFilter.fromJson(Map<String, dynamic> json) {
-    return BroadcastTextFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      text: json['text']?.toString() ?? '',
-    );
-  }
-
   BroadcastTextFilter copyWith({int? id, String? text}) {
     return BroadcastTextFilter(id: id ?? this.id, text: text ?? this.text);
   }
@@ -81,12 +74,6 @@ mixin _BroadcastTextRepositoryMixin on RepositoryMixin {
     return results
         .map((e) => BriefBroadcastTextEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<BroadcastTextEntity>> getBroadcastTexts() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => BroadcastTextEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeBroadcastText(BroadcastTextEntity broadcastText) async {

@@ -61,7 +61,7 @@ void main() {
       createRepository: _TestCreatureTemplateResistanceRepository.new,
       originalKey: originalKey,
       candidate: candidate,
-      missingCandidate: const CreatureTemplateResistanceEntity(),
+      missingCandidate: candidate,
       update: (repository, key, row) =>
           repository.updateCreatureTemplateResistance(key, row),
       destroy: (repository, key) =>

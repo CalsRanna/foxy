@@ -7,10 +7,6 @@ final class DestructibleModelDataFilter {
 
   const DestructibleModelDataFilter({this.id = 0});
 
-  factory DestructibleModelDataFilter.fromJson(Map<String, dynamic> json) {
-    return DestructibleModelDataFilter(id: (json['id'] as num?)?.toInt() ?? 0);
-  }
-
   DestructibleModelDataFilter copyWith({int? id}) {
     return DestructibleModelDataFilter(id: id ?? this.id);
   }

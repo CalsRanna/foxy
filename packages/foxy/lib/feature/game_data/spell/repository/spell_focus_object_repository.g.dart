@@ -8,13 +8,6 @@ final class SpellFocusObjectFilter {
 
   const SpellFocusObjectFilter({this.id = 0, this.name = ''});
 
-  factory SpellFocusObjectFilter.fromJson(Map<String, dynamic> json) {
-    return SpellFocusObjectFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   SpellFocusObjectFilter copyWith({int? id, String? name}) {
     return SpellFocusObjectFilter(id: id ?? this.id, name: name ?? this.name);
   }

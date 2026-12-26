@@ -49,11 +49,6 @@ class QuestTemplateRepository
   }
 
   @override
-  Future<QuestTemplateEntity> createQuestTemplate() async {
-    return QuestTemplateEntity(id: await nextMaxPlusOne(_table, 'ID'));
-  }
-
-  @override
   Future<List<BriefQuestTemplateEntity>> getBriefQuestTemplates({
     int page = 1,
     QuestTemplateFilter? filter,
@@ -83,12 +78,6 @@ class QuestTemplateRepository
     return results
         .map((e) => BriefQuestTemplateEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  @override
-  Future<List<QuestTemplateEntity>> getQuestTemplates() async {
-    var results = await laconic.table(_table).get();
-    return results.map((e) => QuestTemplateEntity.fromJson(e.toMap())).toList();
   }
 
   @override

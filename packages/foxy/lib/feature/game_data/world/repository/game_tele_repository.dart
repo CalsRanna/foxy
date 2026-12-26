@@ -25,11 +25,6 @@ class GameTeleRepository with RepositoryMixin, _GameTeleRepositoryMixin {
       _filteredQuery(filter).count();
 
   @override
-  Future<GameTeleEntity> createGameTele() async {
-    return GameTeleEntity(id: await nextMaxPlusOne(_table, 'id'));
-  }
-
-  @override
   Future<List<BriefGameTeleEntity>> getBriefGameTeles({
     int page = 1,
     GameTeleFilter? filter,

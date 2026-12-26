@@ -19,7 +19,7 @@ mixin _SpellRankRepositoryMixin on RepositoryMixin {
     return SpellRankKey.fromEntity(copied);
   }
 
-  Future<int> countSpellRanks(int firstSpellId) async {
+  Future<int> countSpellRanks(int firstSpellId) {
     return laconic
         .table(_table)
         .where('`first_spell_id`', firstSpellId)
@@ -85,28 +85,7 @@ mixin _SpellRankRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = spellRank.copyWith(
-        rank: await nextMaxPlusOne(
-          _table,
-          '`rank`',
-          where: {'`first_spell_id`': spellRank.firstSpellId},
-        ),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(SpellRankKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException('duplicate key in spell_ranks');
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in spell_ranks');
     }
   }
 

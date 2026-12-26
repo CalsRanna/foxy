@@ -7,14 +7,6 @@ final class SpellItemEnchantmentConditionFilter {
 
   const SpellItemEnchantmentConditionFilter({this.id = 0});
 
-  factory SpellItemEnchantmentConditionFilter.fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return SpellItemEnchantmentConditionFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-    );
-  }
-
   SpellItemEnchantmentConditionFilter copyWith({int? id}) {
     return SpellItemEnchantmentConditionFilter(id: id ?? this.id);
   }

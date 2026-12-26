@@ -8,13 +8,6 @@ final class TrainerFilter {
 
   const TrainerFilter({this.id = 0, this.greeting = ''});
 
-  factory TrainerFilter.fromJson(Map<String, dynamic> json) {
-    return TrainerFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      greeting: json['greeting']?.toString() ?? '',
-    );
-  }
-
   TrainerFilter copyWith({int? id, String? greeting}) {
     return TrainerFilter(
       id: id ?? this.id,
@@ -82,12 +75,6 @@ mixin _TrainerRepositoryMixin on RepositoryMixin {
     builder = builder.limit(kPageSize).offset(offset);
     final results = await builder.get();
     return results.map((e) => BriefTrainerEntity.fromJson(e.toMap())).toList();
-  }
-
-  Future<List<TrainerEntity>> getTrainers() async {
-    var builder = laconic.table(_table).orderBy('`Id`');
-    final results = await builder.get();
-    return results.map((e) => TrainerEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeTrainer(TrainerEntity trainer) async {

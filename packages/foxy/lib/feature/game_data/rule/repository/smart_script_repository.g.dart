@@ -13,14 +13,6 @@ final class SmartScriptFilter {
     this.comment = '',
   });
 
-  factory SmartScriptFilter.fromJson(Map<String, dynamic> json) {
-    return SmartScriptFilter(
-      entryOrGuid: (json['entryOrGuid'] as num?)?.toInt() ?? 0,
-      sourceType: (json['sourceType'] as num?)?.toInt() ?? -1,
-      comment: json['comment']?.toString() ?? '',
-    );
-  }
-
   SmartScriptFilter copyWith({
     int? entryOrGuid,
     int? sourceType,
@@ -57,8 +49,7 @@ mixin _SmartScriptRepositoryMixin on RepositoryMixin {
       id: blank.id,
       link: blank.link,
     );
-    await storeSmartScript(copied);
-    return SmartScriptKey.fromEntity(copied);
+    return storeSmartScript(copied);
   }
 
   Future<int> countSmartScripts({SmartScriptFilter? filter}) async {
@@ -120,18 +111,7 @@ mixin _SmartScriptRepositoryMixin on RepositoryMixin {
         .toList();
   }
 
-  Future<List<SmartScriptEntity>> getSmartScripts() async {
-    var builder = laconic
-        .table(_table)
-        .orderBy('`entryorguid`')
-        .orderBy('`source_type`')
-        .orderBy('`id`')
-        .orderBy('`link`');
-    final results = await builder.get();
-    return results.map((e) => SmartScriptEntity.fromJson(e.toMap())).toList();
-  }
-
-  Future<void> storeSmartScript(SmartScriptEntity smartScript) async {
+  Future<SmartScriptKey> storeSmartScript(SmartScriptEntity smartScript) async {
     await _beforeStore(smartScript);
     final json = prepareWriteJson(smartScript.toJson());
     try {
@@ -143,15 +123,9 @@ mixin _SmartScriptRepositoryMixin on RepositoryMixin {
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
       final retried = smartScript.copyWith(
-        id: await nextMaxPlusOne(
-          _table,
-          '`id`',
-          where: {
-            '`entryorguid`': smartScript.entryOrGuid,
-            '`source_type`': smartScript.sourceType,
-          },
-        ),
+        id: await _nextSequence(smartScript),
       );
+      await _beforeStore(retried);
       try {
         await trackActivityWrite(
           _table,
@@ -160,7 +134,7 @@ mixin _SmartScriptRepositoryMixin on RepositoryMixin {
             prepareWriteJson(retried.toJson()),
           ]),
         );
-        return;
+        return SmartScriptKey.fromEntity(retried);
       } catch (retryError) {
         if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
           throw DuplicateKeyException('duplicate key in smart_scripts');
@@ -168,6 +142,7 @@ mixin _SmartScriptRepositoryMixin on RepositoryMixin {
         rethrow;
       }
     }
+    return SmartScriptKey.fromEntity(smartScript);
   }
 
   Future<void> updateSmartScript(
@@ -223,6 +198,17 @@ mixin _SmartScriptRepositoryMixin on RepositoryMixin {
     SmartScriptKey originalKey,
     SmartScriptEntity smartScript,
   ) async {}
+
+  Future<int> _nextSequence(SmartScriptEntity row) async {
+    return nextMaxPlusOne(
+      _table,
+      '`id`',
+      where: {
+        '`entryorguid`': row.entryOrGuid,
+        '`source_type`': row.sourceType,
+      },
+    );
+  }
 
   Map<String, Object?> activityKey(SmartScriptKey key) => {
     'entryorguid': key.entryOrGuid,

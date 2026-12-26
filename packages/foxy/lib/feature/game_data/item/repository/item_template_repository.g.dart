@@ -8,13 +8,6 @@ final class ItemTemplateFilter {
 
   const ItemTemplateFilter({this.entry = 0, this.name = ''});
 
-  factory ItemTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return ItemTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   ItemTemplateFilter copyWith({int? entry, String? name}) {
     return ItemTemplateFilter(
       entry: entry ?? this.entry,
@@ -87,12 +80,6 @@ mixin _ItemTemplateRepositoryMixin on RepositoryMixin {
     return results
         .map((e) => BriefItemTemplateEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<ItemTemplateEntity>> getItemTemplates() async {
-    var builder = laconic.table(_table).orderBy('`entry`');
-    final results = await builder.get();
-    return results.map((e) => ItemTemplateEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeItemTemplate(ItemTemplateEntity itemTemplate) async {

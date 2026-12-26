@@ -24,8 +24,7 @@ class WaypointDataPointRepository
       throw const RecordNotFoundException('record not found');
     }
     final candidate = source.copyWith(point: await _nextPoint(source.id));
-    await storeWaypointDataPoint(candidate);
-    return WaypointDataPointKey.fromEntity(candidate);
+    return storeWaypointDataPoint(candidate);
   }
 
   @override

@@ -7,10 +7,6 @@ final class SoundAmbienceFilter {
 
   const SoundAmbienceFilter({this.id = 0});
 
-  factory SoundAmbienceFilter.fromJson(Map<String, dynamic> json) {
-    return SoundAmbienceFilter(id: (json['id'] as num?)?.toInt() ?? 0);
-  }
-
   SoundAmbienceFilter copyWith({int? id}) {
     return SoundAmbienceFilter(id: id ?? this.id);
   }

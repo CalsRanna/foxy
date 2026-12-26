@@ -20,11 +20,10 @@ mixin _AchievementCriteriaRepositoryMixin
       id: blank.id,
       achievementId: blank.achievementId,
     );
-    await storeAchievementCriteria(copied);
-    return AchievementCriteriaKey.fromEntity(copied);
+    return storeAchievementCriteria(copied);
   }
 
-  Future<int> countAchievementCriterias(int achievementId) async {
+  Future<int> countAchievementCriterias(int achievementId) {
     return laconic
         .table(_table)
         .where('`Achievement_ID`', achievementId)
@@ -94,7 +93,7 @@ mixin _AchievementCriteriaRepositoryMixin
     DbcLocaleFieldDefinition field,
   ) => loadDbcLocaleField(id, field);
 
-  Future<void> storeAchievementCriteria(
+  Future<AchievementCriteriaKey> storeAchievementCriteria(
     AchievementCriteriaEntity achievementCriteria,
   ) async {
     await _beforeStore(achievementCriteria);
@@ -110,12 +109,9 @@ mixin _AchievementCriteriaRepositoryMixin
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
       final retried = achievementCriteria.copyWith(
-        id: await nextMaxPlusOne(
-          _table,
-          '`ID`',
-          where: {'`Achievement_ID`': achievementCriteria.achievementId},
-        ),
+        id: await _nextSequence(achievementCriteria),
       );
+      await _beforeStore(retried);
       try {
         await trackActivityWrite(
           _table,
@@ -124,7 +120,7 @@ mixin _AchievementCriteriaRepositoryMixin
             prepareWriteJson(retried.toJson()),
           ]),
         );
-        return;
+        return AchievementCriteriaKey.fromEntity(retried);
       } catch (retryError) {
         if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
           throw DuplicateKeyException(
@@ -134,6 +130,7 @@ mixin _AchievementCriteriaRepositoryMixin
         rethrow;
       }
     }
+    return AchievementCriteriaKey.fromEntity(achievementCriteria);
   }
 
   Future<void> updateAchievementCriteria(
@@ -185,6 +182,10 @@ mixin _AchievementCriteriaRepositoryMixin
     AchievementCriteriaKey originalKey,
     AchievementCriteriaEntity achievementCriteria,
   ) async {}
+
+  Future<int> _nextSequence(AchievementCriteriaEntity row) async {
+    return (await createAchievementCriteria(row.achievementId)).id;
+  }
 
   Map<String, Object?> activityKey(AchievementCriteriaKey key) => {
     'ID': key.id,

@@ -31,11 +31,6 @@ class SpellRepository
   }
 
   @override
-  Future<SpellEntity> createSpell() async {
-    return SpellEntity(id: await nextMaxPlusOne(_table, 'ID'));
-  }
-
-  @override
   Future<List<BriefSpellEntity>> getBriefSpells({
     int page = 1,
     SpellFilter? filter,
@@ -64,12 +59,6 @@ class SpellRepository
     builder = builder.limit(kPageSize).offset(offset);
     var results = await builder.get();
     return results.map((e) => BriefSpellEntity.fromJson(e.toMap())).toList();
-  }
-
-  @override
-  Future<List<SpellEntity>> getSpells() async {
-    var results = await laconic.table(_table).get();
-    return results.map((e) => SpellEntity.fromJson(e.toMap())).toList();
   }
 
   @override

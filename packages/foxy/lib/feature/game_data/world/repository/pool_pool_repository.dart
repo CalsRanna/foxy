@@ -15,11 +15,6 @@ class PoolPoolRepository with RepositoryMixin, _PoolPoolRepositoryMixin {
   }
 
   @override
-  Future<int> countPoolPools(int motherPool) {
-    return laconic.table(_table).where('mother_pool', motherPool).count();
-  }
-
-  @override
   Future<PoolPoolEntity> createPoolPool(int motherPool) async {
     return PoolPoolEntity(motherPool: motherPool);
   }

@@ -16,11 +16,6 @@ class PoolQuestRepository with RepositoryMixin, _PoolQuestRepositoryMixin {
   }
 
   @override
-  Future<int> countPoolQuests(int poolEntry) {
-    return laconic.table(_table).where('pool_entry', poolEntry).count();
-  }
-
-  @override
   Future<PoolQuestEntity> createPoolQuest(int poolEntry) async {
     return PoolQuestEntity(poolEntry: poolEntry);
   }

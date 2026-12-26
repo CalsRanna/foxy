@@ -8,13 +8,6 @@ final class ItemExtendedCostFilter {
 
   const ItemExtendedCostFilter({this.id = 0, this.itemName = ''});
 
-  factory ItemExtendedCostFilter.fromJson(Map<String, dynamic> json) {
-    return ItemExtendedCostFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      itemName: json['itemName']?.toString() ?? '',
-    );
-  }
-
   ItemExtendedCostFilter copyWith({int? id, String? itemName}) {
     return ItemExtendedCostFilter(
       id: id ?? this.id,
@@ -97,14 +90,6 @@ mixin _ItemExtendedCostRepositoryMixin on RepositoryMixin {
     final results = await builder.get();
     return results
         .map((e) => BriefItemExtendedCostEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<ItemExtendedCostEntity>> getItemExtendedCosts() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results
-        .map((e) => ItemExtendedCostEntity.fromJson(e.toMap()))
         .toList();
   }
 

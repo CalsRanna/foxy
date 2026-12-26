@@ -24,7 +24,7 @@ mixin _GameEventGameObjectQuestRepositoryMixin on RepositoryMixin {
     return GameEventGameObjectQuestKey.fromEntity(copied);
   }
 
-  Future<int> countGameEventGameObjectQuests(int eventEntry) async {
+  Future<int> countGameEventGameObjectQuests(int eventEntry) {
     return laconic.table(_table).where('`eventEntry`', eventEntry).count();
   }
 

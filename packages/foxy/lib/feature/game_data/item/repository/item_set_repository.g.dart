@@ -8,13 +8,6 @@ final class ItemSetFilter {
 
   const ItemSetFilter({this.id = 0, this.name = ''});
 
-  factory ItemSetFilter.fromJson(Map<String, dynamic> json) {
-    return ItemSetFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   ItemSetFilter copyWith({int? id, String? name}) {
     return ItemSetFilter(id: id ?? this.id, name: name ?? this.name);
   }
@@ -79,12 +72,6 @@ mixin _ItemSetRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     builder = builder.limit(kPageSize).offset(offset);
     final results = await builder.get();
     return results.map((e) => BriefItemSetEntity.fromJson(e.toMap())).toList();
-  }
-
-  Future<List<ItemSetEntity>> getItemSets() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => ItemSetEntity.fromJson(e.toMap())).toList();
   }
 
   Future<List<DbcLocaleFieldValue>> getItemSetLocales(

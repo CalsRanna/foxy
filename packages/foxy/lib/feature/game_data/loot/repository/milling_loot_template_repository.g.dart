@@ -8,13 +8,6 @@ final class MillingLootTemplateFilter {
 
   const MillingLootTemplateFilter({this.entry = 0, this.name = ''});
 
-  factory MillingLootTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return MillingLootTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   MillingLootTemplateFilter copyWith({int? entry, String? name}) {
     return MillingLootTemplateFilter(
       entry: entry ?? this.entry,
@@ -43,7 +36,7 @@ mixin _MillingLootTemplateRepositoryMixin on RepositoryMixin {
     return MillingLootTemplateKey.fromEntity(copied);
   }
 
-  Future<int> countMillingLootTemplates(int entry) async {
+  Future<int> countMillingLootTemplates(int entry) {
     return laconic.table(_table).where('`Entry`', entry).count();
   }
 

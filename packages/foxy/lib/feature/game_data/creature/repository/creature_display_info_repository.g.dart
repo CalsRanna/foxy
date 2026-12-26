@@ -8,13 +8,6 @@ final class CreatureDisplayInfoFilter {
 
   const CreatureDisplayInfoFilter({this.id = 0, this.modelName = ''});
 
-  factory CreatureDisplayInfoFilter.fromJson(Map<String, dynamic> json) {
-    return CreatureDisplayInfoFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      modelName: json['modelName']?.toString() ?? '',
-    );
-  }
-
   CreatureDisplayInfoFilter copyWith({int? id, String? modelName}) {
     return CreatureDisplayInfoFilter(
       id: id ?? this.id,

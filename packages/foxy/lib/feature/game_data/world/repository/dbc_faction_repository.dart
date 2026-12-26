@@ -12,10 +12,4 @@ class DbcFactionRepository
     with RepositoryMixin, DbcLocaleRepositoryMixin, _DbcFactionRepositoryMixin {
   @override
   String get dbcLocaleTableName => _table;
-
-  @override
-  Future<List<DbcFactionEntity>> getDbcFactions() async {
-    var results = await laconic.table(_table).get();
-    return results.map((e) => DbcFactionEntity.fromJson(e.toMap())).toList();
-  }
 }

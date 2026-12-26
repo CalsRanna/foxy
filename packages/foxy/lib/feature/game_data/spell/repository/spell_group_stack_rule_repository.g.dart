@@ -8,13 +8,6 @@ final class SpellGroupStackRuleFilter {
 
   const SpellGroupStackRuleFilter({this.groupId = 0, this.description = ''});
 
-  factory SpellGroupStackRuleFilter.fromJson(Map<String, dynamic> json) {
-    return SpellGroupStackRuleFilter(
-      groupId: (json['groupId'] as num?)?.toInt() ?? 0,
-      description: json['description']?.toString() ?? '',
-    );
-  }
-
   SpellGroupStackRuleFilter copyWith({int? groupId, String? description}) {
     return SpellGroupStackRuleFilter(
       groupId: groupId ?? this.groupId,
@@ -86,14 +79,6 @@ mixin _SpellGroupStackRuleRepositoryMixin on RepositoryMixin {
     final results = await builder.get();
     return results
         .map((e) => BriefSpellGroupStackRuleEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<SpellGroupStackRuleEntity>> getSpellGroupStackRules() async {
-    var builder = laconic.table(_table).orderBy('`group_id`');
-    final results = await builder.get();
-    return results
-        .map((e) => SpellGroupStackRuleEntity.fromJson(e.toMap()))
         .toList();
   }
 

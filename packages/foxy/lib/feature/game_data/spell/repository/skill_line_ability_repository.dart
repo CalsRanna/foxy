@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'skill_line_ability_repository.g.dart';
 
-@FoxyRepository(linkKey: ['skillLine'])
+@FoxyRepository(linkKey: ['skillLine'], autoIncrementKey: 'id')
 class SkillLineAbilityRepository
     with RepositoryMixin, _SkillLineAbilityRepositoryMixin {
   Future<int> countAllSkillLineAbilities() async {

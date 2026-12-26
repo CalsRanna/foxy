@@ -9,13 +9,6 @@ part 'creature_quest_starter_repository.g.dart';
 @FoxyRepository(linkKey: ['quest'])
 class CreatureQuestStarterRepository
     with RepositoryMixin, _CreatureQuestStarterRepositoryMixin {
-  static const primaryKeyColumns = {'id', 'quest'};
-
-  @override
-  Future<int> countCreatureQuestStarters(int quest) {
-    return laconic.table(_table).where('quest', quest).count();
-  }
-
   @override
   Future<CreatureQuestStarterEntity> createCreatureQuestStarter(
     int quest,

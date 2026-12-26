@@ -8,13 +8,6 @@ final class CreatureSpellDataFilter {
 
   const CreatureSpellDataFilter({this.id = 0, this.spell = ''});
 
-  factory CreatureSpellDataFilter.fromJson(Map<String, dynamic> json) {
-    return CreatureSpellDataFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      spell: json['spell']?.toString() ?? '',
-    );
-  }
-
   CreatureSpellDataFilter copyWith({int? id, String? spell}) {
     return CreatureSpellDataFilter(
       id: id ?? this.id,

@@ -8,13 +8,6 @@ final class QuestSortFilter {
 
   const QuestSortFilter({this.id = 0, this.name = ''});
 
-  factory QuestSortFilter.fromJson(Map<String, dynamic> json) {
-    return QuestSortFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   QuestSortFilter copyWith({int? id, String? name}) {
     return QuestSortFilter(id: id ?? this.id, name: name ?? this.name);
   }
@@ -79,12 +72,6 @@ mixin _QuestSortRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     return results
         .map((e) => BriefQuestSortEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<QuestSortEntity>> getQuestSorts() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => QuestSortEntity.fromJson(e.toMap())).toList();
   }
 
   Future<List<DbcLocaleFieldValue>> getQuestSortLocales(

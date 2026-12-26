@@ -19,11 +19,6 @@ class GameEventCreatureQuestRepository
   }
 
   @override
-  Future<int> countGameEventCreatureQuests(int eventEntry) {
-    return laconic.table(_table).where('eventEntry', eventEntry).count();
-  }
-
-  @override
   Future<GameEventCreatureQuestEntity> createGameEventCreatureQuest(
     int eventEntry,
   ) async {

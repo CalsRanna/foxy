@@ -8,8 +8,6 @@ part 'trainer_locale_repository.g.dart';
 @FoxyRepository(retryOnDuplicate: false)
 class TrainerLocaleRepository
     with RepositoryMixin, _TrainerLocaleRepositoryMixin {
-  static const primaryKeyColumns = {'Id', 'locale'};
-
   Future<int> countTrainerLocales({required int id}) {
     return laconic.table(_table).where('Id', id).count();
   }

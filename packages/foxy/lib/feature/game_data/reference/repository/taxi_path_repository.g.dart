@@ -7,10 +7,6 @@ final class TaxiPathFilter {
 
   const TaxiPathFilter({this.id = 0});
 
-  factory TaxiPathFilter.fromJson(Map<String, dynamic> json) {
-    return TaxiPathFilter(id: (json['id'] as num?)?.toInt() ?? 0);
-  }
-
   TaxiPathFilter copyWith({int? id}) {
     return TaxiPathFilter(id: id ?? this.id);
   }

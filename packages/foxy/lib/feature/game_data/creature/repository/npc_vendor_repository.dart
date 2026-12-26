@@ -7,8 +7,6 @@ part 'npc_vendor_repository.g.dart';
 
 @FoxyRepository(linkKey: ['entry'])
 class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
-  static const primaryKeyColumns = {'entry', 'item', 'ExtendedCost'};
-
   Future<int> countAllNpcVendors({
     String entry = '',
     String item = '',
@@ -20,11 +18,6 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
       extendedCost: extendedCost,
       includeNames: false,
     ).count();
-  }
-
-  @override
-  Future<int> countNpcVendors(int entry) {
-    return laconic.table(_table).where('entry', entry).count();
   }
 
   @override

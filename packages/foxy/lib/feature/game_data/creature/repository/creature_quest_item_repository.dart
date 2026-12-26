@@ -8,8 +8,6 @@ part 'creature_quest_item_repository.g.dart';
 @FoxyRepository(linkKey: ['creatureEntry'])
 class CreatureQuestItemRepository
     with RepositoryMixin, _CreatureQuestItemRepositoryMixin {
-  static const primaryKeyColumns = {'CreatureEntry', 'Idx'};
-
   @override
   Future<CreatureQuestItemKey> copyCreatureQuestItem(
     CreatureQuestItemKey key,
@@ -22,11 +20,6 @@ class CreatureQuestItemRepository
     final candidate = source.copyWith(idx: blank.idx);
     await storeCreatureQuestItem(candidate);
     return CreatureQuestItemKey.fromEntity(candidate);
-  }
-
-  @override
-  Future<int> countCreatureQuestItems(int creatureEntry) {
-    return laconic.table(_table).where('CreatureEntry', creatureEntry).count();
   }
 
   @override

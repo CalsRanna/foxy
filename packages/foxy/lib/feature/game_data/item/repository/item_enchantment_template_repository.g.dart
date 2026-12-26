@@ -8,13 +8,6 @@ final class ItemEnchantmentTemplateFilter {
 
   const ItemEnchantmentTemplateFilter({this.entry = 0, this.ench = ''});
 
-  factory ItemEnchantmentTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return ItemEnchantmentTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      ench: json['ench']?.toString() ?? '',
-    );
-  }
-
   ItemEnchantmentTemplateFilter copyWith({int? entry, String? ench}) {
     return ItemEnchantmentTemplateFilter(
       entry: entry ?? this.entry,
@@ -99,15 +92,6 @@ mixin _ItemEnchantmentTemplateRepositoryMixin on RepositoryMixin {
     final results = await builder.get();
     return results
         .map((e) => BriefItemEnchantmentTemplateEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<ItemEnchantmentTemplateEntity>>
-  getItemEnchantmentTemplates() async {
-    var builder = laconic.table(_table).orderBy('`entry`').orderBy('`ench`');
-    final results = await builder.get();
-    return results
-        .map((e) => ItemEnchantmentTemplateEntity.fromJson(e.toMap()))
         .toList();
   }
 

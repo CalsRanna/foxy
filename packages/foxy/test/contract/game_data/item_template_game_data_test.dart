@@ -4,7 +4,10 @@ import 'package:foxy/feature/game_data/item/entity/item_enchantment_template_ent
 import 'package:foxy/feature/game_data/item/entity/item_template_entity.dart';
 import 'package:foxy/feature/game_data/item/page/item_template/item_template_detail_page.dart';
 import 'package:foxy/feature/game_data/item/repository/item_enchantment_template_repository.dart';
+import 'package:foxy/feature/game_data/loot/entity/disenchant_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/loot/entity/item_loot_template_entity.dart';
+import 'package:foxy/feature/game_data/loot/entity/milling_loot_template_entity.dart';
+import 'package:foxy/feature/game_data/loot/entity/prospecting_loot_template_entity.dart';
 import 'package:foxy/feature/game_data/loot/repository/disenchant_loot_template_repository.dart';
 import 'package:foxy/feature/game_data/loot/repository/item_loot_template_repository.dart';
 import 'package:foxy/feature/game_data/loot/repository/milling_loot_template_repository.dart';
@@ -86,18 +89,36 @@ void main() {
       'MaxCount',
       'Comment',
     });
-    expect(ItemEnchantmentTemplateRepository.primaryKeyColumns, {
-      'entry',
-      'ench',
-    });
-    for (final columns in [
-      ItemLootTemplateRepository.primaryKeyColumns,
-      DisenchantLootTemplateRepository.primaryKeyColumns,
-      ProspectingLootTemplateRepository.primaryKeyColumns,
-      MillingLootTemplateRepository.primaryKeyColumns,
-    ]) {
-      expect(columns, {'Entry', 'Item'});
-    }
+    expect(
+      ItemEnchantmentTemplateRepository().activityKey(
+        const ItemEnchantmentTemplateKey(entry: 1, ench: 2),
+      ),
+      {'entry': 1, 'ench': 2},
+    );
+    expect(
+      ItemLootTemplateRepository().activityKey(
+        const ItemLootTemplateKey(entry: 1, item: 2),
+      ),
+      {'Entry': 1, 'Item': 2},
+    );
+    expect(
+      DisenchantLootTemplateRepository().activityKey(
+        const DisenchantLootTemplateKey(entry: 1, item: 2),
+      ),
+      {'Entry': 1, 'Item': 2},
+    );
+    expect(
+      ProspectingLootTemplateRepository().activityKey(
+        const ProspectingLootTemplateKey(entry: 1, item: 2),
+      ),
+      {'Entry': 1, 'Item': 2},
+    );
+    expect(
+      MillingLootTemplateRepository().activityKey(
+        const MillingLootTemplateKey(entry: 1, item: 2),
+      ),
+      {'Entry': 1, 'Item': 2},
+    );
   });
 
   test(
@@ -145,19 +166,19 @@ void main() {
   test(
     'DBC definitions required by the item module are marked as required',
     () {
+      const requiredFiles = {
+        'dbc_item_bag_family': 'ItemBagFamily.dbc',
+        'dbc_item_limit_category': 'ItemLimitCategory.dbc',
+        'dbc_totem_category': 'TotemCategory.dbc',
+        'dbc_holidays': 'Holidays.dbc',
+      };
       expect(
-        DbcDefinitions.byTable['dbc_item_bag_family']?.fileName,
-        'ItemBagFamily.dbc',
+        DbcDefinitions.requiredTableNames,
+        containsAll(requiredFiles.keys),
       );
-      expect(
-        DbcDefinitions.byTable['dbc_item_limit_category']?.fileName,
-        'ItemLimitCategory.dbc',
-      );
-      expect(
-        DbcDefinitions.byTable['dbc_totem_category']?.fileName,
-        'TotemCategory.dbc',
-      );
-      expect(DbcDefinitions.byTable['dbc_holidays']?.fileName, 'Holidays.dbc');
+      for (final entry in requiredFiles.entries) {
+        expect(DbcDefinitions.byTable[entry.key]?.fileName, entry.value);
+      }
     },
   );
 }

@@ -8,13 +8,6 @@ final class QuestTemplateFilter {
 
   const QuestTemplateFilter({this.id = 0, this.title = ''});
 
-  factory QuestTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return QuestTemplateFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      title: json['title']?.toString() ?? '',
-    );
-  }
-
   QuestTemplateFilter copyWith({int? id, String? title}) {
     return QuestTemplateFilter(id: id ?? this.id, title: title ?? this.title);
   }
@@ -82,12 +75,6 @@ mixin _QuestTemplateRepositoryMixin on RepositoryMixin {
     return results
         .map((e) => BriefQuestTemplateEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<QuestTemplateEntity>> getQuestTemplates() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => QuestTemplateEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeQuestTemplate(QuestTemplateEntity questTemplate) async {

@@ -10,8 +10,6 @@ part 'skinning_loot_template_repository.g.dart';
 @FoxyFilter.text('name')
 class SkinningLootTemplateRepository
     with RepositoryMixin, _SkinningLootTemplateRepositoryMixin {
-  static const primaryKeyColumns = {'Entry', 'Item'};
-
   @override
   Future<SkinningLootTemplateKey> copySkinningLootTemplate(
     SkinningLootTemplateKey key,
@@ -49,11 +47,6 @@ class SkinningLootTemplateRepository
     }
     builder = _applyRowFilter(builder, filter);
     return builder.count();
-  }
-
-  @override
-  Future<int> countSkinningLootTemplates(int entry) {
-    return laconic.table(_table).where('Entry', entry).count();
   }
 
   @override

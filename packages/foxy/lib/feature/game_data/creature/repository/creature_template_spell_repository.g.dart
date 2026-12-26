@@ -21,7 +21,7 @@ mixin _CreatureTemplateSpellRepositoryMixin on RepositoryMixin {
     return CreatureTemplateSpellKey.fromEntity(copied);
   }
 
-  Future<int> countCreatureTemplateSpells(int creatureID) async {
+  Future<int> countCreatureTemplateSpells(int creatureID) {
     return laconic.table(_table).where('`CreatureID`', creatureID).count();
   }
 

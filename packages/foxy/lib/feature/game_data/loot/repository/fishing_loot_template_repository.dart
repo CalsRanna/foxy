@@ -11,8 +11,6 @@ part 'fishing_loot_template_repository.g.dart';
 @FoxyFilter.text('name', column: 'it.name')
 class FishingLootTemplateRepository
     with RepositoryMixin, _FishingLootTemplateRepositoryMixin {
-  static const primaryKeyColumns = {'Entry', 'Item'};
-
   @override
   Future<FishingLootTemplateKey> copyFishingLootTemplate(
     FishingLootTemplateKey key,

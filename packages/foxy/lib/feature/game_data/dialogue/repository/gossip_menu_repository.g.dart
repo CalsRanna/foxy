@@ -8,13 +8,6 @@ final class GossipMenuFilter {
 
   const GossipMenuFilter({this.menuId = 0, this.text = ''});
 
-  factory GossipMenuFilter.fromJson(Map<String, dynamic> json) {
-    return GossipMenuFilter(
-      menuId: (json['menuId'] as num?)?.toInt() ?? 0,
-      text: json['text']?.toString() ?? '',
-    );
-  }
-
   GossipMenuFilter copyWith({int? menuId, String? text}) {
     return GossipMenuFilter(
       menuId: menuId ?? this.menuId,
@@ -83,12 +76,6 @@ mixin _GossipMenuRepositoryMixin on RepositoryMixin {
     return results
         .map((e) => BriefGossipMenuEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<GossipMenuEntity>> getGossipMenus() async {
-    var builder = laconic.table(_table).orderBy('`MenuID`').orderBy('`TextID`');
-    final results = await builder.get();
-    return results.map((e) => GossipMenuEntity.fromJson(e.toMap())).toList();
   }
 
   Future<void> storeGossipMenu(GossipMenuEntity gossipMenu) async {

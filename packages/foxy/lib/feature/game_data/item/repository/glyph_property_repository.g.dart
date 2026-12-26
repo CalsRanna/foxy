@@ -8,13 +8,6 @@ final class GlyphPropertyFilter {
 
   const GlyphPropertyFilter({this.id = 0, this.spellName = ''});
 
-  factory GlyphPropertyFilter.fromJson(Map<String, dynamic> json) {
-    return GlyphPropertyFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      spellName: json['spellName']?.toString() ?? '',
-    );
-  }
-
   GlyphPropertyFilter copyWith({int? id, String? spellName}) {
     return GlyphPropertyFilter(
       id: id ?? this.id,
@@ -88,12 +81,6 @@ mixin _GlyphPropertyRepositoryMixin on RepositoryMixin {
     return results
         .map((e) => BriefGlyphPropertyEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<GlyphPropertyEntity>> getGlyphProperties() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => GlyphPropertyEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeGlyphProperty(GlyphPropertyEntity glyphProperty) async {

@@ -8,13 +8,6 @@ final class HolidayFilter {
 
   const HolidayFilter({this.id = 0, this.textureFileName = ''});
 
-  factory HolidayFilter.fromJson(Map<String, dynamic> json) {
-    return HolidayFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      textureFileName: json['textureFileName']?.toString() ?? '',
-    );
-  }
-
   HolidayFilter copyWith({int? id, String? textureFileName}) {
     return HolidayFilter(
       id: id ?? this.id,
@@ -81,12 +74,6 @@ mixin _HolidayRepositoryMixin on RepositoryMixin {
     builder = builder.limit(kPageSize).offset(offset);
     final results = await builder.get();
     return results.map((e) => BriefHolidayEntity.fromJson(e.toMap())).toList();
-  }
-
-  Future<List<HolidayEntity>> getHolidays() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => HolidayEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeHoliday(HolidayEntity holiday) async {

@@ -9,8 +9,6 @@ part 'gossip_menu_option_locale_repository.g.dart';
 @FoxyRepository()
 class GossipMenuOptionLocaleRepository
     with RepositoryMixin, _GossipMenuOptionLocaleRepositoryMixin {
-  static const primaryKeyColumns = {'MenuID', 'OptionID', 'Locale'};
-
   Future<void> copyGossipMenuOptionLocales(
     GossipMenuOptionKey sourceKey,
     GossipMenuOptionKey targetKey,

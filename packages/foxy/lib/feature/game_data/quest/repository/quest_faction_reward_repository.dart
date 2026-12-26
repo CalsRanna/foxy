@@ -9,12 +9,16 @@ part 'quest_faction_reward_repository.g.dart';
 @FoxyFilter.integer('id')
 class QuestFactionRewardRepository
     with RepositoryMixin, _QuestFactionRewardRepositoryMixin {
-  // The generated query layer inlines the table-name literal (mixins cannot
-  // access class statics); this only serves as a contract check.
-
   @override
   Future<QuestFactionRewardEntity> createQuestFactionReward() async {
     return QuestFactionRewardEntity(id: await _getAvailableId());
+  }
+
+  Future<List<QuestFactionRewardEntity>> getQuestFactionRewards() async {
+    final rows = await laconic.table(_table).orderBy('ID').get();
+    return rows
+        .map((row) => QuestFactionRewardEntity.fromJson(row.toMap()))
+        .toList();
   }
 
   Future<int> _getAvailableId() async {

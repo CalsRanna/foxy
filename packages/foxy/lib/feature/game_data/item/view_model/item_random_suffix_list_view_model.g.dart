@@ -137,11 +137,11 @@ mixin _ItemRandomSuffixListViewModelMixin
     refreshError.value = null;
     try {
       final (nextItems, nextTotal) = await (
-        _repository.getBriefItemRandomSuffixs(
+        _repository.getBriefItemRandomSuffixes(
           page: currentPage,
           filter: filter,
         ),
-        _repository.countItemRandomSuffixs(filter: filter),
+        _repository.countItemRandomSuffixes(filter: filter),
       ).wait;
       if (token != _refreshToken) return;
       items.value = nextItems;

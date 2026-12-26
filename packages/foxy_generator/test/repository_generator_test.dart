@@ -1,11 +1,20 @@
 import 'package:build/build.dart';
 import 'package:build_test/build_test.dart';
 import 'package:foxy_generator/builder.dart';
+import 'package:foxy_generator/src/shared/naming.dart';
 import 'package:test/test.dart';
 
 import 'generator_test_support.dart';
 
 void main() {
+  test('List and picker method names use the same plural forms', () {
+    expect(pluralize('ItemRandomProperties'), 'ItemRandomProperties');
+    expect(pluralize('ItemRandomSuffix'), 'ItemRandomSuffixes');
+    expect(pluralize('GemProperty'), 'GemProperties');
+    expect(pluralize('Key'), 'Keys');
+    expect(pluralize('ItemTemplate'), 'ItemTemplates');
+  });
+
   test('Explicit loot keys bypass inferred child key retries', () async {
     await testBuilder(
       foxyRepositoryBuilder(BuilderOptions.empty),
@@ -29,6 +38,35 @@ void main() {
       },
     );
   });
+
+  test(
+    'An explicit child sequence returns the full stored key on retry and copy',
+    () async {
+      await testBuilder(
+        foxyRepositoryBuilder(BuilderOptions.empty),
+        {
+          repositoryAnnotationAsset: repositoryAnnotationSource,
+          entityAnnotationAsset: entityAnnotationSource,
+          childEntityAsset: childEntitySource,
+          childRepositoryAsset: childRepositorySource.replaceFirst(
+            "linkKey: ['parentId']",
+            "linkKey: ['parentId'], autoIncrementKey: 'childId'",
+          ),
+        },
+        outputs: {
+          'foxy|lib/repository/child_record_repository.foxy_repository.g.part':
+              decodedMatches(
+                allOf(
+                  contains('Future<ChildRecordKey> storeChildRecord('),
+                  contains('return ChildRecordKey.fromEntity(retried);'),
+                  contains('return storeChildRecord(copied);'),
+                  contains('await _beforeStore(retried);'),
+                ),
+              ),
+        },
+      );
+    },
+  );
 
   test('The sequence field cannot also be a parent key', () async {
     final logs = <String>[];
@@ -286,8 +324,7 @@ class SampleRepository with _SampleRepositoryMixin {
                 contains("'`Name`'"),
                 contains('builder = builder.orderBy(\'`ID`\');'),
                 contains('builder = builder.limit(kPageSize).offset(offset);'),
-                // getXxxs: full list
-                contains('Future<List<SampleEntity>> getSamples() async {'),
+                isNot(contains('getSamples()')),
                 // _applyFilter: text substring match + explicit column names
                 contains(
                   'QueryBuilder _applyFilter('
@@ -347,10 +384,7 @@ class SampleRepository with _SampleRepositoryMixin {
               'Future<List<BriefSamplePropertyEntity>> '
               'getBriefSampleProperties({',
             ),
-            contains(
-              'Future<List<SamplePropertyEntity>> '
-              'getSampleProperties() async {',
-            ),
+            isNot(contains('getSampleProperties()')),
             isNot(contains('countSamplePropertys')),
           ]),
         ),
@@ -398,9 +432,7 @@ class SampleRepository with _SampleRepositoryMixin {
               decodedMatches(
                 allOf(<Matcher>[
                   // count: parent-key equality, no filter parameter
-                  contains(
-                    'Future<int> countChildRecords(int parentId) async {',
-                  ),
+                  contains('Future<int> countChildRecords(int parentId) {'),
                   contains("where('`ParentID`', parentId)"),
                   isNot(contains('filter')),
                   // getBrief: parent-key filter + pagination
@@ -415,7 +447,7 @@ class SampleRepository with _SampleRepositoryMixin {
                   ),
                   contains('parentId: parentId,'),
                   contains('childId: await nextMaxPlusOne('),
-                  contains('final retried = childRecord.copyWith('),
+                  isNot(contains('final retried = childRecord.copyWith(')),
                   contains("'`ChildID`',"),
                   // _linkWhereMap backticks columns (laconic does not escape
                   // identifiers; reserved-word link columns need quoting).

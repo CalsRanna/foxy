@@ -139,11 +139,11 @@ mixin _ItemRandomPropertiesListViewModelMixin
     refreshError.value = null;
     try {
       final (nextItems, nextTotal) = await (
-        _repository.getBriefItemRandomPropertiess(
+        _repository.getBriefItemRandomProperties(
           page: currentPage,
           filter: filter,
         ),
-        _repository.countItemRandomPropertiess(filter: filter),
+        _repository.countItemRandomProperties(filter: filter),
       ).wait;
       if (token != _refreshToken) return;
       items.value = nextItems;

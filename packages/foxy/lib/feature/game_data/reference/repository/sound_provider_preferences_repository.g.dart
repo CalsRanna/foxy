@@ -8,13 +8,6 @@ final class SoundProviderPreferencesFilter {
 
   const SoundProviderPreferencesFilter({this.id = 0, this.description = ''});
 
-  factory SoundProviderPreferencesFilter.fromJson(Map<String, dynamic> json) {
-    return SoundProviderPreferencesFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      description: json['description']?.toString() ?? '',
-    );
-  }
-
   SoundProviderPreferencesFilter copyWith({int? id, String? description}) {
     return SoundProviderPreferencesFilter(
       id: id ?? this.id,

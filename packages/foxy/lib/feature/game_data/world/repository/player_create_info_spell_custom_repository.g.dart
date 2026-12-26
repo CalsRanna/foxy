@@ -27,10 +27,7 @@ mixin _PlayerCreateInfoSpellCustomRepositoryMixin on RepositoryMixin {
     return PlayerCreateInfoSpellCustomKey.fromEntity(copied);
   }
 
-  Future<int> countPlayerCreateInfoSpellCustoms(
-    int raceMask,
-    int classMask,
-  ) async {
+  Future<int> countPlayerCreateInfoSpellCustoms(int raceMask, int classMask) {
     return laconic
         .table(_table)
         .where('`racemask`', raceMask)
@@ -121,35 +118,9 @@ mixin _PlayerCreateInfoSpellCustomRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = playerCreateInfoSpellCustom.copyWith(
-        spell: await nextMaxPlusOne(
-          _table,
-          '`Spell`',
-          where: {
-            '`racemask`': playerCreateInfoSpellCustom.raceMask,
-            '`classmask`': playerCreateInfoSpellCustom.classMask,
-          },
-        ),
+      throw DuplicateKeyException(
+        'duplicate key in playercreateinfo_spell_custom',
       );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(
-            PlayerCreateInfoSpellCustomKey.fromEntity(retried),
-          ),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in playercreateinfo_spell_custom',
-          );
-        }
-        rethrow;
-      }
     }
   }
 

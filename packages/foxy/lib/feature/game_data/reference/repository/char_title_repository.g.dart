@@ -8,13 +8,6 @@ final class CharTitleFilter {
 
   const CharTitleFilter({this.id = 0, this.name = ''});
 
-  factory CharTitleFilter.fromJson(Map<String, dynamic> json) {
-    return CharTitleFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   CharTitleFilter copyWith({int? id, String? name}) {
     return CharTitleFilter(id: id ?? this.id, name: name ?? this.name);
   }

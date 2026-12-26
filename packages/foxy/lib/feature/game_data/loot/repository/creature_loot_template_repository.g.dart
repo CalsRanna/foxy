@@ -8,13 +8,6 @@ final class CreatureLootTemplateFilter {
 
   const CreatureLootTemplateFilter({this.entry = 0, this.name = ''});
 
-  factory CreatureLootTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return CreatureLootTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   CreatureLootTemplateFilter copyWith({int? entry, String? name}) {
     return CreatureLootTemplateFilter(
       entry: entry ?? this.entry,
@@ -48,7 +41,7 @@ mixin _CreatureLootTemplateRepositoryMixin on RepositoryMixin {
     return CreatureLootTemplateKey.fromEntity(copied);
   }
 
-  Future<int> countCreatureLootTemplates(int entry) async {
+  Future<int> countCreatureLootTemplates(int entry) {
     return laconic.table(_table).where('`Entry`', entry).count();
   }
 

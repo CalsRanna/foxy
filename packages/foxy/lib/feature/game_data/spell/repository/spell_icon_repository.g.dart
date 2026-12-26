@@ -8,13 +8,6 @@ final class SpellIconFilter {
 
   const SpellIconFilter({this.id = 0, this.name = ''});
 
-  factory SpellIconFilter.fromJson(Map<String, dynamic> json) {
-    return SpellIconFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   SpellIconFilter copyWith({int? id, String? name}) {
     return SpellIconFilter(id: id ?? this.id, name: name ?? this.name);
   }

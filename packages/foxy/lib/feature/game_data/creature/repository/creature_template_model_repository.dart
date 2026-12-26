@@ -5,11 +5,9 @@ import 'package:laconic/laconic.dart';
 
 part 'creature_template_model_repository.g.dart';
 
-@FoxyRepository(linkKey: ['creatureID'])
+@FoxyRepository(linkKey: ['creatureID'], autoIncrementKey: 'idx')
 class CreatureTemplateModelRepository
     with RepositoryMixin, _CreatureTemplateModelRepositoryMixin {
-  static const primaryKeyColumns = {'CreatureID', 'Idx'};
-
   @override
   Future<CreatureTemplateModelKey> copyCreatureTemplateModel(
     CreatureTemplateModelKey key,
@@ -20,13 +18,7 @@ class CreatureTemplateModelRepository
     }
     final blank = await createCreatureTemplateModel(source.creatureID);
     final candidate = source.copyWith(idx: blank.idx);
-    await storeCreatureTemplateModel(candidate);
-    return CreatureTemplateModelKey.fromEntity(candidate);
-  }
-
-  @override
-  Future<int> countCreatureTemplateModels(int creatureID) {
-    return laconic.table(_table).where('CreatureID', creatureID).count();
+    return storeCreatureTemplateModel(candidate);
   }
 
   @override

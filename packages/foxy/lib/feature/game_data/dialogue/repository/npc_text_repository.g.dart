@@ -8,13 +8,6 @@ final class NpcTextFilter {
 
   const NpcTextFilter({this.id = 0, this.text = ''});
 
-  factory NpcTextFilter.fromJson(Map<String, dynamic> json) {
-    return NpcTextFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      text: json['text']?.toString() ?? '',
-    );
-  }
-
   NpcTextFilter copyWith({int? id, String? text}) {
     return NpcTextFilter(id: id ?? this.id, text: text ?? this.text);
   }
@@ -74,12 +67,6 @@ mixin _NpcTextRepositoryMixin on RepositoryMixin {
     builder = builder.limit(kPageSize).offset(offset);
     final results = await builder.get();
     return results.map((e) => BriefNpcTextEntity.fromJson(e.toMap())).toList();
-  }
-
-  Future<List<NpcTextEntity>> getNpcTexts() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => NpcTextEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storeNpcText(NpcTextEntity npcText) async {

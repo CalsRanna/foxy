@@ -8,13 +8,6 @@ final class SpellItemEnchantmentFilter {
 
   const SpellItemEnchantmentFilter({this.id = 0, this.name = ''});
 
-  factory SpellItemEnchantmentFilter.fromJson(Map<String, dynamic> json) {
-    return SpellItemEnchantmentFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   SpellItemEnchantmentFilter copyWith({int? id, String? name}) {
     return SpellItemEnchantmentFilter(
       id: id ?? this.id,
@@ -90,14 +83,6 @@ mixin _SpellItemEnchantmentRepositoryMixin
     final results = await builder.get();
     return results
         .map((e) => BriefSpellItemEnchantmentEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<SpellItemEnchantmentEntity>> getSpellItemEnchantments() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results
-        .map((e) => SpellItemEnchantmentEntity.fromJson(e.toMap()))
         .toList();
   }
 

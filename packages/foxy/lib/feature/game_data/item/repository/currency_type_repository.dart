@@ -79,12 +79,6 @@ class CurrencyTypeRepository
         .toList();
   }
 
-  @override
-  Future<List<CurrencyTypeEntity>> getCurrencyTypes() async {
-    final rows = await laconic.table(_table).get();
-    return rows.map((row) => CurrencyTypeEntity.fromJson(row.toMap())).toList();
-  }
-
   // Filter implementation carrying the joinLocale parameter; the generated
   // _applyFilter (no locale join) comes from the generator, while this
   // method serves hand-written list/count queries that join items.

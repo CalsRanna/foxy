@@ -16,11 +16,6 @@ class PoolGameObjectRepository
   }
 
   @override
-  Future<int> countPoolGameObjects(int poolEntry) {
-    return laconic.table(_table).where('pool_entry', poolEntry).count();
-  }
-
-  @override
   Future<PoolGameObjectEntity> createPoolGameObject(int poolEntry) async {
     return PoolGameObjectEntity(poolEntry: poolEntry);
   }

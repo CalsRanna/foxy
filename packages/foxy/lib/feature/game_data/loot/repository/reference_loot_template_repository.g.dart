@@ -8,13 +8,6 @@ final class ReferenceLootTemplateFilter {
 
   const ReferenceLootTemplateFilter({this.entry = 0, this.name = ''});
 
-  factory ReferenceLootTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return ReferenceLootTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   ReferenceLootTemplateFilter copyWith({int? entry, String? name}) {
     return ReferenceLootTemplateFilter(
       entry: entry ?? this.entry,
@@ -100,14 +93,6 @@ mixin _ReferenceLootTemplateRepositoryMixin on RepositoryMixin {
     final results = await builder.get();
     return results
         .map((e) => BriefReferenceLootTemplateEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<ReferenceLootTemplateEntity>> getReferenceLootTemplates() async {
-    var builder = laconic.table(_table).orderBy('`Entry`').orderBy('`Item`');
-    final results = await builder.get();
-    return results
-        .map((e) => ReferenceLootTemplateEntity.fromJson(e.toMap()))
         .toList();
   }
 

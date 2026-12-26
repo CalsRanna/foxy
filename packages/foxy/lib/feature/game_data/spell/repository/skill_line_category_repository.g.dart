@@ -8,13 +8,6 @@ final class SkillLineCategoryFilter {
 
   const SkillLineCategoryFilter({this.id = 0, this.name = ''});
 
-  factory SkillLineCategoryFilter.fromJson(Map<String, dynamic> json) {
-    return SkillLineCategoryFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   SkillLineCategoryFilter copyWith({int? id, String? name}) {
     return SkillLineCategoryFilter(id: id ?? this.id, name: name ?? this.name);
   }

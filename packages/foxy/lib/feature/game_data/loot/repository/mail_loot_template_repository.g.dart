@@ -13,14 +13,6 @@ final class MailLootTemplateFilter {
     this.name = '',
   });
 
-  factory MailLootTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return MailLootTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      subject: json['subject']?.toString() ?? '',
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   MailLootTemplateFilter copyWith({int? entry, String? subject, String? name}) {
     return MailLootTemplateFilter(
       entry: entry ?? this.entry,
@@ -102,14 +94,6 @@ mixin _MailLootTemplateRepositoryMixin on RepositoryMixin {
     final results = await builder.get();
     return results
         .map((e) => BriefMailLootTemplateEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<MailLootTemplateEntity>> getMailLootTemplates() async {
-    var builder = laconic.table(_table).orderBy('`Entry`').orderBy('`Item`');
-    final results = await builder.get();
-    return results
-        .map((e) => MailLootTemplateEntity.fromJson(e.toMap()))
         .toList();
   }
 

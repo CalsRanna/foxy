@@ -140,14 +140,18 @@ mixin _SmartScriptDetailViewModelMixin on FieldControllerMixin {
     submitting.value = true;
     errorMessage.value = null;
     try {
-      final candidate = _collectCandidate();
+      var candidate = _collectCandidate();
       final originalKey = persistedKey.value;
       final action = originalKey == null
           ? ActivityActionType.create
           : ActivityActionType.update;
       if (originalKey == null) {
-        final _ = await _repository.storeSmartScript(candidate);
-        persistedKey.value = SmartScriptKey.fromEntity(candidate);
+        final storedKey = await _repository.storeSmartScript(candidate);
+        persistedKey.value = storedKey;
+        if (storedKey.id != candidate.id) {
+          candidate = candidate.copyWith(id: storedKey.id);
+          applyStoredKey(idController, storedKey.id);
+        }
       } else {
         await _repository.updateSmartScript(originalKey, candidate);
         persistedKey.value = SmartScriptKey.fromEntity(candidate);

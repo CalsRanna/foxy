@@ -8,13 +8,6 @@ final class ProspectingLootTemplateFilter {
 
   const ProspectingLootTemplateFilter({this.entry = 0, this.name = ''});
 
-  factory ProspectingLootTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return ProspectingLootTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   ProspectingLootTemplateFilter copyWith({int? entry, String? name}) {
     return ProspectingLootTemplateFilter(
       entry: entry ?? this.entry,
@@ -45,7 +38,7 @@ mixin _ProspectingLootTemplateRepositoryMixin on RepositoryMixin {
     return ProspectingLootTemplateKey.fromEntity(copied);
   }
 
-  Future<int> countProspectingLootTemplates(int entry) async {
+  Future<int> countProspectingLootTemplates(int entry) {
     return laconic.table(_table).where('`Entry`', entry).count();
   }
 

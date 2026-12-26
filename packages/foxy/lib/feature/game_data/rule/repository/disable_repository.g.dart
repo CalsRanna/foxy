@@ -13,14 +13,6 @@ final class DisableFilter {
     this.comment = '',
   });
 
-  factory DisableFilter.fromJson(Map<String, dynamic> json) {
-    return DisableFilter(
-      sourceType: (json['sourceType'] as num?)?.toInt() ?? -1,
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      comment: json['comment']?.toString() ?? '',
-    );
-  }
-
   DisableFilter copyWith({int? sourceType, int? entry, String? comment}) {
     return DisableFilter(
       sourceType: sourceType ?? this.sourceType,
@@ -98,15 +90,6 @@ mixin _DisableRepositoryMixin on RepositoryMixin {
     builder = builder.limit(kPageSize).offset(offset);
     final results = await builder.get();
     return results.map((e) => BriefDisableEntity.fromJson(e.toMap())).toList();
-  }
-
-  Future<List<DisableEntity>> getDisables() async {
-    var builder = laconic
-        .table(_table)
-        .orderBy('`sourceType`')
-        .orderBy('`entry`');
-    final results = await builder.get();
-    return results.map((e) => DisableEntity.fromJson(e.toMap())).toList();
   }
 
   Future<void> storeDisable(DisableEntity disable) async {

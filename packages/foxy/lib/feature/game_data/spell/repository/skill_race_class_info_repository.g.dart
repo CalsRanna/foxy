@@ -16,11 +16,10 @@ mixin _SkillRaceClassInfoRepositoryMixin on RepositoryMixin {
     }
     final blank = await createSkillRaceClassInfo(source.skillId);
     final copied = source.copyWith(id: blank.id, skillId: blank.skillId);
-    await storeSkillRaceClassInfo(copied);
-    return SkillRaceClassInfoKey.fromEntity(copied);
+    return storeSkillRaceClassInfo(copied);
   }
 
-  Future<int> countSkillRaceClassInfos(int skillId) async {
+  Future<int> countSkillRaceClassInfos(int skillId) {
     return laconic.table(_table).where('`SkillID`', skillId).count();
   }
 
@@ -77,7 +76,7 @@ mixin _SkillRaceClassInfoRepositoryMixin on RepositoryMixin {
         .toList();
   }
 
-  Future<void> storeSkillRaceClassInfo(
+  Future<SkillRaceClassInfoKey> storeSkillRaceClassInfo(
     SkillRaceClassInfoEntity skillRaceClassInfo,
   ) async {
     await _beforeStore(skillRaceClassInfo);
@@ -93,12 +92,9 @@ mixin _SkillRaceClassInfoRepositoryMixin on RepositoryMixin {
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
       final retried = skillRaceClassInfo.copyWith(
-        id: await nextMaxPlusOne(
-          _table,
-          '`ID`',
-          where: {'`SkillID`': skillRaceClassInfo.skillId},
-        ),
+        id: await _nextSequence(skillRaceClassInfo),
       );
+      await _beforeStore(retried);
       try {
         await trackActivityWrite(
           _table,
@@ -107,7 +103,7 @@ mixin _SkillRaceClassInfoRepositoryMixin on RepositoryMixin {
             prepareWriteJson(retried.toJson()),
           ]),
         );
-        return;
+        return SkillRaceClassInfoKey.fromEntity(retried);
       } catch (retryError) {
         if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
           throw DuplicateKeyException(
@@ -117,6 +113,7 @@ mixin _SkillRaceClassInfoRepositoryMixin on RepositoryMixin {
         rethrow;
       }
     }
+    return SkillRaceClassInfoKey.fromEntity(skillRaceClassInfo);
   }
 
   Future<void> updateSkillRaceClassInfo(
@@ -162,6 +159,10 @@ mixin _SkillRaceClassInfoRepositoryMixin on RepositoryMixin {
     SkillRaceClassInfoKey originalKey,
     SkillRaceClassInfoEntity skillRaceClassInfo,
   ) async {}
+
+  Future<int> _nextSequence(SkillRaceClassInfoEntity row) async {
+    return (await createSkillRaceClassInfo(row.skillId)).id;
+  }
 
   Map<String, Object?> activityKey(SkillRaceClassInfoKey key) => {
     'ID': key.id,

@@ -8,8 +8,6 @@ part 'npc_text_locale_repository.g.dart';
 @FoxyRepository(retryOnDuplicate: false)
 class NpcTextLocaleRepository
     with RepositoryMixin, _NpcTextLocaleRepositoryMixin {
-  static const primaryKeyColumns = {'ID', 'Locale'};
-
   Future<int> countNpcTextLocales({required int id}) async {
     return laconic.table(_table).where('ID', id).count();
   }

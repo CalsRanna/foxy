@@ -7,7 +7,7 @@ final class RepositoryEmitter {
   const RepositoryEmitter();
 
   /// Member order follows the "Sort Members" rule: public methods by name
-  /// (copy → count → create → destroy → getBrief → get → getXxxs →
+  /// (copy → count → create → destroy → getBrief → get →
   /// getXxxLocales → store → update → updateXxxLocales), private methods by
   /// name (_applyFilter → _before* → _whereKey).
   String emit(RepositoryGenerationModel model) {
@@ -32,9 +32,6 @@ final class RepositoryEmitter {
     if (model.queryLayerEnabled) {
       _emitGetBrief(buffer, model);
     }
-    if (model.hasListQuery) {
-      _emitGetAll(buffer, model);
-    }
     if (model.localeHelpersEnabled) {
       _emitGetLocales(buffer, model);
     }
@@ -47,6 +44,9 @@ final class RepositoryEmitter {
       _emitApplyFilter(buffer, model);
     }
     _emitWriteHooks(buffer, model);
+    if (model.keyFields.length > 1 && model.autoIncrementKey != null) {
+      _emitNextSequence(buffer, model);
+    }
     _emitValidatePrimaryKey(buffer, model);
     _emitWhereKey(buffer, model);
     buffer.writeln('}');
@@ -134,7 +134,7 @@ final class RepositoryEmitter {
       buffer.writeln('      ${field.dartName}: blank.${field.dartName},');
     }
     buffer.writeln('    );');
-    if (model.keyType == 'int') {
+    if (model.returnsStoredKey) {
       buffer.writeln('    return store${model.baseName}(copied);');
     } else {
       buffer
@@ -167,7 +167,7 @@ final class RepositoryEmitter {
     buffer
       ..writeln(
         '  Future<int> count${pluralize(model.baseName)}'
-        '(${_linkParams(links)}) async {',
+        '(${_linkParams(links)}) {',
       )
       ..writeln(
         '    return laconic.table(_table)${_linkWheres(links)}'
@@ -259,25 +259,6 @@ final class RepositoryEmitter {
       ..writeln();
   }
 
-  void _emitGetAll(StringBuffer buffer, RepositoryGenerationModel model) {
-    buffer
-      ..writeln(
-        '  Future<List<${model.entityClassName}>> '
-        'get${pluralize(model.baseName)}() async {',
-      )
-      ..writeln(
-        '    var builder = laconic.table(_table)'
-        '${_orderByClause(model)};',
-      )
-      ..writeln('    final results = await builder.get();')
-      ..writeln(
-        '    return results'
-        '.map((e) => ${model.entityClassName}.fromJson(e.toMap())).toList();',
-      )
-      ..writeln('  }')
-      ..writeln();
-  }
-
   void _emitGetBrief(StringBuffer buffer, RepositoryGenerationModel model) {
     final links = model.linkKeyFields;
     if (links.isEmpty) {
@@ -347,28 +328,53 @@ final class RepositoryEmitter {
       ..writeln();
   }
 
+  void _emitNextSequence(StringBuffer buffer, RepositoryGenerationModel model) {
+    final field = model.keyFields.firstWhere(
+      (f) => f.dartName == model.autoIncrementKey,
+    );
+    final links = model.linkKeyFields;
+    buffer.writeln(
+      '  Future<int> _nextSequence(${model.entityClassName} row) async {',
+    );
+    if (links.isNotEmpty && links.length + 1 == model.keyFields.length) {
+      // Linked rows may allocate a free slot, not necessarily MAX + 1.
+      final args = links.map((p) => 'row.${p.dartName}').join(', ');
+      buffer.writeln(
+        '    return (await create${model.baseName}($args)).${field.dartName};',
+      );
+    } else {
+      final scope = <String>{
+        ...links.map((p) => p.dartName),
+        ...model.autoIncrementScope,
+      }.toList();
+      buffer.writeln(
+        '    return nextMaxPlusOne(_table, ${_column(field.columnName)},',
+      );
+      if (scope.isNotEmpty) {
+        buffer.writeln(
+          "      where: {${_retryWhereMap(model, 'row', scope)}},",
+        );
+      }
+      buffer.writeln('    );');
+    }
+    buffer
+      ..writeln('  }')
+      ..writeln();
+  }
+
   void _emitStore(StringBuffer buffer, RepositoryGenerationModel model) {
     final parameter = model.entityParameterName;
-    // The store returns the *actual* primary key: the duplicate-key retry
-    // reallocates the sequence column, so the caller must persist the real
-    // key (a pre-filled key may never have been written). Every single-int
-    // primary-key store returns `Future<int>` (even when that key is the
-    // linkKey, whose value is caller-supplied and never rewritten);
-    // composite `XxxKey` tables keep `Future<void>`.
     final retriedKey = model.autoIncrementKey;
-    final returnsKey = model.keyType == 'int';
+    final returnsKey = model.returnsStoredKey;
+    final compositeSequence = retriedKey != null && model.keyFields.length > 1;
     final returnType = returnsKey ? 'Future<${model.keyType}>' : 'Future<void>';
     buffer.writeln(
       '  $returnType store${model.baseName}'
       '(${model.entityClassName} $parameter) async {',
     );
-    if (returnsKey) {
+    if (model.keyType == 'int') {
       buffer.writeln('    _validatePrimaryKey($parameter);');
     }
-    final retryScope = <String>{
-      ...model.linkKeyFields.map((p) => p.dartName),
-      ...model.autoIncrementScope,
-    }.toList();
     buffer
       ..writeln('    await _beforeStore($parameter);')
       ..writeln('    final json = prepareWriteJson($parameter.toJson());')
@@ -387,24 +393,20 @@ final class RepositoryEmitter {
         "      throw DuplicateKeyException('duplicate key in ${model.table}');",
       );
     } else {
-      final retriedField = model.keyFields.firstWhere(
-        (field) => field.dartName == retriedKey,
-      );
-      buffer
-        // TOCTOU fallback: when concurrent creates obtain the same MAX+1,
-        // reallocate the sequence column and retry once. The caller learns
-        // the actual written key through the return value.
-        ..writeln('      final retried = $parameter.copyWith(')
-        ..writeln('        $retriedKey: await nextMaxPlusOne(')
-        ..writeln('          _table, ${_column(retriedField.columnName)},');
-      if (retryScope.isNotEmpty) {
+      buffer.writeln('      final retried = $parameter.copyWith(');
+      if (compositeSequence) {
+        buffer.writeln('        $retriedKey: await _nextSequence($parameter),');
+      } else {
         buffer.writeln(
-          '          where: {${_retryWhereMap(model, parameter, retryScope)}},',
+          '        $retriedKey: await nextMaxPlusOne(_table, '
+          '${_column(model.keyFields.single.columnName)}),',
         );
       }
+      buffer.writeln('      );');
+      if (compositeSequence) {
+        buffer.writeln('      await _beforeStore(retried);');
+      }
       buffer
-        ..writeln('        ),')
-        ..writeln('      );')
         ..writeln('      try {')
         ..writeln('        await trackActivityWrite(')
         ..writeln('          _table,')
@@ -416,11 +418,7 @@ final class RepositoryEmitter {
           '              .insert([prepareWriteJson(retried.toJson())]),',
         )
         ..writeln('        );')
-        ..writeln(
-          returnsKey
-              ? '        return retried.$retriedKey;'
-              : '        return;',
-        )
+        ..writeln("        return ${_keyFromEntity(model, 'retried')};")
         ..writeln('      } catch (retryError) {')
         ..writeln('        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {')
         ..writeln(
@@ -435,9 +433,7 @@ final class RepositoryEmitter {
     // paths and leave the method without a trailing return).
     buffer.writeln('    }');
     if (returnsKey) {
-      buffer.writeln(
-        '      return $parameter.${model.keyFields.single.dartName};',
-      );
+      buffer.writeln('    return ${_keyFromEntity(model, parameter)};');
     }
     buffer
       ..writeln('  }')

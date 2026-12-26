@@ -8,13 +8,6 @@ final class PageTextFilter {
 
   const PageTextFilter({this.id = 0, this.text = ''});
 
-  factory PageTextFilter.fromJson(Map<String, dynamic> json) {
-    return PageTextFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      text: json['text']?.toString() ?? '',
-    );
-  }
-
   PageTextFilter copyWith({int? id, String? text}) {
     return PageTextFilter(id: id ?? this.id, text: text ?? this.text);
   }
@@ -78,12 +71,6 @@ mixin _PageTextRepositoryMixin on RepositoryMixin {
     builder = builder.limit(kPageSize).offset(offset);
     final results = await builder.get();
     return results.map((e) => BriefPageTextEntity.fromJson(e.toMap())).toList();
-  }
-
-  Future<List<PageTextEntity>> getPageTexts() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => PageTextEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storePageText(PageTextEntity pageText) async {

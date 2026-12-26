@@ -8,13 +8,6 @@ final class SpellFilter {
 
   const SpellFilter({this.id = 0, this.name = ''});
 
-  factory SpellFilter.fromJson(Map<String, dynamic> json) {
-    return SpellFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   SpellFilter copyWith({int? id, String? name}) {
     return SpellFilter(id: id ?? this.id, name: name ?? this.name);
   }
@@ -74,12 +67,6 @@ mixin _SpellRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     builder = builder.limit(kPageSize).offset(offset);
     final results = await builder.get();
     return results.map((e) => BriefSpellEntity.fromJson(e.toMap())).toList();
-  }
-
-  Future<List<SpellEntity>> getSpells() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => SpellEntity.fromJson(e.toMap())).toList();
   }
 
   Future<List<DbcLocaleFieldValue>> getSpellLocales(

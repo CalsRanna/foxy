@@ -8,13 +8,6 @@ final class ScalingStatValueFilter {
 
   const ScalingStatValueFilter({this.id = 0, this.charlevel = 0});
 
-  factory ScalingStatValueFilter.fromJson(Map<String, dynamic> json) {
-    return ScalingStatValueFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      charlevel: (json['charlevel'] as num?)?.toInt() ?? 0,
-    );
-  }
-
   ScalingStatValueFilter copyWith({int? id, int? charlevel}) {
     return ScalingStatValueFilter(
       id: id ?? this.id,
@@ -91,14 +84,6 @@ mixin _ScalingStatValueRepositoryMixin on RepositoryMixin {
     final results = await builder.get();
     return results
         .map((e) => BriefScalingStatValueEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<ScalingStatValueEntity>> getScalingStatValues() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results
-        .map((e) => ScalingStatValueEntity.fromJson(e.toMap()))
         .toList();
   }
 

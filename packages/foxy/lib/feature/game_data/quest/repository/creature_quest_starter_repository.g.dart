@@ -18,7 +18,7 @@ mixin _CreatureQuestStarterRepositoryMixin on RepositoryMixin {
     return CreatureQuestStarterKey.fromEntity(copied);
   }
 
-  Future<int> countCreatureQuestStarters(int quest) async {
+  Future<int> countCreatureQuestStarters(int quest) {
     return laconic.table(_table).where('`quest`', quest).count();
   }
 
@@ -81,28 +81,7 @@ mixin _CreatureQuestStarterRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = creatureQuestStarter.copyWith(
-        id: await nextMaxPlusOne(
-          _table,
-          '`id`',
-          where: {'`quest`': creatureQuestStarter.quest},
-        ),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(CreatureQuestStarterKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException('duplicate key in creature_queststarter');
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in creature_queststarter');
     }
   }
 

@@ -257,10 +257,11 @@ class _Points extends WaypointDataPointRepository {
   }
 
   @override
-  Future<void> storeWaypointDataPoint(
+  Future<WaypointDataPointKey> storeWaypointDataPoint(
     WaypointDataPointEntity waypointDataPoint,
   ) async {
     saved = waypointDataPoint;
+    return WaypointDataPointKey.fromEntity(waypointDataPoint);
   }
 
   @override

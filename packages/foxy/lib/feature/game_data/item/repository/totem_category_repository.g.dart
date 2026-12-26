@@ -8,13 +8,6 @@ final class TotemCategoryFilter {
 
   const TotemCategoryFilter({this.id = 0, this.name = ''});
 
-  factory TotemCategoryFilter.fromJson(Map<String, dynamic> json) {
-    return TotemCategoryFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   TotemCategoryFilter copyWith({int? id, String? name}) {
     return TotemCategoryFilter(id: id ?? this.id, name: name ?? this.name);
   }

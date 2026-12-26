@@ -8,8 +8,6 @@ part 'broadcast_text_locale_repository.g.dart';
 @FoxyRepository(retryOnDuplicate: false)
 class BroadcastTextLocaleRepository
     with RepositoryMixin, _BroadcastTextLocaleRepositoryMixin {
-  static const primaryKeyColumns = {'ID', 'locale'};
-
   Future<int> countBroadcastTextLocales({required int id}) {
     return laconic.table(_table).where('ID', id).count();
   }

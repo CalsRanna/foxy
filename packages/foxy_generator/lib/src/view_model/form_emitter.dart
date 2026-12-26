@@ -245,11 +245,11 @@ final class FormEmitter {
   }
 
   void _emitPersist(StringBuffer buffer, FormGenerationModel model) {
-    // For a single int primary key the generated store returns the actual
-    // written key (duplicate-key retry may reallocate it). Keep the entity
-    // and key controller aligned without resetting other in-flight edits.
-    final singleIntKey =
-        model.singleKeyFieldName != null && model.keyType == 'int';
+    // Only the sequence changes on retry. Keep other in-flight edits.
+    final sequence = model.keyType == 'int'
+        ? model.singleKeyFieldName
+        : model.autoIncrementKey;
+    final returnsKey = sequence != null && sequence.isNotEmpty;
     final updateKeyWrite = model.singleKeyFieldName != null
         ? 'candidate.${model.singleKeyFieldName}'
         : '${model.baseName}Key.fromEntity(candidate)';
@@ -267,7 +267,7 @@ final class FormEmitter {
       ..writeln('    errorMessage.value = null;')
       ..writeln('    try {')
       ..writeln(
-        '      ${singleIntKey ? 'var' : 'final'} candidate = _collectCandidate();',
+        '      ${returnsKey ? 'var' : 'final'} candidate = _collectCandidate();',
       )
       ..writeln('      final originalKey = persistedKey.value;')
       ..writeln('      final action = originalKey == null')
@@ -275,28 +275,29 @@ final class FormEmitter {
       ..writeln('          : ActivityActionType.update;')
       ..writeln('      if (originalKey == null) {')
       ..writeln(
-        '        final ${singleIntKey ? 'storedKey' : '_'} = '
+        '        final ${returnsKey ? 'storedKey' : '_'} = '
         'await _repository.store${model.baseName}(candidate);',
       )
       ..writeln(
-        singleIntKey
+        returnsKey
             ? '        persistedKey.value = storedKey;'
             : '        persistedKey.value = $updateKeyWrite;',
       );
-    if (singleIntKey) {
+    if (returnsKey) {
+      final stored = model.keyType == 'int'
+          ? 'storedKey'
+          : 'storedKey.$sequence';
       final keyField = model.fields
-          .where((field) => field.dartName == model.singleKeyFieldName)
+          .where((field) => field.dartName == sequence)
           .firstOrNull;
       buffer
+        ..writeln('        if ($stored != candidate.$sequence) {')
         ..writeln(
-          '        if (storedKey != candidate.${model.singleKeyFieldName}) {',
-        )
-        ..writeln(
-          '          candidate = candidate.copyWith(${model.singleKeyFieldName}: storedKey);',
+          '          candidate = candidate.copyWith($sequence: $stored);',
         );
       if (keyField != null) {
         buffer.writeln(
-          '          applyStoredKey(${controllerName(keyField)}Controller, storedKey);',
+          '          applyStoredKey(${controllerName(keyField)}Controller, $stored);',
         );
       }
       buffer.writeln('        }');

@@ -10,8 +10,6 @@ part 'prospecting_loot_template_repository.g.dart';
 @FoxyFilter.text('name')
 class ProspectingLootTemplateRepository
     with RepositoryMixin, _ProspectingLootTemplateRepositoryMixin {
-  static const primaryKeyColumns = {'Entry', 'Item'};
-
   @override
   Future<ProspectingLootTemplateKey> copyProspectingLootTemplate(
     ProspectingLootTemplateKey key,
@@ -49,11 +47,6 @@ class ProspectingLootTemplateRepository
     }
     builder = _applyRowFilter(builder, filter);
     return builder.count();
-  }
-
-  @override
-  Future<int> countProspectingLootTemplates(int entry) {
-    return laconic.table(_table).where('Entry', entry).count();
   }
 
   @override

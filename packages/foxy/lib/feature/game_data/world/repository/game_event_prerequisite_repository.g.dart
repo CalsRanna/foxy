@@ -21,7 +21,7 @@ mixin _GameEventPrerequisiteRepositoryMixin on RepositoryMixin {
     return GameEventPrerequisiteKey.fromEntity(copied);
   }
 
-  Future<int> countGameEventPrerequisites(int eventEntry) async {
+  Future<int> countGameEventPrerequisites(int eventEntry) {
     return laconic.table(_table).where('`eventEntry`', eventEntry).count();
   }
 
@@ -93,30 +93,7 @@ mixin _GameEventPrerequisiteRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = gameEventPrerequisite.copyWith(
-        prerequisiteEvent: await nextMaxPlusOne(
-          _table,
-          '`prerequisite_event`',
-          where: {'`eventEntry`': gameEventPrerequisite.eventEntry},
-        ),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(GameEventPrerequisiteKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in game_event_prerequisite',
-          );
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in game_event_prerequisite');
     }
   }
 

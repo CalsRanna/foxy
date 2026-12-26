@@ -20,7 +20,7 @@ Entity / Repository / Filter 三个 emitter 都要把常量值写回 Dart 源码
 ### `naming.dart` — 命名工具
 
 - `toSnakeCase`:`AchievementEntity` → `achievement_entity`;连续大写按缩写切分(`NPCVendorRepository` → `npc_vendor_repository`)。
-- `pluralize`:`GemProperty` → `GemProperties`(辅音 + y → ies,避免 `GemPropertys`);与手写仓库的 `getBrief*/count*` 命名对齐。
+- 列表和选择器共用 `pluralize` 生成的 `getBrief*` 和 `count*` 方法名。辅音加 `y` 结尾改为 `ies`，如 `GemProperties`。`ItemRandomProperties` 已是复数，保持原名。`ItemRandomSuffix` 的复数为 `ItemRandomSuffixes`。
 
 ### `convention.dart` — 约定推导(Convention over Configuration)
 
@@ -110,7 +110,7 @@ EntityGenerationModel
 
 ### Emitter([repository_filter_emitter.dart])→ `XxxFilter` 类
 
-final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWith` → `toJson`。字段类型由 `FoxyFilterType` 映射:`boolean→bool`、`decimal→double`、`integer→int`、`text→String`。
+final 类:字段(原序)→ 无名构造(带默认值)→ `copyWith` → `toJson`。字段类型由 `FoxyFilterType` 映射:`boolean→bool`、`decimal→double`、`integer→int`、`text→String`。
 
 ---
 
@@ -140,7 +140,7 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWi
 
 ### Emitter([repository_emitter.dart])→ `_XxxRepositoryMixin on RepositoryMixin`
 
-成员按「Sort Members」:公开方法按名(copy → count → create → destroy → getBrief → get → getXxxs → getXxxLocales → store → update → updateXxxLocales),私有方法按名(_applyFilter → _before* → _whereKey)。
+成员按「Sort Members」:公开方法按名(copy → count → create → destroy → getBrief → get → getXxxLocales → store → update → updateXxxLocales),私有方法按名(_applyFilter → _before* → _whereKey)。
 
 | 方法 | 形态 | 说明 |
 | --- | --- | --- |
@@ -153,9 +153,8 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWi
 | `getXxx(key)` | 主/子表 | `_whereKey(...).limit(1).get()` → null 或 `fromJson` |
 | `getBriefXxxs(...)` | 主表:`({page, filter})` | select 投影列 → `_applyFilter` → orderBy key → limit/offset |
 | | 子表:`(linkKey, {page})` | select 投影列 → where 关联键 → orderBy → limit/offset |
-| `getXxxs()` | 仅主表 | 按主键排序的全量列表 |
 | `get*Locales` / `update*Locales` | 仅 locale helpers | 委托 `loadDbcLocaleField` / `updateDbcLocaleField` |
-| `storeXxx(entity)` | 主/子表 | 单 int key 调用 `_validatePrimaryKey` → `_beforeStore` → `prepareWriteJson(toJson())` → insert;符合重分配规则的重复键重试一次,再次冲突抛 `DuplicateKeyException`;单 int key 返回实际写入 key,其他 key 返回 void |
+| `storeXxx(entity)` | 主/子表 | 单整数主键先调用 `_validatePrimaryKey`。所有写入都经过 `_beforeStore` → `prepareWriteJson(toJson())` → insert。单整数主键和显式声明序号的复合主键返回实际写入的键，其他情况返回 `void` |
 | `updateXxx(originalKey, entity)` | 主/子表 | 单 int key 调用 `_validatePrimaryKey` → `_beforeUpdate` → update,duplicate 翻译;**「未命中 0 行」判断在 try 之外**(否则会被 duplicate 分支重新检查)→ 抛 `RecordNotFoundException` |
 | `_applyFilter` | 仅主表 | 对每个 filter 字段:`bool/decimal/integer` 与默认值不等才生效;`text` 非空才生效;`builder.where('`col`', value)` |
 | `_beforeStore` / `_beforeUpdate` / `_beforeDestroy` | 恒生成 | 空实现覆写钩子 |
@@ -166,7 +165,7 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWi
 - **列名反引号**:`_column` 把物理列名包反引号再写 Dart 字符串(`'`rank`'`),laconic 不转义标识符,反引号统一规避 MySQL 保留字(`index`、`rank`),无需白名单;**含 `.` 的列名按段加反引号**(`` `it`.`name` ``,而不是把 `it.name` 当成单个标识符)。
 - **`_table` getter**:表名单一来源在 Entity 注解,生成 mixin 提供 `String get _table => '...';`;生成代码与手写实例方法都引用这个 getter,无需重复声明表名。
 - **单个整型主键**的新增和更新共用 `_validatePrimaryKey`，默认拒绝非正数并抛出 `InvalidPrimaryKeyException`。允许负数代表所有等级的 `spell_proc` 覆盖该方法，仅拒绝 0。更新仍由原主键定位。
-- **重复键重分配**默认只重试一次。显式 `autoIncrementKey` 指定重分配字段，未指定时仅在恰好有一个非关联的整型主键字段时重试。作用域由 `linkKey` 与 `autoIncrementScope` 合并。复合主键的 `store` 返回 `void`。掉落表的物品 ID 或引用行标识、禁用规则目标、翻译所属记录和生物法术槽位用 `retryOnDuplicate: false` 保留原值，插入冲突直接抛出 `DuplicateKeyException`。
+- **重复键重分配**最多重试一次。仅独立整数主键默认允许重分配。复合主键必须显式声明 `autoIncrementKey` 才会重试，物品、法术、任务对象和固定槽位等由用户选定的键冲突时保留原值并抛出 `DuplicateKeyException`。有序号的复合键和单整数主键的 `store` 返回实际写入的完整键。父键加一个序号的子表沿用 `create*` 的分配规则，其他序号按 `linkKey` 与 `autoIncrementScope` 限定范围。
 - **子表 `copy` 关联键**:`copyXxx` 时 `create(linkKey)` 用 `source.linkKey`,保证复制仍落在同一关联键下。
 
 ---
@@ -208,9 +207,9 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 
 - `dispose()` → `disposeControllers()`;
 - `initSignals({key})`:无 key → `createXxx()` 预建空白行 + `_applyCandidate`;有 key → `getXxx(key)`,null 抛 `RecordNotFoundException`;错误写 `errorMessage` + `LoggerUtil.e` + rethrow;finally `loading=false`;
-- `persist()`:`submitting` 防重入(`BusyException`)→ `_collectCandidate` → 按 `persistedKey` 区分 store/update → 写回 `persistedKey`(新建单 int key 使用 store 返回值;更新使用 candidate key,复合用 `XxxKey.fromEntity`)→ 更新 `entity` → `_logActivity(action, candidate)` → 错误 `FoxyExceptions.message` + rethrow;
+- `persist()`:`submitting` 防重入(`BusyException`)→ `_collectCandidate` → 按 `persistedKey` 区分 store/update → 写回 `persistedKey`(新建时优先使用 store 返回的实际键，其他情况使用 candidate 的键)→ 更新 `entity` → `_logActivity(action, candidate)` → 错误 `FoxyExceptions.message` + rethrow;
 - `_afterApplyCandidate(entity)` 空钩子;`_applyCandidate(entity)` 逐 controller `init`(bool 转 1/0)+ 末尾调 `_afterApplyCandidate`;`_collectCandidate()` 逐 controller `collect`(bool `== 1` 还原);`String?` 的 `NULL` 显示为空白，保存时保留原有空串，清空非空文本则写入 `NULL`;
-- 单整数主键在重试后可能变化。表单通过 `applyStoredKey` 更新已保存的主键快照。用户在请求期间修改过主键时，保留当前输入。表单销毁后不再更新控件。
+- 单整数主键和复合主键中的序号在重试后可能变化。表单通过 `applyStoredKey` 更新已保存的主键快照。用户在请求期间修改过主键时，保留当前输入。表单销毁后不再更新控件。
 - `_logActivity(action, entity)` 默认通过 EventBus 发布 `EntityWrittenEvent`,由 `ActivityLogListener` 持久化;可手写覆写。
 
 ---
@@ -330,11 +329,11 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 | 源文件 | 生成产物 |
 | --- | --- |
 | `feature/game_data/item/entity/currency_type_entity.dart` | `BriefCurrencyTypeEntity` + `_CurrencyTypeEntityMixin`(copyWith/toJson/fromJson/==/hashCode/toString) |
-| `feature/game_data/item/repository/currency_type_repository.dart` | `CurrencyTypeFilter`(公开)+ `_CurrencyTypeRepositoryMixin`(copy/count/create/destroy/get/getBrief/getXxxs/store/update/_applyFilter/_whereKey/_before*) |
+| `feature/game_data/item/repository/currency_type_repository.dart` | `CurrencyTypeFilter`(公开)+ `_CurrencyTypeRepositoryMixin`(copy/count/create/destroy/get/getBrief/store/update/_applyFilter/_whereKey/_before*) |
 | `feature/game_data/item/view_model/currency_type_list_view_model.dart` | `_CurrencyTypeListViewModelMixin`(copy/destroy/initSignals/paginate/reset/search/_collectFilter/_refresh) |
 | `feature/game_data/item/view_model/currency_type_detail_view_model.dart` | `_CurrencyTypeDetailViewModelMixin`(controller 样板 + initSignals/persist/dispose/_logActivity/_applyCandidate/_collectCandidate) |
 | `feature/agent/semantics/agent_field_semantics.dart` | `agent_field_semantics.g.dart`（全量表字段语义注册表，含枚举、位标志、引用与条件分支） |
 | `app/catalog/foxy_feature_catalog.dart` | `foxy_feature_catalog.g.dart`（`RouterMenu` 到主表、筛选框、详情子 Tab 与 locale 表的静态目录） |
 | `app/router/route_resolver.dart` | `route_resolver.routes.g.dart`（`RouteRegistry`：物理表/主键/路由名到 `PageRouteInfo` 与 `RouterMenu` 的静态注册表） |
 
-> `getXxxs`（全量列表）只为开启 `listQuery` 的仓库生成。`get*Locales`/`update*Locales` 只在仓库混入 `DbcLocaleRepositoryMixin` 时生成。
+> 全量读取按需写在仓库中，如 `QuestFactionRewardRepository.getQuestFactionRewards`。`get*Locales`/`update*Locales` 只在仓库混入 `DbcLocaleRepositoryMixin` 时生成。

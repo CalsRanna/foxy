@@ -16,11 +16,10 @@ mixin _SkillLineAbilityRepositoryMixin on RepositoryMixin {
     }
     final blank = await createSkillLineAbility(source.skillLine);
     final copied = source.copyWith(id: blank.id, skillLine: blank.skillLine);
-    await storeSkillLineAbility(copied);
-    return SkillLineAbilityKey.fromEntity(copied);
+    return storeSkillLineAbility(copied);
   }
 
-  Future<int> countSkillLineAbilities(int skillLine) async {
+  Future<int> countSkillLineAbilities(int skillLine) {
     return laconic.table(_table).where('`SkillLine`', skillLine).count();
   }
 
@@ -78,7 +77,7 @@ mixin _SkillLineAbilityRepositoryMixin on RepositoryMixin {
         .toList();
   }
 
-  Future<void> storeSkillLineAbility(
+  Future<SkillLineAbilityKey> storeSkillLineAbility(
     SkillLineAbilityEntity skillLineAbility,
   ) async {
     await _beforeStore(skillLineAbility);
@@ -92,12 +91,9 @@ mixin _SkillLineAbilityRepositoryMixin on RepositoryMixin {
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
       final retried = skillLineAbility.copyWith(
-        id: await nextMaxPlusOne(
-          _table,
-          '`ID`',
-          where: {'`SkillLine`': skillLineAbility.skillLine},
-        ),
+        id: await _nextSequence(skillLineAbility),
       );
+      await _beforeStore(retried);
       try {
         await trackActivityWrite(
           _table,
@@ -106,7 +102,7 @@ mixin _SkillLineAbilityRepositoryMixin on RepositoryMixin {
             prepareWriteJson(retried.toJson()),
           ]),
         );
-        return;
+        return SkillLineAbilityKey.fromEntity(retried);
       } catch (retryError) {
         if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
           throw DuplicateKeyException(
@@ -116,6 +112,7 @@ mixin _SkillLineAbilityRepositoryMixin on RepositoryMixin {
         rethrow;
       }
     }
+    return SkillLineAbilityKey.fromEntity(skillLineAbility);
   }
 
   Future<void> updateSkillLineAbility(
@@ -157,6 +154,10 @@ mixin _SkillLineAbilityRepositoryMixin on RepositoryMixin {
     SkillLineAbilityKey originalKey,
     SkillLineAbilityEntity skillLineAbility,
   ) async {}
+
+  Future<int> _nextSequence(SkillLineAbilityEntity row) async {
+    return (await createSkillLineAbility(row.skillLine)).id;
+  }
 
   Map<String, Object?> activityKey(SkillLineAbilityKey key) => {
     'ID': key.id,

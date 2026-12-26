@@ -50,11 +50,6 @@ class CreatureTemplateRepository
   }
 
   @override
-  Future<CreatureTemplateEntity> createCreatureTemplate() async {
-    return CreatureTemplateEntity(entry: await nextMaxPlusOne(_table, 'entry'));
-  }
-
-  @override
   Future<List<BriefCreatureTemplateEntity>> getBriefCreatureTemplates({
     int page = 1,
     CreatureTemplateFilter? filter,
@@ -85,14 +80,6 @@ class CreatureTemplateRepository
     var results = await builder.get();
     return results
         .map((e) => BriefCreatureTemplateEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  @override
-  Future<List<CreatureTemplateEntity>> getCreatureTemplates() async {
-    var results = await laconic.table(_table).get();
-    return results
-        .map((e) => CreatureTemplateEntity.fromJson(e.toMap()))
         .toList();
   }
 

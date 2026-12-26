@@ -8,13 +8,6 @@ final class PlayerCreateInfoFilter {
 
   const PlayerCreateInfoFilter({this.race = 0, this.class_ = 0});
 
-  factory PlayerCreateInfoFilter.fromJson(Map<String, dynamic> json) {
-    return PlayerCreateInfoFilter(
-      race: (json['race'] as num?)?.toInt() ?? 0,
-      class_: (json['class_'] as num?)?.toInt() ?? 0,
-    );
-  }
-
   PlayerCreateInfoFilter copyWith({int? race, int? class_}) {
     return PlayerCreateInfoFilter(
       race: race ?? this.race,
@@ -95,14 +88,6 @@ mixin _PlayerCreateInfoRepositoryMixin on RepositoryMixin {
     final results = await builder.get();
     return results
         .map((e) => BriefPlayerCreateInfoEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<PlayerCreateInfoEntity>> getPlayerCreateInfos() async {
-    var builder = laconic.table(_table).orderBy('`race`').orderBy('`class`');
-    final results = await builder.get();
-    return results
-        .map((e) => PlayerCreateInfoEntity.fromJson(e.toMap()))
         .toList();
   }
 

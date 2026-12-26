@@ -61,6 +61,7 @@ final class FormGenerationModel {
   /// Dart name of the single key field (null for composite keys); persist
   /// uses it to write back persistedKey.
   final String? singleKeyFieldName;
+  final String? autoIncrementKey;
 
   /// Physical table name from `@FoxyFullEntity(table:)`.
   final String table;
@@ -79,6 +80,7 @@ final class FormGenerationModel {
     required this.repositoryClassName,
     required this.keyType,
     required this.singleKeyFieldName,
+    this.autoIncrementKey,
     required this.table,
     this.emitLogActivity = true,
   });

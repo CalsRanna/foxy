@@ -8,13 +8,6 @@ final class DbcFactionFilter {
 
   const DbcFactionFilter({this.id = 0, this.name = ''});
 
-  factory DbcFactionFilter.fromJson(Map<String, dynamic> json) {
-    return DbcFactionFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   DbcFactionFilter copyWith({int? id, String? name}) {
     return DbcFactionFilter(id: id ?? this.id, name: name ?? this.name);
   }
@@ -80,12 +73,6 @@ mixin _DbcFactionRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     return results
         .map((e) => BriefDbcFactionEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<DbcFactionEntity>> getDbcFactions() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => DbcFactionEntity.fromJson(e.toMap())).toList();
   }
 
   Future<List<DbcLocaleFieldValue>> getDbcFactionLocales(

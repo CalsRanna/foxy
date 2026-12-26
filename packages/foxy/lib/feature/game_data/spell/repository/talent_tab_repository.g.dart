@@ -8,13 +8,6 @@ final class TalentTabFilter {
 
   const TalentTabFilter({this.id = 0, this.name = ''});
 
-  factory TalentTabFilter.fromJson(Map<String, dynamic> json) {
-    return TalentTabFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   TalentTabFilter copyWith({int? id, String? name}) {
     return TalentTabFilter(id: id ?? this.id, name: name ?? this.name);
   }

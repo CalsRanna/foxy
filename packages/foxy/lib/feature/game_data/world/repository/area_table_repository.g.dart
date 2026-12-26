@@ -8,13 +8,6 @@ final class AreaTableFilter {
 
   const AreaTableFilter({this.id = 0, this.name = ''});
 
-  factory AreaTableFilter.fromJson(Map<String, dynamic> json) {
-    return AreaTableFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   AreaTableFilter copyWith({int? id, String? name}) {
     return AreaTableFilter(id: id ?? this.id, name: name ?? this.name);
   }
@@ -83,12 +76,6 @@ mixin _AreaTableRepositoryMixin on RepositoryMixin, DbcLocaleRepositoryMixin {
     return results
         .map((e) => BriefAreaTableEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<AreaTableEntity>> getAreaTables() async {
-    var builder = laconic.table(_table).orderBy('`ID`');
-    final results = await builder.get();
-    return results.map((e) => AreaTableEntity.fromJson(e.toMap())).toList();
   }
 
   Future<List<DbcLocaleFieldValue>> getAreaTableLocales(

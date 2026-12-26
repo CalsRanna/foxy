@@ -8,13 +8,6 @@ final class GameObjectArtKitFilter {
 
   const GameObjectArtKitFilter({this.id = 0, this.path = ''});
 
-  factory GameObjectArtKitFilter.fromJson(Map<String, dynamic> json) {
-    return GameObjectArtKitFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      path: json['path']?.toString() ?? '',
-    );
-  }
-
   GameObjectArtKitFilter copyWith({int? id, String? path}) {
     return GameObjectArtKitFilter(id: id ?? this.id, path: path ?? this.path);
   }

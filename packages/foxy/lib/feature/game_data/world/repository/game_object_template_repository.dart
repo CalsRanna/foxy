@@ -52,13 +52,6 @@ class GameObjectTemplateRepository
   }
 
   @override
-  Future<GameObjectTemplateEntity> createGameObjectTemplate() async {
-    return GameObjectTemplateEntity(
-      entry: await nextMaxPlusOne(_table, 'entry'),
-    );
-  }
-
-  @override
   Future<List<BriefGameObjectTemplateEntity>> getBriefGameObjectTemplates({
     int page = 1,
     GameObjectTemplateFilter? filter,
@@ -84,14 +77,6 @@ class GameObjectTemplateRepository
     final results = await builder.get();
     return results
         .map((e) => BriefGameObjectTemplateEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  @override
-  Future<List<GameObjectTemplateEntity>> getGameObjectTemplates() async {
-    final results = await laconic.table(_table).orderBy('entry').get();
-    return results
-        .map((e) => GameObjectTemplateEntity.fromJson(e.toMap()))
         .toList();
   }
 

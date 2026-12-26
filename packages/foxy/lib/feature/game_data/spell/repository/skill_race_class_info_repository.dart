@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'skill_race_class_info_repository.g.dart';
 
-@FoxyRepository(linkKey: ['skillId'])
+@FoxyRepository(linkKey: ['skillId'], autoIncrementKey: 'id')
 class SkillRaceClassInfoRepository
     with RepositoryMixin, _SkillRaceClassInfoRepositoryMixin {
   Future<int> countAllSkillRaceClassInfos() async {

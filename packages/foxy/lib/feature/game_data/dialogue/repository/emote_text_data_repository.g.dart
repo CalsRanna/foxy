@@ -8,13 +8,6 @@ final class EmoteTextDataFilter {
 
   const EmoteTextDataFilter({this.id = 0, this.text = ''});
 
-  factory EmoteTextDataFilter.fromJson(Map<String, dynamic> json) {
-    return EmoteTextDataFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      text: json['text']?.toString() ?? '',
-    );
-  }
-
   EmoteTextDataFilter copyWith({int? id, String? text}) {
     return EmoteTextDataFilter(id: id ?? this.id, text: text ?? this.text);
   }

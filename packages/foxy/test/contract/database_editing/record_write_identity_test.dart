@@ -120,6 +120,27 @@ void main() {
     expect(vm.persistedKey.value, 21);
   });
 
+  test('Copy validates the next-page chain once before inserting', () async {
+    driver.pages[2] = const PageTextEntity(id: 2, nextPageId: 3);
+    driver.pages[3] = const PageTextEntity(id: 3);
+    final pages = _Pages(db);
+    expect(await pages.copyPageText(2), 8);
+    expect(driver.pageReads, [2, 3]);
+    expect(driver.inserts, hasLength(1));
+
+    driver.pages[3] = const PageTextEntity(id: 3, nextPageId: 3);
+    await expectLater(
+      pages.copyPageText(2),
+      throwsA(isA<ValidationException>()),
+    );
+    driver.pages.remove(3);
+    await expectLater(
+      pages.copyPageText(2),
+      throwsA(isA<RecordNotFoundException>()),
+    );
+    expect(driver.inserts, hasLength(1));
+  });
+
   test('Clearing a page ID cannot update the original row to zero', () async {
     GetIt.instance.registerSingleton<PageTextRepository>(_Pages(db));
     final vm = PageTextDetailViewModel();
@@ -185,6 +206,8 @@ void main() {
 
 class _Driver extends RecordingDriver {
   final inserts = <List<Object?>>[];
+  final pages = {10: const PageTextEntity(id: 10)};
+  final pageReads = <int>[];
   final updates = <List<Object?>>[];
   bool failNextInsert = false;
 
@@ -207,8 +230,13 @@ class _Driver extends RecordingDriver {
         LaconicResult.fromMap({'max_id': 7}),
       ];
     }
-    if (sql.contains('page_text') && params.first == 10) {
-      return [LaconicResult.fromMap(const PageTextEntity(id: 10).toJson())];
+    if (sql.contains('page_text') &&
+        !sql.contains('page_text_locale') &&
+        params.isNotEmpty) {
+      final id = params.first as int;
+      pageReads.add(id);
+      final page = pages[id];
+      if (page != null) return [LaconicResult.fromMap(page.toJson())];
     }
     return [];
   }

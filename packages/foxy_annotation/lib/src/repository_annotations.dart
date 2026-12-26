@@ -60,7 +60,8 @@ final class FoxyRepository {
   final bool retryOnDuplicate;
 
   /// Sequence field to reallocate on a duplicate (entity Dart name).
-  /// By default only a single non-link integer key is eligible.
+  /// Composite keys require an explicit sequence. Only a single integer
+  /// primary key that is not a parent link can be inferred.
   final String? autoIncrementKey;
 
   /// Scope fields for the [autoIncrementKey] reallocation (entity dart

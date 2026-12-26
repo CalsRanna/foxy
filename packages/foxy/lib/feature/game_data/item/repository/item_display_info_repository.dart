@@ -31,11 +31,6 @@ class ItemDisplayInfoRepository
   }
 
   @override
-  Future<ItemDisplayInfoEntity> createItemDisplayInfo() async {
-    return ItemDisplayInfoEntity(id: await nextMaxPlusOne(_table, 'ID'));
-  }
-
-  @override
   Future<List<BriefItemDisplayInfoEntity>> getBriefItemDisplayInfos({
     int page = 1,
     ItemDisplayInfoFilter? filter,
@@ -49,14 +44,6 @@ class ItemDisplayInfoRepository
     var results = await builder.get();
     return results
         .map((e) => BriefItemDisplayInfoEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  @override
-  Future<List<ItemDisplayInfoEntity>> getItemDisplayInfos() async {
-    var results = await laconic.table(_table).get();
-    return results
-        .map((e) => ItemDisplayInfoEntity.fromJson(e.toMap()))
         .toList();
   }
 

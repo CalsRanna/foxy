@@ -8,13 +8,6 @@ final class SpellRangeFilter {
 
   const SpellRangeFilter({this.id = 0, this.name = ''});
 
-  factory SpellRangeFilter.fromJson(Map<String, dynamic> json) {
-    return SpellRangeFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   SpellRangeFilter copyWith({int? id, String? name}) {
     return SpellRangeFilter(id: id ?? this.id, name: name ?? this.name);
   }

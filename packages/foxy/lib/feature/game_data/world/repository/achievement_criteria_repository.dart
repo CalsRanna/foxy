@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'achievement_criteria_repository.g.dart';
 
-@FoxyRepository(linkKey: ['achievementId'])
+@FoxyRepository(linkKey: ['achievementId'], autoIncrementKey: 'id')
 class AchievementCriteriaRepository
     with
         RepositoryMixin,
@@ -23,8 +23,7 @@ class AchievementCriteriaRepository
       throw RecordNotFoundException('record not found');
     }
     final copied = source.copyWith(id: await _getNextId());
-    await storeAchievementCriteria(copied);
-    return AchievementCriteriaKey.fromEntity(copied);
+    return storeAchievementCriteria(copied);
   }
 
   Future<int> countAllAchievementCriteria() => laconic.table(_table).count();

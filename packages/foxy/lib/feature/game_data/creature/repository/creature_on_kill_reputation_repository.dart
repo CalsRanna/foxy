@@ -8,60 +8,9 @@ part 'creature_on_kill_reputation_repository.g.dart';
 @FoxyRepository(linkKey: ['creatureID'])
 class CreatureOnKillReputationRepository
     with RepositoryMixin, _CreatureOnKillReputationRepositoryMixin {
-  static const primaryKeyColumns = {'creature_id'};
-
-  Future<int> copyCreatureOnKillReputation(int sourceKey) async {
-    final source = await getCreatureOnKillReputation(sourceKey);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final candidate = source.copyWith(
-      creatureID: await nextMaxPlusOne(_table, 'creature_id'),
-    );
-    return storeCreatureOnKillReputation(candidate);
-  }
-
-  Future<int> countCreatureOnKillReputations() {
-    return laconic.table(_table).count();
-  }
-
-  Future<CreatureOnKillReputationEntity> createCreatureOnKillReputation([
-    int creatureID = 0,
-  ]) async {
+  Future<CreatureOnKillReputationEntity> createCreatureOnKillReputation(
+    int creatureID,
+  ) async {
     return CreatureOnKillReputationEntity(creatureID: creatureID);
-  }
-
-  Future<List<BriefCreatureOnKillReputationEntity>>
-  getBriefCreatureOnKillReputations({int page = 1}) async {
-    final results = await laconic
-        .table(_table)
-        .select([
-          'creature_id',
-          'RewOnKillRepFaction1',
-          'RewOnKillRepFaction2',
-          'RewOnKillRepValue1',
-          'RewOnKillRepValue2',
-          'TeamDependent',
-        ])
-        .orderBy('creature_id')
-        .limit(kPageSize)
-        .offset((page - 1) * kPageSize)
-        .get();
-    return results
-        .map(
-          (result) =>
-              BriefCreatureOnKillReputationEntity.fromJson(result.toMap()),
-        )
-        .toList();
-  }
-
-  Future<List<CreatureOnKillReputationEntity>>
-  getCreatureOnKillReputations() async {
-    final results = await laconic.table(_table).get();
-    return results
-        .map(
-          (result) => CreatureOnKillReputationEntity.fromJson(result.toMap()),
-        )
-        .toList();
   }
 }

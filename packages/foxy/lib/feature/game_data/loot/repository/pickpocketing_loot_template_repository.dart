@@ -10,8 +10,6 @@ part 'pickpocketing_loot_template_repository.g.dart';
 @FoxyFilter.text('name')
 class PickpocketingLootTemplateRepository
     with RepositoryMixin, _PickpocketingLootTemplateRepositoryMixin {
-  static const primaryKeyColumns = {'Entry', 'Item'};
-
   @override
   Future<PickpocketingLootTemplateKey> copyPickpocketingLootTemplate(
     PickpocketingLootTemplateKey key,
@@ -49,11 +47,6 @@ class PickpocketingLootTemplateRepository
     }
     builder = _applyRowFilter(builder, filter);
     return builder.count();
-  }
-
-  @override
-  Future<int> countPickpocketingLootTemplates(int entry) {
-    return laconic.table(_table).where('Entry', entry).count();
   }
 
   @override

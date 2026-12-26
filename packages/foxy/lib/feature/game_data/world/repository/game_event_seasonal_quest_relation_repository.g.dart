@@ -23,7 +23,7 @@ mixin _GameEventSeasonalQuestRelationRepositoryMixin on RepositoryMixin {
     return GameEventSeasonalQuestRelationKey.fromEntity(copied);
   }
 
-  Future<int> countGameEventSeasonalQuestRelations(int eventEntry) async {
+  Future<int> countGameEventSeasonalQuestRelations(int eventEntry) {
     return laconic.table(_table).where('`eventEntry`', eventEntry).count();
   }
 
@@ -99,32 +99,9 @@ mixin _GameEventSeasonalQuestRelationRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = gameEventSeasonalQuestRelation.copyWith(
-        questId: await nextMaxPlusOne(
-          _table,
-          '`questId`',
-          where: {'`eventEntry`': gameEventSeasonalQuestRelation.eventEntry},
-        ),
+      throw DuplicateKeyException(
+        'duplicate key in game_event_seasonal_questrelation',
       );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(
-            GameEventSeasonalQuestRelationKey.fromEntity(retried),
-          ),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in game_event_seasonal_questrelation',
-          );
-        }
-        rethrow;
-      }
     }
   }
 

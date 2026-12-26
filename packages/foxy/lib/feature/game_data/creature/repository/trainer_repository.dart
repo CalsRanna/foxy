@@ -49,11 +49,6 @@ class TrainerRepository with RepositoryMixin, _TrainerRepositoryMixin {
   }
 
   @override
-  Future<TrainerEntity> createTrainer() async {
-    return TrainerEntity(id: await nextMaxPlusOne(_table, 'Id'));
-  }
-
-  @override
   Future<List<BriefTrainerEntity>> getBriefTrainers({
     int page = 1,
     TrainerFilter? filter,

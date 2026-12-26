@@ -22,7 +22,7 @@ mixin _GameEventNpcVendorRepositoryMixin on RepositoryMixin {
     return GameEventNpcVendorKey.fromEntity(copied);
   }
 
-  Future<int> countGameEventNpcVendors(int eventEntry) async {
+  Future<int> countGameEventNpcVendors(int eventEntry) {
     return laconic.table(_table).where('`eventEntry`', eventEntry).count();
   }
 

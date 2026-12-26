@@ -7,10 +7,6 @@ final class SkillTiersFilter {
 
   const SkillTiersFilter({this.id = 0});
 
-  factory SkillTiersFilter.fromJson(Map<String, dynamic> json) {
-    return SkillTiersFilter(id: (json['id'] as num?)?.toInt() ?? 0);
-  }
-
   SkillTiersFilter copyWith({int? id}) {
     return SkillTiersFilter(id: id ?? this.id);
   }

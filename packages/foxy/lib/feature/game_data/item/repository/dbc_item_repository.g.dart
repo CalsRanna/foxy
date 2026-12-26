@@ -13,14 +13,6 @@ final class DbcItemFilter {
     this.handEquippableOnly = false,
   });
 
-  factory DbcItemFilter.fromJson(Map<String, dynamic> json) {
-    return DbcItemFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-      handEquippableOnly: json['handEquippableOnly'] as bool? ?? false,
-    );
-  }
-
   DbcItemFilter copyWith({int? id, String? name, bool? handEquippableOnly}) {
     return DbcItemFilter(
       id: id ?? this.id,

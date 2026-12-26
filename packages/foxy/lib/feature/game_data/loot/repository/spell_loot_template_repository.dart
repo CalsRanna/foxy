@@ -8,8 +8,6 @@ part 'spell_loot_template_repository.g.dart';
 @FoxyRepository(linkKey: ['entry'], retryOnDuplicate: false)
 class SpellLootTemplateRepository
     with RepositoryMixin, _SpellLootTemplateRepositoryMixin {
-  static const primaryKeyColumns = {'Entry', 'Item'};
-
   @override
   Future<SpellLootTemplateKey> copySpellLootTemplate(
     SpellLootTemplateKey key,
@@ -17,11 +15,6 @@ class SpellLootTemplateRepository
     throw CopyNotSupportedException(
       'spell loot records cannot be auto-copied; add a new record and select a valid item or reference template',
     );
-  }
-
-  @override
-  Future<int> countSpellLootTemplates(int entry) {
-    return laconic.table(_table).where('Entry', entry).count();
   }
 
   @override

@@ -223,6 +223,7 @@ final class FormReader {
     String repositoryClassName = '';
     String keyType = '';
     String? singleKeyFieldName;
+    DartObject? repository;
     final repositoryReader = annotation.peek('repository');
     final skeletonDisabled = annotation.peek('skeleton')?.boolValue == false;
     if (repositoryReader != null && !repositoryReader.isNull) {
@@ -251,7 +252,7 @@ final class FormReader {
           'Pass a concrete Repository type.',
         );
       }
-      final repository = _repositoryChecker.firstAnnotationOfExact(
+      repository = _repositoryChecker.firstAnnotationOfExact(
         repositoryType.element,
       );
       if (repository != null &&
@@ -286,6 +287,13 @@ final class FormReader {
             );
         if (present) {
           repositoryClassName = derived;
+          final library = await buildStep.resolver.libraryFor(assetId);
+          final repo = library.classes
+              .where((c) => c.name == derived)
+              .firstOrNull;
+          if (repo != null) {
+            repository = _repositoryChecker.firstAnnotationOfExact(repo);
+          }
         }
       }
     }
@@ -304,6 +312,9 @@ final class FormReader {
       repositoryClassName: repositoryClassName,
       keyType: keyType,
       singleKeyFieldName: singleKeyFieldName,
+      autoIncrementKey: repository
+          ?.getField('autoIncrementKey')
+          ?.toStringValue(),
       table: table,
     );
   }

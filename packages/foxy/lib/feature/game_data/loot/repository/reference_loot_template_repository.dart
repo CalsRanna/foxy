@@ -10,8 +10,6 @@ part 'reference_loot_template_repository.g.dart';
 @FoxyFilter.text('name', column: 'it.name')
 class ReferenceLootTemplateRepository
     with RepositoryMixin, _ReferenceLootTemplateRepositoryMixin {
-  static const primaryKeyColumns = {'Entry', 'Item'};
-
   @override
   Future<ReferenceLootTemplateKey> copyReferenceLootTemplate(
     ReferenceLootTemplateKey key,

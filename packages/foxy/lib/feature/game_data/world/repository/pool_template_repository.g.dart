@@ -8,13 +8,6 @@ final class PoolTemplateFilter {
 
   const PoolTemplateFilter({this.entry = 0, this.description = ''});
 
-  factory PoolTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return PoolTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      description: json['description']?.toString() ?? '',
-    );
-  }
-
   PoolTemplateFilter copyWith({int? entry, String? description}) {
     return PoolTemplateFilter(
       entry: entry ?? this.entry,
@@ -83,12 +76,6 @@ mixin _PoolTemplateRepositoryMixin on RepositoryMixin {
     return results
         .map((e) => BriefPoolTemplateEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<PoolTemplateEntity>> getPoolTemplates() async {
-    var builder = laconic.table(_table).orderBy('`entry`');
-    final results = await builder.get();
-    return results.map((e) => PoolTemplateEntity.fromJson(e.toMap())).toList();
   }
 
   Future<int> storePoolTemplate(PoolTemplateEntity poolTemplate) async {

@@ -8,13 +8,6 @@ final class CreatureTemplateFilter {
 
   const CreatureTemplateFilter({this.entry = 0, this.name = ''});
 
-  factory CreatureTemplateFilter.fromJson(Map<String, dynamic> json) {
-    return CreatureTemplateFilter(
-      entry: (json['entry'] as num?)?.toInt() ?? 0,
-      name: json['name']?.toString() ?? '',
-    );
-  }
-
   CreatureTemplateFilter copyWith({int? entry, String? name}) {
     return CreatureTemplateFilter(
       entry: entry ?? this.entry,
@@ -86,14 +79,6 @@ mixin _CreatureTemplateRepositoryMixin on RepositoryMixin {
     final results = await builder.get();
     return results
         .map((e) => BriefCreatureTemplateEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<CreatureTemplateEntity>> getCreatureTemplates() async {
-    var builder = laconic.table(_table).orderBy('`entry`');
-    final results = await builder.get();
-    return results
-        .map((e) => CreatureTemplateEntity.fromJson(e.toMap()))
         .toList();
   }
 

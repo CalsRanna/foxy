@@ -86,14 +86,18 @@ mixin _WaypointDataPointDetailViewModelMixin on FieldControllerMixin {
     submitting.value = true;
     errorMessage.value = null;
     try {
-      final candidate = _collectCandidate();
+      var candidate = _collectCandidate();
       final originalKey = persistedKey.value;
       final action = originalKey == null
           ? ActivityActionType.create
           : ActivityActionType.update;
       if (originalKey == null) {
-        final _ = await _repository.storeWaypointDataPoint(candidate);
-        persistedKey.value = WaypointDataPointKey.fromEntity(candidate);
+        final storedKey = await _repository.storeWaypointDataPoint(candidate);
+        persistedKey.value = storedKey;
+        if (storedKey.point != candidate.point) {
+          candidate = candidate.copyWith(point: storedKey.point);
+          applyStoredKey(pointController, storedKey.point);
+        }
       } else {
         await _repository.updateWaypointDataPoint(originalKey, candidate);
         persistedKey.value = WaypointDataPointKey.fromEntity(candidate);

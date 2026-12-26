@@ -90,14 +90,18 @@ mixin _CreatureTextDetailViewModelMixin on FieldControllerMixin {
     submitting.value = true;
     errorMessage.value = null;
     try {
-      final candidate = _collectCandidate();
+      var candidate = _collectCandidate();
       final originalKey = persistedKey.value;
       final action = originalKey == null
           ? ActivityActionType.create
           : ActivityActionType.update;
       if (originalKey == null) {
-        final _ = await _repository.storeCreatureText(candidate);
-        persistedKey.value = CreatureTextKey.fromEntity(candidate);
+        final storedKey = await _repository.storeCreatureText(candidate);
+        persistedKey.value = storedKey;
+        if (storedKey.id != candidate.id) {
+          candidate = candidate.copyWith(id: storedKey.id);
+          applyStoredKey(idController, storedKey.id);
+        }
       } else {
         await _repository.updateCreatureText(originalKey, candidate);
         persistedKey.value = CreatureTextKey.fromEntity(candidate);

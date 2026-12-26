@@ -7,10 +7,6 @@ final class LockFilter {
 
   const LockFilter({this.id = 0});
 
-  factory LockFilter.fromJson(Map<String, dynamic> json) {
-    return LockFilter(id: (json['id'] as num?)?.toInt() ?? 0);
-  }
-
   LockFilter copyWith({int? id}) {
     return LockFilter(id: id ?? this.id);
   }

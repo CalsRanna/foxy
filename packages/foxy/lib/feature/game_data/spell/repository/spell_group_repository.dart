@@ -15,11 +15,6 @@ class SpellGroupRepository with RepositoryMixin, _SpellGroupRepositoryMixin {
   }
 
   @override
-  Future<int> countSpellGroups(int id) {
-    return laconic.table(_table).where('id', id).count();
-  }
-
-  @override
   Future<SpellGroupEntity> createSpellGroup(int id) async {
     return SpellGroupEntity(id: id);
   }

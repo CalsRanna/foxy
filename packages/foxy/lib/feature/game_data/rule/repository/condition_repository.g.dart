@@ -11,14 +11,6 @@ final class ConditionFilter {
     this.sourceEntry = -1,
   });
 
-  factory ConditionFilter.fromJson(Map<String, dynamic> json) {
-    return ConditionFilter(
-      sourceTypeOrReferenceId:
-          (json['sourceTypeOrReferenceId'] as num?)?.toInt() ?? -1,
-      sourceEntry: (json['sourceEntry'] as num?)?.toInt() ?? -1,
-    );
-  }
-
   ConditionFilter copyWith({int? sourceTypeOrReferenceId, int? sourceEntry}) {
     return ConditionFilter(
       sourceTypeOrReferenceId:
@@ -138,23 +130,6 @@ mixin _ConditionRepositoryMixin on RepositoryMixin {
     return results
         .map((e) => BriefConditionEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<ConditionEntity>> getConditions() async {
-    var builder = laconic
-        .table(_table)
-        .orderBy('`SourceTypeOrReferenceId`')
-        .orderBy('`SourceGroup`')
-        .orderBy('`SourceEntry`')
-        .orderBy('`SourceId`')
-        .orderBy('`ElseGroup`')
-        .orderBy('`ConditionTypeOrReference`')
-        .orderBy('`ConditionTarget`')
-        .orderBy('`ConditionValue1`')
-        .orderBy('`ConditionValue2`')
-        .orderBy('`ConditionValue3`');
-    final results = await builder.get();
-    return results.map((e) => ConditionEntity.fromJson(e.toMap())).toList();
   }
 
   Future<void> storeCondition(ConditionEntity condition) async {
