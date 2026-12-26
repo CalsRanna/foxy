@@ -38,7 +38,7 @@ void main() {
           },
         );
 
-        final hits = await useCase.search('19019');
+        final hits = (await useCase.searchPage('19019')).matches;
 
         expect(queries, hasLength(4));
         expect(queries.every((sql) => !sql.contains('LIKE')), isTrue);
@@ -52,6 +52,22 @@ void main() {
         expect(hits[1].displayName, '测试法术');
       },
     );
+
+    test('an unknown ID never triggers a name search in Quick Jump', () async {
+      final queries = <String>[];
+      final useCase = GlobalEntitySearchUseCase.custom(
+        loadCatalog: () async => _fullCatalog,
+        query: (sql, [params = const []]) async {
+          queries.add(sql);
+          return const [];
+        },
+      );
+
+      final page = await useCase.searchPage('999999');
+      expect(page.matches, isEmpty);
+      expect(queries, isNotEmpty);
+      expect(queries.any((sql) => sql.contains('LIKE')), isFalse);
+    });
 
     test(
       'uses locale-only filtering for non-ASCII keywords and skips missing DBC',
@@ -70,7 +86,7 @@ void main() {
           },
         );
 
-        final hits = await useCase.search('雷霆');
+        final hits = (await useCase.searchPage('雷霆')).matches;
 
         expect(executed, hasLength(3));
         expect(
@@ -121,7 +137,7 @@ void main() {
         },
       );
 
-      final hits = await useCase.search('火球术');
+      final hits = (await useCase.searchPage('火球术')).matches;
 
       expect(hits, hasLength(3));
       expect(hits[0].type, 'spell');
@@ -147,7 +163,7 @@ void main() {
         },
       );
 
-      final hits = await useCase.search('Fireball');
+      final hits = (await useCase.searchPage('Fireball')).matches;
 
       expect(executed, hasLength(4));
       final spellQuery = executed.firstWhere(
@@ -184,15 +200,15 @@ void main() {
         query: (sql, [params = const []]) async => const [],
       );
 
-      await expectLater(useCase.search('133'), throwsA(isA<StateError>()));
+      await expectLater(useCase.searchPage('133'), throwsA(isA<StateError>()));
       expect(loads, 1);
 
-      await useCase.search('133');
-      await useCase.search('134');
+      await useCase.searchPage('133');
+      await useCase.searchPage('134');
       expect(loads, 2);
 
       useCase.resetCache();
-      await useCase.search('135');
+      await useCase.searchPage('135');
       expect(loads, 3);
     });
 

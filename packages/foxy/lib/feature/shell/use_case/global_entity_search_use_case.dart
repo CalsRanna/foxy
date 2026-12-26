@@ -38,17 +38,6 @@ final class GlobalEntitySearchUseCase {
     _catalogFuture = null;
   }
 
-  /// Searches items, creatures, quests, and spells matching [rawQuery].
-  ///
-  /// Returns an empty list immediately when [shouldSearch] is `false`.
-  Future<List<GameEntityMatch>> search(
-    String rawQuery, {
-    int limitPerType = defaultLimitPerType,
-  }) async {
-    final page = await searchPage(rawQuery, limitPerType: limitPerType);
-    return page.matches;
-  }
-
   /// Searches the requested entity [types] and returns a page together with
   /// per-type truncation flags for incremental "load more" paging.
   Future<GameEntitySearchPage> searchPage(

@@ -5,7 +5,7 @@ typedef ParameterizedSqlQuery = Future<List<Map<String, Object?>>> Function(
   List<Object?> params,
 ]);
 
-/// Typed search hit returned by [SearchGameEntitiesTool.searchEntities].
+/// Typed search hit returned by [SearchGameEntitiesTool.searchEntitiesPage].
 final class GameEntityMatch {
   final String type;
   final String table;
@@ -289,29 +289,10 @@ final class SearchGameEntitiesTool extends AgentTool {
   }
 
   /// Searches the requested entity [types] concurrently and returns typed
-  /// matches for interactive UI pickers such as Quick Jump.
-  Future<List<GameEntityMatch>> searchEntities(
-    String rawQuery, {
-    List<String> types = coreTypes,
-    String locale = defaultLocale,
-    int limitPerType = 20,
-    bool fallbackToNameOnIdMiss = false,
-  }) async {
-    final page = await searchEntitiesPage(
-      rawQuery,
-      types: types,
-      locale: locale,
-      limitPerType: limitPerType,
-      fallbackToNameOnIdMiss: fallbackToNameOnIdMiss,
-    );
-    return page.matches;
-  }
-
-  /// Searches the requested entity [types] concurrently and returns typed
   /// matches together with per-type truncation flags for "load more" paging.
   ///
   /// Pure positive integers perform primary-key lookups without falling back
-  /// to full-table name scans by default. Non-ASCII name queries filter
+  /// to full-table name scans. Non-ASCII name queries filter
   /// directly on localized columns when available to avoid scanning base
   /// English columns unnecessarily.
   Future<GameEntitySearchPage> searchEntitiesPage(
@@ -320,7 +301,6 @@ final class SearchGameEntitiesTool extends AgentTool {
     String locale = defaultLocale,
     int limitPerType = 20,
     Map<String, int> offsetByType = const {},
-    bool fallbackToNameOnIdMiss = false,
   }) async {
     final needle = rawQuery.trim();
     if (needle.isEmpty) return const GameEntitySearchPage(matches: []);
@@ -347,12 +327,9 @@ final class SearchGameEntitiesTool extends AgentTool {
         for (final target in targets)
           _searchTargetById(target, parsedId, locale),
       ]);
-      final idMatches = <GameEntityMatch>[
-        for (final match in perTarget) ?match,
-      ];
-      if (idMatches.isNotEmpty || !fallbackToNameOnIdMiss) {
-        return GameEntitySearchPage(matches: idMatches);
-      }
+      return GameEntitySearchPage(
+        matches: [for (final match in perTarget) ?match],
+      );
     }
 
     final pattern = _likePattern(needle);
