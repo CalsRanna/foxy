@@ -60,36 +60,29 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '首阶法术',
-                child: FoxyEntityPicker(
-                  delegate: SpellEntityPickerDelegates.spell,
-                  controller: viewModel.firstSpellIdController,
-                  placeholder: 'first_spell_id',
-                ),
+            FoxyFormItem(
+              label: '首阶法术',
+              child: FoxyEntityPicker(
+                delegate: SpellEntityPickerDelegates.spell,
+                controller: viewModel.firstSpellIdController,
+                placeholder: 'first_spell_id',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '当前法术',
-                child: FoxyEntityPicker(
-                  delegate: SpellEntityPickerDelegates.spell,
-                  controller: viewModel.spellIdController,
-                  placeholder: 'spell_id',
-                ),
+            FoxyFormItem(
+              label: '当前法术',
+              child: FoxyEntityPicker(
+                delegate: SpellEntityPickerDelegates.spell,
+                controller: viewModel.spellIdController,
+                placeholder: 'spell_id',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '法术等阶',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.rankController,
-                  placeholder: 'rank',
-                ),
+            FoxyFormItem(
+              label: '法术等阶',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.rankController,
+                placeholder: 'rank',
               ),
             ),
           ],

@@ -77,8 +77,8 @@ class _Definitions extends RecursiveAstVisitor<void> {
 
 class _Visitor extends SimpleAstVisitor<void> {
   static const _gridMessage =
-      'Use a Row with four equal Expanded cells. Fill unused '
-      'cells with const Expanded(child: SizedBox()).';
+      'Use FoxyFormRow.detail with up to four fields. '
+      'The row handles equal widths and empty cells.';
 
   final DetailFormLayout rule;
   final _checked = <AstNode>{};
@@ -128,8 +128,22 @@ class _Visitor extends SimpleAstVisitor<void> {
     } else if (node is InstanceCreationExpression) {
       final type = node.constructorName.type.name.lexeme;
       if (type == 'FoxyFormDialog') return;
-      if (type == 'Row') {
-        _checkRow(node);
+      if (type == 'FoxyFormRow') {
+        final children = namedArgument(node, 'children');
+        if (node.constructorName.name?.name != 'detail' ||
+            (children is ListLiteral &&
+                (children.elements.isEmpty ||
+                    children.elements.length > 4 ||
+                    children.elements.any(_isManualCell)))) {
+          rule.reportAtNode(node.constructorName, arguments: [_gridMessage]);
+        }
+      } else if (type == 'Row') {
+        final children = _resolve(namedArgument(node, 'children'));
+        // Action rows do not participate in the form grid.
+        if (children is! ListLiteral ||
+            children.elements.map(_resolve).any(_isFormCell)) {
+          rule.reportAtNode(node.constructorName, arguments: [_gridMessage]);
+        }
       } else if (type == 'FoxyFormItem') {
         rule.reportAtNode(node.constructorName, arguments: [_gridMessage]);
       } else {
@@ -150,29 +164,6 @@ class _Visitor extends SimpleAstVisitor<void> {
     }
   }
 
-  void _checkRow(InstanceCreationExpression row) {
-    final children = _resolve(namedArgument(row, 'children'));
-    if (children is ListLiteral) {
-      final cells = children.elements.map(_resolve).toList();
-      // Non-form rows such as action buttons do not participate in the grid.
-      if (!cells.any(_isFormCell)) return;
-      if (cells.length == 4 && cells.every(_isEqualCell)) return;
-    }
-    rule.reportAtNode(row.constructorName, arguments: [_gridMessage]);
-  }
-
-  bool _isEqualCell(AstNode? node) {
-    if (node is! InstanceCreationExpression ||
-        node.constructorName.type.name.lexeme != 'Expanded' ||
-        namedArgument(node, 'flex') != null) {
-      return false;
-    }
-    final child = _resolve(namedArgument(node, 'child'));
-    if (child is! InstanceCreationExpression) return child is Expression;
-    return child.constructorName.type.name.lexeme == 'FoxyFormItem' ||
-        isEmptySizedBox(child);
-  }
-
   bool _isFormCell(AstNode? cell) {
     // A conditional or spread can change the column count at runtime.
     if (cell is! Expression) return true;
@@ -185,6 +176,10 @@ class _Visitor extends SimpleAstVisitor<void> {
     return child is! InstanceCreationExpression ||
         child.constructorName.type.name.lexeme == 'FoxyFormItem';
   }
+
+  bool _isManualCell(CollectionElement cell) =>
+      cell is InstanceCreationExpression &&
+      cell.constructorName.type.name.lexeme != 'FoxyFormItem';
 
   AstNode? _resolve(AstNode? node) {
     final element = switch (node) {

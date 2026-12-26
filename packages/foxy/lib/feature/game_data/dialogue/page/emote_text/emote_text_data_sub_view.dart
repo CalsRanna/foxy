@@ -41,40 +41,33 @@ class _EmoteTextDataDialogForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      spacing: FoxyTheme.spacingSm,
+    return FoxyFormRow.dialog(
       children: [
-        Expanded(
-          child: FoxyFormItem(
-            label: '编号',
-            child: FoxyNumberInput<int>(
-              placeholder: 'ID',
-              controller: viewModel.idController,
+        FoxyFormItem(
+          label: '编号',
+          child: FoxyNumberInput<int>(
+            placeholder: 'ID',
+            controller: viewModel.idController,
+          ),
+        ),
+        FoxyFormItem(
+          label: '文本内容',
+          child: SignalBuilder(
+            builder: (_) => FoxyLocalePicker(
+              entry: viewModel.persistedKey.value,
+              controller: viewModel.textLangZhCNController,
+              title: '表情文本本地化',
+              placeholder: 'Text_lang_zhCN',
+              delegate: DialogueLocalePickerDelegates.dbcEmotesTextDataText,
+              onSaved: viewModel.applyTextLocales,
             ),
           ),
         ),
-        Expanded(
-          child: FoxyFormItem(
-            label: '文本内容',
-            child: SignalBuilder(
-              builder: (_) => FoxyLocalePicker(
-                entry: viewModel.persistedKey.value,
-                controller: viewModel.textLangZhCNController,
-                title: '表情文本本地化',
-                placeholder: 'Text_lang_zhCN',
-                delegate: DialogueLocalePickerDelegates.dbcEmotesTextDataText,
-                onSaved: viewModel.applyTextLocales,
-              ),
-            ),
-          ),
-        ),
-        Expanded(
-          child: FoxyFormItem(
-            label: '语言标志',
-            child: FoxyNumberInput<int>(
-              placeholder: 'Text_lang_Flags',
-              controller: viewModel.textLangFlagsController,
-            ),
+        FoxyFormItem(
+          label: '语言标志',
+          child: FoxyNumberInput<int>(
+            placeholder: 'Text_lang_Flags',
+            controller: viewModel.textLangFlagsController,
           ),
         ),
       ],

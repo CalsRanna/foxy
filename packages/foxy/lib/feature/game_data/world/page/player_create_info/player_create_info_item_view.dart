@@ -180,67 +180,54 @@ class _PlayerCreateInfoItemViewState extends State<PlayerCreateInfoItemView>
           mainAxisSize: MainAxisSize.min,
           spacing: FoxyTheme.spacingLg,
           children: [
-            Row(
-              spacing: FoxyTheme.spacingSm,
+            FoxyFormRow.dialog(
               children: [
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '种族',
-                    child: FoxyEnumPicker<int>(
-                      title: '种族',
-                      controller: viewModel.raceController,
-                      options:
-                          PlayerCreateInfoConstants.playerCreateItemRaceOptions,
-                      placeholder: 'race',
-                    ),
+                FoxyFormItem(
+                  label: '种族',
+                  child: FoxyEnumPicker<int>(
+                    title: '种族',
+                    controller: viewModel.raceController,
+                    options:
+                        PlayerCreateInfoConstants.playerCreateItemRaceOptions,
+                    placeholder: 'race',
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '职业',
-                    child: FoxyEnumPicker<int>(
-                      title: '职业',
-                      controller: viewModel.classController,
-                      options: PlayerCreateInfoConstants
-                          .playerCreateItemClassOptions,
-                      placeholder: 'class',
-                    ),
+                FoxyFormItem(
+                  label: '职业',
+                  child: FoxyEnumPicker<int>(
+                    title: '职业',
+                    controller: viewModel.classController,
+                    options:
+                        PlayerCreateInfoConstants.playerCreateItemClassOptions,
+                    placeholder: 'class',
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '物品ID',
-                    child: FoxyEntityPicker(
-                      placeholder: 'itemid',
-                      controller: viewModel.itemIdController,
-                      delegate: ItemEntityPickerDelegates.itemTemplate,
-                    ),
+                FoxyFormItem(
+                  label: '物品ID',
+                  child: FoxyEntityPicker(
+                    placeholder: 'itemid',
+                    controller: viewModel.itemIdController,
+                    delegate: ItemEntityPickerDelegates.itemTemplate,
                   ),
                 ),
               ],
             ),
-            Row(
-              spacing: FoxyTheme.spacingSm,
+            FoxyFormRow.dialog(
               children: [
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '数量',
-                    child: FoxyNumberInput<int>(
-                      placeholder: 'amount',
-                      controller: viewModel.amountController,
-                    ),
+                FoxyFormItem(
+                  label: '数量',
+                  child: FoxyNumberInput<int>(
+                    placeholder: 'amount',
+                    controller: viewModel.amountController,
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '备注',
-                    child: FoxyStringInput(
-                      controller: viewModel.noteController,
-                      placeholder: 'Note',
-                    ),
+                FoxyFormItem(
+                  label: '备注',
+                  child: FoxyStringInput(
+                    controller: viewModel.noteController,
+                    placeholder: 'Note',
                   ),
                 ),
-                const Expanded(child: SizedBox()),
               ],
             ),
           ],

@@ -69,24 +69,15 @@ class GemPropertyView extends StatelessWidget {
             FoxyFormSection(
               title: '基本信息',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: idInput),
-                    Expanded(child: enchantIdInput),
-                    Expanded(child: maxcountInvInput),
-                    Expanded(child: maxcountItemInput),
+                    idInput,
+                    enchantIdInput,
+                    maxcountInvInput,
+                    maxcountItemInput,
                   ],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
-                  children: [
-                    Expanded(child: typeInput),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                  ],
-                ),
+                FoxyFormRow.detail(children: [typeInput]),
               ],
             ),
           ],

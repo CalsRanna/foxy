@@ -146,24 +146,24 @@ class ConditionView extends StatelessWidget {
                   title: '基本信息',
                   children: [
                     if (referenceTemplate)
-                      _row(
-                        sourceModeItem,
-                        sourceTypeOrReferenceItem,
-                        elseGroupItem,
-                        const SizedBox(),
+                      FoxyFormRow.detail(
+                        children: [
+                          sourceModeItem,
+                          sourceTypeOrReferenceItem,
+                          elseGroupItem,
+                        ],
                       )
                     else ...[
-                      _row(
-                        sourceModeItem,
-                        sourceTypeOrReferenceItem,
-                        _sourceGroupItem(sourceType),
-                        _sourceEntryItem(sourceType, sourceGroup),
+                      FoxyFormRow.detail(
+                        children: [
+                          sourceModeItem,
+                          sourceTypeOrReferenceItem,
+                          _sourceGroupItem(sourceType),
+                          _sourceEntryItem(sourceType, sourceGroup),
+                        ],
                       ),
-                      _row(
-                        _sourceIdItem(sourceType),
-                        elseGroupItem,
-                        const SizedBox(),
-                        const SizedBox(),
+                      FoxyFormRow.detail(
+                        children: [_sourceIdItem(sourceType), elseGroupItem],
                       ),
                     ],
                   ],
@@ -172,47 +172,51 @@ class ConditionView extends StatelessWidget {
                   title: '条件信息',
                   children: [
                     if (referenceTemplate || referenceCondition)
-                      _row(
-                        conditionModeItem,
-                        conditionTypeOrReferenceItem,
-                        negativeConditionItem,
-                        const SizedBox(),
+                      FoxyFormRow.detail(
+                        children: [
+                          conditionModeItem,
+                          conditionTypeOrReferenceItem,
+                          negativeConditionItem,
+                        ],
                       )
                     else
-                      _row(
-                        conditionModeItem,
-                        conditionTypeOrReferenceItem,
-                        FoxyFormItem(
-                          label: '条件目标',
-                          child: FoxyEnumPicker<int>(
-                            title: '条件目标',
-                            controller: viewModel.conditionTargetController,
-                            options: _targetOptions(
-                              sourceType,
-                              referenceTemplate: referenceTemplate,
+                      FoxyFormRow.detail(
+                        children: [
+                          conditionModeItem,
+                          conditionTypeOrReferenceItem,
+                          FoxyFormItem(
+                            label: '条件目标',
+                            child: FoxyEnumPicker<int>(
+                              title: '条件目标',
+                              controller: viewModel.conditionTargetController,
+                              options: _targetOptions(
+                                sourceType,
+                                referenceTemplate: referenceTemplate,
+                              ),
+                              placeholder: 'ConditionTarget',
                             ),
-                            placeholder: 'ConditionTarget',
                           ),
+                          negativeConditionItem,
+                        ],
+                      ),
+                    FoxyFormRow.detail(
+                      children: [
+                        _valueItem(
+                          'ConditionValue1',
+                          valueConfig.value1,
+                          viewModel.conditionValue1Controller,
                         ),
-                        negativeConditionItem,
-                      ),
-                    _row(
-                      _valueItem(
-                        'ConditionValue1',
-                        valueConfig.value1,
-                        viewModel.conditionValue1Controller,
-                      ),
-                      _valueItem(
-                        'ConditionValue2',
-                        valueConfig.value2,
-                        viewModel.conditionValue2Controller,
-                      ),
-                      _valueItem(
-                        'ConditionValue3',
-                        valueConfig.value3,
-                        viewModel.conditionValue3Controller,
-                      ),
-                      const SizedBox(),
+                        _valueItem(
+                          'ConditionValue2',
+                          valueConfig.value2,
+                          viewModel.conditionValue2Controller,
+                        ),
+                        _valueItem(
+                          'ConditionValue3',
+                          valueConfig.value3,
+                          viewModel.conditionValue3Controller,
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -220,18 +224,17 @@ class ConditionView extends StatelessWidget {
                   title: '错误与脚本',
                   children: [
                     if (referenceTemplate)
-                      _row(
-                        scriptNameItem,
-                        commentItem,
-                        const SizedBox(),
-                        const SizedBox(),
+                      FoxyFormRow.detail(
+                        children: [scriptNameItem, commentItem],
                       )
                     else
-                      _row(
-                        errorTypeItem,
-                        errorTextIdItem,
-                        scriptNameItem,
-                        commentItem,
+                      FoxyFormRow.detail(
+                        children: [
+                          errorTypeItem,
+                          errorTextIdItem,
+                          scriptNameItem,
+                          commentItem,
+                        ],
                       ),
                   ],
                 ),
@@ -266,18 +269,6 @@ class ConditionView extends StatelessWidget {
       controller: controllers.numberController,
       delegate: delegate,
       placeholder: column,
-    );
-  }
-
-  Widget _row(Widget first, Widget second, Widget third, Widget fourth) {
-    return Row(
-      spacing: FoxyTheme.spacingSm,
-      children: [
-        Expanded(child: first),
-        Expanded(child: second),
-        Expanded(child: third),
-        Expanded(child: fourth),
-      ],
     );
   }
 

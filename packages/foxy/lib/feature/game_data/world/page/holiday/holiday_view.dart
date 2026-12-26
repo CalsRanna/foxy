@@ -39,103 +39,79 @@ class HolidayView extends StatelessWidget {
     return FoxyFormSection(
       title: '基本信息',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '编号',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.idController,
-                  placeholder: 'ID',
-                ),
+            FoxyFormItem(
+              label: '编号',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.idController,
+                placeholder: 'ID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '节日名称 ID',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.holidayNameIdController,
-                  placeholder: 'HolidayNameID',
-                ),
+            FoxyFormItem(
+              label: '节日名称 ID',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.holidayNameIdController,
+                placeholder: 'HolidayNameID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '节日描述 ID',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.holidayDescriptionIdController,
-                  placeholder: 'HolidayDescriptionID',
-                ),
+            FoxyFormItem(
+              label: '节日描述 ID',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.holidayDescriptionIdController,
+                placeholder: 'HolidayDescriptionID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '日历纹理',
-                child: FoxyStringInput(
-                  controller: viewModel.textureFileNameController,
-                  placeholder: 'TextureFileName',
-                ),
+            FoxyFormItem(
+              label: '日历纹理',
+              child: FoxyStringInput(
+                controller: viewModel.textureFileNameController,
+                placeholder: 'TextureFileName',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '区域',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.regionController,
-                  placeholder: 'Region',
-                ),
+            FoxyFormItem(
+              label: '区域',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.regionController,
+                placeholder: 'Region',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '循环模式',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.loopingController,
-                  placeholder: 'Looping',
-                ),
+            FoxyFormItem(
+              label: '循环模式',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.loopingController,
+                placeholder: 'Looping',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '优先级',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.priorityController,
-                  placeholder: 'Priority',
-                ),
+            FoxyFormItem(
+              label: '优先级',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.priorityController,
+                placeholder: 'Priority',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '筛选类型',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.calendarFilterTypeController,
-                  placeholder: 'CalendarFilterType',
-                ),
+            FoxyFormItem(
+              label: '筛选类型',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.calendarFilterTypeController,
+                placeholder: 'CalendarFilterType',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '标志',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.flagsController,
-                  placeholder: 'Flags',
-                ),
+            FoxyFormItem(
+              label: '标志',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.flagsController,
+                placeholder: 'Flags',
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],
@@ -239,27 +215,16 @@ class HolidayView extends StatelessWidget {
   }
 
   Widget _intRow(List<(String, String, NumberFieldController<int>)> fields) {
-    assert(fields.length <= 4);
-
-    Widget field(int index) {
-      if (index >= fields.length) return const SizedBox();
-      final entry = fields[index];
-      return FoxyFormItem(
-        label: entry.$1,
-        child: FoxyNumberInput<int>(
-          controller: entry.$3,
-          placeholder: entry.$2,
-        ),
-      );
-    }
-
-    return Row(
-      spacing: FoxyTheme.spacingSm,
+    return FoxyFormRow.detail(
       children: [
-        Expanded(child: field(0)),
-        Expanded(child: field(1)),
-        Expanded(child: field(2)),
-        Expanded(child: field(3)),
+        for (final (label, placeholder, controller) in fields)
+          FoxyFormItem(
+            label: label,
+            child: FoxyNumberInput<int>(
+              controller: controller,
+              placeholder: placeholder,
+            ),
+          ),
       ],
     );
   }

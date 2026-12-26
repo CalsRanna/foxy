@@ -60,36 +60,29 @@ class _GameEventGameObjectQuestViewState
   }
 
   Widget _buildDialogForm() {
-    return Row(
-      spacing: FoxyTheme.spacingSm,
+    return FoxyFormRow.dialog(
       children: [
-        Expanded(
-          child: FoxyFormItem(
-            label: '事件编号',
-            child: FoxyNumberInput<int>(
-              controller: viewModel.eventEntryController,
-              placeholder: 'eventEntry',
-            ),
+        FoxyFormItem(
+          label: '事件编号',
+          child: FoxyNumberInput<int>(
+            controller: viewModel.eventEntryController,
+            placeholder: 'eventEntry',
           ),
         ),
-        Expanded(
-          child: FoxyFormItem(
-            label: '物体模板',
-            child: FoxyEntityPicker(
-              delegate: WorldEntityPickerDelegates.gameObjectTemplate,
-              controller: viewModel.idController,
-              placeholder: 'id',
-            ),
+        FoxyFormItem(
+          label: '物体模板',
+          child: FoxyEntityPicker(
+            delegate: WorldEntityPickerDelegates.gameObjectTemplate,
+            controller: viewModel.idController,
+            placeholder: 'id',
           ),
         ),
-        Expanded(
-          child: FoxyFormItem(
-            label: '任务',
-            child: FoxyEntityPicker(
-              delegate: QuestEntityPickerDelegates.questTemplate,
-              controller: viewModel.questController,
-              placeholder: 'quest',
-            ),
+        FoxyFormItem(
+          label: '任务',
+          child: FoxyEntityPicker(
+            delegate: QuestEntityPickerDelegates.questTemplate,
+            controller: viewModel.questController,
+            placeholder: 'quest',
           ),
         ),
       ],

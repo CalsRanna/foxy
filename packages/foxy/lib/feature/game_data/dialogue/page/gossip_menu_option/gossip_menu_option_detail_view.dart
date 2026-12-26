@@ -42,122 +42,97 @@ class GossipMenuOptionDetailView extends StatelessWidget {
     return FoxyFormSection(
       title: '基本信息',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '菜单 ID',
-                child: FoxyEntityPicker(
-                  delegate: DialogueEntityPickerDelegates.gossipMenu,
-                  controller: viewModel.menuIdController,
-                  placeholder: 'MenuID',
-                ),
+            FoxyFormItem(
+              label: '菜单 ID',
+              child: FoxyEntityPicker(
+                delegate: DialogueEntityPickerDelegates.gossipMenu,
+                controller: viewModel.menuIdController,
+                placeholder: 'MenuID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '选项 ID',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.optionIdController,
-                  placeholder: 'OptionID',
-                ),
+            FoxyFormItem(
+              label: '选项 ID',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.optionIdController,
+                placeholder: 'OptionID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '类型',
-                child: FoxyEnumPicker<int>(
-                  title: '类型',
-                  controller: viewModel.optionTypeController,
-                  options: GossipMenuOptionConstants.gossipOptionTypes,
-                  placeholder: 'OptionType',
-                ),
+            FoxyFormItem(
+              label: '类型',
+              child: FoxyEnumPicker<int>(
+                title: '类型',
+                controller: viewModel.optionTypeController,
+                options: GossipMenuOptionConstants.gossipOptionTypes,
+                placeholder: 'OptionType',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '图标',
-                child: FoxyEnumPicker<int>(
-                  title: '图标',
-                  controller: viewModel.optionIconController,
-                  options: GossipMenuOptionConstants.gossipOptionIcons,
-                  placeholder: 'OptionIcon',
-                ),
+            FoxyFormItem(
+              label: '图标',
+              child: FoxyEnumPicker<int>(
+                title: '图标',
+                controller: viewModel.optionIconController,
+                options: GossipMenuOptionConstants.gossipOptionIcons,
+                placeholder: 'OptionIcon',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '所需 NPC 标志',
-                child: FoxyFlagPicker(
-                  controller: viewModel.optionNpcFlagController,
-                  flags: CreatureFlags.npcFlagOptions,
-                  title: '所需 NPC 标志',
-                  placeholder: 'OptionNpcFlag',
-                ),
+            FoxyFormItem(
+              label: '所需 NPC 标志',
+              child: FoxyFlagPicker(
+                controller: viewModel.optionNpcFlagController,
+                flags: CreatureFlags.npcFlagOptions,
+                title: '所需 NPC 标志',
+                placeholder: 'OptionNpcFlag',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '目标菜单 ID',
-                child: FoxyEntityPicker(
-                  delegate: DialogueEntityPickerDelegates.gossipMenu,
-                  controller: viewModel.actionMenuIdController,
-                  placeholder: 'ActionMenuID',
-                ),
+            FoxyFormItem(
+              label: '目标菜单 ID',
+              child: FoxyEntityPicker(
+                delegate: DialogueEntityPickerDelegates.gossipMenu,
+                controller: viewModel.actionMenuIdController,
+                placeholder: 'ActionMenuID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '兴趣点',
-                child: FoxyEntityPicker(
-                  delegate: ReferenceEntityPickerDelegates.pointOfInterest,
-                  controller: viewModel.actionPoiIdController,
-                  placeholder: 'ActionPoiID',
-                ),
+            FoxyFormItem(
+              label: '兴趣点',
+              child: FoxyEntityPicker(
+                delegate: ReferenceEntityPickerDelegates.pointOfInterest,
+                controller: viewModel.actionPoiIdController,
+                placeholder: 'ActionPoiID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '需要输入文本',
-                child: FoxyEnumPicker<int>(
-                  title: '需要输入文本',
-                  controller: viewModel.boxCodedController,
-                  options: GossipMenuOptionConstants.gossipBooleanOptions,
-                  placeholder: 'BoxCoded',
-                ),
+            FoxyFormItem(
+              label: '需要输入文本',
+              child: FoxyEnumPicker<int>(
+                title: '需要输入文本',
+                controller: viewModel.boxCodedController,
+                options: GossipMenuOptionConstants.gossipBooleanOptions,
+                placeholder: 'BoxCoded',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '所需铜币',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.boxMoneyController,
-                  placeholder: 'BoxMoney',
-                ),
+            FoxyFormItem(
+              label: '所需铜币',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.boxMoneyController,
+                placeholder: 'BoxMoney',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '验证版本',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.verifiedBuildController,
-                  placeholder: 'VerifiedBuild',
-                ),
+            FoxyFormItem(
+              label: '验证版本',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.verifiedBuildController,
+                placeholder: 'VerifiedBuild',
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],
@@ -168,65 +143,56 @@ class GossipMenuOptionDetailView extends StatelessWidget {
     return FoxyFormSection(
       title: '选项与确认文本',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '选项文本',
-                child: SignalBuilder(
-                  builder: (_) {
-                    final key = viewModel.persistedKey.value;
-                    return FoxyLocalePicker(
-                      entry: key?.menuId,
-                      ownerKey: key,
-                      controller: viewModel.optionTextController,
-                      delegate: DialogueLocalePickerDelegates
-                          .gossipMenuOptionOptionText,
-                      placeholder: 'OptionText',
-                      title: '选项文本',
-                    );
-                  },
-                ),
+            FoxyFormItem(
+              label: '选项文本',
+              child: SignalBuilder(
+                builder: (_) {
+                  final key = viewModel.persistedKey.value;
+                  return FoxyLocalePicker(
+                    entry: key?.menuId,
+                    ownerKey: key,
+                    controller: viewModel.optionTextController,
+                    delegate: DialogueLocalePickerDelegates
+                        .gossipMenuOptionOptionText,
+                    placeholder: 'OptionText',
+                    title: '选项文本',
+                  );
+                },
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '选项广播文本',
-                child: FoxyEntityPicker(
-                  delegate: DialogueEntityPickerDelegates.broadcastText,
-                  controller: viewModel.optionBroadcastTextIdController,
-                  placeholder: 'OptionBroadcastTextID',
-                ),
+            FoxyFormItem(
+              label: '选项广播文本',
+              child: FoxyEntityPicker(
+                delegate: DialogueEntityPickerDelegates.broadcastText,
+                controller: viewModel.optionBroadcastTextIdController,
+                placeholder: 'OptionBroadcastTextID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '确认文本',
-                child: SignalBuilder(
-                  builder: (_) {
-                    final key = viewModel.persistedKey.value;
-                    return FoxyLocalePicker(
-                      entry: key?.menuId,
-                      ownerKey: key,
-                      controller: viewModel.boxTextController,
-                      delegate:
-                          DialogueLocalePickerDelegates.gossipMenuOptionBoxText,
-                      placeholder: 'BoxText',
-                      title: '确认文本',
-                    );
-                  },
-                ),
+            FoxyFormItem(
+              label: '确认文本',
+              child: SignalBuilder(
+                builder: (_) {
+                  final key = viewModel.persistedKey.value;
+                  return FoxyLocalePicker(
+                    entry: key?.menuId,
+                    ownerKey: key,
+                    controller: viewModel.boxTextController,
+                    delegate:
+                        DialogueLocalePickerDelegates.gossipMenuOptionBoxText,
+                    placeholder: 'BoxText',
+                    title: '确认文本',
+                  );
+                },
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '确认广播文本',
-                child: FoxyEntityPicker(
-                  delegate: DialogueEntityPickerDelegates.broadcastText,
-                  controller: viewModel.boxBroadcastTextIdController,
-                  placeholder: 'BoxBroadcastTextID',
-                ),
+            FoxyFormItem(
+              label: '确认广播文本',
+              child: FoxyEntityPicker(
+                delegate: DialogueEntityPickerDelegates.broadcastText,
+                controller: viewModel.boxBroadcastTextIdController,
+                placeholder: 'BoxBroadcastTextID',
               ),
             ),
           ],

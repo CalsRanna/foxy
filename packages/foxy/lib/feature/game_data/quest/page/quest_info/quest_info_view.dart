@@ -46,14 +46,8 @@ class QuestInfoView extends StatelessWidget {
     );
 
     final rows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: idInput),
-          Expanded(child: nameInput),
-          Expanded(child: infoNameLangFlagsInput),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(
+        children: [idInput, nameInput, infoNameLangFlagsInput],
       ),
     ];
 

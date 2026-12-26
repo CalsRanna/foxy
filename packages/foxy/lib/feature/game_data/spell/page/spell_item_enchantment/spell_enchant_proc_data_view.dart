@@ -49,66 +49,51 @@ class _SpellEnchantProcDataViewState extends State<SpellEnchantProcDataView>
                 FoxyFormSection(
                   title: '附魔触发配置',
                   children: [
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '附魔编号',
-                            child: FoxyNumberInput<int>(
-                              controller: viewModel.entryController,
-                              placeholder: 'entry',
-                            ),
+                        FoxyFormItem(
+                          label: '附魔编号',
+                          child: FoxyNumberInput<int>(
+                            controller: viewModel.entryController,
+                            placeholder: 'entry',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '自定几率(%)',
-                            child: FoxyNumberInput<int>(
-                              controller: viewModel.customChanceController,
-                              placeholder: 'customChance',
-                            ),
+                        FoxyFormItem(
+                          label: '自定几率(%)',
+                          child: FoxyNumberInput<int>(
+                            controller: viewModel.customChanceController,
+                            placeholder: 'customChance',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '每分钟触发',
-                            child: FoxyNumberInput<double>(
-                              controller: viewModel.ppmChanceController,
-                              placeholder: 'PPMChance',
-                            ),
+                        FoxyFormItem(
+                          label: '每分钟触发',
+                          child: FoxyNumberInput<double>(
+                            controller: viewModel.ppmChanceController,
+                            placeholder: 'PPMChance',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '命中结果掩码',
-                            child: FoxyFlagPicker(
-                              controller: viewModel.procExController,
-                              flags: SpellFlags.spellProcHitMaskOptions,
-                              title: '命中结果掩码',
-                              placeholder: 'procEx',
-                            ),
+                        FoxyFormItem(
+                          label: '命中结果掩码',
+                          child: FoxyFlagPicker(
+                            controller: viewModel.procExController,
+                            flags: SpellFlags.spellProcHitMaskOptions,
+                            title: '命中结果掩码',
+                            placeholder: 'procEx',
                           ),
                         ),
                       ],
                     ),
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '附魔触发属性',
-                            child: FoxyFlagPicker(
-                              controller: viewModel.attributeMaskController,
-                              flags: SpellFlags.enchantProcAttributeMaskOptions,
-                              title: '附魔触发属性',
-                              placeholder: 'attributeMask',
-                            ),
+                        FoxyFormItem(
+                          label: '附魔触发属性',
+                          child: FoxyFlagPicker(
+                            controller: viewModel.attributeMaskController,
+                            flags: SpellFlags.enchantProcAttributeMaskOptions,
+                            title: '附魔触发属性',
+                            placeholder: 'attributeMask',
                           ),
                         ),
-                        const Expanded(child: SizedBox()),
-                        const Expanded(child: SizedBox()),
-                        const Expanded(child: SizedBox()),
                       ],
                     ),
                   ],

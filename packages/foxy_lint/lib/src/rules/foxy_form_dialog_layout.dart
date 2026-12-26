@@ -12,10 +12,9 @@ import 'package:foxy_lint/src/ui_ast.dart';
 class FoxyFormDialogLayout extends AnalysisRule {
   static const LintCode code = LintCode(
     'foxy_form_dialog_layout',
-    'Use three equal Expanded cells per FoxyFormDialog row.',
+    'Use FoxyFormRow.dialog with up to three labeled fields.',
     correctionMessage:
-        'Use a labeled FoxyFormItem per cell without flex or '
-        'spanning. Fill unused cells with const Expanded(child: SizedBox()).',
+        'Pass FoxyFormItem children directly. The row handles empty cells.',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -57,25 +56,24 @@ class _Visitor extends SimpleAstVisitor<void> {
       }
       return;
     }
+    if (type == 'FoxyFormRow' && node.constructorName.name?.name == 'dialog') {
+      final cells = namedArgument(node, 'children');
+      if (cells is! ListLiteral ||
+          cells.elements.isEmpty ||
+          cells.elements.length > 3 ||
+          !cells.elements.every(_isCell)) {
+        rule.reportAtNode(node.constructorName);
+      }
+      return;
+    }
     final isField =
         type == 'FoxyFormItem' ||
         type == 'ShadInput' ||
         type == 'TextField' ||
         (type.startsWith('Foxy') &&
             (type.endsWith('Input') || type.endsWith('Picker')));
-    if (type != 'Row' && !isField) return;
+    if (type != 'Row' && type != 'FoxyFormRow' && !isField) return;
     if (!_isDialogForm(node)) return;
-
-    // Standalone fields would take the entire row. Validate rows as a
-    // whole so a malformed row produces just one diagnostic.
-    if (type == 'Row') {
-      final cells = namedArgument(node, 'children');
-      if (cells is ListLiteral &&
-          cells.elements.length == 3 &&
-          cells.elements.every(_isCell)) {
-        return;
-      }
-    }
     rule.reportAtNode(node.constructorName);
   }
 
@@ -89,21 +87,12 @@ class _Visitor extends SimpleAstVisitor<void> {
   }
 
   bool _isCell(CollectionElement cell) {
-    if (cell is! InstanceCreationExpression ||
-        cell.constructorName.type.name.lexeme != 'Expanded') {
-      return false;
-    }
-    final flex = namedArgument(cell, 'flex');
-    if (flex != null && (flex is! IntegerLiteral || flex.value != 1)) {
-      return false;
-    }
-    final child = namedArgument(cell, 'child');
-    if (child is InstanceCreationExpression) {
-      final type = child.constructorName.type.name.lexeme;
-      if (isEmptySizedBox(child)) return true;
+    if (cell is! Expression) return false;
+    if (cell is InstanceCreationExpression) {
+      final type = cell.constructorName.type.name.lexeme;
       // Loot dialogs switch the field and its label with the reference ID.
       if (type == 'ValueListenableBuilder' || type == 'SignalBuilder') {
-        final builder = namedArgument(child, 'builder');
+        final builder = namedArgument(cell, 'builder');
         if (builder is! FunctionExpression) return false;
         final body = builder.body;
         if (body is ExpressionFunctionBody) return _isField(body.expression);
@@ -114,7 +103,7 @@ class _Visitor extends SimpleAstVisitor<void> {
         return false;
       }
     }
-    return _isField(child);
+    return _isField(cell);
   }
 
   // Dialog fields also live in named builders or separate widget files.
@@ -122,7 +111,9 @@ class _Visitor extends SimpleAstVisitor<void> {
     for (var parent = node.parent; parent != null; parent = parent.parent) {
       if (parent is InstanceCreationExpression) {
         final type = parent.constructorName.type.name.lexeme;
-        if (type == 'Row' || type == 'FoxyFormItem') return false;
+        if (type == 'Row' || type == 'FoxyFormRow' || type == 'FoxyFormItem') {
+          return false;
+        }
       }
       if (parent is NamedArgument) {
         final owner = parent.parent?.parent;

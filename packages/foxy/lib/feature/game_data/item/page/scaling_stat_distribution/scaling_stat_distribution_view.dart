@@ -200,61 +200,23 @@ class ScalingStatDistributionView extends StatelessWidget {
     );
 
     final basicRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: idInput),
-          Expanded(child: maxlevelInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
+      FoxyFormRow.detail(children: [idInput, maxlevelInput]),
     ];
     final statRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: statId0Input),
-          Expanded(child: bonus0Input),
-          Expanded(child: statId1Input),
-          Expanded(child: bonus1Input),
-        ],
+      FoxyFormRow.detail(
+        children: [statId0Input, bonus0Input, statId1Input, bonus1Input],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: statId2Input),
-          Expanded(child: bonus2Input),
-          Expanded(child: statId3Input),
-          Expanded(child: bonus3Input),
-        ],
+      FoxyFormRow.detail(
+        children: [statId2Input, bonus2Input, statId3Input, bonus3Input],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: statId4Input),
-          Expanded(child: bonus4Input),
-          Expanded(child: statId5Input),
-          Expanded(child: bonus5Input),
-        ],
+      FoxyFormRow.detail(
+        children: [statId4Input, bonus4Input, statId5Input, bonus5Input],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: statId6Input),
-          Expanded(child: bonus6Input),
-          Expanded(child: statId7Input),
-          Expanded(child: bonus7Input),
-        ],
+      FoxyFormRow.detail(
+        children: [statId6Input, bonus6Input, statId7Input, bonus7Input],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: statId8Input),
-          Expanded(child: bonus8Input),
-          Expanded(child: statId9Input),
-          Expanded(child: bonus9Input),
-        ],
+      FoxyFormRow.detail(
+        children: [statId8Input, bonus8Input, statId9Input, bonus9Input],
       ),
     ];
 

@@ -19,46 +19,17 @@ class WaypointDataDialogForm extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.id),
-            Expanded(child: fields.point),
-            Expanded(child: fields.wpguid),
-          ],
+        FoxyFormRow.dialog(children: [fields.id, fields.point, fields.wpguid]),
+        FoxyFormRow.dialog(
+          children: [fields.positionX, fields.positionY, fields.positionZ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.positionX),
-            Expanded(child: fields.positionY),
-            Expanded(child: fields.positionZ),
-          ],
+        FoxyFormRow.dialog(
+          children: [fields.orientation, fields.velocity, fields.delay],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.orientation),
-            Expanded(child: fields.velocity),
-            Expanded(child: fields.delay),
-          ],
+        FoxyFormRow.dialog(
+          children: [fields.moveType, fields.smoothTransition],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.moveType),
-            Expanded(child: fields.smoothTransition),
-            const Expanded(child: SizedBox()),
-          ],
-        ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.action),
-            Expanded(child: fields.actionChance),
-            const Expanded(child: SizedBox()),
-          ],
-        ),
+        FoxyFormRow.dialog(children: [fields.action, fields.actionChance]),
       ],
     );
   }
@@ -97,24 +68,15 @@ class WaypointDataView extends StatelessWidget {
     return FoxyFormSection(
       title: '移动与触发',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(child: fields.velocity),
-            Expanded(child: fields.delay),
-            Expanded(child: fields.action),
-            Expanded(child: fields.actionChance),
+            fields.velocity,
+            fields.delay,
+            fields.action,
+            fields.actionChance,
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.wpguid),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
-          ],
-        ),
+        FoxyFormRow.detail(children: [fields.wpguid]),
       ],
     );
   }
@@ -124,13 +86,12 @@ class WaypointDataView extends StatelessWidget {
     return FoxyFormSection(
       title: '基本信息',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(child: fields.id),
-            Expanded(child: fields.point),
-            Expanded(child: fields.moveType),
-            Expanded(child: fields.smoothTransition),
+            fields.id,
+            fields.point,
+            fields.moveType,
+            fields.smoothTransition,
           ],
         ),
       ],
@@ -142,13 +103,12 @@ class WaypointDataView extends StatelessWidget {
     return FoxyFormSection(
       title: '空间坐标',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(child: fields.positionX),
-            Expanded(child: fields.positionY),
-            Expanded(child: fields.positionZ),
-            Expanded(child: fields.orientation),
+            fields.positionX,
+            fields.positionY,
+            fields.positionZ,
+            fields.orientation,
           ],
         ),
       ],

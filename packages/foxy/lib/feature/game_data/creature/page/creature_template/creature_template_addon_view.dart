@@ -35,71 +35,54 @@ class CreatureTemplateAddonView extends StatelessWidget {
               FoxyFormSection(
                 title: '基本信息',
                 children: [
-                  Row(
-                    spacing: FoxyTheme.spacingSm,
+                  FoxyFormRow.detail(
                     children: [
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '编号',
-                          child: FoxyNumberInput<int>(
-                            controller: viewModel.entryController,
-                            placeholder: 'entry',
-                          ),
+                      FoxyFormItem(
+                        label: '编号',
+                        child: FoxyNumberInput<int>(
+                          controller: viewModel.entryController,
+                          placeholder: 'entry',
                         ),
                       ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '路径ID',
-                          child: FoxyEntityPicker(
-                            delegate:
-                                CreatureEntityPickerDelegates.waypointData,
-                            controller: viewModel.pathIdController,
-                            placeholder: 'path_id',
-                          ),
+                      FoxyFormItem(
+                        label: '路径ID',
+                        child: FoxyEntityPicker(
+                          delegate: CreatureEntityPickerDelegates.waypointData,
+                          controller: viewModel.pathIdController,
+                          placeholder: 'path_id',
                         ),
                       ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '坐骑编号',
-                          child: FoxyEntityPicker(
-                            delegate: CreatureEntityPickerDelegates
-                                .creatureDisplayInfo,
-                            controller: viewModel.mountController,
-                            placeholder: 'mount',
-                          ),
+                      FoxyFormItem(
+                        label: '坐骑编号',
+                        child: FoxyEntityPicker(
+                          delegate:
+                              CreatureEntityPickerDelegates.creatureDisplayInfo,
+                          controller: viewModel.mountController,
+                          placeholder: 'mount',
                         ),
                       ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '表情',
-                          child: FoxyEntityPicker(
-                            delegate: DialogueEntityPickerDelegates.dbcEmote,
-                            controller: viewModel.emoteController,
-                            placeholder: 'emote',
-                          ),
+                      FoxyFormItem(
+                        label: '表情',
+                        child: FoxyEntityPicker(
+                          delegate: DialogueEntityPickerDelegates.dbcEmote,
+                          controller: viewModel.emoteController,
+                          placeholder: 'emote',
                         ),
                       ),
                     ],
                   ),
-                  Row(
-                    spacing: FoxyTheme.spacingSm,
+                  FoxyFormRow.detail(
                     children: [
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '可见距离类型',
-                          child: FoxyEnumPicker<int>(
-                            title: '可见距离类型',
-                            controller:
-                                viewModel.visibilityDistanceTypeController,
-                            options:
-                                CreatureEnums.visibilityDistanceTypeOptions,
-                            placeholder: 'visibilityDistanceType',
-                          ),
+                      FoxyFormItem(
+                        label: '可见距离类型',
+                        child: FoxyEnumPicker<int>(
+                          title: '可见距离类型',
+                          controller:
+                              viewModel.visibilityDistanceTypeController,
+                          options: CreatureEnums.visibilityDistanceTypeOptions,
+                          placeholder: 'visibilityDistanceType',
                         ),
                       ),
-                      const Expanded(child: SizedBox()),
-                      const Expanded(child: SizedBox()),
-                      const Expanded(child: SizedBox()),
                     ],
                   ),
                 ],
@@ -107,37 +90,29 @@ class CreatureTemplateAddonView extends StatelessWidget {
               FoxyFormSection(
                 title: '覆盖数据',
                 children: [
-                  Row(
-                    spacing: FoxyTheme.spacingSm,
+                  FoxyFormRow.detail(
                     children: [
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '姿态覆盖',
-                          child: FoxyNumberInput<int>(
-                            controller: viewModel.bytes1Controller,
-                            placeholder: 'bytes1',
-                          ),
+                      FoxyFormItem(
+                        label: '姿态覆盖',
+                        child: FoxyNumberInput<int>(
+                          controller: viewModel.bytes1Controller,
+                          placeholder: 'bytes1',
                         ),
                       ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '武器收纳覆盖',
-                          child: FoxyNumberInput<int>(
-                            controller: viewModel.bytes2Controller,
-                            placeholder: 'bytes2',
-                          ),
+                      FoxyFormItem(
+                        label: '武器收纳覆盖',
+                        child: FoxyNumberInput<int>(
+                          controller: viewModel.bytes2Controller,
+                          placeholder: 'bytes2',
                         ),
                       ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '光环列表',
-                          child: FoxyStringInput(
-                            controller: viewModel.aurasController,
-                            placeholder: 'auras',
-                          ),
+                      FoxyFormItem(
+                        label: '光环列表',
+                        child: FoxyStringInput(
+                          controller: viewModel.aurasController,
+                          placeholder: 'auras',
                         ),
                       ),
-                      const Expanded(child: SizedBox()),
                     ],
                   ),
                 ],

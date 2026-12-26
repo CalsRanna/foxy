@@ -41,71 +41,55 @@ class ItemDisplayInfoView extends StatelessWidget {
     return FoxyFormSection(
       title: '基本信息',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '编号',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.idController,
-                  placeholder: 'ID',
-                ),
+            FoxyFormItem(
+              label: '编号',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.idController,
+                placeholder: 'ID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '标志',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.flagsController,
-                  placeholder: 'Flags',
-                ),
+            FoxyFormItem(
+              label: '标志',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.flagsController,
+                placeholder: 'Flags',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '物品特效',
-                child: FoxyEntityPicker(
-                  delegate: ItemEntityPickerDelegates.itemVisuals,
-                  controller: viewModel.itemVisualController,
-                  placeholder: 'ItemVisual',
-                ),
+            FoxyFormItem(
+              label: '物品特效',
+              child: FoxyEntityPicker(
+                delegate: ItemEntityPickerDelegates.itemVisuals,
+                controller: viewModel.itemVisualController,
+                placeholder: 'ItemVisual',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '法术视觉',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.spellVisualIdController,
-                  placeholder: 'SpellVisualID',
-                ),
+            FoxyFormItem(
+              label: '法术视觉',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.spellVisualIdController,
+                placeholder: 'SpellVisualID',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '音效组',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.groupSoundIndexController,
-                  placeholder: 'GroupSoundIndex',
-                ),
+            FoxyFormItem(
+              label: '音效组',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.groupSoundIndexController,
+                placeholder: 'GroupSoundIndex',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '粒子颜色',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.particleColorIdController,
-                  placeholder: 'ParticleColorID',
-                ),
+            FoxyFormItem(
+              label: '粒子颜色',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.particleColorIdController,
+                placeholder: 'ParticleColorID',
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],
@@ -116,8 +100,7 @@ class ItemDisplayInfoView extends StatelessWidget {
     return FoxyFormSection(
       title: '几何体与头盔',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _intField(
               '几何组 0',
@@ -134,11 +117,9 @@ class ItemDisplayInfoView extends StatelessWidget {
               'GeosetGroup2',
               viewModel.geosetGroup2Controller,
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _intField(
               '头盔可见男',
@@ -150,8 +131,6 @@ class ItemDisplayInfoView extends StatelessWidget {
               'HelmetGeosetVisID1',
               viewModel.helmetGeosetVisId1Controller,
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],
@@ -162,8 +141,7 @@ class ItemDisplayInfoView extends StatelessWidget {
     return FoxyFormSection(
       title: '图标与模型',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _stringField(
               '主图标',
@@ -179,8 +157,7 @@ class ItemDisplayInfoView extends StatelessWidget {
             _stringField('右模型', 'ModelName1', viewModel.modelName1Controller),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _stringField(
               '左模型贴图',
@@ -192,8 +169,6 @@ class ItemDisplayInfoView extends StatelessWidget {
               'ModelTexture1',
               viewModel.modelTexture1Controller,
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],
@@ -204,8 +179,7 @@ class ItemDisplayInfoView extends StatelessWidget {
     return FoxyFormSection(
       title: '护甲贴图',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _stringField('上臂贴图', 'Texture0', viewModel.texture0Controller),
             _stringField('下臂贴图', 'Texture1', viewModel.texture1Controller),
@@ -213,8 +187,7 @@ class ItemDisplayInfoView extends StatelessWidget {
             _stringField('上躯干贴图', 'Texture3', viewModel.texture3Controller),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _stringField('下躯干贴图', 'Texture4', viewModel.texture4Controller),
             _stringField('上腿贴图', 'Texture5', viewModel.texture5Controller),
@@ -231,13 +204,11 @@ class ItemDisplayInfoView extends StatelessWidget {
     String placeholder,
     IntFieldController controller,
   ) {
-    return Expanded(
-      child: FoxyFormItem(
-        label: label,
-        child: FoxyNumberInput<int>(
-          controller: controller,
-          placeholder: placeholder,
-        ),
+    return FoxyFormItem(
+      label: label,
+      child: FoxyNumberInput<int>(
+        controller: controller,
+        placeholder: placeholder,
       ),
     );
   }
@@ -247,14 +218,9 @@ class ItemDisplayInfoView extends StatelessWidget {
     String placeholder,
     StringFieldController controller,
   ) {
-    return Expanded(
-      child: FoxyFormItem(
-        label: label,
-        child: FoxyStringInput(
-          controller: controller,
-          placeholder: placeholder,
-        ),
-      ),
+    return FoxyFormItem(
+      label: label,
+      child: FoxyStringInput(controller: controller, placeholder: placeholder),
     );
   }
 }

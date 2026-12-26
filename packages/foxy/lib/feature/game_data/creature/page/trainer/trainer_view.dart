@@ -70,24 +70,15 @@ class TrainerView extends StatelessWidget {
             FoxyFormSection(
               title: '基本信息',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: idInput),
-                    Expanded(child: typeInput),
-                    Expanded(child: requirementInput),
-                    Expanded(child: verifiedBuildInput),
+                    idInput,
+                    typeInput,
+                    requirementInput,
+                    verifiedBuildInput,
                   ],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
-                  children: [
-                    Expanded(child: greetingInput),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                  ],
-                ),
+                FoxyFormRow.detail(children: [greetingInput]),
               ],
             ),
           ],

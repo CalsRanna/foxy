@@ -61,14 +61,14 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `annotation_file_mismatch` | `@Foxy*` 注解类必须位于对应生成器扫描的文件后缀中 |
 | `avoid_top_level_declarations` | 应用与数据/UI 包的 `lib/` 允许顶层私有辅助函数、私有 `const` 和入口函数 `main`、`run*Worker`。其余顶层变量和函数放入所属类。工具包与 `foxy_agent` 豁免 |
 | `class_file_name_match` | 命名空间类名与所在文件名 PascalCase 保持一致 |
-| `detail_form_layout` | 独立详情表单每行固定 4 个等宽 `Expanded`，每个字段只占一列，空列用 `const Expanded(child: SizedBox())` 补齐。分节标题禁用旧称「基础信息」 |
+| `detail_form_layout` | 详情表单用 `FoxyFormRow.detail`，每行传入 1 至 4 个字段，组件固定四列等宽并补齐空列。分节标题禁用旧称「基础信息」 |
 | `detail_page_use_standard_layout` | `*_detail_page.dart` 必须使用 `FoxyDetailPageLayout`，首 Tab 为「基本信息」，复合 `recordKey` 用 `:` 分隔，禁止使用 `SingleChildScrollView` |
 | `dialog_filter_bar_use_filter_input` | `FoxyDialog.filterBar` 的 `fields` 与自定义选择器弹窗必须统一使用 `FoxyDialog.filterInput` |
 | `english_comments` | Dart 代码注释（`//`、`///`、`/* ... */`）必须英文 |
 | `english_test_descriptions` | 测试与分组描述（`test`/`testWidgets`/`testGoldens`/`group`）必须英文 |
 | `entity_scalar_only` | Entity 的实例字段按列声明，显式或推断类型均不得为 `List`、`Map` 或 `Set`。静态查找表和局部计算可用集合 |
 | `foxy_filter_type_match` | `@FoxyFilter` 的构造器必须与目标列的 Dart 类型一致（`text`→`String`、`integer`→`int`、`decimal`→`double`、`boolean`→`bool`） |
-| `foxy_form_dialog_layout` | `FoxyFormDialog` 表单行固定 3 个等宽 `Expanded`，每格用 `FoxyFormItem` 将标签和输入框同行排列，不跨列。提前换行时用 `const Expanded(child: SizedBox())` 补齐空列。独立详情页不受此限制 |
+| `foxy_form_dialog_layout` | `FoxyFormDialog` 表单用 `FoxyFormRow.dialog`，每行传入 1 至 3 个带标签的 `FoxyFormItem`，组件固定三列等宽并补齐空列。动态字段在原列中切换 |
 | `foxy_form_dialog_use_save_actions` | 含 `FoxyFormDialog` 的页面禁止手写取消弹窗与 `viewModel.persist()`，统一走 `FoxyFormDialog.saveActions` |
 | `foxy_ui_naming` | `foxy_ui` 文件名须以 `foxy_` 开头，公开类以 `Foxy` 开头、私有类以 `_Foxy` 开头 |
 | `layer_dependency_boundary` | 强制 `foxy/lib/` 三元分区（`app`/`shared`/`feature`）、域内角色方向与 `feature/game_data/*` 垂直隔离（含 `entity`/`model`/`definition`/`worker` 禁 Flutter/UI、`use_case`/`tool` 禁 `signals`、`shared` 禁 `feature`、`foxy_ui` 边界） |

@@ -202,36 +202,25 @@ class ScalingStatValueView extends StatelessWidget {
             FoxyFormSection(
               title: '基本信息',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
-                  children: [
-                    Expanded(child: idInput),
-                    Expanded(child: charlevelInput),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                  ],
-                ),
+                FoxyFormRow.detail(children: [idInput, charlevelInput]),
               ],
             ),
             FoxyFormSection(
               title: '预算值',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: shoulderBudgetInput),
-                    Expanded(child: trinketBudgetInput),
-                    Expanded(child: weaponBudget1HInput),
-                    Expanded(child: rangedBudgetInput),
+                    shoulderBudgetInput,
+                    trinketBudgetInput,
+                    weaponBudget1HInput,
+                    rangedBudgetInput,
                   ],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: primaryBudgetInput),
-                    Expanded(child: tertiaryBudgetInput),
-                    Expanded(child: spellPowerInput),
-                    const Expanded(child: SizedBox()),
+                    primaryBudgetInput,
+                    tertiaryBudgetInput,
+                    spellPowerInput,
                   ],
                 ),
               ],
@@ -239,56 +228,37 @@ class ScalingStatValueView extends StatelessWidget {
             FoxyFormSection(
               title: '护甲值',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: clothShoulderArmorInput),
-                    Expanded(child: leatherShoulderArmorInput),
-                    Expanded(child: mailShoulderArmorInput),
-                    Expanded(child: plateShoulderArmorInput),
+                    clothShoulderArmorInput,
+                    leatherShoulderArmorInput,
+                    mailShoulderArmorInput,
+                    plateShoulderArmorInput,
                   ],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: clothChestArmorInput),
-                    Expanded(child: leatherChestArmorInput),
-                    Expanded(child: mailChestArmorInput),
-                    Expanded(child: plateChestArmorInput),
+                    clothChestArmorInput,
+                    leatherChestArmorInput,
+                    mailChestArmorInput,
+                    plateChestArmorInput,
                   ],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
-                  children: [
-                    Expanded(child: clothCloakArmorInput),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                  ],
-                ),
+                FoxyFormRow.detail(children: [clothCloakArmorInput]),
               ],
             ),
             FoxyFormSection(
               title: 'DPS值',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: weaponDPS1HInput),
-                    Expanded(child: weaponDPS2HInput),
-                    Expanded(child: spellcasterDPS1HInput),
-                    Expanded(child: spellcasterDPS2HInput),
+                    weaponDPS1HInput,
+                    weaponDPS2HInput,
+                    spellcasterDPS1HInput,
+                    spellcasterDPS2HInput,
                   ],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
-                  children: [
-                    Expanded(child: rangedDPSInput),
-                    Expanded(child: wandDPSInput),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                  ],
-                ),
+                FoxyFormRow.detail(children: [rangedDPSInput, wandDPSInput]),
               ],
             ),
           ],

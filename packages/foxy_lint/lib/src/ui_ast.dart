@@ -8,11 +8,6 @@ bool containsWidget(CompilationUnit unit, String typeName) {
   return finder.found;
 }
 
-bool isEmptySizedBox(InstanceCreationExpression node) {
-  return node.constructorName.type.name.lexeme == 'SizedBox' &&
-      node.argumentList.arguments.isEmpty;
-}
-
 Expression? namedArgument(InstanceCreationExpression node, String name) {
   return namedArgumentNode(node.argumentList, name)?.argumentExpression;
 }

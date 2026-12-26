@@ -64,56 +64,44 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '触发法术',
-                child: FoxyEntityPicker(
-                  delegate: SpellEntityPickerDelegates.spell,
-                  controller: viewModel.spellTriggerController,
-                  placeholder: 'spell_trigger',
-                ),
+            FoxyFormItem(
+              label: '触发法术',
+              child: FoxyEntityPicker(
+                delegate: SpellEntityPickerDelegates.spell,
+                controller: viewModel.spellTriggerController,
+                placeholder: 'spell_trigger',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '效果法术',
-                child: FoxyEntityPicker(
-                  delegate: SpellEntityPickerDelegates.spell,
-                  controller: viewModel.spellEffectController,
-                  placeholder: 'spell_effect',
-                ),
+            FoxyFormItem(
+              label: '效果法术',
+              child: FoxyEntityPicker(
+                delegate: SpellEntityPickerDelegates.spell,
+                controller: viewModel.spellEffectController,
+                placeholder: 'spell_effect',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '类型',
-                child: FoxyEnumPicker<int>(
-                  title: '类型',
-                  controller: viewModel.typeController,
-                  options: SpellEnums.spellLinkedTypeOptions,
-                  placeholder: 'type',
-                ),
+            FoxyFormItem(
+              label: '类型',
+              child: FoxyEnumPicker<int>(
+                title: '类型',
+                controller: viewModel.typeController,
+                options: SpellEnums.spellLinkedTypeOptions,
+                placeholder: 'type',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '备注',
-                child: FoxyStringInput(
-                  controller: viewModel.commentController,
-                  placeholder: 'comment',
-                ),
+            FoxyFormItem(
+              label: '备注',
+              child: FoxyStringInput(
+                controller: viewModel.commentController,
+                placeholder: 'comment',
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

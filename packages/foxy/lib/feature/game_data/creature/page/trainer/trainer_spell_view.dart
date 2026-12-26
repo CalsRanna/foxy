@@ -62,122 +62,96 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '训练师 ID',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.trainerIdController,
-                  placeholder: 'TrainerId',
-                ),
+            FoxyFormItem(
+              label: '训练师 ID',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.trainerIdController,
+                placeholder: 'TrainerId',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '技能',
-                child: FoxyEntityPicker(
-                  delegate: SpellEntityPickerDelegates.spell,
-                  controller: viewModel.spellIdController,
-                  placeholder: 'SpellId',
-                ),
+            FoxyFormItem(
+              label: '技能',
+              child: FoxyEntityPicker(
+                delegate: SpellEntityPickerDelegates.spell,
+                controller: viewModel.spellIdController,
+                placeholder: 'SpellId',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '铜币花费',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.moneyCostController,
-                  placeholder: 'MoneyCost',
-                ),
+            FoxyFormItem(
+              label: '铜币花费',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.moneyCostController,
+                placeholder: 'MoneyCost',
               ),
             ),
           ],
         ),
         FoxyDialog.sectionTitle(context, '需求条件'),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '需要等级',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.reqLevelController,
-                  placeholder: 'ReqLevel',
-                ),
+            FoxyFormItem(
+              label: '需要等级',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.reqLevelController,
+                placeholder: 'ReqLevel',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '需要技能线',
-                child: FoxyEntityPicker(
-                  delegate: SpellEntityPickerDelegates.skillLine,
-                  controller: viewModel.reqSkillLineController,
-                  placeholder: 'ReqSkillLine',
-                ),
+            FoxyFormItem(
+              label: '需要技能线',
+              child: FoxyEntityPicker(
+                delegate: SpellEntityPickerDelegates.skillLine,
+                controller: viewModel.reqSkillLineController,
+                placeholder: 'ReqSkillLine',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '需要技能等级',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.reqSkillRankController,
-                  placeholder: 'ReqSkillRank',
-                ),
+            FoxyFormItem(
+              label: '需要技能等级',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.reqSkillRankController,
+                placeholder: 'ReqSkillRank',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '前置技能 1',
-                child: FoxyEntityPicker(
-                  delegate: SpellEntityPickerDelegates.spell,
-                  controller: viewModel.reqAbility1Controller,
-                  placeholder: 'ReqAbility1',
-                ),
+            FoxyFormItem(
+              label: '前置技能 1',
+              child: FoxyEntityPicker(
+                delegate: SpellEntityPickerDelegates.spell,
+                controller: viewModel.reqAbility1Controller,
+                placeholder: 'ReqAbility1',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '前置技能 2',
-                child: FoxyEntityPicker(
-                  delegate: SpellEntityPickerDelegates.spell,
-                  controller: viewModel.reqAbility2Controller,
-                  placeholder: 'ReqAbility2',
-                ),
+            FoxyFormItem(
+              label: '前置技能 2',
+              child: FoxyEntityPicker(
+                delegate: SpellEntityPickerDelegates.spell,
+                controller: viewModel.reqAbility2Controller,
+                placeholder: 'ReqAbility2',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '前置技能 3',
-                child: FoxyEntityPicker(
-                  delegate: SpellEntityPickerDelegates.spell,
-                  controller: viewModel.reqAbility3Controller,
-                  placeholder: 'ReqAbility3',
-                ),
+            FoxyFormItem(
+              label: '前置技能 3',
+              child: FoxyEntityPicker(
+                delegate: SpellEntityPickerDelegates.spell,
+                controller: viewModel.reqAbility3Controller,
+                placeholder: 'ReqAbility3',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '验证版本',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.verifiedBuildController,
-                  placeholder: 'VerifiedBuild',
-                ),
+            FoxyFormItem(
+              label: '验证版本',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.verifiedBuildController,
+                placeholder: 'VerifiedBuild',
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

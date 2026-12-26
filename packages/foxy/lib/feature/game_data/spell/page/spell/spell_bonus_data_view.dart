@@ -42,68 +42,52 @@ class _SpellBonusDataViewState extends State<SpellBonusDataView> {
                 FoxyFormSection(
                   title: '法术加成',
                   children: [
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '编号',
-                            child: FoxyNumberInput<int>(
-                              controller: viewModel.entryController,
-                              placeholder: 'entry',
-                            ),
+                        FoxyFormItem(
+                          label: '编号',
+                          child: FoxyNumberInput<int>(
+                            controller: viewModel.entryController,
+                            placeholder: 'entry',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '备注',
-                            child: FoxyStringInput(
-                              controller: viewModel.commentsController,
-                              placeholder: 'comments',
-                            ),
+                        FoxyFormItem(
+                          label: '备注',
+                          child: FoxyStringInput(
+                            controller: viewModel.commentsController,
+                            placeholder: 'comments',
                           ),
                         ),
-                        const Expanded(child: SizedBox()),
-                        const Expanded(child: SizedBox()),
                       ],
                     ),
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '直接法强系数',
-                            child: FoxyNumberInput<double>(
-                              controller: viewModel.directBonusController,
-                              placeholder: 'direct_bonus',
-                            ),
+                        FoxyFormItem(
+                          label: '直接法强系数',
+                          child: FoxyNumberInput<double>(
+                            controller: viewModel.directBonusController,
+                            placeholder: 'direct_bonus',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: 'DOT 法强系数',
-                            child: FoxyNumberInput<double>(
-                              controller: viewModel.dotBonusController,
-                              placeholder: 'dot_bonus',
-                            ),
+                        FoxyFormItem(
+                          label: 'DOT 法强系数',
+                          child: FoxyNumberInput<double>(
+                            controller: viewModel.dotBonusController,
+                            placeholder: 'dot_bonus',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '直接攻强系数',
-                            child: FoxyNumberInput<double>(
-                              controller: viewModel.apBonusController,
-                              placeholder: 'ap_bonus',
-                            ),
+                        FoxyFormItem(
+                          label: '直接攻强系数',
+                          child: FoxyNumberInput<double>(
+                            controller: viewModel.apBonusController,
+                            placeholder: 'ap_bonus',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: 'DOT 攻强系数',
-                            child: FoxyNumberInput<double>(
-                              controller: viewModel.apDotBonusController,
-                              placeholder: 'ap_dot_bonus',
-                            ),
+                        FoxyFormItem(
+                          label: 'DOT 攻强系数',
+                          child: FoxyNumberInput<double>(
+                            controller: viewModel.apDotBonusController,
+                            placeholder: 'ap_dot_bonus',
                           ),
                         ),
                       ],

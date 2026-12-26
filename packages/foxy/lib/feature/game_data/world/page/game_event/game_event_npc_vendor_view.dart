@@ -62,87 +62,68 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '事件编号',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.eventEntryController,
-                  placeholder: 'eventEntry',
-                ),
+            FoxyFormItem(
+              label: '事件编号',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.eventEntryController,
+                placeholder: 'eventEntry',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '商人 GUID',
-                child: FoxyEntityPicker(
-                  delegate: CreatureEntityPickerDelegates.creature,
-                  controller: viewModel.guidController,
-                  placeholder: 'guid',
-                ),
+            FoxyFormItem(
+              label: '商人 GUID',
+              child: FoxyEntityPicker(
+                delegate: CreatureEntityPickerDelegates.creature,
+                controller: viewModel.guidController,
+                placeholder: 'guid',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '商品排序',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.slotController,
-                  placeholder: 'slot',
-                ),
+            FoxyFormItem(
+              label: '商品排序',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.slotController,
+                placeholder: 'slot',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '出售物品',
-                child: FoxyEntityPicker(
-                  delegate: ItemEntityPickerDelegates.itemTemplate,
-                  controller: viewModel.itemController,
-                  placeholder: 'item',
-                ),
+            FoxyFormItem(
+              label: '出售物品',
+              child: FoxyEntityPicker(
+                delegate: ItemEntityPickerDelegates.itemTemplate,
+                controller: viewModel.itemController,
+                placeholder: 'item',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '库存上限',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.maxcountController,
-                  placeholder: 'maxcount',
-                ),
+            FoxyFormItem(
+              label: '库存上限',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.maxcountController,
+                placeholder: 'maxcount',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '补货间隔(s)',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.incrtimeController,
-                  placeholder: 'incrtime',
-                ),
+            FoxyFormItem(
+              label: '补货间隔(s)',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.incrtimeController,
+                placeholder: 'incrtime',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '购买条件 ID',
-                child: FoxyEntityPicker(
-                  delegate: ItemEntityPickerDelegates.itemExtendedCost,
-                  controller: viewModel.extendedCostController,
-                  placeholder: 'ExtendedCost',
-                ),
+            FoxyFormItem(
+              label: '购买条件 ID',
+              child: FoxyEntityPicker(
+                delegate: ItemEntityPickerDelegates.itemExtendedCost,
+                controller: viewModel.extendedCostController,
+                placeholder: 'ExtendedCost',
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

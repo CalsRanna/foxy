@@ -44,82 +44,66 @@ class DbcFactionView extends StatelessWidget {
     return FoxyFormSection(
       title: '基本信息',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '编号',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.idController,
-                  placeholder: 'ID',
-                ),
+            FoxyFormItem(
+              label: '编号',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.idController,
+                placeholder: 'ID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '名称',
-                child: SignalBuilder(
-                  builder: (_) {
-                    final id = viewModel.persistedKey.value;
-                    return FoxyLocalePicker(
-                      entry: id,
-                      controller: viewModel.nameLangZhCNController,
-                      title: '阵营名称本地化',
-                      placeholder: 'Name_lang_zhCN',
-                      delegate: WorldLocalePickerDelegates.dbcFactionName,
-                      onSaved: viewModel.applyNameLocales,
-                    );
-                  },
-                ),
+            FoxyFormItem(
+              label: '名称',
+              child: SignalBuilder(
+                builder: (_) {
+                  final id = viewModel.persistedKey.value;
+                  return FoxyLocalePicker(
+                    entry: id,
+                    controller: viewModel.nameLangZhCNController,
+                    title: '阵营名称本地化',
+                    placeholder: 'Name_lang_zhCN',
+                    delegate: WorldLocalePickerDelegates.dbcFactionName,
+                    onSaved: viewModel.applyNameLocales,
+                  );
+                },
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '父阵营',
-                child: FoxyEntityPicker(
-                  delegate: WorldEntityPickerDelegates.dbcFaction,
-                  controller: viewModel.parentFactionIdController,
-                  placeholder: 'ParentFactionID',
-                ),
+            FoxyFormItem(
+              label: '父阵营',
+              child: FoxyEntityPicker(
+                delegate: WorldEntityPickerDelegates.dbcFaction,
+                controller: viewModel.parentFactionIdController,
+                placeholder: 'ParentFactionID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '声望索引',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.reputationIndexController,
-                  placeholder: 'ReputationIndex',
-                ),
+            FoxyFormItem(
+              label: '声望索引',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.reputationIndexController,
+                placeholder: 'ReputationIndex',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '阵营描述',
-                child: SignalBuilder(
-                  builder: (_) {
-                    final id = viewModel.persistedKey.value;
-                    return FoxyLocalePicker(
-                      entry: id,
-                      controller: viewModel.descriptionLangZhCNController,
-                      title: '阵营描述本地化',
-                      placeholder: 'Description_lang_zhCN',
-                      delegate:
-                          WorldLocalePickerDelegates.dbcFactionDescription,
-                      onSaved: viewModel.applyDescriptionLocales,
-                    );
-                  },
-                ),
+            FoxyFormItem(
+              label: '阵营描述',
+              child: SignalBuilder(
+                builder: (_) {
+                  final id = viewModel.persistedKey.value;
+                  return FoxyLocalePicker(
+                    entry: id,
+                    controller: viewModel.descriptionLangZhCNController,
+                    title: '阵营描述本地化',
+                    placeholder: 'Description_lang_zhCN',
+                    delegate: WorldLocalePickerDelegates.dbcFactionDescription,
+                    onSaved: viewModel.applyDescriptionLocales,
+                  );
+                },
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],
@@ -130,43 +114,34 @@ class DbcFactionView extends StatelessWidget {
     return FoxyFormSection(
       title: '父阵营联动',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '声望转入系数',
-                child: FoxyNumberInput<double>(
-                  controller: viewModel.parentFactionMod0Controller,
-                  placeholder: 'ParentFactionMod0',
-                ),
+            FoxyFormItem(
+              label: '声望转入系数',
+              child: FoxyNumberInput<double>(
+                controller: viewModel.parentFactionMod0Controller,
+                placeholder: 'ParentFactionMod0',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '声望转出系数',
-                child: FoxyNumberInput<double>(
-                  controller: viewModel.parentFactionMod1Controller,
-                  placeholder: 'ParentFactionMod1',
-                ),
+            FoxyFormItem(
+              label: '声望转出系数',
+              child: FoxyNumberInput<double>(
+                controller: viewModel.parentFactionMod1Controller,
+                placeholder: 'ParentFactionMod1',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '转入声望上限',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.parentFactionCap0Controller,
-                  placeholder: 'ParentFactionCap0',
-                ),
+            FoxyFormItem(
+              label: '转入声望上限',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.parentFactionCap0Controller,
+                placeholder: 'ParentFactionCap0',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '转出声望上限',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.parentFactionCap1Controller,
-                  placeholder: 'ParentFactionCap1',
-                ),
+            FoxyFormItem(
+              label: '转出声望上限',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.parentFactionCap1Controller,
+                placeholder: 'ParentFactionCap1',
               ),
             ),
           ],
@@ -242,49 +217,40 @@ class DbcFactionView extends StatelessWidget {
       2 => '声望标志 2',
       _ => '声望标志 3',
     };
-    return Row(
-      spacing: FoxyTheme.spacingSm,
+    return FoxyFormRow.detail(
       children: [
-        Expanded(
-          child: FoxyFormItem(
-            label: raceLabel,
-            child: FoxyFlagPicker(
-              title: raceLabel,
-              controller: raceController,
-              flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
-              placeholder: 'ReputationRaceMask$slot',
-            ),
+        FoxyFormItem(
+          label: raceLabel,
+          child: FoxyFlagPicker(
+            title: raceLabel,
+            controller: raceController,
+            flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
+            placeholder: 'ReputationRaceMask$slot',
           ),
         ),
-        Expanded(
-          child: FoxyFormItem(
-            label: classLabel,
-            child: FoxyFlagPicker(
-              title: classLabel,
-              controller: classController,
-              flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-              placeholder: 'ReputationClassMask$slot',
-            ),
+        FoxyFormItem(
+          label: classLabel,
+          child: FoxyFlagPicker(
+            title: classLabel,
+            controller: classController,
+            flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
+            placeholder: 'ReputationClassMask$slot',
           ),
         ),
-        Expanded(
-          child: FoxyFormItem(
-            label: baseLabel,
-            child: FoxyNumberInput<int>(
-              controller: baseController,
-              placeholder: 'ReputationBase$slot',
-            ),
+        FoxyFormItem(
+          label: baseLabel,
+          child: FoxyNumberInput<int>(
+            controller: baseController,
+            placeholder: 'ReputationBase$slot',
           ),
         ),
-        Expanded(
-          child: FoxyFormItem(
-            label: flagsLabel,
-            child: FoxyFlagPicker(
-              title: flagsLabel,
-              controller: flagsController,
-              flags: FactionConstants.reputationFlags,
-              placeholder: 'ReputationFlags$slot',
-            ),
+        FoxyFormItem(
+          label: flagsLabel,
+          child: FoxyFlagPicker(
+            title: flagsLabel,
+            controller: flagsController,
+            flags: FactionConstants.reputationFlags,
+            placeholder: 'ReputationFlags$slot',
           ),
         ),
       ],

@@ -41,40 +41,32 @@ class DbcFactionTemplateView extends StatelessWidget {
     return FoxyFormSection(
       title: '基本信息',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '编号',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.idController,
-                  placeholder: 'ID',
-                ),
+            FoxyFormItem(
+              label: '编号',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.idController,
+                placeholder: 'ID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '关联阵营',
-                child: FoxyEntityPicker(
-                  delegate: WorldEntityPickerDelegates.dbcFaction,
-                  controller: viewModel.factionController,
-                  placeholder: 'Faction',
-                ),
+            FoxyFormItem(
+              label: '关联阵营',
+              child: FoxyEntityPicker(
+                delegate: WorldEntityPickerDelegates.dbcFaction,
+                controller: viewModel.factionController,
+                placeholder: 'Faction',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '模板标志',
-                child: FoxyFlagPicker(
-                  title: '阵营模板标志',
-                  controller: viewModel.flagsController,
-                  flags: FactionConstants.factionTemplateFlags,
-                  placeholder: 'Flags',
-                ),
+            FoxyFormItem(
+              label: '模板标志',
+              child: FoxyFlagPicker(
+                title: '阵营模板标志',
+                controller: viewModel.flagsController,
+                flags: FactionConstants.factionTemplateFlags,
+                placeholder: 'Flags',
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],
@@ -85,47 +77,38 @@ class DbcFactionTemplateView extends StatelessWidget {
     return FoxyFormSection(
       title: '显式敌对阵营',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '敌对阵营 0',
-                child: FoxyEntityPicker(
-                  delegate: WorldEntityPickerDelegates.dbcFaction,
-                  controller: viewModel.enemies0Controller,
-                  placeholder: 'Enemies0',
-                ),
+            FoxyFormItem(
+              label: '敌对阵营 0',
+              child: FoxyEntityPicker(
+                delegate: WorldEntityPickerDelegates.dbcFaction,
+                controller: viewModel.enemies0Controller,
+                placeholder: 'Enemies0',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '敌对阵营 1',
-                child: FoxyEntityPicker(
-                  delegate: WorldEntityPickerDelegates.dbcFaction,
-                  controller: viewModel.enemies1Controller,
-                  placeholder: 'Enemies1',
-                ),
+            FoxyFormItem(
+              label: '敌对阵营 1',
+              child: FoxyEntityPicker(
+                delegate: WorldEntityPickerDelegates.dbcFaction,
+                controller: viewModel.enemies1Controller,
+                placeholder: 'Enemies1',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '敌对阵营 2',
-                child: FoxyEntityPicker(
-                  delegate: WorldEntityPickerDelegates.dbcFaction,
-                  controller: viewModel.enemies2Controller,
-                  placeholder: 'Enemies2',
-                ),
+            FoxyFormItem(
+              label: '敌对阵营 2',
+              child: FoxyEntityPicker(
+                delegate: WorldEntityPickerDelegates.dbcFaction,
+                controller: viewModel.enemies2Controller,
+                placeholder: 'Enemies2',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '敌对阵营 3',
-                child: FoxyEntityPicker(
-                  delegate: WorldEntityPickerDelegates.dbcFaction,
-                  controller: viewModel.enemies3Controller,
-                  placeholder: 'Enemies3',
-                ),
+            FoxyFormItem(
+              label: '敌对阵营 3',
+              child: FoxyEntityPicker(
+                delegate: WorldEntityPickerDelegates.dbcFaction,
+                controller: viewModel.enemies3Controller,
+                placeholder: 'Enemies3',
               ),
             ),
           ],
@@ -138,47 +121,38 @@ class DbcFactionTemplateView extends StatelessWidget {
     return FoxyFormSection(
       title: '显式友好阵营',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '友好阵营 0',
-                child: FoxyEntityPicker(
-                  delegate: WorldEntityPickerDelegates.dbcFaction,
-                  controller: viewModel.friend0Controller,
-                  placeholder: 'Friend0',
-                ),
+            FoxyFormItem(
+              label: '友好阵营 0',
+              child: FoxyEntityPicker(
+                delegate: WorldEntityPickerDelegates.dbcFaction,
+                controller: viewModel.friend0Controller,
+                placeholder: 'Friend0',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '友好阵营 1',
-                child: FoxyEntityPicker(
-                  delegate: WorldEntityPickerDelegates.dbcFaction,
-                  controller: viewModel.friend1Controller,
-                  placeholder: 'Friend1',
-                ),
+            FoxyFormItem(
+              label: '友好阵营 1',
+              child: FoxyEntityPicker(
+                delegate: WorldEntityPickerDelegates.dbcFaction,
+                controller: viewModel.friend1Controller,
+                placeholder: 'Friend1',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '友好阵营 2',
-                child: FoxyEntityPicker(
-                  delegate: WorldEntityPickerDelegates.dbcFaction,
-                  controller: viewModel.friend2Controller,
-                  placeholder: 'Friend2',
-                ),
+            FoxyFormItem(
+              label: '友好阵营 2',
+              child: FoxyEntityPicker(
+                delegate: WorldEntityPickerDelegates.dbcFaction,
+                controller: viewModel.friend2Controller,
+                placeholder: 'Friend2',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '友好阵营 3',
-                child: FoxyEntityPicker(
-                  delegate: WorldEntityPickerDelegates.dbcFaction,
-                  controller: viewModel.friend3Controller,
-                  placeholder: 'Friend3',
-                ),
+            FoxyFormItem(
+              label: '友好阵营 3',
+              child: FoxyEntityPicker(
+                delegate: WorldEntityPickerDelegates.dbcFaction,
+                controller: viewModel.friend3Controller,
+                placeholder: 'Friend3',
               ),
             ),
           ],
@@ -191,43 +165,35 @@ class DbcFactionTemplateView extends StatelessWidget {
     return FoxyFormSection(
       title: '阵营分组掩码',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '所属阵营组',
-                child: FoxyFlagPicker(
-                  title: '所属阵营组',
-                  controller: viewModel.factionGroupController,
-                  flags: FactionConstants.factionMasks,
-                  placeholder: 'FactionGroup',
-                ),
+            FoxyFormItem(
+              label: '所属阵营组',
+              child: FoxyFlagPicker(
+                title: '所属阵营组',
+                controller: viewModel.factionGroupController,
+                flags: FactionConstants.factionMasks,
+                placeholder: 'FactionGroup',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '友好阵营组',
-                child: FoxyFlagPicker(
-                  title: '友好阵营组',
-                  controller: viewModel.friendGroupController,
-                  flags: FactionConstants.factionMasks,
-                  placeholder: 'FriendGroup',
-                ),
+            FoxyFormItem(
+              label: '友好阵营组',
+              child: FoxyFlagPicker(
+                title: '友好阵营组',
+                controller: viewModel.friendGroupController,
+                flags: FactionConstants.factionMasks,
+                placeholder: 'FriendGroup',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '敌对阵营组',
-                child: FoxyFlagPicker(
-                  title: '敌对阵营组',
-                  controller: viewModel.enemyGroupController,
-                  flags: FactionConstants.factionMasks,
-                  placeholder: 'EnemyGroup',
-                ),
+            FoxyFormItem(
+              label: '敌对阵营组',
+              child: FoxyFlagPicker(
+                title: '敌对阵营组',
+                controller: viewModel.enemyGroupController,
+                flags: FactionConstants.factionMasks,
+                placeholder: 'EnemyGroup',
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

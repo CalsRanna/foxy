@@ -9,7 +9,7 @@ UI 层统一通过 `package:foxy_ui/foxy_ui.dart` 导入，非 UI 配置/状态�
 - 主题与视觉设计系统：`FoxyTheme`、`FoxyThemeData`、`FoxyColorScheme`、`FoxyThemeMode`、`FoxyThemePreset`、`FoxyThemeTransition`（含静态视觉常量 `button*`、`fontSize*`、`iconSize*`、`radius*`、`spacing*`、`transparent`）
 - 按钮与标签：`FoxyBadge`、`FoxyIconButton`、`FoxySegmentedControl`
 - 布局与导航：`FoxyDetailPageLayout`（含 `FoxyDetailHeaderActionsScope`）、`FoxyHeader`、`FoxyKbd`、`FoxyLazyIndexedStack`、`FoxyListPageLayout`、`FoxyLoadingIndicator`、`FoxyTab`
-- 表单：`FoxyFormItem`、`FoxyFormSection`
+- 表单：`FoxyFormItem`、`FoxyFormRow`、`FoxyFormSection`
 - 表格与菜单：`FoxyDataTable`、`FoxyPagination`、`FoxyTableLayoutUtil`、`FoxyTableSection`、`FoxyContextMenu`
 - 游戏图标：`FoxyBlpIconProvider`、`FoxyGameAssetIcon`、`FoxyIconText`（底层 `FoxyBlpDecoder` 为内部实现，不对外导出）
 

@@ -51,14 +51,8 @@ class ItemEnchantmentTemplateView extends StatelessWidget {
           FoxyFormSection(
             title: '基本信息',
             children: [
-              Row(
-                spacing: FoxyTheme.spacingSm,
-                children: [
-                  Expanded(child: entryInput),
-                  Expanded(child: enchInput),
-                  Expanded(child: chanceInput),
-                  const Expanded(child: SizedBox()),
-                ],
+              FoxyFormRow.detail(
+                children: [entryInput, enchInput, chanceInput],
               ),
             ],
           ),

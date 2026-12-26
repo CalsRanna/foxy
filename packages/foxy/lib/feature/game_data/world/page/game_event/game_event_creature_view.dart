@@ -56,29 +56,23 @@ class _GameEventCreatureViewState extends State<GameEventCreatureView>
   }
 
   Widget _buildDialogForm() {
-    return Row(
-      spacing: FoxyTheme.spacingSm,
+    return FoxyFormRow.dialog(
       children: [
-        Expanded(
-          child: FoxyFormItem(
-            label: '事件编号',
-            child: FoxyNumberInput<int>(
-              controller: viewModel.eventEntryController,
-              placeholder: 'eventEntry',
-            ),
+        FoxyFormItem(
+          label: '事件编号',
+          child: FoxyNumberInput<int>(
+            controller: viewModel.eventEntryController,
+            placeholder: 'eventEntry',
           ),
         ),
-        Expanded(
-          child: FoxyFormItem(
-            label: '生物 GUID',
-            child: FoxyEntityPicker(
-              delegate: CreatureEntityPickerDelegates.creature,
-              controller: viewModel.guidController,
-              placeholder: 'guid',
-            ),
+        FoxyFormItem(
+          label: '生物 GUID',
+          child: FoxyEntityPicker(
+            delegate: CreatureEntityPickerDelegates.creature,
+            controller: viewModel.guidController,
+            placeholder: 'guid',
           ),
         ),
-        const Expanded(child: SizedBox()),
       ],
     );
   }

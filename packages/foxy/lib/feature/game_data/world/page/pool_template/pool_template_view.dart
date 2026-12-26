@@ -27,37 +27,29 @@ class PoolTemplateView extends StatelessWidget {
             FoxyFormSection(
               title: '基本信息',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: '编号',
-                        child: FoxyNumberInput<int>(
-                          controller: viewModel.entryController,
-                          placeholder: 'entry',
-                        ),
+                    FoxyFormItem(
+                      label: '编号',
+                      child: FoxyNumberInput<int>(
+                        controller: viewModel.entryController,
+                        placeholder: 'entry',
                       ),
                     ),
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: '刷新上限',
-                        child: FoxyNumberInput<int>(
-                          controller: viewModel.maxLimitController,
-                          placeholder: 'max_limit',
-                        ),
+                    FoxyFormItem(
+                      label: '刷新上限',
+                      child: FoxyNumberInput<int>(
+                        controller: viewModel.maxLimitController,
+                        placeholder: 'max_limit',
                       ),
                     ),
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: '描述',
-                        child: FoxyStringInput(
-                          controller: viewModel.descriptionController,
-                          placeholder: 'description',
-                        ),
+                    FoxyFormItem(
+                      label: '描述',
+                      child: FoxyStringInput(
+                        controller: viewModel.descriptionController,
+                        placeholder: 'description',
                       ),
                     ),
-                    const Expanded(child: SizedBox()),
                   ],
                 ),
               ],

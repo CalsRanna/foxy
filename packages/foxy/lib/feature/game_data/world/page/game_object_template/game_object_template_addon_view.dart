@@ -49,41 +49,33 @@ class _GameObjectTemplateAddonViewState
               FoxyFormSection(
                 title: '基本信息',
                 children: [
-                  Row(
-                    spacing: FoxyTheme.spacingSm,
+                  FoxyFormRow.detail(
                     children: [
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '编号',
-                          child: FoxyNumberInput<int>(
-                            placeholder: 'entry',
-                            controller: viewModel.entryController,
-                          ),
+                      FoxyFormItem(
+                        label: '编号',
+                        child: FoxyNumberInput<int>(
+                          placeholder: 'entry',
+                          controller: viewModel.entryController,
                         ),
                       ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '阵营模板',
-                          child: FoxyEntityPicker(
-                            delegate:
-                                WorldEntityPickerDelegates.dbcFactionTemplate,
-                            controller: viewModel.factionController,
-                            placeholder: 'faction',
-                          ),
+                      FoxyFormItem(
+                        label: '阵营模板',
+                        child: FoxyEntityPicker(
+                          delegate:
+                              WorldEntityPickerDelegates.dbcFactionTemplate,
+                          controller: viewModel.factionController,
+                          placeholder: 'faction',
                         ),
                       ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '标志位',
-                          child: FoxyFlagPicker(
-                            controller: viewModel.flagsController,
-                            flags: GameObjectConstants.gameObjectFlagItems,
-                            title: '游戏对象标志位',
-                            placeholder: 'flags',
-                          ),
+                      FoxyFormItem(
+                        label: '标志位',
+                        child: FoxyFlagPicker(
+                          controller: viewModel.flagsController,
+                          flags: GameObjectConstants.gameObjectFlagItems,
+                          title: '游戏对象标志位',
+                          placeholder: 'flags',
                         ),
                       ),
-                      const Expanded(child: SizedBox()),
                     ],
                   ),
                 ],
@@ -91,46 +83,30 @@ class _GameObjectTemplateAddonViewState
               FoxyFormSection(
                 title: '金钱与装饰',
                 children: [
-                  Row(
-                    spacing: FoxyTheme.spacingSm,
+                  FoxyFormRow.detail(
                     children: [
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '最小铜币',
-                          child: FoxyNumberInput<int>(
-                            placeholder: 'mingold',
-                            controller: viewModel.minGoldController,
-                          ),
+                      FoxyFormItem(
+                        label: '最小铜币',
+                        child: FoxyNumberInput<int>(
+                          placeholder: 'mingold',
+                          controller: viewModel.minGoldController,
                         ),
                       ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '最大铜币',
-                          child: FoxyNumberInput<int>(
-                            placeholder: 'maxgold',
-                            controller: viewModel.maxGoldController,
-                          ),
+                      FoxyFormItem(
+                        label: '最大铜币',
+                        child: FoxyNumberInput<int>(
+                          placeholder: 'maxgold',
+                          controller: viewModel.maxGoldController,
                         ),
                       ),
-                      const Expanded(child: SizedBox()),
-                      const Expanded(child: SizedBox()),
                     ],
                   ),
-                  Row(
-                    spacing: FoxyTheme.spacingSm,
+                  FoxyFormRow.detail(
                     children: [
-                      Expanded(
-                        child: _artKitInput(0, viewModel.artkit0Controller),
-                      ),
-                      Expanded(
-                        child: _artKitInput(1, viewModel.artkit1Controller),
-                      ),
-                      Expanded(
-                        child: _artKitInput(2, viewModel.artkit2Controller),
-                      ),
-                      Expanded(
-                        child: _artKitInput(3, viewModel.artkit3Controller),
-                      ),
+                      _artKitInput(0, viewModel.artkit0Controller),
+                      _artKitInput(1, viewModel.artkit1Controller),
+                      _artKitInput(2, viewModel.artkit2Controller),
+                      _artKitInput(3, viewModel.artkit3Controller),
                     ],
                   ),
                 ],

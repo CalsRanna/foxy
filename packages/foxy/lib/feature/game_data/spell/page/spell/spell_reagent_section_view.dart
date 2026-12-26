@@ -315,100 +315,82 @@ class SpellReagentSectionView extends StatelessWidget {
     );
 
     final totemRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: requiredTotemCategoryID0Input),
-          Expanded(child: totem0Input),
-          Expanded(child: requiredTotemCategoryID1Input),
-          Expanded(child: totem1Input),
+          requiredTotemCategoryID0Input,
+          totem0Input,
+          requiredTotemCategoryID1Input,
+          totem1Input,
         ],
       ),
     ];
 
     final reagentRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: reagent0Input),
-          Expanded(child: reagentCount0Input),
-          Expanded(child: reagent1Input),
-          Expanded(child: reagentCount1Input),
+          reagent0Input,
+          reagentCount0Input,
+          reagent1Input,
+          reagentCount1Input,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: reagent2Input),
-          Expanded(child: reagentCount2Input),
-          Expanded(child: reagent3Input),
-          Expanded(child: reagentCount3Input),
+          reagent2Input,
+          reagentCount2Input,
+          reagent3Input,
+          reagentCount3Input,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: reagent4Input),
-          Expanded(child: reagentCount4Input),
-          Expanded(child: reagent5Input),
-          Expanded(child: reagentCount5Input),
+          reagent4Input,
+          reagentCount4Input,
+          reagent5Input,
+          reagentCount5Input,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: reagent6Input),
-          Expanded(child: reagentCount6Input),
-          Expanded(child: reagent7Input),
-          Expanded(child: reagentCount7Input),
+          reagent6Input,
+          reagentCount6Input,
+          reagent7Input,
+          reagentCount7Input,
         ],
       ),
     ];
 
     final otherRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: casterAuraSpellInput),
-          Expanded(child: targetAuraSpellInput),
-          Expanded(child: cumulativeAuraInput),
-          Expanded(child: requiredAuraVisionInput),
+          casterAuraSpellInput,
+          targetAuraSpellInput,
+          cumulativeAuraInput,
+          requiredAuraVisionInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: excludeCasterAuraStateInput),
-          Expanded(child: excludeTargetAuraStateInput),
-          Expanded(child: excludeCasterAuraSpellInput),
-          Expanded(child: excludeTargetAuraSpellInput),
+          excludeCasterAuraStateInput,
+          excludeTargetAuraStateInput,
+          excludeCasterAuraSpellInput,
+          excludeTargetAuraSpellInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: shapeshiftMask0Input),
-          Expanded(child: shapeshiftMask1Input),
-          Expanded(child: shapeshiftExclude0Input),
-          Expanded(child: shapeshiftExclude1Input),
+          shapeshiftMask0Input,
+          shapeshiftMask1Input,
+          shapeshiftExclude0Input,
+          shapeshiftExclude1Input,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(children: [minFactionIDInput, minReputationInput]),
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: minFactionIDInput),
-          Expanded(child: minReputationInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: spellPriorityInput),
-          Expanded(child: modalNextSpellInput),
-          Expanded(child: stanceBarOrderInput),
-          const Expanded(child: SizedBox()),
+          spellPriorityInput,
+          modalNextSpellInput,
+          stanceBarOrderInput,
         ],
       ),
     ];

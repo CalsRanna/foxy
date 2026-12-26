@@ -31,91 +31,73 @@ class PlayerCreateInfoView extends StatelessWidget {
             FoxyFormSection(
               title: '基本信息',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: '种族',
-                        child: FoxyEnumPicker<int>(
-                          title: '种族',
-                          controller: viewModel.raceController,
-                          options: PlayerCreateInfoConstants.playerRaceOptions,
-                          placeholder: 'race',
-                        ),
+                    FoxyFormItem(
+                      label: '种族',
+                      child: FoxyEnumPicker<int>(
+                        title: '种族',
+                        controller: viewModel.raceController,
+                        options: PlayerCreateInfoConstants.playerRaceOptions,
+                        placeholder: 'race',
                       ),
                     ),
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: '职业',
-                        child: FoxyEnumPicker<int>(
-                          title: '职业',
-                          controller: viewModel.classController,
-                          options: PlayerCreateInfoConstants.playerClassOptions,
-                          placeholder: 'class',
-                        ),
+                    FoxyFormItem(
+                      label: '职业',
+                      child: FoxyEnumPicker<int>(
+                        title: '职业',
+                        controller: viewModel.classController,
+                        options: PlayerCreateInfoConstants.playerClassOptions,
+                        placeholder: 'class',
                       ),
                     ),
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: '地图',
-                        child: FoxyEntityPicker(
-                          placeholder: 'map',
-                          controller: viewModel.mapController,
-                          delegate:
-                              ReferenceEntityPickerDelegates.playerCreateMap,
-                        ),
+                    FoxyFormItem(
+                      label: '地图',
+                      child: FoxyEntityPicker(
+                        placeholder: 'map',
+                        controller: viewModel.mapController,
+                        delegate:
+                            ReferenceEntityPickerDelegates.playerCreateMap,
                       ),
                     ),
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: '区域',
-                        child: FoxyEntityPicker(
-                          placeholder: 'zone',
-                          controller: viewModel.zoneController,
-                          delegate: WorldEntityPickerDelegates.areaTable,
-                        ),
+                    FoxyFormItem(
+                      label: '区域',
+                      child: FoxyEntityPicker(
+                        placeholder: 'zone',
+                        controller: viewModel.zoneController,
+                        delegate: WorldEntityPickerDelegates.areaTable,
                       ),
                     ),
                   ],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: 'X坐标',
-                        child: FoxyNumberInput<double>(
-                          placeholder: 'position_x',
-                          controller: viewModel.positionXController,
-                        ),
+                    FoxyFormItem(
+                      label: 'X坐标',
+                      child: FoxyNumberInput<double>(
+                        placeholder: 'position_x',
+                        controller: viewModel.positionXController,
                       ),
                     ),
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: 'Y坐标',
-                        child: FoxyNumberInput<double>(
-                          placeholder: 'position_y',
-                          controller: viewModel.positionYController,
-                        ),
+                    FoxyFormItem(
+                      label: 'Y坐标',
+                      child: FoxyNumberInput<double>(
+                        placeholder: 'position_y',
+                        controller: viewModel.positionYController,
                       ),
                     ),
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: 'Z坐标',
-                        child: FoxyNumberInput<double>(
-                          placeholder: 'position_z',
-                          controller: viewModel.positionZController,
-                        ),
+                    FoxyFormItem(
+                      label: 'Z坐标',
+                      child: FoxyNumberInput<double>(
+                        placeholder: 'position_z',
+                        controller: viewModel.positionZController,
                       ),
                     ),
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: '朝向',
-                        child: FoxyNumberInput<double>(
-                          placeholder: 'orientation',
-                          controller: viewModel.orientationController,
-                        ),
+                    FoxyFormItem(
+                      label: '朝向',
+                      child: FoxyNumberInput<double>(
+                        placeholder: 'orientation',
+                        controller: viewModel.orientationController,
                       ),
                     ),
                   ],

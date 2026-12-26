@@ -161,33 +161,13 @@ class CreatureTemplateView extends StatelessWidget {
 
     /// 1. Basic info
     final basicRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: entryInput),
-          Expanded(child: nameInput),
-          Expanded(child: subNameInput),
-          Expanded(child: iconNameInput),
-        ],
+      FoxyFormRow.detail(
+        children: [entryInput, nameInput, subNameInput, iconNameInput],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: minLevelInput),
-          Expanded(child: maxLevelInput),
-          Expanded(child: unitClassInput),
-          Expanded(child: rankInput),
-        ],
+      FoxyFormRow.detail(
+        children: [minLevelInput, maxLevelInput, unitClassInput, rankInput],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: gossipMenuIdInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
+      FoxyFormRow.detail(children: [gossipMenuIdInput]),
     ];
 
     /// Type/faction inputs
@@ -203,23 +183,11 @@ class CreatureTemplateView extends StatelessWidget {
 
     /// 2. Type & faction
     final typeRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: typeInput),
-          Expanded(child: familyInput),
-          Expanded(child: factionInput),
-          Expanded(child: racialLeaderInput),
-        ],
+      FoxyFormRow.detail(
+        children: [typeInput, familyInput, factionInput, racialLeaderInput],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: expInput),
-          Expanded(child: petSpellDataIdInput),
-          Expanded(child: vehicleIdInput),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(
+        children: [expInput, petSpellDataIdInput, vehicleIdInput],
       ),
     ];
 
@@ -383,31 +351,27 @@ class CreatureTemplateView extends StatelessWidget {
 
     /// 4. Combat stats (11 fields)
     final combatRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: healthModifierInput),
-          Expanded(child: manaModifierInput),
-          Expanded(child: armorModifierInput),
-          Expanded(child: experienceModifierInput),
+          healthModifierInput,
+          manaModifierInput,
+          armorModifierInput,
+          experienceModifierInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: damageSchoolInput),
-          Expanded(child: damageModifierInput),
-          Expanded(child: baseAttackTimeInput),
-          Expanded(child: baseVarianceInput),
+          damageSchoolInput,
+          damageModifierInput,
+          baseAttackTimeInput,
+          baseVarianceInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: rangeAttackTimeInput),
-          Expanded(child: rangeVarianceInput),
-          Expanded(child: regenerateHealthInput),
-          const Expanded(child: SizedBox()),
+          rangeAttackTimeInput,
+          rangeVarianceInput,
+          regenerateHealthInput,
         ],
       ),
     ];
@@ -487,22 +451,20 @@ class CreatureTemplateView extends StatelessWidget {
 
     /// 5. Movement
     final movementRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: movementIdInput),
-          Expanded(child: movementTypeInput),
-          Expanded(child: speedWalkInput),
-          Expanded(child: speedRunInput),
+          movementIdInput,
+          movementTypeInput,
+          speedWalkInput,
+          speedRunInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: speedSwimInput),
-          Expanded(child: speedFlightInput),
-          Expanded(child: detectionRangeInput),
-          Expanded(child: hoverHeightInput),
+          speedSwimInput,
+          speedFlightInput,
+          detectionRangeInput,
+          hoverHeightInput,
         ],
       ),
     ];
@@ -519,23 +481,11 @@ class CreatureTemplateView extends StatelessWidget {
 
     /// 6. Flags & immunities
     final flagImmuneRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: npcFlagInput),
-          Expanded(child: unitFlagInput),
-          Expanded(child: unitFlag2Input),
-          Expanded(child: typeFlagInput),
-        ],
+      FoxyFormRow.detail(
+        children: [npcFlagInput, unitFlagInput, unitFlag2Input, typeFlagInput],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: dynamicFlagInput),
-          Expanded(child: extraFlagInput),
-          Expanded(child: creatureImmunitiesIdInput),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(
+        children: [dynamicFlagInput, extraFlagInput, creatureImmunitiesIdInput],
       ),
     ];
 
@@ -604,54 +554,24 @@ class CreatureTemplateView extends StatelessWidget {
 
     /// 7. Loot
     final lootRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: minGoldInput),
-          Expanded(child: maxGoldInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: lootInput),
-          Expanded(child: pickpocketLootInput),
-          Expanded(child: skinLootInput),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(children: [minGoldInput, maxGoldInput]),
+      FoxyFormRow.detail(
+        children: [lootInput, pickpocketLootInput, skinLootInput],
       ),
     ];
 
     /// 8. Difficulty & scripts
     final difficultyScriptRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(children: [killCredit1Input, killCredit2input]),
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: killCredit1Input),
-          Expanded(child: killCredit2input),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
+          difficultyEntry1Input,
+          difficultyEntry2Input,
+          difficultyEntry3Input,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: difficultyEntry1Input),
-          Expanded(child: difficultyEntry2Input),
-          Expanded(child: difficultyEntry3Input),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: aiNameInput),
-          Expanded(child: scriptNameInput),
-          Expanded(child: verifiedBuildInput),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(
+        children: [aiNameInput, scriptNameInput, verifiedBuildInput],
       ),
     ];
 

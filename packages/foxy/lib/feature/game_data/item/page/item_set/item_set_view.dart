@@ -39,53 +39,44 @@ class ItemSetView extends StatelessWidget {
     return FoxyFormSection(
       title: '基本信息',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '编号',
-                child: FoxyNumberInput<int>(
-                  placeholder: 'ID',
-                  controller: viewModel.idController,
-                ),
+            FoxyFormItem(
+              label: '编号',
+              child: FoxyNumberInput<int>(
+                placeholder: 'ID',
+                controller: viewModel.idController,
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '名称',
-                child: SignalBuilder(
-                  builder: (_) {
-                    final id = viewModel.persistedKey.value;
-                    return FoxyLocalePicker(
-                      entry: id,
-                      controller: viewModel.nameLangZhCNController,
-                      title: '套装名称本地化',
-                      placeholder: 'Name_lang_zhCN',
-                      delegate: ItemLocalePickerDelegates.dbcItemSetName,
-                      onSaved: viewModel.applyNameLocales,
-                    );
-                  },
-                ),
+            FoxyFormItem(
+              label: '名称',
+              child: SignalBuilder(
+                builder: (_) {
+                  final id = viewModel.persistedKey.value;
+                  return FoxyLocalePicker(
+                    entry: id,
+                    controller: viewModel.nameLangZhCNController,
+                    title: '套装名称本地化',
+                    placeholder: 'Name_lang_zhCN',
+                    delegate: ItemLocalePickerDelegates.dbcItemSetName,
+                    onSaved: viewModel.applyNameLocales,
+                  );
+                },
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '需求技能',
-                child: FoxyEntityPicker(
-                  delegate: SpellEntityPickerDelegates.skillLine,
-                  placeholder: 'RequiredSkill',
-                  controller: viewModel.requiredSkillController,
-                ),
+            FoxyFormItem(
+              label: '需求技能',
+              child: FoxyEntityPicker(
+                delegate: SpellEntityPickerDelegates.skillLine,
+                placeholder: 'RequiredSkill',
+                controller: viewModel.requiredSkillController,
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '需求技能等级',
-                child: FoxyNumberInput<int>(
-                  placeholder: 'RequiredSkillRank',
-                  controller: viewModel.requiredSkillRankController,
-                ),
+            FoxyFormItem(
+              label: '需求技能等级',
+              child: FoxyNumberInput<int>(
+                placeholder: 'RequiredSkillRank',
+                controller: viewModel.requiredSkillRankController,
               ),
             ),
           ],
@@ -98,8 +89,7 @@ class ItemSetView extends StatelessWidget {
     return FoxyFormSection(
       title: '套装物品',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _itemField('物品 0', 'ItemID0', viewModel.itemId0Controller),
             _itemField('物品 1', 'ItemID1', viewModel.itemId1Controller),
@@ -107,8 +97,7 @@ class ItemSetView extends StatelessWidget {
             _itemField('物品 3', 'ItemID3', viewModel.itemId3Controller),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _itemField('物品 4', 'ItemID4', viewModel.itemId4Controller),
             _itemField('物品 5', 'ItemID5', viewModel.itemId5Controller),
@@ -116,8 +105,7 @@ class ItemSetView extends StatelessWidget {
             _itemField('物品 7', 'ItemID7', viewModel.itemId7Controller),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _itemField('物品 8', 'ItemID8', viewModel.itemId8Controller),
             _itemField('物品 9', 'ItemID9', viewModel.itemId9Controller),
@@ -125,8 +113,7 @@ class ItemSetView extends StatelessWidget {
             _itemField('物品 11', 'ItemID11', viewModel.itemId11Controller),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _itemField('物品 12', 'ItemID12', viewModel.itemId12Controller),
             _itemField('物品 13', 'ItemID13', viewModel.itemId13Controller),
@@ -134,13 +121,9 @@ class ItemSetView extends StatelessWidget {
             _itemField('物品 15', 'ItemID15', viewModel.itemId15Controller),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _itemField('物品 16', 'ItemID16', viewModel.itemId16Controller),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],
@@ -151,8 +134,7 @@ class ItemSetView extends StatelessWidget {
     return FoxyFormSection(
       title: '套装效果',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _spellField('法术 0', 'SetSpellID0', viewModel.setSpellId0Controller),
             _thresholdField(
@@ -168,8 +150,7 @@ class ItemSetView extends StatelessWidget {
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _spellField('法术 2', 'SetSpellID2', viewModel.setSpellId2Controller),
             _thresholdField(
@@ -185,8 +166,7 @@ class ItemSetView extends StatelessWidget {
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _spellField('法术 4', 'SetSpellID4', viewModel.setSpellId4Controller),
             _thresholdField(
@@ -202,8 +182,7 @@ class ItemSetView extends StatelessWidget {
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _spellField('法术 6', 'SetSpellID6', viewModel.setSpellId6Controller),
             _thresholdField(
@@ -228,14 +207,12 @@ class ItemSetView extends StatelessWidget {
     String placeholder,
     IntFieldController controller,
   ) {
-    return Expanded(
-      child: FoxyFormItem(
-        label: label,
-        child: FoxyEntityPicker(
-          delegate: ItemEntityPickerDelegates.itemTemplate,
-          controller: controller,
-          placeholder: placeholder,
-        ),
+    return FoxyFormItem(
+      label: label,
+      child: FoxyEntityPicker(
+        delegate: ItemEntityPickerDelegates.itemTemplate,
+        controller: controller,
+        placeholder: placeholder,
       ),
     );
   }
@@ -245,14 +222,12 @@ class ItemSetView extends StatelessWidget {
     String placeholder,
     IntFieldController controller,
   ) {
-    return Expanded(
-      child: FoxyFormItem(
-        label: label,
-        child: FoxyEntityPicker(
-          delegate: SpellEntityPickerDelegates.spell,
-          controller: controller,
-          placeholder: placeholder,
-        ),
+    return FoxyFormItem(
+      label: label,
+      child: FoxyEntityPicker(
+        delegate: SpellEntityPickerDelegates.spell,
+        controller: controller,
+        placeholder: placeholder,
       ),
     );
   }
@@ -262,13 +237,11 @@ class ItemSetView extends StatelessWidget {
     String placeholder,
     IntFieldController controller,
   ) {
-    return Expanded(
-      child: FoxyFormItem(
-        label: label,
-        child: FoxyNumberInput<int>(
-          placeholder: placeholder,
-          controller: controller,
-        ),
+    return FoxyFormItem(
+      label: label,
+      child: FoxyNumberInput<int>(
+        placeholder: placeholder,
+        controller: controller,
       ),
     );
   }

@@ -26,72 +26,34 @@ class CreatureDialogForm extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.guid),
-            Expanded(child: fields.equipmentId),
-            Expanded(child: fields.createObject),
-          ],
+        FoxyFormRow.dialog(
+          children: [fields.guid, fields.equipmentId, fields.createObject],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.mapId),
-            Expanded(child: fields.zoneId),
-            Expanded(child: fields.areaId),
-          ],
+        FoxyFormRow.dialog(
+          children: [fields.mapId, fields.zoneId, fields.areaId],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.positionX),
-            Expanded(child: fields.positionY),
-            Expanded(child: fields.positionZ),
-          ],
+        FoxyFormRow.dialog(
+          children: [fields.positionX, fields.positionY, fields.positionZ],
         ),
         FoxyDialog.sectionTitle(context, '刷新与移动'),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
+          children: [fields.phaseMask, fields.spawnMask, fields.spawnTimeSecs],
+        ),
+        FoxyFormRow.dialog(
           children: [
-            Expanded(child: fields.phaseMask),
-            Expanded(child: fields.spawnMask),
-            Expanded(child: fields.spawnTimeSecs),
+            fields.movementType,
+            fields.wanderDistance,
+            fields.orientation,
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.movementType),
-            Expanded(child: fields.wanderDistance),
-            Expanded(child: fields.orientation),
-          ],
-        ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.currentWaypoint),
-            Expanded(child: fields.curHealth),
-            Expanded(child: fields.curMana),
-          ],
+        FoxyFormRow.dialog(
+          children: [fields.currentWaypoint, fields.curHealth, fields.curMana],
         ),
         FoxyDialog.sectionTitle(context, '实例覆盖'),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.npcFlag),
-            Expanded(child: fields.unitFlags),
-            Expanded(child: fields.dynamicFlags),
-          ],
+        FoxyFormRow.dialog(
+          children: [fields.npcFlag, fields.unitFlags, fields.dynamicFlags],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.scriptName),
-            Expanded(child: fields.spawnComment),
-            const Expanded(child: SizedBox()),
-          ],
-        ),
+        FoxyFormRow.dialog(children: [fields.scriptName, fields.spawnComment]),
       ],
     );
   }
@@ -121,75 +83,70 @@ class CreatureView extends StatelessWidget {
             FoxyFormSection(
               title: '基本信息',
               children: [
-                _row(
-                  fields.guid,
-                  fields.id,
-                  fields.equipmentId,
-                  fields.createObject,
+                FoxyFormRow.detail(
+                  children: [
+                    fields.guid,
+                    fields.id,
+                    fields.equipmentId,
+                    fields.createObject,
+                  ],
                 ),
-                _row(
-                  fields.mapId,
-                  fields.zoneId,
-                  fields.areaId,
-                  fields.phaseMask,
+                FoxyFormRow.detail(
+                  children: [
+                    fields.mapId,
+                    fields.zoneId,
+                    fields.areaId,
+                    fields.phaseMask,
+                  ],
                 ),
-                _row(
-                  fields.positionX,
-                  fields.positionY,
-                  fields.positionZ,
-                  fields.orientation,
+                FoxyFormRow.detail(
+                  children: [
+                    fields.positionX,
+                    fields.positionY,
+                    fields.positionZ,
+                    fields.orientation,
+                  ],
                 ),
               ],
             ),
             FoxyFormSection(
               title: '刷新与移动',
               children: [
-                _row(
-                  fields.spawnMask,
-                  fields.spawnTimeSecs,
-                  fields.movementType,
-                  fields.wanderDistance,
+                FoxyFormRow.detail(
+                  children: [
+                    fields.spawnMask,
+                    fields.spawnTimeSecs,
+                    fields.movementType,
+                    fields.wanderDistance,
+                  ],
                 ),
-                _row(
-                  fields.currentWaypoint,
-                  fields.curHealth,
-                  fields.curMana,
-                  const SizedBox(),
+                FoxyFormRow.detail(
+                  children: [
+                    fields.currentWaypoint,
+                    fields.curHealth,
+                    fields.curMana,
+                  ],
                 ),
               ],
             ),
             FoxyFormSection(
               title: '实例覆盖',
               children: [
-                _row(
-                  fields.npcFlag,
-                  fields.unitFlags,
-                  fields.dynamicFlags,
-                  const SizedBox(),
+                FoxyFormRow.detail(
+                  children: [
+                    fields.npcFlag,
+                    fields.unitFlags,
+                    fields.dynamicFlags,
+                  ],
                 ),
-                _row(
-                  fields.scriptName,
-                  fields.spawnComment,
-                  const SizedBox(),
-                  const SizedBox(),
+                FoxyFormRow.detail(
+                  children: [fields.scriptName, fields.spawnComment],
                 ),
               ],
             ),
           ],
         ),
       ),
-    );
-  }
-
-  Widget _row(Widget first, Widget second, Widget third, Widget fourth) {
-    return Row(
-      spacing: FoxyTheme.spacingSm,
-      children: [
-        Expanded(child: first),
-        Expanded(child: second),
-        Expanded(child: third),
-        Expanded(child: fourth),
-      ],
     );
   }
 }

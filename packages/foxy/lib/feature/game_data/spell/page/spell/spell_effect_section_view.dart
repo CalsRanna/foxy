@@ -184,267 +184,210 @@ class SpellEffectSectionView extends StatelessWidget {
         return FoxyFormSection(
           title: title,
           children: [
-            Row(
-              spacing: FoxyTheme.spacingSm,
+            FoxyFormRow.detail(
               children: [
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '类型',
-                    child: FoxyEnumPicker<int>(
-                      title: '$title · 类型',
-                      controller: effCtrl,
-                      options: SpellEnums.spellEffectOptions,
-                      placeholder: 'Effect$i',
-                    ),
+                FoxyFormItem(
+                  label: '类型',
+                  child: FoxyEnumPicker<int>(
+                    title: '$title · 类型',
+                    controller: effCtrl,
+                    options: SpellEnums.spellEffectOptions,
+                    placeholder: 'Effect$i',
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '基础值',
-                    child: FoxyNumberInput<int>(
-                      placeholder: 'EffectBasePoints$i',
-                      controller: basePointsCtrl,
-                    ),
+                FoxyFormItem(
+                  label: '基础值',
+                  child: FoxyNumberInput<int>(
+                    placeholder: 'EffectBasePoints$i',
+                    controller: basePointsCtrl,
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '波动值',
-                    child: FoxyNumberInput<int>(
-                      placeholder: 'EffectDieSides$i',
-                      controller: dieSidesCtrl,
-                    ),
+                FoxyFormItem(
+                  label: '波动值',
+                  child: FoxyNumberInput<int>(
+                    placeholder: 'EffectDieSides$i',
+                    controller: dieSidesCtrl,
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '每级加成',
-                    child: FoxyNumberInput<double>(
-                      placeholder: 'EffectRealPointsPerLevel$i',
-                      controller: pointsPerLevelCtrl,
-                    ),
+                FoxyFormItem(
+                  label: '每级加成',
+                  child: FoxyNumberInput<double>(
+                    placeholder: 'EffectRealPointsPerLevel$i',
+                    controller: pointsPerLevelCtrl,
                   ),
                 ),
               ],
             ),
-            Row(
-              spacing: FoxyTheme.spacingSm,
+            FoxyFormRow.detail(
               children: [
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '机制',
-                    child: FoxyEnumPicker<int>(
-                      title: '$title · 机制',
-                      controller: mechanicCtrl,
-                      options: SpellEnums.spellMechanicOptions,
-                      placeholder: 'EffectMechanic$i',
-                    ),
+                FoxyFormItem(
+                  label: '机制',
+                  child: FoxyEnumPicker<int>(
+                    title: '$title · 机制',
+                    controller: mechanicCtrl,
+                    options: SpellEnums.spellMechanicOptions,
+                    placeholder: 'EffectMechanic$i',
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '连锁目标',
-                    child: FoxyNumberInput<int>(
-                      placeholder: 'EffectChainTargets$i',
-                      controller: chainTargetsCtrl,
-                    ),
+                FoxyFormItem(
+                  label: '连锁目标',
+                  child: FoxyNumberInput<int>(
+                    placeholder: 'EffectChainTargets$i',
+                    controller: chainTargetsCtrl,
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '光环',
-                    child: FoxyEnumPicker<int>(
-                      title: '$title · 光环',
-                      controller: auraCtrl,
-                      options: SpellEnums.spellAuraTypeOptions,
-                      placeholder: 'EffectAura$i',
-                    ),
+                FoxyFormItem(
+                  label: '光环',
+                  child: FoxyEnumPicker<int>(
+                    title: '$title · 光环',
+                    controller: auraCtrl,
+                    options: SpellEnums.spellAuraTypeOptions,
+                    placeholder: 'EffectAura$i',
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '光环周期(ms)',
-                    child: FoxyNumberInput<int>(
-                      placeholder: 'EffectAuraPeriod$i',
-                      controller: auraPeriodCtrl,
-                    ),
+                FoxyFormItem(
+                  label: '光环周期(ms)',
+                  child: FoxyNumberInput<int>(
+                    placeholder: 'EffectAuraPeriod$i',
+                    controller: auraPeriodCtrl,
                   ),
                 ),
               ],
             ),
-            Row(
-              spacing: FoxyTheme.spacingSm,
+            FoxyFormRow.detail(
               children: [
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '目标A',
-                    child: FoxyEnumPicker<int>(
-                      title: '$title · 目标A',
-                      controller: targetACtrl,
-                      options: SpellEnums.spellImplicitTargetOptions,
-                      placeholder: 'ImplicitTargetA$i',
-                    ),
+                FoxyFormItem(
+                  label: '目标A',
+                  child: FoxyEnumPicker<int>(
+                    title: '$title · 目标A',
+                    controller: targetACtrl,
+                    options: SpellEnums.spellImplicitTargetOptions,
+                    placeholder: 'ImplicitTargetA$i',
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '目标B',
-                    child: FoxyEnumPicker<int>(
-                      title: '$title · 目标B',
-                      controller: targetBCtrl,
-                      options: SpellEnums.spellImplicitTargetOptions,
-                      placeholder: 'ImplicitTargetB$i',
-                    ),
+                FoxyFormItem(
+                  label: '目标B',
+                  child: FoxyEnumPicker<int>(
+                    title: '$title · 目标B',
+                    controller: targetBCtrl,
+                    options: SpellEnums.spellImplicitTargetOptions,
+                    placeholder: 'ImplicitTargetB$i',
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '半径',
-                    child: FoxyNumberInput<int>(
-                      placeholder: 'EffectRadiusIndex$i',
-                      controller: radiusCtrl,
-                    ),
-                  ),
-                ),
-                const Expanded(child: SizedBox()),
-              ],
-            ),
-            Row(
-              spacing: FoxyTheme.spacingSm,
-              children: [
-                Expanded(
-                  child: FoxyFormItem(
-                    label: _miscValueLabel(effectValue, auraValue),
-                    child: _MiscValueInput(
-                      title:
-                          '$title · ${_miscValueLabel(effectValue, auraValue)}',
-                      placeholder: 'EffectMiscValue$i',
-                      group: miscValueGroup,
-                      options: miscOptions,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: _miscValueBLabel(effectValue, auraValue),
-                    child: _MiscValueInput(
-                      title:
-                          '$title · ${_miscValueBLabel(effectValue, auraValue)}',
-                      placeholder: 'EffectMiscValueB$i',
-                      group: miscValueBGroup,
-                      options: miscBOptions,
-                    ),
-                  ),
-                ),
-                const Expanded(child: SizedBox()),
-                const Expanded(child: SizedBox()),
-              ],
-            ),
-            Row(
-              spacing: FoxyTheme.spacingSm,
-              children: [
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '效果值倍率',
-                    child: FoxyNumberInput<double>(
-                      placeholder: 'EffectAmplitude$i',
-                      controller: amplitudeCtrl,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '效果伤害倍率',
-                    child: FoxyNumberInput<double>(
-                      placeholder: 'EffectChainAmplitude$i',
-                      controller: chainAmpCtrl,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '效果加成倍率',
-                    child: FoxyNumberInput<double>(
-                      placeholder: 'EffectBonusCoefficient$i',
-                      controller: bonusCoefCtrl,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '每连击点加成',
-                    child: FoxyNumberInput<double>(
-                      placeholder: 'EffectPointsPerCombo$i',
-                      controller: comboCtrl,
-                    ),
+                FoxyFormItem(
+                  label: '半径',
+                  child: FoxyNumberInput<int>(
+                    placeholder: 'EffectRadiusIndex$i',
+                    controller: radiusCtrl,
                   ),
                 ),
               ],
             ),
-            Row(
-              spacing: FoxyTheme.spacingSm,
+            FoxyFormRow.detail(
               children: [
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '制造物品',
-                    child: FoxyEntityPicker(
-                      delegate: ItemEntityPickerDelegates.itemTemplate,
-                      controller: itemTypeCtrl,
-                      placeholder: 'EffectItemType$i',
-                    ),
+                FoxyFormItem(
+                  label: _miscValueLabel(effectValue, auraValue),
+                  child: _MiscValueInput(
+                    title:
+                        '$title · ${_miscValueLabel(effectValue, auraValue)}',
+                    placeholder: 'EffectMiscValue$i',
+                    group: miscValueGroup,
+                    options: miscOptions,
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '触发法术',
-                    child: FoxyEntityPicker(
-                      delegate: SpellEntityPickerDelegates.spell,
-                      placeholder: 'EffectTriggerSpell$i',
-                      controller: triggerSpellCtrl,
-                    ),
+                FoxyFormItem(
+                  label: _miscValueBLabel(effectValue, auraValue),
+                  child: _MiscValueInput(
+                    title:
+                        '$title · ${_miscValueBLabel(effectValue, auraValue)}',
+                    placeholder: 'EffectMiscValueB$i',
+                    group: miscValueBGroup,
+                    options: miscBOptions,
                   ),
                 ),
-                const Expanded(child: SizedBox()),
-                const Expanded(child: SizedBox()),
               ],
             ),
-            Row(
-              spacing: FoxyTheme.spacingSm,
+            FoxyFormRow.detail(
               children: [
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '分类掩码A',
-                    child: FoxyFlagPicker(
-                      controller: maskAController,
-                      flags: SpellFlags.spellClassMaskBits,
-                      title: '分类掩码A',
-                      placeholder: 'EffectSpellClassMaskA$i',
-                    ),
+                FoxyFormItem(
+                  label: '效果值倍率',
+                  child: FoxyNumberInput<double>(
+                    placeholder: 'EffectAmplitude$i',
+                    controller: amplitudeCtrl,
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '分类掩码B',
-                    child: FoxyFlagPicker(
-                      controller: maskBController,
-                      flags: SpellFlags.spellClassMaskBits,
-                      title: '分类掩码B',
-                      placeholder: 'EffectSpellClassMaskB$i',
-                    ),
+                FoxyFormItem(
+                  label: '效果伤害倍率',
+                  child: FoxyNumberInput<double>(
+                    placeholder: 'EffectChainAmplitude$i',
+                    controller: chainAmpCtrl,
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '分类掩码C',
-                    child: FoxyFlagPicker(
-                      controller: maskCController,
-                      flags: SpellFlags.spellClassMaskBits,
-                      title: '分类掩码C',
-                      placeholder: 'EffectSpellClassMaskC$i',
-                    ),
+                FoxyFormItem(
+                  label: '效果加成倍率',
+                  child: FoxyNumberInput<double>(
+                    placeholder: 'EffectBonusCoefficient$i',
+                    controller: bonusCoefCtrl,
                   ),
                 ),
-                const Expanded(child: SizedBox()),
+                FoxyFormItem(
+                  label: '每连击点加成',
+                  child: FoxyNumberInput<double>(
+                    placeholder: 'EffectPointsPerCombo$i',
+                    controller: comboCtrl,
+                  ),
+                ),
+              ],
+            ),
+            FoxyFormRow.detail(
+              children: [
+                FoxyFormItem(
+                  label: '制造物品',
+                  child: FoxyEntityPicker(
+                    delegate: ItemEntityPickerDelegates.itemTemplate,
+                    controller: itemTypeCtrl,
+                    placeholder: 'EffectItemType$i',
+                  ),
+                ),
+                FoxyFormItem(
+                  label: '触发法术',
+                  child: FoxyEntityPicker(
+                    delegate: SpellEntityPickerDelegates.spell,
+                    placeholder: 'EffectTriggerSpell$i',
+                    controller: triggerSpellCtrl,
+                  ),
+                ),
+              ],
+            ),
+            FoxyFormRow.detail(
+              children: [
+                FoxyFormItem(
+                  label: '分类掩码A',
+                  child: FoxyFlagPicker(
+                    controller: maskAController,
+                    flags: SpellFlags.spellClassMaskBits,
+                    title: '分类掩码A',
+                    placeholder: 'EffectSpellClassMaskA$i',
+                  ),
+                ),
+                FoxyFormItem(
+                  label: '分类掩码B',
+                  child: FoxyFlagPicker(
+                    controller: maskBController,
+                    flags: SpellFlags.spellClassMaskBits,
+                    title: '分类掩码B',
+                    placeholder: 'EffectSpellClassMaskB$i',
+                  ),
+                ),
+                FoxyFormItem(
+                  label: '分类掩码C',
+                  child: FoxyFlagPicker(
+                    controller: maskCController,
+                    flags: SpellFlags.spellClassMaskBits,
+                    title: '分类掩码C',
+                    placeholder: 'EffectSpellClassMaskC$i',
+                  ),
+                ),
               ],
             ),
           ],

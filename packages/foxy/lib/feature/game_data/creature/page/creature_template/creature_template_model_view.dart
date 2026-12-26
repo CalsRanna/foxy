@@ -61,67 +61,53 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '生物 ID',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.creatureIDController,
-                  placeholder: 'CreatureID',
-                ),
+            FoxyFormItem(
+              label: '生物 ID',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.creatureIDController,
+                placeholder: 'CreatureID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '索引',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.idxController,
-                  placeholder: 'Idx',
-                ),
+            FoxyFormItem(
+              label: '索引',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.idxController,
+                placeholder: 'Idx',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '显示模型',
-                child: FoxyEntityPicker(
-                  delegate: CreatureEntityPickerDelegates.creatureDisplayInfo,
-                  controller: viewModel.creatureDisplayIDController,
-                  placeholder: 'CreatureDisplayID',
-                ),
+            FoxyFormItem(
+              label: '显示模型',
+              child: FoxyEntityPicker(
+                delegate: CreatureEntityPickerDelegates.creatureDisplayInfo,
+                controller: viewModel.creatureDisplayIDController,
+                placeholder: 'CreatureDisplayID',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '缩放比例',
-                child: FoxyNumberInput<double>(
-                  controller: viewModel.displayScaleController,
-                  placeholder: 'DisplayScale',
-                ),
+            FoxyFormItem(
+              label: '缩放比例',
+              child: FoxyNumberInput<double>(
+                controller: viewModel.displayScaleController,
+                placeholder: 'DisplayScale',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '权重概率',
-                child: FoxyNumberInput<double>(
-                  controller: viewModel.probabilityController,
-                  placeholder: 'Probability',
-                ),
+            FoxyFormItem(
+              label: '权重概率',
+              child: FoxyNumberInput<double>(
+                controller: viewModel.probabilityController,
+                placeholder: 'Probability',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '验证版本',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.verifiedBuildController,
-                  placeholder: 'VerifiedBuild',
-                ),
+            FoxyFormItem(
+              label: '验证版本',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.verifiedBuildController,
+                placeholder: 'VerifiedBuild',
               ),
             ),
           ],

@@ -183,59 +183,45 @@ class _PlayerCreateInfoCastSpellViewState
           mainAxisSize: MainAxisSize.min,
           spacing: FoxyTheme.spacingLg,
           children: [
-            Row(
-              spacing: FoxyTheme.spacingSm,
+            FoxyFormRow.dialog(
               children: [
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '种族掩码',
-                    child: FoxyFlagPicker(
-                      controller: viewModel.raceMaskController,
-                      flags:
-                          PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
-                      title: '种族掩码',
-                      placeholder: 'raceMask',
-                    ),
+                FoxyFormItem(
+                  label: '种族掩码',
+                  child: FoxyFlagPicker(
+                    controller: viewModel.raceMaskController,
+                    flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
+                    title: '种族掩码',
+                    placeholder: 'raceMask',
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '职业掩码',
-                    child: FoxyFlagPicker(
-                      controller: viewModel.classMaskController,
-                      flags:
-                          PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-                      title: '职业掩码',
-                      placeholder: 'classMask',
-                    ),
+                FoxyFormItem(
+                  label: '职业掩码',
+                  child: FoxyFlagPicker(
+                    controller: viewModel.classMaskController,
+                    flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
+                    title: '职业掩码',
+                    placeholder: 'classMask',
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '法术',
-                    child: FoxyEntityPicker(
-                      controller: viewModel.spellController,
-                      delegate: SpellEntityPickerDelegates.spell,
-                      placeholder: 'spell',
-                    ),
+                FoxyFormItem(
+                  label: '法术',
+                  child: FoxyEntityPicker(
+                    controller: viewModel.spellController,
+                    delegate: SpellEntityPickerDelegates.spell,
+                    placeholder: 'spell',
                   ),
                 ),
               ],
             ),
-            Row(
-              spacing: FoxyTheme.spacingSm,
+            FoxyFormRow.dialog(
               children: [
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '备注',
-                    child: FoxyStringInput(
-                      controller: viewModel.noteController,
-                      placeholder: 'note',
-                    ),
+                FoxyFormItem(
+                  label: '备注',
+                  child: FoxyStringInput(
+                    controller: viewModel.noteController,
+                    placeholder: 'note',
                   ),
                 ),
-                const Expanded(child: SizedBox()),
-                const Expanded(child: SizedBox()),
               ],
             ),
           ],

@@ -212,92 +212,62 @@ class TalentView extends StatelessWidget {
             FoxyFormSection(
               title: '基本信息',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: idInput),
-                    Expanded(child: tabIdInput),
-                    Expanded(child: tierIdInput),
-                    Expanded(child: columnIndexInput),
+                    idInput,
+                    tabIdInput,
+                    tierIdInput,
+                    columnIndexInput,
                   ],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
-                  children: [
-                    Expanded(child: flagsInput),
-                    Expanded(child: requiredSpellIdInput),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                  ],
+                FoxyFormRow.detail(
+                  children: [flagsInput, requiredSpellIdInput],
                 ),
               ],
             ),
             FoxyFormSection(
               title: '法术等级',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: spellRank0Input),
-                    Expanded(child: spellRank1Input),
-                    Expanded(child: spellRank2Input),
-                    Expanded(child: spellRank3Input),
+                    spellRank0Input,
+                    spellRank1Input,
+                    spellRank2Input,
+                    spellRank3Input,
                   ],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: spellRank4Input),
-                    Expanded(child: spellRank5Input),
-                    Expanded(child: spellRank6Input),
-                    Expanded(child: spellRank7Input),
+                    spellRank4Input,
+                    spellRank5Input,
+                    spellRank6Input,
+                    spellRank7Input,
                   ],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
-                  children: [
-                    Expanded(child: spellRank8Input),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                  ],
-                ),
+                FoxyFormRow.detail(children: [spellRank8Input]),
               ],
             ),
             FoxyFormSection(
               title: '前置条件',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: prereqTalent0Input),
-                    Expanded(child: prereqRank0Input),
-                    Expanded(child: prereqTalent1Input),
-                    Expanded(child: prereqRank1Input),
+                    prereqTalent0Input,
+                    prereqRank0Input,
+                    prereqTalent1Input,
+                    prereqRank1Input,
                   ],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
-                  children: [
-                    Expanded(child: prereqTalent2Input),
-                    Expanded(child: prereqRank2Input),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                  ],
+                FoxyFormRow.detail(
+                  children: [prereqTalent2Input, prereqRank2Input],
                 ),
               ],
             ),
             FoxyFormSection(
               title: '分类掩码',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
-                  children: [
-                    Expanded(child: categoryMask0Input),
-                    Expanded(child: categoryMask1Input),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                  ],
+                FoxyFormRow.detail(
+                  children: [categoryMask0Input, categoryMask1Input],
                 ),
               ],
             ),

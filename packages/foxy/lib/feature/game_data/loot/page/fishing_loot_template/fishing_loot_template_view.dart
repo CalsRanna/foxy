@@ -123,32 +123,14 @@ class FishingLootTemplateView extends StatelessWidget {
           FoxyFormSection(
             title: '基本信息',
             children: [
-              Row(
-                spacing: FoxyTheme.spacingSm,
-                children: [
-                  Expanded(child: entryInput),
-                  Expanded(child: itemInput),
-                  Expanded(child: referenceInput),
-                  Expanded(child: chanceInput),
-                ],
+              FoxyFormRow.detail(
+                children: [entryInput, itemInput, referenceInput, chanceInput],
               ),
-              Row(
-                spacing: FoxyTheme.spacingSm,
-                children: [
-                  Expanded(child: questRequiredInput),
-                  Expanded(child: lootModeInput),
-                  Expanded(child: groupIdInput),
-                  const Expanded(child: SizedBox()),
-                ],
+              FoxyFormRow.detail(
+                children: [questRequiredInput, lootModeInput, groupIdInput],
               ),
-              Row(
-                spacing: FoxyTheme.spacingSm,
-                children: [
-                  Expanded(child: minCountInput),
-                  Expanded(child: maxCountInput),
-                  Expanded(child: commentInput),
-                  const Expanded(child: SizedBox()),
-                ],
+              FoxyFormRow.detail(
+                children: [minCountInput, maxCountInput, commentInput],
               ),
             ],
           ),

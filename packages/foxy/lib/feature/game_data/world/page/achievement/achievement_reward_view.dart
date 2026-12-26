@@ -53,48 +53,37 @@ class _AchievementRewardViewState extends State<AchievementRewardView>
                 FoxyFormSection(
                   title: '称号与物品奖励',
                   children: [
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '成就编号',
-                            child: FoxyNumberInput<int>(
-                              controller: viewModel.idController,
-                              placeholder: 'ID',
-                            ),
+                        FoxyFormItem(
+                          label: '成就编号',
+                          child: FoxyNumberInput<int>(
+                            controller: viewModel.idController,
+                            placeholder: 'ID',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '联盟称号',
-                            child: FoxyEntityPicker(
-                              delegate:
-                                  ReferenceEntityPickerDelegates.charTitle,
-                              controller: viewModel.titleAController,
-                              placeholder: 'TitleA',
-                            ),
+                        FoxyFormItem(
+                          label: '联盟称号',
+                          child: FoxyEntityPicker(
+                            delegate: ReferenceEntityPickerDelegates.charTitle,
+                            controller: viewModel.titleAController,
+                            placeholder: 'TitleA',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '部落称号',
-                            child: FoxyEntityPicker(
-                              delegate:
-                                  ReferenceEntityPickerDelegates.charTitle,
-                              controller: viewModel.titleHController,
-                              placeholder: 'TitleH',
-                            ),
+                        FoxyFormItem(
+                          label: '部落称号',
+                          child: FoxyEntityPicker(
+                            delegate: ReferenceEntityPickerDelegates.charTitle,
+                            controller: viewModel.titleHController,
+                            placeholder: 'TitleH',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '奖励物品',
-                            child: FoxyEntityPicker(
-                              delegate: ItemEntityPickerDelegates.itemTemplate,
-                              controller: viewModel.itemIdController,
-                              placeholder: 'ItemID',
-                            ),
+                        FoxyFormItem(
+                          label: '奖励物品',
+                          child: FoxyEntityPicker(
+                            delegate: ItemEntityPickerDelegates.itemTemplate,
+                            controller: viewModel.itemIdController,
+                            placeholder: 'ItemID',
                           ),
                         ),
                       ],
@@ -104,55 +93,46 @@ class _AchievementRewardViewState extends State<AchievementRewardView>
                 FoxyFormSection(
                   title: '奖励邮件',
                   children: [
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '发件生物',
-                            child: FoxyEntityPicker(
-                              delegate: CreatureEntityPickerDelegates
-                                  .creatureTemplate,
-                              controller: viewModel.senderController,
-                              placeholder: 'Sender',
-                            ),
+                        FoxyFormItem(
+                          label: '发件生物',
+                          child: FoxyEntityPicker(
+                            delegate:
+                                CreatureEntityPickerDelegates.creatureTemplate,
+                            controller: viewModel.senderController,
+                            placeholder: 'Sender',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '邮件模板',
-                            child: FoxyEntityPicker(
-                              delegate:
-                                  ReferenceEntityPickerDelegates.mailTemplate,
-                              controller: viewModel.mailTemplateIdController,
-                              placeholder: 'MailTemplateID',
-                            ),
+                        FoxyFormItem(
+                          label: '邮件模板',
+                          child: FoxyEntityPicker(
+                            delegate:
+                                ReferenceEntityPickerDelegates.mailTemplate,
+                            controller: viewModel.mailTemplateIdController,
+                            placeholder: 'MailTemplateID',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '邮件主题',
-                            child: FoxyLocalePicker(
-                              entry: entry,
-                              controller: viewModel.subjectController,
-                              delegate: WorldLocalePickerDelegates
-                                  .achievementRewardSubject,
-                              placeholder: 'Subject',
-                              title: '邮件主题',
-                            ),
+                        FoxyFormItem(
+                          label: '邮件主题',
+                          child: FoxyLocalePicker(
+                            entry: entry,
+                            controller: viewModel.subjectController,
+                            delegate: WorldLocalePickerDelegates
+                                .achievementRewardSubject,
+                            placeholder: 'Subject',
+                            title: '邮件主题',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '邮件正文',
-                            child: FoxyLocalePicker(
-                              entry: entry,
-                              controller: viewModel.bodyController,
-                              delegate: WorldLocalePickerDelegates
-                                  .achievementRewardBody,
-                              placeholder: 'Body',
-                              title: '邮件正文',
-                            ),
+                        FoxyFormItem(
+                          label: '邮件正文',
+                          child: FoxyLocalePicker(
+                            entry: entry,
+                            controller: viewModel.bodyController,
+                            delegate: WorldLocalePickerDelegates
+                                .achievementRewardBody,
+                            placeholder: 'Body',
+                            title: '邮件正文',
                           ),
                         ),
                       ],

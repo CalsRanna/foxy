@@ -13,6 +13,10 @@ void main() {
 @reflectiveTest
 class FoxyFormDialogLayoutRuleTest extends AnalysisRuleTest {
   static const _widgets = '''
+class FoxyFormRow {
+  FoxyFormRow.detail({required List<Object> children});
+  FoxyFormRow.dialog({required List<Object> children});
+}
 class Row { Row({required List<Object> children}); }
 class Column { Column({required List<Object> children}); }
 class Expanded { Expanded({required Object child, int flex = 1}); }
@@ -33,6 +37,12 @@ class FoxyFormDialog { FoxyFormDialog({Object? child, Object? actions}); }
   void setUp() {
     rule = FoxyFormDialogLayout();
     super.setUp();
+  }
+
+  void test_detailRowInDialog_reports() async {
+    await _expectInvalidRow(
+      "FoxyFormRow.detail(children: [FoxyFormItem(label: 'ID')])",
+    );
   }
 
   void test_dialogBuilder_reports() async {
@@ -62,6 +72,13 @@ class SampleFormFields {
     await assertDiagnostics(source, [lint(source.indexOf(_four), 3)]);
   }
 
+  void test_fourColumns_reports() async {
+    const field = "FoxyFormItem(label: 'ID')";
+    await _expectInvalidRow(
+      'FoxyFormRow.dialog(children: [$field, $field, $field, $field])',
+    );
+  }
+
   void test_fullWidthField_reports() async {
     const source =
         '''
@@ -73,18 +90,18 @@ final dialog = FoxyFormDialog(child: Column(children: [FoxyFormItem(label: 'ID')
     ]);
   }
 
-  void test_missingPlaceholder_reports() async {
+  void test_handwrittenRow_reports() async {
     await _expectInvalidRow('Row(children: [$_field, $_field])');
+  }
+
+  void test_manualSpacer_reports() async {
+    await _expectInvalidRow('Row(children: [$_field, $_field, Spacer()])');
   }
 
   void test_nonUniformFlex_reports() async {
     await _expectInvalidRow(
       "Row(children: [Expanded(flex: 2, child: FoxyFormItem(label: 'ID')), $_field, $_empty])",
     );
-  }
-
-  void test_placeholderMustBeSizedBox_reports() async {
-    await _expectInvalidRow('Row(children: [$_field, $_field, Spacer()])');
   }
 
   void test_sharedFieldAndDynamicLabel_allowed() async {
@@ -97,12 +114,11 @@ class ValueListenableBuilder {
   ValueListenableBuilder({required Object Function(bool) builder});
 }
 class SampleDialogForm {
-  Object build(Fields fields) => Row(children: [
-    Expanded(child: fields.name),
-    Expanded(child: ValueListenableBuilder(builder: (linked) {
+  Object build(Fields fields) => FoxyFormRow.dialog(children: [
+    fields.name,
+    ValueListenableBuilder(builder: (linked) {
       return FoxyFormItem(label: linked ? 'Link' : 'ID');
-    })),
-    $_empty,
+    }),
   ]);
 }
 ''');
@@ -135,9 +151,12 @@ class SampleDetailView {
   Object build() => $_four;
   Object dialog() => FoxyFormDialog(
     child: Column(children: [
-      Row(children: [$_field, $_field, $_field]),
-      Row(children: [$_field, $_field, $_empty]),
-      Row(children: [$_field, $_empty, $_empty]),
+      FoxyFormRow.dialog(children: [FoxyFormItem(label: 'ID')]),
+      FoxyFormRow.dialog(children: [
+        FoxyFormItem(label: 'ID'),
+        FoxyFormItem(label: 'Name'),
+        FoxyFormItem(label: 'Level'),
+      ]),
     ]),
     actions: $_four,
   );
@@ -146,13 +165,13 @@ class SampleDetailView {
   }
 
   void test_unlabeledField_reports() async {
-    await _expectInvalidRow(
-      'Row(children: [Expanded(child: FoxyFormItem()), $_empty, $_empty])',
-    );
+    await _expectInvalidRow('FoxyFormRow.dialog(children: [FoxyFormItem()])');
   }
 
   Future<void> _expectInvalidRow(String row) async {
     final source = '${_widgets}final dialog = FoxyFormDialog(child: $row);';
-    await assertDiagnostics(source, [lint(source.indexOf(row), 3)]);
+    await assertDiagnostics(source, [
+      lint(source.indexOf(row), row.indexOf('(')),
+    ]);
   }
 }

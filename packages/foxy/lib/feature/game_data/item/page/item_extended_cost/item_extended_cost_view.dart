@@ -143,58 +143,41 @@ class ItemExtendedCostView extends StatelessWidget {
 
     /// 1. Basic info
     final basicRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: idInput),
-          Expanded(child: honorPointsInput),
-          Expanded(child: arenaPointsInput),
-          Expanded(child: arenaBracketInput),
+          idInput,
+          honorPointsInput,
+          arenaPointsInput,
+          arenaBracketInput,
         ],
       ),
     ];
 
     /// 2. Required items
     final itemRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: itemID0Input),
-          Expanded(child: itemCount0Input),
-          Expanded(child: itemID1Input),
-          Expanded(child: itemCount1Input),
+          itemID0Input,
+          itemCount0Input,
+          itemID1Input,
+          itemCount1Input,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: itemID2Input),
-          Expanded(child: itemCount2Input),
-          Expanded(child: itemID3Input),
-          Expanded(child: itemCount3Input),
+          itemID2Input,
+          itemCount2Input,
+          itemID3Input,
+          itemCount3Input,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: itemID4Input),
-          Expanded(child: itemCount4Input),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
+      FoxyFormRow.detail(children: [itemID4Input, itemCount4Input]),
     ];
 
     /// 3. Arena requirements & purchase group
     final requirementRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: requiredArenaRatingInput),
-          Expanded(child: itemPurchaseGroupInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(
+        children: [requiredArenaRatingInput, itemPurchaseGroupInput],
       ),
     ];
 

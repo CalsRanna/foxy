@@ -59,13 +59,12 @@ class CurrencyTypeView extends StatelessWidget {
             FoxyFormSection(
               title: '基本信息',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: idInput),
-                    Expanded(child: itemIdInput),
-                    Expanded(child: categoryIdInput),
-                    Expanded(child: bitIndexInput),
+                    idInput,
+                    itemIdInput,
+                    categoryIdInput,
+                    bitIndexInput,
                   ],
                 ),
               ],

@@ -56,29 +56,23 @@ class _SpellGroupMemberViewState extends State<SpellGroupMemberView>
   }
 
   Widget _buildDialogForm() {
-    return Row(
-      spacing: FoxyTheme.spacingSm,
+    return FoxyFormRow.dialog(
       children: [
-        Expanded(
-          child: FoxyFormItem(
-            label: '组编号',
-            child: FoxyNumberInput<int>(
-              controller: viewModel.idController,
-              placeholder: 'id',
-            ),
+        FoxyFormItem(
+          label: '组编号',
+          child: FoxyNumberInput<int>(
+            controller: viewModel.idController,
+            placeholder: 'id',
           ),
         ),
-        Expanded(
-          child: FoxyFormItem(
-            label: '法术/子组ID',
-            child: FoxyEntityPicker(
-              delegate: SpellEntityPickerDelegates.spell,
-              controller: viewModel.spellIdController,
-              placeholder: 'spell_id',
-            ),
+        FoxyFormItem(
+          label: '法术/子组ID',
+          child: FoxyEntityPicker(
+            delegate: SpellEntityPickerDelegates.spell,
+            controller: viewModel.spellIdController,
+            placeholder: 'spell_id',
           ),
         ),
-        const Expanded(child: SizedBox()),
       ],
     );
   }

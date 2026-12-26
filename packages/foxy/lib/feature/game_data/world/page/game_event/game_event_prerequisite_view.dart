@@ -58,29 +58,23 @@ class _GameEventPrerequisiteViewState extends State<GameEventPrerequisiteView>
   }
 
   Widget _buildDialogForm() {
-    return Row(
-      spacing: FoxyTheme.spacingSm,
+    return FoxyFormRow.dialog(
       children: [
-        Expanded(
-          child: FoxyFormItem(
-            label: '事件编号',
-            child: FoxyNumberInput<int>(
-              controller: viewModel.eventEntryController,
-              placeholder: 'eventEntry',
-            ),
+        FoxyFormItem(
+          label: '事件编号',
+          child: FoxyNumberInput<int>(
+            controller: viewModel.eventEntryController,
+            placeholder: 'eventEntry',
           ),
         ),
-        Expanded(
-          child: FoxyFormItem(
-            label: '前置事件',
-            child: FoxyEntityPicker(
-              delegate: WorldEntityPickerDelegates.gameEvent,
-              controller: viewModel.prerequisiteEventController,
-              placeholder: 'prerequisite_event',
-            ),
+        FoxyFormItem(
+          label: '前置事件',
+          child: FoxyEntityPicker(
+            delegate: WorldEntityPickerDelegates.gameEvent,
+            controller: viewModel.prerequisiteEventController,
+            placeholder: 'prerequisite_event',
           ),
         ),
-        const Expanded(child: SizedBox()),
       ],
     );
   }

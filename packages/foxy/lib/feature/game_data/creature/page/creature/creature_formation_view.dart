@@ -62,88 +62,69 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
       mainAxisSize: MainAxisSize.min,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '队长实例',
-                child: FoxyEntityPicker(
-                  delegate: CreatureEntityPickerDelegates.formationLeader,
-                  controller: viewModel.leaderGuidController,
-                  placeholder: 'leaderGUID',
-                ),
+            FoxyFormItem(
+              label: '队长实例',
+              child: FoxyEntityPicker(
+                delegate: CreatureEntityPickerDelegates.formationLeader,
+                controller: viewModel.leaderGuidController,
+                placeholder: 'leaderGUID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '成员实例',
-                child: FoxyEntityPicker(
-                  delegate: CreatureEntityPickerDelegates.creature,
-                  controller: viewModel.memberGuidController,
-                  placeholder: 'memberGUID',
-                ),
+            FoxyFormItem(
+              label: '成员实例',
+              child: FoxyEntityPicker(
+                delegate: CreatureEntityPickerDelegates.creature,
+                controller: viewModel.memberGuidController,
+                placeholder: 'memberGUID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '编队行为',
-                child: FoxyFlagPicker(
-                  controller: viewModel.groupAIController,
-                  flags: CreatureFlags.formationOptions,
-                  title: '编队行为',
-                  placeholder: 'groupAI',
-                ),
+            FoxyFormItem(
+              label: '编队行为',
+              child: FoxyFlagPicker(
+                controller: viewModel.groupAIController,
+                flags: CreatureFlags.formationOptions,
+                title: '编队行为',
+                placeholder: 'groupAI',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '跟随距离',
-                child: FoxyNumberInput<double>(
-                  controller: viewModel.distController,
-                  placeholder: 'dist',
-                ),
+            FoxyFormItem(
+              label: '跟随距离',
+              child: FoxyNumberInput<double>(
+                controller: viewModel.distController,
+                placeholder: 'dist',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '角度（°）',
-                child: FoxyNumberInput<double>(
-                  controller: viewModel.angleController,
-                  placeholder: 'angle',
-                ),
+            FoxyFormItem(
+              label: '角度（°）',
+              child: FoxyNumberInput<double>(
+                controller: viewModel.angleController,
+                placeholder: 'angle',
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '折返点 1',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.point1Controller,
-                  placeholder: 'point_1',
-                ),
+            FoxyFormItem(
+              label: '折返点 1',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.point1Controller,
+                placeholder: 'point_1',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '折返点 2',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.point2Controller,
-                  placeholder: 'point_2',
-                ),
+            FoxyFormItem(
+              label: '折返点 2',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.point2Controller,
+                placeholder: 'point_2',
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

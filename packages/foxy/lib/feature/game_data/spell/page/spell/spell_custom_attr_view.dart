@@ -43,31 +43,24 @@ class _SpellCustomAttrViewState extends State<SpellCustomAttrView> {
                 FoxyFormSection(
                   title: '自定义属性',
                   children: [
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '编号',
-                            child: FoxyNumberInput<int>(
-                              controller: viewModel.spellIdController,
-                              placeholder: 'spell_id',
-                            ),
+                        FoxyFormItem(
+                          label: '编号',
+                          child: FoxyNumberInput<int>(
+                            controller: viewModel.spellIdController,
+                            placeholder: 'spell_id',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '属性',
-                            child: FoxyFlagPicker(
-                              controller: viewModel.attributesController,
-                              flags: SpellFlags.spellCustomAttributeOptions,
-                              title: '自定义属性',
-                              placeholder: 'attributes',
-                            ),
+                        FoxyFormItem(
+                          label: '属性',
+                          child: FoxyFlagPicker(
+                            controller: viewModel.attributesController,
+                            flags: SpellFlags.spellCustomAttributeOptions,
+                            title: '自定义属性',
+                            placeholder: 'attributes',
                           ),
                         ),
-                        const Expanded(child: SizedBox()),
-                        const Expanded(child: SizedBox()),
                       ],
                     ),
                   ],

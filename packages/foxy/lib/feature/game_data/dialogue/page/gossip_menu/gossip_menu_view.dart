@@ -44,15 +44,7 @@ class GossipMenuView extends StatelessWidget {
             FoxyFormSection(
               title: '基本信息',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
-                  children: [
-                    Expanded(child: menuIdInput),
-                    Expanded(child: textIdInput),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                  ],
-                ),
+                FoxyFormRow.detail(children: [menuIdInput, textIdInput]),
               ],
             ),
           ],

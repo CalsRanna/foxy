@@ -60,14 +60,8 @@ class QuestSortView extends StatelessWidget {
             FoxyFormSection(
               title: '基本信息',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
-                  children: [
-                    Expanded(child: idInput),
-                    Expanded(child: nameInput),
-                    Expanded(child: sortNameLangFlagsInput),
-                    const Expanded(child: SizedBox()),
-                  ],
+                FoxyFormRow.detail(
+                  children: [idInput, nameInput, sortNameLangFlagsInput],
                 ),
               ],
             ),

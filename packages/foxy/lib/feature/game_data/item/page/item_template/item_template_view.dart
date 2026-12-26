@@ -146,31 +146,23 @@ class ItemTemplateView extends StatelessWidget {
     );
 
     final basicRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
+        children: [entryInput, nameInput, descriptionInput, qualityInput],
+      ),
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: entryInput),
-          Expanded(child: nameInput),
-          Expanded(child: descriptionInput),
-          Expanded(child: qualityInput),
+          classInput,
+          subclassInput,
+          soundOverrideSubclassInput,
+          materialInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: classInput),
-          Expanded(child: subclassInput),
-          Expanded(child: soundOverrideSubclassInput),
-          Expanded(child: materialInput),
-        ],
-      ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: displayIdInput),
-          Expanded(child: inventoryTypeInput),
-          Expanded(child: sheathInput),
-          Expanded(child: bondingInput),
+          displayIdInput,
+          inventoryTypeInput,
+          sheathInput,
+          bondingInput,
         ],
       ),
     ];
@@ -322,75 +314,32 @@ class ItemTemplateView extends StatelessWidget {
     );
 
     final setRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: itemsetInput),
-          Expanded(child: randomPropertyInput),
-          Expanded(child: randomSuffixInput),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(
+        children: [itemsetInput, randomPropertyInput, randomSuffixInput],
       ),
     ];
 
     final pricingRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: buyPriceInput),
-          Expanded(child: sellPriceInput),
-          Expanded(child: buyCountInput),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(
+        children: [buyPriceInput, sellPriceInput, buyCountInput],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: stackableInput),
-          Expanded(child: maxcountInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
+      FoxyFormRow.detail(children: [stackableInput, maxcountInput]),
     ];
 
     final containerMiscRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(children: [containerSlotsInput, bagFamilyInput]),
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: containerSlotsInput),
-          Expanded(child: bagFamilyInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
+          maxDurabilityInput,
+          totemCategoryInput,
+          foodTypeInput,
+          itemLimitCategoryInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: maxDurabilityInput),
-          Expanded(child: totemCategoryInput),
-          Expanded(child: foodTypeInput),
-          Expanded(child: itemLimitCategoryInput),
-        ],
+      FoxyFormRow.detail(
+        children: [startquestInput, durationInput, disenchantIdInput],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: startquestInput),
-          Expanded(child: durationInput),
-          Expanded(child: disenchantIdInput),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: minMoneyLootInput),
-          Expanded(child: maxMoneyLootInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
+      FoxyFormRow.detail(children: [minMoneyLootInput, maxMoneyLootInput]),
     ];
 
     /// ==================== Card 3: Flags ====================
@@ -423,14 +372,8 @@ class ItemTemplateView extends StatelessWidget {
     );
 
     final flagsRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: flagsInput),
-          Expanded(child: flagsExtraInput),
-          Expanded(child: flagsCustomInput),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(
+        children: [flagsInput, flagsExtraInput, flagsCustomInput],
       ),
     ];
 

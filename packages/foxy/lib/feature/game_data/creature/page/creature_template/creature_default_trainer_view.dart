@@ -47,30 +47,23 @@ class _CreatureDefaultTrainerViewState extends State<CreatureDefaultTrainerView>
               FoxyFormSection(
                 title: '默认训练师绑定',
                 children: [
-                  Row(
-                    spacing: FoxyTheme.spacingSm,
+                  FoxyFormRow.detail(
                     children: [
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '生物编号',
-                          child: FoxyNumberInput<int>(
-                            controller: viewModel.creatureIdController,
-                            placeholder: 'CreatureId',
-                          ),
+                      FoxyFormItem(
+                        label: '生物编号',
+                        child: FoxyNumberInput<int>(
+                          controller: viewModel.creatureIdController,
+                          placeholder: 'CreatureId',
                         ),
                       ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '训练师',
-                          child: FoxyEntityPicker(
-                            delegate: CreatureEntityPickerDelegates.trainer,
-                            controller: viewModel.trainerIdController,
-                            placeholder: 'TrainerId',
-                          ),
+                      FoxyFormItem(
+                        label: '训练师',
+                        child: FoxyEntityPicker(
+                          delegate: CreatureEntityPickerDelegates.trainer,
+                          controller: viewModel.trainerIdController,
+                          placeholder: 'TrainerId',
                         ),
                       ),
-                      const Expanded(child: SizedBox()),
-                      const Expanded(child: SizedBox()),
                     ],
                   ),
                 ],

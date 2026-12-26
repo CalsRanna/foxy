@@ -66,177 +66,139 @@ class _SkillLineAbilityViewState extends State<SkillLineAbilityView>
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '编号',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.idController,
-                  placeholder: 'ID',
-                ),
+            FoxyFormItem(
+              label: '编号',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.idController,
+                placeholder: 'ID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '技能线',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.skillLineController,
-                  placeholder: 'SkillLine',
-                ),
+            FoxyFormItem(
+              label: '技能线',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.skillLineController,
+                placeholder: 'SkillLine',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '法术',
-                child: FoxyEntityPicker(
-                  delegate: SpellEntityPickerDelegates.spell,
-                  controller: viewModel.spellController,
-                  placeholder: 'Spell',
-                ),
+            FoxyFormItem(
+              label: '法术',
+              child: FoxyEntityPicker(
+                delegate: SpellEntityPickerDelegates.spell,
+                controller: viewModel.spellController,
+                placeholder: 'Spell',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '获得方式',
-                child: FoxyEnumPicker<int>(
-                  title: '获得方式',
-                  controller: viewModel.acquireMethodController,
-                  options: SkillLineConstants.skillAcquireMethodOptions,
-                  placeholder: 'AcquireMethod',
-                ),
+            FoxyFormItem(
+              label: '获得方式',
+              child: FoxyEnumPicker<int>(
+                title: '获得方式',
+                controller: viewModel.acquireMethodController,
+                options: SkillLineConstants.skillAcquireMethodOptions,
+                placeholder: 'AcquireMethod',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '最低技能等级',
-                child: FoxyNumberInput<int>(
-                  placeholder: 'MinSkillLineRank',
-                  controller: viewModel.minSkillLineRankController,
-                ),
+            FoxyFormItem(
+              label: '最低技能等级',
+              child: FoxyNumberInput<int>(
+                placeholder: 'MinSkillLineRank',
+                controller: viewModel.minSkillLineRankController,
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '取代法术',
-                child: FoxyEntityPicker(
-                  delegate: SpellEntityPickerDelegates.spell,
-                  controller: viewModel.supercededBySpellController,
-                  placeholder: 'SupercededBySpell',
-                ),
+            FoxyFormItem(
+              label: '取代法术',
+              child: FoxyEntityPicker(
+                delegate: SpellEntityPickerDelegates.spell,
+                controller: viewModel.supercededBySpellController,
+                placeholder: 'SupercededBySpell',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '种族掩码',
-                child: FoxyFlagPicker(
-                  controller: viewModel.raceMaskController,
-                  flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
-                  title: '种族掩码',
-                  placeholder: 'RaceMask',
-                ),
+            FoxyFormItem(
+              label: '种族掩码',
+              child: FoxyFlagPicker(
+                controller: viewModel.raceMaskController,
+                flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
+                title: '种族掩码',
+                placeholder: 'RaceMask',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '职业掩码',
-                child: FoxyFlagPicker(
-                  controller: viewModel.classMaskController,
-                  flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-                  title: '职业掩码',
-                  placeholder: 'ClassMask',
-                ),
+            FoxyFormItem(
+              label: '职业掩码',
+              child: FoxyFlagPicker(
+                controller: viewModel.classMaskController,
+                flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
+                title: '职业掩码',
+                placeholder: 'ClassMask',
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '排除种族',
-                child: FoxyFlagPicker(
-                  controller: viewModel.excludeRaceController,
-                  flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
-                  title: '排除种族',
-                  placeholder: 'ExcludeRace',
-                ),
+            FoxyFormItem(
+              label: '排除种族',
+              child: FoxyFlagPicker(
+                controller: viewModel.excludeRaceController,
+                flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
+                title: '排除种族',
+                placeholder: 'ExcludeRace',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '排除职业',
-                child: FoxyFlagPicker(
-                  controller: viewModel.excludeClassController,
-                  flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-                  title: '排除职业',
-                  placeholder: 'ExcludeClass',
-                ),
+            FoxyFormItem(
+              label: '排除职业',
+              child: FoxyFlagPicker(
+                controller: viewModel.excludeClassController,
+                flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
+                title: '排除职业',
+                placeholder: 'ExcludeClass',
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
         FoxyDialog.sectionTitle(context, '等级上限与点数'),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '变绿技能等级',
-                child: FoxyNumberInput<int>(
-                  placeholder: 'TrivialSkillLineRankLow',
-                  controller: viewModel.trivialSkillLineRankLowController,
-                ),
+            FoxyFormItem(
+              label: '变绿技能等级',
+              child: FoxyNumberInput<int>(
+                placeholder: 'TrivialSkillLineRankLow',
+                controller: viewModel.trivialSkillLineRankLowController,
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '变灰技能等级',
-                child: FoxyNumberInput<int>(
-                  placeholder: 'TrivialSkillLineRankHigh',
-                  controller: viewModel.trivialSkillLineRankHighController,
-                ),
+            FoxyFormItem(
+              label: '变灰技能等级',
+              child: FoxyNumberInput<int>(
+                placeholder: 'TrivialSkillLineRankHigh',
+                controller: viewModel.trivialSkillLineRankHighController,
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '角色点数 0',
-                child: FoxyNumberInput<int>(
-                  placeholder: 'CharacterPoints0',
-                  controller: viewModel.characterPoints0Controller,
-                ),
+            FoxyFormItem(
+              label: '角色点数 0',
+              child: FoxyNumberInput<int>(
+                placeholder: 'CharacterPoints0',
+                controller: viewModel.characterPoints0Controller,
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '角色点数 1',
-                child: FoxyNumberInput<int>(
-                  placeholder: 'CharacterPoints1',
-                  controller: viewModel.characterPoints1Controller,
-                ),
+            FoxyFormItem(
+              label: '角色点数 1',
+              child: FoxyNumberInput<int>(
+                placeholder: 'CharacterPoints1',
+                controller: viewModel.characterPoints1Controller,
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

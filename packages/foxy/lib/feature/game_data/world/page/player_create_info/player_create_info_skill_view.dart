@@ -182,67 +182,52 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
           mainAxisSize: MainAxisSize.min,
           spacing: FoxyTheme.spacingLg,
           children: [
-            Row(
-              spacing: FoxyTheme.spacingSm,
+            FoxyFormRow.dialog(
               children: [
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '种族掩码',
-                    child: FoxyFlagPicker(
-                      controller: viewModel.raceMaskController,
-                      flags:
-                          PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
-                      title: '种族掩码',
-                      placeholder: 'raceMask',
-                    ),
+                FoxyFormItem(
+                  label: '种族掩码',
+                  child: FoxyFlagPicker(
+                    controller: viewModel.raceMaskController,
+                    flags: PlayerCreateInfoConstants.playerCreateRaceMaskFlags,
+                    title: '种族掩码',
+                    placeholder: 'raceMask',
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '职业掩码',
-                    child: FoxyFlagPicker(
-                      controller: viewModel.classMaskController,
-                      flags:
-                          PlayerCreateInfoConstants.playerCreateClassMaskFlags,
-                      title: '职业掩码',
-                      placeholder: 'classMask',
-                    ),
+                FoxyFormItem(
+                  label: '职业掩码',
+                  child: FoxyFlagPicker(
+                    controller: viewModel.classMaskController,
+                    flags: PlayerCreateInfoConstants.playerCreateClassMaskFlags,
+                    title: '职业掩码',
+                    placeholder: 'classMask',
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '技能',
-                    child: FoxyEntityPicker(
-                      controller: viewModel.skillController,
-                      delegate: SpellEntityPickerDelegates.skillLine,
-                      placeholder: 'skill',
-                    ),
+                FoxyFormItem(
+                  label: '技能',
+                  child: FoxyEntityPicker(
+                    controller: viewModel.skillController,
+                    delegate: SpellEntityPickerDelegates.skillLine,
+                    placeholder: 'skill',
                   ),
                 ),
               ],
             ),
-            Row(
-              spacing: FoxyTheme.spacingSm,
+            FoxyFormRow.dialog(
               children: [
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '阶数',
-                    child: FoxyNumberInput<int>(
-                      controller: viewModel.rankController,
-                      placeholder: 'rank',
-                    ),
+                FoxyFormItem(
+                  label: '阶数',
+                  child: FoxyNumberInput<int>(
+                    controller: viewModel.rankController,
+                    placeholder: 'rank',
                   ),
                 ),
-                Expanded(
-                  child: FoxyFormItem(
-                    label: '备注',
-                    child: FoxyStringInput(
-                      controller: viewModel.commentController,
-                      placeholder: 'comment',
-                    ),
+                FoxyFormItem(
+                  label: '备注',
+                  child: FoxyStringInput(
+                    controller: viewModel.commentController,
+                    placeholder: 'comment',
                   ),
                 ),
-                const Expanded(child: SizedBox()),
               ],
             ),
           ],

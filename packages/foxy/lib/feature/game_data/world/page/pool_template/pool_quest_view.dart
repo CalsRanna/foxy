@@ -61,35 +61,28 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '任务',
-                child: FoxyEntityPicker(
-                  delegate: QuestEntityPickerDelegates.questTemplate,
-                  controller: viewModel.entryController,
-                  placeholder: 'entry',
-                ),
+            FoxyFormItem(
+              label: '任务',
+              child: FoxyEntityPicker(
+                delegate: QuestEntityPickerDelegates.questTemplate,
+                controller: viewModel.entryController,
+                placeholder: 'entry',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '刷新池 ID',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.poolEntryController,
-                  placeholder: 'pool_entry',
-                ),
+            FoxyFormItem(
+              label: '刷新池 ID',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.poolEntryController,
+                placeholder: 'pool_entry',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '描述',
-                child: FoxyStringInput(
-                  controller: viewModel.descriptionController,
-                  placeholder: 'description',
-                ),
+            FoxyFormItem(
+              label: '描述',
+              child: FoxyStringInput(
+                controller: viewModel.descriptionController,
+                placeholder: 'description',
               ),
             ),
           ],

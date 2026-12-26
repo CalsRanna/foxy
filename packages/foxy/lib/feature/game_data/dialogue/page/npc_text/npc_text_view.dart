@@ -186,107 +186,76 @@ class NpcTextView extends StatelessWidget {
     return FoxyFormSection(
       title: '组 $index',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '语言',
-                child: FoxyEnumPicker<int>(
-                  title: '文本 $index · 语言',
-                  controller: languageController,
-                  options: GossipMenuOptionConstants.npcTextLanguages,
-                  placeholder: 'lang$index',
-                ),
+            FoxyFormItem(
+              label: '语言',
+              child: FoxyEnumPicker<int>(
+                title: '文本 $index · 语言',
+                controller: languageController,
+                options: GossipMenuOptionConstants.npcTextLanguages,
+                placeholder: 'lang$index',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '几率',
-                child: FoxyNumberInput<double>(
-                  controller: probabilityController,
-                  placeholder: 'Probability$index',
-                ),
+            FoxyFormItem(
+              label: '几率',
+              child: FoxyNumberInput<double>(
+                controller: probabilityController,
+                placeholder: 'Probability$index',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '广播文本',
-                child: FoxyEntityPicker(
-                  delegate: DialogueEntityPickerDelegates.broadcastText,
-                  controller: broadcastController,
-                  placeholder: 'BroadcastTextID$index',
-                ),
+            FoxyFormItem(
+              label: '广播文本',
+              child: FoxyEntityPicker(
+                delegate: DialogueEntityPickerDelegates.broadcastText,
+                controller: broadcastController,
+                placeholder: 'BroadcastTextID$index',
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '文本 0',
-                child: SignalBuilder(
-                  builder: (_) => FoxyLocalePicker(
-                    entry: viewModel.persistedKey.value,
-                    controller: text0Controller,
-                    delegate: text0Delegate,
-                    placeholder: 'text${index}_0',
-                    title: '文本 $index-0',
-                  ),
+            FoxyFormItem(
+              label: '文本 0',
+              child: SignalBuilder(
+                builder: (_) => FoxyLocalePicker(
+                  entry: viewModel.persistedKey.value,
+                  controller: text0Controller,
+                  delegate: text0Delegate,
+                  placeholder: 'text${index}_0',
+                  title: '文本 $index-0',
                 ),
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '文本 1',
-                child: SignalBuilder(
-                  builder: (_) => FoxyLocalePicker(
-                    entry: viewModel.persistedKey.value,
-                    controller: text1Controller,
-                    delegate: text1Delegate,
-                    placeholder: 'text${index}_1',
-                    title: '文本 $index-1',
-                  ),
+            FoxyFormItem(
+              label: '文本 1',
+              child: SignalBuilder(
+                builder: (_) => FoxyLocalePicker(
+                  entry: viewModel.persistedKey.value,
+                  controller: text1Controller,
+                  delegate: text1Delegate,
+                  placeholder: 'text${index}_1',
+                  title: '文本 $index-1',
                 ),
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: _delayField('延迟 1', 'em${index}_0', delay0Controller),
-            ),
-            Expanded(
-              child: _emoteField('表情 1', 'em${index}_1', emote0Controller),
-            ),
-            Expanded(
-              child: _delayField('延迟 2', 'em${index}_2', delay1Controller),
-            ),
-            Expanded(
-              child: _emoteField('表情 2', 'em${index}_3', emote1Controller),
-            ),
+            _delayField('延迟 1', 'em${index}_0', delay0Controller),
+            _emoteField('表情 1', 'em${index}_1', emote0Controller),
+            _delayField('延迟 2', 'em${index}_2', delay1Controller),
+            _emoteField('表情 2', 'em${index}_3', emote1Controller),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: _delayField('延迟 3', 'em${index}_4', delay2Controller),
-            ),
-            Expanded(
-              child: _emoteField('表情 3', 'em${index}_5', emote2Controller),
-            ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
+            _delayField('延迟 3', 'em${index}_4', delay2Controller),
+            _emoteField('表情 3', 'em${index}_5', emote2Controller),
           ],
         ),
       ],
@@ -297,29 +266,22 @@ class NpcTextView extends StatelessWidget {
     return FoxyFormSection(
       title: '基本信息',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '编号',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.idController,
-                  placeholder: 'ID',
-                ),
+            FoxyFormItem(
+              label: '编号',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.idController,
+                placeholder: 'ID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '验证版本',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.verifiedBuildController,
-                  placeholder: 'VerifiedBuild',
-                ),
+            FoxyFormItem(
+              label: '验证版本',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.verifiedBuildController,
+                placeholder: 'VerifiedBuild',
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

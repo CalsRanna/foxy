@@ -25,64 +25,25 @@ class GameObjectDialogForm extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.guid),
-            Expanded(child: fields.state),
-            Expanded(child: fields.animProgress),
-          ],
+        FoxyFormRow.dialog(
+          children: [fields.guid, fields.state, fields.animProgress],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.mapId),
-            Expanded(child: fields.zoneId),
-            Expanded(child: fields.areaId),
-          ],
+        FoxyFormRow.dialog(
+          children: [fields.mapId, fields.zoneId, fields.areaId],
         ),
         FoxyDialog.sectionTitle(context, '位置与旋转'),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.positionX),
-            Expanded(child: fields.positionY),
-            Expanded(child: fields.positionZ),
-          ],
+        FoxyFormRow.dialog(
+          children: [fields.positionX, fields.positionY, fields.positionZ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.rotation0),
-            Expanded(child: fields.rotation1),
-            Expanded(child: fields.rotation2),
-          ],
+        FoxyFormRow.dialog(
+          children: [fields.rotation0, fields.rotation1, fields.rotation2],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.rotation3),
-            Expanded(child: fields.orientation),
-            const Expanded(child: SizedBox()),
-          ],
-        ),
+        FoxyFormRow.dialog(children: [fields.rotation3, fields.orientation]),
         FoxyDialog.sectionTitle(context, '刷新与脚本'),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.phaseMask),
-            Expanded(child: fields.spawnMask),
-            Expanded(child: fields.spawnTimeSecs),
-          ],
+        FoxyFormRow.dialog(
+          children: [fields.phaseMask, fields.spawnMask, fields.spawnTimeSecs],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: fields.scriptName),
-            Expanded(child: fields.spawnComment),
-            const Expanded(child: SizedBox()),
-          ],
-        ),
+        FoxyFormRow.dialog(children: [fields.scriptName, fields.spawnComment]),
       ],
     );
   }
@@ -112,58 +73,61 @@ class GameObjectView extends StatelessWidget {
             FoxyFormSection(
               title: '基本信息',
               children: [
-                _row(fields.guid, fields.id, fields.state, fields.animProgress),
-                _row(
-                  fields.mapId,
-                  fields.zoneId,
-                  fields.areaId,
-                  fields.phaseMask,
+                FoxyFormRow.detail(
+                  children: [
+                    fields.guid,
+                    fields.id,
+                    fields.state,
+                    fields.animProgress,
+                  ],
+                ),
+                FoxyFormRow.detail(
+                  children: [
+                    fields.mapId,
+                    fields.zoneId,
+                    fields.areaId,
+                    fields.phaseMask,
+                  ],
                 ),
               ],
             ),
             FoxyFormSection(
               title: '位置与旋转',
               children: [
-                _row(
-                  fields.positionX,
-                  fields.positionY,
-                  fields.positionZ,
-                  fields.orientation,
+                FoxyFormRow.detail(
+                  children: [
+                    fields.positionX,
+                    fields.positionY,
+                    fields.positionZ,
+                    fields.orientation,
+                  ],
                 ),
-                _row(
-                  fields.rotation0,
-                  fields.rotation1,
-                  fields.rotation2,
-                  fields.rotation3,
+                FoxyFormRow.detail(
+                  children: [
+                    fields.rotation0,
+                    fields.rotation1,
+                    fields.rotation2,
+                    fields.rotation3,
+                  ],
                 ),
               ],
             ),
             FoxyFormSection(
               title: '刷新与脚本',
               children: [
-                _row(
-                  fields.spawnMask,
-                  fields.spawnTimeSecs,
-                  fields.scriptName,
-                  fields.spawnComment,
+                FoxyFormRow.detail(
+                  children: [
+                    fields.spawnMask,
+                    fields.spawnTimeSecs,
+                    fields.scriptName,
+                    fields.spawnComment,
+                  ],
                 ),
               ],
             ),
           ],
         ),
       ),
-    );
-  }
-
-  Widget _row(Widget first, Widget second, Widget third, Widget fourth) {
-    return Row(
-      spacing: FoxyTheme.spacingSm,
-      children: [
-        Expanded(child: first),
-        Expanded(child: second),
-        Expanded(child: third),
-        Expanded(child: fourth),
-      ],
     );
   }
 }

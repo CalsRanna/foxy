@@ -62,29 +62,23 @@ class _GameObjectQuestEnderViewState extends State<GameObjectQuestEnderView>
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '物体编号',
-                child: FoxyEntityPicker(
-                  delegate: WorldEntityPickerDelegates.gameObjectTemplate,
-                  controller: viewModel.idController,
-                  placeholder: 'id',
-                ),
+            FoxyFormItem(
+              label: '物体编号',
+              child: FoxyEntityPicker(
+                delegate: WorldEntityPickerDelegates.gameObjectTemplate,
+                controller: viewModel.idController,
+                placeholder: 'id',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '任务编号',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.questController,
-                  placeholder: 'quest',
-                ),
+            FoxyFormItem(
+              label: '任务编号',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.questController,
+                placeholder: 'quest',
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

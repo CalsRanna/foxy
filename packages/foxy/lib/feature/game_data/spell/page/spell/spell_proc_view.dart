@@ -47,80 +47,64 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                 FoxyFormSection(
                   title: '基础过滤',
                   children: [
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '法术编号',
-                            child: FoxyNumberInput<int>(
-                              controller: viewModel.spellIdController,
-                              placeholder: 'SpellId',
-                            ),
+                        FoxyFormItem(
+                          label: '法术编号',
+                          child: FoxyNumberInput<int>(
+                            controller: viewModel.spellIdController,
+                            placeholder: 'SpellId',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '法术学派掩码',
-                            child: FoxyFlagPicker(
-                              controller: viewModel.schoolMaskController,
-                              flags: SpellFlags.spellSchoolMaskOptions,
-                              title: '法术学派掩码',
-                              placeholder: 'SchoolMask',
-                            ),
+                        FoxyFormItem(
+                          label: '法术学派掩码',
+                          child: FoxyFlagPicker(
+                            controller: viewModel.schoolMaskController,
+                            flags: SpellFlags.spellSchoolMaskOptions,
+                            title: '法术学派掩码',
+                            placeholder: 'SchoolMask',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '法术族',
-                            child: FoxyEnumPicker<int>(
-                              title: '法术族',
-                              controller: viewModel.spellFamilyNameController,
-                              options: SpellEnums.spellFamilyNameOptions,
-                              placeholder: 'SpellFamilyName',
-                            ),
+                        FoxyFormItem(
+                          label: '法术族',
+                          child: FoxyEnumPicker<int>(
+                            title: '法术族',
+                            controller: viewModel.spellFamilyNameController,
+                            options: SpellEnums.spellFamilyNameOptions,
+                            placeholder: 'SpellFamilyName',
                           ),
                         ),
-                        const Expanded(child: SizedBox()),
                       ],
                     ),
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '法术族掩码 0',
-                            child: FoxyFlagPicker(
-                              controller: viewModel.spellFamilyMask0Controller,
-                              flags: SpellFlags.spellClassMaskBits,
-                              title: '法术族掩码 0',
-                              placeholder: 'SpellFamilyMask0',
-                            ),
+                        FoxyFormItem(
+                          label: '法术族掩码 0',
+                          child: FoxyFlagPicker(
+                            controller: viewModel.spellFamilyMask0Controller,
+                            flags: SpellFlags.spellClassMaskBits,
+                            title: '法术族掩码 0',
+                            placeholder: 'SpellFamilyMask0',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '法术族掩码 1',
-                            child: FoxyFlagPicker(
-                              controller: viewModel.spellFamilyMask1Controller,
-                              flags: SpellFlags.spellClassMaskBits,
-                              title: '法术族掩码 1',
-                              placeholder: 'SpellFamilyMask1',
-                            ),
+                        FoxyFormItem(
+                          label: '法术族掩码 1',
+                          child: FoxyFlagPicker(
+                            controller: viewModel.spellFamilyMask1Controller,
+                            flags: SpellFlags.spellClassMaskBits,
+                            title: '法术族掩码 1',
+                            placeholder: 'SpellFamilyMask1',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '法术族掩码 2',
-                            child: FoxyFlagPicker(
-                              controller: viewModel.spellFamilyMask2Controller,
-                              flags: SpellFlags.spellClassMaskBits,
-                              title: '法术族掩码 2',
-                              placeholder: 'SpellFamilyMask2',
-                            ),
+                        FoxyFormItem(
+                          label: '法术族掩码 2',
+                          child: FoxyFlagPicker(
+                            controller: viewModel.spellFamilyMask2Controller,
+                            flags: SpellFlags.spellClassMaskBits,
+                            title: '法术族掩码 2',
+                            placeholder: 'SpellFamilyMask2',
                           ),
                         ),
-                        const Expanded(child: SizedBox()),
                       ],
                     ),
                   ],
@@ -128,84 +112,67 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                 FoxyFormSection(
                   title: '触发条件',
                   children: [
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '触发标志',
-                            child: FoxyFlagPicker(
-                              controller: viewModel.procFlagsController,
-                              flags: SpellFlags.spellProcFlagsOptions,
-                              title: '触发标志',
-                              placeholder: 'ProcFlags',
-                            ),
+                        FoxyFormItem(
+                          label: '触发标志',
+                          child: FoxyFlagPicker(
+                            controller: viewModel.procFlagsController,
+                            flags: SpellFlags.spellProcFlagsOptions,
+                            title: '触发标志',
+                            placeholder: 'ProcFlags',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '法术类型掩码',
-                            child: FoxyFlagPicker(
-                              controller: viewModel.spellTypeMaskController,
-                              flags: SpellFlags.spellProcTypeMaskOptions,
-                              title: '法术类型掩码',
-                              placeholder: 'SpellTypeMask',
-                            ),
+                        FoxyFormItem(
+                          label: '法术类型掩码',
+                          child: FoxyFlagPicker(
+                            controller: viewModel.spellTypeMaskController,
+                            flags: SpellFlags.spellProcTypeMaskOptions,
+                            title: '法术类型掩码',
+                            placeholder: 'SpellTypeMask',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '施法阶段掩码',
-                            child: FoxyFlagPicker(
-                              controller: viewModel.spellPhaseMaskController,
-                              flags: SpellFlags.spellProcPhaseMaskOptions,
-                              title: '施法阶段掩码',
-                              placeholder: 'SpellPhaseMask',
-                            ),
+                        FoxyFormItem(
+                          label: '施法阶段掩码',
+                          child: FoxyFlagPicker(
+                            controller: viewModel.spellPhaseMaskController,
+                            flags: SpellFlags.spellProcPhaseMaskOptions,
+                            title: '施法阶段掩码',
+                            placeholder: 'SpellPhaseMask',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '命中结果掩码',
-                            child: FoxyFlagPicker(
-                              controller: viewModel.hitMaskController,
-                              flags: SpellFlags.spellProcHitMaskOptions,
-                              title: '命中结果掩码',
-                              placeholder: 'HitMask',
-                            ),
+                        FoxyFormItem(
+                          label: '命中结果掩码',
+                          child: FoxyFlagPicker(
+                            controller: viewModel.hitMaskController,
+                            flags: SpellFlags.spellProcHitMaskOptions,
+                            title: '命中结果掩码',
+                            placeholder: 'HitMask',
                           ),
                         ),
                       ],
                     ),
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '触发属性掩码',
-                            child: FoxyFlagPicker(
-                              controller: viewModel.attributesMaskController,
-                              flags: SpellFlags.spellProcAttributesMaskOptions,
-                              title: '触发属性掩码',
-                              placeholder: 'AttributesMask',
-                            ),
+                        FoxyFormItem(
+                          label: '触发属性掩码',
+                          child: FoxyFlagPicker(
+                            controller: viewModel.attributesMaskController,
+                            flags: SpellFlags.spellProcAttributesMaskOptions,
+                            title: '触发属性掩码',
+                            placeholder: 'AttributesMask',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '禁用效果掩码',
-                            child: FoxyFlagPicker(
-                              controller:
-                                  viewModel.disableEffectsMaskController,
-                              flags:
-                                  SpellFlags.spellProcDisableEffectsMaskOptions,
-                              title: '禁用效果掩码',
-                              placeholder: 'DisableEffectsMask',
-                            ),
+                        FoxyFormItem(
+                          label: '禁用效果掩码',
+                          child: FoxyFlagPicker(
+                            controller: viewModel.disableEffectsMaskController,
+                            flags:
+                                SpellFlags.spellProcDisableEffectsMaskOptions,
+                            title: '禁用效果掩码',
+                            placeholder: 'DisableEffectsMask',
                           ),
                         ),
-                        const Expanded(child: SizedBox()),
-                        const Expanded(child: SizedBox()),
                       ],
                     ),
                   ],
@@ -213,43 +180,34 @@ class _SpellProcViewState extends State<SpellProcView> with DialogErrorState {
                 FoxyFormSection(
                   title: '几率与冷却',
                   children: [
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '每分钟触发',
-                            child: FoxyNumberInput<double>(
-                              controller: viewModel.procsPerMinuteController,
-                              placeholder: 'ProcsPerMinute',
-                            ),
+                        FoxyFormItem(
+                          label: '每分钟触发',
+                          child: FoxyNumberInput<double>(
+                            controller: viewModel.procsPerMinuteController,
+                            placeholder: 'ProcsPerMinute',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '固定几率(%)',
-                            child: FoxyNumberInput<double>(
-                              controller: viewModel.chanceController,
-                              placeholder: 'Chance',
-                            ),
+                        FoxyFormItem(
+                          label: '固定几率(%)',
+                          child: FoxyNumberInput<double>(
+                            controller: viewModel.chanceController,
+                            placeholder: 'Chance',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '内置冷却(ms)',
-                            child: FoxyNumberInput<int>(
-                              controller: viewModel.cooldownController,
-                              placeholder: 'Cooldown',
-                            ),
+                        FoxyFormItem(
+                          label: '内置冷却(ms)',
+                          child: FoxyNumberInput<int>(
+                            controller: viewModel.cooldownController,
+                            placeholder: 'Cooldown',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '充能次数',
-                            child: FoxyNumberInput<int>(
-                              controller: viewModel.chargesController,
-                              placeholder: 'Charges',
-                            ),
+                        FoxyFormItem(
+                          label: '充能次数',
+                          child: FoxyNumberInput<int>(
+                            controller: viewModel.chargesController,
+                            placeholder: 'Charges',
                           ),
                         ),
                       ],

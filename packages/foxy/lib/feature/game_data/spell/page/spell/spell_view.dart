@@ -626,247 +626,193 @@ class SpellView extends StatelessWidget {
     );
 
     final basicRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(children: [idInput, nameInput, subtextInput]),
+      FoxyFormRow.detail(children: [descriptionInput, auraDescriptionInput]),
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: idInput),
-          Expanded(child: nameInput),
-          Expanded(child: subtextInput),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: descriptionInput),
-          Expanded(child: auraDescriptionInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: nameLangFlagsInput),
-          Expanded(child: nameSubtextLangFlagsInput),
-          Expanded(child: descriptionLangFlagsInput),
-          Expanded(child: auraDescriptionLangFlagsInput),
+          nameLangFlagsInput,
+          nameSubtextLangFlagsInput,
+          descriptionLangFlagsInput,
+          auraDescriptionLangFlagsInput,
         ],
       ),
     ];
 
     final visualRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: spellIconIDInput),
-          Expanded(child: activeIconIDInput),
-          Expanded(child: spellVisualID0Input),
-          Expanded(child: spellVisualID1Input),
+          spellIconIDInput,
+          activeIconIDInput,
+          spellVisualID0Input,
+          spellVisualID1Input,
         ],
       ),
     ];
 
     final categoryRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: categoryInput),
-          Expanded(child: schoolMaskInput),
-          Expanded(child: mechanicInput),
-          Expanded(child: defenseTypeInput),
+          categoryInput,
+          schoolMaskInput,
+          mechanicInput,
+          defenseTypeInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: dispelTypeInput),
-          Expanded(child: preventionTypeInput),
-          Expanded(child: spellClassSetInput),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(
+        children: [dispelTypeInput, preventionTypeInput, spellClassSetInput],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '分类掩码 0',
-              child: FoxyFlagPicker(
-                controller: vm.spellClassMask0Controller,
-                flags: SpellFlags.spellClassMaskBits,
-                title: '分类掩码 0',
-                placeholder: 'SpellClassMask0',
-              ),
+          FoxyFormItem(
+            label: '分类掩码 0',
+            child: FoxyFlagPicker(
+              controller: vm.spellClassMask0Controller,
+              flags: SpellFlags.spellClassMaskBits,
+              title: '分类掩码 0',
+              placeholder: 'SpellClassMask0',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '分类掩码 1',
-              child: FoxyFlagPicker(
-                controller: vm.spellClassMask1Controller,
-                flags: SpellFlags.spellClassMaskBits,
-                title: '分类掩码 1',
-                placeholder: 'SpellClassMask1',
-              ),
+          FoxyFormItem(
+            label: '分类掩码 1',
+            child: FoxyFlagPicker(
+              controller: vm.spellClassMask1Controller,
+              flags: SpellFlags.spellClassMaskBits,
+              title: '分类掩码 1',
+              placeholder: 'SpellClassMask1',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '分类掩码 2',
-              child: FoxyFlagPicker(
-                controller: vm.spellClassMask2Controller,
-                flags: SpellFlags.spellClassMaskBits,
-                title: '分类掩码 2',
-                placeholder: 'SpellClassMask2',
-              ),
+          FoxyFormItem(
+            label: '分类掩码 2',
+            child: FoxyFlagPicker(
+              controller: vm.spellClassMask2Controller,
+              flags: SpellFlags.spellClassMaskBits,
+              title: '分类掩码 2',
+              placeholder: 'SpellClassMask2',
             ),
           ),
-          const Expanded(child: SizedBox()),
         ],
       ),
     ];
 
     final castingRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: castingTimeIndexInput),
-          Expanded(child: durationIndexInput),
-          Expanded(child: rangeIndexInput),
-          Expanded(child: spellDescriptionVariableIDInput),
+          castingTimeIndexInput,
+          durationIndexInput,
+          rangeIndexInput,
+          spellDescriptionVariableIDInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: baseLevelInput),
-          Expanded(child: spellLevelInput),
-          Expanded(child: maxLevelInput),
-          Expanded(child: spellDifficultyIDInput),
+          baseLevelInput,
+          spellLevelInput,
+          maxLevelInput,
+          spellDifficultyIDInput,
         ],
       ),
     ];
 
     final recoveryRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: startRecoveryCategoryInput),
-          Expanded(child: startRecoveryTimeInput),
-          Expanded(child: recoveryTimeInput),
-          Expanded(child: categoryRecoveryTimeInput),
+          startRecoveryCategoryInput,
+          startRecoveryTimeInput,
+          recoveryTimeInput,
+          categoryRecoveryTimeInput,
         ],
       ),
     ];
 
     final targetRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: targetCreatureTypeInput),
-          Expanded(child: targetsInput),
-          Expanded(child: maxTargetsInput),
-          Expanded(child: maxTargetLevelInput),
+          targetCreatureTypeInput,
+          targetsInput,
+          maxTargetsInput,
+          maxTargetLevelInput,
         ],
       ),
     ];
 
     final stateRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: casterAuraStateInput),
-          Expanded(child: targetAuraStateInput),
-          Expanded(child: spellMissileIDInput),
-          Expanded(child: speedInput),
+          casterAuraStateInput,
+          targetAuraStateInput,
+          spellMissileIDInput,
+          speedInput,
         ],
       ),
     ];
 
     final requiredRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: requiredAreasIDInput),
-          Expanded(child: requiresSpellFocusInput),
-          Expanded(child: facingCasterFlagsInput),
-          const Expanded(child: SizedBox()),
+          requiredAreasIDInput,
+          requiresSpellFocusInput,
+          facingCasterFlagsInput,
         ],
       ),
     ];
 
     final powerRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: powerDisplayIDInput),
-          Expanded(child: powerTypeInput),
-          Expanded(child: runeCostIDInput),
-          Expanded(child: manaCostInput),
+          powerDisplayIDInput,
+          powerTypeInput,
+          runeCostIDInput,
+          manaCostInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: manaCostPctInput),
-          Expanded(child: manaCostPerLevelInput),
-          Expanded(child: manaPerSecondInput),
-          Expanded(child: manaPerSecondPerLevelInput),
+          manaCostPctInput,
+          manaCostPerLevelInput,
+          manaPerSecondInput,
+          manaPerSecondPerLevelInput,
         ],
       ),
     ];
 
     final attributeFlagRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: interruptFlagsInput),
-          Expanded(child: auraInterruptFlagsInput),
-          Expanded(child: channelInterruptFlagsInput),
-          const Expanded(child: SizedBox()),
+          interruptFlagsInput,
+          auraInterruptFlagsInput,
+          channelInterruptFlagsInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: attributesInput),
-          Expanded(child: attributesExInput),
-          Expanded(child: attributesExBInput),
-          Expanded(child: attributesExCInput),
+          attributesInput,
+          attributesExInput,
+          attributesExBInput,
+          attributesExCInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: attributesExDInput),
-          Expanded(child: attributesExEInput),
-          Expanded(child: attributesExFInput),
-          Expanded(child: attributesExGInput),
+          attributesExDInput,
+          attributesExEInput,
+          attributesExFInput,
+          attributesExGInput,
         ],
       ),
     ];
 
     final procRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: procTypeMaskInput),
-          Expanded(child: procChanceInput),
-          Expanded(child: procChargesInput),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(
+        children: [procTypeMaskInput, procChanceInput, procChargesInput],
       ),
     ];
 
     final equipRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: equippedItemClassInput),
-          Expanded(child: equippedItemSubclassInput),
-          Expanded(child: equippedItemInvTypesInput),
-          const Expanded(child: SizedBox()),
+          equippedItemClassInput,
+          equippedItemSubclassInput,
+          equippedItemInvTypesInput,
         ],
       ),
     ];

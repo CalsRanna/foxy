@@ -37,93 +37,73 @@ class NpcVendorFormFields extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '生物模板 ID',
-                child: useCreaturePicker
-                    ? FoxyEntityPicker(
-                        delegate:
-                            CreatureEntityPickerDelegates.creatureTemplate,
-                        controller: entryController,
-                        placeholder: 'entry',
-                      )
-                    : FoxyNumberInput<int>(
-                        controller: entryController,
-                        placeholder: 'entry',
-                      ),
+            FoxyFormItem(
+              label: '生物模板 ID',
+              child: useCreaturePicker
+                  ? FoxyEntityPicker(
+                      delegate: CreatureEntityPickerDelegates.creatureTemplate,
+                      controller: entryController,
+                      placeholder: 'entry',
+                    )
+                  : FoxyNumberInput<int>(
+                      controller: entryController,
+                      placeholder: 'entry',
+                    ),
+            ),
+            FoxyFormItem(
+              label: '商品排序',
+              child: FoxyNumberInput<int>(
+                controller: slotController,
+                placeholder: 'slot',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '商品排序',
-                child: FoxyNumberInput<int>(
-                  controller: slotController,
-                  placeholder: 'slot',
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '物品',
-                child: FoxyEntityPicker(
-                  delegate: ItemEntityPickerDelegates.itemTemplate,
-                  controller: itemController,
-                  placeholder: 'item',
-                ),
+            FoxyFormItem(
+              label: '物品',
+              child: FoxyEntityPicker(
+                delegate: ItemEntityPickerDelegates.itemTemplate,
+                controller: itemController,
+                placeholder: 'item',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '库存上限',
-                child: FoxyNumberInput<int>(
-                  controller: maxcountController,
-                  placeholder: 'maxcount',
-                ),
+            FoxyFormItem(
+              label: '库存上限',
+              child: FoxyNumberInput<int>(
+                controller: maxcountController,
+                placeholder: 'maxcount',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '补货间隔(s)',
-                child: FoxyNumberInput<int>(
-                  controller: incrtimeController,
-                  placeholder: 'incrtime',
-                ),
+            FoxyFormItem(
+              label: '补货间隔(s)',
+              child: FoxyNumberInput<int>(
+                controller: incrtimeController,
+                placeholder: 'incrtime',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '购买条件 ID',
-                child: FoxyEntityPicker(
-                  delegate: ItemEntityPickerDelegates.itemExtendedCost,
-                  controller: extendedCostController,
-                  placeholder: 'ExtendedCost',
-                ),
+            FoxyFormItem(
+              label: '购买条件 ID',
+              child: FoxyEntityPicker(
+                delegate: ItemEntityPickerDelegates.itemExtendedCost,
+                controller: extendedCostController,
+                placeholder: 'ExtendedCost',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '验证版本',
-                child: FoxyNumberInput<int>(
-                  controller: verifiedBuildController,
-                  placeholder: 'VerifiedBuild',
-                ),
+            FoxyFormItem(
+              label: '验证版本',
+              child: FoxyNumberInput<int>(
+                controller: verifiedBuildController,
+                placeholder: 'VerifiedBuild',
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

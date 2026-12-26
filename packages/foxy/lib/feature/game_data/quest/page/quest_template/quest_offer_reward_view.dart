@@ -32,140 +32,109 @@ class _QuestOfferRewardViewState extends State<QuestOfferRewardView>
     final vm = viewModel;
 
     final basicRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '编号',
-              child: FoxyNumberInput<int>(
-                controller: vm.idController,
-                placeholder: 'ID',
-              ),
+          FoxyFormItem(
+            label: '编号',
+            child: FoxyNumberInput<int>(
+              controller: vm.idController,
+              placeholder: 'ID',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '验证版本',
-              child: FoxyNumberInput<int>(
-                controller: vm.verifiedBuildController,
-                placeholder: 'VerifiedBuild',
-              ),
+          FoxyFormItem(
+            label: '验证版本',
+            child: FoxyNumberInput<int>(
+              controller: vm.verifiedBuildController,
+              placeholder: 'VerifiedBuild',
             ),
           ),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
         ],
       ),
     ];
 
     final emoteRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '表情 1',
-              child: FoxyEntityPicker(
-                delegate: DialogueEntityPickerDelegates.dbcEmote,
-                controller: vm.emote1Controller,
-                placeholder: 'Emote1',
-              ),
+          FoxyFormItem(
+            label: '表情 1',
+            child: FoxyEntityPicker(
+              delegate: DialogueEntityPickerDelegates.dbcEmote,
+              controller: vm.emote1Controller,
+              placeholder: 'Emote1',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '延迟 1(ms)',
-              child: FoxyNumberInput<int>(
-                controller: vm.emoteDelay1Controller,
-                placeholder: 'EmoteDelay1',
-              ),
+          FoxyFormItem(
+            label: '延迟 1(ms)',
+            child: FoxyNumberInput<int>(
+              controller: vm.emoteDelay1Controller,
+              placeholder: 'EmoteDelay1',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '表情 2',
-              child: FoxyEntityPicker(
-                delegate: DialogueEntityPickerDelegates.dbcEmote,
-                controller: vm.emote2Controller,
-                placeholder: 'Emote2',
-              ),
+          FoxyFormItem(
+            label: '表情 2',
+            child: FoxyEntityPicker(
+              delegate: DialogueEntityPickerDelegates.dbcEmote,
+              controller: vm.emote2Controller,
+              placeholder: 'Emote2',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '延迟 2(ms)',
-              child: FoxyNumberInput<int>(
-                controller: vm.emoteDelay2Controller,
-                placeholder: 'EmoteDelay2',
-              ),
+          FoxyFormItem(
+            label: '延迟 2(ms)',
+            child: FoxyNumberInput<int>(
+              controller: vm.emoteDelay2Controller,
+              placeholder: 'EmoteDelay2',
             ),
           ),
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '表情 3',
-              child: FoxyEntityPicker(
-                delegate: DialogueEntityPickerDelegates.dbcEmote,
-                controller: vm.emote3Controller,
-                placeholder: 'Emote3',
-              ),
+          FoxyFormItem(
+            label: '表情 3',
+            child: FoxyEntityPicker(
+              delegate: DialogueEntityPickerDelegates.dbcEmote,
+              controller: vm.emote3Controller,
+              placeholder: 'Emote3',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '延迟 3(ms)',
-              child: FoxyNumberInput<int>(
-                controller: vm.emoteDelay3Controller,
-                placeholder: 'EmoteDelay3',
-              ),
+          FoxyFormItem(
+            label: '延迟 3(ms)',
+            child: FoxyNumberInput<int>(
+              controller: vm.emoteDelay3Controller,
+              placeholder: 'EmoteDelay3',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '表情 4',
-              child: FoxyEntityPicker(
-                delegate: DialogueEntityPickerDelegates.dbcEmote,
-                controller: vm.emote4Controller,
-                placeholder: 'Emote4',
-              ),
+          FoxyFormItem(
+            label: '表情 4',
+            child: FoxyEntityPicker(
+              delegate: DialogueEntityPickerDelegates.dbcEmote,
+              controller: vm.emote4Controller,
+              placeholder: 'Emote4',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '延迟 4(ms)',
-              child: FoxyNumberInput<int>(
-                controller: vm.emoteDelay4Controller,
-                placeholder: 'EmoteDelay4',
-              ),
+          FoxyFormItem(
+            label: '延迟 4(ms)',
+            child: FoxyNumberInput<int>(
+              controller: vm.emoteDelay4Controller,
+              placeholder: 'EmoteDelay4',
             ),
           ),
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '奖励文本',
-              child: SignalBuilder(
-                builder: (_) => FoxyLocalePicker(
-                  entry: vm.editingKey.value,
-                  controller: vm.rewardTextController,
-                  delegate: QuestLocalePickerDelegates.questOfferReward,
-                  placeholder: 'RewardText',
-                  title: '奖励文本',
-                ),
+          FoxyFormItem(
+            label: '奖励文本',
+            child: SignalBuilder(
+              builder: (_) => FoxyLocalePicker(
+                entry: vm.editingKey.value,
+                controller: vm.rewardTextController,
+                delegate: QuestLocalePickerDelegates.questOfferReward,
+                placeholder: 'RewardText',
+                title: '奖励文本',
               ),
             ),
           ),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
         ],
       ),
     ];

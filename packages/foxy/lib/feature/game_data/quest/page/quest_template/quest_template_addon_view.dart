@@ -36,46 +36,37 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
     final vm = viewModel;
 
     final basicRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '编号',
-              child: FoxyNumberInput<int>(
-                controller: vm.idController,
-                placeholder: 'ID',
-              ),
+          FoxyFormItem(
+            label: '编号',
+            child: FoxyNumberInput<int>(
+              controller: vm.idController,
+              placeholder: 'ID',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '最大等级',
-              child: FoxyNumberInput<int>(
-                controller: vm.maxLevelController,
-                placeholder: 'MaxLevel',
-              ),
+          FoxyFormItem(
+            label: '最大等级',
+            child: FoxyNumberInput<int>(
+              controller: vm.maxLevelController,
+              placeholder: 'MaxLevel',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '允许职业',
-              child: FoxyFlagPicker(
-                controller: vm.allowableClassesController,
-                placeholder: 'AllowableClasses',
-                flags: ItemFlags.allowableClassOptions,
-                title: '允许职业',
-              ),
+          FoxyFormItem(
+            label: '允许职业',
+            child: FoxyFlagPicker(
+              controller: vm.allowableClassesController,
+              placeholder: 'AllowableClasses',
+              flags: ItemFlags.allowableClassOptions,
+              title: '允许职业',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '来源法术',
-              child: FoxyEntityPicker(
-                delegate: SpellEntityPickerDelegates.spell,
-                controller: vm.sourceSpellIdController,
-                placeholder: 'SourceSpellID',
-              ),
+          FoxyFormItem(
+            label: '来源法术',
+            child: FoxyEntityPicker(
+              delegate: SpellEntityPickerDelegates.spell,
+              controller: vm.sourceSpellIdController,
+              placeholder: 'SourceSpellID',
             ),
           ),
         ],
@@ -83,45 +74,36 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
     ];
 
     final chainRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '前置任务',
-              child: FoxyNumberInput<int>(
-                controller: vm.prevQuestIdController,
-                placeholder: 'PrevQuestID',
-              ),
+          FoxyFormItem(
+            label: '前置任务',
+            child: FoxyNumberInput<int>(
+              controller: vm.prevQuestIdController,
+              placeholder: 'PrevQuestID',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '后续任务',
-              child: FoxyEntityPicker(
-                delegate: QuestEntityPickerDelegates.questTemplate,
-                controller: vm.nextQuestIdController,
-                placeholder: 'NextQuestID',
-              ),
+          FoxyFormItem(
+            label: '后续任务',
+            child: FoxyEntityPicker(
+              delegate: QuestEntityPickerDelegates.questTemplate,
+              controller: vm.nextQuestIdController,
+              placeholder: 'NextQuestID',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '互斥组',
-              child: FoxyNumberInput<int>(
-                controller: vm.exclusiveGroupController,
-                placeholder: 'ExclusiveGroup',
-              ),
+          FoxyFormItem(
+            label: '互斥组',
+            child: FoxyNumberInput<int>(
+              controller: vm.exclusiveGroupController,
+              placeholder: 'ExclusiveGroup',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '指引目标任务',
-              child: FoxyEntityPicker(
-                delegate: QuestEntityPickerDelegates.questTemplate,
-                controller: vm.breadcrumbForQuestIdController,
-                placeholder: 'BreadcrumbForQuestId',
-              ),
+          FoxyFormItem(
+            label: '指引目标任务',
+            child: FoxyEntityPicker(
+              delegate: QuestEntityPickerDelegates.questTemplate,
+              controller: vm.breadcrumbForQuestIdController,
+              placeholder: 'BreadcrumbForQuestId',
             ),
           ),
         ],
@@ -129,118 +111,93 @@ class _QuestTemplateAddonViewState extends State<QuestTemplateAddonView>
     ];
 
     final requirementRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '需要技能',
-              child: FoxyEntityPicker(
-                delegate: SpellEntityPickerDelegates.skillLine,
-                controller: vm.requiredSkillIdController,
-                placeholder: 'RequiredSkillID',
-              ),
+          FoxyFormItem(
+            label: '需要技能',
+            child: FoxyEntityPicker(
+              delegate: SpellEntityPickerDelegates.skillLine,
+              controller: vm.requiredSkillIdController,
+              placeholder: 'RequiredSkillID',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '需要技能点数',
-              child: FoxyNumberInput<int>(
-                controller: vm.requiredSkillPointsController,
-                placeholder: 'RequiredSkillPoints',
-              ),
+          FoxyFormItem(
+            label: '需要技能点数',
+            child: FoxyNumberInput<int>(
+              controller: vm.requiredSkillPointsController,
+              placeholder: 'RequiredSkillPoints',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '最低声望阵营',
-              child: FoxyEntityPicker(
-                delegate: WorldEntityPickerDelegates.dbcFaction,
-                controller: vm.requiredMinRepFactionController,
-                placeholder: 'RequiredMinRepFaction',
-              ),
+          FoxyFormItem(
+            label: '最低声望阵营',
+            child: FoxyEntityPicker(
+              delegate: WorldEntityPickerDelegates.dbcFaction,
+              controller: vm.requiredMinRepFactionController,
+              placeholder: 'RequiredMinRepFaction',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '最低声望值',
-              child: FoxyNumberInput<int>(
-                controller: vm.requiredMinRepValueController,
-                placeholder: 'RequiredMinRepValue',
-              ),
+          FoxyFormItem(
+            label: '最低声望值',
+            child: FoxyNumberInput<int>(
+              controller: vm.requiredMinRepValueController,
+              placeholder: 'RequiredMinRepValue',
             ),
           ),
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '最高声望阵营',
-              child: FoxyEntityPicker(
-                delegate: WorldEntityPickerDelegates.dbcFaction,
-                controller: vm.requiredMaxRepFactionController,
-                placeholder: 'RequiredMaxRepFaction',
-              ),
+          FoxyFormItem(
+            label: '最高声望阵营',
+            child: FoxyEntityPicker(
+              delegate: WorldEntityPickerDelegates.dbcFaction,
+              controller: vm.requiredMaxRepFactionController,
+              placeholder: 'RequiredMaxRepFaction',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '最高声望值',
-              child: FoxyNumberInput<int>(
-                controller: vm.requiredMaxRepValueController,
-                placeholder: 'RequiredMaxRepValue',
-              ),
+          FoxyFormItem(
+            label: '最高声望值',
+            child: FoxyNumberInput<int>(
+              controller: vm.requiredMaxRepValueController,
+              placeholder: 'RequiredMaxRepValue',
             ),
           ),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
         ],
       ),
     ];
 
     final rewardRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '奖励邮件模板',
-              child: FoxyEntityPicker(
-                delegate: ReferenceEntityPickerDelegates.mailTemplate,
-                controller: vm.rewardMailTemplateIdController,
-                placeholder: 'RewardMailTemplateID',
-              ),
+          FoxyFormItem(
+            label: '奖励邮件模板',
+            child: FoxyEntityPicker(
+              delegate: ReferenceEntityPickerDelegates.mailTemplate,
+              controller: vm.rewardMailTemplateIdController,
+              placeholder: 'RewardMailTemplateID',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '邮件延迟(s)',
-              child: FoxyNumberInput<int>(
-                controller: vm.rewardMailDelayController,
-                placeholder: 'RewardMailDelay',
-              ),
+          FoxyFormItem(
+            label: '邮件延迟(s)',
+            child: FoxyNumberInput<int>(
+              controller: vm.rewardMailDelayController,
+              placeholder: 'RewardMailDelay',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '提供物品数量',
-              child: FoxyNumberInput<int>(
-                controller: vm.providedItemCountController,
-                placeholder: 'ProvidedItemCount',
-              ),
+          FoxyFormItem(
+            label: '提供物品数量',
+            child: FoxyNumberInput<int>(
+              controller: vm.providedItemCountController,
+              placeholder: 'ProvidedItemCount',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '特殊标志',
-              child: FoxyFlagPicker(
-                controller: vm.specialFlagsController,
-                placeholder: 'SpecialFlags',
-                flags: QuestFlags.questSpecialFlagOptions,
-                title: '任务特殊标志',
-              ),
+          FoxyFormItem(
+            label: '特殊标志',
+            child: FoxyFlagPicker(
+              controller: vm.specialFlagsController,
+              placeholder: 'SpecialFlags',
+              flags: QuestFlags.questSpecialFlagOptions,
+              title: '任务特殊标志',
             ),
           ),
         ],

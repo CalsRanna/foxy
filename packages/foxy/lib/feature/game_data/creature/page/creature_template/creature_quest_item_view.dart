@@ -64,53 +64,41 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '生物ID',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.creatureEntryController,
-                  placeholder: 'CreatureEntry',
-                ),
+            FoxyFormItem(
+              label: '生物ID',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.creatureEntryController,
+                placeholder: 'CreatureEntry',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '索引',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.idxController,
-                  placeholder: 'Idx',
-                ),
+            FoxyFormItem(
+              label: '索引',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.idxController,
+                placeholder: 'Idx',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '物品',
-                child: FoxyEntityPicker(
-                  delegate: ItemEntityPickerDelegates.itemTemplate,
-                  controller: viewModel.itemIdController,
-                  placeholder: 'ItemId',
-                ),
+            FoxyFormItem(
+              label: '物品',
+              child: FoxyEntityPicker(
+                delegate: ItemEntityPickerDelegates.itemTemplate,
+                controller: viewModel.itemIdController,
+                placeholder: 'ItemId',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '验证版本',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.verifiedBuildController,
-                  placeholder: 'VerifiedBuild',
-                ),
+            FoxyFormItem(
+              label: '验证版本',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.verifiedBuildController,
+                placeholder: 'VerifiedBuild',
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

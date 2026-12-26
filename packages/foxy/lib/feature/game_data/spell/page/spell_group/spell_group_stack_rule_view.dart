@@ -54,14 +54,8 @@ class SpellGroupStackRuleView extends StatelessWidget {
             FoxyFormSection(
               title: '基本信息',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
-                  children: [
-                    Expanded(child: groupIdInput),
-                    Expanded(child: stackRuleInput),
-                    Expanded(child: descriptionInput),
-                    const Expanded(child: SizedBox()),
-                  ],
+                FoxyFormRow.detail(
+                  children: [groupIdInput, stackRuleInput, descriptionInput],
                 ),
                 SignalBuilder(
                   builder: (context) {

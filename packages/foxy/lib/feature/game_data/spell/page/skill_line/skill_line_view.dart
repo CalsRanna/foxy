@@ -142,45 +142,28 @@ class SkillLineView extends StatelessWidget {
             FoxyFormSection(
               title: '基本信息',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: idInput),
-                    Expanded(child: displayNameInput),
-                    Expanded(child: categoryIdInput),
-                    Expanded(child: spellIconIdInput),
+                    idInput,
+                    displayNameInput,
+                    categoryIdInput,
+                    spellIconIdInput,
                   ],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
-                  children: [
-                    Expanded(child: skillCostsIdInput),
-                    Expanded(child: canLinkInput),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                  ],
-                ),
+                FoxyFormRow.detail(children: [skillCostsIdInput, canLinkInput]),
               ],
             ),
             FoxyFormSection(
               title: '本地化文本',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
-                  children: [
-                    Expanded(child: descriptionInput),
-                    Expanded(child: alternateVerbInput),
-                    const Expanded(child: SizedBox()),
-                    const Expanded(child: SizedBox()),
-                  ],
+                FoxyFormRow.detail(
+                  children: [descriptionInput, alternateVerbInput],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: displayNameLangFlagsInput),
-                    Expanded(child: descriptionLangFlagsInput),
-                    Expanded(child: alternateVerbLangFlagsInput),
-                    const Expanded(child: SizedBox()),
+                    displayNameLangFlagsInput,
+                    descriptionLangFlagsInput,
+                    alternateVerbLangFlagsInput,
                   ],
                 ),
               ],

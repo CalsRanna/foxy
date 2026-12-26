@@ -29,38 +29,30 @@ class GameTeleView extends StatelessWidget {
             FoxyFormSection(
               title: '基本信息',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: '编号',
-                        child: FoxyNumberInput<int>(
-                          controller: viewModel.idController,
-                          placeholder: 'id',
-                        ),
+                    FoxyFormItem(
+                      label: '编号',
+                      child: FoxyNumberInput<int>(
+                        controller: viewModel.idController,
+                        placeholder: 'id',
                       ),
                     ),
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: '名称',
-                        child: FoxyStringInput(
-                          controller: viewModel.nameController,
-                          placeholder: 'name',
-                        ),
+                    FoxyFormItem(
+                      label: '名称',
+                      child: FoxyStringInput(
+                        controller: viewModel.nameController,
+                        placeholder: 'name',
                       ),
                     ),
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: '地图',
-                        child: FoxyEntityPicker(
-                          delegate: ReferenceEntityPickerDelegates.map,
-                          controller: viewModel.mapController,
-                          placeholder: 'map',
-                        ),
+                    FoxyFormItem(
+                      label: '地图',
+                      child: FoxyEntityPicker(
+                        delegate: ReferenceEntityPickerDelegates.map,
+                        controller: viewModel.mapController,
+                        placeholder: 'map',
                       ),
                     ),
-                    const Expanded(child: SizedBox()),
                   ],
                 ),
               ],
@@ -68,43 +60,34 @@ class GameTeleView extends StatelessWidget {
             FoxyFormSection(
               title: '目标坐标',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: 'X 坐标',
-                        child: FoxyNumberInput<double>(
-                          controller: viewModel.positionXController,
-                          placeholder: 'position_x',
-                        ),
+                    FoxyFormItem(
+                      label: 'X 坐标',
+                      child: FoxyNumberInput<double>(
+                        controller: viewModel.positionXController,
+                        placeholder: 'position_x',
                       ),
                     ),
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: 'Y 坐标',
-                        child: FoxyNumberInput<double>(
-                          controller: viewModel.positionYController,
-                          placeholder: 'position_y',
-                        ),
+                    FoxyFormItem(
+                      label: 'Y 坐标',
+                      child: FoxyNumberInput<double>(
+                        controller: viewModel.positionYController,
+                        placeholder: 'position_y',
                       ),
                     ),
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: 'Z 坐标',
-                        child: FoxyNumberInput<double>(
-                          controller: viewModel.positionZController,
-                          placeholder: 'position_z',
-                        ),
+                    FoxyFormItem(
+                      label: 'Z 坐标',
+                      child: FoxyNumberInput<double>(
+                        controller: viewModel.positionZController,
+                        placeholder: 'position_z',
                       ),
                     ),
-                    Expanded(
-                      child: FoxyFormItem(
-                        label: '朝向',
-                        child: FoxyNumberInput<double>(
-                          controller: viewModel.orientationController,
-                          placeholder: 'orientation',
-                        ),
+                    FoxyFormItem(
+                      label: '朝向',
+                      child: FoxyNumberInput<double>(
+                        controller: viewModel.orientationController,
+                        placeholder: 'orientation',
                       ),
                     ),
                   ],

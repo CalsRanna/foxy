@@ -50,123 +50,96 @@ class _CreatureOnKillReputationViewState
               FoxyFormSection(
                 title: '击杀声望',
                 children: [
-                  Row(
-                    spacing: FoxyTheme.spacingSm,
+                  FoxyFormRow.detail(
                     children: [
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '编号',
-                          child: FoxyNumberInput<int>(
-                            controller: viewModel.creatureIDController,
-                            placeholder: 'creature_id',
-                          ),
+                      FoxyFormItem(
+                        label: '编号',
+                        child: FoxyNumberInput<int>(
+                          controller: viewModel.creatureIDController,
+                          placeholder: 'creature_id',
                         ),
                       ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '区分阵营',
-                          child: FoxyEnumPicker<int>(
-                            title: '区分阵营',
-                            controller: viewModel.teamDependentController,
-                            options: CreatureEnums.booleanOptions,
-                            placeholder: 'TeamDependent',
-                          ),
-                        ),
-                      ),
-                      const Expanded(child: SizedBox()),
-                      const Expanded(child: SizedBox()),
-                    ],
-                  ),
-                  Row(
-                    spacing: FoxyTheme.spacingSm,
-                    children: [
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '阵营 1',
-                          child: FoxyEntityPicker(
-                            delegate: WorldEntityPickerDelegates.dbcFaction,
-                            controller:
-                                viewModel.rewOnKillRepFaction1Controller,
-                            placeholder: 'RewOnKillRepFaction1',
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '声望值 1',
-                          child: FoxyNumberInput<double>(
-                            controller: viewModel.rewOnKillRepValue1Controller,
-                            placeholder: 'RewOnKillRepValue1',
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '最高声望 1',
-                          child: FoxyEnumPicker<int>(
-                            title: '最高声望 1',
-                            controller: viewModel.maxStanding1Controller,
-                            options: CreatureEnums.maxStandingOptions,
-                            placeholder: 'MaxStanding1',
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '包括声望组 1',
-                          child: FoxyEnumPicker<int>(
-                            title: '包括声望组 1',
-                            controller: viewModel.isTeamAward1Controller,
-                            options: CreatureEnums.booleanOptions,
-                            placeholder: 'IsTeamAward1',
-                          ),
+                      FoxyFormItem(
+                        label: '区分阵营',
+                        child: FoxyEnumPicker<int>(
+                          title: '区分阵营',
+                          controller: viewModel.teamDependentController,
+                          options: CreatureEnums.booleanOptions,
+                          placeholder: 'TeamDependent',
                         ),
                       ),
                     ],
                   ),
-                  Row(
-                    spacing: FoxyTheme.spacingSm,
+                  FoxyFormRow.detail(
                     children: [
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '阵营 2',
-                          child: FoxyEntityPicker(
-                            delegate: WorldEntityPickerDelegates.dbcFaction,
-                            controller:
-                                viewModel.rewOnKillRepFaction2Controller,
-                            placeholder: 'RewOnKillRepFaction2',
-                          ),
+                      FoxyFormItem(
+                        label: '阵营 1',
+                        child: FoxyEntityPicker(
+                          delegate: WorldEntityPickerDelegates.dbcFaction,
+                          controller: viewModel.rewOnKillRepFaction1Controller,
+                          placeholder: 'RewOnKillRepFaction1',
                         ),
                       ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '声望值 2',
-                          child: FoxyNumberInput<double>(
-                            controller: viewModel.rewOnKillRepValue2Controller,
-                            placeholder: 'RewOnKillRepValue2',
-                          ),
+                      FoxyFormItem(
+                        label: '声望值 1',
+                        child: FoxyNumberInput<double>(
+                          controller: viewModel.rewOnKillRepValue1Controller,
+                          placeholder: 'RewOnKillRepValue1',
                         ),
                       ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '最高声望 2',
-                          child: FoxyEnumPicker<int>(
-                            title: '最高声望 2',
-                            controller: viewModel.maxStanding2Controller,
-                            options: CreatureEnums.maxStandingOptions,
-                            placeholder: 'MaxStanding2',
-                          ),
+                      FoxyFormItem(
+                        label: '最高声望 1',
+                        child: FoxyEnumPicker<int>(
+                          title: '最高声望 1',
+                          controller: viewModel.maxStanding1Controller,
+                          options: CreatureEnums.maxStandingOptions,
+                          placeholder: 'MaxStanding1',
                         ),
                       ),
-                      Expanded(
-                        child: FoxyFormItem(
-                          label: '包括声望组 2',
-                          child: FoxyEnumPicker<int>(
-                            title: '包括声望组 2',
-                            controller: viewModel.isTeamAward2Controller,
-                            options: CreatureEnums.booleanOptions,
-                            placeholder: 'IsTeamAward2',
-                          ),
+                      FoxyFormItem(
+                        label: '包括声望组 1',
+                        child: FoxyEnumPicker<int>(
+                          title: '包括声望组 1',
+                          controller: viewModel.isTeamAward1Controller,
+                          options: CreatureEnums.booleanOptions,
+                          placeholder: 'IsTeamAward1',
+                        ),
+                      ),
+                    ],
+                  ),
+                  FoxyFormRow.detail(
+                    children: [
+                      FoxyFormItem(
+                        label: '阵营 2',
+                        child: FoxyEntityPicker(
+                          delegate: WorldEntityPickerDelegates.dbcFaction,
+                          controller: viewModel.rewOnKillRepFaction2Controller,
+                          placeholder: 'RewOnKillRepFaction2',
+                        ),
+                      ),
+                      FoxyFormItem(
+                        label: '声望值 2',
+                        child: FoxyNumberInput<double>(
+                          controller: viewModel.rewOnKillRepValue2Controller,
+                          placeholder: 'RewOnKillRepValue2',
+                        ),
+                      ),
+                      FoxyFormItem(
+                        label: '最高声望 2',
+                        child: FoxyEnumPicker<int>(
+                          title: '最高声望 2',
+                          controller: viewModel.maxStanding2Controller,
+                          options: CreatureEnums.maxStandingOptions,
+                          placeholder: 'MaxStanding2',
+                        ),
+                      ),
+                      FoxyFormItem(
+                        label: '包括声望组 2',
+                        child: FoxyEnumPicker<int>(
+                          title: '包括声望组 2',
+                          controller: viewModel.isTeamAward2Controller,
+                          options: CreatureEnums.booleanOptions,
+                          placeholder: 'IsTeamAward2',
                         ),
                       ),
                     ],

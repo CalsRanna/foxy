@@ -36,81 +36,64 @@ class NpcVendorDetailView extends StatelessWidget {
     return FoxyFormSection(
       title: '基本信息',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '生物模板 ID',
-                child: FoxyEntityPicker(
-                  delegate: CreatureEntityPickerDelegates.creatureTemplate,
-                  controller: viewModel.entryController,
-                  placeholder: 'entry',
-                ),
+            FoxyFormItem(
+              label: '生物模板 ID',
+              child: FoxyEntityPicker(
+                delegate: CreatureEntityPickerDelegates.creatureTemplate,
+                controller: viewModel.entryController,
+                placeholder: 'entry',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '商品排序',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.slotController,
-                  placeholder: 'slot',
-                ),
+            FoxyFormItem(
+              label: '商品排序',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.slotController,
+                placeholder: 'slot',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '物品',
-                child: FoxyEntityPicker(
-                  delegate: ItemEntityPickerDelegates.itemTemplate,
-                  controller: viewModel.itemController,
-                  placeholder: 'item',
-                ),
+            FoxyFormItem(
+              label: '物品',
+              child: FoxyEntityPicker(
+                delegate: ItemEntityPickerDelegates.itemTemplate,
+                controller: viewModel.itemController,
+                placeholder: 'item',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '库存上限',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.maxcountController,
-                  placeholder: 'maxcount',
-                ),
+            FoxyFormItem(
+              label: '库存上限',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.maxcountController,
+                placeholder: 'maxcount',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '补货间隔(s)',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.incrtimeController,
-                  placeholder: 'incrtime',
-                ),
+            FoxyFormItem(
+              label: '补货间隔(s)',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.incrtimeController,
+                placeholder: 'incrtime',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '购买条件 ID',
-                child: FoxyEntityPicker(
-                  delegate: ItemEntityPickerDelegates.itemExtendedCost,
-                  controller: viewModel.extendedCostController,
-                  placeholder: 'ExtendedCost',
-                ),
+            FoxyFormItem(
+              label: '购买条件 ID',
+              child: FoxyEntityPicker(
+                delegate: ItemEntityPickerDelegates.itemExtendedCost,
+                controller: viewModel.extendedCostController,
+                placeholder: 'ExtendedCost',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '验证版本',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.verifiedBuildController,
-                  placeholder: 'VerifiedBuild',
-                ),
+            FoxyFormItem(
+              label: '验证版本',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.verifiedBuildController,
+                placeholder: 'VerifiedBuild',
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

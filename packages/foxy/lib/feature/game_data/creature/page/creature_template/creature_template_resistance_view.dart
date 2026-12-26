@@ -67,54 +67,42 @@ class _CreatureTemplateResistanceViewState
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '生物ID',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.creatureIDController,
-                  placeholder: 'CreatureID',
-                ),
+            FoxyFormItem(
+              label: '生物ID',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.creatureIDController,
+                placeholder: 'CreatureID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '抗性类型',
-                child: FoxyEnumPicker<int>(
-                  title: '抗性类型',
-                  controller: viewModel.schoolController,
-                  options: CreatureEnums.resistanceSchoolOptions,
-                  placeholder: 'School',
-                ),
+            FoxyFormItem(
+              label: '抗性类型',
+              child: FoxyEnumPicker<int>(
+                title: '抗性类型',
+                controller: viewModel.schoolController,
+                options: CreatureEnums.resistanceSchoolOptions,
+                placeholder: 'School',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '抗性值',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.resistanceController,
-                  placeholder: 'Resistance',
-                ),
+            FoxyFormItem(
+              label: '抗性值',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.resistanceController,
+                placeholder: 'Resistance',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '验证版本',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.verifiedBuildController,
-                  placeholder: 'VerifiedBuild',
-                ),
+            FoxyFormItem(
+              label: '验证版本',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.verifiedBuildController,
+                placeholder: 'VerifiedBuild',
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

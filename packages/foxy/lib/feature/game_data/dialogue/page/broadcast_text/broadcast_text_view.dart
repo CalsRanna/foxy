@@ -44,72 +44,56 @@ class BroadcastTextView extends StatelessWidget {
     return FoxyFormSection(
       title: '基本信息',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '编号',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.idController,
-                  placeholder: 'ID',
-                ),
+            FoxyFormItem(
+              label: '编号',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.idController,
+                placeholder: 'ID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '语言',
-                child: FoxyEnumPicker<int>(
-                  title: '语言',
-                  controller: viewModel.languageIdController,
-                  options: GossipMenuOptionConstants.npcTextLanguages,
-                  placeholder: 'LanguageID',
-                ),
+            FoxyFormItem(
+              label: '语言',
+              child: FoxyEnumPicker<int>(
+                title: '语言',
+                controller: viewModel.languageIdController,
+                options: GossipMenuOptionConstants.npcTextLanguages,
+                placeholder: 'LanguageID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '音效编号',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.soundEntriesIdController,
-                  placeholder: 'SoundEntriesId',
-                ),
+            FoxyFormItem(
+              label: '音效编号',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.soundEntriesIdController,
+                placeholder: 'SoundEntriesId',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '标志',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.flagsController,
-                  placeholder: 'Flags',
-                ),
+            FoxyFormItem(
+              label: '标志',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.flagsController,
+                placeholder: 'Flags',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '表情集 ID',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.emotesIdController,
-                  placeholder: 'EmotesID',
-                ),
+            FoxyFormItem(
+              label: '表情集 ID',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.emotesIdController,
+                placeholder: 'EmotesID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '验证版本',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.verifiedBuildController,
-                  placeholder: 'VerifiedBuild',
-                ),
+            FoxyFormItem(
+              label: '验证版本',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.verifiedBuildController,
+                placeholder: 'VerifiedBuild',
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],
@@ -120,58 +104,18 @@ class BroadcastTextView extends StatelessWidget {
     return FoxyFormSection(
       title: '表情配置',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: _emoteField(
-                '表情 1',
-                'EmoteID1',
-                viewModel.emoteId1Controller,
-              ),
-            ),
-            Expanded(
-              child: _delayField(
-                '延迟 1',
-                'EmoteDelay1',
-                viewModel.emoteDelay1Controller,
-              ),
-            ),
-            Expanded(
-              child: _emoteField(
-                '表情 2',
-                'EmoteID2',
-                viewModel.emoteId2Controller,
-              ),
-            ),
-            Expanded(
-              child: _delayField(
-                '延迟 2',
-                'EmoteDelay2',
-                viewModel.emoteDelay2Controller,
-              ),
-            ),
+            _emoteField('表情 1', 'EmoteID1', viewModel.emoteId1Controller),
+            _delayField('延迟 1', 'EmoteDelay1', viewModel.emoteDelay1Controller),
+            _emoteField('表情 2', 'EmoteID2', viewModel.emoteId2Controller),
+            _delayField('延迟 2', 'EmoteDelay2', viewModel.emoteDelay2Controller),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: _emoteField(
-                '表情 3',
-                'EmoteID3',
-                viewModel.emoteId3Controller,
-              ),
-            ),
-            Expanded(
-              child: _delayField(
-                '延迟 3',
-                'EmoteDelay3',
-                viewModel.emoteDelay3Controller,
-              ),
-            ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
+            _emoteField('表情 3', 'EmoteID3', viewModel.emoteId3Controller),
+            _delayField('延迟 3', 'EmoteDelay3', viewModel.emoteDelay3Controller),
           ],
         ),
       ],
@@ -182,41 +126,33 @@ class BroadcastTextView extends StatelessWidget {
     return FoxyFormSection(
       title: '文本内容',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '男性文本',
-                child: SignalBuilder(
-                  builder: (_) => FoxyLocalePicker(
-                    entry: viewModel.persistedKey.value,
-                    controller: viewModel.maleTextController,
-                    delegate:
-                        DialogueLocalePickerDelegates.broadcastTextMaleText,
-                    placeholder: 'MaleText',
-                    title: '男性文本',
-                  ),
+            FoxyFormItem(
+              label: '男性文本',
+              child: SignalBuilder(
+                builder: (_) => FoxyLocalePicker(
+                  entry: viewModel.persistedKey.value,
+                  controller: viewModel.maleTextController,
+                  delegate: DialogueLocalePickerDelegates.broadcastTextMaleText,
+                  placeholder: 'MaleText',
+                  title: '男性文本',
                 ),
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '女性文本',
-                child: SignalBuilder(
-                  builder: (_) => FoxyLocalePicker(
-                    entry: viewModel.persistedKey.value,
-                    controller: viewModel.femaleTextController,
-                    delegate:
-                        DialogueLocalePickerDelegates.broadcastTextFemaleText,
-                    placeholder: 'FemaleText',
-                    title: '女性文本',
-                  ),
+            FoxyFormItem(
+              label: '女性文本',
+              child: SignalBuilder(
+                builder: (_) => FoxyLocalePicker(
+                  entry: viewModel.persistedKey.value,
+                  controller: viewModel.femaleTextController,
+                  delegate:
+                      DialogueLocalePickerDelegates.broadcastTextFemaleText,
+                  placeholder: 'FemaleText',
+                  title: '女性文本',
                 ),
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

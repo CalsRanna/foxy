@@ -39,47 +39,39 @@ class ItemRandomPropertiesView extends StatelessWidget {
     return FoxyFormSection(
       title: '基本信息',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '编号',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.idController,
-                  placeholder: 'ID',
-                ),
+            FoxyFormItem(
+              label: '编号',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.idController,
+                placeholder: 'ID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '名称',
-                child: SignalBuilder(
-                  builder: (_) {
-                    final id = viewModel.persistedKey.value;
-                    return FoxyLocalePicker(
-                      entry: id,
-                      controller: viewModel.nameLangZhCNController,
-                      title: '随机属性名称本地化',
-                      placeholder: 'Name_lang_zhCN',
-                      delegate:
-                          ItemLocalePickerDelegates.dbcItemRandomPropertiesName,
-                      onSaved: viewModel.applyNameLocales,
-                    );
-                  },
-                ),
+            FoxyFormItem(
+              label: '名称',
+              child: SignalBuilder(
+                builder: (_) {
+                  final id = viewModel.persistedKey.value;
+                  return FoxyLocalePicker(
+                    entry: id,
+                    controller: viewModel.nameLangZhCNController,
+                    title: '随机属性名称本地化',
+                    placeholder: 'Name_lang_zhCN',
+                    delegate:
+                        ItemLocalePickerDelegates.dbcItemRandomPropertiesName,
+                    onSaved: viewModel.applyNameLocales,
+                  );
+                },
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '内部名称',
-                child: FoxyStringInput(
-                  controller: viewModel.nameController,
-                  placeholder: 'Name',
-                ),
+            FoxyFormItem(
+              label: '内部名称',
+              child: FoxyStringInput(
+                controller: viewModel.nameController,
+                placeholder: 'Name',
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],
@@ -90,8 +82,7 @@ class ItemRandomPropertiesView extends StatelessWidget {
     return FoxyFormSection(
       title: '附魔效果',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _enchantmentField(
               '附魔 0',
@@ -115,17 +106,13 @@ class ItemRandomPropertiesView extends StatelessWidget {
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _enchantmentField(
               '附魔 4',
               'Enchantment4',
               viewModel.enchantment4Controller,
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],
@@ -137,14 +124,12 @@ class ItemRandomPropertiesView extends StatelessWidget {
     String placeholder,
     IntFieldController controller,
   ) {
-    return Expanded(
-      child: FoxyFormItem(
-        label: label,
-        child: FoxyEntityPicker(
-          delegate: SpellEntityPickerDelegates.spellItemEnchantment,
-          controller: controller,
-          placeholder: placeholder,
-        ),
+    return FoxyFormItem(
+      label: label,
+      child: FoxyEntityPicker(
+        delegate: SpellEntityPickerDelegates.spellItemEnchantment,
+        controller: controller,
+        placeholder: placeholder,
       ),
     );
   }

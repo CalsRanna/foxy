@@ -49,107 +49,88 @@ class _CreatureMovementOverrideViewState
                 FoxyFormSection(
                   title: '移动方式',
                   children: [
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: 'GUID',
-                            child: FoxyNumberInput<int>(
-                              controller: viewModel.spawnIdController,
-                              placeholder: 'SpawnId',
-                            ),
+                        FoxyFormItem(
+                          label: 'GUID',
+                          child: FoxyNumberInput<int>(
+                            controller: viewModel.spawnIdController,
+                            placeholder: 'SpawnId',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '地面移动',
-                            child: FoxyEnumPicker<int>(
-                              title: '地面移动',
-                              controller: viewModel.groundController,
-                              options:
-                                  CreatureEnums.creatureGroundMovementOptions,
-                              placeholder: 'Ground',
-                              nullable: true,
-                            ),
+                        FoxyFormItem(
+                          label: '地面移动',
+                          child: FoxyEnumPicker<int>(
+                            title: '地面移动',
+                            controller: viewModel.groundController,
+                            options:
+                                CreatureEnums.creatureGroundMovementOptions,
+                            placeholder: 'Ground',
+                            nullable: true,
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '允许游泳',
-                            child: FoxyEnumPicker<int>(
-                              title: '允许游泳',
-                              controller: viewModel.swimController,
-                              options: CreatureEnums.booleanOptions,
-                              placeholder: 'Swim',
-                              nullable: true,
-                            ),
+                        FoxyFormItem(
+                          label: '允许游泳',
+                          child: FoxyEnumPicker<int>(
+                            title: '允许游泳',
+                            controller: viewModel.swimController,
+                            options: CreatureEnums.booleanOptions,
+                            placeholder: 'Swim',
+                            nullable: true,
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '飞行模式',
-                            child: FoxyEnumPicker<int>(
-                              title: '飞行模式',
-                              controller: viewModel.flightController,
-                              options:
-                                  CreatureEnums.creatureFlightMovementOptions,
-                              placeholder: 'Flight',
-                              nullable: true,
-                            ),
+                        FoxyFormItem(
+                          label: '飞行模式',
+                          child: FoxyEnumPicker<int>(
+                            title: '飞行模式',
+                            controller: viewModel.flightController,
+                            options:
+                                CreatureEnums.creatureFlightMovementOptions,
+                            placeholder: 'Flight',
+                            nullable: true,
                           ),
                         ),
                       ],
                     ),
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '定身不可移动',
-                            child: FoxyEnumPicker<int>(
-                              title: '定身不可移动',
-                              controller: viewModel.rootedController,
-                              options: CreatureEnums.booleanOptions,
-                              placeholder: 'Rooted',
-                              nullable: true,
-                            ),
+                        FoxyFormItem(
+                          label: '定身不可移动',
+                          child: FoxyEnumPicker<int>(
+                            title: '定身不可移动',
+                            controller: viewModel.rootedController,
+                            options: CreatureEnums.booleanOptions,
+                            placeholder: 'Rooted',
+                            nullable: true,
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '追击移动',
-                            child: FoxyEnumPicker<int>(
-                              title: '追击移动',
-                              controller: viewModel.chaseController,
-                              options:
-                                  CreatureEnums.creatureChaseMovementOptions,
-                              placeholder: 'Chase',
-                              nullable: true,
-                            ),
+                        FoxyFormItem(
+                          label: '追击移动',
+                          child: FoxyEnumPicker<int>(
+                            title: '追击移动',
+                            controller: viewModel.chaseController,
+                            options: CreatureEnums.creatureChaseMovementOptions,
+                            placeholder: 'Chase',
+                            nullable: true,
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '随机移动',
-                            child: FoxyEnumPicker<int>(
-                              title: '随机移动',
-                              controller: viewModel.randomController,
-                              options:
-                                  CreatureEnums.creatureRandomMovementOptions,
-                              placeholder: 'Random',
-                              nullable: true,
-                            ),
+                        FoxyFormItem(
+                          label: '随机移动',
+                          child: FoxyEnumPicker<int>(
+                            title: '随机移动',
+                            controller: viewModel.randomController,
+                            options:
+                                CreatureEnums.creatureRandomMovementOptions,
+                            placeholder: 'Random',
+                            nullable: true,
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '交互停顿时长',
-                            child: FoxyNumberInput<int>(
-                              controller:
-                                  viewModel.interactionPauseTimerController,
-                              placeholder: 'InteractionPauseTimer',
-                            ),
+                        FoxyFormItem(
+                          label: '交互停顿时长',
+                          child: FoxyNumberInput<int>(
+                            controller:
+                                viewModel.interactionPauseTimerController,
+                            placeholder: 'InteractionPauseTimer',
                           ),
                         ),
                       ],

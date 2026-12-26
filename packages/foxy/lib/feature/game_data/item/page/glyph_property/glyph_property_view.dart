@@ -53,13 +53,12 @@ class GlyphPropertyView extends StatelessWidget {
 
     /// Card rows
     final propertyRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: idInput),
-          Expanded(child: spellIdInput),
-          Expanded(child: glyphSlotFlagsInput),
-          Expanded(child: spellIconIdInput),
+          idInput,
+          spellIdInput,
+          glyphSlotFlagsInput,
+          spellIconIdInput,
         ],
       ),
     ];

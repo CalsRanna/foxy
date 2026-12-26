@@ -41,80 +41,63 @@ class DisableView extends StatelessWidget {
                 FoxyFormSection(
                   title: '基本信息',
                   children: [
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '禁用类型',
-                            child: FoxyEnumPicker<int>(
-                              title: '禁用类型',
-                              controller: viewModel.sourceTypeController,
-                              options: DisableConstants.sourceTypes,
-                              placeholder: 'sourceType',
-                            ),
+                        FoxyFormItem(
+                          label: '禁用类型',
+                          child: FoxyEnumPicker<int>(
+                            title: '禁用类型',
+                            controller: viewModel.sourceTypeController,
+                            options: DisableConstants.sourceTypes,
+                            placeholder: 'sourceType',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: _entryLabel(sourceType),
-                            child: _buildEntryField(sourceType),
-                          ),
+                        FoxyFormItem(
+                          label: _entryLabel(sourceType),
+                          child: _buildEntryField(sourceType),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '标志',
-                            child: flagOptions.isNotEmpty
-                                ? FoxyFlagPicker(
-                                    title: '禁用标志',
-                                    controller: viewModel
-                                        .flagsController
-                                        .flagController,
-                                    flags: flagOptions,
-                                    placeholder: 'flags',
-                                  )
-                                : FoxyNumberInput<int>(
-                                    controller: viewModel
-                                        .flagsController
-                                        .numberController,
-                                    placeholder: 'flags',
-                                  ),
-                          ),
+                        FoxyFormItem(
+                          label: '标志',
+                          child: flagOptions.isNotEmpty
+                              ? FoxyFlagPicker(
+                                  title: '禁用标志',
+                                  controller:
+                                      viewModel.flagsController.flagController,
+                                  flags: flagOptions,
+                                  placeholder: 'flags',
+                                )
+                              : FoxyNumberInput<int>(
+                                  controller: viewModel
+                                      .flagsController
+                                      .numberController,
+                                  placeholder: 'flags',
+                                ),
                         ),
-                        const Expanded(child: SizedBox()),
                       ],
                     ),
-                    Row(
-                      spacing: FoxyTheme.spacingSm,
+                    FoxyFormRow.detail(
                       children: [
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: sourceType == 0 ? '地图列表' : '参数 0',
-                            child: FoxyStringInput(
-                              controller: viewModel.params0Controller,
-                              placeholder: 'params_0',
-                            ),
+                        FoxyFormItem(
+                          label: sourceType == 0 ? '地图列表' : '参数 0',
+                          child: FoxyStringInput(
+                            controller: viewModel.params0Controller,
+                            placeholder: 'params_0',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: sourceType == 0 ? '区域列表' : '参数 1',
-                            child: FoxyStringInput(
-                              controller: viewModel.params1Controller,
-                              placeholder: 'params_1',
-                            ),
+                        FoxyFormItem(
+                          label: sourceType == 0 ? '区域列表' : '参数 1',
+                          child: FoxyStringInput(
+                            controller: viewModel.params1Controller,
+                            placeholder: 'params_1',
                           ),
                         ),
-                        Expanded(
-                          child: FoxyFormItem(
-                            label: '备注',
-                            child: FoxyStringInput(
-                              controller: viewModel.commentController,
-                              placeholder: 'comment',
-                            ),
+                        FoxyFormItem(
+                          label: '备注',
+                          child: FoxyStringInput(
+                            controller: viewModel.commentController,
+                            placeholder: 'comment',
                           ),
                         ),
-                        const Expanded(child: SizedBox()),
                       ],
                     ),
                   ],

@@ -62,53 +62,41 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '物体 GUID',
-                child: FoxyEntityPicker(
-                  delegate: WorldEntityPickerDelegates.gameObject,
-                  controller: viewModel.guidController,
-                  placeholder: 'guid',
-                ),
+            FoxyFormItem(
+              label: '物体 GUID',
+              child: FoxyEntityPicker(
+                delegate: WorldEntityPickerDelegates.gameObject,
+                controller: viewModel.guidController,
+                placeholder: 'guid',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '刷新池 ID',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.poolEntryController,
-                  placeholder: 'pool_entry',
-                ),
+            FoxyFormItem(
+              label: '刷新池 ID',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.poolEntryController,
+                placeholder: 'pool_entry',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '权重几率(%)',
-                child: FoxyNumberInput<double>(
-                  controller: viewModel.chanceController,
-                  placeholder: 'chance',
-                ),
+            FoxyFormItem(
+              label: '权重几率(%)',
+              child: FoxyNumberInput<double>(
+                controller: viewModel.chanceController,
+                placeholder: 'chance',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '描述',
-                child: FoxyStringInput(
-                  controller: viewModel.descriptionController,
-                  placeholder: 'description',
-                ),
+            FoxyFormItem(
+              label: '描述',
+              child: FoxyStringInput(
+                controller: viewModel.descriptionController,
+                placeholder: 'description',
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

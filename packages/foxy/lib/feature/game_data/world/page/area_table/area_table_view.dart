@@ -200,66 +200,48 @@ class AreaTableView extends StatelessWidget {
 
     /// 1. Basic info
     final basicRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
+        children: [idInput, nameInput, continentIdInput, parentAreaIdInput],
+      ),
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: idInput),
-          Expanded(child: nameInput),
-          Expanded(child: continentIdInput),
-          Expanded(child: parentAreaIdInput),
+          areaBitInput,
+          flagsInput,
+          factionGroupMaskInput,
+          explorationLevelInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: areaBitInput),
-          Expanded(child: flagsInput),
-          Expanded(child: factionGroupMaskInput),
-          Expanded(child: explorationLevelInput),
-        ],
-      ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: areaNameLangFlagsInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
+      FoxyFormRow.detail(children: [areaNameLangFlagsInput]),
     ];
 
     /// 2. Environment & sound
     final soundRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: ambienceIdInput),
-          Expanded(child: ambientMultiplierInput),
-          Expanded(child: zoneMusicInput),
-          Expanded(child: introSoundInput),
+          ambienceIdInput,
+          ambientMultiplierInput,
+          zoneMusicInput,
+          introSoundInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: soundProviderPrefInput),
-          Expanded(child: soundProviderPrefUnderwaterInput),
-          Expanded(child: lightIdInput),
-          Expanded(child: minElevationInput),
+          soundProviderPrefInput,
+          soundProviderPrefUnderwaterInput,
+          lightIdInput,
+          minElevationInput,
         ],
       ),
     ];
 
     /// 3. Liquid types
     final liquidRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: liquidTypeId0Input),
-          Expanded(child: liquidTypeId1Input),
-          Expanded(child: liquidTypeId2Input),
-          Expanded(child: liquidTypeId3Input),
+          liquidTypeId0Input,
+          liquidTypeId1Input,
+          liquidTypeId2Input,
+          liquidTypeId3Input,
         ],
       ),
     ];

@@ -130,41 +130,13 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
     );
 
     final damageArmorRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: dmgType1Input),
-          Expanded(child: dmgMin1Input),
-          Expanded(child: dmgMax1Input),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(children: [dmgType1Input, dmgMin1Input, dmgMax1Input]),
+      FoxyFormRow.detail(children: [dmgType2Input, dmgMin2Input, dmgMax2Input]),
+      FoxyFormRow.detail(
+        children: [delayInput, ammoTypeInput, rangedModRangeInput],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: dmgType2Input),
-          Expanded(child: dmgMin2Input),
-          Expanded(child: dmgMax2Input),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: delayInput),
-          Expanded(child: ammoTypeInput),
-          Expanded(child: rangedModRangeInput),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: armorInput),
-          Expanded(child: blockInput),
-          Expanded(child: armorDamageModifierInput),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(
+        children: [armorInput, blockInput, armorDamageModifierInput],
       ),
     ];
 
@@ -188,14 +160,8 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
     );
 
     final scalingRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: scalingStatDistributionInput),
-          Expanded(child: scalingStatValueInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(
+        children: [scalingStatDistributionInput, scalingStatValueInput],
       ),
     ];
 
@@ -244,23 +210,11 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
     );
 
     final resistanceRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: holyResInput),
-          Expanded(child: fireResInput),
-          Expanded(child: natureResInput),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(
+        children: [holyResInput, fireResInput, natureResInput],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: shadowResInput),
-          Expanded(child: frostResInput),
-          Expanded(child: arcaneResInput),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(
+        children: [shadowResInput, frostResInput, arcaneResInput],
       ),
     ];
 
@@ -392,41 +346,32 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
     );
 
     final requirementRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: allowableClassInput),
-          Expanded(child: allowableRaceInput),
-          Expanded(child: itemLevelInput),
-          Expanded(child: requiredLevelInput),
+          allowableClassInput,
+          allowableRaceInput,
+          itemLevelInput,
+          requiredLevelInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: requiredSkillInput),
-          Expanded(child: requiredSkillRankInput),
-          Expanded(child: requiredSpellInput),
-          Expanded(child: requiredHonorRankInput),
+          requiredSkillInput,
+          requiredSkillRankInput,
+          requiredSpellInput,
+          requiredHonorRankInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: requiredCityRankInput),
-          Expanded(child: requiredReputationFactionInput),
-          Expanded(child: requiredReputationRankInput),
-          Expanded(child: requiredDisenchantSkillInput),
+          requiredCityRankInput,
+          requiredReputationFactionInput,
+          requiredReputationRankInput,
+          requiredDisenchantSkillInput,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: mapIdInput),
-          Expanded(child: areaInput),
-          Expanded(child: holidayIdInput),
-          Expanded(child: lockidInput),
-        ],
+      FoxyFormRow.detail(
+        children: [mapIdInput, areaInput, holidayIdInput, lockidInput],
       ),
     ];
 
@@ -497,31 +442,15 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
     );
 
     final socketGemRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: gemPropertiesInput),
-          Expanded(child: socketBonusInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(children: [gemPropertiesInput, socketBonusInput]),
+      FoxyFormRow.detail(
+        children: [socketColor1Input, socketColor2Input, socketColor3Input],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: socketColor1Input),
-          Expanded(child: socketColor2Input),
-          Expanded(child: socketColor3Input),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: socketContent1Input),
-          Expanded(child: socketContent2Input),
-          Expanded(child: socketContent3Input),
-          const Expanded(child: SizedBox()),
+          socketContent1Input,
+          socketContent2Input,
+          socketContent3Input,
         ],
       ),
     ];
@@ -569,24 +498,10 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
     );
 
     final pageScriptRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: pageTextInput),
-          Expanded(child: pageMaterialInput),
-          Expanded(child: languageIdInput),
-          const Expanded(child: SizedBox()),
-        ],
+      FoxyFormRow.detail(
+        children: [pageTextInput, pageMaterialInput, languageIdInput],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: scriptNameInput),
-          Expanded(child: verifiedBuildInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
+      FoxyFormRow.detail(children: [scriptNameInput, verifiedBuildInput]),
     ];
 
     return Column(
@@ -719,81 +634,64 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
     required IntFieldController categoryCooldownController,
   }) {
     return [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '法术 $number',
-              child: FoxyEntityPicker(
-                delegate: SpellEntityPickerDelegates.spell,
-                controller: idController,
-                placeholder: 'spellid_$number',
-              ),
+          FoxyFormItem(
+            label: '法术 $number',
+            child: FoxyEntityPicker(
+              delegate: SpellEntityPickerDelegates.spell,
+              controller: idController,
+              placeholder: 'spellid_$number',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '触发类型',
-              child: FoxyEnumPicker<int>(
-                title: '法术 $number · 触发类型',
-                controller: triggerController,
-                options: ItemEnums.itemSpellTriggerOptions,
-                placeholder: 'spelltrigger_$number',
-              ),
+          FoxyFormItem(
+            label: '触发类型',
+            child: FoxyEnumPicker<int>(
+              title: '法术 $number · 触发类型',
+              controller: triggerController,
+              options: ItemEnums.itemSpellTriggerOptions,
+              placeholder: 'spelltrigger_$number',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '充能',
-              child: FoxyNumberInput<int>(
-                placeholder: 'spellcharges_$number',
-                controller: chargesController,
-              ),
+          FoxyFormItem(
+            label: '充能',
+            child: FoxyNumberInput<int>(
+              placeholder: 'spellcharges_$number',
+              controller: chargesController,
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: 'PPM率',
-              child: FoxyNumberInput<double>(
-                placeholder: 'spellppmRate_$number',
-                controller: ppmRateController,
-              ),
+          FoxyFormItem(
+            label: 'PPM率',
+            child: FoxyNumberInput<double>(
+              placeholder: 'spellppmRate_$number',
+              controller: ppmRateController,
             ),
           ),
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '法术冷却(ms)',
-              child: FoxyNumberInput<int>(
-                placeholder: 'spellcooldown_$number',
-                controller: cooldownController,
-              ),
+          FoxyFormItem(
+            label: '法术冷却(ms)',
+            child: FoxyNumberInput<int>(
+              placeholder: 'spellcooldown_$number',
+              controller: cooldownController,
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '类别',
-              child: FoxyNumberInput<int>(
-                placeholder: 'spellcategory_$number',
-                controller: categoryController,
-              ),
+          FoxyFormItem(
+            label: '类别',
+            child: FoxyNumberInput<int>(
+              placeholder: 'spellcategory_$number',
+              controller: categoryController,
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '类别冷却(ms)',
-              child: FoxyNumberInput<int>(
-                placeholder: 'spellcategorycooldown_$number',
-                controller: categoryCooldownController,
-              ),
+          FoxyFormItem(
+            label: '类别冷却(ms)',
+            child: FoxyNumberInput<int>(
+              placeholder: 'spellcategorycooldown_$number',
+              controller: categoryCooldownController,
             ),
           ),
-          const Expanded(child: SizedBox()),
         ],
       ),
     ];
@@ -807,47 +705,38 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
     required EnumFieldController<int> secondTypeController,
     required IntFieldController secondValueController,
   }) {
-    return Row(
-      spacing: FoxyTheme.spacingSm,
+    return FoxyFormRow.detail(
       children: [
-        Expanded(
-          child: FoxyFormItem(
-            label: '属性类型 $firstNumber',
-            child: FoxyEnumPicker<int>(
-              title: '属性类型 $firstNumber',
-              controller: firstTypeController,
-              options: ItemEnums.itemStatTypeOptions,
-              placeholder: 'stat_type$firstNumber',
-            ),
+        FoxyFormItem(
+          label: '属性类型 $firstNumber',
+          child: FoxyEnumPicker<int>(
+            title: '属性类型 $firstNumber',
+            controller: firstTypeController,
+            options: ItemEnums.itemStatTypeOptions,
+            placeholder: 'stat_type$firstNumber',
           ),
         ),
-        Expanded(
-          child: FoxyFormItem(
-            label: '属性值 $firstNumber',
-            child: FoxyNumberInput<int>(
-              placeholder: 'stat_value$firstNumber',
-              controller: firstValueController,
-            ),
+        FoxyFormItem(
+          label: '属性值 $firstNumber',
+          child: FoxyNumberInput<int>(
+            placeholder: 'stat_value$firstNumber',
+            controller: firstValueController,
           ),
         ),
-        Expanded(
-          child: FoxyFormItem(
-            label: '属性类型 $secondNumber',
-            child: FoxyEnumPicker<int>(
-              title: '属性类型 $secondNumber',
-              controller: secondTypeController,
-              options: ItemEnums.itemStatTypeOptions,
-              placeholder: 'stat_type$secondNumber',
-            ),
+        FoxyFormItem(
+          label: '属性类型 $secondNumber',
+          child: FoxyEnumPicker<int>(
+            title: '属性类型 $secondNumber',
+            controller: secondTypeController,
+            options: ItemEnums.itemStatTypeOptions,
+            placeholder: 'stat_type$secondNumber',
           ),
         ),
-        Expanded(
-          child: FoxyFormItem(
-            label: '属性值 $secondNumber',
-            child: FoxyNumberInput<int>(
-              placeholder: 'stat_value$secondNumber',
-              controller: secondValueController,
-            ),
+        FoxyFormItem(
+          label: '属性值 $secondNumber',
+          child: FoxyNumberInput<int>(
+            placeholder: 'stat_value$secondNumber',
+            controller: secondValueController,
           ),
         ),
       ],

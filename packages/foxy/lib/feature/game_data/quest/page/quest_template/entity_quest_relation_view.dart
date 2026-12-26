@@ -150,31 +150,25 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
           submitting: viewModel.submitting,
           onSubmit: viewModel.storeRelation,
         ),
-        child: Row(
-          spacing: FoxyTheme.spacingSm,
+        child: FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '任务',
-                child: FoxyEntityPicker(
-                  delegate: QuestEntityPickerDelegates.questTemplate,
-                  controller: viewModel.questIdController,
-                  placeholder: 'quest',
-                ),
+            FoxyFormItem(
+              label: '任务',
+              child: FoxyEntityPicker(
+                delegate: QuestEntityPickerDelegates.questTemplate,
+                controller: viewModel.questIdController,
+                placeholder: 'quest',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '关联方式',
-                child: FoxyEnumPicker<int>(
-                  title: '关联方式',
-                  controller: viewModel.roleController,
-                  options: EntityQuestRelationViewModel.roleOptions,
-                  placeholder: 'role',
-                ),
+            FoxyFormItem(
+              label: '关联方式',
+              child: FoxyEnumPicker<int>(
+                title: '关联方式',
+                controller: viewModel.roleController,
+                options: EntityQuestRelationViewModel.roleOptions,
+                placeholder: 'role',
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ),

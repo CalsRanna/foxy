@@ -58,29 +58,23 @@ class _GameEventGameObjectViewState extends State<GameEventGameObjectView>
   }
 
   Widget _buildDialogForm() {
-    return Row(
-      spacing: FoxyTheme.spacingSm,
+    return FoxyFormRow.dialog(
       children: [
-        Expanded(
-          child: FoxyFormItem(
-            label: '事件编号',
-            child: FoxyNumberInput<int>(
-              controller: viewModel.eventEntryController,
-              placeholder: 'eventEntry',
-            ),
+        FoxyFormItem(
+          label: '事件编号',
+          child: FoxyNumberInput<int>(
+            controller: viewModel.eventEntryController,
+            placeholder: 'eventEntry',
           ),
         ),
-        Expanded(
-          child: FoxyFormItem(
-            label: '物体 GUID',
-            child: FoxyEntityPicker(
-              delegate: WorldEntityPickerDelegates.gameObject,
-              controller: viewModel.guidController,
-              placeholder: 'guid',
-            ),
+        FoxyFormItem(
+          label: '物体 GUID',
+          child: FoxyEntityPicker(
+            delegate: WorldEntityPickerDelegates.gameObject,
+            controller: viewModel.guidController,
+            placeholder: 'guid',
           ),
         ),
-        const Expanded(child: SizedBox()),
       ],
     );
   }

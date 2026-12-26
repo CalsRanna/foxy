@@ -64,188 +64,148 @@ class _AchievementCriteriaViewState extends State<AchievementCriteriaView>
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '编号',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.idController,
-                  placeholder: 'ID',
-                ),
+            FoxyFormItem(
+              label: '编号',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.idController,
+                placeholder: 'ID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '成就 ID',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.achievementIdController,
-                  placeholder: 'Achievement_ID',
-                ),
+            FoxyFormItem(
+              label: '成就 ID',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.achievementIdController,
+                placeholder: 'Achievement_ID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '条件类型',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.typeController,
-                  placeholder: 'Type',
-                ),
+            FoxyFormItem(
+              label: '条件类型',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.typeController,
+                placeholder: 'Type',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '目标资源',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.assetIdController,
-                  placeholder: 'Asset_ID',
-                ),
+            FoxyFormItem(
+              label: '目标资源',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.assetIdController,
+                placeholder: 'Asset_ID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '数量',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.quantityController,
-                  placeholder: 'Quantity',
-                ),
+            FoxyFormItem(
+              label: '数量',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.quantityController,
+                placeholder: 'Quantity',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '排序',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.uiOrderController,
-                  placeholder: 'Ui_order',
-                ),
+            FoxyFormItem(
+              label: '排序',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.uiOrderController,
+                placeholder: 'Ui_order',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '条件标志',
-                child: FoxyFlagPicker(
-                  controller: viewModel.flagsController,
-                  flags: AchievementConstants.achievementCriteriaFlagOptions,
-                  title: '条件标志',
-                  placeholder: 'Flags',
+            FoxyFormItem(
+              label: '条件标志',
+              child: FoxyFlagPicker(
+                controller: viewModel.flagsController,
+                flags: AchievementConstants.achievementCriteriaFlagOptions,
+                title: '条件标志',
+                placeholder: 'Flags',
+              ),
+            ),
+            FoxyFormItem(
+              label: '描述',
+              child: SignalBuilder(
+                builder: (_) => FoxyLocalePicker(
+                  entry: viewModel.editingKey.value?.id,
+                  controller: viewModel.descriptionLangZhCNController,
+                  title: '成就条件描述本地化',
+                  placeholder: 'Description_lang_zhCN',
+                  delegate: WorldLocalePickerDelegates
+                      .dbcAchievementCriteriaDescription,
+                  onSaved: viewModel.applyDescriptionLocales,
                 ),
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '描述',
-                child: SignalBuilder(
-                  builder: (_) => FoxyLocalePicker(
-                    entry: viewModel.editingKey.value?.id,
-                    controller: viewModel.descriptionLangZhCNController,
-                    title: '成就条件描述本地化',
-                    placeholder: 'Description_lang_zhCN',
-                    delegate: WorldLocalePickerDelegates
-                        .dbcAchievementCriteriaDescription,
-                    onSaved: viewModel.applyDescriptionLocales,
-                  ),
-                ),
-              ),
-            ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '语言标志',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.descriptionLangFlagsController,
-                  placeholder: 'Description_lang_Flags',
-                ),
+            FoxyFormItem(
+              label: '语言标志',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.descriptionLangFlagsController,
+                placeholder: 'Description_lang_Flags',
               ),
             ),
           ],
         ),
         FoxyDialog.sectionTitle(context, '附加条件与计时'),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '条件 1 类型',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.startEventController,
-                  placeholder: 'Start_event',
-                ),
+            FoxyFormItem(
+              label: '条件 1 类型',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.startEventController,
+                placeholder: 'Start_event',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '条件 1 值',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.startAssetController,
-                  placeholder: 'Start_asset',
-                ),
+            FoxyFormItem(
+              label: '条件 1 值',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.startAssetController,
+                placeholder: 'Start_asset',
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '条件 2 类型',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.failEventController,
-                  placeholder: 'Fail_event',
-                ),
+            FoxyFormItem(
+              label: '条件 2 类型',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.failEventController,
+                placeholder: 'Fail_event',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '条件 2 值',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.failAssetController,
-                  placeholder: 'Fail_asset',
-                ),
+            FoxyFormItem(
+              label: '条件 2 值',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.failAssetController,
+                placeholder: 'Fail_asset',
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '计时触发类型',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.timerStartEventController,
-                  placeholder: 'Timer_start_event',
-                ),
+            FoxyFormItem(
+              label: '计时触发类型',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.timerStartEventController,
+                placeholder: 'Timer_start_event',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '计时触发源 ID',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.timerAssetIdController,
-                  placeholder: 'Timer_asset_ID',
-                ),
+            FoxyFormItem(
+              label: '计时触发源 ID',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.timerAssetIdController,
+                placeholder: 'Timer_asset_ID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '计时时长',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.timerTimeController,
-                  placeholder: 'Timer_time',
-                ),
+            FoxyFormItem(
+              label: '计时时长',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.timerTimeController,
+                placeholder: 'Timer_time',
               ),
             ),
           ],

@@ -178,45 +178,36 @@ class SpellItemEnchantmentView extends StatelessWidget {
             FoxyFormSection(
               title: '基本信息',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
-                  children: [
-                    Expanded(child: idInput),
-                    Expanded(child: nameInput),
-                    Expanded(child: chargesInput),
-                    const Expanded(child: SizedBox()),
-                  ],
+                FoxyFormRow.detail(
+                  children: [idInput, nameInput, chargesInput],
                 ),
               ],
             ),
             FoxyFormSection(
               title: '效果信息',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: effect0Input),
-                    Expanded(child: effectPointsMin0Input),
-                    Expanded(child: effectPointsMax0Input),
-                    Expanded(child: effectArg0Input),
+                    effect0Input,
+                    effectPointsMin0Input,
+                    effectPointsMax0Input,
+                    effectArg0Input,
                   ],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: effect1Input),
-                    Expanded(child: effectPointsMin1Input),
-                    Expanded(child: effectPointsMax1Input),
-                    Expanded(child: effectArg1Input),
+                    effect1Input,
+                    effectPointsMin1Input,
+                    effectPointsMax1Input,
+                    effectArg1Input,
                   ],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: effect2Input),
-                    Expanded(child: effectPointsMin2Input),
-                    Expanded(child: effectPointsMax2Input),
-                    Expanded(child: effectArg2Input),
+                    effect2Input,
+                    effectPointsMin2Input,
+                    effectPointsMax2Input,
+                    effectArg2Input,
                   ],
                 ),
               ],
@@ -224,22 +215,20 @@ class SpellItemEnchantmentView extends StatelessWidget {
             FoxyFormSection(
               title: '其他',
               children: [
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: itemVisualInput),
-                    Expanded(child: flagsInput),
-                    Expanded(child: srcItemIdInput),
-                    Expanded(child: conditionIdInput),
+                    itemVisualInput,
+                    flagsInput,
+                    srcItemIdInput,
+                    conditionIdInput,
                   ],
                 ),
-                Row(
-                  spacing: FoxyTheme.spacingSm,
+                FoxyFormRow.detail(
                   children: [
-                    Expanded(child: requiredSkillIdInput),
-                    Expanded(child: requiredSkillRankInput),
-                    Expanded(child: minLevelInput),
-                    Expanded(child: nameLangFlagsInput),
+                    requiredSkillIdInput,
+                    requiredSkillRankInput,
+                    minLevelInput,
+                    nameLangFlagsInput,
                   ],
                 ),
               ],

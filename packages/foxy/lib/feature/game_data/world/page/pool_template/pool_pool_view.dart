@@ -61,53 +61,41 @@ class _PoolPoolViewState extends State<PoolPoolView> with DialogErrorState {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: FoxyTheme.spacingLg,
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '子刷新池',
-                child: FoxyEntityPicker(
-                  delegate: WorldEntityPickerDelegates.poolTemplate,
-                  controller: viewModel.poolIdController,
-                  placeholder: 'pool_id',
-                ),
+            FoxyFormItem(
+              label: '子刷新池',
+              child: FoxyEntityPicker(
+                delegate: WorldEntityPickerDelegates.poolTemplate,
+                controller: viewModel.poolIdController,
+                placeholder: 'pool_id',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '父刷新池',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.motherPoolController,
-                  placeholder: 'mother_pool',
-                ),
+            FoxyFormItem(
+              label: '父刷新池',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.motherPoolController,
+                placeholder: 'mother_pool',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '权重几率(%)',
-                child: FoxyNumberInput<double>(
-                  controller: viewModel.chanceController,
-                  placeholder: 'chance',
-                ),
+            FoxyFormItem(
+              label: '权重几率(%)',
+              child: FoxyNumberInput<double>(
+                controller: viewModel.chanceController,
+                placeholder: 'chance',
               ),
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.dialog(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '描述',
-                child: FoxyStringInput(
-                  controller: viewModel.descriptionController,
-                  placeholder: 'description',
-                ),
+            FoxyFormItem(
+              label: '描述',
+              child: FoxyStringInput(
+                controller: viewModel.descriptionController,
+                placeholder: 'description',
               ),
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],

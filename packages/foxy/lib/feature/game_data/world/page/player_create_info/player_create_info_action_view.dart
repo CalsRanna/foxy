@@ -111,64 +111,51 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
         mainAxisSize: MainAxisSize.min,
         spacing: FoxyTheme.spacingLg,
         children: [
-          Row(
-            spacing: FoxyTheme.spacingSm,
+          FoxyFormRow.dialog(
             children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '种族',
-                  child: FoxyEnumPicker<int>(
-                    title: '种族',
-                    controller: viewModel.raceController,
-                    options: PlayerCreateInfoConstants.playerRaceOptions,
-                    placeholder: 'race',
-                  ),
+              FoxyFormItem(
+                label: '种族',
+                child: FoxyEnumPicker<int>(
+                  title: '种族',
+                  controller: viewModel.raceController,
+                  options: PlayerCreateInfoConstants.playerRaceOptions,
+                  placeholder: 'race',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '职业',
-                  child: FoxyEnumPicker<int>(
-                    title: '职业',
-                    controller: viewModel.classController,
-                    options: PlayerCreateInfoConstants.playerClassOptions,
-                    placeholder: 'class',
-                  ),
+              FoxyFormItem(
+                label: '职业',
+                child: FoxyEnumPicker<int>(
+                  title: '职业',
+                  controller: viewModel.classController,
+                  options: PlayerCreateInfoConstants.playerClassOptions,
+                  placeholder: 'class',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '按钮',
-                  child: FoxyNumberInput<int>(
-                    placeholder: 'button',
-                    controller: viewModel.buttonController,
-                  ),
+              FoxyFormItem(
+                label: '按钮',
+                child: FoxyNumberInput<int>(
+                  placeholder: 'button',
+                  controller: viewModel.buttonController,
                 ),
               ),
             ],
           ),
-          Row(
-            spacing: FoxyTheme.spacingSm,
+          FoxyFormRow.dialog(
             children: [
-              Expanded(
-                child: FoxyFormItem(
-                  label: '类型',
-                  child: FoxyEnumPicker<int>(
-                    title: '类型',
-                    controller: viewModel.typeController,
-                    options:
-                        PlayerCreateInfoConstants.playerActionButtonTypeOptions,
-                    placeholder: 'type',
-                  ),
+              FoxyFormItem(
+                label: '类型',
+                child: FoxyEnumPicker<int>(
+                  title: '类型',
+                  controller: viewModel.typeController,
+                  options:
+                      PlayerCreateInfoConstants.playerActionButtonTypeOptions,
+                  placeholder: 'type',
                 ),
               ),
-              Expanded(
-                child: FoxyFormItem(
-                  label: '动作',
-                  child: SignalBuilder(builder: (_) => _buildActionInput()),
-                ),
+              FoxyFormItem(
+                label: '动作',
+                child: SignalBuilder(builder: (_) => _buildActionInput()),
               ),
-              const Expanded(child: SizedBox()),
             ],
           ),
         ],

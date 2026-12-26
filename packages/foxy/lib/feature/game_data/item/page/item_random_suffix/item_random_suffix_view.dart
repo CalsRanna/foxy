@@ -40,13 +40,11 @@ class ItemRandomSuffixView extends StatelessWidget {
     String placeholder,
     IntFieldController controller,
   ) {
-    return Expanded(
-      child: FoxyFormItem(
-        label: label,
-        child: FoxyNumberInput<int>(
-          controller: controller,
-          placeholder: placeholder,
-        ),
+    return FoxyFormItem(
+      label: label,
+      child: FoxyNumberInput<int>(
+        controller: controller,
+        placeholder: placeholder,
       ),
     );
   }
@@ -55,47 +53,38 @@ class ItemRandomSuffixView extends StatelessWidget {
     return FoxyFormSection(
       title: '基本信息',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '编号',
-                child: FoxyNumberInput<int>(
-                  controller: viewModel.idController,
-                  placeholder: 'ID',
-                ),
+            FoxyFormItem(
+              label: '编号',
+              child: FoxyNumberInput<int>(
+                controller: viewModel.idController,
+                placeholder: 'ID',
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '名称',
-                child: SignalBuilder(
-                  builder: (_) {
-                    final id = viewModel.persistedKey.value;
-                    return FoxyLocalePicker(
-                      entry: id,
-                      controller: viewModel.nameLangZhCNController,
-                      title: '随机后缀名称本地化',
-                      placeholder: 'Name_lang_zhCN',
-                      delegate:
-                          ItemLocalePickerDelegates.dbcItemRandomSuffixName,
-                      onSaved: viewModel.applyNameLocales,
-                    );
-                  },
-                ),
+            FoxyFormItem(
+              label: '名称',
+              child: SignalBuilder(
+                builder: (_) {
+                  final id = viewModel.persistedKey.value;
+                  return FoxyLocalePicker(
+                    entry: id,
+                    controller: viewModel.nameLangZhCNController,
+                    title: '随机后缀名称本地化',
+                    placeholder: 'Name_lang_zhCN',
+                    delegate: ItemLocalePickerDelegates.dbcItemRandomSuffixName,
+                    onSaved: viewModel.applyNameLocales,
+                  );
+                },
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '内部名称',
-                child: FoxyStringInput(
-                  controller: viewModel.internalNameController,
-                  placeholder: 'InternalName',
-                ),
+            FoxyFormItem(
+              label: '内部名称',
+              child: FoxyStringInput(
+                controller: viewModel.internalNameController,
+                placeholder: 'InternalName',
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],
@@ -106,8 +95,7 @@ class ItemRandomSuffixView extends StatelessWidget {
     return FoxyFormSection(
       title: '附魔与权重',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _enchantmentField(
               '附魔 0',
@@ -131,8 +119,7 @@ class ItemRandomSuffixView extends StatelessWidget {
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _enchantmentField(
               '附魔 2',
@@ -156,8 +143,7 @@ class ItemRandomSuffixView extends StatelessWidget {
             ),
           ],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
             _enchantmentField(
               '附魔 4',
@@ -169,8 +155,6 @@ class ItemRandomSuffixView extends StatelessWidget {
               'AllocationPct4',
               viewModel.allocationPct4Controller,
             ),
-            const Expanded(child: SizedBox()),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],
@@ -182,14 +166,12 @@ class ItemRandomSuffixView extends StatelessWidget {
     String placeholder,
     IntFieldController controller,
   ) {
-    return Expanded(
-      child: FoxyFormItem(
-        label: label,
-        child: FoxyEntityPicker(
-          delegate: SpellEntityPickerDelegates.spellItemEnchantment,
-          controller: controller,
-          placeholder: placeholder,
-        ),
+    return FoxyFormItem(
+      label: label,
+      child: FoxyEntityPicker(
+        delegate: SpellEntityPickerDelegates.spellItemEnchantment,
+        controller: controller,
+        placeholder: placeholder,
       ),
     );
   }

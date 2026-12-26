@@ -79,14 +79,8 @@ class AchievementView extends StatelessWidget {
     return FoxyFormSection(
       title: '基本信息',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: idInput),
-            Expanded(child: factionInput),
-            Expanded(child: instanceIdInput),
-            Expanded(child: supercedesInput),
-          ],
+        FoxyFormRow.detail(
+          children: [idInput, factionInput, instanceIdInput, supercedesInput],
         ),
       ],
     );
@@ -96,65 +90,57 @@ class AchievementView extends StatelessWidget {
     return FoxyFormSection(
       title: '本地化文本',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
+        FoxyFormRow.detail(
           children: [
-            Expanded(
-              child: FoxyFormItem(
-                label: '标题',
-                child: SignalBuilder(
-                  builder: (_) {
-                    final id = viewModel.persistedKey.value;
-                    return FoxyLocalePicker(
-                      entry: id,
-                      controller: viewModel.titleLangZhCNController,
-                      title: '标题本地化',
-                      placeholder: 'Title_lang_zhCN',
-                      delegate: WorldLocalePickerDelegates.dbcAchievementTitle,
-                      onSaved: viewModel.applyTitleLocales,
-                    );
-                  },
-                ),
+            FoxyFormItem(
+              label: '标题',
+              child: SignalBuilder(
+                builder: (_) {
+                  final id = viewModel.persistedKey.value;
+                  return FoxyLocalePicker(
+                    entry: id,
+                    controller: viewModel.titleLangZhCNController,
+                    title: '标题本地化',
+                    placeholder: 'Title_lang_zhCN',
+                    delegate: WorldLocalePickerDelegates.dbcAchievementTitle,
+                    onSaved: viewModel.applyTitleLocales,
+                  );
+                },
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '描述',
-                child: SignalBuilder(
-                  builder: (_) {
-                    final id = viewModel.persistedKey.value;
-                    return FoxyLocalePicker(
-                      entry: id,
-                      controller: viewModel.descriptionLangZhCNController,
-                      title: '描述本地化',
-                      placeholder: 'Description_lang_zhCN',
-                      delegate:
-                          WorldLocalePickerDelegates.dbcAchievementDescription,
-                      onSaved: viewModel.applyDescriptionLocales,
-                    );
-                  },
-                ),
+            FoxyFormItem(
+              label: '描述',
+              child: SignalBuilder(
+                builder: (_) {
+                  final id = viewModel.persistedKey.value;
+                  return FoxyLocalePicker(
+                    entry: id,
+                    controller: viewModel.descriptionLangZhCNController,
+                    title: '描述本地化',
+                    placeholder: 'Description_lang_zhCN',
+                    delegate:
+                        WorldLocalePickerDelegates.dbcAchievementDescription,
+                    onSaved: viewModel.applyDescriptionLocales,
+                  );
+                },
               ),
             ),
-            Expanded(
-              child: FoxyFormItem(
-                label: '奖励',
-                child: SignalBuilder(
-                  builder: (_) {
-                    final id = viewModel.persistedKey.value;
-                    return FoxyLocalePicker(
-                      entry: id,
-                      controller: viewModel.rewardLangZhCNController,
-                      title: '奖励文本本地化',
-                      placeholder: 'Reward_lang_zhCN',
-                      delegate: WorldLocalePickerDelegates.dbcAchievementReward,
-                      onSaved: viewModel.applyRewardLocales,
-                    );
-                  },
-                ),
+            FoxyFormItem(
+              label: '奖励',
+              child: SignalBuilder(
+                builder: (_) {
+                  final id = viewModel.persistedKey.value;
+                  return FoxyLocalePicker(
+                    entry: id,
+                    controller: viewModel.rewardLangZhCNController,
+                    title: '奖励文本本地化',
+                    placeholder: 'Reward_lang_zhCN',
+                    delegate: WorldLocalePickerDelegates.dbcAchievementReward,
+                    onSaved: viewModel.applyRewardLocales,
+                  );
+                },
               ),
             ),
-            const Expanded(child: SizedBox()),
           ],
         ),
       ],
@@ -220,23 +206,11 @@ class AchievementView extends StatelessWidget {
     return FoxyFormSection(
       title: '其他',
       children: [
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: categoryInput),
-            Expanded(child: pointsInput),
-            Expanded(child: uiOrderInput),
-            Expanded(child: flagsInput),
-          ],
+        FoxyFormRow.detail(
+          children: [categoryInput, pointsInput, uiOrderInput, flagsInput],
         ),
-        Row(
-          spacing: FoxyTheme.spacingSm,
-          children: [
-            Expanded(child: iconIdInput),
-            Expanded(child: minimumCriteriaInput),
-            Expanded(child: sharesCriteriaInput),
-            const Expanded(child: SizedBox()),
-          ],
+        FoxyFormRow.detail(
+          children: [iconIdInput, minimumCriteriaInput, sharesCriteriaInput],
         ),
       ],
     );

@@ -2,6 +2,7 @@ export 'package:foxy_ui/src/badge/foxy_badge.dart';
 export 'package:foxy_ui/src/button/foxy_icon_button.dart';
 export 'package:foxy_ui/src/button/foxy_segmented_control.dart';
 export 'package:foxy_ui/src/form/foxy_form_item.dart';
+export 'package:foxy_ui/src/form/foxy_form_row.dart';
 export 'package:foxy_ui/src/form/foxy_form_section.dart';
 export 'package:foxy_ui/src/game_asset/foxy_blp_icon_provider.dart';
 export 'package:foxy_ui/src/game_asset/foxy_game_asset_icon.dart';

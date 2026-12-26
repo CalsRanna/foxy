@@ -166,51 +166,39 @@ class EmoteTextView extends StatelessWidget {
     );
 
     final basicRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: idInput),
-          Expanded(child: nameInput),
-          Expanded(child: emoteIdInput),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
+      FoxyFormRow.detail(children: [idInput, nameInput, emoteIdInput]),
     ];
     final emoteTextRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: emoteText0Input),
-          Expanded(child: emoteText1Input),
-          Expanded(child: emoteText2Input),
-          Expanded(child: emoteText3Input),
+          emoteText0Input,
+          emoteText1Input,
+          emoteText2Input,
+          emoteText3Input,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: emoteText4Input),
-          Expanded(child: emoteText5Input),
-          Expanded(child: emoteText6Input),
-          Expanded(child: emoteText7Input),
+          emoteText4Input,
+          emoteText5Input,
+          emoteText6Input,
+          emoteText7Input,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: emoteText8Input),
-          Expanded(child: emoteText9Input),
-          Expanded(child: emoteText10Input),
-          Expanded(child: emoteText11Input),
+          emoteText8Input,
+          emoteText9Input,
+          emoteText10Input,
+          emoteText11Input,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: emoteText12Input),
-          Expanded(child: emoteText13Input),
-          Expanded(child: emoteText14Input),
-          Expanded(child: emoteText15Input),
+          emoteText12Input,
+          emoteText13Input,
+          emoteText14Input,
+          emoteText15Input,
         ],
       ),
     ];

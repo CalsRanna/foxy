@@ -13,6 +13,10 @@ void main() {
 @reflectiveTest
 class DetailFormLayoutRuleTest extends AnalysisRuleTest {
   static const _widgets = '''
+class FoxyFormRow {
+  FoxyFormRow.detail({required List<Object> children});
+  FoxyFormRow.dialog({required List<Object> children});
+}
 class Row { Row({required List<Object> children}); }
 class Column { Column({required List<Object> children}); }
 class Expanded { Expanded({required Object child, int flex = 1}); }
@@ -55,6 +59,23 @@ class View {
     await assertDiagnostics(source, [lint(source.indexOf('Row(children:'), 3)]);
   }
 
+  void test_detailRowsWithOneOrFourFields_allowed() async {
+    await assertNoDiagnostics('''
+$_widgets
+class View {
+  Object _field() => FoxyFormItem();
+  Object build() {
+    final input = FoxyFormItem();
+    final rows = [
+      FoxyFormRow.detail(children: [input, _field(), _field(), _field()]),
+      FoxyFormRow.detail(children: [input]),
+    ];
+    return FoxyDetailFormScope(child: FoxyFormSection(children: rows));
+  }
+}
+''');
+  }
+
   void test_dialogAndActions_allowed() async {
     await assertNoDiagnostics('''
 $_widgets
@@ -64,6 +85,14 @@ final dialog = FoxyFormDialog(child: FoxyFormSection(children: [
 final actions = FoxyDetailFormScope(child: Row(children: [Expanded(child: Button()), Button()]));
 final outside = Row(children: [$_field, $_field]);
 ''');
+  }
+
+  void test_dialogRowInDetail_reports() async {
+    const row = 'FoxyFormRow.dialog(children: [FoxyFormItem()])';
+    const source = '${_widgets}final form = FoxyFormSection(children: [$row]);';
+    await assertDiagnostics(source, [
+      lint(source.indexOf(row), 'FoxyFormRow.dialog'.length),
+    ]);
   }
 
   void test_dynamicChildren_reports() async {
@@ -77,24 +106,13 @@ Object build(List<Object> cells) =>
   }
 
   void test_extraColumn_reports() async {
-    await _expectInvalidRow('$_field, $_field, $_field, $_field, $_field');
-  }
-
-  void test_fourEqualCellsAndPaddedRows_allowed() async {
-    await assertNoDiagnostics('''
-$_widgets
-class View {
-  Object _field() => $_field;
-  Object build() {
-    final input = FoxyFormItem();
-    final rows = [
-      Row(children: [Expanded(child: input), $_field, _field(), $_field]),
-      Row(children: [$_field, $_empty, $_empty, $_empty]),
-    ];
-    return FoxyDetailFormScope(child: FoxyFormSection(children: rows));
-  }
-}
-''');
+    const row =
+        'FoxyFormRow.detail(children: [FoxyFormItem(), FoxyFormItem(), '
+        'FoxyFormItem(), FoxyFormItem(), FoxyFormItem()])';
+    const source = '${_widgets}final form = FoxyFormSection(children: [$row]);';
+    await assertDiagnostics(source, [
+      lint(source.indexOf(row), 'FoxyFormRow.detail'.length),
+    ]);
   }
 
   void test_fullWidthField_reports() async {
@@ -106,6 +124,10 @@ final form = FoxyDetailFormScope(child: Column(children: [FoxyFormItem()]));
     await assertDiagnostics(source, [
       lint(source.indexOf('FoxyFormItem()'), 12),
     ]);
+  }
+
+  void test_handwrittenEqualCells_reports() async {
+    await _expectInvalidRow('$_field, $_field, $_field, $_field');
   }
 
   void test_legacySectionTitle_reports() async {
@@ -133,12 +155,16 @@ Object build() {
     await assertDiagnostics(source, [lint(source.indexOf('Row(children:'), 3)]);
   }
 
-  void test_missingCells_reports() async {
-    await _expectInvalidRow('$_field, $_field');
+  void test_manualPlaceholder_reports() async {
+    const row = 'FoxyFormRow.detail(children: [FoxyFormItem(), $_empty])';
+    const source = '${_widgets}final form = FoxyFormSection(children: [$row]);';
+    await assertDiagnostics(source, [
+      lint(source.indexOf(row), 'FoxyFormRow.detail'.length),
+    ]);
   }
 
-  void test_placeholderMustBeExpandedSizedBox_reports() async {
-    await _expectInvalidRow('$_field, $_field, $_empty, Spacer()');
+  void test_missingCells_reports() async {
+    await _expectInvalidRow('$_field, $_field');
   }
 
   void test_spanningCell_reports() async {

@@ -33,72 +33,57 @@ class _QuestRequestItemsViewState extends State<QuestRequestItemsView>
     final vm = viewModel;
 
     final basicRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '编号',
-              child: FoxyNumberInput<int>(
-                controller: vm.idController,
-                placeholder: 'ID',
-              ),
+          FoxyFormItem(
+            label: '编号',
+            child: FoxyNumberInput<int>(
+              controller: vm.idController,
+              placeholder: 'ID',
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '验证版本',
-              child: FoxyNumberInput<int>(
-                controller: vm.verifiedBuildController,
-                placeholder: 'VerifiedBuild',
-              ),
+          FoxyFormItem(
+            label: '验证版本',
+            child: FoxyNumberInput<int>(
+              controller: vm.verifiedBuildController,
+              placeholder: 'VerifiedBuild',
             ),
           ),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
         ],
       ),
     ];
 
     final emoteTextRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(
-            child: FoxyFormItem(
-              label: '完成表情',
-              child: FoxyEntityPicker(
-                delegate: DialogueEntityPickerDelegates.dbcEmote,
-                controller: vm.emoteOnCompleteController,
-                placeholder: 'EmoteOnComplete',
+          FoxyFormItem(
+            label: '完成表情',
+            child: FoxyEntityPicker(
+              delegate: DialogueEntityPickerDelegates.dbcEmote,
+              controller: vm.emoteOnCompleteController,
+              placeholder: 'EmoteOnComplete',
+            ),
+          ),
+          FoxyFormItem(
+            label: '未完成表情',
+            child: FoxyEntityPicker(
+              delegate: DialogueEntityPickerDelegates.dbcEmote,
+              controller: vm.emoteOnIncompleteController,
+              placeholder: 'EmoteOnIncomplete',
+            ),
+          ),
+          FoxyFormItem(
+            label: '完成文本',
+            child: SignalBuilder(
+              builder: (_) => FoxyLocalePicker(
+                entry: vm.editingKey.value,
+                controller: vm.completionTextController,
+                delegate: QuestLocalePickerDelegates.questRequestItems,
+                placeholder: 'CompletionText',
+                title: '完成文本',
               ),
             ),
           ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '未完成表情',
-              child: FoxyEntityPicker(
-                delegate: DialogueEntityPickerDelegates.dbcEmote,
-                controller: vm.emoteOnIncompleteController,
-                placeholder: 'EmoteOnIncomplete',
-              ),
-            ),
-          ),
-          Expanded(
-            child: FoxyFormItem(
-              label: '完成文本',
-              child: SignalBuilder(
-                builder: (_) => FoxyLocalePicker(
-                  entry: vm.editingKey.value,
-                  controller: vm.completionTextController,
-                  delegate: QuestLocalePickerDelegates.questRequestItems,
-                  placeholder: 'CompletionText',
-                  title: '完成文本',
-                ),
-              ),
-            ),
-          ),
-          const Expanded(child: SizedBox()),
         ],
       ),
     ];

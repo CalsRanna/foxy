@@ -93,46 +93,28 @@ class QuestFactionRewardView extends StatelessWidget {
 
     /// 1. Basic info
     final basicRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: idInput),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
+      FoxyFormRow.detail(children: [idInput]),
     ];
 
     /// 2. Reputation reward values
     final difficultyRows = [
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: difficulty0Input),
-          Expanded(child: difficulty1Input),
-          Expanded(child: difficulty2Input),
-          Expanded(child: difficulty3Input),
+          difficulty0Input,
+          difficulty1Input,
+          difficulty2Input,
+          difficulty3Input,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
+      FoxyFormRow.detail(
         children: [
-          Expanded(child: difficulty4Input),
-          Expanded(child: difficulty5Input),
-          Expanded(child: difficulty6Input),
-          Expanded(child: difficulty7Input),
+          difficulty4Input,
+          difficulty5Input,
+          difficulty6Input,
+          difficulty7Input,
         ],
       ),
-      Row(
-        spacing: FoxyTheme.spacingSm,
-        children: [
-          Expanded(child: difficulty8Input),
-          Expanded(child: difficulty9Input),
-          const Expanded(child: SizedBox()),
-          const Expanded(child: SizedBox()),
-        ],
-      ),
+      FoxyFormRow.detail(children: [difficulty8Input, difficulty9Input]),
     ];
 
     return FoxyDetailFormScope(
