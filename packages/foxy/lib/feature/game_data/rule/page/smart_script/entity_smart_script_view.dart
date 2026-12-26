@@ -50,7 +50,6 @@ class _EntitySmartScriptViewState extends State<EntitySmartScriptView>
         table: FoxyDataTable<BriefSmartScriptEntity>(
           queryVersion: viewModel.queryVersion.value,
           loading: viewModel.loading.value,
-          pinnedRowCount: 1,
           rows: viewModel.items.value,
           columns: [
             FoxyTableColumn.fixed(

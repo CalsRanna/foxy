@@ -195,7 +195,6 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
       table: FoxyDataTable<BriefNpcTrainerEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

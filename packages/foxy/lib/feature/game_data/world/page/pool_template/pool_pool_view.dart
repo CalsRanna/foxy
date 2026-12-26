@@ -125,7 +125,6 @@ class _PoolPoolViewState extends State<PoolPoolView> with DialogErrorState {
       table: FoxyDataTable<BriefPoolPoolEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

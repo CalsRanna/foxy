@@ -83,7 +83,6 @@ class _PlayerCreateInfoListPageState extends State<PlayerCreateInfoListPage>
       table: FoxyDataTable<BriefPlayerCreateInfoEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: infos,
         columns: [
           FoxyTableColumn.fixed(

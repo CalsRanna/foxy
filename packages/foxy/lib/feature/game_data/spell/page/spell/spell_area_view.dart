@@ -220,7 +220,6 @@ class _SpellAreaViewState extends State<SpellAreaView> with DialogErrorState {
       table: FoxyDataTable<BriefSpellAreaEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

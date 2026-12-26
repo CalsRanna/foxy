@@ -83,7 +83,6 @@ class _AreaTableListPageState extends State<AreaTableListPage>
       table: FoxyDataTable<BriefAreaTableEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: areas,
         columns: [
           FoxyTableColumn.fixed(

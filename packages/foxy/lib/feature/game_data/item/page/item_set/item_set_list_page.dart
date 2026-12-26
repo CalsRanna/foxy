@@ -83,7 +83,6 @@ class _ItemSetListPageState extends State<ItemSetListPage>
       table: FoxyDataTable<BriefItemSetEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

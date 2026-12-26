@@ -83,7 +83,6 @@ class _QuestTemplateListPageState extends State<QuestTemplateListPage>
       table: FoxyDataTable<BriefQuestTemplateEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: templates,
         columns: [
           FoxyTableColumn.fixed(

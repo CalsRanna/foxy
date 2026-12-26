@@ -73,7 +73,6 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
       table: FoxyDataTable<BriefNpcVendorEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

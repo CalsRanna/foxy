@@ -84,7 +84,6 @@ class _ItemDisplayInfoListPageState extends State<ItemDisplayInfoListPage>
       table: FoxyDataTable<BriefItemDisplayInfoEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

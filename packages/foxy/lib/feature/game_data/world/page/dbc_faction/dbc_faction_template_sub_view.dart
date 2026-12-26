@@ -47,7 +47,6 @@ class _DbcFactionTemplateSubViewState extends State<DbcFactionTemplateSubView>
         table: FoxyDataTable<BriefDbcFactionTemplateEntity>(
           queryVersion: viewModel.queryVersion.value,
           loading: viewModel.loading.value,
-          pinnedRowCount: 1,
           rows: viewModel.items.value,
           columns: [
             FoxyTableColumn.fixed(

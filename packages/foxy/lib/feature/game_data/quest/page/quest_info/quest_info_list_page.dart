@@ -83,7 +83,6 @@ class _QuestInfoListPageState extends State<QuestInfoListPage>
       table: FoxyDataTable<BriefQuestInfoEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: infos,
         columns: [
           FoxyTableColumn.fixed(

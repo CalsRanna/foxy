@@ -8,18 +8,15 @@ import 'package:foxy_lint/src/file_scopes.dart';
 import 'package:foxy_lint/src/table_layout.dart';
 
 /// Sub-table views (`*_view.dart` containing `FoxyDataTable`) must use
-/// `FoxyTableSection(card: false, ...)` with `pinnedRowCount: 1`, `loading:`,
-/// and `queryVersion:`, and must not set `shrinkWrap: true`.
+/// `FoxyTableSection(card: false, ...)` with `loading:` and `queryVersion:`.
 class SubtableUseStandardSection extends AnalysisRule {
   static const LintCode code = LintCode(
     'subtable_use_standard_section',
     'Sub-table views must use FoxyTableSection(card: false) with '
-        'pinnedRowCount: 1, loading, and queryVersion, without shrinkWrap: '
-        'true.',
+        'loading and queryVersion.',
     correctionMessage:
-        'Wrap FoxyDataTable in FoxyTableSection(card: false, ...), pass '
-        'pinnedRowCount: 1, loading, and queryVersion, and remove '
-        'shrinkWrap: true.',
+        'Wrap FoxyDataTable in FoxyTableSection(card: false, ...) and pass '
+        'loading and queryVersion.',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -28,7 +25,7 @@ class SubtableUseStandardSection extends AnalysisRule {
         name: 'subtable_use_standard_section',
         description:
             'Requires sub-table views to pin toolbars and headers using '
-            'FoxyTableSection(card: false), pinnedRowCount: 1, loading, and '
+            'FoxyTableSection(card: false), loading and '
             'queryVersion.',
       );
 
@@ -47,7 +44,6 @@ class SubtableUseStandardSection extends AnalysisRule {
 class _Collector extends RecursiveAstVisitor<void> {
   final dataTables = <InstanceCreationExpression>[];
   final tableSections = <InstanceCreationExpression>[];
-  final shrinkWrapArgs = <NamedArgument>[];
 
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
@@ -58,17 +54,6 @@ class _Collector extends RecursiveAstVisitor<void> {
       tableSections.add(node);
     }
     super.visitInstanceCreationExpression(node);
-  }
-
-  @override
-  void visitNamedArgument(NamedArgument node) {
-    if (node.name.lexeme == 'shrinkWrap') {
-      final expr = node.argumentExpression;
-      if (expr is BooleanLiteral && expr.value) {
-        shrinkWrapArgs.add(node);
-      }
-    }
-    super.visitNamedArgument(node);
   }
 }
 
@@ -103,10 +88,6 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
       } else {
         rule.reportAtNode(collector.dataTables.first.constructorName);
       }
-    }
-
-    for (final shrinkWrap in collector.shrinkWrapArgs) {
-      rule.reportAtNode(shrinkWrap);
     }
 
     for (final table in collector.dataTables) {

@@ -46,23 +46,12 @@ class FoxyDataTable<T> extends StatefulWidget {
   /// highlight.
   final Object? selectedKey;
 
-  /// Whether the height adapts to the row count (embedded detail-page
-  /// tables); disables vertical scrolling.
-  final bool shrinkWrap;
-
-  /// Fixed header row count (1 = sticky header).
-  final int? pinnedRowCount;
-
   /// Whether a loading state is shown (header + spinner instead of rows).
   final bool loading;
 
   /// Pagination browse baseline: when it changes, the table scrolls back
   /// to the first row (page turn / search / reset).
   final int? queryVersion;
-
-  /// External vertical scroll controller; when provided, the caller owns
-  /// its lifecycle (this widget never disposes it).
-  final ScrollController? verticalScrollController;
 
   /// Message shown when [rows] is empty and [loading] is false.
   final String emptyText;
@@ -76,11 +65,8 @@ class FoxyDataTable<T> extends StatefulWidget {
     this.onRowSecondaryTapDownWithDetails,
     this.keyOf,
     this.selectedKey,
-    this.shrinkWrap = false,
-    this.pinnedRowCount,
     this.loading = false,
     this.queryVersion,
-    this.verticalScrollController,
     this.emptyText = '暂无数据',
   });
 
@@ -94,8 +80,7 @@ class FoxyDataTable<T> extends StatefulWidget {
 /// Every column carries its own label, width and cell builder, so column
 /// order, header text and row rendering stay in one place.
 class FoxyTableColumn<T> {
-  /// Header label (rendered via [ShadTableCell.header] unless [headerCell]
-  /// overrides it).
+  /// Header label.
   final String label;
 
   /// Fixed pixel width; null for a flex column ([flex] shares the leftover).
@@ -109,9 +94,6 @@ class FoxyTableColumn<T> {
   /// Cell builder for every data row.
   final Widget Function(BuildContext context, T row) cell;
 
-  /// Optional header override (rendered instead of the default label text).
-  final ShadTableCell Function(BuildContext context)? headerCell;
-
   /// Optional cell padding override (e.g. tighter padding for selection columns).
   final EdgeInsetsGeometry? cellPadding;
 
@@ -124,7 +106,6 @@ class FoxyTableColumn<T> {
     required this.label,
     required double width,
     required this.cell,
-    this.headerCell,
     this.cellPadding,
     this.cellAlignment,
   }) : width = width, // ignore: prefer_initializing_formals
@@ -134,23 +115,17 @@ class FoxyTableColumn<T> {
     required this.label,
     this.flex = 1,
     required this.cell,
-    this.headerCell,
     this.cellPadding,
     this.cellAlignment,
   }) : width = null;
 
   /// Compact selection column (radio / checkbox) without a header label.
-  const FoxyTableColumn.selection({
-    required this.cell,
-    double width = 56,
-    this.headerCell,
-  }) : label = '',
-       width = width, // ignore: prefer_initializing_formals
-       flex = 0,
-       cellPadding = const EdgeInsets.symmetric(
-         horizontal: FoxyTheme.spacingMd,
-       ),
-       cellAlignment = Alignment.center;
+  const FoxyTableColumn.selection({required this.cell, double width = 56})
+    : label = '',
+      width = width, // ignore: prefer_initializing_formals
+      flex = 0,
+      cellPadding = const EdgeInsets.symmetric(horizontal: FoxyTheme.spacingMd),
+      cellAlignment = Alignment.center;
 }
 
 class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
@@ -186,11 +161,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
   // Right-click position capture.
   Offset? _lastSecondaryTapPosition;
 
-  /// Vertical scroll controller: reused when provided externally, created
-  /// internally otherwise; used to return to the first row on queryVersion
-  /// changes.
-  late final ScrollController _verticalScrollController =
-      widget.verticalScrollController ?? ScrollController();
+  final _verticalScrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
@@ -276,8 +247,6 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
             gestureSettings: gestureSettings,
           ),
           header: (context, column) {
-            final headerCell = columns[column].headerCell;
-            if (headerCell != null) return headerCell(context);
             return ShadTableCell.header(
               height: _rowHeight,
               style: headerTextStyle,
@@ -304,11 +273,8 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
                 : remaining * columns[column].flex / flexTotal;
             return FixedTableSpanExtent(max(120.0, share));
           },
-          pinnedRowCount: widget.pinnedRowCount,
+          pinnedRowCount: 1,
           verticalScrollController: _verticalScrollController,
-          verticalScrollPhysics: widget.shrinkWrap
-              ? const NeverScrollableScrollPhysics()
-              : null,
         );
 
         Widget wrapFrame(Widget child) {
@@ -348,7 +314,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
                     ],
                   ),
           );
-          if (!widget.shrinkWrap && constraints.hasBoundedHeight) {
+          if (constraints.hasBoundedHeight) {
             return wrapFrame(
               Column(
                 children: [
@@ -372,14 +338,6 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
         // Use a Listener to capture right-click positions.
         if (widget.onRowSecondaryTapDownWithDetails != null) {
           table = Listener(onPointerDown: _handlePointerDown, child: table);
-        }
-
-        // Wrap in a SizedBox under shrinkWrap: header (1) + data rows.
-        if (widget.shrinkWrap) {
-          table = SizedBox(
-            height: (rows.length + 1) * _rowHeight,
-            child: table,
-          );
         }
 
         if (widget.loading) {
@@ -439,11 +397,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
     _doubleTapTimer?.cancel();
     _hoverController.dispose();
     _hoverTick.dispose();
-    // Only release internally created controllers; externally provided ones
-    // are the caller's responsibility.
-    if (widget.verticalScrollController == null) {
-      _verticalScrollController.dispose();
-    }
+    _verticalScrollController.dispose();
     super.dispose();
   }
 

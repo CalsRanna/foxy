@@ -7,49 +7,54 @@ void main() {
   testWidgets(
     'Changing queryVersion during pagination or search scrolls back to the first row',
     (tester) async {
-      final controller = ScrollController();
-      addTearDown(controller.dispose);
-      await tester.pumpWidget(buildScrollableTable(0, controller));
+      await tester.pumpWidget(buildScrollableTable(0));
       await tester.pumpAndSettle();
 
       // Scroll down a bit
+      final scroll = tester
+          .widget<ShadTable>(find.byType(ShadTable))
+          .verticalScrollController!;
       await tester.drag(find.byType(ShadTable), const Offset(0, -800));
       await tester.pumpAndSettle();
-      expect(controller.offset, greaterThan(0));
+      expect(scroll.offset, greaterThan(0));
 
       // Query version changes → back to the first row
-      await tester.pumpWidget(buildScrollableTable(1, controller));
+      await tester.pumpWidget(buildScrollableTable(1));
       await tester.pumpAndSettle();
-      expect(controller.offset, 0);
+      expect(scroll.offset, 0);
     },
   );
 
   testWidgets(
     'Deleting or saving with the same queryVersion preserves scroll position',
     (tester) async {
-      final controller = ScrollController();
-      addTearDown(controller.dispose);
-      await tester.pumpWidget(buildScrollableTable(0, controller));
+      await tester.pumpWidget(buildScrollableTable(0));
       await tester.pumpAndSettle();
 
+      final scroll = tester
+          .widget<ShadTable>(find.byType(ShadTable))
+          .verticalScrollController!;
       await tester.drag(find.byType(ShadTable), const Offset(0, -800));
       await tester.pumpAndSettle();
-      expect(controller.offset, greaterThan(0));
+      expect(scroll.offset, greaterThan(0));
 
+      final previous = scroll.offset;
       // Data refresh: version unchanged → position kept
-      await tester.pumpWidget(buildScrollableTable(0, controller));
+      await tester.pumpWidget(buildScrollableTable(0));
       await tester.pumpAndSettle();
-      expect(controller.offset, greaterThan(0));
+      expect(scroll.offset, previous);
     },
   );
 
-  testWidgets('A shrink-wrapped table accepts queryVersion without throwing', (
-    tester,
-  ) async {
-    await tester.pumpWidget(buildShrinkWrapTable(0));
+  testWidgets('The header stays fixed when data rows scroll', (tester) async {
+    await tester.pumpWidget(buildScrollableTable(0));
     await tester.pumpAndSettle();
-    await tester.pumpWidget(buildShrinkWrapTable(1));
+    final header = find.text('编号');
+    final top = tester.getTopLeft(header);
+    await tester.drag(find.byType(ShadTable), const Offset(0, -800));
     await tester.pumpAndSettle();
+    expect(find.text('行0').hitTestable(), findsNothing);
+    expect(tester.getTopLeft(header), top);
   });
 
   testWidgets(
@@ -84,9 +89,7 @@ void main() {
   );
 }
 
-/// Builds a bounded-height (scrollable) paginated table; [controller] is
-/// the external vertical scroll controller.
-Widget buildScrollableTable(int queryVersion, ScrollController controller) {
+Widget buildScrollableTable(int queryVersion) {
   return ShadApp(
     home: Scaffold(
       body: Center(
@@ -94,7 +97,6 @@ Widget buildScrollableTable(int queryVersion, ScrollController controller) {
           height: 200,
           child: FoxyDataTable<int>(
             queryVersion: queryVersion,
-            verticalScrollController: controller,
             rows: List.generate(100, (i) => i),
             columns: [
               FoxyTableColumn.fixed(
@@ -104,29 +106,6 @@ Widget buildScrollableTable(int queryVersion, ScrollController controller) {
               ),
             ],
           ),
-        ),
-      ),
-    ),
-  );
-}
-
-/// Builds a shrinkWrap (non-scrolling) table, verifying the params do not
-/// throw.
-Widget buildShrinkWrapTable(int queryVersion) {
-  return ShadApp(
-    home: Scaffold(
-      body: Center(
-        child: FoxyDataTable<int>(
-          queryVersion: queryVersion,
-          shrinkWrap: true,
-          rows: List.generate(3, (i) => i),
-          columns: [
-            FoxyTableColumn.fixed(
-              label: '编号',
-              width: 120,
-              cell: (_, value) => Text('行$value'),
-            ),
-          ],
         ),
       ),
     ),

@@ -110,7 +110,6 @@ class _EmoteTextDataSubViewState extends State<EmoteTextDataSubView> {
           table: FoxyDataTable<_EmoteTextSlotRow>(
             queryVersion: _queryVersion.value,
             loading: _loading.value,
-            pinnedRowCount: 1,
             rows: rows,
             columns: [
               FoxyTableColumn.fixed(

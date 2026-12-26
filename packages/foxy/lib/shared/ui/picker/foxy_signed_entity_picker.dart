@@ -245,7 +245,6 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
     return FoxyDataTable<SignedEntityBrief>(
       loading: _loading,
       queryVersion: _queryVersion,
-      pinnedRowCount: 1,
       rows: _items,
       keyOf: (row) => row.id,
       selectedKey: _userSelected ? _selectedId : null,

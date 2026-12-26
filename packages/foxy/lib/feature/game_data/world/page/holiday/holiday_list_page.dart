@@ -83,7 +83,6 @@ class _HolidayListPageState extends State<HolidayListPage>
       table: FoxyDataTable<BriefHolidayEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

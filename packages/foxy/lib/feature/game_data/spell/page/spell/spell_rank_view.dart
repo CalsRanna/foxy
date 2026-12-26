@@ -109,7 +109,6 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
       table: FoxyDataTable<BriefSpellRankEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.flex(

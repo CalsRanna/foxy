@@ -45,7 +45,6 @@ class _AreaTableFishingLootViewState extends State<AreaTableFishingLootView>
         table: FoxyDataTable<BriefFishingLootTemplateEntity>(
           queryVersion: viewModel.queryVersion.value,
           loading: viewModel.loading.value,
-          pinnedRowCount: 1,
           rows: viewModel.items.value,
           columns: [
             FoxyTableColumn.flex(

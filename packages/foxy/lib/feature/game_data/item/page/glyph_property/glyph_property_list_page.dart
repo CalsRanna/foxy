@@ -84,7 +84,6 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
       table: FoxyDataTable<BriefGlyphPropertyEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

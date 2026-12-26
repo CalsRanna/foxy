@@ -102,7 +102,6 @@ class _GameObjectQuestEnderViewState extends State<GameObjectQuestEnderView>
       table: FoxyDataTable<BriefGameObjectQuestEnderEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

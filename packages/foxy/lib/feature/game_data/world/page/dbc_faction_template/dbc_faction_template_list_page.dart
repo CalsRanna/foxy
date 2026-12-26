@@ -85,7 +85,6 @@ class _DbcFactionTemplateListPageState extends State<DbcFactionTemplateListPage>
       table: FoxyDataTable<BriefDbcFactionTemplateEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

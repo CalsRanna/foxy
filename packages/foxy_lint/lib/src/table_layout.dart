@@ -3,10 +3,7 @@ import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:foxy_lint/src/ui_ast.dart';
 
 bool hasStandardTableArgs(InstanceCreationExpression table) {
-  final pinned = namedArgument(table, 'pinnedRowCount');
-  return pinned is IntegerLiteral &&
-      pinned.value == 1 &&
-      namedArgument(table, 'loading') != null &&
+  return namedArgument(table, 'loading') != null &&
       namedArgument(table, 'queryVersion') != null;
 }
 

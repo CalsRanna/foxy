@@ -83,7 +83,6 @@ class _NpcTextListPageState extends State<NpcTextListPage>
       table: FoxyDataTable<BriefNpcTextEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

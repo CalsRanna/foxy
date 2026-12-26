@@ -83,7 +83,6 @@ class _PlayerCreateInfoCastSpellViewState
     return FoxyDataTable<BriefPlayerCreateInfoCastSpellEntity>(
       queryVersion: viewModel.queryVersion.value,
       loading: viewModel.loading.value,
-      pinnedRowCount: 1,
       rows: rows,
       columns: [
         FoxyTableColumn.flex(

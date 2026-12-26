@@ -84,7 +84,6 @@ class _ItemRandomSuffixListPageState extends State<ItemRandomSuffixListPage>
       table: FoxyDataTable<BriefItemRandomSuffixEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

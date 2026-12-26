@@ -107,7 +107,6 @@ class _GameEventGameObjectQuestViewState
       table: FoxyDataTable<BriefGameEventGameObjectQuestEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

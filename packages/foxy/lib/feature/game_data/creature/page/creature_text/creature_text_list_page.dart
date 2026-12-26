@@ -92,7 +92,6 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
       table: FoxyDataTable<BriefCreatureTextEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

@@ -170,7 +170,6 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
       total: members.length,
       onPageChange: (page) => viewModel.page.value = page,
       table: FoxyDataTable<CreatureFormationRow>(
-        pinnedRowCount: 1,
         queryVersion: page,
         loading: viewModel.loading.value,
         rows: members.skip((page - 1) * size).take(size).toList(),

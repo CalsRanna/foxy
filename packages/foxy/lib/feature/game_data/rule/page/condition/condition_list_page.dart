@@ -85,7 +85,6 @@ class _ConditionListPageState extends State<ConditionListPage>
       table: FoxyDataTable<BriefConditionEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: conditions,
         columns: [
           FoxyTableColumn.fixed(

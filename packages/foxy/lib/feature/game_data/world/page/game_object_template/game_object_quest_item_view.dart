@@ -66,7 +66,6 @@ class _GameObjectQuestItemViewState extends State<GameObjectQuestItemView>
       table: FoxyDataTable<BriefGameObjectQuestItemEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         onRowDoubleTap: (item) async {
           viewModel.selectedKey.value = item.key;

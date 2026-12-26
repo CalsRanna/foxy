@@ -100,7 +100,6 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
               height: DialogUtil.listHeight(widget.options.length),
               child: FoxyDataTable<MapEntry<T, String>>(
                 rows: _rows,
-                pinnedRowCount: 1,
                 queryVersion: _queryVersion,
                 emptyText: '无匹配选项',
                 keyOf: (row) => row.key,

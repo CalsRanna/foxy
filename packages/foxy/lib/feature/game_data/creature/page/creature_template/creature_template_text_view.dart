@@ -242,7 +242,6 @@ class _CreatureTemplateTextViewState extends State<CreatureTemplateTextView>
       table: FoxyDataTable<BriefCreatureTextEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: viewModel.items.value,
         columns: [
           FoxyTableColumn.fixed(

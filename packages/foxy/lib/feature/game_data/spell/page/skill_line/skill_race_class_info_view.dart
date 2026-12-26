@@ -169,7 +169,6 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
       table: FoxyDataTable<BriefSkillRaceClassInfoEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: viewModel.items.value,
         columns: [
           FoxyTableColumn.fixed(

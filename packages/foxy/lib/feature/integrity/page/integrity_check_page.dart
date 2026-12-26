@@ -190,7 +190,6 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
       total: viewModel.filteredCount.value,
       onPageChange: viewModel.setPage,
       table: FoxyDataTable<IntegrityIssue>(
-        pinnedRowCount: 1,
         loading: viewModel.loadingPage.value,
         queryVersion: viewModel.queryVersion.value,
         emptyText: _emptyTableText(report),

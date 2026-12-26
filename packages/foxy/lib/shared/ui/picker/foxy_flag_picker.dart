@@ -114,7 +114,6 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
             child: SizedBox(
               height: DialogUtil.listHeight(flags.length),
               child: FoxyDataTable<FlagItem>(
-                pinnedRowCount: 1,
                 queryVersion: _queryVersion,
                 rows: visibleFlags,
                 emptyText: '无匹配标志',

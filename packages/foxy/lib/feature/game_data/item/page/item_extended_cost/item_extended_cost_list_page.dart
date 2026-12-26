@@ -110,7 +110,6 @@ class _ItemExtendedCostListPageState extends State<ItemExtendedCostListPage>
       table: FoxyDataTable<BriefItemExtendedCostEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

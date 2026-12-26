@@ -87,7 +87,6 @@ class _SkinningLootTemplateListPageState
       table: FoxyDataTable<LootTemplateRow<SkinningLootTemplateKey>>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: viewModel.items.value,
         columns: SharedLootTemplateDetailView.buildColumns(),
         onRowDoubleTap: (row) => _navigateToDetail(key: row.key),

@@ -32,7 +32,6 @@ class FoxyTableSection {
 }
 class FoxyDataTable<T> {
   const FoxyDataTable({
-    int pinnedRowCount = 0,
     bool loading = false,
     int queryVersion = 0,
   });
@@ -52,7 +51,6 @@ class SampleListPage {
     filters: _buildFilters(),
     child: const FoxyTableSection(
       table: FoxyDataTable<int>(
-        pinnedRowCount: 1,
         loading: false,
         queryVersion: 0,
       ),
@@ -76,7 +74,6 @@ class FoxyTableSection {
 }
 class FoxyDataTable<T> {
   const FoxyDataTable({
-    int pinnedRowCount = 0,
     bool loading = false,
     int queryVersion = 0,
   });
@@ -91,7 +88,6 @@ class SampleListPage {
     filters: _buildFilters(),
     child: const FoxyTableSection(
       table: FoxyDataTable<int>(
-        pinnedRowCount: 1,
         loading: false,
         queryVersion: 0,
       ),
@@ -114,7 +110,6 @@ class FoxyTableSection {
 }
 class FoxyDataTable<T> {
   const FoxyDataTable({
-    int pinnedRowCount = 0,
     bool loading = false,
     int queryVersion = 0,
   });
@@ -131,7 +126,6 @@ class SampleListPage {
     filters: _buildFilters(),
     child: const FoxyTableSection(
       table: FoxyDataTable<int>(
-        pinnedRowCount: 1,
         loading: false,
         queryVersion: 0,
       ),
@@ -151,7 +145,6 @@ class FoxyTableSection {
 }
 class FoxyDataTable<T> {
   const FoxyDataTable({
-    int pinnedRowCount = 0,
     bool loading = false,
     int queryVersion = 0,
   });
@@ -163,13 +156,13 @@ class SampleListPage {
   Object build() => FoxyListPageLayout(
     filters: [FoxyStringInput(onSubmitted: (_) {})],
     child: const FoxyTableSection(
-      table: FoxyDataTable<int>(pinnedRowCount: 1),
+      table: FoxyDataTable<int>(),
     ),
   );
 }
 ''';
     await assertDiagnostics(source, [
-      lint(source.indexOf('FoxyDataTable<int>(pinnedRowCount: 1)'), 18),
+      lint(source.indexOf('FoxyDataTable<int>()'), 18),
     ]);
   }
 
@@ -197,7 +190,6 @@ class FoxyTableSection {
 }
 class FoxyDataTable<T> {
   const FoxyDataTable({
-    int pinnedRowCount = 0,
     bool loading = false,
     int queryVersion = 0,
   });
@@ -214,7 +206,6 @@ class SampleListPage {
     filters: fields(),
     child: const FoxyTableSection(
       table: FoxyDataTable<int>(
-        pinnedRowCount: 1,
         loading: false,
         queryVersion: 0,
       ),

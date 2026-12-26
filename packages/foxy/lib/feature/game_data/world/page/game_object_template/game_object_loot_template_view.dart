@@ -73,7 +73,6 @@ class _GameObjectLootTemplateViewState extends State<GameObjectLootTemplateView>
       table: FoxyDataTable<BriefGameObjectLootTemplateEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         onRowDoubleTap: (item) async {
           viewModel.selectedKey.value = item.key;

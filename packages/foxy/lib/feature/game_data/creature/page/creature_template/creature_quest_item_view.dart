@@ -128,7 +128,6 @@ class _CreatureQuestItemViewState extends State<CreatureQuestItemView>
       table: FoxyDataTable<BriefCreatureQuestItemEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

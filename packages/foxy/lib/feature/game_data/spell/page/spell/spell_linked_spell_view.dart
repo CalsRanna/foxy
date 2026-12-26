@@ -146,7 +146,6 @@ class _SpellLinkedSpellViewState extends State<SpellLinkedSpellView>
       table: FoxyDataTable<BriefSpellLinkedSpellEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

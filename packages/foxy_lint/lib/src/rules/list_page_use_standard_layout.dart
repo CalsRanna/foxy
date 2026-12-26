@@ -9,7 +9,7 @@ import 'package:foxy_lint/src/table_layout.dart';
 import 'package:foxy_lint/src/ui_ast.dart';
 
 /// Every `*_list_page.dart` must use `FoxyListPageLayout` and
-/// `FoxyTableSection`, wire `pinnedRowCount: 1`, `loading:`, and
+/// `FoxyTableSection`, wire `loading:` and
 /// `queryVersion:` on its `FoxyDataTable`, and use `FoxyStringInput` (text)
 /// or `FoxyIntFilterInput` (integer) with `onSubmitted:` for every filter
 /// input.
@@ -20,7 +20,7 @@ class ListPageUseStandardLayout extends AnalysisRule {
         'FoxyDataTable wiring, and FoxyStringInput/FoxyIntFilterInput '
         'filters with onSubmitted.',
     correctionMessage:
-        'Use FoxyListPageLayout and FoxyTableSection, pass pinnedRowCount: 1, '
+        'Use FoxyListPageLayout and FoxyTableSection, pass '
         'loading, and queryVersion to FoxyDataTable. Pass a list literal to '
         'filters directly or use a method on the same class with => [...] '
         'or a single return [...]; statement. Use '

@@ -52,7 +52,6 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView>
           table: FoxyDataTable<EntityQuestRelation>(
             queryVersion: viewModel.queryVersion.value,
             loading: viewModel.loading.value,
-            pinnedRowCount: 1,
             rows: viewModel.pageItems.value,
             columns: [
               FoxyTableColumn.fixed(

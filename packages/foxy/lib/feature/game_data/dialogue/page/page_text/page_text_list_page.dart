@@ -83,7 +83,6 @@ class _PageTextListPageState extends State<PageTextListPage>
       table: FoxyDataTable<BriefPageTextEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: pages,
         columns: [
           FoxyTableColumn.fixed(

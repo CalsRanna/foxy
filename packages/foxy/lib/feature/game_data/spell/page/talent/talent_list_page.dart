@@ -82,7 +82,6 @@ class _TalentListPageState extends State<TalentListPage> with DialogErrorState {
       table: FoxyDataTable<BriefTalentEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

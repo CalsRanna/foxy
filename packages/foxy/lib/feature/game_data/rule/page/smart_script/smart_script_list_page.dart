@@ -84,7 +84,6 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
       table: FoxyDataTable<BriefSmartScriptEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: templates,
         columns: [
           FoxyTableColumn.fixed(

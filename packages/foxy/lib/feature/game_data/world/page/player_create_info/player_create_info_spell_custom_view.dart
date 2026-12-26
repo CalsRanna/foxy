@@ -87,7 +87,6 @@ class _PlayerCreateInfoSpellCustomViewState
     return FoxyDataTable<BriefPlayerCreateInfoSpellCustomEntity>(
       queryVersion: viewModel.queryVersion.value,
       loading: viewModel.loading.value,
-      pinnedRowCount: 1,
       rows: spells,
       columns: [
         FoxyTableColumn.fixed(

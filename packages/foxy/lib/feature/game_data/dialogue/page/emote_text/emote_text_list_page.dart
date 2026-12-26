@@ -83,7 +83,6 @@ class _EmoteTextListPageState extends State<EmoteTextListPage>
       table: FoxyDataTable<BriefEmoteTextEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: emotes,
         columns: [
           FoxyTableColumn.fixed(

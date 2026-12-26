@@ -93,7 +93,6 @@ class _DisableListPageState extends State<DisableListPage>
       table: FoxyDataTable<BriefDisableEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

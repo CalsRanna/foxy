@@ -83,7 +83,6 @@ class _QuestSortListPageState extends State<QuestSortListPage>
       table: FoxyDataTable<BriefQuestSortEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: sorts,
         columns: [
           FoxyTableColumn.fixed(

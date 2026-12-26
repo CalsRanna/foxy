@@ -83,7 +83,6 @@ class _PlayerCreateInfoSkillViewState extends State<PlayerCreateInfoSkillView>
     return FoxyDataTable<BriefPlayerCreateInfoSkillEntity>(
       queryVersion: viewModel.queryVersion.value,
       loading: viewModel.loading.value,
-      pinnedRowCount: 1,
       rows: rows,
       columns: [
         FoxyTableColumn.flex(

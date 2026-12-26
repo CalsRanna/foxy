@@ -126,7 +126,6 @@ class _PoolCreatureViewState extends State<PoolCreatureView>
       table: FoxyDataTable<BriefPoolCreatureEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

@@ -107,7 +107,6 @@ class _GameObjectListViewState extends State<GameObjectListView>
       table: FoxyDataTable<BriefGameObjectEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

@@ -93,7 +93,6 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
       table: FoxyDataTable<BriefMailLootTemplateEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: templates,
         columns: [
           FoxyTableColumn.fixed(

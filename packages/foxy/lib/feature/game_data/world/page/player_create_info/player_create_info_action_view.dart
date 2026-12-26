@@ -182,7 +182,6 @@ class _PlayerCreateInfoActionViewState extends State<PlayerCreateInfoActionView>
     return FoxyDataTable<BriefPlayerCreateInfoActionEntity>(
       queryVersion: viewModel.queryVersion.value,
       loading: viewModel.loading.value,
-      pinnedRowCount: 1,
       rows: actions,
       columns: [
         FoxyTableColumn.fixed(

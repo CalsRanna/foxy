@@ -94,7 +94,6 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
       table: FoxyDataTable<BriefGossipMenuOptionEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: viewModel.items.value,
         columns: [
           FoxyTableColumn.fixed(

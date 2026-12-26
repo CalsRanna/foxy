@@ -130,7 +130,6 @@ class _FontFamilyPickerDialogState extends State<FontFamilyPickerDialog> {
               height: DialogUtil.listHeight(_allOptions.length),
               child: FoxyDataTable<_FontFamilyOption>(
                 rows: _rows,
-                pinnedRowCount: 1,
                 queryVersion: _queryVersion,
                 emptyText: '未找到匹配字体',
                 keyOf: (row) => row.value,

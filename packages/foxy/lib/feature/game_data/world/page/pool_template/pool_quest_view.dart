@@ -109,7 +109,6 @@ class _PoolQuestViewState extends State<PoolQuestView> with DialogErrorState {
       table: FoxyDataTable<BriefPoolQuestEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

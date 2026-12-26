@@ -7,7 +7,6 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 void main() {
   Widget buildTable({bool disableAnimations = false}) {
     final table = FoxyDataTable<int>(
-      shrinkWrap: true,
       rows: const [0, 1, 2],
       columns: [
         FoxyTableColumn.fixed(
@@ -101,7 +100,6 @@ void main() {
             child: SizedBox(
               width: 240,
               child: FoxyDataTable<int>(
-                shrinkWrap: true,
                 rows: const [0, 1, 2],
                 onRowDoubleTap: (_) {},
                 columns: [

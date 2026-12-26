@@ -85,7 +85,6 @@ class _ReferenceLootTemplateListPageState
       table: FoxyDataTable<BriefReferenceLootTemplateEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: templates,
         columns: [
           FoxyTableColumn.fixed(

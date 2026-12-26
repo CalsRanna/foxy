@@ -106,7 +106,6 @@ class _GameEventCreatureQuestViewState extends State<GameEventCreatureQuestView>
       table: FoxyDataTable<BriefGameEventCreatureQuestEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: items,
         columns: [
           FoxyTableColumn.fixed(

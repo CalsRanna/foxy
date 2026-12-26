@@ -140,7 +140,6 @@ class _CreatureTemplateModelViewState extends State<CreatureTemplateModelView>
       table: FoxyDataTable<BriefCreatureTemplateModelEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: viewModel.items.value,
         columns: [
           FoxyTableColumn.fixed(

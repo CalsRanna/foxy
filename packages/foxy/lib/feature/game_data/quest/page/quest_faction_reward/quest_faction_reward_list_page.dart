@@ -80,7 +80,6 @@ class _QuestFactionRewardListPageState extends State<QuestFactionRewardListPage>
       table: FoxyDataTable<BriefQuestFactionRewardEntity>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
-        pinnedRowCount: 1,
         rows: rewards,
         columns: [
           FoxyTableColumn.fixed(

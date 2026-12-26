@@ -252,7 +252,6 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
     return FoxyDataTable<T>(
       loading: _loading,
       queryVersion: _queryVersion,
-      pinnedRowCount: 1,
       rows: _items,
       emptyText: widget.delegate.emptyText ?? '暂无数据',
       keyOf: widget.delegate.idOf,
