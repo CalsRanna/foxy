@@ -2,9 +2,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/loot/entity/creature_loot_template_entity.dart';
-import 'package:foxy/feature/game_data/loot/model/shared_loot_kind.dart';
 import 'package:foxy/feature/game_data/loot/page/loot_template/shared_loot_template_detail_view.dart';
-import 'package:foxy/feature/game_data/loot/view_model/shared_loot_detail_view_model.dart';
+import 'package:foxy/feature/game_data/loot/view_model/creature_loot_template_detail_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -27,9 +26,7 @@ class CreatureLootTemplateDetailPage extends StatefulWidget {
 
 class _CreatureLootTemplateDetailPageState
     extends State<CreatureLootTemplateDetailPage> {
-  final viewModel = GetIt.instance.get<SharedLootDetailViewModel>(
-    param1: SharedLootKind.creature,
-  );
+  final viewModel = GetIt.instance.get<CreatureLootTemplateDetailViewModel>();
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +36,9 @@ class _CreatureLootTemplateDetailPageState
         return FoxyDetailPageLayout(
           title: RouterMenu.creatureLootTemplate.detailLabel,
           persistedKey: key,
-          recordKey: viewModel.recordKey,
+          recordKey: key == null
+              ? null
+              : '#${key.entry}:${key.item}:${key.reference}:${key.groupId}',
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [SharedLootTemplateDetailView(viewModel: viewModel)],

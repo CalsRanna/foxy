@@ -5,9 +5,9 @@ import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/loot/entity/creature_loot_template_entity.dart';
-import 'package:foxy/feature/game_data/loot/model/shared_loot_kind.dart';
+import 'package:foxy/feature/game_data/loot/model/loot_template_row.dart';
 import 'package:foxy/feature/game_data/loot/page/loot_template/shared_loot_template_detail_view.dart';
-import 'package:foxy/feature/game_data/loot/view_model/shared_loot_global_list_view_model.dart';
+import 'package:foxy/feature/game_data/loot/view_model/creature_loot_template_global_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
@@ -34,9 +34,8 @@ class CreatureLootTemplateListPage extends StatefulWidget {
 class _CreatureLootTemplateListPageState
     extends State<CreatureLootTemplateListPage>
     with DialogErrorState {
-  final viewModel = GetIt.instance.get<SharedLootGlobalListViewModel>(
-    param1: SharedLootKind.creature,
-  );
+  final viewModel = GetIt.instance
+      .get<CreatureLootTemplateGlobalListViewModel>();
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
@@ -85,18 +84,18 @@ class _CreatureLootTemplateListPageState
       page: viewModel.page.value,
       total: viewModel.total.value,
       onPageChange: viewModel.paginate,
-      table: FoxyDataTable<SharedLootBriefRow>(
+      table: FoxyDataTable<LootTemplateRow<CreatureLootTemplateKey>>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
         pinnedRowCount: 1,
         rows: viewModel.items.value,
         columns: SharedLootTemplateDetailView.buildColumns(),
-        onRowDoubleTap: (row) => _navigateToDetail(key: _keyOf(row)),
+        onRowDoubleTap: (row) => _navigateToDetail(key: row.key),
         onRowSecondaryTapDownWithDetails: (row, details) {
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            onEdit: () => _navigateToDetail(key: _keyOf(row)),
+            onEdit: () => _navigateToDetail(key: row.key),
             onCopy: () => _copy(row),
             onDelete: () => _destroy(row),
             busy: viewModel.submitting.value,
@@ -106,7 +105,7 @@ class _CreatureLootTemplateListPageState
     );
   }
 
-  Future<void> _copy(SharedLootBriefRow row) async {
+  Future<void> _copy(LootTemplateRow<CreatureLootTemplateKey> row) async {
     final confirmed = await DialogUtil.instance.confirmCopy();
     if (!confirmed) return;
     try {
@@ -119,7 +118,7 @@ class _CreatureLootTemplateListPageState
     }
   }
 
-  Future<void> _destroy(SharedLootBriefRow row) async {
+  Future<void> _destroy(LootTemplateRow<CreatureLootTemplateKey> row) async {
     final confirmed = await DialogUtil.instance.confirmDelete();
     if (!confirmed) return;
     try {
@@ -130,15 +129,6 @@ class _CreatureLootTemplateListPageState
       if (!mounted) return;
       DialogUtil.instance.error('删除失败：${FoxyExceptions.message(error)}');
     }
-  }
-
-  CreatureLootTemplateKey _keyOf(SharedLootBriefRow row) {
-    return CreatureLootTemplateKey(
-      entry: row.entry,
-      item: row.item,
-      reference: row.reference,
-      groupId: row.groupId,
-    );
   }
 
   void _navigateToDetail({CreatureLootTemplateKey? key}) {

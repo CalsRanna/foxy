@@ -57,9 +57,9 @@ class PickpocketingLootTemplateRepository
   }
 
   @override
-  Future<PickpocketingLootTemplateEntity> createPickpocketingLootTemplate(
-    int entry,
-  ) async {
+  Future<PickpocketingLootTemplateEntity> createPickpocketingLootTemplate([
+    int entry = 0,
+  ]) async {
     return PickpocketingLootTemplateEntity(entry: entry);
   }
 

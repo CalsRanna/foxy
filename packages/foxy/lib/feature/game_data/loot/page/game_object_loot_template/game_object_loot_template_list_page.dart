@@ -5,9 +5,9 @@ import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/loot/entity/game_object_loot_template_entity.dart';
-import 'package:foxy/feature/game_data/loot/model/shared_loot_kind.dart';
+import 'package:foxy/feature/game_data/loot/model/loot_template_row.dart';
 import 'package:foxy/feature/game_data/loot/page/loot_template/shared_loot_template_detail_view.dart';
-import 'package:foxy/feature/game_data/loot/view_model/shared_loot_global_list_view_model.dart';
+import 'package:foxy/feature/game_data/loot/view_model/game_object_loot_template_global_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
@@ -34,9 +34,8 @@ class GameObjectLootTemplateListPage extends StatefulWidget {
 class _GameObjectLootTemplateListPageState
     extends State<GameObjectLootTemplateListPage>
     with DialogErrorState {
-  final viewModel = GetIt.instance.get<SharedLootGlobalListViewModel>(
-    param1: SharedLootKind.gameObject,
-  );
+  final viewModel = GetIt.instance
+      .get<GameObjectLootTemplateGlobalListViewModel>();
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
@@ -85,18 +84,18 @@ class _GameObjectLootTemplateListPageState
       page: viewModel.page.value,
       total: viewModel.total.value,
       onPageChange: viewModel.paginate,
-      table: FoxyDataTable<SharedLootBriefRow>(
+      table: FoxyDataTable<LootTemplateRow<GameObjectLootTemplateKey>>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
         pinnedRowCount: 1,
         rows: viewModel.items.value,
         columns: SharedLootTemplateDetailView.buildColumns(),
-        onRowDoubleTap: (row) => _navigateToDetail(key: _keyOf(row)),
+        onRowDoubleTap: (row) => _navigateToDetail(key: row.key),
         onRowSecondaryTapDownWithDetails: (row, details) {
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            onEdit: () => _navigateToDetail(key: _keyOf(row)),
+            onEdit: () => _navigateToDetail(key: row.key),
             onCopy: () => _copy(row),
             onDelete: () => _destroy(row),
             busy: viewModel.submitting.value,
@@ -106,7 +105,7 @@ class _GameObjectLootTemplateListPageState
     );
   }
 
-  Future<void> _copy(SharedLootBriefRow row) async {
+  Future<void> _copy(LootTemplateRow<GameObjectLootTemplateKey> row) async {
     final confirmed = await DialogUtil.instance.confirmCopy();
     if (!confirmed) return;
     try {
@@ -119,7 +118,7 @@ class _GameObjectLootTemplateListPageState
     }
   }
 
-  Future<void> _destroy(SharedLootBriefRow row) async {
+  Future<void> _destroy(LootTemplateRow<GameObjectLootTemplateKey> row) async {
     final confirmed = await DialogUtil.instance.confirmDelete();
     if (!confirmed) return;
     try {
@@ -130,10 +129,6 @@ class _GameObjectLootTemplateListPageState
       if (!mounted) return;
       DialogUtil.instance.error('删除失败：${FoxyExceptions.message(error)}');
     }
-  }
-
-  GameObjectLootTemplateKey _keyOf(SharedLootBriefRow row) {
-    return GameObjectLootTemplateKey(entry: row.entry, item: row.item);
   }
 
   void _navigateToDetail({GameObjectLootTemplateKey? key}) {

@@ -57,9 +57,9 @@ class GameObjectLootTemplateRepository
   }
 
   @override
-  Future<GameObjectLootTemplateEntity> createGameObjectLootTemplate(
-    int entry,
-  ) async {
+  Future<GameObjectLootTemplateEntity> createGameObjectLootTemplate([
+    int entry = 0,
+  ]) async {
     return GameObjectLootTemplateEntity(entry: entry);
   }
 

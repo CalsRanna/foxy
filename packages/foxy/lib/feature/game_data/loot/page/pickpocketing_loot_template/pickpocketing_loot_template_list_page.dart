@@ -5,9 +5,9 @@ import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/game_data/loot/entity/pickpocketing_loot_template_entity.dart';
-import 'package:foxy/feature/game_data/loot/model/shared_loot_kind.dart';
+import 'package:foxy/feature/game_data/loot/model/loot_template_row.dart';
 import 'package:foxy/feature/game_data/loot/page/loot_template/shared_loot_template_detail_view.dart';
-import 'package:foxy/feature/game_data/loot/view_model/shared_loot_global_list_view_model.dart';
+import 'package:foxy/feature/game_data/loot/view_model/pickpocketing_loot_template_global_list_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
@@ -34,9 +34,8 @@ class PickpocketingLootTemplateListPage extends StatefulWidget {
 class _PickpocketingLootTemplateListPageState
     extends State<PickpocketingLootTemplateListPage>
     with DialogErrorState {
-  final viewModel = GetIt.instance.get<SharedLootGlobalListViewModel>(
-    param1: SharedLootKind.pickpocketing,
-  );
+  final viewModel = GetIt.instance
+      .get<PickpocketingLootTemplateGlobalListViewModel>();
 
   @override
   ReadonlySignal<String?> get dialogError => viewModel.refreshError;
@@ -85,18 +84,18 @@ class _PickpocketingLootTemplateListPageState
       page: viewModel.page.value,
       total: viewModel.total.value,
       onPageChange: viewModel.paginate,
-      table: FoxyDataTable<SharedLootBriefRow>(
+      table: FoxyDataTable<LootTemplateRow<PickpocketingLootTemplateKey>>(
         queryVersion: viewModel.queryVersion.value,
         loading: viewModel.loading.value,
         pinnedRowCount: 1,
         rows: viewModel.items.value,
         columns: SharedLootTemplateDetailView.buildColumns(),
-        onRowDoubleTap: (row) => _navigateToDetail(key: _keyOf(row)),
+        onRowDoubleTap: (row) => _navigateToDetail(key: row.key),
         onRowSecondaryTapDownWithDetails: (row, details) {
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
-            onEdit: () => _navigateToDetail(key: _keyOf(row)),
+            onEdit: () => _navigateToDetail(key: row.key),
             onCopy: () => _copy(row),
             onDelete: () => _destroy(row),
             busy: viewModel.submitting.value,
@@ -106,7 +105,7 @@ class _PickpocketingLootTemplateListPageState
     );
   }
 
-  Future<void> _copy(SharedLootBriefRow row) async {
+  Future<void> _copy(LootTemplateRow<PickpocketingLootTemplateKey> row) async {
     final confirmed = await DialogUtil.instance.confirmCopy();
     if (!confirmed) return;
     try {
@@ -119,7 +118,9 @@ class _PickpocketingLootTemplateListPageState
     }
   }
 
-  Future<void> _destroy(SharedLootBriefRow row) async {
+  Future<void> _destroy(
+    LootTemplateRow<PickpocketingLootTemplateKey> row,
+  ) async {
     final confirmed = await DialogUtil.instance.confirmDelete();
     if (!confirmed) return;
     try {
@@ -130,10 +131,6 @@ class _PickpocketingLootTemplateListPageState
       if (!mounted) return;
       DialogUtil.instance.error('删除失败：${FoxyExceptions.message(error)}');
     }
-  }
-
-  PickpocketingLootTemplateKey _keyOf(SharedLootBriefRow row) {
-    return PickpocketingLootTemplateKey(entry: row.entry, item: row.item);
   }
 
   void _navigateToDetail({PickpocketingLootTemplateKey? key}) {

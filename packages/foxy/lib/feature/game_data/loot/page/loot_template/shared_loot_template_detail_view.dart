@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
-import 'package:foxy/feature/game_data/loot/model/shared_loot_kind.dart';
+import 'package:foxy/feature/game_data/loot/model/loot_template_row.dart';
 import 'package:foxy/feature/game_data/loot/picker/loot_entity_picker_delegates.dart';
-import 'package:foxy/feature/game_data/loot/view_model/shared_loot_detail_view_model.dart';
+import 'package:foxy/feature/game_data/loot/view_model/loot_template_form.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
@@ -17,7 +17,7 @@ import 'package:signals/signals_flutter.dart';
 /// `*_loot_template` modules (`creature`, `pickpocketing`, `skinning`,
 /// `gameobject`).
 class SharedLootTemplateDetailView extends StatelessWidget {
-  final SharedLootDetailViewModel viewModel;
+  final LootTemplateForm viewModel;
 
   const SharedLootTemplateDetailView({super.key, required this.viewModel});
 
@@ -159,7 +159,8 @@ class SharedLootTemplateDetailView extends StatelessWidget {
     );
   }
 
-  static List<FoxyTableColumn<SharedLootBriefRow>> buildColumns() {
+  static List<FoxyTableColumn<LootTemplateRow<K>>>
+  buildColumns<K extends Object>() {
     return [
       FoxyTableColumn.fixed(
         label: '模板 ID',

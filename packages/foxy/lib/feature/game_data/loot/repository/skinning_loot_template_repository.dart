@@ -57,9 +57,9 @@ class SkinningLootTemplateRepository
   }
 
   @override
-  Future<SkinningLootTemplateEntity> createSkinningLootTemplate(
-    int entry,
-  ) async {
+  Future<SkinningLootTemplateEntity> createSkinningLootTemplate([
+    int entry = 0,
+  ]) async {
     return SkinningLootTemplateEntity(entry: entry);
   }
 

@@ -17,7 +17,13 @@ import 'package:foxy/feature/game_data/loot/repository/pickpocketing_loot_templa
 import 'package:foxy/feature/game_data/loot/repository/prospecting_loot_template_repository.dart';
 import 'package:foxy/feature/game_data/loot/repository/reference_loot_template_repository.dart';
 import 'package:foxy/feature/game_data/loot/repository/skinning_loot_template_repository.dart';
+import 'package:foxy/feature/game_data/loot/view_model/creature_loot_template_detail_view_model.dart';
+import 'package:foxy/feature/game_data/loot/view_model/game_object_loot_template_detail_view_model.dart';
+import 'package:foxy/feature/game_data/loot/view_model/loot_template_form.dart';
+import 'package:foxy/feature/game_data/loot/view_model/pickpocketing_loot_template_detail_view_model.dart';
+import 'package:foxy/feature/game_data/loot/view_model/skinning_loot_template_detail_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:get_it/get_it.dart';
 import 'package:laconic/laconic.dart';
 
 import 'recording_driver.dart';
@@ -179,6 +185,138 @@ void main() {
 
   test('The eight two-column tables use distinct concrete key types', () {
     expect(standardKeys.toSet(), hasLength(8));
+  });
+
+  group('Standalone loot editors', () {
+    late Laconic db;
+    final events = <ActivityLogEntity>[];
+
+    setUp(() {
+      db = Laconic(RecordingDriver());
+      events.clear();
+      final bus = EventBus(sync: true);
+      GetIt.instance.registerSingleton(bus);
+      final subscription = bus.on<EntityWrittenEvent>().listen(
+        (event) => events.add(event.log),
+      );
+      addTearDown(() async {
+        await subscription.cancel();
+        bus.destroy();
+        await GetIt.instance.reset();
+      });
+    });
+
+    Future<void> saveNew(LootTemplateForm form, String table) async {
+      expect(form.entryController.collect(), 0);
+      expect(form.chanceController.collect(), 100);
+      expect(form.lootModeController.collect(), 1);
+      expect(form.minCountController.collect(), 1);
+      expect(form.maxCountController.collect(), 1);
+      form.entryController.init(10);
+      form.itemController.init(20);
+      form.questRequiredController.init(1);
+      form.referenceController.init(30);
+      expect(form.hasReference.value, isTrue);
+      expect(form.questRequiredController.collect(), 0);
+      form.groupIdController.init(40);
+      await form.persist();
+      expect(events.single.module, table);
+      expect(events.single.entityName, '10:20');
+      expect(events.single.actionType, ActivityActionType.create);
+    }
+
+    test('Creature updates use the last saved four-column key', () async {
+      GetIt.instance.registerSingleton<CreatureLootTemplateRepository>(
+        _CreatureTestRepository(db),
+      );
+      final vm = CreatureLootTemplateDetailViewModel();
+      addTearDown(vm.dispose);
+      await vm.initSignals();
+      expect(vm.persistedKey.value, isNull);
+      await saveNew(vm, 'creature_loot_template');
+      const first = CreatureLootTemplateKey(
+        entry: 10,
+        item: 20,
+        reference: 30,
+        groupId: 40,
+      );
+      expect(vm.persistedKey.value, first);
+      vm.referenceController.init(0);
+      vm.groupIdController.init(41);
+      expect(vm.hasReference.value, isFalse);
+      expect(vm.persistedKey.value, first);
+      await vm.persist();
+      expect(events.last.actionType, ActivityActionType.update);
+      expect(events.last.details!.rows.single.beforeKey, {
+        'Entry': 10,
+        'Item': 20,
+        'Reference': 30,
+        'GroupId': 40,
+      });
+      expect(
+        vm.persistedKey.value,
+        const CreatureLootTemplateKey(
+          entry: 10,
+          item: 20,
+          reference: 0,
+          groupId: 41,
+        ),
+      );
+      vm.commentController.init('edited');
+      await vm.persist();
+      expect(events.last.details!.rows.single.beforeKey, {
+        'Entry': 10,
+        'Item': 20,
+        'Reference': 0,
+        'GroupId': 41,
+      });
+    });
+
+    test('Game object uses its own two-column key', () async {
+      GetIt.instance.registerSingleton<GameObjectLootTemplateRepository>(
+        _GameObjectTestRepository(db),
+      );
+      final vm = GameObjectLootTemplateDetailViewModel();
+      addTearDown(vm.dispose);
+      await vm.initSignals();
+      await saveNew(vm, 'gameobject_loot_template');
+      expect(
+        vm.persistedKey.value,
+        const GameObjectLootTemplateKey(entry: 10, item: 20),
+      );
+    });
+
+    test('Pickpocketing uses its own two-column key', () async {
+      GetIt.instance.registerSingleton<PickpocketingLootTemplateRepository>(
+        _PickpocketingTestRepository(db),
+      );
+      final vm = PickpocketingLootTemplateDetailViewModel();
+      addTearDown(vm.dispose);
+      await vm.initSignals();
+      await saveNew(vm, 'pickpocketing_loot_template');
+      expect(
+        vm.persistedKey.value,
+        const PickpocketingLootTemplateKey(entry: 10, item: 20),
+      );
+    });
+
+    test('Skinning keeps its two-column key after a failed update', () async {
+      GetIt.instance.registerSingleton<SkinningLootTemplateRepository>(
+        _SkinningTestRepository(Laconic(RecordingDriver(affectedRows: 0))),
+      );
+      final vm = SkinningLootTemplateDetailViewModel();
+      addTearDown(vm.dispose);
+      await vm.initSignals();
+      await saveNew(vm, 'skinning_loot_template');
+      const key = SkinningLootTemplateKey(entry: 10, item: 20);
+      expect(vm.persistedKey.value, key);
+      vm.itemController.init(21);
+      await expectLater(vm.persist(), throwsA(isA<RecordNotFoundException>()));
+      expect(vm.persistedKey.value, key);
+      expect(vm.submitting.value, isFalse);
+      expect(vm.errorMessage.value, isNotEmpty);
+      expect(events, hasLength(1));
+    });
   });
 }
 

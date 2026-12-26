@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/router/router.dart';
 import 'package:foxy/app/router/router_facade.dart';
-import 'package:foxy/feature/game_data/loot/model/shared_loot_kind.dart';
+import 'package:foxy/feature/game_data/loot/loot_di.dart';
 import 'package:foxy/feature/game_data/loot/page/creature_loot_template/creature_loot_template_list_page.dart';
 import 'package:foxy/feature/game_data/loot/page/game_object_loot_template/game_object_loot_template_list_page.dart';
 import 'package:foxy/feature/game_data/loot/page/pickpocketing_loot_template/pickpocketing_loot_template_list_page.dart';
@@ -11,7 +11,6 @@ import 'package:foxy/feature/game_data/loot/repository/creature_loot_template_re
 import 'package:foxy/feature/game_data/loot/repository/game_object_loot_template_repository.dart';
 import 'package:foxy/feature/game_data/loot/repository/pickpocketing_loot_template_repository.dart';
 import 'package:foxy/feature/game_data/loot/repository/skinning_loot_template_repository.dart';
-import 'package:foxy/feature/game_data/loot/view_model/shared_loot_global_list_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -26,16 +25,16 @@ void main() {
 
   tearDown(() async => GetIt.instance.reset());
 
-  final cases = <(SharedLootKind, Widget)>[
-    (SharedLootKind.creature, const CreatureLootTemplateListPage()),
-    (SharedLootKind.gameObject, const GameObjectLootTemplateListPage()),
-    (SharedLootKind.pickpocketing, const PickpocketingLootTemplateListPage()),
-    (SharedLootKind.skinning, const SkinningLootTemplateListPage()),
+  const cases = [
+    ('creature', CreatureLootTemplateListPage()),
+    ('gameObject', GameObjectLootTemplateListPage()),
+    ('pickpocketing', PickpocketingLootTemplateListPage()),
+    ('skinning', SkinningLootTemplateListPage()),
   ];
 
   for (final (kind, pageWidget) in cases) {
     testWidgets(
-      '${kind.name} uses FoxyIntFilterInput for Entry and handles invalid, blank, zero, valid, Enter, reset, and pagination',
+      '$kind uses FoxyIntFilterInput for Entry and handles invalid, blank, zero, valid, Enter, reset, and pagination',
       (tester) async {
         tester.view.physicalSize = const Size(1600, 900);
         tester.view.devicePixelRatio = 1;
@@ -45,7 +44,9 @@ void main() {
         final queries = <LaconicQuery>[];
         final db = Laconic(_LootListDriver(), listen: queries.add);
 
+        LootDi.register(GetIt.instance);
         GetIt.instance
+          ..pushNewScope()
           ..registerSingleton(
             LocaleQuerySettings()..update(localeEnabled: false),
           )
@@ -57,12 +58,9 @@ void main() {
           ..registerSingleton<PickpocketingLootTemplateRepository>(
             _PickpocketingRepo(db),
           )
-          ..registerSingleton<SkinningLootTemplateRepository>(_SkinningRepo(db))
-          ..registerFactoryParam<
-            SharedLootGlobalListViewModel,
-            SharedLootKind,
-            void
-          >((lootKind, _) => SharedLootGlobalListViewModel(kind: lootKind));
+          ..registerSingleton<SkinningLootTemplateRepository>(
+            _SkinningRepo(db),
+          );
 
         await tester.pumpWidget(
           ShadApp(

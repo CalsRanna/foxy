@@ -57,9 +57,9 @@ class CreatureLootTemplateRepository
   }
 
   @override
-  Future<CreatureLootTemplateEntity> createCreatureLootTemplate(
-    int entry,
-  ) async {
+  Future<CreatureLootTemplateEntity> createCreatureLootTemplate([
+    int entry = 0,
+  ]) async {
     return CreatureLootTemplateEntity(entry: entry);
   }
 
