@@ -36,21 +36,37 @@ void main() {
     });
   });
 
-  test('describe_table returns the table schema', () async {
-    const tool = DescribeTableTool(_catalog);
+  test(
+    'describe_table returns the schema and column semantics summaries',
+    () async {
+      const tool = DescribeTableTool(_catalog);
 
-    final result = _asMap(await tool.call({'table': 'creature_template'}));
+      final result = _asMap(await tool.call({'table': 'creature_template'}));
 
-    final table = _asMap(result['table']);
-    expect(table['name'], 'creature_template');
-    expect(table['label'], '生物模板');
-    final columns = _asList(table['columns']);
-    expect(columns, hasLength(5));
-    final entry = _asMap(columns.first);
-    expect(entry['name'], 'entry');
-    expect(entry['primaryKey'], true);
-    expect(entry['type'], 'int');
-  });
+      final table = _asMap(result['table']);
+      expect(table['name'], 'creature_template');
+      expect(table['label'], '生物模板');
+      final columns = _asList(table['columns']);
+      expect(columns, hasLength(5));
+      final entry = _asMap(columns.first);
+      expect(entry['name'], 'entry');
+      expect(entry['primaryKey'], true);
+      expect(entry['type'], 'int');
+
+      final type = _asMap(
+        columns.firstWhere((column) => _asMap(column)['name'] == 'type'),
+      );
+      final semantics = _asMap(type['semantics']);
+      expect(semantics['kind'], 'enum');
+      expect(semantics['label'], '生物类型');
+      expect(semantics.containsKey('values'), isFalse);
+
+      final plain = _asMap(
+        columns.firstWhere((column) => _asMap(column)['name'] == 'name'),
+      );
+      expect(plain.containsKey('semantics'), isFalse);
+    },
+  );
 
   test('describe_table resolves unique bare names', () async {
     const tool = DescribeTableTool(_catalog);
@@ -80,26 +96,6 @@ void main() {
     final result = await tool.call({'table': 'nope'});
 
     expect(result, contains('Unknown table "nope"'));
-  });
-
-  test('describe_table exposes column semantics summaries', () async {
-    const tool = DescribeTableTool(_catalog);
-
-    final result = _asMap(await tool.call({'table': 'creature_template'}));
-
-    final columns = _asList(_asMap(result['table'])['columns']);
-    final type = _asMap(
-      columns.firstWhere((column) => _asMap(column)['name'] == 'type'),
-    );
-    final semantics = _asMap(type['semantics']);
-    expect(semantics['kind'], 'enum');
-    expect(semantics['label'], '生物类型');
-    expect(semantics.containsKey('values'), isFalse);
-
-    final plain = _asMap(
-      columns.firstWhere((column) => _asMap(column)['name'] == 'name'),
-    );
-    expect(plain.containsKey('semantics'), isFalse);
   });
 
   test('describe_field_values returns the full enum mapping', () async {

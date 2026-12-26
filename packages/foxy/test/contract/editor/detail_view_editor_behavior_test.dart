@@ -41,31 +41,8 @@ void main() {
 
   tearDown(() async => GetIt.instance.reset());
 
-  testWidgets('Trap GameObject Data4 renders as a ShadSelect', (tester) async {
-    GetIt.instance.registerSingleton<GameObjectTemplateRepository>(
-      _FakeGameObjectTemplateRepository(),
-    );
-    final viewModel = GameObjectTemplateDetailViewModel();
-    addTearDown(viewModel.dispose);
-    await viewModel.initSignals();
-    viewModel.typeController.init(6);
-
-    await tester.pumpWidget(
-      ShadApp(
-        home: Scaffold(body: GameObjectTemplateView(viewModel: viewModel)),
-      ),
-    );
-    await tester.pump();
-
-    expect(tester.takeException(), isNull);
-    // Data4 = trap type (select); value 0 shows "no despawn after cast".
-    expect(find.text('陷阱类型'), findsOneWidget);
-    expect(find.text('触发后不消失'), findsOneWidget);
-    await tester.pumpWidget(const SizedBox());
-  });
-
   testWidgets(
-    'GameObject references and numbers still use EntityPicker and NumberInput',
+    'Trap GameObject fields render a type selector, a picker and a number input',
     (tester) async {
       GetIt.instance.registerSingleton<GameObjectTemplateRepository>(
         _FakeGameObjectTemplateRepository(),
@@ -83,6 +60,9 @@ void main() {
       await tester.pump();
 
       expect(tester.takeException(), isNull);
+      // Data4 = trap type (select); value 0 shows "no despawn after cast".
+      expect(find.text('陷阱类型'), findsOneWidget);
+      expect(find.text('触发后不消失'), findsOneWidget);
       // Data0 = lock ID (reference), Data2 = auto-close time (number).
       expect(find.text('锁 ID'), findsOneWidget);
       expect(find.bySubtype<FoxyEntityPicker>(), findsWidgets);

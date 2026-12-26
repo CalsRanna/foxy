@@ -159,29 +159,23 @@ void main() {
   test(
     'A single file failure is recorded and does not stop the swap',
     () async {
-      // Lock an old file slated for deletion (deletion fails on Windows).
-      final locked = File(p.join(appDir.path, 'stale.dll'));
-      final handle = locked.openSync(mode: FileMode.writeOnlyAppend);
-      try {
-        final result = await UpdateSwapper.applyUpdate(
-          appDir: appDir,
-          payloadRoot: payloadDir,
-          maxRetries: 1,
-        );
-        // The new file is still in place.
-        expect(
-          File(p.join(appDir.path, 'foxy.exe')).readAsStringSync(),
-          'new-exe',
-        );
-        // A failure may be recorded (locked-file deletion), or the platform
-        // may allow deletion and succeed. Either way, the swap must not
-        // throw and the new file must be in place.
-        if (result.hasFailures) {
-          expect(result.failures.first.path, locked.path);
-        }
-      } finally {
-        handle.closeSync();
-      }
+      // A directory at the destination blocks the copy on every platform.
+      final blocked = Directory(p.join(appDir.path, 'new_file.dll'))
+        ..createSync();
+      final result = await UpdateSwapper.applyUpdate(
+        appDir: appDir,
+        payloadRoot: payloadDir,
+        maxRetries: 0,
+      );
+
+      expect(result.hasFailures, isTrue);
+      expect(p.normalize(result.failures.single.path), blocked.path);
+      expect(
+        File(p.join(appDir.path, 'foxy.exe')).readAsStringSync(),
+        'new-exe',
+      );
+      // Deletion runs after all copies, regardless of directory listing order.
+      expect(File(p.join(appDir.path, 'stale.dll')).existsSync(), isFalse);
     },
   );
 

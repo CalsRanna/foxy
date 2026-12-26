@@ -73,10 +73,12 @@ void main() {
   });
 
   test('Accepts exactly the size limit and rejects one byte above it', () {
+    const recordSize = 4;
+    const recordCount = DbcHeaderGuard.maxPayloadBytes ~/ recordSize;
     writeHeader(
       'boundary_ok.dbc',
-      recordCount: DbcHeaderGuard.maxPayloadBytes ~/ 4,
-      recordSize: 4,
+      recordCount: recordCount,
+      recordSize: recordSize,
       stringBlockSize: 0,
     );
     expect(
@@ -87,9 +89,9 @@ void main() {
     );
     writeHeader(
       'boundary_bad.dbc',
-      recordCount: DbcHeaderGuard.maxPayloadBytes ~/ 4 + 1,
-      recordSize: 4,
-      stringBlockSize: 0,
+      recordCount: recordCount,
+      recordSize: recordSize,
+      stringBlockSize: 1,
     );
     expect(
       () => DbcHeaderGuard.assertPayloadSafe(

@@ -12,24 +12,25 @@ import 'package:test/test.dart';
 
 void main() {
   group('UpdateManifestInfo.fromMap', () {
-    test('Parses all manifest fields', () {
-      final update = _manifest(_releaseMap());
-      expect(update.version, '1.1.0');
-      expect(update.buildNumber, '630');
-      expect(update.isPrerelease, isFalse);
-      expect(update.zipUrl.toString(), 'https://example.com/foxy-1.1.0.zip');
-      expect(update.sizeBytes, 42);
-      expect(update.sha256, 'a' * 64);
-      expect(update.notes, '更新说明');
-    });
+    test(
+      'Parses manifest fields and defaults a missing prerelease flag to false',
+      () {
+        final release = _releaseMap();
+        expect(release, isNot(contains('isPrerelease')));
+        final update = _manifest(release);
+        expect(update.version, '1.1.0');
+        expect(update.buildNumber, '630');
+        expect(update.isPrerelease, isFalse);
+        expect(update.zipUrl.toString(), 'https://example.com/foxy-1.1.0.zip');
+        expect(update.sizeBytes, 42);
+        expect(update.sha256, 'a' * 64);
+        expect(update.notes, '更新说明');
+      },
+    );
 
     test('Normalizes uppercase SHA-256 to lowercase', () {
       final map = _releaseMap()..['sha256'] = 'A' * 64;
       expect(_manifest(map).sha256, 'a' * 64);
-    });
-
-    test('Missing isPrerelease defaults to a stable release', () {
-      expect(_manifest(_releaseMap()).isPrerelease, isFalse);
     });
 
     test('Reads isPrerelease when true', () {
@@ -183,31 +184,33 @@ void main() {
     test(
       'Stable ignores nightly entries even without a prerelease flag',
       () async {
-        final service = UpdateService(
-          installedChannel: ReleaseChannel.stable,
-          client: _clientReturning(
-            _manifestYaml(
-              releases: [
-                _releaseMap(isPrerelease: true)..['channel'] = 'nightly',
-                _releaseMap()..['channel'] = 'nightly',
-              ],
+        for (final flag in [true, false, null]) {
+          final manifest = _manifestYaml(
+            releases: [
+              _releaseMap(isPrerelease: flag)..['channel'] = 'nightly',
+            ],
+          );
+          expect(manifest.contains('isPrerelease:'), flag != null);
+          final service = UpdateService(
+            installedChannel: ReleaseChannel.stable,
+            client: _clientReturning(manifest),
+          );
+          expect(
+            await service.checkForUpdates(
+              installedVersion: '1.0.0',
+              installedBuildNumber: '1',
             ),
-          ),
-        );
-        expect(
-          await service.checkForUpdates(
-            installedVersion: '1.0.0',
-            installedBuildNumber: '1',
-          ),
-          isA<UpToDate>(),
-        );
+            isA<UpToDate>(),
+            reason: 'Nightly release with isPrerelease=$flag',
+          );
+        }
       },
     );
 
-    test('A newer manifest version returns UpdateAvailable', () async {
+    test('A newer stable version returns UpdateAvailable', () async {
       final service = UpdateService(
         installedChannel: ReleaseChannel.stable,
-        client: _clientReturning(_manifestYaml()),
+        client: _clientReturning(_manifestYaml(isPrerelease: false)),
       );
       final result = await service.checkForUpdates(
         installedVersion: '1.0.0',
@@ -323,30 +326,20 @@ void main() {
       },
     );
 
-    test('A stable manifest is eligible for updates', () async {
-      final service = UpdateService(
-        installedChannel: ReleaseChannel.stable,
-        client: _clientReturning(_manifestYaml(isPrerelease: false)),
-      );
-      final result = await service.checkForUpdates(
-        installedVersion: '1.0.0',
-        installedBuildNumber: '628',
-      );
-      expect(result, isA<UpdateAvailable>());
-    });
-
     test(
       'Legacy manifests without isPrerelease are treated as stable',
       () async {
+        final manifest = _manifestYaml(isPrerelease: null);
+        expect(manifest, isNot(contains('isPrerelease:')));
         final service = UpdateService(
           installedChannel: ReleaseChannel.stable,
-          client: _clientReturning(_manifestYaml()),
+          client: _clientReturning(manifest),
         );
         final result = await service.checkForUpdates(
           installedVersion: '1.0.0',
           installedBuildNumber: '628',
         );
-        expect(result, isA<UpdateAvailable>());
+        expect((result as UpdateAvailable).update.isPrerelease, isFalse);
       },
     );
 
@@ -821,7 +814,7 @@ UpdateManifestInfo _manifest(Map<dynamic, dynamic> map) =>
 String _manifestYaml({
   String version = '1.1.0',
   String buildNumber = '630',
-  bool? isPrerelease,
+  bool? isPrerelease = false,
   String appId = UpdateService.expectedAppId,
   List<Map<String, Object?>>? extraReleases,
   List<Map<String, Object?>>? releases,
@@ -843,13 +836,14 @@ String _manifestYaml({
   for (final release in all) {
     buffer
       ..writeln('  - version: "${release['version']}"')
-      ..writeln('    buildNumber: "${release['buildNumber']}"')
-      ..write(
-        release.containsKey('channel')
-            ? '    channel: ${release['channel']}\n'
-            : '',
-      )
-      ..writeln('    isPrerelease: ${release['isPrerelease'] ?? false}')
+      ..writeln('    buildNumber: "${release['buildNumber']}"');
+    if (release.containsKey('channel')) {
+      buffer.writeln('    channel: ${release['channel']}');
+    }
+    if (release.containsKey('isPrerelease')) {
+      buffer.writeln('    isPrerelease: ${release['isPrerelease']}');
+    }
+    buffer
       ..writeln('    zipUrl: ${release['zipUrl']}')
       ..writeln('    sizeBytes: ${release['sizeBytes']}')
       ..writeln('    sha256: ${release['sha256']}')

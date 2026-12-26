@@ -178,17 +178,25 @@ void main() {
       group.dispose();
     });
 
-    test('Disposal succeeds and stops notifications', () {
-      final group = IntFieldControllerGroup()..init(5);
-      var notified = 0;
-      group.addListener(() => notified++);
+    test(
+      'Disposal releases all three controllers without notifying listeners',
+      () {
+        final group = IntFieldControllerGroup()..init(5);
+        var notified = 0;
+        group.addListener(() => notified++);
 
-      // Each of the three child controllers disposes exactly once without
-      // throwing (guards against double dispose).
-      group.dispose();
+        group.dispose();
 
-      expect(notified, 0);
-    });
+        expect(notified, 0);
+        for (final child in [
+          group.numberController,
+          group.enumController,
+          group.flagController,
+        ]) {
+          expect(() => child.addListener(() {}), throwsFlutterError);
+        }
+      },
+    );
 
     test('FieldControllerMixin registration disposes the controllers once', () {
       final host = _GroupHost()..group.init(5);
