@@ -60,7 +60,6 @@
         <a href="#preview">工作台预览</a>
         <a href="#modules">模块与工作流</a>
         <a href="#download">版本下载</a>
-        <a href="#checksums">SHA-256 校验</a>
         <a href="#changelog">更新日志</a>
       </nav>
 
@@ -122,13 +121,7 @@
             <span class="meta-dot">·</span>
             <span>MIT 开源</span>
             <span class="meta-dot">·</span>
-            <span>
-              SHA-256
-              <code class="mono" id="heroShaPreview">f85a6425…96c7</code>
-              <button type="button" class="text-action" id="heroCopyShaBtn">复制</button>
-            </span>
-            <span class="meta-dot">·</span>
-            <a class="text-action" href="#checksums">校验本地文件</a>
+            <span>支持 macOS / Linux 源码构建</span>
           </div>
         </div>
 
@@ -549,7 +542,6 @@ WHERE clt.Item = 50274 ORDER BY clt.Chance DESC LIMIT 12;</pre>
             <div class="dl-actions">
               <a class="btn btn-primary" id="stableDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.2/foxy-1.5.2.zip" target="_blank" rel="noopener">下载 v1.5.2 ZIP</a>
               <a class="btn btn-outline" id="stableRelBtn" href="https://github.com/CalsRanna/foxy/releases/latest" target="_blank" rel="noopener">Release 详情 ↗</a>
-              <button type="button" class="btn btn-ghost" id="stableCopyShaBtn">复制 SHA-256</button>
             </div>
           </article>
 
@@ -603,92 +595,8 @@ WHERE clt.Item = 50274 ORDER BY clt.Chance DESC LIMIT 12;</pre>
       </div>
     </section>
 
-    <!-- SHA-256 Verification Center -->
-    <section class="sec sec-alt" id="checksums">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <div class="sec-kicker mono">
-              Integrity Verification
-              <span class="sync-badge" id="csSyncPill">实时校验源</span>
-            </div>
-            <h2 class="sec-title">SHA-256 校验值与本地验证</h2>
-            <p class="sec-desc">核对安装包与 GitHub Releases 官方构建逐字节一致。支持直接拖入本地压缩包在浏览器离线算哈希，或粘贴终端输出比对。</p>
-          </div>
-          <a class="btn btn-outline btn-sm" href="https://github.com/CalsRanna/foxy/releases/latest/download/latest.yaml" target="_blank" rel="noopener">下载 latest.yaml ↗</a>
-        </div>
-
-        <!-- Local Dropzone + Paste Verifier -->
-        <div class="verifier-card">
-          <div class="dropzone" id="hashDropzone" tabindex="0" role="button" aria-label="拖拽本地文件到此处或点击选择文件计算 SHA-256">
-            <input type="file" id="hashFileInput" hidden />
-            <div class="dropzone-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <div class="dropzone-copy">
-              <strong>拖入下载的 <code class="mono">.zip</code> / <code class="mono">.yaml</code> 文件，或点击选择文件本地校验</strong>
-              <span>基于浏览器原生 Web Crypto API 离线计算 SHA-256，文件仅在本地读取，不会上传。</span>
-            </div>
-            <span class="btn btn-outline btn-sm">选择文件</span>
-          </div>
-
-          <div class="paste-row">
-            <label for="pasteHash" class="paste-label">或粘贴 SHA-256：</label>
-            <input id="pasteHash" class="field-input mono" type="text" placeholder="粘贴 64 位十六进制 SHA-256，自动匹配并高亮下方官方产物…" autocomplete="off" spellcheck="false" />
-            <button type="button" class="btn btn-outline btn-sm" id="copyPsBtn">复制 PowerShell 命令</button>
-          </div>
-
-          <div id="verifyMsg" class="verify-msg" role="status" aria-live="polite"></div>
-
-          <details class="cmd-details">
-            <summary>查看 Windows / macOS / Linux 命令行计算方式</summary>
-            <div class="cmd-grid">
-              <div class="cmd-item">
-                <span class="mono" id="psGuideText">PowerShell: Get-FileHash .\foxy-1.5.2.zip -Algorithm SHA256</span>
-                <button type="button" class="text-action" id="copyPsGuideBtn">复制</button>
-              </div>
-              <div class="cmd-item">
-                <span class="mono" id="cmdGuideText">CMD: certutil -hashfile foxy-1.5.2.zip SHA256</span>
-                <button type="button" class="text-action" id="copyCmdGuideBtn">复制</button>
-              </div>
-              <div class="cmd-item">
-                <span class="mono" id="macGuideText">macOS / Linux: shasum -a 256 foxy-1.5.2.zip</span>
-                <button type="button" class="text-action" id="copyMacGuideBtn">复制</button>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <div class="cs-toolbar">
-          <div class="seg" role="group" aria-label="按渠道筛选校验表">
-            <button type="button" class="active" data-cschannel="all">全部</button>
-            <button type="button" data-cschannel="stable">稳定版</button>
-            <button type="button" data-cschannel="nightly">Nightly</button>
-          </div>
-          <div class="catalog-search-wrap">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="csSearch" class="field-input" type="search" placeholder="搜索版本或文件名，如 1.5.2 / nightly…" aria-label="搜索校验清单" />
-          </div>
-        </div>
-
-        <div class="table-shell">
-          <table class="cs-table">
-            <thead>
-              <tr>
-                <th>版本与渠道</th>
-                <th>构建产物</th>
-                <th>SHA-256 校验值</th>
-                <th>操作</th>
-              </tr>
-            </thead>
-            <tbody id="csTbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
     <!-- Upgraded Split Changelog Reader -->
-    <section class="sec" id="changelog">
+    <section class="sec sec-alt" id="changelog">
       <div class="container">
         <div class="sec-head">
           <div>
@@ -752,9 +660,6 @@ WHERE clt.Item = 50274 ORDER BY clt.Chance DESC LIMIT 12;</pre>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="工作台放大预览" hidden>
     <div class="lightbox-dialog" id="lightboxBox"></div>
   </div>
-
-  <!-- Toast -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./assets/app.js"></script>
 </body>

@@ -195,7 +195,6 @@
     date: '2026-12-24',
     file: 'foxy-1.5.2.zip',
     size: '25.4 MB',
-    sha256: 'f85a642500e72ca9869a864c558aca4750d43e92a9f73e971c1f06d74be196c7',
     downloadUrl: 'https://github.com/CalsRanna/foxy/releases/download/v1.5.2/foxy-1.5.2.zip',
     releaseUrl: 'https://github.com/CalsRanna/foxy/releases/latest',
     summary: '新增生物/物体实例、编队、路径点与更新渠道切换'
@@ -208,16 +207,6 @@
     size: '25.4 MB',
     downloadUrl: 'https://github.com/CalsRanna/foxy/releases/download/nightly/foxy-nightly-20261226-ee74405.zip'
   };
-
-  let checksums = [
-    { version: 'v1.5.2', channel: 'stable', tag: '最新稳定版', date: '2026-12-24', file: 'foxy-1.5.2.zip', size: '25.4 MB', sha256: 'f85a642500e72ca9869a864c558aca4750d43e92a9f73e971c1f06d74be196c7', url: 'https://github.com/CalsRanna/foxy/releases/download/v1.5.2/foxy-1.5.2.zip' },
-    { version: 'v1.5.2', channel: 'stable', tag: '更新元数据', date: '2026-12-24', file: 'latest.yaml', size: '8.9 KB', sha256: 'addd5f95d255a31f3e0a2b639f12956386cbef418804339a3c782fceb4f5aa0e', url: 'https://github.com/CalsRanna/foxy/releases/download/v1.5.2/latest.yaml' },
-    { version: 'nightly', channel: 'nightly', tag: '每日构建 · ee74405', date: '2026-12-26', file: 'foxy-nightly-20261226-ee74405.zip', size: '25.4 MB', sha256: 'e1734e9a21dd9735e18778756573a01467dbc4ceedfa4fc0a64e90d4c6f1b1bc', url: 'https://github.com/CalsRanna/foxy/releases/download/nightly/foxy-nightly-20261226-ee74405.zip' },
-    { version: 'nightly', channel: 'nightly', tag: 'Nightly 元数据', date: '2026-12-26', file: 'nightly.yaml', size: '2.9 KB', sha256: 'c40b7b38fa42422cc2da02c4167af2ee747d27c9c9077cc63675757467df84d2', url: 'https://github.com/CalsRanna/foxy/releases/download/nightly/nightly.yaml' },
-    { version: 'v1.5.1', channel: 'stable', tag: '稳定版', date: '2026-12-21', file: 'foxy-1.5.1.zip', size: '25.3 MB', sha256: '02b59f1e21163090e3b8f80c0b30f28fe4dab4ba5320dec396cdb24eea0b1625', url: 'https://github.com/CalsRanna/foxy/releases/download/v1.5.1/foxy-1.5.1.zip' },
-    { version: 'v1.5.0', channel: 'stable', tag: '稳定版', date: '2026-12-14', file: 'foxy-1.5.0.zip', size: '25.2 MB', sha256: '61e35ce16ed664e02a86d43f60a81b248fd4d3105615cad21169f1e1f0ce4dc9', url: 'https://github.com/CalsRanna/foxy/releases/download/v1.5.0/foxy-1.5.0.zip' },
-    { version: 'v1.4.6', channel: 'stable', tag: '稳定版', date: '2026-12-09', file: 'foxy-1.4.6.zip', size: '25.1 MB', sha256: '4a6fe80615cad6837cf8b05dce6b8884be2bee1a22bc81948de723ae74111649', url: 'https://github.com/CalsRanna/foxy/releases/download/v1.4.6/foxy-1.4.6.zip' }
-  ];
 
   let releases = [
     {
@@ -319,10 +308,8 @@
     healthFilter: 'all',
     domain: 'all',
     modulesExpanded: false,
-    csChannel: 'all',
     clReleaseId: 'v1.5.2',
-    clKind: 'all',
-    activeHash: ''
+    clKind: 'all'
   };
 
   /* Helpers */
@@ -356,44 +343,6 @@
 
   function formatDate(iso) {
     return iso ? String(iso).slice(0, 10) : '';
-  }
-
-  function shortSha(sha) {
-    if (!sha || sha.length < 16) return sha || '';
-    return sha.slice(0, 8) + '…' + sha.slice(-4);
-  }
-
-  let toastTimer;
-  function showToast(msg) {
-    const el = document.getElementById('toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
-  }
-
-  function copyText(text, msg) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(
-        () => showToast(msg || '已复制到剪贴板'),
-        () => { fallbackCopy(text); showToast(msg || '已复制到剪贴板'); }
-      );
-    } else {
-      fallbackCopy(text);
-      showToast(msg || '已复制到剪贴板');
-    }
-  }
-
-  function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
   }
 
   /* ========================================================================
@@ -666,164 +615,7 @@
   }
 
   /* ========================================================================
-     4. SHA-256 Checksum Table + Local Web Crypto File Verifier
-     ======================================================================== */
-  function renderChecksumTable() {
-    const q = (document.getElementById('csSearch').value || '').trim().toLowerCase();
-    const activeHash = state.activeHash.toLowerCase();
-
-    const rows = checksums.filter(r => {
-      if (state.csChannel !== 'all' && r.channel !== state.csChannel) return false;
-      if (q && !(r.version.toLowerCase().includes(q) || r.file.toLowerCase().includes(q) || r.tag.toLowerCase().includes(q))) {
-        return false;
-      }
-      return true;
-    });
-
-    const tbody = document.getElementById('csTbody');
-    if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:28px">没有匹配的构建产物</td></tr>';
-      return;
-    }
-
-    tbody.innerHTML = rows.map((r, idx) => {
-      const matched = activeHash.length === 64 && r.sha256.toLowerCase() === activeHash;
-      const tagClass = r.channel === 'nightly'
-        ? 'tag-indigo'
-        : (r.version === latestStable.version && r.file.endsWith('.zip') ? 'tag-ember' : 'tag-green');
-      return `
-        <tr class="${matched ? 'matched' : ''}">
-          <td>
-            <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">
-              <span class="tag ${tagClass}">${esc(r.version)} · ${esc(r.tag)}</span>
-              <span class="mono" style="font-size:11.5px;color:var(--muted)">${esc(r.date)}</span>
-            </div>
-          </td>
-          <td>
-            <div class="mono" style="font-weight:700;font-size:13px">${esc(r.file)}</div>
-            <div style="font-size:12px;color:var(--muted)">${esc(r.size)}</div>
-          </td>
-          <td><span class="sha-pill mono">${esc(r.sha256)}</span></td>
-          <td>
-            <div style="display:flex;gap:6px;flex-wrap:nowrap">
-              <button type="button" class="btn btn-outline btn-xs" data-copy-sha="${esc(r.sha256)}" data-copy-file="${esc(r.file)}">复制哈希</button>
-              <button type="button" class="btn btn-ghost btn-xs" data-copy-ps="${esc(r.file)}">PS 命令</button>
-              <a class="btn btn-ghost btn-xs" href="${esc(r.url)}" target="_blank" rel="noopener">下载 ↗</a>
-            </div>
-          </td>
-        </tr>
-      `;
-    }).join('');
-  }
-
-  function evaluateHash(rawHash, sourceLabel) {
-    const clean = (rawHash || '').trim().toLowerCase().replace(/^sha256:/, '').replace(/\s+/g, '');
-    state.activeHash = clean;
-    const msg = document.getElementById('verifyMsg');
-    renderChecksumTable();
-
-    if (!clean) {
-      msg.className = 'verify-msg';
-      msg.textContent = '';
-      return;
-    }
-
-    const prefix = sourceLabel ? `${esc(sourceLabel)} → ` : '';
-    const hit = checksums.find(c => c.sha256.toLowerCase() === clean);
-    if (hit) {
-      msg.className = 'verify-msg ok';
-      msg.innerHTML = `<strong>✓ 校验通过：</strong>${prefix}与官方产物 <code class="mono">${esc(hit.file)}</code>（${esc(hit.version)} · ${esc(hit.date)}）逐字节一致，已在下方清单高亮标出。`;
-    } else if (clean.length < 64) {
-      msg.className = 'verify-msg bad';
-      msg.textContent = `当前长度为 ${clean.length} / 64 位，请提供完整的 64 位 SHA-256 哈希值。`;
-    } else {
-      msg.className = 'verify-msg bad';
-      msg.innerHTML = `<strong>✗ 未匹配到官方发布记录：</strong>${prefix}计算结果为 <code class="mono">${esc(clean)}</code>。请确认下载来源或等待页面同步最新版本清单。`;
-    }
-  }
-
-  async function hashLocalFile(file) {
-    const msg = document.getElementById('verifyMsg');
-    if (!window.crypto || !window.crypto.subtle) {
-      msg.className = 'verify-msg bad';
-      msg.textContent = '当前浏览器环境不支持 Web Crypto API（需要 HTTPS 或 localhost），请改用命令行计算后粘贴比对。';
-      return;
-    }
-    msg.className = 'verify-msg info';
-    msg.textContent = `正在离线计算 ${file.name}（${formatBytes(file.size)}）的 SHA-256…`;
-    try {
-      const buf = await file.arrayBuffer();
-      const digest = await window.crypto.subtle.digest('SHA-256', buf);
-      const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
-      document.getElementById('pasteHash').value = hex;
-      evaluateHash(hex, `本地文件 ${file.name}`);
-    } catch {
-      msg.className = 'verify-msg bad';
-      msg.textContent = `读取文件 ${file.name} 失败，请重试或改用命令行校验。`;
-    }
-  }
-
-  function initChecksums() {
-    renderChecksumTable();
-
-    document.querySelectorAll('[data-cschannel]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.csChannel = btn.getAttribute('data-cschannel');
-        document.querySelectorAll('[data-cschannel]').forEach(b => b.classList.toggle('active', b === btn));
-        renderChecksumTable();
-      });
-    });
-
-    document.getElementById('csSearch').addEventListener('input', renderChecksumTable);
-    document.getElementById('pasteHash').addEventListener('input', e => evaluateHash(e.target.value, ''));
-
-    document.getElementById('csTbody').addEventListener('click', e => {
-      const shaBtn = e.target.closest('button[data-copy-sha]');
-      if (shaBtn) {
-        copyText(shaBtn.getAttribute('data-copy-sha'), `已复制 ${shaBtn.getAttribute('data-copy-file')} 的 SHA-256`);
-        return;
-      }
-      const psBtn = e.target.closest('button[data-copy-ps]');
-      if (psBtn) {
-        const file = psBtn.getAttribute('data-copy-ps');
-        copyText(`Get-FileHash .\\${file} -Algorithm SHA256`, `已复制 ${file} 的 PowerShell 校验命令`);
-      }
-    });
-
-    const dz = document.getElementById('hashDropzone');
-    const fileInput = document.getElementById('hashFileInput');
-    dz.addEventListener('click', () => fileInput.click());
-    dz.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
-    });
-    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
-    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
-    dz.addEventListener('drop', e => {
-      e.preventDefault();
-      dz.classList.remove('dragover');
-      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-        hashLocalFile(e.dataTransfer.files[0]);
-      }
-    });
-    fileInput.addEventListener('change', () => {
-      if (fileInput.files && fileInput.files[0]) {
-        hashLocalFile(fileInput.files[0]);
-        fileInput.value = '';
-      }
-    });
-
-    const copyLatestPs = () => copyText(`Get-FileHash .\\${latestStable.file} -Algorithm SHA256`, '已复制 PowerShell 校验命令');
-    const copyLatestCmd = () => copyText(`certutil -hashfile ${latestStable.file} SHA256`, '已复制 CMD 校验命令');
-    const copyLatestMac = () => copyText(`shasum -a 256 ${latestStable.file}`, '已复制 shasum 校验命令');
-
-    document.getElementById('copyPsBtn').addEventListener('click', copyLatestPs);
-    document.getElementById('copyPsGuideBtn').addEventListener('click', copyLatestPs);
-    document.getElementById('copyCmdGuideBtn').addEventListener('click', copyLatestCmd);
-    document.getElementById('copyMacGuideBtn').addEventListener('click', copyLatestMac);
-  }
-
-  /* ========================================================================
-     5. Upgraded Split Changelog Reader (Filter by Kind + Search)
+     4. Upgraded Split Changelog Reader (Filter by Kind + Search)
      ======================================================================== */
   function renderChangelog() {
     const idxEl = document.getElementById('clIndex');
@@ -903,7 +695,7 @@
   }
 
   /* ========================================================================
-     6. Header / Download Binding & Live GitHub Releases Sync
+     5. Header / Download Binding & Live GitHub Releases Sync
      ======================================================================== */
   function syncHeaderAndDownloads() {
     document.getElementById('navVer').textContent = latestStable.version;
@@ -913,7 +705,6 @@
     document.getElementById('heroDlBtn').href = latestStable.downloadUrl;
     document.getElementById('heroDlText').textContent = `下载 Windows 便携版 ${latestStable.version}`;
     document.getElementById('heroMetaSize').textContent = `Windows 便携版 · ${latestStable.size}`;
-    document.getElementById('heroShaPreview').textContent = shortSha(latestStable.sha256);
 
     document.getElementById('stableDate').textContent = latestStable.date;
     document.getElementById('stableTitle').textContent = `Foxy ${latestStable.version}`;
@@ -930,9 +721,6 @@
     document.getElementById('nightlySize').textContent = latestNightly.size;
     document.getElementById('nightlyDlBtn').href = latestNightly.downloadUrl;
 
-    document.getElementById('psGuideText').textContent = `PowerShell: Get-FileHash .\\${latestStable.file} -Algorithm SHA256`;
-    document.getElementById('cmdGuideText').textContent = `CMD: certutil -hashfile ${latestStable.file} SHA256`;
-    document.getElementById('macGuideText').textContent = `macOS / Linux: shasum -a 256 ${latestStable.file}`;
     document.getElementById('winTitle').textContent = `Foxy ${latestStable.version.replace(/^v/, '')} — acore_world · 127.0.0.1:3306`;
   }
 
@@ -984,7 +772,6 @@
       if (stableRel) {
         const zip = (stableRel.assets || []).find(a => a.name.endsWith('.zip'));
         if (zip) {
-          const sha = (zip.digest || '').replace(/^sha256:/i, '');
           const firstBullet = ((stableRel.body || '').match(/^[-*]\s+(.+)/m) || [])[1] || '';
           const derivedSummary = stableRel.tag_name === 'v1.5.2'
             ? '新增生物/物体实例、编队、路径点与更新渠道切换'
@@ -994,7 +781,6 @@
             date: formatDate(stableRel.published_at),
             file: zip.name,
             size: formatBytes(zip.size),
-            sha256: sha || latestStable.sha256,
             downloadUrl: zip.browser_download_url,
             releaseUrl: stableRel.html_url,
             summary: derivedSummary
@@ -1017,48 +803,6 @@
             downloadUrl: latestZip.browser_download_url
           };
         }
-      }
-
-      const liveChecksums = [];
-      for (const r of validReleases.slice(0, 7)) {
-        const isNightly = r.prerelease || r.tag_name === 'nightly';
-        const isLatestStable = stableRel && r.tag_name === stableRel.tag_name;
-        const date = formatDate(r.published_at);
-        for (const a of (r.assets || [])) {
-          const sha = (a.digest || '').replace(/^sha256:/i, '');
-          if (!sha) continue;
-          if (a.name.endsWith('.yaml') && !isLatestStable && !isNightly) continue;
-          let tag = isNightly ? '每日构建' : (isLatestStable ? '最新稳定版' : '稳定版');
-          let itemDate = date;
-          if (isNightly && a.name.endsWith('.zip')) {
-            const m = a.name.match(/foxy-nightly-(\d{8})-([0-9a-f]+)/i);
-            if (m) {
-              tag = `每日构建 · ${m[2]}`;
-              itemDate = `${m[1].slice(0, 4)}-${m[1].slice(4, 6)}-${m[1].slice(6, 8)}`;
-            }
-          } else if (a.name.endsWith('.yaml')) {
-            tag = isNightly ? 'Nightly 元数据' : '更新元数据';
-            if (isNightly) itemDate = latestNightly.date;
-          }
-          liveChecksums.push({
-            version: r.tag_name,
-            channel: isNightly ? 'nightly' : 'stable',
-            tag,
-            date: itemDate,
-            file: a.name,
-            size: formatBytes(a.size),
-            sha256: sha,
-            url: a.browser_download_url
-          });
-        }
-      }
-
-      if (liveChecksums.length > 0) {
-        liveChecksums.sort((a, b) => {
-          const rank = item => (stableRel && item.version === stableRel.tag_name) ? 0 : (item.channel === 'nightly' ? 1 : 2);
-          return (rank(a) - rank(b)) || b.date.localeCompare(a.date) || a.file.localeCompare(b.file);
-        });
-        checksums = liveChecksums;
       }
 
       const liveReleases = [];
@@ -1096,9 +840,8 @@
       }
 
       syncHeaderAndDownloads();
-      renderChecksumTable();
       renderChangelog();
-      ['dlSyncPill', 'csSyncPill', 'clSyncPill'].forEach(id => {
+      ['dlSyncPill', 'clSyncPill'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('live');
       });
@@ -1108,14 +851,9 @@
   }
 
   /* Boot */
-  const copyLatestSha = () => copyText(latestStable.sha256, `已复制 ${latestStable.version} 完整 SHA-256`);
-  document.getElementById('heroCopyShaBtn').addEventListener('click', copyLatestSha);
-  document.getElementById('stableCopyShaBtn').addEventListener('click', copyLatestSha);
-
   initSiteTheme();
   initWorkbench();
   initModules();
-  initChecksums();
   initChangelog();
   syncHeaderAndDownloads();
   hydrateFromGitHub();

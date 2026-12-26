@@ -331,19 +331,6 @@ html[data-theme="light"] .btn-primary {
   color: var(--fg);
 }
 
-.text-action {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--primary);
-  font-family: inherit;
-  font-size: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-}
-.text-action:hover { text-decoration: underline; }
-
 .tag {
   display: inline-flex;
   align-items: center;
@@ -1666,200 +1653,6 @@ html[data-theme="light"] .title-ember {
 }
 
 /* ==========================================================================
-   SHA-256 Local Verifier & Checksum Table
-   ========================================================================== */
-
-.verifier-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 18px;
-  margin-bottom: 18px;
-  box-shadow: var(--inset-highlight), var(--shadow-card);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.dropzone {
-  border: 1.5px dashed var(--border-strong);
-  background: var(--bg);
-  border-radius: var(--radius-md);
-  padding: 16px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
-}
-.dropzone:hover,
-.dropzone.dragover {
-  border-color: var(--primary);
-  background: var(--primary-soft);
-}
-.dropzone-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--primary-soft);
-  color: var(--primary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.dropzone-copy {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.dropzone-copy strong { font-size: 13.5px; color: var(--fg); }
-.dropzone-copy span { font-size: 12px; color: var(--muted); }
-.dropzone-copy code {
-  background: var(--secondary);
-  padding: 0 5px;
-  border-radius: 4px;
-}
-
-.paste-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.paste-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--fg-secondary);
-  white-space: nowrap;
-}
-.paste-row .field-input {
-  flex: 1;
-  min-width: min(260px, 100%);
-  font-size: 12.5px;
-}
-
-.verify-msg {
-  display: none;
-  font-size: 12.5px;
-  padding: 10px 13px;
-  border-radius: 8px;
-  line-height: 1.55;
-}
-.verify-msg code {
-  background: rgba(0, 0, 0, 0.16);
-  padding: 1px 5px;
-  border-radius: 4px;
-  word-break: break-all;
-}
-html[data-theme="light"] .verify-msg code {
-  background: rgba(0, 0, 0, 0.06);
-}
-.verify-msg.ok {
-  display: block;
-  background: var(--success-soft);
-  border: 1px solid var(--success-border);
-  color: var(--success);
-}
-.verify-msg.bad {
-  display: block;
-  background: var(--danger-soft);
-  border: 1px solid var(--danger-border);
-  color: var(--danger);
-}
-.verify-msg.info {
-  display: block;
-  background: var(--secondary);
-  border: 1px solid var(--border-strong);
-  color: var(--fg-secondary);
-}
-
-.cmd-details {
-  font-size: 12.5px;
-  color: var(--muted);
-}
-.cmd-details summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--fg-secondary);
-}
-.cmd-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 10px;
-}
-.cmd-item {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 9px 11px;
-  font-size: 11.5px;
-  color: var(--fg-secondary);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-.cmd-item span { overflow-wrap: anywhere; min-width: 0; }
-
-.cs-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-
-.table-shell {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow-x: auto;
-  box-shadow: var(--inset-highlight), var(--shadow-card);
-}
-
-.cs-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-.cs-table th {
-  text-align: left;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--muted);
-  background: var(--bg);
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-.cs-table td {
-  padding: 13px 14px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: middle;
-}
-.cs-table tr:last-child td { border-bottom: none; }
-.cs-table tr.matched { background: var(--success-soft); }
-
-.sha-pill {
-  font-size: 11px;
-  color: var(--fg-secondary);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  padding: 5px 9px;
-  border-radius: 6px;
-  display: inline-block;
-  white-space: nowrap;
-  user-select: all;
-}
-
-/* ==========================================================================
    Split Changelog Reader
    ========================================================================== */
 
@@ -1995,12 +1788,12 @@ html[data-theme="light"] .verify-msg code {
 }
 
 /* ==========================================================================
-   Footer, Lightbox & Toast
+   Footer & Lightbox
    ========================================================================== */
 
 .footer {
   border-top: 1px solid var(--border);
-  background: var(--bg-alt);
+  background: var(--shell);
   padding: 36px 0 44px;
   font-size: 13px;
   color: var(--muted);
@@ -2048,25 +1841,6 @@ html[data-theme="light"] .verify-msg code {
   overflow: auto;
 }
 
-.toast {
-  position: fixed;
-  bottom: 22px;
-  right: 22px;
-  z-index: 120;
-  background: var(--card-elevated);
-  color: var(--fg);
-  border: 1px solid var(--border-strong);
-  padding: 10px 16px;
-  border-radius: 10px;
-  font-size: 13px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
-  opacity: 0;
-  transform: translateY(12px);
-  pointer-events: none;
-  transition: opacity 0.16s ease, transform 0.16s ease;
-}
-.toast.show { opacity: 1; transform: translateY(0); }
-
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
@@ -2080,7 +1854,6 @@ html[data-theme="light"] .verify-msg code {
   .cl-layout { grid-template-columns: 1fr; }
   .cl-rail { flex-direction: row; overflow-x: auto; }
   .cl-nav-btn { min-width: 158px; width: auto; }
-  .cmd-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {
@@ -2096,7 +1869,6 @@ html[data-theme="light"] .verify-msg code {
   .workflow-grid { grid-template-columns: 1fr; }
   .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dl-specs { grid-template-columns: 1fr; }
-  .dropzone { flex-direction: column; align-items: flex-start; }
   .cl-pane { padding: 18px; }
 }
 
