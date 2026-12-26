@@ -16,23 +16,8 @@ class SpellFocusObjectRepository
   @override
   String get dbcLocaleTableName => _table;
 
-  Future<int> copySpellFocusObject(int key) async {
-    final source = await getSpellFocusObject(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = SpellFocusObjectEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    return storeSpellFocusObject(copied);
-  }
-
   Future<int> countSpellFocusObjects({SpellFocusObjectFilter? filter}) =>
       _applyFilter(laconic.table(_table), filter).count();
-
-  Future<SpellFocusObjectEntity> createSpellFocusObject() async =>
-      SpellFocusObjectEntity(id: await nextMaxPlusOne(_table, 'ID'));
 
   Future<List<BriefSpellFocusObjectEntity>> getBriefSpellFocusObjects({
     int page = 1,
@@ -44,13 +29,6 @@ class SpellFocusObjectRepository
     ).orderBy('ID').limit(kPageSize).offset((page - 1) * kPageSize).get();
     return rows
         .map((row) => BriefSpellFocusObjectEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
-  Future<List<SpellFocusObjectEntity>> getSpellFocusObjects() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => SpellFocusObjectEntity.fromJson(row.toMap()))
         .toList();
   }
 

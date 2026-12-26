@@ -10,20 +10,8 @@ part 'zone_intro_music_repository.g.dart';
 @FoxyFilter.text('name')
 class ZoneIntroMusicRepository
     with RepositoryMixin, _ZoneIntroMusicRepositoryMixin {
-  Future<int> copyZoneIntroMusic(int key) async {
-    final source = await getZoneIntroMusic(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    return storeZoneIntroMusic(copied);
-  }
-
   Future<int> countZoneIntroMusics({ZoneIntroMusicFilter? filter}) =>
       _applyFilter(laconic.table(_table), filter).count();
-
-  Future<ZoneIntroMusicEntity> createZoneIntroMusic() async =>
-      ZoneIntroMusicEntity(id: await nextMaxPlusOne(_table, 'ID'));
 
   Future<List<BriefZoneIntroMusicEntity>> getBriefZoneIntroMusics({
     int page = 1,
@@ -35,13 +23,6 @@ class ZoneIntroMusicRepository
     ).orderBy('ID').limit(kPageSize).offset((page - 1) * kPageSize).get();
     return rows
         .map((row) => BriefZoneIntroMusicEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
-  Future<List<ZoneIntroMusicEntity>> getZoneIntroMusics() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => ZoneIntroMusicEntity.fromJson(row.toMap()))
         .toList();
   }
 

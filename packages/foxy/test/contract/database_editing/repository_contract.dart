@@ -62,6 +62,23 @@ void testRepositoryWrites<R, K, E>({
     },
   );
 
+  test(
+    'DELETE issues a single keyed statement without a related-record lookup',
+    () async {
+      final queries = <LaconicQuery>[];
+      final repository = createRepository(
+        Laconic(RecordingDriver(), listen: queries.add),
+      );
+      await destroy(repository, originalKey);
+
+      final query = queries.single;
+      final sql = query.sql.toLowerCase();
+      expect(sql, startsWith('delete '));
+      expect(sql, contains(' where '));
+      expect(query.bindings, isNotEmpty);
+    },
+  );
+
   testMissingWrites(
     createRepository: createRepository,
     update: (repository) => update(repository, originalKey, missingCandidate),

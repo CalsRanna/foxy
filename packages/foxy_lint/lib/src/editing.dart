@@ -36,15 +36,3 @@ Expression? memberTarget(SimpleIdentifier name) {
   }
   return null;
 }
-
-bool rejectsWrite(Statement? branch) {
-  if (branch is Block) return rejectsWrite(branch.statements.lastOrNull);
-  if (branch is ReturnStatement) {
-    // Returning from a before-hook still allows the generated write.
-    final method = branch.thisOrAncestorOfType<MethodDeclaration>();
-    if (method?.name.lexeme.startsWith('_before') == true) return false;
-    final value = branch.expression;
-    return value == null || value is BooleanLiteral && !value.value;
-  }
-  return branch is ExpressionStatement && branch.expression is ThrowExpression;
-}

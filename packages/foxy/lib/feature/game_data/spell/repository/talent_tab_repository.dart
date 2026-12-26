@@ -13,21 +13,8 @@ class TalentTabRepository
   @override
   String get dbcLocaleTableName => _table;
 
-  Future<int> copyTalentTab(int key) async {
-    final source = await getTalentTab(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await _getNextId());
-    return storeTalentTab(copied);
-  }
-
   Future<int> countTalentTabs({TalentTabFilter? filter}) {
     return _applyFilter(laconic.table(_table), filter).count();
-  }
-
-  Future<TalentTabEntity> createTalentTab() async {
-    return TalentTabEntity(id: await _getNextId());
   }
 
   Future<List<BriefTalentTabEntity>> getBriefTalentTabs({
@@ -55,11 +42,6 @@ class TalentTabRepository
     return rows
         .map((row) => BriefTalentTabEntity.fromJson(row.toMap()))
         .toList();
-  }
-
-  Future<List<TalentTabEntity>> getTalentTabs() async {
-    final rows = await laconic.table(_table).get();
-    return rows.map((row) => TalentTabEntity.fromJson(row.toMap())).toList();
   }
 
   QueryBuilder _applyFilter(QueryBuilder builder, TalentTabFilter? filter) {
@@ -96,13 +78,5 @@ class TalentTabRepository
       );
     }
     return builder;
-  }
-
-  Future<int> _getNextId() async {
-    final id = await nextMaxPlusOne(_table, 'ID');
-    if (id > 0x7fffffff) {
-      throw IdExhaustedException('TalentTab ID exceeds DBC int32 range');
-    }
-    return id;
   }
 }

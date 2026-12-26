@@ -12,25 +12,12 @@ class PointOfInterestRepository
     with RepositoryMixin, _PointOfInterestRepositoryMixin {
   static const _localeTable = 'points_of_interest_locale';
 
-  Future<int> copyPointOfInterest(int key) async {
-    final source = await getPointOfInterest(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    return storePointOfInterest(copied);
-  }
-
   Future<int> countPointsOfInterest({PointOfInterestFilter? filter}) {
     var builder = laconic.table('$_table as poi');
     if (localeEnabled && filter != null && filter.name.isNotEmpty) {
       builder = _joinLocale(builder);
     }
     return _applyFilter(builder, filter).count();
-  }
-
-  Future<PointOfInterestEntity> createPointOfInterest() async {
-    return PointOfInterestEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
   Future<List<BriefPointOfInterestEntity>> getBriefPointsOfInterest({
@@ -51,13 +38,6 @@ class PointOfInterestRepository
         .get();
     return results
         .map((row) => BriefPointOfInterestEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
-  Future<List<PointOfInterestEntity>> getPointsOfInterest() async {
-    final results = await laconic.table(_table).get();
-    return results
-        .map((row) => PointOfInterestEntity.fromJson(row.toMap()))
         .toList();
   }
 

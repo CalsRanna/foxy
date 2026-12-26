@@ -34,13 +34,6 @@ class SkillLineCategoryRepository
         .toList();
   }
 
-  Future<List<SkillLineCategoryEntity>> getSkillLineCategories() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => SkillLineCategoryEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
   QueryBuilder _applyFilter(
     QueryBuilder builder,
     SkillLineCategoryFilter? filter,

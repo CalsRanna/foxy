@@ -9,23 +9,8 @@ part 'liquid_type_repository.g.dart';
 @FoxyFilter.integer('id')
 @FoxyFilter.text('name')
 class LiquidTypeRepository with RepositoryMixin, _LiquidTypeRepositoryMixin {
-  Future<int> copyLiquidType(int key) async {
-    final source = await getLiquidType(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = LiquidTypeEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    return storeLiquidType(copied);
-  }
-
   Future<int> countLiquidTypes({LiquidTypeFilter? filter}) =>
       _applyFilter(laconic.table(_table), filter).count();
-
-  Future<LiquidTypeEntity> createLiquidType() async =>
-      LiquidTypeEntity(id: await nextMaxPlusOne(_table, 'ID'));
 
   Future<List<BriefLiquidTypeEntity>> getBriefLiquidTypes({
     int page = 1,
@@ -44,11 +29,6 @@ class LiquidTypeRepository with RepositoryMixin, _LiquidTypeRepositoryMixin {
     return rows
         .map((row) => BriefLiquidTypeEntity.fromJson(row.toMap()))
         .toList();
-  }
-
-  Future<List<LiquidTypeEntity>> getLiquidTypes() async {
-    final rows = await laconic.table(_table).get();
-    return rows.map((row) => LiquidTypeEntity.fromJson(row.toMap())).toList();
   }
 
   QueryBuilder _applyFilter(QueryBuilder builder, LiquidTypeFilter? filter) {

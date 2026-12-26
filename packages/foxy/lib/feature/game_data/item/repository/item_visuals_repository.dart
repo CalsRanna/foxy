@@ -8,30 +8,10 @@ part 'item_visuals_repository.g.dart';
 @FoxyRepository()
 @FoxyFilter.integer('id')
 class ItemVisualsRepository with RepositoryMixin, _ItemVisualsRepositoryMixin {
-  Future<int> copyItemVisual(int key) async {
-    final source = await getItemVisuals(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    return storeItemVisuals(copied);
-  }
-
   Future<int> countItemVisuals({ItemVisualsFilter? filter}) async {
     var builder = laconic.table(_table);
     builder = _applyFilter(builder, filter);
     return builder.count();
-  }
-
-  Future<ItemVisualsEntity> createItemVisual() async {
-    return ItemVisualsEntity(id: await nextMaxPlusOne(_table, 'ID'));
-  }
-
-  Future<List<ItemVisualsEntity>> getAllItemVisuals() async {
-    final results = await laconic.table(_table).get();
-    return results
-        .map((row) => ItemVisualsEntity.fromJson(row.toMap()))
-        .toList();
   }
 
   Future<List<BriefItemVisualsEntity>> getBriefItemVisuals({

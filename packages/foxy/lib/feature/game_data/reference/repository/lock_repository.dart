@@ -8,23 +8,10 @@ part 'lock_repository.g.dart';
 @FoxyRepository()
 @FoxyFilter.integer('id')
 class LockRepository with RepositoryMixin, _LockRepositoryMixin {
-  Future<int> copyLock(int key) async {
-    final source = await getLock(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    return storeLock(copied);
-  }
-
   Future<int> countLocks({LockFilter? filter}) async {
     var builder = laconic.table(_table);
     builder = _applyFilter(builder, filter);
     return builder.count();
-  }
-
-  Future<LockEntity> createLock() async {
-    return LockEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
   Future<List<BriefLockEntity>> getBriefLocks({
@@ -39,11 +26,6 @@ class LockRepository with RepositoryMixin, _LockRepositoryMixin {
     builder = builder.limit(kPageSize).offset(offset);
     var results = await builder.get();
     return results.map((e) => BriefLockEntity.fromJson(e.toMap())).toList();
-  }
-
-  Future<List<LockEntity>> getLocks() async {
-    var results = await laconic.table(_table).get();
-    return results.map((e) => LockEntity.fromJson(e.toMap())).toList();
   }
 
   QueryBuilder _applyFilter(QueryBuilder builder, LockFilter? filter) {

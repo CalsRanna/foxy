@@ -2,31 +2,6 @@
 
 part of 'item_visual_effect_repository.dart';
 
-final class ItemVisualEffectFilter {
-  final int id;
-  final String model;
-
-  const ItemVisualEffectFilter({this.id = 0, this.model = ''});
-
-  factory ItemVisualEffectFilter.fromJson(Map<String, dynamic> json) {
-    return ItemVisualEffectFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      model: json['model']?.toString() ?? '',
-    );
-  }
-
-  ItemVisualEffectFilter copyWith({int? id, String? model}) {
-    return ItemVisualEffectFilter(
-      id: id ?? this.id,
-      model: model ?? this.model,
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {'id': id, 'model': model};
-  }
-}
-
 mixin _ItemVisualEffectRepositoryMixin on RepositoryMixin {
   String get _table => 'foxy.dbc_item_visual_effects';
 

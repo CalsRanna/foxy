@@ -16,21 +16,8 @@ class CurrencyCategoryRepository
   @override
   String get dbcLocaleTableName => _table;
 
-  Future<int> copyCurrencyCategory(int key) async {
-    final source = await getCurrencyCategory(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await _getNextId());
-    return storeCurrencyCategory(copied);
-  }
-
   Future<int> countCurrencyCategories({CurrencyCategoryFilter? filter}) {
     return _applyFilter(laconic.table(_table), filter).count();
-  }
-
-  Future<CurrencyCategoryEntity> createCurrencyCategory() async {
-    return CurrencyCategoryEntity(id: await _getNextId());
   }
 
   Future<List<BriefCurrencyCategoryEntity>> getBriefCurrencyCategories({
@@ -53,13 +40,6 @@ class CurrencyCategoryRepository
         .toList();
   }
 
-  Future<List<CurrencyCategoryEntity>> getCurrencyCategories() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => CurrencyCategoryEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
   QueryBuilder _applyFilter(
     QueryBuilder builder,
     CurrencyCategoryFilter? filter,
@@ -76,13 +56,5 @@ class CurrencyCategoryRepository
       );
     }
     return builder;
-  }
-
-  Future<int> _getNextId() async {
-    final id = await nextMaxPlusOne(_table, 'ID');
-    if (id > 0x7fffffff) {
-      throw IdExhaustedException('CurrencyCategory ID exceeds DBC int32 range');
-    }
-    return id;
   }
 }

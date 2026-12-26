@@ -14,18 +14,6 @@ class MapInfoRepository
   @override
   String get dbcLocaleTableName => _table;
 
-  Future<int> copyMapInfo(int key) async {
-    final source = await getMapInfo(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = MapInfoEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    return storeMapInfo(copied);
-  }
-
   Future<int> countMapInfos({
     MapInfoFilter? filter,
     bool nonInstanceableOnly = false,
@@ -36,10 +24,6 @@ class MapInfoRepository
       builder = builder.whereNotIn('InstanceType', [1, 2, 3, 4]);
     }
     return builder.count();
-  }
-
-  Future<MapInfoEntity> createMapInfo() async {
-    return MapInfoEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
   Future<List<BriefMapInfoEntity>> getBriefMapInfos({

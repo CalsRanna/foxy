@@ -10,24 +10,9 @@ part 'game_object_display_info_repository.g.dart';
 @FoxyFilter.text('modelName')
 class GameObjectDisplayInfoRepository
     with RepositoryMixin, _GameObjectDisplayInfoRepositoryMixin {
-  Future<int> copyGameObjectDisplayInfo(int key) async {
-    final source = await getGameObjectDisplayInfo(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = GameObjectDisplayInfoEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    return storeGameObjectDisplayInfo(copied);
-  }
-
   Future<int> countGameObjectDisplayInfos({
     GameObjectDisplayInfoFilter? filter,
   }) => _applyFilter(laconic.table(_table), filter).count();
-
-  Future<GameObjectDisplayInfoEntity> createGameObjectDisplayInfo() async =>
-      GameObjectDisplayInfoEntity(id: await nextMaxPlusOne(_table, 'ID'));
 
   Future<List<BriefGameObjectDisplayInfoEntity>>
   getBriefGameObjectDisplayInfos({
@@ -45,13 +30,6 @@ class GameObjectDisplayInfoRepository
         .get();
     return rows
         .map((row) => BriefGameObjectDisplayInfoEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
-  Future<List<GameObjectDisplayInfoEntity>> getGameObjectDisplayInfos() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => GameObjectDisplayInfoEntity.fromJson(row.toMap()))
         .toList();
   }
 

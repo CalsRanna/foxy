@@ -16,18 +16,6 @@ class EmoteTextDataRepository
   @override
   String get dbcLocaleTableName => _table;
 
-  Future<int> copyEmoteTextData(int key) async {
-    final source = await getEmoteTextData(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = EmoteTextDataEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    return storeEmoteTextData(copied);
-  }
-
   Future<int> countEmoteTextDatas({EmoteTextDataFilter? filter}) {
     return _applyFilter(laconic.table(_table), filter).count();
   }
@@ -49,13 +37,6 @@ class EmoteTextDataRepository
         .get();
     return rows
         .map((row) => BriefEmoteTextDataEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
-  Future<List<EmoteTextDataEntity>> getEmoteTextDatas() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => EmoteTextDataEntity.fromJson(row.toMap()))
         .toList();
   }
 

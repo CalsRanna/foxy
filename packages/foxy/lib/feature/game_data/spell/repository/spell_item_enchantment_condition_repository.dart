@@ -9,28 +9,12 @@ part 'spell_item_enchantment_condition_repository.g.dart';
 @FoxyFilter.integer('id')
 class SpellItemEnchantmentConditionRepository
     with RepositoryMixin, _SpellItemEnchantmentConditionRepositoryMixin {
-  Future<int> copySpellItemEnchantmentCondition(int key) async {
-    final source = await getSpellItemEnchantmentCondition(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    return storeSpellItemEnchantmentCondition(copied);
-  }
-
   Future<int> countSpellItemEnchantmentConditions({
     SpellItemEnchantmentConditionFilter? filter,
   }) async {
     var builder = laconic.table(_table);
     builder = _applyFilter(builder, filter);
     return builder.count();
-  }
-
-  Future<SpellItemEnchantmentConditionEntity>
-  createSpellItemEnchantmentCondition() async {
-    return SpellItemEnchantmentConditionEntity(
-      id: await nextMaxPlusOne(_table, 'ID'),
-    );
   }
 
   Future<List<BriefSpellItemEnchantmentConditionEntity>>
@@ -50,14 +34,6 @@ class SpellItemEnchantmentConditionRepository
           (row) =>
               BriefSpellItemEnchantmentConditionEntity.fromJson(row.toMap()),
         )
-        .toList();
-  }
-
-  Future<List<SpellItemEnchantmentConditionEntity>>
-  getSpellItemEnchantmentConditions() async {
-    final results = await laconic.table(_table).get();
-    return results
-        .map((row) => SpellItemEnchantmentConditionEntity.fromJson(row.toMap()))
         .toList();
   }
 

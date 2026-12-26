@@ -9,24 +9,9 @@ part 'destructible_model_data_repository.g.dart';
 @FoxyFilter.integer('id')
 class DestructibleModelDataRepository
     with RepositoryMixin, _DestructibleModelDataRepositoryMixin {
-  Future<int> copyDestructibleModelData(int key) async {
-    final source = await getDestructibleModelData(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = DestructibleModelDataEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    return storeDestructibleModelData(copied);
-  }
-
   Future<int> countDestructibleModelDatas({
     DestructibleModelDataFilter? filter,
   }) => _applyFilter(laconic.table(_table), filter).count();
-
-  Future<DestructibleModelDataEntity> createDestructibleModelData() async =>
-      DestructibleModelDataEntity(id: await nextMaxPlusOne(_table, 'ID'));
 
   Future<List<BriefDestructibleModelDataEntity>>
   getBriefDestructibleModelDatas({
@@ -44,13 +29,6 @@ class DestructibleModelDataRepository
     ).orderBy('ID').limit(kPageSize).offset((page - 1) * kPageSize).get();
     return rows
         .map((row) => BriefDestructibleModelDataEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
-  Future<List<DestructibleModelDataEntity>> getDestructibleModelDatas() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => DestructibleModelDataEntity.fromJson(row.toMap()))
         .toList();
   }
 

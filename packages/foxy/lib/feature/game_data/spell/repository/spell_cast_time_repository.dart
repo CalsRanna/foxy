@@ -27,13 +27,6 @@ class SpellCastTimeRepository
         .toList();
   }
 
-  Future<List<SpellCastTimeEntity>> getSpellCastTimes() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => SpellCastTimeEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
   QueryBuilder _applyFilter(QueryBuilder builder, SpellCastTimeFilter? filter) {
     if (filter == null || filter.id == 0) return builder;
     return builder.where('ID', filter.id);

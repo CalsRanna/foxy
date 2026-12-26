@@ -9,25 +9,12 @@ part 'creature_movement_info_repository.g.dart';
 @FoxyFilter.integer('id')
 class CreatureMovementInfoRepository
     with RepositoryMixin, _CreatureMovementInfoRepositoryMixin {
-  Future<int> copyCreatureMovementInfo(int key) async {
-    final source = await getCreatureMovementInfo(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    return storeCreatureMovementInfo(copied);
-  }
-
   Future<int> countCreatureMovementInfos({
     CreatureMovementInfoFilter? filter,
   }) async {
     var builder = laconic.table(_table);
     builder = _applyFilter(builder, filter);
     return builder.count();
-  }
-
-  Future<CreatureMovementInfoEntity> createCreatureMovementInfo() async {
-    return CreatureMovementInfoEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
   Future<List<BriefCreatureMovementInfoEntity>> getBriefCreatureMovementInfos({
@@ -42,13 +29,6 @@ class CreatureMovementInfoRepository
     final results = await builder.get();
     return results
         .map((row) => BriefCreatureMovementInfoEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
-  Future<List<CreatureMovementInfoEntity>> getCreatureMovementInfos() async {
-    final results = await laconic.table(_table).get();
-    return results
-        .map((row) => CreatureMovementInfoEntity.fromJson(row.toMap()))
         .toList();
   }
 

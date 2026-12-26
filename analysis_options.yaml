@@ -36,8 +36,6 @@ plugins:
       avoid_top_level_declarations: true
       class_file_name_match: true
       detail_form_layout: true
-      detail_form_standard_copy: true
-      detail_page_standard_record_key: true
       detail_page_use_standard_layout: true
       dialog_filter_bar_use_filter_input: true
       english_comments: true
@@ -50,7 +48,6 @@ plugins:
       layer_dependency_boundary: true
       list_page_use_standard_layout: true
       locale_picker_use_central_delegates: true
-      max_form_item_label_width: true
       min_table_column_width: true
       no_bare_shad_badge: true
       no_bare_shad_dialog: true
@@ -65,17 +62,14 @@ plugins:
       no_linked_detail_delete_action: true
       no_package_src_import: true
       no_page_brightness_branch: true
-      no_primary_key_change_guard: true
       no_readonly_in_view: true
       no_redundant_dialog_width_constraint: true
-      no_repository_delete_guard: true
       no_sized_box_spacing: true
       no_unapproved_tooltip: true
       picker_field_requires_meaning: true
       primary_key_must_be_editable: true
       repository_no_save: true
       repository_no_transaction: true
-      router_menu_in_feature_catalog: true
       router_menu_unique_icons: true
       shad_button_no_style_override: true
       shad_button_use_enabled: true

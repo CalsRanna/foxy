@@ -8,7 +8,7 @@ import 'package:foxy_lint/src/file_scopes.dart';
 
 const _expectedFirstTab = '\u57fa\u672c\u4fe1\u606f';
 
-/// Enforces the detail page layout, first tab label and unwrapped tab views.
+/// Checks detail page layout, record key labels and tab presentation.
 class DetailPageUseStandardLayout extends AnalysisRule {
   static const LintCode code = LintCode(
     'detail_page_use_standard_layout',
@@ -61,11 +61,21 @@ class _Collector extends RecursiveAstVisitor<void> {
   }
 
   @override
+  void visitInterpolationString(InterpolationString node) {
+    _checkRecordKey(node, node.value);
+  }
+
+  @override
   void visitNamedArgument(NamedArgument node) {
     if (node.name.lexeme == 'tabs') {
       _inspectTabsList(node.argumentExpression);
     }
     super.visitNamedArgument(node);
+  }
+
+  @override
+  void visitSimpleStringLiteral(SimpleStringLiteral node) {
+    _checkRecordKey(node, node.value);
   }
 
   @override
@@ -75,6 +85,17 @@ class _Collector extends RecursiveAstVisitor<void> {
       if (init != null) _inspectTabsList(init);
     }
     super.visitVariableDeclaration(node);
+  }
+
+  void _checkRecordKey(AstNode node, String value) {
+    if (value.contains('\u00b7') &&
+        node.thisOrAncestorOfType<NamedArgument>()?.name.lexeme ==
+            'recordKey') {
+      rule.reportAtNode(
+        node,
+        arguments: ['use ":" between record key components'],
+      );
+    }
   }
 
   void _inspectTabsList(Expression expr) {

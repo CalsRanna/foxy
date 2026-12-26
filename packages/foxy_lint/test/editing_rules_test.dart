@@ -2,17 +2,13 @@
 
 import 'package:analyzer_testing/analysis_rule/analysis_rule.dart';
 import 'package:foxy_lint/src/rules/no_linked_detail_delete_action.dart';
-import 'package:foxy_lint/src/rules/no_primary_key_change_guard.dart';
-import 'package:foxy_lint/src/rules/no_repository_delete_guard.dart';
 import 'package:foxy_lint/src/rules/primary_key_must_be_editable.dart';
 import 'package:test_reflective_loader/test_reflective_loader.dart';
 
 void main() {
   defineReflectiveSuite(() {
     defineReflectiveTests(PrimaryKeyMustBeEditableTest);
-    defineReflectiveTests(NoPrimaryKeyChangeGuardTest);
     defineReflectiveTests(NoLinkedDetailDeleteActionTest);
-    defineReflectiveTests(NoRepositoryDeleteGuardTest);
   });
 }
 
@@ -118,135 +114,6 @@ class SpawnListViewModel {
 void edit(AddonLinkedDetailViewModel addon, SpawnListViewModel list) {
   addon.persist();
   list.destroy(80);
-}
-''');
-  }
-}
-
-@reflectiveTest
-class NoPrimaryKeyChangeGuardTest extends AnalysisRuleTest {
-  @override
-  String get testFileName => 'spawn_repository.dart';
-
-  @override
-  void setUp() {
-    rule = NoPrimaryKeyChangeGuard();
-    super.setUp();
-  }
-
-  void test_compositeKeyAndComponentGuards() async {
-    const source =
-        '''
-$_entity
-class SpawnKey {
-  int guid = 1;
-}
-class PairEntity {
-  @FoxyFullField('guid', key: true)
-  int guid = 1;
-  @FoxyFullField('id', key: true)
-  int id = 2;
-  SpawnKey get key => SpawnKey();
-}
-class PairRepository {
-  void _beforeUpdate(SpawnKey old, PairEntity pair) {
-    if (old != pair.key) throw ArgumentError();
-    if (old.guid != pair.guid) throw ArgumentError();
-  }
-}
-''';
-    await assertDiagnostics(source, [
-      for (final check in ['old != pair.key', 'old.guid != pair.guid'])
-        lint(source.indexOf(check), check.length),
-    ]);
-  }
-
-  void test_keyValidationAndChangeHandling() async {
-    await assertNoDiagnostics('''
-$_entity
-class SpawnRepository {
-  void _beforeUpdate(int originalKey, SpawnEntity spawn) {
-    if (spawn.guid == 0) throw ArgumentError();
-    if (spawn.templateId != originalKey) throw ArgumentError();
-    if (spawn.guid != originalKey) checkAvailable(spawn.guid);
-    if (spawn.guid != originalKey) return;
-  }
-  void checkAvailable(int id) {}
-}
-''');
-  }
-
-  void test_rejectingChangedPrimaryKey() async {
-    const source =
-        '''
-$_entity
-class SpawnRepository {
-  void _beforeUpdate(int originalKey, SpawnEntity spawn) {
-    if (spawn.guid != originalKey) {
-      throw ArgumentError();
-    }
-  }
-  void updateSpawn(int old, SpawnEntity spawn) {
-    if (old != spawn.guid) return;
-  }
-}
-''';
-    await assertDiagnostics(source, [
-      for (final check in ['spawn.guid != originalKey', 'old != spawn.guid'])
-        lint(source.indexOf(check), check.length),
-    ]);
-  }
-}
-
-@reflectiveTest
-class NoRepositoryDeleteGuardTest extends AnalysisRuleTest {
-  @override
-  String get testFileName => 'spawn_repository.dart';
-
-  @override
-  void setUp() {
-    rule = NoRepositoryDeleteGuard();
-    super.setUp();
-  }
-
-  void test_linkedRecordBlocksDestroy() async {
-    const source = '''
-class SpawnRepository {
-  Future<int> countAddons(int key) async => 1;
-  Future<void> _beforeDestroy(int key) async {
-    final count = await countAddons(key);
-    if (count > 0) throw ArgumentError();
-  }
-  Future<void> destroySpawn(int key) async {
-    if (await countAddons(key) != 0) return;
-  }
-}
-''';
-    await assertDiagnostics(source, [
-      for (final check in ['count > 0', 'await countAddons(key) != 0'])
-        lint(source.indexOf(check), check.length),
-    ]);
-  }
-
-  void test_normalDeletionAndValidation() async {
-    await assertNoDiagnostics('''
-class SpawnRepository {
-  Future<int> deleteRow(int key) async => 1;
-  Future<int?> getSpawn(int key) async => key;
-  Future<void> _beforeDestroy(int key) async {
-    if (key <= 0) throw ArgumentError();
-    if (await getSpawn(key) == null) throw ArgumentError();
-    if (await countAddons(key) == 0) return;
-  }
-  Future<void> destroySpawn(int key) async {
-    await _beforeDestroy(key);
-    final affected = await deleteRow(key);
-    if (affected == 0) throw ArgumentError();
-  }
-  Future<void> _beforeStore(int key) async {
-    if (await countAddons(key) > 0) throw ArgumentError();
-  }
-  Future<int> countAddons(int key) async => 1;
 }
 ''');
   }

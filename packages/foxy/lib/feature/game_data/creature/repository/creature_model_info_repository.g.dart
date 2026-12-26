@@ -2,24 +2,6 @@
 
 part of 'creature_model_info_repository.dart';
 
-final class CreatureModelInfoFilter {
-  final int id;
-
-  const CreatureModelInfoFilter({this.id = 0});
-
-  factory CreatureModelInfoFilter.fromJson(Map<String, dynamic> json) {
-    return CreatureModelInfoFilter(id: (json['id'] as num?)?.toInt() ?? 0);
-  }
-
-  CreatureModelInfoFilter copyWith({int? id}) {
-    return CreatureModelInfoFilter(id: id ?? this.id);
-  }
-
-  Map<String, dynamic> toJson() {
-    return {'id': id};
-  }
-}
-
 mixin _CreatureModelInfoRepositoryMixin on RepositoryMixin {
   String get _table => 'creature_model_info';
 

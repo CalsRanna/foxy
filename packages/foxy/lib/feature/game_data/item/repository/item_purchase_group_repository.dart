@@ -16,21 +16,8 @@ class ItemPurchaseGroupRepository
   @override
   String get dbcLocaleTableName => _table;
 
-  Future<int> copyItemPurchaseGroup(int key) async {
-    final source = await getItemPurchaseGroup(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final candidate = source.copyWith(id: await _getNextId());
-    return storeItemPurchaseGroup(candidate);
-  }
-
   Future<int> countItemPurchaseGroups({ItemPurchaseGroupFilter? filter}) {
     return _applyFilter(laconic.table(_table), filter).count();
-  }
-
-  Future<ItemPurchaseGroupEntity> createItemPurchaseGroup() async {
-    return ItemPurchaseGroupEntity(id: await _getNextId());
   }
 
   Future<List<BriefItemPurchaseGroupEntity>> getBriefItemPurchaseGroups({
@@ -46,13 +33,6 @@ class ItemPurchaseGroupRepository
         .get();
     return rows
         .map((row) => BriefItemPurchaseGroupEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
-  Future<List<ItemPurchaseGroupEntity>> getItemPurchaseGroups() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => ItemPurchaseGroupEntity.fromJson(row.toMap()))
         .toList();
   }
 
@@ -72,15 +52,5 @@ class ItemPurchaseGroupRepository
       );
     }
     return builder;
-  }
-
-  Future<int> _getNextId() async {
-    final id = await nextMaxPlusOne(_table, 'ID');
-    if (id > 2147483647) {
-      throw IdExhaustedException(
-        'item purchase group ID exceeds signed int32 range',
-      );
-    }
-    return id;
   }
 }

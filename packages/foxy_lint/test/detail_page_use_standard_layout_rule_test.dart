@@ -22,6 +22,20 @@ class DetailPageUseStandardLayoutRuleTest extends AnalysisRuleTest {
     super.setUp();
   }
 
+  void test_middleDotRecordKey_reports() async {
+    const source = '''
+class Text { const Text(String data); }
+class FoxyDetailPageLayout {
+  FoxyDetailPageLayout({required List<Object> tabs, required String recordKey});
+}
+Object build(int a, int b) => FoxyDetailPageLayout(
+  tabs: [Text('\u57fa\u672c\u4fe1\u606f')],
+  recordKey: '#\$a \u00b7 \$b',
+);
+''';
+    await assertDiagnostics(source, [lint(source.indexOf(' \u00b7 '), 3)]);
+  }
+
   void test_scrollWrapperAndMissingLayout_reportSeparately() async {
     const code = r'''
 class SampleDetailPage {
@@ -70,13 +84,14 @@ class Text {
   const Text(String data);
 }
 class FoxyDetailPageLayout {
-  const FoxyDetailPageLayout({required List<Object> tabs, Object? child});
+  const FoxyDetailPageLayout({required List<Object> tabs, Object? child, String? recordKey});
 }
 class FoxyTab {
   const FoxyTab();
 }
 class SampleDetailPage {
   Object build() => const FoxyDetailPageLayout(
+    recordKey: '#1:2',
     tabs: [Text('\u57fa\u672c\u4fe1\u606f')],
     child: FoxyTab(),
   );

@@ -12,15 +12,6 @@ class CreatureDisplayInfoRepository
     with RepositoryMixin, _CreatureDisplayInfoRepositoryMixin {
   static const _modelDataTable = 'foxy.dbc_creature_model_data';
 
-  Future<int> copyCreatureDisplayInfo(int key) async {
-    final source = await getCreatureDisplayInfo(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    return storeCreatureDisplayInfo(copied);
-  }
-
   Future<int> countCreatureDisplayInfos({
     CreatureDisplayInfoFilter? filter,
   }) async {
@@ -36,10 +27,6 @@ class CreatureDisplayInfoRepository
     builder = _joinModelData(builder);
     builder = _applyFilter(builder, filter);
     return builder.count();
-  }
-
-  Future<CreatureDisplayInfoEntity> createCreatureDisplayInfo() async {
-    return CreatureDisplayInfoEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
   Future<List<BriefCreatureDisplayInfoEntity>> getBriefCreatureDisplayInfos({
@@ -63,13 +50,6 @@ class CreatureDisplayInfoRepository
     var results = await builder.get();
     return results
         .map((e) => BriefCreatureDisplayInfoEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<CreatureDisplayInfoEntity>> getCreatureDisplayInfos() async {
-    var results = await laconic.table(_table).get();
-    return results
-        .map((e) => CreatureDisplayInfoEntity.fromJson(e.toMap()))
         .toList();
   }
 

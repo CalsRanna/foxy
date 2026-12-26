@@ -11,17 +11,14 @@ import 'package:foxy_lint/src/ui_ast.dart';
 class DetailFormLayout extends AnalysisRule {
   static const LintCode code = LintCode(
     'detail_form_layout',
-    'Keep each detail form field in one of four equal Expanded cells.',
-    correctionMessage:
-        'Use a Row with four Expanded children. Fill unused '
-        'cells with const Expanded(child: SizedBox()).',
+    '{0}',
     severity: DiagnosticSeverity.WARNING,
   );
 
   DetailFormLayout()
     : super(
         name: 'detail_form_layout',
-        description: 'Keeps detail fields aligned on a four-column grid.',
+        description: 'Checks detail form section titles and four-column rows.',
       );
 
   @override
@@ -79,6 +76,10 @@ class _Definitions extends RecursiveAstVisitor<void> {
 }
 
 class _Visitor extends SimpleAstVisitor<void> {
+  static const _gridMessage =
+      'Use a Row with four equal Expanded cells. Fill unused '
+      'cells with const Expanded(child: SizedBox()).';
+
   final DetailFormLayout rule;
   final _checked = <AstNode>{};
   _Definitions? _definitions;
@@ -93,6 +94,19 @@ class _Visitor extends SimpleAstVisitor<void> {
       if (parent is InstanceCreationExpression &&
           parent.constructorName.type.name.lexeme == 'FoxyFormDialog') {
         return;
+      }
+    }
+    if (type == 'FoxyFormSection') {
+      final title = namedArgument(node, 'title');
+      final unit = node.root;
+      if (title is StringLiteral &&
+          title.stringValue == '\u57fa\u7840\u4fe1\u606f' &&
+          unit is CompilationUnit &&
+          containsWidget(unit, 'FoxyDetailFormScope')) {
+        rule.reportAtNode(
+          title,
+          arguments: ['Use "\u57fa\u672c\u4fe1\u606f" for the basic section.'],
+        );
       }
     }
     if (_definitions == null) {
@@ -117,7 +131,7 @@ class _Visitor extends SimpleAstVisitor<void> {
       if (type == 'Row') {
         _checkRow(node);
       } else if (type == 'FoxyFormItem') {
-        rule.reportAtNode(node.constructorName);
+        rule.reportAtNode(node.constructorName, arguments: [_gridMessage]);
       } else {
         _check(namedArgument(node, 'child'));
         _check(namedArgument(node, 'children'));
@@ -131,7 +145,7 @@ class _Visitor extends SimpleAstVisitor<void> {
       if (value != node) {
         _check(value);
       } else if (node.staticType?.getDisplayString() == 'FoxyFormItem') {
-        rule.reportAtNode(node);
+        rule.reportAtNode(node, arguments: [_gridMessage]);
       }
     }
   }
@@ -144,7 +158,7 @@ class _Visitor extends SimpleAstVisitor<void> {
       if (!cells.any(_isFormCell)) return;
       if (cells.length == 4 && cells.every(_isEqualCell)) return;
     }
-    rule.reportAtNode(row.constructorName);
+    rule.reportAtNode(row.constructorName, arguments: [_gridMessage]);
   }
 
   bool _isEqualCell(AstNode? node) {

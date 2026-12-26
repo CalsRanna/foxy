@@ -21,7 +21,7 @@ class Spacer {}
 class Button {}
 class SignalBuilder { SignalBuilder({required Object Function() builder}); }
 class FoxyFormItem {}
-class FoxyFormSection { FoxyFormSection({required List<Object> children}); }
+class FoxyFormSection { FoxyFormSection({String? title, required List<Object> children}); }
 class FoxyDetailFormScope { FoxyDetailFormScope({required Object child}); }
 class FoxyFormDialog { FoxyFormDialog({required Object child}); }
 ''';
@@ -108,6 +108,19 @@ final form = FoxyDetailFormScope(child: Column(children: [FoxyFormItem()]));
     ]);
   }
 
+  void test_legacySectionTitle_reports() async {
+    const source =
+        '''
+$_widgets
+final form = FoxyDetailFormScope(
+  child: FoxyFormSection(title: '\u57fa\u7840\u4fe1\u606f', children: []),
+);
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf("'\u57fa\u7840\u4fe1\u606f'"), 6),
+    ]);
+  }
+
   void test_localRows_reports() async {
     const source =
         '''
@@ -136,6 +149,15 @@ Object build() {
 
   void test_spreadCannotHideMissingCells_reports() async {
     await _expectInvalidRow('...[$_field, $_field]');
+  }
+
+  void test_standardSectionTitle_allowed() async {
+    await assertNoDiagnostics('''
+$_widgets
+final form = FoxyDetailFormScope(
+  child: FoxyFormSection(title: '\u57fa\u672c\u4fe1\u606f', children: []),
+);
+''');
   }
 
   void test_topLevelRowInBuilder_reports() async {

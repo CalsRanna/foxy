@@ -13,15 +13,6 @@ class CreatureSpellDataRepository
   static const _spellTable = 'foxy.dbc_spell';
   static const _spellIconTable = 'foxy.dbc_spell_icon';
 
-  Future<int> copyCreatureSpellData(int key) async {
-    final source = await getCreatureSpellData(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    return storeCreatureSpellData(copied);
-  }
-
   Future<int> countCreatureSpellDatas({CreatureSpellDataFilter? filter}) async {
     final needsSpellJoin = filter != null && filter.spell.isNotEmpty;
     if (!needsSpellJoin) {
@@ -35,10 +26,6 @@ class CreatureSpellDataRepository
     builder = _joinSpells(builder);
     builder = _applyFilter(builder, filter);
     return builder.count();
-  }
-
-  Future<CreatureSpellDataEntity> createCreatureSpellData() async {
-    return CreatureSpellDataEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
   Future<List<BriefCreatureSpellDataEntity>> getBriefCreatureSpellDatas({
@@ -74,13 +61,6 @@ class CreatureSpellDataRepository
     var results = await builder.get();
     return results
         .map((e) => BriefCreatureSpellDataEntity.fromJson(e.toMap()))
-        .toList();
-  }
-
-  Future<List<CreatureSpellDataEntity>> getCreatureSpellDatas() async {
-    var results = await laconic.table(_table).get();
-    return results
-        .map((e) => CreatureSpellDataEntity.fromJson(e.toMap()))
         .toList();
   }
 

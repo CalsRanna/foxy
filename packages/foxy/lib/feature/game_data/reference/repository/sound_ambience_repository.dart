@@ -9,20 +9,8 @@ part 'sound_ambience_repository.g.dart';
 @FoxyFilter.integer('id')
 class SoundAmbienceRepository
     with RepositoryMixin, _SoundAmbienceRepositoryMixin {
-  Future<int> copySoundAmbience(int key) async {
-    final source = await getSoundAmbience(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    return storeSoundAmbience(copied);
-  }
-
   Future<int> countSoundAmbiences({SoundAmbienceFilter? filter}) =>
       _applyFilter(laconic.table(_table), filter).count();
-
-  Future<SoundAmbienceEntity> createSoundAmbience() async =>
-      SoundAmbienceEntity(id: await nextMaxPlusOne(_table, 'ID'));
 
   Future<List<BriefSoundAmbienceEntity>> getBriefSoundAmbiences({
     int page = 1,
@@ -34,13 +22,6 @@ class SoundAmbienceRepository
     ).orderBy('ID').limit(kPageSize).offset((page - 1) * kPageSize).get();
     return rows
         .map((row) => BriefSoundAmbienceEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
-  Future<List<SoundAmbienceEntity>> getSoundAmbiences() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => SoundAmbienceEntity.fromJson(row.toMap()))
         .toList();
   }
 

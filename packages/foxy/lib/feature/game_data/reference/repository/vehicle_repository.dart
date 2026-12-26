@@ -8,23 +8,10 @@ part 'vehicle_repository.g.dart';
 @FoxyRepository()
 @FoxyFilter.integer('id')
 class VehicleRepository with RepositoryMixin, _VehicleRepositoryMixin {
-  Future<int> copyVehicle(int key) async {
-    final source = await getVehicle(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    return storeVehicle(copied);
-  }
-
   Future<int> countVehicles({VehicleFilter? filter}) async {
     var builder = laconic.table(_table);
     builder = _applyFilter(builder, filter);
     return builder.count();
-  }
-
-  Future<VehicleEntity> createVehicle() async {
-    return VehicleEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
   Future<List<BriefVehicleEntity>> getBriefVehicles({
@@ -39,11 +26,6 @@ class VehicleRepository with RepositoryMixin, _VehicleRepositoryMixin {
     builder = builder.limit(kPageSize).offset(offset);
     var results = await builder.get();
     return results.map((e) => BriefVehicleEntity.fromJson(e.toMap())).toList();
-  }
-
-  Future<List<VehicleEntity>> getVehicles() async {
-    var results = await laconic.table(_table).get();
-    return results.map((e) => VehicleEntity.fromJson(e.toMap())).toList();
   }
 
   QueryBuilder _applyFilter(QueryBuilder builder, VehicleFilter? filter) {

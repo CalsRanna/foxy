@@ -9,23 +9,8 @@ part 'cinematic_sequence_repository.g.dart';
 @FoxyFilter.integer('id')
 class CinematicSequenceRepository
     with RepositoryMixin, _CinematicSequenceRepositoryMixin {
-  Future<int> copyCinematicSequence(int key) async {
-    final source = await getCinematicSequence(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = CinematicSequenceEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    return storeCinematicSequence(copied);
-  }
-
   Future<int> countCinematicSequences({CinematicSequenceFilter? filter}) =>
       _applyFilter(laconic.table(_table), filter).count();
-
-  Future<CinematicSequenceEntity> createCinematicSequence() async =>
-      CinematicSequenceEntity(id: await nextMaxPlusOne(_table, 'ID'));
 
   Future<List<BriefCinematicSequenceEntity>> getBriefCinematicSequences({
     int page = 1,
@@ -37,13 +22,6 @@ class CinematicSequenceRepository
     ).orderBy('ID').limit(kPageSize).offset((page - 1) * kPageSize).get();
     return rows
         .map((row) => BriefCinematicSequenceEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
-  Future<List<CinematicSequenceEntity>> getCinematicSequences() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => CinematicSequenceEntity.fromJson(row.toMap()))
         .toList();
   }
 

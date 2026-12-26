@@ -9,23 +9,8 @@ part 'dbc_emote_repository.g.dart';
 @FoxyFilter.integer('id')
 @FoxyFilter.text('command')
 class DbcEmoteRepository with RepositoryMixin, _DbcEmoteRepositoryMixin {
-  Future<int> copyDbcEmote(int key) async {
-    final source = await getDbcEmote(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = DbcEmoteEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    return storeDbcEmote(copied);
-  }
-
   Future<int> countDbcEmotes({DbcEmoteFilter? filter}) =>
       _applyFilter(laconic.table(_table), filter).count();
-
-  Future<DbcEmoteEntity> createDbcEmote() async =>
-      DbcEmoteEntity(id: await nextMaxPlusOne(_table, 'ID'));
 
   Future<List<BriefDbcEmoteEntity>> getBriefDbcEmotes({
     int page = 1,
@@ -44,11 +29,6 @@ class DbcEmoteRepository with RepositoryMixin, _DbcEmoteRepositoryMixin {
     return rows
         .map((row) => BriefDbcEmoteEntity.fromJson(row.toMap()))
         .toList();
-  }
-
-  Future<List<DbcEmoteEntity>> getDbcEmotes() async {
-    final rows = await laconic.table(_table).get();
-    return rows.map((row) => DbcEmoteEntity.fromJson(row.toMap())).toList();
   }
 
   QueryBuilder _applyFilter(QueryBuilder builder, DbcEmoteFilter? filter) {

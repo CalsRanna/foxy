@@ -10,33 +10,9 @@ part 'sound_provider_preferences_repository.g.dart';
 @FoxyFilter.text('description')
 class SoundProviderPreferencesRepository
     with RepositoryMixin, _SoundProviderPreferencesRepositoryMixin {
-  Future<int> copySoundProviderPreference(int key) async {
-    final source = await getSoundProviderPreferences(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = SoundProviderPreferencesEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    return storeSoundProviderPreferences(copied);
-  }
-
   Future<int> countSoundProviderPreferences({
     SoundProviderPreferencesFilter? filter,
   }) => _applyFilter(laconic.table(_table), filter).count();
-
-  Future<SoundProviderPreferencesEntity>
-  createSoundProviderPreference() async =>
-      SoundProviderPreferencesEntity(id: await nextMaxPlusOne(_table, 'ID'));
-
-  Future<List<SoundProviderPreferencesEntity>>
-  getAllSoundProviderPreferences() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => SoundProviderPreferencesEntity.fromJson(row.toMap()))
-        .toList();
-  }
 
   Future<List<BriefSoundProviderPreferencesEntity>>
   getBriefSoundProviderPreferences({

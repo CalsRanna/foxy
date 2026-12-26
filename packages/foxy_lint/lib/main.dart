@@ -4,8 +4,6 @@ import 'package:foxy_lint/src/rules/annotation_file_mismatch.dart';
 import 'package:foxy_lint/src/rules/avoid_top_level_declarations.dart';
 import 'package:foxy_lint/src/rules/class_file_name_match.dart';
 import 'package:foxy_lint/src/rules/detail_form_layout.dart';
-import 'package:foxy_lint/src/rules/detail_form_standard_copy.dart';
-import 'package:foxy_lint/src/rules/detail_page_standard_record_key.dart';
 import 'package:foxy_lint/src/rules/detail_page_use_standard_layout.dart';
 import 'package:foxy_lint/src/rules/dialog_filter_bar_use_filter_input.dart';
 import 'package:foxy_lint/src/rules/english_comments.dart';
@@ -18,7 +16,6 @@ import 'package:foxy_lint/src/rules/foxy_ui_naming.dart';
 import 'package:foxy_lint/src/rules/layer_dependency_boundary.dart';
 import 'package:foxy_lint/src/rules/list_page_use_standard_layout.dart';
 import 'package:foxy_lint/src/rules/locale_picker_use_central_delegates.dart';
-import 'package:foxy_lint/src/rules/max_form_item_label_width.dart';
 import 'package:foxy_lint/src/rules/min_table_column_width.dart';
 import 'package:foxy_lint/src/rules/no_bare_shad_badge.dart';
 import 'package:foxy_lint/src/rules/no_bare_shad_dialog.dart';
@@ -33,17 +30,14 @@ import 'package:foxy_lint/src/rules/no_letter_spacing.dart';
 import 'package:foxy_lint/src/rules/no_linked_detail_delete_action.dart';
 import 'package:foxy_lint/src/rules/no_package_src_import.dart';
 import 'package:foxy_lint/src/rules/no_page_brightness_branch.dart';
-import 'package:foxy_lint/src/rules/no_primary_key_change_guard.dart';
 import 'package:foxy_lint/src/rules/no_readonly_in_view.dart';
 import 'package:foxy_lint/src/rules/no_redundant_dialog_width_constraint.dart';
-import 'package:foxy_lint/src/rules/no_repository_delete_guard.dart';
 import 'package:foxy_lint/src/rules/no_sized_box_spacing.dart';
 import 'package:foxy_lint/src/rules/no_unapproved_tooltip.dart';
 import 'package:foxy_lint/src/rules/picker_field_requires_meaning.dart';
 import 'package:foxy_lint/src/rules/primary_key_must_be_editable.dart';
 import 'package:foxy_lint/src/rules/repository_no_save.dart';
 import 'package:foxy_lint/src/rules/repository_no_transaction.dart';
-import 'package:foxy_lint/src/rules/router_menu_in_feature_catalog.dart';
 import 'package:foxy_lint/src/rules/router_menu_unique_icons.dart';
 import 'package:foxy_lint/src/rules/shad_button_no_style_override.dart';
 import 'package:foxy_lint/src/rules/shad_button_use_enabled.dart';
@@ -80,8 +74,6 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(AvoidTopLevelDeclarations())
       ..registerWarningRule(ClassFileNameMatch())
       ..registerWarningRule(DetailFormLayout())
-      ..registerWarningRule(DetailFormStandardCopy())
-      ..registerWarningRule(DetailPageStandardRecordKey())
       ..registerWarningRule(DetailPageUseStandardLayout())
       ..registerWarningRule(DialogFilterBarUseFilterInput())
       ..registerWarningRule(EnglishComments())
@@ -94,7 +86,6 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(LayerDependencyBoundary())
       ..registerWarningRule(ListPageUseStandardLayout())
       ..registerWarningRule(LocalePickerUseCentralDelegates())
-      ..registerWarningRule(MaxFormItemLabelWidth())
       ..registerWarningRule(MinTableColumnWidth())
       ..registerWarningRule(NoBareShadBadge())
       ..registerWarningRule(NoBareShadDialog())
@@ -109,17 +100,14 @@ class _FoxyLintPlugin extends Plugin {
       ..registerWarningRule(NoLinkedDetailDeleteAction())
       ..registerWarningRule(NoPackageSrcImport())
       ..registerWarningRule(NoPageBrightnessBranch())
-      ..registerWarningRule(NoPrimaryKeyChangeGuard())
       ..registerWarningRule(NoReadOnlyInView())
       ..registerWarningRule(NoRedundantDialogWidthConstraint())
-      ..registerWarningRule(NoRepositoryDeleteGuard())
       ..registerWarningRule(NoSizedBoxSpacing())
       ..registerWarningRule(NoUnapprovedTooltip())
       ..registerWarningRule(PickerFieldRequiresMeaning())
       ..registerWarningRule(PrimaryKeyMustBeEditable())
       ..registerWarningRule(RepositoryNoSave())
       ..registerWarningRule(RepositoryNoTransaction())
-      ..registerWarningRule(RouterMenuInFeatureCatalog())
       ..registerWarningRule(RouterMenuUniqueIcons())
       ..registerWarningRule(ShadButtonNoStyleOverride())
       ..registerWarningRule(ShadButtonUseEnabled())

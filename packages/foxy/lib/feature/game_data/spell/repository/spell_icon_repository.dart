@@ -9,23 +9,10 @@ part 'spell_icon_repository.g.dart';
 @FoxyFilter.integer('id')
 @FoxyFilter.text('name')
 class SpellIconRepository with RepositoryMixin, _SpellIconRepositoryMixin {
-  Future<int> copySpellIcon(int key) async {
-    final source = await getSpellIcon(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    return storeSpellIcon(copied);
-  }
-
   Future<int> countSpellIcons({SpellIconFilter? filter}) async {
     var builder = laconic.table(_table);
     builder = _applyFilter(builder, filter);
     return builder.count();
-  }
-
-  Future<SpellIconEntity> createSpellIcon() async {
-    return SpellIconEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
   Future<List<BriefSpellIconEntity>> getBriefSpellIcons({
@@ -42,11 +29,6 @@ class SpellIconRepository with RepositoryMixin, _SpellIconRepositoryMixin {
     return results
         .map((e) => BriefSpellIconEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<SpellIconEntity>> getSpellIcons() async {
-    var results = await laconic.table(_table).get();
-    return results.map((e) => SpellIconEntity.fromJson(e.toMap())).toList();
   }
 
   QueryBuilder _applyFilter(QueryBuilder builder, SpellIconFilter? filter) {

@@ -14,26 +14,10 @@ class CharTitleRepository
   @override
   String get dbcLocaleTableName => _table;
 
-  Future<int> copyCharTitle(int key) async {
-    final source = await getCharTitle(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = CharTitleEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    return storeCharTitle(copied);
-  }
-
   Future<int> countCharTitles({CharTitleFilter? filter}) async {
     var builder = laconic.table(_table);
     builder = _applyFilter(builder, filter);
     return builder.count();
-  }
-
-  Future<CharTitleEntity> createCharTitle() async {
-    return CharTitleEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
   Future<List<BriefCharTitleEntity>> getBriefCharTitles({
@@ -53,11 +37,6 @@ class CharTitleRepository
     return results
         .map((e) => BriefCharTitleEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<CharTitleEntity>> getCharTitles() async {
-    var results = await laconic.table(_table).get();
-    return results.map((e) => CharTitleEntity.fromJson(e.toMap())).toList();
   }
 
   QueryBuilder _applyFilter(QueryBuilder builder, CharTitleFilter? filter) {

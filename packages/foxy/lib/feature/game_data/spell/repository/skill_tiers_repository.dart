@@ -12,11 +12,6 @@ class SkillTiersRepository with RepositoryMixin, _SkillTiersRepositoryMixin {
     return _applyFilter(laconic.table(_table), filter).count();
   }
 
-  Future<List<SkillTiersEntity>> getAllSkillTiers() async {
-    final rows = await laconic.table(_table).get();
-    return rows.map((row) => SkillTiersEntity.fromJson(row.toMap())).toList();
-  }
-
   Future<List<BriefSkillTiersEntity>> getBriefSkillTiers({
     int page = 1,
     SkillTiersFilter? filter,

@@ -9,23 +9,8 @@ part 'light_repository.g.dart';
 @FoxyFilter.integer('id')
 @FoxyFilter.text('map', column: 'm.MapName_lang_zhCN')
 class LightRepository with RepositoryMixin, _LightRepositoryMixin {
-  Future<int> copyLight(int key) async {
-    final source = await getLight(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = LightEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    return storeLight(copied);
-  }
-
   Future<int> countLights({LightFilter? filter}) =>
       _filteredQuery(filter).count();
-
-  Future<LightEntity> createLight() async =>
-      LightEntity(id: await nextMaxPlusOne(_table, 'ID'));
 
   Future<List<BriefLightEntity>> getBriefLights({
     int page = 1,
@@ -45,11 +30,6 @@ class LightRepository with RepositoryMixin, _LightRepositoryMixin {
         .offset((page - 1) * kPageSize)
         .get();
     return rows.map((row) => BriefLightEntity.fromJson(row.toMap())).toList();
-  }
-
-  Future<List<LightEntity>> getLights() async {
-    final rows = await laconic.table(_table).get();
-    return rows.map((row) => LightEntity.fromJson(row.toMap())).toList();
   }
 
   QueryBuilder _filteredQuery(LightFilter? filter) {

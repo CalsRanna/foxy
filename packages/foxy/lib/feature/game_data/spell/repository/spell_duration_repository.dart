@@ -9,23 +9,10 @@ part 'spell_duration_repository.g.dart';
 @FoxyFilter.integer('id')
 class SpellDurationRepository
     with RepositoryMixin, _SpellDurationRepositoryMixin {
-  Future<int> copySpellDuration(int key) async {
-    final source = await getSpellDuration(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await nextMaxPlusOne(_table, 'ID'));
-    return storeSpellDuration(copied);
-  }
-
   Future<int> countSpellDurations({SpellDurationFilter? filter}) async {
     var builder = laconic.table(_table);
     builder = _applyFilter(builder, filter);
     return builder.count();
-  }
-
-  Future<SpellDurationEntity> createSpellDuration() async {
-    return SpellDurationEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
   Future<List<BriefSpellDurationEntity>> getBriefSpellDurations({
@@ -47,11 +34,6 @@ class SpellDurationRepository
     return results
         .map((e) => BriefSpellDurationEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<SpellDurationEntity>> getSpellDurations() async {
-    var results = await laconic.table(_table).get();
-    return results.map((e) => SpellDurationEntity.fromJson(e.toMap())).toList();
   }
 
   QueryBuilder _applyFilter(QueryBuilder builder, SpellDurationFilter? filter) {

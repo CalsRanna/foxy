@@ -10,23 +10,8 @@ part 'game_object_art_kit_repository.g.dart';
 @FoxyFilter.text('path')
 class GameObjectArtKitRepository
     with RepositoryMixin, _GameObjectArtKitRepositoryMixin {
-  Future<int> copyGameObjectArtKit(int key) async {
-    final source = await getGameObjectArtKit(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = GameObjectArtKitEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    return storeGameObjectArtKit(copied);
-  }
-
   Future<int> countGameObjectArtKits({GameObjectArtKitFilter? filter}) =>
       _applyFilter(laconic.table(_table), filter).count();
-
-  Future<GameObjectArtKitEntity> createGameObjectArtKit() async =>
-      GameObjectArtKitEntity(id: await nextMaxPlusOne(_table, 'ID'));
 
   Future<List<BriefGameObjectArtKitEntity>> getBriefGameObjectArtKits({
     int page = 1,
@@ -43,13 +28,6 @@ class GameObjectArtKitRepository
         .get();
     return rows
         .map((row) => BriefGameObjectArtKitEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
-  Future<List<GameObjectArtKitEntity>> getGameObjectArtKits() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => GameObjectArtKitEntity.fromJson(row.toMap()))
         .toList();
   }
 

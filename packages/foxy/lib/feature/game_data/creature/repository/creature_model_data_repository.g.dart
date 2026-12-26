@@ -2,31 +2,6 @@
 
 part of 'creature_model_data_repository.dart';
 
-final class CreatureModelDataFilter {
-  final int id;
-  final String modelName;
-
-  const CreatureModelDataFilter({this.id = 0, this.modelName = ''});
-
-  factory CreatureModelDataFilter.fromJson(Map<String, dynamic> json) {
-    return CreatureModelDataFilter(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      modelName: json['modelName']?.toString() ?? '',
-    );
-  }
-
-  CreatureModelDataFilter copyWith({int? id, String? modelName}) {
-    return CreatureModelDataFilter(
-      id: id ?? this.id,
-      modelName: modelName ?? this.modelName,
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {'id': id, 'modelName': modelName};
-  }
-}
-
 mixin _CreatureModelDataRepositoryMixin on RepositoryMixin {
   String get _table => 'foxy.dbc_creature_model_data';
 

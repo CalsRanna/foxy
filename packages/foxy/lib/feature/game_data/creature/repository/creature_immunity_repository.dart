@@ -10,26 +10,10 @@ part 'creature_immunity_repository.g.dart';
 @FoxyFilter.text('comment')
 class CreatureImmunityRepository
     with RepositoryMixin, _CreatureImmunityRepositoryMixin {
-  Future<int> copyCreatureImmunity(int key) async {
-    final source = await getCreatureImmunity(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = CreatureImmunityEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    return storeCreatureImmunity(copied);
-  }
-
   Future<int> countCreatureImmunities({CreatureImmunityFilter? filter}) async {
     var builder = laconic.table(_table);
     builder = _applyFilter(builder, filter);
     return builder.count();
-  }
-
-  Future<CreatureImmunityEntity> createCreatureImmunity() async {
-    return CreatureImmunityEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
   Future<List<BriefCreatureImmunityEntity>> getBriefCreatureImmunities({
@@ -52,13 +36,6 @@ class CreatureImmunityRepository
     final results = await builder.get();
     return results
         .map((row) => BriefCreatureImmunityEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
-  Future<List<CreatureImmunityEntity>> getCreatureImmunities() async {
-    final results = await laconic.table(_table).get();
-    return results
-        .map((row) => CreatureImmunityEntity.fromJson(row.toMap()))
         .toList();
   }
 

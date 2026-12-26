@@ -41,13 +41,6 @@ class TotemCategoryRepository
         .toList();
   }
 
-  Future<List<TotemCategoryEntity>> getTotemCategories() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => TotemCategoryEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
   QueryBuilder _applyFilter(QueryBuilder builder, TotemCategoryFilter? filter) {
     if (filter == null) return builder;
     if (filter.id != 0) {

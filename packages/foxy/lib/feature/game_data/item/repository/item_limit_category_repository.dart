@@ -36,13 +36,6 @@ class ItemLimitCategoryRepository
         .toList();
   }
 
-  Future<List<ItemLimitCategoryEntity>> getItemLimitCategories() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => ItemLimitCategoryEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
   QueryBuilder _applyFilter(
     QueryBuilder builder,
     ItemLimitCategoryFilter? filter,

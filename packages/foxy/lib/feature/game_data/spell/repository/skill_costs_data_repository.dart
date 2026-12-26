@@ -28,13 +28,6 @@ class SkillCostsDataRepository
         .toList();
   }
 
-  Future<List<SkillCostsDataEntity>> getSkillCostsDatas() async {
-    final rows = await laconic.table(_table).get();
-    return rows
-        .map((row) => SkillCostsDataEntity.fromJson(row.toMap()))
-        .toList();
-  }
-
   QueryBuilder _applyFilter(
     QueryBuilder builder,
     SkillCostsDataFilter? filter,

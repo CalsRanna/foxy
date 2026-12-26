@@ -16,28 +16,8 @@ class AchievementCategoryRepository
   @override
   String get dbcLocaleTableName => _table;
 
-  Future<int> copyAchievementCategory(int key) async {
-    final source = await getAchievementCategory(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = source.copyWith(id: await _getNextId());
-    return storeAchievementCategory(copied);
-  }
-
   Future<int> countAchievementCategories({AchievementCategoryFilter? filter}) =>
       _applyFilter(laconic.table(_table), filter).count();
-
-  Future<AchievementCategoryEntity> createAchievementCategory() async {
-    return AchievementCategoryEntity(id: await _getNextId());
-  }
-
-  Future<List<AchievementCategoryEntity>> getAchievementCategories() async {
-    final rows = await laconic.table(_table).orderBy('ID').get();
-    return rows
-        .map((row) => AchievementCategoryEntity.fromJson(row.toMap()))
-        .toList();
-  }
 
   Future<List<BriefAchievementCategoryEntity>> getBriefAchievementCategories({
     int page = 1,
@@ -72,15 +52,5 @@ class AchievementCategoryRepository
       );
     }
     return builder;
-  }
-
-  Future<int> _getNextId() async {
-    final id = await nextMaxPlusOne(_table, 'ID');
-    if (id > 0x7fffffff) {
-      throw IdExhaustedException(
-        'no free int32 ID left in Achievement_Category.dbc',
-      );
-    }
-    return id;
   }
 }

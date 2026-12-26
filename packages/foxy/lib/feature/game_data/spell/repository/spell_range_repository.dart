@@ -13,26 +13,10 @@ class SpellRangeRepository
   @override
   String get dbcLocaleTableName => _table;
 
-  Future<int> copySpellRange(int key) async {
-    final source = await getSpellRange(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = SpellRangeEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    return storeSpellRange(copied);
-  }
-
   Future<int> countSpellRanges({SpellRangeFilter? filter}) async {
     var builder = laconic.table(_table);
     builder = _applyFilter(builder, filter);
     return builder.count();
-  }
-
-  Future<SpellRangeEntity> createSpellRange() async {
-    return SpellRangeEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
   Future<List<BriefSpellRangeEntity>> getBriefSpellRanges({
@@ -54,11 +38,6 @@ class SpellRangeRepository
     return results
         .map((e) => BriefSpellRangeEntity.fromJson(e.toMap()))
         .toList();
-  }
-
-  Future<List<SpellRangeEntity>> getSpellRanges() async {
-    var results = await laconic.table(_table).get();
-    return results.map((e) => SpellRangeEntity.fromJson(e.toMap())).toList();
   }
 
   QueryBuilder _applyFilter(QueryBuilder builder, SpellRangeFilter? filter) {

@@ -17,24 +17,8 @@ class MailTemplateRepository
   @override
   String get dbcLocaleTableName => _table;
 
-  Future<int> copyMailTemplate(int key) async {
-    final source = await getMailTemplate(key);
-    if (source == null) {
-      throw RecordNotFoundException('record not found');
-    }
-    final copied = MailTemplateEntity.fromJson({
-      ...source.toJson(),
-      'ID': await nextMaxPlusOne(_table, 'ID'),
-    });
-    return storeMailTemplate(copied);
-  }
-
   Future<int> countMailTemplates({MailTemplateFilter? filter}) {
     return _applyFilter(laconic.table(_table), filter).count();
-  }
-
-  Future<MailTemplateEntity> createMailTemplate() async {
-    return MailTemplateEntity(id: await nextMaxPlusOne(_table, 'ID'));
   }
 
   Future<List<BriefMailTemplateEntity>> getBriefMailTemplates({
