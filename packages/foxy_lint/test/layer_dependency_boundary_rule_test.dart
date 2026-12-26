@@ -137,6 +137,42 @@ import 'package:foxy/feature/game_data/creature/picker/creature_entity_picker_de
       [error(_uriDoesNotExist(), 7, 86)],
     );
   }
+
+  void test_catalogImport_doesNotReport() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/app/catalog/foxy_list_module.dart';
+''',
+      [error(_uriDoesNotExist(), 7, 48)],
+    );
+  }
+
+  void test_crossDomainPickerImport_doesNotReport() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
+''',
+      [error(_uriDoesNotExist(), 7, 78)],
+    );
+  }
+
+  void test_integrityImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
+''',
+      [lint(0, 83), error(_uriDoesNotExist(), 7, 75)],
+    );
+  }
+
+  void test_newFeatureExport_reports() async {
+    await assertDiagnostics(
+      r'''
+export 'package:foxy/feature/game_data_tools/model/report.dart';
+''',
+      [lint(0, 64), error(_uriDoesNotExist(), 7, 56)],
+    );
+  }
 }
 
 @reflectiveTest

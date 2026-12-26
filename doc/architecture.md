@@ -135,20 +135,20 @@ flowchart LR
 | `foxy_generator` | `foxy_annotation`、`build`、`source_gen`、`analyzer` | 不依赖 Flutter |
 | `foxy_lint` | `analysis_server_plugin`、`analyzer`、`path` | 独立插件，不被依赖 |
 
-跨包只允许走各自 `lib/` 下的公开入口（`foxy_game` 为 `definition.dart` 与 `asset.dart`，其余为 `<包名>.dart`），禁止导入其他包的 `src/`。
+跨包只允许使用各包 `lib/` 下的公开入口，禁止导入其他包的 `src/`。`foxy_game` 分别通过 `definition.dart` 和 `asset.dart` 提供游戏定义和资源读写。`foxy_ui` 通过 `foxy_ui.dart` 提供组件，非 UI 层通过纯 Dart 入口 `foxy_theme_model.dart` 引用主题枚举。
 
 ---
 
 ## 3. 应用内分区与分层
 
-`packages/foxy/lib/` 分为 `main.dart` 与 3 个顶层分区，由 `foxy_lint` 的 `layer_dependency_boundary` 强制守护：
+`packages/foxy/lib/` 分为 `main.dart` 与 3 个顶层分区。下图展示各分区和功能模块之间的直接依赖，箭头指向被引用方。`foxy_lint` 的 `layer_dependency_boundary` 检查分层和功能模块之间的依赖方向。
 
 ```mermaid
 flowchart TB
   APP["app/<br/>foxy_app · di · router · catalog"]
   SHELL["feature/shell/<br/>bootstrap · scaffold · dashboard · more · setting"]
   AGENT["feature/agent/<br/>model · storage · semantics · tool · use_case · view_model · page"]
-  INT["feature/integrity/<br/>model · use_case · page（Where Used）"]
+  INT["feature/integrity/（反向引用与完整性检查）<br/>model · repository · use_case · view_model · page"]
   SYNC["feature/data_sync/<br/>repository · model · worker · use_case · view_model · page"]
   ACT["feature/activity_log/<br/>use_case · page"]
   GD["feature/game_data/&lt;domain&gt;/（9 业务域）<br/>&lt;domain&gt;_di · entity · repository · view_model · use_case · semantics · picker · page"]
@@ -169,24 +169,24 @@ flowchart TB
   SHELL --> INT
   SHELL --> SYNC
   SHELL --> ACT
-  SHELL --> GD
   SHELL --> SHARED
   SHELL --> CORE
 
   AGENT --> APP
-  AGENT --> ACT
   AGENT --> GD
   AGENT --> SHARED
   AGENT --> CORE
 
   INT --> APP
+  INT --> AGENT
   INT --> SHARED
   INT --> CORE
 
-  SYNC --> GD
   SYNC --> SHARED
   SYNC --> CORE
 
+  ACT --> APP
+  ACT --> AGENT
   ACT --> SHARED
   ACT --> CORE
 
@@ -194,13 +194,14 @@ flowchart TB
   GD --> SHARED
   GD --> CORE
 
+  SHARED --> APP
   SHARED --> CORE
 ```
 
 核心约束：
 - **底座隔离**：`packages/foxy_core` 纯 Dart 编译期隔离；`shared/` 严禁依赖 `feature/` 或业务 `repository`/`use_case`（无架构豁免）。
 - **域内角色方向**：`entity`/`model`/`definition`/`semantics`/`storage`/`worker` 禁 Flutter/UI；`repository` 禁 `use_case`/`view_model`/`page`/`DatabaseTransaction`；`use_case`/`tool` 禁 `signals`/`page`；`view_model` 禁 `page`/`router`/`foxy_ui`；`picker` 合法适配 `repository`/`use_case` 且禁依赖 `page`。
-- **垂直域隔离**：`feature/game_data/*` 严禁依赖 `feature/agent`、`feature/integrity`、`feature/data_sync`、`feature/shell`、`feature/activity_log`。
+- **游戏数据模块隔离**　`feature/game_data/` 各域可按角色规则互相引用，禁止导入或导出 `feature/` 下的其他功能模块（如 `feature/integrity/`）。新增功能目录自动受此约束。
 
 ---
 

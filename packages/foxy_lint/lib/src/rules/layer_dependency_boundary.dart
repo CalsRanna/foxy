@@ -187,13 +187,6 @@ class _Visitor extends SimpleAstVisitor<void> {
     'page',
   };
 
-  static const _gameDataForbiddenFeatures = {
-    'agent',
-    'data_sync',
-    'shell',
-    'activity_log',
-  };
-
   final LayerDependencyBoundary rule;
 
   final RuleContext context;
@@ -239,14 +232,13 @@ class _Visitor extends SimpleAstVisitor<void> {
         return;
       }
 
-      // Vertical isolation: `feature/game_data/*` must not depend on
-      // non-game-data features (`agent`, `data_sync`, `shell`, `activity_log`).
+      // Game data may reference other game domains, but no other feature.
       final sourceFeature = foxyFeatureOf(path);
       final targetFeature = foxyFeatureOf(targetPath);
       if (sourceFeature != null &&
           sourceFeature.startsWith('game_data/') &&
           targetFeature != null &&
-          _gameDataForbiddenFeatures.contains(targetFeature)) {
+          !targetFeature.startsWith('game_data/')) {
         rule.reportAtNode(node, arguments: [sourceFeature, rawUri]);
         return;
       }
