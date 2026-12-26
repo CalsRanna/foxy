@@ -4,7 +4,7 @@ import 'package:meta/meta_meta.dart';
 /// Declares the machine-readable meaning of a physical column.
 ///
 /// The semantics generator aggregates these declarations into the runtime
-/// table consumed by non-UI consumers (the agent catalog). UI editors keep
+/// table used by references, activity logs and the agent. UI editors keep
 /// their own wiring; the label data itself stays defined in
 /// `foxy_game` (`definition.dart`).
 @Target({TargetKind.field})

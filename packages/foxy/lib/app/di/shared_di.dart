@@ -1,7 +1,7 @@
 import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router_facade.dart';
-import 'package:foxy/feature/agent/semantics/agent_field_semantics.dart';
+import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy/shared/platform/system_font_service.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -13,7 +13,7 @@ abstract final class SharedDi {
     getIt.registerSingleton(RouterFacade());
     getIt.registerLazySingleton(() => const RouteResolver());
     getIt.registerLazySingleton(
-      () => ReferenceGraph.fromSemantics(AgentFieldSemantics.values),
+      () => ReferenceGraph.fromSemantics(GameDataFieldSemantics.values),
     );
     getIt.registerSingleton(EventBus());
     getIt.registerSingleton(LocaleQuerySettings());

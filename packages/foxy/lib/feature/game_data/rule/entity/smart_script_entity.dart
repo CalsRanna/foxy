@@ -1,4 +1,4 @@
-import 'package:foxy/feature/game_data/rule/semantics/smart_script_agent_field_semantics.dart';
+import 'package:foxy/feature/game_data/rule/semantics/smart_script_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game/definition.dart';
 
@@ -11,7 +11,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '脚本宿主实体',
     dependsOn: ['sourceType', 'entryOrGuid'],
-    branches: SmartScriptAgentFieldSemantics.entryOrGuid,
+    branches: SmartScriptFieldSemantics.entryOrGuid,
   )
   @FoxyFullField('entryorguid', key: true)
   final int entryOrGuid;
@@ -54,7 +54,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '事件参数 1',
     dependsOn: ['eventType'],
-    branches: SmartScriptAgentFieldSemantics.eventParam1,
+    branches: SmartScriptFieldSemantics.eventParam1,
   )
   @FoxyFullField('event_param1')
   final int eventParam1;
@@ -62,7 +62,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '事件参数 2',
     dependsOn: ['eventType'],
-    branches: SmartScriptAgentFieldSemantics.eventParam2,
+    branches: SmartScriptFieldSemantics.eventParam2,
   )
   @FoxyFullField('event_param2')
   final int eventParam2;
@@ -70,7 +70,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '事件参数 3',
     dependsOn: ['eventType'],
-    branches: SmartScriptAgentFieldSemantics.eventParam3,
+    branches: SmartScriptFieldSemantics.eventParam3,
   )
   @FoxyFullField('event_param3')
   final int eventParam3;
@@ -78,7 +78,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '事件参数 4',
     dependsOn: ['eventType'],
-    branches: SmartScriptAgentFieldSemantics.eventParam4,
+    branches: SmartScriptFieldSemantics.eventParam4,
   )
   @FoxyFullField('event_param4')
   final int eventParam4;
@@ -86,7 +86,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '事件参数 5',
     dependsOn: ['eventType'],
-    branches: SmartScriptAgentFieldSemantics.eventParam5,
+    branches: SmartScriptFieldSemantics.eventParam5,
   )
   @FoxyFullField('event_param5')
   final int eventParam5;
@@ -94,7 +94,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '事件参数 6',
     dependsOn: ['eventType'],
-    branches: SmartScriptAgentFieldSemantics.eventParam6,
+    branches: SmartScriptFieldSemantics.eventParam6,
   )
   @FoxyFullField('event_param6')
   final int eventParam6;
@@ -107,7 +107,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '动作参数 1',
     dependsOn: ['actionType', 'actionParam2'],
-    branches: SmartScriptAgentFieldSemantics.actionParam1,
+    branches: SmartScriptFieldSemantics.actionParam1,
   )
   @FoxyFullField('action_param1')
   final int actionParam1;
@@ -115,7 +115,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '动作参数 2',
     dependsOn: ['actionType'],
-    branches: SmartScriptAgentFieldSemantics.actionParam2,
+    branches: SmartScriptFieldSemantics.actionParam2,
   )
   @FoxyFullField('action_param2')
   final int actionParam2;
@@ -123,7 +123,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '动作参数 3',
     dependsOn: ['actionType'],
-    branches: SmartScriptAgentFieldSemantics.actionParam3,
+    branches: SmartScriptFieldSemantics.actionParam3,
   )
   @FoxyFullField('action_param3')
   final int actionParam3;
@@ -131,7 +131,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '动作参数 4',
     dependsOn: ['actionType'],
-    branches: SmartScriptAgentFieldSemantics.actionParam4,
+    branches: SmartScriptFieldSemantics.actionParam4,
   )
   @FoxyFullField('action_param4')
   final int actionParam4;
@@ -139,7 +139,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '动作参数 5',
     dependsOn: ['actionType'],
-    branches: SmartScriptAgentFieldSemantics.actionParam5,
+    branches: SmartScriptFieldSemantics.actionParam5,
   )
   @FoxyFullField('action_param5')
   final int actionParam5;
@@ -147,7 +147,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '动作参数 6',
     dependsOn: ['actionType'],
-    branches: SmartScriptAgentFieldSemantics.actionParam6,
+    branches: SmartScriptFieldSemantics.actionParam6,
   )
   @FoxyFullField('action_param6')
   final int actionParam6;
@@ -160,7 +160,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '目标参数 1',
     dependsOn: ['targetType'],
-    branches: SmartScriptAgentFieldSemantics.targetParam1,
+    branches: SmartScriptFieldSemantics.targetParam1,
   )
   @FoxyFullField('target_param1')
   final int targetParam1;
@@ -168,7 +168,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '目标参数 2',
     dependsOn: ['targetType'],
-    branches: SmartScriptAgentFieldSemantics.targetParam2,
+    branches: SmartScriptFieldSemantics.targetParam2,
   )
   @FoxyFullField('target_param2')
   final int targetParam2;
@@ -176,7 +176,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '目标参数 3',
     dependsOn: ['targetType'],
-    branches: SmartScriptAgentFieldSemantics.targetParam3,
+    branches: SmartScriptFieldSemantics.targetParam3,
   )
   @FoxyFullField('target_param3')
   final int targetParam3;
@@ -184,7 +184,7 @@ class SmartScriptEntity with _SmartScriptEntityMixin {
   @FoxyFieldMeaning.conditional(
     '目标参数 4',
     dependsOn: ['targetType'],
-    branches: SmartScriptAgentFieldSemantics.targetParam4,
+    branches: SmartScriptFieldSemantics.targetParam4,
   )
   @FoxyFullField('target_param4')
   final int targetParam4;

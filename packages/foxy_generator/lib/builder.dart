@@ -49,7 +49,7 @@ Builder foxyRoutesBuilder(BuilderOptions options) {
 }
 
 /// Aggregates `@FoxyFieldMeaning` annotations across entity files into the
-/// runtime semantics table used by the agent catalog.
+/// shared game data field registry.
 Builder foxySemanticsBuilder(BuilderOptions options) {
   return SharedPartBuilder(
     [const FoxySemanticsGenerator()],

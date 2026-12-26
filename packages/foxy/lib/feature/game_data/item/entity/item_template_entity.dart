@@ -1,4 +1,4 @@
-import 'package:foxy/feature/game_data/item/semantics/item_agent_field_semantics.dart';
+import 'package:foxy/feature/game_data/item/semantics/item_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game/definition.dart';
 
@@ -34,7 +34,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '物品子类别',
     dependsOn: ['className'],
-    branches: ItemAgentFieldSemantics.subclass,
+    branches: ItemFieldSemantics.subclass,
   )
   @FoxyFullField('subclass')
   final int subclass;

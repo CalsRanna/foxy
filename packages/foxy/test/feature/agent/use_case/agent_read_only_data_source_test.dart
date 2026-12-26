@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:foxy/feature/agent/semantics/agent_field_semantics.dart';
 import 'package:foxy/feature/agent/use_case/agent_read_only_data_source.dart';
+import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:laconic/laconic.dart';
@@ -493,7 +493,7 @@ void main() {
             _row('acore_world', 'item_template', 'subclass', 'int', '', ''),
           ],
           worldDatabase: 'acore_world',
-          semantics: AgentFieldSemantics.values,
+          semantics: GameDataFieldSemantics.values,
         );
         final describeValues = createReadOnlyTools(
           catalog: catalog,

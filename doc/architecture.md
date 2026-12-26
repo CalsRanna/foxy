@@ -151,7 +151,7 @@ flowchart TB
   INT["feature/integrity/（反向引用与完整性检查）<br/>model · repository · use_case · view_model · page"]
   SYNC["feature/data_sync/<br/>repository · model · worker · use_case · view_model · page"]
   ACT["feature/activity_log/<br/>use_case · page"]
-  GD["feature/game_data/&lt;domain&gt;/（9 业务域）<br/>&lt;domain&gt;_di · entity · repository · view_model · use_case · semantics · picker · page"]
+  GD["feature/game_data/（共享 semantics 与 9 个业务域）<br/>&lt;domain&gt;_di · entity · repository · view_model · use_case · semantics · picker · page"]
   SHARED["shared/<br/>form · state · platform · ui"]
   CORE["packages/foxy_core（纯 Dart 底座）"]
 
@@ -186,7 +186,7 @@ flowchart TB
   SYNC --> CORE
 
   ACT --> APP
-  ACT --> AGENT
+  ACT --> GD
   ACT --> SHARED
   ACT --> CORE
 
@@ -203,6 +203,8 @@ flowchart TB
 - **域内角色方向**：`entity`/`model`/`definition`/`semantics`/`storage`/`worker` 禁 Flutter/UI；`repository` 禁 `use_case`/`view_model`/`page`/`DatabaseTransaction`；`use_case`/`tool` 禁 `signals`/`page`；`view_model` 禁 `page`/`router`/`foxy_ui`；`picker` 合法适配 `repository`/`use_case` 且禁依赖 `page`。
 - **游戏数据模块隔离**　`feature/game_data/` 各域可按角色规则互相引用，禁止导入或导出 `feature/` 下的其他功能模块（如 `feature/integrity/`）。新增功能目录自动受此约束。
 
+应用装配层用 `GameDataFieldSemantics.values` 构建 `ReferenceGraph`，再注入反向引用和完整性检查用例。活动日志和博学者直接读取同一张注册表。博学者在构建只读目录时另行补充当前角色库的字段语义。
+
 ---
 
 ## 4. 代码生成流水线
@@ -215,7 +217,8 @@ flowchart LR
     H1["feature/game_data/&lt;domain&gt;/entity/*_entity.dart<br/>Brief · Full · Field · FieldMeaning"]
     H2["feature/game_data/&lt;domain&gt;/repository/*_repository.dart<br/>Repository · Filter"]
     H3["feature/game_data/&lt;domain&gt;/view_model/*_view_model.dart<br/>List · Detail · LinkedList · LinkedDetail"]
-    H4["feature/agent/semantics/<br/>agent_field_semantics.dart"]
+    H4["feature/game_data/semantics/<br/>game_data_field_semantics.dart"]
+    VIEW["*_view.dart 中的常量选择器"]
     H5["app/catalog/<br/>foxy_feature_catalog.dart"]
     H6["app/router/<br/>route_resolver.dart"]
   end
@@ -233,7 +236,7 @@ flowchart LR
     O1["*_entity.g.dart<br/>Brief / Key / Full mixin"]
     O2["*_repository.g.dart<br/>Filter 类 + Repository mixin"]
     O3["*_view_model.g.dart<br/>信号 · 控制器 · CRUD"]
-    O4["agent_field_semantics.g.dart"]
+    O4["game_data_field_semantics.g.dart"]
     O5["foxy_feature_catalog.g.dart"]
     O6["route_resolver.routes.g.dart<br/>RouteRegistry"]
   end
@@ -241,6 +244,8 @@ flowchart LR
   H1 --> B1 --> O1
   H2 --> B2 --> O2
   H3 --> B3 --> O3
+  H1 -->|字段注解| B4
+  VIEW -->|补充枚举与位标志| B4
   H4 --> B4 --> O4
   H5 --> B5 --> O5
   H6 --> B6 --> O6
@@ -300,7 +305,8 @@ flowchart LR
   TOOL -->|query_sql · list_tables| DS["AgentReadOnlyDataSource<br/>复用 SELECT 权限"]
   TOOL -->|find_foxy_feature| CAT["RouterMenu + FoxyFeatureCatalog<br/>叠加模块偏好"]
   TOOL -->|list_foxy_table_coverage| COV["表覆盖统计"]
-  TOOL -->|字段语义| SEM["feature/agent/semantics<br/>agent_field_semantics"]
+  DS -->|游戏数据| SEM["feature/game_data/semantics<br/>GameDataFieldSemantics"]
+  DS -->|角色库| CHAR["feature/agent/semantics<br/>CharacterAgentFieldSemantics"]
   DS --> DB[("MySQL<br/>world · characters · auth · foxy")]
   AVM --> SESS["feature/agent/storage<br/>AgentSessionStore · data/session/"]
 ```

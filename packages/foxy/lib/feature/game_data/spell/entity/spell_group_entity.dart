@@ -1,4 +1,4 @@
-import 'package:foxy/feature/game_data/spell/semantics/spell_group_agent_field_semantics.dart';
+import 'package:foxy/feature/game_data/spell/semantics/spell_group_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 
 part 'spell_group_entity.g.dart';
@@ -25,7 +25,7 @@ class SpellGroupEntity with _SpellGroupEntityMixin {
   @FoxyFieldMeaning.conditional(
     '法术或子法术组',
     dependsOn: ['spellId'],
-    branches: SpellGroupAgentFieldSemantics.spellId,
+    branches: SpellGroupFieldSemantics.spellId,
   )
   @FoxyFullField('spell_id', key: true)
   final int spellId;

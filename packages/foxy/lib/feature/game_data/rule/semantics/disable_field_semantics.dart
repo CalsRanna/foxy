@@ -2,8 +2,8 @@ import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_game/definition.dart';
 
 /// Adapts `DisableConstants` per-`sourceType` `entry` and `flags` meanings to
-/// conditional agent semantics.
-abstract final class DisableAgentFieldSemantics {
+/// conditional column semantics.
+abstract final class DisableFieldSemantics {
   static List<ColumnSemanticBranch> entry(List<String> dependsOn) {
     final typeColumn = dependsOn.single;
     return DisableConstants.sourceTypes.entries

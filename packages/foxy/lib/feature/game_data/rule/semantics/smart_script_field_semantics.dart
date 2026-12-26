@@ -3,8 +3,8 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 /// Adapts `SmartScriptConstants` dynamic event/action/target parameter specs
-/// to conditional agent semantics.
-abstract final class SmartScriptAgentFieldSemantics {
+/// to conditional column semantics.
+abstract final class SmartScriptFieldSemantics {
   static List<ColumnSemanticBranch> actionParam1(List<String> dependsOn) {
     final typeColumn = dependsOn[0];
     final param2Column = dependsOn[1];

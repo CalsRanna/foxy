@@ -37,6 +37,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
     - `feature/integrity/` 负责反向引用查询与数据完整性检查（`model/`、`repository/`、`use_case/`、`view_model/`、`page/`）。
     - `feature/data_sync/`：DBC/MPQ/图标同步工具完整闭环（`repository/dbc_export_repository.dart`、`model/`、`worker/`、`use_case/`、`view_model/`、`page/`）。
     - `feature/activity_log/`：活动日志展示、SQL 导出与回滚用例（`use_case/`、`page/`）。
+    - `feature/game_data/semantics/` 维护各业务域共用的字段语义注册表 `GameDataFieldSemantics`。引用图、活动日志和博学者共用这份数据。条件分支放在所属域的 `semantics/`，博学者专用的角色库语义留在 `feature/agent/semantics/`。
     - `feature/game_data/<domain>/`：全部游戏表按 9 个业务域归仓（`creature`、`item`、`quest`、`spell`、`loot`、`world`、`dialogue`、`rule`、`reference`），每域内部按 `<domain>_di.dart`、`entity/`、`repository/`、`view_model/`、`use_case/`（按需）、`semantics/`（按需）、`picker/`（`<domain>_entity_picker_delegates.dart` 与 `<domain>_locale_picker_delegates.dart`）、`page/` 统一组织。
 - Linux 与 Windows 的原生启动代码统一放各自的 `runner/`，平台根目录的 CMake 配置通过 `add_subdirectory("runner")` 引入；`flutter/` 保留 Flutter 管理的构建与插件注册文件。
 

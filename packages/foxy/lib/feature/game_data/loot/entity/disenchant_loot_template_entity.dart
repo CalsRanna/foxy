@@ -1,4 +1,4 @@
-import 'package:foxy/feature/game_data/loot/semantics/loot_agent_field_semantics.dart';
+import 'package:foxy/feature/game_data/loot/semantics/loot_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 
 part 'disenchant_loot_template_entity.g.dart';
@@ -20,7 +20,7 @@ class DisenchantLootTemplateEntity with _DisenchantLootTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '掉落物品或引用槽位',
     dependsOn: ['reference'],
-    branches: LootAgentFieldSemantics.item,
+    branches: LootFieldSemantics.item,
   )
   @FoxyFullField('Item', key: true)
   final int item;

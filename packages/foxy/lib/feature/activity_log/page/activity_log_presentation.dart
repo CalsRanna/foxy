@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:foxy/app/catalog/table_display_names.dart';
-import 'package:foxy/feature/agent/semantics/agent_field_semantics.dart';
+import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -328,8 +328,8 @@ abstract final class ActivityLogPresentation {
   }
 
   static Map<String, ColumnSemantics>? _tableSemantics(String table) {
-    return AgentFieldSemantics.values[table] ??
-        AgentFieldSemantics.values['foxy.$table'] ??
-        AgentFieldSemantics.values[_stripSchema(table)];
+    return GameDataFieldSemantics.values[table] ??
+        GameDataFieldSemantics.values['foxy.$table'] ??
+        GameDataFieldSemantics.values[_stripSchema(table)];
   }
 }

@@ -289,11 +289,12 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 
 除按单文件 1:1 产出 mixin 的生成器外，还有三个跨文件聚合生成器，各自针对一个固定入口文件输出全局元数据注册表：
 
-### `FoxySemanticsGenerator`（[semantics_generator.dart]）
+### `FoxySemanticsGenerator`（[semantics_generator.dart](../../packages/foxy_generator/lib/src/semantics/semantics_generator.dart)）
 
-- 入口文件：`lib/feature/agent/semantics/agent_field_semantics.dart` → `agent_field_semantics.g.dart`。
-- 扫描所有 `@FoxyFullEntity` 文件的 `@FoxyFieldMeaning`（`.enumValues` / `.flags` / `.reference` / `.conditional`），同时推断 `*_view.dart` 中绑定到 Entity 字段的编译期常量 `FoxyEnumPicker` / `FoxyFlagPicker` 选项（与 `foxy_lint` 的 `picker_field_requires_meaning` 规则互补）。
-- 对于 `.conditional(dependsOn:, branches:)`，生成器把 Entity 字段名解析为物理列名，在生成代码中调用对应的静态分支构造方法，供博学者 `describe_table` / `describe_field_values` 与 `ReferenceGraph` 解释动态列。
+- [游戏数据语义入口](../../packages/foxy/lib/feature/game_data/semantics/game_data_field_semantics.dart) 生成同目录的 `game_data_field_semantics.g.dart`。
+- `SemanticsReader` 先读取 `@FoxyFullEntity` 上各字段的 `@FoxyFieldMeaning` 声明。同一物理表列重复声明会导致生成失败。`ViewPicker` 再从 `*_view.dart` 中的 `FoxyEnumPicker` 和 `FoxyFlagPicker` 补齐缺失项。只有能解析到实体字段的常量选项参与推断，显式注解优先。
+- `.conditional(dependsOn:, branches:)` 的依赖从实体字段名转换为物理列名。分支方法放在所属业务域的 `semantics/` 中，注册表入口要导入该方法所在的库。运行时按需展开分支。
+- `semantics_model.dart` 分别表示枚举、位标志、引用和条件分支。`SemanticsEmitter` 按表名、列名排序后写出 `GameDataFieldSemantics.values`，供引用图、活动日志和博学者使用。
 
 ### 功能目录和路由共用的 `CatalogReader`
 
@@ -320,7 +321,7 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 
 ## 9. Builder 与 `build.yaml` 的接线
 
-- `build.yaml`：`generate_for` 限定六个 Builder 的输入范围（`lib/**_entity.dart`、`lib/app/router/route_resolver.dart`、`lib/app/catalog/foxy_feature_catalog.dart`、`lib/**_repository.dart`、`lib/**_view_model.dart`、`lib/feature/agent/semantics/agent_field_semantics.dart`）；其中 5 组 `SharedPartBuilder` 经 `source_gen:combining_builder` 汇总为 `.g.dart`，`foxy_routes` 通过 `LibraryBuilder` 直接写出 `route_resolver.routes.g.dart`。
+- `build.yaml`：`generate_for` 限定六个 Builder 的输入范围（`lib/**_entity.dart`、`lib/app/router/route_resolver.dart`、`lib/app/catalog/foxy_feature_catalog.dart`、`lib/**_repository.dart`、`lib/**_view_model.dart`、`lib/feature/game_data/semantics/game_data_field_semantics.dart`）；其中 5 组 `SharedPartBuilder` 经 `source_gen:combining_builder` 汇总为 `.g.dart`，`foxy_routes` 通过 `LibraryBuilder` 直接写出 `route_resolver.routes.g.dart`。
 - `builder.dart`：5 组 `SharedPartBuilder` 的 part 名为 `foxy_entity` / `foxy_feature_catalog` / `foxy_repository` / `foxy_view_model` / `foxy_semantics`，`foxy_routes` 为 `LibraryBuilder(..., generatedExtension: '.routes.g.dart')`；同一 part 内的生成器按名排序（见 `doc/codegen/README.md` 顶部表）。
 - **为什么 Filter 生成器排在 Repository 前**:part 顶层遵循「Sort Members」,公开 class(Filter)在前、私有 mixin(Repository)在后。
 
@@ -332,7 +333,7 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 | `feature/game_data/item/repository/currency_type_repository.dart` | `CurrencyTypeFilter`(公开)+ `_CurrencyTypeRepositoryMixin`(copy/count/create/destroy/get/getBrief/store/update/_applyFilter/_whereKey/_before*) |
 | `feature/game_data/item/view_model/currency_type_list_view_model.dart` | `_CurrencyTypeListViewModelMixin`(copy/destroy/initSignals/paginate/reset/search/_collectFilter/_refresh) |
 | `feature/game_data/item/view_model/currency_type_detail_view_model.dart` | `_CurrencyTypeDetailViewModelMixin`(controller 样板 + initSignals/persist/dispose/_logActivity/_applyCandidate/_collectCandidate) |
-| `feature/agent/semantics/agent_field_semantics.dart` | `agent_field_semantics.g.dart`（全量表字段语义注册表，含枚举、位标志、引用与条件分支） |
+| `feature/game_data/semantics/game_data_field_semantics.dart` | `game_data_field_semantics.g.dart`（全量表字段语义注册表，含枚举、位标志、引用与条件分支） |
 | `app/catalog/foxy_feature_catalog.dart` | `foxy_feature_catalog.g.dart`（`RouterMenu` 到主表、筛选框、详情子 Tab 与 locale 表的静态目录） |
 | `app/router/route_resolver.dart` | `route_resolver.routes.g.dart`（`RouteRegistry`：物理表/主键/路由名到 `PageRouteInfo` 与 `RouterMenu` 的静态注册表） |
 

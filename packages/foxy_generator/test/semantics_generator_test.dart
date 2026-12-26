@@ -14,28 +14,65 @@ void main() {
       _assets(_meaningEntitySource),
       isInput: (assetId) => assetId == _semanticsInputAsset,
       outputs: {
-        'foxy|lib/feature/agent/semantics/agent_field_semantics.foxy_semantics.g.part':
-            decodedMatches(
-              allOf(<Matcher>[
-                contains('abstract final class AgentFieldSemantics'),
-                contains('static const values'),
-                contains("'creature_template':"),
-                contains('ColumnSemantics.enumValues('),
-                contains("'生物类型'"),
-                contains("1: '野兽'"),
-                contains('ColumnSemantics.flags('),
-                contains("ColumnFlag(value: 1, label: '不可攻击')"),
-                contains('ColumnSemantics.reference('),
-                contains("table: 'creature_loot_template'"),
-                contains("'payload': ColumnSemantics.conditional("),
-                contains("dependsOn: ['type', 'unit_flags']"),
-                contains('branches: CodegenBranches.payload'),
-                // Inferred from the FoxyEnumPicker wiring in the view fixture.
-                contains("'rank'"),
-                contains("1: '精英'"),
-              ]),
-            ),
+        _semanticsOutputAsset: decodedMatches(
+          allOf(<Matcher>[
+            contains('abstract final class GameDataFieldSemantics'),
+            contains('static const values'),
+            contains("'creature_template':"),
+            contains('ColumnSemantics.enumValues('),
+            contains("'生物类型'"),
+            contains("1: '野兽'"),
+            contains('ColumnSemantics.flags('),
+            contains("ColumnFlag(value: 1, label: '不可攻击')"),
+            contains('ColumnSemantics.reference('),
+            contains("table: 'creature_loot_template'"),
+            contains("'payload': ColumnSemantics.conditional("),
+            contains("dependsOn: ['type', 'unit_flags']"),
+            contains('branches: CodegenBranches.payload'),
+          ]),
+        ),
       },
+    );
+  });
+
+  test('pickers fill missing columns without overriding annotations', () async {
+    await testBuilder(
+      foxySemanticsBuilder(BuilderOptions.empty),
+      _assets(_meaningEntitySource),
+      isInput: (assetId) => assetId == _semanticsInputAsset,
+      outputs: {
+        _semanticsOutputAsset: decodedMatches(
+          allOf(<Matcher>[
+            contains("'rank': ColumnSemantics.enumValues("),
+            contains("1: '精英'"),
+            contains("'extra_flags': ColumnSemantics.flags("),
+            contains("ColumnFlag(value: 4, label: '隐藏')"),
+            contains("label: '生物类型'"),
+            isNot(contains('选择器类型')),
+            isNot(contains('只在界面显示')),
+          ]),
+        ),
+      },
+    );
+  });
+
+  test('rejects duplicate physical columns across entities', () async {
+    final assets = _assets(_meaningEntitySource);
+    assets[_viewEntityAsset] = _meaningEntitySource.replaceAll(
+      'CodegenMeaningEntity',
+      'CodegenViewEntity',
+    );
+    final logs = <String>[];
+    await testBuilder(
+      foxySemanticsBuilder(BuilderOptions.empty),
+      assets,
+      isInput: (assetId) => assetId == _semanticsInputAsset,
+      outputs: {},
+      onLog: (record) => logs.add(record.toString()),
+    );
+    expect(
+      logContains(logs, 'declares @FoxyFieldMeaning more than once'),
+      isTrue,
     );
   });
 
@@ -132,13 +169,16 @@ class CodegenBranches {
 ''';
 
 const _semanticsInputAsset =
-    'foxy|lib/feature/agent/semantics/agent_field_semantics.dart';
+    'foxy|lib/feature/game_data/semantics/game_data_field_semantics.dart';
 
 const _semanticsInputSource = '''
 import 'package:foxy_agent/foxy_agent.dart';
 
-part 'agent_field_semantics.g.dart';
+part 'game_data_field_semantics.g.dart';
 ''';
+
+const _semanticsOutputAsset =
+    'foxy|lib/feature/game_data/semantics/game_data_field_semantics.foxy_semantics.g.part';
 
 const _viewAsset =
     'foxy|lib/feature/game_data/creature/page/codegen/codegen_view.dart';
@@ -154,11 +194,24 @@ class CodegenViewEntity {
   @FoxyFullField('rank')
   final int rank;
 
-  const CodegenViewEntity({this.rank = 0});
+  @FoxyFullField('extra_flags')
+  final int extraFlags;
+
+  @FoxyFullField('type')
+  final int type;
+
+  @FoxyFullField('dynamic_value')
+  final int dynamicValue;
+
+  const CodegenViewEntity({
+    this.rank = 0, this.extraFlags = 0, this.type = 0, this.dynamicValue = 0,
+  });
 }
 ''';
 
 const _viewSource = r'''
+import 'package:foxy_game/definition.dart';
+
 class FoxyEnumPicker<T> {
   FoxyEnumPicker({
     required T controller,
@@ -167,17 +220,38 @@ class FoxyEnumPicker<T> {
   });
 }
 
+class FoxyFlagPicker {
+  FoxyFlagPicker({required int controller, required List<FlagItem> flags});
+}
+
 const codegenRankOptions = <int, String>{0: '普通', 1: '精英'};
+const codegenFlags = [FlagItem(4, '隐藏')];
 
 class CodegenViewListViewModel {
   final int rankController = 0;
+  final int extraFlagsController = 0;
+  final int typeController = 0;
+  final int dynamicValueController = 0;
 }
 
-Object codegenView(CodegenViewListViewModel viewModel) => FoxyEnumPicker<int>(
-  controller: viewModel.rankController,
-  options: codegenRankOptions,
-  title: '生物等级',
-);
+Object codegenView(CodegenViewListViewModel viewModel, Map<int, String> options) => [
+  FoxyEnumPicker<int>(
+    controller: viewModel.rankController,
+    options: codegenRankOptions,
+    title: '生物等级',
+  ),
+  FoxyFlagPicker(controller: viewModel.extraFlagsController, flags: codegenFlags),
+  FoxyEnumPicker<int>(
+    controller: viewModel.typeController,
+    options: codegenRankOptions,
+    title: '选择器类型',
+  ),
+  FoxyEnumPicker<int>(
+    controller: viewModel.dynamicValueController,
+    options: options,
+    title: '只在界面显示',
+  ),
+];
 ''';
 
 Map<String, String> _assets(String entitySource) => {

@@ -1,7 +1,7 @@
 import 'package:foxy_agent/foxy_agent.dart';
 
 /// Conditional semantics for signed polymorphic columns on `quest_template`.
-abstract final class QuestAgentFieldSemantics {
+abstract final class QuestFieldSemantics {
   /// Positive `QuestSortID` references `foxy.dbc_area_table.ID`; negative values
   /// reference `-foxy.dbc_quest_sort.ID`.
   static List<ColumnSemanticBranch> questSortId(List<String> dependsOn) {

@@ -5,7 +5,7 @@ import 'package:foxy_agent/foxy_agent.dart';
 /// When `Reference == 0`, `Item` references `item_template.entry`.
 /// When `Reference > 0`, `Item` is only a slot/placeholder identifier while
 /// `Reference` points to `reference_loot_template.Entry`.
-abstract final class LootAgentFieldSemantics {
+abstract final class LootFieldSemantics {
   static List<ColumnSemanticBranch> item(List<String> dependsOn) {
     final referenceColumn = dependsOn.single;
     return [

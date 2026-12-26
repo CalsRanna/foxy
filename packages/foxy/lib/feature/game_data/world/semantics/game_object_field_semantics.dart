@@ -3,8 +3,8 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
 /// Adapts `GameObjectConstants` per-type `Data0..Data23` field specs to
-/// conditional agent semantics.
-abstract final class GameObjectAgentFieldSemantics {
+/// conditional column semantics.
+abstract final class GameObjectFieldSemantics {
   static List<ColumnSemanticBranch> data0(List<String> dependsOn) =>
       _dataSlot(dependsOn.single, 0);
 

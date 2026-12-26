@@ -15,11 +15,11 @@ class PickerFieldRequiresMeaning extends AnalysisRule {
   static const LintCode code = LintCode(
     'picker_field_requires_meaning',
     'Entity field {0}.{1} uses non-const picker options and has no '
-        '@FoxyFieldMeaning annotation, so agent semantics cannot infer it.',
+        '@FoxyFieldMeaning annotation, so the field registry cannot infer it.',
     correctionMessage:
         'Use a compile-time const options/flags reference in a *_view.dart '
         'file, or add @FoxyFieldMeaning on {0}.{1} and regenerate '
-        'agent_field_semantics.g.dart.',
+        'game_data_field_semantics.g.dart.',
     severity: DiagnosticSeverity.WARNING,
   );
 
@@ -141,7 +141,7 @@ class _Visitor extends SimpleAstVisitor<void> {
     return false;
   }
 
-  /// Mirrors `FoxySemanticsGenerator._constObject`: only compile-time const
+  /// Mirrors `_constObject in view_picker.dart`: only compile-time const
   /// references (const fields / top-level variables) can be auto-inferred.
   static bool _isConstInferable(Expression? expr) {
     final Element? element;

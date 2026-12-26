@@ -2,8 +2,8 @@ import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 
-/// Adapts the condition editor's shared parameter specs to the agent catalog.
-abstract final class ConditionAgentFieldSemantics {
+/// Adapts the condition editor's shared parameter specs to column semantics.
+abstract final class ConditionFieldSemantics {
   static const _references = {
     ConditionValueReference.achievement: ColumnReference(
       table: 'foxy.dbc_achievement',

@@ -1,4 +1,4 @@
-import 'package:foxy/feature/game_data/quest/semantics/quest_agent_field_semantics.dart';
+import 'package:foxy/feature/game_data/quest/semantics/quest_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 
 part 'quest_template_entity.g.dart';
@@ -26,7 +26,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '所属区域或任务分类',
     dependsOn: ['questSortId'],
-    branches: QuestAgentFieldSemantics.questSortId,
+    branches: QuestFieldSemantics.questSortId,
   )
   @FoxyFullField('QuestSortID')
   final int questSortId;
@@ -354,7 +354,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '需求生物或游戏对象 1',
     dependsOn: ['requiredNpcOrGo1'],
-    branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+    branches: QuestFieldSemantics.requiredNpcOrGo,
   )
   @FoxyFullField('RequiredNpcOrGo1')
   final int requiredNpcOrGo1;
@@ -362,7 +362,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '需求生物或游戏对象 2',
     dependsOn: ['requiredNpcOrGo2'],
-    branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+    branches: QuestFieldSemantics.requiredNpcOrGo,
   )
   @FoxyFullField('RequiredNpcOrGo2')
   final int requiredNpcOrGo2;
@@ -370,7 +370,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '需求生物或游戏对象 3',
     dependsOn: ['requiredNpcOrGo3'],
-    branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+    branches: QuestFieldSemantics.requiredNpcOrGo,
   )
   @FoxyFullField('RequiredNpcOrGo3')
   final int requiredNpcOrGo3;
@@ -378,7 +378,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '需求生物或游戏对象 4',
     dependsOn: ['requiredNpcOrGo4'],
-    branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+    branches: QuestFieldSemantics.requiredNpcOrGo,
   )
   @FoxyFullField('RequiredNpcOrGo4')
   final int requiredNpcOrGo4;

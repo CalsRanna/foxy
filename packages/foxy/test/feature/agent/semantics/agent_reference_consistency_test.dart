@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:foxy/feature/agent/semantics/agent_field_semantics.dart';
+import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 
 void main() {
-  group('AgentFieldSemantics reference consistency', () {
+  group('GameDataFieldSemantics reference consistency', () {
     late Map<String, Set<String>> entityColumnsByTable;
     late TableCatalog catalog;
     late AgentTool describeReferences;
@@ -15,14 +15,14 @@ void main() {
       final tables = <TableInfo>[];
       final allTableNames = <String>{
         ...entityColumnsByTable.keys,
-        ...AgentFieldSemantics.values.keys,
+        ...GameDataFieldSemantics.values.keys,
       };
       for (final qualified in allTableNames) {
         final dot = qualified.indexOf('.');
         final database = dot == -1 ? '' : qualified.substring(0, dot);
         final name = dot == -1 ? qualified : qualified.substring(dot + 1);
         final semanticsByCol =
-            AgentFieldSemantics.values[qualified] ?? const {};
+            GameDataFieldSemantics.values[qualified] ?? const {};
         final colNames = <String>{
           ...?entityColumnsByTable[qualified],
           ...semanticsByCol.keys,
@@ -47,7 +47,7 @@ void main() {
 
     test('every reference target column matches exact physical casing on known entity tables', () {
       final mismatches = <String>[];
-      for (final entry in AgentFieldSemantics.values.entries) {
+      for (final entry in GameDataFieldSemantics.values.entries) {
         final sourceTable = entry.key;
         for (final colEntry in entry.value.entries) {
           final sourceCol = colEntry.key;

@@ -4,7 +4,7 @@ import 'package:foxy_agent/foxy_agent.dart';
 ///
 /// Positive values reference `foxy.dbc_spell.ID`; negative values reference a
 /// nested subgroup (`-spell_group_stack_rules.group_id`).
-abstract final class SpellGroupAgentFieldSemantics {
+abstract final class SpellGroupFieldSemantics {
   static List<ColumnSemanticBranch> spellId(List<String> dependsOn) {
     final column = dependsOn.single;
     return [

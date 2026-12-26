@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
-import 'package:foxy/feature/agent/semantics/agent_field_semantics.dart';
+import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 
 void main() {
@@ -225,7 +225,7 @@ void main() {
     late ReferenceGraph graph;
 
     setUpAll(() {
-      graph = ReferenceGraph.fromSemantics(AgentFieldSemantics.values);
+      graph = ReferenceGraph.fromSemantics(GameDataFieldSemantics.values);
     });
 
     test('indexes static, conditional, and supplemental item references', () {

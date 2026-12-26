@@ -1,4 +1,4 @@
-import 'package:foxy/feature/game_data/rule/semantics/condition_agent_field_semantics.dart';
+import 'package:foxy/feature/game_data/rule/semantics/condition_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game/definition.dart';
 
@@ -19,7 +19,7 @@ class ConditionEntity with _ConditionEntityMixin {
   @FoxyFieldMeaning.conditional(
     '来源分组',
     dependsOn: ['sourceTypeOrReferenceId'],
-    branches: ConditionAgentFieldSemantics.sourceGroup,
+    branches: ConditionFieldSemantics.sourceGroup,
   )
   @FoxyFullField('SourceGroup', key: true)
   final int sourceGroup;
@@ -28,7 +28,7 @@ class ConditionEntity with _ConditionEntityMixin {
   @FoxyFieldMeaning.conditional(
     '来源条目',
     dependsOn: ['sourceTypeOrReferenceId', 'sourceId', 'sourceEntry'],
-    branches: ConditionAgentFieldSemantics.sourceEntry,
+    branches: ConditionFieldSemantics.sourceEntry,
   )
   @FoxyFullField('SourceEntry', key: true)
   final int sourceEntry;
@@ -62,7 +62,7 @@ class ConditionEntity with _ConditionEntityMixin {
   @FoxyFieldMeaning.conditional(
     '条件参数 1',
     dependsOn: ['conditionTypeOrReference'],
-    branches: ConditionAgentFieldSemantics.value1,
+    branches: ConditionFieldSemantics.value1,
   )
   final int conditionValue1;
 
@@ -71,7 +71,7 @@ class ConditionEntity with _ConditionEntityMixin {
   @FoxyFieldMeaning.conditional(
     '条件参数 2',
     dependsOn: ['conditionTypeOrReference', 'conditionValue1'],
-    branches: ConditionAgentFieldSemantics.value2,
+    branches: ConditionFieldSemantics.value2,
   )
   final int conditionValue2;
 
@@ -80,7 +80,7 @@ class ConditionEntity with _ConditionEntityMixin {
   @FoxyFieldMeaning.conditional(
     '条件参数 3',
     dependsOn: ['conditionTypeOrReference'],
-    branches: ConditionAgentFieldSemantics.value3,
+    branches: ConditionFieldSemantics.value3,
   )
   final int conditionValue3;
 

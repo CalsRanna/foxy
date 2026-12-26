@@ -5,9 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router.gr.dart';
-import 'package:foxy/feature/agent/semantics/agent_field_semantics.dart';
 import 'package:foxy/feature/game_data/loot/repository/creature_loot_template_repository.dart';
 import 'package:foxy/feature/game_data/rule/entity/smart_script_entity.dart';
+import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -54,7 +54,7 @@ void main() {
       const resolver = RouteResolver();
       final store = InMemoryIntegrityIssueStore();
       final scan = IntegrityCheckUseCase(
-        graph: ReferenceGraph.fromSemantics(AgentFieldSemantics.values),
+        graph: ReferenceGraph.fromSemantics(GameDataFieldSemantics.values),
         routeKeyColumnsFor: resolver.routeKeyColumns,
         issueStore: store,
         rules: const [IntegrityRuleId.questRelationMissing],
@@ -152,7 +152,7 @@ void main() {
     const resolver = RouteResolver();
     final store = InMemoryIntegrityIssueStore();
     final scan = IntegrityCheckUseCase(
-      graph: ReferenceGraph.fromSemantics(AgentFieldSemantics.values),
+      graph: ReferenceGraph.fromSemantics(GameDataFieldSemantics.values),
       routeKeyColumnsFor: resolver.routeKeyColumns,
       issueStore: store,
     );
@@ -272,7 +272,7 @@ void main() {
     const resolver = RouteResolver();
     final store = InMemoryIntegrityIssueStore();
     final scan = IntegrityCheckUseCase(
-      graph: ReferenceGraph.fromSemantics(AgentFieldSemantics.values),
+      graph: ReferenceGraph.fromSemantics(GameDataFieldSemantics.values),
       routeKeyColumnsFor: resolver.routeKeyColumns,
       issueStore: store,
       rules: const [

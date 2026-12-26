@@ -18,4 +18,4 @@ targets:
           - lib/**_view_model.dart
       foxy_generator:foxy_semantics:
         generate_for:
-          - lib/feature/agent/semantics/agent_field_semantics.dart
+          - lib/feature/game_data/semantics/game_data_field_semantics.dart

@@ -1,6 +1,6 @@
 # Foxy 代码生成系统
 
-Foxy 用 **「注解声明 + 代码生成 + 显式覆写」** 支撑 160 余张数据库表的 CRUD、字段语义层、模块功能目录与表/主键路由注册表：手写层只声明「是什么」（注解），机械样板由生成器产出（Entity 值语义、Repository 查询层、ViewModel 表单控制器与行为骨架、Agent 字段语义注册表、模块功能目录、RouteRegistry 路由注册表），生成默认覆盖不了的场景在业务类里显式 `@override`。
+Foxy 用 **「注解声明 + 代码生成 + 显式覆写」** 支撑 160 余张数据库表的 CRUD、字段语义层、模块功能目录与表/主键路由注册表：手写层只声明「是什么」（注解），机械样板由生成器产出（Entity 值语义、Repository 查询层、ViewModel 表单控制器与行为骨架、游戏数据字段语义注册表、模块功能目录、RouteRegistry 路由注册表），生成默认覆盖不了的场景在业务类里显式 `@override`。
 
 本文档面向**想理解、扩展或维护生成器本身**的开发者,而不是使用生成器的业务开发者。业务侧使用方式见 [使用指南](usage.md)。
 
@@ -40,7 +40,7 @@ packages/foxy_generator/
         ├── catalog/                   # 跨文件聚合目录（feature_catalog_generator / route_registry_generator）
         ├── entity/                    # Entity（reader / validator / model / emitter / generator）
         ├── repository/                # Repository & Filter（reader / model / emitter / generator）
-        ├── semantics/                 # Agent 字段语义注册表聚合生成器（semantics_generator）
+        ├── semantics/                 # 字段语义聚合（generator、reader、view_picker、model、emitter）
         ├── shared/                    # convention / dart_literal / entity_resolver / naming / source_shape / log_activity_hook
         └── view_model/                # Form / List / Detail / LinkedList / LinkedDetail 生成器
 ```
@@ -57,7 +57,7 @@ packages/foxy_generator/
 | `foxy_feature_catalog` | `FoxyFeatureCatalogGenerator` | `lib/app/catalog/foxy_feature_catalog.dart` | `foxy_feature_catalog.g.dart`（模块主表、筛选框、详情子 Tab 与可编辑 locale 表目录） |
 | `foxy_repository` | `FoxyRepositoryFilterGenerator`, `FoxyRepositoryGenerator` | `lib/**_repository.dart` | `*.g.dart`（Filter 类 + Repository mixin） |
 | `foxy_routes` | `FoxyRouteRegistryGenerator` | `lib/app/router/route_resolver.dart` | `route_resolver.routes.g.dart`（独立库，`RouteRegistry` 表/主键 → 路由注册表） |
-| `foxy_semantics` | `FoxySemanticsGenerator` | `lib/feature/agent/semantics/agent_field_semantics.dart` | `agent_field_semantics.g.dart`（全量表字段语义注册表） |
+| `foxy_semantics` | `FoxySemanticsGenerator` | `lib/feature/game_data/semantics/game_data_field_semantics.dart` | `game_data_field_semantics.g.dart`（全量表字段语义注册表） |
 | `foxy_view_model` | `FoxyDetailViewModelGenerator`, `FoxyLinkedDetailViewModelGenerator`, `FoxyLinkedListViewModelGenerator`, `FoxyListViewModelGenerator` | `lib/**_view_model.dart` | `*.g.dart`（ViewModel mixin） |
 
 要点:

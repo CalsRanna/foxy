@@ -12,7 +12,7 @@
 | `@FoxyBriefField` | Entity class / 字段 | class 上:声明 Brief 投影字段(带类型与默认值);字段上:无参形式标记该物理字段进 Brief |
 | `@FoxyFullEntity(~~table~~)` | Entity class | 声明全量实体;`table:` 省略时推导为 `snake_case(类名去 Entity)`(`CreatureLootTemplateEntity` → `creature_loot_template`)。DBC 表(`foxy.dbc_*`)、复数表名(`conditions`)、拼写差异表(`trainer_spell`)显式声明 |
 | `@FoxyFullField(name, key)` | Entity 字段 | 声明物理列名;`key: true` 标记主键(列名推导为阶段 2) |
-| `@FoxyFieldMeaning` | Entity 字段 | 声明物理列的机器可读语义（`.enumValues` / `.flags` / `.reference` / `.conditional`），由 `FoxySemanticsGenerator` 聚合供博学者解释字段含义；非编译期常量 picker 与动态条件列必须声明 |
+| `@FoxyFieldMeaning` | Entity 字段 | 声明物理列的机器可读语义（`.enumValues` / `.flags` / `.reference` / `.conditional`），由 `FoxySemanticsGenerator` 聚合，供引用图、活动日志和博学者共用；非编译期常量 picker 与动态条件列必须声明 |
 | `@FoxyRepository(~~entity~~, listQuery, linkKey)` | Repository class | `entity:` 省略时由类名推导。`listQuery: true` 开启主表列表查询，与子表的 `linkKey` 互斥 |
 | `@FoxyRepository.picker()` | 只读选择器仓库 | 无参，按仓库名推导实体。只生成表名和筛选器，手写分页和计数 |
 | `@FoxyFilter` | Repository class | 声明列表筛选字段(单事实来源) |

@@ -1,7 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:foxy/app/catalog/table_display_names.dart';
-import 'package:foxy/feature/agent/semantics/agent_field_semantics.dart';
 import 'package:foxy/feature/agent/semantics/character_agent_field_semantics.dart';
+import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:laconic/laconic.dart';
@@ -98,7 +98,7 @@ order by c.TABLE_SCHEMA, c.TABLE_NAME, c.ORDINAL_POSITION
       worldDatabase: worldDatabase,
       charactersDatabase: charactersDatabase,
       authDatabase: authDatabase,
-      semantics: AgentFieldSemantics.values,
+      semantics: GameDataFieldSemantics.values,
     );
   }
 

@@ -1,0 +1,42 @@
+/// Physical table name -> physical column name -> resolved meaning.
+typedef TableMeanings = Map<String, Map<String, ColumnMeaning>>;
+
+sealed class ColumnMeaning {
+  final String label;
+
+  const ColumnMeaning(this.label);
+}
+
+final class ConditionalMeaning extends ColumnMeaning {
+  final List<String> dependsOn;
+  final String branches;
+
+  const ConditionalMeaning(
+    super.label, {
+    required this.dependsOn,
+    required this.branches,
+  });
+}
+
+final class EnumMeaning extends ColumnMeaning {
+  final Map<int, String> values;
+
+  const EnumMeaning(super.label, this.values);
+}
+
+final class FlagsMeaning extends ColumnMeaning {
+  final List<({int value, String label})> flags;
+
+  const FlagsMeaning(super.label, this.flags);
+}
+
+final class ReferenceMeaning extends ColumnMeaning {
+  final String table;
+  final String column;
+
+  const ReferenceMeaning(
+    super.label, {
+    required this.table,
+    required this.column,
+  });
+}

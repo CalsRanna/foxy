@@ -1,4 +1,4 @@
-import 'package:foxy/feature/game_data/world/semantics/game_object_agent_field_semantics.dart';
+import 'package:foxy/feature/game_data/world/semantics/game_object_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game/definition.dart';
 
@@ -39,7 +39,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 0',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data0,
+    branches: GameObjectFieldSemantics.data0,
   )
   @FoxyFullField('Data0')
   final int data0;
@@ -47,7 +47,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 1',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data1,
+    branches: GameObjectFieldSemantics.data1,
   )
   @FoxyFullField('Data1')
   final int data1;
@@ -55,7 +55,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 2',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data2,
+    branches: GameObjectFieldSemantics.data2,
   )
   @FoxyFullField('Data2')
   final int data2;
@@ -63,7 +63,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 3',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data3,
+    branches: GameObjectFieldSemantics.data3,
   )
   @FoxyFullField('Data3')
   final int data3;
@@ -71,7 +71,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 4',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data4,
+    branches: GameObjectFieldSemantics.data4,
   )
   @FoxyFullField('Data4')
   final int data4;
@@ -79,7 +79,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 5',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data5,
+    branches: GameObjectFieldSemantics.data5,
   )
   @FoxyFullField('Data5')
   final int data5;
@@ -87,7 +87,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 6',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data6,
+    branches: GameObjectFieldSemantics.data6,
   )
   @FoxyFullField('Data6')
   final int data6;
@@ -95,7 +95,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 7',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data7,
+    branches: GameObjectFieldSemantics.data7,
   )
   @FoxyFullField('Data7')
   final int data7;
@@ -103,7 +103,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 8',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data8,
+    branches: GameObjectFieldSemantics.data8,
   )
   @FoxyFullField('Data8')
   final int data8;
@@ -111,7 +111,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 9',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data9,
+    branches: GameObjectFieldSemantics.data9,
   )
   @FoxyFullField('Data9')
   final int data9;
@@ -119,7 +119,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 10',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data10,
+    branches: GameObjectFieldSemantics.data10,
   )
   @FoxyFullField('Data10')
   final int data10;
@@ -127,7 +127,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 11',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data11,
+    branches: GameObjectFieldSemantics.data11,
   )
   @FoxyFullField('Data11')
   final int data11;
@@ -135,7 +135,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 12',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data12,
+    branches: GameObjectFieldSemantics.data12,
   )
   @FoxyFullField('Data12')
   final int data12;
@@ -143,7 +143,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 13',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data13,
+    branches: GameObjectFieldSemantics.data13,
   )
   @FoxyFullField('Data13')
   final int data13;
@@ -151,7 +151,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 14',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data14,
+    branches: GameObjectFieldSemantics.data14,
   )
   @FoxyFullField('Data14')
   final int data14;
@@ -159,7 +159,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 15',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data15,
+    branches: GameObjectFieldSemantics.data15,
   )
   @FoxyFullField('Data15')
   final int data15;
@@ -167,7 +167,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 16',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data16,
+    branches: GameObjectFieldSemantics.data16,
   )
   @FoxyFullField('Data16')
   final int data16;
@@ -175,7 +175,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 17',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data17,
+    branches: GameObjectFieldSemantics.data17,
   )
   @FoxyFullField('Data17')
   final int data17;
@@ -183,7 +183,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 18',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data18,
+    branches: GameObjectFieldSemantics.data18,
   )
   @FoxyFullField('Data18')
   final int data18;
@@ -191,7 +191,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 19',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data19,
+    branches: GameObjectFieldSemantics.data19,
   )
   @FoxyFullField('Data19')
   final int data19;
@@ -199,7 +199,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 20',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data20,
+    branches: GameObjectFieldSemantics.data20,
   )
   @FoxyFullField('Data20')
   final int data20;
@@ -207,7 +207,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 21',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data21,
+    branches: GameObjectFieldSemantics.data21,
   )
   @FoxyFullField('Data21')
   final int data21;
@@ -215,7 +215,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 22',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data22,
+    branches: GameObjectFieldSemantics.data22,
   )
   @FoxyFullField('Data22')
   final int data22;
@@ -223,7 +223,7 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFieldMeaning.conditional(
     '数据槽位 23',
     dependsOn: ['type'],
-    branches: GameObjectAgentFieldSemantics.data23,
+    branches: GameObjectFieldSemantics.data23,
   )
   @FoxyFullField('Data23')
   final int data23;

@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:foxy/feature/agent/semantics/agent_field_semantics.dart';
 import 'package:foxy/feature/game_data/item/entity/item_enchantment_template_entity.dart';
 import 'package:foxy/feature/game_data/item/entity/item_template_entity.dart';
 import 'package:foxy/feature/game_data/item/page/item_template/item_template_detail_page.dart';
@@ -12,6 +11,7 @@ import 'package:foxy/feature/game_data/loot/repository/disenchant_loot_template_
 import 'package:foxy/feature/game_data/loot/repository/item_loot_template_repository.dart';
 import 'package:foxy/feature/game_data/loot/repository/milling_loot_template_repository.dart';
 import 'package:foxy/feature/game_data/loot/repository/prospecting_loot_template_repository.dart';
+import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy_core/foxy_core.dart';
 
 void main() {
@@ -137,18 +137,18 @@ void main() {
         'foxy.dbc_item_random_suffix',
       );
       expect(
-        AgentFieldSemantics.values['item_enchantment_template']?['ench'],
+        GameDataFieldSemantics.values['item_enchantment_template']?['ench'],
         isNull,
       );
       expect(
-        AgentFieldSemantics
+        GameDataFieldSemantics
             .values['item_template']?['RandomProperty']
             ?.reference
             ?.table,
         'item_enchantment_template',
       );
       expect(
-        AgentFieldSemantics
+        GameDataFieldSemantics
             .values['item_template']?['RandomSuffix']
             ?.reference
             ?.table,

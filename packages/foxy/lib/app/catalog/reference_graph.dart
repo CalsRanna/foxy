@@ -76,7 +76,7 @@ final class ReferenceEdge {
 /// Read-only reverse foreign-key index built from generated column semantics.
 ///
 /// All static and polymorphic reference edges originate from entity-level
-/// `@FoxyFieldMeaning` annotations compiled into `AgentFieldSemantics.values`.
+/// `@FoxyFieldMeaning` annotations compiled into `GameDataFieldSemantics.values`.
 /// Negative-only conditional branches (`sourceColumn < 0`) automatically infer
 /// [ReferenceMatchMode.negated], while columns that accept both positive and
 /// negative values for the same target are listed in

@@ -1,8 +1,8 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'agent_field_semantics.dart';
+part of 'game_data_field_semantics.dart';
 
-abstract final class AgentFieldSemantics {
+abstract final class GameDataFieldSemantics {
   static const values = <String, Map<String, ColumnSemantics>>{
     'achievement_reward': {
       'ID': ColumnSemantics.reference(
@@ -137,17 +137,17 @@ abstract final class AgentFieldSemantics {
       'ConditionValue1': ColumnSemantics.conditional(
         label: '条件参数 1',
         dependsOn: ['ConditionTypeOrReference'],
-        branches: ConditionAgentFieldSemantics.value1,
+        branches: ConditionFieldSemantics.value1,
       ),
       'ConditionValue2': ColumnSemantics.conditional(
         label: '条件参数 2',
         dependsOn: ['ConditionTypeOrReference', 'ConditionValue1'],
-        branches: ConditionAgentFieldSemantics.value2,
+        branches: ConditionFieldSemantics.value2,
       ),
       'ConditionValue3': ColumnSemantics.conditional(
         label: '条件参数 3',
         dependsOn: ['ConditionTypeOrReference'],
-        branches: ConditionAgentFieldSemantics.value3,
+        branches: ConditionFieldSemantics.value3,
       ),
       'ErrorTextId': ColumnSemantics.enumValues(
         label: '自定义错误',
@@ -454,12 +454,12 @@ abstract final class AgentFieldSemantics {
       'SourceEntry': ColumnSemantics.conditional(
         label: '来源条目',
         dependsOn: ['SourceTypeOrReferenceId', 'SourceId', 'SourceEntry'],
-        branches: ConditionAgentFieldSemantics.sourceEntry,
+        branches: ConditionFieldSemantics.sourceEntry,
       ),
       'SourceGroup': ColumnSemantics.conditional(
         label: '来源分组',
         dependsOn: ['SourceTypeOrReferenceId'],
-        branches: ConditionAgentFieldSemantics.sourceGroup,
+        branches: ConditionFieldSemantics.sourceGroup,
       ),
       'SourceTypeOrReferenceId': ColumnSemantics.enumValues(
         label: '来源类型（负数表示引用条件模板）',
@@ -745,7 +745,7 @@ abstract final class AgentFieldSemantics {
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
-        branches: LootAgentFieldSemantics.item,
+        branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
@@ -1350,12 +1350,12 @@ abstract final class AgentFieldSemantics {
       'entry': ColumnSemantics.conditional(
         label: '目标编号',
         dependsOn: ['sourceType'],
-        branches: DisableAgentFieldSemantics.entry,
+        branches: DisableFieldSemantics.entry,
       ),
       'flags': ColumnSemantics.conditional(
         label: '禁用标志',
         dependsOn: ['sourceType'],
-        branches: DisableAgentFieldSemantics.flags,
+        branches: DisableFieldSemantics.flags,
       ),
       'sourceType': ColumnSemantics.enumValues(
         label: '禁用类型',
@@ -1378,7 +1378,7 @@ abstract final class AgentFieldSemantics {
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
-        branches: LootAgentFieldSemantics.item,
+        branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
@@ -1412,7 +1412,7 @@ abstract final class AgentFieldSemantics {
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
-        branches: LootAgentFieldSemantics.item,
+        branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
@@ -4248,7 +4248,7 @@ abstract final class AgentFieldSemantics {
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
-        branches: LootAgentFieldSemantics.item,
+        branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
@@ -4317,122 +4317,122 @@ abstract final class AgentFieldSemantics {
       'Data0': ColumnSemantics.conditional(
         label: '数据槽位 0',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data0,
+        branches: GameObjectFieldSemantics.data0,
       ),
       'Data1': ColumnSemantics.conditional(
         label: '数据槽位 1',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data1,
+        branches: GameObjectFieldSemantics.data1,
       ),
       'Data10': ColumnSemantics.conditional(
         label: '数据槽位 10',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data10,
+        branches: GameObjectFieldSemantics.data10,
       ),
       'Data11': ColumnSemantics.conditional(
         label: '数据槽位 11',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data11,
+        branches: GameObjectFieldSemantics.data11,
       ),
       'Data12': ColumnSemantics.conditional(
         label: '数据槽位 12',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data12,
+        branches: GameObjectFieldSemantics.data12,
       ),
       'Data13': ColumnSemantics.conditional(
         label: '数据槽位 13',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data13,
+        branches: GameObjectFieldSemantics.data13,
       ),
       'Data14': ColumnSemantics.conditional(
         label: '数据槽位 14',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data14,
+        branches: GameObjectFieldSemantics.data14,
       ),
       'Data15': ColumnSemantics.conditional(
         label: '数据槽位 15',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data15,
+        branches: GameObjectFieldSemantics.data15,
       ),
       'Data16': ColumnSemantics.conditional(
         label: '数据槽位 16',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data16,
+        branches: GameObjectFieldSemantics.data16,
       ),
       'Data17': ColumnSemantics.conditional(
         label: '数据槽位 17',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data17,
+        branches: GameObjectFieldSemantics.data17,
       ),
       'Data18': ColumnSemantics.conditional(
         label: '数据槽位 18',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data18,
+        branches: GameObjectFieldSemantics.data18,
       ),
       'Data19': ColumnSemantics.conditional(
         label: '数据槽位 19',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data19,
+        branches: GameObjectFieldSemantics.data19,
       ),
       'Data2': ColumnSemantics.conditional(
         label: '数据槽位 2',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data2,
+        branches: GameObjectFieldSemantics.data2,
       ),
       'Data20': ColumnSemantics.conditional(
         label: '数据槽位 20',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data20,
+        branches: GameObjectFieldSemantics.data20,
       ),
       'Data21': ColumnSemantics.conditional(
         label: '数据槽位 21',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data21,
+        branches: GameObjectFieldSemantics.data21,
       ),
       'Data22': ColumnSemantics.conditional(
         label: '数据槽位 22',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data22,
+        branches: GameObjectFieldSemantics.data22,
       ),
       'Data23': ColumnSemantics.conditional(
         label: '数据槽位 23',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data23,
+        branches: GameObjectFieldSemantics.data23,
       ),
       'Data3': ColumnSemantics.conditional(
         label: '数据槽位 3',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data3,
+        branches: GameObjectFieldSemantics.data3,
       ),
       'Data4': ColumnSemantics.conditional(
         label: '数据槽位 4',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data4,
+        branches: GameObjectFieldSemantics.data4,
       ),
       'Data5': ColumnSemantics.conditional(
         label: '数据槽位 5',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data5,
+        branches: GameObjectFieldSemantics.data5,
       ),
       'Data6': ColumnSemantics.conditional(
         label: '数据槽位 6',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data6,
+        branches: GameObjectFieldSemantics.data6,
       ),
       'Data7': ColumnSemantics.conditional(
         label: '数据槽位 7',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data7,
+        branches: GameObjectFieldSemantics.data7,
       ),
       'Data8': ColumnSemantics.conditional(
         label: '数据槽位 8',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data8,
+        branches: GameObjectFieldSemantics.data8,
       ),
       'Data9': ColumnSemantics.conditional(
         label: '数据槽位 9',
         dependsOn: ['type'],
-        branches: GameObjectAgentFieldSemantics.data9,
+        branches: GameObjectFieldSemantics.data9,
       ),
       'type': ColumnSemantics.enumValues(
         label: '类型',
@@ -4590,7 +4590,7 @@ abstract final class AgentFieldSemantics {
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
-        branches: LootAgentFieldSemantics.item,
+        branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
@@ -5166,7 +5166,7 @@ abstract final class AgentFieldSemantics {
       'subclass': ColumnSemantics.conditional(
         label: '物品子类别',
         dependsOn: ['class'],
-        branches: ItemAgentFieldSemantics.subclass,
+        branches: ItemFieldSemantics.subclass,
       ),
     },
     'mail_loot_template': {
@@ -5180,7 +5180,7 @@ abstract final class AgentFieldSemantics {
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
-        branches: LootAgentFieldSemantics.item,
+        branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
@@ -5210,7 +5210,7 @@ abstract final class AgentFieldSemantics {
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
-        branches: LootAgentFieldSemantics.item,
+        branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
@@ -5573,7 +5573,7 @@ abstract final class AgentFieldSemantics {
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
-        branches: LootAgentFieldSemantics.item,
+        branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
@@ -5857,7 +5857,7 @@ abstract final class AgentFieldSemantics {
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
-        branches: LootAgentFieldSemantics.item,
+        branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
@@ -6009,7 +6009,7 @@ abstract final class AgentFieldSemantics {
       'QuestSortID': ColumnSemantics.conditional(
         label: '所属区域或任务分类',
         dependsOn: ['QuestSortID'],
-        branches: QuestAgentFieldSemantics.questSortId,
+        branches: QuestFieldSemantics.questSortId,
       ),
       'QuestType': ColumnSemantics.enumValues(
         label: '完成方式',
@@ -6050,22 +6050,22 @@ abstract final class AgentFieldSemantics {
       'RequiredNpcOrGo1': ColumnSemantics.conditional(
         label: '需求生物或游戏对象 1',
         dependsOn: ['RequiredNpcOrGo1'],
-        branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+        branches: QuestFieldSemantics.requiredNpcOrGo,
       ),
       'RequiredNpcOrGo2': ColumnSemantics.conditional(
         label: '需求生物或游戏对象 2',
         dependsOn: ['RequiredNpcOrGo2'],
-        branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+        branches: QuestFieldSemantics.requiredNpcOrGo,
       ),
       'RequiredNpcOrGo3': ColumnSemantics.conditional(
         label: '需求生物或游戏对象 3',
         dependsOn: ['RequiredNpcOrGo3'],
-        branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+        branches: QuestFieldSemantics.requiredNpcOrGo,
       ),
       'RequiredNpcOrGo4': ColumnSemantics.conditional(
         label: '需求生物或游戏对象 4',
         dependsOn: ['RequiredNpcOrGo4'],
-        branches: QuestAgentFieldSemantics.requiredNpcOrGo,
+        branches: QuestFieldSemantics.requiredNpcOrGo,
       ),
       'RewardChoiceItemID1': ColumnSemantics.reference(
         label: '可选奖励物品 1',
@@ -6252,7 +6252,7 @@ abstract final class AgentFieldSemantics {
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
-        branches: LootAgentFieldSemantics.item,
+        branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
@@ -6282,7 +6282,7 @@ abstract final class AgentFieldSemantics {
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
-        branches: LootAgentFieldSemantics.item,
+        branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',
@@ -6312,32 +6312,32 @@ abstract final class AgentFieldSemantics {
       'action_param1': ColumnSemantics.conditional(
         label: '动作参数 1',
         dependsOn: ['action_type', 'action_param2'],
-        branches: SmartScriptAgentFieldSemantics.actionParam1,
+        branches: SmartScriptFieldSemantics.actionParam1,
       ),
       'action_param2': ColumnSemantics.conditional(
         label: '动作参数 2',
         dependsOn: ['action_type'],
-        branches: SmartScriptAgentFieldSemantics.actionParam2,
+        branches: SmartScriptFieldSemantics.actionParam2,
       ),
       'action_param3': ColumnSemantics.conditional(
         label: '动作参数 3',
         dependsOn: ['action_type'],
-        branches: SmartScriptAgentFieldSemantics.actionParam3,
+        branches: SmartScriptFieldSemantics.actionParam3,
       ),
       'action_param4': ColumnSemantics.conditional(
         label: '动作参数 4',
         dependsOn: ['action_type'],
-        branches: SmartScriptAgentFieldSemantics.actionParam4,
+        branches: SmartScriptFieldSemantics.actionParam4,
       ),
       'action_param5': ColumnSemantics.conditional(
         label: '动作参数 5',
         dependsOn: ['action_type'],
-        branches: SmartScriptAgentFieldSemantics.actionParam5,
+        branches: SmartScriptFieldSemantics.actionParam5,
       ),
       'action_param6': ColumnSemantics.conditional(
         label: '动作参数 6',
         dependsOn: ['action_type'],
-        branches: SmartScriptAgentFieldSemantics.actionParam6,
+        branches: SmartScriptFieldSemantics.actionParam6,
       ),
       'action_type': ColumnSemantics.enumValues(
         label: '动作类型',
@@ -6517,7 +6517,7 @@ abstract final class AgentFieldSemantics {
       'entryorguid': ColumnSemantics.conditional(
         label: '脚本宿主实体',
         dependsOn: ['source_type', 'entryorguid'],
-        branches: SmartScriptAgentFieldSemantics.entryOrGuid,
+        branches: SmartScriptFieldSemantics.entryOrGuid,
       ),
       'event_flags': ColumnSemantics.flags(
         label: '事件标志',
@@ -6537,32 +6537,32 @@ abstract final class AgentFieldSemantics {
       'event_param1': ColumnSemantics.conditional(
         label: '事件参数 1',
         dependsOn: ['event_type'],
-        branches: SmartScriptAgentFieldSemantics.eventParam1,
+        branches: SmartScriptFieldSemantics.eventParam1,
       ),
       'event_param2': ColumnSemantics.conditional(
         label: '事件参数 2',
         dependsOn: ['event_type'],
-        branches: SmartScriptAgentFieldSemantics.eventParam2,
+        branches: SmartScriptFieldSemantics.eventParam2,
       ),
       'event_param3': ColumnSemantics.conditional(
         label: '事件参数 3',
         dependsOn: ['event_type'],
-        branches: SmartScriptAgentFieldSemantics.eventParam3,
+        branches: SmartScriptFieldSemantics.eventParam3,
       ),
       'event_param4': ColumnSemantics.conditional(
         label: '事件参数 4',
         dependsOn: ['event_type'],
-        branches: SmartScriptAgentFieldSemantics.eventParam4,
+        branches: SmartScriptFieldSemantics.eventParam4,
       ),
       'event_param5': ColumnSemantics.conditional(
         label: '事件参数 5',
         dependsOn: ['event_type'],
-        branches: SmartScriptAgentFieldSemantics.eventParam5,
+        branches: SmartScriptFieldSemantics.eventParam5,
       ),
       'event_param6': ColumnSemantics.conditional(
         label: '事件参数 6',
         dependsOn: ['event_type'],
-        branches: SmartScriptAgentFieldSemantics.eventParam6,
+        branches: SmartScriptFieldSemantics.eventParam6,
       ),
       'event_phase_mask': ColumnSemantics.flags(
         label: '事件阶段掩码',
@@ -6687,22 +6687,22 @@ abstract final class AgentFieldSemantics {
       'target_param1': ColumnSemantics.conditional(
         label: '目标参数 1',
         dependsOn: ['target_type'],
-        branches: SmartScriptAgentFieldSemantics.targetParam1,
+        branches: SmartScriptFieldSemantics.targetParam1,
       ),
       'target_param2': ColumnSemantics.conditional(
         label: '目标参数 2',
         dependsOn: ['target_type'],
-        branches: SmartScriptAgentFieldSemantics.targetParam2,
+        branches: SmartScriptFieldSemantics.targetParam2,
       ),
       'target_param3': ColumnSemantics.conditional(
         label: '目标参数 3',
         dependsOn: ['target_type'],
-        branches: SmartScriptAgentFieldSemantics.targetParam3,
+        branches: SmartScriptFieldSemantics.targetParam3,
       ),
       'target_param4': ColumnSemantics.conditional(
         label: '目标参数 4',
         dependsOn: ['target_type'],
-        branches: SmartScriptAgentFieldSemantics.targetParam4,
+        branches: SmartScriptFieldSemantics.targetParam4,
       ),
       'target_type': ColumnSemantics.enumValues(
         label: '目标类型',
@@ -6906,7 +6906,7 @@ abstract final class AgentFieldSemantics {
       'spell_id': ColumnSemantics.conditional(
         label: '法术或子法术组',
         dependsOn: ['spell_id'],
-        branches: SpellGroupAgentFieldSemantics.spellId,
+        branches: SpellGroupFieldSemantics.spellId,
       ),
     },
     'spell_group_stack_rules': {
@@ -6939,7 +6939,7 @@ abstract final class AgentFieldSemantics {
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
-        branches: LootAgentFieldSemantics.item,
+        branches: LootFieldSemantics.item,
       ),
       'LootMode': ColumnSemantics.flags(
         label: '掉落模式',

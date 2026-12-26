@@ -3,7 +3,7 @@ import 'package:foxy_game/definition.dart';
 
 /// Adapts `item_template.subclass` per-class labels to conditional agent
 /// semantics.
-abstract final class ItemAgentFieldSemantics {
+abstract final class ItemFieldSemantics {
   static List<ColumnSemanticBranch> subclass(List<String> dependsOn) {
     final classColumn = dependsOn.single;
     return [

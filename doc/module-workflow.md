@@ -95,7 +95,8 @@ git diff --check
 
 生成失败时先处理首条错误，按[常见错误与修复](codegen/usage.md#常见错误与修复)检查命名、注解和依赖，修正后再生成。仅在需要定位生成依赖问题时逐层排查。
 
-- [ ] 检查**生成结果**中新增、修改和删除的文件。除各层 `.g.dart` 外，按改动核对 `router.gr.dart`、`route_resolver.routes.g.dart`、`foxy_feature_catalog.g.dart` 和 `agent_field_semantics.g.dart`。核对主表、筛选顺序、完整键及父页子 Tab 映射。相关产物随源码提交，禁止手改。
+- [ ] 字段语义以实体的 `@FoxyFieldMeaning` 为准。`*_view.dart` 绑定的常量枚举和位标志可由生成器推断。新增条件分支类时，在 [游戏数据语义入口](../packages/foxy/lib/feature/game_data/semantics/game_data_field_semantics.dart) 导入所属域的分支定义。
+- [ ] 检查**生成结果**中新增、修改和删除的文件。除各层 `.g.dart` 外，按改动核对 `router.gr.dart`、`route_resolver.routes.g.dart`、`foxy_feature_catalog.g.dart` 和 `game_data_field_semantics.g.dart`。核对主表、筛选顺序、完整键及父页子 Tab 映射。相关产物随源码提交，禁止手改。
 - [ ] 新增或调整界面时，按第 1 节选定的参考实现完成 [UI 视觉验收](../CONVENTIONS.md#ui-视觉验收)。
 - [ ] 从「更多」打开**独立模块**，核对标题、分组和图标。固定并收藏后重新连接，检查侧边栏和工作台。验证筛选、分页、新建、编辑和取消。
 - [ ] 确认**子表**在父记录首次保存后解锁，关联键正确回填，切换父记录后只显示对应的子记录。
