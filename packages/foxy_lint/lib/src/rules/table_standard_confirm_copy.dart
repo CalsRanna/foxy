@@ -56,25 +56,21 @@ class _Checker extends RecursiveAstVisitor<void> {
       _ => null,
     };
     if (action == null) return;
-    final callback = node.thisOrAncestorOfType<FunctionExpression>();
-    final argument = callback?.parent;
-    final owner = argument?.parent;
-    final menu = owner?.parent;
-    final menuAction =
-        argument is NamedArgument &&
-        (argument.name.lexeme == 'onCopy' ||
-            argument.name.lexeme == 'onDelete') &&
-        menu is MethodInvocation &&
-        menu.methodName.name == 'showRecordActions';
     final type = memberTarget(node)?.staticType?.element?.name;
-    if (!menuAction && type?.endsWith('ViewModel') != true) return;
+    if (type?.endsWith('ViewModel') != true) return;
 
-    // The write must run inside the callback, after confirmation.
-    if (owner is! MethodInvocation ||
-        owner.methodName.name != action ||
-        owner.realTarget?.staticType?.element?.name != 'DialogUtil') {
-      rule.reportAtNode(node);
+    // A confirmed write may be nested inside another callback.
+    for (var parent = node.parent; parent != null; parent = parent.parent) {
+      if (parent is! FunctionExpression) continue;
+      final owner = parent.parent?.parent;
+      if (owner is! MethodInvocation ||
+          owner.realTarget?.staticType?.element?.name != 'DialogUtil') {
+        continue;
+      }
+      if (owner.methodName.name == action) return;
+      break;
     }
+    rule.reportAtNode(node);
   }
 }
 

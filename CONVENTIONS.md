@@ -102,7 +102,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `shortcut_use_registry` | UI 源码中的键盘快捷键必须统一登记在 `FoxyShortcut`，禁止直接实例化 `SingleActivator` |
 | `standard_input_placeholder` | 列表页在 `FoxyListModule.filters` 中按显示顺序声明 `'中文（column）'` 格式的文案，筛选框的 `placeholder` 按顺序引用对应字段。详情/子表表单 `placeholder` 必须为非空英文列名 |
 | `subtable_use_standard_section` | 含 `FoxyDataTable` 的子表视图必须使用 `FoxyTableSection(card: false)` + `loading`/`queryVersion` |
-| `table_standard_confirm_copy` | 含 `FoxyDataTable` 的列表页和子表视图禁止直接调用或引用通用 `confirm`。普通 ViewModel 的 `copy` 放在 `DialogUtil.instance.copyRecord` 回调中，`destroy` 和 `removeRelation` 放在 `deleteRecord` 回调中。检查范围限于当前文件 |
+| `table_standard_confirm_copy` | 含 `FoxyDataTable` 的列表页和子表视图禁止直接调用或引用通用 `confirm`。对当前文件中类型名以 `ViewModel` 结尾的对象，`copy` 放在 `DialogUtil.instance.copyRecord` 回调中，`destroy` 和 `removeRelation` 放在 `deleteRecord` 回调中 |
 | `table_use_record_actions_menu` | 列表/子表右键菜单必须调用 `FoxyContextMenu.showRecordActions` 并传入 `busy` |
 | `use_foxy_alpha` | UI 源码颜色透明度（`withValues(alpha:)` / `withOpacity` / `withAlpha`）与 `Opacity(opacity:)` 禁止游离数字字面量，必须使用 `FoxyTheme.alpha*`（`Subtle`/`Muted`/`Strong`） |
 | `use_foxy_color` | UI 源码禁止硬编码 `Color(...)`、`Colors.*`、`CupertinoColors.*` 或直接读取 `ShadTheme`/`Theme` 颜色方案，必须统一通过 `FoxyTheme` 获取 |

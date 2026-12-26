@@ -88,11 +88,7 @@ void build() {
     const source =
         '''
 $_types
-class Model {
-  void copy(int key) {}
-  void destroy(int key) {}
-}
-void build(Model viewModel) {
+void build(SampleViewModel viewModel) {
   const FoxyDataTable<int>();
   final vm = viewModel;
   FoxyContextMenu.showRecordActions(
@@ -124,6 +120,25 @@ void build(Object context, SampleViewModel vm) {
     ]);
   }
 
+  void test_menuCallbackAndFieldNames_doNotReport() async {
+    await assertNoDiagnostics('''
+$_types
+class Row {
+  final int copy;
+  Row(this.copy);
+}
+void build(Object context, SampleViewModel vm, Row row, void Function() copy) {
+  const FoxyDataTable<int>();
+  void remove(int key) => DialogUtil.instance.deleteRecord(context, () => vm.destroy(key));
+  FoxyContextMenu.showRecordActions(
+    busy: false,
+    onCopy: () => DialogUtil.instance.copyRecord(context, copy),
+    onDelete: () => remove(row.copy),
+  );
+}
+''');
+  }
+
   void test_nonTableConfirmation_doesNotReport() async {
     await assertNoDiagnostics('''
 $_types
@@ -147,6 +162,7 @@ void build(Object context, SampleViewModel vm) {
   dialogs.copyRecord(context, () => vm.copy(12));
   dialogs.deleteRecord(context, () => vm.destroy(12));
   dialogs.deleteRecord(context, () => vm.removeRelation(12));
+  dialogs.deleteRecord(context, () => [12].forEach((key) => vm.destroy(key)));
   DialogUtil.instance.confirmDelete();
   Other().confirm();
   Other().copy();
