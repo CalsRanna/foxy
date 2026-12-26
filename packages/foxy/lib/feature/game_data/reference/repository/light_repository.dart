@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'light_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository.picker()
 @FoxyFilter.integer('id')
 @FoxyFilter.text('map', column: 'm.MapName_lang_zhCN')
 class LightRepository with RepositoryMixin, _LightRepositoryMixin {

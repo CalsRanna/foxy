@@ -123,6 +123,8 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWi
 
 一对一子表以父键作为唯一主键，仅声明 `linkKey` 时只生成单行读写方法。
 
+仅供选择器查询的仓库用 `@FoxyRepository.picker()`。生成器保留 `_table` 和筛选器，分页与计数由仓库实现。需要写入本地化字段的仓库继续用 `@FoxyRepository()`。
+
 ### Reader([repository_reader.dart])→ `RepositoryGenerationModel`
 
 读取流程与校验:

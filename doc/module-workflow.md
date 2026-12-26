@@ -17,7 +17,7 @@
 ## 2. 每张表实现一次数据层
 
 - [ ] 在 `entity/xxx_entity.dart` 为**实体**声明 `@FoxyFullEntity()`，表名与推导结果不同时显式传 `table`。标记所有主键列 `@FoxyFullField(..., key: true)`，核对字段默认值。需要生成列表查询，或选择器使用 Brief 时，显式声明 `@FoxyBriefEntity()`，用 `@FoxyBriefField()` 覆盖全部主键和展示列。
-- [ ] 在 `repository/xxx_repository.dart` 为**仓库**声明 `@FoxyRepository`，复用生成的 `_table`。只补充调用方需要的手写方法。仅供选择器查询的仓库通常只需分页和计数，参考 [ZoneMusicRepository](../packages/foxy/lib/feature/game_data/reference/repository/zone_music_repository.dart)。筛选类型与实体列一致，例如整数 ID 用 `@FoxyFilter.integer('id')`。有 JOIN、别名列或特殊的编号分配规则时，按[覆写模式](codegen/usage.md#覆写模式)补充查询或写入方法。
+- [ ] 在 `repository/xxx_repository.dart` 为**仓库**声明 `@FoxyRepository`，复用生成的 `_table`。只补充调用方需要的手写方法。仅供选择器查询的仓库用 `@FoxyRepository.picker()` 生成表名和筛选器，手写分页和计数。参考 [ZoneMusicRepository](../packages/foxy/lib/feature/game_data/reference/repository/zone_music_repository.dart)。需要写入或编辑本地化字段时保留普通仓库。筛选类型与实体列一致，例如整数 ID 用 `@FoxyFilter.integer('id')`。有 JOIN、别名列或特殊的编号分配规则时，按[覆写模式](codegen/usage.md#覆写模式)补充查询或写入方法。
 - [ ] 在 `view_model/` 按下表实现 **ViewModel**。各层按[命名与结构约定](../CONVENTIONS.md#2-命名与结构)核对文件名、类名、`part`、mixin 和实体的 `fromJson` 委托。注解参数、控制器和覆写点查[生成器使用指南](codegen/usage.md)。
 
 | 情况 | 做法 |

@@ -18,6 +18,10 @@ final class RepositoryEmitter {
       // hand-written class body without a top-level declaration.
       ..writeln('  String get _table => ${dartStringLiteral(model.table)};')
       ..writeln();
+    if (model.pickerOnly) {
+      buffer.writeln('}');
+      return buffer.toString();
+    }
     if (model.queryLayerEnabled) {
       _emitCopy(buffer, model);
       _emitCount(buffer, model);

@@ -22,6 +22,7 @@ final class RepositoryGenerationModel {
 
   /// Scope fields declared via `autoIncrementScope:` (dart names).
   final List<String> autoIncrementScope;
+  final bool pickerOnly;
   final bool queryLayerEnabled;
   final String repositoryClassName;
   final String table;
@@ -37,6 +38,7 @@ final class RepositoryGenerationModel {
     required this.linkKeyFields,
     required this.autoIncrementKey,
     required this.autoIncrementScope,
+    required this.pickerOnly,
     required this.queryLayerEnabled,
     required this.repositoryClassName,
     required this.table,

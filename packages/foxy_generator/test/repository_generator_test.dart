@@ -153,6 +153,35 @@ class SampleRepository with _SampleRepositoryMixin {
   );
 
   test(
+    'picker repositories only generate the table getter and filter',
+    () async {
+      await testBuilder(
+        foxyRepositoryBuilder(BuilderOptions.empty),
+        {
+          repositoryAnnotationAsset: repositoryAnnotationSource,
+          entityAnnotationAsset: entityAnnotationSource,
+          entityAsset: briefEntitySource,
+          repositoryAsset: filterRepositorySource.replaceFirst(
+            '@FoxyRepository(entity: SampleEntity, listQuery: true)',
+            '@FoxyRepository.picker(entity: SampleEntity)',
+          ),
+        },
+        outputs: {
+          'foxy|lib/repository/sample_repository.foxy_repository.g.part':
+              decodedMatches(
+                allOf(<Matcher>[
+                  contains('class SampleFilter'),
+                  contains("String get _table => 'foxy.sample'"),
+                  isNot(contains('Future<')),
+                  isNot(contains('activityKey')),
+                ]),
+              ),
+        },
+      );
+    },
+  );
+
+  test(
     'A matching List ViewModel and filters do not enable list queries',
     () async {
       await testBuilder(

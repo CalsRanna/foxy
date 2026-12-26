@@ -38,6 +38,9 @@ final class FoxyRepository {
   /// derives it from the class name (`XxxRepository` → `XxxEntity`).
   final Type? entity;
 
+  /// Picker repositories supply their own queries and need no record editor.
+  final bool pickerOnly;
+
   /// Generates the main-table list queries for the declared filters.
   /// Mutually exclusive with [linkKey].
   final bool listQuery;
@@ -72,5 +75,13 @@ final class FoxyRepository {
     this.retryOnDuplicate = true,
     this.autoIncrementKey,
     this.autoIncrementScope = const [],
-  });
+  }) : pickerOnly = false;
+
+  const FoxyRepository.picker({this.entity})
+    : pickerOnly = true,
+      listQuery = false,
+      linkKey = const [],
+      retryOnDuplicate = false,
+      autoIncrementKey = null,
+      autoIncrementScope = const [];
 }

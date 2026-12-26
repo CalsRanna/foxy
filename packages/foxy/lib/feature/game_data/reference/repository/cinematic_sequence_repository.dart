@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'cinematic_sequence_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository.picker()
 @FoxyFilter.integer('id')
 class CinematicSequenceRepository
     with RepositoryMixin, _CinematicSequenceRepositoryMixin {

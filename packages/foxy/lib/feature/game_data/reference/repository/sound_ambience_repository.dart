@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'sound_ambience_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository.picker()
 @FoxyFilter.integer('id')
 class SoundAmbienceRepository
     with RepositoryMixin, _SoundAmbienceRepositoryMixin {

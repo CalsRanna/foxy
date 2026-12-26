@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'sound_provider_preferences_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository.picker()
 @FoxyFilter.integer('id')
 @FoxyFilter.text('description')
 class SoundProviderPreferencesRepository

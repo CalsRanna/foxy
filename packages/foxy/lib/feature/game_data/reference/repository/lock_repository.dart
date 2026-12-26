@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'lock_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository.picker()
 @FoxyFilter.integer('id')
 class LockRepository with RepositoryMixin, _LockRepositoryMixin {
   Future<int> countLocks({LockFilter? filter}) async {

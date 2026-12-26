@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'taxi_path_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository.picker()
 @FoxyFilter.integer('id')
 class TaxiPathRepository with RepositoryMixin, _TaxiPathRepositoryMixin {
   Future<int> countTaxiPaths({TaxiPathFilter? filter}) =>

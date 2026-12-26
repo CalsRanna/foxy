@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'vehicle_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository.picker()
 @FoxyFilter.integer('id')
 class VehicleRepository with RepositoryMixin, _VehicleRepositoryMixin {
   Future<int> countVehicles({VehicleFilter? filter}) async {

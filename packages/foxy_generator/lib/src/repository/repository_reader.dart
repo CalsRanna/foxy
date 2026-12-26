@@ -468,6 +468,7 @@ final class RepositoryReader {
       linkKeyFields: List.unmodifiable(linkKeyFields),
       autoIncrementKey: resolvedAutoIncrementKey,
       autoIncrementScope: List.unmodifiable(declaredAutoIncrementScope),
+      pickerOnly: annotation.read('pickerOnly').boolValue,
       queryLayerEnabled: queryLayerEnabled,
       repositoryClassName: repositoryClassName,
       table: table,

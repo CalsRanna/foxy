@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'point_of_interest_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository.picker()
 @FoxyFilter.integer('id')
 @FoxyFilter.text('name')
 class PointOfInterestRepository

@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'zone_intro_music_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository.picker()
 @FoxyFilter.integer('id')
 @FoxyFilter.text('name')
 class ZoneIntroMusicRepository
