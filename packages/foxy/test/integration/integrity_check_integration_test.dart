@@ -242,6 +242,57 @@ void main() {
     expect((await scan.execute()).totalIssueCount, 0);
   });
 
+  test('cycle scans preserve rule order and locate the source rows', () async {
+    addTearDown(Database.instance.close);
+    await connectIntegrationWorldDatabase([
+      '''create table pool_pool (
+        mother_pool int not null, pool_id int not null,
+        primary key (mother_pool, pool_id)
+      )''',
+      'create table game_event_prerequisite (eventEntry int not null, prerequisite_event int)',
+      '''create table reference_loot_template (
+        Entry int not null, Item int not null, Reference int not null
+      )''',
+    ], schema: '${integrationWorldMysqlConfig().database}_cycle_integrity');
+    final db = Database.instance.laconic;
+    addTearDown(
+      () => db.statement(
+        'drop table pool_pool, game_event_prerequisite, reference_loot_template',
+      ),
+    );
+    await db.statement('insert into pool_pool values (2,1),(1,2)');
+    await db.statement(
+      'insert into game_event_prerequisite values (12,11),(11,12),(13,NULL)',
+    );
+    // With no unique index, repeated edges locate the smallest Item.
+    await db.statement(
+      'insert into reference_loot_template values (21,7,22),(22,8,21),(21,4,22)',
+    );
+
+    const resolver = RouteResolver();
+    final store = InMemoryIntegrityIssueStore();
+    final scan = IntegrityCheckUseCase(
+      graph: ReferenceGraph.fromSemantics(AgentFieldSemantics.values),
+      routeKeyColumnsFor: resolver.routeKeyColumns,
+      issueStore: store,
+      rules: const [
+        IntegrityRuleId.poolEventBroken,
+        IntegrityRuleId.referenceLootBroken,
+      ],
+    );
+    final report = await scan.execute();
+    final issues = store.issuesFor(report.scanId);
+    expect(report.ruleResults.map((result) => result.totalCount), [4, 2]);
+    expect(issues.map((issue) => issue.keyValues), [
+      {'mother_pool': 1, 'pool_id': 2},
+      {'mother_pool': 2, 'pool_id': 1},
+      {'eventEntry': 11},
+      {'eventEntry': 12},
+      {'Entry': 21, 'Item': 4},
+      {'Entry': 22, 'Item': 8},
+    ]);
+  });
+
   test('mixed loot warning opens a row in the offending group', () async {
     addTearDown(Database.instance.close);
     await connectIntegrationWorldDatabase([

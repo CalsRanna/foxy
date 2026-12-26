@@ -109,6 +109,7 @@ void main() {
         },
       );
       final store = InMemoryIntegrityIssueStore();
+      final progress = <IntegrityProgress>[];
       final report = await _useCase(
         db,
         store: store,
@@ -117,7 +118,7 @@ void main() {
           IntegrityRuleId.vendorItemMissing,
           IntegrityRuleId.lootGroupChanceExceeded,
         ],
-      ).execute();
+      ).execute(onProgress: progress.add);
       final issues = store.issuesFor(report.scanId);
 
       final lootIssue = issues.firstWhere(
@@ -151,6 +152,12 @@ void main() {
       expect(report.totalIssueCount, 4);
       expect(report.errorCount, 2);
       expect(report.warningCount, 2);
+      expect(progress.last.completedRules, 3);
+      expect(progress.last.totalRules, 3);
+      expect(progress.last.issuesFound, report.totalIssueCount);
+      expect(progress.last.errorCount, report.errorCount);
+      expect(progress.last.warningCount, report.warningCount);
+      expect(progress.last.tablesScanned, report.scannedTableCount);
 
       final lootCalls = db
           .dataCalls()
@@ -687,6 +694,50 @@ void main() {
     expect(store.issuesFor('cancelled-scan'), isEmpty);
     expect((await store.loadLatestReport())?.scanId, 'previous-scan');
   });
+
+  test(
+    'a failed query removes flushed rows and keeps the prior report',
+    () async {
+      final store = InMemoryIntegrityIssueStore();
+      final previous = await _useCase(
+        _FakeDb({}),
+        store: store,
+        rules: const [],
+        scanIdGenerator: () => 'previous',
+      ).execute();
+      final failure = StateError('query failed');
+      final db = _FakeDb(
+        _allTables(),
+        handler: (sql, params, db) {
+          if (sql.contains('FROM `npc_vendor` t')) {
+            return [
+              {'entry': 1205, 'item': 19019},
+            ];
+          }
+          if (sql.contains('FROM `item_template` t')) {
+            expect(
+              store.issuesFor('failed').single.rule,
+              IntegrityRuleId.vendorItemMissing,
+            );
+            throw failure;
+          }
+          return const [];
+        },
+      );
+      final scan = _useCase(
+        db,
+        store: store,
+        scanIdGenerator: () => 'failed',
+        rules: const [
+          IntegrityRuleId.vendorItemMissing,
+          IntegrityRuleId.itemNotSyncedDbc,
+        ],
+      );
+      await expectLater(scan.execute(), throwsA(same(failure)));
+      expect(store.issuesFor('failed'), isEmpty);
+      expect(await store.loadLatestReport(), same(previous));
+    },
+  );
 
   test('orphaned addons retain their GUID without a broken repair link', () async {
     final db = _FakeDb(
