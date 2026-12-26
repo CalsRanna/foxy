@@ -61,7 +61,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `annotation_file_mismatch` | `@Foxy*` 注解类必须位于对应生成器扫描的文件后缀中 |
 | `avoid_top_level_declarations` | 应用与数据/UI 包的 `lib/` 允许顶层私有辅助函数、私有 `const` 和入口函数 `main`、`run*Worker`。其余顶层变量和函数放入所属类。工具包与 `foxy_agent` 豁免 |
 | `class_file_name_match` | 命名空间类名与所在文件名 PascalCase 保持一致 |
-| `detail_form_layout` | 详情表单用 `FoxyFormRow.detail`，每行传入 1 至 4 个字段，组件固定四列等宽并补齐空列。分节标题禁用旧称「基础信息」 |
+| `detail_form_layout` | 详情表单用 `FoxyFormRow.detail`，每行传入 1 至 4 个字段，允许动态字段。组件固定四列等宽并补齐空列，字段不再包 `Expanded`、`Flexible` 或手填空格。分节标题禁用旧称「基础信息」 |
 | `detail_page_use_standard_layout` | `*_detail_page.dart` 必须使用 `FoxyDetailPageLayout`，首 Tab 为「基本信息」，复合 `recordKey` 用 `:` 分隔，禁止使用 `SingleChildScrollView` |
 | `dialog_filter_bar_use_filter_input` | `FoxyDialog.filterBar` 的 `fields` 与自定义选择器弹窗必须统一使用 `FoxyDialog.filterInput` |
 | `english_comments` | Dart 代码注释（`//`、`///`、`/* ... */`）必须英文 |

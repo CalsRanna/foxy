@@ -116,6 +116,24 @@ class _Visitor extends SimpleAstVisitor<void> {
     _check(node);
   }
 
+  Iterable<CollectionElement> _cells(
+    ListLiteral list,
+    Set<ListLiteral> path,
+  ) sync* {
+    if (!path.add(list)) return;
+    for (final cell in list.elements) {
+      if (cell is SpreadElement) {
+        final spread = _resolve(cell.expression);
+        if (spread is ListLiteral) {
+          yield* _cells(spread, path);
+          continue;
+        }
+      }
+      yield cell;
+    }
+    path.remove(list);
+  }
+
   void _check(AstNode? node) {
     if (node == null || !_checked.add(node)) return;
     if (node is ListLiteral) {
@@ -129,12 +147,9 @@ class _Visitor extends SimpleAstVisitor<void> {
       final type = node.constructorName.type.name.lexeme;
       if (type == 'FoxyFormDialog') return;
       if (type == 'FoxyFormRow') {
-        final children = namedArgument(node, 'children');
+        final children = _resolve(namedArgument(node, 'children'));
         if (node.constructorName.name?.name != 'detail' ||
-            (children is ListLiteral &&
-                (children.elements.isEmpty ||
-                    children.elements.length > 4 ||
-                    children.elements.any(_isManualCell)))) {
+            (children is ListLiteral && _invalidFields(children))) {
           rule.reportAtNode(node.constructorName, arguments: [_gridMessage]);
         }
       } else if (type == 'Row') {
@@ -164,6 +179,26 @@ class _Visitor extends SimpleAstVisitor<void> {
     }
   }
 
+  bool _invalidFields(ListLiteral children) {
+    final cells = _cells(children, {}).toList();
+    // Collection if/for and unresolved spreads have a runtime width.
+    if (cells.isEmpty || cells.whereType<Expression>().length > 4) return true;
+    for (final cell in cells) {
+      final field = _resolve(cell);
+      if (field is! Expression) continue;
+      final type = field.staticType?.element?.name;
+      if (type == 'Expanded' || type == 'Flexible' || type == 'Spacer') {
+        return true;
+      }
+      if (type == 'SizedBox' &&
+          field is InstanceCreationExpression &&
+          namedArgument(field, 'child') == null) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   bool _isFormCell(AstNode? cell) {
     // A conditional or spread can change the column count at runtime.
     if (cell is! Expression) return true;
@@ -177,16 +212,17 @@ class _Visitor extends SimpleAstVisitor<void> {
         child.constructorName.type.name.lexeme == 'FoxyFormItem';
   }
 
-  bool _isManualCell(CollectionElement cell) =>
-      cell is InstanceCreationExpression &&
-      cell.constructorName.type.name.lexeme != 'FoxyFormItem';
-
   AstNode? _resolve(AstNode? node) {
     final element = switch (node) {
       SimpleIdentifier() => node.element,
       MethodInvocation() => node.methodName.element,
       _ => null,
     };
-    return _definitions!.values[element] ?? node;
+    final values = _definitions!.values;
+    return values[element] ??
+        (element is PropertyAccessorElement
+            ? values[element.variable]
+            : null) ??
+        node;
   }
 }

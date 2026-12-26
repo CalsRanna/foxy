@@ -20,6 +20,8 @@ class FoxyFormRow {
 class Row { Row({required List<Object> children}); }
 class Column { Column({required List<Object> children}); }
 class Expanded { Expanded({required Object child, int flex = 1}); }
+class Flexible { Flexible({required Object child}); }
+class ListenableBuilder { ListenableBuilder({required Object Function() builder}); }
 class SizedBox { const SizedBox(); }
 class Spacer {}
 class Button {}
@@ -57,6 +59,60 @@ class View {
 }
 ''';
     await assertDiagnostics(source, [lint(source.indexOf('Row(children:'), 3)]);
+  }
+
+  void test_detailRowBuildersAndDynamicFields_allowed() async {
+    await assertNoDiagnostics('''
+$_widgets
+Object build(List<Object> fields) {
+  final item = ListenableBuilder(builder: () => FoxyFormItem());
+  final pair = [item, ListenableBuilder(builder: () => FoxyFormItem())];
+  return FoxyFormSection(children: [
+    FoxyFormRow.detail(children: [item, ListenableBuilder(builder: () => FoxyFormItem())]),
+    FoxyFormRow.detail(children: [...pair, ...pair]),
+    FoxyFormRow.detail(children: [for (final field in fields) field]),
+  ]);
+}
+''');
+  }
+
+  void test_detailRowHiddenLayout_reports() async {
+    const source =
+        '''
+$_widgets
+Object build() {
+  final Object item = $_field;
+  final fields = [item];
+  return FoxyFormSection(children: [
+    FoxyFormRow.detail(children: fields),
+    FoxyFormRow.detail(children: [$_field]),
+    FoxyFormRow.detail(children: [Flexible(child: FoxyFormItem())]),
+    FoxyFormRow.detail(children: [Spacer()]),
+    FoxyFormRow.detail(children: [const SizedBox()]),
+  ]);
+}
+''';
+    await assertDiagnostics(source, [
+      for (final row in 'FoxyFormRow.detail(children:'.allMatches(source))
+        lint(row.start, 'FoxyFormRow.detail'.length),
+    ]);
+  }
+
+  void test_detailRowSpreadOverflow_reports() async {
+    const source =
+        '''
+$_widgets
+final fields = [FoxyFormItem(), FoxyFormItem(), FoxyFormItem(), FoxyFormItem()];
+final form = FoxyFormSection(children: [
+  FoxyFormRow.detail(children: [...fields, FoxyFormItem()]),
+]);
+''';
+    await assertDiagnostics(source, [
+      lint(
+        source.indexOf('FoxyFormRow.detail(children:'),
+        'FoxyFormRow.detail'.length,
+      ),
+    ]);
   }
 
   void test_detailRowsWithOneOrFourFields_allowed() async {
