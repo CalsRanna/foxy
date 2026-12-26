@@ -32,13 +32,13 @@ const wrap = Wrap(spacing: 8, runSpacing: 16);
 
   void test_tokenSpacing_doesNotReport() async {
     await assertNoDiagnostics(r'''
-abstract final class FoxySpacing {
-  static const double sm = 8;
+abstract final class FoxyTheme {
+  static const double spacingSm = 8;
 }
 class Wrap {
   const Wrap({double spacing = 0, double runSpacing = 0});
 }
-const wrap = Wrap(spacing: FoxySpacing.sm, runSpacing: FoxySpacing.sm);
+const wrap = Wrap(spacing: FoxyTheme.spacingSm, runSpacing: FoxyTheme.spacingSm);
 ''');
   }
 }

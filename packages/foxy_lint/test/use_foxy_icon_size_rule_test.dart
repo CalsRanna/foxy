@@ -32,13 +32,13 @@ const icon = Icon(0, size: 16);
 
   void test_tokenIconSize_doesNotReport() async {
     await assertNoDiagnostics(r'''
-abstract final class FoxyIconSize {
-  static const double md = 16;
+abstract final class FoxyTheme {
+  static const double iconSizeMd = 16;
 }
 class Icon {
   const Icon(Object icon, {double? size});
 }
-const icon = Icon(0, size: FoxyIconSize.md);
+const icon = Icon(0, size: FoxyTheme.iconSizeMd);
 ''');
   }
 }
