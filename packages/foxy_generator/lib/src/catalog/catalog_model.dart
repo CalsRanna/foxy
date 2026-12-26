@@ -1,9 +1,11 @@
 final class CatalogDetailPage {
+  final String path;
   final String className;
   final String? keyParamName;
   final List<CatalogTab> tabs;
 
   const CatalogDetailPage({
+    required this.path,
     required this.className,
     required this.keyParamName,
     required this.tabs,

@@ -97,9 +97,10 @@ final class CatalogReader {
         final page = _pageClass(unit, 'DetailPage');
         if (page == null) continue;
         final name = page.namePart.typeName.lexeme;
-        final visitor = _DetailTabVisitor();
+        final visitor = _DetailTabVisitor(asset.path);
         unit.accept(visitor);
         detailPages[name] = CatalogDetailPage(
+          path: asset.path,
           className: name,
           keyParamName: _extractDetailKeyParam(page),
           tabs: visitor.tabs,
@@ -113,6 +114,17 @@ final class CatalogReader {
             includeFilters: includeFilters,
           ),
         );
+      }
+    }
+
+    for (final page in detailPages.values) {
+      for (final (index, tab) in page.tabs.indexed) {
+        if (!views.containsKey(tab.widgetName)) {
+          throw InvalidGenerationSourceError(
+            'Cannot resolve FoxyTab.contents[${index + 1}] in ${page.path}. '
+            'Use the sub-view constructor directly.',
+          );
+        }
       }
     }
 
@@ -397,9 +409,12 @@ final class CatalogReader {
 }
 
 final class _DetailTabVisitor extends RecursiveAstVisitor<void> {
+  final String path;
   final List<CatalogTab> tabs = [];
 
   final Map<String, ListLiteral> _localLists = {};
+
+  _DetailTabVisitor(this.path);
 
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
@@ -438,19 +453,32 @@ final class _DetailTabVisitor extends RecursiveAstVisitor<void> {
     final contents = _resolveListLiteral(
       namedArgument(argumentList, 'contents'),
     );
-    if (labels == null || contents == null) return;
+    if (labels == null || contents == null) {
+      throw InvalidGenerationSourceError(
+        'Declare FoxyTab tabs and contents as list literals in $path.',
+      );
+    }
+    if (labels.elements.length != contents.elements.length) {
+      throw InvalidGenerationSourceError(
+        'FoxyTab tabs and contents must have the same length in $path.',
+      );
+    }
 
-    // Skip index 0 (the primary record tab) and preserve positional pairing.
-    for (
-      var i = 1;
-      i < labels.elements.length && i < contents.elements.length;
-      i++
-    ) {
+    // The first tab is the primary record.
+    for (var i = 1; i < labels.elements.length; i++) {
       final label = _extractTextLabel(labels.elements[i]);
-      final widgetName = _constructorName(contents.elements[i]);
-      if (label != null && label.isNotEmpty && widgetName != null) {
-        tabs.add(CatalogTab(label: label, widgetName: widgetName));
+      if (label == null || label.trim().isEmpty) {
+        throw InvalidGenerationSourceError(
+          'Use Text with a non-empty string literal for FoxyTab.tabs[$i] in $path.',
+        );
       }
+      final widgetName = _constructorName(contents.elements[i]);
+      if (widgetName == null) {
+        throw InvalidGenerationSourceError(
+          'Use a sub-view constructor for FoxyTab.contents[$i] in $path.',
+        );
+      }
+      tabs.add(CatalogTab(label: label, widgetName: widgetName));
     }
   }
 

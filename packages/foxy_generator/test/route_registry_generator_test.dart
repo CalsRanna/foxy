@@ -3,6 +3,8 @@ import 'package:build_test/build_test.dart';
 import 'package:foxy_generator/builder.dart';
 import 'package:test/test.dart';
 
+import 'generator_test_support.dart';
+
 void main() {
   test('both builders resolve the same entities but classify tabs independently', () async {
     const catalog = 'foxy|lib/app/catalog/foxy_feature_catalog.dart';
@@ -78,6 +80,27 @@ class _AddonState extends State<CreatureTemplateAddonView> {
         ),
       },
     );
+  });
+
+  test('fails instead of silently dropping a parent fallback', () async {
+    const page =
+        'foxy|lib/feature/game_data/creature/page/creature_template/'
+        'creature_template_detail_page.dart';
+    final assets = _assets();
+    final source = assets[page]! as String;
+    assets[page] =
+        "const spellLabel = '技能';\n"
+        "${source.replaceFirst("Text('技能')", 'Text(spellLabel)')}";
+    final logs = <String>[];
+    await testBuilder(
+      foxyRoutesBuilder(BuilderOptions.empty),
+      assets,
+      isInput: (assetId) => assetId == _resolverInputAssetId,
+      outputs: {},
+      onLog: (record) => logs.add(record.toString()),
+    );
+    expect(logContains(logs, 'tabs[2]'), isTrue);
+    expect(logContains(logs, 'creature_template_detail_page.dart'), isTrue);
   });
 
   test('generates single-key, composite-key, and sub-table route registrations', () async {

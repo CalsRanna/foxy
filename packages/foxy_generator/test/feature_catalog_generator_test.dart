@@ -105,6 +105,33 @@ class CreatureLocalePickerDelegates {
     },
   );
 
+  for (final (before, after, diagnostic) in [
+    ("Text('模板补充')", 'Text(addonLabel)', 'tabs[1]'),
+    ('CreatureTemplateAddonView(),', 'buildAddon(),', 'contents[1]'),
+    ('CreatureTemplateAddonView(),', 'addon,', 'contents[1]'),
+    ('CreatureTemplateAddonView(),', '', 'same length'),
+    ('tabs: tabs,', 'tabs: buildTabs(),', 'list literals'),
+  ]) {
+    test('rejects replacing $before with $after in a detail tab', () async {
+      const page =
+          '$_creature/page/creature_template/creature_template_detail_page.dart';
+      final assets = _assets();
+      assets[page] =
+          "const addonLabel = '模板补充';\n"
+          "${assets[page]!.replaceFirst(before, after)}";
+      final logs = <String>[];
+      await testBuilder(
+        foxyFeatureCatalogBuilder(BuilderOptions.empty),
+        assets,
+        isInput: (assetId) => assetId == _catalogInputAsset,
+        outputs: {},
+        onLog: (record) => logs.add(record.toString()),
+      );
+      expect(logContains(logs, diagnostic), isTrue);
+      expect(logContains(logs, 'creature_template_detail_page.dart'), isTrue);
+    });
+  }
+
   for (final (reason, filters) in [
     ('external declaration', 'external.filters'),
     ('positional field', "('编号（entry）',)"),
