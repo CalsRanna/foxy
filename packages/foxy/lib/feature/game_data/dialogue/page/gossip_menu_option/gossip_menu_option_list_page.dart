@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -13,6 +14,16 @@ import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.gossipMenuOption,
+  entity: GossipMenuOptionEntity,
+  filters: (
+    menuId: '菜单 ID（MenuID）',
+    optionText: '选项文本（OptionText）',
+    actionMenuId: '目标菜单 ID（ActionMenuID）',
+  ),
+);
 
 /// Standalone global list page for `gossip_menu_option`.
 @RoutePage()
@@ -34,7 +45,7 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.gossipMenuOption.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -58,17 +69,17 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.filterMenuIdController,
-        placeholder: '菜单 ID（MenuID）',
+        placeholder: _module.filters.menuId,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.filterOptionTextController,
-        placeholder: '选项文本（OptionText）',
+        placeholder: _module.filters.optionText,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.filterActionMenuIdController,
-        placeholder: '目标菜单 ID（ActionMenuID）',
+        placeholder: _module.filters.actionMenuId,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -169,7 +180,7 @@ class _GossipMenuOptionListPageState extends State<GossipMenuOptionListPage>
   void _navigateToDetail({GossipMenuOptionKey? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: GossipMenuOptionDetailRoute(gossipMenuOptionKey: key),
-      parentMenu: RouterMenu.gossipMenuOption,
+      parentMenu: _module.menu,
     );
   }
 }

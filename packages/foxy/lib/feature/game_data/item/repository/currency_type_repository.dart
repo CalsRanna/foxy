@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'currency_type_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('name', column: 'it.name')
 class CurrencyTypeRepository

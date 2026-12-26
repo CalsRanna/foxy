@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'emote_text_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('name')
 class EmoteTextRepository with RepositoryMixin, _EmoteTextRepositoryMixin {

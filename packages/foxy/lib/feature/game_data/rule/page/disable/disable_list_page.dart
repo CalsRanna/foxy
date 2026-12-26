@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -13,6 +14,16 @@ import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.disable,
+  entity: DisableEntity,
+  filters: (
+    sourceType: '来源类型（sourceType）',
+    entry: '编号（entry）',
+    comment: '备注或参数（comment / params_0 / params_1）',
+  ),
+);
 
 @RoutePage()
 class DisableListPage extends StatefulWidget {
@@ -32,7 +43,7 @@ class _DisableListPageState extends State<DisableListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.disable.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -56,17 +67,17 @@ class _DisableListPageState extends State<DisableListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.sourceTypeController,
-        placeholder: '来源类型（sourceType）',
+        placeholder: _module.filters.sourceType,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: '编号（entry）',
+        placeholder: _module.filters.entry,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.commentController,
-        placeholder: '备注或参数（comment / params_0 / params_1）',
+        placeholder: _module.filters.comment,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -176,7 +187,7 @@ class _DisableListPageState extends State<DisableListPage>
   void _navigateToDetail({DisableKey? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: DisableDetailRoute(disableKey: key),
-      parentMenu: RouterMenu.disable,
+      parentMenu: _module.menu,
     );
   }
 }

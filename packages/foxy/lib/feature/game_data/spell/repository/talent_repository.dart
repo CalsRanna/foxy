@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'talent_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('spell', column: 'ds.Name_lang_zhCN')
 class TalentRepository with RepositoryMixin, _TalentRepositoryMixin {

@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'pool_template_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('entry')
 @FoxyFilter.text('description')
 class PoolTemplateRepository

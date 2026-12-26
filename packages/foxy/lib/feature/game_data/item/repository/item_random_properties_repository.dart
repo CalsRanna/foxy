@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'item_random_properties_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('name')
 class ItemRandomPropertiesRepository

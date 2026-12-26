@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'glyph_property_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('spellName', column: 'sp.Name_lang_zhCN')
 class GlyphPropertyRepository

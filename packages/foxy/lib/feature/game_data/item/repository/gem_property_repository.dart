@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'gem_property_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('enchantName', column: 'sie.Name_lang_zhCN')
 class GemPropertyRepository with RepositoryMixin, _GemPropertyRepositoryMixin {

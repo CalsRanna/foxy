@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -12,6 +13,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.gossipMenu,
+  entity: GossipMenuEntity,
+  filters: (menuId: '编号（MenuID）', text: '文本（text0_0 / text0_1）'),
+);
 
 @RoutePage()
 class GossipMenuListPage extends StatefulWidget {
@@ -31,7 +38,7 @@ class _GossipMenuListPageState extends State<GossipMenuListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.gossipMenu.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -55,12 +62,12 @@ class _GossipMenuListPageState extends State<GossipMenuListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.menuIdController,
-        placeholder: '编号（MenuID）',
+        placeholder: _module.filters.menuId,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.textController,
-        placeholder: '文本（text0_0 / text0_1）',
+        placeholder: _module.filters.text,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -139,7 +146,7 @@ class _GossipMenuListPageState extends State<GossipMenuListPage>
   void _navigateToDetail({GossipMenuKey? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: GossipMenuDetailRoute(gossipMenuKey: key),
-      parentMenu: RouterMenu.gossipMenu,
+      parentMenu: _module.menu,
     );
   }
 }

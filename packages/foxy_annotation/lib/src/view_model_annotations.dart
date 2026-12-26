@@ -156,11 +156,9 @@ class FoxyLinkedListViewModel {
 /// Annotates a List ViewModel, declaring the entity and repository its list
 /// maps to.
 ///
-/// Filter fields are not re-declared here: the generator reads them from
-/// the repository's `@FoxyFilter` annotations (the same philosophy as
-/// `@FoxyDetailViewModel` inferring from the entity's constructor — a
-/// single source of truth). Only `@FoxyFilter.text` text filters are
-/// supported today.
+/// The repository must declare `@FoxyRepository(listQuery: true)`.
+/// Its `@FoxyFilter.text` and `@FoxyFilter.integer` annotations define
+/// the filter fields and their controllers.
 ///
 /// Controller names match filter field names (single source of truth; no
 /// legacy naming is kept).

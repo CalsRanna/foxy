@@ -5,7 +5,11 @@ import 'package:laconic/laconic.dart';
 
 part 'waypoint_data_point_repository.g.dart';
 
-@FoxyRepository(autoIncrementKey: 'point', autoIncrementScope: ['id'])
+@FoxyRepository(
+  listQuery: true,
+  autoIncrementKey: 'point',
+  autoIncrementScope: ['id'],
+)
 @FoxyFilter.integer('id')
 @FoxyFilter.integer('point')
 @FoxyFilter.integer('moveType', column: 'move_type', defaultValue: -1)

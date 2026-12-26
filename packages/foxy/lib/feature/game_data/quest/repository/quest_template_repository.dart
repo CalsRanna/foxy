@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'quest_template_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('title', column: 'qt.LogTitle')
 class QuestTemplateRepository

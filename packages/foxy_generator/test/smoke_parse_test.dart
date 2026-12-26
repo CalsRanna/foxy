@@ -182,7 +182,7 @@ import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'codegen_sample_repository.g.dart';
 
-@FoxyRepository(entity: CodegenSampleEntity)
+@FoxyRepository(entity: CodegenSampleEntity, listQuery: true)
 @FoxyFilter.text('id')
 @FoxyFilter.text('name')
 class CodegenSampleRepository with _CodegenSampleRepositoryMixin {}

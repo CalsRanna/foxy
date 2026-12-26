@@ -8,12 +8,6 @@ final class RepositoryGenerationModel {
   final String mixinName;
   final List<String> briefProjectionColumns;
 
-  /// Whether `<base>_list_view_model.dart` exists
-  /// (main-table list page).
-  /// Full-list `getXxxs` and `_applyFilter` are only generated for main-table
-  /// repositories.
-  final bool listViewModelPresent;
-
   /// Whether to generate `get*Locales`/`save*Locales` delegates (the
   /// repository mixes in `DbcLocaleRepositoryMixin` and declares
   /// `dbcLocaleTableName`).
@@ -38,7 +32,6 @@ final class RepositoryGenerationModel {
     required this.entityParameterName,
     required this.filterFields,
     required this.keyFields,
-    required this.listViewModelPresent,
     required this.localeHelpersEnabled,
     required this.mixinName,
     required this.briefProjectionColumns,
@@ -56,6 +49,8 @@ final class RepositoryGenerationModel {
   String get briefEntityClassName => 'Brief${baseName}Entity';
 
   String get filterClassName => '${baseName}Filter';
+
+  bool get hasListQuery => queryLayerEnabled && linkKeyFields.isEmpty;
 
   String get keyType =>
       keyFields.length == 1 ? keyFields.single.dartType : '${baseName}Key';

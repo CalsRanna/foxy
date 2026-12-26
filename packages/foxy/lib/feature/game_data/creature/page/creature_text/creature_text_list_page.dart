@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -12,6 +13,16 @@ import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.creatureText,
+  entity: CreatureTextEntity,
+  filters: (
+    creature: '生物编号或名称（CreatureID / name）',
+    text: '台词（Text）',
+    comment: '备注（comment）',
+  ),
+);
 
 @RoutePage()
 class CreatureTextListPage extends StatefulWidget {
@@ -31,7 +42,7 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.creatureText.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -55,17 +66,17 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
     return [
       FoxyStringInput(
         controller: viewModel.creatureController,
-        placeholder: '生物编号或名称（CreatureID / name）',
+        placeholder: _module.filters.creature,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.textController,
-        placeholder: '台词（Text）',
+        placeholder: _module.filters.text,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.commentController,
-        placeholder: '备注（comment）',
+        placeholder: _module.filters.comment,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -182,7 +193,7 @@ class _CreatureTextListPageState extends State<CreatureTextListPage>
   void _navigateToDetail({CreatureTextKey? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: CreatureTextDetailRoute(creatureTextKey: key),
-      parentMenu: RouterMenu.creatureText,
+      parentMenu: _module.menu,
     );
   }
 }

@@ -116,10 +116,10 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWi
 
 ## 3. Repository 生成器(`FoxyRepositoryGenerator`)
 
-入口 [repository_generator.dart]，基类 `GeneratorForAnnotation<FoxyRepository>`。列表查询层由以下条件启用。
+入口 [repository_generator.dart]，基类 `GeneratorForAnnotation<FoxyRepository>`。仓库注解独立决定是否生成列表查询。
 
-- 同名的 `<base>_list_view_model.dart` 中有 `@FoxyListViewModel`。生成器用 `findUniqueAssetByFileName` 定位唯一文件，再用 AST 确认注解。
-- 或者实体有复合主键且仓库声明了 `linkKey`，生成按关联键限定范围的查询。
+- 主表声明 `@FoxyRepository(listQuery: true)` 和至少一个 `@FoxyFilter`。默认只生成单行 CRUD，单独声明筛选字段还会生成 Filter 类。
+- 子表的实体有复合主键且仓库声明了 `linkKey` 时，生成按关联键限定范围的查询。`listQuery: true` 与非空 `linkKey` 互斥。
 
 一对一子表以父键作为唯一主键，仅声明 `linkKey` 时只生成单行读写方法。
 
@@ -132,7 +132,7 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWi
 3. **Key 推断**:扫描实体 `@FoxyFullField(key: true)` 字段;**nullable 的 key 直接报错**(SQL `列 = NULL` 恒不成立,`_whereKey` 会静默匹配 0 行误报「原记录不存在」)。
 4. **Brief 投影列**:字段级 `@FoxyBriefField()` 的物理列收集到 `briefProjectionColumns`(查询 select 用);类级 `@FoxyBriefField.text/integer/...` 是 JOIN 别名,不计入。
 5. **linkKey 校验**:每个声明的 `linkKey:` 必须是实体 key 字段(dart 名);声明了查询层但没有 `@FoxyBriefEntity` / 没有投影列时报错——查询层生成的 `getBrief*`/`count*` 返回 `BriefXxxEntity`,Brief 是「表格行展示模型」声明,与 linkKey 正交但查询层必须依赖它在场。
-6. **Filter 读取**(`_readFilterFields`):`column` 未声明时从 Entity 同名字段推断物理列;推断失败时——主表仓库(有 List VM)报错,子表仓库(无 List VM,不生成 `_applyFilter`)允许(Filter 类仍生成,仅作查询输入对象)。
+6. **Filter 读取**(`_readFilterFields`):`column` 未声明时从 Entity 同名字段推断物理列;开启 `listQuery` 后推断失败会报错。其余仓库只生成筛选输入对象，允许省略物理列。
 7. **强制覆写校验(查询层护栏)**:查询层保持完整基线生成,但生成器无法表达 JOIN——① 主表仓库的 filter 含别名列(`column: 'it.name'`)时,count/getBrief 必须由手写类自行声明;② 实体有类级 Brief 别名字段时,getBrief 必须手写。未声明则构建期报错(带 `Fix:`),而不是生成运行时才会炸的查询。
 8. **locale helpers**:with 列表含 `DbcLocaleRepositoryMixin` 且类声明 `dbcLocaleTableName` 时启用(`localeHelpersEnabled`),生成 `get*Locales` / `update*Locales` 委托;`on` 子句相应扩宽到 `DbcLocaleRepositoryMixin`。
 
@@ -151,7 +151,7 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWi
 | `getXxx(key)` | 主/子表 | `_whereKey(...).limit(1).get()` → null 或 `fromJson` |
 | `getBriefXxxs(...)` | 主表:`({page, filter})` | select 投影列 → `_applyFilter` → orderBy key → limit/offset |
 | | 子表:`(linkKey, {page})` | select 投影列 → where 关联键 → orderBy → limit/offset |
-| `getXxxs()` | 仅主表 | 全量列表(`orderBy key`),供 DBC export 等消费方 |
+| `getXxxs()` | 仅主表 | 按主键排序的全量列表 |
 | `get*Locales` / `update*Locales` | 仅 locale helpers | 委托 `loadDbcLocaleField` / `updateDbcLocaleField` |
 | `storeXxx(entity)` | 主/子表 | 单 int key 且 `<= 0` 抛 `InvalidPrimaryKeyException` → `_beforeStore` → `prepareWriteJson(toJson())` → insert;符合重分配规则的重复键重试一次,再次冲突抛 `DuplicateKeyException`;单 int key 返回实际写入 key,其他 key 返回 void |
 | `updateXxx(originalKey, entity)` | 主/子表 | `_beforeUpdate` → update,duplicate 翻译;**「未命中 0 行」判断在 try 之外**(否则会被 duplicate 分支重新检查)→ 抛 `RecordNotFoundException` |
@@ -219,7 +219,7 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 ### Reader([list_reader.dart])→ `ListGenerationModel`
 
 - 只能标注 `XxxListViewModel`;文件位置;`part`;必须混入 `_XxxListViewModelMixin`,且 `FieldControllerMixin` 与 `QueryVersionMixin` 都必须位于它**之前**。
-- **绑定实体/仓库**:`entity:` / `repository:` 省略时都从类名推导;推导出的仓库经 `resolveClass` 解析并校验 `@FoxyRepository` 唯一(显式传入时保留一对一命名安全网)。
+- **绑定实体/仓库**:`entity:` / `repository:` 省略时都从类名推导;仓库必须声明唯一的 `@FoxyRepository` 并开启 `listQuery`。显式传入时仍校验仓库和实体的命名是否对应。
 - **筛选字段**:从仓库 `@FoxyFilter` 读取(不在 List 注解里重复,单一事实来源);只支持 `@FoxyFilter.text` 与 `@FoxyFilter.integer`(decimal/boolean 构建期报错)。
 - Key 类型:单 key → 字段类型;复合 key → `XxxKey`。
 - 方法名按命名约定直接取:`getBrief<Base>s` / `count<Base>s` / `copy<Base>` / `destroy<Base>`(手写 `@override` 顶掉生成版,签名不匹配由编译器报错)。
@@ -296,20 +296,22 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 
 ### 功能目录和路由共用的 `CatalogReader`
 
-两个 Builder 在各自的 `BuildStep` 中调用 [catalog_reader.dart](../../packages/foxy_generator/lib/src/catalog/catalog_reader.dart)，用 `parseString` 解析实体、ViewModel、列表页导航、详情页和子 Tab。解析结果由 [catalog_model.dart](../../packages/foxy_generator/lib/src/catalog/catalog_model.dart) 定义。读取源码时无需解析 Flutter SDK 或 `router.gr.dart`，避免首次构建时出现循环依赖。
+两个 Builder 在各自的 `BuildStep` 中调用 [catalog_reader.dart](../../packages/foxy_generator/lib/src/catalog/catalog_reader.dart)，用 `parseString` 解析实体、ViewModel、列表页模块声明、详情页和子 Tab。解析结果由 [catalog_model.dart](../../packages/foxy_generator/lib/src/catalog/catalog_model.dart) 定义。读取源码时无需解析 Flutter SDK 或 `router.gr.dart`，避免首次构建时出现循环依赖。
+
+每个 `*_list_page.dart` 在顶层声明一个 [FoxyListModule 常量](usage.md#列表页声明)。两个生成器直接读取 `menu` 和 `entity`，按 `XxxListPage` 对应 `XxxDetailPage`。页面获取 ViewModel 或调用导航的方式不影响主表和菜单。
 
 子视图优先关联通过 GetIt 获取的 ViewModel，再查找父页面传入的字段。功能目录根据匹配到实体的首个 ViewModel 和 `FoxyTableSection` 判断子 Tab 类型。路由推断父表回退时会检查该视图的全部 ViewModel。筛选框校验仅在功能目录生成时执行。
 
 ### `FoxyFeatureCatalogGenerator`（[feature_catalog_generator.dart]）
 
 - 入口文件：`lib/app/catalog/foxy_feature_catalog.dart` → `foxy_feature_catalog.g.dart`。
-- 从 `FoxyListPageLayout.filters` 按显示顺序读取 `FoxyStringInput` 和 `FoxyIntFilterInput` 的 `placeholder` 字符串字面量。支持内联列表和同一类中的方法调用（如 `filters: _searchFields()`），方法体须为 `=> [...]` 或 `{ return [...]; }`。遇到无法解析的列表、控件或占位文字时，生成器会报告页面、文件和修复建议。
+- 从 `FoxyListModule.filters` 按声明顺序读取具名记录中的非空字符串字面量。页面与功能目录共用这些文案。`standard_input_placeholder` 检查文案格式和页面引用顺序。
 - 跨 `lib/feature/game_data/` 与各业务域的 `lib/feature/game_data/<domain>/picker/<domain>_locale_picker_delegates.dart`（`lib/**/*_locale_picker_delegates.dart`）聚合每个 `RouterMenu` 数据模块的主物理表、列表筛选框 placeholder、详情子 Tab（表/表单形态）及可编辑 locale 表，供博学者 `find_foxy_feature` 与 `list_foxy_table_coverage` 工具消费。[菜单契约测试](../../packages/foxy/test/app/catalog/feature_domain_test.dart)核对模块菜单与生成目录，`locale_picker_use_central_delegates` 检查本地化委托。
 
 ### `FoxyRouteRegistryGenerator`（[route_registry_generator.dart]）
 
 - 入口文件：`lib/app/router/route_resolver.dart` → `route_resolver.routes.g.dart`（独立 `LibraryBuilder` 输出，不走 `combining_builder`）。
-- 聚合 `@FoxyFullEntity` / `@FoxyFullField(..., key: true)`、`@FoxyRepository(linkKey: ...)`、ViewModel 注解以及 `*_list_page.dart` / `*_detail_page.dart` 的路由构造参数与子 Tab 关系，生成 `RouteRegistry`（单主键/复合主键路由映射、父表回退映射与路由名反查表），供 `RouteResolver` 统一服务 Where Used 跳转、博学者 `foxy://` 深链解析与详情页顶栏动作注入。顶栏使用 `GeneratedRouteTarget.keyValues` 将已保存的单键或复合键映射为完整的物理列名和值，路由参数只用于初始化记录。
+- 聚合 `@FoxyFullEntity` / `@FoxyFullField(..., key: true)`、`@FoxyRepository(linkKey: ...)`、`FoxyListModule`、详情页构造参数和子 Tab 关系，生成 `RouteRegistry`（单主键/复合主键路由映射、父表回退映射与路由名反查表），供 `RouteResolver` 统一服务 Where Used 跳转、博学者 `foxy://` 深链解析与详情页顶栏动作注入。顶栏使用 `GeneratedRouteTarget.keyValues` 将已保存的单键或复合键映射为完整的物理列名和值，路由参数只用于初始化记录。
 
 ---
 
@@ -331,4 +333,4 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 | `app/catalog/foxy_feature_catalog.dart` | `foxy_feature_catalog.g.dart`（`RouterMenu` 到主表、筛选框、详情子 Tab 与 locale 表的静态目录） |
 | `app/router/route_resolver.dart` | `route_resolver.routes.g.dart`（`RouteRegistry`：物理表/主键/路由名到 `PageRouteInfo` 与 `RouterMenu` 的静态注册表） |
 
-> `getXxxs`(全量列表)只为主表仓库生成(子表无 DBC export 等全量消费方);`get*Locales`/`update*Locales` 只在仓库混入 `DbcLocaleRepositoryMixin` 时生成。
+> `getXxxs`（全量列表）只为开启 `listQuery` 的仓库生成。`get*Locales`/`update*Locales` 只在仓库混入 `DbcLocaleRepositoryMixin` 时生成。

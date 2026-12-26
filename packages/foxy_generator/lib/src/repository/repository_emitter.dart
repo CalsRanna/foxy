@@ -28,9 +28,7 @@ final class RepositoryEmitter {
     if (model.queryLayerEnabled) {
       _emitGetBrief(buffer, model);
     }
-    // Full-list queries are generated only for main-table repositories
-    // (child tables have no full consumers such as DBC export).
-    if (model.listViewModelPresent) {
+    if (model.hasListQuery) {
       _emitGetAll(buffer, model);
     }
     if (model.localeHelpersEnabled) {
@@ -41,7 +39,7 @@ final class RepositoryEmitter {
     if (model.localeHelpersEnabled) {
       _emitUpdateLocales(buffer, model);
     }
-    if (model.listViewModelPresent) {
+    if (model.hasListQuery) {
       _emitApplyFilter(buffer, model);
     }
     _emitWriteHooks(buffer, model);

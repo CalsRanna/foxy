@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'quest_faction_reward_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 class QuestFactionRewardRepository
     with RepositoryMixin, _QuestFactionRewardRepositoryMixin {

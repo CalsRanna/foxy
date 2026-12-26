@@ -85,59 +85,71 @@ class CreatureLocalePickerDelegates {
     },
   );
 
-  test('reads inline filters and ignores unconnected helpers', () async {
-    final assets = _assets(
-      layout: """const FoxyListPageLayout(filters: [
-        FoxyStringInput(placeholder: '名称（name）'),
-        FoxyIntFilterInput(placeholder: '编号（entry）'),
-      ])""",
-    );
-    await testBuilder(
-      foxyFeatureCatalogBuilder(BuilderOptions.empty),
-      assets,
-      isInput: (assetId) => assetId == _catalogInputAsset,
-      outputs: {
-        _catalogOutputAsset: decodedMatches(
-          allOf(
-            contains("filters: ['名称（name）', '编号（entry）']"),
-            isNot(contains("filters: ['编号（entry）'")),
-            isNot(contains('unrelated')),
+  test(
+    'uses declaration order even when widgets and navigation change',
+    () async {
+      await testBuilder(
+        foxyFeatureCatalogBuilder(BuilderOptions.empty),
+        _assets(filters: "(name: '名称（name）', entry: '编号（entry）')"),
+        isInput: (id) => id == _catalogInputAsset,
+        outputs: {
+          _catalogOutputAsset: decodedMatches(
+            allOf(
+              contains("filters: ['名称（name）', '编号（entry）']"),
+              isNot(contains("filters: ['编号（entry）'")),
+              isNot(contains('unrelated')),
+            ),
           ),
-        ),
-      },
-    );
-  });
+        },
+      );
+    },
+  );
 
   for (final (reason, filters) in [
-    ('external builder', 'external.filters()'),
-    ('conditional returns', '_conditionalFields()'),
-    ('dynamic placeholder', '[FoxyStringInput(placeholder: label)]'),
-    (
-      'missing placeholder',
-      "[FoxyStringInput(placeholder: '名称（name）'), FoxyIntFilterInput()]",
-    ),
-    ('spread element', '[...otherFields]'),
+    ('external declaration', 'external.filters'),
+    ('positional field', "('编号（entry）',)"),
+    ('dynamic label', '(name: label)'),
+    ('empty label', "(name: ' ')"),
   ]) {
-    test('rejects list filters with $reason', () async {
+    test('rejects module filters with $reason', () async {
       final logs = <String>[];
       await testBuilder(
         foxyFeatureCatalogBuilder(BuilderOptions.empty),
-        _assets(layout: 'FoxyListPageLayout(filters: $filters)'),
+        _assets(filters: filters),
         isInput: (assetId) => assetId == _catalogInputAsset,
         outputs: {},
         onLog: (record) => logs.add(record.toString()),
       );
-      expect(
-        logContains(
-          logs,
-          'Cannot extract filters for CreatureTemplateListPage',
-        ),
-        isTrue,
-      );
+      expect(logContains(logs, 'FoxyListModule.filters'), isTrue);
       expect(logContains(logs, 'creature_template_list_page.dart'), isTrue);
-      expect(logContains(logs, 'FoxyListPageLayout.filters'), isTrue);
     });
   }
+
+  test(
+    'missing module metadata fails even with recognizable navigation',
+    () async {
+      final logs = <String>[];
+      await testBuilder(
+        foxyFeatureCatalogBuilder(BuilderOptions.empty),
+        {
+          ..._assets(),
+          '$_creature/page/orphan/orphan_list_page.dart': '''
+class OrphanListPage {
+  void open() => facade.navigateToDetail(
+    route: OrphanDetailRoute(),
+    parentMenu: RouterMenu.orphan,
+  );
+}
+''',
+        },
+        isInput: (id) => id == _catalogInputAsset,
+        outputs: {},
+        onLog: (record) => logs.add(record.toString()),
+      );
+      expect(logContains(logs, 'FoxyListModule'), isTrue);
+      expect(logContains(logs, 'orphan_list_page.dart'), isTrue);
+    },
+  );
 
   test('the catalog ignores flat entry points and pages', () async {
     const flatCatalog = 'foxy|lib/router/foxy_feature_catalog.dart';
@@ -163,14 +175,8 @@ class CreatureLocalePickerDelegates {
     final assets = {
       ..._assets(),
       '$_creature/page/orphan/orphan_list_page.dart': '''
-class OrphanListPage {
-  void _go() {
-    facade.navigateToDetail(
-      route: OrphanDetailRoute(),
-      parentMenu: RouterMenu.orphan,
-    );
-  }
-}
+const _module = FoxyListModule(menu: RouterMenu.orphan, entity: OrphanEntity, filters: ());
+class OrphanListPage {}
 ''',
     };
     final logs = <String>[];
@@ -184,7 +190,7 @@ class OrphanListPage {
     );
 
     expect(
-      logContains(logs, 'Cannot resolve primary table for OrphanListPage'),
+      logContains(logs, 'Cannot resolve OrphanEntity for OrphanListPage'),
       isTrue,
     );
   });
@@ -193,15 +199,8 @@ class OrphanListPage {
     final assets = {
       ..._assets(),
       '$_creature/page/creature_template/dup_list_page.dart': '''
-class DupListPage {
-  final viewModel = GetIt.instance.get<CreatureTemplateListViewModel>();
-  void _go() {
-    facade.navigateToDetail(
-      route: CreatureTemplateDetailRoute(),
-      parentMenu: RouterMenu.creatureTemplate,
-    );
-  }
-}
+const _module = FoxyListModule(menu: RouterMenu.creatureTemplate, entity: CreatureTemplateEntity, filters: ());
+class DupListPage {}
 ''',
     };
     final logs = <String>[];
@@ -232,7 +231,7 @@ const _creature = '$_gameData/creature';
 const _gameData = 'foxy|lib/feature/game_data';
 
 Map<String, String> _assets({
-  String layout = 'FoxyListPageLayout(filters: _searchFields())',
+  String filters = "(entry: '编号（entry）', name: '名称（name）')",
 }) => {
   annotationAsset: annotationSource,
   _catalogInputAsset: _catalogInputSource,
@@ -264,10 +263,6 @@ class CreatureTemplateDetailViewModel {}
 @FoxyDetailViewModel()
 class EmoteTextDataDetailViewModel {}
 ''',
-  '$_creature/view_model/creature_template_list_view_model.dart': '''
-@FoxyListViewModel()
-class CreatureTemplateListViewModel {}
-''',
   '$_creature/view_model/creature_template_addon_linked_detail_view_model.dart':
       '''
 @FoxyLinkedDetailViewModel()
@@ -277,36 +272,20 @@ class CreatureTemplateAddonLinkedDetailViewModel {}
 @FoxyLinkedListViewModel()
 class NpcVendorLinkedListViewModel {}
 ''',
-  '$_gameData/loot/view_model/shared_loot_global_list_view_model.dart': '''
-class SharedLootGlobalListViewModel {}
-''',
   '$_creature/page/creature_template/creature_template_list_page.dart':
       '''
-class CreatureTemplateListPage extends StatefulWidget {}
-class _CreatureTemplateListPageState extends State<CreatureTemplateListPage> {
-  final viewModel = GetIt.instance.get<CreatureTemplateListViewModel>();
-  Widget build() => $layout;
-  List<Widget> _buildFilters() => [FoxyStringInput(placeholder: 'unrelated')];
-  List<Widget> _conditionalFields() {
-    if (compact) return [];
-    return [FoxyStringInput(placeholder: '名称（name）')];
-  }
-  List<Widget> _searchFields() {
-    return [
-      FoxyIntFilterInput(controller: viewModel.entry, placeholder: '编号（entry）',
-          onSubmitted: (_) => log(placeholder: 'unrelated')),
-      FoxyStringInput(controller: viewModel.name, placeholder: '名称（name）'),
-    ];
-  }
-  void _navigateToDetail() {
-    GetIt.instance.get<RouterFacade>().navigateToDetail(
-      route: CreatureTemplateDetailRoute(),
-      parentMenu: RouterMenu.creatureTemplate,
-    );
-  }
-}
-class Other {
-  List<Widget> _searchFields() => [FoxyStringInput(placeholder: 'unrelated')];
+const _module = FoxyListModule(
+  menu: RouterMenu.creatureTemplate,
+  entity: CreatureTemplateEntity,
+  filters: $filters,
+);
+class CreatureTemplateListPage {
+  final other = GetIt.instance.get<NpcVendorLinkedListViewModel>();
+  Widget build() => FoxyListPageLayout(filters: external.filters());
+  void openOther() => router.navigateToDetail(
+    route: UnrelatedDetailRoute(),
+    parentMenu: RouterMenu.unrelated,
+  );
 }
 ''',
   '$_creature/page/creature_template/creature_template_detail_page.dart': '''
@@ -366,19 +345,11 @@ class _EntityQuestRelationViewState extends State<EntityQuestRelationView> {
 ''',
   '$_gameData/loot/page/creature_loot_template/creature_loot_template_list_page.dart':
       '''
+const _module = FoxyListModule(
+  menu: RouterMenu.creatureLootTemplate,
+  entity: CreatureLootTemplateEntity,
+  filters: (entry: '掉落组编号（Entry）'),
+);
 class CreatureLootTemplateListPage extends StatefulWidget {}
-class _CreatureLootTemplateListPageState extends State<CreatureLootTemplateListPage> {
-  final viewModel = GetIt.instance.get<SharedLootGlobalListViewModel>();
-  List<Widget> _lootFilters() => [
-    FoxyStringInput(placeholder: '掉落组编号（Entry）'),
-  ];
-  Widget build() => FoxyListPageLayout(filters: _lootFilters());
-  void _navigateToDetail() {
-    GetIt.instance.get<RouterFacade>().navigateToDetail(
-      route: CreatureLootTemplateDetailRoute(),
-      parentMenu: RouterMenu.creatureLootTemplate,
-    );
-  }
-}
 ''',
 };

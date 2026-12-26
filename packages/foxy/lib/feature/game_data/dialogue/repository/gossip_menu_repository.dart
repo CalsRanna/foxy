@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'gossip_menu_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('menuId')
 @FoxyFilter.text('text', column: 'nt.text0_0')
 class GossipMenuRepository with RepositoryMixin, _GossipMenuRepositoryMixin {

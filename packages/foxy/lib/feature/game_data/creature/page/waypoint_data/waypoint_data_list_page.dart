@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -15,6 +16,12 @@ import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.waypointData,
+  entity: WaypointDataPointEntity,
+  filters: (id: '路径编号（id）', point: '点序号（point）', moveType: '移动类型（move_type）'),
+);
 
 @RoutePage()
 class WaypointDataListPage extends StatelessWidget {
@@ -47,7 +54,7 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
       return SignalBuilder(builder: (_) => _buildTable());
     }
     return FoxyListPageLayout(
-      title: RouterMenu.waypointData.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -77,17 +84,17 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: '路径编号（id）',
+        placeholder: _module.filters.id,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.pointController,
-        placeholder: '点序号（point）',
+        placeholder: _module.filters.point,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.moveTypeController,
-        placeholder: '移动类型（move_type）',
+        placeholder: _module.filters.moveType,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -193,7 +200,7 @@ class _WaypointDataListViewState extends State<WaypointDataListView>
     if (pathId == null) {
       GetIt.instance.get<RouterFacade>().navigateToDetail(
         route: WaypointDataDetailRoute(waypointDataPointKey: key),
-        parentMenu: RouterMenu.waypointData,
+        parentMenu: _module.menu,
       );
       return;
     }

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -14,6 +15,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.skinningLootTemplate,
+  entity: SkinningLootTemplateEntity,
+  filters: (entry: '模板编号（Entry）', name: '物品名称（name）'),
+);
 
 @RoutePage()
 class SkinningLootTemplateListPage extends StatefulWidget {
@@ -37,7 +44,7 @@ class _SkinningLootTemplateListPageState
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.skinningLootTemplate.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,12 +68,12 @@ class _SkinningLootTemplateListPageState
     return [
       FoxyIntFilterInput(
         controller: viewModel.filterEntryController,
-        placeholder: '模板编号（Entry）',
+        placeholder: _module.filters.entry,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.filterNameController,
-        placeholder: '物品名称（name）',
+        placeholder: _module.filters.name,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -132,7 +139,7 @@ class _SkinningLootTemplateListPageState
   void _navigateToDetail({SkinningLootTemplateKey? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: SkinningLootTemplateDetailRoute(skinningLootTemplateKey: key),
-      parentMenu: RouterMenu.skinningLootTemplate,
+      parentMenu: _module.menu,
     );
   }
 }

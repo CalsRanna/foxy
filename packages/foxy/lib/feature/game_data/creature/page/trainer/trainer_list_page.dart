@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -12,6 +13,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.trainer,
+  entity: TrainerEntity,
+  filters: (id: '编号（Id）', greeting: '问候语（Greeting）'),
+);
 
 @RoutePage()
 class TrainerListPage extends StatefulWidget {
@@ -31,7 +38,7 @@ class _TrainerListPageState extends State<TrainerListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.trainer.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -55,12 +62,12 @@ class _TrainerListPageState extends State<TrainerListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: '编号（Id）',
+        placeholder: _module.filters.id,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.greetingController,
-        placeholder: '问候语（Greeting）',
+        placeholder: _module.filters.greeting,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -151,7 +158,7 @@ class _TrainerListPageState extends State<TrainerListPage>
   void _navigateToDetail({int? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: TrainerDetailRoute(trainerKey: key),
-      parentMenu: RouterMenu.trainer,
+      parentMenu: _module.menu,
     );
   }
 }

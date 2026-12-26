@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'game_object_template_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('entry')
 @FoxyFilter.text('name')
 class GameObjectTemplateRepository

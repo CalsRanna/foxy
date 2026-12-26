@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'creature_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('guid')
 @FoxyFilter.integer('id')
 @FoxyFilter.text('templateName', column: 't.name')

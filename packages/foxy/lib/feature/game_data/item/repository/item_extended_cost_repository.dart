@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'item_extended_cost_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('itemName', column: 'it.name')
 class ItemExtendedCostRepository

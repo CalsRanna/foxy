@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'area_table_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id', column: 'a.ID')
 @FoxyFilter.text('name', column: 'a.AreaName_lang_zhCN')
 class AreaTableRepository

@@ -18,7 +18,8 @@ class StandardInputPlaceholder extends AnalysisRule {
     'standard_input_placeholder',
     'Input placeholder does not follow the project format convention.',
     correctionMessage:
-        'Use a "ChineseLabel\uFF08column\uFF09" string literal in list-page filters and '
+        'Declare "ChineseLabel\uFF08column\uFF09" strings in FoxyListModule.filters '
+        'and use them in order as list placeholders. Use '
         'English column names in detail/sub-table forms.',
     severity: DiagnosticSeverity.WARNING,
   );
@@ -71,7 +72,18 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
     final collector = ListPageCollector();
     node.accept(collector);
 
-    for (final element in collector.filters) {
+    final labels = collector.filterLabels;
+    for (final (index, field) in labels.indexed) {
+      final label = field.label;
+      final value = label is StringLiteral ? label.stringValue : null;
+      if (index >= collector.filters.length ||
+          value == null ||
+          !_listFilterPattern.hasMatch(value)) {
+        rule.reportAtNode(label);
+      }
+    }
+
+    for (final (index, element) in collector.filters.indexed) {
       final placeholderArg = namedArgumentNode(
         element.argumentList,
         'placeholder',
@@ -80,9 +92,9 @@ class _UnitVisitor extends SimpleAstVisitor<void> {
         rule.reportAtNode(element.constructorName);
         continue;
       }
-      final expression = placeholderArg.argumentExpression;
-      final value = expression is StringLiteral ? expression.stringValue : null;
-      if (value == null || !_listFilterPattern.hasMatch(value)) {
+      if (index >= labels.length ||
+          placeholderArg.argumentExpression.toSource() !=
+              labels[index].reference) {
         rule.reportAtNode(placeholderArg);
       }
     }

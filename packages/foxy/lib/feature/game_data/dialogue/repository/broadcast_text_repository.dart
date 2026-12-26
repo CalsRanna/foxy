@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'broadcast_text_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id', column: 'bt.ID')
 @FoxyFilter.text('text', column: 'bt.MaleText')
 class BroadcastTextRepository

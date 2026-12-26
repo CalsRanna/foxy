@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'scaling_stat_distribution_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 class ScalingStatDistributionRepository
     with RepositoryMixin, _ScalingStatDistributionRepositoryMixin {

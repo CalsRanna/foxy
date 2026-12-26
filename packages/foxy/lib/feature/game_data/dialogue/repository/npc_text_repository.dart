@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'npc_text_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('text', column: 'text0_0')
 class NpcTextRepository with RepositoryMixin, _NpcTextRepositoryMixin {

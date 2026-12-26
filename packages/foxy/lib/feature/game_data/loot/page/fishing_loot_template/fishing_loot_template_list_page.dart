@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -12,6 +13,16 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.fishingLootTemplate,
+  entity: FishingLootTemplateEntity,
+  filters: (
+    entry: '模板编号（Entry）',
+    areaName: '区域名称（AreaName_lang_zhCN）',
+    name: '物品名称（name）',
+  ),
+);
 
 @RoutePage()
 class FishingLootTemplateListPage extends StatefulWidget {
@@ -33,7 +44,7 @@ class _FishingLootTemplateListPageState
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.fishingLootTemplate.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -57,17 +68,17 @@ class _FishingLootTemplateListPageState
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: '模板编号（Entry）',
+        placeholder: _module.filters.entry,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.areaNameController,
-        placeholder: '区域名称（AreaName_lang_zhCN）',
+        placeholder: _module.filters.areaName,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: '物品名称（name）',
+        placeholder: _module.filters.name,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -193,7 +204,7 @@ class _FishingLootTemplateListPageState
   void _navigateToDetail({FishingLootTemplateKey? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: FishingLootTemplateDetailRoute(fishingLootTemplateKey: key),
-      parentMenu: RouterMenu.fishingLootTemplate,
+      parentMenu: _module.menu,
     );
   }
 }

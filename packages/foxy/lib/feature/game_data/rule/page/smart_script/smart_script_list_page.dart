@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -13,6 +14,12 @@ import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.smartScript,
+  entity: SmartScriptEntity,
+  filters: (entryOrGuid: '实体编号（entryorguid）', comment: '备注（comment）'),
+);
 
 @RoutePage()
 class SmartScriptListPage extends StatefulWidget {
@@ -32,7 +39,7 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.smartScript.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -56,12 +63,12 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryOrGuidController,
-        placeholder: '实体编号（entryorguid）',
+        placeholder: _module.filters.entryOrGuid,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.commentController,
-        placeholder: '备注（comment）',
+        placeholder: _module.filters.comment,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -173,7 +180,7 @@ class _SmartScriptListPageState extends State<SmartScriptListPage>
   void _navigateToDetail({SmartScriptKey? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: SmartScriptDetailRoute(scriptKey: key),
-      parentMenu: RouterMenu.smartScript,
+      parentMenu: _module.menu,
     );
   }
 }

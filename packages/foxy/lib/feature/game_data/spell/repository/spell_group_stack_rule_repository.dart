@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'spell_group_stack_rule_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('groupId')
 @FoxyFilter.text('description')
 class SpellGroupStackRuleRepository

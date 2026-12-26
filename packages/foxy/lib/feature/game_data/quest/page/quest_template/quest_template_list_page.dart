@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -12,6 +13,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.questTemplate,
+  entity: QuestTemplateEntity,
+  filters: (id: '编号（ID）', title: '标题（LogTitle）'),
+);
 
 @RoutePage()
 class QuestTemplateListPage extends StatefulWidget {
@@ -31,7 +38,7 @@ class _QuestTemplateListPageState extends State<QuestTemplateListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.questTemplate.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -55,12 +62,12 @@ class _QuestTemplateListPageState extends State<QuestTemplateListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: '编号（ID）',
+        placeholder: _module.filters.id,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.titleController,
-        placeholder: '标题（LogTitle）',
+        placeholder: _module.filters.title,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -155,7 +162,7 @@ class _QuestTemplateListPageState extends State<QuestTemplateListPage>
   void _navigateToDetail({int? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: QuestTemplateDetailRoute(questTemplateKey: key),
-      parentMenu: RouterMenu.questTemplate,
+      parentMenu: _module.menu,
     );
   }
 }

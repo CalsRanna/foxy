@@ -22,7 +22,7 @@
 
 | 情况 | 做法 |
 | --- | --- |
-| 独立列表和详情 | 通常用 `@FoxyListViewModel` 和 `@FoxyDetailViewModel`。双入口表若需跨父记录查询，参考 [NpcVendorGlobalListViewModel](../packages/foxy/lib/feature/game_data/creature/view_model/npc_vendor_global_list_view_model.dart) |
+| 独立列表和详情 | 主表仓库用 `@FoxyRepository(listQuery: true)` 并声明至少一个 `@FoxyFilter`，配合 `@FoxyListViewModel` 和 `@FoxyDetailViewModel`。双入口表若需跨父记录查询，参考 [NpcVendorGlobalListViewModel](../packages/foxy/lib/feature/game_data/creature/view_model/npc_vendor_global_list_view_model.dart) |
 | 复合主键 | 生成器从多个主键字段生成 `XxxKey`，列表、详情、路由和写入都传完整键。参考 [DisableEntity](../packages/foxy/lib/feature/game_data/rule/entity/disable_entity.dart) 和 [DisableDetailViewModel](../packages/foxy/lib/feature/game_data/rule/view_model/disable_detail_view_model.dart) |
 | 一对多，单个整数关联键 | 仓库的 `linkKey` 填实体主键字段的 **Dart 名**，如 `['creatureID']`。用 `@FoxyLinkedListViewModel` 生成分页和行编辑 |
 | 一对一，父键就是子表唯一主键 | 仓库显式声明该 `linkKey`，手写 `createXxx(link)` 预填父键。用 `@FoxyLinkedDetailViewModel`。参考 [CreatureTemplateAddonRepository](../packages/foxy/lib/feature/game_data/creature/repository/creature_template_addon_repository.dart) |
@@ -34,8 +34,9 @@
 
 在业务域的 `page/<module>/` 下实现以下文件。
 
-- [ ] 在 `xxx_list_page.dart` 用 `@RoutePage`、`FoxyListPageLayout`、`FoxyTableSection` 和 `FoxyDataTable`。筛选列表直接写在 `filters`，或由同类方法用 `=> [...]`、`{ return [...]; }` 返回。文本用 `FoxyStringInput`，整数用 `FoxyIntFilterInput`，绑定 `onSubmitted`，占位文字直接写成 `'中文（column）'`。
-- [ ] 新增、双击和右键编辑统一调用 `RouterFacade` 实例的 `navigateToDetail`，传 `parentMenu: RouterMenu.xxx` 和 `route: XxxDetailRoute(xxxKey: key)`。独立列表不弹行编辑框。
+- [ ] 在 `xxx_list_page.dart` 顶层声明一个 [FoxyListModule 常量](codegen/usage.md#列表页声明)。指定 `RouterMenu.xxx`、主实体类型和按显示顺序排列的筛选文案。列表页与详情页使用相同的类名前缀。
+- [ ] 在列表页用 `@RoutePage`、`FoxyListPageLayout`、`FoxyTableSection` 和 `FoxyDataTable`。筛选列表直接写在 `filters`，或由同类方法用 `=> [...]`、`{ return [...]; }` 返回。文本用 `FoxyStringInput`，整数用 `FoxyIntFilterInput`，绑定 `onSubmitted`，占位文字引用 `_module.filters.字段名`。
+- [ ] 新增、双击和右键编辑统一调用 `RouterFacade` 实例的 `navigateToDetail`，传 `parentMenu: _module.menu` 和 `route: XxxDetailRoute(xxxKey: key)`。独立列表不弹行编辑框。
 - [ ] 在 `xxx_detail_page.dart` 用 `@RoutePage` 标记详情页，默认构造器接收一个可空的记录键参数 `int? xxxKey` 或 `XxxKey? xxxKey`。用它初始化详情 ViewModel。将 `viewModel.persistedKey.value` 直接传入 `FoxyDetailPageLayout.persistedKey`，新建时为 `null`。仅用 `recordKey` 显示格式化标识。布局内放 `FoxyTab`，首项为「基本信息」。
 - [ ] 在 `xxx_view.dart` 用 `FoxyDetailFormScope` 托管加载、保存、取消和离开拦截。直接传入 `onSave: viewModel.persist`，由组件统一显示保存结果。表单占位文字用英文列名。控件与布局见 [UI 约定](../CONVENTIONS.md#6-状态管理与-ui)。
 
@@ -71,7 +72,7 @@
 **仅新增独立入口时**，再核对以下三项。纯子表直接进入第 6 节。
 
 - [ ] 在 [router.dart](../packages/foxy/lib/app/router/router.dart) 为列表和详情分别注册 `AutoRoute`。在 [RouterMenu](../packages/foxy/lib/app/router/router_menu.dart) 添加 `xxx.module(...)` 和 `route` 分支，填写主表中文名 `title`、说明 `description`、未占用的图标 `icon` 和「更多」分组 `domain`。
-- [ ] 列表页和详情页标题分别使用 `RouterMenu.xxx.label`、`RouterMenu.xxx.detailLabel`。生成的主表名决定分类，`foxy.dbc_*` 归为 `dbc`，其余归为 `database`。
+- [ ] 列表页和详情页标题分别使用 `_module.menu.label`、`RouterMenu.xxx.detailLabel`。生成的主表名决定分类，`foxy.dbc_*` 归为 `dbc`，其余归为 `database`。
 - [ ] 验证模块在没有偏好记录时也能显示。新增入口无需向 `foxy.features` 插入记录。修改旧模块的默认文案时，将历史迁移最终写入的原文分别保留为 `legacyTitle` 或 `legacyDescription`，验证自定义文案仍然生效。
 
 ## 6. 一次生成，统一验收

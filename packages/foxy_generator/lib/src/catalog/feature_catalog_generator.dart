@@ -26,7 +26,7 @@ final class FoxyFeatureCatalogGenerator implements Generator {
     if (buildStep.inputId.path != _catalogInputPath) return null;
 
     final reader = CatalogReader(buildStep);
-    final sources = await reader.read(readFilters: _readFilters);
+    final sources = await reader.read(includeFilters: true);
     final editableLocaleTables = await _collectEditableLocaleTables(
       reader,
       sources.entities,
@@ -34,16 +34,7 @@ final class FoxyFeatureCatalogGenerator implements Generator {
 
     final modules = <String, _CatalogModule>{};
     for (final listPage in sources.listPages) {
-      final primaryTable = listPage.primaryEntity?.table;
-      if (primaryTable == null || primaryTable.isEmpty) {
-        throw InvalidGenerationSourceError(
-          'Cannot resolve primary table for ${listPage.className} '
-          '(menu: ${listPage.menuName}).',
-          todo:
-              'Fix: ensure its ViewModel or Entity follows Foxy naming '
-              'conventions with @FoxyFullEntity.',
-        );
-      }
+      final primaryTable = listPage.primaryEntity.table;
       if (modules.containsKey(listPage.menuName)) {
         throw InvalidGenerationSourceError(
           'Duplicate RouterMenu.${listPage.menuName} declared in '
@@ -134,80 +125,6 @@ final class FoxyFeatureCatalogGenerator implements Generator {
       ..writeln('  };')
       ..writeln('}');
     return buffer.toString();
-  }
-
-  List<String> _readFilters(
-    List<ArgumentList> layouts,
-    String pageName,
-    String path,
-  ) {
-    Never invalid(AstNode node, String fix) =>
-        throw InvalidGenerationSourceError(
-          'Cannot extract filters for $pageName in $path: ${node.toSource()}. '
-          'Fix: $fix',
-        );
-
-    final filters = <String>[];
-    for (final layout in layouts) {
-      final expression = namedArgument(layout, 'filters');
-      if (expression == null) continue;
-      final list = _resolveFilterList(expression);
-      if (list == null) {
-        invalid(
-          expression,
-          'Pass a list literal to FoxyListPageLayout.filters '
-          'directly or use a method on the same class with '
-          '=> [...] or a single return [...]; statement.',
-        );
-      }
-      for (final element in list.elements) {
-        // parseString represents implicit constructors as method calls.
-        const inputs = {'FoxyStringInput', 'FoxyIntFilterInput'};
-        final args = switch (element) {
-          InstanceCreationExpression()
-              when inputs.contains(element.constructorName.type.name.lexeme) =>
-            element.argumentList,
-          MethodInvocation() when inputs.contains(element.methodName.name) =>
-            element.argumentList,
-          _ => invalid(
-            element,
-            'Use FoxyStringInput or FoxyIntFilterInput '
-            'directly in FoxyListPageLayout.filters.',
-          ),
-        };
-        final value = namedArgument(args, 'placeholder');
-        final label = value is StringLiteral ? value.stringValue : null;
-        if (label == null || label.trim().isEmpty) {
-          invalid(
-            element,
-            'Give each input in FoxyListPageLayout.filters '
-            'a non-empty string literal placeholder.',
-          );
-        }
-        filters.add(label);
-      }
-    }
-    return filters;
-  }
-
-  // Keep the supported filter expressions in sync with foxy_lint's ListPageCollector.
-  ListLiteral? _resolveFilterList(Expression expr) {
-    if (expr is ListLiteral) return expr;
-    if (expr is! MethodInvocation || expr.target != null) return null;
-    final owner = expr.thisOrAncestorOfType<ClassDeclaration>();
-    final method = owner?.body.members
-        .whereType<MethodDeclaration>()
-        .where((m) => m.name.lexeme == expr.methodName.name)
-        .firstOrNull;
-    final value = switch (method?.body) {
-      ExpressionFunctionBody(:final expression) => expression,
-      BlockFunctionBody(
-        block: Block(statements: [ReturnStatement(:final expression)]),
-      ) =>
-        expression,
-      _ => null,
-    };
-    return value is ListLiteral ? value : null;
   }
 
   _CatalogTab _resolveTab(

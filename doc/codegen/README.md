@@ -72,8 +72,9 @@ packages/foxy_generator/
 
 ```
 手写 feature/game_data/item/repository/currency_type_repository.dart:
-  @FoxyRepository()          # entity 从类名推导
-  @FoxyFilter.text('id')
+  @FoxyRepository(listQuery: true)
+  @FoxyFilter.integer('id')
+  @FoxyFilter.text('name', column: 'it.name')
   class CurrencyTypeRepository with RepositoryMixin, _CurrencyTypeRepositoryMixin {...}
                 │
                 │  FoxyRepositoryGenerator.generateForAnnotatedElement()
@@ -112,7 +113,7 @@ packages/foxy_generator/
    - 命名约定:类名 ↔ 文件名(snake_case)、`XxxEntity` ↔ `XxxRepository` ↔ `XxxFilter` ↔ `BriefXxxEntity`、方法名 `getBriefXxxs`/`countXxxs`/`copyXxx`/`destroyXxx`;
    - 位置约定:每个业务域的生成文件位于 `lib/feature/game_data/<domain>/<层>/<snake_case>.dart`(如 `entity/`、`repository/`、`view_model/`),生成器校验类名与文件名一致，并按文件名在 `lib/` 下唯一解析;
    - `part`、mixin 和 `fromJson` 委托遵循[命名与结构约定](../../CONVENTIONS.md#2-命名与结构)。
-   - **推导链(annotation slimming)**:注解参数凡是能从类名/类型推导的都可以省略,推导规则集中在 `convention.dart`(表名 = `snake_case(类名去 Entity)`,仓库实体 = 类名互推,VM 实体/仓库 = 最长后缀剥离),由 `entity_resolver.dart` 把推导出的类名解析成真实 `ClassElement`;显式声明永远优先且与推导不一致时构建期报错。**不推导的边界**:表名偏离约定(DBC `foxy.` 前缀、复数表名)显式写 `table:`;`@FoxyBriefEntity` 是「表格行展示模型」声明,消费方含手写代码,必须显式;`linkKey`/`autoIncrementKey`/`autoIncrementScope` 是查询作用域语义,必须显式。
+   - **推导链(annotation slimming)**:注解参数凡是能从类名/类型推导的都可以省略,推导规则集中在 `convention.dart`(表名 = `snake_case(类名去 Entity)`,仓库实体 = 类名互推,VM 实体/仓库 = 最长后缀剥离),由 `entity_resolver.dart` 把推导出的类名解析成真实 `ClassElement`;显式声明永远优先且与推导不一致时构建期报错。**不推导的边界**:表名偏离约定(DBC `foxy.` 前缀、复数表名)显式写 `table:`;`@FoxyBriefEntity` 是「表格行展示模型」声明,消费方含手写代码,必须显式;`listQuery`、`linkKey`、`autoIncrementKey` 和 `autoIncrementScope` 由仓库显式声明。
 
 3. **失败要早、信息要准**
    - 校验分两层:`Reader` 里做「结构校验」(注解用法、命名、文件位置、`part` 声明、mixin 混入与顺序、`factory fromJson` 委托、`_table` 是否手写残留),`EntityValidator` 做「模型校验」(表名非空、列名唯一、Brief 覆盖 key 等);

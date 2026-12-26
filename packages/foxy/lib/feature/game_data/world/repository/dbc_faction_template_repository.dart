@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'dbc_faction_template_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.integer('faction')
 @FoxyFilter.text('name', column: 'Name_lang_zhCN')

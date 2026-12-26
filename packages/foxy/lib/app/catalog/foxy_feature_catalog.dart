@@ -1,4 +1,4 @@
-// Generated from ListPage, DetailPage, ViewModel, and Entity declarations.
+// Generated from FoxyListModule, detail pages, views and entity declarations.
 // Consumed by FindFoxyFeatureTool to map RouterMenu entries to their physical
 // primary tables, list filter placeholders, and detail sub-tabs.
 part 'foxy_feature_catalog.g.dart';

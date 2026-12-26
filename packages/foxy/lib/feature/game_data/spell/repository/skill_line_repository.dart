@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'skill_line_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('name', column: 'DisplayName_lang_zhCN')
 class SkillLineRepository

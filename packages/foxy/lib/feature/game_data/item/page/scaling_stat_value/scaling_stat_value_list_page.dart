@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -11,6 +12,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.scalingStatValue,
+  entity: ScalingStatValueEntity,
+  filters: (id: '编号（ID）', charlevel: '角色等级（Charlevel）'),
+);
 
 @RoutePage()
 class ScalingStatValueListPage extends StatefulWidget {
@@ -31,7 +38,7 @@ class _ScalingStatValueListPageState extends State<ScalingStatValueListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.scalingStatValue.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -55,12 +62,12 @@ class _ScalingStatValueListPageState extends State<ScalingStatValueListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: '编号（ID）',
+        placeholder: _module.filters.id,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.charlevelController,
-        placeholder: '角色等级（Charlevel）',
+        placeholder: _module.filters.charlevel,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -157,7 +164,7 @@ class _ScalingStatValueListPageState extends State<ScalingStatValueListPage>
   void _navigateToDetail({int? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: ScalingStatValueDetailRoute(scalingStatValueKey: key),
-      parentMenu: RouterMenu.scalingStatValue,
+      parentMenu: _module.menu,
     );
   }
 }

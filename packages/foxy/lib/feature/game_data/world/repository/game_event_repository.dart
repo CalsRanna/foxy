@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'game_event_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('eventEntry', column: 'eventEntry')
 @FoxyFilter.text('description')
 @FoxyFilter.integer('holiday', defaultValue: -1)

@@ -5,7 +5,11 @@ import 'package:laconic/laconic.dart';
 
 part 'fishing_loot_template_repository.g.dart';
 
-@FoxyRepository(autoIncrementKey: 'item', autoIncrementScope: ['entry'])
+@FoxyRepository(
+  listQuery: true,
+  autoIncrementKey: 'item',
+  autoIncrementScope: ['entry'],
+)
 @FoxyFilter.integer('entry', column: 'lt.Entry')
 @FoxyFilter.text('areaName', column: 'at.AreaName_lang_zhCN')
 @FoxyFilter.text('name', column: 'it.name')

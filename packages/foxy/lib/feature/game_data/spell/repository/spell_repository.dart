@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'spell_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('name', column: 'ds.Name_lang_zhCN')
 class SpellRepository

@@ -78,9 +78,6 @@ final class SourceShape {
 
   /// Whether the library at [assetId] declares a top-level class annotated
   /// with [annotationName].
-  ///
-  /// Used for cross-layer presence checks (e.g. "does the matching list
-  /// ViewModel exist?") where the probed file is not the builder's input.
   Future<bool> fileHasAnnotation(
     BuildStep buildStep,
     AssetId assetId,
@@ -99,7 +96,7 @@ final class SourceShape {
   }
 
   /// Whether any top-level class in [unit] carries an annotation named
-  /// [annotationName] (e.g. `FoxyListViewModel`, without the `@`).
+  /// [annotationName] (e.g. `FoxyRepository`, without the `@`).
   ///
   /// AST-level: the annotation must actually be applied to a declaration —
   /// occurrences in comments or string literals do not count (a raw text

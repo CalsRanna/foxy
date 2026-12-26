@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -14,6 +15,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.pickpocketingLootTemplate,
+  entity: PickpocketingLootTemplateEntity,
+  filters: (entry: '模板编号（Entry）', name: '物品名称（name）'),
+);
 
 @RoutePage()
 class PickpocketingLootTemplateListPage extends StatefulWidget {
@@ -37,7 +44,7 @@ class _PickpocketingLootTemplateListPageState
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.pickpocketingLootTemplate.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -61,12 +68,12 @@ class _PickpocketingLootTemplateListPageState
     return [
       FoxyIntFilterInput(
         controller: viewModel.filterEntryController,
-        placeholder: '模板编号（Entry）',
+        placeholder: _module.filters.entry,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.filterNameController,
-        placeholder: '物品名称（name）',
+        placeholder: _module.filters.name,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -134,7 +141,7 @@ class _PickpocketingLootTemplateListPageState
       route: PickpocketingLootTemplateDetailRoute(
         pickpocketingLootTemplateKey: key,
       ),
-      parentMenu: RouterMenu.pickpocketingLootTemplate,
+      parentMenu: _module.menu,
     );
   }
 }

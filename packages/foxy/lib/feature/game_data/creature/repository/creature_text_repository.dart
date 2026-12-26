@@ -6,6 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'creature_text_repository.g.dart';
 
 @FoxyRepository(
+  listQuery: true,
   autoIncrementKey: 'id',
   autoIncrementScope: ['creatureId', 'groupId'],
 )

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -12,6 +13,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.achievement,
+  entity: AchievementEntity,
+  filters: (id: '编号（ID）', title: '标题（Title_lang_zhCN）'),
+);
 
 @RoutePage()
 class AchievementListPage extends StatefulWidget {
@@ -31,7 +38,7 @@ class _AchievementListPageState extends State<AchievementListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.achievement.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -55,12 +62,12 @@ class _AchievementListPageState extends State<AchievementListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: '编号（ID）',
+        placeholder: _module.filters.id,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.titleController,
-        placeholder: '标题（Title_lang_zhCN）',
+        placeholder: _module.filters.title,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -152,7 +159,7 @@ class _AchievementListPageState extends State<AchievementListPage>
   void _navigateToDetail({int? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: AchievementDetailRoute(achievementKey: key),
-      parentMenu: RouterMenu.achievement,
+      parentMenu: _module.menu,
     );
   }
 }

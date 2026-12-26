@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -12,6 +13,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.spellGroup,
+  entity: SpellGroupStackRuleEntity,
+  filters: (groupId: '分组编号（group_id）', description: '描述（description）'),
+);
 
 @RoutePage()
 class SpellGroupListPage extends StatefulWidget {
@@ -31,7 +38,7 @@ class _SpellGroupListPageState extends State<SpellGroupListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.spellGroup.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -55,12 +62,12 @@ class _SpellGroupListPageState extends State<SpellGroupListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.groupIdController,
-        placeholder: '分组编号（group_id）',
+        placeholder: _module.filters.groupId,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.descriptionController,
-        placeholder: '描述（description）',
+        placeholder: _module.filters.description,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -147,7 +154,7 @@ class _SpellGroupListPageState extends State<SpellGroupListPage>
   void _navigateToDetail({int? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: SpellGroupDetailRoute(spellGroupKey: key),
-      parentMenu: RouterMenu.spellGroup,
+      parentMenu: _module.menu,
     );
   }
 }

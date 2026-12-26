@@ -128,27 +128,7 @@ final class RepositoryReader {
     }
     final entityParameter = entityParameterName(entityClassName);
 
-    // The query layer (create/copy/getBrief/count/_applyFilter) is generated
-    // for two kinds of repositories: main-table ones with a list page, and
-    // child-table ones declaring linkKey (detail-page tabs).
-    //
-    // Presence is an AST-level *shape* check, not just file existence: a
-    // stale or placeholder list-VM file (e.g. one whose annotation was
-    // removed) must not silently enable/disable the generated query layer,
-    // and an annotation mentioned in a comment must not count.
-    final listViewModelAssetId = await findUniqueAssetByFileName(
-      buildStep,
-      '${toSnakeCase(baseName)}_list_view_model.dart',
-      errorElement: element,
-      context: repositoryClassName,
-    );
-    final listViewModelPresent =
-        listViewModelAssetId != null &&
-        await const SourceShape().fileHasAnnotation(
-          buildStep,
-          listViewModelAssetId,
-          'FoxyListViewModel',
-        );
+    final listQuery = annotation.read('listQuery').boolValue;
     final declaredLinkKeys = <String>[];
     final linkKeyReader = annotation.peek('linkKey');
     if (linkKeyReader != null && !linkKeyReader.isNull) {
@@ -234,11 +214,17 @@ final class RepositoryReader {
       }
       linkKeyFields.add(matched);
     }
+    if (listQuery && linkKeyFields.isNotEmpty) {
+      _fail(
+        '$repositoryClassName cannot combine listQuery and linkKey.',
+        element,
+        'Use listQuery: true for main tables or linkKey for child tables.',
+      );
+    }
     // A one-to-one child uses the parent ID as its entire key. Keep its
     // scalar CRUD methods, without generating child-list queries.
     final queryLayerEnabled =
-        listViewModelPresent ||
-        (linkKeyFields.isNotEmpty && keyFields.length > 1);
+        listQuery || (linkKeyFields.isNotEmpty && keyFields.length > 1);
     if (queryLayerEnabled) {
       final briefAnnotations = _briefEntityChecker
           .annotationsOf(entityElement)
@@ -253,7 +239,7 @@ final class RepositoryReader {
           entityElement,
           'Add @FoxyBriefEntity() to the Entity, or keep handwritten query '
               'methods in the repository and remove the query-layer '
-              'triggers (linkKey / List ViewModel).',
+              'triggers (linkKey / listQuery).',
         );
       }
       if (briefProjectionColumns.isEmpty) {
@@ -289,11 +275,15 @@ final class RepositoryReader {
       element,
       baseName,
       fieldColumnByName,
-      // Child-table repositories (declaring linkKey) do not generate
-      // _applyFilter; their filter fields may be non-inferable (the Filter
-      // class is still generated, as a query-input object only).
-      listViewModelPresent,
+      listQuery,
     );
+    if (listQuery && filterFields.isEmpty) {
+      _fail(
+        '$repositoryClassName with listQuery: true requires at least one @FoxyFilter.',
+        element,
+        'Declare the filter fields used by the generated queries.',
+      );
+    }
 
     final partName = inputFileName.replaceFirst(RegExp(r'\.dart$'), '.g.dart');
     final unit = await sourceShape.parseInput(buildStep, element);
@@ -356,30 +346,17 @@ final class RepositoryReader {
           (value) => ConstantReader(value).peek('name')?.stringValue != null,
         )
         .length;
-    // The main-table count branch applies the filter through _applyFilter;
-    // the linkKey branch filters by link keys only, so a dotted filter
-    // column only breaks the query layer of main-table repositories.
-    if (listViewModelPresent &&
-        linkKeyFields.isEmpty &&
-        dottedFilterColumns.isNotEmpty) {
-      _requireHandWrittenQuery(
-        cls,
-        element,
-        'count${pluralize(baseName)}',
-        'filter columns on joined tables (e.g. '
-            "${dottedFilterColumns.first.column}) require JOINs the "
-            'generator cannot infer',
-      );
-    }
-    if (listViewModelPresent && dottedFilterColumns.isNotEmpty) {
-      _requireHandWrittenQuery(
-        cls,
-        element,
-        'getBrief${pluralize(baseName)}',
-        'filter columns on joined tables (e.g. '
-            "${dottedFilterColumns.first.column}) require JOINs the "
-            'generator cannot infer',
-      );
+    if (listQuery && dottedFilterColumns.isNotEmpty) {
+      for (final method in ['count', 'getBrief']) {
+        _requireHandWrittenQuery(
+          cls,
+          element,
+          '$method${pluralize(baseName)}',
+          'filter columns on joined tables (e.g. '
+              "${dottedFilterColumns.first.column}) require JOINs the "
+              'generator cannot infer',
+        );
+      }
     }
     if (queryLayerEnabled && classLevelBriefFields > 0) {
       _requireHandWrittenQuery(
@@ -467,7 +444,6 @@ final class RepositoryReader {
       entityParameterName: entityParameter,
       filterFields: List.unmodifiable(filterFields),
       keyFields: List.unmodifiable(keyFields),
-      listViewModelPresent: listViewModelPresent,
       localeHelpersEnabled: localeHelpersEnabled,
       mixinName: mixinName,
       briefProjectionColumns: List.unmodifiable(briefProjectionColumns),
@@ -538,8 +514,7 @@ final class RepositoryReader {
                 "('${field.name}').",
           );
         }
-        // Child-table repositories do not generate _applyFilter, so column
-        // names are not consumed and may be undeclared.
+        // Without _applyFilter, the filter is only a query input object.
         fields.add(field);
         continue;
       }

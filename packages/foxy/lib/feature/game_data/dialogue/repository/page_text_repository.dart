@@ -6,7 +6,7 @@ import 'package:laconic/laconic.dart';
 
 part 'page_text_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('text')
 class PageTextRepository with RepositoryMixin, _PageTextRepositoryMixin {

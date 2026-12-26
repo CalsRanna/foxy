@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -13,6 +14,16 @@ import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.gameEvent,
+  entity: GameEventEntity,
+  filters: (
+    eventEntry: '事件编号（eventEntry）',
+    description: '描述（description）',
+    holiday: '节日编号（holiday）',
+  ),
+);
 
 @RoutePage()
 class GameEventListPage extends StatefulWidget {
@@ -32,7 +43,7 @@ class _GameEventListPageState extends State<GameEventListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.gameEvent.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -56,17 +67,17 @@ class _GameEventListPageState extends State<GameEventListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.eventEntryController,
-        placeholder: '事件编号（eventEntry）',
+        placeholder: _module.filters.eventEntry,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.descriptionController,
-        placeholder: '描述（description）',
+        placeholder: _module.filters.description,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.holidayController,
-        placeholder: '节日编号（holiday）',
+        placeholder: _module.filters.holiday,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -169,7 +180,7 @@ class _GameEventListPageState extends State<GameEventListPage>
   void _navigateToDetail({int? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: GameEventDetailRoute(gameEventKey: key),
-      parentMenu: RouterMenu.gameEvent,
+      parentMenu: _module.menu,
     );
   }
 }

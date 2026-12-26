@@ -38,6 +38,10 @@ final class FoxyRepository {
   /// derives it from the class name (`XxxRepository` → `XxxEntity`).
   final Type? entity;
 
+  /// Generates the main-table list queries for the declared filters.
+  /// Mutually exclusive with [linkKey].
+  final bool listQuery;
+
   /// Parent keys (entity dart names) are never renumbered on a duplicate.
   /// For a one-to-one child, declare its sole key here to keep scalar CRUD
   /// without generating a child list. For composite keys, the query layer is
@@ -70,6 +74,7 @@ final class FoxyRepository {
 
   const FoxyRepository({
     this.entity,
+    this.listQuery = false,
     this.linkKey = const [],
     this.autoIncrementKey,
     this.autoIncrementScope = const [],

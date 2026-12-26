@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -13,6 +14,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.itemTemplate,
+  entity: ItemTemplateEntity,
+  filters: (entry: '编号（entry）', name: '名称（name）'),
+);
 
 @RoutePage()
 class ItemTemplateListPage extends StatefulWidget {
@@ -32,7 +39,7 @@ class _ItemTemplateListPageState extends State<ItemTemplateListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.itemTemplate.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -56,12 +63,12 @@ class _ItemTemplateListPageState extends State<ItemTemplateListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: '编号（entry）',
+        placeholder: _module.filters.entry,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: '名称（name）',
+        placeholder: _module.filters.name,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -172,7 +179,7 @@ class _ItemTemplateListPageState extends State<ItemTemplateListPage>
   void _navigateToDetail({int? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: ItemTemplateDetailRoute(itemTemplateKey: key),
-      parentMenu: RouterMenu.itemTemplate,
+      parentMenu: _module.menu,
     );
   }
 }

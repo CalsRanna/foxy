@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'condition_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('sourceTypeOrReferenceId', defaultValue: -1)
 @FoxyFilter.integer('sourceEntry', defaultValue: -1)
 class ConditionRepository with RepositoryMixin, _ConditionRepositoryMixin {

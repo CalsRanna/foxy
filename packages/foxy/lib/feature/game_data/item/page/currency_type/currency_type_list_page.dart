@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -12,6 +13,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.currencyType,
+  entity: CurrencyTypeEntity,
+  filters: (id: '编号（ID）', name: '物品名称（ItemID）'),
+);
 
 @RoutePage()
 class CurrencyTypeListPage extends StatefulWidget {
@@ -31,7 +38,7 @@ class _CurrencyTypeListPageState extends State<CurrencyTypeListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.currencyType.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -55,12 +62,12 @@ class _CurrencyTypeListPageState extends State<CurrencyTypeListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: '编号（ID）',
+        placeholder: _module.filters.id,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: '物品名称（ItemID）',
+        placeholder: _module.filters.name,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -150,7 +157,7 @@ class _CurrencyTypeListPageState extends State<CurrencyTypeListPage>
   void _navigateToDetail({int? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: CurrencyTypeDetailRoute(currencyTypeKey: key),
-      parentMenu: RouterMenu.currencyType,
+      parentMenu: _module.menu,
     );
   }
 }

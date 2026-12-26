@@ -42,6 +42,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 ## 3. 代码生成铁律
 
 - **禁止手改 `*.g.dart` 和 `*.gr.dart`**。修改生成输入后，编译前按[模块开发清单](doc/module-workflow.md)重新生成，相关产物随源码提交。定制行为在手写类中[覆写生成方法](doc/codegen/usage.md#覆写模式)。
+- 主表仓库用 `@FoxyRepository(listQuery: true)` 声明列表查询，子表用 `linkKey` 声明关联键。独立列表页用一个顶层 `const` 声明 [FoxyListModule](packages/foxy/lib/app/catalog/foxy_list_module.dart)，将菜单、主实体和筛选文案提供给生成器。
 - 改动注解定义或生成器**必须**补[生成器测试](packages/foxy_generator/test/)，见[扩展指南](doc/codegen/extending.md)。
 
 ## 4. foxy_lint 规则
@@ -99,7 +100,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `shad_button_no_style_override` | UI 源码 `ShadButton` 禁止传入 `hoverBackgroundColor:`、`padding:`、`height:` 或非 `double.infinity` 的 `width:`（统一走 `FoxyTheme` 与 `ShadButtonSize`，纯图标按钮用 `FoxyIconButton`） |
 | `shad_button_use_enabled` | `ShadButton` 禁用必须使用 `enabled:`，禁止 `onPressed: cond ? null : ...` |
 | `shortcut_use_registry` | UI 源码中的键盘快捷键必须统一登记在 `FoxyShortcut`，禁止直接实例化 `SingleActivator` |
-| `standard_input_placeholder` | 列表页筛选框 `placeholder` 必须直接写成 `'中文（column）'` 格式的字符串字面量，供功能目录提取。详情/子表表单 `placeholder` 必须为非空英文列名 |
+| `standard_input_placeholder` | 列表页在 `FoxyListModule.filters` 中按显示顺序声明 `'中文（column）'` 格式的文案，筛选框的 `placeholder` 按顺序引用对应字段。详情/子表表单 `placeholder` 必须为非空英文列名 |
 | `subtable_use_standard_section` | 含 `FoxyDataTable` 的子表视图必须使用 `FoxyTableSection(card: false)` + `pinnedRowCount: 1`/`loading`/`queryVersion` 且禁 `shrinkWrap: true` |
 | `table_standard_confirm_copy` | 含 `FoxyDataTable` 的列表页和子表视图使用 `DialogUtil.instance.confirmDelete()` / `confirmCopy()`，禁止直接调用或引用通用 `confirm` |
 | `table_use_record_actions_menu` | 列表/子表右键菜单必须调用 `FoxyContextMenu.showRecordActions` 并传入 `busy` |

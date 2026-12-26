@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'item_enchantment_template_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('entry')
 // Dual-mode search: numeric input matches the enchant ID, anything else
 // searches the property/suffix name (see _applyListFilter).

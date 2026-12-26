@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -12,6 +13,16 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.mailLootTemplate,
+  entity: MailLootTemplateEntity,
+  filters: (
+    entry: '模板编号（Entry）',
+    subject: '邮件主题（Subject_lang_zhCN）',
+    name: '物品名称（name）',
+  ),
+);
 
 @RoutePage()
 class MailLootTemplateListPage extends StatefulWidget {
@@ -32,7 +43,7 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.mailLootTemplate.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -56,17 +67,17 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: '模板编号（Entry）',
+        placeholder: _module.filters.entry,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.subjectController,
-        placeholder: '邮件主题（Subject_lang_zhCN）',
+        placeholder: _module.filters.subject,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: '物品名称（name）',
+        placeholder: _module.filters.name,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -192,7 +203,7 @@ class _MailLootTemplateListPageState extends State<MailLootTemplateListPage>
   void _navigateToDetail({MailLootTemplateKey? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: MailLootTemplateDetailRoute(mailLootTemplateKey: key),
-      parentMenu: RouterMenu.mailLootTemplate,
+      parentMenu: _module.menu,
     );
   }
 }

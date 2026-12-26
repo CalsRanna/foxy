@@ -37,7 +37,7 @@ final class CatalogListPage {
   final String className;
   final String menuName;
   final String detailPageName;
-  final CatalogEntity? primaryEntity;
+  final CatalogEntity primaryEntity;
   final List<String> filters;
 
   const CatalogListPage({

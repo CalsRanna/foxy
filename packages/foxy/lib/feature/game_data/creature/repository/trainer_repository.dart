@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'trainer_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('greeting')
 class TrainerRepository with RepositoryMixin, _TrainerRepositoryMixin {

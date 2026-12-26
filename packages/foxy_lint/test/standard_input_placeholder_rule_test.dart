@@ -70,55 +70,78 @@ class SampleListPage {
 
   void test_halfWidthParensOrMissingColumn_reports() async {
     const source = r'''
+class FoxyListModule<T extends Record> {
+  final T filters;
+  const FoxyListModule({required this.filters});
+}
+const _module = FoxyListModule(filters: (entry: '编号(entry)', name: '名称'));
 class FoxyListPageLayout {
-  const FoxyListPageLayout({List<Object>? filters});
+  FoxyListPageLayout({List<Object>? filters});
 }
 class FoxyStringInput {
-  const FoxyStringInput({String? placeholder});
+  FoxyStringInput({String? placeholder});
 }
-Object build() => const FoxyListPageLayout(
+Object build() => FoxyListPageLayout(
   filters: [
-    FoxyStringInput(placeholder: '编号(entry)'),
-    FoxyStringInput(placeholder: '名称'),
+    FoxyStringInput(placeholder: _module.filters.entry),
+    FoxyStringInput(placeholder: _module.filters.name),
   ],
 );
 ''';
     await assertDiagnostics(source, [
-      lint(source.indexOf("placeholder: '编号(entry)'"), 24),
-      lint(source.indexOf("placeholder: '名称'"), 17),
+      lint(source.indexOf("'编号(entry)'"), "'编号(entry)'".length),
+      lint(source.indexOf("'名称'"), "'名称'".length),
     ]);
   }
 
-  void test_intFilterInputPlaceholder_reports() async {
+  void test_reorderedAndUnusedLabels_report() async {
     const source = r'''
+class FoxyListModule<T extends Record> {
+  final T filters;
+  const FoxyListModule({required this.filters});
+}
+const _module = FoxyListModule(filters: (entry: '编号（entry）', name: '名称（name）'));
 class FoxyListPageLayout {
-  const FoxyListPageLayout({List<Object>? filters});
+  FoxyListPageLayout({List<Object>? filters});
 }
 class FoxyIntFilterInput {
-  const FoxyIntFilterInput({String? placeholder});
+  FoxyIntFilterInput({String? placeholder});
 }
-Object build() => const FoxyListPageLayout(
-  filters: [FoxyIntFilterInput(placeholder: '编号(entry)')],
+Object build() => FoxyListPageLayout(
+  filters: [FoxyIntFilterInput(placeholder: _module.filters.name)],
 );
 ''';
     await assertDiagnostics(source, [
-      lint(source.indexOf("placeholder: '编号(entry)'"), 24),
+      lint(source.indexOf("'名称（name）'"), "'名称（name）'".length),
+      lint(
+        source.indexOf('placeholder: _module.filters.name'),
+        'placeholder: _module.filters.name'.length,
+      ),
     ]);
   }
 
   void test_standardListPlaceholders_doesNotReport() async {
     await assertNoDiagnostics(r'''
+class FoxyListModule<T extends Record> {
+  final T filters;
+  const FoxyListModule({required this.filters});
+}
+const _module = FoxyListModule(filters: (
+  entry: '编号（entry）',
+  name: '名称（Name_lang_zhCN / Name）',
+  rank: '法术编号（SpellRank0..8）',
+));
 class FoxyListPageLayout {
-  const FoxyListPageLayout({List<Object>? filters});
+  FoxyListPageLayout({List<Object>? filters});
 }
 class FoxyStringInput {
-  const FoxyStringInput({String? placeholder});
+  FoxyStringInput({String? placeholder});
 }
-Object build() => const FoxyListPageLayout(
+Object build() => FoxyListPageLayout(
   filters: [
-    FoxyStringInput(placeholder: '编号（entry）'),
-    FoxyStringInput(placeholder: '名称（Name_lang_zhCN / Name）'),
-    FoxyStringInput(placeholder: '法术编号（SpellRank0..8）'),
+    FoxyStringInput(placeholder: _module.filters.entry),
+    FoxyStringInput(placeholder: _module.filters.name),
+    FoxyStringInput(placeholder: _module.filters.rank),
   ],
 );
 ''');

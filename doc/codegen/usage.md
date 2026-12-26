@@ -13,7 +13,7 @@
 | `@FoxyFullEntity(~~table~~)` | Entity class | 声明全量实体;`table:` 省略时推导为 `snake_case(类名去 Entity)`(`CreatureLootTemplateEntity` → `creature_loot_template`)。DBC 表(`foxy.dbc_*`)、复数表名(`conditions`)、拼写差异表(`trainer_spell`)显式声明 |
 | `@FoxyFullField(name, key)` | Entity 字段 | 声明物理列名;`key: true` 标记主键(列名推导为阶段 2) |
 | `@FoxyFieldMeaning` | Entity 字段 | 声明物理列的机器可读语义（`.enumValues` / `.flags` / `.reference` / `.conditional`），由 `FoxySemanticsGenerator` 聚合供博学者解释字段含义；非编译期常量 picker 与动态条件列必须声明 |
-| `@FoxyRepository(~~entity~~, linkKey)` | Repository class | `entity:` 省略时推导为 `类名去 Repository + Entity`;`linkKey` 声明关联键后生成子表形态(不可推导,必须显式) |
+| `@FoxyRepository(~~entity~~, listQuery, linkKey)` | Repository class | `entity:` 省略时由类名推导。`listQuery: true` 开启主表列表查询，与子表的 `linkKey` 互斥 |
 | `@FoxyFilter` | Repository class | 声明列表筛选字段(单事实来源) |
 | `@FoxyListViewModel(~~entity, repository~~)` | List ViewModel | entity/repository 都从类名推导(`XxxListViewModel` → `XxxEntity` / `XxxRepository`) |
 | `@FoxyDetailViewModel(~~entity, repository~~, enums/flags/groups/exclude, skeleton)` | Detail ViewModel | entity 推导;repository 省略时同名仓库存在即生成行为骨架,`skeleton: false` 关闭 |
@@ -76,7 +76,7 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
 
 **`repository/creature_template_repository.dart`**
 ```dart
-@FoxyRepository()             // entity 推导为 CreatureTemplateEntity
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('entry')
 @FoxyFilter.text('name')
 class CreatureTemplateRepository
@@ -104,6 +104,20 @@ class CreatureTemplateDetailViewModel
   // 覆写点：加载实体后的语义钩子、提交后的活动日志
 }
 ```
+
+#### 列表页声明
+
+在 [creature_template_list_page.dart](../../packages/foxy/lib/feature/game_data/creature/page/creature_template/creature_template_list_page.dart) 顶层声明一个常量。
+
+```dart
+const _module = FoxyListModule(
+  menu: RouterMenu.creatureTemplate,
+  entity: CreatureTemplateEntity,
+  filters: (entry: '编号（entry）', name: '名称（name）'),
+);
+```
+
+列表标题用 `_module.menu.label`，跳转时传 `parentMenu: _module.menu`。筛选框按顺序引用 `_module.filters.entry` 和 `_module.filters.name`。功能目录按具名记录的声明顺序读取文案。详情页按同名前缀配对，`CreatureTemplateListPage` 对应 `CreatureTemplateDetailPage`。
 
 ### 形态 2:子表 Repository(linkKey)
 
@@ -225,6 +239,7 @@ class CreatureTemplateAddonLinkedDetailViewModel
 | `Xxx is missing part 'xxx.g.dart'` | 缺 part | 补上 |
 | `Xxx must mix in FieldControllerMixin` / `...Mixin` | List VM 缺基座 | 加 `FieldControllerMixin, QueryVersionMixin` |
 | `... already hand-writes copyWith ... conflicting with the generated member` | 手写了生成成员 | 删手写,保留 Entity 特有业务方法 |
+| `XxxRepository must declare listQuery: true` | `@FoxyListViewModel` 需要主表查询方法 | 在主表仓库开启 `listQuery` 并声明至少一个 `@FoxyFilter` |
 | `XxxEntity must declare @FoxyBriefEntity` | 查询层生成 `getBrief*` 返回 `BriefXxxEntity` | 给 Entity 加 `@FoxyBriefEntity()`(表格行展示模型声明) |
 | `... derives file xxx.dart, but it does not exist` / `cannot find class` | 推导的仓库/实体未迁移或类名不符 | 创建并迁移同名类,或在注解显式声明 |
 | `... cannot derive an entity class name` | VM 类名无约定后缀 | 用 `XxxListViewModel` 等规范命名 |

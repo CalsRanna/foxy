@@ -5,7 +5,11 @@ import 'package:laconic/laconic.dart';
 
 part 'reference_loot_template_repository.g.dart';
 
-@FoxyRepository(autoIncrementKey: 'item', autoIncrementScope: ['entry'])
+@FoxyRepository(
+  listQuery: true,
+  autoIncrementKey: 'item',
+  autoIncrementScope: ['entry'],
+)
 @FoxyFilter.integer('entry')
 @FoxyFilter.text('name', column: 'it.name')
 class ReferenceLootTemplateRepository

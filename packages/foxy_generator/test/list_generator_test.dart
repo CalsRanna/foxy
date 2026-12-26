@@ -6,6 +6,33 @@ import 'package:test/test.dart';
 import 'generator_test_support.dart';
 
 void main() {
+  test(
+    'List ViewModel requires a repository with list queries enabled',
+    () async {
+      final logs = <String>[];
+      await testBuilder(
+        foxyViewModelBuilder(BuilderOptions.empty),
+        {
+          listAnnotationAsset: listAnnotationSource,
+          entityAnnotationAsset: entityAnnotationSource,
+          repositoryAnnotationAsset: repositoryAnnotationSource,
+          entityAsset: sampleEntitySource,
+          repositoryAsset: sampleRepositorySource.replaceFirst(
+            ', listQuery: true',
+            '',
+          ),
+          viewModelAsset: sampleViewModelSource,
+        },
+        outputs: {},
+        onLog: (record) => logs.add(record.toString()),
+      );
+      expect(
+        logContains(logs, 'SampleRepository must declare listQuery: true'),
+        isTrue,
+      );
+    },
+  );
+
   test('List generation supports filter reset, page fallback after delete, and activity for nameless entities', () async {
     await testBuilder(
       foxyViewModelBuilder(BuilderOptions.empty),
@@ -185,7 +212,7 @@ import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'sample_repository.g.dart';
 
-@FoxyRepository(entity: SampleEntity)
+@FoxyRepository(entity: SampleEntity, listQuery: true)
 @FoxyFilter.text('entry')
 @FoxyFilter.text('name')
 class SampleRepository with _SampleRepositoryMixin {}
@@ -441,7 +468,7 @@ import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'sample_repository.g.dart';
 
-@FoxyRepository(entity: SampleEntity)
+@FoxyRepository(entity: SampleEntity, listQuery: true)
 @FoxyFilter.text('entry')
 @FoxyFilter.text('name')
 class SampleRepository with _SampleRepositoryMixin {

@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'scaling_stat_value_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.integer('charlevel')
 class ScalingStatValueRepository

@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'quest_info_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('name', column: 'InfoName_lang_zhCN')
 class QuestInfoRepository

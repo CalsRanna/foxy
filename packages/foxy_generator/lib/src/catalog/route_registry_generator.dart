@@ -11,7 +11,7 @@ import 'package:source_gen/source_gen.dart';
 /// Generates `RouteRegistry` from Foxy's existing SSOT declarations:
 /// - `@FoxyFullEntity` & `@FoxyFullField(..., key: true)` on `*_entity.dart`
 /// - `@FoxyRepository(linkKey: ...)` on `*_repository.dart`
-/// - `*_list_page.dart` (`RouterMenu` ↔ `DetailPage` ↔ primary `Entity`)
+/// - `FoxyListModule` on each list page (menu and primary entity)
 /// - `*_detail_page.dart` (detail constructor key parameter & sub-tabs)
 ///
 /// Uses syntax-only AST parsing (`parseString`) so it stays decoupled from
@@ -37,16 +37,6 @@ final class FoxyRouteRegistryGenerator implements Generator {
 
     for (final listPage in sources.listPages) {
       final entity = listPage.primaryEntity;
-      if (entity == null) {
-        throw InvalidGenerationSourceError(
-          'Cannot resolve primary entity for ${listPage.className} '
-          '(menu: ${listPage.menuName}).',
-          todo:
-              'Fix: ensure its ViewModel or Entity follows Foxy naming '
-              'conventions with @FoxyFullEntity.',
-        );
-      }
-
       final detailPage = sources.detailPages[listPage.detailPageName];
       if (detailPage == null) {
         throw InvalidGenerationSourceError(

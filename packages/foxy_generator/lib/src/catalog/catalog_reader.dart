@@ -7,6 +7,7 @@ import 'package:build/build.dart';
 import 'package:foxy_generator/src/catalog/catalog_model.dart';
 import 'package:foxy_generator/src/shared/convention.dart';
 import 'package:glob/glob.dart';
+import 'package:source_gen/source_gen.dart';
 
 Annotation? findAnnotation(AnnotatedNode node, Set<String> names) {
   for (final metadata in node.metadata) {
@@ -81,14 +82,7 @@ final class CatalogReader {
     ).unit;
   }
 
-  Future<CatalogSources> read({
-    List<String> Function(
-      List<ArgumentList> layouts,
-      String pageName,
-      String path,
-    )?
-    readFilters,
-  }) async {
+  Future<CatalogSources> read({bool includeFilters = false}) async {
     final entities = await _collectEntities();
     final viewModels = await _collectViewModels(entities);
     final views = <String, CatalogView>{};
@@ -111,28 +105,12 @@ final class CatalogReader {
           tabs: visitor.tabs,
         );
       } else if (asset.path.endsWith('_list_page.dart')) {
-        final page = _pageClass(unit, 'ListPage');
-        if (page == null) continue;
-        final name = page.namePart.typeName.lexeme;
-        final visitor = _ListPageVisitor();
-        unit.accept(visitor);
-        final menu = visitor.menuName;
-        final detail = visitor.detailPageName;
-        if (menu == null || detail == null) continue;
         listPages.add(
-          CatalogListPage(
-            className: name,
-            menuName: menu,
-            detailPageName: detail,
-            primaryEntity: _primaryEntity(
-              name,
-              visitor.viewModelNames,
-              viewModels,
-              entities,
-            ),
-            filters:
-                readFilters?.call(visitor.layouts, name, asset.path) ??
-                const [],
+          _readListPage(
+            unit,
+            asset.path,
+            entities,
+            includeFilters: includeFilters,
           ),
         );
       }
@@ -349,18 +327,72 @@ final class CatalogReader {
     return null;
   }
 
-  static CatalogEntity? _primaryEntity(
-    String pageName,
-    Set<String> modelNames,
-    Map<String, CatalogViewModel> viewModels,
-    Map<String, CatalogEntity> entities,
-  ) {
-    for (final name in modelNames) {
-      final entity = viewModels[name]?.entity;
-      if (entity != null) return entity;
+  static CatalogListPage _readListPage(
+    CompilationUnit unit,
+    String path,
+    Map<String, CatalogEntity> entities, {
+    required bool includeFilters,
+  }) {
+    Never invalid(String message) =>
+        throw InvalidGenerationSourceError('$message in $path.');
+
+    final page = _pageClass(unit, 'ListPage');
+    if (page == null) invalid('Expected an XxxListPage class');
+    final name = page.namePart.typeName.lexeme;
+    final modules = [
+      for (final declaration
+          in unit.declarations.whereType<TopLevelVariableDeclaration>())
+        if (declaration.variables.isConst)
+          for (final variable in declaration.variables.variables)
+            if (_constructorName(variable.initializer) == 'FoxyListModule')
+              variable.initializer,
+    ];
+    final args = switch (modules) {
+      [MethodInvocation(:final argumentList)] ||
+      [InstanceCreationExpression(:final argumentList)] => argumentList,
+      _ => invalid(
+        'Declare exactly one top-level const FoxyListModule for $name',
+      ),
+    };
+    final menu = namedArgument(args, 'menu');
+    if (menu is! PrefixedIdentifier || menu.prefix.name != 'RouterMenu') {
+      invalid('Use RouterMenu.<name> for FoxyListModule.menu');
     }
-    final base = stripSuffix(pageName, 'ListPage');
-    return base == pageName ? null : entities['${base}Entity'];
+    final type = namedArgument(args, 'entity');
+    if (type is! SimpleIdentifier) {
+      invalid('Use an entity class for FoxyListModule.entity');
+    }
+    final entity = entities[type.name];
+    if (entity == null) {
+      invalid('Cannot resolve ${type.name} for $name. Declare @FoxyFullEntity');
+    }
+
+    final filters = <String>[];
+    if (includeFilters) {
+      final labels = namedArgument(args, 'filters');
+      if (labels is! RecordLiteral) {
+        invalid('Use a named record literal for FoxyListModule.filters');
+      }
+      for (final field in labels.fields) {
+        final value = field.fieldExpression;
+        final label = value is StringLiteral ? value.stringValue : null;
+        if (field is! RecordLiteralNamedField ||
+            label == null ||
+            label.trim().isEmpty) {
+          invalid(
+            'Use named, non-empty string literals in FoxyListModule.filters',
+          );
+        }
+        filters.add(label);
+      }
+    }
+    return CatalogListPage(
+      className: name,
+      menuName: menu.identifier.name,
+      detailPageName: '${stripSuffix(name, 'ListPage')}DetailPage',
+      primaryEntity: entity,
+      filters: filters,
+    );
   }
 }
 
@@ -442,44 +474,6 @@ final class _DetailTabVisitor extends RecursiveAstVisitor<void> {
     }
     final first = args.arguments.firstOrNull;
     return first is SimpleStringLiteral ? first.value : null;
-  }
-}
-
-final class _ListPageVisitor extends RecursiveAstVisitor<void> {
-  String? menuName;
-
-  String? detailPageName;
-
-  final viewModelNames = <String>{};
-
-  final layouts = <ArgumentList>[];
-
-  @override
-  void visitInstanceCreationExpression(InstanceCreationExpression node) {
-    if (node.constructorName.type.name.lexeme == 'FoxyListPageLayout') {
-      layouts.add(node.argumentList);
-    }
-    super.visitInstanceCreationExpression(node);
-  }
-
-  @override
-  void visitMethodInvocation(MethodInvocation node) {
-    final methodName = node.methodName.name;
-    if (methodName == 'get') {
-      _recordViewModel(node, viewModelNames);
-    } else if (methodName == 'navigateToDetail') {
-      final menu = namedArgument(node.argumentList, 'parentMenu');
-      if (menu is PrefixedIdentifier && menu.prefix.name == 'RouterMenu') {
-        menuName = menu.identifier.name;
-      }
-      final route = _constructorName(namedArgument(node.argumentList, 'route'));
-      if (route != null && route.endsWith('DetailRoute')) {
-        detailPageName = '${stripSuffix(route, 'Route')}Page';
-      }
-    } else if (methodName == 'FoxyListPageLayout') {
-      layouts.add(node.argumentList);
-    }
-    super.visitMethodInvocation(node);
   }
 }
 

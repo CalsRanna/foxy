@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'holiday_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('textureFileName', column: 'TextureFileName')
 class HolidayRepository with RepositoryMixin, _HolidayRepositoryMixin {

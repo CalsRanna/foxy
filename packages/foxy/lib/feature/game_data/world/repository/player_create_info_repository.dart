@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'player_create_info_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('race')
 @FoxyFilter.integer('class_')
 class PlayerCreateInfoRepository

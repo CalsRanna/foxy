@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'item_set_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id', column: 's.ID')
 @FoxyFilter.text('name', column: 's.Name_lang_zhCN')
 class ItemSetRepository

@@ -13,6 +13,7 @@ bool hasStandardTableArgs(InstanceCreationExpression table) {
 class ListPageCollector extends RecursiveAstVisitor<void> {
   final dataTables = <InstanceCreationExpression>[];
   final filters = <InstanceCreationExpression>[];
+  final filterLabels = <({String reference, Expression label})>[];
   final invalidFilters = <AstNode>[];
   var hasLayout = false;
   var hasTableSection = false;
@@ -20,6 +21,18 @@ class ListPageCollector extends RecursiveAstVisitor<void> {
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
     switch (node.constructorName.type.name.lexeme) {
+      case 'FoxyListModule':
+        final owner = node.parent;
+        final labels = namedArgument(node, 'filters');
+        if (owner is VariableDeclaration && labels is RecordLiteral) {
+          for (final field
+              in labels.fields.whereType<RecordLiteralNamedField>()) {
+            filterLabels.add((
+              reference: '${owner.name.lexeme}.filters.${field.name.lexeme}',
+              label: field.fieldExpression,
+            ));
+          }
+        }
       case 'FoxyListPageLayout':
         hasLayout = true;
         final expression = namedArgument(node, 'filters');
@@ -49,7 +62,6 @@ class ListPageCollector extends RecursiveAstVisitor<void> {
     }
   }
 
-  // Keep the supported filter expressions in sync with FoxyFeatureCatalogGenerator.
   ListLiteral? _resolveFilterList(Expression expr) {
     if (expr is ListLiteral) return expr;
     if (expr is! MethodInvocation || expr.target != null) return null;

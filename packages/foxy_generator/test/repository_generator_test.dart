@@ -99,31 +99,105 @@ void main() {
     );
   });
 
-  test('Handwritten CRUD can override the generated methods when there is no list page', () async {
-    final source = scalarRepositorySource.replaceFirst(
-      'class SampleRepository with _SampleRepositoryMixin {',
-      '''
+  test(
+    'Handwritten CRUD can override the generated methods without list queries',
+    () async {
+      final source = scalarRepositorySource.replaceFirst(
+        'class SampleRepository with _SampleRepositoryMixin {',
+        '''
 class SampleRepository with _SampleRepositoryMixin {
   @override
   Future<SampleEntity?> getSample(int key) async => null;''',
-    );
+      );
 
-    await testBuilder(
-      foxyRepositoryBuilder(BuilderOptions.empty),
-      {
-        repositoryAnnotationAsset: repositoryAnnotationSource,
-        entityAnnotationAsset: entityAnnotationSource,
-        entityAsset: scalarEntitySource,
-        repositoryAsset: source,
-      },
-      outputs: {
-        'foxy|lib/repository/sample_repository.foxy_repository.g.part':
-            decodedMatches(
-              contains('Future<SampleEntity?> getSample(int key) async {'),
-            ),
+      await testBuilder(
+        foxyRepositoryBuilder(BuilderOptions.empty),
+        {
+          repositoryAnnotationAsset: repositoryAnnotationSource,
+          entityAnnotationAsset: entityAnnotationSource,
+          entityAsset: scalarEntitySource,
+          repositoryAsset: source,
+        },
+        outputs: {
+          'foxy|lib/repository/sample_repository.foxy_repository.g.part':
+              decodedMatches(
+                contains('Future<SampleEntity?> getSample(int key) async {'),
+              ),
+        },
+      );
+    },
+  );
+
+  test(
+    'A matching List ViewModel and filters do not enable list queries',
+    () async {
+      await testBuilder(
+        foxyRepositoryBuilder(BuilderOptions.empty),
+        {
+          repositoryAnnotationAsset: repositoryAnnotationSource,
+          entityAnnotationAsset: entityAnnotationSource,
+          entityAsset: briefEntitySource,
+          repositoryAsset: filterRepositorySource.replaceFirst(
+            ', listQuery: true',
+            '',
+          ),
+          'foxy|lib/view_model/sample_list_view_model.dart':
+              '@FoxyListViewModel() class SampleListViewModel {}',
+        },
+        outputs: {
+          'foxy|lib/repository/sample_repository.foxy_repository.g.part':
+              decodedMatches(
+                allOf(<Matcher>[
+                  contains('class SampleFilter'),
+                  contains('getSample(int key)'),
+                  isNot(contains('getBriefSamples')),
+                  isNot(contains('countSamples')),
+                  isNot(contains('createSample')),
+                  isNot(contains('copySample')),
+                  isNot(contains('getSamples()')),
+                  isNot(contains('_applyFilter')),
+                ]),
+              ),
+        },
+      );
+    },
+  );
+
+  for (final (source, message) in [
+    (
+      filterRepositorySource.replaceFirst(
+        'listQuery: true',
+        "listQuery: true, linkKey: ['id']",
+      ),
+      'cannot combine listQuery and linkKey',
+    ),
+    (
+      scalarRepositorySource.replaceFirst(
+        'entity: SampleEntity',
+        'entity: SampleEntity, listQuery: true',
+      ),
+      'requires at least one @FoxyFilter',
+    ),
+  ]) {
+    test(
+      'List query declaration rejects invalid configuration: $message',
+      () async {
+        final logs = <String>[];
+        await testBuilder(
+          foxyRepositoryBuilder(BuilderOptions.empty),
+          {
+            repositoryAnnotationAsset: repositoryAnnotationSource,
+            entityAnnotationAsset: entityAnnotationSource,
+            entityAsset: briefEntitySource,
+            repositoryAsset: source,
+          },
+          outputs: {},
+          onLog: (record) => logs.add(record.toString()),
+        );
+        expect(logContains(logs, message), isTrue);
       },
     );
-  });
+  }
 
   test('List queries generate filtering, projection, and pagination and create preallocates the key', () async {
     await testBuilder(
@@ -133,10 +207,6 @@ class SampleRepository with _SampleRepositoryMixin {
         entityAnnotationAsset: entityAnnotationSource,
         entityAsset: briefEntitySource,
         repositoryAsset: filterRepositorySource,
-        listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource(
-          'src/view_model_annotations.dart',
-        ),
       },
       outputs: {
         'foxy|lib/repository/sample_repository.foxy_repository.g.part':
@@ -186,10 +256,6 @@ class SampleRepository with _SampleRepositoryMixin {
         entityAnnotationAsset: entityAnnotationSource,
         entityAsset: briefEntitySource,
         repositoryAsset: repository,
-        listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource(
-          'src/view_model_annotations.dart',
-        ),
       },
       outputs: {
         'foxy|lib/repository/sample_repository.foxy_repository.g.part':
@@ -211,10 +277,6 @@ class SampleRepository with _SampleRepositoryMixin {
         entityAnnotationAsset: entityAnnotationSource,
         propertyEntityAsset: propertyEntitySource,
         propertyRepositoryAsset: propertyRepositorySource,
-        propertyListViewModelAsset: propertyListViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource(
-          'src/view_model_annotations.dart',
-        ),
       },
       outputs: {
         'foxy|lib/repository/sample_property_repository'
@@ -250,10 +312,6 @@ class SampleRepository with _SampleRepositoryMixin {
         entityAnnotationAsset: entityAnnotationSource,
         entityAsset: briefEntitySource,
         repositoryAsset: repository,
-        listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource(
-          'src/view_model_annotations.dart',
-        ),
       },
       outputs: {},
       onLog: (record) => logs.add(record.toString()),
@@ -499,10 +557,6 @@ class SampleEntity {
         entityAnnotationAsset: entityAnnotationSource,
         entityAsset: briefEntitySource,
         repositoryAsset: dottedFilterRepositorySource,
-        listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource(
-          'src/view_model_annotations.dart',
-        ),
       },
       outputs: {
         'foxy|lib/repository/sample_repository.foxy_repository.g.part':
@@ -532,10 +586,6 @@ class SampleEntity {
               '  Future<int> countSamples({SampleFilter? filter}) async => 0;\n\n',
           '',
         ),
-        listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource(
-          'src/view_model_annotations.dart',
-        ),
       },
       outputs: {},
       onLog: (record) => logs.add(record.toString()),
@@ -563,10 +613,6 @@ class SampleEntity {
               '  }) async => [];',
           '',
         ),
-        listViewModelAsset: listViewModelSource,
-        listAnnotationAsset: foxyAnnotationSource(
-          'src/view_model_annotations.dart',
-        ),
       },
       outputs: {},
       onLog: (record) => logs.add(record.toString()),
@@ -588,10 +634,6 @@ class SampleEntity {
           entityAnnotationAsset: entityAnnotationSource,
           entityAsset: aliasBriefEntitySource,
           repositoryAsset: filterRepositorySource,
-          listViewModelAsset: listViewModelSource,
-          listAnnotationAsset: foxyAnnotationSource(
-            'src/view_model_annotations.dart',
-          ),
         },
         outputs: {},
         onLog: (record) => logs.add(record.toString()),
@@ -732,7 +774,7 @@ import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'sample_repository.g.dart';
 
-@FoxyRepository(entity: SampleEntity)
+@FoxyRepository(entity: SampleEntity, listQuery: true)
 @FoxyFilter.text('id')
 @FoxyFilter.text('name', column: 'it.name')
 class SampleRepository with _SampleRepositoryMixin {
@@ -758,29 +800,12 @@ import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'sample_repository.g.dart';
 
-@FoxyRepository(entity: SampleEntity)
+@FoxyRepository(entity: SampleEntity, listQuery: true)
 @FoxyFilter.text('id')
 @FoxyFilter.text('name', column: 'Name_lang_zhCN')
 class SampleRepository with _SampleRepositoryMixin {}
 ''';
-const listAnnotationAsset =
-    'foxy_annotation|lib/src/view_model_annotations.dart';
-const listViewModelAsset = 'foxy|lib/view_model/sample_list_view_model.dart';
 
-/// List-page presence marker: the Repository generator must enable the
-/// query layer only when the list ViewModel actually declares
-/// `@FoxyListViewModel` (a shape check, not mere file existence).
-const listViewModelSource = r'''
-import 'package:foxy/entity/sample_entity.dart';
-import 'package:foxy/repository/sample_repository.dart';
-import 'package:foxy_annotation/src/view_model_annotations.dart';
-
-@FoxyListViewModel(
-  entity: SampleEntity,
-  repository: SampleRepository,
-)
-class SampleListViewModel {}
-''';
 const localeEntityAsset = 'foxy|lib/entity/locale_entity.dart';
 
 /// Repository mixing in DbcLocaleRepositoryMixin (the locale-helper
@@ -836,22 +861,6 @@ class SamplePropertyEntity {
 }
 ''';
 
-const propertyListViewModelAsset =
-    'foxy|lib/view_model/sample_property_list_view_model.dart';
-
-/// Property-flavoured list ViewModel for the y→ies pluralization test.
-const propertyListViewModelSource = r'''
-import 'package:foxy/entity/sample_property_entity.dart';
-import 'package:foxy/repository/sample_property_repository.dart';
-import 'package:foxy_annotation/src/view_model_annotations.dart';
-
-@FoxyListViewModel(
-  entity: SamplePropertyEntity,
-  repository: SamplePropertyRepository,
-)
-class SamplePropertyListViewModel {}
-''';
-
 const propertyRepositoryAsset =
     'foxy|lib/repository/sample_property_repository.dart';
 
@@ -861,7 +870,7 @@ import 'package:foxy_annotation/src/repository_annotations.dart';
 
 part 'sample_property_repository.g.dart';
 
-@FoxyRepository(entity: SamplePropertyEntity)
+@FoxyRepository(entity: SamplePropertyEntity, listQuery: true)
 @FoxyFilter.text('id')
 class SamplePropertyRepository with _SamplePropertyRepositoryMixin {}
 ''';

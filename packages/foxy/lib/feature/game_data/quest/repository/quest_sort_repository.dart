@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'quest_sort_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('name', column: 'SortName_lang_zhCN')
 class QuestSortRepository

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -15,6 +16,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.creature,
+  entity: CreatureEntity,
+  filters: (guid: 'GUID（guid）', templateName: '模板名称（name）'),
+);
 
 @RoutePage()
 class CreatureListPage extends StatelessWidget {
@@ -47,7 +54,7 @@ class _CreatureListViewState extends State<CreatureListView>
       return SignalBuilder(builder: (_) => _buildTable());
     }
     return FoxyListPageLayout(
-      title: RouterMenu.creature.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -77,12 +84,12 @@ class _CreatureListViewState extends State<CreatureListView>
     return [
       FoxyIntFilterInput(
         controller: viewModel.guidController,
-        placeholder: 'GUID（guid）',
+        placeholder: _module.filters.guid,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.templateNameController,
-        placeholder: '模板名称（name）',
+        placeholder: _module.filters.templateName,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -191,7 +198,7 @@ class _CreatureListViewState extends State<CreatureListView>
     if (templateId == null) {
       GetIt.instance.get<RouterFacade>().navigateToDetail(
         route: CreatureDetailRoute(creatureKey: key),
-        parentMenu: RouterMenu.creature,
+        parentMenu: _module.menu,
       );
       return;
     }

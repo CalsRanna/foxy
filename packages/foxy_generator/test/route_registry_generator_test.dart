@@ -16,11 +16,26 @@ void main() {
 class SearchViewModel {}
 ''',
       '$pages/creature_template_list_page.dart': '''
+const _module = FoxyListModule(
+  menu: RouterMenu.creatureTemplate,
+  entity: CreatureTemplateEntity,
+  filters: (),
+);
 class SearchListPage {
-  final model = GetIt.instance.get<SearchViewModel>();
-  void open() => router.navigateToDetail(
-    route: CreatureTemplateDetailRoute(),
-    parentMenu: RouterMenu.creatureTemplate,
+  final other = GetIt.instance.get<CreatureTemplateAddonLinkedDetailViewModel>();
+  void openOther() => router.navigateToDetail(
+    route: UnrelatedDetailRoute(),
+    parentMenu: RouterMenu.unrelated,
+  );
+}
+''',
+      '$pages/search_detail_page.dart': '''
+class SearchDetailPage {
+  final int? id;
+  const SearchDetailPage({this.id});
+  Widget build() => FoxyTab(
+    tabs: [Text('基本信息'), Text('模板补充')],
+    contents: [CreatureTemplateView(), CreatureTemplateAddonView()],
   );
 }
 ''',
@@ -57,6 +72,7 @@ class _AddonState extends State<CreatureTemplateAddonView> {
         'foxy|lib/app/router/route_resolver.routes.g.dart': decodedMatches(
           allOf(
             contains("'creature_template': GeneratedSingleKeyRouteSpec("),
+            contains('SearchDetailRoute(id: id)'),
             contains("'creature_template_addon': RouterMenu.creatureTemplate,"),
           ),
         ),
@@ -152,11 +168,6 @@ class CreatureTemplateSpellEntity {
 @FoxyRepository(linkKey: ['creatureID'])
 class CreatureTemplateSpellRepository {}
 ''',
-  'foxy|lib/feature/game_data/creature/view_model/creature_template_list_view_model.dart':
-      '''
-@FoxyListViewModel()
-class CreatureTemplateListViewModel {}
-''',
   'foxy|lib/feature/game_data/creature/view_model/creature_template_addon_linked_detail_view_model.dart':
       '''
 @FoxyLinkedDetailViewModel()
@@ -169,18 +180,12 @@ class CreatureTemplateSpellLinkedListViewModel {}
 ''',
   'foxy|lib/feature/game_data/creature/page/creature_template/creature_template_list_page.dart':
       '''
-class CreatureTemplateListPage extends StatefulWidget {
-  // Filter validation belongs to the feature catalog alone.
-  Widget build() => FoxyListPageLayout(filters: dynamicFilters);
-
-  void open() {
-    GetIt.instance.get<CreatureTemplateListViewModel>();
-    router.navigateToDetail(
-      route: CreatureTemplateDetailRoute(creatureTemplateKey: 1),
-      parentMenu: RouterMenu.creatureTemplate,
-    );
-  }
-}
+const _module = FoxyListModule(
+  menu: RouterMenu.creatureTemplate,
+  entity: CreatureTemplateEntity,
+  filters: dynamicFilters,
+);
+class CreatureTemplateListPage extends StatefulWidget {}
 ''',
   'foxy|lib/feature/game_data/creature/page/creature_template/creature_template_detail_page.dart':
       '''
@@ -223,20 +228,13 @@ class DisableEntity {
   final int entry;
 }
 ''',
-  'foxy|lib/feature/game_data/rule/view_model/disable_list_view_model.dart': '''
-@FoxyListViewModel()
-class DisableListViewModel {}
-''',
   'foxy|lib/feature/game_data/rule/page/disable/disable_list_page.dart': '''
-class DisableListPage extends StatefulWidget {
-  void open() {
-    GetIt.instance.get<DisableListViewModel>();
-    router.navigateToDetail(
-      route: DisableDetailRoute(),
-      parentMenu: RouterMenu.disable,
-    );
-  }
-}
+const _module = FoxyListModule(
+  menu: RouterMenu.disable,
+  entity: DisableEntity,
+  filters: (),
+);
+class DisableListPage extends StatefulWidget {}
 ''',
   'foxy|lib/feature/game_data/rule/page/disable/disable_detail_page.dart': '''
 class DisableDetailPage extends StatefulWidget {
@@ -286,11 +284,6 @@ class PlayerCreateInfoItemRepository {}
 @FoxyRepository(linkKey: ['raceMask', 'classMask'])
 class PlayerCreateInfoSkillRepository {}
 ''',
-  'foxy|lib/feature/game_data/world/view_model/player_create_info_list_view_model.dart':
-      '''
-@FoxyListViewModel()
-class PlayerCreateInfoListViewModel {}
-''',
   'foxy|lib/feature/game_data/world/view_model/player_create_info_item_linked_list_view_model.dart':
       '''
 @FoxyLinkedListViewModel()
@@ -303,15 +296,12 @@ class PlayerCreateInfoSkillLinkedListViewModel {}
 ''',
   'foxy|lib/feature/game_data/world/page/player_create_info/player_create_info_list_page.dart':
       '''
-class PlayerCreateInfoListPage extends StatefulWidget {
-  void open() {
-    GetIt.instance.get<PlayerCreateInfoListViewModel>();
-    router.navigateToDetail(
-      route: PlayerCreateInfoDetailRoute(),
-      parentMenu: RouterMenu.playerCreateInfo,
-    );
-  }
-}
+const _module = FoxyListModule(
+  menu: RouterMenu.playerCreateInfo,
+  entity: PlayerCreateInfoEntity,
+  filters: (),
+);
+class PlayerCreateInfoListPage extends StatefulWidget {}
 ''',
   'foxy|lib/feature/game_data/world/page/player_create_info/player_create_info_detail_page.dart':
       '''

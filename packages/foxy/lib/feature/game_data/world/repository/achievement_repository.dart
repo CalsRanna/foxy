@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'achievement_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id')
 @FoxyFilter.text('title', column: 'Title_lang_zhCN')
 class AchievementRepository

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -12,6 +13,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.holiday,
+  entity: HolidayEntity,
+  filters: (id: '编号（ID）', textureFileName: '纹理名称（TextureFileName）'),
+);
 
 @RoutePage()
 class HolidayListPage extends StatefulWidget {
@@ -31,7 +38,7 @@ class _HolidayListPageState extends State<HolidayListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.holiday.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -55,12 +62,12 @@ class _HolidayListPageState extends State<HolidayListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: '编号（ID）',
+        placeholder: _module.filters.id,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.textureFileNameController,
-        placeholder: '纹理名称（TextureFileName）',
+        placeholder: _module.filters.textureFileName,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -142,7 +149,7 @@ class _HolidayListPageState extends State<HolidayListPage>
   void _navigateToDetail({int? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: HolidayDetailRoute(holidayKey: key),
-      parentMenu: RouterMenu.holiday,
+      parentMenu: _module.menu,
     );
   }
 }

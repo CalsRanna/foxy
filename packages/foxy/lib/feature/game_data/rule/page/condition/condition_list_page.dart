@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -11,6 +12,15 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.condition,
+  entity: ConditionEntity,
+  filters: (
+    sourceTypeOrReferenceId: '来源类型（SourceTypeOrReferenceId）',
+    sourceEntry: '来源编号（SourceEntry）',
+  ),
+);
 
 @RoutePage()
 class ConditionListPage extends StatefulWidget {
@@ -30,7 +40,7 @@ class _ConditionListPageState extends State<ConditionListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.condition.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -54,12 +64,12 @@ class _ConditionListPageState extends State<ConditionListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.sourceTypeOrReferenceIdController,
-        placeholder: '来源类型（SourceTypeOrReferenceId）',
+        placeholder: _module.filters.sourceTypeOrReferenceId,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.sourceEntryController,
-        placeholder: '来源编号（SourceEntry）',
+        placeholder: _module.filters.sourceEntry,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -148,7 +158,7 @@ class _ConditionListPageState extends State<ConditionListPage>
   void _navigateToDetail({BriefConditionEntity? condition}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: ConditionDetailRoute(conditionKey: condition?.key),
-      parentMenu: RouterMenu.condition,
+      parentMenu: _module.menu,
     );
   }
 }

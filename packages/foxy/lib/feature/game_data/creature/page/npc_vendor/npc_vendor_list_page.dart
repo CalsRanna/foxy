@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -13,6 +14,16 @@ import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.npcVendor,
+  entity: NpcVendorEntity,
+  filters: (
+    entry: '生物编号或名称（entry / name）',
+    item: '物品编号或名称（item / name）',
+    extendedCost: '购买条件 ID（ExtendedCost）',
+  ),
+);
 
 /// Standalone global list page for `npc_vendor`.
 @RoutePage()
@@ -33,7 +44,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.npcVendor.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -57,17 +68,17 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
     return [
       FoxyStringInput(
         controller: viewModel.filterEntryController,
-        placeholder: '生物编号或名称（entry / name）',
+        placeholder: _module.filters.entry,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.filterItemController,
-        placeholder: '物品编号或名称（item / name）',
+        placeholder: _module.filters.item,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.filterExtendedCostController,
-        placeholder: '购买条件 ID（ExtendedCost）',
+        placeholder: _module.filters.extendedCost,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -176,7 +187,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
   void _navigateToDetail({NpcVendorKey? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: NpcVendorDetailRoute(npcVendorKey: key),
-      parentMenu: RouterMenu.npcVendor,
+      parentMenu: _module.menu,
     );
   }
 

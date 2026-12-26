@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'game_tele_repository.g.dart';
 
-@FoxyRepository()
+@FoxyRepository(listQuery: true)
 @FoxyFilter.integer('id', column: 'gt.id')
 @FoxyFilter.text('name', column: 'gt.name')
 @FoxyFilter.text('map', column: 'm.MapName_lang_zhCN')

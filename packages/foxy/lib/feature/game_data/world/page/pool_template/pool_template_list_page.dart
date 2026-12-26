@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -12,6 +13,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.poolTemplate,
+  entity: PoolTemplateEntity,
+  filters: (entry: '编号（entry）', description: '描述（description）'),
+);
 
 @RoutePage()
 class PoolTemplateListPage extends StatefulWidget {
@@ -31,7 +38,7 @@ class _PoolTemplateListPageState extends State<PoolTemplateListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.poolTemplate.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -55,12 +62,12 @@ class _PoolTemplateListPageState extends State<PoolTemplateListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.entryController,
-        placeholder: '编号（entry）',
+        placeholder: _module.filters.entry,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.descriptionController,
-        placeholder: '描述（description）',
+        placeholder: _module.filters.description,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -143,7 +150,7 @@ class _PoolTemplateListPageState extends State<PoolTemplateListPage>
   void _navigateToDetail({int? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: PoolTemplateDetailRoute(poolTemplateKey: key),
-      parentMenu: RouterMenu.poolTemplate,
+      parentMenu: _module.menu,
     );
   }
 }

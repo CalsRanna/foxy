@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -12,6 +13,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.spell,
+  entity: SpellEntity,
+  filters: (id: '编号（ID）', name: '名称（Name_lang_zhCN）'),
+);
 
 @RoutePage()
 class SpellListPage extends StatefulWidget {
@@ -30,7 +37,7 @@ class _SpellListPageState extends State<SpellListPage> with DialogErrorState {
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.spell.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -54,12 +61,12 @@ class _SpellListPageState extends State<SpellListPage> with DialogErrorState {
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: '编号（ID）',
+        placeholder: _module.filters.id,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: '名称（Name_lang_zhCN）',
+        placeholder: _module.filters.name,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -156,7 +163,7 @@ class _SpellListPageState extends State<SpellListPage> with DialogErrorState {
   void _navigateToDetail({int? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: SpellDetailRoute(spellKey: key),
-      parentMenu: RouterMenu.spell,
+      parentMenu: _module.menu,
     );
   }
 }

@@ -6,6 +6,7 @@ import 'package:laconic/laconic.dart';
 part 'smart_script_repository.g.dart';
 
 @FoxyRepository(
+  listQuery: true,
   autoIncrementKey: 'id',
   autoIncrementScope: ['entryOrGuid', 'sourceType'],
 )

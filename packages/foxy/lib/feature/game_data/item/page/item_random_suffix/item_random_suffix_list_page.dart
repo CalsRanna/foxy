@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -12,6 +13,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.itemRandomSuffix,
+  entity: ItemRandomSuffixEntity,
+  filters: (id: '编号（ID）', name: '名称（Name_lang_zhCN / InternalName）'),
+);
 
 @RoutePage()
 class ItemRandomSuffixListPage extends StatefulWidget {
@@ -32,7 +39,7 @@ class _ItemRandomSuffixListPageState extends State<ItemRandomSuffixListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.itemRandomSuffix.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -56,12 +63,12 @@ class _ItemRandomSuffixListPageState extends State<ItemRandomSuffixListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: '编号（ID）',
+        placeholder: _module.filters.id,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.nameController,
-        placeholder: '名称（Name_lang_zhCN / InternalName）',
+        placeholder: _module.filters.name,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -148,7 +155,7 @@ class _ItemRandomSuffixListPageState extends State<ItemRandomSuffixListPage>
   void _navigateToDetail({int? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: ItemRandomSuffixDetailRoute(itemRandomSuffixKey: key),
-      parentMenu: RouterMenu.itemRandomSuffix,
+      parentMenu: _module.menu,
     );
   }
 }

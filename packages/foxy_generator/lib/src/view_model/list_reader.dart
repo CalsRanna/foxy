@@ -352,8 +352,6 @@ final class ListReader {
           );
     }
 
-    // The derived repository must exist and be a migrated (annotated)
-    // repository — otherwise the generated list has no query layer to call.
     final repositoryElement = await resolveClass(
       buildStep,
       element,
@@ -369,6 +367,15 @@ final class ListReader {
         '$repositoryClassName must declare exactly one @FoxyRepository.',
         repositoryElement,
         'Bind to a migrated generated Repository.',
+      );
+    }
+    if (!ConstantReader(repositoryAnnotations.single)
+        .read('listQuery')
+        .boolValue) {
+      _fail(
+        '$repositoryClassName must declare listQuery: true for $className.',
+        repositoryElement,
+        'Enable listQuery on @FoxyRepository for a main-table list.',
       );
     }
     return repositoryElement;

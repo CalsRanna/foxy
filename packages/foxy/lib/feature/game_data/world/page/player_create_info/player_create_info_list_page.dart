@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -11,6 +12,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.playerCreateInfo,
+  entity: PlayerCreateInfoEntity,
+  filters: (race: '种族（race）', class_: '职业（class）'),
+);
 
 @RoutePage()
 class PlayerCreateInfoListPage extends StatefulWidget {
@@ -31,7 +38,7 @@ class _PlayerCreateInfoListPageState extends State<PlayerCreateInfoListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.playerCreateInfo.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -55,12 +62,12 @@ class _PlayerCreateInfoListPageState extends State<PlayerCreateInfoListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.raceController,
-        placeholder: '种族（race）',
+        placeholder: _module.filters.race,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyIntFilterInput(
         controller: viewModel.classController,
-        placeholder: '职业（class）',
+        placeholder: _module.filters.class_,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -152,7 +159,7 @@ class _PlayerCreateInfoListPageState extends State<PlayerCreateInfoListPage>
   void _navigateToDetail({BriefPlayerCreateInfoEntity? info}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: PlayerCreateInfoDetailRoute(playerCreateInfoKey: info?.key),
-      parentMenu: RouterMenu.playerCreateInfo,
+      parentMenu: _module.menu,
     );
   }
 }

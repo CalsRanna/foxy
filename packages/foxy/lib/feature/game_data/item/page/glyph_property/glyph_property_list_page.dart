@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -13,6 +14,12 @@ import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.glyphProperty,
+  entity: GlyphPropertyEntity,
+  filters: (id: '编号（ID）', spellName: '法术名称（SpellID）'),
+);
 
 @RoutePage()
 class GlyphPropertyListPage extends StatefulWidget {
@@ -32,7 +39,7 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.glyphProperty.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -56,12 +63,12 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: '编号（ID）',
+        placeholder: _module.filters.id,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.spellNameController,
-        placeholder: '法术名称（SpellID）',
+        placeholder: _module.filters.spellName,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -154,7 +161,7 @@ class _GlyphPropertyListPageState extends State<GlyphPropertyListPage>
   void _navigateToDetail({int? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: GlyphPropertyDetailRoute(glyphPropertyKey: key),
-      parentMenu: RouterMenu.glyphProperty,
+      parentMenu: _module.menu,
     );
   }
 }

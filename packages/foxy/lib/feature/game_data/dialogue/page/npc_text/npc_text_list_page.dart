@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:foxy/app/catalog/foxy_list_module.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -12,6 +13,12 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals_flutter.dart';
+
+const _module = FoxyListModule(
+  menu: RouterMenu.npcText,
+  entity: NpcTextEntity,
+  filters: (id: '编号（ID）', text: '文本（text0_0 / text0_1）'),
+);
 
 @RoutePage()
 class NpcTextListPage extends StatefulWidget {
@@ -31,7 +38,7 @@ class _NpcTextListPageState extends State<NpcTextListPage>
   @override
   Widget build(BuildContext context) {
     return FoxyListPageLayout(
-      title: RouterMenu.npcText.label,
+      title: _module.menu.label,
       filters: _buildFilters(),
       onSearch: viewModel.search,
       onReset: viewModel.reset,
@@ -55,12 +62,12 @@ class _NpcTextListPageState extends State<NpcTextListPage>
     return [
       FoxyIntFilterInput(
         controller: viewModel.idController,
-        placeholder: '编号（ID）',
+        placeholder: _module.filters.id,
         onSubmitted: (_) => viewModel.search(),
       ),
       FoxyStringInput(
         controller: viewModel.textController,
-        placeholder: '文本（text0_0 / text0_1）',
+        placeholder: _module.filters.text,
         onSubmitted: (_) => viewModel.search(),
       ),
     ];
@@ -145,7 +152,7 @@ class _NpcTextListPageState extends State<NpcTextListPage>
   void _navigateToDetail({int? key}) {
     GetIt.instance.get<RouterFacade>().navigateToDetail(
       route: NpcTextDetailRoute(npcTextKey: key),
-      parentMenu: RouterMenu.npcText,
+      parentMenu: _module.menu,
     );
   }
 }
