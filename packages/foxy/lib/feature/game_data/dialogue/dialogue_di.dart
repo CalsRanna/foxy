@@ -15,7 +15,6 @@ import 'package:foxy/feature/game_data/dialogue/use_case/create_gossip_menu_use_
 import 'package:foxy/feature/game_data/dialogue/use_case/destroy_gossip_menu_option_use_case.dart';
 import 'package:foxy/feature/game_data/dialogue/use_case/destroy_npc_text_use_case.dart';
 import 'package:foxy/feature/game_data/dialogue/use_case/save_gossip_menu_option_use_case.dart';
-import 'package:foxy/feature/game_data/dialogue/use_case/save_npc_text_use_case.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/broadcast_text_detail_view_model.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/broadcast_text_list_view_model.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/emote_text_data_detail_view_model.dart';
@@ -62,9 +61,7 @@ abstract final class DialogueDi {
     );
     getIt.registerLazySingleton(
       () => SaveGossipMenuOptionUseCase(
-        transaction: getIt.get<DatabaseTransaction>(),
         optionRepository: getIt.get<GossipMenuOptionRepository>(),
-        localeRepository: getIt.get<GossipMenuOptionLocaleRepository>(),
         activityLogService: getIt.get<ActivityLogService>(),
       ),
     );
@@ -81,14 +78,6 @@ abstract final class DialogueDi {
         transaction: getIt.get<DatabaseTransaction>(),
         optionRepository: getIt.get<GossipMenuOptionRepository>(),
         localeRepository: getIt.get<GossipMenuOptionLocaleRepository>(),
-        activityLogService: getIt.get<ActivityLogService>(),
-      ),
-    );
-    getIt.registerLazySingleton(
-      () => SaveNpcTextUseCase(
-        transaction: getIt.get<DatabaseTransaction>(),
-        npcTextRepository: getIt.get<NpcTextRepository>(),
-        localeRepository: getIt.get<NpcTextLocaleRepository>(),
         activityLogService: getIt.get<ActivityLogService>(),
       ),
     );

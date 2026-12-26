@@ -4,7 +4,6 @@ import 'package:foxy/feature/game_data/dialogue/entity/npc_text_entity.dart';
 import 'package:foxy/feature/game_data/dialogue/page/npc_text/npc_text_view.dart';
 import 'package:foxy/feature/game_data/dialogue/repository/npc_text_locale_repository.dart';
 import 'package:foxy/feature/game_data/dialogue/repository/npc_text_repository.dart';
-import 'package:foxy/feature/game_data/dialogue/use_case/save_npc_text_use_case.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/npc_text_detail_view_model.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
@@ -26,15 +25,7 @@ void main() {
       ..registerSingleton(bus)
       ..registerSingleton(FoxyStateViewModel())
       ..registerSingleton<NpcTextRepository>(repository)
-      ..registerSingleton<NpcTextLocaleRepository>(localeRepo)
-      ..registerSingleton(
-        SaveNpcTextUseCase(
-          transaction: _PassthroughTransaction(),
-          npcTextRepository: repository,
-          localeRepository: localeRepo,
-          activityLogService: ActivityLogService(ActivityLogRepository(), bus),
-        ),
-      );
+      ..registerSingleton<NpcTextLocaleRepository>(localeRepo);
   });
 
   tearDown(() async => GetIt.instance.reset());
@@ -120,9 +111,4 @@ class _FakeNpcTextRepository extends NpcTextRepository {
   Future<void> updateNpcText(int originalKey, NpcTextEntity entity) async {
     saved = entity;
   }
-}
-
-final class _PassthroughTransaction extends DatabaseTransaction {
-  @override
-  Future<T> execute<T>(Future<T> Function() action) => action();
 }

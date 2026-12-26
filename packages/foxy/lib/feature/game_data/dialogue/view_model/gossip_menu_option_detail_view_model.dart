@@ -92,16 +92,15 @@ class GossipMenuOptionDetailViewModel with FieldControllerMixin {
     errorMessage.value = null;
     try {
       final candidate = _collectCandidate();
-      final result = await _saveUseCase.execute(
-        SaveGossipMenuOptionInput(
-          originalKey: persistedKey.value,
-          candidate: candidate,
-          originalLocaleKey: null,
-          localeCandidate: null,
-        ),
+      final storedKey = await _saveUseCase.execute(
+        originalKey: persistedKey.value,
+        candidate: candidate,
       );
-      entity.value = candidate;
-      persistedKey.value = result.persistedKey;
+      persistedKey.value = storedKey;
+      if (storedKey.optionId != candidate.optionId) {
+        applyStoredKey(optionIdController, storedKey.optionId);
+      }
+      entity.value = candidate.copyWith(optionId: storedKey.optionId);
     } catch (error) {
       errorMessage.value = FoxyExceptions.message(error);
       rethrow;

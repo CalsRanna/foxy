@@ -1,8 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/game_data/creature/entity/creature_template_spell_entity.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_template_spell_repository.dart';
+import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_option_entity.dart';
 import 'package:foxy/feature/game_data/dialogue/entity/page_text_entity.dart';
 import 'package:foxy/feature/game_data/dialogue/entity/page_text_locale_entity.dart';
+import 'package:foxy/feature/game_data/dialogue/picker/dialogue_locale_picker_delegates.dart';
+import 'package:foxy/feature/game_data/dialogue/repository/gossip_menu_option_locale_repository.dart';
+import 'package:foxy/feature/game_data/dialogue/repository/npc_text_locale_repository.dart';
 import 'package:foxy/feature/game_data/dialogue/repository/page_text_locale_repository.dart';
 import 'package:foxy/feature/game_data/dialogue/repository/page_text_repository.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/page_text_detail_view_model.dart';
@@ -162,6 +166,53 @@ void main() {
   });
 
   test(
+    'Dialogue editors log the full identity of each independent translation',
+    () async {
+      GetIt.instance
+        ..registerSingleton<NpcTextLocaleRepository>(_NpcLocales(db))
+        ..registerSingleton<GossipMenuOptionLocaleRepository>(
+          _OptionLocales(db),
+        )
+        ..registerSingleton(
+          ApplyDatabaseLocaleChangesUseCase(
+            transaction: DatabaseTransaction(db),
+            eventBus: bus,
+          ),
+        );
+      DatabaseLocaleChanges changes(String field) => DatabaseLocaleChanges(
+        rows: [
+          DatabaseLocaleRow(
+            originalLocale: null,
+            values: {'locale': 'zhCN', field: '你好'},
+          ),
+        ],
+        deletedLocales: const [],
+      );
+      await DialogueLocalePickerDelegates.npcTextText00.onSave(
+        10,
+        changes('text00'),
+      );
+      expect(events.single.log.module, 'npc_text_locale');
+      expect(events.single.log.details!.rows.single.afterKey, {
+        'ID': 10,
+        'Locale': 'zhCN',
+      });
+
+      await DialogueLocalePickerDelegates.gossipMenuOptionOptionText.onSave(
+        const GossipMenuOptionKey(menuId: 10, optionId: 2),
+        changes('optionText'),
+      );
+      expect(events, hasLength(2));
+      expect(events.last.log.module, 'gossip_menu_option_locale');
+      expect(events.last.log.details!.rows.single.afterKey, {
+        'MenuID': 10,
+        'OptionID': 2,
+        'Locale': 'zhCN',
+      });
+    },
+  );
+
+  test(
     'A locale batch publishes its collected rows only after the outer commit',
     () async {
       final tx = DatabaseTransaction(db);
@@ -255,6 +306,18 @@ class _Locales extends PageTextLocaleRepository {
   @override
   final Laconic laconic;
   _Locales(this.laconic);
+}
+
+class _NpcLocales extends NpcTextLocaleRepository {
+  @override
+  final Laconic laconic;
+  _NpcLocales(this.laconic);
+}
+
+class _OptionLocales extends GossipMenuOptionLocaleRepository {
+  @override
+  final Laconic laconic;
+  _OptionLocales(this.laconic);
 }
 
 class _Pages extends PageTextRepository {

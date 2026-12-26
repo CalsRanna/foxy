@@ -41,9 +41,7 @@ void main() {
       ..registerSingleton<GossipMenuRepository>(menuRepo)
       ..registerSingleton(
         SaveGossipMenuOptionUseCase(
-          transaction: transaction,
           optionRepository: optionRepo,
-          localeRepository: localeRepo,
           activityLogService: activityLog,
         ),
       )

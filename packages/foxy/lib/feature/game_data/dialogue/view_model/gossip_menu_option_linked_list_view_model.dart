@@ -191,12 +191,8 @@ class GossipMenuOptionLinkedListViewModel with FieldControllerMixin {
     errorMessage.value = null;
     try {
       await _saveUseCase.execute(
-        SaveGossipMenuOptionInput(
-          originalKey: originalKey,
-          candidate: candidate,
-          originalLocaleKey: null,
-          localeCandidate: null,
-        ),
+        originalKey: originalKey,
+        candidate: candidate,
       );
       if (token != _interactionToken || linkKey.value != link) return;
       await _refresh();

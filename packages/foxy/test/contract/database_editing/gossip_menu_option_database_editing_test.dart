@@ -1,11 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_option_entity.dart';
 import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_option_locale_entity.dart';
+import 'package:foxy/feature/game_data/dialogue/picker/dialogue_locale_picker_delegates.dart';
 import 'package:foxy/feature/game_data/dialogue/repository/gossip_menu_option_locale_repository.dart';
 import 'package:foxy/feature/game_data/dialogue/repository/gossip_menu_option_repository.dart';
 import 'package:foxy/feature/game_data/dialogue/use_case/copy_gossip_menu_option_use_case.dart';
 import 'package:foxy/feature/game_data/dialogue/use_case/destroy_gossip_menu_option_use_case.dart';
 import 'package:foxy/feature/game_data/dialogue/use_case/save_gossip_menu_option_use_case.dart';
+import 'package:foxy/feature/game_data/dialogue/view_model/gossip_menu_option_detail_view_model.dart';
 import 'package:foxy/feature/game_data/dialogue/view_model/gossip_menu_option_linked_list_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
@@ -173,6 +175,9 @@ void main() {
         localeRepository,
       );
       final transaction = _FakeTransaction(baseRepository, localeRepository);
+      GetIt.instance.registerSingleton(
+        ApplyDatabaseLocaleChangesUseCase(transaction: transaction),
+      );
       final activityLogService = ActivityLogService(_FakeActivityRepository());
       GetIt.instance.registerSingleton(
         CopyGossipMenuOptionUseCase(
@@ -184,9 +189,7 @@ void main() {
       );
       GetIt.instance.registerSingleton(
         SaveGossipMenuOptionUseCase(
-          transaction: transaction,
           optionRepository: baseRepository,
-          localeRepository: localeRepository,
           activityLogService: activityLogService,
         ),
       );
@@ -224,21 +227,6 @@ void main() {
       expect(localeRepository.rows.single.optionId, 2);
       expect(viewModel.items.value, isEmpty);
       expect(viewModel.editingKey.value, isNull);
-    });
-
-    test('Saving the base row preserves existing locale rows', () async {
-      final viewModel = GossipMenuOptionLinkedListViewModel();
-      addTearDown(viewModel.dispose);
-      await viewModel.setLinkKey(10);
-      await viewModel.edit(viewModel.items.value.single.key);
-      viewModel.menuIdController.init(11);
-      viewModel.optionIdController.init(3);
-
-      await viewModel.persist();
-
-      expect(localeRepository.destroyKeys, isEmpty);
-      expect(localeRepository.rows, hasLength(1));
-      expect(localeRepository.rows.single.menuId, 10);
     });
 
     test(
@@ -315,36 +303,92 @@ void main() {
       expect(localeRepository.rows, hasLength(1));
     });
 
-    test(
-      'Creating base and locale rows returns both concrete identities',
-      () async {
-        final useCase = GetIt.instance.get<SaveGossipMenuOptionUseCase>();
-        const candidate = GossipMenuOptionEntity(menuId: 10, optionId: 3);
-        const localeCandidate = GossipMenuOptionLocaleEntity(
-          menuId: 10,
-          optionId: 3,
-          locale: 'zhCN',
-          optionText: '新选项',
-        );
-
-        final result = await useCase.execute(
-          const SaveGossipMenuOptionInput(
-            originalKey: null,
-            candidate: candidate,
-            originalLocaleKey: null,
-            localeCandidate: localeCandidate,
+    Future<void> saveTranslation(GossipMenuOptionKey key) =>
+        DialogueLocalePickerDelegates.gossipMenuOptionOptionText.onSave(
+          key,
+          const DatabaseLocaleChanges(
+            rows: [
+              DatabaseLocaleRow(
+                originalLocale: null,
+                values: {'locale': 'zhCN', 'optionText': '新文本'},
+              ),
+            ],
+            deletedLocales: [],
           ),
         );
 
-        expect(result.persistedKey, GossipMenuOptionKey.fromEntity(candidate));
+    test(
+      'The locale editor saves separately using the persisted option key',
+      () async {
+        final vm = GossipMenuOptionDetailViewModel();
+        addTearDown(vm.dispose);
+        await vm.initSignals();
+        vm.menuIdController.init(10);
+        vm.optionIdController.init(3);
+        await vm.persist();
+
         expect(
-          result.localeKey,
-          GossipMenuOptionLocaleKey.fromEntity(localeCandidate),
+          vm.persistedKey.value,
+          const GossipMenuOptionKey(menuId: 10, optionId: 3),
         );
         expect(baseRepository.rows, hasLength(2));
+        expect(localeRepository.rows, hasLength(1));
+
+        await saveTranslation(vm.persistedKey.value!);
         expect(localeRepository.rows, hasLength(2));
+        expect(
+          localeRepository.rows.last,
+          const GossipMenuOptionLocaleEntity(
+            menuId: 10,
+            optionId: 3,
+            locale: 'zhCN',
+            optionText: '新文本',
+          ),
+        );
       },
     );
+
+    test(
+      'The next detail save uses the option allocated on conflict',
+      () async {
+        final vm = GossipMenuOptionDetailViewModel();
+        addTearDown(vm.dispose);
+        await vm.initSignals();
+        vm.menuIdController.init(10);
+        vm.optionIdController.init(2);
+        await vm.persist();
+        const actual = GossipMenuOptionKey(menuId: 10, optionId: 0);
+        expect(vm.persistedKey.value, actual);
+        expect(vm.entity.value!.optionId, 0);
+        expect(vm.optionIdController.collect(), 0);
+        vm.optionTextController.init('updated');
+        await vm.persist();
+        expect(baseRepository.updateKeys.single, actual);
+        expect(baseRepository.rows.last.optionText, 'updated');
+        expect(baseRepository.rows.first.optionText, isEmpty);
+      },
+    );
+
+    test('A locale retry keeps the option allocated on conflict', () async {
+      final vm = GossipMenuOptionDetailViewModel();
+      addTearDown(vm.dispose);
+      await vm.initSignals();
+      vm.menuIdController.init(10);
+      vm.optionIdController.init(2);
+      await vm.persist();
+      final stored = vm.persistedKey.value!;
+      expect(stored.optionId, 0);
+
+      localeRepository.failStores = true;
+      await expectLater(saveTranslation(stored), throwsStateError);
+      expect(baseRepository.rows, hasLength(2));
+      expect(localeRepository.rows, hasLength(1));
+      localeRepository.failStores = false;
+      await saveTranslation(stored);
+      expect(localeRepository.rows.last.optionId, 0);
+      expect(localeRepository.rows.last.optionText, '新文本');
+      expect(localeRepository.rows.first.optionText, '旧文本');
+    });
 
     test('A failed base delete rolls back deleted locale rows', () async {
       baseRepository.failDestroys = true;
