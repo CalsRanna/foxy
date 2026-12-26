@@ -118,7 +118,6 @@ final class FoxySemanticsGenerator implements Generator {
     // Entity scanning is global, so only the synthetic input emits the
     // registry (production wiring also limits the builder to this file).
     if (buildStep.inputId.path != _semanticsInputPath) return null;
-    final stats = _InferenceStats();
     final tables = <String, Map<String, _ColumnMeaning>>{};
     await for (final asset in buildStep.findAssets(
       Glob('lib/**_entity.dart'),
@@ -128,36 +127,26 @@ final class FoxySemanticsGenerator implements Generator {
         _collectClass(classElement, tables);
       }
     }
-    await _collectViews(buildStep, tables, stats);
+    await _collectViews(buildStep, tables);
     if (tables.isEmpty) return null;
     return _emit(tables);
   }
 
-  Future<bool> _applyPicker(
+  Future<void> _applyPicker(
     BuildStep buildStep,
     Map<String, Map<String, _ColumnMeaning>> tables,
     _ViewPicker picker,
-    _InferenceStats stats,
   ) async {
     final vm = picker.vm;
-    if (vm == null) {
-      stats.noVm++;
-      return false;
-    }
+    if (vm == null) return;
     final entity = await _entityOfViewModel(buildStep, vm);
-    if (entity == null) {
-      stats.noEntity++;
-      return false;
-    }
+    if (entity == null) return;
     final table =
         ConstantReader(_fullEntityChecker.firstAnnotationOfExact(entity))
             .peek('table')
             ?.stringValue ??
         tableNameOf(entity.name ?? '');
-    if (table.isEmpty) {
-      stats.noEntity++;
-      return false;
-    }
+    if (table.isEmpty) return;
     final field = entity.fields
         .where((field) => !field.isStatic && field.isOriginDeclaration)
         .where(
@@ -166,25 +155,18 @@ final class FoxySemanticsGenerator implements Generator {
               field.name == '${picker.fieldName}_',
         )
         .firstOrNull;
-    if (field == null) {
-      stats.noField++;
-      return false;
-    }
+    if (field == null) return;
     final column = ConstantReader(
       _fullFieldChecker.firstAnnotationOfExact(field),
     ).peek('name')?.stringValue;
-    if (column == null || column.isEmpty) {
-      stats.noColumn++;
-      return false;
-    }
+    if (column == null || column.isEmpty) return;
     final tableMeanings = tables.putIfAbsent(table, () => {});
-    if (tableMeanings.containsKey(column)) return false;
+    if (tableMeanings.containsKey(column)) return;
     final label = picker.label.isEmpty ? column : picker.label;
     final meaning = picker.enumValues != null
         ? _ColumnMeaning.enumValues(label, picker.enumValues!)
         : _ColumnMeaning.flags(label, picker.flags!);
     tableMeanings[column] = meaning;
-    return true;
   }
 
   void _collectClass(
@@ -242,10 +224,8 @@ final class FoxySemanticsGenerator implements Generator {
   Future<void> _collectViews(
     BuildStep buildStep,
     Map<String, Map<String, _ColumnMeaning>> tables,
-    _InferenceStats stats,
   ) async {
     await for (final asset in buildStep.findAssets(Glob('lib/**_view.dart'))) {
-      stats.views++;
       final LibraryElement library;
       final AstNode? node;
       try {
@@ -255,20 +235,13 @@ final class FoxySemanticsGenerator implements Generator {
           resolve: true,
         );
       } catch (_) {
-        stats.resolveFailures++;
         continue;
       }
-      if (node == null) {
-        stats.resolveFailures++;
-        continue;
-      }
+      if (node == null) continue;
       final pickers = <_ViewPicker>[];
       node.accept(_ViewPickerVisitor(pickers.add));
-      stats.pickers += pickers.length;
       for (final picker in pickers) {
-        if (await _applyPicker(buildStep, tables, picker, stats)) {
-          stats.applied++;
-        }
+        await _applyPicker(buildStep, tables, picker);
       }
     }
   }
@@ -525,24 +498,6 @@ final class _FlagMeaning {
   final String label;
 
   const _FlagMeaning({required this.value, required this.label});
-}
-
-final class _InferenceStats {
-  var views = 0;
-
-  var pickers = 0;
-
-  var applied = 0;
-
-  var noVm = 0;
-
-  var noEntity = 0;
-
-  var noField = 0;
-
-  var noColumn = 0;
-
-  var resolveFailures = 0;
 }
 
 enum _MeaningKind { enumValues, flags, reference, conditional }
