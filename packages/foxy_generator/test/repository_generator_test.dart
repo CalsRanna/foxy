@@ -163,7 +163,7 @@ class SampleRepository with _SampleRepositoryMixin {
           entityAsset: briefEntitySource,
           repositoryAsset: filterRepositorySource.replaceFirst(
             '@FoxyRepository(entity: SampleEntity, listQuery: true)',
-            '@FoxyRepository.picker(entity: SampleEntity)',
+            '@FoxyRepository.picker()',
           ),
         },
         outputs: {

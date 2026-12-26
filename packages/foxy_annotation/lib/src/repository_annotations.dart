@@ -77,8 +77,9 @@ final class FoxyRepository {
     this.autoIncrementScope = const [],
   }) : pickerOnly = false;
 
-  const FoxyRepository.picker({this.entity})
-    : pickerOnly = true,
+  const FoxyRepository.picker()
+    : entity = null,
+      pickerOnly = true,
       listQuery = false,
       linkKey = const [],
       retryOnDuplicate = false,
