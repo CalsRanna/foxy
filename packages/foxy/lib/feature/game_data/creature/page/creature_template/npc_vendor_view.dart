@@ -7,7 +7,7 @@ import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:signals/signals_flutter.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 /// NPC vendor tab
 class NpcVendorView extends StatefulWidget {
@@ -116,27 +116,21 @@ class _NpcVendorViewState extends State<NpcVendorView> with DialogErrorState {
         ],
         onRowDoubleTap: (vendor) async {
           final key = vendor.key;
-          viewModel.selectedKey.value = key;
           if (!await _load(key)) return;
           if (!mounted) return;
           _showEditDialog();
         },
         onRowSecondaryTapDownWithDetails: (vendor, details) {
           final key = vendor.key;
-          viewModel.selectedKey.value = key;
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
             onEdit: () async {
-              viewModel.selectedKey.value = key;
               if (!await _load(key)) return;
               if (!mounted) return;
               _showEditDialog();
             },
-            onDelete: () {
-              viewModel.selectedKey.value = key;
-              _destroy(key);
-            },
+            onDelete: () => _destroy(key),
             busy: viewModel.submitting.value,
           );
         },

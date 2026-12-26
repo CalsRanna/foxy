@@ -9,7 +9,7 @@ import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:signals/signals_flutter.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 class SpellRankView extends StatefulWidget {
   final int spellId;
@@ -136,14 +136,12 @@ class _SpellRankViewState extends State<SpellRankView> with DialogErrorState {
         ],
         onRowDoubleTap: (item) async {
           final key = item.key;
-          viewModel.selectedKey.value = key;
           if (!await _load(key)) return;
           if (!mounted) return;
           _showEditDialog(context);
         },
         onRowSecondaryTapDownWithDetails: (item, details) {
           final key = item.key;
-          viewModel.selectedKey.value = key;
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,

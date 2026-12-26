@@ -10,7 +10,7 @@ import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:signals/signals_flutter.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 /// Pool GameObject spawn members tab (`pool_gameobject`).
 class PoolGameObjectView extends StatefulWidget {
@@ -146,13 +146,11 @@ class _PoolGameObjectViewState extends State<PoolGameObjectView>
           ),
         ],
         onRowDoubleTap: (item) async {
-          viewModel.selectedKey.value = item.key;
           if (!await _load(item.key)) return;
           if (!mounted) return;
           _showEditDialog();
         },
         onRowSecondaryTapDownWithDetails: (item, details) {
-          viewModel.selectedKey.value = item.key;
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,

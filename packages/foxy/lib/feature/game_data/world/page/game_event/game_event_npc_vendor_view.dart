@@ -10,7 +10,7 @@ import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:signals/signals_flutter.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 /// World event vendor items tab (`game_event_npc_vendor`).
 class GameEventNpcVendorView extends StatefulWidget {
@@ -182,13 +182,11 @@ class _GameEventNpcVendorViewState extends State<GameEventNpcVendorView>
           ),
         ],
         onRowDoubleTap: (item) async {
-          viewModel.selectedKey.value = item.key;
           if (!await _load(item.key)) return;
           if (!mounted) return;
           _showEditDialog();
         },
         onRowSecondaryTapDownWithDetails: (item, details) {
-          viewModel.selectedKey.value = item.key;
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,

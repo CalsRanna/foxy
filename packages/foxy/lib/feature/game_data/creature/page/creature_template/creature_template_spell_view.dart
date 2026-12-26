@@ -9,7 +9,7 @@ import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:signals/signals_flutter.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 /// Spells tab
 class CreatureTemplateSpellView extends StatefulWidget {
@@ -140,31 +140,22 @@ class _CreatureTemplateSpellViewState extends State<CreatureTemplateSpellView>
         ],
         onRowDoubleTap: (spell) async {
           final key = spell.key;
-          viewModel.selectedKey.value = key;
           if (!await _load(key)) return;
           if (!mounted) return;
           _showEditDialog(context);
         },
         onRowSecondaryTapDownWithDetails: (spell, details) {
           final key = spell.key;
-          viewModel.selectedKey.value = key;
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,
             onEdit: () async {
-              viewModel.selectedKey.value = key;
               if (!await _load(key)) return;
               if (!mounted) return;
               _showEditDialog(context);
             },
-            onCopy: () {
-              viewModel.selectedKey.value = key;
-              _copy(key);
-            },
-            onDelete: () {
-              viewModel.selectedKey.value = key;
-              _destroy(key);
-            },
+            onCopy: () => _copy(key),
+            onDelete: () => _destroy(key),
             busy: viewModel.submitting.value,
           );
         },

@@ -11,7 +11,7 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:signals/signals_flutter.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 /// Skill race/class restrictions sub-tab (`dbc_skill_race_class_info`).
 class SkillRaceClassInfoView extends StatefulWidget {
@@ -199,7 +199,6 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
           ),
         ],
         onRowDoubleTap: (item) async {
-          viewModel.selectedKey.value = item.key;
           if (!await _load(item.key)) return;
           if (!mounted) return;
           _showEditDialog();
@@ -209,19 +208,12 @@ class _SkillRaceClassInfoViewState extends State<SkillRaceClassInfoView>
             context: context,
             position: details.globalPosition,
             onEdit: () async {
-              viewModel.selectedKey.value = item.key;
               if (!await _load(item.key)) return;
               if (!mounted) return;
               _showEditDialog();
             },
-            onCopy: () {
-              viewModel.selectedKey.value = item.key;
-              _copy(item.key);
-            },
-            onDelete: () {
-              viewModel.selectedKey.value = item.key;
-              _destroy(item.key);
-            },
+            onCopy: () => _copy(item.key),
+            onDelete: () => _destroy(item.key),
             busy: viewModel.submitting.value,
           );
         },

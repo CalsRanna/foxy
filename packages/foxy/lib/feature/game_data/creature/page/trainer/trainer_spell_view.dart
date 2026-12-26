@@ -10,7 +10,7 @@ import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:signals/signals_flutter.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
 /// Trainer spells tab (`trainer_spell`).
 class TrainerSpellView extends StatefulWidget {
@@ -215,13 +215,11 @@ class _TrainerSpellViewState extends State<TrainerSpellView>
           ),
         ],
         onRowDoubleTap: (trainer) async {
-          viewModel.selectedKey.value = trainer.key;
           if (!await _load(trainer.key)) return;
           if (!mounted) return;
           _showEditDialog();
         },
         onRowSecondaryTapDownWithDetails: (trainer, details) {
-          viewModel.selectedKey.value = trainer.key;
           FoxyContextMenu.showRecordActions(
             context: context,
             position: details.globalPosition,

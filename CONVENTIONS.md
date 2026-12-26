@@ -128,6 +128,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 ## 6. 状态管理与 UI
 
 - 状态用 **signals / signals_flutter**（VM 暴露公开 `signal(...)` 字段，页面用 `SignalBuilder`）；禁止 Provider / Riverpod / Bloc。
+  - 新增或修改页面时，`SignalBuilder` 统一从 `package:signals_flutter/signals_flutter.dart` 导入。只用信号的 ViewModel 从 `package:signals/signals.dart` 导入。
   - **UseCase 层不持有响应式状态**：`use_case/` 禁止导入 `signals` / `signals_flutter`（由 lint `layer_dependency_boundary` 守护）；跨页面共享的响应式配置/状态放全局状态 ViewModel（如 `AgentProviderStateViewModel`）。
   - **本地派生状态**直接从已有数据和输入条件计算。集合筛选、排序或需要缓存的统计用 `computed`，轻量判断用普通 getter。共享数据通过 `ReadonlySignal` 传入，避免复制列表、手动订阅和异步刷新。参考 [MoreReadViewModel](packages/foxy/lib/feature/shell/view_model/more_read_view_model.dart)。
   - **异步查询**访问数据库或外部服务时，维护加载和错误状态。请求可能重叠时，用请求版本号防止旧结果覆盖新结果。参考 [DashboardReadViewModel](packages/foxy/lib/feature/shell/view_model/dashboard_read_view_model.dart)。
