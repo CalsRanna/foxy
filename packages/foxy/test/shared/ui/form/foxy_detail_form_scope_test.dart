@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
@@ -6,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/feature_repository.dart';
 import 'package:foxy/app/catalog/feature_state_view_model.dart';
+import 'package:foxy/app/router/router.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/data_sync/model/dbc_export_table.dart';
@@ -95,6 +97,7 @@ void main() {
 
   Future<void> pumpScaffold(WidgetTester tester, Widget child) async {
     router = RootStackRouter.build(
+      navigatorKey: FoxyRouter.router.navigatorKey,
       routes: [
         NamedRouteDef(
           name: 'ScaffoldRoute',
@@ -227,6 +230,7 @@ void main() {
     expect(tab0Saves, 1);
     expect(tab1Saves, 0);
     expect(tab0Vm.hasUnsavedChanges, isFalse);
+    expect(find.text('保存成功'), findsOneWidget);
 
     await tester.tap(find.text('补充'));
     await tester.pumpAndSettle();
@@ -235,6 +239,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(tab0Saves, 1);
     expect(tab1Saves, 1);
+
+    for (final busy in [tab1Vm.loading, tab1Vm.submitting]) {
+      busy.value = true;
+      await tester.pump();
+      await pressSave(tester);
+      expect(tab0Saves, 1);
+      expect(tab1Saves, 1);
+      busy.value = false;
+    }
   });
 
   testWidgets('Leaving a dirty detail form prompts before navigating', (
@@ -295,7 +308,9 @@ void main() {
     expect(facade.activeMenu, RouterMenu.setting);
   });
 
-  testWidgets('Failed save keeps the form dirty', (tester) async {
+  testWidgets('Failed save shows the mapped error and keeps the form dirty', (
+    tester,
+  ) async {
     final vm = _FakeDetailViewModel()..nameController.init('原值');
     addTearDown(vm.dispose);
 
@@ -307,9 +322,11 @@ void main() {
         submitting: vm.submitting,
         errorMessage: vm.errorMessage,
         onSave: () async {
+          const error = DuplicateKeyException('duplicate key');
           vm.submitting.value = true;
-          vm.errorMessage.value = '保存失败';
+          vm.errorMessage.value = FoxyExceptions.message(error);
           vm.submitting.value = false;
+          throw error;
         },
         child: FoxyStringInput(
           controller: vm.nameController,
@@ -325,7 +342,57 @@ void main() {
     await pressSave(tester);
     await tester.pumpAndSettle();
     expect(vm.hasUnsavedChanges, isTrue);
+    expect(find.text('保存失败：相同主键的记录已存在'), findsOneWidget);
+    expect(find.text('保存成功'), findsNothing);
+    await tester.tap(find.text('确定'));
+    await tester.pumpAndSettle();
+    expect(find.text('错误'), findsNothing);
   });
+
+  for (final fails in [false, true]) {
+    testWidgets(
+      'A late save ${fails ? 'failure' : 'success'} shows no feedback after disposal',
+      (tester) async {
+        final vm = _FakeDetailViewModel();
+        final visible = ValueNotifier(true);
+        final pending = Completer<void>();
+        addTearDown(vm.dispose);
+        addTearDown(visible.dispose);
+
+        await pumpScaffold(
+          tester,
+          ValueListenableBuilder(
+            valueListenable: visible,
+            builder: (_, show, child) =>
+                show ? child! : const SizedBox.shrink(),
+            child: FoxyDetailFormScope(
+              viewModel: vm,
+              loading: vm.loading,
+              submitting: vm.submitting,
+              errorMessage: vm.errorMessage,
+              onSave: () => pending.future,
+              child: const SizedBox.shrink(),
+            ),
+          ),
+        );
+
+        await tester.tap(find.text('保存'));
+        await tester.pump();
+        expect(find.text('保存成功'), findsNothing);
+        visible.value = false;
+        await tester.pump();
+        expect(find.byType(FoxyDetailFormScope), findsNothing);
+        if (fails) {
+          pending.completeError(const ValidationException('invalid form'));
+        } else {
+          pending.complete();
+        }
+        await tester.pumpAndSettle();
+        expect(find.text('保存成功'), findsNothing);
+        expect(find.text('错误'), findsNothing);
+      },
+    );
+  }
 
   testWidgets(
     'FoxyDetailPageLayout pins record context and form tabs pin Save/dirty bar',
@@ -393,6 +460,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(saves, 1);
       expect(find.text('未保存'), findsNothing);
+      expect(find.text('保存成功'), findsOneWidget);
     },
   );
 

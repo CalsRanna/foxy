@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/shared/form/field_controller.dart';
+import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -22,6 +23,8 @@ class FoxyDetailFormScope extends StatefulWidget {
   final ReadonlySignal<bool> loading;
   final ReadonlySignal<bool> submitting;
   final ReadonlySignal<String?> errorMessage;
+
+  /// Pass the view model's persist method. The scope reports success or failure.
   final Future<void> Function() onSave;
   final List<Widget> extraActions;
   final Widget child;
@@ -48,9 +51,7 @@ class FoxyDetailFormScope extends StatefulWidget {
     for (var i = _scopes.length - 1; i >= 0; i--) {
       final scope = _scopes[i];
       if (!scope.mounted || !scope._isVisible) continue;
-      if (!scope.widget.loading.peek() && !scope.widget.submitting.peek()) {
-        unawaited(scope.widget.onSave());
-      }
+      unawaited(scope._save());
       return true;
     }
     return false;
@@ -222,7 +223,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
                 final submitting = widget.submitting.value;
                 return ShadButton(
                   enabled: !loading && !submitting,
-                  onPressed: () => unawaited(widget.onSave()),
+                  onPressed: () => unawaited(_save()),
                   child: Text(submitting ? '保存中' : '保存'),
                 );
               },
@@ -264,6 +265,18 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
       _updateHasContentBelow(notification.metrics);
     }
     return false;
+  }
+
+  Future<void> _save() async {
+    if (widget.loading.peek() || widget.submitting.peek()) return;
+    try {
+      await widget.onSave();
+      if (!mounted) return;
+      DialogUtil.instance.success('保存成功');
+    } catch (error) {
+      if (!mounted) return;
+      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
+    }
   }
 
   void _subscribeSignals() {

@@ -3,14 +3,12 @@ import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.
 import 'package:foxy/feature/game_data/loot/model/shared_loot_kind.dart';
 import 'package:foxy/feature/game_data/loot/picker/loot_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/loot/view_model/shared_loot_detail_view_model.dart';
-import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
-import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -30,7 +28,7 @@ class SharedLootTemplateDetailView extends StatelessWidget {
       loading: viewModel.loading,
       submitting: viewModel.submitting,
       errorMessage: viewModel.errorMessage,
-      onSave: () => _persist(context),
+      onSave: viewModel.persist,
       child: SignalBuilder(builder: (_) => _buildBody()),
     );
   }
@@ -159,17 +157,6 @@ class SharedLootTemplateDetailView extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  Future<void> _persist(BuildContext context) async {
-    try {
-      await viewModel.persist();
-      if (!context.mounted) return;
-      DialogUtil.instance.success('保存成功');
-    } catch (error) {
-      if (!context.mounted) return;
-      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
-    }
   }
 
   static List<FoxyTableColumn<SharedLootBriefRow>> buildColumns() {

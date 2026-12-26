@@ -36,7 +36,7 @@ class _SpellEnchantProcDataViewState extends State<SpellEnchantProcDataView>
       loading: viewModel.loading,
       submitting: viewModel.submitting,
       errorMessage: viewModel.errorMessage,
-      onSave: _persist,
+      onSave: viewModel.persist,
       child: SignalBuilder(
         builder: (_) {
           viewModel.entity.value;
@@ -147,17 +147,6 @@ class _SpellEnchantProcDataViewState extends State<SpellEnchantProcDataView>
     } catch (error) {
       if (!mounted) return;
       DialogUtil.instance.error('加载失败：${FoxyExceptions.message(error)}');
-    }
-  }
-
-  Future<void> _persist() async {
-    try {
-      await viewModel.persist();
-      if (!mounted) return;
-      DialogUtil.instance.success('保存成功');
-    } catch (error) {
-      if (!mounted) return;
-      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
     }
   }
 }

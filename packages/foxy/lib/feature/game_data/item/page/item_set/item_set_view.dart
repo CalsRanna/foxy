@@ -4,7 +4,6 @@ import 'package:foxy/feature/game_data/item/picker/item_locale_picker_delegates.
 import 'package:foxy/feature/game_data/item/view_model/item_set_detail_view_model.dart';
 import 'package:foxy/feature/game_data/spell/picker/spell_entity_picker_delegates.dart';
 import 'package:foxy/shared/form/field_controller.dart';
-import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
@@ -24,7 +23,7 @@ class ItemSetView extends StatelessWidget {
       loading: viewModel.loading,
       submitting: viewModel.submitting,
       errorMessage: viewModel.errorMessage,
-      onSave: () => _persist(context),
+      onSave: viewModel.persist,
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingLg),
         child: Column(
@@ -239,17 +238,6 @@ class ItemSetView extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Future<void> _persist(BuildContext context) async {
-    try {
-      await viewModel.persist();
-      if (!context.mounted) return;
-      DialogUtil.instance.success('保存成功');
-    } catch (error) {
-      if (!context.mounted) return;
-      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
-    }
   }
 
   Widget _spellField(

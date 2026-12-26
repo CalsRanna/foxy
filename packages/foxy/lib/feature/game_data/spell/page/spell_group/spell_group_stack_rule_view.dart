@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/spell/view_model/spell_group_stack_rule_detail_view_model.dart';
-import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
-import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -46,7 +44,7 @@ class SpellGroupStackRuleView extends StatelessWidget {
       loading: viewModel.loading,
       submitting: viewModel.submitting,
       errorMessage: viewModel.errorMessage,
-      onSave: () => _persist(context),
+      onSave: viewModel.persist,
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(vertical: FoxyTheme.spacingLg),
         child: Column(
@@ -86,16 +84,5 @@ class SpellGroupStackRuleView extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Future<void> _persist(BuildContext context) async {
-    try {
-      await viewModel.persist();
-      if (!context.mounted) return;
-      DialogUtil.instance.success('保存成功');
-    } catch (error) {
-      if (!context.mounted) return;
-      DialogUtil.instance.error('保存失败：${FoxyExceptions.message(error)}');
-    }
   }
 }

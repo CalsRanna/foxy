@@ -37,7 +37,7 @@
 - [ ] 在 `xxx_list_page.dart` 用 `@RoutePage`、`FoxyListPageLayout`、`FoxyTableSection` 和 `FoxyDataTable`。筛选列表直接写在 `filters`，或由同类方法用 `=> [...]`、`{ return [...]; }` 返回。文本用 `FoxyStringInput`，整数用 `FoxyIntFilterInput`，绑定 `onSubmitted`，占位文字直接写成 `'中文（column）'`。
 - [ ] 新增、双击和右键编辑统一调用 `RouterFacade` 实例的 `navigateToDetail`，传 `parentMenu: RouterMenu.xxx` 和 `route: XxxDetailRoute(xxxKey: key)`。独立列表不弹行编辑框。
 - [ ] 在 `xxx_detail_page.dart` 用 `@RoutePage` 标记详情页，默认构造器接收一个可空的记录键参数 `int? xxxKey` 或 `XxxKey? xxxKey`。用它初始化详情 ViewModel。将 `viewModel.persistedKey.value` 直接传入 `FoxyDetailPageLayout.persistedKey`，新建时为 `null`。仅用 `recordKey` 显示格式化标识。布局内放 `FoxyTab`，首项为「基本信息」。
-- [ ] 在 `xxx_view.dart` 用 `FoxyDetailFormScope` 托管加载、保存、取消和离开拦截。表单占位文字用英文列名。控件与布局见 [UI 约定](../CONVENTIONS.md#6-状态管理与-ui)。
+- [ ] 在 `xxx_view.dart` 用 `FoxyDetailFormScope` 托管加载、保存、取消和离开拦截。直接传入 `onSave: viewModel.persist`，由组件统一显示保存结果。表单占位文字用英文列名。控件与布局见 [UI 约定](../CONVENTIONS.md#6-状态管理与-ui)。
 
 ### 父页子表
 
