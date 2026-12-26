@@ -69,6 +69,7 @@ class AgentViewModel with FieldControllerMixin {
   late final draftController = registerController(StringFieldController());
 
   final Map<String, AgentChatSession> _loaded = {};
+  final Set<String> _deleting = {};
   final Map<String?, String> _drafts = {};
   final Map<String?, AgentRecordContext> _attachedContexts = {};
 
@@ -128,7 +129,7 @@ class AgentViewModel with FieldControllerMixin {
   }
 
   Future<void> deleteSession(String id) async {
-    if (_runs.value.containsKey(id)) return;
+    if (_runs.value.containsKey(id) || !_deleting.add(id)) return;
     try {
       await _sessionStore.deleteSession(id);
     } on FileSystemException {
@@ -138,6 +139,8 @@ class AgentViewModel with FieldControllerMixin {
         await _removeSession(id);
       }
       rethrow;
+    } finally {
+      _deleting.remove(id);
     }
     await _removeSession(id);
   }
@@ -182,6 +185,7 @@ class AgentViewModel with FieldControllerMixin {
       _activeRun?.pendingToolCalls.values.contains(message) ?? false;
 
   Future<void> selectSession(String id) async {
+    if (_deleting.contains(id)) return;
     final cached = _loaded[id];
     if (cached != null) {
       _activateSession(cached);
@@ -195,13 +199,22 @@ class AgentViewModel with FieldControllerMixin {
       LoggerUtil.instance.e('load agent session failed: $error');
       return;
     }
-    if (token != _selectionToken || loaded == null) return;
+    if (token != _selectionToken ||
+        loaded == null ||
+        _deleting.contains(id) ||
+        !sessions.value.any((session) => session.id == id)) {
+      return;
+    }
     _loaded[id] = loaded;
     _activateSession(loaded);
   }
 
   Future<void> send() async {
-    if (!ready.value || running.value) return;
+    if (!ready.value ||
+        running.value ||
+        _deleting.contains(activeSessionId.value)) {
+      return;
+    }
     final config = provider.value;
     final text = draftController.collect().trim();
     if (config == null || text.isEmpty) return;
@@ -530,7 +543,11 @@ class AgentViewModel with FieldControllerMixin {
   ) async {
     try {
       final title = await _titleGenerator(provider, message);
-      if (title == null || !identical(_loaded[session.id], session)) return;
+      if (title == null ||
+          _deleting.contains(session.id) ||
+          !identical(_loaded[session.id], session)) {
+        return;
+      }
       session.title = title;
       sessions.value = [
         for (final meta in sessions.value)
@@ -650,16 +667,16 @@ class AgentViewModel with FieldControllerMixin {
   Future<void> _removeSession(String id) async {
     _loaded.remove(id);
     sessions.value = sessions.value.where((meta) => meta.id != id).toList();
-    if (id == activeSessionId.value) {
-      final next = sessions.value.firstOrNull;
-      if (next == null) {
-        startNewSession();
-      } else {
-        await selectSession(next.id);
-      }
-    }
+    final wasActive = !isDisposed && id == activeSessionId.value;
+    if (wasActive) startNewSession();
     _drafts.remove(id);
     _attachedContexts.remove(id);
+    if (wasActive) {
+      final next = sessions.value
+          .where((meta) => !_deleting.contains(meta.id))
+          .firstOrNull;
+      if (next != null) await selectSession(next.id);
+    }
   }
 
   void _touch(AgentChatSession session) {

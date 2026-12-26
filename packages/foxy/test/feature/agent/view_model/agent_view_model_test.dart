@@ -33,6 +33,83 @@ void main() {
     await tempDir.delete(recursive: true);
   });
 
+  test('Sending during deletion cannot recreate the transcript', () async {
+    await store.createSession('one');
+    await store.appendMessage('one', AgentChatRole.user, 'first');
+    final chat = _FakeChat();
+    final vm = _buildViewModel(chat, store);
+    addTearDown(vm.dispose);
+    await vm.initSignals();
+    vm.draftController.init('second');
+    final deletion = vm.deleteSession('one');
+    await vm.send();
+    await deletion;
+    expect(chat.receivedMessages, isEmpty);
+    expect(await store.list(), isEmpty);
+    expect(await store.load('one'), isNull);
+  });
+
+  test(
+    'A missing fallback session leaves a blank composer after deletion',
+    () async {
+      for (final id in ['one', 'two']) {
+        await store.createSession(id);
+        await store.appendMessage(id, AgentChatRole.user, 'visible $id');
+      }
+      final vm = _buildViewModel(_FakeChat(), store);
+      addTearDown(vm.dispose);
+      await vm.initSignals();
+      final id = vm.activeSessionId.value!;
+      final next = vm.sessions.value.firstWhere((m) => m.id != id).id;
+      await store.deleteSession(next);
+      vm.draftController.init('draft');
+      await vm.deleteSession(id);
+      expect(vm.activeSessionId.value, isNull);
+      expect(vm.activeSession, isNull);
+      expect(vm.messages.value, isEmpty);
+      expect(vm.draftController.collect(), isEmpty);
+    },
+  );
+
+  for (final failLoad in [false, true]) {
+    test(
+      'Deletion clears the old session before fallback loading (failure $failLoad)',
+      () async {
+        final delayed = _DelayedLoadStore(root: tempDir);
+        for (final id in ['one', 'two', 'three']) {
+          await delayed.createSession(id);
+          await delayed.appendMessage(id, AgentChatRole.user, 'visible $id');
+        }
+        final vm = _buildViewModel(_FakeChat(), delayed);
+        addTearDown(vm.dispose);
+        await vm.initSignals();
+        final sessions = vm.sessions.value;
+        delayed.delayedId = sessions[1].id;
+        vm.draftController.init('draft');
+        final deletion = vm.deleteSession(sessions.first.id);
+        await delayed.started.future;
+        expect(vm.activeSessionId.value, isNull);
+        expect(vm.messages.value, isEmpty);
+        expect(vm.draftController.collect(), isEmpty);
+        if (failLoad) {
+          delayed.resume.completeError(
+            const FileSystemException('unreadable transcript'),
+          );
+          await deletion;
+          expect(vm.activeSessionId.value, isNull);
+          expect(vm.messages.value, isEmpty);
+        } else {
+          final chosen = sessions.last.id;
+          await vm.selectSession(chosen);
+          delayed.resume.complete();
+          await deletion;
+          expect(vm.activeSessionId.value, chosen);
+          expect(vm.messages.value.single.text, 'visible $chosen');
+        }
+      },
+    );
+  }
+
   test(
     'A failed delete keeps the active session, messages and draft',
     () async {
@@ -916,6 +993,23 @@ final class _CatalogDriver extends Fake implements DatabaseDriver {
           'DATA_TYPE': 'int',
         }),
     ];
+  }
+}
+
+final class _DelayedLoadStore extends AgentSessionStore {
+  String? delayedId;
+  final started = Completer<void>();
+  final resume = Completer<void>();
+
+  _DelayedLoadStore({required super.root});
+
+  @override
+  Future<AgentChatSession?> load(String id) async {
+    if (id == delayedId) {
+      started.complete();
+      await resume.future;
+    }
+    return super.load(id);
   }
 }
 
