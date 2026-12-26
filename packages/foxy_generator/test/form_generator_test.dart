@@ -6,6 +6,49 @@ import 'package:test/test.dart';
 import 'generator_test_support.dart';
 
 void main() {
+  test('An explicit picker repository cannot back an editable form', () async {
+    final logs = <String>[];
+    await testBuilder(
+      foxyViewModelBuilder(BuilderOptions.empty),
+      _assets(_explicitRepositoryForm)
+        ..[_repositoryAsset] = _pickerRepositorySource,
+      outputs: {},
+      onLog: (record) => logs.add(record.toString()),
+    );
+    expect(
+      logContains(logs, 'SampleRepository is a picker-only repository'),
+      isTrue,
+    );
+  });
+
+  test('A same-named picker does not enable persistence', () async {
+    await testBuilder(
+      foxyViewModelBuilder(BuilderOptions.empty),
+      _assets(_viewModelSource)..[_repositoryAsset] = _pickerRepositorySource,
+      outputs: {
+        _output: decodedMatches(
+          allOf(contains('idController'), isNot(contains('_repository.'))),
+        ),
+      },
+    );
+  });
+
+  test(
+    'An explicit hand-written repository still enables persistence',
+    () async {
+      await testBuilder(
+        foxyViewModelBuilder(BuilderOptions.empty),
+        _assets(_explicitRepositoryForm)
+          ..[_repositoryAsset] = 'class SampleRepository {}',
+        outputs: {
+          _output: decodedMatches(
+            contains('_repository.storeSample(candidate)'),
+          ),
+        },
+      );
+    },
+  );
+
   for (final (declaration, intFallback, stringFallback) in [
     ("{'id': 7, 'name': 'unknown'}", '7', "'unknown'"),
     ("{'id', 'name'}", '0', "''"),
@@ -152,6 +195,8 @@ class SampleEntity {
 const _output =
     'foxy|lib/view_model/sample_detail_view_model.foxy_view_model.g.part';
 
+const _repositoryAsset = 'foxy|lib/repository/sample_repository.dart';
+
 const _repositorySource = r'''
 import 'package:foxy_annotation/src/repository_annotations.dart';
 
@@ -170,6 +215,15 @@ class SampleDetailViewModel
     with FieldControllerMixin, _SampleDetailViewModelMixin {}
 ''';
 
+final _explicitRepositoryForm =
+    "import 'package:foxy/repository/sample_repository.dart';\n"
+    "${_viewModelSource.replaceFirst('@FoxyDetailViewModel()', '@FoxyDetailViewModel(repository: SampleRepository)')}";
+
+final _pickerRepositorySource = _repositorySource.replaceFirst(
+  '@FoxyRepository()',
+  '@FoxyRepository.picker()',
+);
+
 Map<String, String> _assets(String viewModel) => {
   'foxy_annotation|lib/src/entity_annotations.dart': foxyAnnotationSource(
     'src/entity_annotations.dart',
@@ -181,6 +235,6 @@ Map<String, String> _assets(String viewModel) => {
     'src/repository_annotations.dart',
   ),
   'foxy|lib/entity/sample_entity.dart': _entitySource,
-  'foxy|lib/repository/sample_repository.dart': _repositorySource,
+  _repositoryAsset: _repositorySource,
   'foxy|lib/view_model/sample_detail_view_model.dart': viewModel,
 };

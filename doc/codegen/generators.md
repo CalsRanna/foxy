@@ -183,7 +183,7 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWi
 - **类型推断**(`_readField`):`groups` 只支持 `int`;`String?` 与 `String` 共用 `StringFieldController`;`enums` Set 形态的 fallback 从实体构造器同名参数常量默认值推导(`_deriveEnumFallback`,取不到报错提示改用 Map);`flags` 只支持 `int`;其余必须 ∈ {int, double, String, bool}。
 - **枚举字段模型**:`enums` 声明读取为 `FormFieldKind.enumValue`,默认值保存在 `FormFieldModel.enumFallback`;Emitter 通过 `_enumExpression` 生成对应类型的 `EnumFieldController`。
 - **Key 推断**(`_readEntityKeyField`):从 `@FoxyFullField(key: true)`;单 key 返回 (类型, 名),复合 key 返回 (`XxxKey`, null)——后者不能用于 Linked Detail。
-- **repository 推导 + 骨架开关**:`repository:` 显式传入时 `skeletonEnabled = true`;省略时查找唯一同名 `<base>_repository.dart`（约定位于 `repository/`）是否存在且含 `@FoxyRepository`(约定:存在即启用行为骨架);`skeleton: false` 显式关闭(与 `repository:` 互斥,构建期校验)——只读/特殊持久化表单的出口。
+- **仓库推导与行为骨架**。默认查找唯一同名的 `<base>_repository.dart`，普通 `@FoxyRepository` 启用行为骨架，`@FoxyRepository.picker()` 仅生成控制器。显式指定 `repository:` 时可使用手写仓库，绑定只读选择器仓库会报错。`skeleton: false` 关闭行为骨架，与 `repository:` 互斥。
 
 ### Emitter([form_emitter.dart])→ `_XxxViewModelMixin on FieldControllerMixin`
 

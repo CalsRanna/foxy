@@ -15,6 +15,10 @@ const _fullFieldChecker = TypeChecker.fromUrl(
   'package:foxy_annotation/src/entity_annotations.dart#FoxyFullField',
 );
 
+const _repositoryChecker = TypeChecker.fromUrl(
+  'package:foxy_annotation/src/repository_annotations.dart#FoxyRepository',
+);
+
 /// Field types supported by default inference.
 ///
 /// `bool` has no dedicated controller; the library-wide convention is
@@ -245,6 +249,17 @@ final class FormReader {
           "The Repository bound by $className must end in Repository.",
           element,
           'Pass a concrete Repository type.',
+        );
+      }
+      final repository = _repositoryChecker.firstAnnotationOfExact(
+        repositoryType.element,
+      );
+      if (repository != null &&
+          ConstantReader(repository).read('pickerOnly').boolValue) {
+        _fail(
+          '$repositoryClassName is a picker-only repository and cannot back $className.',
+          element,
+          'Bind a writable repository or omit repository and set skeleton: false.',
         );
       }
     } else if (!skeletonDisabled) {

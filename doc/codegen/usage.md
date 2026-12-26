@@ -17,7 +17,7 @@
 | `@FoxyRepository.picker()` | 只读选择器仓库 | 无参，按仓库名推导实体。只生成表名和筛选器，手写分页和计数 |
 | `@FoxyFilter` | Repository class | 声明列表筛选字段(单事实来源) |
 | `@FoxyListViewModel(~~entity, repository~~)` | List ViewModel | entity/repository 都从类名推导(`XxxListViewModel` → `XxxEntity` / `XxxRepository`) |
-| `@FoxyDetailViewModel(~~entity, repository~~, enums/flags/groups/exclude, skeleton)` | Detail ViewModel | entity 推导;repository 省略时同名仓库存在即生成行为骨架,`skeleton: false` 关闭 |
+| `@FoxyDetailViewModel(~~entity, repository~~, enums/flags/groups/exclude, skeleton)` | Detail ViewModel | 默认推导实体和同名可写仓库。`skeleton: false` 关闭行为骨架。禁止显式绑定只读选择器仓库 |
 | `@FoxyLinkedListViewModel(~~entity, repository~~, ...)` | 子表列表 ViewModel | entity/repository 推导;生成关联键子集列表 + 行编辑骨架 |
 | `@FoxyLinkedDetailViewModel(~~entity, repository~~, ...)` | 一对一子表 ViewModel | entity/repository 推导;生成 get-or-create 单行编辑器骨架 |
 
@@ -28,7 +28,7 @@
 | 表名 | `snake_case(类名去 Entity)` | `@FoxyFullEntity(table: 'xxx')` |
 | 仓库绑定的实体 | 类名去 `Repository` + `Entity` | `@FoxyRepository(entity: XxxEntity)` |
 | VM 绑定的实体/仓库 | 类名去 VM 后缀 + `Entity`/`Repository` | `entity:` / `repository:` |
-| 表单行为骨架 | 同名 `XxxRepository` 存在即启用 | `skeleton: false` |
+| 表单行为骨架 | 同名仓库声明普通 `@FoxyRepository` 才自动启用 | `skeleton: false` |
 | 可空文本转换 | `String?` 类型即声明 | —(无需任何声明) |
 | enum fallback | 实体构造器同名参数默认值 | `enums: {'type': 0}`(Map 显式) |
 

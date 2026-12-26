@@ -14,7 +14,7 @@ import 'package:meta/meta_meta.dart';
 ///   generation time.
 /// - The entity is derived from the class name (`XxxDetailViewModel` →
 ///   `XxxEntity`); an explicit `entity:` overrides it.
-/// - The behavior skeleton is generated when a same-named repository exists
+/// - The behavior skeleton is generated for a same-named writable repository
 ///   (or `repository:` is declared); `skeleton: false` opts out.
 @Target({TargetKind.classType})
 class FoxyDetailViewModel {
@@ -39,11 +39,9 @@ class FoxyDetailViewModel {
   /// not appear in collect/apply).
   final Set<String> exclude;
 
-  /// Repository providing store/update/get/create. When omitted, a
-  /// same-named repository that is present and migrated (`@FoxyRepository`)
-  /// enables the behavior skeleton (signals/initSignals/persist/dispose/
-  /// _logActivity hooks). Declaring neither entity nor repository generates
-  /// just the controller boilerplate (backward compatible).
+  /// Repository providing store/update/get/create. When omitted, a same-named
+  /// `@FoxyRepository` enables persistence. Picker-only repositories cannot
+  /// back editable forms.
   final Type? repository;
 
   /// Opt out of the behavior skeleton even when a same-named repository
