@@ -192,3 +192,12 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
   - 游戏定义与资产测试（`packages/foxy_game/test/`）：`test/definition/` 验证枚举、标志位、参数定义和标签展开，`test/asset/` 测试 DBC 读写与文件校验、MPQ 打包读取和图标提取，使用纯 Dart 的 `dart test` 运行。
   - 集成测试（`packages/foxy/test/integration/`，标签 `integration`）：对真实 MySQL 跑应用启动链路与仓储读写。
 - 集成测试默认跳过（见 `dart_test.yaml`），普通 `flutter test` 不需要数据库；本地用 `flutter test --tags integration --run-skipped -j 1` 运行，DBC 用例还需 `FOXY_TEST_MYSQL_ALLOW_DBC_WRITE=1`。必须串行（`-j 1`），且绝不能指向 `foxy` schema 有意义的库。
+
+### UI 视觉验收
+
+新增界面或改变可见效果时，实际运行并检查受影响的页面。修改公共组件时，选有代表性的使用页面验证。
+
+- 在相同窗口尺寸和主题下，对照主要参考页面或改动前的界面，核对间距、对齐、字号、按钮尺寸和表格行高。
+- 检查正常状态和本次涉及的加载、空数据、错误、禁用状态。调整窗口大小并使用长文本，确认内容没有意外溢出或遮挡，关键操作仍可用。
+- 交付时附实际渲染截图，说明有意保留的差异。未能实际检查的状态列为未验证项并注明原因。截图用于本次验收，默认不提交到仓库。
+- 公共组件的布局和交互优先用 Widget 测试验证，参考[表单列宽、对齐和焦点顺序](packages/foxy_ui/test/form/foxy_form_row_test.dart)及[列表布局和分页](packages/foxy_ui/test/layout/foxy_list_page_layout_test.dart)。
