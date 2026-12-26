@@ -49,7 +49,7 @@
 
 ### 两种入口共用
 
-- [ ] 表格右键使用 `FoxyContextMenu.showRecordActions` 并传入忙碌状态。普通复制、删除使用 `DialogUtil.instance.copyRecord` 或 `deleteRecord`，传入页面的 `context` 和写入回调。验证取消或确认时页面已卸载都不会写入，失败时显示阻塞弹窗。
+- [ ] 表格右键使用 `FoxyContextMenu.showRecordActions` 并传入忙碌状态。点击时确定主键，普通复制、删除在 `DialogUtil.instance.copyRecord` 或 `deleteRecord` 的回调内调用 ViewModel，参考[页面文本列表](../packages/foxy/lib/feature/game_data/dialogue/page/page_text/page_text_list_page.dart)。验证取消或确认时页面已卸载都不会写入，失败时显示阻塞弹窗。
 - [ ] 由持有 ViewModel 的页面或视图负责初始化和释放。
 
 ## 4. 只处理命中的扩展

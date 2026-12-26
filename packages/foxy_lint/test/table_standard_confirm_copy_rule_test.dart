@@ -17,6 +17,14 @@ class TableStandardConfirmCopyRuleTest extends AnalysisRuleTest {
 class FoxyDataTable<T> {
   const FoxyDataTable();
 }
+class FoxyContextMenu {
+  static void showRecordActions({required bool busy, void Function()? onCopy, void Function()? onDelete}) {}
+}
+class SampleViewModel {
+  void copy(int key) {}
+  void destroy(int key) {}
+  void removeRelation(int key) {}
+}
 class DialogUtil {
   static final instance = DialogUtil();
   void confirm({required String title, String? description}) {}
@@ -76,6 +84,46 @@ void build() {
     ]);
   }
 
+  void test_directRecordWrites_report() async {
+    const source =
+        '''
+$_types
+class Model {
+  void copy(int key) {}
+  void destroy(int key) {}
+}
+void build(Model viewModel) {
+  const FoxyDataTable<int>();
+  final vm = viewModel;
+  FoxyContextMenu.showRecordActions(
+    busy: false,
+    onCopy: () => vm.copy(12),
+    onDelete: () => viewModel.destroy(12),
+  );
+}
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf('copy(12)'), 4),
+      lint(source.indexOf('destroy(12)'), 7),
+    ]);
+  }
+
+  void test_helperAndWrongConfirmation_report() async {
+    const source =
+        '''
+$_types
+void remove(SampleViewModel vm) => vm.removeRelation(12);
+void build(Object context, SampleViewModel vm) {
+  const FoxyDataTable<int>();
+  DialogUtil.instance.copyRecord(context, () => vm.destroy(12));
+}
+''';
+    await assertDiagnostics(source, [
+      lint(source.indexOf('removeRelation(12)'), 'removeRelation'.length),
+      lint(source.indexOf('destroy(12)'), 7),
+    ]);
+  }
+
   void test_nonTableConfirmation_doesNotReport() async {
     await assertNoDiagnostics('''
 $_types
@@ -90,13 +138,19 @@ void build() {
 $_types
 class Other {
   void confirm() {}
+  void copy() {}
+  void destroy() {}
 }
-void build(Object context) {
+void build(Object context, SampleViewModel vm) {
   const FoxyDataTable<int>();
-  DialogUtil.instance.copyRecord(context, () {});
-  DialogUtil.instance.deleteRecord(context, () {});
+  final dialogs = DialogUtil.instance;
+  dialogs.copyRecord(context, () => vm.copy(12));
+  dialogs.deleteRecord(context, () => vm.destroy(12));
+  dialogs.deleteRecord(context, () => vm.removeRelation(12));
   DialogUtil.instance.confirmDelete();
   Other().confirm();
+  Other().copy();
+  Other().destroy();
 }
 ''');
   }
