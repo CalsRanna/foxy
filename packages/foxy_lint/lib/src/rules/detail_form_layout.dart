@@ -117,19 +117,17 @@ class _Visitor extends SimpleAstVisitor<void> {
   }
 
   Iterable<CollectionElement> _cells(
-    ListLiteral list,
+    Expression? source,
     Set<ListLiteral> path,
   ) sync* {
-    if (!path.add(list)) return;
+    final list = source is SimpleIdentifier ? _resolve(source) : source;
+    if (list is! ListLiteral || !path.add(list)) return;
     for (final cell in list.elements) {
       if (cell is SpreadElement) {
-        final spread = _resolve(cell.expression);
-        if (spread is ListLiteral) {
-          yield* _cells(spread, path);
-          continue;
-        }
+        yield* _cells(cell.expression, path);
+      } else {
+        yield cell;
       }
-      yield cell;
     }
     path.remove(list);
   }
@@ -147,9 +145,8 @@ class _Visitor extends SimpleAstVisitor<void> {
       final type = node.constructorName.type.name.lexeme;
       if (type == 'FoxyFormDialog') return;
       if (type == 'FoxyFormRow') {
-        final children = _resolve(namedArgument(node, 'children'));
         if (node.constructorName.name?.name != 'detail' ||
-            (children is ListLiteral && _invalidFields(children))) {
+            _invalidFields(namedArgument(node, 'children'))) {
           rule.reportAtNode(node.constructorName, arguments: [_gridMessage]);
         }
       } else if (type == 'Row') {
@@ -179,24 +176,27 @@ class _Visitor extends SimpleAstVisitor<void> {
     }
   }
 
-  bool _invalidFields(ListLiteral children) {
-    final cells = _cells(children, {}).toList();
-    // Collection if/for and unresolved spreads have a runtime width.
-    if (cells.isEmpty || cells.whereType<Expression>().length > 4) return true;
-    for (final cell in cells) {
+  bool _invalidFields(Expression? children) {
+    // An empty initializer does not mean the list is still empty at the call.
+    if (children is ListLiteral && children.elements.isEmpty) return true;
+    var columns = 0;
+    for (final cell in _cells(children, {})) {
+      if (cell is IfElement &&
+          cell.thenElement is Expression &&
+          cell.elseElement is Expression) {
+        columns++;
+      }
       final field = _resolve(cell);
       if (field is! Expression) continue;
-      final type = field.staticType?.element?.name;
-      if (type == 'Expanded' || type == 'Flexible' || type == 'Spacer') {
-        return true;
-      }
-      if (type == 'SizedBox' &&
-          field is InstanceCreationExpression &&
-          namedArgument(field, 'child') == null) {
-        return true;
+      columns++;
+      switch (field.staticType?.element?.name) {
+        case 'Expanded' || 'Flexible' || 'Spacer':
+          return true;
+        case 'SizedBox' when field is InstanceCreationExpression:
+          if (namedArgument(field, 'child') == null) return true;
       }
     }
-    return false;
+    return columns > 4;
   }
 
   bool _isFormCell(AstNode? cell) {

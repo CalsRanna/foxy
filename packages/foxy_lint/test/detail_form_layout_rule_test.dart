@@ -70,7 +70,29 @@ Object build(List<Object> fields) {
   return FoxyFormSection(children: [
     FoxyFormRow.detail(children: [item, ListenableBuilder(builder: () => FoxyFormItem())]),
     FoxyFormRow.detail(children: [...pair, ...pair]),
+    FoxyFormRow.detail(children: [
+      ...pair, item, if (fields.isEmpty) item, if (fields.isNotEmpty) item,
+    ]),
     FoxyFormRow.detail(children: [for (final field in fields) field]),
+  ]);
+}
+''');
+  }
+
+  void test_detailRowDynamicLists_allowed() async {
+    await assertNoDiagnostics('''
+$_widgets
+List<Object> fields(bool show) {
+  if (show) return [FoxyFormItem()];
+  return [];
+}
+Object build(bool show) {
+  final items = <Object>[];
+  items.add(FoxyFormItem());
+  return FoxyFormSection(children: [
+    FoxyFormRow.detail(children: items),
+    FoxyFormRow.detail(children: [...items]),
+    if (show) FoxyFormRow.detail(children: fields(show)),
   ]);
 }
 ''');
@@ -98,20 +120,22 @@ Object build() {
     ]);
   }
 
-  void test_detailRowSpreadOverflow_reports() async {
+  void test_detailRowInvalidWidths_report() async {
     const source =
         '''
 $_widgets
 final fields = [FoxyFormItem(), FoxyFormItem(), FoxyFormItem(), FoxyFormItem()];
-final form = FoxyFormSection(children: [
+Object build(bool show) => FoxyFormSection(children: [
+  FoxyFormRow.detail(children: []),
   FoxyFormRow.detail(children: [...fields, FoxyFormItem()]),
+  FoxyFormRow.detail(children: [...[...fields], FoxyFormItem()]),
+  FoxyFormRow.detail(children: [...fields, if (show) FoxyFormItem() else Button()]),
+  FoxyFormRow.detail(children: [...fields, show ? FoxyFormItem() : Button()]),
 ]);
 ''';
     await assertDiagnostics(source, [
-      lint(
-        source.indexOf('FoxyFormRow.detail(children:'),
-        'FoxyFormRow.detail'.length,
-      ),
+      for (final row in 'FoxyFormRow.detail(children:'.allMatches(source))
+        lint(row.start, 'FoxyFormRow.detail'.length),
     ]);
   }
 
