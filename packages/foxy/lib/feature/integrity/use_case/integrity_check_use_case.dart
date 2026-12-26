@@ -147,120 +147,16 @@ final class _IntegrityScan {
 
   static final _safeIdentifier = RegExp(r'^[A-Za-z0-9_]+$');
 
-  static const _questRelationSpecs = <_MissingRefSpec>[
-    _MissingRefSpec(
-      'creature_queststarter',
-      'id',
-      'creature_template',
-      'entry',
-      '生物',
-    ),
-    _MissingRefSpec(
-      'creature_queststarter',
-      'quest',
-      'quest_template',
-      'ID',
-      '任务',
-    ),
-    _MissingRefSpec(
-      'creature_questender',
-      'id',
-      'creature_template',
-      'entry',
-      '生物',
-    ),
-    _MissingRefSpec(
-      'creature_questender',
-      'quest',
-      'quest_template',
-      'ID',
-      '任务',
-    ),
-    _MissingRefSpec(
-      'gameobject_queststarter',
-      'id',
-      'gameobject_template',
-      'entry',
-      '游戏对象',
-    ),
-    _MissingRefSpec(
-      'gameobject_queststarter',
-      'quest',
-      'quest_template',
-      'ID',
-      '任务',
-    ),
-    _MissingRefSpec(
-      'gameobject_questender',
-      'id',
-      'gameobject_template',
-      'entry',
-      '游戏对象',
-    ),
-    _MissingRefSpec(
-      'gameobject_questender',
-      'quest',
-      'quest_template',
-      'ID',
-      '任务',
-    ),
-    _MissingRefSpec(
-      'game_event_creature_quest',
-      'eventEntry',
-      'game_event',
-      'eventEntry',
-      '世界事件',
-    ),
-    _MissingRefSpec(
-      'game_event_creature_quest',
-      'id',
-      'creature_template',
-      'entry',
-      '生物',
-    ),
-    _MissingRefSpec(
-      'game_event_creature_quest',
-      'quest',
-      'quest_template',
-      'ID',
-      '任务',
-    ),
-    _MissingRefSpec(
-      'game_event_gameobject_quest',
-      'eventEntry',
-      'game_event',
-      'eventEntry',
-      '世界事件',
-    ),
-    _MissingRefSpec(
-      'game_event_gameobject_quest',
-      'id',
-      'gameobject_template',
-      'entry',
-      '游戏对象',
-    ),
-    _MissingRefSpec(
-      'game_event_gameobject_quest',
-      'quest',
-      'quest_template',
-      'ID',
-      '任务',
-    ),
-    _MissingRefSpec(
-      'game_event_seasonal_questrelation',
-      'eventEntry',
-      'game_event',
-      'eventEntry',
-      '世界事件',
-    ),
-    _MissingRefSpec(
-      'game_event_seasonal_questrelation',
-      'questId',
-      'quest_template',
-      'ID',
-      '任务',
-    ),
-  ];
+  // Keep the scan scope and table order independent of unrelated references.
+  static const _questRelationColumns = <String, Set<String>>{
+    'creature_queststarter': {'id', 'quest'},
+    'creature_questender': {'id', 'quest'},
+    'gameobject_queststarter': {'id', 'quest'},
+    'gameobject_questender': {'id', 'quest'},
+    'game_event_creature_quest': {'eventEntry', 'id', 'quest'},
+    'game_event_gameobject_quest': {'eventEntry', 'id', 'quest'},
+    'game_event_seasonal_questrelation': {'eventEntry', 'questId'},
+  };
 
   final IntegrityCheckUseCase useCase;
   final String scanId;
@@ -271,6 +167,12 @@ final class _IntegrityScan {
   final _ruleResults = <IntegrityRuleResult>[];
   final _skippedDbc = <String, IntegritySkippedDbc>{};
   final _scannedTables = <String>{};
+
+  late final _questRelationEdges = <ReferenceEdge>[
+    for (final entry in _questRelationColumns.entries)
+      for (final edge in useCase.graph.outgoingEdges(entry.key))
+        if (entry.value.contains(edge.sourceColumn)) edge,
+  ];
 
   /// Normalized table name -> quoted SQL reference.
   final _tables = <String, String>{};
@@ -1402,13 +1304,10 @@ final class _IntegrityScan {
       'item_template',
       'npc_vendor',
       'game_event_npc_vendor',
-      'creature_queststarter',
-      'creature_questender',
-      'gameobject_queststarter',
-      'gameobject_questender',
-      'game_event_creature_quest',
-      'game_event_gameobject_quest',
-      'game_event_seasonal_questrelation',
+      for (final edge in _questRelationEdges) ...[
+        edge.sourceTable,
+        edge.targetTable,
+      ],
       'creature',
       'creature_addon',
       'creature_formations',
@@ -1777,15 +1676,21 @@ final class _IntegrityScan {
   }
 
   Future<bool> _ruleQuestRelationMissing() async {
-    for (final spec in _questRelationSpecs) {
+    for (final edge in _questRelationEdges) {
+      final noun = switch ((edge.sourceTable, edge.sourceColumn)) {
+        ('game_event_creature_quest', 'id') => '生物',
+        ('game_event_gameobject_quest', 'id') => '游戏对象',
+        _ => edge.fieldLabel,
+      };
       await _checkReference(
         rule: IntegrityRuleId.questRelationMissing,
-        sourceTable: spec.table,
-        sourceColumn: spec.column,
-        targetTable: spec.targetTable,
-        targetColumn: spec.targetColumn,
-        reasonBuilder: (value, _) =>
-            '${spec.noun} $value 在 ${spec.targetTable} 中不存在',
+        sourceTable: edge.sourceTable,
+        sourceColumn: edge.sourceColumn,
+        targetTable: edge.targetTable,
+        targetColumn: edge.targetColumn,
+        matchMode: edge.matchMode,
+        conditions: edge.conditions,
+        reasonBuilder: (value, _) => '$noun $value 在 ${edge.targetTable} 中不存在',
       );
     }
     return false;
@@ -2038,20 +1943,4 @@ final class _IntegrityScan {
     final text = value.toString().trim();
     return text.isEmpty ? null : text;
   }
-}
-
-final class _MissingRefSpec {
-  final String table;
-  final String column;
-  final String targetTable;
-  final String targetColumn;
-  final String noun;
-
-  const _MissingRefSpec(
-    this.table,
-    this.column,
-    this.targetTable,
-    this.targetColumn,
-    this.noun,
-  );
 }

@@ -16,6 +16,85 @@ import '../feature/integrity/support/in_memory_integrity_issue_store.dart';
 import 'integration_mysql.dart';
 
 void main() {
+  test(
+    'quest relations keep their scan order, labels and parent keys',
+    () async {
+      addTearDown(Database.instance.close);
+      const tables = {
+        'creature_template': 'entry int primary key',
+        'gameobject_template': 'entry int primary key',
+        'quest_template': 'ID int primary key',
+        'game_event': 'eventEntry int primary key',
+        'creature_queststarter': 'id int, quest int',
+        'creature_questender': 'id int, quest int',
+        'gameobject_queststarter': 'id int, quest int',
+        'gameobject_questender': 'id int, quest int',
+        'game_event_creature_quest': 'eventEntry int, id int, quest int',
+        'game_event_gameobject_quest': 'eventEntry int, id int, quest int',
+        'game_event_seasonal_questrelation': 'eventEntry int, questId int',
+      };
+      await connectIntegrationWorldDatabase([
+        for (final table in tables.entries)
+          'create table ${table.key} (${table.value})',
+      ], schema: '${integrationWorldMysqlConfig().database}_quest_integrity');
+      final db = Database.instance.laconic;
+      addTearDown(() => db.statement('drop table ${tables.keys.join(', ')}'));
+      for (final values in [
+        'creature_queststarter values (41,71),(0,0)',
+        'creature_questender values (41,71)',
+        'gameobject_queststarter values (51,71)',
+        'gameobject_questender values (51,71)',
+        'game_event_creature_quest values (12,41,71)',
+        'game_event_gameobject_quest values (12,51,71)',
+        'game_event_seasonal_questrelation values (12,72)',
+      ]) {
+        await db.statement('insert into $values');
+      }
+
+      const resolver = RouteResolver();
+      final store = InMemoryIntegrityIssueStore();
+      final scan = IntegrityCheckUseCase(
+        graph: ReferenceGraph.fromSemantics(AgentFieldSemantics.values),
+        routeKeyColumnsFor: resolver.routeKeyColumns,
+        issueStore: store,
+        rules: const [IntegrityRuleId.questRelationMissing],
+      );
+      final report = await scan.execute();
+      final issues = store.issuesFor(report.scanId);
+      const creature = '生物 41 在 creature_template 中不存在';
+      const gameObject = '游戏对象 51 在 gameobject_template 中不存在';
+      const quest = '任务 71 在 quest_template 中不存在';
+      const event = '世界事件 12 在 game_event 中不存在';
+      expect(issues.map((issue) => (issue.table, issue.reason)), [
+        ('creature_queststarter', creature),
+        ('creature_queststarter', quest),
+        ('creature_questender', creature),
+        ('creature_questender', quest),
+        ('gameobject_queststarter', gameObject),
+        ('gameobject_queststarter', quest),
+        ('gameobject_questender', gameObject),
+        ('gameobject_questender', quest),
+        ('game_event_creature_quest', event),
+        ('game_event_creature_quest', creature),
+        ('game_event_creature_quest', quest),
+        ('game_event_gameobject_quest', event),
+        ('game_event_gameobject_quest', gameObject),
+        ('game_event_gameobject_quest', quest),
+        ('game_event_seasonal_questrelation', event),
+        ('game_event_seasonal_questrelation', '任务 72 在 quest_template 中不存在'),
+      ]);
+      expect(report.errorCount, issues.length);
+      expect(issues.first.keyValues, {'quest': 71, 'id': 41});
+      expect(issues.last.keyValues, {'eventEntry': 12});
+
+      await db.statement('insert into creature_template values (41)');
+      await db.statement('insert into gameobject_template values (51)');
+      await db.statement('insert into quest_template values (71),(72)');
+      await db.statement('insert into game_event values (12)');
+      expect((await scan.execute()).totalIssueCount, 0);
+    },
+  );
+
   test('spawn references stay type-specific, routable and repairable', () async {
     addTearDown(Database.instance.close);
     await connectIntegrationWorldDatabase([

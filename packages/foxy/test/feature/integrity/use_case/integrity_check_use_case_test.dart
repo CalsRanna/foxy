@@ -472,6 +472,34 @@ void main() {
     expect(sql, contains('dbc_item'));
   });
 
+  test(
+    'checks only quest relation columns without relying on world-to-DBC edges',
+    () async {
+      const quest = ColumnSemantics.reference(
+        label: '任务',
+        reference: ColumnReference(table: 'quest_template', column: 'ID'),
+      );
+      final graph = ReferenceGraph.fromSemantics(const {
+        'creature_queststarter': {'quest': quest, 'otherQuest': quest},
+      });
+      final db = _FakeDb({
+        'creature_queststarter': ['id', 'quest', 'otherQuest'],
+        'quest_template': ['ID'],
+      });
+      await IntegrityCheckUseCase(
+        graph: graph,
+        routeKeyColumnsFor: const RouteResolver().routeKeyColumns,
+        query: db.query,
+        issueStore: InMemoryIntegrityIssueStore(),
+        rules: const [IntegrityRuleId.questRelationMissing],
+      ).execute();
+
+      final sql = db.dataCalls().single.sql;
+      expect(sql, contains('FROM `creature_queststarter` t'));
+      expect(sql, contains('FROM `quest_template` d WHERE d.`ID` = t.`quest`'));
+    },
+  );
+
   test('checks world-to-DBC edges against imported DBC tables only', () async {
     final db = _FakeDb(
       _allTables(),
