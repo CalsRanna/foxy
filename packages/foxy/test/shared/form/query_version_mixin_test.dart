@@ -1,8 +1,29 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/feature/game_data/dialogue/repository/page_text_repository.dart';
 import 'package:foxy/shared/form/query_version_mixin.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:signals/signals.dart';
 
 void main() {
+  test('Query, delete and table controls share the same page boundary', () {
+    final pageSize = PageTextRepository().kPageSize;
+    final section = FoxyTableSection(
+      onCreate: () {},
+      page: 1,
+      total: pageSize + 1,
+      onPageChange: (_) {},
+      table: const SizedBox.shrink(),
+    );
+    expect(section.pageSize, pageSize);
+    expect(FoxyPagination(total: section.total).pageSize, pageSize);
+    final vm = _FakeVm()..page.value = 2;
+    vm.normalizePageAfterDelete(pageSize + 1);
+    expect(vm.page.value, 2);
+    vm.normalizePageAfterDelete(pageSize);
+    expect(vm.page.value, 1);
+  });
+
   group('QueryVersionMixin', () {
     test('markQueryVersion increments queryVersion', () {
       final vm = _FakeVm();
@@ -13,10 +34,11 @@ void main() {
       expect(vm.queryVersion.value, 2);
     });
 
-    test('Paging and searching change the page and increment the version so the table scrolls to the top', () {
-      final vm = _FakeVm();
-      vm.page.value = 2;
+    test('markQueryVersion preserves the current page', () {
+      final vm = _FakeVm()..page.value = 2;
+
       vm.markQueryVersion();
+
       expect(vm.page.value, 2);
       expect(vm.queryVersion.value, 1);
     });

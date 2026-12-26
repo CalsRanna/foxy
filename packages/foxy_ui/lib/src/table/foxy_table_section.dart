@@ -26,7 +26,7 @@ class FoxyTableSection extends StatelessWidget {
     this.createLabel = '新增',
     this.createEnabled = true,
     required this.page,
-    this.pageSize = 50,
+    this.pageSize = FoxyPagination.defaultPageSize,
     required this.total,
     required this.onPageChange,
     this.card = true,

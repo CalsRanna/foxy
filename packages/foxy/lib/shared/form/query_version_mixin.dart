@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:foxy_core/foxy_core.dart';
 import 'package:signals/signals.dart';
 
 /// Pagination browse-version management mixin.
@@ -37,8 +38,7 @@ mixin QueryVersionMixin {
   /// `final page = signal(1)`, satisfying this naturally).
   Signal<int> get page;
 
-  /// Rows per page (all pagination in the project uses 50).
-  int get pageSize => 50;
+  int get pageSize => RepositoryMixin.defaultPageSize;
 
   /// Marks a whole-page change (page turn / search / reset).
   void markQueryVersion() => queryVersion.value++;

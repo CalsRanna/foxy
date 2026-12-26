@@ -11,8 +11,9 @@ import 'package:laconic/laconic.dart';
 export 'package:foxy_core/src/exception/foxy_exceptions.dart';
 
 mixin RepositoryMixin {
+  static const defaultPageSize = 50;
   static final _identifierSegment = RegExp(r'^`?[A-Za-z_][A-Za-z0-9_]*`?$');
-  final kPageSize = 50;
+  final kPageSize = defaultPageSize;
 
   Laconic get laconic => Database.instance.laconic;
 

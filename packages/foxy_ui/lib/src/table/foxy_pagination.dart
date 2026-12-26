@@ -6,6 +6,8 @@ import 'package:foxy_ui/src/theme/foxy_theme.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class FoxyPagination extends StatelessWidget {
+  static const defaultPageSize = 50;
+
   final int page;
   final int pageSize;
   final int total;
@@ -15,7 +17,7 @@ class FoxyPagination extends StatelessWidget {
   const FoxyPagination({
     super.key,
     this.page = 1,
-    this.pageSize = 50,
+    this.pageSize = defaultPageSize,
     required this.total,
     this.compact = false,
     this.onChange,
