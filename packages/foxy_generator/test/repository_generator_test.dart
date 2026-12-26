@@ -6,6 +6,30 @@ import 'package:test/test.dart';
 import 'generator_test_support.dart';
 
 void main() {
+  test('Explicit loot keys bypass inferred child key retries', () async {
+    await testBuilder(
+      foxyRepositoryBuilder(BuilderOptions.empty),
+      {
+        repositoryAnnotationAsset: repositoryAnnotationSource,
+        entityAnnotationAsset: entityAnnotationSource,
+        childEntityAsset: childEntitySource,
+        childRepositoryAsset: childRepositorySource.replaceFirst(
+          "linkKey: ['parentId']",
+          "linkKey: ['parentId'], retryOnDuplicate: false",
+        ),
+      },
+      outputs: {
+        'foxy|lib/repository/child_record_repository.foxy_repository.g.part':
+            decodedMatches(
+              allOf(
+                contains('throw DuplicateKeyException('),
+                isNot(contains('final retried =')),
+              ),
+            ),
+      },
+    );
+  });
+
   test('The sequence field cannot also be a parent key', () async {
     final logs = <String>[];
     await testBuilder(
@@ -355,6 +379,7 @@ class SampleRepository with _SampleRepositoryMixin {
                   ),
                   contains('parentId: parentId,'),
                   contains('childId: await nextMaxPlusOne('),
+                  contains('final retried = childRecord.copyWith('),
                   contains("'`ChildID`',"),
                   // _linkWhereMap backticks columns (laconic does not escape
                   // identifiers; reserved-word link columns need quoting).

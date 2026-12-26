@@ -5,11 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'disenchant_loot_template_repository.g.dart';
 
-@FoxyRepository(
-  listQuery: true,
-  autoIncrementKey: 'item',
-  autoIncrementScope: ['entry'],
-)
+@FoxyRepository(listQuery: true, retryOnDuplicate: false)
 @FoxyFilter.integer('entry')
 @FoxyFilter.text('name', column: 'it.name')
 class DisenchantLootTemplateRepository

@@ -91,9 +91,7 @@ class ItemTemplateDetailViewModel
       persistedKey.value = storedKey;
       if (storedKey != candidate.entry) {
         candidate = candidate.copyWith(entry: storedKey);
-        if (!isDisposed) {
-          entryController.init(storedKey);
-        }
+        applyStoredKey(entryController, storedKey);
       }
       entity.value = candidate;
     } catch (error) {

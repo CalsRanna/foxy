@@ -96,9 +96,7 @@ mixin _GameObjectDetailViewModelMixin on FieldControllerMixin {
         persistedKey.value = storedKey;
         if (storedKey != candidate.guid) {
           candidate = candidate.copyWith(guid: storedKey);
-          if (!isDisposed) {
-            guidController.init(storedKey);
-          }
+          applyStoredKey(guidController, storedKey);
         }
       } else {
         await _repository.updateGameObject(originalKey, candidate);

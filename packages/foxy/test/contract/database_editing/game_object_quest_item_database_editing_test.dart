@@ -48,11 +48,11 @@ void main() {
       update: (repository, key, row) =>
           repository.updateGameObjectQuestItem(key, row),
       destroy: (repository, key) => repository.destroyGameObjectQuestItem(key),
-      expectedBindings: [
-        ...candidate.toJson().values,
-        oldKey.gameObjectEntry,
-        oldKey.idx,
-      ],
+      expectedValues: candidate.toJson().values,
+      expectedKey: {
+        'GameObjectEntry': oldKey.gameObjectEntry,
+        'Idx': oldKey.idx,
+      },
     );
 
     testBriefPagination(

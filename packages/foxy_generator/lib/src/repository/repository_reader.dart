@@ -439,6 +439,24 @@ final class RepositoryReader {
       }
     }
 
+    if (annotation.read('retryOnDuplicate').boolValue) {
+      resolvedAutoIncrementKey ??= keyFields
+          .where(
+            (field) =>
+                field.dartType == 'int' &&
+                !declaredLinkKeys.contains(field.dartName),
+          )
+          .singleOrNull
+          ?.dartName;
+    } else if (resolvedAutoIncrementKey != null ||
+        declaredAutoIncrementScope.isNotEmpty) {
+      _fail(
+        '$repositoryClassName disables duplicate retries but declares a sequence.',
+        element,
+        'Remove autoIncrementKey and autoIncrementScope or enable retryOnDuplicate.',
+      );
+    }
+
     return RepositoryGenerationModel(
       entityClassName: entityClassName,
       entityParameterName: entityParameter,

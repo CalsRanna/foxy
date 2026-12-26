@@ -81,7 +81,18 @@ void main() {
   });
 
   group('ConditionRepository write contract', () {
-    final original = ConditionKey.fromEntity(_condition());
+    const original = ConditionKey(
+      sourceTypeOrReferenceId: 17,
+      sourceGroup: 2,
+      sourceEntry: 3,
+      sourceId: 4,
+      elseGroup: 5,
+      conditionTypeOrReference: 6,
+      conditionTarget: 7,
+      conditionValue1: 8,
+      conditionValue2: 9,
+      conditionValue3: 10,
+    );
     final candidate = _condition(
       sourceTypeOrReferenceId: 18,
       sourceEntry: 20,
@@ -96,19 +107,19 @@ void main() {
       missingCandidate: _condition(),
       update: (repository, key, row) => repository.updateCondition(key, row),
       destroy: (repository, key) => repository.destroyCondition(key),
-      expectedBindings: [
-        ...candidate.toJson().values,
-        original.sourceTypeOrReferenceId,
-        original.sourceGroup,
-        original.sourceEntry,
-        original.sourceId,
-        original.elseGroup,
-        original.conditionTypeOrReference,
-        original.conditionTarget,
-        original.conditionValue1,
-        original.conditionValue2,
-        original.conditionValue3,
-      ],
+      expectedValues: candidate.toJson().values,
+      expectedKey: {
+        'SourceTypeOrReferenceId': original.sourceTypeOrReferenceId,
+        'SourceGroup': original.sourceGroup,
+        'SourceEntry': original.sourceEntry,
+        'SourceId': original.sourceId,
+        'ElseGroup': original.elseGroup,
+        'ConditionTypeOrReference': original.conditionTypeOrReference,
+        'ConditionTarget': original.conditionTarget,
+        'ConditionValue1': original.conditionValue1,
+        'ConditionValue2': original.conditionValue2,
+        'ConditionValue3': original.conditionValue3,
+      },
     );
 
     test('Duplicate keys are translated by MySQL error code and other errors propagate', () async {

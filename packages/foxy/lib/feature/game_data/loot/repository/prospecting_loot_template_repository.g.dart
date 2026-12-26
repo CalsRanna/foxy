@@ -119,30 +119,7 @@ mixin _ProspectingLootTemplateRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = prospectingLootTemplate.copyWith(
-        item: await nextMaxPlusOne(
-          _table,
-          '`Item`',
-          where: {'`Entry`': prospectingLootTemplate.entry},
-        ),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(ProspectingLootTemplateKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in prospecting_loot_template',
-          );
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in prospecting_loot_template');
     }
   }
 

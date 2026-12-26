@@ -86,9 +86,7 @@ mixin _GameEventDetailViewModelMixin on FieldControllerMixin {
         persistedKey.value = storedKey;
         if (storedKey != candidate.eventEntry) {
           candidate = candidate.copyWith(eventEntry: storedKey);
-          if (!isDisposed) {
-            eventEntryController.init(storedKey);
-          }
+          applyStoredKey(eventEntryController, storedKey);
         }
       } else {
         await _repository.updateGameEvent(originalKey, candidate);

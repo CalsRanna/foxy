@@ -13,9 +13,8 @@ import 'package:signals/signals_flutter.dart';
 /// Wires a detail form into the global save shortcut (`Cmd/Ctrl+S`), the
 /// router's unsaved-changes leave guard, and a sticky bottom action bar.
 ///
-/// Tracks [loading] and [submitting] transitions on [viewModel] so
-/// `FieldControllerMixin.markClean` is refreshed after each successful load
-/// or save without touching generated view-model code.
+/// A load establishes a clean form. A successful save only marks the
+/// submitted values clean, keeping edits made during the request dirty.
 class FoxyDetailFormScope extends StatefulWidget {
   static final _scopes = <_FoxyDetailFormScopeState>[];
 
@@ -61,9 +60,7 @@ class FoxyDetailFormScope extends StatefulWidget {
 class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
   VoidCallback? _unregisterDirtyCheck;
   void Function()? _unsubscribeLoading;
-  void Function()? _unsubscribeSubmitting;
   bool _wasLoading = false;
-  bool _wasSubmitting = false;
   bool _hasContentBelow = false;
   bool _pendingHasContentBelow = false;
   bool _fadeUpdateScheduled = false;
@@ -166,8 +163,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
   void didUpdateWidget(covariant FoxyDetailFormScope oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.viewModel != widget.viewModel ||
-        oldWidget.loading != widget.loading ||
-        oldWidget.submitting != widget.submitting) {
+        oldWidget.loading != widget.loading) {
       _unsubscribeSignals();
       _subscribeSignals();
     }
@@ -270,7 +266,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
   Future<void> _save() async {
     if (widget.loading.peek() || widget.submitting.peek()) return;
     try {
-      await widget.onSave();
+      await widget.viewModel.saveWithSnapshot(widget.onSave);
       if (!mounted) return;
       DialogUtil.instance.success('保存成功');
     } catch (error) {
@@ -281,7 +277,6 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
 
   void _subscribeSignals() {
     _wasLoading = widget.loading.peek();
-    _wasSubmitting = widget.submitting.peek();
     if (!_wasLoading && widget.errorMessage.peek() == null) {
       widget.viewModel.markClean();
     }
@@ -295,21 +290,11 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
       }
       _wasLoading = isLoading;
     });
-    _unsubscribeSubmitting = widget.submitting.subscribe((isSubmitting) {
-      if (_wasSubmitting &&
-          !isSubmitting &&
-          widget.errorMessage.peek() == null) {
-        widget.viewModel.markClean();
-      }
-      _wasSubmitting = isSubmitting;
-    });
   }
 
   void _unsubscribeSignals() {
     _unsubscribeLoading?.call();
     _unsubscribeLoading = null;
-    _unsubscribeSubmitting?.call();
-    _unsubscribeSubmitting = null;
   }
 
   void _updateHasContentBelow(ScrollMetrics metrics) {

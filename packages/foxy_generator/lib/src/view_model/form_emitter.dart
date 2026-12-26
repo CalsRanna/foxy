@@ -285,12 +285,9 @@ final class FormEmitter {
           '          candidate = candidate.copyWith(${model.singleKeyFieldName}: storedKey);',
         );
       if (keyField != null) {
-        buffer
-          ..writeln('          if (!isDisposed) {')
-          ..writeln(
-            '            ${controllerName(keyField)}Controller.init(storedKey);',
-          )
-          ..writeln('          }');
+        buffer.writeln(
+          '          applyStoredKey(${controllerName(keyField)}Controller, storedKey);',
+        );
       }
       buffer.writeln('        }');
     }

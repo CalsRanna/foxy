@@ -75,9 +75,7 @@ mixin _PoolTemplateDetailViewModelMixin on FieldControllerMixin {
         persistedKey.value = storedKey;
         if (storedKey != candidate.entry) {
           candidate = candidate.copyWith(entry: storedKey);
-          if (!isDisposed) {
-            entryController.init(storedKey);
-          }
+          applyStoredKey(entryController, storedKey);
         }
       } else {
         await _repository.updatePoolTemplate(originalKey, candidate);

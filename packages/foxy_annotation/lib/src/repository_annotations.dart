@@ -52,19 +52,12 @@ final class FoxyRepository {
   /// player_create_info family uses two, (race, class).
   final List<String> linkKey;
 
-  /// Primary-key field that store automatically reallocates on a duplicate
-  /// key (entity dart name).
-  ///
-  /// In composite-key tables (e.g. smart_scripts'
-  /// entryorguid/source_type/id/link), "pasting an existing row" triggers an
-  /// ER_DUP_ENTRY retry: if undeclared, the generated code takes a global
-  /// MAX+1 for every non-link int primary key, which can silently write
-  /// unrelated garbage rows. Once declared, the retry only reallocates this
-  /// column, scoped by [autoIncrementScope] (matching the hand-written
-  /// `copySmartScript` which recomputes only `id` with scope
-  /// `entryorguid+source_type`). When undeclared and there is more than one
-  /// non-link int primary key, the retry throws [DuplicateKeyException]
-  /// rather than rewriting several keys.
+  /// Whether a duplicate insert can retry with a different key. Disable
+  /// this for user-selected identifiers such as a loot item or slot.
+  final bool retryOnDuplicate;
+
+  /// Sequence field to reallocate on a duplicate (entity Dart name).
+  /// By default only a single non-link integer key is eligible.
   final String? autoIncrementKey;
 
   /// Scope fields for the [autoIncrementKey] reallocation (entity dart
@@ -76,6 +69,7 @@ final class FoxyRepository {
     this.entity,
     this.listQuery = false,
     this.linkKey = const [],
+    this.retryOnDuplicate = true,
     this.autoIncrementKey,
     this.autoIncrementScope = const [],
   });

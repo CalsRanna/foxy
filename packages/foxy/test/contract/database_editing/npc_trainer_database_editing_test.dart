@@ -101,7 +101,8 @@ void main() {
         missingCandidate: const TrainerEntity(),
         update: (repository, key, row) => repository.updateTrainer(key, row),
         destroy: (repository, key) => repository.destroyTrainer(key),
-        expectedBindings: [...candidate.toJson().values, originalKey],
+        expectedValues: candidate.toJson().values,
+        expectedKey: {'Id': originalKey},
       );
     });
 
@@ -122,11 +123,8 @@ void main() {
         update: (repository, key, row) =>
             repository.updateTrainerLocale(key, row),
         destroy: (repository, key) => repository.destroyTrainerLocale(key),
-        expectedBindings: [
-          ...candidate.toJson().values,
-          originalKey.id,
-          originalKey.locale,
-        ],
+        expectedValues: candidate.toJson().values,
+        expectedKey: {'Id': originalKey.id, 'locale': originalKey.locale},
       );
     });
     group('NpcTrainerRepository', () {
@@ -151,11 +149,11 @@ void main() {
         missingCandidate: const NpcTrainerEntity(),
         update: (repository, key, row) => repository.updateNpcTrainer(key, row),
         destroy: (repository, key) => repository.destroyNpcTrainer(key),
-        expectedBindings: [
-          ...candidate.toJson().values,
-          originalKey.trainerId,
-          originalKey.spellId,
-        ],
+        expectedValues: candidate.toJson().values,
+        expectedKey: {
+          'TrainerId': originalKey.trainerId,
+          'SpellId': originalKey.spellId,
+        },
       );
     });
 
@@ -175,7 +173,8 @@ void main() {
             repository.updateCreatureDefaultTrainer(key, row),
         destroy: (repository, key) =>
             repository.destroyCreatureDefaultTrainer(key),
-        expectedBindings: [...candidate.toJson().values, originalKey],
+        expectedValues: candidate.toJson().values,
+        expectedKey: {'CreatureId': originalKey},
       );
     });
 

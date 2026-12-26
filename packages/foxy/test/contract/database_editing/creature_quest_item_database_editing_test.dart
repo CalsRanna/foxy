@@ -41,11 +41,8 @@ void main() {
       update: (repository, key, row) =>
           repository.updateCreatureQuestItem(key, row),
       destroy: (repository, key) => repository.destroyCreatureQuestItem(key),
-      expectedBindings: [
-        ...candidate.toJson().values,
-        oldKey.creatureEntry,
-        oldKey.idx,
-      ],
+      expectedValues: candidate.toJson().values,
+      expectedKey: {'CreatureEntry': oldKey.creatureEntry, 'Idx': oldKey.idx},
     );
 
     testBriefPagination(

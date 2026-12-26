@@ -674,7 +674,7 @@ class SpellDetailViewModel with FieldControllerMixin {
         final storedKey = await _repository.storeSpell(candidate);
         if (storedKey != candidate.id) {
           candidate = candidate.copyWith(id: storedKey);
-          idController.init(storedKey);
+          applyStoredKey(idController, storedKey);
         }
         persistedKey.value = storedKey;
       } else {

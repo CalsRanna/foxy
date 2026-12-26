@@ -78,12 +78,12 @@ void main() {
       missingCandidate: const NpcVendorEntity(),
       update: (repository, key, row) => repository.updateNpcVendor(key, row),
       destroy: (repository, key) => repository.destroyNpcVendor(key),
-      expectedBindings: [
-        ...candidate.toJson().values,
-        originalKey.entry,
-        originalKey.item,
-        originalKey.extendedCost,
-      ],
+      expectedValues: candidate.toJson().values,
+      expectedKey: {
+        'entry': originalKey.entry,
+        'item': originalKey.item,
+        'ExtendedCost': originalKey.extendedCost,
+      },
     );
 
     testBriefPagination(

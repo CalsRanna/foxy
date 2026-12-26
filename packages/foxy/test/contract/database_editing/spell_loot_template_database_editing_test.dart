@@ -57,11 +57,8 @@ void main() {
       update: (repository, key, row) =>
           repository.updateSpellLootTemplate(key, row),
       destroy: (repository, key) => repository.destroySpellLootTemplate(key),
-      expectedBindings: [
-        ...candidate.toJson().values,
-        oldKey.entry,
-        oldKey.item,
-      ],
+      expectedValues: candidate.toJson().values,
+      expectedKey: {'Entry': oldKey.entry, 'Item': oldKey.item},
     );
 
     testBriefPagination(

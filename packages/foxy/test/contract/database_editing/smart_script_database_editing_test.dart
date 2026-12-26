@@ -72,13 +72,13 @@ void main() {
       missingCandidate: const SmartScriptEntity(),
       update: (repository, key, row) => repository.updateSmartScript(key, row),
       destroy: (repository, key) => repository.destroySmartScript(key),
-      expectedBindings: [
-        ...candidate.toJson().values,
-        oldKey.entryOrGuid,
-        oldKey.sourceType,
-        oldKey.id,
-        oldKey.link,
-      ],
+      expectedValues: candidate.toJson().values,
+      expectedKey: {
+        'entryorguid': oldKey.entryOrGuid,
+        'source_type': oldKey.sourceType,
+        'id': oldKey.id,
+        'link': oldKey.link,
+      },
     );
   });
 

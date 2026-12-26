@@ -50,20 +50,21 @@ void testRepositoryWrites<R, K, E>({
   required E missingCandidate,
   required Future<void> Function(R, K, E) update,
   required Future<void> Function(R, K) destroy,
-  required List<Object?> expectedBindings,
+  required Iterable<Object?> expectedValues,
+  required Map<String, Object?> expectedKey,
   void Function(LaconicQuery)? verifyUpdate,
 }) {
   testUpdateQuery(
     execute: (laconic) =>
         update(createRepository(laconic), originalKey, candidate),
     verify: (query) {
-      expect(query.bindings, expectedBindings);
+      expect(query.bindings, [...expectedValues, ...expectedKey.values]);
       verifyUpdate?.call(query);
     },
   );
 
   test(
-    'DELETE issues a single keyed statement without a related-record lookup',
+    'DELETE matches the complete original key without a related-record lookup',
     () async {
       final queries = <LaconicQuery>[];
       final repository = createRepository(
@@ -72,10 +73,13 @@ void testRepositoryWrites<R, K, E>({
       await destroy(repository, originalKey);
 
       final query = queries.single;
-      final sql = query.sql.toLowerCase();
+      final sql = query.sql.toLowerCase().replaceAll('`', '');
+      final predicate = expectedKey.keys
+          .map((column) => '${column.toLowerCase()} = ?')
+          .join(' and ');
       expect(sql, startsWith('delete '));
-      expect(sql, contains(' where '));
-      expect(query.bindings, isNotEmpty);
+      expect(sql, endsWith(' where $predicate'));
+      expect(query.bindings, expectedKey.values.toList());
     },
   );
 

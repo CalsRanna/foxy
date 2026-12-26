@@ -66,11 +66,11 @@ void main() {
           repository.updateCreatureTemplateResistance(key, row),
       destroy: (repository, key) =>
           repository.destroyCreatureTemplateResistance(key),
-      expectedBindings: [
-        ...candidate.toJson().values,
-        originalKey.creatureID,
-        originalKey.school,
-      ],
+      expectedValues: candidate.toJson().values,
+      expectedKey: {
+        'CreatureID': originalKey.creatureID,
+        'School': originalKey.school,
+      },
     );
 
     testBriefPagination(

@@ -88,11 +88,11 @@ void main() {
         update: (repository, key, row) =>
             repository.updateGossipMenuOption(key, row),
         destroy: (repository, key) => repository.destroyGossipMenuOption(key),
-        expectedBindings: [
-          ...candidate.toJson().values,
-          originalKey.menuId,
-          originalKey.optionId,
-        ],
+        expectedValues: candidate.toJson().values,
+        expectedKey: {
+          'MenuID': originalKey.menuId,
+          'OptionID': originalKey.optionId,
+        },
       );
     });
 
@@ -119,12 +119,12 @@ void main() {
             repository.updateGossipMenuOptionLocale(key, row),
         destroy: (repository, key) =>
             repository.destroyGossipMenuOptionLocale(key),
-        expectedBindings: [
-          ...candidate.toJson().values,
-          originalKey.menuId,
-          originalKey.optionId,
-          originalKey.locale,
-        ],
+        expectedValues: candidate.toJson().values,
+        expectedKey: {
+          'MenuID': originalKey.menuId,
+          'OptionID': originalKey.optionId,
+          'Locale': originalKey.locale,
+        },
       );
     });
 

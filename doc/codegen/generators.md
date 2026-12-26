@@ -163,7 +163,7 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `fromJson` → `copyWi
 
 - **列名反引号**:`_column` 把物理列名包反引号再写 Dart 字符串(`'`rank`'`),laconic 不转义标识符,反引号统一规避 MySQL 保留字(`index`、`rank`),无需白名单;**含 `.` 的列名按段加反引号**(`` `it`.`name` ``,而不是把 `it.name` 当成单个标识符)。
 - **`_table` getter**:表名单一来源在 Entity 注解,生成 mixin 提供 `String get _table => '...';`;生成代码与手写实例方法都引用这个 getter,无需重复声明表名。
-- **重复键重分配**:显式 `autoIncrementKey` 指定重分配字段,否则仅在恰好一个非 link 的 int key 时重分配;作用域由 `linkKey` 与 `autoIncrementScope` 合并。复合主键的 store 仍返回 void,不反馈重分配后的 key。
+- **重复键重分配**默认只重试一次。显式 `autoIncrementKey` 指定重分配字段，未指定时仅在恰好有一个非关联的整型主键字段时重试。作用域由 `linkKey` 与 `autoIncrementScope` 合并。复合主键的 `store` 返回 `void`。掉落表用 `retryOnDuplicate: false` 保留用户填写的物品 ID 或引用行标识，插入冲突直接抛出 `DuplicateKeyException`。
 - **子表 `copy` 关联键**:`copyXxx` 时 `create(linkKey)` 用 `source.linkKey`,保证复制仍落在同一关联键下。
 
 ---
@@ -207,7 +207,7 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 - `initSignals({key})`:无 key → `createXxx()` 预建空白行 + `_applyCandidate`;有 key → `getXxx(key)`,null 抛 `RecordNotFoundException`;错误写 `errorMessage` + `LoggerUtil.e` + rethrow;finally `loading=false`;
 - `persist()`:`submitting` 防重入(`BusyException`)→ `_collectCandidate` → 按 `persistedKey` 区分 store/update → 写回 `persistedKey`(新建单 int key 使用 store 返回值;更新使用 candidate key,复合用 `XxxKey.fromEntity`)→ 更新 `entity` → `_logActivity(action, candidate)` → 错误 `FoxyExceptions.message` + rethrow;
 - `_afterApplyCandidate(entity)` 空钩子;`_applyCandidate(entity)` 逐 controller `init`(bool 转 1/0)+ 末尾调 `_afterApplyCandidate`;`_collectCandidate()` 逐 controller `collect`(bool `== 1` 还原);`String?` 的 `NULL` 显示为空白，保存时保留原有空串，清空非空文本则写入 `NULL`;
-- 单 int key 在 store 重分配主键后,同步候选实体与主键 controller;其他 controller 保留当前输入,已销毁表单不再写 controller。
+- 单整数主键在重试后可能变化。表单通过 `applyStoredKey` 更新已保存的主键快照。用户在请求期间修改过主键时，保留当前输入。表单销毁后不再更新控件。
 - `_logActivity(action, entity)` 默认通过 EventBus 发布 `EntityWrittenEvent`,由 `ActivityLogListener` 持久化;可手写覆写。
 
 ---

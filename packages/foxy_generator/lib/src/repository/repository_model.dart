@@ -17,8 +17,7 @@ final class RepositoryGenerationModel {
   /// empty = main-table form.
   final List<RepositoryKeyFieldModel> linkKeyFields;
 
-  /// Field declared via `autoIncrementKey:` (dart name); null = not
-  /// declared.
+  /// Resolved sequence field, or null when inserts must keep their key.
   final String? autoIncrementKey;
 
   /// Scope fields declared via `autoIncrementScope:` (dart names).

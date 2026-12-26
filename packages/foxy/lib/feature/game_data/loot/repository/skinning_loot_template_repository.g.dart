@@ -115,30 +115,7 @@ mixin _SkinningLootTemplateRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = skinningLootTemplate.copyWith(
-        item: await nextMaxPlusOne(
-          _table,
-          '`Item`',
-          where: {'`Entry`': skinningLootTemplate.entry},
-        ),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(SkinningLootTemplateKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in skinning_loot_template',
-          );
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in skinning_loot_template');
     }
   }
 

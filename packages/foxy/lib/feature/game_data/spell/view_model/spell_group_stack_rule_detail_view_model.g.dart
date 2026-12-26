@@ -77,9 +77,7 @@ mixin _SpellGroupStackRuleDetailViewModelMixin on FieldControllerMixin {
         persistedKey.value = storedKey;
         if (storedKey != candidate.groupId) {
           candidate = candidate.copyWith(groupId: storedKey);
-          if (!isDisposed) {
-            groupIdController.init(storedKey);
-          }
+          applyStoredKey(groupIdController, storedKey);
         }
       } else {
         await _repository.updateSpellGroupStackRule(originalKey, candidate);

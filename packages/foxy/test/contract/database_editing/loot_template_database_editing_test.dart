@@ -225,6 +225,65 @@ void main() {
       expect(events.single.actionType, ActivityActionType.create);
     }
 
+    for (final reference in [0, 30]) {
+      test(
+        'A duplicate with Reference=$reference keeps the submitted loot key for correction',
+        () async {
+          final driver = _DuplicateInsertDriver();
+          GetIt.instance.registerSingleton<CreatureLootTemplateRepository>(
+            _CreatureTestRepository(Laconic(driver)),
+          );
+          final vm = CreatureLootTemplateDetailViewModel();
+          addTearDown(vm.dispose);
+          await vm.initSignals();
+          vm.entryController.init(10);
+          vm.itemController.init(20);
+          vm.referenceController.init(reference);
+          vm.groupIdController.init(4);
+
+          await expectLater(
+            vm.persist(),
+            throwsA(isA<DuplicateKeyException>()),
+          );
+          expect(driver.items, [20]);
+          expect(vm.persistedKey.value, isNull);
+          expect(vm.itemController.collect(), 20);
+          expect(events, isEmpty);
+
+          vm.itemController.init(25);
+          await vm.persist();
+          expect(driver.items, [20, 25]);
+          expect(vm.persistedKey.value!.item, 25);
+          expect(vm.entity.value!.item, 25);
+          expect(events.single.entityName, '10:25');
+          vm.commentController.init('edited');
+          await vm.persist();
+          expect(events.last.details!.rows.single.beforeKey, {
+            'Entry': 10,
+            'Item': 25,
+            'Reference': reference,
+            'GroupId': 4,
+          });
+        },
+      );
+    }
+
+    test('A two-column loot key never renumbers a selected item', () async {
+      final driver = _DuplicateInsertDriver();
+      GetIt.instance.registerSingleton<GameObjectLootTemplateRepository>(
+        _GameObjectTestRepository(Laconic(driver)),
+      );
+      final vm = GameObjectLootTemplateDetailViewModel();
+      addTearDown(vm.dispose);
+      await vm.initSignals();
+      vm.entryController.init(10);
+      vm.itemController.init(20);
+      await expectLater(vm.persist(), throwsA(isA<DuplicateKeyException>()));
+      expect(driver.items, [20]);
+      expect(vm.persistedKey.value, isNull);
+      expect(events, isEmpty);
+    });
+
     test('Creature updates use the last saved four-column key', () async {
       GetIt.instance.registerSingleton<CreatureLootTemplateRepository>(
         _CreatureTestRepository(db),
@@ -363,10 +422,8 @@ K _testLootTemplate<R, K, E>({
       missingCandidate: originalEntity,
       update: update,
       destroy: destroy,
-      expectedBindings: [
-        ...toJson(candidate).values,
-        for (final column in keyColumns) original[column],
-      ],
+      expectedValues: toJson(candidate).values,
+      expectedKey: {for (final column in keyColumns) column: original[column]},
       verifyUpdate: (query) => expect(query.sql, contains(table)),
     );
 
@@ -404,6 +461,18 @@ class _DisenchantTestRepository extends DisenchantLootTemplateRepository {
   @override
   final Laconic laconic;
   _DisenchantTestRepository(this.laconic);
+}
+
+class _DuplicateInsertDriver extends RecordingDriver {
+  final items = <Object?>[];
+
+  @override
+  Future<void> statement(String sql, [List<Object?> params = const []]) async {
+    items.add(params[1]);
+    if (items.length == 1) {
+      throw LaconicException('duplicate key', driver: 'mysql', code: '1062');
+    }
+  }
 }
 
 class _GameObjectTestRepository extends GameObjectLootTemplateRepository {

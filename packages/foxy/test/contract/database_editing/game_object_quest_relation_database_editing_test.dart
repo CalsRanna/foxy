@@ -61,7 +61,8 @@ void main() {
           repository.updateGameObjectQuestStarter(key, row),
       destroy: (repository, key) =>
           repository.destroyGameObjectQuestStarter(key),
-      expectedBindings: [11, 21, 10, 20],
+      expectedValues: [11, 21],
+      expectedKey: {'id': 10, 'quest': 20},
     );
 
     testBriefPagination(
@@ -81,7 +82,8 @@ void main() {
       update: (repository, key, row) =>
           repository.updateGameObjectQuestEnder(key, row),
       destroy: (repository, key) => repository.destroyGameObjectQuestEnder(key),
-      expectedBindings: [31, 41, 30, 40],
+      expectedValues: [31, 41],
+      expectedKey: {'id': 30, 'quest': 40},
     );
 
     testBriefPagination(

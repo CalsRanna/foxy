@@ -55,7 +55,7 @@ class CreatureTemplateDetailViewModel
         final storedKey = await _repository.storeCreatureTemplate(candidate);
         if (storedKey != candidate.entry) {
           candidate = candidate.copyWith(entry: storedKey);
-          entryController.init(storedKey);
+          applyStoredKey(entryController, storedKey);
         }
         persistedKey.value = storedKey;
       } else {

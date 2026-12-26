@@ -93,9 +93,7 @@ mixin _SkillLineDetailViewModelMixin on FieldControllerMixin {
         persistedKey.value = storedKey;
         if (storedKey != candidate.id) {
           candidate = candidate.copyWith(id: storedKey);
-          if (!isDisposed) {
-            idController.init(storedKey);
-          }
+          applyStoredKey(idController, storedKey);
         }
       } else {
         await _repository.updateSkillLine(originalKey, candidate);

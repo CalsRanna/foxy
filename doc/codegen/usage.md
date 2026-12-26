@@ -124,7 +124,7 @@ const _module = FoxyListModule(
 一对多子表的复合主键包含父级关联键。通过 `linkKey` 声明后，生成器会按关联键查询子集合。
 
 ```dart
-@FoxyRepository(linkKey: ['entry'], autoIncrementKey: 'item')
+@FoxyRepository(linkKey: ['entry'], retryOnDuplicate: false)
 @FoxyFilter.integer('entry')
 @FoxyFilter.text('name')
 class CreatureLootTemplateRepository
@@ -221,7 +221,9 @@ class CreatureTemplateAddonLinkedDetailViewModel
 
 ### 单整数主键写入结果
 
-`storeXxx` 返回实际写入主键:重复键重试可能使它与候选实体不同。生成的详情表单会同步 `persistedKey`、实体和主键输入框,生成的 `copyXxx` 直接返回 store 的结果。手写覆写保存或复制逻辑时,也应使用此返回值;其他字段的输入不应因主键同步而被重置。
+`storeXxx` 返回实际写入的主键，重复键重试后可能与原值不同。生成的 `copyXxx` 直接返回这个结果。手写保存逻辑也要用它更新 `persistedKey` 和实体。主键变化时调用 `applyStoredKey` 同步表单。
+
+`FoxyDetailFormScope` 调用 `saveWithSnapshot` 记录提交时的字段值。保存成功后，以实际写入的值作为基准。请求期间继续输入的内容仍算未保存，保存失败时沿用原基准。
 
 ## 常见错误与修复
 

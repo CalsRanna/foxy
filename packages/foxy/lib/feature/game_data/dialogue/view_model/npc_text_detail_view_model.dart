@@ -45,9 +45,7 @@ class NpcTextDetailViewModel
       persistedKey.value = result.persistedKey;
       if (result.persistedKey != candidate.id) {
         candidate = candidate.copyWith(id: result.persistedKey);
-        if (!isDisposed) {
-          idController.init(result.persistedKey);
-        }
+        applyStoredKey(idController, result.persistedKey);
       }
       entity.value = candidate;
     } catch (error) {

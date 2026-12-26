@@ -48,11 +48,8 @@ void main() {
           repository.updateCreatureEquipTemplate(key, row),
       destroy: (repository, key) =>
           repository.destroyCreatureEquipTemplate(key),
-      expectedBindings: [
-        ...candidate.toJson().values,
-        oldKey.creatureID,
-        oldKey.id,
-      ],
+      expectedValues: candidate.toJson().values,
+      expectedKey: {'CreatureID': oldKey.creatureID, 'ID': oldKey.id},
     );
 
     testBriefPagination(

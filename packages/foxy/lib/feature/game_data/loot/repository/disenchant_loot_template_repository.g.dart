@@ -131,30 +131,7 @@ mixin _DisenchantLootTemplateRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = disenchantLootTemplate.copyWith(
-        item: await nextMaxPlusOne(
-          _table,
-          '`Item`',
-          where: {'`Entry`': disenchantLootTemplate.entry},
-        ),
-      );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(DisenchantLootTemplateKey.fromEntity(retried)),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in disenchant_loot_template',
-          );
-        }
-        rethrow;
-      }
+      throw DuplicateKeyException('duplicate key in disenchant_loot_template');
     }
   }
 

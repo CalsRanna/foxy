@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'spell_loot_template_repository.g.dart';
 
-@FoxyRepository(linkKey: ['entry'], autoIncrementKey: 'item')
+@FoxyRepository(linkKey: ['entry'], retryOnDuplicate: false)
 class SpellLootTemplateRepository
     with RepositoryMixin, _SpellLootTemplateRepositoryMixin {
   static const primaryKeyColumns = {'Entry', 'Item'};

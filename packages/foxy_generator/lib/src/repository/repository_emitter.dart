@@ -350,18 +350,7 @@ final class RepositoryEmitter {
     // primary-key store returns `Future<int>` (even when that key is the
     // linkKey, whose value is caller-supplied and never rewritten);
     // composite `XxxKey` tables keep `Future<void>`.
-    final retriedKeys = model.autoIncrementKey != null
-        ? [model.autoIncrementKey!]
-        : model.keyFields
-              .where(
-                (field) =>
-                    field.dartType == 'int' &&
-                    !model.linkKeyFields.any(
-                      (p) => p.dartName == field.dartName,
-                    ),
-              )
-              .map((field) => field.dartName)
-              .toList();
+    final retriedKey = model.autoIncrementKey;
     final returnsKey = model.keyType == 'int';
     final returnType = returnsKey ? 'Future<${model.keyType}>' : 'Future<void>';
     buffer.writeln(
@@ -380,13 +369,6 @@ final class RepositoryEmitter {
         )
         ..writeln('    }');
     }
-    // Duplicate-key retry only reallocates the "sequence column": when
-    // autoIncrementKey is declared only it is reallocated; otherwise retry
-    // happens only when exactly one non-link int primary key exists (the
-    // MAX+1 race only affects numeric primary keys); otherwise throw
-    // DuplicateKeyException rather than rewriting multiple keys — pasting an
-    // existing composite-key row with all keys taking a global MAX+1 would
-    // silently write unrelated garbage rows.
     final retryScope = <String>{
       ...model.linkKeyFields.map((p) => p.dartName),
       ...model.autoIncrementScope,
@@ -404,12 +386,11 @@ final class RepositoryEmitter {
       ..writeln('      );')
       ..writeln('    } catch (error) {')
       ..writeln('      if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;');
-    if (retriedKeys.length != 1) {
+    if (retriedKey == null) {
       buffer.writeln(
         "      throw DuplicateKeyException('duplicate key in ${model.table}');",
       );
     } else {
-      final retriedKey = retriedKeys.single;
       final retriedField = model.keyFields.firstWhere(
         (field) => field.dartName == retriedKey,
       );

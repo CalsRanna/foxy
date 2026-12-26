@@ -179,9 +179,7 @@ mixin _CreatureTemplateDetailViewModelMixin on FieldControllerMixin {
         persistedKey.value = storedKey;
         if (storedKey != candidate.entry) {
           candidate = candidate.copyWith(entry: storedKey);
-          if (!isDisposed) {
-            entryController.init(storedKey);
-          }
+          applyStoredKey(entryController, storedKey);
         }
       } else {
         await _repository.updateCreatureTemplate(originalKey, candidate);

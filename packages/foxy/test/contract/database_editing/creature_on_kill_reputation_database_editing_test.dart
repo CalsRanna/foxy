@@ -49,7 +49,8 @@ void main() {
           repository.updateCreatureOnKillReputation(key, row),
       destroy: (repository, key) =>
           repository.destroyCreatureOnKillReputation(key),
-      expectedBindings: [...candidate.toJson().values, oldKey],
+      expectedValues: candidate.toJson().values,
+      expectedKey: {'creature_id': oldKey},
     );
   });
 

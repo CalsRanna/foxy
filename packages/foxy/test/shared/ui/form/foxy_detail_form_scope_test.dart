@@ -308,6 +308,58 @@ void main() {
     expect(facade.activeMenu, RouterMenu.setting);
   });
 
+  for (final shortcut in [true, false]) {
+    testWidgets(
+      'Edits during a ${shortcut ? 'shortcut' : 'button'} save remain dirty until reverted to the submitted value',
+      (tester) async {
+        final vm = _FakeDetailViewModel()..nameController.init('initial');
+        addTearDown(vm.dispose);
+        final pending = Completer<void>();
+        String? submitted;
+        await pumpScaffold(
+          tester,
+          FoxyDetailFormScope(
+            viewModel: vm,
+            loading: vm.loading,
+            submitting: vm.submitting,
+            errorMessage: vm.errorMessage,
+            onSave: () async {
+              vm.submitting.value = true;
+              submitted = vm.nameController.collect();
+              await pending.future;
+              vm.submitting.value = false;
+            },
+            child: FoxyStringInput(
+              controller: vm.nameController,
+              placeholder: 'name',
+            ),
+          ),
+        );
+
+        final input = find.byType(EditableText);
+        await tester.enterText(input, 'A');
+        await tester.pump();
+        if (shortcut) {
+          await pressSave(tester);
+        } else {
+          await tester.tap(find.text('保存'));
+        }
+        await tester.pump();
+        expect(submitted, 'A');
+        await tester.enterText(input, 'B');
+        pending.complete();
+        await tester.pumpAndSettle();
+        expect(vm.nameController.collect(), 'B');
+        expect(vm.hasUnsavedChanges, isTrue);
+        expect(vm.dirtyListenable.value, isTrue);
+        await tester.enterText(input, 'A');
+        await tester.pump();
+        expect(vm.hasUnsavedChanges, isFalse);
+        expect(vm.dirtyListenable.value, isFalse);
+      },
+    );
+  }
+
   testWidgets('Failed save shows the mapped error and keeps the form dirty', (
     tester,
   ) async {

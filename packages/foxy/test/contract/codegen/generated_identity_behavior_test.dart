@@ -42,9 +42,11 @@ void main() {
         final driver = _CollisionDriver(collide: collide);
         final vm = await form(driver);
         final expectedKey = collide ? 101 : 100;
-        await vm.persist();
+        vm.markClean();
+        await vm.saveWithSnapshot(vm.persist);
 
         expect(driver.writtenId, expectedKey);
+        expect(vm.hasUnsavedChanges, isFalse);
         expect(vm.persistedKey.value, expectedKey);
         expect(vm.entity.value!.id, expectedKey);
         expect(vm.idController.collect(), expectedKey);
@@ -67,7 +69,7 @@ void main() {
     final gate = Completer<void>();
     final driver = _CollisionDriver(collide: true, retryGate: gate);
     final vm = await form(driver);
-    final pending = vm.persist();
+    final pending = vm.saveWithSnapshot(vm.persist);
     await driver.retryStarted.future;
     vm.dispose();
     gate.complete();
@@ -80,14 +82,37 @@ void main() {
     final gate = Completer<void>();
     final driver = _CollisionDriver(collide: true, retryGate: gate);
     final vm = await form(driver);
-    final pending = vm.persist();
+    final pending = vm.saveWithSnapshot(vm.persist);
     await driver.retryStarted.future;
     vm.nameController.init('editing while saving');
     gate.complete();
     await pending;
     expect(vm.idController.collect(), 101);
     expect(vm.nameController.collect(), 'editing while saving');
+    expect(vm.hasUnsavedChanges, isTrue);
+    vm.nameController.init(vm.entity.value!.name);
+    expect(vm.hasUnsavedChanges, isFalse);
   });
+
+  test(
+    'A draft key typed during retry stays distinct from the stored key',
+    () async {
+      final gate = Completer<void>();
+      final driver = _CollisionDriver(collide: true, retryGate: gate);
+      final vm = await form(driver);
+      final pending = vm.saveWithSnapshot(vm.persist);
+      await driver.retryStarted.future;
+      vm.idController.init(102);
+      gate.complete();
+      await pending;
+      expect(vm.persistedKey.value, 101);
+      expect(vm.idController.collect(), 102);
+      expect(vm.hasUnsavedChanges, isTrue);
+      await vm.saveWithSnapshot(vm.persist);
+      expect(driver.updatedKeys, [(101, 102)]);
+      expect(vm.hasUnsavedChanges, isFalse);
+    },
+  );
 }
 
 class _CollisionDriver implements DatabaseDriver {

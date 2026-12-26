@@ -54,7 +54,8 @@ void main() {
       update: (repository, key, row) =>
           repository.updateCreatureQuestStarter(key, row),
       destroy: (repository, key) => repository.destroyCreatureQuestStarter(key),
-      expectedBindings: [11, 21, 10, 20],
+      expectedValues: [11, 21],
+      expectedKey: {'id': 10, 'quest': 20},
     );
 
     testBriefPagination(
@@ -74,7 +75,8 @@ void main() {
       update: (repository, key, row) =>
           repository.updateCreatureQuestEnder(key, row),
       destroy: (repository, key) => repository.destroyCreatureQuestEnder(key),
-      expectedBindings: [31, 41, 30, 40],
+      expectedValues: [31, 41],
+      expectedKey: {'id': 30, 'quest': 40},
     );
   });
 

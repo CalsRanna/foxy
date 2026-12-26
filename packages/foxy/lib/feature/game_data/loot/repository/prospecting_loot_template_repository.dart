@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'prospecting_loot_template_repository.g.dart';
 
-@FoxyRepository(linkKey: ['entry'], autoIncrementKey: 'item')
+@FoxyRepository(linkKey: ['entry'], retryOnDuplicate: false)
 @FoxyFilter.integer('entry')
 @FoxyFilter.text('name')
 class ProspectingLootTemplateRepository

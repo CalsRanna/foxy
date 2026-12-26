@@ -137,6 +137,7 @@ mixin FieldControllerMixin {
   final _fieldControllers = <FieldController>[];
   final _dirty = ValueNotifier<bool>(false);
   Map<FieldController, Object?>? _cleanSnapshots;
+  Map<FieldController, Object?>? _submittedSnapshots;
 
   /// Disposed flag: when a slow initSignals query (cold connection/remote
   /// DB) returns after the page is destroyed, writing to a disposed
@@ -161,6 +162,17 @@ mixin FieldControllerMixin {
   /// Whether already disposed (true after disposeControllers).
   bool get isDisposed => _disposed;
 
+  /// Keep a reassigned key in the submitted snapshot without replacing a
+  /// newer draft typed while the insert was pending.
+  void applyStoredKey(IntFieldController controller, int key) {
+    if (_disposed) return;
+    final submitted = _submittedSnapshots;
+    if (submitted == null || controller.snapshot() == submitted[controller]) {
+      controller.init(key);
+    }
+    submitted?[controller] = controller.format(key);
+  }
+
   void disposeControllers() {
     _disposed = true;
     _cleanSnapshots = null;
@@ -173,9 +185,7 @@ mixin FieldControllerMixin {
 
   /// Records the current controller values as the clean baseline.
   void markClean() {
-    _cleanSnapshots = Map.fromEntries(
-      _fieldControllers.map((c) => MapEntry(c, c.snapshot())),
-    );
+    _cleanSnapshots = _snapshot();
     _syncDirtyState();
   }
 
@@ -185,12 +195,27 @@ mixin FieldControllerMixin {
     return controller;
   }
 
+  /// Advance the baseline only to the values submitted by a successful save.
+  Future<void> saveWithSnapshot(Future<void> Function() save) async {
+    final submitted = _snapshot();
+    _submittedSnapshots = submitted;
+    try {
+      await save();
+      if (_disposed) return;
+      _cleanSnapshots = submitted;
+      _syncDirtyState();
+    } finally {
+      _submittedSnapshots = null;
+    }
+  }
+
   /// Updates the clean baseline for [controller] after an out-of-band save
   /// (such as a DBC locale editor dialog) syncs its value from persistence.
   void syncCleanSnapshot(FieldController controller) {
     final snapshots = _cleanSnapshots;
     if (snapshots == null || !snapshots.containsKey(controller)) return;
     snapshots[controller] = controller.snapshot();
+    _submittedSnapshots?[controller] = snapshots[controller];
     _syncDirtyState();
   }
 
@@ -203,6 +228,11 @@ mixin FieldControllerMixin {
     if (_disposed) return;
     _syncDirtyState();
   }
+
+  Map<FieldController, Object?> _snapshot() => {
+    for (final controller in _fieldControllers)
+      controller: controller.snapshot(),
+  };
 
   void _syncDirtyState() {
     if (_disposed) return;

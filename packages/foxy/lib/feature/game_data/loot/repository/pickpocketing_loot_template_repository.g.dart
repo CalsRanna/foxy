@@ -119,32 +119,9 @@ mixin _PickpocketingLootTemplateRepositoryMixin on RepositoryMixin {
       );
     } catch (error) {
       if (!MysqlErrorUtil.isDuplicateEntry(error)) rethrow;
-      final retried = pickpocketingLootTemplate.copyWith(
-        item: await nextMaxPlusOne(
-          _table,
-          '`Item`',
-          where: {'`Entry`': pickpocketingLootTemplate.entry},
-        ),
+      throw DuplicateKeyException(
+        'duplicate key in pickpocketing_loot_template',
       );
-      try {
-        await trackActivityWrite(
-          _table,
-          afterKey: activityKey(
-            PickpocketingLootTemplateKey.fromEntity(retried),
-          ),
-          write: () => laconic.table(_table).insert([
-            prepareWriteJson(retried.toJson()),
-          ]),
-        );
-        return;
-      } catch (retryError) {
-        if (MysqlErrorUtil.isDuplicateEntry(retryError)) {
-          throw DuplicateKeyException(
-            'duplicate key in pickpocketing_loot_template',
-          );
-        }
-        rethrow;
-      }
     }
   }
 

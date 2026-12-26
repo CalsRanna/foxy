@@ -5,7 +5,7 @@ import 'package:laconic/laconic.dart';
 
 part 'milling_loot_template_repository.g.dart';
 
-@FoxyRepository(linkKey: ['entry'])
+@FoxyRepository(linkKey: ['entry'], retryOnDuplicate: false)
 @FoxyFilter.integer('entry')
 @FoxyFilter.text('name')
 class MillingLootTemplateRepository
