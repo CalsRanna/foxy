@@ -128,6 +128,49 @@ void main() {
     },
   );
 
+  test('A failed table leaves the previous two-table patch intact', () async {
+    final patch = File(p.join(outDir.path, 'patch.mpq'));
+    final original = await MpqExportWorker.buildPatch(
+      definitions: [duration, icon],
+      loadRows: (table) async =>
+          table == duration.tableName ? durationRows() : iconRows(),
+      mpqFilePath: patch.path,
+      isCancelled: () => false,
+    );
+    expect(original.completed, 2);
+    final bytes = await patch.readAsBytes();
+
+    final result = await MpqExportWorker.buildPatch(
+      definitions: [duration, icon],
+      loadRows: (table) async {
+        if (table == icon.tableName) throw StateError('read failed');
+        return durationRows().take(1).toList();
+      },
+      mpqFilePath: patch.path,
+      isCancelled: () => false,
+    );
+    expect(result.errors.single['fileName'], icon.fileName);
+    expectArchiveDbc(patch.path, duration.fileName, 2);
+    expect(await patch.readAsBytes(), bytes);
+  });
+
+  test('A partial export never creates a first patch', () async {
+    final patch = File(p.join(outDir.path, 'patch.mpq'));
+    final result = await MpqExportWorker.buildPatch(
+      definitions: [icon, duration],
+      loadRows: (table) async {
+        if (table == icon.tableName) throw StateError('read failed');
+        return durationRows();
+      },
+      mpqFilePath: patch.path,
+      isCancelled: () => false,
+    );
+
+    expect(result.errors.single['fileName'], icon.fileName);
+    expect(result.completed, 1);
+    expect(outDir.listSync(), isEmpty);
+  });
+
   test('MpqExportWorker.buildPatch skips archive creation when all tables are empty', () async {
     final mpqPath = p.join(outDir.path, 'patch-zhCN-5.mpq');
     final summary = await MpqExportWorker.buildPatch(

@@ -30,9 +30,8 @@ final class CombinedExportInput {
 /// read. The temp directory is deleted once every export path finishes.
 ///
 /// Cancellation is honored in every phase: the worker phases cancel through
-/// [DbcSyncUtil.cancel], the copy phase through a local flag; a cancelled run
-/// still copies what was already written (same as the standalone DBC export)
-/// but skips the MPQ pack.
+/// [DbcSyncUtil.cancel], the copy phase through a local flag. Cancellation
+/// preserves committed files and skips further copies and packing.
 class CombinedExportUseCase {
   late final DbcExportRepository _repository;
   late final DbcSyncUtil _dbcSyncUtil;
@@ -101,52 +100,39 @@ class CombinedExportUseCase {
           dbcResult ??
           (throw StateError('DBC export task ended without a result'));
 
-      input.onProgress?.call(
-        DbcSyncStatus(
-          operation: DbcSyncOperation.export,
-          stage: DbcSyncStage.committing,
-          message: '正在拷贝到 DBC 目录',
-        ),
-      );
-      final copyErrors = await DbcFileWriter.copyDbcFiles(
+      final dbc = await DbcExportShared.commitDbcFiles(
+        workerResult: workerResult,
         sourceDirectory: tempDir.path,
         targetDirectory: dbcOutputDirectory,
         isCancelled: () => _cancelRequested,
+        onProgress: input.onProgress,
       );
-
-      DbcSyncResult? packResult;
-      if (!_cancelRequested && !workerResult.cancelled) {
-        await for (final progress in _dbcSyncUtil.exportMpqFromDirectory(
-          directory: tempDir.path,
-          mpqFilePath: mpqFilePath,
-        )) {
-          input.onProgress?.call(progress);
-          if (progress case DbcSyncResult()) {
-            packResult = progress;
-          }
-        }
+      // Keep successful DBC copies, but never publish a patch after a
+      // table export or a copy failed.
+      if (!dbc.success || _cancelRequested || dbc.completed == 0) {
+        return dbc;
       }
 
+      DbcSyncResult? packResult;
+      await for (final progress in _dbcSyncUtil.exportMpqFromDirectory(
+        directory: tempDir.path,
+        mpqFilePath: mpqFilePath,
+      )) {
+        input.onProgress?.call(progress);
+        if (progress case DbcSyncResult()) {
+          packResult = progress;
+        }
+      }
+      if (packResult == null) {
+        throw StateError('MPQ export task ended without a result');
+      }
       return DbcSyncResult(
         operation: DbcSyncOperation.export,
-        completed: packResult?.completed ?? workerResult.completed,
-        skipped: packResult?.skipped ?? workerResult.skipped,
-        errors: [
-          ...workerResult.errors,
-          ...copyErrors.map(
-            (error) => DbcSyncError(
-              fileName: error.fileName,
-              stage: DbcSyncStage.committing,
-              message: error.message,
-            ),
-          ),
-          ...?packResult?.errors,
-        ],
-        warnings: [...workerResult.warnings, ...?packResult?.warnings],
-        cancelled:
-            _cancelRequested ||
-            workerResult.cancelled ||
-            (packResult?.cancelled ?? false),
+        completed: dbc.completed,
+        skipped: dbc.skipped,
+        errors: [...dbc.errors, ...packResult.errors],
+        warnings: [...dbc.warnings, ...packResult.warnings],
+        cancelled: _cancelRequested || packResult.cancelled,
       );
     } finally {
       _cancelRequested = false;

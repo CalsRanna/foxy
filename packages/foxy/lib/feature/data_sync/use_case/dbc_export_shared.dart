@@ -1,12 +1,60 @@
 import 'package:foxy/feature/data_sync/model/dbc_export_table.dart';
+import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/repository/dbc_export_repository.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_game/asset.dart';
 
 /// Shared helpers for the standalone and combined DBC export use cases.
 abstract final class DbcExportShared {
   /// Tables counted per batch in [loadDbcExportTables]. Each table costs one
   /// COUNT round-trip.
   static const int countBatchSize = 8;
+
+  /// Worker counts refer to temporary files. Report only committed files.
+  static Future<DbcSyncResult> commitDbcFiles({
+    required DbcSyncResult workerResult,
+    required String sourceDirectory,
+    required String targetDirectory,
+    required bool Function() isCancelled,
+    required void Function(DbcSyncProgress)? onProgress,
+  }) async {
+    var completed = 0;
+    final errors = [...workerResult.errors];
+    if (!workerResult.cancelled &&
+        !isCancelled() &&
+        workerResult.completed > 0) {
+      onProgress?.call(
+        const DbcSyncStatus(
+          operation: DbcSyncOperation.export,
+          stage: DbcSyncStage.committing,
+          message: '正在拷贝到 DBC 目录',
+        ),
+      );
+      final copy = await DbcFileWriter.copyDbcFiles(
+        sourceDirectory: sourceDirectory,
+        targetDirectory: targetDirectory,
+        isCancelled: isCancelled,
+      );
+      completed = copy.copied;
+      for (final error in copy.errors) {
+        errors.add(
+          DbcSyncError(
+            fileName: error.fileName,
+            stage: DbcSyncStage.committing,
+            message: error.message,
+          ),
+        );
+      }
+    }
+    return DbcSyncResult(
+      operation: DbcSyncOperation.export,
+      completed: completed,
+      skipped: workerResult.skipped,
+      errors: errors,
+      warnings: workerResult.warnings,
+      cancelled: workerResult.cancelled || isCancelled(),
+    );
+  }
 
   /// Loads the row-count view of every DBC table for the export-selection
   /// dialog. Shared by the standalone, combined and MPQ export use cases.

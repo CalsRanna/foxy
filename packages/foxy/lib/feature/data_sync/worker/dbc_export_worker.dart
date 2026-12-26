@@ -62,9 +62,10 @@ Future<void> runDbcExportWorker(DbcExportWorkerArgs args) async {
       ),
     );
 
+    final reader = DbcExportWorker(laconic);
     final summary = await DbcExportWorker.writeFiles(
       definitions: definitions,
-      loadRows: (table) => DbcExportWorker.loadRows(laconic!, table),
+      loadRows: reader.loadRows,
       outputDirectory: outputDirectory,
       isCancelled: () => cancelled,
       onProgress: (fileName, completedFiles, totalFiles, processed, total) {
@@ -79,18 +80,8 @@ Future<void> runDbcExportWorker(DbcExportWorkerArgs args) async {
       },
     );
 
-    // Warn about tables whose row-order data is missing (never re-imported
-    // after the row-order migration), so the UI can prompt a re-import.
-    final missingRowOrder = <String>[];
-    for (final definition in definitions) {
-      final hasMissing = await DbcExportWorker.hasMissingRowOrder(
-        laconic,
-        definition.tableName,
-      );
-      if (hasMissing) missingRowOrder.add(definition.fileName);
-    }
-    if (missingRowOrder.isNotEmpty) {
-      sendPort.send(('warning', missingRowOrder));
+    if (reader.missingRowOrder.isNotEmpty) {
+      sendPort.send(('warning', reader.missingRowOrder));
     }
 
     DbcExportWorker._sendResult(
@@ -150,50 +141,31 @@ final class DbcExportSummary {
   });
 }
 
-/// DbcExportWorker helper functions.
-abstract final class DbcExportWorker {
-  /// Whether the rows of [tableName] still carry a NULL row-order column
-  /// (i.e. never re-imported after the row-order migration). Shared by the
-  /// export workers so the UI can warn before order-sensitive DBCs export
-  /// scrambled.
-  static Future<bool> hasMissingRowOrder(
-    Laconic laconic,
-    String tableName,
-  ) async {
-    final hasColumn = await DbcExportWorker.tableHasRowOrderColumn(
-      laconic,
-      tableName,
-    );
-    if (!hasColumn) return true;
-    final rows = await laconic.select(
-      'select count(*) as c from foxy.$tableName '
-      'where `${DbcRowOrder.column}` is null',
-    );
-    final count = rows.isNotEmpty
-        ? (rows.first.toMap()['c'] as num?)?.toInt() ?? 0
-        : 0;
-    return count > 0;
-  }
+/// One reader per export, shared by both DBC and MPQ pipelines.
+final class DbcExportWorker {
+  final Laconic _laconic;
+  final missingRowOrder = <String>[];
 
-  /// Loads one DBC table for export, preserving the original file row order
-  /// when the table stores it. Shared by the plain DBC-export worker and the
-  /// MPQ-patch worker. The hidden row-order column is stripped from the
-  /// returned rows so consumers only ever see schema fields.
-  static Future<List<Map<String, dynamic>>> loadRows(
-    Laconic laconic,
-    String tableName,
-  ) async {
-    final hasRowOrder = await DbcExportWorker.tableHasRowOrderColumn(
-      laconic,
-      tableName,
+  DbcExportWorker(this._laconic);
+
+  /// Inspect the hidden column before removing it. Legacy tables also
+  /// need a warning when empty, since they lack the column altogether.
+  Future<List<Map<String, dynamic>>> loadRows(String tableName) async {
+    final hasRowOrder = await tableHasRowOrderColumn(_laconic, tableName);
+    final rows = await _laconic.select(
+      selectSql(tableName, hasRowOrder: hasRowOrder),
     );
-    final rows = await laconic.select(
-      DbcExportWorker.selectSql(tableName, hasRowOrder: hasRowOrder),
-    );
-    return [
-      for (final row in rows)
-        Map<String, dynamic>.from(row.toMap())..remove(DbcRowOrder.column),
-    ];
+    var missing = !hasRowOrder;
+    final result = <Map<String, dynamic>>[];
+    for (final row in rows) {
+      final fields = Map<String, dynamic>.from(row.toMap());
+      if (fields.remove(DbcRowOrder.column) == null) missing = true;
+      result.add(fields);
+    }
+    if (missing) {
+      missingRowOrder.add(DbcDefinitions.byTable[tableName]!.fileName);
+    }
+    return result;
   }
 
   /// SELECT used to load one DBC table for export, in the original DBC file

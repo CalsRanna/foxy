@@ -207,7 +207,8 @@ class DbcFileWriter {
   /// DBC export and the combined DBC+MPQ export both land files in the
   /// target this way). Copying continues across individual failures, which
   /// are returned as committing-stage [DbcFileCopyFailure]s.
-  static Future<List<DbcFileCopyFailure>> copyDbcFiles({
+  /// The count includes only files actually installed at the destination.
+  static Future<({int copied, List<DbcFileCopyFailure> errors})> copyDbcFiles({
     required String sourceDirectory,
     required String targetDirectory,
     bool Function()? isCancelled,
@@ -220,6 +221,7 @@ class DbcFileWriter {
           entity,
     ]..sort((left, right) => left.path.compareTo(right.path));
 
+    var copied = 0;
     final errors = <DbcFileCopyFailure>[];
     for (final file in files) {
       if (isCancelled?.call() ?? false) break;
@@ -229,11 +231,13 @@ class DbcFileWriter {
       final backupFile = File('$targetPath.foxy.$suffix.bak');
       try {
         await file.copy(temporaryFile.path);
+        if (isCancelled?.call() ?? false) break;
         await _replaceFile(
           temporaryFile: temporaryFile,
           targetFile: File(targetPath),
           backupFile: backupFile,
         );
+        copied++;
       } catch (error) {
         errors.add(
           DbcFileCopyFailure(
@@ -245,7 +249,7 @@ class DbcFileWriter {
         if (await temporaryFile.exists()) await temporaryFile.delete();
       }
     }
-    return errors;
+    return (copied: copied, errors: errors);
   }
 
   /// Probes whether files can be created in [path] (e.g. macOS sandbox or

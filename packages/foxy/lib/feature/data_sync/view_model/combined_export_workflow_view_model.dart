@@ -1,24 +1,19 @@
-import 'package:foxy/feature/data_sync/model/dbc_export_item.dart';
 import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/model/dbc_sync_summary.dart';
 import 'package:foxy/feature/data_sync/use_case/combined_export_use_case.dart';
+import 'package:foxy/feature/data_sync/view_model/dbc_export_selection_mixin.dart';
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 import 'package:path/path.dart' as p;
 import 'package:signals/signals.dart';
 
-class CombinedExportWorkflowViewModel {
+class CombinedExportWorkflowViewModel with DbcExportSelectionMixin {
   final CombinedExportUseCase _useCase;
   final ConfigUtil _configUtil;
 
-  final status = signal(WorkflowStatus.idle);
   final loadingTables = signal(false);
-  final progress = signal<double?>(null);
-  final progressLabel = signal('');
-  final progressDetail = signal('');
   final errorMessage = signal<String?>(null);
-  final items = signal<List<DbcExportItem>>([]);
   final dbcOutputDirectory = signal<String?>(null);
   final mpqOutputDirectory = signal<String?>(null);
   final fileName = signal(MpqExportWorkflowViewModel.defaultPatchFileName);
@@ -32,21 +27,7 @@ class CombinedExportWorkflowViewModel {
   }) : _useCase = useCase ?? GetIt.instance.get<CombinedExportUseCase>(),
        _configUtil = configUtil ?? GetIt.instance.get<ConfigUtil>();
 
-  bool get allSelectableSelected {
-    final selectable = selectableItems;
-    return selectable.isNotEmpty && selectable.every((item) => item.selected);
-  }
-
-  int get countFailureCount =>
-      items.value.where((item) => item.countFailed).length;
-
   bool get isRunning => _isActive || _useCase.isRunning;
-
-  List<DbcExportItem> get selectableItems =>
-      items.value.where((item) => item.canSelect).toList();
-
-  List<DbcExportItem> get selectedExportableItems =>
-      items.value.where((item) => item.selected && item.canSelect).toList();
 
   bool get _isActive =>
       status.value == WorkflowStatus.preparing ||
@@ -67,11 +48,17 @@ class CombinedExportWorkflowViewModel {
     if (_isActive) return;
     final token = ++_attemptToken;
     loadingTables.value = true;
+    items.value = const [];
+    dbcOutputDirectory.value = null;
+    mpqOutputDirectory.value = null;
+    fileName.value = MpqExportWorkflowViewModel.defaultPatchFileName;
     status.value = WorkflowStatus.preparing;
     errorMessage.value = null;
     result.value = null;
     try {
       final config = await _configUtil.load();
+      if (token != _attemptToken) return;
+      final tables = await _useCase.loadTables();
       if (token != _attemptToken) return;
       final configuredDbcPath = config['dbc_dir']?.toString().trim();
       dbcOutputDirectory.value =
@@ -90,20 +77,7 @@ class CombinedExportWorkflowViewModel {
       fileName.value = configuredFileName == null || configuredFileName.isEmpty
           ? MpqExportWorkflowViewModel.defaultPatchFileName
           : configuredFileName;
-      final tables = await _useCase.loadTables();
-      if (token != _attemptToken) return;
-      items.value = [
-        for (final table in tables)
-          DbcExportItem(
-            definition: table.definition,
-            recordCount: table.recordCount,
-            countError: switch (table.countError) {
-              final error? => FoxyExceptions.message(error),
-              null => null,
-            },
-            selected: table.countError == null,
-          ),
-      ];
+      setTables(tables);
       status.value = WorkflowStatus.idle;
     } catch (error) {
       if (token != _attemptToken) return;
@@ -133,13 +107,6 @@ class CombinedExportWorkflowViewModel {
     await start();
   }
 
-  void setAllSelectableSelected(bool selected) {
-    items.value = [
-      for (final item in items.value)
-        item.copyWith(selected: item.canSelect && selected),
-    ];
-  }
-
   void setDbcOutputDirectory(String value) {
     final trimmed = value.trim();
     dbcOutputDirectory.value = trimmed.isEmpty ? null : trimmed;
@@ -150,14 +117,6 @@ class CombinedExportWorkflowViewModel {
     fileName.value = trimmed.isEmpty
         ? MpqExportWorkflowViewModel.defaultPatchFileName
         : trimmed;
-  }
-
-  void setItemSelected(String tableName, bool selected) {
-    final nextItems = [...items.value];
-    final index = nextItems.indexWhere((item) => item.tableName == tableName);
-    if (index == -1 || !nextItems[index].canSelect) return;
-    nextItems[index] = nextItems[index].copyWith(selected: selected);
-    items.value = nextItems;
   }
 
   void setMpqOutputDirectory(String value) {
@@ -209,7 +168,9 @@ class CombinedExportWorkflowViewModel {
           definitions: selected.map((item) => item.definition).toList(),
           dbcOutputDirectory: dbcDirectory,
           mpqFilePath: p.join(mpqDirectory, name),
-          onProgress: (event) => _applyProgress(token, event),
+          onProgress: (event) {
+            if (token == _attemptToken) applyProgress(event);
+          },
         ),
       );
       if (token != _attemptToken) return;
@@ -224,9 +185,9 @@ class CombinedExportWorkflowViewModel {
         if (token != _attemptToken) return;
         status.value = WorkflowStatus.succeeded;
       } else {
-        errorMessage.value = DbcSyncSummary.dbcSyncFailureSummary(
+        errorMessage.value = DbcSyncSummary.mpqExportFailureSummary(
           nextResult,
-          '导出',
+          combined: true,
         );
         status.value = WorkflowStatus.failed;
       }
@@ -238,27 +199,6 @@ class CombinedExportWorkflowViewModel {
       errorMessage.value = '导出出错：${FoxyExceptions.message(error)}';
       status.value = WorkflowStatus.failed;
       rethrow;
-    }
-  }
-
-  void _applyProgress(int token, DbcSyncProgress event) {
-    if (token != _attemptToken) return;
-    status.value = WorkflowStatus.running;
-    switch (event) {
-      case DbcSyncStatus(:final message):
-        progressLabel.value = message;
-      case DbcSyncCount(
-        :final fileName,
-        :final completedFiles,
-        :final totalFiles,
-        :final processedRows,
-      ):
-        progress.value = totalFiles > 0 ? completedFiles / totalFiles : null;
-        progressLabel.value = fileName;
-        final rowText = processedRows > 0 ? '，$processedRows 行' : '';
-        progressDetail.value = '已处理 $completedFiles / $totalFiles 个文件$rowText';
-      case DbcSyncResult():
-        break;
     }
   }
 

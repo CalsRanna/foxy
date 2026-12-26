@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/feature/data_sync/model/dbc_export_item.dart';
 import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/page/dbc_table_select_list.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_export_workflow_view_model.dart';
@@ -27,6 +26,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
   /// didUpdateWidget→recompute chain that would break the subscription.
   final _loaded = signal(false);
   final _query = signal('');
+  late final _selection = computed(() => _vm.selectionFor(_query.value));
 
   @override
   ReadonlySignal<String?> get dialogError => _vm.errorMessage;
@@ -102,6 +102,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
         }
 
         if (workflowStatus == WorkflowStatus.cancelled) {
+          final copied = _vm.result.value?.completed ?? 0;
           return FoxyDialog(
             title: '导出已取消',
             actions: [
@@ -114,7 +115,17 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                 child: const Text('确定'),
               ),
             ],
-            child: SelectionArea(child: FoxyDialog.body('DBC 导出已取消。')),
+            child: SelectionArea(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: FoxyTheme.spacingSm,
+                children: [
+                  FoxyDialog.body('DBC 导出已取消。'),
+                  if (copied > 0) FoxyDialog.body('已拷贝 $copied 个 DBC 文件。'),
+                ],
+              ),
+            ),
           );
         }
 
@@ -144,27 +155,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           );
         }
 
-        final items = _filterItems(allItems);
-        final hasQuery = _query.value.isNotEmpty;
-        final selectedCount = allItems
-            .where((item) => item.selected && item.canSelect)
-            .length;
-        final selectableCount = allItems.where((item) => item.canSelect).length;
-        final visibleSelectable = items
-            .where((item) => item.canSelect)
-            .toList();
-        final visibleSelectedCount = visibleSelectable
-            .where((item) => item.selected)
-            .length;
-        final allVisibleSelected =
-            visibleSelectable.isNotEmpty &&
-            visibleSelectedCount == visibleSelectable.length;
-        final selectAllLabel = hasQuery
-            ? (allVisibleSelected ? '取消匹配项' : '全选匹配项')
-            : (allVisibleSelected ? '取消全选' : '全选');
-        final selectionSummary = hasQuery
-            ? '已选 $selectedCount / $selectableCount 张表 · 匹配 ${items.length} 张（已选 $visibleSelectedCount）'
-            : '已选 $selectedCount / $selectableCount 张表';
+        final selection = _selection.value;
         final hasOutputDirectory = _vm.outputDirectory.value != null;
 
         return FoxyDialog(
@@ -172,17 +163,16 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           scrollable: false,
           actions: [
             ShadButton.outline(
-              enabled: visibleSelectable.isNotEmpty,
-              onPressed: () => _toggleVisibleSelection(
-                visibleSelectable,
-                !allVisibleSelected,
-                filtered: hasQuery,
+              enabled: selection.canToggle,
+              onPressed: () => _vm.setAllSelectableSelected(
+                !selection.allVisibleSelected,
+                query: _query.value,
               ),
-              child: Text(selectAllLabel),
+              child: Text(selection.toggleLabel),
             ),
             Expanded(
               child: Text(
-                selectionSummary,
+                selection.summary,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -197,7 +187,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
               child: const Text('取消'),
             ),
             ShadButton(
-              enabled: selectedCount > 0 && hasOutputDirectory,
+              enabled: selection.selectedCount > 0 && hasOutputDirectory,
               onPressed: () async {
                 try {
                   await _vm.start();
@@ -234,7 +224,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                     ),
                     Flexible(
                       child: DbcTableSelectList(
-                        items: items,
+                        items: selection.visible,
                         totalCount: allItems.length,
                         emptyText: _query.value.isEmpty ? '没有可导出的表' : '没有匹配的表',
                         onToggle: (item) =>
@@ -284,38 +274,8 @@ class _DbcExportDialogState extends State<DbcExportDialog>
     _query.value = _searchController.text.trim().toLowerCase();
   }
 
-  List<DbcExportItem> _filterItems(List<DbcExportItem> items) {
-    final query = _query.value;
-    if (query.isEmpty) return items;
-    return items
-        .where(
-          (item) =>
-              item.dbcFileName.toLowerCase().contains(query) ||
-              item.tableName.toLowerCase().contains(query),
-        )
-        .toList();
-  }
-
   void _reset() {
     _searchController.clear();
     _query.value = '';
-  }
-
-  void _toggleVisibleSelection(
-    List<DbcExportItem> visibleSelectable,
-    bool selected, {
-    required bool filtered,
-  }) {
-    if (!filtered) {
-      _vm.setAllSelectableSelected(selected);
-      return;
-    }
-    batch(() {
-      for (final item in visibleSelectable) {
-        if (item.selected != selected) {
-          _vm.setItemSelected(item.tableName, selected);
-        }
-      }
-    });
   }
 }

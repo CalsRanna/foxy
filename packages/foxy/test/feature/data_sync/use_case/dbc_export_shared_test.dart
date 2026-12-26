@@ -7,20 +7,18 @@ import 'package:foxy_core/foxy_core.dart';
 
 void main() {
   test(
-    'Table counts run concurrently in batches within the configured limit',
+    'Counts tables in bounded batches and returns them in file name order',
     () async {
       final repository = _CountingRepository();
 
       final tables = await DbcExportShared.loadDbcExportTables(repository);
 
-      expect(tables, hasLength(DbcDefinitions.all.length));
+      final expectedNames = DbcDefinitions.all.map((d) => d.fileName).toList()
+        ..sort();
+      expect(tables.map((table) => table.definition.fileName), expectedNames);
       expect(repository.calls, DbcDefinitions.all.length);
-      expect(
-        repository.maxActive,
-        DbcExportShared.countBatchSize,
-        reason: '每批内并发，而批与批之间串行',
-      );
-      expect(repository.maxActive, greaterThan(1), reason: '不再是逐表串行');
+      expect(repository.maxActive, DbcExportShared.countBatchSize);
+      expect(repository.maxActive, greaterThan(1));
     },
   );
 
@@ -43,17 +41,6 @@ void main() {
       );
     },
   );
-
-  test('Tables are returned in file name order', () async {
-    final tables = await DbcExportShared.loadDbcExportTables(
-      _CountingRepository(),
-    );
-
-    final fileNames = tables
-        .map((table) => table.definition.fileName)
-        .toList(growable: false);
-    expect(fileNames, orderedEquals(fileNames.toList()..sort()));
-  });
 
   test('The MPQ use case uses the shared export entry point', () async {
     final repository = _CountingRepository();

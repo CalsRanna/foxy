@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/feature/data_sync/model/dbc_export_item.dart';
 import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/page/dbc_table_select_list.dart';
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
@@ -32,6 +31,7 @@ class _MpqExportDialogState extends State<MpqExportDialog>
   final _fileName = signal('');
   final _loaded = signal(false);
   final _query = signal('');
+  late final _selection = computed(() => _vm.selectionFor(_query.value));
 
   @override
   ReadonlySignal<String?> get dialogError => _vm.errorMessage;
@@ -80,11 +80,14 @@ class _MpqExportDialogState extends State<MpqExportDialog>
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: FoxyTheme.spacingLg,
                 children: [
-                  FoxyDialog.body(
-                    '已生成 MPQ 补丁 $name'
-                    '${(result?.completed ?? 0) > 0 ? '，打包 ${result!.completed} 张 DBC 表' : ''}'
-                    '${(result?.skipped ?? 0) > 0 ? '，跳过 ${result!.skipped} 个空表' : ''}。',
-                  ),
+                  if ((result?.completed ?? 0) == 0)
+                    FoxyDialog.body('所选表均为空，未生成 MPQ 补丁。')
+                  else
+                    FoxyDialog.body(
+                      '已生成 MPQ 补丁 $name'
+                      '，打包 ${result!.completed} 张 DBC 表'
+                      '${result.skipped > 0 ? '，跳过 ${result.skipped} 个空表' : ''}。',
+                    ),
                   if (warnings.isNotEmpty)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,27 +153,7 @@ class _MpqExportDialogState extends State<MpqExportDialog>
           );
         }
 
-        final items = _filterItems(allItems);
-        final hasQuery = _query.value.isNotEmpty;
-        final selectedCount = allItems
-            .where((item) => item.selected && item.canSelect)
-            .length;
-        final selectableCount = allItems.where((item) => item.canSelect).length;
-        final visibleSelectable = items
-            .where((item) => item.canSelect)
-            .toList();
-        final visibleSelectedCount = visibleSelectable
-            .where((item) => item.selected)
-            .length;
-        final allVisibleSelected =
-            visibleSelectable.isNotEmpty &&
-            visibleSelectedCount == visibleSelectable.length;
-        final selectAllLabel = hasQuery
-            ? (allVisibleSelected ? '取消匹配项' : '全选匹配项')
-            : (allVisibleSelected ? '取消全选' : '全选');
-        final selectionSummary = hasQuery
-            ? '已选 $selectedCount / $selectableCount 张表 · 匹配 ${items.length} 张（已选 $visibleSelectedCount）'
-            : '已选 $selectedCount / $selectableCount 张表';
+        final selection = _selection.value;
         final hasOutputDirectory = _vm.outputDirectory.value != null;
         final fileNameBlank = _fileName.value.trim().isEmpty;
         final fileNameReady = _vm.fileName.value.trim().isNotEmpty;
@@ -180,17 +163,16 @@ class _MpqExportDialogState extends State<MpqExportDialog>
           scrollable: false,
           actions: [
             ShadButton.outline(
-              enabled: visibleSelectable.isNotEmpty,
-              onPressed: () => _toggleVisibleSelection(
-                visibleSelectable,
-                !allVisibleSelected,
-                filtered: hasQuery,
+              enabled: selection.canToggle,
+              onPressed: () => _vm.setAllSelectableSelected(
+                !selection.allVisibleSelected,
+                query: _query.value,
               ),
-              child: Text(selectAllLabel),
+              child: Text(selection.toggleLabel),
             ),
             Expanded(
               child: Text(
-                selectionSummary,
+                selection.summary,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -205,7 +187,10 @@ class _MpqExportDialogState extends State<MpqExportDialog>
               child: const Text('取消'),
             ),
             ShadButton(
-              enabled: selectedCount > 0 && hasOutputDirectory && fileNameReady,
+              enabled:
+                  selection.selectedCount > 0 &&
+                  hasOutputDirectory &&
+                  fileNameReady,
               onPressed: () async {
                 _vm.setFileName(_fileName.value);
                 try {
@@ -267,7 +252,7 @@ class _MpqExportDialogState extends State<MpqExportDialog>
                     ),
                     Flexible(
                       child: DbcTableSelectList(
-                        items: items,
+                        items: selection.visible,
                         totalCount: allItems.length,
                         emptyText: _query.value.isEmpty ? '没有可导出的表' : '没有匹配的表',
                         onToggle: (item) =>
@@ -317,38 +302,8 @@ class _MpqExportDialogState extends State<MpqExportDialog>
     _query.value = _searchController.text.trim().toLowerCase();
   }
 
-  List<DbcExportItem> _filterItems(List<DbcExportItem> items) {
-    final query = _query.value;
-    if (query.isEmpty) return items;
-    return items
-        .where(
-          (item) =>
-              item.dbcFileName.toLowerCase().contains(query) ||
-              item.tableName.toLowerCase().contains(query),
-        )
-        .toList();
-  }
-
   void _reset() {
     _searchController.clear();
     _query.value = '';
-  }
-
-  void _toggleVisibleSelection(
-    List<DbcExportItem> visibleSelectable,
-    bool selected, {
-    required bool filtered,
-  }) {
-    if (!filtered) {
-      _vm.setAllSelectableSelected(selected);
-      return;
-    }
-    batch(() {
-      for (final item in visibleSelectable) {
-        if (item.selected != selected) {
-          _vm.setItemSelected(item.tableName, selected);
-        }
-      }
-    });
   }
 }

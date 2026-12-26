@@ -19,6 +19,69 @@ void main() {
   CombinedExportWorkflowViewModel buildVm() =>
       CombinedExportWorkflowViewModel(useCase: useCase, configUtil: configUtil);
 
+  test('Filtered bulk changes replace the list once and preserve hidden and disabled rows', () {
+    final vm = buildVm();
+    addTearDown(vm.dispose);
+    vm.setTables([
+      for (final name in [
+        'dbc_area_table',
+        'dbc_spell',
+        'dbc_spell_duration',
+        'dbc_spell_icon',
+      ])
+        DbcExportTable(
+          definition: DbcDefinitions.byTable[name]!,
+          countError: name == 'dbc_spell_icon'
+              ? StateError('count failed')
+              : null,
+        ),
+    ]);
+    final before = vm.items.value;
+    var updates = 0;
+    final unsubscribe = vm.items.subscribe((_) => updates++);
+    addTearDown(unsubscribe);
+    updates = 0;
+    vm.setAllSelectableSelected(false, query: 'spell');
+    expect(updates, 1);
+    expect(vm.items.value.first, same(before.first));
+    expect(vm.items.value.last, same(before.last));
+    expect(vm.items.value.map((row) => row.selected), [
+      true,
+      false,
+      false,
+      false,
+    ]);
+    expect(vm.selectionFor('dbc_spell').visible, hasLength(3));
+    expect(vm.selectionFor('spellduration.dbc').visible, hasLength(1));
+    vm.setAllSelectableSelected(true, query: 'spell');
+    expect(updates, 2);
+    expect(vm.items.value.map((row) => row.selected), [
+      true,
+      true,
+      true,
+      false,
+    ]);
+    expect(vm.selectionFor('spell').allVisibleSelected, isTrue);
+    expect(vm.selectionFor('spell_icon').canToggle, isFalse);
+  });
+
+  test('Late progress cannot resume an export being cancelled', () {
+    final vm = buildVm();
+    addTearDown(vm.dispose);
+    vm.status.value = WorkflowStatus.cancelling;
+    vm.applyProgress(
+      const DbcSyncCount(
+        operation: DbcSyncOperation.export,
+        fileName: 'Spell.dbc',
+        completedFiles: 1,
+        totalFiles: 2,
+      ),
+    );
+    expect(vm.status.value, WorkflowStatus.cancelling);
+    expect(vm.progress.value, isNull);
+    expect(vm.progressLabel.value, isEmpty);
+  });
+
   test('prepare loads dbc_dir, mpq_dir, and the default file name and populates table counts', () async {
     final dbcDir = r'D:\server\dbc';
     final mpqDir = r'D:\client\Data\zhCN';
@@ -95,29 +158,38 @@ void main() {
     },
   );
 
-  test('start supplies both directories and the file name and sets succeeded on success', () async {
-    final dbcDir = r'D:\server\dbc';
-    final mpqDir = r'D:\client\Data\zhCN';
-    await configUtil.update({'dbc_dir': dbcDir, 'mpq_dir': mpqDir});
-    useCase.tables = [
-      DbcExportTable(definition: DbcDefinitions.byTable['dbc_spell_duration']!),
-    ];
+  test(
+    'start uses both directories and saves the MPQ file name on success',
+    () async {
+      final dbcDir = r'D:\server\dbc';
+      final mpqDir = r'D:\client\Data\zhCN';
+      await configUtil.update({'dbc_dir': dbcDir, 'mpq_dir': mpqDir});
+      useCase.tables = [
+        DbcExportTable(
+          definition: DbcDefinitions.byTable['dbc_spell_duration']!,
+        ),
+      ];
 
-    final vm = buildVm();
-    await vm.prepare();
-    vm.setFileName('custom.MPQ');
+      final vm = buildVm();
+      await vm.prepare();
+      vm.setFileName('custom.MPQ');
 
-    await vm.start();
+      await vm.start();
 
-    expect(useCase.executedInputs, hasLength(1));
-    expect(useCase.executedInputs.single.dbcOutputDirectory, dbcDir);
-    expect(
-      useCase.executedInputs.single.mpqFilePath,
-      p.join(mpqDir, 'custom.MPQ'),
-    );
-    expect(vm.status.value, WorkflowStatus.succeeded);
-    expect(vm.result.value?.success, isTrue);
-  });
+      expect(useCase.executedInputs, hasLength(1));
+      expect(useCase.executedInputs.single.dbcOutputDirectory, dbcDir);
+      expect(
+        useCase.executedInputs.single.mpqFilePath,
+        p.join(mpqDir, 'custom.MPQ'),
+      );
+      expect(vm.status.value, WorkflowStatus.succeeded);
+      expect(vm.result.value?.success, isTrue);
+      expect(
+        configUtil.data[MpqExportWorkflowViewModel.fileNameConfigKey],
+        'custom.MPQ',
+      );
+    },
+  );
 
   test('prepare restores the last used MPQ file name', () async {
     await configUtil.update({
@@ -133,27 +205,6 @@ void main() {
     await vm.prepare();
 
     expect(vm.fileName.value, 'custom.MPQ');
-  });
-
-  test('A successful export persists the MPQ file name', () async {
-    await configUtil.update({
-      'dbc_dir': r'D:\server\dbc',
-      'mpq_dir': r'D:\client\Data\zhCN',
-    });
-    useCase.tables = [
-      DbcExportTable(definition: DbcDefinitions.byTable['dbc_spell_duration']!),
-    ];
-
-    final vm = buildVm();
-    await vm.prepare();
-    vm.setFileName('custom.MPQ');
-
-    await vm.start();
-
-    expect(
-      configUtil.data[MpqExportWorkflowViewModel.fileNameConfigKey],
-      'custom.MPQ',
-    );
   });
 
   test('setFileName falls back to the default when empty', () async {

@@ -282,12 +282,13 @@ void main() {
           ..writeAsBytesSync([1, 2, 3]);
         File(p.join(sourceDir.path, 'notes.txt')).writeAsBytesSync([4]);
 
-        final errors = await DbcFileWriter.copyDbcFiles(
+        final result = await DbcFileWriter.copyDbcFiles(
           sourceDirectory: sourceDir.path,
           targetDirectory: targetDir.path,
         );
 
-        expect(errors, isEmpty);
+        expect(result.errors, isEmpty);
+        expect(result.copied, 1);
         final copied = File(p.join(targetDir.path, 'SpellDuration.dbc'));
         expect(await copied.exists(), isTrue);
         expect(copied.readAsBytesSync(), [1, 2, 3]);
@@ -315,12 +316,13 @@ void main() {
         File(p.join(targetDir.path, 'SpellDuration.dbc'))
             .writeAsBytesSync([9, 9]);
 
-        final errors = await DbcFileWriter.copyDbcFiles(
+        final result = await DbcFileWriter.copyDbcFiles(
           sourceDirectory: sourceDir.path,
           targetDirectory: targetDir.path,
         );
 
-        expect(errors, isEmpty);
+        expect(result.errors, isEmpty);
+        expect(result.copied, 1);
         expect(
           File(p.join(targetDir.path, 'SpellDuration.dbc')).readAsBytesSync(),
           [1, 2, 3],
@@ -328,17 +330,48 @@ void main() {
       },
     );
 
+    test(
+      'Cancellation during staging preserves the old file and cleans up',
+      () async {
+        File(p.join(sourceDir.path, 'A.dbc')).writeAsStringSync('new');
+        final old = File(p.join(targetDir.path, 'A.dbc'))
+          ..writeAsStringSync('old');
+        final result = await DbcFileWriter.copyDbcFiles(
+          sourceDirectory: sourceDir.path,
+          targetDirectory: targetDir.path,
+          isCancelled: () =>
+              targetDir.listSync().any((f) => f.path.endsWith('.tmp')),
+        );
+        expect(result.copied, 0);
+        expect(await old.readAsString(), 'old');
+        expect(targetDir.listSync(), hasLength(1));
+      },
+    );
+    test('Cancellation after the first commit stops the next copy', () async {
+      for (final name in ['A.dbc', 'B.dbc']) {
+        File(p.join(sourceDir.path, name)).writeAsStringSync('new');
+      }
+      final result = await DbcFileWriter.copyDbcFiles(
+        sourceDirectory: sourceDir.path,
+        targetDirectory: targetDir.path,
+        isCancelled: () => File(p.join(targetDir.path, 'A.dbc')).existsSync(),
+      );
+      expect(result.copied, 1);
+      expect(targetDir.listSync(), hasLength(1));
+      expect(File(p.join(targetDir.path, 'B.dbc')).existsSync(), isFalse);
+    });
     test('Copying is skipped when isCancelled returns true', () async {
       File(p.join(sourceDir.path, 'A.dbc')).writeAsBytesSync([1]);
       File(p.join(sourceDir.path, 'B.dbc')).writeAsBytesSync([2]);
 
-      final errors = await DbcFileWriter.copyDbcFiles(
+      final result = await DbcFileWriter.copyDbcFiles(
         sourceDirectory: sourceDir.path,
         targetDirectory: targetDir.path,
         isCancelled: () => true,
       );
 
-      expect(errors, isEmpty);
+      expect(result.errors, isEmpty);
+      expect(result.copied, 0);
       expect(File(p.join(targetDir.path, 'A.dbc')).existsSync(), isFalse);
       expect(File(p.join(targetDir.path, 'B.dbc')).existsSync(), isFalse);
     });

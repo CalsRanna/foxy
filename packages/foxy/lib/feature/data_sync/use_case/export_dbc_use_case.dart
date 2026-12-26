@@ -25,6 +25,7 @@ final class ExportDbcUseCase {
   final DbcExportRepository _repository;
   final DbcSyncUtil _dbcSyncUtil;
   final MysqlConfig Function()? _mysqlConfigProvider;
+  var _cancelRequested = false;
 
   ExportDbcUseCase({
     required this._repository,
@@ -34,7 +35,10 @@ final class ExportDbcUseCase {
 
   bool get isRunning => _dbcSyncUtil.isRunning;
 
-  Future<void> cancel() => _dbcSyncUtil.cancel();
+  Future<void> cancel() async {
+    _cancelRequested = true;
+    await _dbcSyncUtil.cancel();
+  }
 
   Future<DbcSyncResult> execute(ExportDbcInput input) async {
     final outputDirectory = input.outputDirectory.trim();
@@ -47,6 +51,7 @@ final class ExportDbcUseCase {
     if (_dbcSyncUtil.isRunning) {
       throw BusyException('another DBC task is already running');
     }
+    _cancelRequested = false;
     final mysqlConfig =
         _mysqlConfigProvider?.call() ?? Database.instance.effectiveConfig;
     await DbcFileWriter.ensureWritableDirectory(outputDirectory);
@@ -71,32 +76,12 @@ final class ExportDbcUseCase {
       final workerResult =
           result ??
           (throw StateError('DBC export task ended without a result'));
-      input.onProgress?.call(
-        DbcSyncStatus(
-          operation: DbcSyncOperation.export,
-          stage: DbcSyncStage.committing,
-          message: '正在拷贝到 DBC 目录',
-        ),
-      );
-      final copyErrors = await DbcFileWriter.copyDbcFiles(
+      return await DbcExportShared.commitDbcFiles(
+        workerResult: workerResult,
         sourceDirectory: tempDir.path,
         targetDirectory: outputDirectory,
-      );
-      return DbcSyncResult(
-        operation: DbcSyncOperation.export,
-        completed: workerResult.completed,
-        skipped: workerResult.skipped,
-        errors: [
-          ...workerResult.errors,
-          ...copyErrors.map(
-            (error) => DbcSyncError(
-              fileName: error.fileName,
-              stage: DbcSyncStage.committing,
-              message: error.message,
-            ),
-          ),
-        ],
-        cancelled: workerResult.cancelled,
+        isCancelled: () => _cancelRequested,
+        onProgress: input.onProgress,
       );
     } finally {
       try {

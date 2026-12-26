@@ -87,7 +87,7 @@ void main() {
   );
 
   test(
-    'start uses the directory and file name and sets succeeded on success',
+    'start uses the output directory and saves the file name on success',
     () async {
       final mpqDir = r'D:\client\Data\zhCN';
       await configUtil.update({'mpq_dir': mpqDir});
@@ -106,27 +106,12 @@ void main() {
       expect(useCase.executedPaths, [p.join(mpqDir, 'custom.mpq')]);
       expect(vm.status.value, WorkflowStatus.succeeded);
       expect(vm.result.value?.success, isTrue);
+      expect(
+        configUtil.data[MpqExportWorkflowViewModel.fileNameConfigKey],
+        'custom.mpq',
+      );
     },
   );
-
-  test('A successful export persists the file name for next time', () async {
-    final mpqDir = r'D:\client\Data\zhCN';
-    await configUtil.update({'mpq_dir': mpqDir});
-    useCase.tables = [
-      DbcExportTable(definition: DbcDefinitions.byTable['dbc_spell_duration']!),
-    ];
-
-    final vm = buildVm();
-    await vm.prepare();
-    vm.setFileName('custom.mpq');
-
-    await vm.start();
-
-    expect(
-      configUtil.data[MpqExportWorkflowViewModel.fileNameConfigKey],
-      'custom.mpq',
-    );
-  });
 
   test('setFileName falls back to the default when empty', () async {
     final vm = buildVm();

@@ -10,6 +10,7 @@ import 'package:foxy/app/router/router.dart';
 import 'package:foxy/feature/agent/page/agent_provider_dialog.dart';
 import 'package:foxy/feature/agent/use_case/agent_provider_config_use_case.dart';
 import 'package:foxy/feature/agent/view_model/agent_provider_state_view_model.dart';
+import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/use_case/combined_export_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/export_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/extract_game_icons_use_case.dart';
@@ -730,12 +731,19 @@ releases:
       final mpqPath = '${tempDir.path}${Platform.pathSeparator}mpq';
       cfg.data.addAll({'dbc_dir': dbcPath, 'mpq_dir': mpqPath});
       await tester.pumpWidget(dataPage);
+      const result = DbcSyncResult(
+        operation: DbcSyncOperation.export,
+        completed: 1,
+        skipped: 0,
+        errors: [],
+      );
       final cases = [
         (
           button: dbcExportButton(),
           patch: false,
           finish: () {
             expect(exportVm.outputDirectory.value, dbcPath);
+            exportVm.result.value = result;
             exportVm.status.value = WorkflowStatus.succeeded;
           },
         ),
@@ -744,6 +752,7 @@ releases:
           patch: true,
           finish: () {
             expect(mpqVm.outputDirectory.value, mpqPath);
+            mpqVm.result.value = result;
             mpqVm.status.value = WorkflowStatus.succeeded;
           },
         ),
@@ -753,6 +762,7 @@ releases:
           finish: () {
             expect(combinedVm.dbcOutputDirectory.value, dbcPath);
             expect(combinedVm.mpqOutputDirectory.value, mpqPath);
+            combinedVm.result.value = result;
             combinedVm.status.value = WorkflowStatus.succeeded;
           },
         ),

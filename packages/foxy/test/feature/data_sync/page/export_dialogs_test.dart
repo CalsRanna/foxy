@@ -60,6 +60,179 @@ void main() {
     return tester.widget<ShadButton>(find.widgetWithText(ShadButton, label));
   }
 
+  for (final combined in [false, true]) {
+    Future<void> runExport(
+      WidgetTester tester,
+      List<DbcExportTable> tables,
+      DbcSyncResult result,
+    ) async {
+      final cfg = _MemoryConfigUtil({'mpq_dir': '/tmp', 'dbc_dir': '/tmp'});
+      if (combined) {
+        final vm = CombinedExportWorkflowViewModel(
+          useCase: _FakeCombinedExportUseCase(
+            tables: tables,
+            onExecute: (_) async => result,
+          ),
+          configUtil: cfg,
+        );
+        addTearDown(vm.dispose);
+        await pumpInApp(tester, CombinedExportDialog(vm: vm));
+        await vm.start();
+      } else {
+        final vm = MpqExportWorkflowViewModel(
+          useCase: _FakeMpqExportUseCase(
+            tables: tables,
+            onExecute: (_) async => result,
+          ),
+          configUtil: cfg,
+        );
+        addTearDown(vm.dispose);
+        await pumpInApp(tester, MpqExportDialog(vm: vm));
+        await vm.start();
+      }
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets(
+      'Failed exports explain what was preserved (combined $combined)',
+      (tester) async {
+        await runExport(
+          tester,
+          sampleTables(),
+          const DbcSyncResult(
+            operation: DbcSyncOperation.export,
+            completed: 1,
+            skipped: 1,
+            errors: [
+              DbcSyncError(
+                fileName: 'Spell.dbc',
+                stage: DbcSyncStage.writing,
+                message: 'read failed',
+              ),
+            ],
+          ),
+        );
+
+        expect(find.text('错误'), findsOneWidget);
+        expect(find.textContaining('未生成 MPQ 补丁'), findsOneWidget);
+        expect(find.textContaining('已有补丁保持不变'), findsOneWidget);
+        expect(find.textContaining('Spell.dbc: read failed'), findsOneWidget);
+        expect(find.textContaining('跳过 1 个空表'), findsOneWidget);
+        expect(
+          find.textContaining('已拷贝 1 个 DBC 文件'),
+          combined ? findsOneWidget : findsNothing,
+        );
+        expect(find.text('导出完成'), findsNothing);
+        await tester.tap(find.widgetWithText(ShadButton, '确定'));
+        await tester.pumpAndSettle();
+      },
+    );
+
+    testWidgets(
+      'Empty input does not claim an MPQ was generated (combined $combined)',
+      (tester) async {
+        const empty = DbcSyncResult(
+          operation: DbcSyncOperation.export,
+          completed: 0,
+          skipped: 1,
+          errors: [],
+        );
+        final tables = [
+          DbcExportTable(definition: spellDurationDef, recordCount: 0),
+        ];
+        await runExport(tester, tables, empty);
+        expect(
+          find.textContaining('未生成 MPQ 补丁', findRichText: true),
+          findsWidgets,
+        );
+        expect(
+          find.textContaining('已生成 MPQ 补丁', findRichText: true),
+          findsNothing,
+        );
+        expect(
+          find.textContaining('并生成 MPQ 补丁', findRichText: true),
+          findsNothing,
+        );
+      },
+    );
+  }
+  testWidgets('A failed prepare cannot reuse a prior selection or directory', (
+    tester,
+  ) async {
+    final config = _MemoryConfigUtil({'dbc_dir': '/tmp/dbc'});
+    final vm = DbcExportWorkflowViewModel(
+      useCase: ExportDbcUseCase(
+        repository: FakeDbcExportRepository(),
+        dbcSyncUtil: DbcSyncUtil(),
+      ),
+      configUtil: config,
+    );
+    addTearDown(vm.dispose);
+    await vm.prepare();
+    expect(vm.selectedExportableItems, isNotEmpty);
+    config.failLoad = true;
+    await pumpInApp(tester, DbcExportDialog(vm: vm));
+    expect(vm.status.value, WorkflowStatus.failed);
+    await tester.tap(find.text('确定').last);
+    await tester.pumpAndSettle();
+    expect(buttonNamed(tester, '导出').enabled, isFalse);
+    expect(vm.outputDirectory.value, isNull);
+    expect(vm.items.value, isEmpty);
+    await expectLater(vm.start(), throwsA(isA<ValidationException>()));
+  });
+  test(
+    'A fresh prepare is required after a patch export configuration failure',
+    () async {
+      final config = _MemoryConfigUtil({
+        'dbc_dir': '/tmp/dbc',
+        'mpq_dir': '/tmp/mpq',
+        MpqExportWorkflowViewModel.fileNameConfigKey: 'previous.mpq',
+      });
+      final mpq = MpqExportWorkflowViewModel(
+        useCase: _FakeMpqExportUseCase(tables: sampleTables()),
+        configUtil: config,
+      );
+      final combined = CombinedExportWorkflowViewModel(
+        useCase: _FakeCombinedExportUseCase(tables: sampleTables()),
+        configUtil: config,
+      );
+      addTearDown(mpq.dispose);
+      addTearDown(combined.dispose);
+
+      await mpq.prepare();
+      await combined.prepare();
+      expect(mpq.selectedExportableItems, isNotEmpty);
+      expect(combined.selectedExportableItems, isNotEmpty);
+      config.failLoad = true;
+      await expectLater(mpq.prepare(), throwsStateError);
+      await expectLater(combined.prepare(), throwsStateError);
+      expect(mpq.outputDirectory.value, isNull);
+      expect(combined.dbcOutputDirectory.value, isNull);
+      expect(combined.mpqOutputDirectory.value, isNull);
+      expect(mpq.items.value, isEmpty);
+      expect(combined.items.value, isEmpty);
+      expect(
+        mpq.fileName.value,
+        MpqExportWorkflowViewModel.defaultPatchFileName,
+      );
+      expect(
+        combined.fileName.value,
+        MpqExportWorkflowViewModel.defaultPatchFileName,
+      );
+      await expectLater(mpq.start(), throwsA(isA<ValidationException>()));
+      await expectLater(combined.start(), throwsA(isA<ValidationException>()));
+
+      config.failLoad = false;
+      config.data['mpq_dir'] = '/tmp/new';
+      await mpq.prepare();
+      await combined.prepare();
+      expect(mpq.outputDirectory.value, '/tmp/new');
+      expect(combined.mpqOutputDirectory.value, '/tmp/new');
+      expect(mpq.selectedExportableItems, isNotEmpty);
+      expect(combined.selectedExportableItems, isNotEmpty);
+    },
+  );
+
   group('DbcExportDialog', () {
     testWidgets(
       'Shows selected count, scopes select-all to active filter, and preserves cross-filter selections',
@@ -208,6 +381,7 @@ void main() {
 
         expect(find.text('导出已取消'), findsOneWidget);
         expect(find.text('DBC 导出已取消。'), findsOneWidget);
+        expect(find.text('已拷贝 2 个 DBC 文件。'), findsOneWidget);
         expect(find.textContaining('已写入'), findsNothing);
 
         // Return to table selection with previous selection intact.
@@ -475,6 +649,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('导出已取消'), findsOneWidget);
         expect(find.text('一键导出已取消。'), findsOneWidget);
+        expect(find.text('已拷贝 1 个 DBC 文件。'), findsOneWidget);
         expect(find.textContaining('已写入'), findsNothing);
         expect(find.textContaining('未生成 MPQ'), findsNothing);
 
@@ -581,13 +756,17 @@ final class _FakeMpqExportUseCase extends MpqExportUseCase {
 final class _MemoryConfigUtil extends ConfigUtil {
   final Map<String, dynamic> data;
 
+  bool failLoad = false;
   _MemoryConfigUtil(this.data);
 
   @override
   String get configPath => 'memory:config.yaml';
 
   @override
-  Future<Map<String, dynamic>> load() async => Map<String, dynamic>.of(data);
+  Future<Map<String, dynamic>> load() async {
+    if (failLoad) throw StateError('config unavailable');
+    return Map<String, dynamic>.of(data);
+  }
 
   @override
   Future<void> update(Map<String, dynamic> values) async {

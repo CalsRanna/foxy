@@ -59,9 +59,10 @@ Future<void> runMpqExportWorker(MpqExportWorkerArgs args) async {
       ),
     );
 
+    final reader = DbcExportWorker(laconic);
     final summary = await MpqExportWorker.buildPatch(
       definitions: definitions,
-      loadRows: (table) => DbcExportWorker.loadRows(laconic!, table),
+      loadRows: reader.loadRows,
       mpqFilePath: mpqFilePath,
       isCancelled: () => cancelled,
       onStatus: (stage, message) =>
@@ -78,18 +79,8 @@ Future<void> runMpqExportWorker(MpqExportWorkerArgs args) async {
       },
     );
 
-    // Warn about tables whose row-order data is missing (never re-imported
-    // after the row-order migration), so the UI can prompt a re-import.
-    final missingRowOrder = <String>[];
-    for (final definition in definitions) {
-      final hasMissing = await DbcExportWorker.hasMissingRowOrder(
-        laconic,
-        definition.tableName,
-      );
-      if (hasMissing) missingRowOrder.add(definition.fileName);
-    }
-    if (missingRowOrder.isNotEmpty) {
-      sendPort.send(('warning', missingRowOrder));
+    if (reader.missingRowOrder.isNotEmpty) {
+      sendPort.send(('warning', reader.missingRowOrder));
     }
 
     MpqExportWorker._sendResult(
@@ -198,9 +189,9 @@ abstract final class MpqExportWorker {
   /// written to a `.tmp` sibling first and atomically renamed over the target
   /// (an existing patch of the same name is replaced).
   ///
-  /// Returns the DBC-write aggregation; packing failures propagate to the
-  /// worker's error handler. Cancellation between files leaves no target
-  /// file behind and the caller reports `cancelled: true`.
+  /// Only pack a successful DBC export. If a table fails, the staged files
+  /// are discarded and any existing patch stays untouched. The summary still
+  /// reports the individual table results.
   static Future<DbcExportSummary> buildPatch({
     required List<DbcDefinition> definitions,
     required DbcExportRowLoader loadRows,
@@ -233,7 +224,11 @@ abstract final class MpqExportWorker {
         isCancelled: isCancelled,
         onProgress: onProgress,
       );
-      if (isCancelled()) return summary;
+      if (isCancelled() ||
+          summary.errors.isNotEmpty ||
+          summary.completed == 0) {
+        return summary;
+      }
 
       await MpqFilePacker.packDbcFiles(
         directory: staging.path,

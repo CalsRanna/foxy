@@ -2,7 +2,9 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/use_case/combined_export_use_case.dart';
+import 'package:foxy/feature/data_sync/use_case/export_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_export_worker.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy/feature/data_sync/worker/mpq_export_worker.dart';
@@ -46,8 +48,18 @@ void main() {
       ],
       outputDirectory: args.outputDirectory,
     );
+    args.sendPort.send(('warning', <String>['SpellDuration.dbc']));
     args.sendPort.send(('count', 'SpellDuration.dbc', 1, 1, 1, 1));
-    args.sendPort.send(('result', 1, 0, <Map<String, String?>>[], false));
+    final errors = <Map<String, String?>>[
+      if (args.tableNames.contains('dbc_spell_icon'))
+        {
+          'tableName': 'dbc_spell_icon',
+          'fileName': 'SpellIcon.dbc',
+          'stage': 'writing',
+          'message': 'read failed',
+        },
+    ];
+    args.sendPort.send(('result', 1, 0, errors, false));
     await sub.cancel();
     cancelPort.close();
   }
@@ -126,6 +138,119 @@ void main() {
     expect(leftovers, isEmpty, reason: '导出结束后临时目录必须删除');
   });
 
+  test('A cancelled worker cannot commit its staged files', () async {
+    final useCase = ExportDbcUseCase(
+      repository: FakeDbcExportRepository(),
+      dbcSyncUtil: DbcSyncUtil(
+        exportWorkerEntry: (args) async {
+          await File(p.join(args.outputDirectory, 'SpellDuration.dbc'))
+              .writeAsString('staged');
+          args.sendPort.send(('result', 1, 0, <Map<String, String?>>[], true));
+        },
+      ),
+      mysqlConfigProvider: () => _testMysqlConfig,
+    );
+    final result = await useCase.execute(
+      ExportDbcInput(
+        definitions: [DbcDefinitions.byTable['dbc_spell_duration']!],
+        outputDirectory: dbcDir.path,
+      ),
+    );
+    expect(result.cancelled, isTrue);
+    expect(result.completed, 0);
+    expect(dbcDir.listSync(), isEmpty);
+  });
+
+  test('Standalone export preserves row order warnings', () async {
+    final useCase = ExportDbcUseCase(
+      repository: FakeDbcExportRepository(),
+      dbcSyncUtil: DbcSyncUtil(exportWorkerEntry: dbcWorker),
+      mysqlConfigProvider: () => _testMysqlConfig,
+    );
+    final result = await useCase.execute(
+      ExportDbcInput(
+        definitions: [DbcDefinitions.byTable['dbc_spell_duration']!],
+        outputDirectory: dbcDir.path,
+      ),
+    );
+    expect(result.warnings.single.fileName, 'SpellDuration.dbc');
+
+    // A directory occupying the target path forces a committing error.
+    final target = p.join(dbcDir.path, 'SpellDuration.dbc');
+    await File(target).delete();
+    await Directory(target).create();
+    final failed = await useCase.execute(
+      ExportDbcInput(
+        definitions: [DbcDefinitions.byTable['dbc_spell_duration']!],
+        outputDirectory: dbcDir.path,
+      ),
+    );
+    expect(failed.errors.single.stage, DbcSyncStage.committing);
+    expect(failed.completed, 0);
+    expect(failed.warnings.single.fileName, 'SpellDuration.dbc');
+  });
+
+  test(
+    'Standalone export honors cancellation before copying and permits a retry',
+    () async {
+      final util = DbcSyncUtil(exportWorkerEntry: dbcWorker);
+      final useCase = ExportDbcUseCase(
+        repository: FakeDbcExportRepository(),
+        dbcSyncUtil: util,
+        mysqlConfigProvider: () => _testMysqlConfig,
+      );
+      final target = File(p.join(dbcDir.path, 'SpellDuration.dbc'));
+      await target.writeAsString('old');
+      final definitions = [DbcDefinitions.byTable['dbc_spell_duration']!];
+      Future<void>? pending;
+      final cancelled = await useCase.execute(
+        ExportDbcInput(
+          definitions: definitions,
+          outputDirectory: dbcDir.path,
+          onProgress: (event) {
+            if (event is DbcSyncStatus &&
+                event.stage == DbcSyncStage.committing) {
+              pending = useCase.cancel();
+            }
+          },
+        ),
+      );
+      await pending;
+      expect(cancelled.cancelled, isTrue);
+      expect(cancelled.completed, 0);
+      expect(await target.readAsString(), 'old');
+      final retried = await useCase.execute(
+        ExportDbcInput(definitions: definitions, outputDirectory: dbcDir.path),
+      );
+      expect(retried.success, isTrue);
+      expect(retried.warnings.single.fileName, 'SpellDuration.dbc');
+    },
+  );
+
+  test('Packing does not overwrite the skipped DBC count', () async {
+    final util = DbcSyncUtil(
+      exportWorkerEntry: (args) async {
+        args.sendPort.send(('result', 0, 1, <Map<String, String?>>[], false));
+      },
+    );
+    final path = p.join(mpqDir.path, 'patch.mpq');
+    final result =
+        await CombinedExportUseCase(
+          repository: FakeDbcExportRepository(),
+          dbcSyncUtil: util,
+          mysqlConfigProvider: () => _testMysqlConfig,
+        ).execute(
+          CombinedExportInput(
+            definitions: [DbcDefinitions.byTable['dbc_spell_duration']!],
+            dbcOutputDirectory: dbcDir.path,
+            mpqFilePath: path,
+          ),
+        );
+    expect(result.skipped, 1);
+    expect(result.completed, 0);
+    expect(await File(path).exists(), isFalse);
+  });
+
   test('Canceling DBC export skips packaging, marks the result canceled, and cleans up temporary files', () async {
     final util = DbcSyncUtil(
       exportWorkerEntry: (DbcExportWorkerArgs args) async {
@@ -165,65 +290,57 @@ void main() {
     expect(leftovers, isEmpty);
   });
 
-  test('Partial DBC export still copies and packages written files and aggregates errors', () async {
-    final util = DbcSyncUtil(
-      exportWorkerEntry: (DbcExportWorkerArgs args) async {
-        final cancelPort = ReceivePort();
-        final sub = cancelPort.listen((_) {});
-        args.sendPort.send(('control', cancelPort.sendPort));
-        await DbcFileWriter().write(
-          schema: DbcDefinitions.byTable['dbc_spell_duration']!.schema,
-          rows: const [
-            {'ID': 1, 'Duration': 1, 'DurationPerLevel': 0, 'MaxDuration': 1},
-          ],
-          outputDirectory: args.outputDirectory,
+  for (final existing in [false, true]) {
+    test(
+      'Partial export copies successful DBCs without publishing an MPQ (existing $existing)',
+      () async {
+        final useCase = buildUseCase();
+        final patch = File(p.join(mpqDir.path, 'patch-zhCN-5.MPQ'));
+        if (existing) await patch.writeAsString('previous patch');
+        final result = await useCase.execute(
+          CombinedExportInput(
+            definitions: [
+              DbcDefinitions.byTable['dbc_spell_duration']!,
+              DbcDefinitions.byTable['dbc_spell_icon']!,
+            ],
+            dbcOutputDirectory: dbcDir.path,
+            mpqFilePath: patch.path,
+          ),
         );
-        args.sendPort.send((
-          'result',
-          1,
-          0,
-          [
-            {
-              'tableName': 'dbc_spell_icon',
-              'fileName': 'SpellIcon.dbc',
-              'stage': 'writing',
-              'message': 'boom',
-            },
-          ],
-          false,
-        ));
-        await sub.cancel();
-        cancelPort.close();
-      },
-      mpqPackWorkerEntry: packWorker,
-    );
-    final useCase = CombinedExportUseCase(
-      repository: FakeDbcExportRepository(),
-      dbcSyncUtil: util,
-      mysqlConfigProvider: () => _testMysqlConfig,
-    );
 
-    final result = await useCase.execute(
+        expect(result.success, isFalse);
+        expect(result.completed, 1);
+        expect(result.errors.single.fileName, 'SpellIcon.dbc');
+        expect(
+          await File(p.join(dbcDir.path, 'SpellDuration.dbc')).exists(),
+          isTrue,
+        );
+        if (existing) {
+          expect(await patch.readAsBytes(), 'previous patch'.codeUnits);
+        } else {
+          expect(mpqDir.listSync(), isEmpty);
+        }
+      },
+    );
+  }
+
+  test('A DBC copy failure leaves the existing MPQ untouched', () async {
+    final patch = File(p.join(mpqDir.path, 'patch.mpq'));
+    await patch.writeAsString('previous patch');
+    await Directory(p.join(dbcDir.path, 'SpellDuration.dbc')).create();
+
+    final result = await buildUseCase().execute(
       CombinedExportInput(
         definitions: [DbcDefinitions.byTable['dbc_spell_duration']!],
         dbcOutputDirectory: dbcDir.path,
-        mpqFilePath: p.join(mpqDir.path, 'patch-zhCN-5.MPQ'),
+        mpqFilePath: patch.path,
       ),
     );
 
-    expect(result.success, isFalse);
-    expect(result.errors, hasLength(1));
-    expect(result.errors.single.fileName, 'SpellIcon.dbc');
-    expect(
-      await File(p.join(mpqDir.path, 'patch-zhCN-5.MPQ')).exists(),
-      isTrue,
-      reason: '部分失败仍应打包已写出的文件',
-    );
-    expect(
-      await File(p.join(dbcDir.path, 'SpellDuration.dbc')).exists(),
-      isTrue,
-      reason: '部分失败仍应拷贝已写出的文件',
-    );
+    expect(result.errors.single.stage, DbcSyncStage.committing);
+    expect(result.completed, 0);
+    expect(result.warnings.single.fileName, 'SpellDuration.dbc');
+    expect(await patch.readAsBytes(), 'previous patch'.codeUnits);
   });
 
   test('An MPQ file name must end in .mpq', () async {
