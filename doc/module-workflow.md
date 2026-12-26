@@ -6,24 +6,28 @@
 
 ## 1. 按入口选择路径
 
-| 本次需求 | 要做的页面与注册 | 参考实现 |
+每个入口按下表选主要参考。只给父页加子表时，跳过独立路由、菜单和功能卡片迁移。复合主键和只读选择器仓库按第 2 节补充对照。测试列说明已有用例的覆盖范围，新模块仍需验证自己的业务差异。
+
+| 入口 | 主要参考实现 | 对照测试 |
 | --- | --- | --- |
-| 新增独立模块 | 实现列表、详情和主表单，完成独立入口注册。附带的子表按各自的入口处理 | [页面文本](../packages/foxy/lib/feature/game_data/dialogue/page/page_text/) |
-| 仅给父页加子表 | 在父模块目录增加子视图并接入父页 Tab。跳过独立路由、菜单和功能卡片迁移 | [生物模板法术](../packages/foxy/lib/feature/game_data/creature/page/creature_template/creature_template_spell_view.dart) |
-| 同一张表有两个入口 | 共用实体和仓库，分别实现独立页面与父页子视图。已有入口保留原注册 | [商人列表](../packages/foxy/lib/feature/game_data/creature/page/npc_vendor/) · [生物模板中的商人](../packages/foxy/lib/feature/game_data/creature/page/creature_template/npc_vendor_view.dart) |
+| 独立模块 | [页面文本](../packages/foxy/lib/feature/game_data/dialogue/page/page_text/)的列表、详情和主表单，按第 5 节注册 | [行主键](../packages/foxy/test/contract/game_data/page_text_game_data_test.dart) · [通用表单保存与离开拦截](../packages/foxy/test/shared/ui/form/foxy_detail_form_scope_test.dart) |
+| 父页一对一子表 | [生物模板附加属性](../packages/foxy/lib/feature/game_data/creature/page/creature_template/creature_template_addon_view.dart)由父页传入 ViewModel，内嵌表单 | [按父键加载或创建的生成逻辑](../packages/foxy_generator/test/linked_detail_generator_test.dart) |
+| 父页一对多子表 | [生物模板法术](../packages/foxy/lib/feature/game_data/creature/page/creature_template/creature_template_spell_view.dart)在父页内用弹窗编辑行 | [右键操作与取消删除](../packages/foxy/test/feature/game_data/creature/page/creature_template_spell_view_test.dart) · [旧键更新与切换父记录](../packages/foxy/test/contract/database_editing/creature_template_spell_database_editing_test.dart) |
+| 同一张表有两个入口 | [商人独立页面](../packages/foxy/lib/feature/game_data/creature/page/npc_vendor/)与[生物模板中的商人](../packages/foxy/lib/feature/game_data/creature/page/creature_template/npc_vendor_view.dart)共用实体和仓库，保留已有注册 | [全局筛选与子表编辑](../packages/foxy/test/contract/database_editing/npc_vendor_database_editing_test.dart) · [子表菜单](../packages/foxy/test/feature/game_data/creature/page/npc_vendor_view_test.dart) |
 
 先核对物理表名、完整主键、父子关联字段、所属域和已有代码。**主键标识一行，关联键决定父页查哪些行**。例如 `creature_template_spell` 用 `(CreatureID, Index)` 标识一行，父页只按 `creatureID` 查询。DBC 和复合主键都可叠加在上表的任一路径上。
 
 ## 2. 每张表实现一次数据层
 
 - [ ] 在 `entity/xxx_entity.dart` 为**实体**声明 `@FoxyFullEntity()`，表名与推导结果不同时显式传 `table`。标记所有主键列 `@FoxyFullField(..., key: true)`，核对字段默认值。需要生成列表查询，或选择器使用 Brief 时，显式声明 `@FoxyBriefEntity()`，用 `@FoxyBriefField()` 覆盖全部主键和展示列。
-- [ ] 在 `repository/xxx_repository.dart` 为**仓库**声明 `@FoxyRepository`，复用生成的 `_table`。只补充调用方需要的手写方法。仅供选择器查询的仓库用 `@FoxyRepository.picker()` 生成表名和筛选器，手写分页和计数。参考 [ZoneMusicRepository](../packages/foxy/lib/feature/game_data/reference/repository/zone_music_repository.dart)。需要写入或编辑本地化字段时保留普通仓库。筛选类型与实体列一致，例如整数 ID 用 `@FoxyFilter.integer('id')`。有 JOIN、别名列或特殊的编号分配规则时，按[覆写模式](codegen/usage.md#覆写模式)补充查询或写入方法。
+- [ ] 在 `repository/xxx_repository.dart` 为**仓库**声明 `@FoxyRepository`，复用生成的 `_table`。只补充调用方需要的手写方法。筛选类型与实体列一致，例如整数 ID 用 `@FoxyFilter.integer('id')`。有 JOIN、别名列或特殊的编号分配规则时，按[覆写模式](codegen/usage.md#覆写模式)补充查询或写入方法。
+- [ ] **只读选择器仓库**参考 [ZoneMusicRepository](../packages/foxy/lib/feature/game_data/reference/repository/zone_music_repository.dart)，用 `@FoxyRepository.picker()` 生成表名和筛选器，手写分页和计数。对照[仓库生成测试](../packages/foxy_generator/test/repository_generator_test.dart)中的 picker 用例。需要写入或编辑本地化字段时保留普通仓库。
 - [ ] 在 `view_model/` 按下表实现 **ViewModel**。各层按[命名与结构约定](../CONVENTIONS.md#2-命名与结构)核对文件名、类名、`part`、mixin 和实体的 `fromJson` 委托。注解参数、控制器和覆写点查[生成器使用指南](codegen/usage.md)。
 
 | 情况 | 做法 |
 | --- | --- |
 | 独立列表和详情 | 主表仓库用 `@FoxyRepository(listQuery: true)` 并声明至少一个 `@FoxyFilter`，配合 `@FoxyListViewModel` 和 `@FoxyDetailViewModel`。双入口表若需跨父记录查询，参考 [NpcVendorGlobalListViewModel](../packages/foxy/lib/feature/game_data/creature/view_model/npc_vendor_global_list_view_model.dart) |
-| 复合主键 | 生成器从多个主键字段生成 `XxxKey`，列表、详情、路由和写入都传完整键。参考 [DisableEntity](../packages/foxy/lib/feature/game_data/rule/entity/disable_entity.dart) 和 [DisableDetailViewModel](../packages/foxy/lib/feature/game_data/rule/view_model/disable_detail_view_model.dart) |
+| 复合主键 | 参考 [DisableEntity](../packages/foxy/lib/feature/game_data/rule/entity/disable_entity.dart) 和 [DisableDetailViewModel](../packages/foxy/lib/feature/game_data/rule/view_model/disable_detail_view_model.dart)。生成器从多个主键字段生成 `XxxKey`，列表、详情、路由和写入都传完整键。对照 [DisableKey 契约](../packages/foxy/test/contract/database_editing/step3_modules_database_editing_test.dart)和[复合键路由](../packages/foxy/test/app/router/route_resolver_test.dart) |
 | 一对多，单个整数关联键 | 仓库的 `linkKey` 填实体主键字段的 **Dart 名**，如 `['creatureID']`。用 `@FoxyLinkedListViewModel` 生成分页和行编辑 |
 | 一对一，父键就是子表唯一主键 | 仓库显式声明该 `linkKey`，手写 `createXxx(link)` 预填父键。用 `@FoxyLinkedDetailViewModel`。参考 [CreatureTemplateAddonRepository](../packages/foxy/lib/feature/game_data/creature/repository/creature_template_addon_repository.dart) |
 | 一对多，多个关联字段 | 仓库可以生成多字段查询。手写关联列表行为，可用 `@FoxyDetailViewModel(skeleton: false)` 生成表单部分。参考 [出生物品仓库](../packages/foxy/lib/feature/game_data/world/repository/player_create_info_item_repository.dart) 与[对应 ViewModel](../packages/foxy/lib/feature/game_data/world/view_model/player_create_info_item_linked_list_view_model.dart) |
