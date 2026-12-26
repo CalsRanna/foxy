@@ -14,11 +14,15 @@ import 'package:foxy/feature/game_data/quest/repository/creature_quest_ender_rep
 import 'package:foxy/feature/game_data/quest/repository/creature_quest_starter_repository.dart';
 import 'package:foxy/feature/game_data/quest/repository/game_object_quest_ender_repository.dart';
 import 'package:foxy/feature/game_data/quest/repository/game_object_quest_starter_repository.dart';
+import 'package:foxy/feature/game_data/quest/use_case/write_entity_quest_relation_use_case.dart';
 import 'package:foxy/feature/game_data/quest/view_model/entity_quest_relation_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:laconic/laconic.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+
+import '../../../../contract/database_editing/recording_driver.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -67,9 +71,20 @@ void main() {
           ..registerSingleton<CreatureQuestStarterRepository>(
             creatureStarterRepo,
           )
-          ..registerSingleton<CreatureQuestEnderRepository>(creatureEnderRepo)
+          ..registerSingleton(
+            WriteEntityQuestRelationUseCase(
+              transaction: DatabaseTransaction(Laconic(RecordingDriver())),
+              activityLogService: ActivityLogService(
+                ActivityLogRepository(),
+                bus,
+              ),
+              creatureStarter: creatureStarterRepo,
+              creatureEnder: creatureEnderRepo,
+              goStarter: goStarterRepo,
+              goEnder: goEnderRepo,
+            ),
+          )
           ..registerSingleton<GameObjectQuestStarterRepository>(goStarterRepo)
-          ..registerSingleton<GameObjectQuestEnderRepository>(goEnderRepo)
           ..registerFactory(EntityQuestRelationViewModel.new);
 
         final entityId = ValueNotifier<int>(197);

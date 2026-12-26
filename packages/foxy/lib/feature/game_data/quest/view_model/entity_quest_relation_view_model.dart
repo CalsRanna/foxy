@@ -1,17 +1,11 @@
 import 'dart:math';
 
-import 'package:foxy/feature/game_data/quest/entity/creature_quest_ender_entity.dart';
-import 'package:foxy/feature/game_data/quest/entity/creature_quest_starter_entity.dart';
-import 'package:foxy/feature/game_data/quest/entity/game_object_quest_ender_entity.dart';
-import 'package:foxy/feature/game_data/quest/entity/game_object_quest_starter_entity.dart';
 import 'package:foxy/feature/game_data/quest/model/entity_quest_relation.dart';
-import 'package:foxy/feature/game_data/quest/repository/creature_quest_ender_repository.dart';
 import 'package:foxy/feature/game_data/quest/repository/creature_quest_starter_repository.dart';
-import 'package:foxy/feature/game_data/quest/repository/game_object_quest_ender_repository.dart';
 import 'package:foxy/feature/game_data/quest/repository/game_object_quest_starter_repository.dart';
+import 'package:foxy/feature/game_data/quest/use_case/write_entity_quest_relation_use_case.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/form/query_version_mixin.dart';
-import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 import 'package:signals/signals.dart';
 
@@ -22,9 +16,10 @@ class EntityQuestRelationViewModel
 
   final _creatureStarterRepo = GetIt.instance
       .get<CreatureQuestStarterRepository>();
-  final _creatureEnderRepo = GetIt.instance.get<CreatureQuestEnderRepository>();
   final _goStarterRepo = GetIt.instance.get<GameObjectQuestStarterRepository>();
-  final _goEnderRepo = GetIt.instance.get<GameObjectQuestEnderRepository>();
+
+  late final _writeRelation = GetIt.instance
+      .get<WriteEntityQuestRelationUseCase>();
 
   final items = signal<List<EntityQuestRelation>>(const []);
   final loading = signal(false);
@@ -107,84 +102,49 @@ class EntityQuestRelationViewModel
     }
   }
 
-  Future<void> removeRelation(EntityQuestRelation relation) =>
-      EntityWrittenEvent.capture(() async {
-        if (submitting.value) {
-          throw BusyException('operation already in progress');
-        }
-        submitting.value = true;
-        try {
-          if (_isGameObject) {
-            if (relation.isStarter) {
-              await _goStarterRepo.destroyGameObjectQuestStarter(
-                GameObjectQuestStarterKey(
-                  id: _entityId,
-                  quest: relation.questId,
-                ),
-              );
-            }
-            if (relation.isEnder) {
-              await _goEnderRepo.destroyGameObjectQuestEnder(
-                GameObjectQuestEnderKey(id: _entityId, quest: relation.questId),
-              );
-            }
-          } else {
-            if (relation.isStarter) {
-              await _creatureStarterRepo.destroyCreatureQuestStarter(
-                CreatureQuestStarterKey(id: _entityId, quest: relation.questId),
-              );
-            }
-            if (relation.isEnder) {
-              await _creatureEnderRepo.destroyCreatureQuestEnder(
-                CreatureQuestEnderKey(id: _entityId, quest: relation.questId),
-              );
-            }
-          }
-          await refresh();
-        } finally {
-          submitting.value = false;
-        }
-      });
+  Future<void> removeRelation(EntityQuestRelation relation) => _write(
+    questId: relation.questId,
+    starter: relation.isStarter,
+    ender: relation.isEnder,
+    remove: true,
+  );
 
-  Future<void> storeRelation() => EntityWrittenEvent.capture(() async {
-    if (submitting.value) {
-      throw BusyException('operation already in progress');
-    }
-    final questId = questIdController.collect();
-    if (questId <= 0) {
-      throw const ValidationException('quest ID must be positive');
-    }
+  Future<void> storeRelation() async {
     final role = roleController.collect();
-    final addStarter = role == 1 || role == 3;
-    final addEnder = role == 2 || role == 3;
+    await _write(
+      questId: questIdController.collect(),
+      starter: role == 1 || role == 3,
+      ender: role == 2 || role == 3,
+      remove: false,
+    );
+  }
+
+  Future<void> _write({
+    required int questId,
+    required bool starter,
+    required bool ender,
+    required bool remove,
+  }) async {
+    if (submitting.value) throw BusyException('operation already in progress');
+    final entityId = _entityId;
+    final isGameObject = _isGameObject;
     submitting.value = true;
     try {
-      if (_isGameObject) {
-        if (addStarter) {
-          await _goStarterRepo.storeGameObjectQuestStarter(
-            GameObjectQuestStarterEntity(id: _entityId, quest: questId),
-          );
-        }
-        if (addEnder) {
-          await _goEnderRepo.storeGameObjectQuestEnder(
-            GameObjectQuestEnderEntity(id: _entityId, quest: questId),
-          );
-        }
-      } else {
-        if (addStarter) {
-          await _creatureStarterRepo.storeCreatureQuestStarter(
-            CreatureQuestStarterEntity(id: _entityId, quest: questId),
-          );
-        }
-        if (addEnder) {
-          await _creatureEnderRepo.storeCreatureQuestEnder(
-            CreatureQuestEnderEntity(id: _entityId, quest: questId),
-          );
-        }
+      await _writeRelation.execute(
+        entityId: entityId,
+        isGameObject: isGameObject,
+        questId: questId,
+        starter: starter,
+        ender: ender,
+        remove: remove,
+      );
+      if (!isDisposed &&
+          entityId == _entityId &&
+          isGameObject == _isGameObject) {
+        await refresh();
       }
-      await refresh();
     } finally {
-      submitting.value = false;
+      if (!isDisposed) submitting.value = false;
     }
-  });
+  }
 }

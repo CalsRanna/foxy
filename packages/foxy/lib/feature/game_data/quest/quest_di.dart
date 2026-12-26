@@ -13,6 +13,7 @@ import 'package:foxy/feature/game_data/quest/repository/quest_sort_repository.da
 import 'package:foxy/feature/game_data/quest/repository/quest_template_addon_repository.dart';
 import 'package:foxy/feature/game_data/quest/repository/quest_template_locale_repository.dart';
 import 'package:foxy/feature/game_data/quest/repository/quest_template_repository.dart';
+import 'package:foxy/feature/game_data/quest/use_case/write_entity_quest_relation_use_case.dart';
 import 'package:foxy/feature/game_data/quest/view_model/creature_quest_ender_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/quest/view_model/creature_quest_starter_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/quest/view_model/entity_quest_relation_view_model.dart';
@@ -30,6 +31,7 @@ import 'package:foxy/feature/game_data/quest/view_model/quest_sort_list_view_mod
 import 'package:foxy/feature/game_data/quest/view_model/quest_template_addon_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/quest/view_model/quest_template_detail_view_model.dart';
 import 'package:foxy/feature/game_data/quest/view_model/quest_template_list_view_model.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 
 abstract final class QuestDi {
@@ -44,6 +46,16 @@ abstract final class QuestDi {
     getIt.registerFactory(() => CreatureQuestEnderLinkedListViewModel());
     getIt.registerFactory(() => GameObjectQuestStarterLinkedListViewModel());
     getIt.registerFactory(() => GameObjectQuestEnderLinkedListViewModel());
+    getIt.registerLazySingleton(
+      () => WriteEntityQuestRelationUseCase(
+        transaction: getIt.get<DatabaseTransaction>(),
+        activityLogService: getIt.get<ActivityLogService>(),
+        creatureStarter: getIt.get<CreatureQuestStarterRepository>(),
+        creatureEnder: getIt.get<CreatureQuestEnderRepository>(),
+        goStarter: getIt.get<GameObjectQuestStarterRepository>(),
+        goEnder: getIt.get<GameObjectQuestEnderRepository>(),
+      ),
+    );
     getIt.registerFactory(() => EntityQuestRelationViewModel());
     getIt.registerFactory(() => QuestFactionRewardListViewModel());
     getIt.registerFactory(() => QuestFactionRewardDetailViewModel());

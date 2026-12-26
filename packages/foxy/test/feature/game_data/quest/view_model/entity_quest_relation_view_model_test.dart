@@ -10,9 +10,13 @@ import 'package:foxy/feature/game_data/quest/repository/creature_quest_ender_rep
 import 'package:foxy/feature/game_data/quest/repository/creature_quest_starter_repository.dart';
 import 'package:foxy/feature/game_data/quest/repository/game_object_quest_ender_repository.dart';
 import 'package:foxy/feature/game_data/quest/repository/game_object_quest_starter_repository.dart';
+import 'package:foxy/feature/game_data/quest/use_case/write_entity_quest_relation_use_case.dart';
 import 'package:foxy/feature/game_data/quest/view_model/entity_quest_relation_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
+import 'package:laconic/laconic.dart';
+
+import '../../../../contract/database_editing/recording_driver.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -28,14 +32,25 @@ void main() {
     creatureEnderRepo = _FakeCreatureEnderRepo();
     goStarterRepo = _FakeGameObjectStarterRepo();
     goEnderRepo = _FakeGameObjectEnderRepo();
-    final eventBus = EventBus();
+    final eventBus = EventBus(sync: true);
     addTearDown(eventBus.destroy);
     GetIt.instance
       ..registerSingleton<EventBus>(eventBus)
       ..registerSingleton<CreatureQuestStarterRepository>(creatureStarterRepo)
-      ..registerSingleton<CreatureQuestEnderRepository>(creatureEnderRepo)
-      ..registerSingleton<GameObjectQuestStarterRepository>(goStarterRepo)
-      ..registerSingleton<GameObjectQuestEnderRepository>(goEnderRepo);
+      ..registerSingleton(
+        WriteEntityQuestRelationUseCase(
+          transaction: DatabaseTransaction(Laconic(RecordingDriver())),
+          activityLogService: ActivityLogService(
+            ActivityLogRepository(),
+            eventBus,
+          ),
+          creatureStarter: creatureStarterRepo,
+          creatureEnder: creatureEnderRepo,
+          goStarter: goStarterRepo,
+          goEnder: goEnderRepo,
+        ),
+      )
+      ..registerSingleton<GameObjectQuestStarterRepository>(goStarterRepo);
     viewModel = EntityQuestRelationViewModel();
     addTearDown(viewModel.dispose);
   });
@@ -190,6 +205,37 @@ void main() {
     },
   );
 
+  test(
+    'One event per relation change and a stable owner across awaits',
+    () async {
+      final events = <EntityWrittenEvent>[];
+      GetIt.instance.get<EventBus>().on<EntityWrittenEvent>().listen(
+        events.add,
+      );
+      await viewModel.initSignals(entityId: 197, isGameObject: false);
+      viewModel.prepareCreate();
+      viewModel.questIdController.init(783);
+      creatureStarterRepo.onStore = () =>
+          viewModel.initSignals(entityId: 198, isGameObject: false);
+      await viewModel.storeRelation();
+      expect(creatureEnderRepo.stored.single.id, 197);
+      expect(creatureStarterRepo.reads, 2);
+      expect(events.single.log.actionType, ActivityActionType.create);
+      await viewModel.removeRelation(
+        const EntityQuestRelation(
+          questId: 784,
+          questTitle: '',
+          isStarter: true,
+          isEnder: true,
+        ),
+      );
+      expect(events.map((e) => e.log.actionType), [
+        ActivityActionType.create,
+        ActivityActionType.delete,
+      ]);
+    },
+  );
+
   test('Rejects non-positive quest ID on storeRelation', () async {
     await viewModel.initSignals(entityId: 197, isGameObject: false);
     viewModel.prepareCreate();
@@ -226,6 +272,7 @@ class _FakeCreatureStarterRepo extends CreatureQuestStarterRepository {
   final rows = <EntityQuestRelation>[];
   int reads = 0;
   Completer<List<EntityQuestRelation>>? pending;
+  Future<void> Function()? onStore;
   final stored = <CreatureQuestStarterEntity>[];
   final destroyed = <CreatureQuestStarterKey>[];
 
@@ -249,6 +296,7 @@ class _FakeCreatureStarterRepo extends CreatureQuestStarterRepository {
     CreatureQuestStarterEntity entity,
   ) async {
     stored.add(entity);
+    await onStore?.call();
     return CreatureQuestStarterKey(id: entity.id, quest: entity.quest);
   }
 }
