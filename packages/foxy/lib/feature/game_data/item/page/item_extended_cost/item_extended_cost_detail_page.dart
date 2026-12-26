@@ -31,8 +31,8 @@ class _ItemExtendedCostDetailPageState
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.itemExtendedCost.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [ItemExtendedCostView(viewModel: viewModel)],

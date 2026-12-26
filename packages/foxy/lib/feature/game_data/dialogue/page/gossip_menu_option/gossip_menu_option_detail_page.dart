@@ -36,9 +36,9 @@ class _GossipMenuOptionDetailPageState
             : null;
         return FoxyDetailPageLayout(
           title: RouterMenu.gossipMenuOption.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#${key.menuId}:${key.optionId}',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [GossipMenuOptionDetailView(viewModel: viewModel)],

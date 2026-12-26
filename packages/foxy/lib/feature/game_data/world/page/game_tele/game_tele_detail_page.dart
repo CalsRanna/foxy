@@ -30,9 +30,9 @@ class _GameTeleDetailPageState extends State<GameTeleDetailPage> {
         final entity = viewModel.entity.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.gameTele.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: entity?.name,
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [GameTeleView(viewModel: viewModel)],

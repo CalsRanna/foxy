@@ -29,8 +29,8 @@ class _CurrencyTypeDetailPageState extends State<CurrencyTypeDetailPage> {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.currencyType.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [CurrencyTypeView(viewModel: viewModel)],

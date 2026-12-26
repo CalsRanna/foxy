@@ -30,8 +30,8 @@ class _WaypointDataDetailPageState extends State<WaypointDataDetailPage> {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.waypointData.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#${key.id}:${key.point}',
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [WaypointDataView(viewModel: viewModel)],

@@ -32,8 +32,8 @@ class _MailLootTemplateDetailPageState
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.mailLootTemplate.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#${key.entry}:${key.item}',
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [MailLootTemplateView(viewModel: viewModel)],

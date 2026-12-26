@@ -36,8 +36,8 @@ class _ItemEnchantmentTemplateDetailPageState
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.itemEnchantmentTemplate.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#${key.entry}:${key.ench}',
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [ItemEnchantmentTemplateView(viewModel: viewModel)],

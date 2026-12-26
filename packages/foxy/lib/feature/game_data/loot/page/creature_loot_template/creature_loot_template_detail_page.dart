@@ -38,8 +38,8 @@ class _CreatureLootTemplateDetailPageState
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.creatureLootTemplate.detailLabel,
+          persistedKey: key,
           recordKey: viewModel.recordKey,
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [SharedLootTemplateDetailView(viewModel: viewModel)],

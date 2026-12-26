@@ -42,9 +42,9 @@ class _DbcFactionDetailPageState extends State<DbcFactionDetailPage> {
                   : entity.nameLangEnUS);
         return FoxyDetailPageLayout(
           title: RouterMenu.dbcFaction.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             contents: [

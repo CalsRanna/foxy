@@ -35,9 +35,9 @@ class _QuestSortDetailPageState extends State<QuestSortDetailPage> {
                   : entity.sortNameLangEnUS);
         return FoxyDetailPageLayout(
           title: RouterMenu.questSort.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [QuestSortView(viewModel: viewModel)],

@@ -33,9 +33,9 @@ class _NpcTextDetailPageState extends State<NpcTextDetailPage> {
             : (entity.text00.isNotEmpty ? entity.text00 : entity.text01);
         return FoxyDetailPageLayout(
           title: RouterMenu.npcText.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [NpcTextView(viewModel: viewModel)],

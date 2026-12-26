@@ -35,8 +35,8 @@ class _ScalingStatDistributionDetailPageState
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.scalingStatDistribution.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [ScalingStatDistributionView(viewModel: viewModel)],

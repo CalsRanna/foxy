@@ -42,9 +42,9 @@ class _AreaTableDetailPageState extends State<AreaTableDetailPage> {
                   : entity.areaNameLangEnUS);
         return FoxyDetailPageLayout(
           title: RouterMenu.areaTable.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             contents: [

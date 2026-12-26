@@ -31,9 +31,9 @@ class _DisableDetailPageState extends State<DisableDetailPage> {
         final entity = viewModel.entity.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.disable.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#${key.sourceType}:${key.entry}',
           recordName: entity?.comment,
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [DisableView(viewModel: viewModel)],

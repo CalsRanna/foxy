@@ -44,9 +44,9 @@ class _AchievementDetailPageState extends State<AchievementDetailPage> {
                   : entity.titleLangEnUS);
         return FoxyDetailPageLayout(
           title: RouterMenu.achievement.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             contents: [

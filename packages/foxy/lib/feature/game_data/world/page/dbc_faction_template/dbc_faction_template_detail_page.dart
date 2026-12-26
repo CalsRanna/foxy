@@ -40,9 +40,9 @@ class _DbcFactionTemplateDetailPageState
             : '阵营 #${entity.faction}';
         return FoxyDetailPageLayout(
           title: RouterMenu.dbcFactionTemplate.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [DbcFactionTemplateView(viewModel: viewModel)],

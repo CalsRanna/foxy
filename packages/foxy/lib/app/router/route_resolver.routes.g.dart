@@ -61,6 +61,98 @@ final class GeneratedRouteTarget {
   final List<String> keyColumns;
 
   const GeneratedRouteTarget({required this.table, required this.keyColumns});
+
+  Map<String, int> keyValues(Object persistedKey) =>
+      switch ((table, persistedKey)) {
+        (_, int id) when keyColumns.length == 1 => {keyColumns.single: id},
+        ('conditions', ConditionKey key) => {
+          'SourceTypeOrReferenceId': key.sourceTypeOrReferenceId,
+          'SourceGroup': key.sourceGroup,
+          'SourceEntry': key.sourceEntry,
+          'SourceId': key.sourceId,
+          'ElseGroup': key.elseGroup,
+          'ConditionTypeOrReference': key.conditionTypeOrReference,
+          'ConditionTarget': key.conditionTarget,
+          'ConditionValue1': key.conditionValue1,
+          'ConditionValue2': key.conditionValue2,
+          'ConditionValue3': key.conditionValue3,
+        },
+        ('creature_loot_template', CreatureLootTemplateKey key) => {
+          'Entry': key.entry,
+          'Item': key.item,
+          'Reference': key.reference,
+          'GroupId': key.groupId,
+        },
+        ('creature_text', CreatureTextKey key) => {
+          'CreatureID': key.creatureId,
+          'GroupID': key.groupId,
+          'ID': key.id,
+        },
+        ('disables', DisableKey key) => {
+          'sourceType': key.sourceType,
+          'entry': key.entry,
+        },
+        ('disenchant_loot_template', DisenchantLootTemplateKey key) => {
+          'Entry': key.entry,
+          'Item': key.item,
+        },
+        ('fishing_loot_template', FishingLootTemplateKey key) => {
+          'Entry': key.entry,
+          'Item': key.item,
+        },
+        ('gameobject_loot_template', GameObjectLootTemplateKey key) => {
+          'Entry': key.entry,
+          'Item': key.item,
+        },
+        ('gossip_menu', GossipMenuKey key) => {
+          'MenuID': key.menuId,
+          'TextID': key.textId,
+        },
+        ('gossip_menu_option', GossipMenuOptionKey key) => {
+          'MenuID': key.menuId,
+          'OptionID': key.optionId,
+        },
+        ('item_enchantment_template', ItemEnchantmentTemplateKey key) => {
+          'entry': key.entry,
+          'ench': key.ench,
+        },
+        ('mail_loot_template', MailLootTemplateKey key) => {
+          'Entry': key.entry,
+          'Item': key.item,
+        },
+        ('npc_vendor', NpcVendorKey key) => {
+          'entry': key.entry,
+          'item': key.item,
+          'ExtendedCost': key.extendedCost,
+        },
+        ('pickpocketing_loot_template', PickpocketingLootTemplateKey key) => {
+          'Entry': key.entry,
+          'Item': key.item,
+        },
+        ('playercreateinfo', PlayerCreateInfoKey key) => {
+          'race': key.race,
+          'class': key.class_,
+        },
+        ('reference_loot_template', ReferenceLootTemplateKey key) => {
+          'Entry': key.entry,
+          'Item': key.item,
+        },
+        ('skinning_loot_template', SkinningLootTemplateKey key) => {
+          'Entry': key.entry,
+          'Item': key.item,
+        },
+        ('smart_scripts', SmartScriptKey key) => {
+          'entryorguid': key.entryOrGuid,
+          'source_type': key.sourceType,
+          'id': key.id,
+          'link': key.link,
+        },
+        ('waypoint_data', WaypointDataPointKey key) => {
+          'id': key.id,
+          'point': key.point,
+        },
+        _ => const {},
+      };
 }
 
 /// Generated single-key route registration.

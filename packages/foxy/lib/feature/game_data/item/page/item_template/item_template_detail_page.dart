@@ -40,9 +40,9 @@ class _ItemTemplateDetailPageState extends State<ItemTemplateDetailPage> {
         final entry = key ?? 0;
         return FoxyDetailPageLayout(
           title: RouterMenu.itemTemplate.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: template?.name,
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             contents: [

@@ -34,11 +34,11 @@ class _CreatureTextDetailPageState extends State<CreatureTextDetailPage> {
             : (entity.comment.isNotEmpty ? entity.comment : entity.text);
         return FoxyDetailPageLayout(
           title: RouterMenu.creatureText.detailLabel,
+          persistedKey: key,
           recordKey: key == null
               ? null
               : '#${key.creatureId}:${key.groupId}:${key.id}',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [CreatureTextView(viewModel: viewModel)],

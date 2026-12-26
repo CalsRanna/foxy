@@ -31,8 +31,8 @@ class _QuestFactionRewardDetailPageState
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.questFactionReward.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [QuestFactionRewardView(viewModel: viewModel)],

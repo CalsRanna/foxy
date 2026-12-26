@@ -55,9 +55,9 @@ class _QuestTemplateDetailPageState extends State<QuestTemplateDetailPage> {
         ];
         return FoxyDetailPageLayout(
           title: RouterMenu.questTemplate.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.logTitle,
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             contents: [

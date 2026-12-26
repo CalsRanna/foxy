@@ -58,9 +58,9 @@ class _SpellDetailPageState extends State<SpellDetailPage> {
         ];
         return FoxyDetailPageLayout(
           title: RouterMenu.spell.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             contents: [

@@ -28,6 +28,12 @@ import 'package:foxy/feature/data_sync/view_model/dbc_export_workflow_view_model
 import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
+import 'package:foxy/feature/game_data/rule/entity/condition_entity.dart';
+import 'package:foxy/feature/game_data/rule/entity/smart_script_entity.dart';
+import 'package:foxy/feature/game_data/rule/repository/condition_repository.dart';
+import 'package:foxy/feature/game_data/rule/repository/smart_script_repository.dart';
+import 'package:foxy/feature/game_data/rule/view_model/condition_detail_view_model.dart';
+import 'package:foxy/feature/game_data/rule/view_model/smart_script_detail_view_model.dart';
 import 'package:foxy/feature/integrity/page/where_used_action_button.dart';
 import 'package:foxy/feature/integrity/page/where_used_sheet.dart';
 import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
@@ -520,6 +526,147 @@ void main() {
     },
   );
 
+  Future<void> pumpDetail(
+    WidgetTester tester,
+    AutoRoute route, {
+    PageRouteInfo? push,
+  }) async {
+    final bus = EventBus();
+    addTearDown(bus.destroy);
+    GetIt.instance.registerSingleton(bus);
+    GetIt.instance.registerSingleton(const RouteResolver());
+    router.dispose();
+    router = RootStackRouter.build(
+      routes: [
+        NamedRouteDef(
+          name: 'ScaffoldRoute',
+          path: '/',
+          builder: (_, _) => const ScaffoldPage(),
+          children: [
+            if (push != null)
+              NamedRouteDef(
+                name: 'ListRoute',
+                path: '',
+                builder: (_, _) => const SizedBox.shrink(),
+              ),
+            route,
+          ],
+        ),
+      ],
+    );
+    await pumpApp(tester);
+    if (push != null) {
+      router.innerRouterOf<StackRouter>(ScaffoldRoute.name)!.push(push);
+      await tester.pumpAndSettle();
+    }
+  }
+
+  AgentRecordContext headerContext(WidgetTester tester) => tester
+      .widget<AskAgentActionButton>(find.byType(AskAgentActionButton))
+      .recordContext;
+
+  testWidgets(
+    'Condition header follows all ten saved key fields even when the badge stays the same',
+    (tester) async {
+      GetIt.instance.registerSingleton<ConditionRepository>(
+        _ConditionRepository(),
+      );
+      final model = ConditionDetailViewModel();
+      GetIt.instance.registerSingleton(model);
+      await pumpDetail(
+        tester,
+        AutoRoute(page: ConditionDetailRoute.page, path: ''),
+      );
+      expect(find.byType(AskAgentActionButton), findsNothing);
+      expect(find.byType(WhereUsedActionButton), findsNothing);
+
+      model.sourceTypeController.init(17);
+      model.sourceEntryController.init(116);
+      model.conditionTypeController.init(1);
+      model.conditionValue1Controller.init(10);
+      await model.persist();
+      await tester.pumpAndSettle();
+      final first = headerContext(tester);
+      expect(first.recordKey, '#17:116');
+      expect(first.keyValues, {
+        'SourceTypeOrReferenceId': 17,
+        'SourceGroup': 0,
+        'SourceEntry': 116,
+        'SourceId': 0,
+        'ElseGroup': 0,
+        'ConditionTypeOrReference': 1,
+        'ConditionTarget': 0,
+        'ConditionValue1': 10,
+        'ConditionValue2': 0,
+        'ConditionValue3': 0,
+      });
+
+      model.conditionValue1Controller.init(20);
+      await tester.pumpAndSettle();
+      expect(headerContext(tester), first);
+      await model.persist();
+      await tester.pumpAndSettle();
+      expect(headerContext(tester).recordKey, first.recordKey);
+      expect(headerContext(tester).keyValues, {
+        ...first.keyValues,
+        'ConditionValue1': 20,
+      });
+    },
+  );
+
+  testWidgets(
+    'A saved key change takes precedence over the original route arguments',
+    (tester) async {
+      GetIt.instance.registerSingleton<ConditionRepository>(
+        _ConditionRepository(),
+      );
+      final model = ConditionDetailViewModel();
+      GetIt.instance.registerSingleton(model);
+      final original = ConditionKey.fromEntity(_ConditionRepository.initial);
+      await pumpDetail(
+        tester,
+        AutoRoute(page: ConditionDetailRoute.page),
+        push: ConditionDetailRoute(conditionKey: original),
+      );
+      final first = headerContext(tester);
+      expect(first.keyValues['SourceEntry'], 116);
+      model.sourceEntryController.init(117);
+      await model.persist();
+      await tester.pumpAndSettle();
+      expect(headerContext(tester).recordKey, '#17:117');
+      expect(headerContext(tester).keyValues, {
+        ...first.keyValues,
+        'SourceEntry': 117,
+      });
+    },
+  );
+
+  testWidgets(
+    'A newly saved SmartAI header keeps the signed GUID, source type, id and link',
+    (tester) async {
+      GetIt.instance.registerSingleton<SmartScriptRepository>(
+        _SmartScriptRepository(),
+      );
+      final model = SmartScriptDetailViewModel();
+      GetIt.instance.registerSingleton(model);
+      await pumpDetail(
+        tester,
+        AutoRoute(page: SmartScriptDetailRoute.page, path: ''),
+      );
+      expect(find.byType(AskAgentActionButton), findsNothing);
+      await model.persist();
+      await tester.pumpAndSettle();
+      final context = headerContext(tester);
+      expect(context.recordKey, '#-10184:2');
+      expect(context.keyValues, {
+        'entryorguid': -10184,
+        'source_type': 1,
+        'id': 2,
+        'link': 3,
+      });
+    },
+  );
+
   testWidgets(
     'Detail action shortcuts open Where Used sheet and Ask Lorekeeper from a detail page',
     (tester) async {
@@ -538,67 +685,39 @@ void main() {
         query: (_, _) async => const [],
       );
       GetIt.instance.registerSingleton<ReferenceGraph>(graph);
-      GetIt.instance.registerSingleton<RouteResolver>(resolver);
       GetIt.instance.registerSingleton<WhereUsedQueryUseCase>(queryUseCase);
 
       const recordContext = AgentRecordContext(
         table: 'item_template',
         tableLabel: '物品模板',
-        recordKey: '#19019',
+        recordKey: '#19,019',
         recordName: '雷霆之怒',
         keyValues: {'entry': 19019},
       );
       final routerFacade = GetIt.instance.get<RouterFacade>();
-      final detailRouter = RootStackRouter.build(
-        routes: [
-          NamedRouteDef(
-            name: 'ScaffoldRoute',
-            path: '/',
-            builder: (_, _) => const ScaffoldPage(),
-            children: [
-              NamedRouteDef(
-                name: 'DetailRoute',
-                path: '',
-                builder: (_, _) => FoxyDetailPageLayout(
-                  title: '物品详情',
-                  recordKey: '#19019',
-                  recordName: '雷霆之怒',
-                  actions: [
-                    WhereUsedActionButton(
-                      table: 'item_template',
-                      column: 'entry',
-                      id: 19019,
-                      recordKey: '#19019',
-                      recordName: '雷霆之怒',
-                      graph: graph,
-                    ),
-                    AskAgentActionButton(
-                      recordContext: recordContext,
-                      routerFacade: routerFacade,
-                    ),
-                  ],
-                  child: const FoxyTab(
-                    tabs: [Text('基本信息')],
-                    contents: [
-                      Center(child: ShadInput(placeholder: Text('物品名称'))),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+      await pumpDetail(
+        tester,
+        NamedRouteDef(
+          name: ItemTemplateDetailRoute.name,
+          path: '',
+          builder: (_, _) => const FoxyDetailPageLayout(
+            title: '物品详情',
+            persistedKey: 19019,
+            recordKey: '#19,019',
+            recordName: '雷霆之怒',
+            child: FoxyTab(
+              tabs: [Text('基本信息')],
+              contents: [Center(child: ShadInput(placeholder: Text('物品名称')))],
+            ),
           ),
-        ],
+        ),
       );
-      addTearDown(detailRouter.dispose);
-
-      tester.view.physicalSize = const Size(1400, 1000);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      await tester.pumpWidget(
-        ShadApp.router(routerConfig: detailRouter.config()),
+      expect(
+        tester
+            .widget<WhereUsedActionButton>(find.byType(WhereUsedActionButton))
+            .id,
+        19019,
       );
-      await tester.pumpAndSettle();
 
       // Focus an input inside the detail form to verify shortcuts fire while editing.
       await tester.tap(find.byType(ShadInput));
@@ -791,6 +910,27 @@ class _CompleteSetupViewModel extends SetupStatusViewModel {
   Future<void> prepare() async {}
 }
 
+class _ConditionRepository extends ConditionRepository {
+  static const initial = ConditionEntity(
+    sourceTypeOrReferenceId: 17,
+    sourceEntry: 116,
+    conditionTypeOrReference: 1,
+    conditionValue1: 10,
+  );
+
+  @override
+  Future<ConditionEntity?> getCondition(ConditionKey key) async => initial;
+
+  @override
+  Future<void> storeCondition(ConditionEntity condition) async {}
+
+  @override
+  Future<void> updateCondition(
+    ConditionKey originalKey,
+    ConditionEntity condition,
+  ) async {}
+}
+
 class _EmptyRegistry implements DbcExportRegistry {
   @override
   bool contains(String tableName) => false;
@@ -810,4 +950,20 @@ class _MemoryConfigUtil extends ConfigUtil {
 
   @override
   Future<Map<String, dynamic>> load() async => Map.of(data);
+}
+
+class _SmartScriptRepository extends SmartScriptRepository {
+  @override
+  Future<SmartScriptEntity> createSmartScript({
+    int entryOrGuid = 0,
+    int sourceType = 0,
+  }) async => const SmartScriptEntity(
+    entryOrGuid: -10184,
+    sourceType: 1,
+    id: 2,
+    link: 3,
+  );
+
+  @override
+  Future<void> storeSmartScript(SmartScriptEntity smartScript) async {}
 }

@@ -35,8 +35,8 @@ class _DisenchantLootTemplateDetailPageState
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.disenchantLootTemplate.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#${key.entry}:${key.item}',
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [DisenchantLootTemplateView(viewModel: viewModel)],

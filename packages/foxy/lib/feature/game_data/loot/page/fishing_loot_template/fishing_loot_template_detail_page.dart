@@ -37,8 +37,8 @@ class _FishingLootTemplateDetailPageState
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.fishingLootTemplate.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#${key.entry}:${key.item}',
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [FishingLootTemplateView(viewModel: viewModel)],

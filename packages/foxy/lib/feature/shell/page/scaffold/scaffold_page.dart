@@ -395,12 +395,10 @@ class _ScaffoldPageState extends State<ScaffoldPage>
 
   List<Widget> _buildDetailHeaderActions(
     BuildContext context, {
-    required String title,
-    required String? recordKey,
+    required Object persistedKey,
+    required String recordKey,
     required String? recordName,
-    required bool isNew,
   }) {
-    if (isNew || recordKey == null) return const [];
     if (!GetIt.instance.isRegistered<RouteResolver>()) return const [];
 
     RouteData? routeData;
@@ -413,14 +411,10 @@ class _ScaffoldPageState extends State<ScaffoldPage>
 
     final resolver = GetIt.instance.get<RouteResolver>();
     final target = resolver.targetForRouteName(routeData.name);
-    if (target == null || target.keyColumns.isEmpty) return const [];
-
-    final id = resolver.parsePrimaryId(recordKey);
-    final keyValues = resolver.extractRecordKeys(
-      routeData.name,
-      routeArgs: routeData.args,
-      recordKey: recordKey,
-    );
+    if (target == null) return const [];
+    final keyValues = target.keyValues(persistedKey);
+    if (keyValues.isEmpty) return const [];
+    final id = keyValues[target.keyColumns.first];
     final recordContext = AgentRecordContext(
       table: target.table,
       tableLabel: resolver.tableDisplayName(target.table),

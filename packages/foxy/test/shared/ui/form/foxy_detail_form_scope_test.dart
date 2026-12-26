@@ -337,6 +337,7 @@ void main() {
         tester,
         FoxyDetailPageLayout(
           title: '生物详情',
+          persistedKey: 123,
           recordKey: '#123',
           recordName: '狼',
           child: FoxyTab(
@@ -498,6 +499,7 @@ void main() {
         tester,
         FoxyDetailPageLayout(
           title: '物品详情',
+          persistedKey: 647,
           recordKey: '#647',
           recordName: 'Destiny',
           child: FoxyTab(

@@ -37,9 +37,9 @@ class _SpellGroupDetailPageState extends State<SpellGroupDetailPage> {
         final groupId = key ?? 0;
         return FoxyDetailPageLayout(
           title: RouterMenu.spellGroup.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.description,
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             contents: [

@@ -36,9 +36,9 @@ class _ItemDisplayInfoDetailPageState extends State<ItemDisplayInfoDetailPage> {
                   : entity.modelName0);
         return FoxyDetailPageLayout(
           title: RouterMenu.itemDisplayInfo.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [ItemDisplayInfoView(viewModel: viewModel)],

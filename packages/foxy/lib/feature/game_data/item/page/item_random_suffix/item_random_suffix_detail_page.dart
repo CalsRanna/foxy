@@ -37,9 +37,9 @@ class _ItemRandomSuffixDetailPageState
                   : entity.internalName);
         return FoxyDetailPageLayout(
           title: RouterMenu.itemRandomSuffix.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [ItemRandomSuffixView(viewModel: viewModel)],

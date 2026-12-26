@@ -61,9 +61,9 @@ class _CreatureDetailPageState extends State<CreatureDetailPage>
             : 0;
         return FoxyDetailPageLayout(
           title: RouterMenu.creature.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: key == null ? null : '模板 #${viewModel.entity.value?.id}',
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             contents: [

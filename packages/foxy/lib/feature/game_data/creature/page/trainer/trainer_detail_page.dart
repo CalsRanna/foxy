@@ -37,9 +37,9 @@ class _TrainerDetailPageState extends State<TrainerDetailPage> {
         final trainerId = key ?? 0;
         return FoxyDetailPageLayout(
           title: RouterMenu.trainer.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.greeting,
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             contents: [

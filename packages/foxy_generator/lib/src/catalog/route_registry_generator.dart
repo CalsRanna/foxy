@@ -282,6 +282,26 @@ final class FoxyRouteRegistryGenerator implements Generator {
       ..writeln('    required this.table,')
       ..writeln('    required this.keyColumns,')
       ..writeln('  });')
+      ..writeln()
+      ..writeln('  Map<String, int> keyValues(Object persistedKey) =>')
+      ..writeln('      switch ((table, persistedKey)) {')
+      ..writeln(
+        '        (_, int id) when keyColumns.length == 1 => {keyColumns.single: id},',
+      );
+    for (final module in compositeKeyModules) {
+      buffer.writeln(
+        '        (${dartStringLiteral(module.table)}, ${module.keyClassName} key) => {',
+      );
+      for (final field in module.keyFields) {
+        buffer.writeln(
+          '          ${dartStringLiteral(field.column)}: key.${field.fieldName},',
+        );
+      }
+      buffer.writeln('        },');
+    }
+    buffer
+      ..writeln('        _ => const {},')
+      ..writeln('      };')
       ..writeln('}')
       ..writeln()
       ..writeln('/// Generated single-key route registration.')

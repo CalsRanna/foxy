@@ -29,9 +29,9 @@ class _PageTextDetailPageState extends State<PageTextDetailPage> {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.pageText.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.text,
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [PageTextView(viewModel: viewModel)],

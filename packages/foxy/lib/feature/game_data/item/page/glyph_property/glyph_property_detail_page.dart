@@ -30,8 +30,8 @@ class _GlyphPropertyDetailPageState extends State<GlyphPropertyDetailPage> {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.glyphProperty.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [GlyphPropertyView(viewModel: viewModel)],

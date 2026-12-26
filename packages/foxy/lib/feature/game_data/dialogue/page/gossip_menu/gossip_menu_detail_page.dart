@@ -31,8 +31,8 @@ class _GossipMenuDetailPageState extends State<GossipMenuDetailPage> {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.gossipMenu.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#${key.menuId}:${key.textId}',
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息'), Text('选项')],
             contents: [

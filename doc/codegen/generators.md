@@ -309,7 +309,7 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 ### `FoxyRouteRegistryGenerator`（[route_registry_generator.dart]）
 
 - 入口文件：`lib/app/router/route_resolver.dart` → `route_resolver.routes.g.dart`（独立 `LibraryBuilder` 输出，不走 `combining_builder`）。
-- 聚合 `@FoxyFullEntity` / `@FoxyFullField(..., key: true)`、`@FoxyRepository(linkKey: ...)`、ViewModel 注解以及 `*_list_page.dart` / `*_detail_page.dart` 的路由构造参数与子 Tab 关系，生成 `RouteRegistry`（单主键/复合主键路由映射、父表回退映射与路由名反查表），供 `RouteResolver` 统一服务 Where Used 跳转、博学者 `foxy://` 深链解析与详情页顶栏动作注入。
+- 聚合 `@FoxyFullEntity` / `@FoxyFullField(..., key: true)`、`@FoxyRepository(linkKey: ...)`、ViewModel 注解以及 `*_list_page.dart` / `*_detail_page.dart` 的路由构造参数与子 Tab 关系，生成 `RouteRegistry`（单主键/复合主键路由映射、父表回退映射与路由名反查表），供 `RouteResolver` 统一服务 Where Used 跳转、博学者 `foxy://` 深链解析与详情页顶栏动作注入。顶栏使用 `GeneratedRouteTarget.keyValues` 将已保存的单键或复合键映射为完整的物理列名和值，路由参数只用于初始化记录。
 
 ---
 

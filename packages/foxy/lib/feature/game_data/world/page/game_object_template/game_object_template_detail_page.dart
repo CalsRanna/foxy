@@ -71,9 +71,9 @@ class _GameObjectTemplateDetailPageState
         ];
         return FoxyDetailPageLayout(
           title: RouterMenu.gameObjectTemplate.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: template?.name,
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             contents: [

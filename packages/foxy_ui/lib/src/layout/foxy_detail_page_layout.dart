@@ -5,10 +5,9 @@ import 'package:foxy_ui/foxy_ui.dart';
 /// detail-page context.
 typedef FoxyDetailHeaderActionsBuilder = List<Widget> Function(
   BuildContext context, {
-  required String title,
-  required String? recordKey,
+  required Object persistedKey,
+  required String recordKey,
   required String? recordName,
-  required bool isNew,
 });
 
 /// Ambient scope supplying default page-level header actions (such as Where
@@ -42,15 +41,15 @@ class FoxyDetailHeaderActionsScope extends InheritedWidget {
 class FoxyDetailPageLayout extends StatelessWidget {
   final String title;
 
+  /// The last saved key passed through to header actions, null for a new record.
+  final Object? persistedKey;
+
   /// Formatted identifier of the persisted record (e.g. `#1234`), or null when
   /// creating a new record.
   final String? recordKey;
 
   /// Optional human-readable record title shown next to [recordKey].
   final String? recordName;
-
-  /// Whether the page is currently creating a brand-new record.
-  final bool isNew;
 
   /// Optional lightweight page-level actions pinned to the right side of the
   /// detail header (e.g. Where Used lookup or Ask Lorekeeper).
@@ -62,25 +61,25 @@ class FoxyDetailPageLayout extends StatelessWidget {
     super.key,
     required this.title,
     required this.child,
-    this.recordKey,
+    required this.persistedKey,
+    required this.recordKey,
     this.recordName,
-    this.isNew = false,
     this.actions = const [],
   });
 
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
-    final ambientActions =
-        FoxyDetailHeaderActionsScope.maybeOf(context)?.call(
+    final effectiveActions = [
+      if (persistedKey != null && recordKey != null)
+        ...?FoxyDetailHeaderActionsScope.maybeOf(context)?.call(
           context,
-          title: title,
-          recordKey: recordKey,
+          persistedKey: persistedKey!,
+          recordKey: recordKey!,
           recordName: recordName,
-          isNew: isNew,
-        ) ??
-        const <Widget>[];
-    final effectiveActions = [...ambientActions, ...actions];
+        ),
+      ...actions,
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -100,13 +99,13 @@ class FoxyDetailPageLayout extends StatelessWidget {
                   spacing: FoxyTheme.spacingSm,
                   children: [
                     FoxyHeader(title),
-                    if (recordKey != null)
+                    if (persistedKey == null)
+                      const _FoxyNewRecordBadge()
+                    else if (recordKey != null)
                       _FoxyRecordBadge(
                         recordKey: recordKey!,
                         recordName: recordName,
-                      )
-                    else if (isNew)
-                      const _FoxyNewRecordBadge(),
+                      ),
                   ],
                 ),
               ),

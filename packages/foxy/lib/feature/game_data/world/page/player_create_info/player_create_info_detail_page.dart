@@ -55,9 +55,9 @@ class _PlayerCreateInfoDetailPageState
       ];
       return FoxyDetailPageLayout(
         title: RouterMenu.playerCreateInfo.detailLabel,
+        persistedKey: key,
         recordKey: key == null ? null : '#${key.race}:${key.class_}',
         recordName: recordName,
-        isNew: key == null,
         child: FoxyTab(
           tabs: tabs,
           contents: [

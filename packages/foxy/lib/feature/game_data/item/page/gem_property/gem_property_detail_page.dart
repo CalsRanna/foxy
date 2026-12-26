@@ -29,8 +29,8 @@ class _GemPropertyDetailPageState extends State<GemPropertyDetailPage> {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.gemProperty.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [GemPropertyView(viewModel: viewModel)],

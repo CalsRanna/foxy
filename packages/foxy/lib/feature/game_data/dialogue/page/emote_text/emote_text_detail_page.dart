@@ -37,9 +37,9 @@ class _EmoteTextDetailPageState extends State<EmoteTextDetailPage> {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.emoteText.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.name,
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             onTabChanged: (index) {

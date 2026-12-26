@@ -44,9 +44,9 @@ class _SkillLineDetailPageState extends State<SkillLineDetailPage> {
                   : entity.displayNameLangEnUS);
         return FoxyDetailPageLayout(
           title: RouterMenu.skillLine.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             contents: [

@@ -473,7 +473,7 @@ void main() {
       expect(resolver.resolveList('unknown_module'), isNull);
     });
 
-    test('resolves detail route names to targets and parses primary IDs', () {
+    test('maps persisted keys to their detail route columns', () {
       final itemTarget = resolver.targetForRouteName('ItemTemplateDetailRoute');
       expect(itemTarget, isNotNull);
       expect(itemTarget!.table, 'item_template');
@@ -486,11 +486,15 @@ void main() {
 
       expect(resolver.targetForRouteName('UnknownDetailRoute'), isNull);
 
-      expect(resolver.parsePrimaryId('#19019'), 19019);
-      expect(resolver.parsePrimaryId('#21:31'), 21);
-      expect(resolver.parsePrimaryId('  #42:1:0  '), 42);
-      expect(resolver.parsePrimaryId(null), isNull);
-      expect(resolver.parsePrimaryId('invalid'), isNull);
+      const gossipKey = GossipMenuKey(menuId: 21, textId: 31);
+      expect(itemTarget.keyValues(19019), {'entry': 19019});
+      expect(gossipTarget.keyValues(gossipKey), {'MenuID': 21, 'TextID': 31});
+      expect(itemTarget.keyValues(gossipKey), isEmpty);
+      expect(gossipTarget.keyValues(21), isEmpty);
+      expect(
+        gossipTarget.keyValues(const PlayerCreateInfoKey(race: 21, class_: 31)),
+        isEmpty,
+      );
     });
 
     test('SharedDi registers ReferenceGraph and RouteResolver', () {
@@ -587,73 +591,6 @@ void main() {
       expect(resolver.resolveLink('https://example.com/item/1'), isNull);
       expect(resolver.resolveLink('foxy://unknown_table/1'), isNull);
       expect(resolver.resolveLink('foxy://setting/nonexistent'), isNull);
-    });
-
-    test('extracts single and composite primary keys for detail routes', () {
-      expect(
-        resolver.extractRecordKeys(
-          ItemTemplateDetailRoute.name,
-          recordKey: '#19019',
-        ),
-        {'entry': 19019},
-      );
-
-      expect(
-        resolver.extractRecordKeys(
-          GossipMenuDetailRoute.name,
-          recordKey: '#21:31',
-        ),
-        {'MenuID': 21, 'TextID': 31},
-      );
-
-      expect(
-        resolver.extractRecordKeys(
-          SmartScriptDetailRoute.name,
-          routeArgs: const SmartScriptDetailRouteArgs(
-            scriptKey: SmartScriptKey(
-              entryOrGuid: -10184,
-              sourceType: 0,
-              id: 2,
-              link: 1,
-            ),
-          ),
-          recordKey: '#-10184:2',
-        ),
-        {'entryorguid': -10184, 'source_type': 0, 'id': 2, 'link': 1},
-      );
-
-      expect(
-        resolver.extractRecordKeys(
-          ConditionDetailRoute.name,
-          routeArgs: const ConditionDetailRouteArgs(
-            conditionKey: ConditionKey(
-              sourceTypeOrReferenceId: 17,
-              sourceGroup: 0,
-              sourceEntry: 116,
-              sourceId: 0,
-              elseGroup: 0,
-              conditionTypeOrReference: 1,
-              conditionTarget: 0,
-              conditionValue1: 10,
-              conditionValue2: 0,
-              conditionValue3: 0,
-            ),
-          ),
-          recordKey: '#17:116',
-        ),
-        {
-          'SourceTypeOrReferenceId': 17,
-          'SourceGroup': 0,
-          'SourceEntry': 116,
-          'SourceId': 0,
-          'ElseGroup': 0,
-          'ConditionTypeOrReference': 1,
-          'ConditionTarget': 0,
-          'ConditionValue1': 10,
-          'ConditionValue2': 0,
-          'ConditionValue3': 0,
-        },
-      );
     });
   });
 }

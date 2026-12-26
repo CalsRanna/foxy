@@ -105,6 +105,8 @@ class _AddonState extends State<CreatureTemplateAddonView> {
             contains('static const routeTargetsByRouteName'),
             contains("'CreatureTemplateDetailRoute': GeneratedRouteTarget("),
             contains("'DisableDetailRoute': GeneratedRouteTarget("),
+            contains("('playercreateinfo', PlayerCreateInfoKey key)"),
+            contains("'class': key.class_"),
           ]),
         ),
       },

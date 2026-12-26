@@ -35,9 +35,9 @@ class _QuestInfoDetailPageState extends State<QuestInfoDetailPage> {
                   : entity.infoNameLangEnUS);
         return FoxyDetailPageLayout(
           title: RouterMenu.questInfo.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [QuestInfoView(viewModel: viewModel)],

@@ -48,9 +48,9 @@ class _SpellItemEnchantmentDetailPageState
                   : entity.nameLangEnUS);
         return FoxyDetailPageLayout(
           title: RouterMenu.spellItemEnchantment.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             contents: [

@@ -35,9 +35,9 @@ class _ItemSetDetailPageState extends State<ItemSetDetailPage> {
                   : entity.nameLangEnUS);
         return FoxyDetailPageLayout(
           title: RouterMenu.itemSet.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [ItemSetView(viewModel: viewModel)],

@@ -100,9 +100,9 @@ class _CreatureTemplateDetailPageState extends State<CreatureTemplateDetailPage>
         final creatureId = key ?? 0;
         return FoxyDetailPageLayout(
           title: RouterMenu.creatureTemplate.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: template?.name,
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             contents: [

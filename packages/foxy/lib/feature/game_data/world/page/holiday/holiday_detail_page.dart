@@ -33,9 +33,9 @@ class _HolidayDetailPageState extends State<HolidayDetailPage> {
             : entity.textureFileName;
         return FoxyDetailPageLayout(
           title: RouterMenu.holiday.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: recordName,
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [HolidayView(viewModel: viewModel)],

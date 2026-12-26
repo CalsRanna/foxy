@@ -37,8 +37,8 @@ class _SmartScriptDetailPageState extends State<SmartScriptDetailPage> {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.smartScript.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#${key.entryOrGuid}:${key.id}',
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [SmartScriptView(viewModel: viewModel)],

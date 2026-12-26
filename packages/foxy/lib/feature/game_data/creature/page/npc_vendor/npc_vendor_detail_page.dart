@@ -30,10 +30,10 @@ class _NpcVendorDetailPageState extends State<NpcVendorDetailPage> {
         final key = viewModel.persistedKey.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.npcVendor.detailLabel,
+          persistedKey: key,
           recordKey: key == null
               ? null
               : '#${key.entry}:${key.item}:${key.extendedCost}',
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [NpcVendorDetailView(viewModel: viewModel)],

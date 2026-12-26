@@ -318,7 +318,7 @@ class AgentViewModel with FieldControllerMixin {
       _pendingSummaryFuture = null;
       return;
     }
-    _pendingSummaryFuture = _loadContextSummary(context, token);
+    _pendingSummaryFuture = _loadContextSummary(initial, token);
   }
 
   void stop() {
@@ -510,19 +510,15 @@ class AgentViewModel with FieldControllerMixin {
     } catch (error) {
       LoggerUtil.instance.w('load agent record context summary failed: $error');
     }
-    if (token == _summaryRequestToken) {
-      final current = _attachedContexts[null];
-      if (current != null &&
-          current.table == context.table &&
-          current.recordKey == context.recordKey) {
-        final updated = current.copyWith(
-          summaryFields: summary,
-          loadingSummary: false,
-        );
-        _attachedContexts[null] = updated;
-        if (activeSessionId.value == null) {
-          attachedContext.value = updated;
-        }
+    if (token == _summaryRequestToken &&
+        identical(_attachedContexts[null], context)) {
+      final updated = context.copyWith(
+        summaryFields: summary,
+        loadingSummary: false,
+      );
+      _attachedContexts[null] = updated;
+      if (activeSessionId.value == null) {
+        attachedContext.value = updated;
       }
     }
     return summary;

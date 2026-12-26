@@ -54,9 +54,9 @@ class _GameEventDetailPageState extends State<GameEventDetailPage> {
         final eventEntry = key ?? 0;
         return FoxyDetailPageLayout(
           title: RouterMenu.gameEvent.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.description,
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             contents: [

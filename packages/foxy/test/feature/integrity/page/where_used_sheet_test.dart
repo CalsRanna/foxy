@@ -105,16 +105,15 @@ void main() {
               builder:
                   (
                     _, {
-                    required title,
+                    required persistedKey,
                     required recordKey,
                     required recordName,
-                    required isNew,
                   }) => [
-                    if (!isNew && recordKey != null)
+                    if (persistedKey is int)
                       WhereUsedActionButton(
                         table: 'item_template',
                         column: 'entry',
-                        id: resolver.parsePrimaryId(recordKey),
+                        id: persistedKey,
                         recordKey: recordKey,
                         recordName: recordName,
                         graph: graph,
@@ -122,6 +121,7 @@ void main() {
                   ],
               child: const FoxyDetailPageLayout(
                 title: '物品详情',
+                persistedKey: 19019,
                 recordKey: '#19019',
                 recordName: '雷霆之怒',
                 child: FoxyTab(

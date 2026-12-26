@@ -31,9 +31,9 @@ class _BroadcastTextDetailPageState extends State<BroadcastTextDetailPage> {
         final entity = viewModel.entity.value;
         return FoxyDetailPageLayout(
           title: RouterMenu.broadcastText.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: entity?.displayText,
-          isNew: key == null,
           child: FoxyTab(
             tabs: const [Text('基本信息')],
             contents: [BroadcastTextView(viewModel: viewModel)],

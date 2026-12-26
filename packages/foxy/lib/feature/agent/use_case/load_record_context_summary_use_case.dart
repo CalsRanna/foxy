@@ -81,12 +81,17 @@ final class LoadRecordContextSummaryUseCase {
     final keyColumnNames = <String>{};
     for (final entry in context.keyValues.entries) {
       final column = table.findColumn(entry.key);
-      if (column == null || entry.value == null) continue;
+      if (column == null || entry.value == null) return const {};
       whereClauses.add('${_quoteId(column.name)} = ?');
       params.add(entry.value);
       keyColumnNames.add(column.name.toLowerCase());
     }
-    if (whereClauses.isEmpty) return const {};
+    // A partial composite key could select a different row under LIMIT 1.
+    if (table.primaryKey.any(
+      (column) => !keyColumnNames.contains(column.name.toLowerCase()),
+    )) {
+      return const {};
+    }
 
     final tableRef = _quoteTable(table);
     final sql =

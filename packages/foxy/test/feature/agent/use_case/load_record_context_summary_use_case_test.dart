@@ -77,6 +77,55 @@ void main() {
       expect(summary.length, 5);
     });
 
+    test('only queries a complete composite key with known columns', () async {
+      final queries = <List<Object?>>[];
+      final useCase = LoadRecordContextSummaryUseCase.custom(
+        getCatalog: () async => const TableCatalog([
+          TableInfo(
+            name: 'gossip_menu',
+            label: '对话菜单',
+            columns: [
+              ColumnInfo(
+                name: 'MenuID',
+                label: '',
+                type: 'int',
+                primaryKey: true,
+              ),
+              ColumnInfo(
+                name: 'TextID',
+                label: '',
+                type: 'int',
+                primaryKey: true,
+              ),
+            ],
+          ),
+        ]),
+        query: (sql, [params = const []]) async {
+          queries.add(params);
+          return [];
+        },
+      );
+      Future<void> load(Map<String, Object?> keys) async {
+        await useCase.execute(
+          AgentRecordContext(
+            table: 'gossip_menu',
+            tableLabel: '对话菜单',
+            recordKey: '#21:31',
+            keyValues: keys,
+          ),
+        );
+      }
+
+      await load({'MenuID': 21});
+      await load({'MenuID': 21, 'TextID': null});
+      await load({'MenuID': 21, 'TextID': 31, 'Unknown': 1});
+      expect(queries, isEmpty);
+      await load({'menuid': 21, 'TextID': 31});
+      expect(queries, [
+        [21, 31],
+      ]);
+    });
+
     test(
       'returns empty map when table is missing or key values are empty',
       () async {

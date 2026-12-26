@@ -46,9 +46,9 @@ class _PoolTemplateDetailPageState extends State<PoolTemplateDetailPage> {
         final poolEntry = key ?? 0;
         return FoxyDetailPageLayout(
           title: RouterMenu.poolTemplate.detailLabel,
+          persistedKey: key,
           recordKey: key == null ? null : '#$key',
           recordName: viewModel.entity.value?.description,
-          isNew: key == null,
           child: FoxyTab(
             tabs: tabs,
             contents: [
