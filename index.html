@@ -1,25 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="dark" data-accent="foxy">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Foxy — 面向 AzerothCore (WoW 3.3.5) 的现代桌面数据库工作台</title>
-  <meta name="description" content="Foxy 是面向 AzerothCore（WoW 3.3.5）的开源桌面数据库编辑器，涵盖 55 个数据模块、8 大业务域、博学者 AI 查库、反向引用追踪、数据体检、DBC 同步与一键 MPQ 补丁导出。" />
-  <meta name="theme-color" content="#141211" id="metaThemeColor" />
+  <title>Foxy — AzerothCore 桌面数据库编辑器</title>
+  <meta name="description" content="Foxy 是面向 AzerothCore（WoW 3.3.5）的开源桌面数据库编辑器，支持世界库与 68 张 DBC 编辑、反向引用追踪、数据体检、博学者只读 AI 查询与一键 MPQ 导出。" />
+  <meta name="theme-color" content="#11100F" id="metaThemeColor" />
 
-  <!-- Icons -->
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
 
-  <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Foxy — 改写艾泽拉斯的桌面数据库工作台" />
-  <meta property="og:description" content="面向 WoW 3.3.5 (AzerothCore) 的现代开源桌面数据库编辑器：55 个数据模块、5 套主题配色、博学者 AI 查库、数据体检、DBC 同步与一键 MPQ 导出。" />
+  <meta property="og:title" content="Foxy — AzerothCore 桌面数据库编辑器" />
+  <meta property="og:description" content="面向 WoW 3.3.5 (AzerothCore) 的开源桌面数据库编辑器：55 个数据模块、反向引用、数据体检、博学者 AI 查询与一键 MPQ 补丁导出。" />
   <meta property="og:url" content="https://calsranna.github.io/foxy/" />
   <meta property="og:image" content="https://calsranna.github.io/foxy/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Prevent theme flash before stylesheet paint -->
   <script>
     (function () {
       try {
@@ -27,7 +24,11 @@
         if (saved === 'light' || saved === 'dark') {
           document.documentElement.setAttribute('data-theme', saved);
           var meta = document.getElementById('metaThemeColor');
-          if (meta) meta.setAttribute('content', saved === 'light' ? '#F8F7F6' : '#141211');
+          if (meta) meta.setAttribute('content', saved === 'light' ? '#FAF9F7' : '#11100F');
+        }
+        var savedAccent = localStorage.getItem('foxy-site-accent');
+        if (savedAccent && /^(foxy|stormwind|orgrimmar|emerald|dalaran)$/.test(savedAccent)) {
+          document.documentElement.setAttribute('data-accent', savedAccent);
         }
       } catch (e) {}
     })();
@@ -35,600 +36,341 @@
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
+  <a class="skip-link" href="#main">跳到正文</a>
 
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand" aria-label="Foxy 首页">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 1024 1024">
-            <defs>
-              <linearGradient id="navFire" x2="0" y2="1">
-                <stop stop-color="#ffb039" />
-                <stop offset=".55" stop-color="#ff7211" />
-                <stop offset="1" stop-color="#e54800" />
-              </linearGradient>
-            </defs>
-            <path fill="url(#navFire)" fill-rule="evenodd" d="M512 244 Q543 244 574 251 Q710 179 815 67 Q881 210 804 405 Q828 460 905 460 L894 403 C1010 518 934 708 753 766 Q651 799 568 893 Q609 758 732 693 Q864 624 882 517 C848 571 800 585 718 612 C593 652 564 764 512 962 C460 764 431 652 306 612 C224 585 176 571 142 517 Q160 624 292 693 Q415 758 456 893 Q373 799 271 766 C90 708 14 518 130 403 L119 460 Q196 460 220 405 Q143 210 209 67 Q314 179 450 251 Q481 244 512 244 Z M238 455 Q401 431 454 626 Q396 586 342 574 Q260 551 238 455 Z M786 455 Q623 431 570 626 Q628 586 682 574 Q764 551 786 455 Z" />
-          </svg>
-        </span>
-        <span class="brand-name">Foxy</span>
-        <span class="ver-chip mono" id="navVer">v1.5.2</span>
+        <svg class="brand-icon" width="22" height="22" viewBox="0 0 1024 1024" aria-hidden="true">
+          <defs>
+            <linearGradient id="foxyMark" x2="0" y2="1">
+              <stop stop-color="#FFB039" />
+              <stop offset=".55" stop-color="#FF7211" />
+              <stop offset="1" stop-color="#E54800" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#foxyMark)" fill-rule="evenodd" d="M512 244 Q543 244 574 251 Q710 179 815 67 Q881 210 804 405 Q828 460 905 460 L894 403 C1010 518 934 708 753 766 Q651 799 568 893 Q609 758 732 693 Q864 624 882 517 C848 571 800 585 718 612 C593 652 564 764 512 962 C460 764 431 652 306 612 C224 585 176 571 142 517 Q160 624 292 693 Q415 758 456 893 Q373 799 271 766 C90 708 14 518 130 403 L119 460 Q196 460 220 405 Q143 210 209 67 Q314 179 450 251 Q481 244 512 244 Z M238 455 Q401 431 454 626 Q396 586 342 574 Q260 551 238 455 Z M786 455 Q623 431 570 626 Q628 586 682 574 Q764 551 786 455 Z" />
+        </svg>
+        <span>Foxy</span>
       </a>
 
       <nav class="nav" aria-label="主导航">
-        <a href="#preview">工作台预览</a>
-        <a href="#modules">模块与工作流</a>
-        <a href="#download">版本下载</a>
-        <a href="#changelog">更新日志</a>
+        <a href="#features">特性</a>
+        <a href="#coverage">数据覆盖</a>
+        <a href="#download">下载</a>
+        <a href="https://github.com/CalsRanna/foxy" target="_blank" rel="noopener">GitHub</a>
       </nav>
 
-      <div class="nav-right">
-        <button type="button" class="icon-btn" id="siteThemeToggle" aria-label="切换浅色或深色主题" title="切换网站浅色 / 深色模式">
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="切换浅色或深色主题" title="切换浅色 / 深色模式">
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <a class="btn btn-ghost btn-sm nav-github" href="https://github.com/CalsRanna/foxy" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
-          <span>GitHub</span>
-        </a>
         <a class="btn btn-primary btn-sm" id="navDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.2/foxy-1.5.2.zip" target="_blank" rel="noopener">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>下载</span>
+          下载 <span class="mono" id="navVer">v1.5.2</span>
         </a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero + Interactive Workbench Stage -->
+    <!-- Hero: Asymmetric 2-Column Editorial + Bespoke Data-Relation Visual -->
     <section class="hero" id="top">
-      <div class="hero-backdrop" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <a href="#changelog" class="release-pill" id="heroPill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span class="pill-ver mono" id="heroPillTag">v1.5.2</span>
-            <span class="pill-sep" aria-hidden="true"></span>
-            <span class="pill-text" id="heroPillText">新增生物/物体实例、编队、路径点与更新渠道切换 · 2026-12-24</span>
-            <span class="pill-arrow" aria-hidden="true">→</span>
-          </a>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-tag mono">
+              <span class="diamond" aria-hidden="true"></span>
+              <span>AzerothCore · WoW 3.3.5</span>
+            </div>
+            <h1>面向 AzerothCore 的<br />原生桌面数据库编辑器</h1>
+            <p class="hero-lead">
+              维护 WoW 3.3.5 世界库与 68 张 DBC，集成反向引用、数据体检、「博学者」AI 查库与一键 MPQ 导出。
+            </p>
 
-          <h1 class="hero-title">
-            改写艾泽拉斯的<br class="hero-br" />
-            <span class="title-ember">桌面数据库工作台</span>
-          </h1>
-
-          <p class="hero-sub">
-            面向 AzerothCore（WoW 3.3.5）的现代开源编辑器。打通世界库与 68 张 DBC，集成「博学者」AI 查库、反向引用追踪、数据一致性体检与一键 MPQ 补丁导出。
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" id="heroDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.2/foxy-1.5.2.zip" target="_blank" rel="noopener">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span id="heroDlText">下载 Windows 便携版 v1.5.2</span>
-            </a>
-            <a class="btn btn-outline btn-lg" href="#download">
-              查看 Stable / Nightly
-            </a>
-            <a class="btn btn-ghost btn-lg" href="https://github.com/CalsRanna/foxy" target="_blank" rel="noopener">
-              浏览源码 ↗
-            </a>
-          </div>
-
-          <div class="hero-meta">
-            <span id="heroMetaSize">Windows 便携版 · 25.4 MB</span>
-            <span class="meta-dot">·</span>
-            <span>MIT 开源</span>
-            <span class="meta-dot">·</span>
-            <span>支持 macOS / Linux 源码构建</span>
-          </div>
-        </div>
-
-        <!-- Interactive Desktop Workbench Stage -->
-        <div class="workbench-stage" id="preview">
-          <div class="stage-toolbar">
-            <div class="scene-tabs" role="tablist" aria-label="切换产品工作台场景">
-              <button type="button" class="scene-tab active" role="tab" aria-selected="true" data-scene="workbench">
-                <span>实例与引用</span>
-                <kbd class="kbd">Ctrl+U</kbd>
-              </button>
-              <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="agent">
-                <span>博学者 AI</span>
-                <kbd class="kbd">Ctrl+L</kbd>
-              </button>
-              <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="health">
-                <span>数据体检</span>
-                <kbd class="kbd">扫描</kbd>
-              </button>
-              <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="mpq">
-                <span>DBC 与 MPQ</span>
-                <kbd class="kbd">Ctrl+Shift+E</kbd>
-              </button>
+            <div class="hero-buttons">
+              <a class="btn btn-primary btn-lg" id="heroDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.2/foxy-1.5.2.zip" target="_blank" rel="noopener">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>下载 Windows 便携版</span>
+              </a>
+              <a class="btn btn-outline btn-lg" href="#download">
+                Nightly 与源码
+              </a>
             </div>
 
-            <div class="stage-right">
-              <div class="preset-picker" role="group" aria-label="预览应用内置五套主题配色">
-                <span class="preset-label">应用主题</span>
-                <button type="button" class="preset-dot active" data-preset="foxy" title="狐橙暖石 (Foxy)" aria-label="狐橙暖石主题" aria-pressed="true"></button>
-                <button type="button" class="preset-dot" data-preset="stormwind" title="暴风城 (Stormwind)" aria-label="暴风城主题" aria-pressed="false"></button>
-                <button type="button" class="preset-dot" data-preset="orgrimmar" title="奥格瑞玛 (Orgrimmar)" aria-label="奥格瑞玛主题" aria-pressed="false"></button>
-                <button type="button" class="preset-dot" data-preset="emerald" title="翡翠梦境 (Emerald)" aria-label="翡翠梦境主题" aria-pressed="false"></button>
-                <button type="button" class="preset-dot" data-preset="dalaran" title="达拉然 (Dalaran)" aria-label="达拉然主题" aria-pressed="false"></button>
-              </div>
-              <div class="mini-seg" role="group" aria-label="切换工作台深浅模式">
-                <button type="button" class="active" data-winmode="dark">深色</button>
-                <button type="button" data-winmode="light">浅色</button>
-              </div>
-              <button type="button" class="btn btn-outline btn-xs" id="openLightboxBtn" title="放大查看工作台">放大 ⤢</button>
-            </div>
+            <p class="hero-meta mono" id="heroMeta">
+              v1.5.2 · 25.4 MB · 2026-12-24 · MIT
+            </p>
           </div>
 
-          <!-- Simulated Foxy Desktop Application Window -->
-          <div class="win-shell" id="winShell" data-preset="foxy" data-mode="dark">
-            <div class="win-chrome">
-              <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-              <div class="win-addr">
-                <span class="conn-dot" aria-hidden="true"></span>
-                <span class="mono" id="winTitle">Foxy 1.5.2 — acore_world · 127.0.0.1:3306</span>
+          <!-- Bespoke Architectural Data-Relation Plate (swappable via HERO_SCREENSHOT) -->
+          <div class="hero-visual-col">
+            <figure class="hero-screenshot-frame" id="heroStage" hidden>
+              <img id="heroVisual" alt="Foxy 桌面应用界面截图" decoding="async" />
+            </figure>
+
+            <div class="blueprint-plate" id="heroDiagram" aria-label="Foxy 数据关联与同步流程示意图">
+              <span class="bp-tick bp-tl" aria-hidden="true"></span>
+              <span class="bp-tick bp-tr" aria-hidden="true"></span>
+              <span class="bp-tick bp-bl" aria-hidden="true"></span>
+              <span class="bp-tick bp-br" aria-hidden="true"></span>
+              <div class="bp-glow" aria-hidden="true"></div>
+
+              <div class="bp-head mono">
+                <span class="bp-head-left">
+                  <span class="bp-dot"></span>
+                  acore_world · foxy
+                </span>
+                <span class="bp-head-right">ReferenceGraph</span>
               </div>
-              <div class="win-chrome-right">
-                <span class="win-theme-tag" id="winThemeTag">狐橙暖石 · 深色</span>
-                <span class="win-mode-hint" id="winCaption">交互预览</span>
+
+              <!-- Primary Entity Node -->
+              <div class="bp-node bp-node-root">
+                <div class="bp-node-top mono">
+                  <span class="bp-table">item_template</span>
+                  <span class="bp-id">#49623</span>
+                </div>
+                <div class="bp-node-main">
+                  <span class="bp-rarity legendary" aria-hidden="true"></span>
+                  <strong>影之哀伤</strong>
+                  <span class="bp-sub mono">iLvl 284 · zhCN</span>
+                </div>
               </div>
-            </div>
 
-            <!-- Real screenshot image slot (auto-enabled when SCREENSHOTS_CONFIG[scene] is configured) -->
-            <img id="winRealShot" class="win-real-shot" alt="Foxy 桌面应用实机截图" />
+              <!-- Hairline SVG Connector Trunk -->
+              <svg class="bp-connectors" viewBox="0 0 420 44" fill="none" aria-hidden="true" preserveAspectRatio="none">
+                <path d="M210 0 V18 C210 24 205 26 198 26 H76 C70 26 66 30 66 36 V44" stroke="var(--bp-line-accent)" stroke-width="1.2" />
+                <path d="M210 0 V44" stroke="var(--bp-line-accent)" stroke-width="1.2" />
+                <path d="M210 0 V18 C210 24 215 26 222 26 H344 C350 26 354 30 354 36 V44" stroke="var(--bp-line)" stroke-width="1.2" />
+                <circle cx="210" cy="2" r="2.5" fill="var(--accent)" />
+                <circle cx="66" cy="42" r="2.2" fill="var(--accent)" />
+                <circle cx="210" cy="42" r="2.2" fill="var(--accent)" />
+                <circle cx="354" cy="42" r="2.2" fill="var(--muted)" />
+              </svg>
 
-            <div class="win-body" id="winMockContent">
-              <aside class="win-sidebar" aria-label="应用侧边栏预览">
-                <div class="wsb-head">
-                  <span class="wsb-logo">
-                    <svg width="14" height="14" viewBox="0 0 1024 1024" aria-hidden="true"><path fill="var(--w-primary)" fill-rule="evenodd" d="M512 244 Q543 244 574 251 Q710 179 815 67 Q881 210 804 405 Q828 460 905 460 L894 403 C1010 518 934 708 753 766 Q651 799 568 893 Q609 758 732 693 Q864 624 882 517 C848 571 800 585 718 612 C593 652 564 764 512 962 C460 764 431 652 306 612 C224 585 176 571 142 517 Q160 624 292 693 Q415 758 456 893 Q373 799 271 766 C90 708 14 518 130 403 L119 460 Q196 460 220 405 Q143 210 209 67 Q314 179 450 251 Q481 244 512 244 Z"/></svg>
-                    Foxy
-                  </span>
-                  <span class="wsb-ver mono">3.3.5</span>
+              <!-- Linked Reference Nodes -->
+              <div class="bp-children">
+                <div class="bp-node bp-node-sm">
+                  <div class="bp-node-top mono">
+                    <span>creature_loot</span>
+                    <span class="bp-accent">⌘U</span>
+                  </div>
+                  <div class="bp-node-label">#36597 巫妖王</div>
                 </div>
-
-                <button type="button" class="wsb-item" data-jump-scene="workbench">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-                  <span>工作台</span>
-                </button>
-                <button type="button" class="wsb-item" data-wsb="health" data-jump-scene="health">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                  <span>数据体检</span>
-                </button>
-                <button type="button" class="wsb-item" data-wsb="agent" data-jump-scene="agent">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
-                  <span>博学者</span>
-                </button>
-
-                <div class="wsb-divider"></div>
-
-                <button type="button" class="wsb-item active" data-wsb="workbench" data-jump-scene="workbench">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
-                  <span>生物实例</span>
-                </button>
-                <button type="button" class="wsb-item" data-jump-scene="workbench">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/></svg>
-                  <span>物品模板</span>
-                </button>
-                <button type="button" class="wsb-item" data-jump-scene="workbench">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                  <span>任务模板</span>
-                </button>
-                <button type="button" class="wsb-item" data-jump-scene="workbench">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                  <span>SmartAI 脚本</span>
-                </button>
-                <button type="button" class="wsb-item" data-wsb="mpq" data-jump-scene="mpq">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-                  <span>DBC 与 MPQ</span>
-                </button>
-
-                <div class="wsb-foot">
-                  <div class="wsb-foot-row"><span>元库</span><code class="mono">foxy</code></div>
-                  <div class="wsb-foot-row"><span>编码</span><code class="mono">utf8mb4</code></div>
+                <div class="bp-node bp-node-sm">
+                  <div class="bp-node-top mono">
+                    <span>quest_template</span>
+                    <span class="bp-accent">FK</span>
+                  </div>
+                  <div class="bp-node-label">#24748 影之哀伤</div>
                 </div>
-              </aside>
-
-              <div class="win-canvas">
-                <!-- Scene 1: Instances, Items & Interactive Where Used -->
-                <div class="w-scene active" id="scene-workbench">
-                  <div class="w-header">
-                    <div>
-                      <div class="w-crumb mono">世界库 / creature · item_template · *_locale</div>
-                      <h2 class="w-title">核心记录与反向引用 <span class="w-hint-inline">点击任意行切换右侧引用图谱</span></h2>
-                    </div>
-                    <div class="w-badges">
-                      <span class="w-pill primary">⌘K 跨模块跳转</span>
-                      <span class="w-pill">v1.5.2 实例 &amp; 编队</span>
-                    </div>
+                <div class="bp-node bp-node-sm">
+                  <div class="bp-node-top mono">
+                    <span>dbc_item</span>
+                    <span class="bp-ok">WDBC</span>
                   </div>
-
-                  <div class="w-split">
-                    <div class="w-panel">
-                      <table class="w-table" aria-label="示例游戏数据记录">
-                        <thead>
-                          <tr>
-                            <th>标识</th>
-                            <th>记录名称</th>
-                            <th>所属表</th>
-                            <th>概要</th>
-                          </tr>
-                        </thead>
-                        <tbody id="wbRecordTbody"></tbody>
-                      </table>
-                    </div>
-
-                    <div class="w-panel w-drawer" id="wbRefDrawer" aria-live="polite"></div>
-                  </div>
+                  <div class="bp-node-label">Display #65595</div>
                 </div>
+              </div>
 
-                <!-- Scene 2: Lorekeeper AI Agent -->
-                <div class="w-scene" id="scene-agent">
-                  <div class="w-header">
-                    <div>
-                      <div class="w-crumb mono">foxy_agent / 只读四库查询 · Responses 流式协议</div>
-                      <h2 class="w-title">博学者 · 数据库 AI 助手</h2>
-                    </div>
-                    <div class="w-badges">
-                      <span class="w-pill primary">上下文：item_template #49623</span>
-                      <span class="w-pill">认证库凭据自动脱敏</span>
-                    </div>
-                  </div>
-
-                  <div class="w-panel w-chat">
-                    <div class="w-msg-user">
-                      查询「暗影冰霜碎片」在冰冠堡垒 25 人英雄模式下的掉落来源、对应首领刷新实例和掉率。
-                    </div>
-
-                    <details class="w-tool-trace" open>
-                      <summary>
-                        <span class="w-trace-ok">✓</span>
-                        <span class="mono">search_game_entities("暗影冰霜碎片")</span>
-                        <span class="w-trace-meta mono">142ms</span>
-                        <span class="w-trace-sep">·</span>
-                        <span class="mono">query_sql (SELECT 只读)</span>
-                        <span class="w-trace-meta mono">218ms</span>
-                      </summary>
-                      <pre class="w-sql mono">SELECT c.guid, ct.entry, COALESCE(ctl.Name, ct.name) AS boss, clt.Chance
-FROM creature_loot_template clt
-JOIN creature_template ct ON ct.lootid = clt.Entry
-LEFT JOIN creature_template_locale ctl ON ctl.entry = ct.entry AND ctl.locale = 'zhCN'
-LEFT JOIN creature c ON c.id1 = ct.entry
-WHERE clt.Item = 50274 ORDER BY clt.Chance DESC LIMIT 12;</pre>
-                    </details>
-
-                    <div class="w-msg-ai">
-                      <p>
-                        已定位物品 <span class="w-deeplink mono">foxy://item/50274</span>（暗影冰霜碎片），共命中 <strong>12</strong> 个 25H 首领掉落模板：
-                      </p>
-                      <div class="w-ai-grid">
-                        <div class="w-ai-chip">
-                          <span>玛洛加尔领主 (25H)</span>
-                          <strong class="mono">55.00%</strong>
-                        </div>
-                        <div class="w-ai-chip">
-                          <span>普崔塞德教授 (25H)</span>
-                          <strong class="mono">55.00%</strong>
-                        </div>
-                        <div class="w-ai-chip">
-                          <span>辛达苟萨 (25H)</span>
-                          <strong class="mono">55.00%</strong>
-                        </div>
-                        <div class="w-ai-chip highlight">
-                          <span>巫妖王 (25H) · 实例 #138420</span>
-                          <strong class="mono">100.00%</strong>
-                        </div>
-                      </div>
-                      <p class="w-ai-foot">
-                        点击回复中的 <code class="mono">foxy://</code> 链接可直接跳回应用内详情页；在任意记录按 <code class="mono">Ctrl+L</code> 即可挂载上下文发起新会话。
-                      </p>
-                    </div>
-                  </div>
+              <!-- Bottom Export / Agent Bar -->
+              <div class="bp-pipeline mono">
+                <div class="bp-pipe-row">
+                  <span class="bp-pipe-key">⌘⇧E</span>
+                  <span class="bp-pipe-val">server/dbc/ + patch-zhCN-9.MPQ</span>
+                  <span class="bp-ok">68 DBC ✓</span>
                 </div>
-
-                <!-- Scene 3: Data Health / Integrity Check -->
-                <div class="w-scene" id="scene-health">
-                  <div class="w-header">
-                    <div>
-                      <div class="w-crumb mono">feature/integrity / 分批索引扫描 · 后台循环引用检测</div>
-                      <h2 class="w-title">数据体检报告</h2>
-                    </div>
-                    <div class="w-badges">
-                      <span class="w-pill success">已扫描 55 模块 · 1.84s</span>
-                      <div class="w-filter-pills" id="healthFilters">
-                        <button type="button" class="active" data-hfilter="all">全部 (4)</button>
-                        <button type="button" data-hfilter="broken">断链</button>
-                        <button type="button" data-hfilter="chance">概率</button>
-                        <button type="button" data-hfilter="dbc">DBC</button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="w-panel">
-                    <table class="w-table" aria-label="数据体检发现的问题示例">
-                      <thead>
-                        <tr>
-                          <th>分类</th>
-                          <th>表与主键</th>
-                          <th>诊断原因</th>
-                          <th>快捷处置</th>
-                        </tr>
-                      </thead>
-                      <tbody id="healthTbody"></tbody>
-                    </table>
-                  </div>
-                </div>
-
-                <!-- Scene 4: DBC & MPQ One-Click Export -->
-                <div class="w-scene" id="scene-mpq">
-                  <div class="w-header">
-                    <div>
-                      <div class="w-crumb mono">feature/data_sync / 后台 Isolate · 单次读库双目标导出</div>
-                      <h2 class="w-title">一键导出服务端 DBC + 客户端 MPQ</h2>
-                    </div>
-                    <div class="w-badges">
-                      <span class="w-pill primary">⌘⇧E 组合导出</span>
-                      <span class="w-pill success">68 项 WDBC 头校验通过</span>
-                    </div>
-                  </div>
-
-                  <div class="w-panel w-mpq-panel">
-                    <div class="w-mpq-top">
-                      <div>
-                        <div class="w-mpq-target">
-                          输出目标：<code class="mono">server/dbc/</code> &amp; <code class="mono">Data/zhCN/patch-zhCN-9.MPQ</code>
-                        </div>
-                        <div class="w-mpq-sub">
-                          记忆上次成功的 MPQ 文件名；导出完成时自动核对 DBC 同步警告，图标缓存支持 BLP (DXT1/3/5) 实时解码。
-                        </div>
-                      </div>
-                      <span class="w-mpq-pct mono">100%</span>
-                    </div>
-                    <div class="w-progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
-                      <div class="w-progress-fill"></div>
-                    </div>
-                    <table class="w-table">
-                      <thead>
-                        <tr>
-                          <th>DBC 文件</th>
-                          <th>元数据库表</th>
-                          <th>导出记录数</th>
-                          <th>校验状态</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr><td class="mono">Item.dbc</td><td class="mono">foxy.dbc_item</td><td class="mono">41,286</td><td class="w-ok">已写入服务端与 MPQ</td></tr>
-                        <tr><td class="mono">Spell.dbc</td><td class="mono">foxy.dbc_spell</td><td class="mono">49,839</td><td class="w-ok">已写入服务端与 MPQ</td></tr>
-                        <tr><td class="mono">SpellCastTimes.dbc</td><td class="mono">foxy.dbc_spell_cast_times</td><td class="mono">128</td><td class="w-ok">已写入服务端与 MPQ</td></tr>
-                        <tr><td class="mono">ItemDisplayInfo.dbc</td><td class="mono">foxy.dbc_item_display_info</td><td class="mono">65,120</td><td class="w-ok">已写入服务端与 MPQ</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
+                <div class="bp-pipe-row">
+                  <span class="bp-pipe-key">⌘L</span>
+                  <span class="bp-pipe-val">博学者只读检索 → foxy://item/49623</span>
+                  <span class="bp-muted">只读</span>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- Key Engineering Numbers Strip -->
-        <div class="metric-strip">
-          <div class="metric-item">
-            <strong class="mono">55</strong>
-            <span>覆盖 8 大业务域的独立数据模块</span>
-          </div>
-          <div class="metric-item">
-            <strong class="mono">68</strong>
-            <span>完整 Schema 校验的 WoW 3.3.5 DBC 定义</span>
-          </div>
-          <div class="metric-item">
-            <strong class="mono">5 × 2</strong>
-            <span>官方主题预设 × 深浅双模式平滑切换</span>
-          </div>
-          <div class="metric-item">
-            <strong class="mono">MIT</strong>
-            <span>开源免费，支持字段级 Diff、SQL 导出与事务回滚</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Core Workflow & 55-Module Panorama -->
-    <section class="sec sec-alt" id="modules">
+    <!-- Core Capabilities -->
+    <section class="section" id="features">
       <div class="container">
-        <div class="sec-head">
-          <div>
-            <div class="sec-kicker mono">Workflow &amp; Coverage</div>
-            <h2 class="sec-title">从编辑到发布，完整数据闭环</h2>
-            <p class="sec-desc">围绕 AzerothCore 复杂的多表关联与客户端同步痛点设计，每个环节都可追溯、可校验、可撤销。</p>
-          </div>
+        <div class="section-intro">
+          <h2>核心能力</h2>
         </div>
 
-        <!-- 4-step workflow loop -->
-        <div class="workflow-grid">
-          <article class="wf-card">
-            <div class="wf-num mono">01</div>
-            <h3>结构化编辑与关联子表</h3>
-            <p>自动处理复合主键、动态枚举与位标志选择器；开启 <code class="mono">*_locale</code> 本地化后优先显示中文，DBC 原生支持 16 语种字段。</p>
-            <div class="wf-foot mono">生物实例 · 编队 · 路径点 · SmartAI</div>
-          </article>
-
-          <article class="wf-card">
-            <div class="wf-num mono">02</div>
-            <h3>反向引用与全库体检</h3>
-            <p>在已保存记录按 <kbd class="kbd">⌘U</kbd> 实时反查引用位置；通过「数据体检」分批扫描断链外键、掉率超 100%、未同步 DBC 与循环引用。</p>
-            <div class="wf-foot mono">ReferenceGraph · Where Used</div>
-          </article>
-
-          <article class="wf-card">
-            <div class="wf-num mono">03</div>
-            <h3>博学者 AI 双向联动</h3>
-            <p>按 <kbd class="kbd">⌘L</kbd> 将当前记录摘要挂载到对话，只读检索世界/角色/认证/Foxy 四库数据，回复中的 <code class="mono">foxy://</code> 链接直达详情页。</p>
-            <div class="wf-foot mono">只读 SQL · 敏感凭据自动过滤</div>
-          </article>
-
-          <article class="wf-card">
-            <div class="wf-num mono">04</div>
-            <h3>Diff 审计、回滚与一键导出</h3>
-            <p>每次写操作自动记录字段级前后 Diff，支持导出可重放 SQL 补丁与事务回滚；按 <kbd class="kbd">⌘⇧E</kbd> 单次读库同时输出 DBC 与 MPQ。</p>
-            <div class="wf-foot mono">activity_log · SQL 导出 · WDBC</div>
-          </article>
-        </div>
-
-        <!-- 55-Module Interactive Directory -->
-        <div class="catalog-box">
-          <div class="catalog-head">
-            <div>
-              <h3 class="catalog-title">55 个数据模块全景</h3>
-              <p class="catalog-sub">按应用内「更多」功能目录的 8 大业务域实时归类，支持中英文名称与物理表名检索。</p>
+        <div class="feature-grid">
+          <article class="feature-cell">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
             </div>
-            <div class="catalog-search-wrap">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" id="moduleSearch" class="field-input" placeholder="筛选模块或表名，如 loot / dbc_spell / 编队…" aria-label="筛选数据模块" />
-            </div>
-          </div>
+            <h3>结构化编辑与子表</h3>
+            <p>覆盖模板、刷新实例、编队、路径点与 SmartAI，支持复合主键、<code>*_locale</code> 中文优先及 16 语种 DBC。</p>
+          </article>
 
-          <div class="domain-tabs" id="domainTabs" role="tablist" aria-label="按业务域筛选模块"></div>
-          <div class="module-grid" id="moduleGrid"></div>
-          <div class="catalog-more" id="catalogMore" hidden>
-            <button type="button" class="btn btn-outline btn-sm" id="toggleAllModulesBtn">展开全部 55 个模块 ↓</button>
-          </div>
+          <article class="feature-cell">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </div>
+            <h3>反向引用查询</h3>
+            <p>按 <kbd>⌘U</kbd> 反查引用当前记录的全部世界库与已导入 DBC 表，按表分组预览并直达详情。</p>
+          </article>
+
+          <article class="feature-cell">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>只读数据体检</h3>
+            <p>分批索引扫描断链引用、任务缺失、掉落组概率超限、未同步 <code>Item.dbc</code> 与循环引用。</p>
+          </article>
+
+          <article class="feature-cell">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.4L19.2 10.2l-5.4 1.8L12 17.4l-1.8-5.4-5.4-1.8 5.4-1.8z"/></svg>
+            </div>
+            <h3>博学者 AI 查库</h3>
+            <p>只读检索四库数据并过滤凭据列；按 <kbd>⌘L</kbd> 挂载当前记录提问，<code>foxy://</code> 链接直达应用页面。</p>
+          </article>
+
+          <article class="feature-cell">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <h3>DBC 同步与一键 MPQ</h3>
+            <p>按 <kbd>⌘⇧E</kbd> 单次读库同步导出服务端 DBC 与客户端 MPQ，并直接解码显示 BLP 游戏图标。</p>
+          </article>
+
+          <article class="feature-cell">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </div>
+            <h3>变更 Diff 与事务回滚</h3>
+            <p>记录每次编辑的字段级前后 Diff，支持导出可重放 SQL 补丁或事务撤销。</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Release Download Center -->
-    <section class="sec" id="download">
+    <!-- Data Coverage -->
+    <section class="section" id="coverage">
       <div class="container">
-        <div class="sec-head">
-          <div>
-            <div class="sec-kicker mono">
-              Releases
-              <span class="sync-badge" id="dlSyncPill">已实时同步 GitHub Releases</span>
-            </div>
-            <h2 class="sec-title">选择你的发行渠道</h2>
-            <p class="sec-desc">所有便携版压缩包均由 GitHub Actions 自动构建并直链托管于 GitHub Releases，解压即用，升级自动保留本地配置与缓存。</p>
-          </div>
-          <a class="btn btn-outline btn-sm" href="https://github.com/CalsRanna/foxy/releases" target="_blank" rel="noopener">全部 Releases ↗</a>
-        </div>
+        <div class="split-layout">
+          <div class="split-aside">
+            <h2>55 个数据模块，<br />8 大业务域</h2>
+            <p>
+              支持 <kbd>⌘K</kbd> 跨模块检索物品、生物、任务与法术并直达详情。
+            </p>
 
-        <div class="dl-grid">
-          <article class="dl-card dl-card-stable">
-            <div class="dl-card-top">
-              <span class="tag tag-ember">推荐 · 稳定版 Stable</span>
-              <span class="mono dl-date" id="stableDate">2026-12-24</span>
-            </div>
-            <div class="dl-card-body">
-              <h3 id="stableTitle">Foxy v1.5.2</h3>
-              <p>适合日常内容制作与正式服维护。内置自动更新器支持 SHA-256 校验与无缝覆盖替换，保留 <code class="mono">config.yaml</code>、博学者会话与图标缓存。</p>
-            </div>
-            <div class="dl-specs">
-              <div>
-                <span>安装包</span>
-                <strong class="mono" id="stableFile">foxy-1.5.2.zip</strong>
+            <div class="palette-box">
+              <div class="palette-label">内置主题</div>
+              <div class="palette-swatches" id="accentSwatches" role="group" aria-label="切换艾泽拉斯主题点缀色">
+                <button type="button" class="swatch-pill active" data-accent-pick="foxy">
+                  <i style="background:#F07332"></i>狐橙暖石
+                </button>
+                <button type="button" class="swatch-pill" data-accent-pick="stormwind">
+                  <i style="background:#58A6FF"></i>暴风城
+                </button>
+                <button type="button" class="swatch-pill" data-accent-pick="orgrimmar">
+                  <i style="background:#DC4C3E"></i>奥格瑞玛
+                </button>
+                <button type="button" class="swatch-pill" data-accent-pick="emerald">
+                  <i style="background:#34D399"></i>翡翠梦境
+                </button>
+                <button type="button" class="swatch-pill" data-accent-pick="dalaran">
+                  <i style="background:#C882FF"></i>达拉然
+                </button>
               </div>
-              <div>
-                <span>体积</span>
-                <strong class="mono" id="stableSize">25.4 MB</strong>
-              </div>
-              <div>
-                <span>独立元库</span>
-                <strong class="mono">foxy</strong>
-              </div>
-            </div>
-            <div class="dl-actions">
-              <a class="btn btn-primary" id="stableDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.2/foxy-1.5.2.zip" target="_blank" rel="noopener">下载 v1.5.2 ZIP</a>
-              <a class="btn btn-outline" id="stableRelBtn" href="https://github.com/CalsRanna/foxy/releases/latest" target="_blank" rel="noopener">Release 详情 ↗</a>
-            </div>
-          </article>
-
-          <article class="dl-card">
-            <div class="dl-card-top">
-              <span class="tag tag-indigo">每日测试版 Nightly</span>
-              <span class="mono dl-date" id="nightlyDate">2026-12-26</span>
-            </div>
-            <div class="dl-card-body">
-              <h3 id="nightlyTitle">Nightly · 20261226-ee74405</h3>
-              <p>每日 03:17 基于通过 CI 的 <code class="mono">main</code> 最新提交构建。Windows 版可在「设置 → 关于 Foxy → 更新渠道」内直接切换并下载回退。</p>
-            </div>
-            <div class="dl-specs">
-              <div>
-                <span>安装包</span>
-                <strong class="mono" id="nightlyFile" title="foxy-nightly-20261226-ee74405.zip">foxy-nightly-20261226-ee74405.zip</strong>
-              </div>
-              <div>
-                <span>体积</span>
-                <strong class="mono" id="nightlySize">25.4 MB</strong>
-              </div>
-              <div>
-                <span>独立元库</span>
-                <strong class="mono">foxy_nightly</strong>
-              </div>
-            </div>
-            <div class="callout-warn">
-              <strong>试用前请备份世界库：</strong>Nightly 与稳定版使用独立元库，但连接同一套 AzerothCore 时仍共享世界库、角色库与认证库；切回稳定版不会撤销对世界库的修改。
-            </div>
-            <div class="dl-actions">
-              <a class="btn btn-outline" id="nightlyDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/nightly/foxy-nightly-20261226-ee74405.zip" target="_blank" rel="noopener">下载 Nightly ZIP</a>
-              <a class="btn btn-ghost" href="https://github.com/CalsRanna/foxy/releases/tag/nightly" target="_blank" rel="noopener">Nightly 历史包 ↗</a>
-            </div>
-          </article>
-        </div>
-
-        <!-- Compact Cross-platform & Docker Strip -->
-        <div class="dev-strip">
-          <div class="dev-strip-list">
-            <div class="dev-strip-item">
-              <span class="dev-strip-label">macOS / Linux</span>
-              <span>支持源码构建运行（Flutter 3.47+ / Dart 3.13+）：<code class="mono">flutter run -d macos</code> / <code class="mono">linux</code></span>
-            </div>
-            <div class="dev-strip-item">
-              <span class="dev-strip-label">零配置体验库</span>
-              <span>没有现成服务端？仓库自带 <code class="mono">docker compose up -d</code> 一键拉起 MySQL 8 与官方 DBC 数据</span>
             </div>
           </div>
-          <a class="btn btn-outline btn-sm" href="https://github.com/CalsRanna/foxy#快速开始" target="_blank" rel="noopener">查看快速开始 ↗</a>
+
+          <dl class="domain-list">
+            <div class="domain-row">
+              <dt>物品与装备 <span class="mono">12</span></dt>
+              <dd>物品模板、扩展购买条件、装备属性分配、装备成长数值、宝石属性、雕文属性、货币、套装、物品随机附魔、随机属性、随机后缀、物品外观</dd>
+            </div>
+            <div class="domain-row">
+              <dt>世界与活动 <span class="mono">11</span></dt>
+              <dd>游戏对象模板、游戏对象实例、出生信息、区域、成就、传送点、阵营、阵营模板、刷新池、节日、世界事件</dd>
+            </div>
+            <div class="domain-row">
+              <dt>掉落模板 <span class="mono">8</span></dt>
+              <dd>生物击杀掉落、游戏对象掉落、偷窃掉落、剥皮掉落、引用掉落模板、分解掉落、钓鱼掉落、邮件掉落</dd>
+            </div>
+            <div class="domain-row">
+              <dt>生物与 NPC <span class="mono">6</span></dt>
+              <dd>生物模板、生物实例、训练师、生物台词、路径点、NPC 商人</dd>
+            </div>
+            <div class="domain-row">
+              <dt>对话与文本 <span class="mono">6</span></dt>
+              <dd>对话菜单、对话选项、NPC 文本、广播文本、页面文本、表情文本</dd>
+            </div>
+            <div class="domain-row">
+              <dt>法术与技能 <span class="mono">5</span></dt>
+              <dd>法术、物品附魔、天赋、技能线、法术组叠加规则</dd>
+            </div>
+            <div class="domain-row">
+              <dt>任务系统 <span class="mono">4</span></dt>
+              <dd>任务模板、任务声望、任务分类、任务类型</dd>
+            </div>
+            <div class="domain-row">
+              <dt>脚本与规则 <span class="mono">3</span></dt>
+              <dd>SmartAI 脚本、条件、全局禁用</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- Upgraded Split Changelog Reader -->
-    <section class="sec sec-alt" id="changelog">
+    <!-- Download & Recent Releases -->
+    <section class="section" id="download">
       <div class="container">
-        <div class="sec-head">
-          <div>
-            <div class="sec-kicker mono">
-              Changelog
-              <span class="sync-badge" id="clSyncPill">已同步 Releases</span>
+        <div class="release-layout">
+          <div class="download-col">
+            <h2>下载 Foxy</h2>
+
+            <div class="channel-cards">
+              <div class="channel-card channel-card-primary">
+                <div class="channel-info">
+                  <div class="channel-title">
+                    <strong id="stableTitle">稳定版 v1.5.2</strong>
+                    <span class="channel-badge">推荐</span>
+                  </div>
+                  <div class="channel-meta mono" id="stableMeta">2026-12-24 · 25.4 MB · 元库 foxy</div>
+                </div>
+                <div class="channel-actions">
+                  <a class="btn btn-primary btn-sm" id="stableDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.2/foxy-1.5.2.zip" target="_blank" rel="noopener">下载 ZIP</a>
+                  <a class="link-quiet" id="stableRelBtn" href="https://github.com/CalsRanna/foxy/releases/latest" target="_blank" rel="noopener">说明 ↗</a>
+                </div>
+              </div>
+
+              <div class="channel-card">
+                <div class="channel-info">
+                  <div class="channel-title">
+                    <strong id="nightlyTitle">Nightly · 20261226-ee74405</strong>
+                  </div>
+                  <div class="channel-meta mono" id="nightlyMeta">2026-12-26 · 25.4 MB · 元库 foxy_nightly</div>
+                  <p>每日构建，试用前请备份世界库。</p>
+                </div>
+                <div class="channel-actions">
+                  <a class="btn btn-outline btn-sm" id="nightlyDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/nightly/foxy-nightly-20261226-ee74405.zip" target="_blank" rel="noopener">下载 ZIP</a>
+                  <a class="link-quiet" href="https://github.com/CalsRanna/foxy/releases/tag/nightly" target="_blank" rel="noopener">历史包 ↗</a>
+                </div>
+              </div>
             </div>
-            <h2 class="sec-title">版本更新日志</h2>
-            <p class="sec-desc">按版本浏览完整变更，支持按「新增 / 改进 / 修复」过滤与关键词检索，内容同步自仓库 <code class="mono">packages/foxy/CHANGELOG.md</code> 与 GitHub Releases。</p>
+
+            <div class="dev-notes">
+              <p><strong>macOS / Linux</strong> — <code>flutter run -d macos</code> / <code>linux</code></p>
+              <p><strong>本地体验库</strong> — <code>docker compose up -d</code> · <a href="https://github.com/CalsRanna/foxy#快速开始" target="_blank" rel="noopener">快速开始 ↗</a></p>
+            </div>
           </div>
-          <a class="btn btn-outline btn-sm" href="https://github.com/CalsRanna/foxy/blob/main/packages/foxy/CHANGELOG.md" target="_blank" rel="noopener">完整 CHANGELOG.md ↗</a>
-        </div>
 
-        <div class="cl-layout">
-          <aside class="cl-rail" id="clIndex" role="tablist" aria-label="选择要查看的版本"></aside>
-
-          <article class="cl-pane">
-            <div class="cl-pane-head" id="clDetailHead"></div>
-            <div class="cl-filter-bar">
-              <div class="seg" id="clKindFilters" role="group" aria-label="按变更类型筛选">
-                <button type="button" class="active" data-clkind="all">全部</button>
-                <button type="button" data-clkind="add">新增</button>
-                <button type="button" data-clkind="imp">改进</button>
-                <button type="button" data-clkind="fix">修复</button>
-              </div>
-              <div class="catalog-search-wrap">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input id="clSearch" class="field-input" type="search" placeholder="搜索当前版本变更，如 实例 / DBC / 博学者…" aria-label="搜索更新日志" />
-              </div>
+          <div class="releases-col">
+            <div class="releases-head">
+              <h2>近期版本</h2>
+              <a class="link-quiet" href="https://github.com/CalsRanna/foxy/releases" target="_blank" rel="noopener">全部更新日志 ↗</a>
             </div>
-            <div class="cl-pane-body" id="clDetailBody"></div>
-          </article>
+            <div class="release-timeline" id="releaseFeed"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -636,30 +378,20 @@ WHERE clt.Item = 50274 ORDER BY clt.Chance DESC LIMIT 12;</pre>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-mark small" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 1024 1024"><path fill="var(--primary)" fill-rule="evenodd" d="M512 244 Q543 244 574 251 Q710 179 815 67 Q881 210 804 405 Q828 460 905 460 L894 403 C1010 518 934 708 753 766 Q651 799 568 893 Q609 758 732 693 Q864 624 882 517 C848 571 800 585 718 612 C593 652 564 764 512 962 C460 764 431 652 306 612 C224 585 176 571 142 517 Q160 624 292 693 Q415 758 456 893 Q373 799 271 766 C90 708 14 518 130 403 L119 460 Q196 460 220 405 Q143 210 209 67 Q314 179 450 251 Q481 244 512 244 Z"/></svg>
-        </span>
-        <div>
-          <strong>Foxy</strong> · MIT License © 2026 Cals Ranna
-          <p>面向 AzerothCore (WoW 3.3.5) 的开源桌面数据库编辑器，与 Blizzard Entertainment 无隶属关系。</p>
-        </div>
+      <div class="footer-left">
+        <span>Foxy · MIT © 2026 Cals Ranna</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span>与 Blizzard Entertainment 无隶属关系</span>
       </div>
-
       <div class="footer-links">
-        <a href="https://github.com/CalsRanna/foxy" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/CalsRanna/foxy" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/CalsRanna/foxy/releases" target="_blank" rel="noopener">Releases</a>
         <a href="https://github.com/CalsRanna/foxy/blob/main/doc/architecture.md" target="_blank" rel="noopener">架构文档</a>
         <a href="https://github.com/CalsRanna/foxy/blob/main/doc/roadmap.md" target="_blank" rel="noopener">路线图</a>
-        <a href="https://github.com/CalsRanna/foxy/issues" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://github.com/CalsRanna/foxy/issues" target="_blank" rel="noopener">反馈问题</a>
       </div>
     </div>
   </footer>
-
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="工作台放大预览" hidden>
-    <div class="lightbox-dialog" id="lightboxBox"></div>
-  </div>
 
   <script src="./assets/app.js"></script>
 </body>
