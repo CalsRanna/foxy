@@ -8,7 +8,7 @@ final class LinkedDetailEmitter {
 
   /// Member order follows the "Sort Members" rule: fields (_repository →
   /// link-key/editing-key/entity state signals → controllers → private
-  /// token) first, public methods by name (destroy → dispose → initSignals
+  /// token) first, public methods by name (dispose → initSignals
   /// → persist → setLinkKey), private methods by name
   /// (_afterApplyCandidate → _applyCandidate → _collectCandidate →
   /// _logActivity → _refresh).
@@ -61,60 +61,6 @@ final class LinkedDetailEmitter {
     buffer
       ..writeln('  int _refreshToken = 0;')
       ..writeln('  int _linkToken = 0;')
-      ..writeln()
-      ..writeln(
-        '  Future<void> destroy() => EntityWrittenEvent.capture(() async {',
-      )
-      ..writeln('    if (submitting.value) {')
-      ..writeln("      throw BusyException('operation already in progress');")
-      ..writeln('    }')
-      ..writeln('    final key = editingKey.value;')
-      ..writeln('    if (key == null) return;')
-      ..writeln('    final linkSnapshot = linkKey.value;')
-      ..writeln('    final linkToken = _linkToken;')
-      ..writeln('    submitting.value = true;')
-      ..writeln('    errorMessage.value = null;')
-      ..writeln('    try {')
-      ..writeln(
-        model.logNameFields.isEmpty
-            ? '      await _repository.destroy${model.baseName}(key);'
-            // The row is gone after the destroy; capture its name first so
-            // the activity log can record it.
-            : '      final record = '
-                  'await _repository.get${model.baseName}(key);\n'
-                  '      await _repository.destroy${model.baseName}(key);',
-      )
-      ..writeln(
-        '      if (linkToken != _linkToken || linkKey.value != linkSnapshot) {',
-      )
-      ..writeln('        return;')
-      ..writeln('      }')
-      ..writeln('      try {')
-      ..writeln(
-        model.logNameFields.isEmpty
-            ? '        _logActivity(ActivityActionType.delete, key);'
-            : '        await _logActivity(ActivityActionType.delete, key, record);',
-      )
-      ..writeln('      } catch (_) {')
-      ..writeln(
-        '        // Activity log is best-effort; failure (e.g. not registered in\n'
-        '        // tests) must not affect the main flow.',
-      )
-      ..writeln('      }')
-      ..writeln('      editingKey.value = null;')
-      ..writeln('      await _refresh();')
-      ..writeln('    } catch (error) {')
-      ..writeln(
-        '      if (linkToken != _linkToken || linkKey.value != linkSnapshot) {',
-      )
-      ..writeln('        return;')
-      ..writeln('      }')
-      ..writeln('      errorMessage.value = FoxyExceptions.message(error);')
-      ..writeln('      rethrow;')
-      ..writeln('    } finally {')
-      ..writeln('      submitting.value = false;')
-      ..writeln('    }')
-      ..writeln('  });')
       ..writeln()
       ..writeln('  void dispose() {')
       ..writeln('    disposeControllers();')

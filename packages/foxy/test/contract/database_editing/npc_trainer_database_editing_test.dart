@@ -275,7 +275,7 @@ void main() {
     tearDown(() async => GetIt.instance.reset());
 
     test(
-      'binds, updates, and unbinds a default trainer for a creature',
+      'saves a default trainer and resets the editor when switching creatures',
       () async {
         await viewModel.initSignals(linkKey: 20);
         expect(viewModel.editingKey.value, isNull);
@@ -291,9 +291,14 @@ void main() {
         await viewModel.persist();
         expect(relationRepository.rows[20]?.trainerId, 106);
 
-        await viewModel.destroy();
+        await relationRepository.destroyCreatureDefaultTrainer(20);
         expect(relationRepository.rows[20], isNull);
+        await viewModel.setLinkKey(10);
+        expect(viewModel.editingKey.value, 10);
+        expect(viewModel.trainerIdController.collect(), 100);
+        await viewModel.setLinkKey(20);
         expect(viewModel.editingKey.value, isNull);
+        expect(viewModel.trainerIdController.collect(), 0);
       },
     );
   });

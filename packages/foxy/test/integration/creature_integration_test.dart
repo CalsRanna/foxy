@@ -287,7 +287,7 @@ void main() {
       await creatures.destroyCreature(guid);
       expect(await creatures.getCreature(guid), isNull);
       expect((await addons.getCreatureAddon(guid))!.auras, '123 456');
-      await addon.destroy();
+      await addons.destroyCreatureAddon(guid);
       expect(await addons.getCreatureAddon(guid), isNull);
       await expectLater(
         addons.storeCreatureAddon(CreatureAddonEntity(guid: guid)),

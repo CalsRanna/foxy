@@ -61,10 +61,11 @@ void main() {
     expect(repository.rows[-66799]?.chance, 50.0);
     expect(viewModel.editingKey.value, -66799);
 
-    await viewModel.destroy();
+    await repository.destroySpellProc(viewModel.editingKey.value!);
 
     expect(repository.destroyedKeys, [-66799]);
     expect(repository.rows.containsKey(-66799), isFalse);
+    await viewModel.setLinkKey(12345);
     expect(viewModel.editingKey.value, isNull);
   });
 

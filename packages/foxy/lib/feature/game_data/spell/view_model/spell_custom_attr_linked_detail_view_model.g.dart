@@ -39,40 +39,6 @@ mixin _SpellCustomAttrLinkedDetailViewModelMixin on FieldControllerMixin {
   int _refreshToken = 0;
   int _linkToken = 0;
 
-  Future<void> destroy() => EntityWrittenEvent.capture(() async {
-    if (submitting.value) {
-      throw BusyException('operation already in progress');
-    }
-    final key = editingKey.value;
-    if (key == null) return;
-    final linkSnapshot = linkKey.value;
-    final linkToken = _linkToken;
-    submitting.value = true;
-    errorMessage.value = null;
-    try {
-      await _repository.destroySpellCustomAttr(key);
-      if (linkToken != _linkToken || linkKey.value != linkSnapshot) {
-        return;
-      }
-      try {
-        _logActivity(ActivityActionType.delete, key);
-      } catch (_) {
-        // Activity log is best-effort; failure (e.g. not registered in
-        // tests) must not affect the main flow.
-      }
-      editingKey.value = null;
-      await _refresh();
-    } catch (error) {
-      if (linkToken != _linkToken || linkKey.value != linkSnapshot) {
-        return;
-      }
-      errorMessage.value = FoxyExceptions.message(error);
-      rethrow;
-    } finally {
-      submitting.value = false;
-    }
-  });
-
   void dispose() {
     disposeControllers();
   }

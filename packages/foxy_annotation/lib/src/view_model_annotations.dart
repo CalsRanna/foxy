@@ -66,7 +66,7 @@ class FoxyDetailViewModel {
 ///
 /// Generates the controller boilerplate plus the single-row editor
 /// skeleton: link-key/editing-key/entity signals, race token,
-/// initSignals/setLinkKey/destroy/persist/_refresh (get-or-create: when no
+/// initSignals/setLinkKey/persist/_refresh (get-or-create: when no
 /// record exists, pre-create a default row via the repository's `create*`).
 /// Requires the entity to have exactly one physical Key (the link key is
 /// the primary key); composite-key forms stay hand-written. The entity and
@@ -78,8 +78,8 @@ class FoxyLinkedDetailViewModel {
   /// omitted, derived from the class name.
   final Type? entity;
 
-  /// Exception override: Repository type providing get/store/update/
-  /// destroy/create. When omitted, derived from the class name.
+  /// Exception override: Repository type providing get/store/update/create.
+  /// When omitted, derived from the class name.
   final Type? repository;
 
   /// Exception: enum-field names with a fallback (Map with explicit

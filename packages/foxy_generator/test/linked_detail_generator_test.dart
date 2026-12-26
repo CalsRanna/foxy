@@ -26,7 +26,7 @@ void main() {
               allOf(<Matcher>[
                 contains("EnumFieldController<String>(fallback: '')"),
                 contains('comment: commentController.collect(),'),
-                contains('await _repository.destroyAddon(key);'),
+                isNot(contains('Future<void> destroy(')),
                 contains(
                   "throw LinkNotLoadedException('link record not loaded');",
                 ),

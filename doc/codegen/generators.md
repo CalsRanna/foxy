@@ -274,9 +274,8 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 
 字段:`_repository` → `linkKey` / `editingKey` / `entity`(状态信号)→ `loading` / `submitting` / `errorMessage` → controller 样板(复用 `FormEmitter`)。
 
-方法(destroy → dispose → initSignals → persist → setLinkKey → _refresh):
+一对一表单只提供保存入口。生成 `dispose`、`initSignals`、`persist`、`setLinkKey` 和 `_refresh`，删除能力保留在仓库层。
 
-- `destroy()`:`editingKey` 为 null 直接 return(尚未创建);快照 `linkToken` + `linkKey`,操作后双守卫,再 `_refresh`;
 - `initSignals({linkKey})` → `setLinkKey(linkKey)`;
 - `persist()`:`linkKey` 非空校验;`_collectCandidate`;按 `editingKey` 区分 store/update;守卫后写 `entity` / `editingKey`(用 `candidate.singleKeyFieldName`)→ `_refresh`;
 - `setLinkKey(linkKey)`:已加载同 key 直接 return;**get-or-create 语义**在 `_refresh`:`getXxx(link)` → null 时 `createXxx(link)` 预建默认行 → `_applyCandidate`(编辑键:已有记录为 link,新预建为 null);
