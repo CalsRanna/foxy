@@ -6,8 +6,8 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Standard shell for all business dialogs in Foxy.
 ///
-/// Enforces consistent header pinning, sizing tiers ([DialogSize]), dismissible
-/// close-icon/PopScope coupling, and right-aligned footer actions.
+/// Enforces consistent header pinning, sizing tiers ([DialogSize]), and
+/// right-aligned footer actions.
 class FoxyDialog extends StatelessWidget {
   final String title;
   final Widget? titleTrailing;
@@ -32,6 +32,10 @@ class FoxyDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The barrier also controls Escape. Keep it out of PopScope so footer
+    // actions can still call maybePop when the barrier is locked.
+    final showCloseIcon =
+        dismissible && (ModalRoute.of(context)?.barrierDismissible ?? true);
     final titleWidget = titleTrailing == null
         ? Text(title, maxLines: 2, overflow: TextOverflow.ellipsis)
         : Row(
@@ -61,7 +65,7 @@ class FoxyDialog extends StatelessWidget {
       titlePinned: true,
       descriptionPinned: true,
       scrollable: scrollable,
-      closeIcon: dismissible ? null : const SizedBox.shrink(),
+      closeIcon: showCloseIcon ? null : const SizedBox.shrink(),
       closeIconData: HugeIcons.strokeRoundedCancel01,
       constraints: DialogUtil.constraints(context, size: size),
       actionsAxis: Axis.horizontal,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
@@ -13,10 +14,15 @@ void main() {
     );
   }
 
-  Future<void> openDialog(WidgetTester tester, WidgetBuilder builder) async {
+  Future<void> openDialog(
+    WidgetTester tester,
+    WidgetBuilder builder, {
+    bool barrierDismissible = true,
+  }) async {
     await tester.pumpWidget(const ShadApp(home: Scaffold()));
     DialogUtil.show<void>(
       context: tester.element(find.byType(Scaffold)),
+      barrierDismissible: barrierDismissible,
       builder: builder,
     );
     await tester.pump();
@@ -40,6 +46,39 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(FoxyDialog), findsNothing);
   });
+
+  testWidgets(
+    'A non-dismissible barrier hides the close button but allows footer actions',
+    (tester) async {
+      await openDialog(
+        tester,
+        (context) => FoxyDialog(
+          title: '导出完成',
+          actions: [
+            FoxyButton(
+              onPressed: () => Navigator.of(context).maybePop(),
+              child: const Text('确定'),
+            ),
+          ],
+          child: const Text('成功导出 1 个文件。'),
+        ),
+        barrierDismissible: false,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byIcon(HugeIcons.strokeRoundedCancel01), findsNothing);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.byType(FoxyDialog), findsOneWidget);
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
+      expect(find.byType(FoxyDialog), findsOneWidget);
+
+      await tester.tap(find.text('确定'));
+      await tester.pumpAndSettle();
+      expect(find.byType(FoxyDialog), findsNothing);
+    },
+  );
 
   testWidgets('A non-dismissible dialog stays open on Back', (tester) async {
     await openDialog(
