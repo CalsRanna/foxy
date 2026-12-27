@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/shell/page/bootstrap/bootstrap_simulator_form.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -137,7 +138,7 @@ void main() {
           tester.widgetList<ShadInput>(find.byType(ShadInput)).last;
 
       expect(passwordInput().obscureText, isTrue);
-      expect(find.byIcon(LucideIcons.eye), findsOneWidget);
+      expect(find.byIcon(HugeIcons.strokeRoundedEye), findsOneWidget);
       expect(
         find.byWidgetPredicate(
           (w) => w is FoxyIconButton && w.semanticLabel == '显示密码',
@@ -149,7 +150,7 @@ void main() {
       await tester.tap(find.byType(FoxyIconButton));
       await tester.pump();
       expect(passwordInput().obscureText, isFalse);
-      expect(find.byIcon(LucideIcons.eyeOff), findsOneWidget);
+      expect(find.byIcon(HugeIcons.strokeRoundedEyeOff), findsOneWidget);
       expect(
         find.byWidgetPredicate(
           (w) => w is FoxyIconButton && w.semanticLabel == '隐藏密码',

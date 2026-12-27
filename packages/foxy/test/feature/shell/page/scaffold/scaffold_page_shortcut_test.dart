@@ -47,6 +47,7 @@ import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../../data_sync/support/fake_dbc_export_repository.dart';
@@ -432,7 +433,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(title, findsNothing);
 
-    await tester.tap(find.byIcon(LucideIcons.panelLeftOpen));
+    await tester.tap(find.byIcon(HugeIcons.strokeRoundedPanelLeftClose));
     await tester.pumpAndSettle();
     expect(title, findsOneWidget);
 
@@ -461,7 +462,9 @@ void main() {
           } else {
             await tester.tap(
               find.byIcon(
-                expand ? LucideIcons.panelLeftOpen : LucideIcons.panelLeftClose,
+                expand
+                    ? HugeIcons.strokeRoundedPanelLeftClose
+                    : HugeIcons.strokeRoundedPanelLeftOpen,
               ),
             );
           }

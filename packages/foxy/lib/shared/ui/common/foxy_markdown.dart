@@ -6,7 +6,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:gpt_markdown/custom_widgets/code_field.dart';
 import 'package:gpt_markdown/gpt_markdown.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
 /// Renders themed Markdown content with selectable text and copyable code
 /// blocks.
@@ -221,7 +221,9 @@ class _FoxyMarkdownCodeBlockState extends State<_FoxyMarkdownCodeBlock> {
                   ),
                 ),
                 FoxyIconButton.ghost(
-                  icon: copied ? LucideIcons.check : LucideIcons.copy,
+                  icon: copied
+                      ? HugeIcons.strokeRoundedTick01
+                      : HugeIcons.strokeRoundedCopy01,
                   size: FoxyIconButtonSize.sm,
                   semanticLabel: copyLabel,
                   foregroundColor: colors.mutedForeground,

@@ -17,6 +17,7 @@ import 'package:foxy/feature/game_data/world/repository/dbc_faction_repository.d
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -62,7 +63,7 @@ void main() {
 
       final searchBtn = find.descendant(
         of: pickerFinder,
-        matching: find.byIcon(LucideIcons.search),
+        matching: find.byIcon(HugeIcons.strokeRoundedSearch01),
       );
       await tester.ensureVisible(searchBtn);
       await tester.tap(searchBtn);
@@ -167,7 +168,7 @@ Future<void> _selectThenCancel(
 }) async {
   final searchBtn = find.descendant(
     of: _picker(placeholder),
-    matching: find.byIcon(LucideIcons.search),
+    matching: find.byIcon(HugeIcons.strokeRoundedSearch01),
   );
   await tester.ensureVisible(searchBtn);
   await tester.tap(searchBtn);

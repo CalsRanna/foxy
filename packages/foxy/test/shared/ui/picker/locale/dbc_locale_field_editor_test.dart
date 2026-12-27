@@ -8,6 +8,7 @@ import 'package:foxy/shared/ui/picker/locale/dbc_locale_field_editor.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -104,12 +105,12 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byIcon(LucideIcons.globe));
+    await tester.tap(find.byIcon(HugeIcons.strokeRoundedGlobe));
     await tester.pumpAndSettle();
 
     expect(find.byType(DatabaseLocaleEditor), findsOneWidget);
     expect(find.text('添加'), findsOneWidget);
-    expect(find.byIcon(LucideIcons.trash), findsOneWidget);
+    expect(find.byIcon(HugeIcons.strokeRoundedDelete02), findsOneWidget);
     final inputs = find.descendant(
       of: find.byType(DatabaseLocaleEditor),
       matching: find.byType(ShadInput),
@@ -148,7 +149,7 @@ void main() {
           ),
         ),
       );
-      await tester.tap(find.byIcon(LucideIcons.globe));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedGlobe));
       await tester.pumpAndSettle();
       await tester.enterText(find.widgetWithText(ShadInput, 'zhCN'), 'deDE');
       await tester.tap(find.widgetWithText(ShadButton, '保存'));
@@ -184,9 +185,9 @@ void main() {
           ),
         ),
       );
-      await tester.tap(find.byIcon(LucideIcons.globe));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedGlobe));
       await tester.pumpAndSettle();
-      await tester.tap(find.byIcon(LucideIcons.trash));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedDelete02));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(ShadButton, '保存'));
       await tester.pumpAndSettle();
@@ -228,12 +229,12 @@ void main() {
         ),
       );
 
-      await tester.tap(find.byIcon(LucideIcons.globe));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedGlobe));
       await tester.pumpAndSettle();
 
       expect(find.byType(DbcLocaleFieldEditor), findsOneWidget);
       expect(find.text('添加'), findsNothing);
-      expect(find.byIcon(LucideIcons.trash), findsNothing);
+      expect(find.byIcon(HugeIcons.strokeRoundedDelete02), findsNothing);
       expect(find.text('语言编号'), findsOneWidget);
       expect(find.text('区域名称'), findsOneWidget);
 
@@ -268,7 +269,10 @@ void main() {
     final button = tester.widget<ShadButton>(find.byType(ShadButton));
     expect(button.enabled, isFalse);
 
-    await tester.tap(find.byIcon(LucideIcons.globe), warnIfMissed: false);
+    await tester.tap(
+      find.byIcon(HugeIcons.strokeRoundedGlobe),
+      warnIfMissed: false,
+    );
     await tester.pumpAndSettle();
     expect(find.byType(DbcLocaleFieldEditor), findsNothing);
   });
@@ -302,7 +306,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byIcon(LucideIcons.globe));
+    await tester.tap(find.byIcon(HugeIcons.strokeRoundedGlobe));
     await tester.pumpAndSettle();
 
     final zhCnFinder = find.descendant(
@@ -338,13 +342,16 @@ void main() {
         ),
       );
 
-      await tester.tap(find.byIcon(LucideIcons.globe));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedGlobe));
       await tester.pumpAndSettle();
 
       expect(find.textContaining('加载失败'), findsOneWidget);
       await tester.tap(find.text('确定'));
       await tester.pumpAndSettle();
-      expect(find.byIcon(LucideIcons.globe).hitTestable(), findsOneWidget);
+      expect(
+        find.byIcon(HugeIcons.strokeRoundedGlobe).hitTestable(),
+        findsOneWidget,
+      );
     },
   );
 
@@ -370,7 +377,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byIcon(LucideIcons.globe));
+    await tester.tap(find.byIcon(HugeIcons.strokeRoundedGlobe));
     await tester.pumpAndSettle();
     expect(find.byType(DbcLocaleFieldEditor), findsOneWidget);
 
@@ -429,7 +436,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.byIcon(LucideIcons.globe));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedGlobe));
       await tester.pumpAndSettle();
 
       // The dialog's zhCN row should show the main-box draft, not the old

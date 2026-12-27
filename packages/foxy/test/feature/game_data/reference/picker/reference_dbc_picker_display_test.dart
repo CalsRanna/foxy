@@ -16,6 +16,7 @@ import 'package:foxy/feature/game_data/spell/repository/spell_focus_object_repos
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -146,7 +147,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.byIcon(LucideIcons.search).first);
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01).first);
       await tester.pumpAndSettle();
       expect(find.text('东部王国'), findsOneWidget);
       expect(find.text('Kalimdor'), findsOneWidget);
@@ -158,7 +159,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(mapController.collect(), 1);
 
-      await tester.tap(find.byIcon(LucideIcons.search).last);
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01).last);
       await tester.pumpAndSettle();
       expect(find.text('东部王国'), findsOneWidget);
       expect(find.text('Kalimdor'), findsOneWidget);
@@ -195,7 +196,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.byIcon(LucideIcons.search).first);
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01).first);
       await tester.pumpAndSettle();
       expect(find.text('猛虎之'), findsOneWidget);
       expect(find.text('of the Bear'), findsNWidgets(2));
@@ -206,7 +207,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(suffixController.collect(), 2);
 
-      await tester.tap(find.byIcon(LucideIcons.search).last);
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01).last);
       await tester.pumpAndSettle();
       expect(find.text('铁砧'), findsOneWidget);
       expect(find.text('Anvil'), findsOneWidget);
@@ -221,7 +222,7 @@ void main() {
 }
 
 Future<void> _openPicker(WidgetTester tester) async {
-  await tester.tap(find.byIcon(LucideIcons.search));
+  await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
   await tester.pumpAndSettle();
 }
 

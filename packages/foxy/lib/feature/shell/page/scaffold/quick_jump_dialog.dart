@@ -8,6 +8,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/shell/use_case/global_entity_search_use_case.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 typedef QuickJumpEntitySearch = Future<QuickJumpEntitySearchPage> Function(
@@ -340,7 +341,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
             )
           else
             Icon(
-              LucideIcons.chevronsDown,
+              HugeIcons.strokeRoundedChevronsDown,
               size: FoxyTheme.iconSizeMd,
               color: selected ? colors.primary : colors.mutedForeground,
             ),
@@ -469,7 +470,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
         spacing: FoxyTheme.spacingSm,
         children: [
           Icon(
-            LucideIcons.search,
+            HugeIcons.strokeRoundedSearch01,
             size: FoxyTheme.iconSizeMd,
             color: colors.mutedForeground,
           ),

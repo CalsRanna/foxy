@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -33,7 +34,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('导出设置'), findsOneWidget);
     expect(find.text('选择需要导出的内容。'), findsOneWidget);
-    expect(find.byIcon(LucideIcons.x), findsOneWidget);
+    expect(find.byIcon(HugeIcons.strokeRoundedCancel01), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
@@ -54,7 +55,7 @@ void main() {
         ),
       ),
     );
-    expect(find.byIcon(LucideIcons.x), findsNothing);
+    expect(find.byIcon(HugeIcons.strokeRoundedCancel01), findsNothing);
     await tester.binding.handlePopRoute();
     await tester.pump();
     expect(

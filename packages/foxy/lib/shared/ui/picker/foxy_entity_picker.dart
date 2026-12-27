@@ -4,6 +4,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Form field that queries the database by value to pick a record:
@@ -365,7 +366,7 @@ class _FoxyEntityPickerState<T> extends State<FoxyEntityPicker<T>> {
       controller: widget.controller.controller,
       placeholder: Text(widget.placeholder ?? ''),
       trailing: FoxyIconButton.ghost(
-        icon: LucideIcons.search,
+        icon: HugeIcons.strokeRoundedSearch01,
         size: FoxyIconButtonSize.xs,
         semanticLabel: '搜索选择',
         foregroundColor: colors.mutedForeground,

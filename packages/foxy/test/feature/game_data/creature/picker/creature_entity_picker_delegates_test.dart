@@ -7,6 +7,7 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -40,7 +41,7 @@ void main() {
       );
       await tester.pump();
 
-      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
       await tester.pumpAndSettle();
 
       // Only the two populated spell slots render icon + text; empty slots stay blank.

@@ -158,6 +158,7 @@ class _Visitor extends SimpleAstVisitor<void> {
 
   static const _uiPackages = {
     'flutter',
+    'hugeicons_stroke_font',
     'lucide_icons_flutter',
     'shadcn_ui',
     'signals_flutter',

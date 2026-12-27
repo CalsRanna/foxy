@@ -9,6 +9,7 @@ import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Dialog for previewing, copying, and saving a SQL patch script generated
@@ -98,7 +99,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
         spacing: FoxyTheme.spacingSm,
         children: [
           Icon(
-            LucideIcons.alertTriangle,
+            HugeIcons.strokeRoundedAlert02,
             size: FoxyTheme.iconSizeMd,
             color: colors.warningAccent,
           ),
@@ -142,6 +143,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         ShadCheckbox(
+          icon: FoxyTheme.checkboxIcon(context),
           value: _excludeDbc,
           enabled: enabled,
           onChanged: (value) {
@@ -151,6 +153,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
           label: const Text('排除 DBC 表（仅导出世界库）'),
         ),
         ShadCheckbox(
+          icon: FoxyTheme.checkboxIcon(context),
           value: _idempotent,
           enabled: enabled,
           onChanged: (value) {

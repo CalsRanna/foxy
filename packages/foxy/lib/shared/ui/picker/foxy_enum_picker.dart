@@ -4,6 +4,7 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Selects one predefined value in a searchable dialog.
@@ -226,7 +227,7 @@ class _FoxyEnumPickerState<T> extends State<FoxyEnumPicker<T>> {
         enableInteractiveSelection: false,
         onPressed: _openDialog,
         trailing: FoxyIconButton.ghost(
-          icon: LucideIcons.chevronsUpDown,
+          icon: HugeIcons.strokeRoundedUnfoldMore,
           size: FoxyIconButtonSize.xs,
           semanticLabel: '选择',
           foregroundColor: colors.mutedForeground,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class AgentComposer extends StatefulWidget {
@@ -183,7 +184,10 @@ class _AgentComposerState extends State<AgentComposer> {
       return ShadButton.outline(
         size: ShadButtonSize.sm,
         onPressed: widget.onConfigure,
-        leading: const Icon(LucideIcons.settings, size: FoxyTheme.iconSizeSm),
+        leading: const Icon(
+          HugeIcons.strokeRoundedSettings02,
+          size: FoxyTheme.iconSizeSm,
+        ),
         child: const Text('前往设置'),
       );
     }
@@ -193,7 +197,9 @@ class _AgentComposerState extends State<AgentComposer> {
     final foregroundColor = isPrimary ? null : colors.mutedForeground;
 
     return FoxyIconButton.primary(
-      icon: widget.running ? LucideIcons.square : LucideIcons.arrowUp,
+      icon: widget.running
+          ? HugeIcons.strokeRoundedStop
+          : HugeIcons.strokeRoundedArrowUp02,
       size: FoxyIconButtonSize.md,
       semanticLabel: widget.running ? '停止' : '发送（Enter）',
       backgroundColor: backgroundColor,
@@ -223,7 +229,7 @@ class _AgentComposerState extends State<AgentComposer> {
             child: FoxyBadge.neutral(
               modelName,
               foregroundColor: colors.mutedForeground,
-              leading: const Icon(LucideIcons.sparkles),
+              leading: const Icon(HugeIcons.strokeRoundedSparkles),
             ),
           ),
         Expanded(
@@ -267,7 +273,7 @@ class _AgentComposerState extends State<AgentComposer> {
         spacing: FoxyTheme.spacingSm,
         children: [
           Icon(
-            LucideIcons.database,
+            HugeIcons.strokeRoundedDatabase,
             size: FoxyTheme.iconSizeSm,
             color: colors.primary,
           ),
@@ -304,7 +310,7 @@ class _AgentComposerState extends State<AgentComposer> {
           ),
           if (widget.onClearRecordContext != null)
             FoxyIconButton.ghost(
-              icon: LucideIcons.x,
+              icon: HugeIcons.strokeRoundedCancel01,
               size: FoxyIconButtonSize.xs,
               semanticLabel: '清除记录上下文',
               foregroundColor: colors.mutedForeground,

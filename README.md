@@ -25,7 +25,7 @@ Windows 便携版下载 · [稳定版](https://github.com/CalsRanna/foxy/release
 - **Dart 3.13+** / Flutter 3.47.x stable
 - **laconic + laconic_mysql**:查询构建器与 MySQL 驱动
 - **signals / signals_flutter**:响应式状态管理
-- **shadcn_ui + lucide_icons_flutter**:界面组件
+- **shadcn_ui + hugeicons_stroke_font** 界面组件与图标
 - **auto_route**:声明式路由;**get_it**:依赖注入
 - **build_runner + source_gen**:自研代码生成器
 - **warcrafty**:DBC/MPQ/BLP 解析

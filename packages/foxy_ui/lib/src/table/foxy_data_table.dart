@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:foxy_ui/src/layout/foxy_loading_indicator.dart';
 import 'package:foxy_ui/src/theme/foxy_color_scheme.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// A typed column-declaration table built directly on shadcn's [ShadTable].
@@ -298,7 +299,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
                     spacing: FoxyTheme.spacingSm,
                     children: [
                       Icon(
-                        LucideIcons.inbox,
+                        HugeIcons.strokeRoundedInbox,
                         size: FoxyTheme.iconSizeMd,
                         color: colorScheme.mutedForeground.withValues(
                           alpha: FoxyTheme.alphaStrong,

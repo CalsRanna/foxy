@@ -7,6 +7,7 @@ import 'package:foxy/app/router/router.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals.dart';
 
@@ -104,14 +105,14 @@ void main() {
       );
 
       expect(find.byType(FoxyFormDialog), findsOneWidget);
-      expect(find.byIcon(LucideIcons.x), findsOneWidget);
+      expect(find.byIcon(HugeIcons.strokeRoundedCancel01), findsOneWidget);
 
       // Start submission; note submitting signal stays false to also verify the
       // local in-flight lock prevents duplicate calls before external updates.
       await tester.tap(find.widgetWithText(ShadButton, '保存'));
       await tester.pump();
       expect(submitCount, 1);
-      expect(find.byIcon(LucideIcons.x), findsNothing);
+      expect(find.byIcon(HugeIcons.strokeRoundedCancel01), findsNothing);
       expect(
         tester
             .widget<ShadButton>(find.widgetWithText(ShadButton, '保存中'))
@@ -187,7 +188,7 @@ void main() {
       await tester.tap(find.widgetWithText(ShadButton, '更新'));
       await tester.pump();
       expect(attempts, 1);
-      expect(find.byIcon(LucideIcons.x), findsNothing);
+      expect(find.byIcon(HugeIcons.strokeRoundedCancel01), findsNothing);
 
       // Fail the save -> error modal appears.
       pending!.completeError(const ValidationException('Invalid value'));
@@ -201,7 +202,7 @@ void main() {
       // Dialog remains open and fully recovered: buttons enabled and close icon
       // restored.
       expect(find.byType(FoxyFormDialog), findsOneWidget);
-      expect(find.byIcon(LucideIcons.x), findsOneWidget);
+      expect(find.byIcon(HugeIcons.strokeRoundedCancel01), findsOneWidget);
       expect(
         tester
             .widget<ShadButton>(find.widgetWithText(ShadButton, '更新'))

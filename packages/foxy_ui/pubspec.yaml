@@ -12,6 +12,7 @@ dependencies:
     sdk: flutter
   foxy_game:
     path: ../foxy_game
+  hugeicons_stroke_font: 0.2.0
   path: ^1.9.1
   shadcn_ui: ^0.57.3
 

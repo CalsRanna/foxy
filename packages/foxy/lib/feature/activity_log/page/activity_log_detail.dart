@@ -8,6 +8,7 @@ import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class ActivityLogDetail extends StatefulWidget {
@@ -82,7 +83,7 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
                 spacing: FoxyTheme.spacingXs,
                 children: [
                   Icon(
-                    LucideIcons.info,
+                    HugeIcons.strokeRoundedInformationCircle,
                     size: FoxyTheme.iconSizeSm,
                     color: FoxyTheme.colorsOf(context).mutedForeground,
                   ),

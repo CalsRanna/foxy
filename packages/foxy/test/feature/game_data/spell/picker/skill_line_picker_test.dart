@@ -6,6 +6,7 @@ import 'package:foxy/feature/game_data/spell/repository/skill_line_repository.da
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -32,7 +33,7 @@ void main() {
     );
     await tester.pump();
 
-    await tester.tap(find.byIcon(LucideIcons.search));
+    await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
     await tester.pumpAndSettle();
 
     expect(find.text('锻造'), findsOneWidget);

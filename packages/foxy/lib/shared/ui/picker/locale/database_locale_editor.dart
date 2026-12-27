@@ -5,6 +5,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Legacy name kept for compatibility.
@@ -228,7 +229,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
             spacing: FoxyTheme.spacingSm,
             children: [
               Icon(
-                LucideIcons.inbox,
+                HugeIcons.strokeRoundedInbox,
                 size: FoxyTheme.iconSizeMd,
                 color: colors.mutedForeground.withValues(
                   alpha: FoxyTheme.alphaStrong,
@@ -281,7 +282,7 @@ class _DatabaseLocaleEditorState extends State<DatabaseLocaleEditor> {
                 width: _actionColumnWidth,
                 child: Center(
                   child: FoxyIconButton.ghost(
-                    icon: LucideIcons.trash,
+                    icon: HugeIcons.strokeRoundedDelete02,
                     size: FoxyIconButtonSize.md,
                     semanticLabel: '删除',
                     enabled: !_saving,

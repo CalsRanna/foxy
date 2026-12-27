@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class FoxyFeatureCard extends StatefulWidget {
@@ -244,7 +245,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
             children: [
               if (showPin)
                 _CardActionIcon(
-                  icon: LucideIcons.pin,
+                  icon: HugeIcons.strokeRoundedPin,
                   color: widget.feature.isPinned
                       ? colors.primary
                       : colors.mutedForeground,
@@ -255,7 +256,7 @@ class _FoxyFeatureCardState extends State<FoxyFeatureCard> {
                 ),
               if (showFavorite)
                 _CardActionIcon(
-                  icon: LucideIcons.star,
+                  icon: HugeIcons.strokeRoundedStar,
                   color: widget.feature.isFavorite
                       ? favoriteColor
                       : colors.mutedForeground,

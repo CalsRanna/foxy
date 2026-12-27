@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_ui/foxy_ui.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
 class SettingThemeModeSelector extends StatelessWidget {
   final FoxyThemeMode value;
@@ -283,7 +283,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
                         Opacity(
                           opacity: widget.selected ? 1 : 0,
                           child: Icon(
-                            LucideIcons.check,
+                            HugeIcons.strokeRoundedTick01,
                             size: FoxyTheme.iconSizeSm,
                             color: colors.primary,
                           ),

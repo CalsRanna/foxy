@@ -10,9 +10,20 @@ import 'package:foxy/feature/game_data/quest/model/entity_quest_relation.dart';
 import 'package:foxy/feature/game_data/world/page/area_table/area_table_detail_page.dart';
 import 'package:foxy/feature/game_data/world/page/dbc_faction/dbc_faction_detail_page.dart';
 import 'package:foxy/feature/shell/view_model/more_read_view_model.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:signals/signals.dart';
 
 void main() {
+  test('Sidebar menus use distinct HugeIcons glyphs even across aliases', () {
+    final glyphs = <int>{};
+    for (final menu in RouterMenu.values) {
+      final icon = menu.icon;
+      expect(icon.fontPackage, HugeIcons.fontPackage, reason: menu.name);
+      expect(icon.fontFamily, HugeIcons.fontFamily, reason: menu.name);
+      expect(glyphs.add(icon.codePoint), isTrue, reason: menu.name);
+    }
+  });
+
   test('Module menus, primary tables and page titles share a single name', () {
     expect(
       RouterMenu.modules.map((menu) => menu.name),

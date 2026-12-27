@@ -4,7 +4,7 @@ import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
 /// Header button that opens Lorekeeper in a new blank session with the current
 /// detail record attached as clearable context above the composer.
@@ -55,7 +55,7 @@ class _AskAgentActionButtonState extends State<AskAgentActionButton> {
   Widget build(BuildContext context) {
     final label = FoxyShortcut.askAgent.label;
     return FoxyIconButton.outline(
-      icon: LucideIcons.astroid,
+      icon: HugeIcons.strokeRoundedAiSparkles,
       size: FoxyIconButtonSize.sm,
       // The icon alone does not convey asking about the current record.
       // ignore: foxy_lint/no_unapproved_tooltip

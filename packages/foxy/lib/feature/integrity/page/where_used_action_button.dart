@@ -5,7 +5,7 @@ import 'package:foxy/feature/integrity/model/where_used_models.dart';
 import 'package:foxy/feature/integrity/page/where_used_sheet.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
 /// Lightweight header button that opens [WhereUsedSheet] for persisted records
 /// whose table has incoming foreign-key edges in [ReferenceGraph].
@@ -78,7 +78,7 @@ class _WhereUsedActionButtonState extends State<WhereUsedActionButton> {
 
     final label = FoxyShortcut.whereUsed.label;
     return FoxyIconButton.outline(
-      icon: LucideIcons.link,
+      icon: HugeIcons.strokeRoundedLink,
       size: FoxyIconButtonSize.sm,
       // Distinguish incoming references from opening a link.
       // ignore: foxy_lint/no_unapproved_tooltip

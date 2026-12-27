@@ -5,6 +5,7 @@ import 'package:foxy_ui/src/theme/foxy_color_scheme.dart';
 import 'package:foxy_ui/src/theme/foxy_theme_data.dart';
 import 'package:foxy_ui/src/theme/foxy_theme_mode.dart';
 import 'package:foxy_ui/src/theme/foxy_theme_preset.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Unified visual design system and theme entrypoint for Foxy.
@@ -559,6 +560,15 @@ abstract final class FoxyTheme {
     ];
   }
 
+  /// ShadCheckbox accepts its check mark only on the widget itself.
+  static Icon checkboxIcon(BuildContext context) {
+    return Icon(
+      HugeIcons.strokeRoundedTick01,
+      size: iconSizeMd,
+      color: colorsOf(context).primaryForeground,
+    );
+  }
+
   /// Platform CJK fallback stack paired with custom font families so Chinese
   /// glyphs stay legible when an English-only font is selected.
   static List<String>? cjkFontFallback() {
@@ -864,6 +874,21 @@ abstract final class FoxyTheme {
         // 7px vertical padding aligns ShadInput to buttonSizeLg (36px).
         padding: EdgeInsets.symmetric(horizontal: spacingMd, vertical: 7),
       ),
+      breadcrumbTheme: ShadBreadcrumbTheme(
+        separator: Icon(
+          HugeIcons.strokeRoundedArrowRight01,
+          size: iconSizeSm,
+          color: colorScheme.mutedForeground,
+        ),
+        ellipsis: Icon(
+          HugeIcons.strokeRoundedMoreHorizontal,
+          size: iconSizeSm,
+          color: colorScheme.mutedForeground,
+        ),
+      ),
+      primaryToastTheme: const ShadToastTheme(
+        closeIconData: HugeIcons.strokeRoundedCancel01,
+      ),
       sonnerTheme: const ShadSonnerTheme(alignment: Alignment.topCenter),
       textTheme: textTheme,
       cardTheme: ShadCardTheme(
@@ -894,6 +919,7 @@ abstract final class FoxyTheme {
         actionsGap: spacingSm,
       ),
       sheetTheme: ShadSheetTheme(
+        closeIconData: HugeIcons.strokeRoundedCancel01,
         backgroundColor: colorScheme.card,
         padding: const EdgeInsets.all(spacingXl),
         gap: spacingSm,

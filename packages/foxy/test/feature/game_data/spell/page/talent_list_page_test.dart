@@ -10,6 +10,7 @@ import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:laconic/laconic.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -91,7 +92,7 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.byIcon(LucideIcons.search));
+    await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
     await tester.pumpAndSettle();
     queries.clear();
     await tester.enterText(find.byType(ShadInput).last, '打击');

@@ -11,6 +11,7 @@ import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Displays reverse-reference ("Where Used") results for a target entity in a
@@ -274,7 +275,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
         spacing: FoxyTheme.spacingXs,
         children: [
           Icon(
-            LucideIcons.unlink,
+            HugeIcons.strokeRoundedUnlink01,
             size: FoxyTheme.iconSizeMd,
             color: colors.mutedForeground,
           ),
@@ -326,8 +327,8 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                 children: [
                   Icon(
                     expanded
-                        ? LucideIcons.chevronDown
-                        : LucideIcons.chevronRight,
+                        ? HugeIcons.strokeRoundedArrowDown01
+                        : HugeIcons.strokeRoundedArrowRight01,
                     size: FoxyTheme.iconSizeSm,
                     color: colors.mutedForeground,
                   ),
@@ -403,7 +404,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
                         spacing: FoxyTheme.spacingXs,
                         children: [
                           Icon(
-                            LucideIcons.info,
+                            HugeIcons.strokeRoundedInformationCircle,
                             size: FoxyTheme.iconSizeSm,
                             color: colors.mutedForeground,
                           ),
@@ -525,7 +526,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
           ),
           if (resolved != null)
             Icon(
-              LucideIcons.arrowUpRight,
+              HugeIcons.strokeRoundedArrowUpRight01,
               size: FoxyTheme.iconSizeSm,
               color: colors.mutedForeground,
             ),
@@ -552,7 +553,7 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
       spacing: FoxyTheme.spacingXs,
       children: [
         Icon(
-          LucideIcons.info,
+          HugeIcons.strokeRoundedInformationCircle,
           size: FoxyTheme.iconSizeSm,
           color: FoxyTheme.colorsOf(context).mutedForeground,
         ),

@@ -11,6 +11,7 @@ import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -157,7 +158,7 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
             extraItems: [
               ShadContextMenuItem(
                 leading: const Icon(
-                  LucideIcons.externalLink,
+                  HugeIcons.strokeRoundedExternalLink,
                   size: FoxyTheme.iconSizeMd,
                 ),
                 onPressed: () => _openCreature(item.entry),

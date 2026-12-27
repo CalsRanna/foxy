@@ -33,6 +33,7 @@ import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -250,7 +251,7 @@ void main() {
       await _tap(tester, '取消');
 
       // Clear all six fields through the dialog Clear action without extra field icons.
-      expect(find.byIcon(LucideIcons.x), findsNothing);
+      expect(find.byIcon(HugeIcons.strokeRoundedCancel01), findsNothing);
       for (final field in [
         'Ground',
         'Swim',

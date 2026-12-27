@@ -8,6 +8,7 @@ import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:path/path.dart' as p;
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -94,7 +95,7 @@ class _MpqExportDialogState extends State<MpqExportDialog>
                       spacing: FoxyTheme.spacingSm,
                       children: [
                         Icon(
-                          LucideIcons.alertTriangle,
+                          HugeIcons.strokeRoundedAlert02,
                           size: FoxyTheme.iconSizeMd,
                           color: FoxyTheme.colorsOf(context).warningAccent,
                         ),

@@ -80,6 +80,15 @@ import 'package:foxy_ui/foxy_ui.dart';
     );
   }
 
+  void test_hugeIconsImport_reports() async {
+    await assertDiagnostics(
+      r'''
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
+''',
+      [lint(0, 66), error(_uriDoesNotExist(), 7, 58)],
+    );
+  }
+
   void test_repositoryImport_reports() async {
     await assertDiagnostics(
       r'''

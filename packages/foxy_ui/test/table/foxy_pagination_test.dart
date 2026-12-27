@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -177,7 +178,7 @@ void main() {
       expect(find.text('/ 2000'), findsOneWidget);
       expect(tester.getSize(find.byType(FoxyPagination)).width, lessThan(200));
 
-      await tester.tap(find.byIcon(LucideIcons.chevronRight));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedArrowRight01));
       await tester.pump();
       expect(page, 2);
       expect(

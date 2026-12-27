@@ -25,6 +25,7 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -337,7 +338,10 @@ void main() {
       await tester.ensureVisible(mask);
       await tester.pumpAndSettle();
       await tester.tap(
-        find.descendant(of: mask, matching: find.byIcon(LucideIcons.settings2)),
+        find.descendant(
+          of: mask,
+          matching: find.byIcon(HugeIcons.strokeRoundedSlidersHorizontal),
+        ),
       );
       await tester.pumpAndSettle();
       expect(find.text('抗性掩码选择器'), findsOneWidget);
@@ -370,7 +374,7 @@ Future<void> _pick(
   await tester.tap(
     find.descendant(
       of: picker,
-      matching: find.byIcon(LucideIcons.chevronsUpDown),
+      matching: find.byIcon(HugeIcons.strokeRoundedUnfoldMore),
     ),
   );
   await tester.pumpAndSettle();

@@ -573,6 +573,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.1.2"
+  hugeicons_stroke_font:
+    dependency: transitive
+    description:
+      name: hugeicons_stroke_font
+      sha256: a4e6a42081c9b3f00e71ef55867252e94f9659126be9c9dd34e94f55cb991f37
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.0"
   icons_launcher:
     dependency: transitive
     description:

@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:foxy/shared/ui/common/foxy_markdown.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_ui/foxy_ui.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
 class AgentAssistantReply extends StatefulWidget {
   final String text;
@@ -101,7 +101,9 @@ class _AgentAssistantReplyState extends State<AgentAssistantReply> {
                           }
                         },
                         child: FoxyIconButton.ghost(
-                          icon: _copied ? LucideIcons.check : LucideIcons.copy,
+                          icon: _copied
+                              ? HugeIcons.strokeRoundedTick01
+                              : HugeIcons.strokeRoundedCopy01,
                           size: FoxyIconButtonSize.sm,
                           semanticLabel: label,
                           foregroundColor: colors.mutedForeground,
@@ -293,7 +295,7 @@ class _AgentStepDisclosureState extends State<AgentStepDisclosure> {
                     ),
                     curve: FoxyTheme.motionCurve,
                     child: Icon(
-                      LucideIcons.chevronRight,
+                      HugeIcons.strokeRoundedArrowRight01,
                       size: FoxyTheme.iconSizeSm,
                       color: colors.mutedForeground.withValues(
                         alpha: FoxyTheme.alphaStrong,

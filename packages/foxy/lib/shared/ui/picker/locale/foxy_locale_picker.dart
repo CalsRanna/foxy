@@ -6,6 +6,7 @@ import 'package:foxy/shared/ui/picker/locale/dbc_locale_field_editor.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -75,7 +76,7 @@ class _FoxyLocalePickerState extends State<FoxyLocalePicker> {
         Widget? trailing;
         if (showLocaleButton) {
           trailing = FoxyIconButton.ghost(
-            icon: LucideIcons.globe,
+            icon: HugeIcons.strokeRoundedGlobe,
             size: FoxyIconButtonSize.xs,
             enabled: canOpen,
             semanticLabel: canOpen ? '编辑多语言' : '保存记录后可编辑多语言',

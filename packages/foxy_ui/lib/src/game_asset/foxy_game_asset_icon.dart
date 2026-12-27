@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_ui/src/game_asset/foxy_blp_icon_provider.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
 /// Unified rendering component for game icons (items/spells).
 ///
@@ -54,7 +54,7 @@ class FoxyGameAssetIcon extends StatelessWidget {
           color: placeholderBg,
           alignment: Alignment.center,
           child: Icon(
-            LucideIcons.image,
+            HugeIcons.strokeRoundedImage01,
             size: size * 0.48,
             color: placeholderIconColor,
           ),

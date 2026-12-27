@@ -4,7 +4,7 @@ import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/shell/page/component/foxy_feature_card.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/dashboard_card.dart';
 import 'package:foxy_ui/foxy_ui.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
 /// Dashboard "frequent modules" grid. Receives only the already-filtered
 /// favorite list and depends on no ViewModel; filtering and reactivity are
@@ -38,7 +38,7 @@ class FrequentModuleComponent extends StatelessWidget {
               spacing: FoxyTheme.spacingSm,
               children: [
                 Icon(
-                  LucideIcons.star,
+                  HugeIcons.strokeRoundedStar,
                   size: FoxyTheme.iconSizeMd,
                   color: colors.mutedForeground.withValues(
                     alpha: FoxyTheme.alphaStrong,

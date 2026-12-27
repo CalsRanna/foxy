@@ -11,6 +11,7 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
@@ -202,7 +203,7 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
               ShadContextMenuItem(
                 enabled: !busy,
                 leading: Icon(
-                  LucideIcons.trash,
+                  HugeIcons.strokeRoundedDelete02,
                   size: FoxyTheme.iconSizeMd,
                   color: color,
                 ),

@@ -31,6 +31,7 @@ class _DbcExportTableRowState extends State<DbcExportTableRow> {
         : colors.foreground;
 
     final checkbox = ShadCheckbox(
+      icon: FoxyTheme.checkboxIcon(context),
       value: item.selected,
       enabled: item.canSelect,
       checkboxPadding: EdgeInsets.zero,

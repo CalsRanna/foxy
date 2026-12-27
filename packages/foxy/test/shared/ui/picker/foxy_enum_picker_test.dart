@@ -7,6 +7,7 @@ import 'package:foxy/shared/ui/dialog/foxy_form_dialog.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -199,7 +200,7 @@ void main() {
         nullable: true,
       );
       expect(controller.controller.value, isNull);
-      expect(find.byIcon(LucideIcons.x), findsNothing);
+      expect(find.byIcon(HugeIcons.strokeRoundedCancel01), findsNothing);
 
       // Open when null: Clear is disabled, selecting explicit 0 commits 0.
       await _open(tester);
@@ -213,7 +214,7 @@ void main() {
       expect(controller.controller.value, 0);
       expect(_input(tester).controller!.text, '否');
       // Input keeps a single trigger icon without an extra inline clear icon.
-      expect(find.byIcon(LucideIcons.x), findsNothing);
+      expect(find.byIcon(HugeIcons.strokeRoundedCancel01), findsNothing);
 
       // Open with explicit 0, change draft to 1, cancel: explicit 0 is preserved.
       await _open(tester);
@@ -250,7 +251,7 @@ void main() {
   testWidgets('Required enum picker omits clear controls', (tester) async {
     final controller = EnumFieldController<int>(fallback: 0)..init(1);
     await _pumpPicker(tester, controller);
-    expect(find.byIcon(LucideIcons.x), findsNothing);
+    expect(find.byIcon(HugeIcons.strokeRoundedCancel01), findsNothing);
     await _open(tester);
     expect(find.widgetWithText(ShadButton, '清空'), findsNothing);
     await tester.tap(find.text('取消'));
@@ -324,7 +325,7 @@ void main() {
       );
       final clearButton = find.descendant(
         of: searchInput,
-        matching: find.byIcon(LucideIcons.x),
+        matching: find.byIcon(HugeIcons.strokeRoundedCancel01),
       );
       await tester.tap(clearButton);
       await tester.pumpAndSettle();
@@ -656,7 +657,7 @@ ShadInput _input(WidgetTester tester) => tester.widget<ShadInput>(
 );
 
 Future<void> _open(WidgetTester tester) async {
-  await tester.tap(find.byIcon(LucideIcons.chevronsUpDown));
+  await tester.tap(find.byIcon(HugeIcons.strokeRoundedUnfoldMore));
   await tester.pumpAndSettle();
 }
 

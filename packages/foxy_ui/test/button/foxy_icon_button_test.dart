@@ -3,6 +3,7 @@ import 'dart:ui' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -20,7 +21,7 @@ void main() {
     await tester.pumpWidget(
       wrap(
         FoxyIconButton.ghost(
-          icon: LucideIcons.trash,
+          icon: HugeIcons.strokeRoundedDelete02,
           size: FoxyIconButtonSize.sm,
           tooltip: '删除',
           enabled: false,
@@ -31,6 +32,8 @@ void main() {
 
     final icon = tester.widget<Icon>(find.byType(Icon));
     expect(icon.semanticLabel, '删除');
+    expect(icon.weight, isNull);
+    expect(IconTheme.of(tester.element(find.byType(Icon))).weight, 400);
 
     await tester.tap(find.byType(FoxyIconButton));
     await tester.pump();

@@ -21,6 +21,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -44,9 +45,9 @@ class _AgentPageState extends State<AgentPage> {
   static const _toolCallPrefix = '调用 ';
   static const _toolFailurePrefix = '工具失败：';
   static const _starterPrompts = [
-    (icon: LucideIcons.package, label: '统计各品质物品数量'),
-    (icon: LucideIcons.swords, label: '查询 80 级以上的精英生物'),
-    (icon: LucideIcons.sparkles, label: '查找包含传送效果的法术'),
+    (icon: HugeIcons.strokeRoundedPackage, label: '统计各品质物品数量'),
+    (icon: HugeIcons.strokeRoundedSwords, label: '查询 80 级以上的精英生物'),
+    (icon: HugeIcons.strokeRoundedSparkles, label: '查找包含传送效果的法术'),
   ];
   static const _sessionListWidth = 240.0;
   static const _workspaceMaxWidth = 840.0;
@@ -230,7 +231,7 @@ class _AgentPageState extends State<AgentPage> {
                       ],
                     ),
                     child: Icon(
-                      LucideIcons.astroid,
+                      HugeIcons.strokeRoundedAiSparkles,
                       // Hero decorative emblem is intentionally larger than UI icons.
                       // ignore: foxy_lint/use_foxy_icon_size
                       size: 24,
@@ -347,7 +348,7 @@ class _AgentPageState extends State<AgentPage> {
                       spacing: FoxyTheme.spacingXs,
                       children: [
                         Icon(
-                          LucideIcons.database,
+                          HugeIcons.strokeRoundedDatabase,
                           size: FoxyTheme.iconSizeSm,
                           color: colors.primary,
                         ),
@@ -548,7 +549,7 @@ class _AgentPageState extends State<AgentPage> {
                   builder: (context, following, _) => following
                       ? const SizedBox.shrink()
                       : FoxyIconButton.outline(
-                          icon: LucideIcons.arrowDown,
+                          icon: HugeIcons.strokeRoundedArrowDown02,
                           size: FoxyIconButtonSize.md,
                           semanticLabel: '回到底部',
                           backgroundColor: FoxyTheme.colorsOf(context).card,
@@ -604,7 +605,7 @@ class _AgentPageState extends State<AgentPage> {
           spacing: FoxyTheme.spacingSm,
           children: [
             Icon(
-              LucideIcons.plus,
+              HugeIcons.strokeRoundedAdd01,
               size: FoxyTheme.iconSizeMd,
               color: colors.foreground,
             ),
@@ -645,7 +646,7 @@ class _AgentPageState extends State<AgentPage> {
                   spacing: FoxyTheme.spacingSm,
                   children: [
                     Icon(
-                      LucideIcons.messageSquare,
+                      HugeIcons.strokeRoundedMessageSquare,
                       size: FoxyTheme.iconSizeMd,
                       color: colors.mutedForeground.withValues(
                         alpha: FoxyTheme.alphaStrong,
@@ -993,7 +994,7 @@ class _AgentPageState extends State<AgentPage> {
         ShadContextMenuItem(
           enabled: !running,
           leading: Icon(
-            LucideIcons.trash,
+            HugeIcons.strokeRoundedDelete02,
             size: FoxyTheme.iconSizeMd,
             color: destructive,
           ),

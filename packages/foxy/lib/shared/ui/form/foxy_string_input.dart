@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Text-backed input: displays the controller's text.
@@ -82,7 +83,7 @@ class FoxyStringInput extends StatelessWidget {
           trailing: value.text.isEmpty || !enabled
               ? null
               : FoxyIconButton.ghost(
-                  icon: LucideIcons.x,
+                  icon: HugeIcons.strokeRoundedCancel01,
                   size: FoxyIconButtonSize.xs,
                   semanticLabel: '清除',
                   foregroundColor: colors.mutedForeground,

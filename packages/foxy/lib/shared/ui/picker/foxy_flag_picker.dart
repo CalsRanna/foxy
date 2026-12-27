@@ -5,6 +5,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Flag picker: shows the decimal value; clicking the input or the
@@ -121,6 +122,7 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
                 columns: [
                   FoxyTableColumn.selection(
                     cell: (_, flag) => ShadCheckbox(
+                      icon: FoxyTheme.checkboxIcon(context),
                       value: (_currentValue & flag.value) != 0,
                       checkboxPadding: EdgeInsets.zero,
                       onChanged: (_) => _toggleFlag(flag.value),
@@ -224,7 +226,7 @@ class _FoxyFlagPickerState extends State<FoxyFlagPicker> {
         enableInteractiveSelection: false,
         onPressed: _openDialog,
         trailing: FoxyIconButton.ghost(
-          icon: LucideIcons.settings2,
+          icon: HugeIcons.strokeRoundedSlidersHorizontal,
           size: FoxyIconButtonSize.xs,
           semanticLabel: '配置标志位',
           foregroundColor: colors.mutedForeground,

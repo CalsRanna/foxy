@@ -12,6 +12,7 @@ import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/picker/foxy_signed_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -43,7 +44,7 @@ void main() {
       await tester.pumpAndSettle();
       final search = find.descendant(
         of: find.byType(FoxySignedEntityPicker),
-        matching: find.byIcon(LucideIcons.search),
+        matching: find.byIcon(HugeIcons.strokeRoundedSearch01),
       );
       for (final action in ['取消', '确定']) {
         await tester.tap(search);

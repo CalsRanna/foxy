@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Standard shell for all business dialogs in Foxy.
@@ -61,6 +62,7 @@ class FoxyDialog extends StatelessWidget {
       descriptionPinned: true,
       scrollable: scrollable,
       closeIcon: dismissible ? null : const SizedBox.shrink(),
+      closeIconData: HugeIcons.strokeRoundedCancel01,
       constraints: DialogUtil.constraints(context, size: size),
       actionsAxis: Axis.horizontal,
       actionsMainAxisSize: MainAxisSize.max,
@@ -127,7 +129,7 @@ class FoxyDialog extends StatelessWidget {
           trailing: value.text.isEmpty
               ? null
               : FoxyIconButton.ghost(
-                  icon: LucideIcons.x,
+                  icon: HugeIcons.strokeRoundedCancel01,
                   size: FoxyIconButtonSize.xs,
                   semanticLabel: '清除',
                   foregroundColor: colors.mutedForeground,

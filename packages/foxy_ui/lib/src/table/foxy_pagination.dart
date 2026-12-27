@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
 class FoxyPagination extends StatelessWidget {
   static const defaultPageSize = 50;
@@ -33,13 +33,13 @@ class FoxyPagination extends StatelessWidget {
       disabled: !canGoLeft,
       semanticLabel: '上一页',
       onClick: canGoLeft ? () => change(-1, count) : null,
-      child: const Icon(LucideIcons.chevronLeft),
+      child: const Icon(HugeIcons.strokeRoundedArrowLeft01),
     );
     final right = _FoxyPaginationTile(
       disabled: !canGoRight,
       semanticLabel: '下一页',
       onClick: canGoRight ? () => change(1, count) : null,
-      child: const Icon(LucideIcons.chevronRight),
+      child: const Icon(HugeIcons.strokeRoundedArrowRight01),
     );
 
     final mutedColor = FoxyTheme.colorsOf(context).mutedForeground;
@@ -123,7 +123,7 @@ class FoxyPagination extends StatelessWidget {
         final less = _FoxyPaginationTile(
           semanticLabel: '向前跳页',
           onClick: () => change(-3, count),
-          child: const Icon(LucideIcons.ellipsis),
+          child: const Icon(HugeIcons.strokeRoundedMoreHorizontal),
         );
         tiles.insert(0, less);
       }
@@ -131,7 +131,7 @@ class FoxyPagination extends StatelessWidget {
         final more = _FoxyPaginationTile(
           semanticLabel: '向后跳页',
           onClick: () => change(3, count),
-          child: const Icon(LucideIcons.ellipsis),
+          child: const Icon(HugeIcons.strokeRoundedMoreHorizontal),
         );
         tiles.add(more);
       }

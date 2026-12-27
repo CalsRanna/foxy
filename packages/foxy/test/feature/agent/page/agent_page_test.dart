@@ -29,6 +29,7 @@ import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals.dart';
 
@@ -315,6 +316,7 @@ void main() {
     expect(sent, ['第一行\n']);
     expect(find.bySemanticsLabel('停止'), findsOneWidget);
     expect(iconWithoutTooltip('停止'), findsOneWidget);
+    expect(find.byIcon(HugeIcons.strokeRoundedStop), findsOneWidget);
     expect(tester.widget<TextField>(input).readOnly, isTrue);
     expect(tester.widget<ShadButton>(button).enabled, isTrue);
 

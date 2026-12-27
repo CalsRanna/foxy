@@ -5,6 +5,7 @@ import 'package:foxy/app/catalog/feature_entity.dart';
 import 'package:foxy/app/router/router_menu.dart';
 import 'package:foxy/feature/shell/page/component/foxy_feature_card.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -49,14 +50,14 @@ void main() {
       await tester.pumpAndSettle();
 
       // Action icons are hidden before hover or focus.
-      expect(find.byIcon(LucideIcons.pin), findsNothing);
-      expect(find.byIcon(LucideIcons.star), findsNothing);
+      expect(find.byIcon(HugeIcons.strokeRoundedPin), findsNothing);
+      expect(find.byIcon(HugeIcons.strokeRoundedStar), findsNothing);
 
       // Tab focuses the card, updates border highlight, and reveals pin/favorite buttons.
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
-      expect(find.byIcon(LucideIcons.pin), findsOneWidget);
-      expect(find.byIcon(LucideIcons.star), findsOneWidget);
+      expect(find.byIcon(HugeIcons.strokeRoundedPin), findsOneWidget);
+      expect(find.byIcon(HugeIcons.strokeRoundedStar), findsOneWidget);
 
       final colors = FoxyTheme.colorsOf(
         tester.element(find.byType(FoxyFeatureCard)),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy_ui/foxy_ui.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:window_manager/window_manager.dart';
 
 class WindowButton extends StatefulWidget {
@@ -115,17 +115,19 @@ class _WindowButtonState extends State<WindowButton> with WindowListener {
       spacing: FoxyTheme.spacingXs,
       children: [
         _WindowActionButton(
-          icon: LucideIcons.minus,
+          icon: HugeIcons.strokeRoundedMinus,
           label: '最小化',
           onPressed: () => windowManager.minimize(),
         ),
         _WindowActionButton(
-          icon: isMaximized ? LucideIcons.copy : LucideIcons.square,
+          icon: isMaximized
+              ? HugeIcons.strokeRoundedCopy01
+              : HugeIcons.strokeRoundedSquare,
           label: isMaximized ? '还原' : '最大化',
           onPressed: _toggleMaximize,
         ),
         _WindowActionButton(
-          icon: LucideIcons.x,
+          icon: HugeIcons.strokeRoundedCancel01,
           label: '关闭',
           destructive: true,
           onPressed: () => windowManager.close(),

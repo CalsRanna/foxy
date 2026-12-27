@@ -10,6 +10,7 @@ import 'package:foxy/shared/ui/picker/locale/dbc_locale_field_editor.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -53,7 +54,7 @@ void main() {
       ),
     );
 
-    final globe = find.byIcon(LucideIcons.globe);
+    final globe = find.byIcon(HugeIcons.strokeRoundedGlobe);
     await tester.tap(globe);
     await tester.tap(globe);
     await tester.tap(globe);
@@ -101,7 +102,7 @@ void main() {
         ),
       );
 
-      final globe = find.byIcon(LucideIcons.globe);
+      final globe = find.byIcon(HugeIcons.strokeRoundedGlobe);
       await tester.tap(globe);
       await tester.tap(globe);
       await tester.pump();
@@ -144,7 +145,7 @@ void main() {
       ),
     );
 
-    final globe = find.byIcon(LucideIcons.globe);
+    final globe = find.byIcon(HugeIcons.strokeRoundedGlobe);
     await tester.tap(globe);
     await tester.tap(globe);
     await tester.pump();
@@ -192,7 +193,7 @@ void main() {
         ),
       );
 
-      final globe = find.byIcon(LucideIcons.globe);
+      final globe = find.byIcon(HugeIcons.strokeRoundedGlobe);
 
       // 1. Load failure: dismiss error dialog, then reopen.
       await tester.tap(globe);
@@ -216,7 +217,7 @@ void main() {
       await tester.tap(globe);
       await tester.pumpAndSettle();
       expect(find.byType(DatabaseLocaleEditor), findsOneWidget);
-      await tester.tap(find.byIcon(LucideIcons.x));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedCancel01));
       await tester.pumpAndSettle();
       expect(find.byType(DatabaseLocaleEditor), findsNothing);
       expect(loadCalls, 3);

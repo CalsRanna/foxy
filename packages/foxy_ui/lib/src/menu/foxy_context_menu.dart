@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Context-menu toolkit, showing a ShadContextMenu at a given position.
@@ -109,7 +110,7 @@ abstract final class FoxyContextMenu {
         ShadContextMenuItem(
           enabled: !busy,
           leading: const Icon(
-            LucideIcons.squarePen,
+            HugeIcons.strokeRoundedSquarePen,
             size: FoxyTheme.iconSizeMd,
           ),
           onPressed: onEdit,
@@ -118,7 +119,10 @@ abstract final class FoxyContextMenu {
         if (onCopy != null)
           ShadContextMenuItem(
             enabled: !busy,
-            leading: const Icon(LucideIcons.copy, size: FoxyTheme.iconSizeMd),
+            leading: const Icon(
+              HugeIcons.strokeRoundedCopy01,
+              size: FoxyTheme.iconSizeMd,
+            ),
             onPressed: onCopy,
             child: const Text('复制'),
           ),
@@ -127,7 +131,7 @@ abstract final class FoxyContextMenu {
           ShadContextMenuItem(
             enabled: !busy,
             leading: Icon(
-              LucideIcons.trash,
+              HugeIcons.strokeRoundedDelete02,
               size: FoxyTheme.iconSizeMd,
               color: destructive,
             ),

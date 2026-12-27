@@ -7,6 +7,7 @@ import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_signed_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/signed_entity_source.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -41,7 +42,7 @@ void main() {
           ),
         ),
       );
-      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
       await tester.pumpAndSettle();
       expect(find.widgetWithText(ShadDialog, title), findsOneWidget);
       await tester.tap(find.text('取消'));
@@ -110,7 +111,7 @@ void main() {
             ),
           ),
         );
-        await tester.tap(find.byIcon(LucideIcons.search));
+        await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
         expect(_confirmButton(tester).enabled, isFalse);
@@ -142,7 +143,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(_confirmButton(tester).enabled, isTrue);
 
-        await tester.tap(find.byIcon(LucideIcons.chevronRight));
+        await tester.tap(find.byIcon(HugeIcons.strokeRoundedArrowRight01));
         await tester.pump();
         expect(_confirmButton(tester).enabled, isFalse);
         expect(find.byType(FoxyLoadingIndicator), findsOneWidget);
@@ -160,7 +161,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(controller.collect(), isNegative ? -333 : 333);
 
-        await tester.tap(find.byIcon(LucideIcons.search));
+        await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
         pending[4].complete([444]);

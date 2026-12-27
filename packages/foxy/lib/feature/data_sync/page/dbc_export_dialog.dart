@@ -6,6 +6,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -84,7 +85,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                       spacing: FoxyTheme.spacingSm,
                       children: [
                         Icon(
-                          LucideIcons.alertTriangle,
+                          HugeIcons.strokeRoundedAlert02,
                           size: FoxyTheme.iconSizeMd,
                           color: FoxyTheme.colorsOf(context).warningAccent,
                         ),

@@ -8,6 +8,7 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Regression test: opening the picker dialog renders the table without
@@ -56,7 +57,7 @@ void main() {
     await tester.pump();
 
     // Tap the search icon to open the picker dialog.
-    await tester.tap(find.byIcon(LucideIcons.search));
+    await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);

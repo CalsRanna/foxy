@@ -3,6 +3,7 @@ import 'package:foxy/feature/shell/page/component/foxy_logo.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class BootstrapSimulatorForm extends StatefulWidget {
@@ -172,8 +173,8 @@ class _BootstrapSimulatorFormState extends State<BootstrapSimulatorForm> {
                       onSubmitted: (_) => widget.onConnect?.call(),
                       trailing: FoxyIconButton.ghost(
                         icon: _obscurePassword
-                            ? LucideIcons.eye
-                            : LucideIcons.eyeOff,
+                            ? HugeIcons.strokeRoundedEye
+                            : HugeIcons.strokeRoundedEyeOff,
                         size: FoxyIconButtonSize.xs,
                         semanticLabel: _obscurePassword ? '显示密码' : '隐藏密码',
                         foregroundColor: colors.mutedForeground,

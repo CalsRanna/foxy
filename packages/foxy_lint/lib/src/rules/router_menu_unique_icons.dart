@@ -13,8 +13,7 @@ class RouterMenuUniqueIcons extends AnalysisRule {
     'router_menu_unique_icons',
     'RouterMenu entries must use distinct sidebar icons.',
     correctionMessage:
-        'Pick a Lucide icon that is not already assigned to another '
-        'RouterMenu entry.',
+        'Choose a distinct HugeIcons glyph for each RouterMenu entry.',
     severity: DiagnosticSeverity.WARNING,
   );
 

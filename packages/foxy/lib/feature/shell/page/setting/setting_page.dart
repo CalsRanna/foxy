@@ -28,6 +28,7 @@ import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -500,7 +501,7 @@ class _SettingPageState extends State<SettingPage> {
             size: ShadButtonSize.sm,
             onPressed: _openChangelog,
             trailing: const Icon(
-              LucideIcons.externalLink,
+              HugeIcons.strokeRoundedExternalLink,
               size: FoxyTheme.iconSizeSm,
             ),
             child: Text(SettingEntry.changelog.actionLabel),
@@ -513,7 +514,7 @@ class _SettingPageState extends State<SettingPage> {
             size: ShadButtonSize.sm,
             onPressed: _openProjectPage,
             trailing: const Icon(
-              LucideIcons.externalLink,
+              HugeIcons.strokeRoundedExternalLink,
               size: FoxyTheme.iconSizeSm,
             ),
             child: Text(SettingEntry.projectPage.actionLabel),

@@ -4,6 +4,7 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -108,7 +109,7 @@ Future<void> _openPicker(
   FlagFieldController controller,
 ) async {
   await _pumpPicker(tester, controller);
-  await tester.tap(find.byIcon(LucideIcons.settings2));
+  await tester.tap(find.byIcon(HugeIcons.strokeRoundedSlidersHorizontal));
   await tester.pumpAndSettle();
 }
 

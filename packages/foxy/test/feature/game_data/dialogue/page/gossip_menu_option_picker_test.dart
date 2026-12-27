@@ -19,6 +19,7 @@ import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -121,7 +122,7 @@ void main() {
       );
       final search = find.descendant(
         of: _picker('ActionMenuID'),
-        matching: find.byIcon(LucideIcons.search),
+        matching: find.byIcon(HugeIcons.strokeRoundedSearch01),
       );
       expect(fields.actionMenuIdController.collect(), 0);
       await tester.tap(search);
@@ -165,7 +166,7 @@ void main() {
 
       final searchBtn = find.descendant(
         of: menuPicker,
-        matching: find.byIcon(LucideIcons.search),
+        matching: find.byIcon(HugeIcons.strokeRoundedSearch01),
       );
       await tester.tap(searchBtn);
       await tester.pumpAndSettle();
@@ -205,7 +206,7 @@ void main() {
 
       final searchBtn = find.descendant(
         of: menuPicker,
-        matching: find.byIcon(LucideIcons.search),
+        matching: find.byIcon(HugeIcons.strokeRoundedSearch01),
       );
       await tester.tap(searchBtn);
       await tester.pumpAndSettle();

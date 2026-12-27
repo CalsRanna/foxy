@@ -11,6 +11,7 @@ import 'package:foxy/shared/ui/picker/locale/database_locale_editor.dart';
 import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -198,7 +199,7 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byKey(const ValueKey('option-picker')),
-            matching: find.byIcon(LucideIcons.globe),
+            matching: find.byIcon(HugeIcons.strokeRoundedGlobe),
           ),
         );
         await tester.pumpAndSettle();
@@ -232,7 +233,7 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byKey(const ValueKey('box-picker')),
-            matching: find.byIcon(LucideIcons.globe),
+            matching: find.byIcon(HugeIcons.strokeRoundedGlobe),
           ),
         );
         await tester.pumpAndSettle();
@@ -255,7 +256,7 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byKey(const ValueKey('option-picker')),
-            matching: find.byIcon(LucideIcons.globe),
+            matching: find.byIcon(HugeIcons.strokeRoundedGlobe),
           ),
         );
         await tester.pumpAndSettle();
@@ -316,7 +317,7 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byKey(const ValueKey('option-picker')),
-            matching: find.byIcon(LucideIcons.globe),
+            matching: find.byIcon(HugeIcons.strokeRoundedGlobe),
           ),
         );
         await tester.pumpAndSettle();
@@ -338,7 +339,7 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byKey(const ValueKey('box-picker')),
-            matching: find.byIcon(LucideIcons.globe),
+            matching: find.byIcon(HugeIcons.strokeRoundedGlobe),
           ),
         );
         await tester.pumpAndSettle();
@@ -356,7 +357,7 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byKey(const ValueKey('option-picker')),
-            matching: find.byIcon(LucideIcons.globe),
+            matching: find.byIcon(HugeIcons.strokeRoundedGlobe),
           ),
         );
         await tester.pumpAndSettle();

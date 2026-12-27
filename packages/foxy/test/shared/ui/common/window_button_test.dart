@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/shared/ui/common/window_button.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -42,6 +43,7 @@ void main() {
     (tester) async {
       await tester.pumpWidget(wrap(const WindowButton()));
       await tester.pumpAndSettle();
+      expect(find.byIcon(HugeIcons.strokeRoundedSquare), findsOneWidget);
 
       // Tab to Minimize -> visible focus border -> Enter triggers minimize once.
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
@@ -86,7 +88,7 @@ void main() {
       expect(windowCalls, ['minimize', 'maximize', 'close']);
 
       // Mouse click continues to work without regression.
-      await tester.tap(find.byIcon(LucideIcons.minus));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedMinus));
       await tester.pump();
       expect(windowCalls, ['minimize', 'maximize', 'close', 'minimize']);
     },

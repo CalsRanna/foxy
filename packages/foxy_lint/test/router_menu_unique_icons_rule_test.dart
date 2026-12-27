@@ -23,13 +23,13 @@ class RouterMenuUniqueIconsRuleTest extends AnalysisRuleTest {
 
   void test_distinctIcons_doesNotReport() async {
     await assertNoDiagnostics(r'''
-abstract final class LucideIcons {
-  static const a = 1;
-  static const b = 2;
+abstract final class HugeIcons {
+  static const strokeRoundedStar = 1;
+  static const strokeRoundedPin = 2;
 }
 enum RouterMenu {
-  first(label: 'First', icon: LucideIcons.a),
-  second(label: 'Second', icon: LucideIcons.b);
+  first(label: 'First', icon: HugeIcons.strokeRoundedStar),
+  second(label: 'Second', icon: HugeIcons.strokeRoundedPin);
 
   final String label;
   final int icon;
@@ -40,20 +40,21 @@ enum RouterMenu {
 
   void test_duplicateIcon_reports() async {
     const source = r'''
-abstract final class LucideIcons {
-  static const a = 1;
+abstract final class HugeIcons {
+  static const strokeRoundedStar = 1;
 }
 enum RouterMenu {
-  first(label: 'First', icon: LucideIcons.a),
-  second(label: 'Second', icon: LucideIcons.a);
+  first(label: 'First', icon: HugeIcons.strokeRoundedStar),
+  second(label: 'Second', icon: HugeIcons.strokeRoundedStar);
 
   final String label;
   final int icon;
   const RouterMenu({required this.label, required this.icon});
 }
 ''';
+    const duplicate = 'icon: HugeIcons.strokeRoundedStar';
     await assertDiagnostics(source, [
-      lint(source.lastIndexOf('icon: LucideIcons.a'), 19),
+      lint(source.lastIndexOf(duplicate), duplicate.length),
     ]);
   }
 }

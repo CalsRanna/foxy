@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_int_filter_input.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -32,7 +33,7 @@ void main() {
       await tester.pump();
       expect(submitted, ['42']);
 
-      await tester.tap(find.byIcon(LucideIcons.x));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedCancel01));
       await tester.pump();
       expect(controller.controller.text, isEmpty);
       expect(controller.collect(), -1);

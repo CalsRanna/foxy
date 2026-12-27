@@ -7,6 +7,7 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -449,7 +450,7 @@ class _StepChip extends StatelessWidget {
           alignment: Alignment.center,
           child: done
               ? Icon(
-                  LucideIcons.check,
+                  HugeIcons.strokeRoundedTick01,
                   size: FoxyTheme.iconSizeSm,
                   color: badgeForeground,
                 )

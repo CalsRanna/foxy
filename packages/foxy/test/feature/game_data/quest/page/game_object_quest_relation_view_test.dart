@@ -13,6 +13,7 @@ import 'package:foxy/feature/game_data/world/repository/game_object_template_rep
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -51,7 +52,7 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
       await tester.pumpAndSettle();
       await tester.tap(find.text('神秘宝箱'));
       await tester.pumpAndSettle();
@@ -59,7 +60,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Re-open picker and cancel on another row to ensure ID stays 201.
-      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
       await tester.pumpAndSettle();
       await tester.tap(find.text('重置'));
       await tester.pumpAndSettle();
@@ -88,14 +89,14 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
       await tester.pumpAndSettle();
       await tester.tap(find.text('古老石碑'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('确定'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
       await tester.pumpAndSettle();
       await tester.tap(find.text('重置'));
       await tester.pumpAndSettle();

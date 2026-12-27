@@ -5,7 +5,7 @@ import 'package:foxy/feature/shell/page/dashboard/component/dashboard_card.dart'
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
 class Trend extends StatelessWidget {
   final List<ActivityLogEntity> activities;
@@ -44,7 +44,7 @@ class Trend extends StatelessWidget {
               spacing: FoxyTheme.spacingSm,
               children: [
                 Icon(
-                  LucideIcons.activity,
+                  HugeIcons.strokeRoundedPulse01,
                   size: FoxyTheme.iconSizeMd,
                   color: colors.mutedForeground.withValues(
                     alpha: FoxyTheme.alphaStrong,
@@ -214,7 +214,7 @@ class _TrendItemState extends State<_TrendItem> {
                     ),
                   ),
                   Icon(
-                    LucideIcons.chevronRight,
+                    HugeIcons.strokeRoundedArrowRight01,
                     size: FoxyTheme.iconSizeSm,
                     color: colors.mutedForeground,
                   ),

@@ -12,6 +12,7 @@ import 'package:foxy/shared/ui/picker/foxy_signed_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/signed_entity_source.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -65,7 +66,7 @@ void main() {
           ),
         ),
       );
-      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(listQueries, [(123, '')]);
@@ -119,7 +120,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
       await tester.pumpAndSettle();
       expect(
         tester
@@ -155,7 +156,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
       await tester.pumpAndSettle();
       expect(
         tester
@@ -225,7 +226,7 @@ void main() {
       );
 
       // 1. Initial value 0 -> defaults to positive, switch to negative, search, confirm negative.
-      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
       await tester.pumpAndSettle();
       expect(find.text('生物或物体 1选择器'), findsOneWidget);
       expect(find.text('生物模板'), findsOneWidget);
@@ -265,7 +266,7 @@ void main() {
       // 2. Initial negative value -> opens negative, switch to positive clears prefilled id, search, confirm positive.
       creatureQueries.clear();
       goQueries.clear();
-      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
       await tester.pumpAndSettle();
       expect(find.text('选择后写入负值'), findsOneWidget);
       expect(goQueries, [(1617, '')]);
@@ -292,7 +293,7 @@ void main() {
       // 3. Initial positive value -> switch to negative, select, then cancel keeps original positive value.
       creatureQueries.clear();
       goQueries.clear();
-      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
       await tester.pumpAndSettle();
       expect(creatureQueries, [(299, '')]);
       await tester.tap(find.text('游戏对象模板'));
@@ -351,7 +352,7 @@ void main() {
       );
 
       // Open on positive (P0 pending), immediately switch to negative (N0 pending).
-      await tester.tap(find.byIcon(LucideIcons.search));
+      await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(positivePending.length, 1);
@@ -420,7 +421,7 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.byIcon(LucideIcons.search));
+    await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
     await tester.pumpAndSettle();
 
     expect(find.text('暂无数据'), findsOneWidget);

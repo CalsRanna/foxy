@@ -16,6 +16,7 @@ import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -295,19 +296,25 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         if (canLocate)
           ShadContextMenuItem(
             leading: const Icon(
-              LucideIcons.arrowUpRight,
+              HugeIcons.strokeRoundedArrowUpRight01,
               size: FoxyTheme.iconSizeMd,
             ),
             onPressed: () => _openIssue(issue),
             child: const Text('前往修复'),
           ),
         ShadContextMenuItem(
-          leading: const Icon(LucideIcons.eye, size: FoxyTheme.iconSizeMd),
+          leading: const Icon(
+            HugeIcons.strokeRoundedEye,
+            size: FoxyTheme.iconSizeMd,
+          ),
           onPressed: () => _showIssueDetailDialog(issue),
           child: const Text('查看详情'),
         ),
         ShadContextMenuItem(
-          leading: const Icon(LucideIcons.astroid, size: FoxyTheme.iconSizeMd),
+          leading: const Icon(
+            HugeIcons.strokeRoundedAiSparkles,
+            size: FoxyTheme.iconSizeMd,
+          ),
           onPressed: () => _askAgentAboutIssue(issue),
           child: const Text('向博学者询问'),
         ),
@@ -336,7 +343,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                 _askAgentAboutIssue(issue);
               },
               leading: const Icon(
-                LucideIcons.astroid,
+                HugeIcons.strokeRoundedAiSparkles,
                 size: FoxyTheme.iconSizeSm,
               ),
               child: const Text('问博学者'),
@@ -418,7 +425,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                   label: '异常原因',
                   value: issue.reason,
                   trailing: FoxyIconButton.ghost(
-                    icon: LucideIcons.copy,
+                    icon: HugeIcons.strokeRoundedCopy01,
                     size: FoxyIconButtonSize.xs,
                     semanticLabel: '复制异常原因',
                     onPressed: () => unawaited(_copyReason(issue.reason)),

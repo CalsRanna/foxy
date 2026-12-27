@@ -30,6 +30,7 @@ import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 import 'package:window_manager/window_manager.dart';
@@ -120,7 +121,7 @@ class _QuickJumpTriggerState extends State<_QuickJumpTrigger> {
                 spacing: FoxyTheme.spacingSm,
                 children: [
                   Icon(
-                    LucideIcons.search,
+                    HugeIcons.strokeRoundedSearch01,
                     size: FoxyTheme.iconSizeSm,
                     color: colors.mutedForeground,
                   ),
@@ -1261,9 +1262,10 @@ class _SidebarToggleTileState extends State<_SidebarToggleTile> {
     final expanded = widget.expanded;
     final label = expanded ? '收起' : '展开';
     final tooltipLabel = expanded ? '收起侧栏' : '展开侧栏';
+    // The glyph names describe the current panel state. Point toward the action.
     final icon = expanded
-        ? LucideIcons.panelLeftClose
-        : LucideIcons.panelLeftOpen;
+        ? HugeIcons.strokeRoundedPanelLeftOpen
+        : HugeIcons.strokeRoundedPanelLeftClose;
     final hoverBackground = colors.accent;
     final backgroundColor = _hovered || _focused
         ? hoverBackground

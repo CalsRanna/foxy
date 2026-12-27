@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// The picker dialog runs the list query and the count query side by side,
@@ -83,7 +84,7 @@ Future<void> _openPicker(WidgetTester tester, _RecordingDelegate rec) async {
     ),
   );
   await tester.pump();
-  await tester.tap(find.byIcon(LucideIcons.search));
+  await tester.tap(find.byIcon(HugeIcons.strokeRoundedSearch01));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 300));
 }

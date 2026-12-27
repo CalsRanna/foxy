@@ -32,11 +32,10 @@ dependencies:
   gpt_markdown: ^1.4.1
   graphs: ^2.3.2
   http: ^1.6.0
+  hugeicons_stroke_font: 0.2.0
   laconic: ^5.0.1
   laconic_mysql: ^4.0.1
   logger: ^2.4.0
-  # shadcn_ui 0.57.3 requires lucide_icons_flutter ^3.0.0, which excludes 4.x.
-  lucide_icons_flutter: ^3.1.14
   meta: ^1.17.0
   package_info_plus: ^10.2.2
   path: ^1.9.1
