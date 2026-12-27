@@ -1,4 +1,15 @@
-// GossipMenuOption enum constant definitions
+/// Interpretation of ActionMenuID in PlayerGossip.cpp::OnGossipSelect.
+enum GossipActionTarget {
+  menu,
+  vendorList,
+  parameter;
+
+  static GossipActionTarget forOptionType(int type) => switch (type) {
+    1 || 18 || 20 => menu,
+    3 || 15 => vendorList,
+    _ => parameter,
+  };
+}
 
 abstract final class GossipMenuOptionConstants {
   /// Server languages storable in npc_text.lang0..lang7.

@@ -102,7 +102,7 @@ void main() {
       '''create temporary table npc_vendor (
         entry int, slot int, item int, maxcount int, incrtime int, ExtendedCost int
       )''',
-      'insert into npc_vendor (entry, item, ExtendedCost) values (10,20,1), (10,21,2), (11,20,1)',
+      'insert into npc_vendor (entry, item, ExtendedCost) values (10,20,1), (10,21,2), (11,20,1), (77,-10,0), (0,21,0)',
       '''create temporary table creature_text (
         CreatureID int, GroupID int, ID int, Text text, Type int, Language int,
         Probability float, BroadcastTextId int, comment text
@@ -215,6 +215,24 @@ void main() {
         .getBriefPlayerCreateInfoActions(1, 2);
     expect(rows.map((row) => row.actionLabel), ['火球', '钓竿', '20']);
   });
+
+  test(
+    'vendor picker groups positive entries, including standalone lists',
+    () async {
+      final repository = NpcVendorRepository();
+      expect(await repository.getVendorLists(), [
+        (entry: 10, rows: 2),
+        (entry: 11, rows: 1),
+        (entry: 77, rows: 1),
+      ]);
+      expect(await repository.countVendorLists(), 3);
+      expect(await repository.getVendorLists(entry: 77), [
+        (entry: 77, rows: 1),
+      ]);
+      expect(await repository.countVendorLists(entry: 77), 1);
+      expect(await repository.getVendorLists(entry: 99), isEmpty);
+    },
+  );
 
   test('vendor and item names combine with the exact cost', () async {
     final repository = NpcVendorRepository();

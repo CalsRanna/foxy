@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/feature/game_data/creature/repository/npc_vendor_repository.dart';
 import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_entity.dart';
 import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_option_entity.dart';
+import 'package:foxy/feature/game_data/dialogue/page/gossip_menu/gossip_menu_option_form_fields.dart';
 import 'package:foxy/feature/game_data/dialogue/page/gossip_menu/gossip_menu_option_view.dart';
 import 'package:foxy/feature/game_data/dialogue/page/gossip_menu_option/gossip_menu_option_detail_view.dart';
 import 'package:foxy/feature/game_data/dialogue/picker/dialogue_entity_picker_delegates.dart';
@@ -35,6 +37,7 @@ void main() {
     final activityLog = ActivityLogService(ActivityLogRepository(), bus);
     GetIt.instance
       ..registerSingleton(bus)
+      ..registerSingleton<NpcVendorRepository>(_FakeVendorRepository())
       ..registerSingleton(FoxyStateViewModel())
       ..registerSingleton<GossipMenuOptionRepository>(optionRepo)
       ..registerSingleton<GossipMenuOptionLocaleRepository>(localeRepo)
@@ -65,6 +68,84 @@ void main() {
   });
 
   tearDown(() async => GetIt.instance.reset());
+
+  testWidgets(
+    'ActionMenuID follows the option type without resetting the draft',
+    (tester) async {
+      final vm = GossipMenuOptionDetailViewModel();
+      addTearDown(vm.dispose);
+      await vm.initSignals();
+      vm.actionMenuIdController.init(402);
+      await _pump(tester, GossipMenuOptionDetailView(viewModel: vm));
+      for (final type in [1, 18, 20, 3, 15, 2, 0, 99]) {
+        vm.optionTypeController.init(type);
+        await tester.pumpAndSettle();
+        final action = _picker('ActionMenuID');
+        if ([1, 18, 20].contains(type)) {
+          expect(
+            tester.widget<FoxyEntityPicker>(action).delegate,
+            same(DialogueEntityPickerDelegates.gossipMenu),
+          );
+        } else if ([3, 15].contains(type)) {
+          expect(
+            tester.widget<FoxyEntityPicker>(action).delegate.title,
+            '商品列表',
+          );
+        } else {
+          expect(action, findsNothing);
+          expect(find.text('动作参数'), findsOneWidget);
+        }
+        expect(vm.actionMenuIdController.collect(), 402);
+      }
+    },
+  );
+
+  testWidgets(
+    'linked editor switches the action field independently of MenuID',
+    (tester) async {
+      await _pump(tester, const GossipMenuOptionView(menuId: 301));
+      await tester.tap(find.text('新增'));
+      await tester.pumpAndSettle();
+      final fields = tester.widget<GossipMenuOptionFormFields>(
+        find.byType(GossipMenuOptionFormFields),
+      );
+      fields.optionTypeController.init(3);
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<FoxyEntityPicker>(_picker('ActionMenuID')).delegate.title,
+        '商品列表',
+      );
+      expect(
+        tester.widget<FoxyEntityPicker>(_picker('MenuID')).delegate,
+        same(DialogueEntityPickerDelegates.gossipMenu),
+      );
+      final search = find.descendant(
+        of: _picker('ActionMenuID'),
+        matching: find.byIcon(LucideIcons.search),
+      );
+      expect(fields.actionMenuIdController.collect(), 0);
+      await tester.tap(search);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('721'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('确定'));
+      await tester.pumpAndSettle();
+      expect(fields.actionMenuIdController.collect(), 721);
+
+      await tester.tap(search);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('重置'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('722'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('取消').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('保存'));
+      await tester.pumpAndSettle();
+      expect(optionRepo.stored?.actionMenuId, 721);
+      expect(optionRepo.stored?.menuId, 301);
+    },
+  );
 
   testWidgets(
     'GossipMenuOptionDetailView uses gossipMenu picker for MenuID with select/cancel/save consistency',
@@ -203,6 +284,21 @@ class _FakeGossipMenuRepository extends GossipMenuRepository {
             filter == null || filter.menuId == 0 || e.menuId == filter.menuId,
       )
       .toList();
+}
+
+class _FakeVendorRepository extends NpcVendorRepository {
+  @override
+  Future<int> countVendorLists({int entry = 0}) async =>
+      (await getVendorLists(entry: entry)).length;
+
+  @override
+  Future<List<VendorListSummary>> getVendorLists({
+    int entry = 0,
+    int page = 1,
+  }) async => [
+    for (final id in [721, 722])
+      if (entry == 0 || entry == id) (entry: id, rows: 7),
+  ];
 }
 
 final class _PassthroughTransaction extends DatabaseTransaction {

@@ -5,6 +5,8 @@ import 'package:laconic/laconic.dart';
 
 part 'npc_vendor_repository.g.dart';
 
+typedef VendorListSummary = ({int entry, int rows});
+
 @FoxyRepository(linkKey: ['entry'])
 class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
   Future<int> countAllNpcVendors({
@@ -19,6 +21,8 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
       includeNames: false,
     ).count();
   }
+
+  Future<int> countVendorLists({int entry = 0}) => _vendorLists(entry).count();
 
   @override
   Future<NpcVendorEntity> createNpcVendor(int entry) async {
@@ -116,6 +120,21 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
         .toList();
   }
 
+  Future<List<VendorListSummary>> getVendorLists({
+    int entry = 0,
+    int page = 1,
+  }) async {
+    final rows = await _vendorLists(entry)
+        .orderBy('entry')
+        .limit(kPageSize)
+        .offset((page - 1) * kPageSize)
+        .get();
+    return [
+      for (final row in rows)
+        (entry: row['entry'] as int, rows: row['rowCount'] as int),
+    ];
+  }
+
   QueryBuilder _globalQuery({
     required String entry,
     required String item,
@@ -173,5 +192,12 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
       );
     }
     return builder;
+  }
+
+  // Standalone vendor lists need not have a matching creature template.
+  QueryBuilder _vendorLists(int entry) {
+    var builder = laconic.table(_table).where('entry', 0, comparator: '>');
+    if (entry != 0) builder = builder.where('entry', entry);
+    return builder.select(['entry', 'count(*) as rowCount']).groupBy('entry');
   }
 }

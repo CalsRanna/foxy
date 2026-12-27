@@ -2,18 +2,11 @@ import 'package:foxy_game/definition.dart';
 
 /// Item class / inventory type / subclass display-name helpers.
 abstract final class ItemHelpers {
-  static String getItemClassName(int classId) {
-    if (classId < 0 || classId >= ItemConstants.itemClasses.length) return '未知';
-    return ItemConstants.itemClasses[classId];
-  }
+  static String getItemClassName(int classId) =>
+      ItemEnums.itemClassOptions[classId] ?? '未知';
 
-  static String getItemInventoryTypeName(int inventoryType) {
-    if (inventoryType < 0 ||
-        inventoryType >= ItemConstants.itemInventoryTypes.length) {
-      return '未知';
-    }
-    return ItemConstants.itemInventoryTypes[inventoryType];
-  }
+  static String getItemInventoryTypeName(int inventoryType) =>
+      ItemEnums.itemInventoryTypeOptions[inventoryType] ?? '未知';
 
   static String getItemSubclassName(int classId, int subclass) {
     if (classId < 0 || classId >= ItemConstants.itemSubclasses.length) {

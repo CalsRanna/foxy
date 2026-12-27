@@ -166,60 +166,6 @@ abstract final class ItemConstants {
     ],
   ];
 
-  /// Inventory-slot names
-  static const itemInventoryTypes = [
-    '其他', // Non-equippable
-    '头部', // Head
-    '颈部', // Neck
-    '肩部', // Shoulder
-    '衬衣', // Shirt
-    '胸部', // Chest
-    '腰部', // Waist
-    '腿部', // Legs
-    '脚', // Feet
-    '手腕', // Wrist
-    '手', // Hands
-    '手指', // Finger
-    '饰品', // Trinket
-    '单手', // One-Hand
-    '副手-盾', // Shield
-    '远程', // Ranged
-    '背部', // Back
-    '双手', // Two-Hand
-    '背包', // Bag
-    '战袍', // Tabard
-    '长袍', // Robe
-    '主手', // Main Hand
-    '副手', // Off Hand
-    '副手物品', // Held in Off-hand
-    '弹药', // Ammo
-    '投掷', // Thrown
-    '远程-右手', // Ranged Right
-    '箭袋', // Quiver
-    '圣物', // Relic
-  ];
-
-  /// Item class names
-  static const itemClasses = [
-    '消耗品', // Consumable
-    '容器', // Container
-    '武器', // Weapon
-    '宝石', // Gem
-    '护甲', // Armor
-    '施法材料', // Reagent
-    '弹药', // Ammo
-    '贸易品', // Trade Goods
-    '通用-弃用', // Generic
-    '配方', // Recipe
-    '货币', // Currency
-    '箭袋', // Quiver
-    '任务', // Quest
-    '钥匙', // Key
-    '永久的-弃用', // Permanent
-    '杂项', // Miscellaneous
-    '雕文', // Glyph
-  ];
-
   /// Valid `item_template.subclass` options for [itemClass].
   ///
   /// Excludes the unused placeholder slots `0` and `10` for `ITEM_CLASS_GLYPH`

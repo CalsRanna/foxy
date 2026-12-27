@@ -14,15 +14,7 @@ import 'package:foxy/shared/ui/picker/locale/foxy_locale_picker.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
-// Module-level constant option tables shared by the enum pickers.
 class ItemTemplateView extends StatelessWidget {
-  static final Map<int, String> _inventoryTypeOptions = ItemConstants
-      .itemInventoryTypes
-      .asMap();
-
-  static final Map<int, String> _itemClassOptions = ItemConstants.itemClasses
-      .asMap();
-
   final ItemTemplateDetailViewModel viewModel;
 
   const ItemTemplateView({super.key, required this.viewModel});
@@ -77,7 +69,7 @@ class ItemTemplateView extends StatelessWidget {
       child: FoxyEnumPicker<int>(
         title: '类别',
         controller: viewModel.classNameController,
-        options: _itemClassOptions,
+        options: ItemEnums.itemClassOptions,
         placeholder: 'class',
       ),
     );
@@ -122,7 +114,7 @@ class ItemTemplateView extends StatelessWidget {
       child: FoxyEnumPicker<int>(
         title: '装备部位',
         controller: viewModel.inventoryTypeController,
-        options: _inventoryTypeOptions,
+        options: ItemEnums.itemInventoryTypeOptions,
         placeholder: 'InventoryType',
       ),
     );

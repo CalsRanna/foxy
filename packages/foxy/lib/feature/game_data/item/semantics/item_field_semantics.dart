@@ -27,17 +27,13 @@ abstract final class ItemFieldSemantics {
   static List<ColumnSemanticBranch> subclass(List<String> dependsOn) {
     final classColumn = dependsOn.single;
     return [
-      for (
-        var classId = 0;
-        classId < ItemConstants.itemSubclasses.length;
-        classId++
-      )
+      for (final entry in ItemEnums.itemClassOptions.entries)
         ColumnSemanticBranch(
-          label: ItemConstants.itemClasses[classId],
-          when: [ColumnSemanticCondition.equals(classColumn, classId)],
+          label: entry.value,
+          when: [ColumnSemanticCondition.equals(classColumn, entry.key)],
           semantics: ColumnSemantics.enumValues(
-            label: '${ItemConstants.itemClasses[classId]}子类别',
-            values: ItemConstants.itemSubclassOptions(classId),
+            label: '${entry.value}子类别',
+            values: ItemConstants.itemSubclassOptions(entry.key),
           ),
         ),
     ];

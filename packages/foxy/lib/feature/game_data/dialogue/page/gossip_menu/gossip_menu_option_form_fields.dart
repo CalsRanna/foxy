@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/dialogue/entity/gossip_menu_option_entity.dart';
+import 'package:foxy/feature/game_data/dialogue/page/gossip_menu_option/gossip_action_field.dart';
 import 'package:foxy/feature/game_data/dialogue/picker/dialogue_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/dialogue/picker/dialogue_locale_picker_delegates.dart';
 import 'package:foxy/feature/game_data/reference/picker/reference_entity_picker_delegates.dart';
@@ -106,12 +107,11 @@ class GossipMenuOptionFormFields extends StatelessWidget {
                 placeholder: 'OptionNpcFlag',
               ),
             ),
-            FoxyFormItem(
-              label: '目标菜单 ID',
-              child: FoxyEntityPicker(
-                delegate: DialogueEntityPickerDelegates.gossipMenu,
-                controller: actionMenuIdController,
-                placeholder: 'ActionMenuID',
+            ValueListenableBuilder(
+              valueListenable: optionTypeController.controller,
+              builder: (context, type, child) => buildGossipActionField(
+                optionType: type ?? optionTypeController.fallback,
+                actionMenuIdController: actionMenuIdController,
               ),
             ),
           ],

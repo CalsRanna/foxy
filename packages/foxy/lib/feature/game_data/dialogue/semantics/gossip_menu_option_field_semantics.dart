@@ -17,19 +17,21 @@ abstract final class GossipMenuOptionFieldSemantics {
             ColumnSemanticCondition.equals(type, option.key),
             ColumnSemanticCondition.greaterThan(menu, 0),
           ],
-          semantics: switch (option.key) {
-            1 || 18 || 20 => const ColumnSemantics.reference(
+          semantics: switch (GossipActionTarget.forOptionType(option.key)) {
+            GossipActionTarget.menu => const ColumnSemantics.reference(
               label: '目标菜单',
               reference: ColumnReference(
                 table: 'gossip_menu',
                 column: 'MenuID',
               ),
             ),
-            3 || 15 => const ColumnSemantics.reference(
+            GossipActionTarget.vendorList => const ColumnSemantics.reference(
               label: '商品列表',
               reference: ColumnReference(table: 'npc_vendor', column: 'entry'),
             ),
-            _ => const ColumnSemantics.number(label: '动作参数'),
+            GossipActionTarget.parameter => const ColumnSemantics.number(
+              label: '动作参数',
+            ),
           },
         ),
     ];

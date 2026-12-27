@@ -3,8 +3,15 @@ import 'package:test/test.dart';
 
 void main() {
   test('item_template enums, reserved runtime values, and flags cover the AzerothCore domain', () {
-    expect(ItemConstants.itemClasses, hasLength(17));
-    expect(ItemConstants.itemInventoryTypes, hasLength(29));
+    expect(ItemEnums.itemClassOptions.keys, List.generate(17, (i) => i));
+    expect(
+      ItemConstants.itemSubclasses,
+      hasLength(ItemEnums.itemClassOptions.length),
+    );
+    expect(
+      ItemEnums.itemInventoryTypeOptions.keys,
+      List.generate(29, (i) => i),
+    );
     expect(ItemEnums.itemQualityOptions.keys.toSet(), {0, 1, 2, 3, 4, 5, 6, 7});
     expect(ItemEnums.itemBondingOptions.keys.toSet(), {0, 1, 2, 3, 4, 5});
     expect(ItemEnums.itemMaterialOptions.keys.toSet(), {
@@ -52,11 +59,9 @@ void main() {
         1024: '德莱尼',
       }),
     );
-    expect(ItemConstants.itemInventoryTypes[19], '战袍');
     expect(ItemEnums.itemInventoryTypeOptions[19], '战袍');
     expect(ItemEnums.itemSheathOptions.keys.toSet(), {0, 1, 2, 3, 4, 5, 6, 7});
     expect(ItemEnums.itemSheathOptions[7], contains('拳套'));
-    expect(ItemConstants.itemClasses[5], '施法材料');
     expect(ItemEnums.itemClassOptions[5], '施法材料');
     expect(ItemConstants.itemSubclasses[6][1], '弩箭-弃用');
     expect(

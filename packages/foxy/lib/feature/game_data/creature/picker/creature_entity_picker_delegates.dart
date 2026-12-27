@@ -14,6 +14,7 @@ import 'package:foxy/feature/game_data/creature/repository/creature_movement_inf
 import 'package:foxy/feature/game_data/creature/repository/creature_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_spell_data_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/creature_template_repository.dart';
+import 'package:foxy/feature/game_data/creature/repository/npc_vendor_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/trainer_repository.dart';
 import 'package:foxy/feature/game_data/creature/repository/waypoint_data_repository.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
@@ -43,6 +44,9 @@ class CreatureEntityPickerDelegates {
 
   static FoxyEntityPickerDelegate<BriefTrainerEntity> get trainer =>
       instance._trainer;
+
+  static FoxyEntityPickerDelegate<VendorListSummary> get vendorList =>
+      instance._vendorList;
 
   static FoxyEntityPickerDelegate<BriefWaypointDataEntity> get waypointData =>
       instance._waypointData;
@@ -320,6 +324,30 @@ class CreatureEntityPickerDelegates {
         ),
     count: (v) => GetIt.instance.get<TrainerRepository>().countTrainers(
       filter: TrainerFilter(id: v.integer(0), greeting: v.text(1)),
+    ),
+  );
+
+  late final _vendorList = FoxyEntityPickerDelegate<VendorListSummary>(
+    title: '商品列表',
+    errorLabel: '搜索商品列表失败',
+    filters: const [FoxyEntityPickerFilter.integer('列表 ID')],
+    columns: [
+      FoxyEntityPickerColumn(
+        header: '列表 ID',
+        width: 160,
+        text: (VendorListSummary t) => t.entry.toString(),
+      ),
+      FoxyEntityPickerColumn(
+        header: '记录数',
+        text: (VendorListSummary t) => t.rows.toString(),
+      ),
+    ],
+    idOf: (VendorListSummary t) => t.entry,
+    fetch: (page, v) => GetIt.instance
+        .get<NpcVendorRepository>()
+        .getVendorLists(page: page, entry: v.integer(0)),
+    count: (v) => GetIt.instance.get<NpcVendorRepository>().countVendorLists(
+      entry: v.integer(0),
     ),
   );
 
