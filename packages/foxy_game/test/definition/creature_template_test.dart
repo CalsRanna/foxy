@@ -92,6 +92,7 @@ void main() {
   );
 
   test('creature_template flags cover every server-defined editable bit', () {
+    expect(_valuesOf(CreatureFlags.dispelTypeMaskOptions), _bits(0, 11));
     expect(_valuesOf(CreatureFlags.npcFlagOptions), _bits(0, 26));
     expect(_valuesOf(CreatureFlags.unitFlagOptions), _bits(0, 31));
     expect(_valuesOf(CreatureFlags.unitFlag2Options), {

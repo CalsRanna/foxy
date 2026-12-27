@@ -9,6 +9,63 @@ void main() {
       GameDataFieldSemantics.values['foxy.dbc_achievement_criteria']!;
   final item = GameDataFieldSemantics.values['foxy.dbc_item']!;
 
+  test('indirect stat and mask controllers have the complete definitions', () {
+    final template = GameDataFieldSemantics.values['item_template']!;
+    for (var i = 1; i <= 10; i++) {
+      expect(template['stat_type$i']?.values, ItemEnums.itemStatTypeOptions);
+    }
+    expect(spell['SchoolMask']?.flags.map((f) => f.value), [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+    ]);
+    final dispels = GameDataFieldSemantics
+        .values['creature_immunities']!['DispelTypeMask']!;
+    expect(dispels.flags.where((f) => f.value & 6 != 0).map((f) => f.label), [
+      '魔法',
+      '诅咒',
+    ]);
+  });
+
+  test('item spells depend on the first spell and exclude sentinel IDs', () {
+    final template = GameDataFieldSemantics.values['item_template']!;
+    for (var i = 1; i <= 5; i++) {
+      final trigger = template['spelltrigger_$i']!;
+      final id = template['spellid_$i']!;
+      expect(_resolve(trigger, {'spellid_1': 100}).values.keys, [
+        0,
+        1,
+        2,
+        4,
+        5,
+      ]);
+      for (final learn in [483, 55884]) {
+        expect(_resolve(trigger, {'spellid_1': learn}).values.keys, [
+          i == 2 ? 6 : 0,
+        ]);
+        if (i >= 3)
+          expect(
+            _resolve(id, {'spellid_1': learn, 'spellid_$i': 123}).kind,
+            ColumnSemanticKind.unused,
+          );
+      }
+      for (final special in [-1, 0]) {
+        expect(
+          _resolve(id, {'spellid_1': 100, 'spellid_$i': special}).reference,
+          isNull,
+        );
+      }
+      expect(
+        _resolve(id, {'spellid_1': 100, 'spellid_$i': 42}).reference?.table,
+        'foxy.dbc_spell',
+      );
+    }
+  });
+
   test('lock indexes identify the key while skill values are thresholds', () {
     final lock = GameDataFieldSemantics.values['foxy.dbc_lock']!;
     for (var i = 0; i < 8; i++) {

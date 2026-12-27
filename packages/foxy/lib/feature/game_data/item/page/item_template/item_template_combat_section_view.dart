@@ -632,11 +632,19 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
           ),
           FoxyFormItem(
             label: '触发类型',
-            child: FoxyEnumPicker<int>(
-              title: '法术 $number · 触发类型',
-              controller: triggerController,
-              options: ItemEnums.itemSpellTriggerOptions,
-              placeholder: 'spelltrigger_$number',
+            child: ValueListenableBuilder(
+              valueListenable: viewModel.spellId1Controller.controller,
+              builder: (_, value, _) => FoxyEnumPicker<int>(
+                title: '法术 $number · 触发类型',
+                controller: triggerController,
+                options: ItemEnums.spellTriggers(
+                  learning: ItemEnums.learningSpellIds.contains(
+                    int.tryParse(value.text.trim()),
+                  ),
+                  secondSlot: number == 2,
+                ),
+                placeholder: 'spelltrigger_$number',
+              ),
             ),
           ),
           FoxyFormItem(

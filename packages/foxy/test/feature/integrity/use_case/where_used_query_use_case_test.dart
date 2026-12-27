@@ -127,6 +127,25 @@ void main() {
       },
     );
 
+    test('inactive learning item slots are excluded from spell lookups', () {
+      final edges = ReferenceGraph.fromSemantics(GameDataFieldSemantics.values)
+          .incomingEdges('foxy.dbc_spell', targetColumn: 'ID');
+      final edge = edges.singleWhere(
+        (e) =>
+            e.sourceTable == 'item_template' && e.sourceColumn == 'spellid_3',
+      );
+      final clause = WhereUsedQueryUseCase.buildWhereClause(
+        edges: [edge],
+        targetId: 42,
+        actualColumns: const {
+          'spellid_1': 'spellid_1',
+          'spellid_3': 'spellid_3',
+        },
+      )!;
+      expect(clause.sql, contains('`spellid_1` <> ? AND `spellid_1` <> ?'));
+      expect(clause.params, [42, 483, 55884, 0]);
+    });
+
     test('builds parameterized clauses for exact, signed, negated, and conditional edges', () {
       final clause = WhereUsedQueryUseCase.buildWhereClause(
         edges: const [

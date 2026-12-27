@@ -944,6 +944,7 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('RequiredAreasID')
   final int requiredAreasID;
 
+  @FoxyFieldMeaning.flags('法术学派掩码', flags: SpellFlags.spellSchoolMaskOptions)
   @FoxyFullField('SchoolMask')
   final int schoolMask;
 

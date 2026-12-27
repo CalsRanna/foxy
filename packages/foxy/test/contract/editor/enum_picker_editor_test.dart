@@ -34,6 +34,32 @@ void main() {
 
   tearDown(() => GetIt.instance.reset());
 
+  testWidgets('learning item triggers update without changing drafts', (
+    tester,
+  ) async {
+    GetIt.instance.registerSingleton<ItemTemplateRepository>(_ItemRepository());
+    final vm = ItemTemplateDetailViewModel();
+    await vm.initSignals();
+    vm.spellTrigger2Controller.init(2);
+    await _pumpEditor(tester, ItemTemplateView(viewModel: vm));
+    for (final first in [0, 483, 55884, 100]) {
+      vm.spellId1Controller.init(first);
+      await tester.pumpAndSettle();
+      for (var i = 1; i <= 5; i++) {
+        final options = tester
+            .widget<FoxyEnumPicker<int>>(_picker('法术 $i · 触发类型'))
+            .options;
+        expect(
+          options.keys,
+          first == 483 || first == 55884 ? [i == 2 ? 6 : 0] : [0, 1, 2, 4, 5],
+        );
+      }
+      expect(vm.spellTrigger2Controller.collect(), 2);
+    }
+    await tester.pumpWidget(const SizedBox());
+    vm.dispose();
+  });
+
   testWidgets(
     'Item ammo and page material use the shared options and write back their IDs',
     (tester) async {

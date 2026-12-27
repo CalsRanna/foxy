@@ -4,6 +4,22 @@
 import 'package:foxy_game/src/definition/flag_item.dart';
 
 abstract final class CreatureFlags {
+  /// Creature::LoadTemplateImmunities uses bit i for DispelType i.
+  static const dispelTypeMaskOptions = [
+    FlagItem(1 << 0, '无'),
+    FlagItem(1 << 1, '魔法'),
+    FlagItem(1 << 2, '诅咒'),
+    FlagItem(1 << 3, '疾病'),
+    FlagItem(1 << 4, '中毒'),
+    FlagItem(1 << 5, '潜行'),
+    FlagItem(1 << 6, '隐形'),
+    FlagItem(1 << 7, '全部'),
+    FlagItem(1 << 8, '特殊NPC'),
+    FlagItem(1 << 9, '激怒'),
+    FlagItem(1 << 10, 'ZG硬币'),
+    FlagItem(1 << 11, '旧版未使用'),
+  ];
+
   /// GroupAIFlags in AzerothCore's CreatureGroups.h.
   static const formationOptions = [
     FlagItem(0x001, '成员协助队长'),

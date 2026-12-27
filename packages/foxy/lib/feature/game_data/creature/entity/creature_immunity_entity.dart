@@ -15,6 +15,7 @@ class CreatureImmunityEntity with _CreatureImmunityEntityMixin {
   @FoxyFullField('SchoolMask')
   final int schoolMask;
 
+  @FoxyFieldMeaning.flags('驱散免疫掩码', flags: CreatureFlags.dispelTypeMaskOptions)
   @FoxyFullField('DispelTypeMask')
   final int dispelTypeMask;
 

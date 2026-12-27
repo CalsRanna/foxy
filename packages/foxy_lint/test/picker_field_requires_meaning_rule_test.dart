@@ -186,6 +186,34 @@ List<Object> build(VM vm) => [
     ]);
   }
 
+  void test_literalColumnResolvesControllerAlias_reports() async {
+    const source = r'''
+class FoxyFullField {
+  final String name;
+  const FoxyFullField(this.name);
+}
+class FoxyFlagPicker {
+  const FoxyFlagPicker({required Object controller, required String placeholder});
+}
+class SampleEntity {
+  @FoxyFullField('SchoolMask')
+  final int schoolMask;
+  const SampleEntity(this.schoolMask);
+}
+class SampleViewModel {
+  SampleEntity? entity;
+  final Object schoolMaskFlagController = Object();
+}
+Object build(SampleViewModel vm) => FoxyFlagPicker(
+  controller: vm.schoolMaskFlagController,
+  placeholder: 'SchoolMask',
+);
+''';
+    await assertDiagnostics(source, [
+      lint(source.lastIndexOf('FoxyFlagPicker('), 'FoxyFlagPicker'.length),
+    ]);
+  }
+
   void test_nonConstOptionsWithoutAnnotation_reports() async {
     const source = r'''
 class FoxyEnumPicker<T> {

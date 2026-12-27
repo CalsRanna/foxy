@@ -54,14 +54,21 @@ abstract final class ItemEnums {
     48: '格挡值', // Block Value
   };
 
-  /// SpellTrigger options
-  static const itemSpellTriggerOptions = {
+  /// ObjectMgr::LoadItemTemplates selects the special learning format by slot one.
+  static const learningSpellIds = {483, 55884};
+
+  static const _ordinarySpellTriggers = {
     0: '使用', // Use
     1: '装备', // Equip
     2: '命中时有几率触发', // Chance on Hit
     4: '灵魂石', // Soul Stone
     5: '使用无延迟', // Use No Delay
-    6: '学习法术', // Learn Spell
+  };
+
+  static const _learnSpellTrigger = {6: '学习法术'};
+  static const itemSpellTriggerOptions = {
+    ..._ordinarySpellTriggers,
+    ..._learnSpellTrigger,
   };
 
   /// Sheath options (SharedDefines.h `MAX_SHEATHETYPE = 8`, 0..7)
@@ -204,6 +211,14 @@ abstract final class ItemEnums {
     4: '任务物品', // Quest Item
     5: '任务物品1', // Quest Item 1
   };
+
+  static Map<int, String> spellTriggers({
+    required bool learning,
+    required bool secondSlot,
+  }) {
+    if (!learning) return _ordinarySpellTriggers;
+    return secondSlot ? _learnSpellTrigger : {0: _ordinarySpellTriggers[0]!};
+  }
 }
 
 // Source: AzerothCore SharedDefines.h, ItemDefines.h

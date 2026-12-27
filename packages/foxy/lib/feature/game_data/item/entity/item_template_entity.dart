@@ -232,54 +232,63 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('stat_value1')
   final int statValue1;
 
+  @FoxyFieldMeaning.enumValues('属性类型 2', values: ItemEnums.itemStatTypeOptions)
   @FoxyFullField('stat_type2')
   final int statType2;
 
   @FoxyFullField('stat_value2')
   final int statValue2;
 
+  @FoxyFieldMeaning.enumValues('属性类型 3', values: ItemEnums.itemStatTypeOptions)
   @FoxyFullField('stat_type3')
   final int statType3;
 
   @FoxyFullField('stat_value3')
   final int statValue3;
 
+  @FoxyFieldMeaning.enumValues('属性类型 4', values: ItemEnums.itemStatTypeOptions)
   @FoxyFullField('stat_type4')
   final int statType4;
 
   @FoxyFullField('stat_value4')
   final int statValue4;
 
+  @FoxyFieldMeaning.enumValues('属性类型 5', values: ItemEnums.itemStatTypeOptions)
   @FoxyFullField('stat_type5')
   final int statType5;
 
   @FoxyFullField('stat_value5')
   final int statValue5;
 
+  @FoxyFieldMeaning.enumValues('属性类型 6', values: ItemEnums.itemStatTypeOptions)
   @FoxyFullField('stat_type6')
   final int statType6;
 
   @FoxyFullField('stat_value6')
   final int statValue6;
 
+  @FoxyFieldMeaning.enumValues('属性类型 7', values: ItemEnums.itemStatTypeOptions)
   @FoxyFullField('stat_type7')
   final int statType7;
 
   @FoxyFullField('stat_value7')
   final int statValue7;
 
+  @FoxyFieldMeaning.enumValues('属性类型 8', values: ItemEnums.itemStatTypeOptions)
   @FoxyFullField('stat_type8')
   final int statType8;
 
   @FoxyFullField('stat_value8')
   final int statValue8;
 
+  @FoxyFieldMeaning.enumValues('属性类型 9', values: ItemEnums.itemStatTypeOptions)
   @FoxyFullField('stat_type9')
   final int statType9;
 
   @FoxyFullField('stat_value9')
   final int statValue9;
 
+  @FoxyFieldMeaning.enumValues('属性类型 10', values: ItemEnums.itemStatTypeOptions)
   @FoxyFullField('stat_type10')
   final int statType10;
 
@@ -304,10 +313,19 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('arcane_res')
   final int arcaneRes;
 
-  @FoxyFieldMeaning.reference('附带法术 1', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.conditional(
+    '附带法术 1',
+    dependsOn: ['spellId1'],
+    branches: ItemFieldSemantics.spell,
+  )
   @FoxyFullField('spellid_1')
   final int spellId1;
 
+  @FoxyFieldMeaning.conditional(
+    '触发类型 1',
+    dependsOn: ['spellId1'],
+    branches: ItemFieldSemantics.trigger,
+  )
   @FoxyFullField('spelltrigger_1')
   final int spellTrigger1;
 
@@ -326,10 +344,19 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('spellcategorycooldown_1')
   final int spellCategoryCooldown1;
 
-  @FoxyFieldMeaning.reference('附带法术 2', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.conditional(
+    '附带法术 2',
+    dependsOn: ['spellId2'],
+    branches: ItemFieldSemantics.spell,
+  )
   @FoxyFullField('spellid_2')
   final int spellId2;
 
+  @FoxyFieldMeaning.conditional(
+    '触发类型 2',
+    dependsOn: ['spellId1'],
+    branches: ItemFieldSemantics.secondTrigger,
+  )
   @FoxyFullField('spelltrigger_2')
   final int spellTrigger2;
 
@@ -348,10 +375,19 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('spellcategorycooldown_2')
   final int spellCategoryCooldown2;
 
-  @FoxyFieldMeaning.reference('附带法术 3', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.conditional(
+    '附带法术 3',
+    dependsOn: ['spellId1', 'spellId3'],
+    branches: ItemFieldSemantics.spell,
+  )
   @FoxyFullField('spellid_3')
   final int spellId3;
 
+  @FoxyFieldMeaning.conditional(
+    '触发类型 3',
+    dependsOn: ['spellId1'],
+    branches: ItemFieldSemantics.trigger,
+  )
   @FoxyFullField('spelltrigger_3')
   final int spellTrigger3;
 
@@ -370,10 +406,19 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('spellcategorycooldown_3')
   final int spellCategoryCooldown3;
 
-  @FoxyFieldMeaning.reference('附带法术 4', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.conditional(
+    '附带法术 4',
+    dependsOn: ['spellId1', 'spellId4'],
+    branches: ItemFieldSemantics.spell,
+  )
   @FoxyFullField('spellid_4')
   final int spellId4;
 
+  @FoxyFieldMeaning.conditional(
+    '触发类型 4',
+    dependsOn: ['spellId1'],
+    branches: ItemFieldSemantics.trigger,
+  )
   @FoxyFullField('spelltrigger_4')
   final int spellTrigger4;
 
@@ -392,10 +437,19 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('spellcategorycooldown_4')
   final int spellCategoryCooldown4;
 
-  @FoxyFieldMeaning.reference('附带法术 5', table: 'foxy.dbc_spell', column: 'ID')
+  @FoxyFieldMeaning.conditional(
+    '附带法术 5',
+    dependsOn: ['spellId1', 'spellId5'],
+    branches: ItemFieldSemantics.spell,
+  )
   @FoxyFullField('spellid_5')
   final int spellId5;
 
+  @FoxyFieldMeaning.conditional(
+    '触发类型 5',
+    dependsOn: ['spellId1'],
+    branches: ItemFieldSemantics.trigger,
+  )
   @FoxyFullField('spelltrigger_5')
   final int spellTrigger5;
 

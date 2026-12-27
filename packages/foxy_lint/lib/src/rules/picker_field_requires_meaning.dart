@@ -79,14 +79,23 @@ class _Visitor extends SimpleAstVisitor<void> {
     final entityElement = _resolveFullEntityElement(targetType.element);
     if (entityElement == null) return;
 
-    final entityField = _findField(entityElement, fieldName);
+    final entityField =
+        _findField(entityElement, fieldName) ??
+        _findPhysicalColumn(
+          entityElement,
+          _namedArgument(node.argumentList, 'placeholder'),
+        );
     if (entityField == null) return;
 
     if (_matchesMeaning(entityField, expected, node.staticType)) return;
 
     rule.reportAtNode(
       node.constructorName,
-      arguments: [entityElement.name ?? '', fieldName, typeName],
+      arguments: [
+        entityElement.name ?? '',
+        entityField.name ?? fieldName,
+        typeName,
+      ],
     );
   }
 
@@ -123,6 +132,25 @@ class _Visitor extends SimpleAstVisitor<void> {
           field.isOriginDeclaration &&
           (field.name == name || field.name == '${name}_')) {
         return field;
+      }
+    }
+    return null;
+  }
+
+  // An aliased controller (e.g. schoolMaskFlagController) may still identify
+  // the exact physical field via its literal column placeholder.
+  static FieldElement? _findPhysicalColumn(
+    InterfaceElement entity,
+    Expression? placeholder,
+  ) {
+    if (placeholder is! SimpleStringLiteral) return null;
+    for (final field in entity.fields) {
+      if (field.isStatic || !field.isOriginDeclaration) continue;
+      for (final annotation in field.metadata.annotations) {
+        final full = annotation.computeConstantValue();
+        if (full?.type?.element?.name == 'FoxyFullField' &&
+            full?.getField('name')?.toStringValue() == placeholder.value)
+          return field;
       }
     }
     return null;

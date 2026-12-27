@@ -433,6 +433,7 @@ final class WhereUsedQueryUseCase {
       if (condCol == null) return null;
       final operatorSql = switch (condition.operator) {
         FilterOperator.equals => '=',
+        FilterOperator.notEquals => '<>',
         FilterOperator.greaterThan => '>',
         FilterOperator.lessThan => '<',
       };
@@ -562,6 +563,7 @@ final class WhereUsedQueryUseCase {
       if (actual == null) return false;
       final holds = switch (condition.operator) {
         FilterOperator.equals => actual == condition.value,
+        FilterOperator.notEquals => actual != condition.value,
         FilterOperator.greaterThan => actual > condition.value,
         FilterOperator.lessThan => actual < condition.value,
       };

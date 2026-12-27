@@ -44,6 +44,7 @@ final class IntegrityReferenceCheck {
       if (actual == null) return;
       final operatorSql = switch (condition.operator) {
         FilterOperator.equals => '=',
+        FilterOperator.notEquals => '<>',
         FilterOperator.greaterThan => '>',
         FilterOperator.lessThan => '<',
       };

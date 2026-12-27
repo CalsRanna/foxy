@@ -2,6 +2,18 @@ import 'package:foxy_game/definition.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('only slot two of a learning item can learn a spell', () {
+    expect(ItemEnums.learningSpellIds, {483, 55884});
+    for (final second in [true, false]) {
+      expect(ItemEnums.spellTriggers(learning: true, secondSlot: second).keys, [
+        second ? 6 : 0,
+      ]);
+      expect(
+        ItemEnums.spellTriggers(learning: false, secondSlot: second).keys,
+        [0, 1, 2, 4, 5],
+      );
+    }
+  });
   test('item_template enums, reserved runtime values, and flags cover the AzerothCore domain', () {
     expect(ItemEnums.itemClassOptions.keys, List.generate(17, (i) => i));
     expect(

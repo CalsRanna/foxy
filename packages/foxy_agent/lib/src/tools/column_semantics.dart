@@ -99,11 +99,15 @@ final class ColumnSemanticCondition {
   const ColumnSemanticCondition.lessThan(this.column, this.value)
     : operator = FilterOperator.lessThan;
 
+  const ColumnSemanticCondition.notEquals(this.column, this.value)
+    : operator = FilterOperator.notEquals;
+
   bool matches(Map<String, Object?> context) {
     if (!context.containsKey(column)) return true;
     final actual = context[column];
     return switch (operator) {
       FilterOperator.equals => actual == value,
+      FilterOperator.notEquals => actual is num && actual != value,
       FilterOperator.lessThan => actual is num && actual < value,
       FilterOperator.greaterThan => actual is num && actual > value,
     };
@@ -316,6 +320,7 @@ final class ColumnSemantics {
 /// Comparison used by a conditional semantic branch.
 enum FilterOperator {
   equals('equals'),
+  notEquals('notEquals'),
   lessThan('lessThan'),
   greaterThan('greaterThan');
 
