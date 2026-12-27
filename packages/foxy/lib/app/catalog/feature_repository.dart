@@ -48,10 +48,20 @@ class FeatureRepository with RepositoryMixin {
   ) async {
     // Required legacy text columns stay empty for new preferences.
     final flag = value ? 1 : 0;
-    await laconic.statement(
-      "insert into $_table (router_menu, name, description, icon, $field) "
-      "values (?, '', '', '', ?) on duplicate key update $field = ?",
-      [menu.name, flag, flag],
-    );
+    await laconic
+        .table(_table)
+        .upsert(
+          [
+            {
+              'router_menu': menu.name,
+              'name': '',
+              'description': '',
+              'icon': '',
+              field: flag,
+            },
+          ],
+          uniqueBy: const ['router_menu'],
+          update: [field],
+        );
   }
 }

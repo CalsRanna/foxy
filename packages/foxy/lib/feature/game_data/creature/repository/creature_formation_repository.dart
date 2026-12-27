@@ -58,10 +58,12 @@ class CreatureFormationRepository
   }
 
   Future<List<int>> lockedMemberGuids(int leaderGuid) async {
-    final rows = await laconic.select(
-      'SELECT memberGUID FROM $_table WHERE leaderGUID = ? FOR UPDATE',
-      [leaderGuid],
-    );
+    final rows = await laconic
+        .table(_table)
+        .select(['memberGUID'])
+        .where('leaderGUID', leaderGuid)
+        .lockForUpdate()
+        .get();
     return rows.map((row) => row.toMap()['memberGUID'] as int).toList();
   }
 
@@ -129,19 +131,26 @@ class CreatureFormationRepository
         member.point2 > 65535) {
       throw const ValidationException('invalid formation values');
     }
-    final spawns = await laconic.select(
-      'SELECT guid FROM creature WHERE guid IN (?, ?) FOR UPDATE',
-      [member.leaderGuid, member.memberGuid],
-    );
+    final spawns = await laconic
+        .table('creature')
+        .select(['guid'])
+        .whereIn('guid', [member.leaderGuid, member.memberGuid])
+        .lockForUpdate()
+        .get();
     if (spawns.length != (member.isLeader ? 1 : 2)) {
       throw const RecordNotFoundException('formation spawn not found');
     }
 
-    final rows = await laconic.select(
-      'SELECT leaderGUID, memberGUID FROM $_table '
-      'WHERE memberGUID IN (?, ?, ?) FOR UPDATE',
-      [member.leaderGuid, member.memberGuid, originalKey],
-    );
+    final rows = await laconic
+        .table(_table)
+        .select(['leaderGUID', 'memberGUID'])
+        .whereIn('memberGUID', [
+          member.leaderGuid,
+          member.memberGuid,
+          originalKey,
+        ])
+        .lockForUpdate()
+        .get();
     final owners = {
       for (final row in rows)
         row.toMap()['memberGUID'] as int: row.toMap()['leaderGUID'] as int,

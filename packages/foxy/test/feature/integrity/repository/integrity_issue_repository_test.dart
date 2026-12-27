@@ -76,7 +76,7 @@ void main() {
       final savedParams = driver.statements.single.params;
 
       driver.selectHandler = (sql, params) {
-        if (sql.contains('FROM `foxy`.`integrity_scans`')) {
+        if (sql.contains('from `foxy`.`integrity_scans`')) {
           return [
             LaconicResult.fromMap({
               'scan_id': savedParams[0],
@@ -110,9 +110,9 @@ void main() {
       );
 
       driver.selectHandler = (sql, params) {
-        if (sql.contains('SELECT COUNT(*) AS total')) {
+        if (sql.contains('COUNT(*) as aggregate')) {
           return [
-            LaconicResult.fromMap({'total': 5}),
+            LaconicResult.fromMap({'aggregate': 5}),
           ];
         }
         return [
@@ -146,7 +146,7 @@ void main() {
       final countCall = driver.selects.first;
       expect(countCall.sql, contains('scan_id = ?'));
       expect(countCall.sql, contains('severity = ?'));
-      expect(countCall.sql, contains('rule_label LIKE ?'));
+      expect(countCall.sql, contains('rule_label like ?'));
       expect(countCall.params[0], 'scan-1');
       expect(countCall.params[1], 'warning');
       expect(countCall.params[2], r'%gossip\_100\%%');
@@ -154,8 +154,9 @@ void main() {
       final pageCall = driver.selects.last;
       expect(
         pageCall.sql,
-        contains('ORDER BY severity ASC, id ASC LIMIT 2 OFFSET 4'),
+        contains('order by severity asc, id asc limit ? offset ?'),
       );
+      expect(pageCall.params.sublist(pageCall.params.length - 2), [2, 4]);
     },
   );
 
@@ -168,17 +169,24 @@ void main() {
     await repo.deleteScan('scan-old');
     await repo.purgeOtherScans(keepScanId: 'scan-new');
 
-    expect(driver.statements.map((entry) => entry.sql), [
-      'DELETE FROM `foxy`.`integrity_issues` WHERE scan_id = ?',
-      'DELETE FROM `foxy`.`integrity_scans` WHERE scan_id = ?',
-      'DELETE FROM `foxy`.`integrity_issues` WHERE world_database = DATABASE() AND scan_id <> ?',
-      'DELETE FROM `foxy`.`integrity_scans` WHERE world_database = DATABASE() AND scan_id <> ?',
+    expect(driver.affecting.map((entry) => entry.sql), [
+      'delete from `foxy`.`integrity_issues` where scan_id = ?',
+      'delete from `foxy`.`integrity_scans` where scan_id = ?',
+      'delete from `foxy`.`integrity_issues` where (world_database = DATABASE()) and scan_id <> ?',
+      'delete from `foxy`.`integrity_scans` where (world_database = DATABASE()) and scan_id <> ?',
+    ]);
+    expect(driver.affecting.map((entry) => entry.params), [
+      ['scan-old'],
+      ['scan-old'],
+      ['scan-new'],
+      ['scan-new'],
     ]);
   });
 }
 
 final class _FakeDriver implements DatabaseDriver {
   final statements = <({String sql, List<Object?> params})>[];
+  final affecting = <({String sql, List<Object?> params})>[];
   final selects = <({String sql, List<Object?> params})>[];
   List<LaconicResult> Function(String sql, List<Object?> params)? selectHandler;
 
@@ -189,7 +197,10 @@ final class _FakeDriver implements DatabaseDriver {
   Future<int> affectingStatement(
     String sql, [
     List<Object?> params = const [],
-  ]) async => 0;
+  ]) async {
+    affecting.add((sql: sql, params: List<Object?>.of(params)));
+    return 1;
+  }
 
   @override
   Future<void> close() async {}

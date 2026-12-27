@@ -87,7 +87,7 @@ class MigrationRunner {
         .table('information_schema.tables')
         .select(['table_name as name'])
         .where('table_schema', Database.foxySchema)
-        .whereRaw('table_collation not like ?', ['utf8mb4%'])
+        .whereNotLike('table_collation', 'utf8mb4%')
         .get();
     for (final row in rows) {
       final tableName = row.toMap()['name'] as String;

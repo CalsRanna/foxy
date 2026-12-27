@@ -191,8 +191,10 @@ class ItemEnchantmentTemplateRepository
           (join) => join.on('iet.ench', 'random_ench.ID'),
         )
         .whereNotNull('random_ench.ID')
-        .whereRaw(
-          'NOT EXISTS (SELECT 1 FROM item_template it WHERE it.$oppositeColumn = iet.entry)',
+        .whereNotExists(
+          (query) => query
+              .from('item_template it')
+              .whereColumn('it.$oppositeColumn', 'iet.entry'),
         );
     return _applyGroupFilter(builder, filter);
   }

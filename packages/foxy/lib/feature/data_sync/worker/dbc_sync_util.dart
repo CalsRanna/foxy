@@ -135,10 +135,12 @@ class DbcSyncUtil {
     try {
       // Aliased: MySQL labels information_schema columns in uppercase while
       // MariaDB keeps them lowercase, so only the alias is stable.
-      final rows = await laconic.select(
-        "select table_name as name from information_schema.tables "
-        "where table_schema = '${Database.foxySchema}' and table_name like 'dbc_%'",
-      );
+      final rows = await laconic
+          .table('information_schema.tables')
+          .select(['table_name as name'])
+          .where('table_schema', Database.foxySchema)
+          .whereLike('table_name', 'dbc_%')
+          .get();
       existing.addAll(rows.map((row) => row['name'] as String));
     } catch (error) {
       return [
@@ -170,11 +172,12 @@ class DbcSyncUtil {
 
     final compatible = <String>[];
     try {
-      final columnRows = await laconic.select(
-        "select table_name as tbl, column_name as col "
-        "from information_schema.columns "
-        "where table_schema = '${Database.foxySchema}' and table_name like 'dbc_%'",
-      );
+      final columnRows = await laconic
+          .table('information_schema.columns')
+          .select(['table_name as tbl', 'column_name as col'])
+          .where('table_schema', Database.foxySchema)
+          .whereLike('table_name', 'dbc_%')
+          .get();
       final columnsByTable = <String, Set<String>>{};
       for (final row in columnRows) {
         final table = row['tbl'] as String;

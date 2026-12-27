@@ -75,10 +75,12 @@ Future<void> runDbcImportWorker(DbcImportWorkerArgs args) async {
 
     // Aliased: MySQL labels information_schema columns in uppercase while
     // MariaDB keeps them lowercase, so only the alias is stable.
-    final existingRows = await connection.select(
-      "select table_name as name from information_schema.tables "
-      "where table_schema = '${Database.foxySchema}' and table_name like 'dbc_%'",
-    );
+    final existingRows = await connection
+        .table('information_schema.tables')
+        .select(['table_name as name'])
+        .where('table_schema', Database.foxySchema)
+        .whereLike('table_name', 'dbc_%')
+        .get();
     final existingTables = {
       for (final row in existingRows) row['name'] as String,
     };
@@ -344,11 +346,13 @@ abstract final class DbcImportWorker {
     Laconic laconic,
     String tableShort,
   ) async {
-    final rows = await laconic.select(
-      "select column_name from information_schema.columns "
-      "where table_schema = '${Database.foxySchema}' and table_name = '$tableShort' "
-      "and column_name = '${DbcRowOrder.column}'",
-    );
+    final rows = await laconic
+        .table('information_schema.columns')
+        .select(['column_name'])
+        .where('table_schema', Database.foxySchema)
+        .where('table_name', tableShort)
+        .where('column_name', DbcRowOrder.column)
+        .get();
     if (rows.isEmpty) {
       await laconic.statement(
         'alter table foxy.`$tableShort` '
@@ -555,10 +559,12 @@ abstract final class DbcImportWorker {
     String tableShort,
     List<_FieldDef> fields,
   ) async {
-    final rows = await connection.select(
-      "select column_name as col from information_schema.columns "
-      "where table_schema = '${Database.foxySchema}' and table_name = '$tableShort'",
-    );
+    final rows = await connection
+        .table('information_schema.columns')
+        .select(['column_name as col'])
+        .where('table_schema', Database.foxySchema)
+        .where('table_name', tableShort)
+        .get();
     final actual = {
       for (final row in rows) (row['col'] as String).toLowerCase(),
     };

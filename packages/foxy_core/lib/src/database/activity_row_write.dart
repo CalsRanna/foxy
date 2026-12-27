@@ -51,18 +51,14 @@ final class ActivityRowWrite {
     Set<String> binaryKeyColumns,
   ) async {
     final tableName = table.split('.').map((part) => '`$part`').join('.');
-    final where = key.keys
-        .map(
-          (column) => binaryKeyColumns.contains(column)
-              ? 'binary `$column` <=> binary ?'
-              : '`$column` <=> ?',
-        )
-        .join(' and ');
+    var query = laconic.table(tableName);
+    for (final entry in key.entries) {
+      query = binaryKeyColumns.contains(entry.key)
+          ? query.whereRaw('binary `${entry.key}` <=> binary ?', [entry.value])
+          : query.where('`${entry.key}`', entry.value, comparator: '<=>');
+    }
     try {
-      final rows = await laconic.select(
-        'select * from $tableName where $where limit 1 for update',
-        key.values.toList(),
-      );
+      final rows = await query.limit(1).lockForUpdate().get();
       return rows.firstOrNull?.toMap();
     } on LaconicException catch (error) {
       if (MysqlErrorUtil.isRetryableLockError(error)) rethrow;

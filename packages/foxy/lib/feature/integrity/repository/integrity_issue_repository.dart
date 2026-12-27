@@ -25,12 +25,8 @@ class IntegrityIssueRepository implements IntegrityIssueStore {
   @override
   Future<void> deleteScan(String scanId) async {
     if (scanId.isEmpty) return;
-    await _laconic.statement('DELETE FROM $_issuesTable WHERE scan_id = ?', [
-      scanId,
-    ]);
-    await _laconic.statement('DELETE FROM $_scansTable WHERE scan_id = ?', [
-      scanId,
-    ]);
+    await _laconic.table(_issuesTable).where('scan_id', scanId).delete();
+    await _laconic.table(_scansTable).where('scan_id', scanId).delete();
   }
 
   @override
@@ -72,14 +68,19 @@ class IntegrityIssueRepository implements IntegrityIssueStore {
 
   @override
   Future<IntegrityReport?> loadLatestReport() async {
-    final rows = await _laconic.select(
-      'SELECT scan_id, scanned_table_count, scanned_rule_count, '
-      'rule_results_json, skipped_dbc_json '
-      'FROM $_scansTable '
-      'WHERE world_database = DATABASE() '
-      'ORDER BY created_at DESC '
-      'LIMIT 1',
-    );
+    final rows = await _laconic
+        .table(_scansTable)
+        .select([
+          'scan_id',
+          'scanned_table_count',
+          'scanned_rule_count',
+          'rule_results_json',
+          'skipped_dbc_json',
+        ])
+        .whereRaw('world_database = DATABASE()')
+        .orderBy('created_at', direction: 'desc')
+        .limit(1)
+        .get();
     if (rows.isEmpty) return null;
     final map = _lowerRow(rows.first.toMap());
     final scanId = map['scan_id']?.toString() ?? '';
@@ -95,16 +96,16 @@ class IntegrityIssueRepository implements IntegrityIssueStore {
 
   @override
   Future<void> purgeOtherScans({required String keepScanId}) async {
-    await _laconic.statement(
-      'DELETE FROM $_issuesTable '
-      'WHERE world_database = DATABASE() AND scan_id <> ?',
-      [keepScanId],
-    );
-    await _laconic.statement(
-      'DELETE FROM $_scansTable '
-      'WHERE world_database = DATABASE() AND scan_id <> ?',
-      [keepScanId],
-    );
+    await _laconic
+        .table(_issuesTable)
+        .whereRaw('world_database = DATABASE()')
+        .where('scan_id', keepScanId, comparator: '<>')
+        .delete();
+    await _laconic
+        .table(_scansTable)
+        .whereRaw('world_database = DATABASE()')
+        .where('scan_id', keepScanId, comparator: '<>')
+        .delete();
   }
 
   @override
@@ -125,30 +126,27 @@ class IntegrityIssueRepository implements IntegrityIssueStore {
       );
     }
 
-    final whereParts = <String>['scan_id = ?'];
-    final params = <Object?>[scanId];
-    if (severity != null) {
-      whereParts.add('severity = ?');
-      params.add(severity.name);
+    final trimmedQuery = query.trim();
+    QueryBuilder filterBuilder() {
+      var builder = _laconic.table(_issuesTable).where('scan_id', scanId);
+      if (severity != null) {
+        builder = builder.where('severity', severity.name);
+      }
+      if (trimmedQuery.isNotEmpty) {
+        final pattern = '%${ParseUtil.escapeLike(trimmedQuery)}%';
+        builder = builder.whereNested(
+          (nested) => nested
+              .whereLike('rule_label', pattern)
+              .orWhereLike('table_label', pattern)
+              .orWhereLike('table_name', pattern)
+              .orWhereLike('record_key', pattern)
+              .orWhereLike('reason', pattern),
+        );
+      }
+      return builder;
     }
-    final trimmed = query.trim();
-    if (trimmed.isNotEmpty) {
-      final pattern = '%${ParseUtil.escapeLike(trimmed)}%';
-      whereParts.add(
-        '(rule_label LIKE ? OR table_label LIKE ? OR table_name LIKE ? '
-        'OR record_key LIKE ? OR reason LIKE ?)',
-      );
-      params.addAll([pattern, pattern, pattern, pattern, pattern]);
-    }
-    final whereSql = whereParts.join(' AND ');
 
-    final countRows = await _laconic.select(
-      'SELECT COUNT(*) AS total FROM $_issuesTable WHERE $whereSql',
-      params,
-    );
-    final total = countRows.isEmpty
-        ? 0
-        : _asInt(_lowerRow(countRows.first.toMap())['total']) ?? 0;
+    final total = await filterBuilder().count();
     if (total <= 0) {
       return IntegrityIssuePage(
         items: const [],
@@ -162,15 +160,20 @@ class IntegrityIssueRepository implements IntegrityIssueStore {
     final clampedPage = page.clamp(1, totalPages);
     final offset = (clampedPage - 1) * effectivePageSize;
 
-    final rows = await _laconic.select(
-      'SELECT rule_id, table_name, table_label, record_key, reason, '
-      'key_values_json '
-      'FROM $_issuesTable '
-      'WHERE $whereSql '
-      'ORDER BY severity ASC, id ASC '
-      'LIMIT $effectivePageSize OFFSET $offset',
-      params,
-    );
+    final rows = await filterBuilder()
+        .select([
+          'rule_id',
+          'table_name',
+          'table_label',
+          'record_key',
+          'reason',
+          'key_values_json',
+        ])
+        .orderBy('severity')
+        .orderBy('id')
+        .limit(effectivePageSize)
+        .offset(offset)
+        .get();
 
     final items = <IntegrityIssue>[];
     for (final row in rows) {

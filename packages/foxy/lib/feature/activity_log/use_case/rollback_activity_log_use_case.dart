@@ -75,9 +75,10 @@ class RollbackActivityLogUseCase {
       throw ValidationException('missing before-row snapshot for delete');
     }
     final tableSql = ActivitySqlExporter.quoteTable(row.table);
-    final columns = snapshot.keys.map(ActivitySqlExporter.quoteColumn).toList();
-    final placeholders = List.filled(columns.length, '?').join(', ');
-    final values = snapshot.values.toList();
+    final quotedSnapshot = {
+      for (final entry in snapshot.entries)
+        ActivitySqlExporter.quoteColumn(entry.key): entry.value,
+    };
 
     await ActivityRowWrite.capture(
       database,
@@ -86,11 +87,7 @@ class RollbackActivityLogUseCase {
       afterKey: beforeKey,
       write: () async {
         try {
-          await database.statement(
-            'insert into $tableSql (${columns.join(', ')}) '
-            'values ($placeholders)',
-            values,
-          );
+          await database.table(tableSql).insert([quotedSnapshot]);
           return 1;
         } catch (error) {
           if (MysqlErrorUtil.isDuplicateEntry(error)) {
@@ -105,10 +102,6 @@ class RollbackActivityLogUseCase {
   Future<void> _revertInsert(Laconic database, ActivityRowChange row) async {
     final afterKey = row.afterKey!;
     final tableSql = ActivitySqlExporter.quoteTable(row.table);
-    final where = afterKey.keys
-        .map((column) => '${ActivitySqlExporter.quoteColumn(column)} <=> ?')
-        .join(' and ');
-    final params = afterKey.values.toList();
 
     final deleted = await ActivityRowWrite.capture<int>(
       database,
@@ -116,10 +109,7 @@ class RollbackActivityLogUseCase {
       beforeKey: afterKey,
       afterKey: null,
       validateBefore: (current) => _verifyCurrent(row, current),
-      write: () => database.affectingStatement(
-        'delete from $tableSql where $where',
-        params,
-      ),
+      write: () => _whereKey(database.table(tableSql), afterKey).delete(),
     );
     if (deleted == 0) {
       throw RecordNotFoundException('record to delete no longer exists');
@@ -164,13 +154,10 @@ class RollbackActivityLogUseCase {
     if (revertValues.isEmpty) return;
 
     final tableSql = ActivitySqlExporter.quoteTable(row.table);
-    final setClause = revertValues.keys
-        .map((column) => '${ActivitySqlExporter.quoteColumn(column)} = ?')
-        .join(', ');
-    final whereClause = afterKey.keys
-        .map((column) => '${ActivitySqlExporter.quoteColumn(column)} <=> ?')
-        .join(' and ');
-    final params = [...revertValues.values, ...afterKey.values];
+    final quotedValues = {
+      for (final entry in revertValues.entries)
+        ActivitySqlExporter.quoteColumn(entry.key): entry.value,
+    };
 
     final updated = await ActivityRowWrite.capture<int>(
       database,
@@ -181,10 +168,10 @@ class RollbackActivityLogUseCase {
       validateBefore: (current) => _verifyCurrent(row, current),
       write: () async {
         try {
-          return await database.affectingStatement(
-            'update $tableSql set $setClause where $whereClause',
-            params,
-          );
+          return await _whereKey(
+            database.table(tableSql),
+            afterKey,
+          ).update(quotedValues);
         } catch (error) {
           if (MysqlErrorUtil.isDuplicateEntry(error)) {
             throw DuplicateKeyException('rollback primary key already exists');
@@ -222,6 +209,18 @@ class RollbackActivityLogUseCase {
         })) {
       throw ActivityConflictException('changed rollback target: ${row.table}');
     }
+  }
+
+  QueryBuilder _whereKey(QueryBuilder query, Map<String, Object?> key) {
+    var result = query;
+    for (final entry in key.entries) {
+      result = result.where(
+        ActivitySqlExporter.quoteColumn(entry.key),
+        entry.value,
+        comparator: '<=>',
+      );
+    }
+    return result;
   }
 
   static RollbackEligibility checkEligibility(ActivityLogEntity activity) {

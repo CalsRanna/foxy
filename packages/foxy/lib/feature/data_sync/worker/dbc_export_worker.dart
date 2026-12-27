@@ -189,11 +189,13 @@ final class DbcExportWorker {
     Laconic laconic,
     String tableName,
   ) async {
-    final rows = await laconic.select(
-      "select column_name from information_schema.columns "
-      "where table_schema = '${Database.foxySchema}' and table_name = '$tableName' "
-      "and column_name = '${DbcRowOrder.column}'",
-    );
+    final rows = await laconic
+        .table('information_schema.columns')
+        .select(['column_name'])
+        .where('table_schema', Database.foxySchema)
+        .where('table_name', tableName)
+        .where('column_name', DbcRowOrder.column)
+        .get();
     return rows.isNotEmpty;
   }
 
