@@ -21,13 +21,21 @@ final class ConditionalMeaning extends ColumnMeaning {
 final class EnumMeaning extends ColumnMeaning {
   final Map<int, String> values;
 
-  const EnumMeaning(super.label, this.values);
+  final bool isList;
+
+  const EnumMeaning(super.label, this.values, {this.isList = false});
 }
 
 final class FlagsMeaning extends ColumnMeaning {
   final List<({int value, String label})> flags;
 
   const FlagsMeaning(super.label, this.flags);
+}
+
+final class NumberMeaning extends ColumnMeaning {
+  final Map<int, String> specialValues;
+
+  const NumberMeaning(super.label, this.specialValues);
 }
 
 final class ReferenceMeaning extends ColumnMeaning {

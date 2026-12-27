@@ -9,6 +9,101 @@ void main() {
       GameDataFieldSemantics.values['foxy.dbc_achievement_criteria']!;
   final item = GameDataFieldSemantics.values['foxy.dbc_item']!;
 
+  test('criteria separate conditions from active timer assets', () {
+    for (final prefix in ['Start', 'Fail']) {
+      final field = criteria['${prefix}_asset']!;
+      expect(
+        _resolve(field, {'${prefix}_event': 3}).reference?.table,
+        'foxy.dbc_map',
+      );
+      expect(
+        _resolve(field, {'${prefix}_event': 9}).reference?.table,
+        'foxy.dbc_spell',
+      );
+      expect(
+        field.describeForRow('${prefix}_asset', {
+          '${prefix}_event': 13,
+        })['status'],
+        'unknown',
+      );
+    }
+    final asset = criteria['Timer_asset_ID']!;
+    for (final event in const {
+      1: null,
+      2: 'quest_template',
+      5: 'foxy.dbc_spell',
+      6: 'foxy.dbc_spell',
+      7: 'creature_template',
+      9: 'item_template',
+    }.entries) {
+      final row = {'Timer_start_event': event.key, 'Timer_time': 10};
+      expect(_resolve(asset, row).reference?.table, event.value);
+      expect(
+        _resolve(asset, {...row, 'Timer_time': 0}).kind,
+        ColumnSemanticKind.unused,
+      );
+    }
+  });
+
+  test('subclass bits follow the equipped item class', () {
+    final field = spell['EquippedItemSubclass']!;
+    expect(
+      _resolve(field, {'EquippedItemClass': -1}).kind,
+      ColumnSemanticKind.unused,
+    );
+    for (final id in [2, 4, 16]) {
+      final meaning = _resolve(field, {'EquippedItemClass': id});
+      expect(
+        {for (final flag in meaning.flags) flag.value: flag.label},
+        {
+          for (final e in ItemConstants.itemSubclassOptions(id).entries)
+            1 << e.key: e.value,
+        },
+      );
+      expect(meaning.valueLabel(0), '不限子类');
+    }
+  });
+
+  test('gem requirements use color indexes and a conditional constant', () {
+    final fields = GameDataFieldSemantics
+        .values['foxy.dbc_spell_item_enchantment_condition']!;
+    for (var i = 0; i < 5; i++) {
+      final left = 'Lt_operandType$i';
+      final right = 'Rt_operandType$i';
+      final value = fields['Rt_operand$i']!;
+      expect(fields[left]!.values[4], '蓝色');
+      expect(_resolve(fields['Operator$i']!, {left: 1}).values.keys, [2, 3, 5]);
+      expect(_resolve(fields[right]!, {left: 1}).values[0], '固定数量');
+      expect(
+        _resolve(value, {left: 0, right: 0}).kind,
+        ColumnSemanticKind.unused,
+      );
+      expect(
+        _resolve(value, {left: 2, right: 0}).kind,
+        ColumnSemanticKind.number,
+      );
+      expect(
+        _resolve(value, {left: 2, right: 3}).kind,
+        ColumnSemanticKind.unused,
+      );
+    }
+  });
+
+  test('immunity lists keep unknown tokens and use different dictionaries', () {
+    final fields = GameDataFieldSemantics.values['creature_immunities']!;
+    for (final e in {
+      'Effects': SpellEnums.spellEffectOptions,
+      'Auras': SpellEnums.spellAuraTypeOptions,
+    }.entries) {
+      final field = fields[e.key]!;
+      expect(
+        field.valueLabel('1, 2,9999,bad'),
+        '${e.value[1]}、${e.value[2]}、9999、bad',
+      );
+      expect(field.valueLabel('9999,bad'), isNull);
+    }
+  });
+
   test('indirect stat and mask controllers have the complete definitions', () {
     final template = GameDataFieldSemantics.values['item_template']!;
     for (var i = 1; i <= 10; i++) {

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/feature/activity_log/page/activity_log_detail.dart';
 import 'package:foxy/feature/shell/page/dashboard/component/trend.dart';
 import 'package:foxy_core/foxy_core.dart';
+import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
@@ -42,6 +43,23 @@ void main() {
       for (final label in ['双手斧 (1)', '皮甲 (2)', '不限地图 (0)', '530']) {
         expect(find.text(label, findRichText: true), findsOneWidget);
       }
+
+      await show(
+        const ActivityRowChange(
+          table: 'creature_immunities',
+          beforeKey: {'ID': 7},
+          afterKey: {'ID': 7},
+          changes: {'Auras': ActivityFieldChange('1,9999', 'bad')},
+        ),
+      );
+      expect(
+        find.text(
+          '${SpellEnums.spellAuraTypeOptions[1]}、9999 (1,9999)',
+          findRichText: true,
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('bad', findRichText: true), findsOneWidget);
 
       await show(
         const ActivityRowChange(

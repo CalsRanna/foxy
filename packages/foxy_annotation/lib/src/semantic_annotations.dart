@@ -12,7 +12,13 @@ final class FoxyFieldMeaning {
   /// Human-readable label, such as `Creature type`.
   final String label;
 
-  /// Enum value → label, set by [FoxyFieldMeaning.enumValues].
+  /// A comma-separated sequence of enum IDs in a string column.
+  final bool isEnumList;
+
+  /// Exceptional numeric values, set by [FoxyFieldMeaning.number].
+  final Map<int, String>? specialValues;
+
+  /// Enum value → label, for scalar and list fields.
   final Map<int, String>? values;
 
   /// Bit flags, set by [FoxyFieldMeaning.flags].
@@ -47,6 +53,11 @@ final class FoxyFieldMeaning {
          branches: branches,
        );
 
+  const FoxyFieldMeaning.enumList(
+    String label, {
+    required Map<int, String> values,
+  }) : this._(label, values, null, null, null, isEnumList: true);
+
   const FoxyFieldMeaning.enumValues(
     String label, {
     required Map<int, String> values,
@@ -54,6 +65,11 @@ final class FoxyFieldMeaning {
 
   const FoxyFieldMeaning.flags(String label, {required List<FlagItem> flags})
     : this._(label, null, flags, null, null);
+
+  const FoxyFieldMeaning.number(
+    String label, {
+    Map<int, String> specialValues = const {},
+  }) : this._(label, null, null, null, null, specialValues: specialValues);
 
   const FoxyFieldMeaning.reference(
     String label, {
@@ -76,6 +92,8 @@ final class FoxyFieldMeaning {
     this.referenceTable,
     this.referenceColumn, {
     this.negativeMeaning,
+    this.isEnumList = false,
+    this.specialValues,
     this.dependsOn,
     this.branches,
   });

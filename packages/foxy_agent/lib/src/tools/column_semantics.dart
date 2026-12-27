@@ -123,6 +123,7 @@ final class ColumnSemanticCondition {
 /// What kind of meaning a [ColumnSemantics] carries.
 enum ColumnSemanticKind {
   enumValues,
+  enumList,
   flags,
   reference,
   number,
@@ -142,7 +143,7 @@ final class ColumnSemantics {
 
   final ColumnSemanticKind _kind;
 
-  /// Enum value → label (only for [ColumnSemanticKind.enumValues]).
+  /// Enum value → label for scalar and list fields.
   final Map<int, String> _values;
 
   /// Bit definitions (only for [ColumnSemanticKind.flags]).
@@ -169,6 +170,11 @@ final class ColumnSemantics {
          buildBranches: branches,
        );
 
+  const ColumnSemantics.enumList({
+    required String label,
+    required Map<int, String> values,
+  }) : this._(label, ColumnSemanticKind.enumList, values, const [], null);
+
   const ColumnSemantics.enumValues({
     required String label,
     required Map<int, String> values,
@@ -177,7 +183,15 @@ final class ColumnSemantics {
   const ColumnSemantics.flags({
     required String label,
     required List<ColumnFlag> flags,
-  }) : this._(label, ColumnSemanticKind.flags, const {}, flags, null);
+    Map<int, String> specialValues = const {},
+  }) : this._(
+         label,
+         ColumnSemanticKind.flags,
+         const {},
+         flags,
+         null,
+         specialValues: specialValues,
+       );
 
   const ColumnSemantics.number({
     required String label,
@@ -228,6 +242,7 @@ final class ColumnSemantics {
 
   String get _kindName => switch (_kind) {
     ColumnSemanticKind.enumValues => 'enum',
+    ColumnSemanticKind.enumList => 'enumList',
     ColumnSemanticKind.flags => 'flags',
     ColumnSemanticKind.reference => 'reference',
     ColumnSemanticKind.number => 'number',
@@ -283,6 +298,7 @@ final class ColumnSemantics {
   /// Compact form shown by `describe_table`.
   Map<String, Object?> summaryJson({ReferenceMatchMode? matchMode}) => {
     'kind': _kindName,
+    if (_kind == ColumnSemanticKind.enumList) 'separator': ',',
     'label': label,
     if (reference != null) 'reference': reference!.toJson(matchMode: matchMode),
     if (dependsOn.isNotEmpty) 'dependsOn': dependsOn,
@@ -296,7 +312,7 @@ final class ColumnSemantics {
   Map<String, Object?> toJson({String? column}) => {
     ...summaryJson(),
     ...switch (_kind) {
-      ColumnSemanticKind.enumValues => {
+      ColumnSemanticKind.enumValues || ColumnSemanticKind.enumList => {
         'values': {
           for (final entry in _values.entries) '${entry.key}': entry.value,
         },
@@ -314,7 +330,20 @@ final class ColumnSemantics {
   };
 
   /// Label of a stored enum value or a special value in a resolved branch.
-  String? valueLabel(Object? value) => _specialValues[value] ?? _values[value];
+  String? valueLabel(Object? value) {
+    if (_kind != ColumnSemanticKind.enumList)
+      return _specialValues[value] ?? _values[value];
+    if (value is! String) return null;
+    var recognized = false;
+    final labels = <String>[];
+    for (final token in value.split(',')) {
+      final raw = token.trim();
+      final label = _values[int.tryParse(raw, radix: 10)];
+      if (label != null) recognized = true;
+      labels.add(label ?? raw);
+    }
+    return recognized ? labels.join('、') : null;
+  }
 }
 
 /// Comparison used by a conditional semantic branch.

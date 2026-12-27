@@ -2,6 +2,7 @@
 // Source: AzerothCore SharedDefines.h SpellAttr0-7, SpellDefines.h
 
 import 'package:foxy_game/src/definition/flag_item.dart';
+import 'package:foxy_game/src/definition/item_constants.dart';
 
 abstract final class SpellFlags {
   /// Spell-school mask (SchoolMask)
@@ -622,5 +623,11 @@ abstract final class SpellFlags {
     FlagItem(0x0400, '图腾'),
     FlagItem(0x0800, '非战斗宠物'),
     FlagItem(0x1000, '气体云'),
+  ];
+
+  /// Item::IsFitToSpellRequirements tests bit (1 << SubClass).
+  static List<FlagItem> equippedItemSubclasses(int itemClass) => [
+    for (final e in ItemConstants.itemSubclassOptions(itemClass).entries)
+      FlagItem(1 << e.key, e.value),
   ];
 }

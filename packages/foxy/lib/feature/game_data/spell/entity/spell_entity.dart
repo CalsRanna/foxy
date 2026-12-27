@@ -342,6 +342,11 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('EquippedItemClass')
   final int equippedItemClass;
 
+  @FoxyFieldMeaning.conditional(
+    '装备子类掩码',
+    dependsOn: ['equippedItemClass'],
+    branches: SpellFieldSemantics.equippedItemSubclass,
+  )
   @FoxyFullField('EquippedItemSubclass')
   final int equippedItemSubclass;
 

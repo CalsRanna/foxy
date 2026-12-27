@@ -270,9 +270,11 @@ abstract final class ActivityLogPresentation {
     if (value == null) return 'NULL';
     if (value == '') return '空字符串';
     if (semantics != null) {
-      final intValue = _asInt(value);
-      final label = intValue == null ? null : semantics.valueLabel(intValue);
-      if (label != null) return '$label ($intValue)';
+      final stored = semantics.kind == ColumnSemanticKind.enumList
+          ? value
+          : _asInt(value);
+      final label = semantics.valueLabel(stored);
+      if (label != null) return '$label ($stored)';
     }
     return '$value';
   }

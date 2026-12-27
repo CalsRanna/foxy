@@ -32,9 +32,10 @@ final class SemanticsEmitter {
   String _emitMeaning(ColumnMeaning meaning) {
     final label = dartStringLiteral(meaning.label);
     return switch (meaning) {
-      EnumMeaning(:final values) =>
-        'ColumnSemantics.enumValues(label: $label, '
-            'values: {${values.entries.map((entry) => '${entry.key}: ${dartStringLiteral(entry.value)}').join(', ')}})',
+      NumberMeaning(:final specialValues) =>
+        'ColumnSemantics.number(label: $label, specialValues: ${_values(specialValues)})',
+      EnumMeaning(:final values, :final isList) =>
+        'ColumnSemantics.${isList ? 'enumList' : 'enumValues'}(label: $label, values: ${_values(values)})',
       FlagsMeaning(:final flags) =>
         'ColumnSemantics.flags(label: $label, flags: '
             '[${flags.map((flag) => 'ColumnFlag(value: ${flag.value}, label: ${dartStringLiteral(flag.label)})').join(', ')}])',
@@ -49,4 +50,7 @@ final class SemanticsEmitter {
             'branches: $branches)',
     };
   }
+
+  String _values(Map<int, String> values) =>
+      '{${values.entries.map((entry) => '${entry.key}: ${dartStringLiteral(entry.value)}').join(', ')}}';
 }

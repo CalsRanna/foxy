@@ -37,15 +37,33 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
   @FoxyFullField('Quantity')
   final int quantity;
 
+  @FoxyFieldMeaning.enumValues(
+    '开始附加条件',
+    values: AchievementConstants.achievementCriteriaConditionOptions,
+  )
   @FoxyFullField('Start_event')
   final int startEvent;
 
+  @FoxyFieldMeaning.conditional(
+    '开始条件参数',
+    dependsOn: ['startEvent'],
+    branches: AchievementFieldSemantics.conditionAsset,
+  )
   @FoxyFullField('Start_asset')
   final int startAsset;
 
+  @FoxyFieldMeaning.enumValues(
+    '失败附加条件',
+    values: AchievementConstants.achievementCriteriaConditionOptions,
+  )
   @FoxyFullField('Fail_event')
   final int failEvent;
 
+  @FoxyFieldMeaning.conditional(
+    '失败条件参数',
+    dependsOn: ['failEvent'],
+    branches: AchievementFieldSemantics.conditionAsset,
+  )
   @FoxyFullField('Fail_asset')
   final int failAsset;
 
@@ -108,12 +126,22 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
   @FoxyFullField('Flags')
   final int flags;
 
+  @FoxyFieldMeaning.enumValues(
+    '计时开始事件',
+    values: AchievementConstants.achievementCriteriaTimedTypeOptions,
+  )
   @FoxyFullField('Timer_start_event')
   final int timerStartEvent;
 
+  @FoxyFieldMeaning.conditional(
+    '计时事件参数',
+    dependsOn: ['timerStartEvent', 'timerTime'],
+    branches: AchievementFieldSemantics.timerAsset,
+  )
   @FoxyFullField('Timer_asset_ID')
   final int timerAssetId;
 
+  @FoxyFieldMeaning.number('计时上限（秒）', specialValues: {0: '不计时'})
   @FoxyFullField('Timer_time')
   final int timerTime;
 

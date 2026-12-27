@@ -2,6 +2,28 @@ import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_game/definition.dart';
 
 abstract final class AchievementFieldSemantics {
+  static const _creature = ColumnSemantics.reference(
+    label: '生物模板',
+    reference: ColumnReference(table: 'creature_template', column: 'entry'),
+  );
+  static const _map = ColumnSemantics.reference(
+    label: '地图',
+    reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
+  );
+  static const _quest = ColumnSemantics.reference(
+    label: '任务',
+    reference: ColumnReference(table: 'quest_template', column: 'ID'),
+  );
+  static const _spell = ColumnSemantics.reference(
+    label: '法术',
+    reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+  );
+  static const _item = ColumnSemantics.reference(
+    label: '物品',
+    reference: ColumnReference(table: 'item_template', column: 'entry'),
+  );
+  static const _unused = ColumnSemantics.unused(label: '未使用');
+
   /// Asset_ID is the first member of the AchievementCriteriaEntry union.
   static List<ColumnSemanticBranch> asset(List<String> dependsOn) => [
     for (final type
@@ -10,6 +32,23 @@ abstract final class AchievementFieldSemantics {
         ColumnSemanticBranch(
           label: type.value,
           when: [ColumnSemanticCondition.equals(dependsOn.single, type.key)],
+          semantics: meaning,
+        ),
+  ];
+
+  static List<ColumnSemanticBranch> conditionAsset(List<String> dependsOn) => [
+    for (final event
+        in AchievementConstants.achievementCriteriaConditionOptions.entries)
+      if ((switch (event.key) {
+            0 || 1 || 4 || 10 => _unused,
+            3 => _map,
+            9 => _spell,
+            _ => null,
+          })
+          case final meaning?)
+        ColumnSemanticBranch(
+          label: event.value,
+          when: [ColumnSemanticCondition.equals(dependsOn.single, event.key)],
           semantics: meaning,
         ),
   ];
@@ -36,15 +75,37 @@ abstract final class AchievementFieldSemantics {
     ];
   }
 
+  static List<ColumnSemanticBranch> timerAsset(List<String> dependsOn) {
+    final [event, seconds] = dependsOn;
+    return [
+      ColumnSemanticBranch(
+        label: '不计时',
+        when: [ColumnSemanticCondition.equals(seconds, 0)],
+        semantics: _unused,
+      ),
+      for (final type
+          in AchievementConstants.achievementCriteriaTimedTypeOptions.entries)
+        ColumnSemanticBranch(
+          label: type.value,
+          when: [
+            ColumnSemanticCondition.greaterThan(seconds, 0),
+            ColumnSemanticCondition.equals(event, type.key),
+          ],
+          semantics: switch (type.key) {
+            1 => const ColumnSemantics.number(label: '内部事件编号'),
+            2 => _quest,
+            5 || 6 => _spell,
+            7 => _creature,
+            9 => _item,
+            _ => _unused,
+          },
+        ),
+    ];
+  }
+
   static ColumnSemantics? _assetMeaning(int type) => switch (type) {
-    0 || 20 => const ColumnSemantics.reference(
-      label: '生物模板',
-      reference: ColumnReference(table: 'creature_template', column: 'entry'),
-    ),
-    1 || 15 || 16 || 32 || 33 => const ColumnSemantics.reference(
-      label: '地图',
-      reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
-    ),
+    0 || 20 => _creature,
+    1 || 15 || 16 || 32 || 33 => _map,
     7 || 40 || 75 || 112 => const ColumnSemantics.reference(
       label: '技能系',
       reference: ColumnReference(table: 'foxy.dbc_skill_line', column: 'ID'),
@@ -57,18 +118,9 @@ abstract final class AchievementFieldSemantics {
       label: '区域',
       reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
     ),
-    27 => const ColumnSemantics.reference(
-      label: '任务',
-      reference: ColumnReference(table: 'quest_template', column: 'ID'),
-    ),
-    28 || 29 || 34 || 69 || 110 => const ColumnSemantics.reference(
-      label: '法术',
-      reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
-    ),
-    36 || 41 || 42 || 57 => const ColumnSemantics.reference(
-      label: '物品',
-      reference: ColumnReference(table: 'item_template', column: 'entry'),
-    ),
+    27 => _quest,
+    28 || 29 || 34 || 69 || 110 => _spell,
+    36 || 41 || 42 || 57 => _item,
     46 => const ColumnSemantics.reference(
       label: '阵营',
       reference: ColumnReference(table: 'foxy.dbc_faction', column: 'ID'),

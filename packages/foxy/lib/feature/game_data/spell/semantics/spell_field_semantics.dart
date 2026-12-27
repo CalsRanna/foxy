@@ -4,6 +4,26 @@ import 'package:foxy_game/definition.dart';
 
 /// Only explicitly defined parameters have a meaning. Other slots keep their raw integers.
 abstract final class SpellFieldSemantics {
+  static List<ColumnSemanticBranch> equippedItemSubclass(
+    List<String> dependsOn,
+  ) => [
+    for (final type in SpellEnums.spellItemClassOptions.entries)
+      ColumnSemanticBranch(
+        label: type.value,
+        when: [ColumnSemanticCondition.equals(dependsOn.single, type.key)],
+        semantics: type.key == -1
+            ? const ColumnSemantics.unused(label: '不限装备类型')
+            : ColumnSemantics.flags(
+                label: '${type.value}子类掩码',
+                specialValues: const {0: '不限子类'},
+                flags: [
+                  for (final bit in SpellFlags.equippedItemSubclasses(type.key))
+                    ColumnFlag(value: bit.value, label: bit.label),
+                ],
+              ),
+      ),
+  ];
+
   static List<ColumnSemanticBranch> miscValue(List<String> dependsOn) =>
       _branches(
         dependsOn,

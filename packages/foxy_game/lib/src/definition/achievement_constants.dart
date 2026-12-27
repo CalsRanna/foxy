@@ -21,7 +21,15 @@ abstract final class AchievementConstants {
   static const achievementFactionOptions = {-1: '双方', 0: '部落', 1: '联盟'};
 
   /// AchievementCriteriaTimedTypes; zero means no timer.
-  static const achievementCriteriaTimedTypes = {0, 1, 2, 5, 6, 7, 9};
+  static const achievementCriteriaTimedTypeOptions = {
+    0: '无计时事件',
+    1: '内部事件',
+    2: '接受任务',
+    5: '施放法术',
+    6: '成为法术目标',
+    7: '击杀生物',
+    9: '使用物品',
+  };
 
   /// Named AchievementCriteriaTypes in AzerothCore DBCEnums.h (excluding TOTAL).
   static const achievementCriteriaTypeOptions = {
@@ -153,5 +161,14 @@ abstract final class AchievementConstants {
   ];
 
   /// AchievementCriteriaCondition values used by Start/Fail event fields.
-  static const achievementCriteriaConditions = {0, 1, 2, 3, 4, 9, 10, 13};
+  static const achievementCriteriaConditionOptions = {
+    0: '无附加条件',
+    1: '不能死亡',
+    2: '未知条件 2',
+    3: '指定战场地图',
+    4: '不能战败',
+    9: '不能被指定法术命中',
+    10: '不能组队',
+    13: '未知条件 13',
+  };
 }

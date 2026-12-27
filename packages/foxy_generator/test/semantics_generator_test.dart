@@ -79,6 +79,66 @@ void main() {
     );
   });
 
+  test('generates list and numeric meanings with typed storage', () async {
+    final source = _meaningEntitySource
+        .replaceFirst(
+          'FoxyFieldMeaning.enumValues',
+          'FoxyFieldMeaning.enumList',
+        )
+        .replaceFirst('final int type;', 'final String type;')
+        .replaceFirst('this.type = 0', "this.type = ''")
+        .replaceFirst('  final String type;', """  final String type;
+
+  @FoxyFieldMeaning.number('Seconds',specialValues:{0:'None'})
+  @FoxyFullField('seconds')
+  final int seconds=0;""");
+    await testBuilder(
+      foxySemanticsBuilder(BuilderOptions.empty),
+      _assets(source),
+      isInput: (assetId) => assetId == _semanticsInputAsset,
+      outputs: {
+        _semanticsOutputAsset: decodedMatches(
+          allOf(
+            contains('ColumnSemantics.enumList('),
+            contains('ColumnSemantics.number('),
+            contains('specialValues:'),
+            contains('None'),
+          ),
+        ),
+      },
+    );
+  });
+
+  for (final (annotation, message) in [
+    ('enumList', 'requires a String field'),
+    ('number', 'requires an int field'),
+  ]) {
+    test('rejects incorrect storage for $annotation', () async {
+      final source = annotation == 'enumList'
+          ? _meaningEntitySource.replaceFirst(
+              'FoxyFieldMeaning.enumValues',
+              'FoxyFieldMeaning.enumList',
+            )
+          : _meaningEntitySource
+                .replaceFirst(
+                  'FoxyFieldMeaning.enumValues',
+                  'FoxyFieldMeaning.number',
+                )
+                .replaceFirst('values:', 'specialValues:')
+                .replaceFirst('final int type;', 'final String type;')
+                .replaceFirst('this.type = 0', "this.type = ''");
+      final logs = <String>[];
+      await testBuilder(
+        foxySemanticsBuilder(BuilderOptions.empty),
+        _assets(source),
+        isInput: (assetId) => assetId == _semanticsInputAsset,
+        outputs: {},
+        onLog: (record) => logs.add(record.toString()),
+      );
+      expect(logContains(logs, message), isTrue);
+    });
+  }
+
   test('rejects empty negative ID descriptions', () async {
     final logs = <String>[];
     await testBuilder(

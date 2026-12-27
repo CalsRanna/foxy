@@ -2,6 +2,12 @@ import 'package:foxy_game/src/definition/flag_item.dart';
 import 'package:foxy_game/src/definition/integer_field_spec.dart';
 
 abstract final class SpellItemEnchantmentConstants {
+  /// Player::EnchantmentFitsRequirements indexes gem counts by color - 1.
+  static const gemColors = {1: '多彩', 2: '红色', 3: '黄色', 4: '蓝色'};
+  static const leftOperands = {0: '未使用', ...gemColors};
+  static const rightOperands = {0: '固定数量', ...gemColors};
+  static const gemComparators = {2: '小于', 3: '大于', 5: '大于等于'};
+
   /// `ItemModType` values handled by Player::ApplyEnchantment for type 5.
   static const spellItemEnchantmentStatOptions = <int, String>{
     0: '法力值',

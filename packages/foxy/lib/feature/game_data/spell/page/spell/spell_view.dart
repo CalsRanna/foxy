@@ -610,9 +610,26 @@ class SpellView extends StatelessWidget {
     );
     final equippedItemSubclassInput = FoxyFormItem(
       label: '装备子类',
-      child: FoxyNumberInput<int>(
-        placeholder: 'EquippedItemSubclass',
-        controller: vm.equippedItemSubclassController,
+      child: ValueListenableBuilder(
+        valueListenable: vm.equippedItemClassController.controller,
+        builder: (context, itemClass, _) {
+          final flags = SpellFlags.equippedItemSubclasses(itemClass ?? -1);
+          final controller = vm.equippedItemSubclassController;
+          final raw = controller.controller.text.trim();
+          // Keep partial numeric input editable when the item class changes.
+          if (flags.isEmpty || (raw.isNotEmpty && int.tryParse(raw) == null)) {
+            return FoxyNumberInput<int>(
+              controller: controller,
+              placeholder: 'EquippedItemSubclass',
+            );
+          }
+          return FoxyFlagPicker(
+            controller: controller,
+            flags: flags,
+            title: '装备子类（0 不限）',
+            placeholder: 'EquippedItemSubclass',
+          );
+        },
       ),
     );
     final equippedItemInvTypesInput = FoxyFormItem(

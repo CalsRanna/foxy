@@ -154,6 +154,34 @@ void main() {
     },
   );
 
+  testWidgets('subclass flags switch dictionaries without replacing the mask', (
+    tester,
+  ) async {
+    GetIt.instance.registerSingleton<SpellRepository>(_SpellRepository());
+    final vm = SpellDetailViewModel();
+    await vm.initSignals();
+    vm.equippedItemSubclassController.init(3);
+    await _pumpEditor(tester, SpellView(viewModel: vm));
+    final picker = _flagPicker('装备子类（0 不限）');
+    for (final id in [2, 4, -1, 99, 16]) {
+      vm.equippedItemClassController.init(id);
+      await tester.pumpAndSettle();
+      if (id == -1 || id == 99) {
+        expect(picker, findsNothing);
+      } else {
+        final widget = tester.widget<FoxyFlagPicker>(picker);
+        expect(widget.controller, same(vm.equippedItemSubclassController));
+        expect(
+          widget.flags.map((bit) => bit.label),
+          ItemConstants.itemSubclassOptions(id).values,
+        );
+      }
+      expect(vm.equippedItemSubclassController.collect(), 3);
+    }
+    await tester.pumpWidget(const SizedBox());
+    vm.dispose();
+  });
+
   testWidgets(
     'Confirming a spell miscellaneous enum writes to the original field through its adapter',
     (tester) async {

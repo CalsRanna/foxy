@@ -1,4 +1,6 @@
+import 'package:foxy/feature/game_data/spell/semantics/spell_item_enchantment_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'spell_item_enchantment_condition_entity.g.dart';
 
@@ -10,18 +12,38 @@ class SpellItemEnchantmentConditionEntity
   @FoxyFullField('ID', key: true)
   final int id;
 
+  @FoxyFieldMeaning.enumValues(
+    '左侧宝石颜色0',
+    values: SpellItemEnchantmentConstants.leftOperands,
+  )
   @FoxyFullField('Lt_operandType0')
   final int ltOperandType0;
 
+  @FoxyFieldMeaning.enumValues(
+    '左侧宝石颜色1',
+    values: SpellItemEnchantmentConstants.leftOperands,
+  )
   @FoxyFullField('Lt_operandType1')
   final int ltOperandType1;
 
+  @FoxyFieldMeaning.enumValues(
+    '左侧宝石颜色2',
+    values: SpellItemEnchantmentConstants.leftOperands,
+  )
   @FoxyFullField('Lt_operandType2')
   final int ltOperandType2;
 
+  @FoxyFieldMeaning.enumValues(
+    '左侧宝石颜色3',
+    values: SpellItemEnchantmentConstants.leftOperands,
+  )
   @FoxyFullField('Lt_operandType3')
   final int ltOperandType3;
 
+  @FoxyFieldMeaning.enumValues(
+    '左侧宝石颜色4',
+    values: SpellItemEnchantmentConstants.leftOperands,
+  )
   @FoxyFullField('Lt_operandType4')
   final int ltOperandType4;
 
@@ -40,48 +62,123 @@ class SpellItemEnchantmentConditionEntity
   @FoxyFullField('Lt_operand4')
   final int ltOperand4;
 
+  @FoxyFieldMeaning.conditional(
+    '比较运算0',
+    dependsOn: ['ltOperandType0'],
+    branches: SpellItemEnchantmentFieldSemantics.comparator,
+  )
   @FoxyFullField('Operator0')
   final int operator0;
 
+  @FoxyFieldMeaning.conditional(
+    '比较运算1',
+    dependsOn: ['ltOperandType1'],
+    branches: SpellItemEnchantmentFieldSemantics.comparator,
+  )
   @FoxyFullField('Operator1')
   final int operator1;
 
+  @FoxyFieldMeaning.conditional(
+    '比较运算2',
+    dependsOn: ['ltOperandType2'],
+    branches: SpellItemEnchantmentFieldSemantics.comparator,
+  )
   @FoxyFullField('Operator2')
   final int operator2;
 
+  @FoxyFieldMeaning.conditional(
+    '比较运算3',
+    dependsOn: ['ltOperandType3'],
+    branches: SpellItemEnchantmentFieldSemantics.comparator,
+  )
   @FoxyFullField('Operator3')
   final int operator3;
 
+  @FoxyFieldMeaning.conditional(
+    '比较运算4',
+    dependsOn: ['ltOperandType4'],
+    branches: SpellItemEnchantmentFieldSemantics.comparator,
+  )
   @FoxyFullField('Operator4')
   final int operator4;
 
+  @FoxyFieldMeaning.conditional(
+    '右侧比较项0',
+    dependsOn: ['ltOperandType0'],
+    branches: SpellItemEnchantmentFieldSemantics.rightOperand,
+  )
   @FoxyFullField('Rt_operandType0')
   final int rtOperandType0;
 
+  @FoxyFieldMeaning.conditional(
+    '右侧比较项1',
+    dependsOn: ['ltOperandType1'],
+    branches: SpellItemEnchantmentFieldSemantics.rightOperand,
+  )
   @FoxyFullField('Rt_operandType1')
   final int rtOperandType1;
 
+  @FoxyFieldMeaning.conditional(
+    '右侧比较项2',
+    dependsOn: ['ltOperandType2'],
+    branches: SpellItemEnchantmentFieldSemantics.rightOperand,
+  )
   @FoxyFullField('Rt_operandType2')
   final int rtOperandType2;
 
+  @FoxyFieldMeaning.conditional(
+    '右侧比较项3',
+    dependsOn: ['ltOperandType3'],
+    branches: SpellItemEnchantmentFieldSemantics.rightOperand,
+  )
   @FoxyFullField('Rt_operandType3')
   final int rtOperandType3;
 
+  @FoxyFieldMeaning.conditional(
+    '右侧比较项4',
+    dependsOn: ['ltOperandType4'],
+    branches: SpellItemEnchantmentFieldSemantics.rightOperand,
+  )
   @FoxyFullField('Rt_operandType4')
   final int rtOperandType4;
 
+  @FoxyFieldMeaning.conditional(
+    '固定数量0',
+    dependsOn: ['ltOperandType0', 'rtOperandType0'],
+    branches: SpellItemEnchantmentFieldSemantics.quantity,
+  )
   @FoxyFullField('Rt_operand0')
   final int rtOperand0;
 
+  @FoxyFieldMeaning.conditional(
+    '固定数量1',
+    dependsOn: ['ltOperandType1', 'rtOperandType1'],
+    branches: SpellItemEnchantmentFieldSemantics.quantity,
+  )
   @FoxyFullField('Rt_operand1')
   final int rtOperand1;
 
+  @FoxyFieldMeaning.conditional(
+    '固定数量2',
+    dependsOn: ['ltOperandType2', 'rtOperandType2'],
+    branches: SpellItemEnchantmentFieldSemantics.quantity,
+  )
   @FoxyFullField('Rt_operand2')
   final int rtOperand2;
 
+  @FoxyFieldMeaning.conditional(
+    '固定数量3',
+    dependsOn: ['ltOperandType3', 'rtOperandType3'],
+    branches: SpellItemEnchantmentFieldSemantics.quantity,
+  )
   @FoxyFullField('Rt_operand3')
   final int rtOperand3;
 
+  @FoxyFieldMeaning.conditional(
+    '固定数量4',
+    dependsOn: ['ltOperandType4', 'rtOperandType4'],
+    branches: SpellItemEnchantmentFieldSemantics.quantity,
+  )
   @FoxyFullField('Rt_operand4')
   final int rtOperand4;
 

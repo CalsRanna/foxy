@@ -102,30 +102,31 @@ class ItemSetEntity with _ItemSetEntityMixin {
   @FoxyFullField('ItemID9')
   final int itemId9;
 
-  @FoxyFieldMeaning.reference('物品10', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.number('客户端套装物品10（核心未读取）', specialValues: {0: '未使用'})
   @FoxyFullField('ItemID10')
   final int itemId10;
 
-  @FoxyFieldMeaning.reference('物品11', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.number('客户端套装物品11（核心未读取）', specialValues: {0: '未使用'})
   @FoxyFullField('ItemID11')
   final int itemId11;
 
-  @FoxyFieldMeaning.reference('物品12', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.number('客户端套装物品12（核心未读取）', specialValues: {0: '未使用'})
   @FoxyFullField('ItemID12')
   final int itemId12;
 
-  @FoxyFieldMeaning.reference('物品13', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.number('客户端套装物品13（核心未读取）', specialValues: {0: '未使用'})
   @FoxyFullField('ItemID13')
   final int itemId13;
 
-  @FoxyFieldMeaning.reference('物品14', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.number('客户端套装物品14（核心未读取）', specialValues: {0: '未使用'})
   @FoxyFullField('ItemID14')
   final int itemId14;
 
-  @FoxyFieldMeaning.reference('物品15', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.number('客户端套装物品15（核心未读取）', specialValues: {0: '未使用'})
   @FoxyFullField('ItemID15')
   final int itemId15;
 
+  @FoxyFieldMeaning.number('客户端套装物品16（核心未读取）', specialValues: {0: '未使用'})
   @FoxyFullField('ItemID16')
   final int itemId16;
 

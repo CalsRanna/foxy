@@ -27,9 +27,11 @@ class CreatureImmunityEntity with _CreatureImmunityEntityMixin {
   @FoxyFullField('MechanicsMask')
   final int mechanicsMask;
 
+  @FoxyFieldMeaning.enumList('免疫法术效果', values: SpellEnums.spellEffectOptions)
   @FoxyFullField('Effects')
   final String effects;
 
+  @FoxyFieldMeaning.enumList('免疫光环类型', values: SpellEnums.spellAuraTypeOptions)
   @FoxyFullField('Auras')
   final String auras;
 

@@ -31,7 +31,7 @@ List<({int value, String label})>? _flagMeanings(DartObject? object) {
 
 Map<int, String>? _intStringMap(DartObject? object) {
   final map = object?.toMapValue();
-  if (map == null || map.isEmpty) return null;
+  if (map == null) return null;
   final result = <int, String>{};
   for (final entry in map.entries) {
     final key = entry.key?.toIntValue();
@@ -165,6 +165,17 @@ final class SemanticsReader {
         branches: '${owner.name}.$method',
       );
     }
+    final specialValues = annotation.getField('specialValues');
+    if (specialValues?.toMapValue() != null) {
+      final options = _intStringMap(specialValues);
+      if (!field.type.isDartCoreInt || options == null) {
+        throw InvalidGenerationSourceError(
+          '@FoxyFieldMeaning.number requires an int field and int→String special values.',
+          element: field,
+        );
+      }
+      return NumberMeaning(label, options);
+    }
     final values = annotation.getField('values');
     if (values?.toMapValue()?.isNotEmpty ?? false) {
       final options = _intStringMap(values);
@@ -175,7 +186,14 @@ final class SemanticsReader {
           element: field,
         );
       }
-      return EnumMeaning(label, options);
+      final isList = annotation.getField('isEnumList')?.toBoolValue() == true;
+      if (isList && !field.type.isDartCoreString) {
+        throw InvalidGenerationSourceError(
+          '@FoxyFieldMeaning.enumList requires a String field.',
+          element: field,
+        );
+      }
+      return EnumMeaning(label, options, isList: isList);
     }
     final flags = annotation.getField('flags');
     if (flags?.toListValue()?.isNotEmpty ?? false) {
