@@ -247,9 +247,6 @@ final class ColumnSemantics {
       },
   };
 
-  /// Label of a stored enum value or a special value in a resolved branch.
-  String? valueLabel(Object? value) => _specialValues[value] ?? _values[value];
-
   /// Full form returned by `describe_field_values`.
   Map<String, Object?> toJson() => {
     ...summaryJson(),
@@ -270,6 +267,9 @@ final class ColumnSemantics {
       _ => const <String, Object?>{},
     },
   };
+
+  /// Label of a stored enum value or a special value in a resolved branch.
+  String? valueLabel(Object? value) => _specialValues[value] ?? _values[value];
 }
 
 /// Comparison used by a conditional semantic branch.

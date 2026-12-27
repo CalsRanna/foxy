@@ -203,7 +203,9 @@ flowchart TB
 - **域内角色方向**：`entity`/`model`/`definition`/`semantics`/`storage`/`worker` 禁 Flutter/UI；`repository` 禁 `use_case`/`view_model`/`page`/`DatabaseTransaction`；`use_case`/`tool` 禁 `signals`/`page`；`view_model` 禁 `page`/`router`/`foxy_ui`；`picker` 合法适配 `repository`/`use_case` 且禁依赖 `page`。
 - **游戏数据模块隔离**　`feature/game_data/` 各域可按角色规则互相引用，禁止导入或导出 `feature/` 下的其他功能模块（如 `feature/integrity/`）。新增功能目录自动受此约束。
 
-应用装配层用 `GameDataFieldSemantics.values` 构建 `ReferenceGraph`，再注入反向引用和完整性检查用例。活动日志和博学者直接读取同一张注册表。博学者在构建只读目录时另行补充当前角色库的字段语义。
+`foxy_semantics` 从实体字段的 `@FoxyFieldMeaning` 生成语义注册表。页面选择器只负责编辑。相同字段的固定选项可以共用 `foxy_game` 常量，条件选项按业务上下文解析。例如物品子类别依赖物品类别，雕文子类别需要排除未使用的编号 0 和 10。
+
+应用装配层用 `GameDataFieldSemantics.values` 构建 `ReferenceGraph`，再注入反向引用和完整性检查用例。活动日志和博学者直接读取同一张注册表。日志分别使用变更前后的主键、行快照和字段变更解析条件语义，依据不足时显示原值。博学者在构建只读目录时另行补充当前角色库的字段语义。
 
 体检新增引用检查时，在实体字段语义中声明目标表、目标列和适用条件。`IntegrityScanRules` 按报告顺序选取要检查的源字段，加载元数据和执行查询共用选出的引用。`IntegrityReferenceCheck` 根据引用图中的条件和匹配方式构造查询。检查范围、提示文案和修复跳转由体检规则决定。循环、概率合计和 DBC 同步仍由各自的规则处理。
 
@@ -220,7 +222,6 @@ flowchart LR
     H2["feature/game_data/&lt;domain&gt;/repository/*_repository.dart<br/>Repository · Filter"]
     H3["feature/game_data/&lt;domain&gt;/view_model/*_view_model.dart<br/>List · Detail · LinkedList · LinkedDetail"]
     H4["feature/game_data/semantics/<br/>game_data_field_semantics.dart"]
-    VIEW["*_view.dart 中的常量选择器"]
     H5["app/catalog/<br/>foxy_feature_catalog.dart"]
     H6["app/router/<br/>route_resolver.dart"]
   end
@@ -247,7 +248,6 @@ flowchart LR
   H2 --> B2 --> O2
   H3 --> B3 --> O3
   H1 -->|字段注解| B4
-  VIEW -->|补充枚举与位标志| B4
   H4 --> B4 --> O4
   H5 --> B5 --> O5
   H6 --> B6 --> O6

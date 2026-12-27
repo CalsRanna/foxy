@@ -101,6 +101,91 @@ Object build(SampleViewModel viewModel) => FoxyEnumPicker<int>(
     ]);
   }
 
+  void test_entityPickersCheckOnlyDefiniteTargets() async {
+    const source = r'''
+class FoxyFullEntity {
+  final String table;
+  const FoxyFullEntity({required this.table});
+}
+class FoxyFullField {
+  final String name;
+  final bool key;
+  const FoxyFullField(this.name, {required this.key});
+}
+class FoxyFieldMeaning {
+  final String? referenceTable;
+  final String? referenceColumn;
+  const FoxyFieldMeaning.reference(this.referenceTable, this.referenceColumn);
+  const FoxyFieldMeaning.conditional() : referenceTable = null, referenceColumn = null;
+  const FoxyFieldMeaning.enumValues() : referenceTable = null, referenceColumn = null;
+}
+class FoxyEntityPicker<T> {
+  const FoxyEntityPicker({required Object controller});
+}
+class FoxySignedEntityPicker {
+  const FoxySignedEntityPicker({required Object controller});
+}
+@FoxyFullEntity(table: 'foxy.dbc_item')
+class TargetEntity {
+  @FoxyFullField('ID', key: true)
+  final int id = 0;
+}
+class BriefTargetEntity {}
+class SampleEntity {
+  @FoxyFieldMeaning.reference('foxy.dbc_item', 'ID')
+  final int valid = 0;
+  @FoxyFieldMeaning.reference('item_template', 'ID')
+  final int wrongTable = 0;
+  @FoxyFieldMeaning.reference('foxy.dbc_item', 'entry')
+  final int wrongColumn = 0;
+  @FoxyFieldMeaning.conditional()
+  final int variable = 0;
+  @FoxyFieldMeaning.enumValues()
+  final int enumeration = 0;
+  final int missing = 0;
+}
+class VM {
+  SampleEntity? entity;
+  final validController = 0;
+  final wrongTableController = 0;
+  final wrongColumnController = 0;
+  final variableController = 0;
+  final enumerationController = 0;
+  final missingController = 0;
+}
+List<Object> build(VM vm) => [
+  FoxyEntityPicker<BriefTargetEntity>(controller: vm.validController),
+  FoxyEntityPicker<BriefTargetEntity>(controller: vm.wrongTableController),
+  FoxyEntityPicker<BriefTargetEntity>(controller: vm.wrongColumnController),
+  FoxyEntityPicker<BriefTargetEntity>(controller: vm.variableController),
+  FoxyEntityPicker<BriefTargetEntity>(controller: vm.enumerationController),
+  FoxyEntityPicker<BriefTargetEntity>(controller: vm.missingController),
+  FoxySignedEntityPicker(controller: vm.variableController),
+  FoxySignedEntityPicker(controller: vm.validController),
+  FoxySignedEntityPicker(controller: vm.missingController),
+];
+''';
+    const picker = 'FoxyEntityPicker<BriefTargetEntity>';
+    const signed = 'FoxySignedEntityPicker';
+    await assertDiagnostics(source, [
+      for (final field in [
+        'wrongTable',
+        'wrongColumn',
+        'enumeration',
+        'missing',
+      ])
+        lint(
+          source.indexOf('$picker(controller: vm.${field}Controller'),
+          picker.length,
+        ),
+      for (final field in ['valid', 'missing'])
+        lint(
+          source.indexOf('$signed(controller: vm.${field}Controller'),
+          signed.length,
+        ),
+    ]);
+  }
+
   void test_nonConstOptionsWithoutAnnotation_reports() async {
     const source = r'''
 class FoxyEnumPicker<T> {

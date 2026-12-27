@@ -93,7 +93,7 @@ class GossipMenuOptionDetailView extends StatelessWidget {
             ),
             ValueListenableBuilder(
               valueListenable: viewModel.optionTypeController.controller,
-              builder: (context, type, child) => buildGossipActionField(
+              builder: (context, type, child) => GossipActionField.build(
                 optionType: type ?? viewModel.optionTypeController.fallback,
                 actionMenuIdController: viewModel.actionMenuIdController,
               ),

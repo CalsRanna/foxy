@@ -40,6 +40,8 @@ class NpcVendorDetailView extends StatelessWidget {
           children: [
             FoxyFormItem(
               label: '生物模板 ID',
+              // A creature is a shortcut. Standalone vendor list IDs are valid.
+              // ignore: foxy_lint/picker_field_requires_meaning
               child: FoxyEntityPicker(
                 delegate: CreatureEntityPickerDelegates.creatureTemplate,
                 controller: viewModel.entryController,

@@ -65,6 +65,8 @@ class ItemEnchantmentTemplateView extends StatelessWidget {
     return switch (referenceKind) {
       ItemEnchantmentReferenceKind.randomProperty => FoxyFormItem(
         label: '随机属性词缀',
+        // The owning item's RandomProperty selects this DBC, outside this row.
+        // ignore: foxy_lint/picker_field_requires_meaning
         child: FoxyEntityPicker(
           key: const ValueKey(ItemEnchantmentReferenceKind.randomProperty),
           delegate: ItemEntityPickerDelegates.itemRandomProperties,
@@ -74,6 +76,8 @@ class ItemEnchantmentTemplateView extends StatelessWidget {
       ),
       ItemEnchantmentReferenceKind.randomSuffix => FoxyFormItem(
         label: '随机后缀词缀',
+        // The owning item's RandomSuffix selects this DBC, outside this row.
+        // ignore: foxy_lint/picker_field_requires_meaning
         child: FoxyEntityPicker(
           key: const ValueKey(ItemEnchantmentReferenceKind.randomSuffix),
           delegate: ItemEntityPickerDelegates.itemRandomSuffix,

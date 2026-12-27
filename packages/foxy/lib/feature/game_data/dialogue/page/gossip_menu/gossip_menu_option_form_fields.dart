@@ -109,7 +109,7 @@ class GossipMenuOptionFormFields extends StatelessWidget {
             ),
             ValueListenableBuilder(
               valueListenable: optionTypeController.controller,
-              builder: (context, type, child) => buildGossipActionField(
+              builder: (context, type, child) => GossipActionField.build(
                 optionType: type ?? optionTypeController.fallback,
                 actionMenuIdController: actionMenuIdController,
               ),

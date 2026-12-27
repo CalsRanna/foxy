@@ -6,15 +6,17 @@ import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/type.dart';
 import 'package:analyzer/error/error.dart';
+import 'package:foxy_lint/src/editing.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
+import 'package:path/path.dart' as path;
 
-/// Enum and flag editors must have a corresponding entity field meaning.
+/// Check the meaning of a directly bound picker, including resolvable targets.
 class PickerFieldRequiresMeaning extends AnalysisRule {
   static const LintCode code = LintCode(
     'picker_field_requires_meaning',
-    'Entity field {0}.{1} uses a picker without @FoxyFieldMeaning.',
+    'Entity field {0}.{1} needs a matching @FoxyFieldMeaning for {2}.',
     correctionMessage:
-        'Declare @FoxyFieldMeaning on {0}.{1} and regenerate '
+        'Check the picker and @FoxyFieldMeaning on {0}.{1}, then regenerate '
         'game_data_field_semantics.g.dart.',
     severity: DiagnosticSeverity.WARNING,
   );
@@ -23,7 +25,7 @@ class PickerFieldRequiresMeaning extends AnalysisRule {
     : super(
         name: 'picker_field_requires_meaning',
         description:
-            'Requires FoxyEnumPicker/FoxyFlagPicker fields to '
+            'Requires enum, flag and entity picker fields to '
             'declare @FoxyFieldMeaning on their Entity.',
       );
 
@@ -40,7 +42,12 @@ class PickerFieldRequiresMeaning extends AnalysisRule {
 }
 
 class _Visitor extends SimpleAstVisitor<void> {
-  static const _pickerTypes = {'FoxyEnumPicker', 'FoxyFlagPicker'};
+  static const _pickerTypes = {
+    'FoxyEnumPicker': 'enumValues',
+    'FoxyFlagPicker': 'flags',
+    'FoxyEntityPicker': 'reference',
+    'FoxySignedEntityPicker': 'conditional',
+  };
   static const _controllerSuffix = 'Controller';
 
   final PickerFieldRequiresMeaning rule;
@@ -56,7 +63,8 @@ class _Visitor extends SimpleAstVisitor<void> {
     if (isListPageFile(path)) return;
 
     final typeName = node.constructorName.type.name.lexeme;
-    if (!_pickerTypes.contains(typeName)) return;
+    final expected = _pickerTypes[typeName];
+    if (expected == null) return;
 
     final controllerExpr = _namedArgument(node.argumentList, 'controller');
     if (controllerExpr == null) return;
@@ -74,11 +82,11 @@ class _Visitor extends SimpleAstVisitor<void> {
     final entityField = _findField(entityElement, fieldName);
     if (entityField == null) return;
 
-    if (_hasFieldMeaning(entityField)) return;
+    if (_matchesMeaning(entityField, expected, node.staticType)) return;
 
     rule.reportAtNode(
       node.constructorName,
-      arguments: [entityElement.name ?? '', fieldName],
+      arguments: [entityElement.name ?? '', fieldName, typeName],
     );
   }
 
@@ -120,15 +128,27 @@ class _Visitor extends SimpleAstVisitor<void> {
     return null;
   }
 
-  static bool _hasFieldMeaning(FieldElement field) {
+  static bool _matchesMeaning(
+    FieldElement field,
+    String expected,
+    DartType? picker,
+  ) {
     for (final annotation in field.metadata.annotations) {
-      if (annotation.toSource().startsWith('@FoxyFieldMeaning')) {
-        return true;
+      final meaning = annotation.computeConstantValue();
+      if (meaning == null ||
+          meaning.type?.element?.name != 'FoxyFieldMeaning') {
+        continue;
       }
-      final annotationType = annotation.computeConstantValue()?.type;
-      if (annotationType?.element?.name == 'FoxyFieldMeaning') {
-        return true;
-      }
+      final kind = annotation.element?.name;
+      if (kind == 'conditional') return true;
+      if (kind != expected) return false;
+      if (kind != 'reference') return true;
+      final target = _pickerTarget(picker);
+      if (target == null) return true;
+      final (table, column) = target;
+      return meaning.getField('referenceTable')?.toStringValue() == table &&
+          (column == null ||
+              meaning.getField('referenceColumn')?.toStringValue() == column);
     }
     return false;
   }
@@ -138,6 +158,47 @@ class _Visitor extends SimpleAstVisitor<void> {
       if (arg is NamedArgument && arg.name.lexeme == name) {
         return arg.argumentExpression;
       }
+    }
+    return null;
+  }
+
+  /// Generated brief records share a library with their annotated full entity.
+  /// Aggregates and custom delegates need a contract test for their ID mapping.
+  static (String, String?)? _pickerTarget(DartType? picker) {
+    if (picker is! InterfaceType) return null;
+    final row = picker.typeArguments.singleOrNull;
+    if (row is! InterfaceType) return null;
+    final name = row.element.name;
+    if (name == null || !name.startsWith('Brief') || !name.endsWith('Entity')) {
+      return null;
+    }
+    final library = row.element.library;
+    final entity = library.classes
+        .where((c) => c.name == name.substring('Brief'.length))
+        .singleOrNull;
+    if (entity == null) return null;
+    for (final annotation in entity.metadata.annotations) {
+      final full = annotation.computeConstantValue();
+      if (full?.type?.element?.name != 'FoxyFullEntity') continue;
+      var table = full?.getField('table')?.toStringValue();
+      if (table == null) {
+        // The generator requires the same snake_case stem for file and table.
+        final file = path.basenameWithoutExtension(
+          library.firstFragment.source.fullName,
+        );
+        if (!file.endsWith('_entity')) return null;
+        table = file.substring(0, file.length - '_entity'.length);
+      }
+      final key = entity.fields.where(isPrimaryKey).singleOrNull;
+      if (key != null) {
+        for (final item in key.metadata.annotations) {
+          final field = item.computeConstantValue();
+          if (field?.type?.element?.name == 'FoxyFullField') {
+            return (table, field?.getField('name')?.toStringValue());
+          }
+        }
+      }
+      return (table, null);
     }
     return null;
   }

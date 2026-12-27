@@ -20,6 +20,11 @@ void main() {
     'Item field meanings preserve physical column names and game values',
     () {
       final columns = GameDataFieldSemantics.values['item_template']!;
+      expect(columns['class']!.values, ItemEnums.itemClassOptions);
+      expect(
+        columns['InventoryType']!.values,
+        ItemEnums.itemInventoryTypeOptions,
+      );
       expect(columns['ammo_type']!.label, '弹药类型');
       expect(columns['ammo_type']!.values, ItemEnums.itemAmmoTypeOptions);
       expect(columns['PageMaterial']!.label, '页面材质');
@@ -38,6 +43,28 @@ void main() {
             (flag.value, flag.label),
         ],
       );
+    },
+  );
+
+  test(
+    'subclass options respect class-specific IDs and skipped glyph slots',
+    () {
+      final subclass =
+          GameDataFieldSemantics.values['item_template']!['subclass']!;
+      final branches = subclass.branches;
+      expect(branches, hasLength(ItemEnums.itemClassOptions.length));
+      for (final id in ItemEnums.itemClassOptions.keys) {
+        final branch = branches.singleWhere(
+          (b) => b.when.every((test) => test.matches({'class': id})),
+        );
+        expect(
+          branch.semantics.values,
+          ItemConstants.itemSubclassOptions(id),
+          reason: 'class $id',
+        );
+      }
+      final glyphs = branches.singleWhere((b) => b.when.single.value == 16);
+      expect(glyphs.semantics.values.keys, [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]);
     },
   );
 
