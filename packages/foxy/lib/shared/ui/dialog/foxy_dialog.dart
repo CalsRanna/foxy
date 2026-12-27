@@ -242,7 +242,7 @@ class FoxyDialog extends StatelessWidget {
             ),
           )
         else
-          const Center(child: FoxyLoadingIndicator(size: 28, strokeWidth: 2.5)),
+          const Center(child: FoxyLoadingIndicator(size: 28)),
         if (label.isNotEmpty)
           Text(
             label,

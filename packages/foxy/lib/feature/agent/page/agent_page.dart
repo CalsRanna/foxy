@@ -741,9 +741,9 @@ class _AgentPageState extends State<AgentPage> {
             if (running)
               Semantics(
                 label: '生成中',
-                child: ProgressIndicatorTheme(
-                  data: ProgressIndicatorThemeData(color: foreground),
-                  child: const FoxyLoadingIndicator(size: 14, strokeWidth: 2),
+                child: FoxyLoadingIndicator(
+                  size: FoxyTheme.iconSizeSm,
+                  color: foreground,
                 ),
               ),
           ],

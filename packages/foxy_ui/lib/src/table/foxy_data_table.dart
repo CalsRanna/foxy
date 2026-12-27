@@ -293,7 +293,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
         if (rows.isEmpty) {
           final status = Center(
             child: widget.loading
-                ? const FoxyLoadingIndicator(size: 20, strokeWidth: 2)
+                ? const FoxyLoadingIndicator(size: 20)
                 : Row(
                     mainAxisSize: MainAxisSize.min,
                     spacing: FoxyTheme.spacingSm,
@@ -352,9 +352,7 @@ class _FoxyDataTableState<T> extends State<FoxyDataTable<T>>
                     color: colorScheme.card.withValues(
                       alpha: FoxyTheme.alphaStrong,
                     ),
-                    child: const Center(
-                      child: FoxyLoadingIndicator(size: 20, strokeWidth: 2),
-                    ),
+                    child: const Center(child: FoxyLoadingIndicator(size: 20)),
                   ),
                 ),
               ],

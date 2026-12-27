@@ -216,7 +216,7 @@ class DialogUtil {
               mainAxisSize: MainAxisSize.min,
               spacing: FoxyTheme.spacingSm,
               children: [
-                const FoxyLoadingIndicator(size: 18, strokeWidth: 2),
+                const FoxyLoadingIndicator(size: 18),
                 Flexible(
                   child: Text(
                     message,

@@ -170,10 +170,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
                   mainAxisSize: MainAxisSize.min,
                   spacing: FoxyTheme.spacingSm,
                   children: [
-                    const FoxyLoadingIndicator(
-                      size: FoxyTheme.iconSizeSm,
-                      strokeWidth: 2,
-                    ),
+                    const FoxyLoadingIndicator(size: FoxyTheme.iconSizeSm),
                     Text(
                       '正在搜索实体…',
                       style: TextStyle(
@@ -335,10 +332,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
         spacing: FoxyTheme.spacingSm,
         children: [
           if (_loadingMore)
-            const FoxyLoadingIndicator(
-              size: FoxyTheme.iconSizeSm,
-              strokeWidth: 2,
-            )
+            const FoxyLoadingIndicator(size: FoxyTheme.iconSizeSm)
           else
             Icon(
               HugeIcons.strokeRoundedChevronsDown,
@@ -494,10 +488,7 @@ class _QuickJumpDialogState extends State<QuickJumpDialog> {
             ),
           ),
           if (_searchingEntities)
-            const FoxyLoadingIndicator(
-              size: FoxyTheme.iconSizeSm,
-              strokeWidth: 2,
-            ),
+            const FoxyLoadingIndicator(size: FoxyTheme.iconSizeSm),
         ],
       ),
     );
