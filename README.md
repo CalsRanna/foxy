@@ -11,7 +11,9 @@
 
 ## 自动同步机制
 
-页面打开时会自动请求 `https://api.github.com/repos/CalsRanna/foxy/releases?per_page=8`，实时更新稳定版与 Nightly 最新下载链接、文件体积及近期 3 个版本摘要。若网络受限或遭遇限流，会自动回退至内置快照（当前基线 `v1.5.2`）。
+页面打开时会请求 `https://api.github.com/repos/CalsRanna/foxy/releases?per_page=8`，更新稳定版与 Nightly 的下载链接、文件体积和最近 3 个稳定版的摘要。请求失败或限流时，`assets/app.js` 使用内置快照。禁用 JavaScript 时，下载区保留 `index.html` 中的链接，可通过「说明」打开[最新稳定版发布页](https://github.com/CalsRanna/foxy/releases/latest)。
+
+当前快照为稳定版 `v1.5.3` 和 Nightly `20261227-8bf107c`。发版时请同步更新 `index.html` 中的版本、日期、体积和下载链接，以及 `assets/app.js` 中的 `latestStable`、`latestNightly` 和 `recentReleases`。
 
 ## 替换为实机截图
 

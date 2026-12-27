@@ -11,21 +11,30 @@
   const REPO = 'CalsRanna/foxy';
 
   let latestStable = {
-    version: 'v1.5.2',
-    date: '2026-12-24',
-    size: '25.4 MB',
-    downloadUrl: 'https://github.com/CalsRanna/foxy/releases/download/v1.5.2/foxy-1.5.2.zip',
+    version: 'v1.5.3',
+    date: '2026-12-27',
+    size: '25.3 MB',
+    downloadUrl: 'https://github.com/CalsRanna/foxy/releases/download/v1.5.3/foxy-1.5.3.zip',
     releaseUrl: 'https://github.com/CalsRanna/foxy/releases/latest'
   };
 
   let latestNightly = {
-    title: 'Nightly · 20261226-ee74405',
-    date: '2026-12-26',
-    size: '25.4 MB',
-    downloadUrl: 'https://github.com/CalsRanna/foxy/releases/download/nightly/foxy-nightly-20261226-ee74405.zip'
+    title: 'Nightly · 20261227-8bf107c',
+    date: '2026-12-27',
+    size: '25.2 MB',
+    downloadUrl: 'https://github.com/CalsRanna/foxy/releases/download/nightly/foxy-nightly-20261227-8bf107c.zip'
   };
 
   let recentReleases = [
+    {
+      tag: 'v1.5.3',
+      date: '2026-12-27',
+      url: 'https://github.com/CalsRanna/foxy/releases/tag/v1.5.3',
+      notes: [
+        '「更多功能」新增「副本模板」「副本准入」和「区域触发器」。',
+        '引用查询可反查副本准入条件和任务关联的区域触发器，数据体检可定位相应的断链引用。'
+      ]
+    },
     {
       tag: 'v1.5.2',
       date: '2026-12-24',
@@ -42,15 +51,6 @@
       notes: [
         '新增只读「数据体检」，扫描断链引用、掉落分组超 100%、DBC 未同步与循环引用。',
         '快速跳转（⌘K / Ctrl+K）支持跨模块按编号与中英文名称检索物品、生物、任务与法术。'
-      ]
-    },
-    {
-      tag: 'v1.5.0',
-      date: '2026-12-14',
-      url: 'https://github.com/CalsRanna/foxy/releases/tag/v1.5.0',
-      notes: [
-        '新增「引用查询」（Where Used）反向引用面板，支持按表分组定位并直达详情页。',
-        '详情页与「博学者」双向打通：支持 ⌘L 挂载上下文提问及回复内 foxy:// 链接跳转。'
       ]
     }
   ];

@@ -526,18 +526,20 @@ html[data-theme="light"] .icon-moon { display: block; }
 }
 
 .bp-node-sm {
-  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 9px 8px;
   border-radius: 8px;
 }
 .bp-node-sm .bp-node-top {
+  align-items: flex-start;
   font-size: 10px;
   gap: 4px;
   margin-bottom: 4px;
-  white-space: nowrap;
 }
 .bp-node-sm .bp-node-top span:first-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 .bp-node-label {
   font-size: 12px;
@@ -585,9 +587,8 @@ html[data-theme="light"] .icon-moon { display: block; }
 
 .bp-pipe-val {
   color: var(--fg-secondary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   flex: 1;
   min-width: 0;
 }

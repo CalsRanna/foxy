@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Foxy — AzerothCore 桌面数据库编辑器</title>
-  <meta name="description" content="Foxy 是面向 AzerothCore（WoW 3.3.5）的开源桌面数据库编辑器，支持世界库与 68 张 DBC 编辑、反向引用追踪、数据体检、博学者只读 AI 查询与一键 MPQ 导出。" />
+  <meta name="description" content="Foxy 是面向 AzerothCore（WoW 3.3.5）的开源桌面数据库编辑器，支持世界库编辑和 67 张 DBC 同步，提供部分 DBC 表的可视化编辑、反向引用追踪、数据体检、博学者只读 AI 查询与一键 MPQ 导出。" />
   <meta name="theme-color" content="#11100F" id="metaThemeColor" />
 
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
@@ -12,7 +12,7 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Foxy — AzerothCore 桌面数据库编辑器" />
-  <meta property="og:description" content="面向 WoW 3.3.5 (AzerothCore) 的开源桌面数据库编辑器：55 个数据模块、反向引用、数据体检、博学者 AI 查询与一键 MPQ 补丁导出。" />
+  <meta property="og:description" content="面向 WoW 3.3.5 (AzerothCore) 的开源桌面数据库编辑器：58 个数据模块、反向引用、数据体检、博学者 AI 查询与一键 MPQ 补丁导出。" />
   <meta property="og:url" content="https://calsranna.github.io/foxy/" />
   <meta property="og:image" content="https://calsranna.github.io/foxy/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -66,8 +66,8 @@
           <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <a class="btn btn-primary btn-sm" id="navDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.2/foxy-1.5.2.zip" target="_blank" rel="noopener">
-          下载 <span class="mono" id="navVer">v1.5.2</span>
+        <a class="btn btn-primary btn-sm" id="navDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.3/foxy-1.5.3.zip" target="_blank" rel="noopener">
+          下载 <span class="mono" id="navVer">v1.5.3</span>
         </a>
       </div>
     </div>
@@ -85,11 +85,11 @@
             </div>
             <h1>面向 AzerothCore 的<br />原生桌面数据库编辑器</h1>
             <p class="hero-lead">
-              维护 WoW 3.3.5 世界库与 68 张 DBC，集成反向引用、数据体检、「博学者」AI 查库与一键 MPQ 导出。
+              同步 67 张 DBC，可视化编辑世界库和部分 DBC 表。支持反向引用、数据体检、「博学者」AI 查库与一键 MPQ 导出。
             </p>
 
             <div class="hero-buttons">
-              <a class="btn btn-primary btn-lg" id="heroDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.2/foxy-1.5.2.zip" target="_blank" rel="noopener">
+              <a class="btn btn-primary btn-lg" id="heroDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.3/foxy-1.5.3.zip" target="_blank" rel="noopener">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>下载 Windows 便携版</span>
               </a>
@@ -99,7 +99,7 @@
             </div>
 
             <p class="hero-meta mono" id="heroMeta">
-              v1.5.2 · 25.4 MB · 2026-12-24 · MIT
+              v1.5.3 · 25.3 MB · 2026-12-27 · MIT
             </p>
           </div>
 
@@ -152,14 +152,14 @@
               <div class="bp-children">
                 <div class="bp-node bp-node-sm">
                   <div class="bp-node-top mono">
-                    <span>creature_loot</span>
+                    <span>creature_<wbr>loot_<wbr>template</span>
                     <span class="bp-accent">⌘U</span>
                   </div>
                   <div class="bp-node-label">#36597 巫妖王</div>
                 </div>
                 <div class="bp-node bp-node-sm">
                   <div class="bp-node-top mono">
-                    <span>quest_template</span>
+                    <span>quest_<wbr>template</span>
                     <span class="bp-accent">FK</span>
                   </div>
                   <div class="bp-node-label">#24748 影之哀伤</div>
@@ -178,11 +178,11 @@
                 <div class="bp-pipe-row">
                   <span class="bp-pipe-key">⌘⇧E</span>
                   <span class="bp-pipe-val">server/dbc/ + patch-zhCN-9.MPQ</span>
-                  <span class="bp-ok">68 DBC ✓</span>
+                  <span class="bp-ok">67 DBC ✓</span>
                 </div>
                 <div class="bp-pipe-row">
                   <span class="bp-pipe-key">⌘L</span>
-                  <span class="bp-pipe-val">博学者只读检索 → foxy://item/49623</span>
+                  <span class="bp-pipe-val">博学者 → foxy://item_template/49623</span>
                   <span class="bp-muted">只读</span>
                 </div>
               </div>
@@ -213,7 +213,7 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             </div>
             <h3>反向引用查询</h3>
-            <p>按 <kbd>⌘U</kbd> 反查引用当前记录的全部世界库与已导入 DBC 表，按表分组预览并直达详情。</p>
+            <p>在支持反查的已保存记录上按 <kbd>⌘U</kbd>，按表预览引用图中登记的来源记录。未导入的 DBC 表会跳过。</p>
           </article>
 
           <article class="feature-cell">
@@ -256,9 +256,9 @@
       <div class="container">
         <div class="split-layout">
           <div class="split-aside">
-            <h2>55 个数据模块，<br />8 大业务域</h2>
+            <h2>58 个数据模块，<br />8 个菜单分组</h2>
             <p>
-              支持 <kbd>⌘K</kbd> 跨模块检索物品、生物、任务与法术并直达详情。
+              支持 <kbd>⌘K</kbd> 跨模块检索物品、生物模板、任务与法术并直达详情。
             </p>
 
             <div class="palette-box">
@@ -289,8 +289,8 @@
               <dd>物品模板、扩展购买条件、装备属性分配、装备成长数值、宝石属性、雕文属性、货币、套装、物品随机附魔、随机属性、随机后缀、物品外观</dd>
             </div>
             <div class="domain-row">
-              <dt>世界与活动 <span class="mono">11</span></dt>
-              <dd>游戏对象模板、游戏对象实例、出生信息、区域、成就、传送点、阵营、阵营模板、刷新池、节日、世界事件</dd>
+              <dt>世界与活动 <span class="mono">14</span></dt>
+              <dd>游戏对象模板、游戏对象实例、出生信息、区域、成就、传送点、阵营、阵营模板、刷新池、节日、世界事件、副本模板、副本准入、区域触发器</dd>
             </div>
             <div class="domain-row">
               <dt>掉落模板 <span class="mono">8</span></dt>
@@ -332,13 +332,13 @@
               <div class="channel-card channel-card-primary">
                 <div class="channel-info">
                   <div class="channel-title">
-                    <strong id="stableTitle">稳定版 v1.5.2</strong>
+                    <strong id="stableTitle">稳定版 v1.5.3</strong>
                     <span class="channel-badge">推荐</span>
                   </div>
-                  <div class="channel-meta mono" id="stableMeta">2026-12-24 · 25.4 MB · 元库 foxy</div>
+                  <div class="channel-meta mono" id="stableMeta">2026-12-27 · 25.3 MB · 元库 foxy</div>
                 </div>
                 <div class="channel-actions">
-                  <a class="btn btn-primary btn-sm" id="stableDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.2/foxy-1.5.2.zip" target="_blank" rel="noopener">下载 ZIP</a>
+                  <a class="btn btn-primary btn-sm" id="stableDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/v1.5.3/foxy-1.5.3.zip" target="_blank" rel="noopener">下载 ZIP</a>
                   <a class="link-quiet" id="stableRelBtn" href="https://github.com/CalsRanna/foxy/releases/latest" target="_blank" rel="noopener">说明 ↗</a>
                 </div>
               </div>
@@ -346,13 +346,13 @@
               <div class="channel-card">
                 <div class="channel-info">
                   <div class="channel-title">
-                    <strong id="nightlyTitle">Nightly · 20261226-ee74405</strong>
+                    <strong id="nightlyTitle">Nightly · 20261227-8bf107c</strong>
                   </div>
-                  <div class="channel-meta mono" id="nightlyMeta">2026-12-26 · 25.4 MB · 元库 foxy_nightly</div>
+                  <div class="channel-meta mono" id="nightlyMeta">2026-12-27 · 25.2 MB · 元库 foxy_nightly</div>
                   <p>每日构建，试用前请备份世界库。</p>
                 </div>
                 <div class="channel-actions">
-                  <a class="btn btn-outline btn-sm" id="nightlyDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/nightly/foxy-nightly-20261226-ee74405.zip" target="_blank" rel="noopener">下载 ZIP</a>
+                  <a class="btn btn-outline btn-sm" id="nightlyDlBtn" href="https://github.com/CalsRanna/foxy/releases/download/nightly/foxy-nightly-20261227-8bf107c.zip" target="_blank" rel="noopener">下载 ZIP</a>
                   <a class="link-quiet" href="https://github.com/CalsRanna/foxy/releases/tag/nightly" target="_blank" rel="noopener">历史包 ↗</a>
                 </div>
               </div>
