@@ -562,6 +562,10 @@ abstract final class RouteRegistry {
       table: 'foxy.dbc_area_table',
       keyColumns: ['ID'],
     ),
+    'AreaTriggerDetailRoute': GeneratedRouteTarget(
+      table: 'areatrigger',
+      keyColumns: ['entry'],
+    ),
     'BroadcastTextDetailRoute': GeneratedRouteTarget(
       table: 'broadcast_text',
       keyColumns: ['ID'],
@@ -796,6 +800,11 @@ abstract final class RouteRegistry {
   };
 
   static final singleKeySpecs = <String, GeneratedSingleKeyRouteSpec>{
+    'areatrigger': GeneratedSingleKeyRouteSpec(
+      menu: RouterMenu.areaTrigger,
+      keyColumn: 'entry',
+      buildRoute: (id) => AreaTriggerDetailRoute(areaTriggerKey: id),
+    ),
     'broadcast_text': GeneratedSingleKeyRouteSpec(
       menu: RouterMenu.broadcastText,
       keyColumn: 'ID',
@@ -1004,6 +1013,18 @@ abstract final class RouteRegistry {
       <String, GeneratedSingleParentFallbackSpec>{
         'achievement_reward': GeneratedSingleParentFallbackSpec(
           parentTable: 'foxy.dbc_achievement',
+          parentColumn: 'ID',
+        ),
+        'areatrigger_involvedrelation': GeneratedSingleParentFallbackSpec(
+          parentTable: 'areatrigger',
+          parentColumn: 'id',
+        ),
+        'areatrigger_tavern': GeneratedSingleParentFallbackSpec(
+          parentTable: 'areatrigger',
+          parentColumn: 'id',
+        ),
+        'areatrigger_teleport': GeneratedSingleParentFallbackSpec(
+          parentTable: 'areatrigger',
           parentColumn: 'ID',
         ),
         'creature_addon': GeneratedSingleParentFallbackSpec(

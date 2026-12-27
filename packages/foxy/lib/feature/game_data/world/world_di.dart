@@ -4,6 +4,10 @@ import 'package:foxy/feature/game_data/world/repository/achievement_repository.d
 import 'package:foxy/feature/game_data/world/repository/achievement_reward_locale_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/achievement_reward_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/area_table_repository.dart';
+import 'package:foxy/feature/game_data/world/repository/area_trigger_quest_repository.dart';
+import 'package:foxy/feature/game_data/world/repository/area_trigger_repository.dart';
+import 'package:foxy/feature/game_data/world/repository/area_trigger_tavern_repository.dart';
+import 'package:foxy/feature/game_data/world/repository/area_trigger_teleport_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/dbc_faction_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/dbc_faction_template_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/destructible_model_data_repository.dart';
@@ -46,6 +50,11 @@ import 'package:foxy/feature/game_data/world/view_model/achievement_list_view_mo
 import 'package:foxy/feature/game_data/world/view_model/achievement_reward_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/area_table_detail_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/area_table_list_view_model.dart';
+import 'package:foxy/feature/game_data/world/view_model/area_trigger_detail_view_model.dart';
+import 'package:foxy/feature/game_data/world/view_model/area_trigger_list_view_model.dart';
+import 'package:foxy/feature/game_data/world/view_model/area_trigger_quest_linked_detail_view_model.dart';
+import 'package:foxy/feature/game_data/world/view_model/area_trigger_tavern_linked_detail_view_model.dart';
+import 'package:foxy/feature/game_data/world/view_model/area_trigger_teleport_linked_detail_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/dbc_faction_detail_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/dbc_faction_list_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/dbc_faction_template_detail_view_model.dart';
@@ -105,6 +114,11 @@ abstract final class WorldDi {
     getIt.registerFactory(() => DungeonAccessTemplateListViewModel());
     getIt.registerFactory(() => DungeonAccessTemplateDetailViewModel());
     getIt.registerFactory(() => DungeonAccessRequirementLinkedListViewModel());
+    getIt.registerFactory(() => AreaTriggerListViewModel());
+    getIt.registerFactory(() => AreaTriggerDetailViewModel());
+    getIt.registerFactory(() => AreaTriggerTeleportLinkedDetailViewModel());
+    getIt.registerFactory(() => AreaTriggerQuestLinkedDetailViewModel());
+    getIt.registerFactory(() => AreaTriggerTavernLinkedDetailViewModel());
     getIt.registerFactory(() => GameTeleListViewModel());
     getIt.registerFactory(() => GameTeleDetailViewModel());
     getIt.registerFactory(() => PlayerCreateInfoListViewModel());
@@ -173,6 +187,10 @@ abstract final class WorldDi {
     getIt.registerLazySingleton(() => InstanceTemplateRepository());
     getIt.registerLazySingleton(() => DungeonAccessTemplateRepository());
     getIt.registerLazySingleton(() => DungeonAccessRequirementRepository());
+    getIt.registerLazySingleton(() => AreaTriggerRepository());
+    getIt.registerLazySingleton(() => AreaTriggerTeleportRepository());
+    getIt.registerLazySingleton(() => AreaTriggerQuestRepository());
+    getIt.registerLazySingleton(() => AreaTriggerTavernRepository());
     getIt.registerLazySingleton(() => GameTeleRepository());
     getIt.registerLazySingleton(() => PoolTemplateRepository());
     getIt.registerLazySingleton(() => PoolCreatureRepository());

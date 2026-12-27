@@ -32,6 +32,27 @@ abstract final class FoxyFeatureCatalog {
         ),
       ],
     ),
+    'areaTrigger': FoxyFeatureModule(
+      primaryTable: 'areatrigger',
+      filters: ['编号（entry）', '地图名称或编号（map）'],
+      tabs: [
+        FoxyFeatureTab(
+          label: '传送目标',
+          table: 'areatrigger_teleport',
+          kind: FoxyFeatureTabKind.form,
+        ),
+        FoxyFeatureTab(
+          label: '任务关联',
+          table: 'areatrigger_involvedrelation',
+          kind: FoxyFeatureTabKind.form,
+        ),
+        FoxyFeatureTab(
+          label: '旅店',
+          table: 'areatrigger_tavern',
+          kind: FoxyFeatureTabKind.form,
+        ),
+      ],
+    ),
     'broadcastText': FoxyFeatureModule(
       primaryTable: 'broadcast_text',
       localeTable: 'broadcast_text_locale',

@@ -182,6 +182,8 @@ class FoxyRouter extends RootStackRouter {
       AutoRoute(page: InstanceTemplateDetailRoute.page),
       AutoRoute(page: DungeonAccessTemplateListRoute.page),
       AutoRoute(page: DungeonAccessTemplateDetailRoute.page),
+      AutoRoute(page: AreaTriggerListRoute.page),
+      AutoRoute(page: AreaTriggerDetailRoute.page),
       AutoRoute(page: GameTeleListRoute.page),
       AutoRoute(page: GameTeleDetailRoute.page),
 

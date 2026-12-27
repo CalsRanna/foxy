@@ -33,6 +33,42 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'foxy.dbc_char_titles', column: 'ID'),
       ),
     },
+    'areatrigger': {
+      'map': ColumnSemantics.reference(
+        label: '地图',
+        reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
+      ),
+    },
+    'areatrigger_involvedrelation': {
+      'id': ColumnSemantics.reference(
+        label: '触发器',
+        reference: ColumnReference(table: 'areatrigger', column: 'entry'),
+      ),
+      'quest': ColumnSemantics.reference(
+        label: '关联任务',
+        reference: ColumnReference(table: 'quest_template', column: 'ID'),
+      ),
+    },
+    'areatrigger_tavern': {
+      'faction': ColumnSemantics.enumValues(
+        label: '适用阵营',
+        values: {0: '无阵营', 2: '联盟', 4: '部落', 6: '双方'},
+      ),
+      'id': ColumnSemantics.reference(
+        label: '触发器',
+        reference: ColumnReference(table: 'areatrigger', column: 'entry'),
+      ),
+    },
+    'areatrigger_teleport': {
+      'ID': ColumnSemantics.reference(
+        label: '触发器',
+        reference: ColumnReference(table: 'areatrigger', column: 'entry'),
+      ),
+      'target_map': ColumnSemantics.reference(
+        label: '目标地图',
+        reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
+      ),
+    },
     'broadcast_text': {
       'EmoteID1': ColumnSemantics.reference(
         label: '表情 1',

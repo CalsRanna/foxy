@@ -271,6 +271,12 @@ enum RouterMenu {
     icon: LucideIcons.keyRound,
     domain: FeatureDomain.world,
   ),
+  areaTrigger.module(
+    title: '区域触发器',
+    description: '管理区域触发器（areatrigger）的位置、范围、传送目标、关联任务和旅店阵营。',
+    icon: LucideIcons.scan,
+    domain: FeatureDomain.world,
+  ),
   gameTele.module(
     title: '传送点',
     description: '管理 game_tele 传送点坐标与朝向，供 GM .tele 指令快速传送。',
@@ -459,6 +465,7 @@ enum RouterMenu {
       RouterMenu.instanceTemplate => const InstanceTemplateListRoute(),
       RouterMenu.dungeonAccessTemplate =>
         const DungeonAccessTemplateListRoute(),
+      RouterMenu.areaTrigger => const AreaTriggerListRoute(),
       RouterMenu.gameTele => const GameTeleListRoute(),
       RouterMenu.fishingLootTemplate => const FishingLootTemplateListRoute(),
       RouterMenu.mailLootTemplate => const MailLootTemplateListRoute(),
