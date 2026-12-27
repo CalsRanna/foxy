@@ -58,6 +58,7 @@ class _ItemTemplateDetailPageState extends State<ItemTemplateDetailPage> {
               key,
               tabs.length,
             ),
+            disabledTooltip: '请先保存基本信息',
           ),
         );
       },

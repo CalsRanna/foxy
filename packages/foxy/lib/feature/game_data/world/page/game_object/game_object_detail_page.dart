@@ -56,6 +56,7 @@ class _GameObjectDetailPageState extends State<GameObjectDetailPage>
               EntitySmartScriptView(entryOrGuid: -(key ?? 0), sourceType: 1),
             ],
             disabledIndexes: key == null || key <= 0 ? {1, 2} : {},
+            disabledTooltip: '请先保存基本信息',
           ),
         );
       },

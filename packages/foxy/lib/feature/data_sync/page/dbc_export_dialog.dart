@@ -188,6 +188,11 @@ class _DbcExportDialogState extends State<DbcExportDialog>
             ),
             FoxyButton(
               enabled: selection.selectedCount > 0 && hasOutputDirectory,
+              disabledTooltip: !hasOutputDirectory
+                  ? '请先在「设置 → 游戏环境」中配置服务端目录'
+                  : selection.selectedCount == 0
+                  ? '请至少选择一张要导出的表'
+                  : null,
               onPressed: () async {
                 try {
                   await _vm.start();
@@ -203,8 +208,6 @@ class _DbcExportDialogState extends State<DbcExportDialog>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: FoxyTheme.spacingLg,
             children: [
-              if (!hasOutputDirectory)
-                FoxyDialog.hint(context, '请在「设置 → 游戏环境」中配置服务端目录。'),
               Flexible(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,

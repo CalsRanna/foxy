@@ -46,6 +46,7 @@ class _DungeonAccessTemplateDetailPageState
               DungeonAccessRequirementView(dungeonAccessId: key ?? 0),
             ],
             disabledIndexes: key == null || key <= 0 ? {1} : {},
+            disabledTooltip: '请先保存基本信息',
           ),
         );
       },

@@ -8,7 +8,6 @@ import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 
 class ActivityLogDetail extends StatefulWidget {
   final ActivityLogEntity activity;
@@ -67,6 +66,7 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
         ),
         FoxyButton.destructive(
           enabled: eligibility.canRollback && !_rollingBack,
+          disabledTooltip: eligibility.canRollback ? null : eligibility.reason,
           onPressed: _rollback,
           child: Text(_rollingBack ? '撤销中' : '撤销变更'),
         ),
@@ -76,21 +76,6 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
           spacing: FoxyTheme.spacingLg,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (!eligibility.canRollback && eligibility.reason != null)
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                spacing: FoxyTheme.spacingXs,
-                children: [
-                  Icon(
-                    HugeIcons.strokeRoundedInformationCircle,
-                    size: FoxyTheme.iconSizeSm,
-                    color: FoxyTheme.colorsOf(context).mutedForeground,
-                  ),
-                  Expanded(
-                    child: FoxyDialog.hint(context, eligibility.reason!),
-                  ),
-                ],
-              ),
             if (source != null) _CopySourceRow(sourceKey: source),
             if (rows.isEmpty)
               const _EmptyDetailState()

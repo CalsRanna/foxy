@@ -37,6 +37,17 @@ class GameObjectTemplateDetailPage extends StatefulWidget {
     return {if (lootTemplateId(template) <= 0) 3};
   }
 
+  static Map<int, String> disabledTabTooltips(
+    int? entry, {
+    GameObjectTemplateEntity? template,
+  }) {
+    if (entry == null || entry <= 0 || lootTemplateId(template) > 0) {
+      return const {};
+    }
+    final isLootType = template?.type == 3 || template?.type == 25;
+    return {3: isLootType ? '请先在「基本信息」中配置掉落模板（Data1）' : '仅宝箱和鱼点类型支持对象掉落'};
+  }
+
   /// Resolves `gameobject_loot_template.Entry` from [template].
   ///
   /// Only Chest (`type == 3`) and FishingHole (`type == 25`) objects reference
@@ -91,6 +102,11 @@ class _GameObjectTemplateDetailPageState
             disabledIndexes: GameObjectTemplateDetailPage.disabledTabIndexes(
               key,
               tabs.length,
+              template: template,
+            ),
+            disabledTooltip: '请先保存基本信息',
+            disabledTooltips: GameObjectTemplateDetailPage.disabledTabTooltips(
+              key,
               template: template,
             ),
           ),

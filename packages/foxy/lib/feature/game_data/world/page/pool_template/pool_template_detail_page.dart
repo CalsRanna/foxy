@@ -65,6 +65,7 @@ class _PoolTemplateDetailPageState extends State<PoolTemplateDetailPage> {
               key,
               tabs.length,
             ),
+            disabledTooltip: '请先保存基本信息',
           ),
         );
       },

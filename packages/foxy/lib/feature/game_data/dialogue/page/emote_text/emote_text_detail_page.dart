@@ -58,6 +58,7 @@ class _EmoteTextDetailPageState extends State<EmoteTextDetailPage> {
               key,
               tabs.length,
             ),
+            disabledTooltip: '请先保存基本信息',
           ),
         );
       },

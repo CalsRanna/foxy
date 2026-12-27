@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy_ui/foxy_ui.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
   testWidgets('A new tab can be selected after the tab list grows', (
@@ -314,6 +315,49 @@ void main() {
       SystemMouseCursors.forbidden,
     );
   });
+
+  testWidgets(
+    'Disabled tabs show per-index tooltip override or default disabledTooltip',
+    (tester) async {
+      await tester.pumpWidget(
+        ShadApp(
+          theme: FoxyTheme.light(),
+          home: Scaffold(
+            body: FoxyTab(
+              tabs: const [Text('基本信息'), Text('附加属性'), Text('路径点')],
+              contents: const [
+                SizedBox.shrink(),
+                SizedBox.shrink(),
+                SizedBox.shrink(),
+              ],
+              disabledIndexes: const {1, 2},
+              disabledTooltip: '请先保存基本信息',
+              disabledTooltips: const {2: '请先在「附加属性」中配置路径编号'},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(gesture.removePointer);
+      await gesture.addPointer(location: Offset.zero);
+      await tester.pump();
+
+      await gesture.moveTo(tester.getCenter(find.text('附加属性')));
+      await tester.pumpAndSettle();
+      expect(find.text('请先保存基本信息'), findsOneWidget);
+
+      await gesture.moveTo(tester.getCenter(find.text('路径点')));
+      await tester.pumpAndSettle();
+      expect(find.text('请先在「附加属性」中配置路径编号'), findsOneWidget);
+
+      await gesture.moveTo(tester.getCenter(find.text('基本信息')));
+      await tester.pumpAndSettle();
+      expect(find.text('请先保存基本信息'), findsNothing);
+      expect(find.text('请先在「附加属性」中配置路径编号'), findsNothing);
+    },
+  );
 }
 
 class _FoxyDisabledTabsHarness extends StatefulWidget {

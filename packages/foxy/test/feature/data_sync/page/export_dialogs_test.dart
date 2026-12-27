@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -176,6 +177,16 @@ void main() {
     await tester.tap(find.text('确定').last);
     await tester.pumpAndSettle();
     expect(buttonNamed(tester, '导出').enabled, isFalse);
+    expect(find.text('请在「设置 → 游戏环境」中配置服务端目录。'), findsNothing);
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    addTearDown(gesture.removePointer);
+    await gesture.addPointer(location: Offset.zero);
+    await tester.pump();
+    await gesture.moveTo(
+      tester.getCenter(find.widgetWithText(ShadButton, '导出')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('请先在「设置 → 游戏环境」中配置服务端目录'), findsOneWidget);
     expect(vm.outputDirectory.value, isNull);
     expect(vm.items.value, isEmpty);
     await expectLater(vm.start(), throwsA(isA<ValidationException>()));
@@ -276,6 +287,20 @@ void main() {
         expect(find.text('已选 0 / 4 张表'), findsOneWidget);
         expect(find.widgetWithText(ShadButton, '全选'), findsOneWidget);
         expect(buttonNamed(tester, '导出').enabled, isFalse);
+
+        final gesture = await tester.createGesture(
+          kind: PointerDeviceKind.mouse,
+        );
+        addTearDown(gesture.removePointer);
+        await gesture.addPointer(location: Offset.zero);
+        await tester.pump();
+        await gesture.moveTo(
+          tester.getCenter(find.widgetWithText(ShadButton, '导出')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('请至少选择一张要导出的表'), findsOneWidget);
+        await gesture.moveTo(Offset.zero);
+        await tester.pumpAndSettle();
 
         // Filter to Spell tables and select matching only.
         await tester.enterText(find.byType(ShadInput).first, 'spell');

@@ -32,6 +32,11 @@ class CreatureDetailPage extends StatefulWidget {
     if (id != null && id > 0) return {if (pathId <= 0) 3};
     return {for (var index = 1; index < tabCount; index++) index};
   }
+
+  static Map<int, String> disabledTabTooltips(int? id, {required int pathId}) {
+    if (id == null || id <= 0) return const {};
+    return {if (pathId <= 0) 3: '请先在「附加属性」中配置路径编号'};
+  }
 }
 
 class _CreatureDetailPageState extends State<CreatureDetailPage>
@@ -83,6 +88,11 @@ class _CreatureDetailPageState extends State<CreatureDetailPage>
             disabledIndexes: CreatureDetailPage.disabledTabIndexes(
               key,
               tabs.length,
+              pathId: pathId,
+            ),
+            disabledTooltip: '请先保存基本信息',
+            disabledTooltips: CreatureDetailPage.disabledTabTooltips(
+              key,
               pathId: pathId,
             ),
           ),

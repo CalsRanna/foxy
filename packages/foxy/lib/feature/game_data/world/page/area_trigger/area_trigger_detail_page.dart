@@ -44,6 +44,7 @@ class _AreaTriggerDetailPageState extends State<AreaTriggerDetailPage> {
               AreaTriggerTavernView(triggerId: key ?? 0),
             ],
             disabledIndexes: key == null || key <= 0 ? {1, 2, 3} : {},
+            disabledTooltip: '请先保存基本信息',
           ),
         );
       },

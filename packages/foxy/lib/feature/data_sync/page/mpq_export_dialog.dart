@@ -191,6 +191,13 @@ class _MpqExportDialogState extends State<MpqExportDialog>
                   selection.selectedCount > 0 &&
                   hasOutputDirectory &&
                   fileNameReady,
+              disabledTooltip: !hasOutputDirectory
+                  ? '请先在「设置 → 游戏环境」中配置客户端目录'
+                  : !fileNameReady
+                  ? '请输入有效的 MPQ 文件名'
+                  : selection.selectedCount == 0
+                  ? '请至少选择一张要导出的表'
+                  : null,
               onPressed: () async {
                 _vm.setFileName(_fileName.value);
                 try {
@@ -207,8 +214,6 @@ class _MpqExportDialogState extends State<MpqExportDialog>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: FoxyTheme.spacingLg,
             children: [
-              if (!hasOutputDirectory)
-                FoxyDialog.hint(context, '请在「设置 → 游戏环境」中配置客户端目录。'),
               Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,

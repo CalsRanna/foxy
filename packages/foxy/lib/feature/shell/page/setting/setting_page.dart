@@ -247,6 +247,9 @@ class _SettingPageState extends State<SettingPage> {
               trailing: FoxyButton.outline(
                 size: FoxyButtonSize.sm,
                 enabled: databaseSession.canDisconnect && !_disconnecting,
+                disabledTooltip: !databaseSession.canDisconnect
+                    ? '有正在进行的同步任务，请等待完成后再退出连接'
+                    : null,
                 onPressed: _disconnectDatabase,
                 child: Text(SettingEntry.databaseConnection.actionLabel),
               ),
@@ -274,6 +277,7 @@ class _SettingPageState extends State<SettingPage> {
                   trailing: FoxyButton(
                     size: FoxyButtonSize.sm,
                     enabled: !busy,
+                    disabledTooltip: busy ? '正在执行其他同步任务' : null,
                     onPressed: _showCombinedExportDialog,
                     child: Text(SettingEntry.combinedExport.actionLabel),
                   ),
@@ -289,6 +293,7 @@ class _SettingPageState extends State<SettingPage> {
                   trailing: FoxyButton.outline(
                     size: FoxyButtonSize.sm,
                     enabled: !busy,
+                    disabledTooltip: busy ? '正在执行其他同步任务' : null,
                     onPressed: _showImportDialog,
                     child: Text(SettingEntry.dbcImport.actionLabel),
                   ),
@@ -299,6 +304,7 @@ class _SettingPageState extends State<SettingPage> {
                   trailing: FoxyButton.outline(
                     size: FoxyButtonSize.sm,
                     enabled: !busy,
+                    disabledTooltip: busy ? '正在执行其他同步任务' : null,
                     onPressed: _showExportDialog,
                     child: Text(SettingEntry.dbcExport.actionLabel),
                   ),
@@ -309,6 +315,7 @@ class _SettingPageState extends State<SettingPage> {
                   trailing: FoxyButton.outline(
                     size: FoxyButtonSize.sm,
                     enabled: !busy,
+                    disabledTooltip: busy ? '正在执行其他同步任务' : null,
                     onPressed: _showMpqExportDialog,
                     child: Text(SettingEntry.mpqExport.actionLabel),
                   ),
@@ -372,6 +379,9 @@ class _SettingPageState extends State<SettingPage> {
             trailing: FoxyButton.outline(
               size: FoxyButtonSize.sm,
               enabled: !dataSync.iconExtract.isRunning,
+              disabledTooltip: dataSync.iconExtract.isRunning
+                  ? '正在提取游戏图标'
+                  : null,
               onPressed: _showIconExtractDialog,
               child: Text(SettingEntry.iconExtract.actionLabel),
             ),

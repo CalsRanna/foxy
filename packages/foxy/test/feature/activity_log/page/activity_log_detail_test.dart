@@ -1,3 +1,5 @@
+import 'dart:ui' show PointerDeviceKind;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -183,7 +185,7 @@ void main() {
       expect(tester.widget<ShadButton>(rollback).enabled, isFalse);
       expect(
         find.ancestor(of: rollback, matching: find.byType(ShadTooltip)),
-        findsNothing,
+        findsOneWidget,
       );
 
       await tester.tap(find.text('关闭'));
@@ -400,13 +402,20 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      expect(find.text('历史动态未记录来源世界库，无法撤销'), findsNothing);
+      final rollbackButton = find.widgetWithText(ShadButton, '撤销变更');
+      expect(tester.widget<ShadButton>(rollbackButton).enabled, isFalse);
+
+      final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(gesture.removePointer);
+      await gesture.addPointer(location: Offset.zero);
+      await tester.pump();
+      await gesture.moveTo(tester.getCenter(rollbackButton));
+      await tester.pumpAndSettle();
       expect(find.text('历史动态未记录来源世界库，无法撤销'), findsOneWidget);
-      expect(
-        tester
-            .widget<ShadButton>(find.widgetWithText(ShadButton, '撤销变更'))
-            .enabled,
-        isFalse,
-      );
+
+      await gesture.moveTo(Offset.zero);
+      await tester.pumpAndSettle();
 
       final missingSnapshot = ActivityLogEntity(
         worldDatabase: 'acore_world',
@@ -429,13 +438,14 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      expect(find.text('该条动态缺少新增时的快照，无法安全撤销'), findsNothing);
+      expect(tester.widget<ShadButton>(rollbackButton).enabled, isFalse);
+      await gesture.moveTo(tester.getCenter(rollbackButton));
+      await tester.pumpAndSettle();
       expect(find.text('该条动态缺少新增时的快照，无法安全撤销'), findsOneWidget);
-      expect(
-        tester
-            .widget<ShadButton>(find.widgetWithText(ShadButton, '撤销变更'))
-            .enabled,
-        isFalse,
-      );
+
+      await gesture.moveTo(Offset.zero);
+      await tester.pumpAndSettle();
 
       final eligible = ActivityLogEntity(
         worldDatabase: 'acore_world',
@@ -459,14 +469,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      await gesture.moveTo(tester.getCenter(rollbackButton));
+      await tester.pumpAndSettle();
       expect(find.text('历史动态未记录来源世界库，无法撤销'), findsNothing);
       expect(find.text('该条动态缺少新增时的快照，无法安全撤销'), findsNothing);
-      expect(
-        tester
-            .widget<ShadButton>(find.widgetWithText(ShadButton, '撤销变更'))
-            .enabled,
-        isTrue,
-      );
+      expect(tester.widget<ShadButton>(rollbackButton).enabled, isTrue);
     },
   );
 

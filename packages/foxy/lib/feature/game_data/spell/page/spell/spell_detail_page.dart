@@ -77,6 +77,7 @@ class _SpellDetailPageState extends State<SpellDetailPage> {
               key,
               tabs.length,
             ),
+            disabledTooltip: '请先保存基本信息',
           ),
         );
       },

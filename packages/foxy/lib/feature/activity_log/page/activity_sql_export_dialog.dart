@@ -41,6 +41,13 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
         !_generating &&
         result != null &&
         (result.skippedCount > 0 || result.warnings.isNotEmpty);
+    final exportDisabledTooltip = _saving
+        ? null
+        : _generating
+        ? '正在生成 SQL'
+        : !hasSql
+        ? '当前没有可导出的 SQL 语句'
+        : null;
 
     return FoxyDialog(
       title: '导出 SQL',
@@ -49,6 +56,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
       actions: [
         FoxyButton.outline(
           enabled: hasSql && !_generating && !_saving,
+          disabledTooltip: exportDisabledTooltip,
           onPressed: _copySql,
           child: const Text('复制 SQL'),
         ),
@@ -60,6 +68,7 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
         ),
         FoxyButton(
           enabled: hasSql && !_generating && !_saving,
+          disabledTooltip: exportDisabledTooltip,
           onPressed: _saveSqlFile,
           child: Text(_saving ? '保存中' : '另存为'),
         ),

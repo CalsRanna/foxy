@@ -53,6 +53,7 @@ class _SpellGroupDetailPageState extends State<SpellGroupDetailPage> {
               key,
               tabs.length,
             ),
+            disabledTooltip: '请先保存基本信息',
           ),
         );
       },

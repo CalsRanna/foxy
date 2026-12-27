@@ -95,4 +95,52 @@ void main() {
       expect(tapped, 0);
     },
   );
+
+  testWidgets(
+    'FoxyButton shows disabledTooltip only when disabled and hides it when enabled',
+    (tester) async {
+      await tester.pumpWidget(
+        wrap(
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: FoxyTheme.spacingSm,
+            children: [
+              FoxyButton(
+                enabled: false,
+                disabledTooltip: '请先配置服务端目录',
+                onPressed: () {},
+                child: const Text('导出'),
+              ),
+              FoxyButton(
+                enabled: true,
+                disabledTooltip: '不应在启用态显示',
+                onPressed: () {},
+                child: const Text('可用'),
+              ),
+            ],
+          ),
+        ),
+      );
+
+      expect(find.text('请先配置服务端目录'), findsNothing);
+
+      final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(gesture.removePointer);
+      await gesture.addPointer(location: Offset.zero);
+      await tester.pump();
+
+      await gesture.moveTo(
+        tester.getCenter(find.widgetWithText(FoxyButton, '导出')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('请先配置服务端目录'), findsOneWidget);
+
+      await gesture.moveTo(
+        tester.getCenter(find.widgetWithText(FoxyButton, '可用')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('请先配置服务端目录'), findsNothing);
+      expect(find.text('不应在启用态显示'), findsNothing);
+    },
+  );
 }

@@ -40,6 +40,7 @@ class _GossipMenuDetailPageState extends State<GossipMenuDetailPage> {
               GossipMenuOptionView(menuId: key?.menuId ?? 0),
             ],
             disabledIndexes: key == null ? const {1} : const {},
+            disabledTooltip: '请先保存基本信息',
           ),
         );
       },

@@ -55,6 +55,20 @@ class CreatureTemplateDetailPage extends StatefulWidget {
       if ((template?.skinLoot ?? 0) <= 0) 14,
     };
   }
+
+  static Map<int, String> disabledTabTooltips(
+    int? entry, {
+    required int pathId,
+    CreatureTemplateEntity? template,
+  }) {
+    if (entry == null || entry <= 0) return const {};
+    return {
+      if (pathId <= 0) 2: '请先在「附加属性」中配置路径编号',
+      if ((template?.lootId ?? 0) <= 0) 12: '请先在「基本信息」中配置击杀掉落模板',
+      if ((template?.pickpocketLoot ?? 0) <= 0) 13: '请先在「基本信息」中配置偷窃掉落模板',
+      if ((template?.skinLoot ?? 0) <= 0) 14: '请先在「基本信息」中配置剥皮掉落模板',
+    };
+  }
 }
 
 class _CreatureTemplateDetailPageState extends State<CreatureTemplateDetailPage>
@@ -146,6 +160,12 @@ class _CreatureTemplateDetailPageState extends State<CreatureTemplateDetailPage>
             disabledIndexes: CreatureTemplateDetailPage.disabledTabIndexes(
               key,
               tabs.length,
+              pathId: pathId,
+              template: template,
+            ),
+            disabledTooltip: '请先保存基本信息',
+            disabledTooltips: CreatureTemplateDetailPage.disabledTabTooltips(
+              key,
               pathId: pathId,
               template: template,
             ),

@@ -5,11 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:foxy_ui/src/layout/foxy_elastic_span.dart';
 import 'package:foxy_ui/src/layout/foxy_lazy_indexed_stack.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 class FoxyTab extends StatefulWidget {
   final List<Widget> tabs;
   final List<Widget> contents;
   final Set<int> disabledIndexes;
+  final String? disabledTooltip;
+  final Map<int, String> disabledTooltips;
   final ValueChanged<int>? onTabChanged;
 
   const FoxyTab({
@@ -17,6 +20,8 @@ class FoxyTab extends StatefulWidget {
     required this.tabs,
     required this.contents,
     this.disabledIndexes = const {},
+    this.disabledTooltip,
+    this.disabledTooltips = const {},
     this.onTabChanged,
   });
 
@@ -53,6 +58,43 @@ class FoxyTabStyle extends InheritedWidget {
   }
 }
 
+class _FoxyTabDisabledTooltip extends StatefulWidget {
+  final String label;
+  final Widget child;
+
+  const _FoxyTabDisabledTooltip({required this.label, required this.child});
+
+  @override
+  State<_FoxyTabDisabledTooltip> createState() =>
+      _FoxyTabDisabledTooltipState();
+}
+
+class _FoxyTabDisabledTooltipState extends State<_FoxyTabDisabledTooltip> {
+  final _controller = ShadTooltipController();
+
+  @override
+  Widget build(BuildContext context) {
+    // Render disabled-reason tooltip explicitly configured on FoxyTab.
+    // ignore: foxy_lint/no_unapproved_tooltip
+    return ShadTooltip(
+      controller: _controller,
+      builder: (_) => Text(widget.label),
+      child: MouseRegion(
+        cursor: SystemMouseCursors.forbidden,
+        onEnter: (_) => _controller.show(),
+        onExit: (_) => _controller.hide(),
+        child: widget.child,
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+}
+
 class _FoxyTabIndicator extends StatelessWidget {
   final double width;
   const _FoxyTabIndicator({required this.width});
@@ -77,12 +119,14 @@ class _FoxyTabIndicator extends StatelessWidget {
 class _FoxyTabItem extends StatefulWidget {
   final bool active;
   final bool disabled;
+  final String? disabledTooltip;
   final void Function()? onTap;
   final Widget child;
   const _FoxyTabItem({
     super.key,
     this.active = false,
     this.disabled = false,
+    this.disabledTooltip,
     this.onTap,
     required this.child,
   });
@@ -132,14 +176,21 @@ class _FoxyTabItemState extends State<_FoxyTabItem> {
       child: DefaultTextStyle.merge(style: textStyle, child: widget.child),
     );
     if (widget.disabled) {
+      final semantics = Semantics(
+        button: true,
+        selected: widget.active,
+        enabled: false,
+        child: container,
+      );
+      final tooltip = widget.disabledTooltip;
+      if (tooltip != null &&
+          tooltip.isNotEmpty &&
+          ShadTheme.maybeOf(context) != null) {
+        return _FoxyTabDisabledTooltip(label: tooltip, child: semantics);
+      }
       return MouseRegion(
         cursor: SystemMouseCursors.forbidden,
-        child: Semantics(
-          button: true,
-          selected: widget.active,
-          enabled: false,
-          child: container,
-        ),
+        child: semantics,
       );
     }
     return FocusableActionDetector(
@@ -414,10 +465,14 @@ class _FoxyTabState extends State<FoxyTab> with SingleTickerProviderStateMixin {
 
   _FoxyTabItem _buildItem(int i) {
     final disabled = widget.disabledIndexes.contains(i);
+    final tooltip = disabled
+        ? (widget.disabledTooltips[i] ?? widget.disabledTooltip)
+        : null;
     return _FoxyTabItem(
       key: keys[i],
       active: i == index,
       disabled: disabled,
+      disabledTooltip: tooltip,
       onTap: disabled ? null : () => handleTap(i),
       child: widget.tabs[i],
     );
