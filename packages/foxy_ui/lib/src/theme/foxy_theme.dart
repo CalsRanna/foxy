@@ -109,7 +109,17 @@ abstract final class FoxyTheme {
 
   static const _cardSurfaceLight = Color(0xFFFFFFFF);
   static const _whiteForeground = Color(0xFFFFFFFF);
+  static const _darkDestructiveButtonFill = Color(0xFFD12434);
+  static const _darkDestructiveButtonHoverFill = Color(0xFFE02E3F);
   static const _darkDestructiveForeground = Color(0xFF141211);
+
+  static const _darkPrimaryButtonFills = <FoxyThemePreset, (Color, Color)>{
+    FoxyThemePreset.foxy: (Color(0xFFBC4B0E), Color(0xFFC85011)),
+    FoxyThemePreset.stormwind: (Color(0xFF186BCE), Color(0xFF1E74DC)),
+    FoxyThemePreset.orgrimmar: (Color(0xFFBF382B), Color(0xFFD14335)),
+    FoxyThemePreset.emerald: (Color(0xFF057C57), Color(0xFF06875F)),
+    FoxyThemePreset.dalaran: (Color(0xFF933CD4), Color(0xFFA14CE0)),
+  };
 
   static const _lightWarningAccent = Color(0xFFB45309);
   static const _lightSuccessAccent = Color(0xFF15803D);
@@ -124,8 +134,12 @@ abstract final class FoxyTheme {
   // Orgrimmar destructive button overrides separate destructive CTAs from the
   // warm crimson/terracotta primary buttons when both appear in a dialog.
   static const _orgrimmarDarkDestructiveAccent = Color(0xFFFB6F84);
-  static const _orgrimmarDarkDestructiveButtonFill = Color(0xFFB91C1C);
-  static const _orgrimmarDarkDestructiveButtonHoverFill = Color(0xFFDC2626);
+  static const _orgrimmarDarkDestructiveButtonFill = Color(0xFF3D141D);
+  static const _orgrimmarDarkDestructiveButtonHoverFill = Color(0xFF521B27);
+  static const _orgrimmarDarkDestructiveButtonForeground = Color(0xFFFECDD3);
+  static const _orgrimmarDarkDestructiveButtonHoverForeground = Color(
+    0xFFFFE4E8,
+  );
   static const _orgrimmarLightDestructiveButtonFill = Color(0xFFFEF2F2);
   static const _orgrimmarLightDestructiveButtonHoverFill = Color(0xFFFEE2E2);
   static const _orgrimmarLightDestructiveButtonForeground = Color(0xFFB91C1C);
@@ -744,6 +758,25 @@ abstract final class FoxyTheme {
     );
   }
 
+  static ShadButtonTheme? _buildDestructiveButtonTheme(
+    FoxyThemePreset preset,
+    Brightness brightness,
+    FoxyColorScheme colors,
+  ) {
+    if (preset == FoxyThemePreset.orgrimmar) {
+      return _buildOrgrimmarDestructiveButtonTheme(brightness, colors);
+    }
+    if (brightness == Brightness.dark) {
+      return const ShadButtonTheme(
+        backgroundColor: _darkDestructiveButtonFill,
+        hoverBackgroundColor: _darkDestructiveButtonHoverFill,
+        foregroundColor: _whiteForeground,
+        hoverForegroundColor: _whiteForeground,
+      );
+    }
+    return null;
+  }
+
   static ShadButtonTheme _buildOrgrimmarDestructiveButtonTheme(
     Brightness brightness,
     FoxyColorScheme colors,
@@ -752,8 +785,8 @@ abstract final class FoxyTheme {
       return ShadButtonTheme(
         backgroundColor: _orgrimmarDarkDestructiveButtonFill,
         hoverBackgroundColor: _orgrimmarDarkDestructiveButtonHoverFill,
-        foregroundColor: _whiteForeground,
-        hoverForegroundColor: _whiteForeground,
+        foregroundColor: _orgrimmarDarkDestructiveButtonForeground,
+        hoverForegroundColor: _orgrimmarDarkDestructiveButtonHoverForeground,
         decoration: ShadDecoration(
           border: ShadBorder.all(
             color: colors.destructive,
@@ -778,6 +811,20 @@ abstract final class FoxyTheme {
     );
   }
 
+  static ShadButtonTheme? _buildPrimaryButtonTheme(
+    FoxyThemePreset preset,
+    Brightness brightness,
+  ) {
+    if (brightness != Brightness.dark) return null;
+    final (fill, hoverFill) = _darkPrimaryButtonFills[preset]!;
+    return ShadButtonTheme(
+      backgroundColor: fill,
+      hoverBackgroundColor: hoverFill,
+      foregroundColor: _whiteForeground,
+      hoverForegroundColor: _whiteForeground,
+    );
+  }
+
   static ShadThemeData _buildShadTheme({
     required FoxyThemePreset preset,
     required Brightness brightness,
@@ -786,9 +833,12 @@ abstract final class FoxyTheme {
   }) {
     final colorScheme = colors.toShadColorScheme();
     final textTheme = _buildTextTheme(fontFamily: fontFamily);
-    final destructiveButtonTheme = preset == FoxyThemePreset.orgrimmar
-        ? _buildOrgrimmarDestructiveButtonTheme(brightness, colors)
-        : null;
+    final primaryButtonTheme = _buildPrimaryButtonTheme(preset, brightness);
+    final destructiveButtonTheme = _buildDestructiveButtonTheme(
+      preset,
+      brightness,
+      colors,
+    );
 
     return ShadThemeData(
       brightness: brightness,
@@ -819,6 +869,7 @@ abstract final class FoxyTheme {
           padding: EdgeInsets.zero,
         ),
       ),
+      primaryButtonTheme: primaryButtonTheme,
       destructiveButtonTheme: destructiveButtonTheme,
       outlineButtonTheme: ShadButtonTheme(
         foregroundColor: colorScheme.foreground,

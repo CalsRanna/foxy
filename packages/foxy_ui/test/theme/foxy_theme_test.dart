@@ -103,23 +103,115 @@ void main() {
       for (final preset in FoxyThemePreset.values.where(
         (p) => p != FoxyThemePreset.orgrimmar,
       )) {
-        for (final brightness in Brightness.values) {
-          final theme = brightness == Brightness.dark
-              ? FoxyTheme.dark(preset: preset)
-              : FoxyTheme.light(preset: preset);
-          expect(
-            theme.destructiveButtonTheme.backgroundColor,
-            theme.colorScheme.destructive,
-            reason:
-                '${preset.name} $brightness keeps default solid destructive fill',
-          );
-          expect(
-            theme.destructiveButtonTheme.foregroundColor,
-            theme.colorScheme.destructiveForeground,
-            reason:
-                '${preset.name} $brightness keeps default destructive foreground',
-          );
-        }
+        final lightTheme = FoxyTheme.light(preset: preset);
+        expect(
+          lightTheme.primaryButtonTheme.backgroundColor,
+          lightTheme.colorScheme.primary,
+          reason: '${preset.name} light keeps default solid primary fill',
+        );
+        expect(
+          lightTheme.primaryButtonTheme.foregroundColor,
+          lightTheme.colorScheme.primaryForeground,
+          reason: '${preset.name} light keeps default primary foreground',
+        );
+        expect(
+          lightTheme.destructiveButtonTheme.backgroundColor,
+          lightTheme.colorScheme.destructive,
+          reason: '${preset.name} light keeps default solid destructive fill',
+        );
+        expect(
+          lightTheme.destructiveButtonTheme.foregroundColor,
+          lightTheme.colorScheme.destructiveForeground,
+          reason: '${preset.name} light keeps default destructive foreground',
+        );
+      }
+    });
+
+    test('gives all dark presets accessible deep-fill white-text primary and destructive buttons', () {
+      const white = Color(0xFFFFFFFF);
+      for (final preset in FoxyThemePreset.values) {
+        final theme = FoxyTheme.dark(preset: preset);
+        final card = theme.colorScheme.card;
+        final primaryBtn = theme.primaryButtonTheme;
+        final primaryBg = primaryBtn.backgroundColor!;
+        final primaryHoverBg = primaryBtn.hoverBackgroundColor!;
+        final primaryFg = primaryBtn.foregroundColor!;
+        final primaryHoverFg = primaryBtn.hoverForegroundColor!;
+
+        expect(
+          primaryFg,
+          white,
+          reason: '${preset.name} dark primary button uses white foreground',
+        );
+        expect(
+          primaryHoverFg,
+          white,
+          reason:
+              '${preset.name} dark primary button keeps white foreground on hover',
+        );
+        expect(
+          _contrastRatio(primaryFg, primaryBg),
+          greaterThanOrEqualTo(4.5),
+          reason: '${preset.name} dark primary button resting text contrast',
+        );
+        expect(
+          _contrastRatio(primaryHoverFg, primaryHoverBg),
+          greaterThanOrEqualTo(4.5),
+          reason: '${preset.name} dark primary button hover text contrast',
+        );
+        expect(
+          _contrastRatio(primaryBg, card),
+          greaterThanOrEqualTo(3.0),
+          reason: '${preset.name} dark primary button fill contrast on card',
+        );
+        expect(
+          primaryHoverBg.computeLuminance(),
+          greaterThan(primaryBg.computeLuminance()),
+          reason: '${preset.name} dark primary button brightens on hover',
+        );
+
+        if (preset == FoxyThemePreset.orgrimmar) continue;
+
+        final destructiveBtn = theme.destructiveButtonTheme;
+        final destructiveBg = destructiveBtn.backgroundColor!;
+        final destructiveHoverBg = destructiveBtn.hoverBackgroundColor!;
+        final destructiveFg = destructiveBtn.foregroundColor!;
+        final destructiveHoverFg = destructiveBtn.hoverForegroundColor!;
+
+        expect(
+          destructiveFg,
+          white,
+          reason:
+              '${preset.name} dark destructive button uses white foreground',
+        );
+        expect(
+          destructiveHoverFg,
+          white,
+          reason:
+              '${preset.name} dark destructive button keeps white foreground on hover',
+        );
+        expect(
+          _contrastRatio(destructiveFg, destructiveBg),
+          greaterThanOrEqualTo(4.5),
+          reason:
+              '${preset.name} dark destructive button resting text contrast',
+        );
+        expect(
+          _contrastRatio(destructiveHoverFg, destructiveHoverBg),
+          greaterThanOrEqualTo(4.5),
+          reason: '${preset.name} dark destructive button hover text contrast',
+        );
+        expect(
+          _contrastRatio(destructiveBg, card),
+          greaterThanOrEqualTo(3.0),
+          reason:
+              '${preset.name} dark destructive button fill contrast on card',
+        );
+        expect(
+          destructiveHoverBg.computeLuminance(),
+          greaterThan(destructiveBg.computeLuminance()),
+          reason: '${preset.name} dark destructive button brightens on hover',
+        );
       }
     });
 
