@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/foxy_app.dart';
@@ -354,6 +355,43 @@ void main() {
           DefaultTextStyle.of(probeContext).style.color,
           expectedDark.foreground,
         );
+      },
+    );
+
+    testWidgets(
+      'root router config provides a theme-aware placeholder instead of light material_ui fallback',
+      (tester) async {
+        final expectedDark = FoxyTheme.colorsFor(
+          FoxyThemePreset.stormwind,
+          Brightness.dark,
+        );
+        final darkShadTheme = FoxyTheme.dark(preset: FoxyThemePreset.stormwind);
+        AutoRouterDelegate? delegate;
+
+        await tester.pumpWidget(
+          ShadTheme(
+            data: darkShadTheme,
+            child: Theme(
+              data: FoxyTheme.buildMaterialTheme(
+                darkShadTheme,
+                preset: FoxyThemePreset.stormwind,
+              ),
+              child: Builder(
+                builder: (context) {
+                  final app = const FoxyApp().build(context) as ShadApp;
+                  delegate =
+                      app.routerConfig?.routerDelegate as AutoRouterDelegate?;
+                  return delegate?.placeholder?.call(context) ??
+                      const SizedBox.shrink();
+                },
+              ),
+            ),
+          ),
+        );
+
+        expect(delegate?.placeholder, isNotNull);
+        final placeholder = tester.widget<ColoredBox>(find.byType(ColoredBox));
+        expect(placeholder.color, expectedDark.background);
       },
     );
   });

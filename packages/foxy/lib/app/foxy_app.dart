@@ -7,7 +7,9 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class FoxyApp extends StatelessWidget {
-  static final _routerConfig = FoxyRouter.router.config();
+  static final _routerConfig = FoxyRouter.router.config(
+    placeholder: _buildRouterPlaceholder,
+  );
 
   const FoxyApp({super.key});
 
@@ -95,6 +97,10 @@ class FoxyApp extends StatelessWidget {
         );
       },
     );
+  }
+
+  static Widget _buildRouterPlaceholder(BuildContext context) {
+    return ColoredBox(color: FoxyTheme.colorsOf(context).background);
   }
 
   static bool _isDark(ThemeMode mode, Brightness platformBrightness) {

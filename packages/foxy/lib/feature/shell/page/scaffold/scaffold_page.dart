@@ -223,7 +223,10 @@ class _ScaffoldPageState extends State<ScaffoldPage>
       Expanded(
         child: FoxyDetailHeaderActionsScope(
           builder: _buildDetailHeaderActions,
-          child: const AutoRouter(),
+          child: AutoRouter(
+            placeholder: (context) =>
+                ColoredBox(color: FoxyTheme.colorsOf(context).background),
+          ),
         ),
       ),
     ];

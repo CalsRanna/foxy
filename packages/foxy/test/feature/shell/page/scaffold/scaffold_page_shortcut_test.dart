@@ -980,6 +980,100 @@ void main() {
       }
     },
   );
+
+  testWidgets(
+    'Nested AutoRouter uses dark theme background before initial child mounts',
+    (tester) async {
+      final navRouter = RootStackRouter.build(
+        defaultRouteType: RouteType.custom(
+          duration: Duration.zero,
+          reverseDuration: Duration.zero,
+        ),
+        routes: [
+          NamedRouteDef(
+            name: 'BootstrapRoute',
+            path: '/bootstrap',
+            initial: true,
+            builder: (_, _) => const Center(child: Text('登录页')),
+          ),
+          NamedRouteDef(
+            name: 'ScaffoldRoute',
+            path: '/scaffold',
+            builder: (_, _) => const ScaffoldPage(),
+            children: [
+              NamedRouteDef(
+                name: 'FirstRoute',
+                path: 'first',
+                builder: (_, _) => const Center(child: Text('子页面内容')),
+              ),
+            ],
+          ),
+        ],
+      );
+      addTearDown(navRouter.dispose);
+
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final darkShadTheme = FoxyTheme.dark(preset: FoxyThemePreset.foxy);
+      final expectedDark = FoxyTheme.colorsFor(
+        FoxyThemePreset.foxy,
+        Brightness.dark,
+      );
+
+      await tester.pumpWidget(
+        ShadApp.router(
+          routerConfig: navRouter.config(
+            placeholder: (context) =>
+                ColoredBox(color: FoxyTheme.colorsOf(context).background),
+          ),
+          theme: FoxyTheme.light(preset: FoxyThemePreset.foxy),
+          darkTheme: darkShadTheme,
+          themeMode: ThemeMode.dark,
+          backgroundColor: expectedDark.background,
+          builder: (context, child) => ShadTheme(
+            data: darkShadTheme,
+            child: Theme(
+              data: FoxyTheme.buildMaterialTheme(
+                darkShadTheme,
+                preset: FoxyThemePreset.foxy,
+              ),
+              child: child ?? const SizedBox.shrink(),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('登录页'), findsOneWidget);
+
+      await navRouter.replaceAll([
+        const NamedRoute('ScaffoldRoute', children: [NamedRoute('FirstRoute')]),
+      ]);
+      // First frame after switching into ScaffoldPage: nested AutoRouter defers
+      // setupInitialRoutes() to a post-frame callback and renders its placeholder.
+      await tester.pump();
+      expect(find.byType(ScaffoldPage), findsOneWidget);
+      expect(find.text('子页面内容'), findsNothing);
+
+      final placeholderBoxes = tester
+          .widgetList<ColoredBox>(
+            find.descendant(
+              of: find.byType(AutoRouter),
+              matching: find.byType(ColoredBox),
+            ),
+          )
+          .toList();
+      expect(placeholderBoxes, isNotEmpty);
+      for (final box in placeholderBoxes) {
+        expect(box.color, expectedDark.background);
+      }
+
+      await tester.pumpAndSettle();
+      expect(find.text('子页面内容'), findsOneWidget);
+    },
+  );
 }
 
 class _CombinedExportUseCase extends CombinedExportUseCase {
