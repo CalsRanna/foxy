@@ -14,6 +14,7 @@ part 'spell_loot_template_entity.g.dart';
 @FoxyFullEntity()
 class SpellLootTemplateEntity with _SpellLootTemplateEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('Entry', key: true)
   final int entry;
 

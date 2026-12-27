@@ -334,13 +334,13 @@ class _EmptyDetailState extends StatelessWidget {
 class _FieldChangeRow extends StatelessWidget {
   static const _labelWidth = 176.0;
 
-  final String table;
+  final ActivityRowChange row;
   final String column;
   final ActivityFieldChange change;
   final bool wide;
 
   const _FieldChangeRow({
-    required this.table,
+    required this.row,
     required this.column,
     required this.change,
     required this.wide,
@@ -349,9 +349,14 @@ class _FieldChangeRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
-    final semantics = ActivityLogPresentation.columnSemantics(table, column);
-    final label = ActivityLogPresentation.fieldLabel(table, column);
-    final flagDiff = ActivityLogPresentation.diffFlags(change, semantics);
+    final (before, after) = ActivityLogPresentation.changeSemantics(
+      row,
+      column,
+    );
+    final label = ActivityLogPresentation.fieldLabel(row.table, column);
+    final flagDiff = identical(before, after)
+        ? ActivityLogPresentation.diffFlags(change, before)
+        : null;
 
     final labelWidget = Column(
       spacing: FoxyTheme.spacingXs,
@@ -404,11 +409,11 @@ class _FieldChangeRow extends StatelessWidget {
 
     final beforeText = ActivityLogPresentation.formatValue(
       change.before,
-      semantics: semantics,
+      semantics: before,
     );
     final afterText = ActivityLogPresentation.formatValue(
       change.after,
-      semantics: semantics,
+      semantics: after,
     );
     final isShortSingleLine =
         !beforeText.contains('\n') &&
@@ -823,7 +828,7 @@ class _RowSection extends StatelessWidget {
                           changeEntries
                               .map(
                                 (entry) => _FieldChangeRow(
-                                  table: row.table,
+                                  row: row,
                                   column: entry.key,
                                   change: entry.value,
                                   wide: wide,

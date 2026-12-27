@@ -1254,6 +1254,10 @@ abstract final class GameDataFieldSemantics {
         label: '表情',
         reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
       ),
+      'entry': ColumnSemantics.reference(
+        label: '生物模板',
+        reference: ColumnReference(table: 'creature_template', column: 'entry'),
+      ),
       'mount': ColumnSemantics.reference(
         label: '坐骑模型',
         reference: ColumnReference(
@@ -4725,6 +4729,13 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'gameobject_template_addon': {
+      'entry': ColumnSemantics.reference(
+        label: '游戏对象模板',
+        reference: ColumnReference(
+          table: 'gameobject_template',
+          column: 'entry',
+        ),
+      ),
       'faction': ColumnSemantics.reference(
         label: '阵营模板',
         reference: ColumnReference(
@@ -4864,6 +4875,10 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'item_loot_template': {
+      'Entry': ColumnSemantics.reference(
+        label: '开启物品',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
@@ -5485,6 +5500,10 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'milling_loot_template': {
+      'Entry': ColumnSemantics.reference(
+        label: '研磨物品',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
@@ -6146,6 +6165,10 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'prospecting_loot_template': {
+      'Entry': ColumnSemantics.reference(
+        label: '选矿物品',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],
@@ -7228,6 +7251,10 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'spell_loot_template': {
+      'Entry': ColumnSemantics.reference(
+        label: '法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
       'Item': ColumnSemantics.conditional(
         label: '掉落物品或引用槽位',
         dependsOn: ['Reference'],

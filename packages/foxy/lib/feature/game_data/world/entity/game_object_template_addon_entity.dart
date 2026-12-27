@@ -7,6 +7,11 @@ part 'game_object_template_addon_entity.g.dart';
 @FoxyFullEntity(table: 'gameobject_template_addon')
 class GameObjectTemplateAddonEntity with _GameObjectTemplateAddonEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '游戏对象模板',
+    table: 'gameobject_template',
+    column: 'entry',
+  )
   @FoxyFullField('entry', key: true)
   final int entry;
 

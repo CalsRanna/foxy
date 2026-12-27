@@ -14,6 +14,7 @@ part 'prospecting_loot_template_entity.g.dart';
 @FoxyFullEntity()
 class ProspectingLootTemplateEntity with _ProspectingLootTemplateEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('选矿物品', table: 'item_template', column: 'entry')
   @FoxyFullField('Entry', key: true)
   final int entry;
 

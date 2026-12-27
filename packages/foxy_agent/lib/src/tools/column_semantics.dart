@@ -226,9 +226,7 @@ final class ColumnSemantics {
       return {...result, 'status': 'unknown'};
     }
     final branch = matching.single;
-    final valueLabel =
-        branch.semantics._specialValues[rawValue] ??
-        branch.semantics.values[rawValue];
+    final valueLabel = branch.semantics.valueLabel(rawValue);
     return {
       ...result,
       'status': 'resolved',
@@ -248,6 +246,9 @@ final class ColumnSemantics {
         for (final entry in _specialValues.entries) '${entry.key}': entry.value,
       },
   };
+
+  /// Label of a stored enum value or a special value in a resolved branch.
+  String? valueLabel(Object? value) => _specialValues[value] ?? _values[value];
 
   /// Full form returned by `describe_field_values`.
   Map<String, Object?> toJson() => {

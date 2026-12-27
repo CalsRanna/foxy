@@ -9,6 +9,88 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
   testWidgets(
+    'conditional values use the context on their own side of the edit',
+    (tester) async {
+      Future<void> show(ActivityRowChange row) async {
+        final activity = ActivityLogEntity(
+          module: row.table,
+          actionType: ActivityActionType.update,
+          entityName: '测试',
+          createdAt: DateTime(2026),
+          details: ActivityLogDetails([row]),
+        );
+        await tester.pumpWidget(
+          ShadApp(
+            home: Scaffold(body: ActivityLogDetail(activity: activity)),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      await show(
+        const ActivityRowChange(
+          table: 'item_template',
+          beforeKey: {'entry': 9},
+          afterKey: {'entry': 9},
+          changes: {
+            'class': ActivityFieldChange(2, 4),
+            'subclass': ActivityFieldChange(1, 2),
+            'Map': ActivityFieldChange(0, 530),
+          },
+        ),
+      );
+      for (final label in ['双手斧 (1)', '皮甲 (2)', '不限地图 (0)', '530']) {
+        expect(find.text(label, findRichText: true), findsOneWidget);
+      }
+
+      await show(
+        const ActivityRowChange(
+          table: 'item_template',
+          beforeKey: {'entry': 9},
+          afterKey: {'entry': 9},
+          beforeRow: {'Class': '4'},
+          changes: {'subclass': ActivityFieldChange(1, 2)},
+        ),
+      );
+      expect(find.text('布甲 (1)', findRichText: true), findsOneWidget);
+      expect(find.text('2', findRichText: true), findsOneWidget);
+      expect(find.text('皮甲 (2)', findRichText: true), findsNothing);
+
+      await show(
+        const ActivityRowChange(
+          table: 'foxy.dbc_achievement',
+          beforeKey: {'ID': 1},
+          afterKey: {'ID': 1},
+          changes: {'Instance_ID': ActivityFieldChange(-1, 0)},
+        ),
+      );
+      expect(find.text('不限地图 (-1)', findRichText: true), findsOneWidget);
+      expect(find.text('0', findRichText: true), findsOneWidget);
+
+      await show(
+        const ActivityRowChange(
+          table: 'disables',
+          beforeKey: {'sourceType': 0, 'entry': 9},
+          afterKey: {'sourceType': 0, 'entry': 9},
+          changes: {'flags': ActivityFieldChange(0, 1)},
+        ),
+      );
+      expect(find.textContaining('禁用玩家施放', findRichText: true), findsOneWidget);
+
+      await show(
+        const ActivityRowChange(
+          table: 'disables',
+          beforeKey: {'sourceType': 0, 'entry': 9},
+          afterKey: {'sourceType': 2, 'entry': 9},
+          changes: {'flags': ActivityFieldChange(0, 1)},
+        ),
+      );
+      expect(find.textContaining('禁用玩家施放', findRichText: true), findsNothing);
+      expect(find.text('1', findRichText: true), findsOneWidget);
+    },
+  );
+
+  testWidgets(
     'Clicking an activity opens a dismissible dialog with structured diffs',
     (tester) async {
       final activity = ActivityLogEntity(

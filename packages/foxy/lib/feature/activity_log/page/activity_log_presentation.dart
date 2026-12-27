@@ -79,6 +79,52 @@ abstract final class ActivityLogPresentation {
   static Color addedColorFor(Brightness brightness) =>
       actionColor(ActivityActionType.create, brightness: brightness);
 
+  /// Only interpret values using evidence in this log entry. Updates can
+  /// contain just keys and changed columns, with no full row snapshots.
+  static (ColumnSemantics?, ColumnSemantics?) changeSemantics(
+    ActivityRowChange row,
+    String column,
+  ) {
+    final field = columnSemantics(row.table, column);
+    if (field == null || field.kind != ColumnSemanticKind.conditional) {
+      return (field, field);
+    }
+    // Share branch instances so flag diffs can require the same definition.
+    final branches = field.branches;
+    ColumnSemantics? resolve(bool before) {
+      final values = {
+        ...?before ? row.beforeKey : row.afterKey,
+        ...?before ? row.beforeRow : row.afterRow,
+        for (final entry in row.changes.entries)
+          entry.key: before ? entry.value.before : entry.value.after,
+      };
+      final normalized = {
+        for (final entry in values.entries)
+          entry.key.toLowerCase(): _asInt(entry.value),
+      };
+      final context = {
+        for (final name in field.dependsOn)
+          if (normalized[name.toLowerCase()] case final int value) name: value,
+      };
+      final match = branches
+          .where(
+            (branch) =>
+                branch.when.every((condition) => condition.matches(context)),
+          )
+          .singleOrNull;
+      // A missing condition is a wildcard for queries, not proof for a log.
+      if (match == null ||
+          match.when.any(
+            (condition) => !context.containsKey(condition.column),
+          )) {
+        return null;
+      }
+      return match.semantics;
+    }
+
+    return (resolve(true), resolve(false));
+  }
+
   /// Resolves generated [ColumnSemantics] for [table] and [column], tolerating
   /// optional `foxy.` prefixes and column casing differences.
   static ColumnSemantics? columnSemantics(String table, String column) {
@@ -219,13 +265,13 @@ abstract final class ActivityLogPresentation {
     _ => '$value',
   };
 
-  /// Formats a single value with optional enum translation.
+  /// Formats enum labels and special numeric values with their stored ID.
   static String formatValue(Object? value, {ColumnSemantics? semantics}) {
     if (value == null) return 'NULL';
     if (value == '') return '空字符串';
-    if (semantics?.kind == ColumnSemanticKind.enumValues) {
+    if (semantics != null) {
       final intValue = _asInt(value);
-      final label = intValue == null ? null : semantics!.values[intValue];
+      final label = intValue == null ? null : semantics.valueLabel(intValue);
       if (label != null) return '$label ($intValue)';
     }
     return '$value';

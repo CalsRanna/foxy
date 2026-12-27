@@ -307,6 +307,28 @@ void main() {
       },
     );
 
+    test(
+      'shared loot groups and client item keys are not parent references',
+      () {
+        for (final table in [
+          'creature_loot_template',
+          'pickpocketing_loot_template',
+          'skinning_loot_template',
+          'gameobject_loot_template',
+          'foxy.dbc_item',
+        ]) {
+          final column = table == 'foxy.dbc_item' ? 'ID' : 'Entry';
+          expect(
+            graph
+                .outgoingEdges(table)
+                .where((edge) => edge.sourceColumn == column),
+            isEmpty,
+            reason: table,
+          );
+        }
+      },
+    );
+
     test('indexes fixed world and DBC references in both directions', () {
       void check(String source, Map<String, String> targets) {
         final edges = graph.outgoingEdges(source);
@@ -331,7 +353,19 @@ void main() {
         }
       }
 
+      check('gameobject_template_addon', {
+        'entry': 'gameobject_template.entry',
+      });
+      for (final table in [
+        'item_loot_template',
+        'milling_loot_template',
+        'prospecting_loot_template',
+      ]) {
+        check(table, {'Entry': 'item_template.entry'});
+      }
+      check('spell_loot_template', {'Entry': 'foxy.dbc_spell.ID'});
       check('creature_template_addon', {
+        'entry': 'creature_template.entry',
         'path_id': 'waypoint_data.id',
         'mount': 'foxy.dbc_creature_display_info.ID',
         'emote': 'foxy.dbc_emotes.ID',

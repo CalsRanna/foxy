@@ -9,6 +9,11 @@ part 'creature_template_addon_entity.g.dart';
 @FoxyFullEntity()
 class CreatureTemplateAddonEntity with _CreatureTemplateAddonEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '生物模板',
+    table: 'creature_template',
+    column: 'entry',
+  )
   @FoxyFullField('entry', key: true)
   final int entry;
 

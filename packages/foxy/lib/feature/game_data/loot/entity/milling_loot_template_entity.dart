@@ -14,6 +14,7 @@ part 'milling_loot_template_entity.g.dart';
 @FoxyFullEntity()
 class MillingLootTemplateEntity with _MillingLootTemplateEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('研磨物品', table: 'item_template', column: 'entry')
   @FoxyFullField('Entry', key: true)
   final int entry;
 
