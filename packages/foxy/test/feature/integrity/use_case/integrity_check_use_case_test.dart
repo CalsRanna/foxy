@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/app/router/route_resolver.dart';
+import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy_agent/foxy_agent.dart';
@@ -76,7 +77,7 @@ void main() {
         _allTables(),
         handler: (sql, params, db) {
           if (sql.contains("FROM `creature_loot_template` t") &&
-              sql.contains('t.`Reference` = 0')) {
+              _isDirectLoot(sql, params)) {
             return [
               {'Entry': 409, 'Item': 4828, 'Reference': 0},
             ];
@@ -164,7 +165,7 @@ void main() {
           .where(
             (call) =>
                 call.sql.contains("FROM `creature_loot_template` t") &&
-                call.sql.contains('t.`Reference` = 0'),
+                _isDirectLoot(call.sql, call.params),
           )
           .toList();
       expect(lootCalls, hasLength(1));
@@ -175,6 +176,54 @@ void main() {
     },
   );
 
+  test('every loot table checks direct drops and referenced groups in order', () async {
+    final db = _FakeDb(_allTables());
+    await _useCase(
+      db,
+      rules: const [
+        IntegrityRuleId.lootItemMissing,
+        IntegrityRuleId.referenceLootBroken,
+      ],
+    ).execute();
+    final calls = db.dataCalls().where(
+      (call) => call.sql.contains('NOT EXISTS'),
+    );
+    final tables = db.tables.keys.where(
+      (name) => name.endsWith('_loot_template'),
+    );
+    expect(calls.map((call) => call.sql), [
+      for (final table in tables)
+        allOf(
+          contains('FROM `$table` t'),
+          contains('t.`Reference` = ?'),
+          contains('FROM `item_template` d WHERE d.`entry` = t.`Item`'),
+        ),
+      for (final table in tables)
+        allOf(
+          contains('FROM `$table` t'),
+          contains(
+            'FROM `reference_loot_template` d WHERE d.`Entry` = t.`Reference`',
+          ),
+        ),
+    ]);
+    expect(
+      calls.take(tables.length).map((call) => call.params),
+      everyElement([0]),
+    );
+  });
+
+  test('skips direct drops when the condition column is missing', () async {
+    final db = _FakeDb({
+      'creature_loot_template': ['Entry', 'Item'],
+      'item_template': ['entry'],
+    });
+    await _useCase(
+      db,
+      rules: const [IntegrityRuleId.lootItemMissing],
+    ).execute();
+    expect(db.dataCalls(), isEmpty);
+  });
+
   test(
     'streams all matching rows across multiple scan batches without truncation',
     () async {
@@ -184,10 +233,10 @@ void main() {
         handler: (sql, params, db) {
           final isCreature =
               sql.contains("FROM `creature_loot_template` t") &&
-              sql.contains('t.`Reference` = 0');
+              _isDirectLoot(sql, params);
           final isFishing =
               sql.contains("FROM `fishing_loot_template` t") &&
-              sql.contains('t.`Reference` = 0');
+              _isDirectLoot(sql, params);
           if (!isCreature && !isFishing) return const [];
           final offset = int.parse(
             RegExp(r'OFFSET (\d+)').firstMatch(sql)!.group(1)!,
@@ -507,6 +556,58 @@ void main() {
     },
   );
 
+  test(
+    'creature checks follow the configured target, mode and conditions',
+    () async {
+      final graph = ReferenceGraph.fromSemantics(
+        const {},
+        supplementalEdges: const [
+          ReferenceEdge(
+            sourceTable: 'creature_template',
+            sourceColumn: 'lootid',
+            fieldLabel: '生物掉落模板',
+            targetTable: 'custom_loot',
+            targetColumn: 'LootKey',
+            conditions: [ColumnSemanticCondition.equals('kind', 3)],
+            matchMode: ReferenceMatchMode.signed,
+          ),
+        ],
+      );
+      final db = _FakeDb(
+        {
+          'creature_template': ['entry', 'lootid', 'kind', 'gossip_menu_id'],
+          'creature_loot_template': ['Entry'],
+          'gossip_menu': ['MenuID'],
+          'custom_loot': ['LootKey'],
+        },
+        handler: (_, _, _) => [
+          {'entry': 1, 'lootid': -5, 'kind': 3},
+        ],
+      );
+      final store = InMemoryIntegrityIssueStore();
+      final report = await IntegrityCheckUseCase(
+        graph: graph,
+        routeKeyColumnsFor: const RouteResolver().routeKeyColumns,
+        query: db.query,
+        issueStore: store,
+        rules: const [IntegrityRuleId.creatureConfigBroken],
+      ).execute();
+
+      final call = db.dataCalls().single;
+      expect(call.sql, contains('t.`kind` = ?'));
+      expect(call.sql.split(' FROM ').first, isNot(contains('t.`kind`')));
+      expect(call.params, [3]);
+      expect(
+        call.sql,
+        contains('FROM `custom_loot` d WHERE d.`LootKey` = ABS(t.`lootid`)'),
+      );
+      expect(
+        store.issuesFor(report.scanId).single.reason,
+        '掉落编号 lootid = -5 在 custom_loot 中不存在',
+      );
+    },
+  );
+
   test('checks world-to-DBC edges against imported DBC tables only', () async {
     final db = _FakeDb(
       _allTables(),
@@ -649,7 +750,7 @@ void main() {
       _allTables(),
       handler: (sql, params, db) {
         if (sql.contains("FROM `creature_loot_template` t") &&
-            sql.contains('t.`Reference` = 0')) {
+            _isDirectLoot(sql, params)) {
           return [
             {'Entry': 409, 'Item': 4828, 'Reference': 0},
           ];
@@ -776,7 +877,7 @@ void main() {
       _allTables(),
       handler: (sql, params, db) {
         if (sql.contains("FROM `creature_loot_template` t") &&
-            sql.contains('t.`Reference` = 0')) {
+            _isDirectLoot(sql, params)) {
           return [
             {'Entry': 409, 'Item': 4828, 'Reference': 0, 'GroupId': 3},
           ];
@@ -922,7 +1023,8 @@ void main() {
       expect(calls.first.sql, isNot(contains(') > (')));
       expect(calls.last.sql, contains('(t.`Entry`, t.`Item`) > (?, ?)'));
       expect(calls.last.sql, isNot(contains('OFFSET')));
-      expect(calls.last.params, [1, batch]);
+      expect(calls.first.params, [0]);
+      expect(calls.last.params, [0, 1, batch]);
     },
   );
 
@@ -1270,7 +1372,7 @@ void main() {
           call.sql.contains('NOT EXISTS') &&
           call.sql.contains('t.`Entry` IN (?, ?)'),
     );
-    expect(inner.params, [1, 2]);
+    expect(inner.params, [0, 1, 2]);
     expect(
       inner.sql,
       contains('LIMIT ${IntegrityCheckUseCase.scanBatchSize} OFFSET 0'),
@@ -1280,91 +1382,38 @@ void main() {
 
 const _schema = Database.foxySchema;
 
+// Use real world references, with only the two DBC fields in the fixture.
+final _graph = ReferenceGraph.fromSemantics(
+  const {},
+  supplementalEdges: [
+    for (final edge in ReferenceGraph.fromSemantics(
+      GameDataFieldSemantics.values,
+    ).allEdges)
+      if (!edge.isTargetDbcTable ||
+          const {
+            ('npc_vendor', 'ExtendedCost'),
+            ('creature_template', 'faction'),
+          }.contains((edge.sourceTable, edge.sourceColumn)))
+        edge,
+  ],
+);
+
 Map<String, List<String>> _allTables() => {
-  'creature_loot_template': const [
-    'Entry',
-    'Item',
-    'Reference',
-    'Chance',
-    'GroupId',
-  ],
-  'disenchant_loot_template': const [
-    'Entry',
-    'Item',
-    'Reference',
-    'Chance',
-    'GroupId',
-  ],
-  'fishing_loot_template': const [
-    'Entry',
-    'Item',
-    'Reference',
-    'Chance',
-    'GroupId',
-  ],
-  'gameobject_loot_template': const [
-    'Entry',
-    'Item',
-    'Reference',
-    'Chance',
-    'GroupId',
-  ],
-  'item_loot_template': const [
-    'Entry',
-    'Item',
-    'Reference',
-    'Chance',
-    'GroupId',
-  ],
-  'mail_loot_template': const [
-    'Entry',
-    'Item',
-    'Reference',
-    'Chance',
-    'GroupId',
-  ],
-  'milling_loot_template': const [
-    'Entry',
-    'Item',
-    'Reference',
-    'Chance',
-    'GroupId',
-  ],
-  'pickpocketing_loot_template': const [
-    'Entry',
-    'Item',
-    'Reference',
-    'Chance',
-    'GroupId',
-  ],
-  'prospecting_loot_template': const [
-    'Entry',
-    'Item',
-    'Reference',
-    'Chance',
-    'GroupId',
-  ],
-  'reference_loot_template': const [
-    'Entry',
-    'Item',
-    'Reference',
-    'Chance',
-    'GroupId',
-  ],
-  'skinning_loot_template': const [
-    'Entry',
-    'Item',
-    'Reference',
-    'Chance',
-    'GroupId',
-  ],
-  'spell_loot_template': const [
-    'Entry',
-    'Item',
-    'Reference',
-    'Chance',
-    'GroupId',
-  ],
+  for (final table in const [
+    'creature_loot_template',
+    'disenchant_loot_template',
+    'fishing_loot_template',
+    'gameobject_loot_template',
+    'item_loot_template',
+    'mail_loot_template',
+    'milling_loot_template',
+    'pickpocketing_loot_template',
+    'prospecting_loot_template',
+    'reference_loot_template',
+    'skinning_loot_template',
+    'spell_loot_template',
+  ])
+    table: const ['Entry', 'Item', 'Reference', 'Chance', 'GroupId'],
   'item_template': const ['entry', 'name'],
   'npc_vendor': const ['entry', 'item', 'ExtendedCost'],
   'game_event_npc_vendor': const ['eventEntry', 'guid', 'slot', 'item'],
@@ -1392,30 +1441,8 @@ Map<String, List<String>> _allTables() => {
   'dbc_faction_template': const ['ID'],
 };
 
-ReferenceGraph _graph() => ReferenceGraph.fromSemantics(const {
-  'npc_vendor': {
-    'item': ColumnSemantics.reference(
-      label: '物品',
-      reference: ColumnReference(table: 'item_template', column: 'entry'),
-    ),
-    'ExtendedCost': ColumnSemantics.reference(
-      label: '兑换费用',
-      reference: ColumnReference(
-        table: 'foxy.dbc_item_extended_cost',
-        column: 'ID',
-      ),
-    ),
-  },
-  'creature_template': {
-    'faction': ColumnSemantics.reference(
-      label: '阵营模板',
-      reference: ColumnReference(
-        table: 'foxy.dbc_faction_template',
-        column: 'ID',
-      ),
-    ),
-  },
-}, matchModeOverrides: const {});
+bool _isDirectLoot(String sql, List<Object?> params) =>
+    sql.contains('t.`Reference` = ?') && params.firstOrNull == 0;
 
 IntegrityCheckUseCase _useCase(
   _FakeDb db, {
@@ -1424,7 +1451,7 @@ IntegrityCheckUseCase _useCase(
   List<IntegrityRuleId>? rules,
 }) {
   return IntegrityCheckUseCase(
-    graph: _graph(),
+    graph: _graph,
     routeKeyColumnsFor: const RouteResolver().routeKeyColumns,
     query: db.query,
     issueStore: store ?? InMemoryIntegrityIssueStore(),

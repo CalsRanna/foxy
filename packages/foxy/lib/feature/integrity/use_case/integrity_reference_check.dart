@@ -10,44 +10,38 @@ final class IntegrityReferenceCheck {
 
   IntegrityReferenceCheck(this._reader, this._results);
 
-  Future<void> check({
-    required String sourceTable,
-    required String sourceColumn,
-    required String targetTable,
-    required String targetColumn,
-    List<({String table, String column})> additionalTargets = const [],
+  Future<void> check(
+    ReferenceEdge edge, {
+    String? overrideTable,
     required String Function(Object? value, Map<String, Object?> row)
     reasonBuilder,
-    ReferenceMatchMode matchMode = ReferenceMatchMode.exact,
-    List<ColumnSemanticCondition> conditions = const [],
     String? extraWhereSql,
     List<String> displayColumns = const [],
     bool requiredKey = false,
     String? canLocateSql,
   }) async {
+    final sourceTable = edge.sourceTable;
+    final targetTable = edge.targetTable;
     final sourceSql = _reader.tableSql(sourceTable);
     final targetSql = _reader.tableSql(targetTable);
     if (sourceSql == null || targetSql == null) return;
-    final srcCol = _reader.columnName(sourceTable, sourceColumn);
-    final tgtCol = _reader.columnName(targetTable, targetColumn);
+    final srcCol = _reader.columnName(sourceTable, edge.sourceColumn);
+    final tgtCol = _reader.columnName(targetTable, edge.targetColumn);
     if (srcCol == null || tgtCol == null) return;
 
     final source = 't.${_reader.quote(srcCol)}';
-    final (filter, matchValue) = switch (matchMode) {
-      ReferenceMatchMode.exact => (
+    final matchValue = _matchValue(edge.matchMode, source);
+    final filter = switch (edge.matchMode) {
+      ReferenceMatchMode.exact =>
         requiredKey ? '$source IS NOT NULL' : '$source > 0',
-        source,
-      ),
-      ReferenceMatchMode.signed => ('$source <> 0', 'ABS($source)'),
-      ReferenceMatchMode.negated => ('$source < 0', '-$source'),
+      ReferenceMatchMode.signed => '$source <> 0',
+      ReferenceMatchMode.negated => '$source < 0',
     };
     final whereParts = [filter];
     final params = <Object?>[];
-    final conditionColumns = <String>[];
-    for (final condition in conditions) {
+    for (final condition in edge.conditions) {
       final actual = _reader.columnName(sourceTable, condition.column);
       if (actual == null) return;
-      conditionColumns.add(actual);
       final operatorSql = switch (condition.operator) {
         FilterOperator.equals => '=',
         FilterOperator.greaterThan => '>',
@@ -62,12 +56,12 @@ final class IntegrityReferenceCheck {
         'NOT EXISTS (SELECT 1 FROM $table $alias '
         'WHERE $alias.${_reader.quote(column)} = $matchValue)';
     whereParts.add(missingTarget(targetSql, 'd', tgtCol));
-    var extraIndex = 1;
-    for (final extra in additionalTargets) {
-      final extraSql = _reader.tableSql(extra.table);
-      final extraCol = _reader.columnName(extra.table, extra.column);
-      if (extraSql == null || extraCol == null) continue;
-      whereParts.add(missingTarget(extraSql, 'd${extraIndex++}', extraCol));
+    if (overrideTable != null) {
+      final extraSql = _reader.tableSql(overrideTable);
+      final extraCol = _reader.columnName(overrideTable, edge.targetColumn);
+      if (extraSql != null && extraCol != null) {
+        whereParts.add(missingTarget(extraSql, 'd1', extraCol));
+      }
     }
     final sourceFromSql = 'FROM $sourceSql t';
     final sourceWhereSql = whereParts.join(' AND ');
@@ -86,7 +80,6 @@ final class IntegrityReferenceCheck {
     final selectCols = <String>{
       ...keyCols,
       srcCol,
-      ...conditionColumns,
       ...displayCols,
       ...?cursorCols,
     };
@@ -167,4 +160,21 @@ final class IntegrityReferenceCheck {
     }
     _results.recordScanned(sourceTable);
   }
+
+  /// Parent keys use the same value mapping as the missing-reference check.
+  String reachableParentSql(ReferenceEdge? edge) {
+    if (edge == null) return 'FALSE';
+    final parent = _reader.tableSql(edge.targetTable);
+    final key = _reader.columnName(edge.targetTable, edge.targetColumn);
+    final source = _reader.columnName(edge.sourceTable, edge.sourceColumn);
+    if (parent == null || key == null || source == null) return 'FALSE';
+    final value = _matchValue(edge.matchMode, 't.${_reader.quote(source)}');
+    return 'EXISTS (SELECT 1 FROM $parent p WHERE p.${_reader.quote(key)} = $value)';
+  }
+
+  String _matchValue(ReferenceMatchMode mode, String source) => switch (mode) {
+    ReferenceMatchMode.exact => source,
+    ReferenceMatchMode.signed => 'ABS($source)',
+    ReferenceMatchMode.negated => '-$source',
+  };
 }

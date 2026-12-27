@@ -12,6 +12,7 @@ import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
+import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/page/integrity_check_dialog.dart';
 import 'package:foxy/feature/integrity/page/integrity_check_page.dart';
@@ -707,7 +708,7 @@ IntegrityCheckUseCase _useCase(
   InMemoryIntegrityIssueStore? store,
 }) {
   return IntegrityCheckUseCase(
-    graph: ReferenceGraph.fromSemantics(const {}, matchModeOverrides: const {}),
+    graph: ReferenceGraph.fromSemantics(GameDataFieldSemantics.values),
     routeKeyColumnsFor: const RouteResolver().routeKeyColumns,
     rules: const [IntegrityRuleId.lootItemMissing],
     query: query.call,

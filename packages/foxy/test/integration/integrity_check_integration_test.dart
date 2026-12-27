@@ -16,6 +16,69 @@ import '../feature/integrity/support/in_memory_integrity_issue_store.dart';
 import 'integration_mysql.dart';
 
 void main() {
+  test('checks creature settings, direct drops, vendors and referenced groups in order', () async {
+    addTearDown(Database.instance.close);
+    const tables = {
+      'creature_template': 'entry int primary key, lootid int, gossip_menu_id int, pickpocketloot int',
+      'gossip_menu': 'MenuID int primary key',
+      'creature_loot_template': 'Entry int, Item int, `Reference` int',
+      'reference_loot_template': 'Entry int, Item int, `Reference` int',
+      'pickpocketing_loot_template': 'Entry int',
+      'item_template': 'entry int primary key',
+      'npc_vendor': 'entry int, item int',
+      'game_event_npc_vendor': 'eventEntry int, guid int, item int',
+    };
+    await connectIntegrationWorldDatabase([
+      for (final table in tables.entries)
+        'create table ${table.key} (${table.value})',
+    ], schema: '${integrationWorldMysqlConfig().database}_loot_integrity');
+    final db = Database.instance.laconic;
+    addTearDown(() => db.statement('drop table ${tables.keys.join(', ')}'));
+    for (final values in [
+      'creature_template values (1,5,7,99),(2,0,0,0)',
+      'creature_loot_template values (10,123,0),(11,999,77)',
+      'npc_vendor values (1,456)',
+      'game_event_npc_vendor values (12,80,789)',
+    ]) {
+      await db.statement('insert into $values');
+    }
+
+    final store = InMemoryIntegrityIssueStore();
+    final scan = IntegrityCheckUseCase(
+      graph: ReferenceGraph.fromSemantics(GameDataFieldSemantics.values),
+      routeKeyColumnsFor: const RouteResolver().routeKeyColumns,
+      issueStore: store,
+      rules: const [
+        IntegrityRuleId.creatureConfigBroken,
+        IntegrityRuleId.lootItemMissing,
+        IntegrityRuleId.vendorItemMissing,
+        IntegrityRuleId.referenceLootBroken,
+      ],
+    );
+    final report = await scan.execute();
+    final issues = store.issuesFor(report.scanId);
+    expect(issues.map((issue) => (issue.table, issue.reason)), [
+      ('creature_template', '掉落编号 lootid = 5 在 creature_loot_template 中不存在'),
+      ('creature_template', '对话菜单 gossip_menu_id = 7 在 gossip_menu 中不存在'),
+      ('creature_loot_template', '物品 123 在 item_template 中不存在'),
+      ('npc_vendor', '出售物品 456 在 item_template 中不存在'),
+      ('game_event_npc_vendor', '出售物品 789 在 item_template 中不存在'),
+      ('creature_loot_template', '引用的掉落分组 77 在 reference_loot_template 中不存在'),
+    ]);
+    expect(issues.last.recordKey, 'Entry=11 · Item=999 · Reference=77');
+
+    // Item 999 is a reference slot. It never needs an item_template row.
+    for (final values in [
+      'item_template values (123),(456),(789)',
+      'creature_loot_template values (5,123,0)',
+      'reference_loot_template values (77,123,0)',
+      'gossip_menu values (7)',
+    ]) {
+      await db.statement('insert into $values');
+    }
+    expect((await scan.execute()).totalIssueCount, 0);
+  });
+
   test(
     'quest relations keep their scan order, labels and parent keys',
     () async {
@@ -240,6 +303,48 @@ void main() {
     await db.statement('insert into creature_template values (52)');
     await db.statement('insert into gameobject_template values (42)');
     expect((await scan.execute()).totalIssueCount, 0);
+  });
+
+  test('pool and event references keep their order and labels', () async {
+    addTearDown(Database.instance.close);
+    const tables = {
+      'pool_template': 'entry int primary key',
+      'game_event': 'eventEntry int primary key',
+      'quest_template': 'ID int primary key',
+      'pool_pool': 'mother_pool int, pool_id int',
+      'pool_quest': 'pool_entry int, entry int',
+      'game_event_pool': 'eventEntry int, pool_entry int',
+      'game_event_prerequisite': 'eventEntry int, prerequisite_event int',
+    };
+    await connectIntegrationWorldDatabase([
+      for (final table in tables.entries)
+        'create table ${table.key} (${table.value})',
+    ], schema: '${integrationWorldMysqlConfig().database}_pool_integrity');
+    final db = Database.instance.laconic;
+    addTearDown(() => db.statement('drop table ${tables.keys.join(', ')}'));
+    await db.statement('insert into pool_pool values (1,2)');
+    await db.statement('insert into pool_quest values (2,71)');
+    await db.statement('insert into game_event_pool values (12,1)');
+    await db.statement('insert into game_event_prerequisite values (12,11)');
+
+    final store = InMemoryIntegrityIssueStore();
+    final scan = IntegrityCheckUseCase(
+      graph: ReferenceGraph.fromSemantics(GameDataFieldSemantics.values),
+      routeKeyColumnsFor: const RouteResolver().routeKeyColumns,
+      issueStore: store,
+      rules: const [IntegrityRuleId.poolEventBroken],
+    );
+    final report = await scan.execute();
+    expect(store.issuesFor(report.scanId).map((issue) => issue.reason), [
+      '父刷新池 mother_pool = 1 在 pool_template 中不存在',
+      '子刷新池 pool_id = 2 在 pool_template 中不存在',
+      '刷新池 pool_entry = 2 在 pool_template 中不存在',
+      '任务 entry = 71 在 quest_template 中不存在',
+      '世界事件 eventEntry = 12 在 game_event 中不存在',
+      '刷新池 pool_entry = 1 在 pool_template 中不存在',
+      '世界事件 eventEntry = 12 在 game_event 中不存在',
+      '前置事件 prerequisite_event = 11 在 game_event 中不存在',
+    ]);
   });
 
   test('cycle scans preserve rule order and locate the source rows', () async {
