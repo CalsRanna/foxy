@@ -8,6 +8,7 @@ export 'package:foxy_game/src/definition/creature_enums.dart';
 export 'package:foxy_game/src/definition/creature_flags.dart';
 export 'package:foxy_game/src/definition/creature_text_constants.dart';
 export 'package:foxy_game/src/definition/disable_constants.dart';
+export 'package:foxy_game/src/definition/dungeon_access_constants.dart';
 export 'package:foxy_game/src/definition/faction_constants.dart';
 export 'package:foxy_game/src/definition/flag_item.dart';
 export 'package:foxy_game/src/definition/game_event_constants.dart';

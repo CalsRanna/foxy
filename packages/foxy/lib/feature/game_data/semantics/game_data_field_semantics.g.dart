@@ -1954,6 +1954,42 @@ abstract final class GameDataFieldSemantics {
         ),
       ),
     },
+    'dungeon_access_requirements': {
+      'dungeon_access_id': ColumnSemantics.reference(
+        label: '准入模板',
+        reference: ColumnReference(
+          table: 'dungeon_access_template',
+          column: 'id',
+        ),
+      ),
+      'faction': ColumnSemantics.enumValues(
+        label: '适用阵营',
+        values: {0: '联盟', 1: '部落', 2: '双方'},
+      ),
+      'leader_only': ColumnSemantics.enumValues(
+        label: '仅检查队长',
+        values: {0: '否', 1: '是'},
+      ),
+      'requirement_id': ColumnSemantics.conditional(
+        label: '条件目标',
+        dependsOn: ['requirement_type'],
+        branches: DungeonAccessFieldSemantics.requirementId,
+      ),
+      'requirement_type': ColumnSemantics.enumValues(
+        label: '条件类型',
+        values: {0: '成就', 1: '任务', 2: '物品'},
+      ),
+    },
+    'dungeon_access_template': {
+      'difficulty': ColumnSemantics.enumValues(
+        label: '难度',
+        values: {0: '普通 / 10人普通', 1: '英雄 / 25人普通', 2: '史诗 / 10人英雄', 3: '25人英雄'},
+      ),
+      'map_id': ColumnSemantics.reference(
+        label: '副本地图',
+        reference: ColumnReference(table: 'instance_template', column: 'map'),
+      ),
+    },
     'fishing_loot_template': {
       'Entry': ColumnSemantics.reference(
         label: '区域',

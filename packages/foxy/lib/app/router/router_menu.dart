@@ -265,6 +265,12 @@ enum RouterMenu {
     icon: LucideIcons.castle,
     domain: FeatureDomain.world,
   ),
+  dungeonAccessTemplate.module(
+    title: '副本准入',
+    description: '按副本地图和难度管理准入模板（dungeon_access_template），配置等级、装等和准入条件。',
+    icon: LucideIcons.keyRound,
+    domain: FeatureDomain.world,
+  ),
   gameTele.module(
     title: '传送点',
     description: '管理 game_tele 传送点坐标与朝向，供 GM .tele 指令快速传送。',
@@ -451,6 +457,8 @@ enum RouterMenu {
       RouterMenu.itemDisplayInfo => const ItemDisplayInfoListRoute(),
       RouterMenu.disable => const DisableListRoute(),
       RouterMenu.instanceTemplate => const InstanceTemplateListRoute(),
+      RouterMenu.dungeonAccessTemplate =>
+        const DungeonAccessTemplateListRoute(),
       RouterMenu.gameTele => const GameTeleListRoute(),
       RouterMenu.fishingLootTemplate => const FishingLootTemplateListRoute(),
       RouterMenu.mailLootTemplate => const MailLootTemplateListRoute(),

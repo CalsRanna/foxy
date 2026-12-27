@@ -180,6 +180,8 @@ class FoxyRouter extends RootStackRouter {
       /// Game Tele
       AutoRoute(page: InstanceTemplateListRoute.page),
       AutoRoute(page: InstanceTemplateDetailRoute.page),
+      AutoRoute(page: DungeonAccessTemplateListRoute.page),
+      AutoRoute(page: DungeonAccessTemplateDetailRoute.page),
       AutoRoute(page: GameTeleListRoute.page),
       AutoRoute(page: GameTeleDetailRoute.page),
 

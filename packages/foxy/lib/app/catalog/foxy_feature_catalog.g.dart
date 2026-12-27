@@ -206,6 +206,17 @@ abstract final class FoxyFeatureCatalog {
       primaryTable: 'disenchant_loot_template',
       filters: ['模板编号（Entry）', '物品名称（name）'],
     ),
+    'dungeonAccessTemplate': FoxyFeatureModule(
+      primaryTable: 'dungeon_access_template',
+      filters: ['编号（id）', '地图名称或编号（map_id）', '备注（comment）'],
+      tabs: [
+        FoxyFeatureTab(
+          label: '准入条件',
+          table: 'dungeon_access_requirements',
+          kind: FoxyFeatureTabKind.table,
+        ),
+      ],
+    ),
     'emoteText': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_emotes_text',
       filters: ['编号（ID）', '名称（Name）'],

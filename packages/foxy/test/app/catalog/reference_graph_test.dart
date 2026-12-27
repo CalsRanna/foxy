@@ -498,6 +498,21 @@ void main() {
         }
       });
 
+      test('dungeon requirements resolve by type even with identical IDs', () {
+        List<String> requirement(int type) => targets(
+          'dungeon_access_requirements',
+          'requirement_id',
+          {'requirement_type': type, 'requirement_id': 42},
+        );
+        expect(requirement(0), ['foxy.dbc_achievement.ID']);
+        expect(requirement(1), ['quest_template.ID']);
+        expect(requirement(2), ['item_template.entry']);
+        expect(requirement(3), isEmpty);
+        expect(targets('dungeon_access_template', 'map_id', {'map_id': 33}), [
+          'instance_template.map',
+        ]);
+      });
+
       test('initial actions distinguish spells, items and raw values', () {
         List<String> action(int type) => targets(
           'playercreateinfo_action',

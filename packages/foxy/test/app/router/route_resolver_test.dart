@@ -29,6 +29,24 @@ import 'package:get_it/get_it.dart';
 void main() {
   const resolver = RouteResolver();
 
+  test('dungeon requirements route to the owning access template', () {
+    final result = resolver.resolveDetail('dungeon_access_requirements', {
+      'dungeon_access_id': 18,
+      'requirement_type': 2,
+      'requirement_id': 30635,
+    });
+    expect(
+      result?.route,
+      DungeonAccessTemplateDetailRoute(dungeonAccessTemplateKey: 18),
+    );
+    expect(
+      resolver.resolveDetail('dungeon_access_requirements', {
+        'requirement_id': 30635,
+      }),
+      isNull,
+    );
+  });
+
   group('RouteResolver feature catalog coverage', () {
     test(
       'resolves menu and detail support for every catalog primary table',

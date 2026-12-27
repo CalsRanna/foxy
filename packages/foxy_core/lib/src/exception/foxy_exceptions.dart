@@ -39,6 +39,13 @@ final class DatabaseNotConnectedException extends FoxyException {
   const DatabaseNotConnectedException(super.message);
 }
 
+final class DungeonAccessConflictException extends FoxyException {
+  final int templateId;
+
+  const DungeonAccessConflictException(this.templateId)
+    : super('map and difficulty already have a dungeon access template');
+}
+
 /// Duplicate primary key: a MySQL duplicate entry, or a hand-written
 /// uniqueness check.
 final class DuplicateKeyException extends FoxyException {
@@ -79,6 +86,8 @@ abstract final class FoxyExceptions {
     ActivityDatabaseException() => '无法确认该动态属于当前世界数据库，操作已停止',
     RecordNotFoundException() => '记录不存在，可能已被其他操作修改或删除',
     DuplicateKeyException() => '相同主键的记录已存在',
+    DungeonAccessConflictException(:final templateId) =>
+      '该地图在此难度下已有准入模板 #$templateId',
     FormationMemberConflictException(:final leaderGuid) =>
       '该生物实例已在队长 #$leaderGuid 的编队中，请先移出原编队',
     InvalidPrimaryKeyException() => '主键无效，请检查后重试',

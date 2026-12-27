@@ -12,6 +12,7 @@ import 'package:foxy/feature/game_data/spell/semantics/spell_field_semantics.dar
 import 'package:foxy/feature/game_data/spell/semantics/spell_group_field_semantics.dart';
 import 'package:foxy/feature/game_data/spell/semantics/spell_item_enchantment_field_semantics.dart';
 import 'package:foxy/feature/game_data/world/semantics/achievement_field_semantics.dart';
+import 'package:foxy/feature/game_data/world/semantics/dungeon_access_field_semantics.dart';
 import 'package:foxy/feature/game_data/world/semantics/game_object_field_semantics.dart';
 import 'package:foxy/feature/game_data/world/semantics/player_create_info_action_field_semantics.dart';
 import 'package:foxy_agent/foxy_agent.dart';

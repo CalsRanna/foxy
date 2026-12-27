@@ -27,6 +27,7 @@ abstract final class TableDisplayNames {
     'dbc_emotes_text_data': '表情文本数据',
     'dbc_skill_line_ability': '技能线关联法术',
     'dbc_skill_race_class_info': '技能线种族与职业限制',
+    'dungeon_access_requirements': '副本准入条件',
     'game_event_creature': '事件生物',
     'game_event_creature_quest': '事件生物任务',
     'game_event_gameobject': '事件物体',

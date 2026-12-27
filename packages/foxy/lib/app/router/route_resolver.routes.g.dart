@@ -617,6 +617,10 @@ abstract final class RouteRegistry {
       table: 'disenchant_loot_template',
       keyColumns: ['Entry', 'Item'],
     ),
+    'DungeonAccessTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'dungeon_access_template',
+      keyColumns: ['id'],
+    ),
     'EmoteTextDetailRoute': GeneratedRouteTarget(
       table: 'foxy.dbc_emotes_text',
       keyColumns: ['ID'],
@@ -806,6 +810,12 @@ abstract final class RouteRegistry {
       menu: RouterMenu.creatureTemplate,
       keyColumn: 'entry',
       buildRoute: (id) => CreatureTemplateDetailRoute(creatureTemplateKey: id),
+    ),
+    'dungeon_access_template': GeneratedSingleKeyRouteSpec(
+      menu: RouterMenu.dungeonAccessTemplate,
+      keyColumn: 'id',
+      buildRoute: (id) =>
+          DungeonAccessTemplateDetailRoute(dungeonAccessTemplateKey: id),
     ),
     'foxy.dbc_achievement': GeneratedSingleKeyRouteSpec(
       menu: RouterMenu.achievement,
@@ -1051,6 +1061,10 @@ abstract final class RouteRegistry {
         'creature_template_spell': GeneratedSingleParentFallbackSpec(
           parentTable: 'creature_template',
           parentColumn: 'CreatureID',
+        ),
+        'dungeon_access_requirements': GeneratedSingleParentFallbackSpec(
+          parentTable: 'dungeon_access_template',
+          parentColumn: 'dungeon_access_id',
         ),
         'foxy.dbc_achievement_criteria': GeneratedSingleParentFallbackSpec(
           parentTable: 'foxy.dbc_achievement',

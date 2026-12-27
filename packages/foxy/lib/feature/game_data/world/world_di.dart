@@ -7,6 +7,8 @@ import 'package:foxy/feature/game_data/world/repository/area_table_repository.da
 import 'package:foxy/feature/game_data/world/repository/dbc_faction_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/dbc_faction_template_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/destructible_model_data_repository.dart';
+import 'package:foxy/feature/game_data/world/repository/dungeon_access_requirement_repository.dart';
+import 'package:foxy/feature/game_data/world/repository/dungeon_access_template_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_event_creature_quest_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_event_creature_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_event_game_object_quest_repository.dart';
@@ -48,6 +50,9 @@ import 'package:foxy/feature/game_data/world/view_model/dbc_faction_detail_view_
 import 'package:foxy/feature/game_data/world/view_model/dbc_faction_list_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/dbc_faction_template_detail_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/dbc_faction_template_list_view_model.dart';
+import 'package:foxy/feature/game_data/world/view_model/dungeon_access_requirement_linked_list_view_model.dart';
+import 'package:foxy/feature/game_data/world/view_model/dungeon_access_template_detail_view_model.dart';
+import 'package:foxy/feature/game_data/world/view_model/dungeon_access_template_list_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_event_creature_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_event_creature_quest_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/game_event_detail_view_model.dart';
@@ -97,6 +102,9 @@ abstract final class WorldDi {
     getIt.registerFactory(() => GameObjectQuestItemLinkedListViewModel());
     getIt.registerFactory(() => InstanceTemplateListViewModel());
     getIt.registerFactory(() => InstanceTemplateDetailViewModel());
+    getIt.registerFactory(() => DungeonAccessTemplateListViewModel());
+    getIt.registerFactory(() => DungeonAccessTemplateDetailViewModel());
+    getIt.registerFactory(() => DungeonAccessRequirementLinkedListViewModel());
     getIt.registerFactory(() => GameTeleListViewModel());
     getIt.registerFactory(() => GameTeleDetailViewModel());
     getIt.registerFactory(() => PlayerCreateInfoListViewModel());
@@ -163,6 +171,8 @@ abstract final class WorldDi {
     getIt.registerLazySingleton(() => PlayerCreateInfoSpellCustomRepository());
     getIt.registerLazySingleton(() => PlayerCreateInfoSkillRepository());
     getIt.registerLazySingleton(() => InstanceTemplateRepository());
+    getIt.registerLazySingleton(() => DungeonAccessTemplateRepository());
+    getIt.registerLazySingleton(() => DungeonAccessRequirementRepository());
     getIt.registerLazySingleton(() => GameTeleRepository());
     getIt.registerLazySingleton(() => PoolTemplateRepository());
     getIt.registerLazySingleton(() => PoolCreatureRepository());
