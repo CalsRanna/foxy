@@ -25,17 +25,6 @@ class FoxyStateViewModel {
   final updateChannel = signal(ReleaseChannel.installed);
   final dbcReminderEnabled = signal(true);
 
-  void dispose() {
-    initialized.value = false;
-    loading.value = false;
-    errorMessage.value = null;
-    hasLocaleTables.value = false;
-    localeEnabled.value = false;
-    if (GetIt.instance.isRegistered<LocaleQuerySettings>()) {
-      GetIt.instance.get<LocaleQuerySettings>().reset();
-    }
-  }
-
   Future<void> initSignals() async {
     if (initialized.value) return;
     initialized.value = true;
@@ -65,6 +54,17 @@ class FoxyStateViewModel {
   }
 
   Future<void> refresh() => initSignals();
+
+  void resetSession() {
+    initialized.value = false;
+    loading.value = false;
+    errorMessage.value = null;
+    hasLocaleTables.value = false;
+    localeEnabled.value = false;
+    if (GetIt.instance.isRegistered<LocaleQuerySettings>()) {
+      GetIt.instance.get<LocaleQuerySettings>().reset();
+    }
+  }
 
   void setAutoUpdateCheckEnabled(bool enabled) {
     autoUpdateCheckEnabled.value = enabled;

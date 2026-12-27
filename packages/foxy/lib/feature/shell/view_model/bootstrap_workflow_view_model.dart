@@ -1,4 +1,5 @@
 import 'package:foxy/feature/shell/use_case/bootstrap_application_use_case.dart';
+import 'package:foxy/feature/shell/view_model/database_session_view_model.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy_core/foxy_core.dart';
@@ -9,6 +10,7 @@ import 'package:signals/signals.dart';
 class BootstrapWorkflowViewModel with FieldControllerMixin {
   final BootstrapApplicationUseCase _useCase;
   final ConfigUtil _configUtil;
+  final _session = GetIt.instance.get<DatabaseSessionViewModel>();
 
   final status = signal(WorkflowStatus.idle);
   final progress = signal<double?>(null);
@@ -123,6 +125,7 @@ class BootstrapWorkflowViewModel with FieldControllerMixin {
         ),
       );
       if (token != _attemptToken) return;
+      _session.applyBootstrap(nextResult);
       result.value = nextResult;
       progressLabel.value = '';
       status.value = WorkflowStatus.succeeded;

@@ -173,6 +173,8 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 
 - Repository 更新时按原主键定位，允许修改主键并校验取值和唯一性。删除时不因存在关联记录而拒绝操作，保留影响行数检查。用[数据库编辑契约测试](packages/foxy/test/contract/database_editing/)验证写入行为。
 - `Database.instance` 单例（`packages/foxy_core/lib/src/database/database.dart`）：`connect(MysqlConfig)` → `Laconic(MysqlDriver)`。配置来自运行目录的 `config.yaml`，经 `ConfigUtil` 读取（原子重写，损坏文件自愈到 `.bak`）。
+- **连接生命周期**由 [DatabaseSessionViewModel](packages/foxy/lib/feature/shell/view_model/database_session_view_model.dart) 协调。启动工作流确认结果仍有效后，应用多语言设置和功能列表。断开时取消检查、关闭数据库、清理检查和搜索缓存、重置连接状态，保留界面偏好。确认、错误提示和导航由页面处理。
+- **后台任务判断**复用 [DataSyncStateViewModel](packages/foxy/lib/feature/data_sync/view_model/data_sync_state_view_model.dart)。导入导出按钮、一键导出快捷键和退出快捷键检查 DBC 与 MPQ 任务，断开连接还检查图标提取。组合判断前先读取所有相关信号，确保任务结束后按钮及时恢复。
 - **两个命名空间**：AzerothCore `world` 表（无前缀，如 `creature_template`）与应用自有 **`foxy` 元库**（`foxy.features` / `foxy.migrations` / `foxy.activity_log` / `foxy.dbc_*` 镜像表）。
 - 功能模块的默认标题、说明、图标和业务分组统一在 `RouterMenu.module` 声明。主表显示名、列表和详情标题从这里派生。`foxy.features` 按 `router_menu` 保存固定、收藏和排序偏好，兼容既有自定义名称和说明。新增模块或修改默认文案无需新增迁移。
 - **迁移**：`packages/foxy_core/lib/src/database/migration/migration_YYYYMMDDNNNN.dart`（日期 + 4 位序号），按时间顺序追加到 `packages/foxy_core/lib/src/database/migration_runner.dart` 的列表。Runner 还会强制建 `foxy` 库为 utf8mb4，并幂等地把非 utf8mb4 表转为 utf8mb4。

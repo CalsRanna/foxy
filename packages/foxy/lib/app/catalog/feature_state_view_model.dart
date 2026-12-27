@@ -24,13 +24,6 @@ class FeatureStateViewModel {
   FeatureStateViewModel({FeatureRepository? repository})
     : _repository = repository ?? GetIt.instance.get<FeatureRepository>();
 
-  void dispose() {
-    allFeatures.value = const [];
-    initialized.value = false;
-    loading.value = false;
-    errorMessage.value = null;
-  }
-
   Future<void> initSignals() async {
     if (initialized.value) return;
     await refresh();
@@ -54,6 +47,13 @@ class FeatureStateViewModel {
   void replaceFeatures(List<FeatureEntity> features) {
     allFeatures.value = List.unmodifiable(features);
     initialized.value = true;
+    errorMessage.value = null;
+  }
+
+  void resetSession() {
+    allFeatures.value = const [];
+    initialized.value = false;
+    loading.value = false;
     errorMessage.value = null;
   }
 

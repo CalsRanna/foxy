@@ -13,11 +13,7 @@ import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy/feature/agent/page/ask_agent_action_button.dart';
 import 'package:foxy/feature/data_sync/page/combined_export_dialog.dart';
 import 'package:foxy/feature/data_sync/use_case/check_dbc_reminder_use_case.dart';
-import 'package:foxy/feature/data_sync/view_model/combined_export_workflow_view_model.dart';
-import 'package:foxy/feature/data_sync/view_model/dbc_export_workflow_view_model.dart';
-import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model.dart';
-import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
-import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
+import 'package:foxy/feature/data_sync/view_model/data_sync_state_view_model.dart';
 import 'package:foxy/feature/integrity/page/where_used_action_button.dart';
 import 'package:foxy/feature/shell/page/component/foxy_logo.dart';
 import 'package:foxy/feature/shell/page/scaffold/dbc_reminder_dialog.dart';
@@ -50,24 +46,7 @@ class _AskAgentIntent extends Intent {}
 
 class _CombinedExportIntent extends Intent {}
 
-class _ExitAppAction extends CallbackAction<_ExitAppIntent> {
-  _ExitAppAction() : super(onInvoke: handleInvoke);
-
-  static Object? handleInvoke(_ExitAppIntent intent) {
-    exit(0);
-  }
-}
-
 class _ExitAppIntent extends Intent {}
-
-class _NavigateSettingAction extends CallbackAction<_NavigateSettingIntent> {
-  _NavigateSettingAction() : super(onInvoke: handleInvoke);
-
-  static Object? handleInvoke(_NavigateSettingIntent intent) {
-    GetIt.instance.get<RouterFacade>().navigateToMenu(RouterMenu.setting);
-    return null;
-  }
-}
 
 class _NavigateSettingIntent extends Intent {}
 
@@ -185,6 +164,7 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     'quest': RouterMenu.questTemplate,
     'spell': RouterMenu.spell,
   };
+  late final dataSync = GetIt.instance.get<DataSyncStateViewModel>();
   final featureState = GetIt.instance.get<FeatureStateViewModel>();
   final setupViewModel = GetIt.instance.get<SetupStatusViewModel>();
   final routerFacade = GetIt.instance.get<RouterFacade>();
@@ -213,6 +193,23 @@ class _ScaffoldPageState extends State<ScaffoldPage>
   var _sidebarAnimating = false;
 
   Future<bool> Function()? _previousConfirmLeave;
+
+  Map<ShortcutActivator, Intent> get _shortcuts {
+    final isMac = Platform.isMacOS;
+    return {
+      FoxyShortcut.openSettings.activator(isMac: isMac):
+          _NavigateSettingIntent(),
+      FoxyShortcut.exitApp.activator(isMac: isMac): _ExitAppIntent(),
+      FoxyShortcut.combinedExport.activator(isMac: isMac):
+          _CombinedExportIntent(),
+      FoxyShortcut.quickJump.activator(isMac: isMac): _QuickJumpIntent(),
+      FoxyShortcut.saveForm.activator(isMac: isMac): _SaveIntent(),
+      FoxyShortcut.whereUsed.activator(isMac: isMac): _WhereUsedIntent(),
+      FoxyShortcut.askAgent.activator(isMac: isMac): _AskAgentIntent(),
+      FoxyShortcut.toggleSidebar.activator(isMac: isMac):
+          _ToggleSidebarIntent(),
+    };
+  }
 
   bool get _sidebarExpanded =>
       _stateViewModel?.sidebarExpanded.value ?? _localSidebarExpanded;
@@ -247,7 +244,6 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     if (Platform.isAndroid || Platform.isIOS) return scaffold;
     return Actions(
       actions: {
-        ..._ShortcutManager.instance.actions,
         _CombinedExportIntent: CallbackAction<_CombinedExportIntent>(
           onInvoke: (_) {
             _showCombinedExportDialog();
@@ -300,7 +296,7 @@ class _ScaffoldPageState extends State<ScaffoldPage>
         ),
       },
       child: Shortcuts(
-        shortcuts: _ShortcutManager.instance.shortcuts,
+        shortcuts: _shortcuts,
         child: Focus(autofocus: true, child: scaffold),
       ),
     );
@@ -910,16 +906,7 @@ class _ScaffoldPageState extends State<ScaffoldPage>
 
   Future<void> _requestExitApp() async {
     if (ModalRoute.of(context)?.isCurrent != true) return;
-    final anyWorkflowRunning =
-        GetIt.instance.isRegistered<CombinedExportWorkflowViewModel>() &&
-            GetIt.instance.get<CombinedExportWorkflowViewModel>().isRunning ||
-        GetIt.instance.isRegistered<DbcImportWorkflowViewModel>() &&
-            GetIt.instance.get<DbcImportWorkflowViewModel>().isRunning ||
-        GetIt.instance.isRegistered<DbcExportWorkflowViewModel>() &&
-            GetIt.instance.get<DbcExportWorkflowViewModel>().isRunning ||
-        GetIt.instance.isRegistered<MpqExportWorkflowViewModel>() &&
-            GetIt.instance.get<MpqExportWorkflowViewModel>().isRunning;
-    if (anyWorkflowRunning) {
+    if (dataSync.isTransferRunning) {
       DialogUtil.instance.error('有正在进行的同步任务，请等待完成或取消后再退出。');
       return;
     }
@@ -1001,17 +988,11 @@ class _ScaffoldPageState extends State<ScaffoldPage>
 
   void _showCombinedExportDialog() {
     if (ModalRoute.of(context)?.isCurrent != true) return;
-    final combinedVm = GetIt.instance.get<CombinedExportWorkflowViewModel>();
-    if (combinedVm.isRunning ||
-        GetIt.instance.get<DbcImportWorkflowViewModel>().isRunning ||
-        GetIt.instance.get<DbcExportWorkflowViewModel>().isRunning ||
-        GetIt.instance.get<MpqExportWorkflowViewModel>().isRunning) {
-      return;
-    }
+    if (dataSync.isTransferRunning) return;
     DialogUtil.show(
       context: context,
       barrierDismissible: false,
-      builder: (context) => CombinedExportDialog(vm: combinedVm),
+      builder: (context) => CombinedExportDialog(vm: dataSync.combinedExport),
     );
   }
 
@@ -1058,8 +1039,8 @@ class _ScaffoldPageState extends State<ScaffoldPage>
       barrierDismissible: false,
       builder: (ctx) => SetupWizardDialog(
         setupVm: setupViewModel,
-        importVm: GetIt.instance.get<DbcImportWorkflowViewModel>(),
-        iconVm: GetIt.instance.get<IconExtractWorkflowViewModel>(),
+        importVm: dataSync.dbcImport,
+        iconVm: dataSync.iconExtract,
       ),
     );
   }
@@ -1088,36 +1069,6 @@ class _ScaffoldPageState extends State<ScaffoldPage>
           .update({FoxyStateViewModel.sidebarExpandedConfigKey: next})
           .catchError((Object _) {});
     }
-  }
-}
-
-class _ShortcutManager {
-  static final _ShortcutManager instance = _ShortcutManager._internal();
-  factory _ShortcutManager() => instance;
-  _ShortcutManager._internal();
-
-  Map<Type, Action<Intent>> get actions {
-    return {
-      _NavigateSettingIntent: _NavigateSettingAction(),
-      _ExitAppIntent: _ExitAppAction(),
-    };
-  }
-
-  Map<ShortcutActivator, Intent> get shortcuts {
-    final isMac = Platform.isMacOS;
-    return {
-      FoxyShortcut.openSettings.activator(isMac: isMac):
-          _NavigateSettingIntent(),
-      FoxyShortcut.exitApp.activator(isMac: isMac): _ExitAppIntent(),
-      FoxyShortcut.combinedExport.activator(isMac: isMac):
-          _CombinedExportIntent(),
-      FoxyShortcut.quickJump.activator(isMac: isMac): _QuickJumpIntent(),
-      FoxyShortcut.saveForm.activator(isMac: isMac): _SaveIntent(),
-      FoxyShortcut.whereUsed.activator(isMac: isMac): _WhereUsedIntent(),
-      FoxyShortcut.askAgent.activator(isMac: isMac): _AskAgentIntent(),
-      FoxyShortcut.toggleSidebar.activator(isMac: isMac):
-          _ToggleSidebarIntent(),
-    };
   }
 }
 

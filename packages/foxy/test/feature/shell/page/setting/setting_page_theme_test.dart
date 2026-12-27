@@ -14,6 +14,7 @@ import 'package:foxy/feature/data_sync/use_case/extract_game_icons_use_case.dart
 import 'package:foxy/feature/data_sync/use_case/import_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/mpq_export_use_case.dart';
 import 'package:foxy/feature/data_sync/view_model/combined_export_workflow_view_model.dart';
+import 'package:foxy/feature/data_sync/view_model/data_sync_state_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_export_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
@@ -22,6 +23,7 @@ import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy/feature/shell/page/setting/font_family_picker_dialog.dart';
 import 'package:foxy/feature/shell/page/setting/setting_page.dart';
 import 'package:foxy/feature/shell/page/setting/setting_theme_controls.dart';
+import 'package:foxy/feature/shell/view_model/database_session_view_model.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/platform/system_font.dart';
@@ -93,6 +95,8 @@ void main() {
     GetIt.instance.registerSingleton(mpqVm);
     GetIt.instance.registerSingleton(combinedVm);
     GetIt.instance.registerSingleton(iconVm);
+    GetIt.instance.registerSingleton(DataSyncStateViewModel());
+    GetIt.instance.registerSingleton(DatabaseSessionViewModel());
     GetIt.instance.registerSingleton(SetupStatusViewModel(configUtil: config));
     GetIt.instance.registerSingleton(UpdateViewModel());
   });

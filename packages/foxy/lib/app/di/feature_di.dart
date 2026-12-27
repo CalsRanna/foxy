@@ -23,6 +23,7 @@ import 'package:foxy/feature/data_sync/use_case/extract_game_icons_use_case.dart
 import 'package:foxy/feature/data_sync/use_case/import_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/mpq_export_use_case.dart';
 import 'package:foxy/feature/data_sync/view_model/combined_export_workflow_view_model.dart';
+import 'package:foxy/feature/data_sync/view_model/data_sync_state_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_export_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
@@ -37,6 +38,7 @@ import 'package:foxy/feature/shell/use_case/bootstrap_application_use_case.dart'
 import 'package:foxy/feature/shell/use_case/global_entity_search_use_case.dart';
 import 'package:foxy/feature/shell/view_model/bootstrap_workflow_view_model.dart';
 import 'package:foxy/feature/shell/view_model/dashboard_read_view_model.dart';
+import 'package:foxy/feature/shell/view_model/database_session_view_model.dart';
 import 'package:foxy/feature/shell/view_model/more_read_view_model.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
@@ -143,6 +145,8 @@ abstract final class FeatureDi {
     getIt.registerSingleton(MpqExportWorkflowViewModel());
     getIt.registerSingleton(CombinedExportWorkflowViewModel());
     getIt.registerSingleton(IconExtractWorkflowViewModel());
+    getIt.registerSingleton(DataSyncStateViewModel());
+    getIt.registerSingleton(DatabaseSessionViewModel());
     getIt.registerSingleton(SetupStatusViewModel());
     getIt.registerSingleton(
       UpdateViewModel(

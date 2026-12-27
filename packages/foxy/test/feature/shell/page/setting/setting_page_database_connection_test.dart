@@ -20,6 +20,7 @@ import 'package:foxy/feature/data_sync/use_case/extract_game_icons_use_case.dart
 import 'package:foxy/feature/data_sync/use_case/import_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/mpq_export_use_case.dart';
 import 'package:foxy/feature/data_sync/view_model/combined_export_workflow_view_model.dart';
+import 'package:foxy/feature/data_sync/view_model/data_sync_state_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_export_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
@@ -28,9 +29,12 @@ import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy/feature/integrity/use_case/integrity_check_use_case.dart';
 import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
 import 'package:foxy/feature/shell/page/setting/setting_page.dart';
+import 'package:foxy/feature/shell/use_case/global_entity_search_use_case.dart';
+import 'package:foxy/feature/shell/view_model/database_session_view_model.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
+import 'package:foxy_agent/foxy_agent.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
@@ -110,6 +114,8 @@ void main() {
     GetIt.instance.registerSingleton(mpqVm);
     GetIt.instance.registerSingleton(combinedVm);
     GetIt.instance.registerSingleton(iconVm);
+    GetIt.instance.registerSingleton(DataSyncStateViewModel());
+    GetIt.instance.registerSingleton(DatabaseSessionViewModel());
     GetIt.instance.registerSingleton(SetupStatusViewModel(configUtil: config));
     GetIt.instance.registerSingleton(UpdateViewModel());
   });
@@ -178,9 +184,7 @@ void main() {
     );
   });
 
-  testWidgets('Disconnect button is disabled while a data workflow runs', (
-    tester,
-  ) async {
+  Future<void> connectAndPump(WidgetTester tester) async {
     await Database.instance.connect(
       MysqlConfig(
         host: '127.0.0.1',
@@ -190,33 +194,101 @@ void main() {
         password: 'secret',
       ),
     );
-
     await pumpSettings(tester);
+  }
 
-    final disconnectButton = find.widgetWithText(ShadButton, '退出连接');
-    expect(tester.widget<ShadButton>(disconnectButton).enabled, isTrue);
+  Future<void> confirmDisconnect(WidgetTester tester) async {
+    await tester.tap(
+      find.descendant(
+        of: find.byType(ShadDialog),
+        matching: find.widgetWithText(ShadButton, '退出连接'),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
 
-    importVm.status.value = WorkflowStatus.running;
-    await tester.pump();
-    expect(tester.widget<ShadButton>(disconnectButton).enabled, isFalse);
+  testWidgets('Disconnect tracks all workflows until the last one finishes', (
+    tester,
+  ) async {
+    await connectAndPump(tester);
+    final button = find.widgetWithText(ShadButton, '退出连接');
+    bool enabled() => tester.widget<ShadButton>(button).enabled;
+    expect(enabled(), isTrue);
 
-    importVm.status.value = WorkflowStatus.succeeded;
-    await tester.pump();
-    expect(tester.widget<ShadButton>(disconnectButton).enabled, isTrue);
+    for (final status in [
+      importVm.status,
+      exportVm.status,
+      mpqVm.status,
+      combinedVm.status,
+    ]) {
+      status.value = WorkflowStatus.preparing;
+      await tester.pump();
+      expect(enabled(), isFalse);
+
+      iconVm.status.value = WorkflowStatus.running;
+      status.value = WorkflowStatus.succeeded;
+      await tester.pump();
+      expect(enabled(), isFalse);
+
+      iconVm.status.value = WorkflowStatus.succeeded;
+      await tester.pump();
+      expect(enabled(), isTrue);
+    }
+  });
+
+  testWidgets('Disconnect rechecks busy workflows after confirmation', (
+    tester,
+  ) async {
+    await connectAndPump(tester);
+    for (final status in [combinedVm.status, iconVm.status]) {
+      await tester.tap(find.widgetWithText(ShadButton, '退出连接'));
+      await tester.pumpAndSettle();
+      status.value = WorkflowStatus.running;
+      await confirmDisconnect(tester);
+      expect(Database.instance.config, isNotNull);
+      expect(stateVm.initialized.value, isTrue);
+      expect(routerFacade.activeMenu, RouterMenu.setting);
+      status.value = WorkflowStatus.succeeded;
+      await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('Disconnect leaves unused scan and search services lazy', (
+    tester,
+  ) async {
+    GetIt.instance.registerLazySingleton<IntegrityCheckViewModel>(
+      () => fail('Disconnect created an unused integrity scan'),
+    );
+    GetIt.instance.registerLazySingleton<GlobalEntitySearchUseCase>(
+      () => fail('Disconnect created an unused search service'),
+    );
+    await connectAndPump(tester);
+    await tester.tap(find.widgetWithText(ShadButton, '退出连接'));
+    await tester.pumpAndSettle();
+    await confirmDisconnect(tester);
+
+    expect(Database.instance.config, isNull);
+    expect(find.text('连接页面'), findsOneWidget);
   });
 
   testWidgets(
     'Confirming disconnect closes DB, resets state, and opens bootstrap',
     (tester) async {
-      await Database.instance.connect(
-        MysqlConfig(
-          host: '127.0.0.1',
-          port: 3306,
-          database: 'acore_world',
-          username: 'root',
-          password: 'secret',
+      await connectAndPump(tester);
+      var catalogLoads = 0;
+      GetIt.instance.registerLazySingleton(
+        () => GlobalEntitySearchUseCase.custom(
+          loadCatalog: () async {
+            catalogLoads++;
+            return const TableCatalog([]);
+          },
+          query: (_, [params = const []]) async => const [],
         ),
       );
+      final search = GetIt.instance.get<GlobalEntitySearchUseCase>();
+      await search.searchPage('123');
+      expect(catalogLoads, 1);
+
       final useCase = IntegrityCheckUseCase(
         graph: ReferenceGraph.fromSemantics(
           const {},
@@ -235,8 +307,6 @@ void main() {
       integrity.searchController.init('loot');
       integrity.search();
 
-      await pumpSettings(tester);
-
       // Cancelling keeps the active connection and stays on settings.
       await tester.tap(find.widgetWithText(ShadButton, '退出连接'));
       await tester.pumpAndSettle();
@@ -248,19 +318,20 @@ void main() {
       expect(GetIt.instance.get<IntegrityCheckViewModel>(), same(integrity));
       expect(integrity.report.value, isNotNull);
       expect(integrity.query.value, 'loot');
+      await search.searchPage('124');
+      expect(catalogLoads, 1);
 
       // Confirming disconnects, resets global session state, and routes to bootstrap.
       await tester.tap(find.widgetWithText(ShadButton, '退出连接'));
       await tester.pumpAndSettle();
-      final confirmButtons = find.descendant(
-        of: find.byType(ShadDialog),
-        matching: find.widgetWithText(ShadButton, '退出连接'),
-      );
-      await tester.tap(confirmButtons);
-      await tester.pumpAndSettle();
+      await confirmDisconnect(tester);
 
       expect(Database.instance.config, isNull);
       expect(stateVm.initialized.value, isFalse);
+      expect(stateVm.hasLocaleTables.value, isFalse);
+      expect(stateVm.localeEnabled.value, isFalse);
+      await search.searchPage('125');
+      expect(catalogLoads, 2);
       expect(featureVm.allFeatures.value, isEmpty);
       final nextIntegrity = GetIt.instance.get<IntegrityCheckViewModel>();
       expect(nextIntegrity.report.value, isNull);

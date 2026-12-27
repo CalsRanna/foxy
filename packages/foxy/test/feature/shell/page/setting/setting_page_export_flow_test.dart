@@ -17,6 +17,7 @@ import 'package:foxy/feature/data_sync/use_case/extract_game_icons_use_case.dart
 import 'package:foxy/feature/data_sync/use_case/import_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/mpq_export_use_case.dart';
 import 'package:foxy/feature/data_sync/view_model/combined_export_workflow_view_model.dart';
+import 'package:foxy/feature/data_sync/view_model/data_sync_state_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_export_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
@@ -26,6 +27,7 @@ import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy/feature/data_sync/worker/mpq_export_worker.dart';
 import 'package:foxy/feature/shell/page/setting/setting_page.dart';
 import 'package:foxy/feature/shell/page/setting/setting_section_card.dart';
+import 'package:foxy/feature/shell/view_model/database_session_view_model.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/platform/update_service.dart';
@@ -135,6 +137,8 @@ void main() {
     GetIt.instance.registerSingleton(mpqVm);
     GetIt.instance.registerSingleton(combinedVm);
     GetIt.instance.registerSingleton(iconVm);
+    GetIt.instance.registerSingleton(DataSyncStateViewModel());
+    GetIt.instance.registerSingleton(DatabaseSessionViewModel());
     GetIt.instance.registerSingleton(
       SetupStatusViewModel(
         configUtil: cfg,
@@ -653,6 +657,9 @@ releases:
       }
     }
 
+    final iconVm = GetIt.instance.get<IconExtractWorkflowViewModel>();
+    iconVm.status.value = WorkflowStatus.running;
+    await tester.pump();
     expectActionsEnabled(true);
     util.running.value = true;
     mpqVm.status.value = WorkflowStatus.running;

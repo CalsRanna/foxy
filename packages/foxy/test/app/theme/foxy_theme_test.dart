@@ -559,7 +559,7 @@ void main() {
   });
 
   group('FoxyStateViewModel preferences', () {
-    test('loads theme, preset, font, and sidebar preferences and preserves them on dispose', () async {
+    test('loads theme, preset, font, and sidebar preferences and preserves them on session reset', () async {
       final vm = FoxyStateViewModel();
       final config = _MemoryConfigUtil({
         'theme_mode': 'dark',
@@ -574,7 +574,7 @@ void main() {
       expect(vm.fontFamily.value, 'PingFang SC');
       expect(vm.sidebarExpanded.value, isTrue);
 
-      vm.dispose();
+      vm.resetSession();
       expect(vm.themeMode.value, FoxyThemeMode.dark);
       expect(vm.themePreset.value, FoxyThemePreset.emerald);
       expect(vm.fontFamily.value, 'PingFang SC');

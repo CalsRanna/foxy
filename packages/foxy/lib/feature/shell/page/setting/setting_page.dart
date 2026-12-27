@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:foxy/app/catalog/feature_state_view_model.dart';
 import 'package:foxy/app/catalog/setting_entry.dart';
 import 'package:foxy/app/catalog/setting_section.dart';
 import 'package:foxy/app/router/router.gr.dart';
@@ -12,18 +11,13 @@ import 'package:foxy/feature/data_sync/page/dbc_export_dialog.dart';
 import 'package:foxy/feature/data_sync/page/dbc_import_dialog.dart';
 import 'package:foxy/feature/data_sync/page/icon_extract_dialog.dart';
 import 'package:foxy/feature/data_sync/page/mpq_export_dialog.dart';
-import 'package:foxy/feature/data_sync/view_model/combined_export_workflow_view_model.dart';
-import 'package:foxy/feature/data_sync/view_model/dbc_export_workflow_view_model.dart';
-import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model.dart';
-import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
-import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
-import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
+import 'package:foxy/feature/data_sync/view_model/data_sync_state_view_model.dart';
 import 'package:foxy/feature/shell/page/component/directory_setting_row.dart';
 import 'package:foxy/feature/shell/page/component/update_dialog.dart';
 import 'package:foxy/feature/shell/page/setting/font_family_picker_dialog.dart';
 import 'package:foxy/feature/shell/page/setting/setting_section_card.dart';
 import 'package:foxy/feature/shell/page/setting/setting_theme_controls.dart';
-import 'package:foxy/feature/shell/use_case/global_entity_search_use_case.dart';
+import 'package:foxy/feature/shell/view_model/database_session_view_model.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
 import 'package:foxy/shared/platform/system_font.dart';
@@ -76,12 +70,8 @@ class _SettingPageState extends State<SettingPage> {
   List<SystemFont> _systemFonts = const [];
   final agentProviderState = GetIt.instance.get<AgentProviderStateViewModel>();
   final setupViewModel = GetIt.instance.get<SetupStatusViewModel>();
-  final importViewModel = GetIt.instance.get<DbcImportWorkflowViewModel>();
-  final exportViewModel = GetIt.instance.get<DbcExportWorkflowViewModel>();
-  final mpqViewModel = GetIt.instance.get<MpqExportWorkflowViewModel>();
-  final combinedViewModel = GetIt.instance
-      .get<CombinedExportWorkflowViewModel>();
-  final iconViewModel = GetIt.instance.get<IconExtractWorkflowViewModel>();
+  final dataSync = GetIt.instance.get<DataSyncStateViewModel>();
+  final databaseSession = GetIt.instance.get<DatabaseSessionViewModel>();
   final updateViewModel = GetIt.instance.get<UpdateViewModel>();
 
   @override
@@ -242,16 +232,7 @@ class _SettingPageState extends State<SettingPage> {
   Widget _buildDatabaseSection() {
     return SignalBuilder(
       builder: (_) {
-        // Read every workflow before combining so SignalBuilder keeps tracking
-        // all five workflows while any one is busy.
-        final importBusy = importViewModel.isRunning;
-        final exportBusy = exportViewModel.isRunning;
-        final mpqBusy = mpqViewModel.isRunning;
-        final combinedBusy = combinedViewModel.isRunning;
-        final iconBusy = iconViewModel.isRunning;
-        final busy =
-            importBusy || exportBusy || mpqBusy || combinedBusy || iconBusy;
-        final config = Database.instance.config;
+        final config = databaseSession.config;
         final summary = config == null
             ? '尚未连接数据库'
             : '${config.username}@${config.host}:${config.port} / ${config.database}'
@@ -264,7 +245,7 @@ class _SettingPageState extends State<SettingPage> {
               description: summary,
               trailing: ShadButton.outline(
                 size: ShadButtonSize.sm,
-                enabled: !busy && !_disconnecting,
+                enabled: databaseSession.canDisconnect && !_disconnecting,
                 onPressed: _disconnectDatabase,
                 child: Text(SettingEntry.databaseConnection.actionLabel),
               ),
@@ -278,13 +259,7 @@ class _SettingPageState extends State<SettingPage> {
   Widget _buildDataSection() {
     return SignalBuilder(
       builder: (_) {
-        // Read every workflow before combining the values so SignalBuilder
-        // continues tracking all four workflows while one is busy.
-        final importBusy = importViewModel.isRunning;
-        final exportBusy = exportViewModel.isRunning;
-        final mpqBusy = mpqViewModel.isRunning;
-        final combinedBusy = combinedViewModel.isRunning;
-        final busy = importBusy || exportBusy || mpqBusy || combinedBusy;
+        final busy = dataSync.isTransferRunning;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: FoxyTheme.spacingLg,
@@ -395,7 +370,7 @@ class _SettingPageState extends State<SettingPage> {
             description: '从客户端 MPQ 归档提取图标，用于游戏数据列表。',
             trailing: ShadButton.outline(
               size: ShadButtonSize.sm,
-              enabled: !iconViewModel.isRunning,
+              enabled: !dataSync.iconExtract.isRunning,
               onPressed: _showIconExtractDialog,
               child: Text(SettingEntry.iconExtract.actionLabel),
             ),
@@ -558,30 +533,10 @@ class _SettingPageState extends State<SettingPage> {
       destructive: true,
     );
     if (!confirmed || !mounted) return;
-    if (importViewModel.isRunning ||
-        exportViewModel.isRunning ||
-        mpqViewModel.isRunning ||
-        combinedViewModel.isRunning ||
-        iconViewModel.isRunning) {
-      return;
-    }
 
     setState(() => _disconnecting = true);
     try {
-      final getIt = GetIt.instance;
-      if (getIt.checkLazySingletonInstanceExists<IntegrityCheckViewModel>()) {
-        getIt.get<IntegrityCheckViewModel>().cancelScan();
-      }
-      await Database.instance.close();
-      await getIt.resetLazySingleton<IntegrityCheckViewModel>();
-      if (getIt.isRegistered<GlobalEntitySearchUseCase>() &&
-          getIt.checkLazySingletonInstanceExists<GlobalEntitySearchUseCase>()) {
-        getIt.get<GlobalEntitySearchUseCase>().resetCache();
-      }
-      stateViewModel.dispose();
-      if (GetIt.instance.isRegistered<FeatureStateViewModel>()) {
-        GetIt.instance.get<FeatureStateViewModel>().dispose();
-      }
+      if (!await databaseSession.disconnect()) return;
       if (GetIt.instance.isRegistered<RouterFacade>()) {
         GetIt.instance.get<RouterFacade>().reset();
       }
@@ -827,7 +782,7 @@ class _SettingPageState extends State<SettingPage> {
     DialogUtil.show(
       context: context,
       barrierDismissible: false,
-      builder: (context) => CombinedExportDialog(vm: combinedViewModel),
+      builder: (context) => CombinedExportDialog(vm: dataSync.combinedExport),
     );
   }
 
@@ -835,7 +790,7 @@ class _SettingPageState extends State<SettingPage> {
     DialogUtil.show(
       context: context,
       barrierDismissible: false,
-      builder: (context) => DbcExportDialog(vm: exportViewModel),
+      builder: (context) => DbcExportDialog(vm: dataSync.dbcExport),
     );
   }
 
@@ -859,11 +814,11 @@ class _SettingPageState extends State<SettingPage> {
       description: '将从客户端 MPQ 归档提取图标并缓存到应用数据目录，已存在的图标会被跳过。',
       confirmText: '开始提取',
     );
-    if (!confirmed || !mounted || iconViewModel.isRunning) return;
+    if (!confirmed || !mounted || dataSync.iconExtract.isRunning) return;
     DialogUtil.show(
       context: context,
       barrierDismissible: false,
-      builder: (context) => IconExtractDialog(vm: iconViewModel),
+      builder: (context) => IconExtractDialog(vm: dataSync.iconExtract),
     );
   }
 
@@ -875,11 +830,11 @@ class _SettingPageState extends State<SettingPage> {
       confirmText: '开始导入',
       destructive: true,
     );
-    if (!confirmed || !mounted || importViewModel.isRunning) return;
+    if (!confirmed || !mounted || dataSync.dbcImport.isRunning) return;
     DialogUtil.show(
       context: context,
       barrierDismissible: false,
-      builder: (context) => DbcImportDialog(vm: importViewModel),
+      builder: (context) => DbcImportDialog(vm: dataSync.dbcImport),
     );
   }
 
@@ -887,7 +842,7 @@ class _SettingPageState extends State<SettingPage> {
     DialogUtil.show(
       context: context,
       barrierDismissible: false,
-      builder: (context) => MpqExportDialog(vm: mpqViewModel),
+      builder: (context) => MpqExportDialog(vm: dataSync.mpqExport),
     );
   }
 

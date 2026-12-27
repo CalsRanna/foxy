@@ -10,6 +10,7 @@ import 'package:foxy/app/catalog/feature_repository.dart';
 import 'package:foxy/app/catalog/feature_state_view_model.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/app/router/route_resolver.dart';
+import 'package:foxy/app/router/router.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
@@ -20,11 +21,14 @@ import 'package:foxy/feature/data_sync/page/combined_export_dialog.dart';
 import 'package:foxy/feature/data_sync/use_case/check_dbc_reminder_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/combined_export_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/export_dbc_use_case.dart';
+import 'package:foxy/feature/data_sync/use_case/extract_game_icons_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/import_dbc_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/mpq_export_use_case.dart';
 import 'package:foxy/feature/data_sync/view_model/combined_export_workflow_view_model.dart';
+import 'package:foxy/feature/data_sync/view_model/data_sync_state_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_export_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model.dart';
+import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/view_model/mpq_export_workflow_view_model.dart';
 import 'package:foxy/feature/data_sync/worker/dbc_sync_util.dart';
 import 'package:foxy/feature/game_data/rule/entity/condition_entity.dart';
@@ -55,6 +59,7 @@ void main() {
   late DbcExportWorkflowViewModel exportVm;
   late MpqExportWorkflowViewModel mpqVm;
   late CombinedExportWorkflowViewModel combinedVm;
+  late IconExtractWorkflowViewModel iconVm;
 
   setUp(() async {
     await GetIt.instance.reset();
@@ -82,10 +87,19 @@ void main() {
       useCase: _CombinedExportUseCase(),
       configUtil: config,
     );
+    iconVm = IconExtractWorkflowViewModel(
+      useCase: ExtractGameIconsUseCase(
+        configUtil: config,
+        outputDir: Directory.systemTemp.path,
+      ),
+      configUtil: config,
+    );
     GetIt.instance.registerSingleton(importVm);
     GetIt.instance.registerSingleton(exportVm);
     GetIt.instance.registerSingleton(mpqVm);
     GetIt.instance.registerSingleton(combinedVm);
+    GetIt.instance.registerSingleton(iconVm);
+    GetIt.instance.registerSingleton(DataSyncStateViewModel());
     GetIt.instance.registerSingleton(
       FeatureStateViewModel(repository: FeatureRepository()),
     );
@@ -97,6 +111,7 @@ void main() {
       CheckDbcReminderUseCase(configUtil: config, checkTables: () async => []),
     );
     router = RootStackRouter.build(
+      navigatorKey: FoxyRouter.router.navigatorKey,
       routes: [
         NamedRouteDef(
           name: 'ScaffoldRoute',
@@ -126,6 +141,7 @@ void main() {
     exportVm.dispose();
     mpqVm.dispose();
     combinedVm.dispose();
+    iconVm.dispose();
     await GetIt.instance.reset();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(const MethodChannel('window_manager'), null);
@@ -181,6 +197,40 @@ void main() {
       expect(tableChecks, 0);
     },
   );
+
+  testWidgets('Exit checks active transfers before unsaved changes', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    final routerFacade = GetIt.instance.get<RouterFacade>();
+    addTearDown(routerFacade.registerDirtyCheck(() => true));
+    expect(routerFacade.hasUnsavedChanges, isTrue);
+
+    Future<void> requestExit() async {
+      final modifier = Platform.isMacOS
+          ? LogicalKeyboardKey.metaLeft
+          : LogicalKeyboardKey.controlLeft;
+      await tester.sendKeyDownEvent(modifier);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyQ);
+      await tester.sendKeyUpEvent(modifier);
+      await tester.pumpAndSettle();
+    }
+
+    mpqVm.status.value = WorkflowStatus.cancelling;
+    await requestExit();
+    expect(find.text('有正在进行的同步任务，请等待完成或取消后再退出。'), findsOneWidget);
+    expect(find.text('未保存的更改'), findsNothing);
+    await tester.tap(find.widgetWithText(ShadButton, '确定'));
+    await tester.pumpAndSettle();
+
+    mpqVm.status.value = WorkflowStatus.succeeded;
+    iconVm.status.value = WorkflowStatus.running;
+    await requestExit();
+    expect(find.text('未保存的更改'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ShadButton, '留下'));
+    await tester.pumpAndSettle();
+    expect(find.text('页面一'), findsOneWidget);
+  });
 
   testWidgets(
     'The export shortcut works on any page even when a text field has focus',
@@ -258,6 +308,7 @@ void main() {
         }
         status.value = WorkflowStatus.succeeded;
       }
+      iconVm.status.value = WorkflowStatus.running;
       await pressExport(tester);
       await tester.pumpAndSettle();
       expect(find.byType(CombinedExportDialog), findsOneWidget);
@@ -538,6 +589,7 @@ void main() {
     GetIt.instance.registerSingleton(const RouteResolver());
     router.dispose();
     router = RootStackRouter.build(
+      navigatorKey: FoxyRouter.router.navigatorKey,
       routes: [
         NamedRouteDef(
           name: 'ScaffoldRoute',

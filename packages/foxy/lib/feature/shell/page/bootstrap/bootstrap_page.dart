@@ -2,14 +2,12 @@ import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:foxy/app/catalog/feature_state_view_model.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/feature/shell/page/bootstrap/bootstrap_simulator_form.dart';
 import 'package:foxy/feature/shell/page/bootstrap/bootstrap_window_header.dart';
 import 'package:foxy/feature/shell/view_model/bootstrap_workflow_view_model.dart';
 import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy/shared/platform/shared_preferences_util.dart';
-import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -183,14 +181,6 @@ class _BootstrapPageState extends State<BootstrapPage> {
       if (result == null) {
         throw StateError('database bootstrap flow ended without a result');
       }
-
-      GetIt.instance.get<FoxyStateViewModel>().setLocaleSettings(
-        hasLocaleTables: result.hasLocaleTables,
-        localeEnabled: result.localeEnabled,
-      );
-      GetIt.instance.get<FeatureStateViewModel>().replaceFeatures(
-        result.features,
-      );
 
       await DialogUtil.instance.dismiss();
       loadingShown = false;
