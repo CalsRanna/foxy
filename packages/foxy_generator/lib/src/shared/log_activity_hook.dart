@@ -1,3 +1,5 @@
+typedef LogNameField = ({String name, bool nullable});
+
 /// Activity-log hook rendering shared by the list-style emitters (List /
 /// Linked List / Linked Detail).
 ///
@@ -25,7 +27,7 @@ class LogActivityHookEmitter {
   final String moduleName;
 
   /// Candidate name fields in priority order; empty → key-only hook.
-  final List<String> logNameFields;
+  final List<LogNameField> logNameFields;
 
   const LogActivityHookEmitter({
     required this.entityClassName,
@@ -52,11 +54,13 @@ class LogActivityHookEmitter {
       ..writeln('    final entityName = resolved == null')
       ..writeln('        ? key.toString()');
     for (var i = 0; i < logNameFields.length; i++) {
-      final field = logNameFields[i];
+      final (:name, :nullable) = logNameFields[i];
+      final check = nullable ? '?.isNotEmpty == true' : '.isNotEmpty';
+      final suffix = nullable ? '!' : '';
+      chain.writeln('${' '.padLeft(8 + 6 * i, ' ')}: resolved.$name$check');
       chain.writeln(
-        '${' '.padLeft(8 + 6 * i, ' ')}: resolved.$field.isNotEmpty',
+        '${' '.padLeft(8 + 6 * (i + 1), ' ')}? resolved.$name$suffix',
       );
-      chain.writeln('${' '.padLeft(8 + 6 * (i + 1), ' ')}? resolved.$field');
     }
     chain.write(
       '${' '.padLeft(8 + 6 * logNameFields.length, ' ')}: key.toString();',

@@ -3,6 +3,7 @@
 import 'package:analyzer/dart/element/element.dart';
 import 'package:build/build.dart';
 import 'package:foxy_generator/src/shared/convention.dart';
+import 'package:foxy_generator/src/shared/log_activity_hook.dart';
 import 'package:foxy_generator/src/shared/naming.dart';
 import 'package:glob/glob.dart';
 import 'package:source_gen/source_gen.dart';
@@ -51,8 +52,8 @@ Future<AssetId?> findUniqueAssetByFileName(
 /// `sortNameLangZhCN`), `titleLangZhCN`, `title`, `logTitle`, then
 /// `comment`. Empty when the entity has no name-ish column; the caller
 /// falls back to the record key.
-List<String> logNameFieldsOf(ClassElement entityElement) {
-  final stringFields = <String>{};
+List<LogNameField> logNameFieldsOf(ClassElement entityElement) {
+  final stringFields = <String, bool>{};
   for (final field in entityElement.fields) {
     if (field.isStatic || !field.isOriginDeclaration) continue;
     if (_fullFieldChecker.annotationsOf(field).length != 1) continue;
@@ -60,18 +61,19 @@ List<String> logNameFieldsOf(ClassElement entityElement) {
     if (name == null) continue;
     final type = field.type.getDisplayString();
     if (type != 'String' && type != 'String?') continue;
-    stringFields.add(name);
+    stringFields[name] = type == 'String?';
   }
-  final candidates = <String>[];
+  final candidates = <LogNameField>[];
   void addIfPresent(String name) {
-    if (stringFields.contains(name)) candidates.add(name);
+    final nullable = stringFields[name];
+    if (nullable != null) candidates.add((name: name, nullable: nullable));
   }
 
   addIfPresent('name');
-  final localeNames = stringFields.where(
+  final localeNames = stringFields.keys.where(
     (n) => n.toLowerCase().endsWith('namelangzhcn'),
   );
-  if (localeNames.isNotEmpty) candidates.add(localeNames.first);
+  if (localeNames.isNotEmpty) addIfPresent(localeNames.first);
   addIfPresent('titleLangZhCN');
   addIfPresent('title');
   addIfPresent('logTitle');

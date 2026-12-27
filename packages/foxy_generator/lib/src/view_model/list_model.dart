@@ -1,3 +1,4 @@
+import 'package:foxy_generator/src/shared/log_activity_hook.dart';
 import 'package:foxy_generator/src/shared/naming.dart';
 
 /// List filter fields (from the repository's `@FoxyFilter.text` / `.integer`).
@@ -67,7 +68,7 @@ final class ListGenerationModel {
   /// Candidate name fields on the full entity (priority order, see
   /// ListReader); empty when the table has no name-ish column, in which
   /// case the activity log falls back to the record key.
-  final List<String> logNameFields;
+  final List<LogNameField> logNameFields;
 
   const ListGenerationModel({
     required this.className,

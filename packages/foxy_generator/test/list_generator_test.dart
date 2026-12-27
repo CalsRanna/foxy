@@ -62,6 +62,36 @@ void main() {
     );
   });
 
+  test('Nullable activity names fall back to the record key', () async {
+    final entity = sampleEntitySource.replaceFirst(
+      '  const SampleEntity({this.id = 0});',
+      "  @FoxyFullField('comment')\n"
+          "  final String? comment;\n\n"
+          "  const SampleEntity({this.id = 0, this.comment});",
+    );
+    await testBuilder(
+      foxyViewModelBuilder(BuilderOptions.empty),
+      {
+        listAnnotationAsset: listAnnotationSource,
+        entityAnnotationAsset: entityAnnotationSource,
+        repositoryAnnotationAsset: repositoryAnnotationSource,
+        entityAsset: entity,
+        repositoryAsset: sampleRepositorySource,
+        viewModelAsset: sampleViewModelSource,
+      },
+      outputs: {
+        'foxy|lib/view_model/sample_list_view_model.foxy_view_model.g.part':
+            decodedMatches(
+              allOf(<Matcher>[
+                contains('resolved.comment?.isNotEmpty == true'),
+                contains('? resolved.comment!'),
+                contains(': key.toString();'),
+              ]),
+            ),
+      },
+    );
+  });
+
   test('For entities with a name, _logActivity queries by key to resolve it', () async {
     final entity = sampleEntitySource.replaceFirst(
       '  const SampleEntity({this.id = 0});',
