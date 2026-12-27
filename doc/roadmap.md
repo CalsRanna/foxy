@@ -22,7 +22,7 @@ Foxy 致力于成为面向 AzerothCore（WoW 3.3.5a）的开源游戏内容开�
 
 ## 二、当前进度与贯通场景
 
-> [`v1.5.0`](../packages/foxy/CHANGELOG.md#v150) 与 [`v1.5.1` 数据一致性体检与全局实体搜索](../packages/foxy/CHANGELOG.md#v151)（2026-12-21 发布）已实现。下一步是 **`v1.5.2`–`v1.5.3` 世界刷新实例与副本入口**：当前在 `v1.5.2`（功能已在 main，待发布）与 `v1.5.3`（待开始）。
+> [`v1.5.0`](../packages/foxy/CHANGELOG.md#v150) 与 [`v1.5.1`](../packages/foxy/CHANGELOG.md#v151) 已交付引用查询、数据体检与全局实体搜索。[`v1.5.2` 世界刷新实例](https://github.com/CalsRanna/foxy/releases/tag/v1.5.2) 已于 2026-12-25（北京时间）发布。**`v1.5.3` 副本入口与区域触发器** 正在开发，已接入副本模板、副本准入和区域触发器的编辑、引用查询与断链检查。
 
 用「**春节限定活动**」贯通检验各阶段成果：制作人员新增商人、限定物品与日常任务，实时预览装备 Tooltip 与对话文本，在测试服热重载验证效果，运行数据体检，最后将活动改动独立打包交付——同一时期进行的「职业平衡调整」即使改到了同一张表或同一张 DBC，也不应混入活动补丁。
 
@@ -55,8 +55,9 @@ Foxy 致力于成为面向 AzerothCore（WoW 3.3.5a）的开源游戏内容开�
 
 | 版本 | 交付范围 | 验收场景与工程要求 |
 | --- | --- | --- |
-| `v1.5.2`（功能已在 main，待发布） | 生物实例 `creature`、`creature_addon`、`creature_formations`，游戏对象实例 `gameobject`、`gameobject_addon`，实例详情页的 SmartAI 页签与刷新引用完整性检查 | 可独立管理实例（针对数万行级表优化筛选与分页性能，两类实例的独立列表均按 GUID 和模板名称筛选），也可从模板的「刷新实例」标签进入；刷新池和世界事件可通过 GUID 选择实例；已保存的实例可维护绑定到该实例 GUID 的 SmartAI 脚本，体检能查出刷新引用断链 |
-| `v1.5.3` | 区域触发器 `areatrigger_teleport`、`areatrigger_involvedrelation`、`areatrigger_tavern`，副本入口 `access_requirement`、`instance_template` | 能配置传送目标、进入条件与副本模板，并从相关记录互查引用 |
+| `v1.5.2`（已发布） | 生物实例 `creature`、`creature_addon`、`creature_formations`，游戏对象实例 `gameobject`、`gameobject_addon`，实例详情页的 SmartAI 页签与刷新引用完整性检查 | 可独立管理实例（针对数万行级表优化筛选与分页性能，两类实例的独立列表均按 GUID 和模板名称筛选），也可从模板的「刷新实例」标签进入；刷新池和世界事件可通过 GUID 选择实例；已保存的实例可维护绑定到该实例 GUID 的 SmartAI 脚本，体检能查出刷新引用断链 |
+| `v1.5.3` 第一批 | 副本模板 `instance_template`、准入模板 `dungeon_access_template`、准入条件 `dungeon_access_requirements` | 按地图与难度设置等级和装备等级限制，关联成就、任务或钥匙物品。保存后可重开，从任务和物品能反查准入条件。同编号不同类型互不干扰，删除测试钥匙后体检能定位断链，修复后复查通过 |
+| `v1.5.3` 第二批 | 区域触发器 `areatrigger`、传送目标 `areatrigger_teleport`、任务关联 `areatrigger_involvedrelation`、旅店 `areatrigger_tavern` | 按触发器管理位置和范围，配置传送目标、关联任务与旅店阵营。地图编号 0 有效，关联记录可互查，体检能定位失效的触发器和任务引用 |
 
 新增模块按[模块开发流程](module-workflow.md)完成代码生成与测试，并通过 [`./check.sh`](../check.sh) 检查。
 
