@@ -1,3 +1,4 @@
+import 'package:foxy/feature/game_data/world/semantics/player_create_info_action_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game/definition.dart';
 
@@ -29,6 +30,11 @@ class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
   final int button;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.conditional(
+    '初始动作',
+    dependsOn: ['type'],
+    branches: PlayerCreateInfoActionFieldSemantics.action,
+  )
   @FoxyFullField('action')
   final int action;
 

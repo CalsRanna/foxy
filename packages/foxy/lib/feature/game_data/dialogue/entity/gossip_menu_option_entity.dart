@@ -1,3 +1,4 @@
+import 'package:foxy/feature/game_data/dialogue/semantics/gossip_menu_option_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game/definition.dart';
 
@@ -10,6 +11,11 @@ part 'gossip_menu_option_entity.g.dart';
 @FoxyFullEntity()
 class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   @FoxyBriefField()
+  @FoxyFieldMeaning.conditional(
+    '所属菜单组',
+    dependsOn: ['menuId'],
+    branches: GossipMenuOptionFieldSemantics.menuId,
+  )
   @FoxyFullField('MenuID', key: true)
   final int menuId;
 
@@ -64,6 +70,11 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   final int boxBroadcastTextId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.conditional(
+    '目标菜单或商品列表',
+    dependsOn: ['optionType', 'actionMenuId'],
+    branches: GossipMenuOptionFieldSemantics.actionMenuId,
+  )
   @FoxyFullField('ActionMenuID')
   final int actionMenuId;
 

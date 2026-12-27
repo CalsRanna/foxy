@@ -1502,6 +1502,11 @@ abstract final class GameDataFieldSemantics {
         label: '成就图标',
         reference: ColumnReference(table: 'foxy.dbc_spell_icon', column: 'ID'),
       ),
+      'Instance_ID': ColumnSemantics.conditional(
+        label: '成就限制地图',
+        dependsOn: ['Instance_ID'],
+        branches: AchievementFieldSemantics.instanceId,
+      ),
       'Shares_criteria': ColumnSemantics.reference(
         label: '共享条件成就',
         reference: ColumnReference(table: 'foxy.dbc_achievement', column: 'ID'),
@@ -4741,6 +4746,11 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'gossip_menu_option': {
+      'ActionMenuID': ColumnSemantics.conditional(
+        label: '目标菜单或商品列表',
+        dependsOn: ['OptionType', 'ActionMenuID'],
+        branches: GossipMenuOptionFieldSemantics.actionMenuId,
+      ),
       'ActionPoiID': ColumnSemantics.reference(
         label: '兴趣点',
         reference: ColumnReference(table: 'points_of_interest', column: 'ID'),
@@ -4752,6 +4762,11 @@ abstract final class GameDataFieldSemantics {
       'BoxCoded': ColumnSemantics.enumValues(
         label: '需要输入文本',
         values: {0: '否', 1: '是'},
+      ),
+      'MenuID': ColumnSemantics.conditional(
+        label: '所属菜单组',
+        dependsOn: ['MenuID'],
+        branches: GossipMenuOptionFieldSemantics.menuId,
       ),
       'OptionBroadcastTextID': ColumnSemantics.reference(
         label: '选项广播文本',
@@ -5890,6 +5905,11 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'playercreateinfo_action': {
+      'action': ColumnSemantics.conditional(
+        label: '初始动作',
+        dependsOn: ['type'],
+        branches: PlayerCreateInfoActionFieldSemantics.action,
+      ),
       'class': ColumnSemantics.enumValues(
         label: '职业',
         values: {

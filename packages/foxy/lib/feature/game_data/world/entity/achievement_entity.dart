@@ -1,3 +1,4 @@
+import 'package:foxy/feature/game_data/world/semantics/achievement_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game/definition.dart';
 
@@ -18,6 +19,11 @@ class AchievementEntity with _AchievementEntityMixin {
   @FoxyFullField('Faction')
   final int faction;
 
+  @FoxyFieldMeaning.conditional(
+    '成就限制地图',
+    dependsOn: ['instanceId'],
+    branches: AchievementFieldSemantics.instanceId,
+  )
   @FoxyFullField('Instance_ID')
   final int instanceId;
 

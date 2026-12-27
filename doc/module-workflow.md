@@ -17,6 +17,8 @@
 
 先核对物理表名、完整主键、父子关联字段、所属域和已有代码。**主键标识一行，关联键决定父页查哪些行**。例如 `creature_template_spell` 用 `(CreatureID, Index)` 标识一行，父页只按 `creatureID` 查询。DBC 和复合主键都可叠加在上表的任一路径上。
 
+例如商人表的 `npc_vendor.entry` 标识一组商品。生物默认使用同编号的商品列表，对话选项也可以指定独立的列表编号。保留按生物模板查询名称和关联子表的行为，避免将 `entry` 声明为指向 `creature_template.entry` 的固定引用。参见[对话选项引用测试](../packages/foxy/test/app/catalog/reference_graph_test.dart)。
+
 ## 2. 每张表实现一次数据层
 
 - [ ] 在 `entity/xxx_entity.dart` 为**实体**声明 `@FoxyFullEntity()`，表名与推导结果不同时显式传 `table`。标记所有主键列 `@FoxyFullField(..., key: true)`，核对字段默认值。需要生成列表查询，或选择器使用 Brief 时，显式声明 `@FoxyBriefEntity()`，用 `@FoxyBriefField()` 覆盖全部主键和展示列。

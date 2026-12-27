@@ -315,6 +315,74 @@ void main() {
       check('playercreateinfo', {'zone': 'foxy.dbc_area_table.ID'});
     });
 
+    group('conditional field references', () {
+      List<String> targets(
+        String source,
+        String column,
+        Map<String, int> row,
+      ) => [
+        for (final edge in graph.outgoingEdges(source))
+          if (edge.sourceColumn == column &&
+              edge.conditions.every((condition) => condition.matches(row)))
+            '${edge.targetTable}.${edge.targetColumn}',
+      ];
+
+      test('initial actions distinguish spells, items and raw values', () {
+        List<String> action(int type) => targets(
+          'playercreateinfo_action',
+          'action',
+          {'type': type, 'action': 20},
+        );
+
+        expect(action(0), ['foxy.dbc_spell.ID']);
+        expect(action(128), ['item_template.entry']);
+        for (final type in [1, 32, 64, 65, 255]) {
+          expect(action(type), isEmpty, reason: 'type $type');
+        }
+      });
+
+      test('default options do not belong to a specific menu group', () {
+        List<String> menu(int id) =>
+            targets('gossip_menu_option', 'MenuID', {'MenuID': id});
+
+        expect(menu(0), isEmpty);
+        expect(menu(21), ['gossip_menu.MenuID']);
+      });
+
+      test('gossip actions select menu or vendor groups only when used', () {
+        List<String> action(int type, int id) => targets(
+          'gossip_menu_option',
+          'ActionMenuID',
+          {'OptionType': type, 'ActionMenuID': id},
+        );
+
+        for (final type in [1, 18, 20]) {
+          expect(action(type, 42), ['gossip_menu.MenuID']);
+          expect(action(type, 0), isEmpty);
+        }
+        for (final type in [3, 15]) {
+          expect(action(type, 42), ['npc_vendor.entry']);
+          expect(action(type, 0), isEmpty);
+        }
+        for (final type in [0, 5, 12, 16, 255]) {
+          expect(action(type, 4461), isEmpty, reason: 'option $type');
+        }
+        expect(
+          graph.outgoingEdges('npc_vendor').map((edge) => edge.sourceColumn),
+          isNot(contains('entry')),
+        );
+      });
+
+      test('achievement map zero is a map while minus one is unrestricted', () {
+        List<String> map(int id) =>
+            targets('foxy.dbc_achievement', 'Instance_ID', {'Instance_ID': id});
+
+        expect(map(-1), isEmpty);
+        expect(map(0), ['foxy.dbc_map.ID']);
+        expect(map(530), ['foxy.dbc_map.ID']);
+      });
+    });
+
     test('indexes static, conditional, and supplemental item references', () {
       final groups = graph.incomingBySourceTable(
         'item_template',
