@@ -592,30 +592,39 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('EffectPointsPerCombo2')
   final double effectPointsPerCombo2;
 
+  @FoxyFieldMeaning.flags('效果 0 分类掩码 A', flags: SpellFlags.spellClassMaskBits)
   @FoxyFullField('EffectSpellClassMaskA0')
   final int effectSpellClassMaskA0;
 
+  @FoxyFieldMeaning.flags('效果 0 分类掩码 B', flags: SpellFlags.spellClassMaskBits)
   @FoxyFullField('EffectSpellClassMaskA1')
   final int effectSpellClassMaskA1;
 
+  @FoxyFieldMeaning.flags('效果 0 分类掩码 C', flags: SpellFlags.spellClassMaskBits)
   @FoxyFullField('EffectSpellClassMaskA2')
   final int effectSpellClassMaskA2;
 
+  @FoxyFieldMeaning.flags('效果 1 分类掩码 A', flags: SpellFlags.spellClassMaskBits)
   @FoxyFullField('EffectSpellClassMaskB0')
   final int effectSpellClassMaskB0;
 
+  @FoxyFieldMeaning.flags('效果 1 分类掩码 B', flags: SpellFlags.spellClassMaskBits)
   @FoxyFullField('EffectSpellClassMaskB1')
   final int effectSpellClassMaskB1;
 
+  @FoxyFieldMeaning.flags('效果 1 分类掩码 C', flags: SpellFlags.spellClassMaskBits)
   @FoxyFullField('EffectSpellClassMaskB2')
   final int effectSpellClassMaskB2;
 
+  @FoxyFieldMeaning.flags('效果 2 分类掩码 A', flags: SpellFlags.spellClassMaskBits)
   @FoxyFullField('EffectSpellClassMaskC0')
   final int effectSpellClassMaskC0;
 
+  @FoxyFieldMeaning.flags('效果 2 分类掩码 B', flags: SpellFlags.spellClassMaskBits)
   @FoxyFullField('EffectSpellClassMaskC1')
   final int effectSpellClassMaskC1;
 
+  @FoxyFieldMeaning.flags('效果 2 分类掩码 C', flags: SpellFlags.spellClassMaskBits)
   @FoxyFullField('EffectSpellClassMaskC2')
   final int effectSpellClassMaskC2;
 

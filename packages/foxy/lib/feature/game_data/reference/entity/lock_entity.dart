@@ -1,4 +1,6 @@
+import 'package:foxy/feature/game_data/reference/semantics/lock_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'lock_entity.g.dart';
 
@@ -10,85 +12,165 @@ class LockEntity with _LockEntityMixin {
   final int id;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues('锁条件类型 0', values: LockConstants.keyTypes)
   @FoxyFullField('Type0')
   final int type0;
 
+  @FoxyFieldMeaning.enumValues('锁条件类型 1', values: LockConstants.keyTypes)
   @FoxyFullField('Type1')
   final int type1;
 
+  @FoxyFieldMeaning.enumValues('锁条件类型 2', values: LockConstants.keyTypes)
   @FoxyFullField('Type2')
   final int type2;
 
+  @FoxyFieldMeaning.enumValues('锁条件类型 3', values: LockConstants.keyTypes)
   @FoxyFullField('Type3')
   final int type3;
 
+  @FoxyFieldMeaning.enumValues('锁条件类型 4', values: LockConstants.keyTypes)
   @FoxyFullField('Type4')
   final int type4;
 
+  @FoxyFieldMeaning.enumValues('锁条件类型 5', values: LockConstants.keyTypes)
   @FoxyFullField('Type5')
   final int type5;
 
+  @FoxyFieldMeaning.enumValues('锁条件类型 6', values: LockConstants.keyTypes)
   @FoxyFullField('Type6')
   final int type6;
 
+  @FoxyFieldMeaning.enumValues('锁条件类型 7', values: LockConstants.keyTypes)
   @FoxyFullField('Type7')
   final int type7;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.conditional(
+    '开锁条件 0',
+    dependsOn: ['type0'],
+    branches: LockFieldSemantics.index,
+  )
   @FoxyFullField('Index0')
   final int index0;
 
+  @FoxyFieldMeaning.conditional(
+    '开锁条件 1',
+    dependsOn: ['type1'],
+    branches: LockFieldSemantics.index,
+  )
   @FoxyFullField('Index1')
   final int index1;
 
+  @FoxyFieldMeaning.conditional(
+    '开锁条件 2',
+    dependsOn: ['type2'],
+    branches: LockFieldSemantics.index,
+  )
   @FoxyFullField('Index2')
   final int index2;
 
+  @FoxyFieldMeaning.conditional(
+    '开锁条件 3',
+    dependsOn: ['type3'],
+    branches: LockFieldSemantics.index,
+  )
   @FoxyFullField('Index3')
   final int index3;
 
+  @FoxyFieldMeaning.conditional(
+    '开锁条件 4',
+    dependsOn: ['type4'],
+    branches: LockFieldSemantics.index,
+  )
   @FoxyFullField('Index4')
   final int index4;
 
+  @FoxyFieldMeaning.conditional(
+    '开锁条件 5',
+    dependsOn: ['type5'],
+    branches: LockFieldSemantics.index,
+  )
   @FoxyFullField('Index5')
   final int index5;
 
+  @FoxyFieldMeaning.conditional(
+    '开锁条件 6',
+    dependsOn: ['type6'],
+    branches: LockFieldSemantics.index,
+  )
   @FoxyFullField('Index6')
   final int index6;
 
+  @FoxyFieldMeaning.conditional(
+    '开锁条件 7',
+    dependsOn: ['type7'],
+    branches: LockFieldSemantics.index,
+  )
   @FoxyFullField('Index7')
   final int index7;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('技能0', table: 'foxy.dbc_skill_line', column: 'ID')
+  @FoxyFieldMeaning.conditional(
+    '所需技能等级 0',
+    dependsOn: ['type0', 'index0'],
+    branches: LockFieldSemantics.skill,
+  )
   @FoxyFullField('Skill0')
   final int skill0;
 
-  @FoxyFieldMeaning.reference('技能1', table: 'foxy.dbc_skill_line', column: 'ID')
+  @FoxyFieldMeaning.conditional(
+    '所需技能等级 1',
+    dependsOn: ['type1', 'index1'],
+    branches: LockFieldSemantics.skill,
+  )
   @FoxyFullField('Skill1')
   final int skill1;
 
-  @FoxyFieldMeaning.reference('技能2', table: 'foxy.dbc_skill_line', column: 'ID')
+  @FoxyFieldMeaning.conditional(
+    '所需技能等级 2',
+    dependsOn: ['type2', 'index2'],
+    branches: LockFieldSemantics.skill,
+  )
   @FoxyFullField('Skill2')
   final int skill2;
 
-  @FoxyFieldMeaning.reference('技能3', table: 'foxy.dbc_skill_line', column: 'ID')
+  @FoxyFieldMeaning.conditional(
+    '所需技能等级 3',
+    dependsOn: ['type3', 'index3'],
+    branches: LockFieldSemantics.skill,
+  )
   @FoxyFullField('Skill3')
   final int skill3;
 
-  @FoxyFieldMeaning.reference('技能4', table: 'foxy.dbc_skill_line', column: 'ID')
+  @FoxyFieldMeaning.conditional(
+    '所需技能等级 4',
+    dependsOn: ['type4', 'index4'],
+    branches: LockFieldSemantics.skill,
+  )
   @FoxyFullField('Skill4')
   final int skill4;
 
-  @FoxyFieldMeaning.reference('技能5', table: 'foxy.dbc_skill_line', column: 'ID')
+  @FoxyFieldMeaning.conditional(
+    '所需技能等级 5',
+    dependsOn: ['type5', 'index5'],
+    branches: LockFieldSemantics.skill,
+  )
   @FoxyFullField('Skill5')
   final int skill5;
 
-  @FoxyFieldMeaning.reference('技能6', table: 'foxy.dbc_skill_line', column: 'ID')
+  @FoxyFieldMeaning.conditional(
+    '所需技能等级 6',
+    dependsOn: ['type6', 'index6'],
+    branches: LockFieldSemantics.skill,
+  )
   @FoxyFullField('Skill6')
   final int skill6;
 
-  @FoxyFieldMeaning.reference('技能7', table: 'foxy.dbc_skill_line', column: 'ID')
+  @FoxyFieldMeaning.conditional(
+    '所需技能等级 7',
+    dependsOn: ['type7', 'index7'],
+    branches: LockFieldSemantics.skill,
+  )
   @FoxyFullField('Skill7')
   final int skill7;
 

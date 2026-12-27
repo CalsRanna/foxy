@@ -4,6 +4,7 @@ import 'package:foxy/feature/game_data/dialogue/semantics/gossip_menu_option_fie
 import 'package:foxy/feature/game_data/item/semantics/item_field_semantics.dart';
 import 'package:foxy/feature/game_data/loot/semantics/loot_field_semantics.dart';
 import 'package:foxy/feature/game_data/quest/semantics/quest_field_semantics.dart';
+import 'package:foxy/feature/game_data/reference/semantics/lock_field_semantics.dart';
 import 'package:foxy/feature/game_data/rule/semantics/condition_field_semantics.dart';
 import 'package:foxy/feature/game_data/rule/semantics/disable_field_semantics.dart';
 import 'package:foxy/feature/game_data/rule/semantics/smart_script_field_semantics.dart';

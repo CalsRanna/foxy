@@ -162,23 +162,32 @@ class SpellEffectSectionView extends StatelessWidget {
           2 => viewModel.effectPointsPerCombo2Controller,
           _ => viewModel.effectPointsPerCombo0Controller,
         };
-        final maskAController = switch (i) {
-          0 => viewModel.effectSpellClassMaskA0Controller,
-          1 => viewModel.effectSpellClassMaskA1Controller,
-          2 => viewModel.effectSpellClassMaskA2Controller,
-          _ => viewModel.effectSpellClassMaskA0Controller,
-        };
-        final maskBController = switch (i) {
-          0 => viewModel.effectSpellClassMaskB0Controller,
-          1 => viewModel.effectSpellClassMaskB1Controller,
-          2 => viewModel.effectSpellClassMaskB2Controller,
-          _ => viewModel.effectSpellClassMaskB0Controller,
-        };
-        final maskCController = switch (i) {
-          0 => viewModel.effectSpellClassMaskC0Controller,
-          1 => viewModel.effectSpellClassMaskC1Controller,
-          2 => viewModel.effectSpellClassMaskC2Controller,
-          _ => viewModel.effectSpellClassMaskC0Controller,
+        // SpellEntry stores one contiguous flag96 per effect (columns 122..130).
+        final (maskPrefix, maskControllers) = switch (i) {
+          1 => (
+            'EffectSpellClassMaskB',
+            [
+              viewModel.effectSpellClassMaskB0Controller,
+              viewModel.effectSpellClassMaskB1Controller,
+              viewModel.effectSpellClassMaskB2Controller,
+            ],
+          ),
+          2 => (
+            'EffectSpellClassMaskC',
+            [
+              viewModel.effectSpellClassMaskC0Controller,
+              viewModel.effectSpellClassMaskC1Controller,
+              viewModel.effectSpellClassMaskC2Controller,
+            ],
+          ),
+          _ => (
+            'EffectSpellClassMaskA',
+            [
+              viewModel.effectSpellClassMaskA0Controller,
+              viewModel.effectSpellClassMaskA1Controller,
+              viewModel.effectSpellClassMaskA2Controller,
+            ],
+          ),
         };
 
         return FoxyFormSection(
@@ -359,33 +368,16 @@ class SpellEffectSectionView extends StatelessWidget {
             ),
             FoxyFormRow.detail(
               children: [
-                FoxyFormItem(
-                  label: '分类掩码A',
-                  child: FoxyFlagPicker(
-                    controller: maskAController,
-                    flags: SpellFlags.spellClassMaskBits,
-                    title: '分类掩码A',
-                    placeholder: 'EffectSpellClassMaskA$i',
+                for (var part = 0; part < maskControllers.length; part++)
+                  FoxyFormItem(
+                    label: '分类掩码${'ABC'[part]}',
+                    child: FoxyFlagPicker(
+                      controller: maskControllers[part],
+                      flags: SpellFlags.spellClassMaskBits,
+                      title: '分类掩码${'ABC'[part]}',
+                      placeholder: '$maskPrefix$part',
+                    ),
                   ),
-                ),
-                FoxyFormItem(
-                  label: '分类掩码B',
-                  child: FoxyFlagPicker(
-                    controller: maskBController,
-                    flags: SpellFlags.spellClassMaskBits,
-                    title: '分类掩码B',
-                    placeholder: 'EffectSpellClassMaskB$i',
-                  ),
-                ),
-                FoxyFormItem(
-                  label: '分类掩码C',
-                  child: FoxyFlagPicker(
-                    controller: maskCController,
-                    flags: SpellFlags.spellClassMaskBits,
-                    title: '分类掩码C',
-                    placeholder: 'EffectSpellClassMaskC$i',
-                  ),
-                ),
               ],
             ),
           ],

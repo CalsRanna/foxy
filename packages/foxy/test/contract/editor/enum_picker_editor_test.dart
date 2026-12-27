@@ -21,6 +21,7 @@ import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
+import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_game/definition.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -175,6 +176,48 @@ void main() {
           );
         }
         expect(vm.effectMiscValue0Group.collect(), 42);
+      }
+      await tester.pumpWidget(const SizedBox());
+      vm.dispose();
+    },
+  );
+
+  testWidgets(
+    'each effect owns three consecutive words of its flag96 in Spell.dbc',
+    (tester) async {
+      GetIt.instance.registerSingleton<SpellRepository>(_SpellRepository());
+      GetIt.instance.registerSingleton(EventBus(sync: true));
+      final vm = SpellDetailViewModel();
+      await vm.initSignals();
+      await _pumpEditor(tester, SpellView(viewModel: vm));
+      final pickers = tester
+          .widgetList<FoxyFlagPicker>(
+            find.byWidgetPredicate(
+              (w) =>
+                  w is FoxyFlagPicker &&
+                  (w.placeholder?.startsWith('EffectSpellClassMask') ?? false),
+            ),
+          )
+          .toList();
+      expect(pickers, hasLength(9));
+      final fields = DbcDefinitions.byTable['dbc_spell']!.schema.fields
+          .toList();
+      for (var i = 0; i < 9; i++) {
+        pickers[i].controller.init(1 << i);
+      }
+      await vm.persist();
+      final saved = vm.entity.value!.toJson();
+      for (var i = 0; i < 9; i++) {
+        final column = fields[122 + i].name;
+        expect(saved[column], 1 << i, reason: column);
+        expect(pickers[i].placeholder, column);
+      }
+      pickers[0].controller.init(99);
+      await vm.persist();
+      final changed = vm.entity.value!.toJson();
+      for (var i = 0; i < 9; i++) {
+        final column = fields[122 + i].name;
+        expect(changed[column], i == 0 ? 99 : saved[column], reason: column);
       }
       await tester.pumpWidget(const SizedBox());
       vm.dispose();
@@ -340,4 +383,10 @@ class _SmartRepository extends SmartScriptRepository {
 class _SpellRepository extends SpellRepository {
   @override
   Future<SpellEntity> createSpell() async => const SpellEntity();
+
+  @override
+  Future<int> storeSpell(SpellEntity spell) async => spell.id;
+
+  @override
+  Future<void> updateSpell(int originalKey, SpellEntity spell) async {}
 }

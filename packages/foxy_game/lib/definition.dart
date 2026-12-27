@@ -20,6 +20,7 @@ export 'package:foxy_game/src/definition/item_constants.dart';
 export 'package:foxy_game/src/definition/item_enums.dart';
 export 'package:foxy_game/src/definition/item_extended_cost_constants.dart';
 export 'package:foxy_game/src/definition/item_flags.dart';
+export 'package:foxy_game/src/definition/lock_constants.dart';
 export 'package:foxy_game/src/definition/loot_template_constants.dart';
 export 'package:foxy_game/src/definition/page_text_constants.dart';
 export 'package:foxy_game/src/definition/player_create_info_constants.dart';

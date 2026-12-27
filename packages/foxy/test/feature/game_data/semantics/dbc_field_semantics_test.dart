@@ -9,6 +9,47 @@ void main() {
       GameDataFieldSemantics.values['foxy.dbc_achievement_criteria']!;
   final item = GameDataFieldSemantics.values['foxy.dbc_item']!;
 
+  test('lock indexes identify the key while skill values are thresholds', () {
+    final lock = GameDataFieldSemantics.values['foxy.dbc_lock']!;
+    for (var i = 0; i < 8; i++) {
+      final type = 'Type$i';
+      final index = 'Index$i';
+      expect(lock['Skill$i']?.reference, isNull);
+      expect(lock[type]!.values.keys, [0, 1, 2, 3]);
+      expect(lock[index]!.dependsOn, [type]);
+      expect(_resolve(lock[index]!, {type: 0}).kind, ColumnSemanticKind.unused);
+      expect(
+        _resolve(lock[index]!, {type: 1}).reference?.table,
+        'item_template',
+      );
+      expect(_resolve(lock[index]!, {type: 2}).values[3], '采矿');
+      expect(
+        _resolve(lock[index]!, {type: 3}).reference?.table,
+        'foxy.dbc_spell',
+      );
+      expect(
+        _resolve(lock['Skill$i']!, {type: 2, index: 3}).kind,
+        ColumnSemanticKind.number,
+      );
+      expect(
+        _resolve(lock['Skill$i']!, {type: 2, index: 5}).kind,
+        ColumnSemanticKind.unused,
+      );
+      expect(
+        lock[index]!.describeForRow(index, {type: 99, index: 42})['status'],
+        'unknown',
+      );
+    }
+  });
+
+  test('each physical spell mask has one word of flags', () {
+    for (final part in ['A', 'B', 'C']) {
+      for (var i = 0; i < 3; i++) {
+        expect(spell['EffectSpellClassMask$part$i']?.flags.length, 32);
+      }
+    }
+  });
+
   test('spell effects resolve the same ID independently in three slots', () {
     const row = {
       'Effect0': 28,

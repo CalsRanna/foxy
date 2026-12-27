@@ -27,6 +27,7 @@ import 'package:foxy/feature/game_data/reference/repository/vehicle_repository.d
 import 'package:foxy/feature/game_data/reference/repository/zone_intro_music_repository.dart';
 import 'package:foxy/feature/game_data/reference/repository/zone_music_repository.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy_game/definition.dart';
 import 'package:get_it/get_it.dart';
 
 /// Entity picker delegates for the `reference` game-data domain.
@@ -236,15 +237,18 @@ class ReferenceEntityPickerDelegates {
       FoxyEntityPickerColumn(
         header: '类型',
         width: 120,
-        text: (BriefLockEntity t) => t.type0.toString(),
+        text: (BriefLockEntity t) =>
+            LockConstants.keyTypes[t.type0] ?? t.type0.toString(),
       ),
       FoxyEntityPickerColumn(
         header: '索引',
         width: 120,
-        text: (BriefLockEntity t) => t.index0.toString(),
+        text: (BriefLockEntity t) => t.type0 == 2
+            ? LockConstants.lockTypes[t.index0] ?? t.index0.toString()
+            : t.index0.toString(),
       ),
       FoxyEntityPickerColumn(
-        header: '技能',
+        header: '所需技能等级',
         text: (BriefLockEntity t) => t.skill0.toString(),
       ),
     ],
