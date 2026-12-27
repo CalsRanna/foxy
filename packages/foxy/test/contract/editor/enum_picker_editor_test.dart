@@ -31,6 +31,30 @@ void main() {
   tearDown(() => GetIt.instance.reset());
 
   testWidgets(
+    'Item ammo and page material use the shared options and write back their IDs',
+    (tester) async {
+      GetIt.instance.registerSingleton<ItemTemplateRepository>(
+        _ItemRepository(),
+      );
+      final vm = ItemTemplateDetailViewModel();
+      await vm.initSignals();
+      await _pumpEditor(tester, ItemTemplateView(viewModel: vm));
+
+      final ammo = tester.widget<FoxyEnumPicker<int>>(_picker('弹药类型'));
+      final material = tester.widget<FoxyEnumPicker<int>>(_picker('页面材质'));
+      expect(ammo.options, ItemEnums.itemAmmoTypeOptions);
+      expect(material.options, ItemEnums.itemPageMaterialOptions);
+      await _pick(tester, '弹药类型', 3);
+      await _pick(tester, '页面材质', 1);
+      expect(vm.ammoTypeController.collect(), 3);
+      expect(vm.pageMaterialController.collect(), 1);
+
+      await tester.pumpWidget(const SizedBox());
+      vm.dispose();
+    },
+  );
+
+  testWidgets(
     'Confirming an item category updates subcategory choices and canceling preserves the category',
     (tester) async {
       GetIt.instance.registerSingleton<ItemTemplateRepository>(

@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'creature_template_addon_entity.g.dart';
 
@@ -29,6 +30,10 @@ class CreatureTemplateAddonEntity with _CreatureTemplateAddonEntityMixin {
   @FoxyFullField('bytes2')
   final int bytes2;
 
+  @FoxyFieldMeaning.enumValues(
+    '可见距离类型',
+    values: CreatureEnums.visibilityDistanceTypeOptions,
+  )
   @FoxyFullField('visibilityDistanceType')
   final int visibilityDistanceType;
 

@@ -17,20 +17,6 @@ import 'package:foxy_ui/foxy_ui.dart';
 /// Combat, stat, spell, requirement, socket, and script sections of
 /// [ItemTemplateView].
 class ItemTemplateCombatSectionView extends StatelessWidget {
-  static const Map<int, String> _ammoTypeOptions = {0: '无', 2: '箭', 3: '子弹'};
-
-  /// PageTextMaterial.dbc IDs (`0` = none).
-  static const Map<int, String> _pageMaterialOptions = {
-    0: '无',
-    1: '羊皮纸',
-    2: '石板',
-    3: '大理石',
-    4: '银质',
-    5: '青铜',
-    6: '情人节',
-    7: '伊利丹',
-  };
-
   final ItemTemplateDetailViewModel viewModel;
 
   const ItemTemplateCombatSectionView({super.key, required this.viewModel});
@@ -64,7 +50,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
       child: FoxyEnumPicker<int>(
         title: '弹药类型',
         controller: viewModel.ammoTypeController,
-        options: _ammoTypeOptions,
+        options: ItemEnums.itemAmmoTypeOptions,
         placeholder: 'ammo_type',
       ),
     );
@@ -469,7 +455,7 @@ class ItemTemplateCombatSectionView extends StatelessWidget {
       child: FoxyEnumPicker<int>(
         title: '页面材质',
         controller: viewModel.pageMaterialController,
-        options: _pageMaterialOptions,
+        options: ItemEnums.itemPageMaterialOptions,
         placeholder: 'PageMaterial',
       ),
     );

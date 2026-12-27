@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'achievement_entity.g.dart';
 
@@ -10,6 +11,10 @@ class AchievementEntity with _AchievementEntityMixin {
   @FoxyFullField('ID', key: true)
   final int id;
 
+  @FoxyFieldMeaning.enumValues(
+    '阵营',
+    values: AchievementConstants.achievementFactionOptions,
+  )
   @FoxyFullField('Faction')
   final int faction;
 
@@ -132,6 +137,10 @@ class AchievementEntity with _AchievementEntityMixin {
   @FoxyFullField('Ui_order')
   final int uiOrder;
 
+  @FoxyFieldMeaning.flags(
+    '成就标志',
+    flags: AchievementConstants.achievementFlagOptions,
+  )
   @FoxyFullField('Flags')
   final int flags;
 

@@ -8,17 +8,13 @@ import 'package:analyzer/dart/element/type.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 
-/// Enum and bit-flag pickers bound to an Entity field must either be
-/// automatically inferable by `FoxySemanticsGenerator` (const `options`/`flags`
-/// in a `*_view.dart` file) or declare `@FoxyFieldMeaning` on the Entity field.
+/// Enum and flag editors must have a corresponding entity field meaning.
 class PickerFieldRequiresMeaning extends AnalysisRule {
   static const LintCode code = LintCode(
     'picker_field_requires_meaning',
-    'Entity field {0}.{1} uses non-const picker options and has no '
-        '@FoxyFieldMeaning annotation, so the field registry cannot infer it.',
+    'Entity field {0}.{1} uses a picker without @FoxyFieldMeaning.',
     correctionMessage:
-        'Use a compile-time const options/flags reference in a *_view.dart '
-        'file, or add @FoxyFieldMeaning on {0}.{1} and regenerate '
+        'Declare @FoxyFieldMeaning on {0}.{1} and regenerate '
         'game_data_field_semantics.g.dart.',
     severity: DiagnosticSeverity.WARNING,
   );
@@ -27,7 +23,7 @@ class PickerFieldRequiresMeaning extends AnalysisRule {
     : super(
         name: 'picker_field_requires_meaning',
         description:
-            'Requires non-const FoxyEnumPicker/FoxyFlagPicker fields to '
+            'Requires FoxyEnumPicker/FoxyFlagPicker fields to '
             'declare @FoxyFieldMeaning on their Entity.',
       );
 
@@ -79,10 +75,6 @@ class _Visitor extends SimpleAstVisitor<void> {
     if (entityField == null) return;
 
     if (_hasFieldMeaning(entityField)) return;
-
-    final specArgName = typeName == 'FoxyEnumPicker' ? 'options' : 'flags';
-    final specExpr = _namedArgument(node.argumentList, specArgName);
-    if (isViewFile(path) && _isConstInferable(specExpr)) return;
 
     rule.reportAtNode(
       node.constructorName,
@@ -137,28 +129,6 @@ class _Visitor extends SimpleAstVisitor<void> {
       if (annotationType?.element?.name == 'FoxyFieldMeaning') {
         return true;
       }
-    }
-    return false;
-  }
-
-  /// Mirrors `_constObject in view_picker.dart`: only compile-time const
-  /// references (const fields / top-level variables) can be auto-inferred.
-  static bool _isConstInferable(Expression? expr) {
-    final Element? element;
-    if (expr is SimpleIdentifier) {
-      element = expr.element;
-    } else if (expr is PrefixedIdentifier) {
-      element = expr.identifier.element;
-    } else if (expr is PropertyAccess) {
-      element = expr.propertyName.element;
-    } else {
-      return false;
-    }
-    if (element is PropertyAccessorElement) {
-      return element.variable.computeConstantValue() != null;
-    }
-    if (element is VariableElement) {
-      return element.computeConstantValue() != null;
     }
     return false;
   }

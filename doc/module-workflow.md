@@ -66,7 +66,7 @@
 ### 其他扩展
 
 - [ ] 使用**本地化选择器**时，将 `FoxyLocalePicker` 的委托放在所属域 `picker/<domain>_locale_picker_delegates.dart`，用已保存的键打开编辑。其他页面需要选择本表记录时，在 `picker/<domain>_entity_picker_delegates.dart` 提供委托并接入引用方。
-- [ ] 将**枚举、标志或动态参数**的定义放在 [foxy_game](../packages/foxy_game/lib/src/definition/)，从 [definition.dart](../packages/foxy_game/lib/definition.dart) 导出并补[定义测试](../packages/foxy_game/test/definition/)。选择器选项无法静态提取或字段按条件变化时，给实体字段补 `@FoxyFieldMeaning`。应用侧映射见 [game_data 契约测试](../packages/foxy/test/contract/game_data/)。
+- [ ] 将**枚举、标志或动态参数**的定义放在 [foxy_game](../packages/foxy_game/lib/src/definition/)，从 [definition.dart](../packages/foxy_game/lib/definition.dart) 导出并补[定义测试](../packages/foxy_game/test/definition/)。枚举和位标志选择器绑定的实体字段须声明 `@FoxyFieldMeaning`。固定选项与选择器复用同一份常量，参考 [CreatureTemplateMovementEntity](../packages/foxy/lib/feature/game_data/creature/entity/creature_template_movement_entity.dart)。语义随其他字段变化时用 `.conditional`。应用侧映射见 [game_data 契约测试](../packages/foxy/test/contract/game_data/)。
 - [ ] **跨表写入**需要原子提交时，在业务域 `use_case/` 用 `DatabaseTransaction.execute()` 组织事务，验证失败回滚。参考 [CreateGossipMenuUseCase](../packages/foxy/lib/feature/game_data/dialogue/use_case/create_gossip_menu_use_case.dart) 和[对应测试](../packages/foxy/test/feature/game_data/dialogue/use_case/create_gossip_menu_use_case_test.dart)。
 
 ## 5. 完成注册
@@ -95,7 +95,7 @@ git diff --check
 
 生成失败时先处理首条错误，按[常见错误与修复](codegen/usage.md#常见错误与修复)检查命名、注解和依赖，修正后再生成。仅在需要定位生成依赖问题时逐层排查。
 
-- [ ] 字段语义以实体的 `@FoxyFieldMeaning` 为准。`*_view.dart` 绑定的常量枚举和位标志可由生成器推断。新增条件分支类时，在 [游戏数据语义入口](../packages/foxy/lib/feature/game_data/semantics/game_data_field_semantics.dart) 导入所属域的分支定义。
+- [ ] 核对实体的 `@FoxyFieldMeaning` 与物理列名、标签和选项是否对应。新增条件分支类时，在 [游戏数据语义入口](../packages/foxy/lib/feature/game_data/semantics/game_data_field_semantics.dart) 导入所属域的分支定义。
 - [ ] 检查**生成结果**中新增、修改和删除的文件。除各层 `.g.dart` 外，按改动核对 `router.gr.dart`、`route_resolver.routes.g.dart`、`foxy_feature_catalog.g.dart` 和 `game_data_field_semantics.g.dart`。核对主表、筛选顺序、完整键及父页子 Tab 映射。相关产物随源码提交，禁止手改。
 - [ ] 新增或调整界面时，按第 1 节选定的参考实现完成 [UI 视觉验收](../CONVENTIONS.md#ui-视觉验收)。
 - [ ] 从「更多」打开**独立模块**，核对标题、分组和图标。固定并收藏后重新连接，检查侧边栏和工作台。验证筛选、分页、新建、编辑和取消。

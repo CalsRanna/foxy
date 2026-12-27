@@ -40,7 +40,7 @@ packages/foxy_generator/
         ├── catalog/                   # 跨文件聚合目录（feature_catalog_generator / route_registry_generator）
         ├── entity/                    # Entity（reader / validator / model / emitter / generator）
         ├── repository/                # Repository & Filter（reader / model / emitter / generator）
-        ├── semantics/                 # 字段语义聚合（generator、reader、view_picker、model、emitter）
+        ├── semantics/                 # 字段语义聚合（generator、reader、model、emitter）
         ├── shared/                    # convention / dart_literal / entity_resolver / naming / source_shape / log_activity_hook
         └── view_model/                # Form / List / Detail / LinkedList / LinkedDetail 生成器
 ```

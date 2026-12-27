@@ -13,6 +13,10 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   final int entry;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '类型',
+    values: GameObjectConstants.gameObjectTypeOptions,
+  )
   @FoxyFullField('type')
   final int type;
 

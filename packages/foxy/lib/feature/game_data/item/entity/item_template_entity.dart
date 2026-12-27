@@ -116,9 +116,11 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('TotemCategory')
   final int totemCategory;
 
+  @FoxyFieldMeaning.enumValues('食物类型', values: ItemEnums.itemFoodTypeOptions)
   @FoxyFullField('FoodType')
   final int foodType;
 
+  @FoxyFieldMeaning.flags('背包类别', flags: ItemFlags.itemBagFamilyOptions)
   @FoxyFullField('BagFamily')
   final int bagFamily;
 
@@ -154,12 +156,15 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('maxMoneyLoot')
   final int maxMoneyLoot;
 
+  @FoxyFieldMeaning.flags('物品标志', flags: ItemFlags.itemFlagOptions)
   @FoxyFullField('Flags')
   final int flags;
 
+  @FoxyFieldMeaning.flags('额外标志', flags: ItemFlags.itemFlagsExtraOptions)
   @FoxyFullField('FlagsExtra')
   final int flagsExtra;
 
+  @FoxyFieldMeaning.flags('自定义标志', flags: ItemFlags.itemFlagsCustomOptions)
   @FoxyFullField('flagsCustom')
   final int flagsCustom;
 
@@ -198,6 +203,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('dmg_max2')
   final double dmgMax2;
 
+  @FoxyFieldMeaning.enumValues('弹药类型', values: ItemEnums.itemAmmoTypeOptions)
   @FoxyFullField('ammo_type')
   final int ammoType;
 
@@ -215,6 +221,7 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('ScalingStatDistribution')
   final int scalingStatDistribution;
 
+  @FoxyFieldMeaning.flags('缩放标志', flags: ItemFlags.itemScalingStatValueOptions)
   @FoxyFullField('ScalingStatValue')
   final int scalingStatValue;
 
@@ -407,9 +414,11 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('spellcategorycooldown_5')
   final int spellCategoryCooldown5;
 
+  @FoxyFieldMeaning.flags('允许职业', flags: ItemFlags.allowableClassOptions)
   @FoxyFullField('AllowableClass')
   final int allowableClass;
 
+  @FoxyFieldMeaning.flags('允许种族', flags: ItemFlags.allowableRaceOptions)
   @FoxyFullField('AllowableRace')
   final int allowableRace;
 
@@ -446,6 +455,10 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('RequiredReputationFaction')
   final int requiredReputationFaction;
 
+  @FoxyFieldMeaning.enumValues(
+    '声望等级',
+    values: ItemEnums.itemReputationRankOptions,
+  )
   @FoxyFullField('RequiredReputationRank')
   final int requiredReputationRank;
 
@@ -513,9 +526,17 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('PageText')
   final int pageText;
 
+  @FoxyFieldMeaning.enumValues(
+    '页面材质',
+    values: ItemEnums.itemPageMaterialOptions,
+  )
   @FoxyFullField('PageMaterial')
   final int pageMaterial;
 
+  @FoxyFieldMeaning.enumValues(
+    '语言',
+    values: GossipMenuOptionConstants.npcTextLanguages,
+  )
   @FoxyFullField('LanguageID')
   final int languageId;
 

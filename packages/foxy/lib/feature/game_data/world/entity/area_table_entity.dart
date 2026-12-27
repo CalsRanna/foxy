@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'area_table_entity.g.dart';
 
@@ -21,6 +22,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   @FoxyFullField('AreaBit')
   final int areaBit;
 
+  @FoxyFieldMeaning.flags('区域标志', flags: AreaTableConstants.areaFlagOptions)
   @FoxyFullField('Flags')
   final int flags;
 
@@ -96,6 +98,10 @@ class AreaTableEntity with _AreaTableEntityMixin {
   @FoxyFullField('AreaName_lang_Flags')
   final int areaNameLangFlags;
 
+  @FoxyFieldMeaning.enumValues(
+    '区域阵营',
+    values: AreaTableConstants.areaTeamOptions,
+  )
   @FoxyFullField('FactionGroupMask')
   final int factionGroupMask;
 

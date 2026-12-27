@@ -94,7 +94,7 @@ Foxy 的项目级**硬性约定**（可判定的规则，不是建议）。行�
 | `no_redundant_dialog_width_constraint` | 含 `FoxyFormDialog` 的页面禁止再套冗余 `ConstrainedBox(maxWidth: ...)` |
 | `no_sized_box_spacing` | 禁止使用无 `child:` 的单轴数字 `SizedBox` 做元素间距（改用 `spacing:` / `runSpacing:`） |
 | `no_unapproved_tooltip` | UI 源码禁止新增 `Tooltip`、`RawTooltip`、`ShadTooltip` 或传入 `tooltip:` 参数（显式 `null` 除外）。图标的无障碍描述使用 `semanticLabel` |
-| `picker_field_requires_meaning` | 绑定到 Entity 字段的 `FoxyEnumPicker` / `FoxyFlagPicker` 若未在 `*_view.dart` 中使用编译期常量 `options`/`flags`，必须在 Entity 字段上声明 `@FoxyFieldMeaning` |
+| `picker_field_requires_meaning` | 表单中的 `FoxyEnumPicker` / `FoxyFlagPicker` 绑定实体字段时，该字段必须声明 `@FoxyFieldMeaning`，常量选项也遵循此规则 |
 | `primary_key_must_be_editable` | 普通详情表单和一对一关联表单均须保留 `@FoxyFullField(key: true)` 对应的输入框，编辑时不得隐藏、禁用或改为只读 |
 | `repository_no_save` | Repository 不得暴露裸 `save*`，改用生成的 store/update/destroy |
 | `repository_no_transaction` | Repository 禁止引用 `DatabaseTransaction` 或调用 `.transaction(...)` |

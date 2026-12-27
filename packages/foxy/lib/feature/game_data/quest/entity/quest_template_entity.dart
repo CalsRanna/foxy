@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/quest/semantics/quest_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'quest_template_entity.g.dart';
 
@@ -12,6 +13,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('ID', key: true)
   final int id;
 
+  @FoxyFieldMeaning.enumValues('完成方式', values: QuestEnums.questMethodOptions)
   @FoxyFullField('QuestType')
   final int questType;
 
@@ -60,12 +62,20 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('RewardNextQuest')
   final int rewardNextQuest;
 
+  @FoxyFieldMeaning.enumValues(
+    '经验奖励档位',
+    values: QuestEnums.questRewardDifficultyOptions,
+  )
   @FoxyFullField('RewardXPDifficulty')
   final int rewardXpDifficulty;
 
   @FoxyFullField('RewardMoney')
   final int rewardMoney;
 
+  @FoxyFieldMeaning.enumValues(
+    '金钱奖励档位',
+    values: QuestEnums.questRewardDifficultyOptions,
+  )
   @FoxyFullField('RewardMoneyDifficulty')
   final int rewardMoneyDifficulty;
 
@@ -87,6 +97,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('StartItem')
   final int startItem;
 
+  @FoxyFieldMeaning.flags('任务标志', flags: QuestFlags.questFlagOptions)
   @FoxyFullField('Flags')
   final int flags;
 
@@ -331,6 +342,7 @@ class QuestTemplateEntity with _QuestTemplateEntityMixin {
   @FoxyFullField('TimeAllowed')
   final int timeAllowed;
 
+  @FoxyFieldMeaning.flags('允许种族', flags: ItemFlags.allowableRaceOptions)
   @FoxyFullField('AllowableRaces')
   final int allowableRaces;
 

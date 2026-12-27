@@ -292,7 +292,8 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 ### `FoxySemanticsGenerator`（[semantics_generator.dart](../../packages/foxy_generator/lib/src/semantics/semantics_generator.dart)）
 
 - [游戏数据语义入口](../../packages/foxy/lib/feature/game_data/semantics/game_data_field_semantics.dart) 生成同目录的 `game_data_field_semantics.g.dart`。
-- `SemanticsReader` 先读取 `@FoxyFullEntity` 上各字段的 `@FoxyFieldMeaning` 声明。同一物理表列重复声明会导致生成失败。`ViewPicker` 再从 `*_view.dart` 中的 `FoxyEnumPicker` 和 `FoxyFlagPicker` 补齐缺失项。只有能解析到实体字段的常量选项参与推断，显式注解优先。
+- `SemanticsReader` 只从 `@FoxyFullEntity` 的字段读取 `@FoxyFieldMeaning`，按 `@FoxyFullField` 的物理列名登记。同一物理表列重复声明会导致生成失败。页面标题、控件和控制器命名不参与生成。
+- 表单的枚举与位标志选择器和实体注解共用 `foxy_game` 中的选项定义。`picker_field_requires_meaning` 检查绑定的实体字段是否已声明语义。
 - `.conditional(dependsOn:, branches:)` 的依赖从实体字段名转换为物理列名。分支方法放在所属业务域的 `semantics/` 中，注册表入口要导入该方法所在的库。运行时按需展开分支。
 - `semantics_model.dart` 分别表示枚举、位标志、引用和条件分支。`SemanticsEmitter` 按表名、列名排序后写出 `GameDataFieldSemantics.values`，供引用图、活动日志和博学者使用。
 

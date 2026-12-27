@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'game_object_template_addon_entity.g.dart';
 
@@ -14,6 +15,10 @@ class GameObjectTemplateAddonEntity with _GameObjectTemplateAddonEntityMixin {
   final int faction;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.flags(
+    '游戏对象标志位',
+    flags: GameObjectConstants.gameObjectFlagItems,
+  )
   @FoxyFullField('flags')
   final int flags;
 

@@ -33,6 +33,10 @@ class PlayerCreateInfoActionEntity with _PlayerCreateInfoActionEntityMixin {
   final int action;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '类型',
+    values: PlayerCreateInfoConstants.playerActionButtonTypeOptions,
+  )
   @FoxyFullField('type')
   final int type;
 

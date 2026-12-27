@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'glyph_property_entity.g.dart';
 
@@ -19,6 +20,10 @@ class GlyphPropertyEntity with _GlyphPropertyEntityMixin {
   final int spellId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '雕文类型',
+    values: GlyphPropertyConstants.glyphPropertySlotTypeOptions,
+  )
   @FoxyFullField('GlyphSlotFlags')
   final int glyphSlotFlags;
 

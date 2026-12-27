@@ -40,6 +40,7 @@ class SpellLootTemplateEntity with _SpellLootTemplateEntityMixin {
   final double chance;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues('需要任务', values: CreatureEnums.booleanOptions)
   @FoxyFullField('QuestRequired')
   final bool questRequired;
 

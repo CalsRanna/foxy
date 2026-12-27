@@ -2,7 +2,6 @@ import 'package:analyzer/dart/constant/value.dart';
 import 'package:analyzer/dart/element/element.dart';
 import 'package:build/build.dart';
 import 'package:foxy_generator/src/semantics/semantics_model.dart';
-import 'package:foxy_generator/src/semantics/view_picker.dart';
 import 'package:foxy_generator/src/shared/convention.dart';
 import 'package:glob/glob.dart';
 import 'package:source_gen/source_gen.dart';
@@ -43,7 +42,7 @@ Map<int, String>? _intStringMap(DartObject? object) {
   return result;
 }
 
-/// Explicit field annotations take priority over inferred picker options.
+/// Collects physical column meanings directly from annotated entities.
 final class SemanticsReader {
   final BuildStep _buildStep;
 
@@ -59,47 +58,7 @@ final class SemanticsReader {
         _collectClass(classElement, tables);
       }
     }
-    await for (final picker in ViewPicker.readAll(_buildStep)) {
-      await _applyPicker(tables, picker);
-    }
     return tables;
-  }
-
-  Future<void> _applyPicker(TableMeanings tables, ViewPicker picker) async {
-    final entity = await picker.resolveEntity(_buildStep);
-    if (entity == null) return;
-    final table =
-        ConstantReader(_fullEntityChecker.firstAnnotationOfExact(entity))
-            .peek('table')
-            ?.stringValue ??
-        tableNameOf(entity.name ?? '');
-    if (table.isEmpty) return;
-    final field = entity.fields
-        .where((field) => !field.isStatic && field.isOriginDeclaration)
-        .where(
-          (field) =>
-              field.name == picker.fieldName ||
-              field.name == '${picker.fieldName}_',
-        )
-        .firstOrNull;
-    if (field == null) return;
-    final column = ConstantReader(
-      _fullFieldChecker.firstAnnotationOfExact(field),
-    ).peek('name')?.stringValue;
-    if (column == null || column.isEmpty) return;
-    if (tables[table]?.containsKey(column) ?? false) return;
-    final label = picker.label.isEmpty ? column : picker.label;
-    final ColumnMeaning meaning;
-    if (picker.isEnum) {
-      final options = _intStringMap(picker.options);
-      if (options == null) return;
-      meaning = EnumMeaning(label, options);
-    } else {
-      final flags = _flagMeanings(picker.options);
-      if (flags == null) return;
-      meaning = FlagsMeaning(label, flags);
-    }
-    tables.putIfAbsent(table, () => {})[column] = meaning;
   }
 
   void _collectClass(ClassElement classElement, TableMeanings tables) {

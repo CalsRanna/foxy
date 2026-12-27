@@ -168,6 +168,20 @@ abstract final class ItemEnums {
     8: '皮甲', // Leather
   };
 
+  static const itemAmmoTypeOptions = {0: '无', 2: '箭', 3: '子弹'};
+
+  /// PageTextMaterial.dbc IDs (`0` = none).
+  static const itemPageMaterialOptions = {
+    0: '无',
+    1: '羊皮纸',
+    2: '石板',
+    3: '大理石',
+    4: '银质',
+    5: '青铜',
+    6: '情人节',
+    7: '伊利丹',
+  };
+
   /// FoodType options
   static const itemFoodTypeOptions = {
     0: '无', // None

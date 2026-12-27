@@ -35,18 +35,20 @@ void main() {
     );
   });
 
-  test('pickers fill missing columns without overriding annotations', () async {
+  test('view pickers cannot add or change field meanings', () async {
+    final assets = _assets(_meaningEntitySource)
+      ..[_viewEntityAsset] = _viewEntitySource
+      ..[_viewAsset] = _viewSource;
     await testBuilder(
       foxySemanticsBuilder(BuilderOptions.empty),
-      _assets(_meaningEntitySource),
+      assets,
       isInput: (assetId) => assetId == _semanticsInputAsset,
       outputs: {
         _semanticsOutputAsset: decodedMatches(
           allOf(<Matcher>[
-            contains("'rank': ColumnSemantics.enumValues("),
-            contains("1: '精英'"),
-            contains("'extra_flags': ColumnSemantics.flags("),
-            contains("ColumnFlag(value: 4, label: '隐藏')"),
+            isNot(contains("'rank':")),
+            isNot(contains("'extra_flags':")),
+            isNot(contains("'dynamic_value':")),
             contains("label: '生物类型'"),
             isNot(contains('选择器类型')),
             isNot(contains('只在界面显示')),
@@ -261,8 +263,6 @@ Map<String, String> _assets(String entitySource) => {
   ),
   _meaningEntityAsset: entitySource,
   _semanticsInputAsset: _semanticsInputSource,
-  _viewEntityAsset: _viewEntitySource,
-  _viewAsset: _viewSource,
   ..._gameDefinitionAssets(),
 };
 

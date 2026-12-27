@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'quest_template_addon_entity.g.dart';
 
@@ -18,6 +19,7 @@ class QuestTemplateAddonEntity with _QuestTemplateAddonEntityMixin {
   @FoxyFullField('MaxLevel')
   final int maxLevel;
 
+  @FoxyFieldMeaning.flags('允许职业', flags: ItemFlags.allowableClassOptions)
   @FoxyFullField('AllowableClasses')
   final int allowableClasses;
 
@@ -82,6 +84,7 @@ class QuestTemplateAddonEntity with _QuestTemplateAddonEntityMixin {
   final int providedItemCount;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.flags('任务特殊标志', flags: QuestFlags.questSpecialFlagOptions)
   @FoxyFullField('SpecialFlags')
   final int specialFlags;
 

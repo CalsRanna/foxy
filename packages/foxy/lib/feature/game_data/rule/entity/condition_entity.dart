@@ -84,12 +84,24 @@ class ConditionEntity with _ConditionEntityMixin {
   )
   final int conditionValue3;
 
+  @FoxyFieldMeaning.enumValues(
+    '否定条件',
+    values: ConditionValueConfig.conditionBooleanOptions,
+  )
   @FoxyFullField('NegativeCondition')
   final int negativeCondition;
 
+  @FoxyFieldMeaning.enumValues(
+    '法术失败类型',
+    values: ConditionErrorTypes.conditionErrorTypeOptions,
+  )
   @FoxyFullField('ErrorType')
   final int errorType;
 
+  @FoxyFieldMeaning.enumValues(
+    '自定义错误',
+    values: ConditionErrorTypes.conditionCustomErrorOptions,
+  )
   @FoxyFullField('ErrorTextId')
   final int errorTextId;
 

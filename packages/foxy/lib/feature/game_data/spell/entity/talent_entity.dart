@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'talent_entity.g.dart';
 
@@ -75,6 +76,10 @@ class TalentEntity with _TalentEntityMixin {
   @FoxyFullField('PrereqRank2')
   final int prereqRank2;
 
+  @FoxyFieldMeaning.enumValues(
+    '加入法术书',
+    values: TalentConstants.talentAddToSpellBookOptions,
+  )
   @FoxyFullField('Flags')
   final int flags;
 

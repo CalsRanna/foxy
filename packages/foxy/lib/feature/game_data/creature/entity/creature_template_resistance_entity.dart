@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'creature_template_resistance_entity.g.dart';
 
@@ -14,6 +15,10 @@ class CreatureTemplateResistanceEntity
   final int creatureID;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '抗性类型',
+    values: CreatureEnums.resistanceSchoolOptions,
+  )
   @FoxyFullField('School', key: true)
   final int school;
 

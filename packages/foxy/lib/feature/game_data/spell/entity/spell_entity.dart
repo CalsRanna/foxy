@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'spell_entity.g.dart';
 
@@ -23,51 +24,97 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('Category')
   final int category;
 
+  @FoxyFieldMeaning.enumValues(
+    '驱散类型',
+    values: SpellEnums.spellDispelTypeOptions,
+  )
   @FoxyFullField('DispelType')
   final int dispelType;
 
+  @FoxyFieldMeaning.enumValues('机制', values: SpellEnums.spellMechanicOptions)
   @FoxyFullField('Mechanic')
   final int mechanic;
 
+  @FoxyFieldMeaning.flags(
+    '属性 (Attributes)',
+    flags: SpellFlags.spellAttr0Options,
+  )
   @FoxyFullField('Attributes')
   final int attributes;
 
+  @FoxyFieldMeaning.flags(
+    '属性Ex (AttributesEx)',
+    flags: SpellFlags.spellAttr1Options,
+  )
   @FoxyFullField('AttributesEx')
   final int attributesEx;
 
+  @FoxyFieldMeaning.flags(
+    '属性ExB (AttributesExB)',
+    flags: SpellFlags.spellAttr2Options,
+  )
   @FoxyFullField('AttributesExB')
   final int attributesExB;
 
+  @FoxyFieldMeaning.flags(
+    '属性ExC (AttributesExC)',
+    flags: SpellFlags.spellAttr3Options,
+  )
   @FoxyFullField('AttributesExC')
   final int attributesExC;
 
+  @FoxyFieldMeaning.flags(
+    '属性ExD (AttributesExD)',
+    flags: SpellFlags.spellAttr4Options,
+  )
   @FoxyFullField('AttributesExD')
   final int attributesExD;
 
+  @FoxyFieldMeaning.flags(
+    '属性ExE (AttributesExE)',
+    flags: SpellFlags.spellAttr5Options,
+  )
   @FoxyFullField('AttributesExE')
   final int attributesExE;
 
+  @FoxyFieldMeaning.flags(
+    '属性ExF (AttributesExF)',
+    flags: SpellFlags.spellAttr6Options,
+  )
   @FoxyFullField('AttributesExF')
   final int attributesExF;
 
+  @FoxyFieldMeaning.flags(
+    '属性ExG (AttributesExG)',
+    flags: SpellFlags.spellAttr7Options,
+  )
   @FoxyFullField('AttributesExG')
   final int attributesExG;
 
+  @FoxyFieldMeaning.flags('变形掩码', flags: SpellFlags.shapeshiftFormMaskOptions)
   @FoxyFullField('ShapeshiftMask0')
   final int shapeshiftMask0;
 
+  @FoxyFieldMeaning.flags('变形掩码高32位', flags: SpellFlags.spellClassMaskBits)
   @FoxyFullField('ShapeshiftMask1')
   final int shapeshiftMask1;
 
+  @FoxyFieldMeaning.flags('变形排除', flags: SpellFlags.shapeshiftFormMaskOptions)
   @FoxyFullField('ShapeshiftExclude0')
   final int shapeshiftExclude0;
 
+  @FoxyFieldMeaning.flags('变形排除高32位', flags: SpellFlags.spellClassMaskBits)
   @FoxyFullField('ShapeshiftExclude1')
   final int shapeshiftExclude1;
 
+  @FoxyFieldMeaning.flags('目标限制', flags: SpellFlags.spellCastTargetFlagsOptions)
   @FoxyFullField('Targets')
   final int targets;
 
+  @FoxyFieldMeaning.flags(
+    '目标生物类型',
+    flags: SpellFlags.targetCreatureTypeMaskOptions,
+  )
   @FoxyFullField('TargetCreatureType')
   final int targetCreatureType;
 
@@ -79,18 +126,29 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('RequiresSpellFocus')
   final int requiresSpellFocus;
 
+  @FoxyFieldMeaning.flags('施法朝向', flags: SpellFlags.spellFacingFlagsOptions)
   @FoxyFullField('FacingCasterFlags')
   final int facingCasterFlags;
 
+  @FoxyFieldMeaning.enumValues('施法者状态', values: SpellEnums.auraStateTypeOptions)
   @FoxyFullField('CasterAuraState')
   final int casterAuraState;
 
+  @FoxyFieldMeaning.enumValues('目标状态', values: SpellEnums.auraStateTypeOptions)
   @FoxyFullField('TargetAuraState')
   final int targetAuraState;
 
+  @FoxyFieldMeaning.enumValues(
+    '排除自身状态',
+    values: SpellEnums.auraStateTypeOptions,
+  )
   @FoxyFullField('ExcludeCasterAuraState')
   final int excludeCasterAuraState;
 
+  @FoxyFieldMeaning.enumValues(
+    '排除目标状态',
+    values: SpellEnums.auraStateTypeOptions,
+  )
   @FoxyFullField('ExcludeTargetAuraState')
   final int excludeTargetAuraState;
 
@@ -128,15 +186,25 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('CategoryRecoveryTime')
   final int categoryRecoveryTime;
 
+  @FoxyFieldMeaning.flags('打断标志', flags: SpellFlags.spellInterruptFlagsOptions)
   @FoxyFullField('InterruptFlags')
   final int interruptFlags;
 
+  @FoxyFieldMeaning.flags(
+    '光环打断标志',
+    flags: SpellFlags.spellAuraInterruptFlagsOptions,
+  )
   @FoxyFullField('AuraInterruptFlags')
   final int auraInterruptFlags;
 
+  @FoxyFieldMeaning.flags(
+    '引导打断标志',
+    flags: SpellFlags.spellChannelInterruptFlagsOptions,
+  )
   @FoxyFullField('ChannelInterruptFlags')
   final int channelInterruptFlags;
 
+  @FoxyFieldMeaning.flags('触发标志', flags: SpellFlags.spellProcFlagsOptions)
   @FoxyFullField('ProcTypeMask')
   final int procTypeMask;
 
@@ -163,6 +231,7 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('DurationIndex')
   final int durationIndex;
 
+  @FoxyFieldMeaning.enumValues('资源类型', values: SpellEnums.spellPowerTypeOptions)
   @FoxyFullField('PowerType')
   final int powerType;
 
@@ -268,12 +337,14 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('ReagentCount7')
   final int reagentCount7;
 
+  @FoxyFieldMeaning.enumValues('装备类型', values: SpellEnums.spellItemClassOptions)
   @FoxyFullField('EquippedItemClass')
   final int equippedItemClass;
 
   @FoxyFullField('EquippedItemSubclass')
   final int equippedItemSubclass;
 
+  @FoxyFieldMeaning.flags('装备栏位', flags: SpellFlags.inventoryTypeOptions)
   @FoxyFullField('EquippedItemInvTypes')
   final int equippedItemInvTypes;
 
@@ -716,24 +787,33 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('MaxTargetLevel')
   final int maxTargetLevel;
 
+  @FoxyFieldMeaning.enumValues('法术族', values: SpellEnums.spellFamilyNameOptions)
   @FoxyFullField('SpellClassSet')
   final int spellClassSet;
 
+  @FoxyFieldMeaning.flags('分类掩码 0', flags: SpellFlags.spellClassMaskBits)
   @FoxyFullField('SpellClassMask0')
   final int spellClassMask0;
 
+  @FoxyFieldMeaning.flags('分类掩码 1', flags: SpellFlags.spellClassMaskBits)
   @FoxyFullField('SpellClassMask1')
   final int spellClassMask1;
 
+  @FoxyFieldMeaning.flags('分类掩码 2', flags: SpellFlags.spellClassMaskBits)
   @FoxyFullField('SpellClassMask2')
   final int spellClassMask2;
 
   @FoxyFullField('MaxTargets')
   final int maxTargets;
 
+  @FoxyFieldMeaning.enumValues('伤害类型', values: SpellEnums.spellDmgClassOptions)
   @FoxyFullField('DefenseType')
   final int defenseType;
 
+  @FoxyFieldMeaning.enumValues(
+    '防止类型',
+    values: SpellEnums.spellPreventionTypeOptions,
+  )
   @FoxyFullField('PreventionType')
   final int preventionType;
 
@@ -753,6 +833,10 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('MinFactionID')
   final int minFactionID;
 
+  @FoxyFieldMeaning.enumValues(
+    '最低声望等级',
+    values: SpellEnums.spellReputationRankOptions,
+  )
   @FoxyFullField('MinReputation')
   final int minReputation;
 

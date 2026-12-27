@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'creature_on_kill_reputation_entity.g.dart';
 
@@ -20,15 +21,25 @@ class CreatureOnKillReputationEntity with _CreatureOnKillReputationEntityMixin {
   @FoxyFullField('RewOnKillRepFaction2')
   final int rewOnKillRepFaction2;
 
+  @FoxyFieldMeaning.enumValues(
+    '最高声望 1',
+    values: CreatureEnums.maxStandingOptions,
+  )
   @FoxyFullField('MaxStanding1')
   final int maxStanding1;
 
+  @FoxyFieldMeaning.enumValues(
+    '最高声望 2',
+    values: CreatureEnums.maxStandingOptions,
+  )
   @FoxyFullField('MaxStanding2')
   final int maxStanding2;
 
+  @FoxyFieldMeaning.enumValues('包括声望组 1', values: CreatureEnums.booleanOptions)
   @FoxyFullField('IsTeamAward1')
   final bool isTeamAward1;
 
+  @FoxyFieldMeaning.enumValues('包括声望组 2', values: CreatureEnums.booleanOptions)
   @FoxyFullField('IsTeamAward2')
   final bool isTeamAward2;
 
@@ -41,6 +52,7 @@ class CreatureOnKillReputationEntity with _CreatureOnKillReputationEntityMixin {
   final double rewOnKillRepValue2;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues('区分阵营', values: CreatureEnums.booleanOptions)
   @FoxyFullField('TeamDependent')
   final int teamDependent;
 

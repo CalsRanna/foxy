@@ -10,6 +10,13 @@ void main() {
     expect(ItemEnums.itemMaterialOptions.keys.toSet(), {
       for (var value = -1; value <= 8; value++) value,
     });
+    expect(ItemEnums.itemAmmoTypeOptions, {0: '无', 2: '箭', 3: '子弹'});
+    expect(
+      ItemEnums.itemPageMaterialOptions.keys,
+      orderedEquals([0, 1, 2, 3, 4, 5, 6, 7]),
+    );
+    expect(ItemEnums.itemPageMaterialOptions[1], '羊皮纸');
+    expect(ItemEnums.itemPageMaterialOptions[7], '伊利丹');
     expect(ItemEnums.itemSpellTriggerOptions.keys.toSet(), {0, 1, 2, 4, 5, 6});
     expect(ItemEnums.itemStatTypeOptions.keys.toSet(), {
       for (var value = 0; value < 49; value++) value,

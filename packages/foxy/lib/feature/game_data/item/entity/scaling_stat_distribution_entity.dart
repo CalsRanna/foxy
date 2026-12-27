@@ -11,42 +11,82 @@ class ScalingStatDistributionEntity with _ScalingStatDistributionEntityMixin {
   final int id;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '属性类型 0',
+    values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
+  )
   @FoxyFullField('StatID0')
   final int statId0;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '属性类型 1',
+    values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
+  )
   @FoxyFullField('StatID1')
   final int statId1;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '属性类型 2',
+    values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
+  )
   @FoxyFullField('StatID2')
   final int statId2;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '属性类型 3',
+    values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
+  )
   @FoxyFullField('StatID3')
   final int statId3;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '属性类型 4',
+    values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
+  )
   @FoxyFullField('StatID4')
   final int statId4;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '属性类型 5',
+    values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
+  )
   @FoxyFullField('StatID5')
   final int statId5;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '属性类型 6',
+    values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
+  )
   @FoxyFullField('StatID6')
   final int statId6;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '属性类型 7',
+    values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
+  )
   @FoxyFullField('StatID7')
   final int statId7;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '属性类型 8',
+    values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
+  )
   @FoxyFullField('StatID8')
   final int statId8;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '属性类型 9',
+    values: ScalingStatDistributionConstants.scalingStatDistributionStatOptions,
+  )
   @FoxyFullField('StatID9')
   final int statId9;
 

@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'gem_property_entity.g.dart';
 
@@ -24,6 +25,10 @@ class GemPropertyEntity with _GemPropertyEntityMixin {
   final int maxCountItem;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '宝石颜色',
+    values: GemPropertyConstants.gemPropertyColorOptions,
+  )
   @FoxyFullField('Type')
   final int type;
 

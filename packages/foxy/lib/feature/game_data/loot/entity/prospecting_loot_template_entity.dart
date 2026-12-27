@@ -1,5 +1,6 @@
 import 'package:foxy/feature/game_data/loot/semantics/loot_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'prospecting_loot_template_entity.g.dart';
 
@@ -39,9 +40,11 @@ class ProspectingLootTemplateEntity with _ProspectingLootTemplateEntityMixin {
   final double chance;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues('需要任务', values: CreatureEnums.booleanOptions)
   @FoxyFullField('QuestRequired')
   final bool questRequired;
 
+  @FoxyFieldMeaning.flags('掉落模式', flags: CreatureFlags.lootModeFlagOptions)
   @FoxyFullField('LootMode')
   final int lootMode;
 

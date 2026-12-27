@@ -65,6 +65,7 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFullField('entry', key: true)
   final int entry;
 
+  @FoxyFieldMeaning.enumValues('属性资料片', values: CreatureEnums.expansionOptions)
   @FoxyFullField('exp')
   final int exp;
 
@@ -147,6 +148,10 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFullField('movementId')
   final int movementId;
 
+  @FoxyFieldMeaning.enumValues(
+    '默认移动方式',
+    values: CreatureEnums.movementTypeOptions,
+  )
   @FoxyFullField('MovementType')
   final int movementType;
 
@@ -169,6 +174,7 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFullField('pickpocketloot')
   final int pickpocketLoot;
 
+  @FoxyFieldMeaning.enumValues('种族领袖', values: CreatureEnums.booleanOptions)
   @FoxyFullField('RacialLeader')
   final int racialLeader;
 
@@ -182,6 +188,7 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFullField('rank')
   final int rank;
 
+  @FoxyFieldMeaning.enumValues('自动回复生命', values: CreatureEnums.booleanOptions)
   @FoxyFullField('RegenHealth')
   final int regenHealth;
 
@@ -231,6 +238,7 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFullField('unit_flags')
   final int unitFlags;
 
+  @FoxyFieldMeaning.flags('单位标志 2', flags: CreatureFlags.unitFlag2Options)
   @FoxyFullField('unit_flags2')
   final int unitFlags2;
 

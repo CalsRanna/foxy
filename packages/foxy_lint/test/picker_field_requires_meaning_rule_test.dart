@@ -47,8 +47,35 @@ Object build(SampleViewModel viewModel) => FoxyEnumPicker<int>(
 ''');
   }
 
-  void test_constOptionsInView_doesNotReport() async {
-    await assertNoDiagnostics(r'''
+  void test_constFlagsOnLinkedRowWithoutAnnotation_reports() async {
+    const source = r'''
+class FoxyFlagPicker {
+  const FoxyFlagPicker({required Object controller, required List<int> flags});
+}
+class SampleEntity {
+  final int mask;
+  const SampleEntity(this.mask);
+}
+class SampleViewModel {
+  final items = <SampleEntity>[];
+  final Object maskController = Object();
+}
+class Form {
+  final viewModel = SampleViewModel();
+}
+const kFlags = [1, 2];
+Object build(Form form) => FoxyFlagPicker(
+  controller: form.viewModel.maskController,
+  flags: kFlags,
+);
+''';
+    await assertDiagnostics(source, [
+      lint(source.lastIndexOf('FoxyFlagPicker'), 'FoxyFlagPicker'.length),
+    ]);
+  }
+
+  void test_constOptionsInViewWithoutAnnotation_reports() async {
+    const source = r'''
 class FoxyEnumPicker<T> {
   const FoxyEnumPicker({required Object controller, required Map<int, String> options});
 }
@@ -65,7 +92,13 @@ Object build(SampleViewModel viewModel) => FoxyEnumPicker<int>(
   controller: viewModel.kindController,
   options: kOptions,
 );
-''');
+''';
+    await assertDiagnostics(source, [
+      lint(
+        source.lastIndexOf('FoxyEnumPicker<int>'),
+        'FoxyEnumPicker<int>'.length,
+      ),
+    ]);
   }
 
   void test_nonConstOptionsWithoutAnnotation_reports() async {

@@ -18,6 +18,10 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   final int optionId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '图标',
+    values: GossipMenuOptionConstants.gossipOptionIcons,
+  )
   @FoxyFullField('OptionIcon')
   final int optionIcon;
 
@@ -29,13 +33,22 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   final int optionBroadcastTextId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '类型',
+    values: GossipMenuOptionConstants.gossipOptionTypes,
+  )
   @FoxyFullField('OptionType')
   final int optionType;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.flags('所需 NPC 标志', flags: CreatureFlags.npcFlagOptions)
   @FoxyFullField('OptionNpcFlag')
   final int optionNpcFlag;
 
+  @FoxyFieldMeaning.enumValues(
+    '需要输入文本',
+    values: GossipMenuOptionConstants.gossipBooleanOptions,
+  )
   @FoxyFullField('BoxCoded')
   final int boxCoded;
 

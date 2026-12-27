@@ -1,4 +1,5 @@
 import 'package:foxy_annotation/foxy_annotation.dart';
+import 'package:foxy_game/definition.dart';
 
 part 'item_extended_cost_entity.g.dart';
 
@@ -28,6 +29,10 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
   final int arenaPoints;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '竞技场赛制',
+    values: ItemExtendedCostConstants.arenaSlotOptions,
+  )
   @FoxyFullField('ArenaBracket')
   final int arenaBracket;
 
