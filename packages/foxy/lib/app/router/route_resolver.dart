@@ -5,6 +5,7 @@ import 'package:foxy/app/catalog/table_display_names.dart';
 import 'package:foxy/app/router/route_resolver.routes.g.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_menu.dart';
+import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 
 /// Result of resolving a physical table (and optional key values) to a Foxy
 /// route and menu.
@@ -450,11 +451,12 @@ final class RouteResolver {
   };
 
   static bool _isSignedColumn(String normalizedTable, String column) =>
-      ReferenceGraph.defaultMatchModeOverrides[(
-        normalizedTable,
-        column.toLowerCase(),
-      )] ==
-      ReferenceMatchMode.signed;
+      GameDataFieldSemantics.values[normalizedTable]?.entries.any(
+        (entry) =>
+            entry.key.toLowerCase() == column.toLowerCase() &&
+            entry.value.reference?.matchMode == ReferenceMatchMode.signed,
+      ) ??
+      false;
 
   static Map<String, int> _lowercaseIntValues(Map<String, Object?> input) {
     final result = <String, int>{};

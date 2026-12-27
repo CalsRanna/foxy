@@ -115,7 +115,7 @@ final class DescribeFieldValuesTool extends AgentTool {
       'semantics':
           semantics.kind == ColumnSemanticKind.conditional && context != null
           ? semantics.describeForRow(columnName, context)
-          : semantics.toJson(),
+          : semantics.toJson(column: columnName),
     };
   }
 }

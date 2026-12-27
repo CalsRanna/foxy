@@ -654,6 +654,16 @@ void main() {
       }
     });
 
+    test('only previous quest IDs are looked up by absolute value', () {
+      final graph = ReferenceGraph.fromSemantics(GameDataFieldSemantics.values);
+      final toQuest = graph.incomingEdges('quest_template', targetColumn: 'ID');
+      expect({
+        for (final edge in toQuest)
+          if (edge.sourceTable == 'quest_template_addon')
+            edge.sourceColumn: edge.matchMode,
+      }, containsPair('NextQuestID', ReferenceMatchMode.exact));
+    });
+
     test('marks signed game_event foreign keys with signed match mode', () {
       final edges = graph.incomingEdges(
         'game_event',

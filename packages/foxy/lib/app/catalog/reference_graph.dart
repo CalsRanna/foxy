@@ -1,6 +1,8 @@
 import 'package:foxy/app/catalog/table_display_names.dart';
 import 'package:foxy_agent/foxy_agent.dart';
 
+export 'package:foxy_agent/foxy_agent.dart' show ReferenceMatchMode;
+
 /// Directed foreign-key edge from a source column to a target table/column.
 final class ReferenceEdge {
   /// Normalized source table name (e.g. `npc_vendor`, `foxy.dbc_spell`).
@@ -77,25 +79,8 @@ final class ReferenceEdge {
 ///
 /// All static and polymorphic reference edges originate from entity-level
 /// `@FoxyFieldMeaning` annotations compiled into `GameDataFieldSemantics.values`.
-/// Negative-only conditional branches (`sourceColumn < 0`) automatically infer
-/// [ReferenceMatchMode.negated], while columns that accept both positive and
-/// negative values for the same target are listed in
-/// [defaultMatchModeOverrides].
+/// [ColumnReference.matchModeFor] is shared with the read-only agent tools.
 final class ReferenceGraph {
-  /// Match-mode overrides for signed foreign-key columns where both `+id` and
-  /// `-id` reference the same target row.
-  static const defaultMatchModeOverrides =
-      <(String, String), ReferenceMatchMode>{
-        ('game_event_creature', 'evententry'): ReferenceMatchMode.signed,
-        ('game_event_gameobject', 'evententry'): ReferenceMatchMode.signed,
-        ('quest_template_addon', 'nextquestid'): ReferenceMatchMode.signed,
-        ('quest_template_addon', 'prevquestid'): ReferenceMatchMode.signed,
-        ('spell_area', 'aura_spell'): ReferenceMatchMode.signed,
-        ('spell_linked_spell', 'spell_effect'): ReferenceMatchMode.signed,
-        ('spell_linked_spell', 'spell_trigger'): ReferenceMatchMode.signed,
-        ('spell_proc', 'spellid'): ReferenceMatchMode.signed,
-      };
-
   final List<ReferenceEdge> _allEdges;
   final Map<String, List<ReferenceEdge>> _incomingByTable;
   final Map<(String, String), List<ReferenceEdge>> _incomingByTarget;
@@ -104,8 +89,7 @@ final class ReferenceGraph {
   factory ReferenceGraph.fromSemantics(
     Map<String, Map<String, ColumnSemantics>> semantics, {
     List<ReferenceEdge> supplementalEdges = const [],
-    Map<(String, String), ReferenceMatchMode> matchModeOverrides =
-        defaultMatchModeOverrides,
+    Map<(String, String), ReferenceMatchMode> matchModeOverrides = const {},
   }) {
     final normalizedOverrides = <(String, String), ReferenceMatchMode>{
       for (final entry in matchModeOverrides.entries)
@@ -144,7 +128,7 @@ final class ReferenceGraph {
               fieldLabel: columnSemantics.label,
               targetTable: reference.table,
               targetColumn: reference.column,
-              matchMode: overrideMode ?? ReferenceMatchMode.exact,
+              matchMode: overrideMode ?? reference.matchMode,
             ),
           );
           continue;
@@ -163,7 +147,7 @@ final class ReferenceGraph {
                 : columnSemantics.label;
             final matchMode =
                 overrideMode ??
-                _inferConditionalMatchMode(sourceColumn, branch.when);
+                reference.matchModeFor(sourceColumn, branch.when);
             recordEdge(
               ReferenceEdge(
                 sourceTable: sourceTable,
@@ -376,33 +360,6 @@ final class ReferenceGraph {
       '${edge.sourceTable}|${edge.sourceColumn.toLowerCase()}|'
       '${edge.targetTable}|${edge.targetColumn.toLowerCase()}|'
       '${_conditionsSignature(edge.conditions)}';
-
-  static ReferenceMatchMode _inferConditionalMatchMode(
-    String sourceColumn,
-    List<ColumnSemanticCondition> conditions,
-  ) {
-    final lowerColumn = sourceColumn.toLowerCase();
-    for (final condition in conditions) {
-      if (condition.column.toLowerCase() == lowerColumn &&
-          condition.operator == FilterOperator.lessThan &&
-          condition.value == 0) {
-        return ReferenceMatchMode.negated;
-      }
-    }
-    return ReferenceMatchMode.exact;
-  }
-}
-
-/// How a source column value is matched against a target primary key.
-enum ReferenceMatchMode {
-  /// Matches `sourceColumn = targetId`.
-  exact,
-
-  /// Matches `sourceColumn IN (targetId, -targetId)` for signed foreign keys.
-  signed,
-
-  /// Matches `sourceColumn = -targetId` (e.g. negative subgroup IDs).
-  negated,
 }
 
 /// All incoming [ReferenceEdge]s originating from a single [sourceTable].

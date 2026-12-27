@@ -678,8 +678,8 @@ void main() {
         'factiontemplate_dbc': const ['ID'],
       };
       final db = _FakeDb(tables);
-      final graph = ReferenceGraph.fromSemantics(const {
-        'creature_template': {
+      final graph = ReferenceGraph.fromSemantics({
+        'creature_template': const {
           'faction': ColumnSemantics.reference(
             label: '阵营模板',
             reference: ColumnReference(
@@ -689,10 +689,8 @@ void main() {
           ),
         },
         'spell_linked_spell': {
-          'spell_trigger': ColumnSemantics.reference(
-            label: '触发法术',
-            reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
-          ),
+          'spell_trigger': GameDataFieldSemantics
+              .values['spell_linked_spell']!['spell_trigger']!,
         },
       });
       final report = await IntegrityCheckUseCase(
@@ -751,12 +749,10 @@ void main() {
         'spell_dbc': const ['ID'],
       };
       final db = _FakeDb(tables);
-      final graph = ReferenceGraph.fromSemantics(const {
+      final graph = ReferenceGraph.fromSemantics({
         'spell_linked_spell': {
-          'spell_trigger': ColumnSemantics.reference(
-            label: '触发法术',
-            reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
-          ),
+          'spell_trigger': GameDataFieldSemantics
+              .values['spell_linked_spell']!['spell_trigger']!,
         },
       });
       final report = await IntegrityCheckUseCase(

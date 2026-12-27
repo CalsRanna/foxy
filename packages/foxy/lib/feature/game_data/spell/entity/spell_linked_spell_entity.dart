@@ -12,7 +12,8 @@ part 'spell_linked_spell_entity.g.dart';
 class SpellLinkedSpellEntity with _SpellLinkedSpellEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '触发法术（负数表示移除时触发）',
+    '触发法术',
+    negativeMeaning: '移除光环时触发（类型 0）',
     table: 'foxy.dbc_spell',
     column: 'ID',
   )
@@ -21,7 +22,8 @@ class SpellLinkedSpellEntity with _SpellLinkedSpellEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '效果法术（负数表示移除该法术）',
+    '效果法术',
+    negativeMeaning: '类型 2 表示免疫该法术，其他生效类型移除该法术的光环',
     table: 'foxy.dbc_spell',
     column: 'ID',
   )

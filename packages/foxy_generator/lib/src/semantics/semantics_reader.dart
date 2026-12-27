@@ -199,10 +199,22 @@ final class SemanticsReader {
         referenceColumn != null &&
         referenceTable.isNotEmpty &&
         referenceColumn.isNotEmpty) {
+      final negativeMeaning = annotation
+          .getField('negativeMeaning')
+          ?.toStringValue()
+          ?.trim();
+      if (negativeMeaning != null && negativeMeaning.isEmpty) {
+        throw InvalidGenerationSourceError(
+          '@FoxyFieldMeaning on $field has empty negativeMeaning.',
+          todo: 'Fix: describe negative IDs or omit negativeMeaning.',
+          element: field,
+        );
+      }
       return ReferenceMeaning(
         label,
         table: referenceTable,
         column: referenceColumn,
+        negativeMeaning: negativeMeaning,
       );
     }
     throw InvalidGenerationSourceError(

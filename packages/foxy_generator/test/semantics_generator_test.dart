@@ -26,6 +26,7 @@ void main() {
             contains("ColumnFlag(value: 1, label: '不可攻击')"),
             contains('ColumnSemantics.reference('),
             contains("table: 'creature_loot_template'"),
+            contains("negativeMeaning: 'Negative ID'"),
             contains("'payload': ColumnSemantics.conditional("),
             contains("dependsOn: ['type', 'unit_flags']"),
             contains('branches: CodegenBranches.payload'),
@@ -76,6 +77,18 @@ void main() {
       logContains(logs, 'declares @FoxyFieldMeaning more than once'),
       isTrue,
     );
+  });
+
+  test('rejects empty negative ID descriptions', () async {
+    final logs = <String>[];
+    await testBuilder(
+      foxySemanticsBuilder(BuilderOptions.empty),
+      _assets(_meaningEntitySource.replaceFirst('Negative ID', '   ')),
+      isInput: (assetId) => assetId == _semanticsInputAsset,
+      outputs: {},
+      onLog: (record) => logs.add(record.toString()),
+    );
+    expect(logContains(logs, 'empty negativeMeaning'), isTrue);
   });
 
   test('rejects a meaning without a physical column', () async {
@@ -142,6 +155,7 @@ class CodegenMeaningEntity with _CodegenMeaningEntityMixin {
     '掉落模板',
     table: 'creature_loot_template',
     column: 'entry',
+    negativeMeaning: 'Negative ID',
   )
   @FoxyFullField('lootid')
   final int lootId;

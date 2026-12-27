@@ -33,10 +33,12 @@ final class FlagsMeaning extends ColumnMeaning {
 final class ReferenceMeaning extends ColumnMeaning {
   final String table;
   final String column;
+  final String? negativeMeaning;
 
   const ReferenceMeaning(
     super.label, {
     required this.table,
     required this.column,
+    this.negativeMeaning,
   });
 }

@@ -35,7 +35,8 @@ class SpellAreaEntity with _SpellAreaEntityMixin {
 
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '需求光环法术（负数表示要求无此光环）',
+    '需求光环法术',
+    negativeMeaning: '要求没有该光环',
     table: 'foxy.dbc_spell',
     column: 'ID',
   )

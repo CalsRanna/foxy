@@ -24,6 +24,9 @@ final class FoxyFieldMeaning {
   /// Referenced column, set by [FoxyFieldMeaning.reference].
   final String? referenceColumn;
 
+  /// When both signs reference the same row, explains a negative value.
+  final String? negativeMeaning;
+
   /// Entity field names used to determine a conditional meaning.
   final List<String>? dependsOn;
 
@@ -56,7 +59,15 @@ final class FoxyFieldMeaning {
     String label, {
     required String table,
     required String column,
-  }) : this._(label, null, null, table, column);
+    String? negativeMeaning,
+  }) : this._(
+         label,
+         null,
+         null,
+         table,
+         column,
+         negativeMeaning: negativeMeaning,
+       );
 
   const FoxyFieldMeaning._(
     this.label,
@@ -64,6 +75,7 @@ final class FoxyFieldMeaning {
     this.flags,
     this.referenceTable,
     this.referenceColumn, {
+    this.negativeMeaning,
     this.dependsOn,
     this.branches,
   });

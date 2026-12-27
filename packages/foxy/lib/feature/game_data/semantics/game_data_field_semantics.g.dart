@@ -4384,7 +4384,11 @@ abstract final class GameDataFieldSemantics {
     'game_event_creature': {
       'eventEntry': ColumnSemantics.reference(
         label: '世界事件',
-        reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
+        reference: ColumnReference(
+          table: 'game_event',
+          column: 'eventEntry',
+          negativeMeaning: '事件未激活时生成',
+        ),
       ),
       'guid': ColumnSemantics.reference(
         label: '生物实例',
@@ -4408,7 +4412,11 @@ abstract final class GameDataFieldSemantics {
     'game_event_gameobject': {
       'eventEntry': ColumnSemantics.reference(
         label: '世界事件',
-        reference: ColumnReference(table: 'game_event', column: 'eventEntry'),
+        reference: ColumnReference(
+          table: 'game_event',
+          column: 'eventEntry',
+          negativeMeaning: '事件未激活时生成',
+        ),
       ),
       'guid': ColumnSemantics.reference(
         label: '游戏对象实例',
@@ -6580,7 +6588,11 @@ abstract final class GameDataFieldSemantics {
       ),
       'PrevQuestID': ColumnSemantics.reference(
         label: '前置任务',
-        reference: ColumnReference(table: 'quest_template', column: 'ID'),
+        reference: ColumnReference(
+          table: 'quest_template',
+          column: 'ID',
+          negativeMeaning: '要求前置任务已接取',
+        ),
       ),
       'RequiredMaxRepFaction': ColumnSemantics.reference(
         label: '最高声望阵营',
@@ -7124,8 +7136,12 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
       ),
       'aura_spell': ColumnSemantics.reference(
-        label: '需求光环法术（负数表示要求无此光环）',
-        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+        label: '需求光环法术',
+        reference: ColumnReference(
+          table: 'foxy.dbc_spell',
+          column: 'ID',
+          negativeMeaning: '要求没有该光环',
+        ),
       ),
       'autocast': ColumnSemantics.enumValues(
         label: '自动施放',
@@ -7292,12 +7308,20 @@ abstract final class GameDataFieldSemantics {
     },
     'spell_linked_spell': {
       'spell_effect': ColumnSemantics.reference(
-        label: '效果法术（负数表示移除该法术）',
-        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+        label: '效果法术',
+        reference: ColumnReference(
+          table: 'foxy.dbc_spell',
+          column: 'ID',
+          negativeMeaning: '类型 2 表示免疫该法术，其他生效类型移除该法术的光环',
+        ),
       ),
       'spell_trigger': ColumnSemantics.reference(
-        label: '触发法术（负数表示移除时触发）',
-        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+        label: '触发法术',
+        reference: ColumnReference(
+          table: 'foxy.dbc_spell',
+          column: 'ID',
+          negativeMeaning: '移除光环时触发（类型 0）',
+        ),
       ),
       'type': ColumnSemantics.enumValues(
         label: '关联类型',
@@ -7552,8 +7576,12 @@ abstract final class GameDataFieldSemantics {
         },
       ),
       'SpellId': ColumnSemantics.reference(
-        label: '法术（负数表示法术链首法术）',
-        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+        label: '法术',
+        reference: ColumnReference(
+          table: 'foxy.dbc_spell',
+          column: 'ID',
+          negativeMeaning: '以首级法术为基础应用到所有等级',
+        ),
       ),
       'SpellPhaseMask': ColumnSemantics.flags(
         label: '施法阶段掩码',

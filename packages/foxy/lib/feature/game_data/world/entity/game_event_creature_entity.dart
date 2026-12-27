@@ -10,7 +10,12 @@ part 'game_event_creature_entity.g.dart';
 @FoxyFullEntity(table: 'game_event_creature')
 class GameEventCreatureEntity with _GameEventCreatureEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('世界事件', table: 'game_event', column: 'eventEntry')
+  @FoxyFieldMeaning.reference(
+    '世界事件',
+    table: 'game_event',
+    column: 'eventEntry',
+    negativeMeaning: '事件未激活时生成',
+  )
   @FoxyFullField('eventEntry', key: true)
   final int eventEntry;
 

@@ -9,7 +9,8 @@ part 'spell_proc_entity.g.dart';
 class SpellProcEntity with _SpellProcEntityMixin {
   @FoxyBriefField()
   @FoxyFieldMeaning.reference(
-    '法术（负数表示法术链首法术）',
+    '法术',
+    negativeMeaning: '以首级法术为基础应用到所有等级',
     table: 'foxy.dbc_spell',
     column: 'ID',
   )

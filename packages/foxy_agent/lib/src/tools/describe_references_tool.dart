@@ -16,7 +16,9 @@ final class DescribeReferencesTool extends AgentTool {
   String get description =>
       'List incoming and outgoing catalog references for a table, including '
       'known logical and conditional relationships. Use the source and target '
-      'columns to join related records or filter the referencing table. When '
+      'columns to join related records. By default match source = target. '
+      'For matchMode signed use ABS(source) = target and read negativeMeaning. '
+      'For negated use -source = target. Keep original row keys. When '
       'an edge has conditional=true, call describe_field_values on the source '
       'column to get the required branch conditions before joining.';
 
@@ -54,13 +56,14 @@ final class DescribeReferencesTool extends AgentTool {
             source: source,
             column: column,
             reference: reference,
+            matchMode: reference.matchMode,
             incoming: incoming,
             outgoing: outgoing,
           );
           continue;
         }
         if (semantics.kind != ColumnSemanticKind.conditional) continue;
-        final seen = <(String, String)>{};
+        final seen = <(String, String, ReferenceMatchMode)>{};
         for (final branch in semantics.branches) {
           final branchReference = branch.semantics.reference;
           if (branchReference == null) continue;
@@ -69,7 +72,8 @@ final class DescribeReferencesTool extends AgentTool {
           if (target == null || targetColumn == null) {
             continue;
           }
-          if (!seen.add((target.qualifiedName, targetColumn.name))) {
+          final mode = branchReference.matchModeFor(column.name, branch.when);
+          if (!seen.add((target.qualifiedName, targetColumn.name, mode))) {
             continue;
           }
           _addEdge(
@@ -77,6 +81,7 @@ final class DescribeReferencesTool extends AgentTool {
             source: source,
             column: column,
             reference: branchReference,
+            matchMode: mode,
             incoming: incoming,
             outgoing: outgoing,
             conditional: true,
@@ -97,6 +102,7 @@ final class DescribeReferencesTool extends AgentTool {
     required TableInfo source,
     required ColumnInfo column,
     required ColumnReference reference,
+    required ReferenceMatchMode matchMode,
     required List<Map<String, Object?>> incoming,
     required List<Map<String, Object?>> outgoing,
     bool conditional = false,
@@ -113,6 +119,7 @@ final class DescribeReferencesTool extends AgentTool {
       'sourceColumn': column.name,
       'targetTable': target.qualifiedName,
       'targetColumn': targetColumn.name,
+      ...reference.matchDetails(matchMode),
       if (conditional) 'conditional': true,
       if (conditional && dependsOn.isNotEmpty) 'dependsOn': dependsOn,
     };

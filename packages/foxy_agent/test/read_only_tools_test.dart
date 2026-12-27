@@ -152,6 +152,52 @@ void main() {
     ]);
   });
 
+  test(
+    'the same target retains distinct positive and negative joins',
+    () async {
+      const target = ColumnSemantics.reference(
+        label: '目标',
+        reference: ColumnReference(table: 'records', column: 'id'),
+      );
+      final tool = DescribeReferencesTool(
+        TableCatalog([
+          TableInfo(
+            name: 'records',
+            columns: [
+              const ColumnInfo(name: 'id'),
+              ColumnInfo(
+                name: 'link',
+                semantics: ColumnSemantics.conditional(
+                  label: '关联',
+                  dependsOn: const ['link'],
+                  branches: (_) => const [
+                    ColumnSemanticBranch(
+                      label: '正值',
+                      when: [ColumnSemanticCondition.greaterThan('link', 0)],
+                      semantics: target,
+                    ),
+                    ColumnSemanticBranch(
+                      label: '负值',
+                      when: [ColumnSemanticCondition.lessThan('link', 0)],
+                      semantics: target,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ]),
+      );
+      final result = _asMap(await tool.call({'table': 'records'}));
+      final edges = _asList(result['incoming']).cast<Map<String, Object?>>();
+      expect(edges.map((edge) => edge['matchMode'] ?? 'exact'), [
+        'exact',
+        'negated',
+      ]);
+      expect(result['outgoing'], edges);
+    },
+  );
+
   test('describe_references reports incoming and outgoing edges', () async {
     const catalog = TableCatalog([
       TableInfo(

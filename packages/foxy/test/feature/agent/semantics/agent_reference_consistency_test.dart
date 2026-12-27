@@ -45,6 +45,55 @@ void main() {
       ).firstWhere((tool) => tool.name == 'describe_references');
     });
 
+    test(
+      'distinguishes signed IDs, negated list IDs and exact quest IDs',
+      () async {
+        Future<Map<String, Object?>> edge(
+          String table,
+          String column,
+          String target,
+        ) async {
+          final result = await describeReferences.call({'table': table}) as Map;
+          return (result['outgoing'] as List)
+              .cast<Map<String, Object?>>()
+              .singleWhere(
+                (row) =>
+                    row['sourceColumn'] == column &&
+                    row['targetTable'] == target,
+              );
+        }
+
+        final proc = await edge('spell_proc', 'SpellId', 'foxy.dbc_spell');
+        expect(proc['matchMode'], 'signed');
+        expect(proc['negativeMeaning'], contains('所有等级'));
+        final vendor = await edge('npc_vendor', 'item', 'npc_vendor');
+        expect(vendor['matchMode'], 'negated');
+        final item = await edge('npc_vendor', 'item', 'item_template');
+        expect(item['matchMode'] ?? 'exact', 'exact');
+        final prev = await edge(
+          'quest_template_addon',
+          'PrevQuestID',
+          'quest_template',
+        );
+        expect(prev['matchMode'], 'signed');
+        final next = await edge(
+          'quest_template_addon',
+          'NextQuestID',
+          'quest_template',
+        );
+        expect(next['matchMode'] ?? 'exact', 'exact');
+
+        final field = GameDataFieldSemantics.values['npc_vendor']!['item']!;
+        final row = field.describeForRow('item', {'item': -34040});
+        expect(row['value'], -34040);
+        expect(
+          (row['branch'] as Map)['semantics']['reference']['matchMode'],
+          'negated',
+        );
+        expect(field.describeForRow('item', {'item': 0})['status'], 'unknown');
+      },
+    );
+
     test('every reference target column matches exact physical casing on known entity tables', () {
       final mismatches = <String>[];
       for (final entry in GameDataFieldSemantics.values.entries) {

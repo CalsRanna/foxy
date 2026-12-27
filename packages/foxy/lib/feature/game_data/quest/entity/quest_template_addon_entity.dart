@@ -28,7 +28,12 @@ class QuestTemplateAddonEntity with _QuestTemplateAddonEntityMixin {
   final int sourceSpellId;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('前置任务', table: 'quest_template', column: 'ID')
+  @FoxyFieldMeaning.reference(
+    '前置任务',
+    table: 'quest_template',
+    column: 'ID',
+    negativeMeaning: '要求前置任务已接取',
+  )
   @FoxyFullField('PrevQuestID')
   final int prevQuestId;
 

@@ -19,9 +19,43 @@ final class ColumnReference {
   /// Referenced column, usually the primary key.
   final String column;
 
-  const ColumnReference({required this.table, required this.column});
+  /// Both signs identify the same target when this description is present.
+  final String? negativeMeaning;
 
-  Map<String, Object?> toJson() => {'table': table, 'column': column};
+  const ColumnReference({
+    required this.table,
+    required this.column,
+    this.negativeMeaning,
+  });
+
+  ReferenceMatchMode get matchMode => negativeMeaning == null
+      ? ReferenceMatchMode.exact
+      : ReferenceMatchMode.signed;
+
+  Map<String, Object?> matchDetails(ReferenceMatchMode mode) => {
+    if (mode != ReferenceMatchMode.exact) 'matchMode': mode.name,
+    'negativeMeaning': ?negativeMeaning,
+  };
+
+  ReferenceMatchMode matchModeFor(
+    String sourceColumn, [
+    List<ColumnSemanticCondition> conditions = const [],
+  ]) {
+    for (final condition in conditions) {
+      if (condition.column.toLowerCase() == sourceColumn.toLowerCase() &&
+          condition.operator == FilterOperator.lessThan &&
+          condition.value == 0) {
+        return ReferenceMatchMode.negated;
+      }
+    }
+    return matchMode;
+  }
+
+  Map<String, Object?> toJson({ReferenceMatchMode? matchMode}) => {
+    'table': table,
+    'column': column,
+    ...matchDetails(matchMode ?? this.matchMode),
+  };
 }
 
 /// A field meaning that applies when every comparison in [when] holds.
@@ -36,11 +70,18 @@ final class ColumnSemanticBranch {
     required this.semantics,
   });
 
-  Map<String, Object?> toJson({required bool compact}) => {
-    'label': label,
-    'when': when.map((condition) => condition.toJson()).toList(),
-    'semantics': compact ? semantics.summaryJson() : semantics.toJson(),
-  };
+  Map<String, Object?> toJson({required bool compact, String? sourceColumn}) =>
+      {
+        'label': label,
+        'when': when.map((condition) => condition.toJson()).toList(),
+        'semantics': compact || semantics.reference != null
+            ? semantics.summaryJson(
+                matchMode: sourceColumn == null
+                    ? null
+                    : semantics.reference?.matchModeFor(sourceColumn, when),
+              )
+            : semantics.toJson(),
+      };
 }
 
 /// An integer comparison over the row that determines a field's meaning.
@@ -218,7 +259,7 @@ final class ColumnSemantics {
         'status': 'needsContext',
         'missingContext': missing,
         'branches': matching
-            .map((branch) => branch.toJson(compact: true))
+            .map((branch) => branch.toJson(compact: true, sourceColumn: column))
             .toList(),
       };
     }
@@ -230,16 +271,16 @@ final class ColumnSemantics {
     return {
       ...result,
       'status': 'resolved',
-      'branch': branch.toJson(compact: false),
+      'branch': branch.toJson(compact: false, sourceColumn: column),
       'valueLabel': ?valueLabel,
     };
   }
 
   /// Compact form shown by `describe_table`.
-  Map<String, Object?> summaryJson() => {
+  Map<String, Object?> summaryJson({ReferenceMatchMode? matchMode}) => {
     'kind': _kindName,
     'label': label,
-    if (reference != null) 'reference': reference!.toJson(),
+    if (reference != null) 'reference': reference!.toJson(matchMode: matchMode),
     if (dependsOn.isNotEmpty) 'dependsOn': dependsOn,
     if (_specialValues.isNotEmpty)
       'specialValues': {
@@ -248,7 +289,7 @@ final class ColumnSemantics {
   };
 
   /// Full form returned by `describe_field_values`.
-  Map<String, Object?> toJson() => {
+  Map<String, Object?> toJson({String? column}) => {
     ...summaryJson(),
     ...switch (_kind) {
       ColumnSemanticKind.enumValues => {
@@ -261,7 +302,7 @@ final class ColumnSemantics {
       },
       ColumnSemanticKind.conditional => {
         'branches': _buildBranches!(dependsOn)
-            .map((branch) => branch.toJson(compact: true))
+            .map((branch) => branch.toJson(compact: true, sourceColumn: column))
             .toList(),
       },
       _ => const <String, Object?>{},
@@ -282,4 +323,16 @@ enum FilterOperator {
   final String wireName;
 
   const FilterOperator(this.wireName);
+}
+
+/// How a source column value is matched against a target primary key.
+enum ReferenceMatchMode {
+  /// Matches `sourceColumn = targetId`.
+  exact,
+
+  /// Matches `sourceColumn IN (targetId, -targetId)` for signed foreign keys.
+  signed,
+
+  /// Matches `sourceColumn = -targetId` (e.g. negative subgroup IDs).
+  negated,
 }

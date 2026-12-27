@@ -38,10 +38,11 @@ final class SemanticsEmitter {
       FlagsMeaning(:final flags) =>
         'ColumnSemantics.flags(label: $label, flags: '
             '[${flags.map((flag) => 'ColumnFlag(value: ${flag.value}, label: ${dartStringLiteral(flag.label)})').join(', ')}])',
-      ReferenceMeaning(:final table, :final column) =>
+      ReferenceMeaning(:final table, :final column, :final negativeMeaning) =>
         'ColumnSemantics.reference(label: $label, '
             'reference: ColumnReference(table: ${dartStringLiteral(table)}, '
-            'column: ${dartStringLiteral(column)}))',
+            'column: ${dartStringLiteral(column)}'
+            '${negativeMeaning == null ? '' : ', negativeMeaning: ${dartStringLiteral(negativeMeaning)}'}))',
       ConditionalMeaning(:final dependsOn, :final branches) =>
         'ColumnSemantics.conditional(label: $label, '
             'dependsOn: [${dependsOn.map(dartStringLiteral).join(', ')}], '

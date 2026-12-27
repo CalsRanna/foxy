@@ -207,6 +207,8 @@ flowchart TB
 
 应用装配层用 `GameDataFieldSemantics.values` 构建 `ReferenceGraph`，再注入反向引用和完整性检查用例。活动日志和博学者直接读取同一张注册表。日志分别使用变更前后的主键、行快照和字段变更解析条件语义，依据不足时显示原值。博学者在构建只读目录时另行补充当前角色库的字段语义。
 
+同一目标的正负编号在 `@FoxyFieldMeaning.reference` 上用 `negativeMeaning` 说明负值含义。例如 `spell_proc.SpellId` 的负值指向首级法术，规则用于所有等级。不同符号指向不同目标时使用条件语义，例如 `npc_vendor.item` 的负值取反后指向商品列表。引用图和博学者共用 `ColumnReference` 的匹配规则，默认精确匹配，`signed` 匹配两种符号，`negated` 只匹配取反值。查询目标时才转换编号，编辑、保存和跳转到源记录时保留原始行键。
+
 体检新增引用检查时，在实体字段语义中声明目标表、目标列和适用条件。`IntegrityScanRules` 按报告顺序选取要检查的源字段，加载元数据和执行查询共用选出的引用。`IntegrityReferenceCheck` 根据引用图中的条件和匹配方式构造查询。检查范围、提示文案和修复跳转由体检规则决定。循环、概率合计和 DBC 同步仍由各自的规则处理。
 
 ---
