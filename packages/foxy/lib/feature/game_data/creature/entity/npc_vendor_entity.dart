@@ -1,3 +1,4 @@
+import 'package:foxy/feature/game_data/creature/semantics/npc_vendor_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 
 part 'npc_vendor_entity.g.dart';
@@ -23,7 +24,11 @@ class NpcVendorEntity with _NpcVendorEntityMixin {
   final int slot;
 
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference('物品', table: 'item_template', column: 'entry')
+  @FoxyFieldMeaning.conditional(
+    '物品或商品列表',
+    dependsOn: ['item'],
+    branches: NpcVendorFieldSemantics.item,
+  )
   @FoxyFullField('item', key: true)
   final int item;
 

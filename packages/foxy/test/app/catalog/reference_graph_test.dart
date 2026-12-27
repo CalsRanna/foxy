@@ -257,6 +257,56 @@ void main() {
       graph = ReferenceGraph.fromSemantics(GameDataFieldSemantics.values);
     });
 
+    test('map zero is valid for locations but not an item restriction', () {
+      final edges = graph.incomingEdges('dbc_map', targetColumn: 'ID');
+      final item = edges.singleWhere(
+        (e) => e.sourceTable == 'item_template' && e.sourceColumn == 'Map',
+      );
+      bool matches(int map) =>
+          item.conditions.every((condition) => condition.matches({'Map': map}));
+      expect(matches(0), isFalse);
+      expect(matches(530), isTrue);
+      for (final table in [
+        'playercreateinfo',
+        'foxy.dbc_area_table',
+        'foxy.dbc_achievement',
+      ]) {
+        final edge = edges.singleWhere((e) => e.sourceTable == table);
+        expect(
+          edge.conditions.every(
+            (condition) => condition.matches({edge.sourceColumn: 0}),
+          ),
+          isTrue,
+          reason: table,
+        );
+      }
+    });
+
+    test(
+      'negative vendor items reference lists and preserve the source key',
+      () {
+        final items = graph
+            .outgoingEdges('npc_vendor')
+            .where((edge) => edge.sourceColumn == 'item');
+        Iterable<ReferenceEdge> matches(int item) => items.where(
+          (edge) => edge.conditions.every(
+            (condition) => condition.matches({'item': item}),
+          ),
+        );
+        expect(matches(0), isEmpty);
+        final product = matches(34040).single;
+        expect(
+          (product.targetTable, product.targetColumn, product.matchMode),
+          ('item_template', 'entry', ReferenceMatchMode.exact),
+        );
+        final list = matches(-34040).single;
+        expect(
+          (list.targetTable, list.targetColumn, list.matchMode),
+          ('npc_vendor', 'entry', ReferenceMatchMode.negated),
+        );
+      },
+    );
+
     test('indexes fixed world and DBC references in both directions', () {
       void check(String source, Map<String, String> targets) {
         final edges = graph.outgoingEdges(source);

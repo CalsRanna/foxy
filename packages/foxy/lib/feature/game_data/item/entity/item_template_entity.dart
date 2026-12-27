@@ -465,7 +465,11 @@ class ItemTemplateEntity with _ItemTemplateEntityMixin {
   @FoxyFullField('RequiredDisenchantSkill')
   final int requiredDisenchantSkill;
 
-  @FoxyFieldMeaning.reference('限定地图', table: 'foxy.dbc_map', column: 'ID')
+  @FoxyFieldMeaning.conditional(
+    '限定地图',
+    dependsOn: ['mapId'],
+    branches: ItemFieldSemantics.mapId,
+  )
   @FoxyFullField('Map')
   final int mapId;
 

@@ -5114,9 +5114,10 @@ abstract final class GameDataFieldSemantics {
           38: '地精二进制语',
         },
       ),
-      'Map': ColumnSemantics.reference(
+      'Map': ColumnSemantics.conditional(
         label: '限定地图',
-        reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
+        dependsOn: ['Map'],
+        branches: ItemFieldSemantics.mapId,
       ),
       'Material': ColumnSemantics.enumValues(
         label: '材质',
@@ -5835,9 +5836,10 @@ abstract final class GameDataFieldSemantics {
           column: 'ID',
         ),
       ),
-      'item': ColumnSemantics.reference(
-        label: '物品',
-        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      'item': ColumnSemantics.conditional(
+        label: '物品或商品列表',
+        dependsOn: ['item'],
+        branches: NpcVendorFieldSemantics.item,
       ),
     },
     'page_text': {

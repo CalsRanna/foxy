@@ -71,6 +71,35 @@ void main() {
   );
 
   test(
+    'missing vendor lists report the list ID and keep the signed row key',
+    () async {
+      final db = _FakeDb(
+        _allTables(),
+        handler: (sql, params, db) {
+          if (sql.contains('FROM `npc_vendor` t') &&
+              sql.contains('FROM `npc_vendor` d')) {
+            expect(sql, contains('d.`entry` = -t.`item`'));
+            expect(sql, contains('t.`item` < 0'));
+            return [
+              {'entry': 34043, 'item': -34040, 'ExtendedCost': 0},
+            ];
+          }
+          return const [];
+        },
+      );
+      final store = InMemoryIntegrityIssueStore();
+      final report = await _useCase(
+        db,
+        store: store,
+        rules: const [IntegrityRuleId.vendorItemMissing],
+      ).execute();
+      final issue = store.issuesFor(report.scanId).single;
+      expect(issue.reason, '引用的商品列表 34040 在 npc_vendor 中不存在');
+      expect(issue.keyValues['item'], -34040);
+    },
+  );
+
+  test(
     'reports missing loot items, vendor items, and out-of-range group chance',
     () async {
       final db = _FakeDb(
@@ -810,7 +839,8 @@ void main() {
       final db = _FakeDb(
         _allTables(),
         handler: (sql, params, db) {
-          if (sql.contains('FROM `npc_vendor` t')) {
+          if (sql.contains('FROM `npc_vendor` t') &&
+              sql.contains('FROM `item_template` d')) {
             return [
               {'entry': 1205, 'item': 19019},
             ];

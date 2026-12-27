@@ -1,3 +1,4 @@
+import 'package:foxy/feature/game_data/creature/semantics/npc_vendor_field_semantics.dart';
 import 'package:foxy/feature/game_data/dialogue/semantics/gossip_menu_option_field_semantics.dart';
 import 'package:foxy/feature/game_data/item/semantics/item_field_semantics.dart';
 import 'package:foxy/feature/game_data/loot/semantics/loot_field_semantics.dart';

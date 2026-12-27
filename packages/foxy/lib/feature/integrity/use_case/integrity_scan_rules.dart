@@ -447,7 +447,9 @@ final class IntegrityScanRules {
       await _references.check(
         edge,
         displayColumns: const ['entry', 'item'],
-        reasonBuilder: (value, _) => '出售物品 $value 在 ${edge.targetTable} 中不存在',
+        reasonBuilder: (value, _) => edge.targetTable == 'npc_vendor'
+            ? '引用的商品列表 ${IntegrityScanReader.asInt(value)!.abs()} 在 npc_vendor 中不存在'
+            : '出售物品 $value 在 ${edge.targetTable} 中不存在',
       );
     }
     return false;
