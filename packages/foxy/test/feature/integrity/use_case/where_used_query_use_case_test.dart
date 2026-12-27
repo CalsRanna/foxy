@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/reference_graph.dart';
 import 'package:foxy/app/router/route_resolver.dart';
+import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy/feature/integrity/model/where_used_models.dart';
 import 'package:foxy/feature/integrity/use_case/where_used_query_use_case.dart';
 import 'package:foxy_agent/foxy_agent.dart';
@@ -11,7 +12,7 @@ void main() {
   const resolver = RouteResolver();
 
   group('WhereUsedQueryUseCase SQL and filtering', () {
-    test('skips database queries for non-positive target IDs', () async {
+    test('skips database queries for an empty item ID', () async {
       var calls = 0;
       final graph = ReferenceGraph.fromSemantics(const {
         'npc_vendor': {
@@ -43,6 +44,88 @@ void main() {
       expect(report.groups, isEmpty);
       expect(report.scannedTableCount, 0);
     });
+
+    test('looks up map zero and negative immunity keys without changing their sign', () async {
+      final graph = ReferenceGraph.fromSemantics(GameDataFieldSemantics.values);
+      for (final (table, id, schema, source, column) in [
+        ('dbc_map', 0, 'acore_world', 'playercreateinfo', 'map'),
+        ('foxy.dbc_map', 0, 'foxy', 'dbc_area_table', 'ContinentID'),
+        (
+          'world.creature_immunities',
+          -426,
+          'acore_world',
+          'creature_template',
+          'CreatureImmunitiesId',
+        ),
+      ]) {
+        final parameters = <List<Object?>>[];
+        final useCase = WhereUsedQueryUseCase(
+          graph: graph,
+          routeKeyColumnsFor: resolver.routeKeyColumns,
+          query: (sql, params) async {
+            if (sql.contains('information_schema.columns')) {
+              return [
+                {
+                  'TABLE_SCHEMA': schema,
+                  'TABLE_NAME': source,
+                  'COLUMN_NAME': column,
+                },
+              ];
+            }
+            parameters.add(params);
+            return [
+              if (sql.startsWith('SELECT COUNT(*)'))
+                {'total': 1}
+              else
+                {column: id},
+            ];
+          },
+        );
+
+        final report = await useCase.execute(
+          WhereUsedTarget(
+            table: table,
+            column: 'ID',
+            id: id,
+            recordKey: '#$id',
+          ),
+        );
+
+        expect(parameters, [
+          [id],
+          [id],
+        ], reason: source);
+        expect(report.groups.single.records.single.matchedColumns, [column]);
+      }
+    });
+
+    test(
+      'rejects non-positive values outside the matching target keys',
+      () async {
+        final useCase = WhereUsedQueryUseCase(
+          graph: ReferenceGraph.fromSemantics(GameDataFieldSemantics.values),
+          routeKeyColumnsFor: resolver.routeKeyColumns,
+          query: (_, _) async =>
+              fail('Invalid IDs must not query the database'),
+        );
+        for (final (table, id) in [
+          ('foxy.dbc_map', -1),
+          ('creature_immunities', 0),
+          ('foxy.dbc_spell', 0),
+          ('foxy.dbc_spell', -1),
+        ]) {
+          final report = await useCase.execute(
+            WhereUsedTarget(
+              table: table,
+              column: 'ID',
+              id: id,
+              recordKey: '#$id',
+            ),
+          );
+          expect(report.scannedTableCount, 0);
+        }
+      },
+    );
 
     test('builds parameterized clauses for exact, signed, negated, and conditional edges', () {
       final clause = WhereUsedQueryUseCase.buildWhereClause(

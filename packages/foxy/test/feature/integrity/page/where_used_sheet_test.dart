@@ -11,6 +11,7 @@ import 'package:foxy/app/router/route_resolver.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/app/router/router_menu.dart';
+import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 import 'package:foxy/feature/integrity/model/where_used_models.dart';
 import 'package:foxy/feature/integrity/page/where_used_action_button.dart';
 import 'package:foxy/feature/integrity/page/where_used_sheet.dart';
@@ -66,6 +67,37 @@ void main() {
       );
 
       expect(find.byType(FoxyIconButton), findsNothing);
+    });
+
+    testWidgets('allows only the appropriate non-positive record keys', (
+      tester,
+    ) async {
+      final references = ReferenceGraph.fromSemantics(
+        GameDataFieldSemantics.values,
+      );
+      for (final (table, id, visible) in [
+        ('dbc_map', 0, true),
+        ('foxy.dbc_map', -1, false),
+        ('creature_immunities', -426, true),
+        ('creature_immunities', 0, false),
+        ('dbc_spell', 0, false),
+      ]) {
+        await tester.pumpWidget(
+          wrapApp(
+            WhereUsedActionButton(
+              table: table,
+              column: 'id',
+              id: id,
+              graph: references,
+            ),
+          ),
+        );
+        expect(
+          find.byType(FoxyIconButton),
+          visible ? findsOneWidget : findsNothing,
+          reason: '$table $id',
+        );
+      }
     });
 
     testWidgets('shows the shortcut on hover', (tester) async {

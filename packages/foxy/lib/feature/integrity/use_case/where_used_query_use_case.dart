@@ -69,7 +69,7 @@ final class WhereUsedQueryUseCase {
 
   /// Queries all incoming references for [target].
   ///
-  /// Non-positive IDs return an empty report immediately without hitting the
+  /// Invalid or unreferenced keys return immediately without hitting the
   /// database. Missing `foxy.dbc_*` tables are skipped cleanly and recorded in
   /// [WhereUsedReport.skippedDbcTables].
   Future<WhereUsedReport> execute(
@@ -77,7 +77,12 @@ final class WhereUsedQueryUseCase {
     WhereUsedCancelToken? cancelToken,
     void Function(WhereUsedProgress progress)? onProgress,
   }) async {
-    if (target.id <= 0 || (cancelToken?.isCancelled ?? false)) {
+    if ((cancelToken?.isCancelled ?? false) ||
+        !graph.canQueryTarget(
+          target.table,
+          id: target.id,
+          targetColumn: target.column,
+        )) {
       return WhereUsedReport(
         target: target,
         groups: const [],
@@ -91,14 +96,6 @@ final class WhereUsedQueryUseCase {
       target.table,
       targetColumn: target.column,
     );
-    if (sourceGroups.isEmpty) {
-      return WhereUsedReport(
-        target: target,
-        groups: const [],
-        skippedDbcTables: const [],
-        scannedTableCount: 0,
-      );
-    }
 
     final columnsByTable = await _loadTableColumns(sourceGroups);
     if (cancelToken?.isCancelled ?? false) {

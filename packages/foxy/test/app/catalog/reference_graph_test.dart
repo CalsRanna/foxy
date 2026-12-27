@@ -26,6 +26,35 @@ void main() {
   });
 
   group('ReferenceGraph synthetic semantics', () {
+    test('map zero is only valid for references to the ID column', () {
+      final graph = ReferenceGraph.fromSemantics(const {
+        'source': {
+          'map': ColumnSemantics.reference(
+            label: '地图',
+            reference: ColumnReference(table: 'dbc_map', column: 'ID'),
+          ),
+          'other': ColumnSemantics.reference(
+            label: '其他编号',
+            reference: ColumnReference(table: 'dbc_map', column: 'OtherID'),
+          ),
+        },
+      });
+
+      expect(
+        graph.canQueryTarget('dbc_map', id: 0, targetColumn: 'id'),
+        isTrue,
+      );
+      expect(
+        graph.canQueryTarget('dbc_map', id: 0, targetColumn: 'OtherID'),
+        isFalse,
+      );
+      expect(graph.canQueryTarget('dbc_map', id: 0), isFalse);
+      expect(
+        graph.canQueryTarget('dbc_map', id: 1, targetColumn: 'OtherID'),
+        isTrue,
+      );
+    });
+
     test(
       'indexes static and conditional edges and applies match overrides',
       () {

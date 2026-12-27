@@ -420,11 +420,10 @@ class _ScaffoldPageState extends State<ScaffoldPage>
     );
 
     final showWhereUsed =
-        id != null &&
-        id > 0 &&
         GetIt.instance.isRegistered<ReferenceGraph>() &&
-        GetIt.instance.get<ReferenceGraph>().hasIncomingReferences(
+        GetIt.instance.get<ReferenceGraph>().canQueryTarget(
           target.table,
+          id: id,
           targetColumn: target.keyColumns.first,
         );
 

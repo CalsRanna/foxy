@@ -901,6 +901,10 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'creature_template': {
+      'CreatureImmunitiesId': ColumnSemantics.reference(
+        label: '生物免疫配置',
+        reference: ColumnReference(table: 'creature_immunities', column: 'ID'),
+      ),
       'KillCredit1': ColumnSemantics.reference(
         label: '击杀计数生物',
         reference: ColumnReference(table: 'creature_template', column: 'entry'),
@@ -1549,6 +1553,10 @@ abstract final class GameDataFieldSemantics {
           table: 'foxy.dbc_sound_ambience',
           column: 'ID',
         ),
+      ),
+      'ContinentID': ColumnSemantics.reference(
+        label: '所属地图',
+        reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
       'FactionGroupMask': ColumnSemantics.enumValues(
         label: '区域阵营',
@@ -5883,6 +5891,10 @@ abstract final class GameDataFieldSemantics {
           9: '术士',
           11: '德鲁伊',
         },
+      ),
+      'map': ColumnSemantics.reference(
+        label: '出生地图',
+        reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
       ),
       'race': ColumnSemantics.enumValues(
         label: '种族',

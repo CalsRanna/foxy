@@ -25,6 +25,7 @@ class PlayerCreateInfoEntity with _PlayerCreateInfoEntityMixin {
   final int class_;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('出生地图', table: 'foxy.dbc_map', column: 'ID')
   @FoxyFullField('map')
   final int map;
 

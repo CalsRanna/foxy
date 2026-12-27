@@ -259,6 +259,11 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFullField('VerifiedBuild')
   final int verifiedBuild;
 
+  @FoxyFieldMeaning.reference(
+    '生物免疫配置',
+    table: 'creature_immunities',
+    column: 'ID',
+  )
   @FoxyFullField('CreatureImmunitiesId')
   final int creatureImmunitiesId;
 

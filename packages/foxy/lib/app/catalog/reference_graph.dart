@@ -232,6 +232,26 @@ final class ReferenceGraph {
   Set<String> get referencedTables =>
       Set<String>.unmodifiable(_incomingByTable.keys);
 
+  /// Most non-positive IDs denote empty slots. Map zero and negative immunity
+  /// IDs are actual target keys and must be matched without changing the sign.
+  bool canQueryTarget(
+    String targetTable, {
+    required int? id,
+    String? targetColumn,
+  }) {
+    if (id == null) return false;
+    final edges = incomingEdges(targetTable, targetColumn: targetColumn);
+    if (edges.isEmpty) return false;
+    if (id > 0) return true;
+    return edges.every(
+      (edge) => switch ((edge.targetTable, edge.targetColumn.toLowerCase())) {
+        ('foxy.dbc_map', 'id') => id == 0,
+        ('creature_immunities', 'id') => id < 0,
+        _ => false,
+      },
+    );
+  }
+
   /// Whether [targetTable] (and optional [targetColumn]) has any incoming
   /// reference edges.
   bool hasIncomingReferences(String targetTable, {String? targetColumn}) =>

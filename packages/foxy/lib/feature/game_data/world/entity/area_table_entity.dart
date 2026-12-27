@@ -13,6 +13,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   final int id;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('所属地图', table: 'foxy.dbc_map', column: 'ID')
   @FoxyFullField('ContinentID')
   final int continentId;
 

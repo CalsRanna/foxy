@@ -49,11 +49,11 @@ class WhereUsedActionButton extends StatefulWidget {
 
 class _WhereUsedActionButtonState extends State<WhereUsedActionButton> {
   bool get _canTrigger {
-    final targetId = widget.id;
-    if (targetId == null || targetId <= 0) return false;
+    if (widget.id == null) return false;
     final referenceGraph = widget.graph ?? GetIt.instance.get<ReferenceGraph>();
-    return referenceGraph.hasIncomingReferences(
+    return referenceGraph.canQueryTarget(
       widget.table,
+      id: widget.id,
       targetColumn: widget.column,
     );
   }
@@ -101,7 +101,7 @@ class _WhereUsedActionButtonState extends State<WhereUsedActionButton> {
 
   void _openSheet() {
     final targetId = widget.id;
-    if (targetId == null || targetId <= 0) return;
+    if (targetId == null || !_canTrigger) return;
     final displayKey = widget.recordKey ?? '#$targetId';
     WhereUsedSheet.show(
       context,
