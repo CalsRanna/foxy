@@ -39,10 +39,11 @@ final class DescribeFieldValuesTool extends AgentTool {
 
   @override
   String get description =>
-      'Explain a column\'s enum values, bit flags, references, or conditional '
-      'meanings. For a conditional column, omit context to discover branches '
-      'before querying. Use every branch condition when filtering or joining. '
-      'Supply context to explain one row or inspect a specific branch.';
+      'Explain enum values, enum lists, flags, references or conditional fields. '
+      'For a row, supply context with the same slot’s dependency columns and '
+      'the value. Missing context returns a summary. Set includeBranches to '
+      'true to inspect predicates before filtering or joining. Use every '
+      'when condition of the selected branch.';
 
   @override
   Map<String, Object?> get inputSchema => const {
@@ -55,6 +56,10 @@ final class DescribeFieldValuesTool extends AgentTool {
       'column': {
         'type': 'string',
         'description': 'Column name from describe_table.',
+      },
+      'includeBranches': {
+        'type': 'boolean',
+        'description': 'Return all matching branch predicates when context is incomplete. Defaults to false.',
       },
       'context': {
         'type': 'object',
@@ -93,12 +98,16 @@ final class DescribeFieldValuesTool extends AgentTool {
       return 'No semantic definition is available for "$columnName" on table '
           '"${table.qualifiedName}". Do not guess its meaning.';
     }
+    final includeBranches = arguments['includeBranches'];
+    if (arguments.containsKey('includeBranches') && includeBranches is! bool) {
+      return '"includeBranches" must be a boolean.';
+    }
     final rawContext = arguments['context'];
     if (rawContext != null && rawContext is! Map<String, Object?>) {
       return '"context" must be an object keyed by column name.';
     }
-    final context = rawContext as Map<String, Object?>?;
-    if (semantics.kind == ColumnSemanticKind.conditional && context != null) {
+    final context = rawContext as Map<String, Object?>? ?? const {};
+    if (semantics.kind == ColumnSemanticKind.conditional) {
       for (final name in semantics.dependsOn) {
         if (!context.containsKey(name)) continue;
         final value = context[name];
@@ -111,11 +120,14 @@ final class DescribeFieldValuesTool extends AgentTool {
     }
     return {
       'table': table.qualifiedName,
-      'column': columnName,
-      'semantics':
-          semantics.kind == ColumnSemanticKind.conditional && context != null
-          ? semantics.describeForRow(columnName, context)
-          : semantics.toJson(column: columnName),
+      'column': column.name,
+      'semantics': semantics.kind == ColumnSemanticKind.conditional
+          ? semantics.describeForRow(
+              column.name,
+              context,
+              includeBranches: includeBranches == true,
+            )
+          : semantics.toJson(column: column.name),
     };
   }
 }

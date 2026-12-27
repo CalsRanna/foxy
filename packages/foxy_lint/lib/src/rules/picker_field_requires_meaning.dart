@@ -149,8 +149,9 @@ class _Visitor extends SimpleAstVisitor<void> {
       for (final annotation in field.metadata.annotations) {
         final full = annotation.computeConstantValue();
         if (full?.type?.element?.name == 'FoxyFullField' &&
-            full?.getField('name')?.toStringValue() == placeholder.value)
+            full?.getField('name')?.toStringValue() == placeholder.value) {
           return field;
+        }
       }
     }
     return null;

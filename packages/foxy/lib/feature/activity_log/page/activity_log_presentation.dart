@@ -274,7 +274,11 @@ abstract final class ActivityLogPresentation {
           ? value
           : _asInt(value);
       final label = semantics.valueLabel(stored);
-      if (label != null) return '$label ($stored)';
+      if (label != null) {
+        // Some options already include their ID to distinguish identical labels.
+        if (stored is int && label.endsWith('（$stored）')) return label;
+        return '$label ($stored)';
+      }
     }
     return '$value';
   }

@@ -7,6 +7,66 @@ import 'package:laconic/laconic.dart';
 import 'package:laconic_mysql/laconic_mysql.dart';
 
 void main() {
+  test(
+    'spell fields use the current slot and return branches only on request',
+    () async {
+      const field = 'EffectMiscValue0';
+      final catalog = AgentReadOnlyDataSource.buildCatalog(
+        [
+          for (final name in ['Effect0', 'EffectAura0', field])
+            _row(Database.foxySchema, 'dbc_spell', name, 'int', '', ''),
+        ],
+        worldDatabase: 'world',
+        semantics: GameDataFieldSemantics.values,
+      );
+      final driver = _ReadOnlyDriver(const []);
+      final tool = createReadOnlyTools(
+        catalog: catalog,
+        dataSource: AgentReadOnlyDataSource(
+          _AgentConfig({'database': 'world'}),
+          laconic: Laconic(driver),
+        ),
+      ).firstWhere((tool) => tool.name == 'describe_field_values');
+      Future<Map<String, Object?>> describe({
+        Map<String, int>? context,
+        bool includeBranches = false,
+      }) async {
+        final result = await tool.call({
+          'table': 'foxy.dbc_spell',
+          'column': field,
+          'context': ?context,
+          if (includeBranches) 'includeBranches': true,
+        }) as Map<String, Object?>;
+        return result['semantics']! as Map<String, Object?>;
+      }
+
+      final summary = await describe();
+      expect(summary['dependsOn'], ['Effect0', 'EffectAura0']);
+      expect(summary['branchKinds'], contains('enum'));
+      expect(summary, isNot(contains('branches')));
+      final full = await describe(includeBranches: true);
+      final definition =
+          GameDataFieldSemantics.values['foxy.dbc_spell']![field]!;
+      expect(full['branches'], definition.toJson(column: field)['branches']);
+      expect(summary['branchCount'], definition.branches.length);
+
+      final partial = await describe(
+        context: {'Effect0': 6, 'EffectAura1': 29, field: -2},
+      );
+      expect(partial['missingContext'], ['EffectAura0']);
+      expect(partial, isNot(contains('branches')));
+      expect(partial['value'], -2);
+      expect(partial, isNot(contains('valueLabel')));
+      final row = await describe(
+        context: {'Effect0': 6, 'EffectAura0': 29, field: -2},
+      );
+      expect(row['status'], 'resolved');
+      expect(row['valueLabel'], '全部属性（-2）');
+      expect(row, isNot(contains('branches')));
+      expect(driver.queries, isEmpty);
+    },
+  );
+
   test('builds the catalog for world and foxy tables', () {
     final catalog = AgentReadOnlyDataSource.buildCatalog([
       _row('acore_world', 'creature_template', 'entry', 'int', 'PRI', '编号'),
@@ -294,11 +354,13 @@ void main() {
     Future<Map<String, Object?>> describe(
       String column, [
       Map<String, Object?>? context,
+      bool includeBranches = false,
     ]) async {
       final result = await tool('describe_field_values').call({
         'table': 'conditions',
         'column': column,
         'context': ?context,
+        if (includeBranches) 'includeBranches': true,
       }) as Map<String, Object?>;
       return result['semantics']! as Map<String, Object?>;
     }
@@ -335,7 +397,10 @@ void main() {
           containsPair('dependsOn', [type, value1]),
           containsPair('dependsOn', [type]),
         ]);
-        final discovery = await describe(value2);
+        final summary = await describe(value2);
+        expect(summary['missingContext'], [type, value1]);
+        expect(summary, isNot(contains('branches')));
+        final discovery = await describe(value2, null, true);
         final branches = discovery['branches']! as List<Map<String, Object?>>;
         final creatureBranch = branches.singleWhere((branch) {
           final semantics = branch['semantics']! as Map<String, Object?>;
@@ -410,7 +475,10 @@ void main() {
         final partial = await describe(value2, {type: 31});
         expect(partial['status'], 'needsContext');
         expect(partial['missingContext'], [value1]);
-        expect(partial['branches'], hasLength(4));
+        expect(partial['branchCount'], 4);
+        expect(partial, isNot(contains('branches')));
+        final expanded = await describe(value2, {type: 31}, true);
+        expect(expanded['branches'], hasLength(4));
 
         final unknown = await describe(value2, {
           type: 31,

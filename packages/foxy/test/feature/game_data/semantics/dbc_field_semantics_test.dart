@@ -142,11 +142,12 @@ void main() {
         expect(_resolve(trigger, {'spellid_1': learn}).values.keys, [
           i == 2 ? 6 : 0,
         ]);
-        if (i >= 3)
+        if (i >= 3) {
           expect(
             _resolve(id, {'spellid_1': learn, 'spellid_$i': 123}).kind,
             ColumnSemanticKind.unused,
           );
+        }
       }
       for (final special in [-1, 0]) {
         expect(

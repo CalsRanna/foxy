@@ -20,7 +20,8 @@ final class DescribeReferencesTool extends AgentTool {
       'For matchMode signed use ABS(source) = target and read negativeMeaning. '
       'For negated use -source = target. Keep original row keys. When '
       'an edge has conditional=true, call describe_field_values on the source '
-      'column to get the required branch conditions before joining.';
+      'column with includeBranches=true to get all required when conditions '
+      'before joining.';
 
   @override
   Map<String, Object?> get inputSchema => const {

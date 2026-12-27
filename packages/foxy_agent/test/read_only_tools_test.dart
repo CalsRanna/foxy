@@ -441,6 +441,26 @@ void main() {
       ]);
       final tool = DescribeFieldValuesTool(catalog);
 
+      const args = {'table': 'creature_loot_template', 'column': 'Item'};
+      final summary = _asMap(_asMap(await tool.call(args))['semantics']);
+      expect(summary['status'], 'needsContext');
+      expect(summary['missingContext'], ['Reference']);
+      expect(summary['branchCount'], 2);
+      expect(summary['branchKinds'], unorderedEquals(['reference', 'number']));
+      expect(summary, isNot(contains('branches')));
+      final expanded = _asMap(
+        _asMap(
+          await tool.call({...args, 'includeBranches': true}),
+        )['semantics'],
+      );
+      expect(expanded['branches'], hasLength(2));
+      for (final invalid in ['yes', 1, null]) {
+        expect(
+          await tool.call({...args, 'includeBranches': invalid}),
+          '"includeBranches" must be a boolean.',
+        );
+      }
+
       final refRow = _asMap(
         await tool.call({
           'table': 'creature_loot_template',

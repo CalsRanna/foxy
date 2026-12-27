@@ -250,11 +250,13 @@ final class ColumnSemantics {
     ColumnSemanticKind.conditional => 'conditional',
   };
 
-  /// Returns the matching conditional branch and details for a row.
+  /// Resolve one row, or summarize candidate branches until enough is known.
+  /// Request [includeBranches] to inspect predicates before a filter or join.
   Map<String, Object?> describeForRow(
     String column,
-    Map<String, Object?> context,
-  ) {
+    Map<String, Object?> context, {
+    bool includeBranches = false,
+  }) {
     final matching = _buildBranches!(dependsOn)
         .where((branch) => branch.when.every((test) => test.matches(context)))
         .toList();
@@ -277,9 +279,16 @@ final class ColumnSemantics {
         ...result,
         'status': 'needsContext',
         'missingContext': missing,
-        'branches': matching
-            .map((branch) => branch.toJson(compact: true, sourceColumn: column))
-            .toList(),
+        'branchCount': matching.length,
+        'branchKinds': {
+          for (final branch in matching) branch.semantics._kindName,
+        }.toList(),
+        if (includeBranches)
+          'branches': matching
+              .map(
+                (branch) => branch.toJson(compact: true, sourceColumn: column),
+              )
+              .toList(),
       };
     }
     if (matching.length != 1) {
@@ -331,8 +340,9 @@ final class ColumnSemantics {
 
   /// Label of a stored enum value or a special value in a resolved branch.
   String? valueLabel(Object? value) {
-    if (_kind != ColumnSemanticKind.enumList)
+    if (_kind != ColumnSemanticKind.enumList) {
       return _specialValues[value] ?? _values[value];
+    }
     if (value is! String) return null;
     var recognized = false;
     final labels = <String>[];

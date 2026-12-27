@@ -39,7 +39,9 @@ Foxy 的纯 Dart Agent 核心包：实现 OpenAI Responses 接口协议，提供
 
 ### 条件字段
 
-`describe_table` 用 `kind: conditional` 和 `dependsOn` 标出按行变化的字段。调用 `describe_field_values` 时省略 `context` 可查看分支摘要，筛选或联表时带上所选分支的所有 `when` 条件。读取一行后可传入实际列值，例如 `{"table":"conditions","column":"ConditionValue2","context":{"ConditionTypeOrReference":31,"ConditionValue1":3,"ConditionValue2":123}}`，工具返回对应分支和原始值。如果缺少判断所需的列，`missingContext` 会列出它们。
+`describe_table` 用 `kind: conditional` 和 `dependsOn` 标出按行变化的字段。读取记录时一并查询依赖列，直接将同一行、同一槽位的值交给 `describe_field_values`。例如 `{"table":"conditions","column":"ConditionValue2","context":{"ConditionTypeOrReference":31,"ConditionValue1":3,"ConditionValue2":123}}` 会返回当前分支和原始值。
+
+缺少上下文时，默认返回所需列 `missingContext`、候选数量 `branchCount` 和类型 `branchKinds`。设置 `includeBranches: true` 可获取全部候选分支，已知的 `context` 会缩小范围。筛选或联表时，带上所选分支的所有 `when` 条件。
 
 ### SQL 联表查询
 

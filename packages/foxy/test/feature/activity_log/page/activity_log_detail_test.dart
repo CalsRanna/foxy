@@ -76,6 +76,24 @@ void main() {
 
       await show(
         const ActivityRowChange(
+          table: 'foxy.dbc_spell',
+          beforeKey: {'ID': 123},
+          afterKey: {'ID': 123},
+          beforeRow: {'Effect0': 6},
+          afterRow: {'Effect0': 6},
+          changes: {
+            'EffectAura0': ActivityFieldChange(29, 80),
+            'EffectMiscValue0': ActivityFieldChange(-2, 2),
+            'EffectMiscValue1': ActivityFieldChange(0, -2),
+          },
+        ),
+      );
+      expect(find.text('全部属性（-2）', findRichText: true), findsOneWidget);
+      expect(find.text('耐力 (2)', findRichText: true), findsOneWidget);
+      expect(find.text('-2', findRichText: true), findsOneWidget);
+
+      await show(
+        const ActivityRowChange(
           table: 'foxy.dbc_achievement',
           beforeKey: {'ID': 1},
           afterKey: {'ID': 1},
