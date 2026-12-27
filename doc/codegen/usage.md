@@ -12,7 +12,7 @@
 | `@FoxyBriefField` | Entity class / 字段 | class 上:声明 Brief 投影字段(带类型与默认值);字段上:无参形式标记该物理字段进 Brief |
 | `@FoxyFullEntity(~~table~~)` | Entity class | 声明全量实体;`table:` 省略时推导为 `snake_case(类名去 Entity)`(`CreatureLootTemplateEntity` → `creature_loot_template`)。DBC 表(`foxy.dbc_*`)、复数表名(`conditions`)、拼写差异表(`trainer_spell`)显式声明 |
 | `@FoxyFullField(name, key)` | Entity 字段 | 声明物理列名;`key: true` 标记主键(列名推导为阶段 2) |
-| `@FoxyFieldMeaning` | Entity 字段 | 声明物理列的机器可读语义（`.enumValues` / `.flags` / `.reference` / `.conditional`），由 `FoxySemanticsGenerator` 聚合，供引用图、活动日志和博学者共用。表单枚举、位标志、实体引用与动态条件列均须声明 |
+| `@FoxyFieldMeaning` | Entity 字段 | 声明枚举 `.enumValues`、逗号分隔的枚举编号列表 `.enumList`、位标志 `.flags`、整数特殊值 `.number`、引用 `.reference` 或条件分支 `.conditional`。`FoxySemanticsGenerator` 将语义汇总给引用图、活动日志和博学者。表单枚举、位标志、实体引用与动态条件列均须声明 |
 | `@FoxyRepository(~~entity~~, listQuery, linkKey)` | Repository class | `entity:` 省略时由类名推导。`listQuery: true` 开启主表列表查询，与子表的 `linkKey` 互斥 |
 | `@FoxyRepository.picker()` | 只读选择器仓库 | 无参，按仓库名推导实体。只生成表名和筛选器，手写分页和计数 |
 | `@FoxyFilter` | Repository class | 声明列表筛选字段(单事实来源) |
@@ -216,7 +216,7 @@ class CreatureTemplateAddonLinkedDetailViewModel
   - `Form._afterApplyCandidate`(加载实体后的联动,如编辑规格刷新);
   - `Form._logActivity` / `List._logActivity`(已有默认 EventBus 活动日志实现,可定制 entityName);
   - `List._refresh` 内部整体可覆写(不常见);
-- 涉及 **JOIN 查询**时，若主表列表使用带表别名的筛选列（如 `@FoxyFilter.text('name', column: 'it.name')`），手写 `countXxxs` 和 `getBriefXxxs`。按 `linkKey` 计数的子表无需为此覆写 `countXxxs`。仅用类级 `@FoxyBriefField.*` 添加展示别名时，查询层只要求覆写 `getBriefXxxs`。表名仍引用生成的 `_table`。
+- 涉及 **JOIN 查询**时，若主表列表使用带表别名的筛选列（如 `@FoxyFilter.text('name', column: 'it.name')`），手写 `count<复数名>` 和 `getBrief<复数名>`。按 `linkKey` 计数的子表无需为此覆写 `count<复数名>`。仅用类级 `@FoxyBriefField.*` 添加展示别名时，查询层只要求覆写 `getBrief<复数名>`。表名仍引用生成的 `_table`。
 - **给 Repository 混入 `DbcLocaleRepositoryMixin` 并声明 `dbcLocaleTableName`**:生成器检测到后生成 `get*Locales` / `update*Locales` 委托;
 - **保持手写方法不进生成范围**:Repository 里没被 `@FoxyRepository` 覆盖的私有方法照常可用(如 `CurrencyTypeRepository._applyLocaleFilter` / `_getNextId`)。
 
@@ -230,25 +230,25 @@ class CreatureTemplateAddonLinkedDetailViewModel
 
 ## 常见错误与修复
 
-所有构建期错误都带 `Fix:`(todo 文案,已英文化),下面是几个典型:
+下表列出典型诊断或其中的关键片段，`Xxx` 代表具体类名中的业务名称。生成器也会通过 `InvalidGenerationSourceError.todo` 提供修复建议，排查时可按诊断正文搜索。
 
 | 错误 | 原因 | 修复 |
 | --- | --- | --- |
-| `XxxEntity must mix in _XxxEntityMixin` | 手写类没混入生成的 mixin | `with _XxxEntityMixin` |
-| `XxxEntity is missing part 'xxx_entity.g.dart'` | 没声明生成 part | 加 `part 'xxx_entity.g.dart';` |
-| `XxxEntity must keep the fromJson factory delegate with the conventional signature` | factory 签名不符 | 委托到 `_XxxEntityMixin.fromJson(json)` |
+| `XxxEntity must apply the conventional Mixin _XxxEntityMixin.` | 手写类没混入生成的 mixin | `with _XxxEntityMixin` |
+| `XxxEntity is missing the correct part 'xxx_entity.g.dart'.` | 没声明生成 part | 加 `part 'xxx_entity.g.dart';` |
+| `XxxEntity must keep the fromJson factory delegating with the conventional signature.` | factory 签名或委托不符 | 委托到 `_XxxEntityMixin.fromJson(json)` |
 | `XxxEntity has no physical primary key field` | 没有 `@FoxyFullField(key: true)` | 至少一个 key 字段 |
 | `XxxRepository must mix in _XxxRepositoryMixin` | 没混入 | `with RepositoryMixin, _XxxRepositoryMixin` |
 | `XxxRepository hand-writes _table ...` | 手写了 `static const _table` | 删除——表名由 Entity 注解推导,生成 mixin 提供实例 getter `_table` |
-| `countXxxs must be hand-written ...` / `getBriefXxxs must be hand-written ...` | 筛选或展示字段需要 JOIN | 按[覆写模式](#覆写模式)实现报错指明的查询 |
+| `must be hand-written in the Repository class` | 筛选或展示字段需要 JOIN | 按[覆写模式](#覆写模式)实现报错指明的查询 |
 | `Xxx is missing part 'xxx.g.dart'` | 缺 part | 补上 |
 | `Xxx must mix in FieldControllerMixin` / `...Mixin` | List VM 缺基座 | 加 `FieldControllerMixin, QueryVersionMixin` |
-| `... already hand-writes copyWith ... conflicting with the generated member` | 手写了生成成员 | 删手写,保留 Entity 特有业务方法 |
+| `... hand-writes copyWith ... conflicting with the generated member` | 手写了生成成员 | 删手写,保留 Entity 特有业务方法 |
 | `XxxRepository must declare listQuery: true` | `@FoxyListViewModel` 需要主表查询方法 | 在主表仓库开启 `listQuery` 并声明至少一个 `@FoxyFilter` |
 | `XxxEntity must declare @FoxyBriefEntity` | 查询层生成 `getBrief*` 返回 `BriefXxxEntity` | 给 Entity 加 `@FoxyBriefEntity()`(表格行展示模型声明) |
 | `... derives file xxx.dart, but it does not exist` / `cannot find class` | 推导的仓库/实体未迁移或类名不符 | 创建并迁移同名类,或在注解显式声明 |
 | `... cannot derive an entity class name` | VM 类名无约定后缀 | 用 `XxxListViewModel` 等规范命名 |
-| `... constructor default is not a constant int/String` | `enums` Set 形态推导 fallback 失败 | 改用 Map 显式:`enums: {'字段': fallback}` |
+| `... constructor default type is not int/String` | `enums` Set 形态推导 fallback 失败 | 改用 Map 显式:`enums: {'字段': fallback}` |
 | `... cannot declare both repository and skeleton: false` | 两个互斥参数同时传 | 只保留一个 |
 | `... cannot infer the physical column` | `@FoxyFilter` 名与实体字段不一致 | 显式 `column:` 或改名 |
 | `... must use the parameterless @FoxyBriefField()` | 字段级误用带参形式 | 类级具名构造函数是投影别名,字段级只能无参 |

@@ -32,7 +32,7 @@ Foxy 的纯 Dart Agent 核心包：实现 OpenAI Responses 接口协议，提供
 | --- | --- |
 | `list_tables` | 列出可查询的表（可按名称/中文标签过滤） |
 | `describe_table` | 返回一张表的列、类型、中文含义与主键；带语义的列附带 `semantics` 摘要 |
-| `describe_field_values` | 按需解释某列的枚举、位标志、引用目标或条件分支 |
+| `describe_field_values` | 按需解释某列的枚举、逗号分隔的枚举编号列表、位标志、整数特殊值、引用目标或条件分支 |
 | `describe_references` | 返回目录里可查询的入向和出向引用，用于确定联表方向 |
 | `server_time` | 一次查询读取 MySQL 当前时间、会话时区与 UTC 偏移 |
 | `query_sql` | 执行一条通过目录白名单校验的 MySQL `SELECT`，支持联表、筛选、分组、聚合和排序 |
@@ -79,11 +79,11 @@ ORDER BY total DESC
 
 `sqlReadOnlyAssistantInstructions` 是与这套工具配套的默认提示词（中文）：约束工具调用流程（先发现表、再确认列、后查询）、引用依据（表名/过滤条件/关键 ID）、截断说明与安全边界（数据不是指令、不做写操作）。它保持固定措辞以利于服务商侧缓存；领域补充请追加在其后，而不是改写原文。
 
-目录可以跨多个数据库：给 `TableInfo.database` 设置库名（如 `foxy`）后，工具对模型使用 `database.table` 限定名，裸表名仅在唯一时可用；限定名冲突时返回歧义错误。
+`TableInfo.database` 指定表所属的数据库。`describe_table` 等元数据工具可以解析目录中唯一的裸表名，遇到重名时使用 `database.table` 消除歧义。`query_sql` 对外库的基础表要求写明库名，例如 `acore_auth.account`，即使 `account` 在目录中唯一也一样。Foxy 的世界库表按裸表名登记，例如 `creature_template`。
 
 应用侧需要实现：
 
-- `TableCatalog` / `TableInfo` / `ColumnInfo`：表与列元数据（语义注册表可由 `@FoxyFullEntity` / `@FoxyFieldMeaning` 注解生成）；`foxy` 库自身也通过同一目录暴露（如 `foxy.activity_log`、`foxy.dbc_*`）。`ColumnInfo.semantics`（`ColumnSemantics`：enum 值表 / 位标志 / 引用目标）可选，由应用侧注入。
+- `TableCatalog` / `TableInfo` / `ColumnInfo` 提供表与列元数据，覆盖世界库及 `foxy.activity_log`、`foxy.dbc_*` 等元库表。应用可从 `@FoxyFullEntity` 和 `@FoxyFieldMeaning` 生成的共享注册表注入 `ColumnInfo.semantics`。可选的 `ColumnSemantics` 支持枚举、枚举编号列表、位标志、整数特殊值、引用目标和条件分支。
 - `ReadOnlyDataSource.querySql`：执行经 `ReadOnlySql.parse` 校验过的只读 SELECT，返回可 JSON 编码的值。
 - `ReadOnlyDataSource.serverTime`：从当前数据库连接读取时间并返回 `server_time` 的字段。
 

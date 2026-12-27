@@ -10,10 +10,11 @@ Foxy 桌面主应用包（Flutter），面向 AzerothCore 3.3.5a 数据库、DBC
 - `lib/shared/`：跨功能复用的应用侧基础设施与 UI，包括字段控制器与分页版本混入（`form/`）、全局状态（`state/`）、窗口/字体/更新器适配（`platform/`）及通用弹窗、表单作用域、实体/枚举/标志位/本地化选择器与 Markdown（`ui/`）。
 - `lib/feature/`：按业务域内聚的功能模块：
   - `shell/`：首次引导、主外壳、工作台、更多与设置页。
-  - `agent/`：「博学者」对话界面、详情记录上下文挂载、会话存储、生成式字段语义注册表、只读工具与用例。
+  - `agent/`：「博学者」对话界面、详情记录上下文挂载、会话存储、角色库字段语义、只读工具与用例。
   - `integrity/`：反向引用查询（Where Used）与数据一致性工具。
   - `data_sync/`：DBC 导入导出、MPQ 打包、一键联合导出与图标提取工作流及后台 worker。
   - `activity_log/`：活动日志详情 Diff、SQL 补丁导出与事务回滚。
+  - [`game_data/semantics/`](lib/feature/game_data/semantics/game_data_field_semantics.dart) 维护引用图、活动日志和博学者共用的游戏数据字段语义注册表。
   - `game_data/<domain>/`：9 个游戏数据业务域（`creature`/`dialogue`/`item`/`loot`/`quest`/`reference`/`rule`/`spell`/`world`），各域内聚 `entity/`、`repository/`、`view_model/`、`use_case/`、`semantics/`、`picker/`、`page/`。
 
 完整说明、架构图与构建流程见仓库根 [README.md](../../README.md)、[CONVENTIONS.md](../../CONVENTIONS.md) 与 [doc/architecture.md](../../doc/architecture.md)。

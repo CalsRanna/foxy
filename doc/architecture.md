@@ -4,7 +4,7 @@
 
 - [1. 总览](#1-总览)
 - [2. 包依赖](#2-包依赖)
-- [3. 应用内分层](#3-应用内分层)
+- [3. 应用内分区与分层](#3-应用内分区与分层)
 - [4. 代码生成流水线](#4-代码生成流水线)
 - [5. 运行时数据流](#5-运行时数据流)
 - [6. 页面模块地图](#6-页面模块地图)
@@ -28,16 +28,17 @@ flowchart TB
     F_SET["设置 · 工作台"]
   end
 
-  subgraph an["注解与生成"]
+  subgraph an["注解、生成与静态检查"]
     W5["foxy_annotation"]
     W6["foxy_generator"]
+    W7["foxy_lint<br/>分层规则插件"]
   end
 
   subgraph lib["运行期库"]
     W1["foxy_ui<br/>通用控件"]
     W2["foxy_game<br/>definition · asset（DBC/MPQ/BLP）"]
+    W3["foxy_core<br/>数据库 · 事务 · 事件 · DBC 表映射"]
     W4["foxy_agent<br/>Responses 客户端"]
-    W7["foxy_lint<br/>分层规则插件"]
   end
 
   subgraph ext["外部"]
@@ -52,11 +53,11 @@ flowchart TB
   SHELL --> F_TOOL
   SHELL --> F_SET
 
-  F_EDIT ==>|laconic| MYSQL
-  F_TOOL ==>|整表替换| MYSQL
-  F_TOOL ==>|读写补丁| GAMEFILES
-  F_AGENT ==>|HTTPS / SSE| LLM
-  F_SET ==>|latest.yaml| GH
+  F_EDIT --> W3
+  F_TOOL -->|DBC 同步与独立 MPQ 导出| W3
+  W3 ==>|laconic| MYSQL
+  W4 ==>|HTTPS / SSE| LLM
+  F_SET ==>|latest.yaml / nightly.yaml| GH
 
   F_EDIT --> W1
   W1 -->|asset| W2
@@ -67,7 +68,7 @@ flowchart TB
 
   F_EDIT -.->|注解| W5
   W5 -.->|被生成器读取| W6
-  W6 -.->|build_runner 产出 .g.dart| app
+  W6 -.->|build_runner 产出 .g.dart 与 .routes.g.dart| app
   W7 -.->|分析服务器拦截越界 import| app
 ```
 
@@ -124,16 +125,16 @@ flowchart LR
   LINT -.->|分析服务器| W
 ```
 
-| 包 | 允许依赖 | 禁止 |
-| --- | --- | --- |
-| `foxy` | 其余 5 个运行期/注解包 + Flutter 全套 | — |
-| `foxy_core` | `foxy_game`、`foxy_agent`、`laconic`/`laconic_mysql`、`get_it`、`logger`、`yaml`、`warcrafty` | 不依赖 Flutter、桌面插件或业务表实体 |
-| `foxy_ui` | 只 `foxy_game`（`asset.dart`） | 不引用应用实体、仓储、路由、桌面插件或全局状态 |
-| `foxy_game` | `warcrafty`、`path`、`meta`（`definition.dart` 零第三方依赖） | 不依赖 Flutter、数据库、应用配置 |
-| `foxy_agent` | `http` | 不依赖 Flutter、数据库、应用状态 |
-| `foxy_annotation` | `foxy_game`（`definition.dart`）、`meta` | 只放注解定义，不依赖 Flutter 或数据库 |
-| `foxy_generator` | `foxy_annotation`、`build`、`source_gen`、`analyzer` | 不依赖 Flutter |
-| `foxy_lint` | `analysis_server_plugin`、`analyzer`、`path` | 独立插件，不被依赖 |
+| 包 | 工作区直接依赖 | SDK 和第三方依赖 | 边界 |
+| --- | --- | --- | --- |
+| `foxy` | `foxy_core`、`foxy_ui`、`foxy_game`、`foxy_agent`、`foxy_annotation` | Flutter、桌面插件等，见 [pubspec.yaml](../packages/foxy/pubspec.yaml) | 应用入口，开发时使用 `foxy_generator` |
+| `foxy_core` | `foxy_game`、`foxy_agent` | `collection`、`get_it`、`laconic`、`laconic_mysql`、`logger`、`meta`、`path`、`warcrafty`、`yaml`、`yaml_edit` | 不依赖 Flutter、桌面插件或业务表实体 |
+| `foxy_ui` | `foxy_game`（`asset.dart`） | Flutter、`hugeicons_stroke_font`、`path`、`shadcn_ui` | 不引用应用实体、仓储、路由、桌面插件或全局状态 |
+| `foxy_game` | — | `warcrafty`、`path`、`meta` | `definition.dart` 零第三方依赖，整个包不依赖 Flutter、数据库或应用配置 |
+| `foxy_agent` | — | `http` | 不依赖 Flutter、数据库或应用状态 |
+| `foxy_annotation` | `foxy_game`（`definition.dart`） | `meta` | 只放注解定义，不依赖 Flutter 或数据库 |
+| `foxy_generator` | `foxy_annotation` | `build`、`source_gen`、`analyzer`、`glob` | 仅构建时使用，不依赖 Flutter |
+| `foxy_lint` | — | `analysis_server_plugin`、`analyzer`、`path` | 由分析服务器加载的独立插件 |
 
 跨包只允许使用各包 `lib/` 下的公开入口，禁止导入其他包的 `src/`。`foxy_game` 分别通过 `definition.dart` 和 `asset.dart` 提供游戏定义和资源读写。`foxy_ui` 通过 `foxy_ui.dart` 提供组件，非 UI 层通过纯 Dart 入口 `foxy_theme_model.dart` 引用主题枚举。
 
@@ -200,7 +201,7 @@ flowchart TB
 
 核心约束：
 - **底座隔离**：`packages/foxy_core` 纯 Dart 编译期隔离；`shared/` 严禁依赖 `feature/` 或业务 `repository`/`use_case`（无架构豁免）。
-- **域内角色方向**：`entity`/`model`/`definition`/`semantics`/`storage`/`worker` 禁 Flutter/UI；`repository` 禁 `use_case`/`view_model`/`page`/`DatabaseTransaction`；`use_case`/`tool` 禁 `signals`/`page`；`view_model` 禁 `page`/`router`/`foxy_ui`；`picker` 合法适配 `repository`/`use_case` 且禁依赖 `page`。
+- **域内角色方向**：`entity`/`model`/`definition`/`semantics`/`storage`/`worker` 禁 Flutter/UI；`repository` 禁 `use_case`/`view_model`/`page`/`DatabaseTransaction`；`use_case`/`tool` 禁 `signals`/`page`；`view_model` 禁用 `page`、`router` 和 UI 组件，允许通过 `package:foxy_ui/foxy_theme_model.dart` 引用纯 Dart 主题模型；`picker` 合法适配 `repository`/`use_case` 且禁依赖 `page`。
 - **游戏数据模块隔离**　`feature/game_data/` 各域可按角色规则互相引用，禁止导入或导出 `feature/` 下的其他功能模块（如 `feature/integrity/`）。新增功能目录自动受此约束。
 
 `foxy_semantics` 从实体字段的 `@FoxyFieldMeaning` 生成语义注册表。页面选择器只负责编辑。相同字段的固定选项可以共用 `foxy_game` 常量，条件选项按业务上下文解析。例如物品子类别依赖物品类别，雕文子类别需要排除未使用的编号 0 和 10。
@@ -215,7 +216,7 @@ flowchart TB
 
 ## 4. 代码生成流水线
 
-百余张表的样板不手写，由注解与源码结构驱动 5 组 `SharedPartBuilder`（产出 `.g.dart` part）与 1 组 `LibraryBuilder`（产出 `.routes.g.dart` 独立库）。
+5 组 `SharedPartBuilder` 在构建缓存中写入 `.g.part` 片段，由 `combining_builder` 合并为与源文件同目录的 `.g.dart`。路由用 `LibraryBuilder` 单独生成 `.routes.g.dart` 库。
 
 ```mermaid
 flowchart LR
@@ -238,7 +239,7 @@ flowchart LR
   end
 
   subgraph out["生成物（提交入库，禁止手改）"]
-    O1["*_entity.g.dart<br/>Brief / Key / Full mixin"]
+    O1["*_entity.g.dart<br/>Brief 类 · 复合 Key 类 · Full mixin"]
     O2["*_repository.g.dart<br/>Filter 类 + Repository mixin"]
     O3["*_view_model.g.dart<br/>信号 · 控制器 · CRUD"]
     O4["game_data_field_semantics.g.dart"]
@@ -253,7 +254,7 @@ flowchart LR
   H4 --> B4 --> O4
   H5 --> B5 --> O5
   H6 --> B6 --> O6
-  O1 -.->|with| H1
+  O1 -.->|part of · Full 使用 with| H1
   O2 -.->|with| H2
   O3 -.->|with| H3
   O4 -.->|part of| H4
@@ -261,7 +262,7 @@ flowchart LR
   O6 -.->|import| H6
 ```
 
-四条铁律：注解只从 `package:foxy_annotation` 导入；Entity / Repository / ViewModel 生成物一律是 mixin，手写类 `with` 它们（Semantics、FeatureCatalog 与 RouteRegistry 产出全局元数据注册表）；同一 part 内的生成器按类名排序写入；改注解或生成器必须补 `packages/foxy_generator/test/`。
+注解统一从 `package:foxy_annotation` 导入。Brief、复合 Key 和 Filter 生成独立的类，手写 Full 实体、Repository 和 ViewModel 用 `with` 混入对应的 mixin。字段语义和功能目录通过 `part` 接入，路由注册表用 `import` 引入。修改注解或生成器时，须在 `packages/foxy_generator/test/` 补充测试。
 
 ---
 
@@ -273,29 +274,38 @@ flowchart LR
 sequenceDiagram
   autonumber
   participant P as 页面 page
-  participant VM as ViewModel（生成）
-  participant R as Repository（生成）
-  participant D as Database（laconic）
+  participant VM as ViewModel
+  participant R as 业务 Repository
   participant DB as MySQL
+  participant E as EntityWrittenEvent
   participant EB as EventBus
   participant AL as ActivityLogListener
+  participant S as ActivityLogService
+  participant LR as ActivityLogRepository
 
-  P->>VM: initSignals / search / paginate
-  VM->>R: getBriefXxx / countXxx / store / update / destroy
-  R->>D: laconic.table(...)
-  D->>DB: SQL
-  DB-->>D: rows
-  D-->>R: 实体 / 计数
-  R-->>VM: 结果
-  VM-->>P: SignalBuilder 重绘
-  VM->>EB: fire(EntityWrittenEvent)
-  EB-->>AL: on EntityWrittenEvent
-  AL->>R: recordBestEffort（失败不影响业务写）
+  P->>VM: 搜索或翻页
+  VM->>R: getBriefGameTeles / countGameTeles
+  R->>DB: 按筛选条件查询
+  DB-->>R: 记录和总数
+  R-->>VM: 列表和总数
+  VM-->>P: 更新列表
+  P->>VM: 保存传送点
+  VM->>E: capture 开始采集
+  VM->>R: storeGameTele / updateGameTele
+  R->>DB: 在 trackActivityWrite 中执行写入
+  DB-->>R: 写入结果
+  R-->>VM: 保存成功
+  VM->>E: _logActivity 调用 publish
+  E->>EB: afterCommit 后发布事件
+  EB-->>AL: EntityWrittenEvent
+  AL->>S: recordBestEffort
+  S->>LR: storeActivityLogBestEffort
+  LR->>DB: 写入 activity_log
 ```
 
 - 列表分页固定 `kPageSize = 50`，筛选走生成的 `XxxFilter`。
 - locale 表联查由 `LocaleQuerySettings.localeEnabled` 开关控制。
-- 活动日志是唯一横切写入口：生成的 ViewModel `_logActivity` 发布 `EntityWrittenEvent`，由 `packages/foxy_core/lib/src/activity/` 的 `ActivityLogListener` 订阅落库（在 `app/di/shared_di.dart` 装配），不在生成的 Repository 里。
+- 图中以传送点为例。`EntityWrittenEvent.capture` 覆盖一次操作，业务仓库的 `trackActivityWrite` 采集行变更。`DatabaseTransaction.afterCommit` 在事务提交后发布事件，无事务时立即执行，回滚时不发布。`ActivityLogListener` 在 `app/di/shared_di.dart` 装配，通过日志服务和日志仓库写入活动日志。记录失败不影响已完成的业务写入。
 
 ### 5.2 博学者链路
 
@@ -336,32 +346,43 @@ flowchart LR
     XU["extract_game_icons"]
   end
   subgraph worker["isolate worker"]
-    DBW["dbc_import / dbc_export worker"]
-    MPW["mpq_export worker"]
+    IMW["dbc_import worker"]
+    DEW["dbc_export worker"]
+    MPW["runMpqExportWorker"]
+    PAW["runMpqPackWorker"]
     IW["game_icon_extract worker"]
   end
   subgraph file["foxy_game（asset.dart）"]
-    R2["DbcFileReader / Writer"]
+    R2["DbcFileReader"]
+    WR["DbcFileWriter"]
     PK2["MpqFilePacker"]
     EX["GameIconExtractor"]
   end
 
-  DI --> IU --> DBW
-  DE --> EU --> DBW
+  DI --> IU --> IMW
+  DE --> EU --> DEW
   MP --> MU --> MPW
-  CE --> CU --> DBW
-  CU --> MPW
+  CE --> CU
+  CU -->|第一步，导出 DBC| DEW
+  CU -->|导出成功后打包目录| PAW
   IC --> XU --> IW
-  DBW -->|暂存表切换后整表替换 foxy.dbc_*| DB2[("MySQL")]
-  DBW --> R2
-  MPW --> PK2
+  DBCF[("dbc 目录")] --> R2 --> IMW
+  IMW -->|写暂存表并切换| DB2[("MySQL")]
+  DB2 -->|读行| DEW
+  DB2 -->|读行| MPW
+  DEW --> WR
+  MPW --> WR
+  WR -->|DBC 导出| DBCF
+  WR -->|独立 MPQ 导出| TMP[("临时 DBC 目录")]
+  MPW -->|导出成功后打包| PK2
+  TMP --> PK2
+  PAW -->|复用导出目录| PK2
   IW --> EX
-  R2 --> DBCF[("dbc 目录")]
   PK2 --> MPQF[("MPQ 补丁")]
   EX --> ICON[("data/icon")]
 ```
 
-每个 worker 在独立 isolate 中连接数据库并读写文件，UI 只消费进度、取消与错误信号。
+DBC 导入、DBC 导出和独立 MPQ 导出的 worker 会连接数据库。独立 MPQ 导出使用 `DbcExportWorker.loadRows` 读取记录并写入临时目录。一键导出只在第一步读库，第二步直接打包已导出的 DBC 文件。目录打包和图标提取只读写文件。表映射与原始行序字段由 `foxy_core` 定义，文件处理由 `foxy_game` 提供，应用层负责任务编排和数据库同步。
 
 ---
 
@@ -376,7 +397,7 @@ flowchart TB
   subgraph shell["外壳与全局"]
     S1["scaffold · bootstrap<br/>主外壳 · 首次连接"]
     S2["dashboard · more<br/>工作台 · 功能目录"]
-    S3["setting<br/>编辑偏好 · 游戏环境 · AI 模型"]
+    S3["setting<br/>外观 · 游戏环境 · 数据工具 · 偏好与助手 · 关于 Foxy"]
     S4["agent<br/>博学者"]
   end
 
@@ -385,12 +406,13 @@ flowchart TB
     G2["游戏对象 · NPC 与对话"]
     G3["条件 · SmartAI · 掉落模板"]
     G4["路径点 · 禁用 · 模板池"]
+    G5["传送点 · 世界事件 · 副本模板 · 副本准入 · 区域触发器"]
   end
 
   subgraph dbc["DBC 同步页（foxy.dbc_*）"]
     D1["区域 · 阵营 · 成就 · 天赋"]
     D2["技能 · 宝石 · 雕文 · 货币"]
-    D3["传送 · 节日 · 游戏事件 · 缩放"]
+    D3["节日 · 缩放"]
   end
 
   S1 --> S2
@@ -401,7 +423,7 @@ flowchart TB
   S3 -->|导入导出 · MPQ · 图标| dbc
 ```
 
-模块明细：`creature_template`、`creature`、`item`、`quest`、`spell`、`gameobject_template`、`gameobject`、`gossip_menu`、`condition`、`smart_script` 各自带列表页、详情页与子表编辑视图（如 `creature_loot_template`、`creature_quest_starter`、`item_random_properties`）。
+传送点 `game_tele` 和世界事件 `game_event` 位于世界库。独立模块有列表页和详情页，是否提供子表编辑取决于模块。生物模板可编辑掉落和任务关联等子表，条件和 SmartAI 脚本的独立详情页没有子表页签。
 
 生物实例（`creature`）的独立列表展示 GUID 和模板名称，并按这两项筛选，通过详情页新增和编辑实例，按 `creature.guid` 绑定一对一附加属性（`creature_addon`）。生物模板的「刷新实例」标签按 `creature.id` 筛选并隐藏模板名称列，在 `FoxyFormDialog` 中新增和编辑实例。两个入口复用同一套表单字段和保存逻辑。
 
@@ -409,9 +431,9 @@ flowchart TB
 
 游戏对象实例（`gameobject`）的独立列表展示 GUID 和模板名称，并按这两项筛选，详情页按 `guid` 绑定一对一附加属性（`gameobject_addon`）。游戏对象模板的「刷新实例」标签按已保存的模板编号筛选 `gameobject.id`，复用实例列表并隐藏模板名称列，在弹窗中新增和编辑。
 
-生物实例和游戏对象实例详情的「内建脚本」标签复用模板页的脚本列表和编辑器。实例首次保存后才启用，按 `smart_scripts.entryorguid = -GUID` 和 `source_type`（生物为 0，游戏对象为 1）筛选和预填，只使用已保存的 GUID，不混入模板脚本。
+生物实例和游戏对象实例详情的「SmartAI 脚本」标签复用模板页的脚本列表和编辑器。实例首次保存后才启用，按 `smart_scripts.entryorguid = -GUID` 和 `source_type`（生物为 0，游戏对象为 1）筛选和预填，只使用已保存的 GUID，不混入模板脚本。
 
-生物模板和生物实例的「路径点」标签分别读取「模板补充」和「附加属性」已保存的 `path_id`，未配置时禁用，实例不回退到模板。两个标签与独立路径点模块共用 `waypoint_data` 列表与编辑字段。独立入口新增时默认创建新路径，标签内新增时默认追加到当前路径。修改同一路径的节点会影响所有引用该路径的记录。
+生物模板和生物实例的「路径点」标签分别读取各自「附加属性」中已保存的 `path_id`，未配置时禁用，实例不回退到模板。两个标签与独立路径点模块共用 `waypoint_data` 列表与编辑字段。独立入口新增时默认创建新路径，标签内新增时默认追加到当前路径。修改同一路径的节点会影响所有引用该路径的记录。
 
 ---
 
@@ -434,7 +456,7 @@ flowchart LR
     D3["Factory<br/>页面级列表 / 详情 / 对话 VM"]
   end
 
-  subgraph meta["foxy 元数据库"]
+  subgraph meta["元数据库（foxy / foxy_nightly）"]
     M1["migrations · features"]
     M2["activity_log"]
     M3["dbc_* 镜像表"]
@@ -458,7 +480,8 @@ flowchart LR
   I5 --> K2
   I3 --> K3
   I6 --> K4
-  I5 -->|releases/latest.yaml| GH[("GitHub Releases")]
+  I5 -->|releases/latest/download/latest.yaml| GH[("GitHub Releases")]
+  I5 -->|releases/download/nightly/nightly.yaml| GH
 ```
 
-启动顺序：`main()` 打开错误日志 → 捕获未处理异常 → `WindowInitializer` → `DI.ensureInitialized()` → 读取偏好 → `runApp(FoxyApp)`。连接数据库后由 `BootstrapApplicationUseCase` 建库、跑迁移、加载功能目录。
+`main()` 初始化 Flutter 绑定、打开错误日志并注册异常处理，然后依次执行 `DI.ensureInitialized()` → `UpdateSwapper.cleanupStaleTemp()` → `loadPreferences()` → `WindowInitializer.ensureInitialized()` → `runApp(FoxyApp())` → `WindowInitializer.showWhenReady()`。连接数据库后由 `BootstrapApplicationUseCase` 建库、跑迁移、加载功能目录。

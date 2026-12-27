@@ -2,7 +2,7 @@
 
 本文逐个生成器拆解 **reader / model / emitter / generator** 四层。按生成链路上游到下游排列:Entity → Repository(+Filter)→ Form → List → Linked List → Linked Detail，以及三个跨文件聚合生成器（Semantics、FeatureCatalog、RouteRegistry）。
 
-约定:文件都位于 `packages/foxy_generator/lib/src/`，并按 `shared/`、`entity/`、`repository/`、`view_model/`、`catalog/`、`semantics/` 分组;`*_generator.dart` 是 source_gen 入口,`*_reader.dart` 读注解做校验产出模型,`*_model.dart` 是纯数据结构,`*_emitter.dart` 拼字符串产代码。所有 `_fail` 抛 `InvalidGenerationSourceError`(message + todo 均为英文,`todo` 以 `Fix:` 开头)。
+约定:文件都位于 `packages/foxy_generator/lib/src/`，并按 `shared/`、`entity/`、`repository/`、`view_model/`、`catalog/`、`semantics/` 分组;`*_generator.dart` 是 source_gen 入口,`*_reader.dart` 读注解做校验产出模型,`*_model.dart` 是纯数据结构,`*_emitter.dart` 拼字符串产代码。校验失败时抛出 `InvalidGenerationSourceError`，部分诊断通过 `todo` 附带修复建议。
 
 ---
 
@@ -20,7 +20,7 @@ Entity / Repository / Filter 三个 emitter 都要把常量值写回 Dart 源码
 ### `naming.dart` — 命名工具
 
 - `toSnakeCase`:`AchievementEntity` → `achievement_entity`;连续大写按缩写切分(`NPCVendorRepository` → `npc_vendor_repository`)。
-- 列表和选择器共用 `pluralize` 生成的 `getBrief*` 和 `count*` 方法名。辅音加 `y` 结尾改为 `ies`，如 `GemProperties`。`ItemRandomProperties` 已是复数，保持原名。`ItemRandomSuffix` 的复数为 `ItemRandomSuffixes`。
+- 列表和选择器共用 `pluralize` 生成的 `getBrief*` 和 `count*` 方法名。辅音加 `y` 结尾改为 `ies`，如 `GemProperty` 生成 `getBriefGemProperties` 和 `countGemProperties`。`ItemRandomProperties` 已是复数，保持原名。`ItemRandomSuffix` 的复数为 `ItemRandomSuffixes`。下文用 `<复数名>` 表示 `pluralize` 的结果。
 
 ### `convention.dart` — 约定推导(Convention over Configuration)
 
@@ -34,7 +34,7 @@ Entity / Repository / Filter 三个 emitter 都要把常量值写回 Dart 源码
 
 推导出的类名没有注解 `typeValue` 可用,需要按约定文件名(`<snake_case(类名)>.dart`)在 `lib/` 下找到唯一文件（约定位于所属业务域的 `feature/game_data/<domain>/<层>/`）并解析出真实 `ClassElement`:
 
-- `resolveClass(buildStep, errorElement, className, directory, context)`:经 `findUniqueAssetByFileName` 优先尝试 `lib/<directory>/<文件名>`，否则扫描 `lib/**/<文件名>`（多份同名文件报错）→ `resolver.libraryFor` → 按类名取 ClassElement;失败抛 `InvalidGenerationSourceError`(带修复文案)。
+- `resolveClass(buildStep, errorElement, className, directory, context)` 通过 `findUniqueAssetByFileName` 扫描 `lib/**/<文件名>`。整个 `lib/` 下必须恰好有一个匹配，旧目录中的同名文件也会导致冲突。`directory` 只用于定位提示。解析器用 `resolver.libraryFor` 加载唯一的库，再按类名取得 `ClassElement`，失败时抛出 `InvalidGenerationSourceError`。
 - `resolveFullEntity(...)`:在 `resolveClass` 之上校验 `@FoxyFullEntity` 唯一,并读物理表名(`table:` 省略时回退 `tableNameOf` 推导)。
 
 ---
@@ -47,10 +47,10 @@ Entity / Repository / Filter 三个 emitter 都要把常量值写回 Dart 源码
 
 读取流程与校验:
 
-1. **结构校验**(`_validateSourceShape`):手写源码必须匹配
-   - `class XxxEntity with _XxxEntityMixin`(正则,含边界);
-   - `part 'xxx_entity.g.dart';`;
-   - 约定签名的 `factory XxxEntity.fromJson(Map<String, dynamic> json) => _XxxEntityMixin.fromJson(json);`(多行正则)。
+1. **结构校验**。`_validateSourceShape` 通过 AST 检查以下声明。
+   - 实体类按 `class XxxEntity with _XxxEntityMixin` 的形式混入约定的 mixin。
+   - 源文件声明 `part 'xxx_entity.g.dart';`。
+   - 工厂构造函数按约定签名委托给 mixin，例如 `factory XxxEntity.fromJson(Map<String, dynamic> json) => _XxxEntityMixin.fromJson(json);`。等价的单条 `return` 块体也可通过校验。
 2. **唯一性校验**(`_validateUniqueFullEntity`):每个库(文件)必须且只能一个 `@FoxyFullEntity` class。
 3. **成员冲突校验**(`_validateNoGeneratedMemberConflicts`):手写类不允许存在 `copyWith` / `toJson` / `toString` / `==` / `hashCode`(生成成员);必须声明唯一的 `fromJson` factory。
 4. **构造校验**:必须有无名 generative 构造;每个非静态字段必须对应同名 named initializing formal(`this.x = ...`);`required` 参数不支持;字段必须 `final`、不能有字段初始化器(默认值移到构造参数)。
@@ -144,19 +144,19 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `copyWith` → `toJson
 
 | 方法 | 形态 | 说明 |
 | --- | --- | --- |
-| `copyXxx(key)` | 主/子表 | `get` → 不存在抛 `RecordNotFoundException` → `create`(子表带关联键)→ `copyWith`(key 换成新分配)→ `store`;单 int key 返回 store 的实际写入 key,其他 key 从候选实体构造 |
-| `countXxxs(...)` | 主表:`({filter})` | `_applyFilter(laconic.table(t), filter).count()` |
+| `copyXxx(key)` | 主/子表 | 读取源记录，缺失时抛 `RecordNotFoundException`。用 `create` 分配新键（子表沿用关联键），以 `copyWith` 替换后保存。单整数主键和声明 `autoIncrementKey` 的复合主键返回 `store` 的实际写入键，其他键从候选实体构造 |
+| `count<复数名>(...)` | 主表:`({filter})` | `_applyFilter(laconic.table(t), filter).count()` |
 | | 子表:`(linkKey)` | `laconic.table(t).where('`entry`', entry).count()`(无 filter) |
 | `createXxx()` | 主表 | 全 key 字段 `nextMaxPlusOne(table, '`ID`')` |
 | | 子表:`(linkKey)` | 关联键直接填参,非关联 key 字段 `nextMaxPlusOne(..., where: {...})`(同关联键下最大+1) |
 | `destroyXxx(key)` | 主/子表 | `_beforeDestroy` → `_whereKey(...).delete()` → 0 行抛 `RecordNotFoundException` |
 | `getXxx(key)` | 主/子表 | `_whereKey(...).limit(1).get()` → null 或 `fromJson` |
-| `getBriefXxxs(...)` | 主表:`({page, filter})` | select 投影列 → `_applyFilter` → orderBy key → limit/offset |
+| `getBrief<复数名>(...)` | 主表:`({page, filter})` | select 投影列 → `_applyFilter` → orderBy key → limit/offset |
 | | 子表:`(linkKey, {page})` | select 投影列 → where 关联键 → orderBy → limit/offset |
 | `get*Locales` / `update*Locales` | 仅 locale helpers | 委托 `loadDbcLocaleField` / `updateDbcLocaleField` |
 | `storeXxx(entity)` | 主/子表 | 单整数主键先调用 `_validatePrimaryKey`。所有写入都经过 `_beforeStore` → `prepareWriteJson(toJson())` → insert。单整数主键和显式声明序号的复合主键返回实际写入的键，其他情况返回 `void` |
 | `updateXxx(originalKey, entity)` | 主/子表 | 单 int key 调用 `_validatePrimaryKey` → `_beforeUpdate` → update,duplicate 翻译;**「未命中 0 行」判断在 try 之外**(否则会被 duplicate 分支重新检查)→ 抛 `RecordNotFoundException` |
-| `_applyFilter` | 仅主表 | 对每个 filter 字段:`bool/decimal/integer` 与默认值不等才生效;`text` 非空才生效;`builder.where('`col`', value)` |
+| `_applyFilter` | 仅主表 | `bool`、`decimal`、`integer` 偏离默认值时按等值筛选。非空 `text` 先经 `ParseUtil.escapeLike` 转义，再用 `LIKE` 做子串匹配，模式为 `%${ParseUtil.escapeLike(value)}%` |
 | `_beforeStore` / `_beforeUpdate` / `_beforeDestroy` | 恒生成 | 空实现覆写钩子 |
 | `_whereKey` | 恒生成 | 单 key:`.where('`col`', key)`;复合 key:链式 `.where(...)` |
 
@@ -165,7 +165,7 @@ final 类:字段(原序)→ 无名构造(带默认值)→ `copyWith` → `toJson
 - **列名反引号**:`_column` 把物理列名包反引号再写 Dart 字符串(`'`rank`'`),laconic 不转义标识符,反引号统一规避 MySQL 保留字(`index`、`rank`),无需白名单;**含 `.` 的列名按段加反引号**(`` `it`.`name` ``,而不是把 `it.name` 当成单个标识符)。
 - **`_table` getter**:表名单一来源在 Entity 注解,生成 mixin 提供 `String get _table => '...';`;生成代码与手写实例方法都引用这个 getter,无需重复声明表名。
 - **单个整型主键**的新增和更新共用 `_validatePrimaryKey`，默认拒绝非正数并抛出 `InvalidPrimaryKeyException`。允许负数代表所有等级的 `spell_proc` 覆盖该方法，仅拒绝 0。更新仍由原主键定位。
-- **重复键重分配**最多重试一次。仅独立整数主键默认允许重分配。复合主键必须显式声明 `autoIncrementKey` 才会重试，物品、法术、任务对象和固定槽位等由用户选定的键冲突时保留原值并抛出 `DuplicateKeyException`。有序号的复合键和单整数主键的 `store` 返回实际写入的完整键。父键加一个序号的子表沿用 `create*` 的分配规则，其他序号按 `linkKey` 与 `autoIncrementScope` 限定范围。
+- **重复键重分配**最多重试一次。仅独立整数主键默认允许重分配。复合主键必须显式声明 `autoIncrementKey` 才会重试，物品、法术、任务对象和固定槽位等由用户选定的键冲突时保留原值并抛出 `DuplicateKeyException`。有序号的复合键和单整数主键的 `store` 返回实际写入的完整键。例如复制路径点时，重试可能改变点号，后续跳转或编辑应使用 `copy` 返回的键。父键加一个序号的子表沿用 `create*` 的分配规则，其他序号按 `linkKey` 与 `autoIncrementScope` 限定范围。
 - **子表 `copy` 关联键**:`copyXxx` 时 `create(linkKey)` 用 `source.linkKey`,保证复制仍落在同一关联键下。
 
 ---
@@ -224,7 +224,7 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 - **绑定实体/仓库**:`entity:` / `repository:` 省略时都从类名推导;仓库必须声明唯一的 `@FoxyRepository` 并开启 `listQuery`。显式传入时仍校验仓库和实体的命名是否对应。
 - **筛选字段**:从仓库 `@FoxyFilter` 读取(不在 List 注解里重复,单一事实来源);只支持 `@FoxyFilter.text` 与 `@FoxyFilter.integer`(decimal/boolean 构建期报错)。
 - Key 类型:单 key → 字段类型;复合 key → `XxxKey`。
-- 方法名按命名约定直接取:`getBrief<Base>s` / `count<Base>s` / `copy<Base>` / `destroy<Base>`(手写 `@override` 顶掉生成版,签名不匹配由编译器报错)。
+- 列表查询调用 `getBrief<复数名>` 和 `count<复数名>`，复数名由 `pluralize` 生成。复制和删除用 `copy<Base>` / `destroy<Base>`。手写 `@override` 的签名由编译器检查。
 
 ### Emitter([list_emitter.dart])→ `_XxxListViewModelMixin on FieldControllerMixin, QueryVersionMixin`
 
@@ -235,7 +235,7 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 - `copy(key)` / `destroy(key)`:`submitting` 防重入 → 调仓库 → `_logActivity` → (destroy 额外 `normalizePageAfterDelete`)→ `_refresh`;错误写 `errorMessage` + rethrow。
 - `initSignals()` → `_refresh()`;`paginate(page)` / `reset()` / `search()` 都会 `markQueryVersion()`(表格回顶)。
 - `_collectFilter()` 逐 controller `collect` 构 `XxxFilter`;整数筛选的“空值→defaultValue”由 `IntFilterFieldController` 负责,生成代码不再出现 `int.tryParse`。
-- `_refresh()`:竞态 token(`++_refreshToken`)→ `getBriefXxxs` 与 `countXxxs` **并行**(`.wait`)→ token 不匹配直接丢弃;`items` / `total` 写入;`loading` 由 token 守卫;错误 `FoxyExceptions.message`(token 不匹配则静默)。
+- `_refresh()`:竞态 token(`++_refreshToken`)→ `getBrief<复数名>` 与 `count<复数名>` **并行**(`.wait`)→ token 不匹配直接丢弃;`items` / `total` 写入;`loading` 由 token 守卫;错误 `FoxyExceptions.message`(token 不匹配则静默)。
 
 ---
 
@@ -251,15 +251,14 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 
 ### Emitter([linked_list_emitter.dart])→ `_XxxLinkedListViewModelMixin on FieldControllerMixin`
 
-字段:`_repository` → `linkKey`(int? 信号)→ `items` → `editingKey` / `selectedKey` → `page` / `total` / `loading` / `submitting` / `errorMessage` → 各字段 controller(复用 `FormEmitter` 的 controller 样板,`skeletonEnabled: false` 关掉行为骨架,通过 `emitBody` 直接复用成员源码)。
+字段:`_repository` → `linkKey`(int? 信号)→ `items` → `editingKey` / `selectedKey` → `page` / `total` / `loading` / `submitting` / `errorMessage` / `refreshError` → 各字段 controller(复用 `FormEmitter` 的 controller 样板,`skeletonEnabled: false` 关掉行为骨架,通过 `emitBody` 直接复用成员源码)。
 
-方法(全部带**双竞态守卫**:`_refreshToken` + `_interactionToken`,且每次操作前快照 `linkKey`,结束后校验 `linkKey.value != link` 则丢弃结果——防止 Tab 切换后旧数据回写):
+交互和列表刷新分别通过 `_interactionToken` 和 `_refreshToken` 丢弃过期结果。异步编辑操作还会核对开始时保存的 `linkKey`，避免切换父记录后写回旧数据。
 
-- `copy(key)` / `create()` / `destroy(key)` / `edit(key)` / `persist()`:先 `submitting` 防重入 + `linkKey.value` 非空校验(`LinkNotLoadedException`),操作后 token 守卫 + linkKey 校验,再 `_refresh`;
-- `dispose()` / `initSignals({linkKey})` → `setLinkKey(linkKey)`;
-- `paginate(page)`:递增 `_interactionToken`,更新 page,`_refresh`;
-- `setLinkKey(linkKey)`:递增 `_interactionToken`;linkKey 变化时 page 重置为 1;清空编辑/选中;`_applyCandidate(Entity(linkField: link))`(表单字段预填关联键);`_refresh`;
-- `_refresh()`:`countXxxs(link)` → 计算 `lastPage = max(1, (count / kPageSize).ceil())` → `nextPage = min(page, lastPage)` → `getBriefXxxs(link, page: nextPage)` → token 守卫写 `page`/`items`/`total`,清空编辑/选中。
+- `create()` 初始化新记录，`edit(key)` 加载已有记录。两者只准备编辑数据，不刷新列表。
+- `copy(key)`、`destroy(key)` 和 `persist()` 在写入成功且关联键和交互版本仍有效时调用 `_refresh()`。
+- `initSignals({linkKey})` 调用 `setLinkKey(linkKey)`。切换关联键时重置到第 1 页，清空编辑和选中状态，预填关联键并刷新。
+- `paginate(page)` 更新页码并刷新。`_refresh()` 先调用 `count<复数名>(link)`，将页码限制在最后一页以内，再调用 `getBrief<复数名>(link, page: nextPage)`。仅当前刷新可以写回页码、记录和总数，成功时清空编辑与选中状态。失败时设置 `errorMessage`、`refreshError` 并记录日志。
 
 ---
 
@@ -274,28 +273,28 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 
 ### Emitter([linked_detail_emitter.dart])→ `_XxxLinkedDetailViewModelMixin on FieldControllerMixin`
 
-字段:`_repository` → `linkKey` / `editingKey` / `entity`(状态信号)→ `loading` / `submitting` / `errorMessage` → controller 样板(复用 `FormEmitter`)。
+字段包括 `_repository`、`linkKey`、`editingKey`、`entity`、`loading`、`submitting`、`errorMessage`、`refreshError` 及复用 `FormEmitter` 生成的控制器。
 
 一对一表单只提供保存入口。生成 `dispose`、`initSignals`、`persist`、`setLinkKey` 和 `_refresh`，删除能力保留在仓库层。
 
 - `initSignals({linkKey})` → `setLinkKey(linkKey)`;
 - `persist()`:`linkKey` 非空校验;`_collectCandidate`;按 `editingKey` 区分 store/update;守卫后写 `entity` / `editingKey`(用 `candidate.singleKeyFieldName`)→ `_refresh`;
 - `setLinkKey(linkKey)`:已加载同 key 直接 return;**get-or-create 语义**在 `_refresh`:`getXxx(link)` → null 时 `createXxx(link)` 预建默认行 → `_applyCandidate`(编辑键:已有记录为 link,新预建为 null);
-- `_refresh()`:token 守卫;linkKey 为 null 清空实体;错误 `FoxyExceptions.message` + `LoggerUtil.e` + rethrow。
+- `_refresh()` 在关联键为空时清空实体，丢弃过期或已释放的请求结果。当前加载失败时清空 `entity`，把 `FoxyExceptions.message(error)` 写入 `errorMessage` 和 `refreshError` 并记录日志，刷新分支不再抛出异常。调用方通过 `refreshError` 判断加载失败，`persist()` 的写入异常仍需单独捕获。
 
 ---
 
 ## 8. 聚合生成器（Semantics、FeatureCatalog & RouteRegistry）
 
-除按单文件 1:1 产出 mixin 的生成器外，还有三个跨文件聚合生成器，各自针对一个固定入口文件输出全局元数据注册表：
+除按源文件生成类和 mixin 的生成器外，还有三个跨文件聚合生成器，各自针对一个固定入口文件输出全局元数据注册表。
 
 ### `FoxySemanticsGenerator`（[semantics_generator.dart](../../packages/foxy_generator/lib/src/semantics/semantics_generator.dart)）
 
 - [游戏数据语义入口](../../packages/foxy/lib/feature/game_data/semantics/game_data_field_semantics.dart) 生成同目录的 `game_data_field_semantics.g.dart`。
 - `SemanticsReader` 只从 `@FoxyFullEntity` 的字段读取 `@FoxyFieldMeaning`，按 `@FoxyFullField` 的物理列名登记。同一物理表列重复声明会导致生成失败。页面标题、控件和控制器命名不参与生成。
-- 表单的枚举与位标志选择器和实体注解共用 `foxy_game` 中的选项定义。`picker_field_requires_meaning` 检查绑定的实体字段是否已声明语义。
+- 表单的枚举与位标志选择器和实体注解共用 `foxy_game` 中的选项定义。`picker_field_requires_meaning` 检查可直接解析的 `FoxyEnumPicker`、`FoxyFlagPicker`、`FoxyEntityPicker` 和 `FoxySignedEntityPicker` 绑定，涵盖枚举、位标志、引用目标和条件语义。间接绑定须按[模块开发清单](../module-workflow.md)补测试。
 - `.conditional(dependsOn:, branches:)` 的依赖从实体字段名转换为物理列名。分支方法放在所属业务域的 `semantics/` 中，注册表入口要导入该方法所在的库。运行时按需展开分支。
-- `semantics_model.dart` 分别表示枚举、位标志、引用和条件分支。`SemanticsEmitter` 按表名、列名排序后写出 `GameDataFieldSemantics.values`，供引用图、活动日志和博学者使用。
+- `semantics_model.dart` 用 `EnumMeaning.isList` 区分单个枚举和逗号分隔的枚举编号列表（`.enumList`），用 `NumberMeaning.specialValues` 记录整数特殊值（`.number`），另有位标志、引用和条件分支。`SemanticsEmitter` 按表名、列名排序后写出 `GameDataFieldSemantics.values`，供引用图、活动日志和博学者使用。
 
 ### 功能目录和路由共用的 `CatalogReader`
 
@@ -334,7 +333,7 @@ controller 名 = 字段名去尾部 `_`(`class_` → `class`,Dart 保留字转�
 | `feature/game_data/item/repository/currency_type_repository.dart` | `CurrencyTypeFilter`(公开)+ `_CurrencyTypeRepositoryMixin`(copy/count/create/destroy/get/getBrief/store/update/_applyFilter/_whereKey/_before*) |
 | `feature/game_data/item/view_model/currency_type_list_view_model.dart` | `_CurrencyTypeListViewModelMixin`(copy/destroy/initSignals/paginate/reset/search/_collectFilter/_refresh) |
 | `feature/game_data/item/view_model/currency_type_detail_view_model.dart` | `_CurrencyTypeDetailViewModelMixin`(controller 样板 + initSignals/persist/dispose/_logActivity/_applyCandidate/_collectCandidate) |
-| `feature/game_data/semantics/game_data_field_semantics.dart` | `game_data_field_semantics.g.dart`（全量表字段语义注册表，含枚举、位标志、引用与条件分支） |
+| `feature/game_data/semantics/game_data_field_semantics.dart` | `game_data_field_semantics.g.dart`（游戏数据字段语义注册表，含枚举、枚举编号列表、位标志、整数特殊值、引用与条件分支） |
 | `app/catalog/foxy_feature_catalog.dart` | `foxy_feature_catalog.g.dart`（`RouterMenu` 到主表、筛选框、详情子 Tab 与 locale 表的静态目录） |
 | `app/router/route_resolver.dart` | `route_resolver.routes.g.dart`（`RouteRegistry`：物理表/主键/路由名到 `PageRouteInfo` 与 `RouterMenu` 的静态注册表） |
 

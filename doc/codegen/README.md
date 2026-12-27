@@ -16,7 +16,7 @@ Foxy 用 **「注解声明 + 代码生成 + 显式覆写」** 支撑 160 余张�
 ## 一句话总结
 
 ```
-手写注解 ──reader──▶ 模型 ──emitter──▶ 生成源码 ──part──▶ 编译进手写类
+手写注解 → reader 读取 → 模型 → emitter 生成源码 → 通过 part 或 import 接入
 ```
 
 ## 目录布局
@@ -49,11 +49,11 @@ packages/foxy_generator/
 
 ### 六组 Builder，一条流水线
 
-`builder.dart` 注册 6 组 Builder（5 组 `SharedPartBuilder` 产出 `.g.dart` part 文件，1 组 `LibraryBuilder` 产出独立的 `.routes.g.dart` 库文件），由 `build.yaml` 限定输入范围：
+`builder.dart` 注册 6 组 Builder，由 `build.yaml` 限定输入范围。5 组 `SharedPartBuilder` 先在构建缓存中写入 `.g.part` 片段，再由 `combining_builder` 合并到源文件旁的 `.g.dart`。路由用 `LibraryBuilder` 直接生成独立的 `.routes.g.dart` 库。
 
 | Builder | 生成器（按名排序） | 输入范围 | 输出 |
 | --- | --- | --- | --- |
-| `foxy_entity` | `FoxyEntityGenerator` | `lib/**_entity.dart` | `*.g.dart`（Brief/Key/Full mixin） |
+| `foxy_entity` | `FoxyEntityGenerator` | `lib/**_entity.dart` | `*.g.dart`（Brief 类、复合 Key 类和 Full mixin） |
 | `foxy_feature_catalog` | `FoxyFeatureCatalogGenerator` | `lib/app/catalog/foxy_feature_catalog.dart` | `foxy_feature_catalog.g.dart`（模块主表、筛选框、详情子 Tab 与可编辑 locale 表目录） |
 | `foxy_repository` | `FoxyRepositoryFilterGenerator`, `FoxyRepositoryGenerator` | `lib/**_repository.dart` | `*.g.dart`（Filter 类 + Repository mixin） |
 | `foxy_routes` | `FoxyRouteRegistryGenerator` | `lib/app/router/route_resolver.dart` | `route_resolver.routes.g.dart`（独立库，`RouteRegistry` 表/主键 → 路由注册表） |
@@ -62,9 +62,9 @@ packages/foxy_generator/
 
 要点:
 
-- **生成器按类名排序**写入同一个 part,以满足 Dart 顶层成员按名称排序的格式约定(`FoxyDetail...` < `FoxyLinkedDetail...` < `FoxyLinkedList...` < `FoxyList...`)。
+- 同一个 `SharedPartBuilder` 中的生成器按类名排序写入同一 part，遵守 Dart 顶层成员的排序约定（`FoxyDetail...` < `FoxyLinkedDetail...` < `FoxyLinkedList...` < `FoxyList...`）。
 - **Repository 生成器拆两个**:`FoxyRepositoryFilterGenerator` 生成公开 `Filter` 类(顶层,在前),`FoxyRepositoryGenerator` 生成私有 mixin(在后)——同样是「Sort Members」约定。
-- 所有生成器 `writeDescriptions: false`,不给生成文件加 banner。
+- 5 组 `SharedPartBuilder` 均设置 `writeDescriptions: false`，省略各生成器的说明。路由库保留 `FoxyRouteRegistryGenerator` 说明，通过 `import` 引用。
 
 ### 注解 → 生成器 → part 的完整数据流
 
@@ -110,7 +110,7 @@ packages/foxy_generator/
    - Entity 的 key 字段是唯一 key 来源,Repository/Form/List 都从它推断 key 类型与名字。
 
 2. **约定优于配置(Convention over Configuration)**
-   - 命名约定:类名 ↔ 文件名(snake_case)、`XxxEntity` ↔ `XxxRepository` ↔ `XxxFilter` ↔ `BriefXxxEntity`、方法名 `getBriefXxxs`/`countXxxs`/`copyXxx`/`destroyXxx`;
+   - 类名与文件名按 snake_case 对应，`XxxEntity` 对应 `XxxRepository`、`XxxFilter` 和 `BriefXxxEntity`。`copyXxx` 和 `destroyXxx` 使用原名，`getBrief` 和 `count` 使用 `pluralize` 生成的复数名，如 `getBriefGemProperties`、`countGemProperties`。
    - 位置约定:每个业务域的生成文件位于 `lib/feature/game_data/<domain>/<层>/<snake_case>.dart`(如 `entity/`、`repository/`、`view_model/`),生成器校验类名与文件名一致，并按文件名在 `lib/` 下唯一解析;
    - `part`、mixin 和 `fromJson` 委托遵循[命名与结构约定](../../CONVENTIONS.md#2-命名与结构)。
    - **推导链(annotation slimming)**:注解参数凡是能从类名/类型推导的都可以省略,推导规则集中在 `convention.dart`(表名 = `snake_case(类名去 Entity)`,仓库实体 = 类名互推,VM 实体/仓库 = 最长后缀剥离),由 `entity_resolver.dart` 把推导出的类名解析成真实 `ClassElement`;显式声明永远优先且与推导不一致时构建期报错。**不推导的边界**:表名偏离约定(DBC `foxy.` 前缀、复数表名)显式写 `table:`;`@FoxyBriefEntity` 是「表格行展示模型」声明,消费方含手写代码,必须显式;`listQuery`、`linkKey`、`autoIncrementKey` 和 `autoIncrementScope` 由仓库显式声明。

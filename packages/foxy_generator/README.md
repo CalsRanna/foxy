@@ -1,6 +1,6 @@
 # foxy_generator
 
-Foxy 的 `build_runner` / `source_gen` 代码生成器包，读取 `foxy_annotation` 注解及应用源码结构，产出 Entity、Repository、ViewModel、Agent 字段语义、模块功能目录的 `*.g.dart` part 文件，以及 `RouteRegistry` 的 `*.routes.g.dart` 独立库文件。
+Foxy 的 `build_runner` / `source_gen` 代码生成器包，读取 `foxy_annotation` 注解及应用源码结构，产出 Entity、Repository、ViewModel、游戏数据字段语义、模块功能目录的 `*.g.dart` part 文件，以及 `RouteRegistry` 的 `*.routes.g.dart` 独立库文件。
 
 ## Builder 声明
 

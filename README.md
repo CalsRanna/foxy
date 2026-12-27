@@ -9,14 +9,16 @@ Windows 便携版下载 · [稳定版](https://github.com/CalsRanna/foxy/release
 ## 功能特性
 
 - **数据表管理**。编辑生物、物品、任务、法术、游戏对象、对话菜单、SmartAI、掉落模板、条件及 DBC 数据。支持分页筛选、详情表单、关联子表、复制、删除和复合主键。
-- **反向引用查询（Where Used）**。在已保存实体详情页顶栏右上角点击图标按钮（或按 `⌘U`/`Ctrl+U`），基于外键关系图谱 `ReferenceGraph` 只读反查引用当前记录的全部世界库与已导入 DBC 表，按表分组展示命中列与前 50 条记录预览并支持一键直达对应详情页，未导入 DBC 表自动跳过提示。
+- **反向引用查询（Where Used）**。已保存且支持反查的记录可在详情页顶栏点击引用查询按钮，或按 `⌘U`/`Ctrl+U`。Foxy 只查询 `ReferenceGraph` 登记的来源表和字段，按表展示命中列和前 50 条记录，可跳转到支持的详情页。未导入的 DBC 表会跳过并提示。
+- **数据体检**。从侧栏打开「数据体检」，按规则检查世界库和已导入的 DBC 数据，定位断链引用、掉落循环和掉落组概率异常等问题。问题详情列出来源表、记录和字段，有对应编辑页时可直接跳转修复。
+- **跨模块搜索**。按 `⌘K`/`Ctrl+K` 打开快速跳转，输入编号或名称搜索物品、生物模板、任务和法术。
 - **博学者**。在世界库、角色库、认证库和 Foxy 库中执行只读查询，支持筛选、排序、分页、分组统计、字段语义查询（含动态条件列分支解释）、关联记录展开，以及游戏实体搜索（`search_game_entities`）、活动变更查询（`list_activity_changes`）、Foxy 界面入口指引（`find_foxy_feature`）和各库表覆盖统计（`list_foxy_table_coverage`）。支持与编辑界面双向打通：回复中的 `foxy://` 链接可直达对应详情页、列表页或设置分区；详情页点击「向博学者询问此记录」（或按 `⌘L`/`Ctrl+L`）可新建空白会话并挂载当前记录上下文与关键字段摘要。
-- **中文本地化**。可在「设置 → 编辑偏好」启用「使用独立本地化表」，优先展示 `*_locale` 表中的文本，也可编辑 DBC 的 16 语言字段。
+- **中文本地化**。可在「设置 → 偏好与助手」启用「使用独立本地化表」，优先展示 `*_locale` 表中的文本，也可编辑 DBC 的 16 语言字段。
 - **DBC 同步与 MPQ 导出**。后台 isolate 执行 DBC 导入与导出，支持进度、取消和完整性校验；支持打包为客户端 MPQ 补丁，或一键同时导出服务端 DBC 与客户端 MPQ（仅读库一次）。
 - **图标提取**。从客户端 MPQ 归档提取 BLP 图标，支持 DXT1、DXT3、DXT5 解码、本地缓存和内存 LRU 缓存。
 - **活动日志**。创建、更新、删除和复制操作记录到 `foxy.activity_log`，可在工作台查看最近动态，支持字段级变更 Diff 详情、SQL 补丁导出与事务回滚（撤销）。
 - **Windows 便携版更新**。支持检查新版本、取消下载、SHA-256 校验和重启后替换程序。
-- **首次引导**。连接数据库后，可按需配置客户端和服务端目录。点击「进入应用」后，Foxy 会按已配置的目录检查并导入 DBC 或提取图标。跳过的项目可在设置中补做。
+- **首次引导**。连接数据库后，可按需配置客户端和服务端目录。点击「进入应用」后，Foxy 会按已配置的目录检查并导入 DBC 或提取图标。跳过的项目可在设置中补做。依赖 DBC 的功能需先导入对应表，例如传送点列表需要地图表 `dbc_map`。
 - **桌面操作**。支持外观主题与系统界面字体切换、窗口尺寸记忆、右键菜单和面包屑导航。快捷键统一注册在 `FoxyShortcut`，常用包括快速跳转 `⌘K`/`Ctrl+K`、保存表单 `⌘S`/`Ctrl+S`、引用查询 `⌘U`/`Ctrl+U`、向博学者询问当前记录 `⌘L`/`Ctrl+L`、展开/收起侧栏 `⌘B`/`Ctrl+B`、打开设置 `⌘,`/`Ctrl+,`，以及一键导出 DBC + MPQ `⌘⇧E`/`Ctrl+Shift+E`。
 
 ## 技术栈
@@ -57,7 +59,7 @@ foxy/
 
 ## 架构概览
 
-核心设计：**注解声明 + 代码生成**。手写代码只通过 `@Foxy*` 注解声明「表是什么」，机械样板（列表行 DTO、完整实体、仓库 CRUD、表单控制器、ViewModel 信号、Agent 字段语义注册表、模块功能目录与表/主键路由注册表）由六个 build_runner builder 生成到 `.g.dart` / `.routes.g.dart` 文件，手写类通过 `with` 混入生成的 mixin 或直接消费生成的注册表。
+核心设计：**注解声明 + 代码生成**。手写代码只通过 `@Foxy*` 注解声明「表是什么」，机械样板（列表行 DTO、完整实体、仓库 CRUD、表单控制器、ViewModel 信号、游戏数据字段语义注册表、模块功能目录与表/主键路由注册表）由六个 build_runner builder 生成到 `.g.dart` / `.routes.g.dart` 文件，手写类通过 `with` 混入生成的 mixin 或直接消费生成的注册表。
 
 ```
 Page (SignalBuilder 订阅) ──► ViewModel (signals + 表单控制器) ──► UseCase / Repository ──► MySQL
@@ -85,10 +87,11 @@ packages/foxy/lib/
 │   └── ui/                  # 通用弹窗、表单作用域、实体/枚举/标志位/本地化选择器与 Markdown
 ├── feature/                 # 按业务域内聚的功能模块
 │   ├── shell/               # 首次引导、主外壳、工作台、更多与设置页
-│   ├── agent/               # 博学者对话界面、记录上下文、会话存储、字段语义注册表、只读工具与用例
+│   ├── agent/               # 博学者对话界面、记录上下文、会话存储、角色库字段语义、只读工具与用例
 │   ├── integrity/           # 反向引用查询（Where Used）与数据一致性工具
 │   ├── data_sync/           # DBC 导入导出、MPQ 打包与图标提取工作流及后台 worker
 │   ├── activity_log/        # 活动日志详情、SQL 补丁导出与事务回滚
+│   ├── game_data/semantics/ # 引用图、活动日志和博学者共用的字段语义注册表
 │   └── game_data/<domain>/  # 9 个游戏数据业务域（creature/dialogue/item/loot/quest/reference/rule/spell/world）
 │                            # 各域内聚 entity / repository / view_model / use_case / semantics / picker / page
 └── main.dart                # 应用入口
@@ -96,11 +99,11 @@ packages/foxy/lib/
 
 纯 Dart 运行时底座（MySQL 连接、事务、迁移、仓储混入、事件总线、业务异常、配置、日志、表单解析、DBC 表映射与本地化定义）位于 `packages/foxy_core/`。各分区边界由 `foxy_lint` 的 `layer_dependency_boundary` 强制守护，新增文件的具体规则见 `CONVENTIONS.md`。
 
-布局、表格、分页、表单布局、上下文菜单、视觉设计 Token（字号/间距/圆角/图标尺寸）、快捷键芯片和游戏图标显示位于 `packages/foxy_ui/lib/src/`,应用统一通过 `package:foxy_ui/foxy_ui.dart` 使用。该包依赖 Flutter、`shadcn_ui`、`path` 和 `foxy_game`（仅导入 `asset.dart`）,不引用 `foxy` 的实体、仓储、路由或应用状态。`FoxyBlpIconProvider`、`FoxyGameAssetIcon` 和 `FoxyIconText` 是公开显示接口;`FoxyBlpDecoder` 及解码结果、异常类型是包内实现,不从公共入口导出。
+布局、表格、分页、表单布局、上下文菜单、视觉设计 Token（字号/间距/圆角/图标尺寸）、快捷键芯片和游戏图标显示位于 `packages/foxy_ui/lib/src/`,应用统一通过 `package:foxy_ui/foxy_ui.dart` 使用。该包依赖 Flutter、`shadcn_ui`、`hugeicons_stroke_font`、`path` 和 `foxy_game`（仅导入 `asset.dart`）,不引用 `foxy` 的实体、仓储、路由或应用状态。`FoxyBlpIconProvider`、`FoxyGameAssetIcon` 和 `FoxyIconText` 是公开显示接口;`FoxyBlpDecoder` 及解码结果、异常类型是包内实现,不从公共入口导出。
 
 游戏枚举、标志位、数值范围、Condition/SmartScript/GameObject/Disable 参数定义以及 `FlagItem`、`IntegerFieldSpec` 位于纯 Dart 包 `packages/foxy_game/` 的 `package:foxy_game/definition.dart` 入口（零第三方运行时依赖）;DBC 文件读写与头校验、MPQ 读取与打包、图标提取和路径规则位于同包的 `package:foxy_game/asset.dart` 入口。依赖方向为 `foxy → foxy_core / foxy_ui / foxy_game / foxy_agent / foxy_annotation`、`foxy_core → foxy_game / foxy_agent`、`foxy_ui → foxy_game` 与 `foxy_annotation → foxy_game`。组件渲染、引用对象查询、SQL 拼接、暂存表切换与任务编排留在应用与 `foxy_core` 中;提取的 BLP 原始文件由 `foxy_ui` 解码显示。
 
-`foxy_agent` 提供 Responses 流式客户端、会话状态和只读工具。应用在 `feature/agent/use_case/` 实现 MySQL 查询与表目录，在 `feature/agent/semantics/` 维护字段语义注册表（含动态条件列语义），在 `feature/agent/tool/` 提供 `find_foxy_feature`、`list_foxy_table_coverage`、`search_game_entities`、`list_activity_changes` 等工具，并在 `feature/agent/storage/` 保存会话。协议与工具接口见 [foxy_agent 文档](packages/foxy_agent/README.md)。
+`foxy_agent` 提供 Responses 流式客户端、会话状态和只读工具。应用在 `feature/agent/use_case/` 实现 MySQL 查询与表目录，从 [`GameDataFieldSemantics`](packages/foxy/lib/feature/game_data/semantics/game_data_field_semantics.dart) 读取游戏数据字段语义（含动态条件分支），在 `feature/agent/semantics/` 补充角色库语义，在 `feature/agent/tool/` 提供 `find_foxy_feature`、`list_foxy_table_coverage`、`search_game_entities`、`list_activity_changes` 等工具，并在 `feature/agent/storage/` 保存会话。协议与工具接口见 [foxy_agent 文档](packages/foxy_agent/README.md)。
 
 ## 快速开始
 
@@ -131,7 +134,7 @@ Foxy 仍作为本机桌面应用运行,连接参数填写:
 | 用户名 | `root` |
 | 密码 | `foxy_local_dev` |
 
-首次引导没有游戏客户端时，可在客户端目录步骤点「跳过」。如需导入 DBC，在服务端目录步骤选择本机的 `<仓库目录>/packages/foxy/data/azerothcore`，然后点击「进入应用」。该目录不需要服务端程序。Foxy 会自动创建 `foxy` 元数据库。DBC 文件位于本机目录，不能填写容器内的 `/data` 路径。
+首次引导没有游戏客户端时，可在客户端目录步骤点「跳过」。跳过 DBC 导入后，依赖这些表的列表暂时不可用。如需导入 DBC，在服务端目录步骤选择本机的 `<仓库目录>/packages/foxy/data/azerothcore`，然后点击「进入应用」。该目录不需要服务端程序。Foxy 会自动创建元数据库（稳定版为 `foxy`，Nightly 为 `foxy_nightly`）。DBC 文件位于本机目录，不能填写容器内的 `/data` 路径。
 
 MySQL 数据保存在命名卷,DBC 保存在已被 Git 忽略的 `packages/foxy/data/` 目录。再次启动会保留已有 DBC 文件,不会覆盖 Foxy 导出的修改。日常停止使用 `docker compose stop`,重新启动使用 `docker compose up -d`;`docker compose down` 保留数据,而 `docker compose down -v` 会删除数据库卷。
 
@@ -185,7 +188,7 @@ Windows 版可在「设置 → 关于 Foxy → 更新渠道」选择稳定版或
 
 ### 使用博学者
 
-1. 在「设置 → 编辑偏好 → AI 模型」填写兼容 Responses 协议的服务商 Base URL、模型名称和 API Key。Foxy 会向 `{Base URL}/responses` 发送请求。本地服务允许匿名访问时，API Key 可留空。
+1. 在「设置 → 偏好与助手 → AI 模型」填写兼容 Responses 协议的服务商 Base URL、模型名称和 API Key。Foxy 会向 `{Base URL}/responses` 发送请求。本地服务允许匿名访问时，API Key 可留空。
 2. 打开侧栏「博学者」开始对话。查询步骤可展开，回复支持 Markdown 和代码复制。支持推理摘要的模型可在配置中启用该选项。
 
 助手通过 `query_sql` 查询目录中的基础表，复用当前 MySQL 连接及其 `SELECT` 权限。角色库和认证库默认使用 `acore_characters` 和 `acore_auth`，可通过 `config.yaml` 中的 `characters_database` 和 `auth_database` 覆盖，修改后重启 Foxy。认证库的 `account` 只开放非凭据字段，`secret_digest` 不在查询目录中。
