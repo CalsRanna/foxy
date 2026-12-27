@@ -444,11 +444,7 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
         : null;
     var boxDecoration = BoxDecoration(
       border: Border.all(
-        color: widget.active
-            ? primary.withValues(alpha: FoxyTheme.alphaStrong)
-            : (!isDisabled && focused)
-            ? colors.ring
-            : FoxyTheme.transparent,
+        color: (!isDisabled && focused) ? colors.ring : FoxyTheme.transparent,
       ),
       borderRadius: BorderRadius.circular(FoxyTheme.radiusSm),
       color: backgroundColor,

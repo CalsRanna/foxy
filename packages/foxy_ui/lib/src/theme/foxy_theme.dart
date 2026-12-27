@@ -109,8 +109,6 @@ abstract final class FoxyTheme {
 
   static const _cardSurfaceLight = Color(0xFFFFFFFF);
   static const _whiteForeground = Color(0xFFFFFFFF);
-  static const _darkDestructiveButtonFill = Color(0xFFD12434);
-  static const _darkDestructiveButtonHoverFill = Color(0xFFE02E3F);
   static const _darkDestructiveForeground = Color(0xFF141211);
 
   static const _darkPrimaryButtonFills = <FoxyThemePreset, (Color, Color)>{
@@ -131,21 +129,22 @@ abstract final class FoxyTheme {
   static const _darkInfoAccent = Color(0xFF60A5FA);
   static const _darkDestructiveAccent = Color(0xFFF87171);
 
-  // Orgrimmar destructive button overrides separate destructive CTAs from the
-  // warm crimson/terracotta primary buttons when both appear in a dialog.
-  static const _orgrimmarDarkDestructiveAccent = Color(0xFFFB6F84);
-  static const _orgrimmarDarkDestructiveButtonFill = Color(0xFF3D141D);
-  static const _orgrimmarDarkDestructiveButtonHoverFill = Color(0xFF521B27);
-  static const _orgrimmarDarkDestructiveButtonForeground = Color(0xFFFECDD3);
-  static const _orgrimmarDarkDestructiveButtonHoverForeground = Color(
-    0xFFFFE4E8,
-  );
-  static const _orgrimmarLightDestructiveButtonFill = Color(0xFFFEF2F2);
-  static const _orgrimmarLightDestructiveButtonHoverFill = Color(0xFFFEE2E2);
-  static const _orgrimmarLightDestructiveButtonForeground = Color(0xFFB91C1C);
-  static const _orgrimmarLightDestructiveButtonHoverForeground = Color(
-    0xFF991B1B,
-  );
+  // Unified tinted-outline destructive button fills keep destructive CTAs
+  // consistent across all presets and clearly separated from solid primary CTAs.
+  static const _lightDestructiveButtonFill = Color(0xFFFEF2F2);
+  static const _lightDestructiveButtonHoverFill = Color(0xFFFEE2E2);
+  static const _lightDestructiveButtonForeground = Color(0xFFB91C1C);
+  static const _lightDestructiveButtonHoverForeground = Color(0xFF991B1B);
+
+  static const _darkDestructiveButtonFill = Color(0xFF3B151A);
+  static const _darkDestructiveButtonHoverFill = Color(0xFF501C23);
+  static const _darkDestructiveButtonForeground = Color(0xFFFECDD3);
+  static const _darkDestructiveButtonHoverForeground = Color(0xFFFFE4E6);
+
+  // Orgrimmar shifts destructive accents toward rose so crimson primary tokens
+  // and destructive tokens remain perceptually distinct.
+  static const _orgrimmarLightDestructiveAccent = Color(0xFFE11D48);
+  static const _orgrimmarDarkDestructiveAccent = Color(0xFFFF6B9A);
 
   static const _foxyLightColors = FoxyColorScheme(
     brightness: Brightness.light,
@@ -281,68 +280,68 @@ abstract final class FoxyTheme {
 
   static const _orgrimmarLightColors = FoxyColorScheme(
     brightness: Brightness.light,
-    background: Color(0xFFFAF4F0),
-    foreground: Color(0xFF241512),
+    background: Color(0xFFF3F4F6),
+    foreground: Color(0xFF16181D),
     card: _cardSurfaceLight,
-    cardForeground: Color(0xFF241512),
+    cardForeground: Color(0xFF16181D),
     popover: _cardSurfaceLight,
-    popoverForeground: Color(0xFF241512),
-    primary: Color(0xFF8C2318),
+    popoverForeground: Color(0xFF16181D),
+    primary: Color(0xFF9E1E1B),
     primaryForeground: _whiteForeground,
-    secondary: Color(0xFFF4E6DF),
-    secondaryForeground: Color(0xFF331C16),
-    muted: Color(0xFFF4E6DF),
-    mutedForeground: Color(0xFF7A5A4F),
-    accent: Color(0xFFEFDCD2),
-    accentForeground: Color(0xFF241512),
-    destructive: _lightDestructiveAccent,
+    secondary: Color(0xFFE8EBEF),
+    secondaryForeground: Color(0xFF1F232B),
+    muted: Color(0xFFE8EBEF),
+    mutedForeground: Color(0xFF59606D),
+    accent: Color(0xFFDFE3E9),
+    accentForeground: Color(0xFF16181D),
+    destructive: _orgrimmarLightDestructiveAccent,
     destructiveForeground: _whiteForeground,
-    border: Color(0xFFEBD3C7),
-    input: Color(0xFFE0C0AF),
-    ring: Color(0xFF8C2318),
-    selection: Color(0xFFFBD0B8),
-    shellBackground: Color(0xFFF4E9E2),
+    border: Color(0xFFD0D4DC),
+    input: Color(0xFFBFC5D0),
+    ring: Color(0xFF9E1E1B),
+    selection: Color(0xFFFBC8C8),
+    shellBackground: Color(0xFFE8EAEE),
     secondaryAccent: Color(0xFF4D7C0F),
-    neutralAccent: Color(0xFF6E5A50),
+    neutralAccent: Color(0xFF5A6270),
     successAccent: _lightSuccessAccent,
     warningAccent: _lightWarningAccent,
     infoAccent: _lightInfoAccent,
-    cardShadowColor: Color(0x0A241512),
-    hoverShadowColor: Color(0x14241512),
-    dialogBarrierColor: Color(0x59241512),
+    cardShadowColor: Color(0x0A16181D),
+    hoverShadowColor: Color(0x1416181D),
+    dialogBarrierColor: Color(0x5916181D),
   );
 
   static const _orgrimmarDarkColors = FoxyColorScheme(
     brightness: Brightness.dark,
-    background: Color(0xFF1A1210),
-    foreground: Color(0xFFF7F0EC),
-    card: Color(0xFF241A16),
-    cardForeground: Color(0xFFF7F0EC),
-    popover: Color(0xFF2B1F1A),
-    popoverForeground: Color(0xFFF7F0EC),
-    primary: Color(0xFFEB7E5B),
-    primaryForeground: Color(0xFF1A1210),
-    secondary: Color(0xFF32221C),
-    secondaryForeground: Color(0xFFF0E2DA),
-    muted: Color(0xFF32221C),
-    mutedForeground: Color(0xFFBDA79B),
-    accent: Color(0xFF3B2821),
-    accentForeground: Color(0xFFF7F0EC),
+    background: Color(0xFF131518),
+    foreground: Color(0xFFF2F4F7),
+    card: Color(0xFF1B1E23),
+    cardForeground: Color(0xFFF2F4F7),
+    popover: Color(0xFF22262C),
+    popoverForeground: Color(0xFFF2F4F7),
+    primary: Color(0xFFF2685B),
+    primaryForeground: Color(0xFF131518),
+    secondary: Color(0xFF252930),
+    secondaryForeground: Color(0xFFE1E5EC),
+    muted: Color(0xFF252930),
+    mutedForeground: Color(0xFF9CA3AF),
+    accent: Color(0xFF2C313A),
+    accentForeground: Color(0xFFF2F4F7),
     destructive: _orgrimmarDarkDestructiveAccent,
     destructiveForeground: _darkDestructiveForeground,
-    border: Color(0xFF422C24),
-    input: Color(0xFF52382E),
-    ring: Color(0xFFEB7E5B),
-    selection: Color(0xFF5E2218),
-    shellBackground: Color(0xFF120C0A),
+    border: Color(0xFF31363F),
+    input: Color(0xFF3F4550),
+    ring: Color(0xFFF2685B),
+    selection: Color(0xFF5B1F22),
+    shellBackground: Color(0xFF0D0E11),
     secondaryAccent: Color(0xFFA3E635),
-    neutralAccent: Color(0xFFC2ADA1),
+    neutralAccent: Color(0xFFA1A8B4),
     successAccent: _darkSuccessAccent,
     warningAccent: _darkWarningAccent,
     infoAccent: _darkInfoAccent,
-    cardShadowColor: Color(0x330E0806),
-    hoverShadowColor: Color(0x400E0806),
-    dialogBarrierColor: Color(0x8A0E0806),
+    cardShadowColor: Color(0x3307080A),
+    hoverShadowColor: Color(0x4007080A),
+    dialogBarrierColor: Color(0x8A07080A),
   );
 
   static const _emeraldLightColors = FoxyColorScheme(
@@ -758,35 +757,16 @@ abstract final class FoxyTheme {
     );
   }
 
-  static ShadButtonTheme? _buildDestructiveButtonTheme(
-    FoxyThemePreset preset,
-    Brightness brightness,
-    FoxyColorScheme colors,
-  ) {
-    if (preset == FoxyThemePreset.orgrimmar) {
-      return _buildOrgrimmarDestructiveButtonTheme(brightness, colors);
-    }
-    if (brightness == Brightness.dark) {
-      return const ShadButtonTheme(
-        backgroundColor: _darkDestructiveButtonFill,
-        hoverBackgroundColor: _darkDestructiveButtonHoverFill,
-        foregroundColor: _whiteForeground,
-        hoverForegroundColor: _whiteForeground,
-      );
-    }
-    return null;
-  }
-
-  static ShadButtonTheme _buildOrgrimmarDestructiveButtonTheme(
+  static ShadButtonTheme _buildDestructiveButtonTheme(
     Brightness brightness,
     FoxyColorScheme colors,
   ) {
     if (brightness == Brightness.dark) {
       return ShadButtonTheme(
-        backgroundColor: _orgrimmarDarkDestructiveButtonFill,
-        hoverBackgroundColor: _orgrimmarDarkDestructiveButtonHoverFill,
-        foregroundColor: _orgrimmarDarkDestructiveButtonForeground,
-        hoverForegroundColor: _orgrimmarDarkDestructiveButtonHoverForeground,
+        backgroundColor: _darkDestructiveButtonFill,
+        hoverBackgroundColor: _darkDestructiveButtonHoverFill,
+        foregroundColor: _darkDestructiveButtonForeground,
+        hoverForegroundColor: _darkDestructiveButtonHoverForeground,
         decoration: ShadDecoration(
           border: ShadBorder.all(
             color: colors.destructive,
@@ -797,10 +777,10 @@ abstract final class FoxyTheme {
       );
     }
     return ShadButtonTheme(
-      backgroundColor: _orgrimmarLightDestructiveButtonFill,
-      hoverBackgroundColor: _orgrimmarLightDestructiveButtonHoverFill,
-      foregroundColor: _orgrimmarLightDestructiveButtonForeground,
-      hoverForegroundColor: _orgrimmarLightDestructiveButtonHoverForeground,
+      backgroundColor: _lightDestructiveButtonFill,
+      hoverBackgroundColor: _lightDestructiveButtonHoverFill,
+      foregroundColor: _lightDestructiveButtonForeground,
+      hoverForegroundColor: _lightDestructiveButtonHoverForeground,
       decoration: ShadDecoration(
         border: ShadBorder.all(
           color: colors.destructive,
@@ -835,7 +815,6 @@ abstract final class FoxyTheme {
     final textTheme = _buildTextTheme(fontFamily: fontFamily);
     final primaryButtonTheme = _buildPrimaryButtonTheme(preset, brightness);
     final destructiveButtonTheme = _buildDestructiveButtonTheme(
-      preset,
       brightness,
       colors,
     );

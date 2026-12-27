@@ -236,4 +236,46 @@ void main() {
       expect(changes, [3]);
     },
   );
+
+  testWidgets(
+    'Active page tile uses soft tinted fill without an outline border when unfocused',
+    (tester) async {
+      final dark = FoxyTheme.dark(preset: FoxyThemePreset.orgrimmar);
+      final material = FoxyTheme.buildMaterialTheme(
+        dark,
+        preset: FoxyThemePreset.orgrimmar,
+      );
+      final colors = FoxyTheme.colorsFor(
+        FoxyThemePreset.orgrimmar,
+        Brightness.dark,
+      );
+
+      await tester.pumpWidget(
+        ShadTheme(
+          data: dark,
+          child: Theme(
+            data: material,
+            child: const Directionality(
+              textDirection: TextDirection.ltr,
+              child: Center(
+                child: FoxyPagination(page: 2, pageSize: 10, total: 50),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final container = tester.widget<Container>(
+        find
+            .ancestor(of: find.text('2'), matching: find.byType(Container))
+            .first,
+      );
+      final decoration = container.decoration! as BoxDecoration;
+      expect(
+        decoration.color,
+        colors.primary.withValues(alpha: FoxyTheme.alphaSubtle),
+      );
+      expect(decoration.border, Border.all(color: FoxyTheme.transparent));
+    },
+  );
 }
