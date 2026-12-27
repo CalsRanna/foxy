@@ -466,7 +466,8 @@ class SpellEffectSectionView extends StatelessWidget {
         182 ||
         237 ||
         238 => _MiscValueFlagPicker(SpellFlags.spellSchoolMaskOptions),
-        29 || 80 || 137 => _MiscValueEnumPicker(SpellEnums.statTypeOptions),
+        29 => _MiscValueEnumPicker(SpellEnums.modStatOptions),
+        80 || 137 => _MiscValueEnumPicker(SpellEnums.statTypeOptions),
         175 ||
         212 ||
         219 ||

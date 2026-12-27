@@ -3,9 +3,10 @@
 import 'package:foxy_game/src/definition/integer_field_spec.dart';
 
 abstract final class SpellEnums {
-  /// Stats enum with `-1` wildcard for all stats (SharedDefines.h `enum Stats`).
-  /// Used by Aura 29 (MOD_STAT), 80 (MOD_PERCENT_STAT), and
-  /// 137 (MOD_TOTAL_STAT_PERCENTAGE).
+  /// Only HandleAuraModStat accepts -2 as a second all-stats value.
+  static const modStatOptions = {-2: '全部属性（-2）', ...statTypeOptions};
+
+  /// HandleModPercentStat and HandleModTotalPercentStat accept -1..4.
   static const statTypeOptions = {
     -1: '全部属性',
     0: '力量',

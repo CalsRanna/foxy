@@ -7211,13 +7211,6 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'spell_group': {
-      'id': ColumnSemantics.reference(
-        label: '法术组',
-        reference: ColumnReference(
-          table: 'spell_group_stack_rules',
-          column: 'group_id',
-        ),
-      ),
       'spell_id': ColumnSemantics.conditional(
         label: '法术或子法术组',
         dependsOn: ['spell_id'],
@@ -7225,6 +7218,10 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'spell_group_stack_rules': {
+      'group_id': ColumnSemantics.reference(
+        label: '法术组',
+        reference: ColumnReference(table: 'spell_group', column: 'id'),
+      ),
       'stack_rule': ColumnSemantics.enumValues(
         label: '叠加规则',
         values: {

@@ -13,11 +13,6 @@ part 'spell_group_entity.g.dart';
 @FoxyFullEntity()
 class SpellGroupEntity with _SpellGroupEntityMixin {
   @FoxyBriefField()
-  @FoxyFieldMeaning.reference(
-    '法术组',
-    table: 'spell_group_stack_rules',
-    column: 'group_id',
-  )
   @FoxyFullField('id', key: true)
   final int id;
 

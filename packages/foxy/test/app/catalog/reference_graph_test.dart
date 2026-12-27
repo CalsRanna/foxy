@@ -229,8 +229,8 @@ void main() {
                   semantics: ColumnSemantics.reference(
                     label: '子法术组',
                     reference: ColumnReference(
-                      table: 'spell_group_stack_rules',
-                      column: 'group_id',
+                      table: 'spell_group',
+                      column: 'id',
                     ),
                   ),
                 ),
@@ -242,9 +242,7 @@ void main() {
         final spellEdge = graph.incomingEdges('dbc_spell').single;
         expect(spellEdge.matchMode, ReferenceMatchMode.exact);
 
-        final subgroupEdge = graph
-            .incomingEdges('spell_group_stack_rules')
-            .single;
+        final subgroupEdge = graph.incomingEdges('spell_group').single;
         expect(subgroupEdge.matchMode, ReferenceMatchMode.negated);
       },
     );
@@ -654,9 +652,14 @@ void main() {
         isTrue,
       );
 
-      final groupEdges = graph.incomingEdges(
-        'spell_group_stack_rules',
-        targetColumn: 'group_id',
+      final groupEdges = graph.incomingEdges('spell_group', targetColumn: 'id');
+      expect(graph.incomingEdges('spell_group_stack_rules'), isEmpty);
+      expect(
+        groupEdges.map((e) => (e.sourceTable, e.sourceColumn)),
+        unorderedEquals([
+          ('spell_group', 'spell_id'),
+          ('spell_group_stack_rules', 'group_id'),
+        ]),
       );
       final subgroupEdge = groupEdges.singleWhere(
         (edge) =>

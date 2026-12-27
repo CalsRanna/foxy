@@ -721,6 +721,42 @@ void main() {
   );
 
   testWidgets(
+    'spell group references use the member group even without a stack rule',
+    (tester) async {
+      GetIt.instance.registerSingleton<ReferenceGraph>(
+        ReferenceGraph.fromSemantics({
+          'spell_group': {
+            'spell_id': const ColumnSemantics.reference(
+              label: '子法术组',
+              reference: ColumnReference(table: 'spell_group', column: 'id'),
+            ),
+          },
+        }),
+      );
+      await pumpDetail(
+        tester,
+        NamedRouteDef(
+          name: SpellGroupDetailRoute.name,
+          path: '',
+          builder: (_, _) => const FoxyDetailPageLayout(
+            title: '法术组',
+            persistedKey: 1002,
+            recordKey: '#1002',
+            child: FoxyTab(tabs: [Text('基本信息')], contents: [SizedBox()]),
+          ),
+        ),
+      );
+      final button = tester.widget<WhereUsedActionButton>(
+        find.byType(WhereUsedActionButton),
+      );
+      expect(
+        (button.table, button.column, button.id),
+        ('spell_group', 'id', 1002),
+      );
+    },
+  );
+
+  testWidgets(
     'Detail action shortcuts open Where Used sheet and Ask Lorekeeper from a detail page',
     (tester) async {
       final graph = ReferenceGraph.fromSemantics(const {

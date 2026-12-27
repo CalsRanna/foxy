@@ -3,7 +3,7 @@ import 'package:foxy_agent/foxy_agent.dart';
 /// Conditional semantics for `spell_group.spell_id`.
 ///
 /// Positive values reference `foxy.dbc_spell.ID`; negative values reference a
-/// nested subgroup (`-spell_group_stack_rules.group_id`).
+/// nested subgroup (`-spell_group.id`, even without a stack rule).
 abstract final class SpellGroupFieldSemantics {
   static List<ColumnSemanticBranch> spellId(List<String> dependsOn) {
     final column = dependsOn.single;
@@ -21,10 +21,7 @@ abstract final class SpellGroupFieldSemantics {
         when: [ColumnSemanticCondition.lessThan(column, 0)],
         semantics: const ColumnSemantics.reference(
           label: '子法术组',
-          reference: ColumnReference(
-            table: 'spell_group_stack_rules',
-            column: 'group_id',
-          ),
+          reference: ColumnReference(table: 'spell_group', column: 'id'),
         ),
       ),
     ];

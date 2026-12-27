@@ -419,19 +419,27 @@ class _ScaffoldPageState extends State<ScaffoldPage>
       keyValues: keyValues,
     );
 
+    // The spell group route is anchored at an optional stack rule. Members
+    // define the group ID even before a rule is saved.
+    final (
+      referenceTable,
+      referenceColumn,
+    ) = target.table == 'spell_group_stack_rules'
+        ? ('spell_group', 'id')
+        : (target.table, target.keyColumns.first);
     final showWhereUsed =
         GetIt.instance.isRegistered<ReferenceGraph>() &&
         GetIt.instance.get<ReferenceGraph>().canQueryTarget(
-          target.table,
+          referenceTable,
           id: id,
-          targetColumn: target.keyColumns.first,
+          targetColumn: referenceColumn,
         );
 
     return [
       if (showWhereUsed)
         WhereUsedActionButton(
-          table: target.table,
-          column: target.keyColumns.first,
+          table: referenceTable,
+          column: referenceColumn,
           id: id,
           recordKey: recordKey,
           recordName: recordName,

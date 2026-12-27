@@ -165,6 +165,21 @@ void main() {
       await _pick(tester, '效果 0 · 属性ID', 2);
       expect(vm.effectMiscValue0Controller.collect(), 2);
 
+      // Only MOD_STAT accepts the alternate all-stats value.
+      await _pick(tester, '效果 0 · 光环', 29);
+      expect(
+        tester.widget<FoxyEnumPicker<int>>(_picker('效果 0 · 属性ID')).options.keys,
+        unorderedEquals([-2, -1, 0, 1, 2, 3, 4]),
+      );
+      await _pick(tester, '效果 0 · 属性ID', -2);
+      expect(vm.effectMiscValue0Controller.collect(), -2);
+      await _pick(tester, '效果 0 · 光环', 80);
+      expect(
+        tester.widget<FoxyEnumPicker<int>>(_picker('效果 0 · 属性ID')).options,
+        SpellEnums.statTypeOptions,
+      );
+      expect(vm.effectMiscValue0Controller.collect(), -2);
+
       // Aura 137 (MOD_TOTAL_STAT_PERCENTAGE): MiscValue includes -1 wildcard.
       await _pick(tester, '效果 0 · 光环', 137);
       final allStatPicker = tester.widget<FoxyEnumPicker<int>>(

@@ -56,6 +56,7 @@ void main() {
         SpellEnums.statsEnumOptions,
         equals({0: '力量', 1: '敏捷', 2: '耐力', 3: '智力', 4: '精神'}),
       );
+      expect(SpellEnums.modStatOptions.keys, [-2, -1, 0, 1, 2, 3, 4]);
       expect(
         SpellEnums.statTypeOptions,
         equals({-1: '全部属性', 0: '力量', 1: '敏捷', 2: '耐力', 3: '智力', 4: '精神'}),
