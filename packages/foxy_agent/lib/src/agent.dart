@@ -181,15 +181,13 @@ final class Agent {
         session.addItems(items.followedBy(outputs));
       }
     } on AgentHttpException catch (error) {
-      // The failure can be replayed in a later request. The response body
-      // may echo credentials, so report only the HTTP status.
-      yield AgentFailedEvent('Provider returned HTTP ${error.statusCode}.');
+      yield AgentFailedEvent(AgentHttpException.statusOnly(error.statusCode));
     } on AgentException catch (error) {
-      yield AgentFailedEvent(error.message);
+      yield AgentFailedEvent(error);
     } on http.ClientException catch (error) {
-      yield AgentFailedEvent('Network error: ${error.message}');
+      yield AgentFailedEvent(AgentException('Network error: ${error.message}'));
     } catch (error) {
-      yield AgentFailedEvent(error.toString());
+      yield AgentFailedEvent(AgentException(error.toString()));
     }
   }
 

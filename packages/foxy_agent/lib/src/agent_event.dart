@@ -1,3 +1,5 @@
+import 'package:foxy_agent/src/agent_exception.dart';
+
 /// The run finished normally; the model answered without more tool calls.
 final class AgentCompletedEvent extends AgentEvent {
   const AgentCompletedEvent();
@@ -10,9 +12,13 @@ sealed class AgentEvent {
 
 /// The run failed; the event stream closes after this event.
 final class AgentFailedEvent extends AgentEvent {
-  final String message;
+  /// Hosts map the error type to user-facing text before saving the turn.
+  final AgentException error;
 
-  const AgentFailedEvent(this.message);
+  const AgentFailedEvent(this.error);
+
+  /// Diagnostic text for callers that only need the failure description.
+  String get message => error.message;
 }
 
 /// A streamed chunk of reasoning text or summary returned by the provider.

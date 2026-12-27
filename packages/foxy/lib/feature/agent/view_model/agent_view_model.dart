@@ -292,10 +292,7 @@ class AgentViewModel with FieldControllerMixin {
             (event) => _handleEvent(event, run),
             onError: (Object error) {
               LoggerUtil.instance.e('agent run failed: $error');
-              _handleEvent(
-                AgentFailedEvent(FoxyExceptions.message(error)),
-                run,
-              );
+              _failRun(run, error);
             },
             onDone: () => _finishRun(run),
             cancelOnError: true,
@@ -306,7 +303,7 @@ class AgentViewModel with FieldControllerMixin {
       if (session.session.items.length == run.persistedItemCount) {
         session.session.addUserMessage(promptForModel);
       }
-      _handleEvent(AgentFailedEvent(FoxyExceptions.message(error)), run);
+      _failRun(run, error);
     }
   }
 
@@ -419,6 +416,36 @@ class AgentViewModel with FieldControllerMixin {
     return session;
   }
 
+  void _failRun(_AgentRun run, Object error) {
+    if (!_isCurrentRun(run)) return;
+    _persistReasoningSegment(run);
+    _persistAssistantSegment(run);
+    _persistNewItems(run);
+
+    final text = '本轮未完成：${FoxyExceptions.message(error)}';
+    final item = <String, Object?>{
+      'role': 'assistant',
+      'content': 'Foxy 运行诊断：$text',
+    };
+    final session = run.session;
+    session.messages.add(
+      AgentChatMessage(role: AgentChatRole.error, text: text),
+    );
+    session.session.addItems([item]);
+    // Save the transcript and context together so a restored session replays
+    // the same diagnostic in the same position.
+    run.persistedItemCount++;
+    unawaited(
+      _sessionStore.appendMessage(
+        session.id,
+        AgentChatRole.error,
+        text,
+        inputItem: item,
+      ),
+    );
+    _finishRun(run, failed: true);
+  }
+
   void _finishRun(_AgentRun run, {bool failed = false}) {
     if (!_isCurrentRun(run)) return;
     _closeRun(run);
@@ -503,9 +530,8 @@ class AgentViewModel with FieldControllerMixin {
         _publish(run.session);
       case AgentCompletedEvent():
         _finishRun(run);
-      case AgentFailedEvent(:final message):
-        _recordRunFailure(run, message);
-        _finishRun(run, failed: true);
+      case AgentFailedEvent(:final error):
+        _failRun(run, error);
     }
   }
 
@@ -634,34 +660,6 @@ class AgentViewModel with FieldControllerMixin {
   void _publish(AgentChatSession session) {
     if (session.id != activeSessionId.value) return;
     messages.value = List.of(session.messages);
-  }
-
-  void _recordRunFailure(_AgentRun run, String message) {
-    _persistReasoningSegment(run);
-    _persistAssistantSegment(run);
-    _persistNewItems(run);
-
-    final text = '本轮未完成：$message';
-    final item = <String, Object?>{
-      'role': 'assistant',
-      'content': 'Foxy 运行诊断：$text',
-    };
-    final session = run.session;
-    session.messages.add(
-      AgentChatMessage(role: AgentChatRole.error, text: text),
-    );
-    session.session.addItems([item]);
-    // Save the transcript and context together so a restored session replays
-    // the same diagnostic in the same position.
-    run.persistedItemCount++;
-    unawaited(
-      _sessionStore.appendMessage(
-        session.id,
-        AgentChatRole.error,
-        text,
-        inputItem: item,
-      ),
-    );
   }
 
   Future<void> _removeSession(String id) async {

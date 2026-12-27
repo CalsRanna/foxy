@@ -23,6 +23,11 @@ final class AgentHttpException extends AgentException {
   AgentHttpException({required this.statusCode, required this.body})
     : super('Provider returned HTTP $statusCode: ${_truncate(body)}');
 
+  /// A provider may echo credentials in the body. Keep it out of run events.
+  AgentHttpException.statusOnly(this.statusCode)
+    : body = '',
+      super('Provider returned HTTP $statusCode.');
+
   static String _truncate(String text) =>
       text.length <= 500 ? text : '${text.substring(0, 500)}...';
 }

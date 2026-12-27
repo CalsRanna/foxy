@@ -313,10 +313,11 @@ void main() {
     final events = await agent.run(AgentSession(), 'go').toList();
 
     expect(events.last, isA<AgentFailedEvent>());
-    expect(
-      (events.last as AgentFailedEvent).message,
-      'Provider returned HTTP 401.',
-    );
+    final failure = events.last as AgentFailedEvent;
+    expect(failure.message, 'Provider returned HTTP 401.');
+    final error = failure.error as AgentHttpException;
+    expect(error.statusCode, 401);
+    expect(error.body, isEmpty);
   });
 
   test('rejects duplicate tool names', () {

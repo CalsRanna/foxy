@@ -312,6 +312,74 @@ void main() {
     },
   );
 
+  group('Provider failures', () {
+    Future<void> checkFailure(MockClient client, String message) async {
+      final viewModel = _buildViewModel(
+        AgentChatUseCase(
+          provider: _testProvider,
+          catalog: const TableCatalog([]),
+          dataSource: _FakeDataSource(),
+          httpClient: client,
+        ),
+        store,
+      );
+      addTearDown(viewModel.dispose);
+      await viewModel.initSignals();
+      viewModel.draftController.init('查询');
+      await viewModel.send();
+      await pumpEventQueue();
+
+      expect(viewModel.running.value, isFalse);
+      final text = '本轮未完成：$message';
+      final expected = [
+        (AgentChatRole.user, '查询'),
+        (AgentChatRole.error, text),
+      ];
+      expect(viewModel.messages.value.map((m) => (m.role, m.text)), expected);
+      final saved = (await store.load(viewModel.activeSessionId.value!))!;
+      expect(saved.messages.map((m) => (m.role, m.text)), expected);
+      expect(saved.session.items, [
+        {'role': 'user', 'content': '查询'},
+        {'role': 'assistant', 'content': 'Foxy 运行诊断：$text'},
+      ]);
+    }
+
+    for (final code in [401, 403, 404, 429, 503, 400]) {
+      test(
+        'maps HTTP $code before displaying and saving the failure',
+        () async {
+          await checkFailure(
+            MockClient((_) async => http.Response('private response', code)),
+            FoxyExceptions.message(
+              AgentHttpException(statusCode: code, body: ''),
+            ),
+          );
+        },
+      );
+    }
+
+    test('keeps stream diagnostics out of the conversation', () async {
+      await checkFailure(
+        MockClient(
+          (_) async => http.Response(
+            'data: {"type":"error","message":"private stream error"}\n\n',
+            200,
+          ),
+        ),
+        'AI 助手调用失败，请检查网络和模型配置后重试',
+      );
+    });
+
+    test('keeps network diagnostics out of the conversation', () async {
+      await checkFailure(
+        MockClient(
+          (_) async => throw http.ClientException('private network error'),
+        ),
+        'AI 助手调用失败，请检查网络和模型配置后重试',
+      );
+    });
+  });
+
   test('records failures once and replays the run failure after reopening', () async {
     final chat = _FakeChat();
     final viewModel = _buildViewModel(chat, store);
@@ -347,7 +415,7 @@ void main() {
     expect(viewModel.messages.value.last.toolResult?.output, '查询超时');
 
     chat.controller.add(const AgentTextDeltaEvent('已完成部分查询。'));
-    chat.controller.add(const AgentFailedEvent('连接中断'));
+    chat.controller.add(AgentFailedEvent(AgentHttpException.statusOnly(401)));
     await pumpEventQueue();
 
     expect(viewModel.running.value, isFalse);
@@ -381,7 +449,8 @@ void main() {
       resumed.messages.value.map((message) => (message.role, message.text)),
       viewModel.messages.value.map((message) => (message.role, message.text)),
     );
-    expect(resumed.messages.value.last.text, '本轮未完成：连接中断');
+    const failure = '本轮未完成：AI 模型鉴权失败，请检查 API Key 和权限配置';
+    expect(resumed.messages.value.last.text, failure);
     expect(resumed.messages.value[1].toolFailed, isTrue);
     expect(resumed.messages.value[1].toolResult?.output, '查询超时');
 
@@ -389,7 +458,7 @@ void main() {
     await resumed.send();
     expect(await requestInput.future, [
       {'role': 'user', 'content': 'query'},
-      {'role': 'assistant', 'content': 'Foxy 运行诊断：本轮未完成：连接中断'},
+      {'role': 'assistant', 'content': 'Foxy 运行诊断：$failure'},
       {'role': 'user', 'content': '接着查'},
     ]);
     await pumpEventQueue();
