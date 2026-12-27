@@ -259,6 +259,12 @@ enum RouterMenu {
     icon: LucideIcons.ban,
     domain: FeatureDomain.rule,
   ),
+  instanceTemplate.module(
+    title: '副本模板',
+    description: '管理副本模板（instance_template）的地图、父地图、脚本和骑乘设置。',
+    icon: LucideIcons.castle,
+    domain: FeatureDomain.world,
+  ),
   gameTele.module(
     title: '传送点',
     description: '管理 game_tele 传送点坐标与朝向，供 GM .tele 指令快速传送。',
@@ -444,6 +450,7 @@ enum RouterMenu {
       RouterMenu.itemRandomSuffix => const ItemRandomSuffixListRoute(),
       RouterMenu.itemDisplayInfo => const ItemDisplayInfoListRoute(),
       RouterMenu.disable => const DisableListRoute(),
+      RouterMenu.instanceTemplate => const InstanceTemplateListRoute(),
       RouterMenu.gameTele => const GameTeleListRoute(),
       RouterMenu.fishingLootTemplate => const FishingLootTemplateListRoute(),
       RouterMenu.mailLootTemplate => const MailLootTemplateListRoute(),

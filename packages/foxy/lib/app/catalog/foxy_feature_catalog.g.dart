@@ -353,6 +353,10 @@ abstract final class FoxyFeatureCatalog {
       primaryTable: 'foxy.dbc_holidays',
       filters: ['编号（ID）', '纹理名称（TextureFileName）'],
     ),
+    'instanceTemplate': FoxyFeatureModule(
+      primaryTable: 'instance_template',
+      filters: ['地图名称或编号（map）', '脚本（script）'],
+    ),
     'itemDisplayInfo': FoxyFeatureModule(
       primaryTable: 'foxy.dbc_item_display_info',
       filters: ['编号（ID）', '模型或图标（ModelName0 / InventoryIcon0）'],

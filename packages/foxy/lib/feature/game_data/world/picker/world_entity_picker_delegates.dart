@@ -10,6 +10,7 @@ import 'package:foxy/feature/game_data/world/entity/game_object_display_info_ent
 import 'package:foxy/feature/game_data/world/entity/game_object_entity.dart';
 import 'package:foxy/feature/game_data/world/entity/game_object_template_entity.dart';
 import 'package:foxy/feature/game_data/world/entity/holiday_entity.dart';
+import 'package:foxy/feature/game_data/world/entity/instance_template_entity.dart';
 import 'package:foxy/feature/game_data/world/entity/pool_template_entity.dart';
 import 'package:foxy/feature/game_data/world/repository/achievement_category_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/achievement_repository.dart';
@@ -23,6 +24,7 @@ import 'package:foxy/feature/game_data/world/repository/game_object_display_info
 import 'package:foxy/feature/game_data/world/repository/game_object_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_object_template_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/holiday_repository.dart';
+import 'package:foxy/feature/game_data/world/repository/instance_template_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/pool_template_repository.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -68,8 +70,56 @@ class WorldEntityPickerDelegates {
   static FoxyEntityPickerDelegate<BriefHolidayEntity> get holiday =>
       instance._holiday;
 
+  static FoxyEntityPickerDelegate<BriefInstanceTemplateEntity>
+  get instanceTemplate => instance._instanceTemplate;
+
   static FoxyEntityPickerDelegate<BriefPoolTemplateEntity> get poolTemplate =>
       instance._poolTemplate;
+
+  late final _instanceTemplate =
+      FoxyEntityPickerDelegate<BriefInstanceTemplateEntity>(
+        title: '副本模板',
+        errorLabel: '搜索副本模板失败',
+        filters: const [
+          FoxyEntityPickerFilter('地图名称或编号'),
+          FoxyEntityPickerFilter('脚本'),
+        ],
+        columns: [
+          FoxyEntityPickerColumn(
+            header: '地图编号',
+            width: 120,
+            text: (BriefInstanceTemplateEntity row) => row.map.toString(),
+          ),
+          FoxyEntityPickerColumn(
+            header: '地图名称',
+            text: (BriefInstanceTemplateEntity row) =>
+                row.mapName.isEmpty ? '-' : row.mapName,
+          ),
+          FoxyEntityPickerColumn(
+            header: '脚本',
+            text: (BriefInstanceTemplateEntity row) =>
+                row.script.isEmpty ? '-' : row.script,
+          ),
+        ],
+        idOf: (row) => row.map,
+        fetch: (page, values) => GetIt.instance
+            .get<InstanceTemplateRepository>()
+            .getBriefInstanceTemplates(
+              page: page,
+              filter: InstanceTemplateFilter(
+                map: values.text(0),
+                script: values.text(1),
+              ),
+            ),
+        count: (values) => GetIt.instance
+            .get<InstanceTemplateRepository>()
+            .countInstanceTemplates(
+              filter: InstanceTemplateFilter(
+                map: values.text(0),
+                script: values.text(1),
+              ),
+            ),
+      );
 
   late final _achievement = FoxyEntityPickerDelegate<BriefAchievementEntity>(
     title: '成就',

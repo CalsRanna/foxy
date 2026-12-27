@@ -26,6 +26,7 @@ import 'package:foxy/feature/game_data/world/repository/game_object_template_loc
 import 'package:foxy/feature/game_data/world/repository/game_object_template_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/game_tele_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/holiday_repository.dart';
+import 'package:foxy/feature/game_data/world/repository/instance_template_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/player_create_info_action_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/player_create_info_cast_spell_repository.dart';
 import 'package:foxy/feature/game_data/world/repository/player_create_info_item_repository.dart';
@@ -68,6 +69,8 @@ import 'package:foxy/feature/game_data/world/view_model/game_tele_detail_view_mo
 import 'package:foxy/feature/game_data/world/view_model/game_tele_list_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/holiday_detail_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/holiday_list_view_model.dart';
+import 'package:foxy/feature/game_data/world/view_model/instance_template_detail_view_model.dart';
+import 'package:foxy/feature/game_data/world/view_model/instance_template_list_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/player_create_info_action_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/player_create_info_cast_spell_linked_list_view_model.dart';
 import 'package:foxy/feature/game_data/world/view_model/player_create_info_detail_view_model.dart';
@@ -92,6 +95,8 @@ abstract final class WorldDi {
     getIt.registerFactory(() => GameObjectDetailViewModel());
     getIt.registerFactory(() => GameObjectAddonLinkedDetailViewModel());
     getIt.registerFactory(() => GameObjectQuestItemLinkedListViewModel());
+    getIt.registerFactory(() => InstanceTemplateListViewModel());
+    getIt.registerFactory(() => InstanceTemplateDetailViewModel());
     getIt.registerFactory(() => GameTeleListViewModel());
     getIt.registerFactory(() => GameTeleDetailViewModel());
     getIt.registerFactory(() => PlayerCreateInfoListViewModel());
@@ -157,6 +162,7 @@ abstract final class WorldDi {
     getIt.registerLazySingleton(() => PlayerCreateInfoItemRepository());
     getIt.registerLazySingleton(() => PlayerCreateInfoSpellCustomRepository());
     getIt.registerLazySingleton(() => PlayerCreateInfoSkillRepository());
+    getIt.registerLazySingleton(() => InstanceTemplateRepository());
     getIt.registerLazySingleton(() => GameTeleRepository());
     getIt.registerLazySingleton(() => PoolTemplateRepository());
     getIt.registerLazySingleton(() => PoolCreatureRepository());

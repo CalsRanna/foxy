@@ -8508,6 +8508,20 @@ abstract final class GameDataFieldSemantics {
         },
       ),
     },
+    'instance_template': {
+      'allowMount': ColumnSemantics.enumValues(
+        label: '允许骑乘',
+        values: {0: '否', 1: '是'},
+      ),
+      'map': ColumnSemantics.reference(
+        label: '副本地图',
+        reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
+      ),
+      'parent': ColumnSemantics.reference(
+        label: '父地图',
+        reference: ColumnReference(table: 'foxy.dbc_map', column: 'ID'),
+      ),
+    },
     'item_loot_template': {
       'Entry': ColumnSemantics.reference(
         label: '开启物品',

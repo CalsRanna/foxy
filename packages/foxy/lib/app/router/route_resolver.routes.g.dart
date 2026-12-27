@@ -665,6 +665,10 @@ abstract final class RouteRegistry {
       table: 'foxy.dbc_holidays',
       keyColumns: ['ID'],
     ),
+    'InstanceTemplateDetailRoute': GeneratedRouteTarget(
+      table: 'instance_template',
+      keyColumns: ['map'],
+    ),
     'ItemDisplayInfoDetailRoute': GeneratedRouteTarget(
       table: 'foxy.dbc_item_display_info',
       keyColumns: ['ID'],
@@ -943,6 +947,11 @@ abstract final class RouteRegistry {
       keyColumn: 'entry',
       buildRoute: (id) =>
           GameObjectTemplateDetailRoute(gameObjectTemplateKey: id),
+    ),
+    'instance_template': GeneratedSingleKeyRouteSpec(
+      menu: RouterMenu.instanceTemplate,
+      keyColumn: 'map',
+      buildRoute: (id) => InstanceTemplateDetailRoute(instanceTemplateKey: id),
     ),
     'item_template': GeneratedSingleKeyRouteSpec(
       menu: RouterMenu.itemTemplate,
