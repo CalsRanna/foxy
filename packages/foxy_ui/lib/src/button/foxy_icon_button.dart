@@ -102,7 +102,12 @@ class FoxyIconButton extends StatelessWidget {
       ),
     );
     final label = tooltip;
-    if (label == null || label.isEmpty) return button;
+    if (label == null || label.isEmpty) {
+      return MouseRegion(
+        cursor: enabled ? MouseCursor.defer : SystemMouseCursors.forbidden,
+        child: button,
+      );
+    }
     return _FoxyIconTooltip(label: label, enabled: enabled, child: button);
   }
 }
@@ -154,6 +159,9 @@ class _FoxyIconTooltipState extends State<_FoxyIconTooltip> {
       controller: _controller,
       builder: (_) => Text(widget.label),
       child: MouseRegion(
+        cursor: widget.enabled
+            ? MouseCursor.defer
+            : SystemMouseCursors.forbidden,
         onEnter: (_) {
           if (!widget.enabled) _controller.show();
         },

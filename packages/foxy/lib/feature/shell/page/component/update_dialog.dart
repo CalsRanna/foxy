@@ -15,7 +15,6 @@ import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class UpdateDialog extends StatefulWidget {
@@ -108,7 +107,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
             title: '正在下载更新',
             dismissible: false,
             actions: [
-              ShadButton.outline(
+              FoxyButton.outline(
                 enabled: !cancelling,
                 onPressed: vm.cancelDownload,
                 child: Text(cancelling ? '正在取消' : '取消下载'),
@@ -133,12 +132,12 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
             title: '更新已就绪',
             dismissible: !restarting,
             actions: [
-              ShadButton.outline(
+              FoxyButton.outline(
                 enabled: !restarting,
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('稍后再说'),
               ),
-              ShadButton(
+              FoxyButton(
                 enabled: !restarting,
                 onPressed: _vm.restartToApply,
                 child: Text(restarting ? '正在重启' : '立即重启'),
@@ -175,11 +174,11 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
                       '新版本 $versionText',
             scrollable: false,
             actions: [
-              ShadButton.outline(
+              FoxyButton.outline(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('稍后再说'),
               ),
-              ShadButton(
+              FoxyButton(
                 onPressed: _download,
                 child: Text(switching ? '下载并切换' : '下载并更新'),
               ),
@@ -193,7 +192,7 @@ class _UpdateDialogState extends State<UpdateDialog> with DialogErrorState {
             size: DialogSize.medium,
             title: '已是最新版本',
             actions: [
-              ShadButton(
+              FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('确定'),
               ),

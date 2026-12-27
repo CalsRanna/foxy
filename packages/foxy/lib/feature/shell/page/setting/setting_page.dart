@@ -215,8 +215,8 @@ class _SettingPageState extends State<SettingPage> {
                       ),
                     ),
                   ),
-                  ShadButton.outline(
-                    size: ShadButtonSize.sm,
+                  FoxyButton.outline(
+                    size: FoxyButtonSize.sm,
                     enabled: !_savingFontFamily,
                     onPressed: _showFontFamilyPicker,
                     child: const Text('选择'),
@@ -244,8 +244,8 @@ class _SettingPageState extends State<SettingPage> {
             SettingItem(
               title: SettingEntry.databaseConnection.title,
               description: summary,
-              trailing: ShadButton.outline(
-                size: ShadButtonSize.sm,
+              trailing: FoxyButton.outline(
+                size: FoxyButtonSize.sm,
                 enabled: databaseSession.canDisconnect && !_disconnecting,
                 onPressed: _disconnectDatabase,
                 child: Text(SettingEntry.databaseConnection.actionLabel),
@@ -271,8 +271,8 @@ class _SettingPageState extends State<SettingPage> {
                 SettingItem(
                   title: SettingEntry.combinedExport.title,
                   description: '读取一次数据库，生成服务端 DBC 文件和客户端 MPQ 补丁。',
-                  trailing: ShadButton(
-                    size: ShadButtonSize.sm,
+                  trailing: FoxyButton(
+                    size: FoxyButtonSize.sm,
                     enabled: !busy,
                     onPressed: _showCombinedExportDialog,
                     child: Text(SettingEntry.combinedExport.actionLabel),
@@ -286,8 +286,8 @@ class _SettingPageState extends State<SettingPage> {
                 SettingItem(
                   title: SettingEntry.dbcImport.title,
                   description: '从服务端目录读取 DBC 文件，覆盖 Foxy 数据库中的对应表。',
-                  trailing: ShadButton.outline(
-                    size: ShadButtonSize.sm,
+                  trailing: FoxyButton.outline(
+                    size: FoxyButtonSize.sm,
                     enabled: !busy,
                     onPressed: _showImportDialog,
                     child: Text(SettingEntry.dbcImport.actionLabel),
@@ -296,8 +296,8 @@ class _SettingPageState extends State<SettingPage> {
                 SettingItem(
                   title: SettingEntry.dbcExport.title,
                   description: '将选中的数据库表导出到服务端 DBC 目录。',
-                  trailing: ShadButton.outline(
-                    size: ShadButtonSize.sm,
+                  trailing: FoxyButton.outline(
+                    size: FoxyButtonSize.sm,
                     enabled: !busy,
                     onPressed: _showExportDialog,
                     child: Text(SettingEntry.dbcExport.actionLabel),
@@ -306,8 +306,8 @@ class _SettingPageState extends State<SettingPage> {
                 SettingItem(
                   title: SettingEntry.mpqExport.title,
                   description: '将选中的 DBC 表打包到客户端 MPQ 归档目录。',
-                  trailing: ShadButton.outline(
-                    size: ShadButtonSize.sm,
+                  trailing: FoxyButton.outline(
+                    size: FoxyButtonSize.sm,
                     enabled: !busy,
                     onPressed: _showMpqExportDialog,
                     child: Text(SettingEntry.mpqExport.actionLabel),
@@ -369,8 +369,8 @@ class _SettingPageState extends State<SettingPage> {
           SettingItem(
             title: SettingEntry.iconExtract.title,
             description: '从客户端 MPQ 归档提取图标，用于游戏数据列表。',
-            trailing: ShadButton.outline(
-              size: ShadButtonSize.sm,
+            trailing: FoxyButton.outline(
+              size: FoxyButtonSize.sm,
               enabled: !dataSync.iconExtract.isRunning,
               onPressed: _showIconExtractDialog,
               child: Text(SettingEntry.iconExtract.actionLabel),
@@ -413,8 +413,8 @@ class _SettingPageState extends State<SettingPage> {
             SettingItem(
               title: SettingEntry.aiModel.title,
               description: '设置模型服务商的 Base URL、模型名称和 API Key。',
-              trailing: ShadButton.outline(
-                size: ShadButtonSize.sm,
+              trailing: FoxyButton.outline(
+                size: FoxyButtonSize.sm,
                 enabled: !_editingAgentProvider,
                 onPressed: _showAgentProviderDialog,
                 child: Text(SettingEntry.aiModel.actionLabel),
@@ -448,8 +448,8 @@ class _SettingPageState extends State<SettingPage> {
             return SettingItem(
               title: SettingEntry.appUpdates.title,
               description: version == null ? '应用更新' : '当前版本 $version',
-              trailing: ShadButton.outline(
-                size: ShadButtonSize.sm,
+              trailing: FoxyButton.outline(
+                size: FoxyButtonSize.sm,
                 enabled:
                     !_savingUpdateChannel && !updateViewModel.checking.value,
                 onPressed: () {
@@ -497,8 +497,8 @@ class _SettingPageState extends State<SettingPage> {
         SettingItem(
           title: SettingEntry.changelog.title,
           description: '在 GitHub 查看各版本的发布说明与变更记录。',
-          trailing: ShadButton.outline(
-            size: ShadButtonSize.sm,
+          trailing: FoxyButton.outline(
+            size: FoxyButtonSize.sm,
             onPressed: _openChangelog,
             trailing: const Icon(
               HugeIcons.strokeRoundedExternalLink,
@@ -510,8 +510,8 @@ class _SettingPageState extends State<SettingPage> {
         SettingItem(
           title: SettingEntry.projectPage.title,
           description: '在 GitHub 查看项目文档、源码和问题反馈。',
-          trailing: ShadButton.outline(
-            size: ShadButtonSize.sm,
+          trailing: FoxyButton.outline(
+            size: FoxyButtonSize.sm,
             onPressed: _openProjectPage,
             trailing: const Icon(
               HugeIcons.strokeRoundedExternalLink,

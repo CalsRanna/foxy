@@ -91,7 +91,7 @@ class _FoxyFormDialogCancelAction extends StatelessWidget
     return SignalBuilder(
       builder: (_) {
         final busy = submitting.value || (scope?.inFlight.value ?? false);
-        return ShadButton.outline(
+        return FoxyButton.outline(
           enabled: !busy,
           onPressed: () {
             if (submitting.peek() || (scope?.inFlight.peek() ?? false)) return;
@@ -211,7 +211,7 @@ class _FoxyFormDialogSubmitActionState
     return SignalBuilder(
       builder: (_) {
         final busy = widget.submitting.value || inFlight.value;
-        return ShadButton(
+        return FoxyButton(
           enabled: !busy,
           onPressed: () => _handleSubmit(scope),
           child: Text(

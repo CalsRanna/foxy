@@ -151,11 +151,11 @@ class _SignedEntityDialogState extends State<_SignedEntityDialog> {
           ),
           const Spacer(),
         ],
-        ShadButton.outline(
+        FoxyButton.outline(
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('取消'),
         ),
-        ShadButton(
+        FoxyButton(
           enabled: _hasSelection,
           onPressed: _confirm,
           child: const Text('确定'),

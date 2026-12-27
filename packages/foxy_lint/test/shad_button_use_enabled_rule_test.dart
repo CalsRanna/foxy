@@ -19,30 +19,45 @@ class ShadButtonUseEnabledRuleTest extends AnalysisRuleTest {
   }
 
   void test_conditionalNullOnPressed_reports() async {
-    await assertDiagnostics(
-      r'''
+    const code = r'''
+class FoxyButton {
+  const FoxyButton({bool enabled = true, void Function()? onPressed});
+  const FoxyButton.outline({bool enabled = true, void Function()? onPressed});
+}
 class ShadButton {
   const ShadButton({bool enabled = true, void Function()? onPressed});
-  const ShadButton.outline({bool enabled = true, void Function()? onPressed});
 }
 Object build(bool busy, void Function() submit) {
   return [
+    FoxyButton(onPressed: busy ? null : submit),
+    FoxyButton.outline(onPressed: !busy ? submit : null),
     ShadButton(onPressed: busy ? null : submit),
-    ShadButton.outline(onPressed: !busy ? submit : null),
   ];
 }
-''',
-      [lint(247, 31), lint(304, 32)],
-    );
+''';
+    await assertDiagnostics(code, [
+      lint(
+        code.indexOf('onPressed: busy ? null : submit'),
+        'onPressed: busy ? null : submit'.length,
+      ),
+      lint(
+        code.indexOf('onPressed: !busy ? submit : null'),
+        'onPressed: !busy ? submit : null'.length,
+      ),
+      lint(
+        code.lastIndexOf('onPressed: busy ? null : submit'),
+        'onPressed: busy ? null : submit'.length,
+      ),
+    ]);
   }
 
   void test_enabledFlag_doesNotReport() async {
     await assertNoDiagnostics(r'''
-class ShadButton {
-  const ShadButton({bool enabled = true, void Function()? onPressed});
+class FoxyButton {
+  const FoxyButton({bool enabled = true, void Function()? onPressed});
 }
 Object build(bool busy, void Function() submit) {
-  return ShadButton(enabled: !busy, onPressed: submit);
+  return FoxyButton(enabled: !busy, onPressed: submit);
 }
 ''');
   }

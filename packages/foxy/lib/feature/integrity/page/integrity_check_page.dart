@@ -337,7 +337,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
         return FoxyDialog(
           title: '体检问题详情',
           actions: [
-            ShadButton.outline(
+            FoxyButton.outline(
               onPressed: () {
                 Navigator.of(dialogContext).pop();
                 _askAgentAboutIssue(issue);
@@ -349,7 +349,7 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
               child: const Text('问博学者'),
             ),
             if (listRoute != null)
-              ShadButton.outline(
+              FoxyButton.outline(
                 onPressed: () {
                   Navigator.of(dialogContext).pop();
                   routerFacade.navigateToMenu(
@@ -360,12 +360,12 @@ class _IntegrityCheckPageState extends State<IntegrityCheckPage>
                 child: Text('打开${listRoute.menu.title}'),
               ),
             const Spacer(),
-            ShadButton.outline(
+            FoxyButton.outline(
               onPressed: () => Navigator.of(dialogContext).pop(),
               child: const Text('关闭'),
             ),
             if (detailRoute != null)
-              ShadButton(
+              FoxyButton(
                 onPressed: () {
                   Navigator.of(dialogContext).pop();
                   routerFacade.pushDetail(

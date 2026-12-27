@@ -7,7 +7,6 @@ import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 export 'package:foxy_core/foxy_core.dart' show DirectoryConfigTarget;
@@ -48,7 +47,7 @@ class DirectoryPathFormState extends State<DirectoryPathForm> {
                   placeholder: '选择或输入${target.title}路径',
                 ),
               ),
-              ShadButton.outline(onPressed: _browse, child: const Text('浏览目录')),
+              FoxyButton.outline(onPressed: _browse, child: const Text('浏览目录')),
             ],
           ),
         ),
@@ -158,8 +157,8 @@ class _DirectorySettingRowState extends State<DirectorySettingRow> {
                 ],
               ),
             ),
-            ShadButton.outline(
-              size: ShadButtonSize.sm,
+            FoxyButton.outline(
+              size: FoxyButtonSize.sm,
               enabled: !_selecting,
               onPressed: _selectDirectory,
               child: Text('浏览目录'),

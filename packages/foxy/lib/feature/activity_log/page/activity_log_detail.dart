@@ -9,7 +9,6 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 
 class ActivityLogDetail extends StatefulWidget {
   final ActivityLogEntity activity;
@@ -54,19 +53,19 @@ class _ActivityLogDetailState extends State<ActivityLogDetail> {
       dismissible: !_rollingBack,
       actions: [
         if (rows.isNotEmpty) ...[
-          ShadButton.outline(
+          FoxyButton.outline(
             enabled: !_rollingBack,
             onPressed: _openExportDialog,
             child: const Text('导出 SQL'),
           ),
           const Spacer(),
         ],
-        ShadButton.outline(
+        FoxyButton.outline(
           enabled: !_rollingBack,
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('关闭'),
         ),
-        ShadButton.destructive(
+        FoxyButton.destructive(
           enabled: eligibility.canRollback && !_rollingBack,
           onPressed: _rollback,
           child: Text(_rollingBack ? '撤销中' : '撤销变更'),

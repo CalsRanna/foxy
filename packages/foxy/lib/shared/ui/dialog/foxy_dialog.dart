@@ -94,8 +94,8 @@ class FoxyDialog extends StatelessWidget {
     final actionGroup = Row(
       spacing: FoxyTheme.spacingSm,
       children: [
-        ShadButton(onPressed: onSearch, child: const Text('查询')),
-        ShadButton.ghost(onPressed: onReset, child: const Text('重置')),
+        FoxyButton(onPressed: onSearch, child: const Text('查询')),
+        FoxyButton.ghost(onPressed: onReset, child: const Text('重置')),
       ],
     );
     return Row(

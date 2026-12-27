@@ -1,4 +1,7 @@
+import 'dart:ui' show PointerDeviceKind;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
@@ -292,6 +295,25 @@ void main() {
       );
     },
   );
+
+  testWidgets('Disabled tab shows forbidden cursor on hover', (tester) async {
+    await tester.pumpWidget(
+      const _FoxyDisabledTabsHarness(tabCount: 2, initialDisabled: {1}),
+    );
+    await tester.pumpAndSettle();
+
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    addTearDown(gesture.removePointer);
+    await gesture.addPointer(location: Offset.zero);
+    await tester.pump();
+    await gesture.moveTo(tester.getCenter(find.text('标签 1')));
+    await tester.pump();
+
+    expect(
+      RendererBinding.instance.mouseTracker.debugDeviceActiveCursor(1),
+      SystemMouseCursors.forbidden,
+    );
+  });
 }
 
 class _FoxyDisabledTabsHarness extends StatefulWidget {

@@ -6,8 +6,33 @@ import 'package:test_reflective_loader/test_reflective_loader.dart';
 
 void main() {
   defineReflectiveSuite(() {
+    defineReflectiveTests(NoDisallowedButtonExemptionTest);
     defineReflectiveTests(NoDisallowedButtonRuleTest);
   });
+}
+
+@reflectiveTest
+class NoDisallowedButtonExemptionTest extends AnalysisRuleTest {
+  @override
+  String get testFileName => 'src/button/foxy_button.dart';
+
+  @override
+  String get testPackageRootPath => '$workspaceRootPath/packages/foxy_ui';
+
+  @override
+  void setUp() {
+    rule = NoDisallowedButton();
+    super.setUp();
+  }
+
+  void test_foxyButtonImplementation_doesNotReport() async {
+    await assertNoDiagnostics(r'''
+class ShadButton {
+  const ShadButton.raw();
+}
+const a = ShadButton.raw();
+''');
+  }
 }
 
 @reflectiveTest
@@ -26,19 +51,19 @@ class NoDisallowedButtonRuleTest extends AnalysisRuleTest {
 
   void test_allowedButtons_doesNotReport() async {
     await assertNoDiagnostics(r'''
-class ShadButton {
-  const ShadButton();
-  const ShadButton.outline();
-  const ShadButton.ghost();
-  const ShadButton.destructive();
+class FoxyButton {
+  const FoxyButton();
+  const FoxyButton.outline();
+  const FoxyButton.ghost();
+  const FoxyButton.destructive();
 }
 class FoxyIconButton {
   const FoxyIconButton.ghost();
 }
-const a = ShadButton();
-const b = ShadButton.outline();
-const c = ShadButton.ghost();
-const d = ShadButton.destructive();
+const a = FoxyButton();
+const b = FoxyButton.outline();
+const c = FoxyButton.ghost();
+const d = FoxyButton.destructive();
 const e = FoxyIconButton.ghost();
 ''');
   }
@@ -49,21 +74,33 @@ class ElevatedButton { const ElevatedButton(); }
 class IconButton { const IconButton(); }
 class ShadIconButton { const ShadIconButton(); }
 class ShadButton {
+  const ShadButton();
+  const ShadButton.outline();
   const ShadButton.secondary();
   const ShadButton.link();
 }
 const a = ElevatedButton();
 const b = IconButton();
 const c = ShadIconButton();
-const d = ShadButton.secondary();
-const e = ShadButton.link();
+const d = ShadButton();
+const e = ShadButton.outline();
+const f = ShadButton.secondary();
+const g = ShadButton.link();
 ''';
     await assertDiagnostics(code, [
-      lint(229, 14),
-      lint(257, 10),
-      lint(281, 14),
-      lint(309, 20),
-      lint(343, 15),
+      lint(code.indexOf('= ElevatedButton()') + 2, 'ElevatedButton'.length),
+      lint(code.indexOf('= IconButton()') + 2, 'IconButton'.length),
+      lint(code.indexOf('= ShadIconButton()') + 2, 'ShadIconButton'.length),
+      lint(code.indexOf('= ShadButton()') + 2, 'ShadButton'.length),
+      lint(
+        code.indexOf('= ShadButton.outline()') + 2,
+        'ShadButton.outline'.length,
+      ),
+      lint(
+        code.indexOf('= ShadButton.secondary()') + 2,
+        'ShadButton.secondary'.length,
+      ),
+      lint(code.indexOf('= ShadButton.link()') + 2, 'ShadButton.link'.length),
     ]);
   }
 }

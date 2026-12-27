@@ -81,16 +81,16 @@ class _FlagPickerDialogState extends State<_FlagPickerDialog> {
       scrollable: false,
       title: widget.title,
       actions: [
-        ShadButton.outline(
+        FoxyButton.outline(
           onPressed: _selectedCount == flags.length ? _selectNone : _selectAll,
           child: Text(_selectedCount == flags.length ? '清空' : '全选'),
         ),
         const Spacer(),
-        ShadButton.outline(
+        FoxyButton.outline(
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('取消'),
         ),
-        ShadButton(
+        FoxyButton(
           onPressed: () => Navigator.of(context).pop(_currentValue),
           child: const Text('确定'),
         ),

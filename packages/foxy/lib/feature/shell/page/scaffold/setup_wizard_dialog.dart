@@ -8,7 +8,6 @@ import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// First-setup wizard for optional game directories and their data tasks.
@@ -100,13 +99,13 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
     final saving = _saving.value;
     if (step == 2) {
       return [
-        ShadButton.outline(
+        FoxyButton.outline(
           enabled: !saving,
           onPressed: () => _step.value = 1,
           child: const Text('上一步'),
         ),
         const Spacer(),
-        ShadButton(
+        FoxyButton(
           enabled: !saving,
           onPressed: _enterApp,
           child: const Text('进入应用'),
@@ -115,12 +114,12 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
     }
     if (step == 0) {
       return [
-        ShadButton.outline(
+        FoxyButton.outline(
           enabled: !saving,
           onPressed: () => _saveAndAdvance(0, skip: true),
           child: const Text('跳过'),
         ),
-        ShadButton(
+        FoxyButton(
           enabled: !saving,
           onPressed: () => _saveAndAdvance(0),
           child: Text(saving ? '保存中' : '下一步'),
@@ -128,18 +127,18 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
       ];
     }
     return [
-      ShadButton.outline(
+      FoxyButton.outline(
         enabled: !saving,
         onPressed: () => _step.value = 0,
         child: const Text('上一步'),
       ),
       const Spacer(),
-      ShadButton.outline(
+      FoxyButton.outline(
         enabled: !saving,
         onPressed: () => _saveAndAdvance(1, skip: true),
         child: const Text('跳过'),
       ),
-      ShadButton(
+      FoxyButton(
         enabled: !saving,
         onPressed: () => _saveAndAdvance(1),
         child: Text(saving ? '保存中' : '下一步'),
@@ -190,7 +189,7 @@ class _SetupWizardDialogState extends State<SetupWizardDialog> {
           title: importing ? '正在导入 DBC' : '正在提取图标',
           dismissible: false,
           actions: [
-            ShadButton.outline(
+            FoxyButton.outline(
               enabled: !cancelling,
               onPressed: importing ? _importVm.cancel : _iconVm.cancel,
               child: Text(

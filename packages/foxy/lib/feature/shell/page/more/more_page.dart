@@ -157,11 +157,11 @@ class _MorePageState extends State<MorePage> {
       onChanged: (_) => viewModel.search(),
       onSubmitted: (_) => viewModel.search(),
     );
-    var searchButton = ShadButton(
+    var searchButton = FoxyButton(
       onPressed: viewModel.search,
       child: const Text('查询'),
     );
-    var resetButton = ShadButton.ghost(
+    var resetButton = FoxyButton.ghost(
       onPressed: viewModel.reset,
       child: const Text('重置'),
     );

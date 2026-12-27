@@ -132,11 +132,14 @@ class _FoxyTabItemState extends State<_FoxyTabItem> {
       child: DefaultTextStyle.merge(style: textStyle, child: widget.child),
     );
     if (widget.disabled) {
-      return Semantics(
-        button: true,
-        selected: widget.active,
-        enabled: false,
-        child: container,
+      return MouseRegion(
+        cursor: SystemMouseCursors.forbidden,
+        child: Semantics(
+          button: true,
+          selected: widget.active,
+          enabled: false,
+          child: container,
+        ),
       );
     }
     return FocusableActionDetector(

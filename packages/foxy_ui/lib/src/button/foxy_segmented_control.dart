@@ -46,63 +46,66 @@ class _FoxySegmentedControlState<T> extends State<FoxySegmentedControl<T>>
   @override
   Widget build(BuildContext context) {
     final colors = FoxyTheme.colorsOf(context);
-    return Opacity(
-      opacity: widget.enabled ? 1 : FoxyTheme.alphaMuted,
-      child: Container(
-        // 3px track inset pairs with 28px item height + 2px border to match
-        // buttonSizeLg (36px).
-        // ignore: foxy_lint/use_foxy_padding
-        padding: const EdgeInsets.all(3),
-        decoration: BoxDecoration(
-          color: colors.muted,
-          borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
-          border: Border.all(color: colors.border),
-        ),
-        child: Stack(
-          children: [
-            Positioned(
-              left: 0,
-              top: 0,
-              child: IgnorePointer(
-                child: AnimatedBuilder(
-                  animation: _indicatorController,
-                  builder: (context, _) {
-                    final geometry = _currentIndicatorGeometry();
-                    if (geometry.width <= 0) return const SizedBox.shrink();
-                    return Transform.translate(
-                      offset: Offset(geometry.left, 0),
-                      child: Container(
-                        key: const ValueKey('foxy-segmented-indicator'),
-                        width: geometry.width,
-                        height: FoxyTheme.buttonSizeSm,
-                        decoration: BoxDecoration(
-                          color: colors.card,
-                          borderRadius: BorderRadius.circular(
-                            FoxyTheme.radiusSm,
+    return MouseRegion(
+      cursor: widget.enabled ? MouseCursor.defer : SystemMouseCursors.forbidden,
+      child: Opacity(
+        opacity: widget.enabled ? 1 : FoxyTheme.alphaMuted,
+        child: Container(
+          // 3px track inset pairs with 28px item height + 2px border to match
+          // buttonSizeLg (36px).
+          // ignore: foxy_lint/use_foxy_padding
+          padding: const EdgeInsets.all(3),
+          decoration: BoxDecoration(
+            color: colors.muted,
+            borderRadius: BorderRadius.circular(FoxyTheme.radiusMd),
+            border: Border.all(color: colors.border),
+          ),
+          child: Stack(
+            children: [
+              Positioned(
+                left: 0,
+                top: 0,
+                child: IgnorePointer(
+                  child: AnimatedBuilder(
+                    animation: _indicatorController,
+                    builder: (context, _) {
+                      final geometry = _currentIndicatorGeometry();
+                      if (geometry.width <= 0) return const SizedBox.shrink();
+                      return Transform.translate(
+                        offset: Offset(geometry.left, 0),
+                        child: Container(
+                          key: const ValueKey('foxy-segmented-indicator'),
+                          width: geometry.width,
+                          height: FoxyTheme.buttonSizeSm,
+                          decoration: BoxDecoration(
+                            color: colors.card,
+                            borderRadius: BorderRadius.circular(
+                              FoxyTheme.radiusSm,
+                            ),
                           ),
                         ),
-                      ),
-                    );
-                  },
+                      );
+                    },
+                  ),
                 ),
               ),
-            ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: FoxyTheme.spacingXs,
-              children: widget.options.indexed
-                  .map(
-                    (entry) => _FoxySegmentedItem(
-                      key: _keys[entry.$1],
-                      label: entry.$2.label,
-                      selected: entry.$2.value == widget.value,
-                      enabled: widget.enabled,
-                      onTap: () => _handleOptionTap(entry.$1),
-                    ),
-                  )
-                  .toList(),
-            ),
-          ],
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: FoxyTheme.spacingXs,
+                children: widget.options.indexed
+                    .map(
+                      (entry) => _FoxySegmentedItem(
+                        key: _keys[entry.$1],
+                        label: entry.$2.label,
+                        selected: entry.$2.value == widget.value,
+                        enabled: widget.enabled,
+                        onTap: () => _handleOptionTap(entry.$1),
+                      ),
+                    )
+                    .toList(),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -280,7 +283,7 @@ class _FoxySegmentedItemState extends State<_FoxySegmentedItem> {
       enabled: widget.enabled,
       mouseCursor: widget.enabled
           ? SystemMouseCursors.click
-          : SystemMouseCursors.basic,
+          : SystemMouseCursors.forbidden,
       onShowHoverHighlight: (hovered) {
         if (_hovered != hovered) setState(() => _hovered = hovered);
       },

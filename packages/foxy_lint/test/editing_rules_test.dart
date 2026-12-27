@@ -82,22 +82,22 @@ Object action(Binding vm) => vm.destroy;
 
   void test_linkedDeleteButtonAndCall() async {
     const source = '''
-class ShadButton {
-  ShadButton.destructive({required void Function() onPressed});
+class FoxyButton {
+  FoxyButton.destructive({required void Function() onPressed});
 }
 class AddonLinkedDetailViewModel {
   void destroy() {}
 }
 class AddonView {
   final vm = AddonLinkedDetailViewModel();
-  Object build() => ShadButton.destructive(onPressed: remove);
+  Object build() => FoxyButton.destructive(onPressed: remove);
   void remove() => vm.destroy();
 }
 ''';
     await assertDiagnostics(source, [
       lint(
-        source.lastIndexOf('ShadButton.destructive'),
-        'ShadButton.destructive'.length,
+        source.lastIndexOf('FoxyButton.destructive'),
+        'FoxyButton.destructive'.length,
       ),
       lint(source.lastIndexOf('destroy'), 'destroy'.length),
     ]);

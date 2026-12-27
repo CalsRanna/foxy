@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:foxy/feature/agent/model/agent_record_context.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 
 class AgentComposer extends StatefulWidget {
   final TextEditingController controller;
@@ -181,8 +180,8 @@ class _AgentComposerState extends State<AgentComposer> {
 
   Widget _buildActionButton(FoxyColorScheme colors) {
     if (widget.ready && !widget.configured && !widget.running) {
-      return ShadButton.outline(
-        size: ShadButtonSize.sm,
+      return FoxyButton.outline(
+        size: FoxyButtonSize.sm,
         onPressed: widget.onConfigure,
         leading: const Icon(
           HugeIcons.strokeRoundedSettings02,

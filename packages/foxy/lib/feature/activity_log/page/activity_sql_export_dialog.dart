@@ -47,18 +47,18 @@ class _ActivitySqlExportDialogState extends State<ActivitySqlExportDialog> {
       scrollable: false,
       dismissible: !_saving,
       actions: [
-        ShadButton.outline(
+        FoxyButton.outline(
           enabled: hasSql && !_generating && !_saving,
           onPressed: _copySql,
           child: const Text('复制 SQL'),
         ),
         const Spacer(),
-        ShadButton.outline(
+        FoxyButton.outline(
           enabled: !_saving,
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('关闭'),
         ),
-        ShadButton(
+        FoxyButton(
           enabled: hasSql && !_generating && !_saving,
           onPressed: _saveSqlFile,
           child: Text(_saving ? '保存中' : '另存为'),

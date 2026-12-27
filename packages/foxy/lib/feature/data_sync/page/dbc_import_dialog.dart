@@ -3,7 +3,7 @@ import 'package:foxy/feature/data_sync/view_model/dbc_import_workflow_view_model
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class DbcImportDialog extends StatefulWidget {
@@ -47,7 +47,7 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
             size: DialogSize.medium,
             title: '导入已取消',
             actions: [
-              ShadButton(
+              FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('确定'),
               ),
@@ -68,7 +68,7 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
             size: DialogSize.medium,
             title: '导入完成',
             actions: [
-              ShadButton(
+              FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('确定'),
               ),
@@ -90,7 +90,7 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
             title: '正在导入 DBC',
             dismissible: false,
             actions: [
-              ShadButton.outline(
+              FoxyButton.outline(
                 enabled: workflowStatus != WorkflowStatus.cancelling,
                 onPressed: _vm.cancel,
                 child: Text(
@@ -110,7 +110,7 @@ class _DbcImportDialogState extends State<DbcImportDialog> {
           size: DialogSize.medium,
           title: '未配置服务端 DBC 目录',
           actions: [
-            ShadButton(
+            FoxyButton(
               onPressed: () => Navigator.of(context).maybePop(),
               child: const Text('确定'),
             ),

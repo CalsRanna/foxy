@@ -279,8 +279,8 @@ class _AgentPageState extends State<AgentPage> {
                         runSpacing: FoxyTheme.spacingSm,
                         children: _starterPrompts
                             .map(
-                              (prompt) => ShadButton.outline(
-                                size: ShadButtonSize.sm,
+                              (prompt) => FoxyButton.outline(
+                                size: FoxyButtonSize.sm,
                                 backgroundColor: colors.card,
                                 leading: Icon(
                                   prompt.icon,

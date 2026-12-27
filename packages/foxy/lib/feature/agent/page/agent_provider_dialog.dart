@@ -34,11 +34,11 @@ class _AgentProviderDialogState extends State<AgentProviderDialog> {
       title: '模型服务商',
       description: '支持任意兼容 Responses 协议的服务商，请求发往 {Base URL}/responses。',
       actions: [
-        ShadButton.outline(
+        FoxyButton.outline(
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('取消'),
         ),
-        ShadButton(onPressed: _submit, child: const Text('保存')),
+        FoxyButton(onPressed: _submit, child: const Text('保存')),
       ],
       child: Column(
         mainAxisSize: MainAxisSize.min,

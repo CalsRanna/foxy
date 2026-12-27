@@ -96,7 +96,7 @@ class DialogUtil {
           actionsMainAxisSize: MainAxisSize.max,
           expandActionsWhenTiny: false,
           actions: [
-            ShadButton(
+            FoxyButton(
               child: const Text('确定'),
               onPressed: () => Navigator.of(context).pop(),
             ),
@@ -129,17 +129,17 @@ class DialogUtil {
           actionsMainAxisSize: MainAxisSize.max,
           expandActionsWhenTiny: false,
           actions: [
-            ShadButton.outline(
+            FoxyButton.outline(
               child: Text(cancelText),
               onPressed: () => Navigator.of(context).pop(false),
             ),
             if (destructive)
-              ShadButton.destructive(
+              FoxyButton.destructive(
                 child: Text(confirmText),
                 onPressed: () => Navigator.of(context).pop(true),
               )
             else
-              ShadButton(
+              FoxyButton(
                 child: Text(confirmText),
                 onPressed: () => Navigator.of(context).pop(true),
               ),
@@ -326,7 +326,7 @@ class DialogUtil {
         actionsMainAxisSize: MainAxisSize.max,
         expandActionsWhenTiny: false,
         actions: [
-          ShadButton(
+          FoxyButton(
             child: const Text('确定'),
             onPressed: () => Navigator.of(context).pop(),
           ),

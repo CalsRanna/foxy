@@ -10,7 +10,6 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:path/path.dart' as p;
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class MpqExportDialog extends StatefulWidget {
@@ -70,7 +69,7 @@ class _MpqExportDialogState extends State<MpqExportDialog>
           return FoxyDialog(
             title: '导出完成',
             actions: [
-              ShadButton(
+              FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('确定'),
               ),
@@ -116,11 +115,11 @@ class _MpqExportDialogState extends State<MpqExportDialog>
           return FoxyDialog(
             title: '导出已取消',
             actions: [
-              ShadButton.outline(
+              FoxyButton.outline(
                 onPressed: _vm.reset,
                 child: const Text('重新选择'),
               ),
-              ShadButton(
+              FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('确定'),
               ),
@@ -137,7 +136,7 @@ class _MpqExportDialogState extends State<MpqExportDialog>
             title: '正在导出 MPQ 补丁',
             dismissible: false,
             actions: [
-              ShadButton.outline(
+              FoxyButton.outline(
                 enabled: workflowStatus != WorkflowStatus.cancelling,
                 onPressed: _vm.cancel,
                 child: Text(
@@ -163,7 +162,7 @@ class _MpqExportDialogState extends State<MpqExportDialog>
           title: '导出 MPQ 补丁',
           scrollable: false,
           actions: [
-            ShadButton.outline(
+            FoxyButton.outline(
               enabled: selection.canToggle,
               onPressed: () => _vm.setAllSelectableSelected(
                 !selection.allVisibleSelected,
@@ -183,11 +182,11 @@ class _MpqExportDialogState extends State<MpqExportDialog>
                 ),
               ),
             ),
-            ShadButton.outline(
+            FoxyButton.outline(
               onPressed: () => Navigator.of(context).maybePop(),
               child: const Text('取消'),
             ),
-            ShadButton(
+            FoxyButton(
               enabled:
                   selection.selectedCount > 0 &&
                   hasOutputDirectory &&

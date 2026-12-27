@@ -3,7 +3,7 @@ import 'package:foxy/feature/data_sync/view_model/icon_extract_workflow_view_mod
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class IconExtractDialog extends StatefulWidget {
@@ -47,7 +47,7 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
             size: DialogSize.medium,
             title: '提取已取消',
             actions: [
-              ShadButton(
+              FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('确定'),
               ),
@@ -69,7 +69,7 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
             size: DialogSize.medium,
             title: '提取完成',
             actions: [
-              ShadButton(
+              FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('确定'),
               ),
@@ -92,7 +92,7 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
             title: '正在提取图标',
             dismissible: false,
             actions: [
-              ShadButton.outline(
+              FoxyButton.outline(
                 enabled: workflowStatus != WorkflowStatus.cancelling,
                 onPressed: _vm.cancel,
                 child: Text(
@@ -112,7 +112,7 @@ class _IconExtractDialogState extends State<IconExtractDialog> {
           size: DialogSize.medium,
           title: '未配置客户端目录',
           actions: [
-            ShadButton(
+            FoxyButton(
               onPressed: () => Navigator.of(context).maybePop(),
               child: const Text('确定'),
             ),

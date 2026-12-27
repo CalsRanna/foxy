@@ -63,18 +63,18 @@ class _EnumPickerDialogState<T> extends State<_EnumPickerDialog<T>> {
       scrollable: false,
       actions: [
         if (widget.nullable) ...[
-          ShadButton.outline(
+          FoxyButton.outline(
             enabled: widget.initialValue != null || _selectedValue != null,
             onPressed: _clear,
             child: const Text('清空'),
           ),
           const Spacer(),
         ],
-        ShadButton.outline(
+        FoxyButton.outline(
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('取消'),
         ),
-        ShadButton(
+        FoxyButton(
           enabled: _hasSelection,
           onPressed: _confirm,
           child: const Text('确定'),

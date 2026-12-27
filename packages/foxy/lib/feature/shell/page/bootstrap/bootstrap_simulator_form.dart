@@ -4,7 +4,6 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_string_input.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 
 class BootstrapSimulatorForm extends StatefulWidget {
   final void Function()? onConnect;
@@ -184,7 +183,7 @@ class _BootstrapSimulatorFormState extends State<BootstrapSimulatorForm> {
                   ),
                 ],
               ),
-              ShadButton(
+              FoxyButton(
                 width: double.infinity,
                 enabled: widget.onConnect != null,
                 onPressed: widget.onConnect,

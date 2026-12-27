@@ -1,4 +1,7 @@
+import 'dart:ui' show PointerDeviceKind;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy_ui/foxy_ui.dart';
@@ -42,28 +45,40 @@ void main() {
     expect(current, isNull);
   });
 
-  testWidgets('FoxySegmentedControl ignores taps when disabled', (
-    tester,
-  ) async {
-    var selected = 'a';
-    await tester.pumpWidget(
-      wrap(
-        FoxySegmentedControl<String>(
-          value: selected,
-          enabled: false,
-          options: const [
-            FoxySegmentedOption(value: 'a', label: 'A'),
-            FoxySegmentedOption(value: 'b', label: 'B'),
-          ],
-          onChanged: (next) => selected = next,
+  testWidgets(
+    'FoxySegmentedControl ignores taps and shows forbidden cursor when disabled',
+    (tester) async {
+      var selected = 'a';
+      await tester.pumpWidget(
+        wrap(
+          FoxySegmentedControl<String>(
+            value: selected,
+            enabled: false,
+            options: const [
+              FoxySegmentedOption(value: 'a', label: 'A'),
+              FoxySegmentedOption(value: 'b', label: 'B'),
+            ],
+            onChanged: (next) => selected = next,
+          ),
         ),
-      ),
-    );
+      );
 
-    await tester.tap(find.text('B'));
-    await tester.pump();
-    expect(selected, 'a');
-  });
+      final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(gesture.removePointer);
+      await gesture.addPointer(location: Offset.zero);
+      await tester.pump();
+      await gesture.moveTo(tester.getCenter(find.text('B')));
+      await tester.pump();
+      expect(
+        RendererBinding.instance.mouseTracker.debugDeviceActiveCursor(1),
+        SystemMouseCursors.forbidden,
+      );
+
+      await tester.tap(find.text('B'));
+      await tester.pump();
+      expect(selected, 'a');
+    },
+  );
 
   testWidgets(
     'FoxySegmentedControl snaps indicator immediately when reduced motion is enabled and animates otherwise',

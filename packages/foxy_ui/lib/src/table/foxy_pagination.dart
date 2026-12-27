@@ -471,7 +471,7 @@ class _FoxyPaginationTileState extends State<_FoxyPaginationTile> {
       child: FocusableActionDetector(
         enabled: !isDisabled,
         mouseCursor: isDisabled
-            ? SystemMouseCursors.basic
+            ? SystemMouseCursors.forbidden
             : SystemMouseCursors.click,
         onShowHoverHighlight: (value) {
           if (hovered != value) {

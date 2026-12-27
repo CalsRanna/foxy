@@ -222,8 +222,8 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
           spacing: FoxyTheme.spacingSm,
           children: [
             FoxyDialog.hint(context, '引用查询未能完成，请重试。'),
-            ShadButton.outline(
-              size: ShadButtonSize.sm,
+            FoxyButton.outline(
+              size: FoxyButtonSize.sm,
               onPressed: _runQuery,
               child: const Text('重新查询'),
             ),
@@ -583,8 +583,8 @@ class _WhereUsedSheetState extends State<WhereUsedSheet> {
       children: [
         Expanded(child: FoxyDialog.hint(context, summary)),
         if (hasMultipleGroups)
-          ShadButton.ghost(
-            size: ShadButtonSize.sm,
+          FoxyButton.ghost(
+            size: FoxyButtonSize.sm,
             onPressed: () {
               setState(() {
                 if (allExpanded) {

@@ -1,7 +1,9 @@
 import 'dart:io';
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/catalog/setting_section.dart';
@@ -388,6 +390,39 @@ void main() {
       expect(find.text(secondSection.label), findsWidgets);
     },
   );
+
+  testWidgets('Disabled theme preset card shows forbidden cursor on hover', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ShadApp(
+        theme: FoxyTheme.light(),
+        home: Scaffold(
+          body: Center(
+            child: SettingThemePresetSelector(
+              value: FoxyThemePreset.foxy,
+              enabled: false,
+              onChanged: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    addTearDown(gesture.removePointer);
+    await gesture.addPointer(location: Offset.zero);
+    await tester.pump();
+    await gesture.moveTo(
+      tester.getCenter(find.text(FoxyThemePreset.foxy.label)),
+    );
+    await tester.pump();
+
+    expect(
+      RendererBinding.instance.mouseTracker.debugDeviceActiveCursor(1),
+      SystemMouseCursors.forbidden,
+    );
+  });
 }
 
 class _CombinedExportUseCase extends CombinedExportUseCase {

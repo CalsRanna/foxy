@@ -46,7 +46,8 @@ class _Visitor extends SimpleAstVisitor<void> {
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
     final constructor = node.constructorName;
-    if (constructor.type.name.lexeme != 'ShadButton' ||
+    final typeName = constructor.type.name.lexeme;
+    if ((typeName != 'FoxyButton' && typeName != 'ShadButton') ||
         constructor.name?.name != 'destructive') {
       return;
     }

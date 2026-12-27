@@ -85,12 +85,16 @@ class FoxyTheme {
   static const double buttonSizeLg = 36;
   static const double buttonSizeSm = 28;
 }
+class FoxyButton {
+  const FoxyButton({double? width});
+}
 class ShadButton {
   const ShadButton({double? width, double? height});
   const ShadButton.ghost({double? width, double? height});
 }
 const a = ShadButton(height: FoxyTheme.buttonSizeLg);
 const b = ShadButton.ghost(width: FoxyTheme.buttonSizeSm, height: 0);
+const c = FoxyButton(width: FoxyTheme.buttonSizeLg);
 ''';
     await assertDiagnostics(code, [
       lint(
@@ -102,6 +106,10 @@ const b = ShadButton.ghost(width: FoxyTheme.buttonSizeSm, height: 0);
         'width: FoxyTheme.buttonSizeSm'.length,
       ),
       lint(code.indexOf('height: 0'), 'height: 0'.length),
+      lint(
+        code.indexOf('width: FoxyTheme.buttonSizeLg'),
+        'width: FoxyTheme.buttonSizeLg'.length,
+      ),
     ]);
   }
 
@@ -120,13 +128,13 @@ const a = ShadButton(padding: 0, height: 28);
 
   void test_sizeEnumAndInfinityWidth_doesNotReport() async {
     await assertNoDiagnostics(r'''
-enum ShadButtonSize { regular, sm }
-class ShadButton {
-  const ShadButton({ShadButtonSize? size, double? width});
-  const ShadButton.ghost({ShadButtonSize? size, double? width});
+enum FoxyButtonSize { regular, sm }
+class FoxyButton {
+  const FoxyButton({FoxyButtonSize? size, double? width});
+  const FoxyButton.ghost({FoxyButtonSize? size, double? width});
 }
-const a = ShadButton(width: double.infinity);
-const b = ShadButton.ghost(size: ShadButtonSize.sm, width: (double.infinity));
+const a = FoxyButton(width: double.infinity);
+const b = FoxyButton.ghost(size: FoxyButtonSize.sm, width: (double.infinity));
 ''');
   }
 }

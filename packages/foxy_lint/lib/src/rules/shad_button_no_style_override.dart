@@ -10,9 +10,9 @@ import 'package:foxy_lint/src/file_scopes.dart';
 class ShadButtonNoStyleOverride extends AnalysisRule {
   static const LintCode code = LintCode(
     'shad_button_no_style_override',
-    'Avoid overriding {0} on ShadButton.',
+    'Avoid overriding {0} on FoxyButton or ShadButton.',
     correctionMessage:
-        'Use FoxyTheme and ShadButtonSize for text buttons, width: '
+        'Use FoxyTheme and FoxyButtonSize for text buttons, width: '
         'double.infinity for full width, or FoxyIconButton for icon buttons.',
     severity: DiagnosticSeverity.WARNING,
   );
@@ -21,8 +21,8 @@ class ShadButtonNoStyleOverride extends AnalysisRule {
     : super(
         name: 'shad_button_no_style_override',
         description:
-            'Bans style and size overrides on ShadButton '
-            'outside FoxyTheme and FoxyIconButton.',
+            'Bans style and size overrides on FoxyButton/ShadButton '
+            'outside FoxyTheme, FoxyButton, and FoxyIconButton.',
       );
 
   @override
@@ -49,10 +49,12 @@ class _Visitor extends SimpleAstVisitor<void> {
     final path = currentFilePath(context);
     if (!isUiSourceFile(path) ||
         isFoxyThemeImplementationFile(path) ||
+        isFoxyButtonImplementationFile(path) ||
         isFoxyIconButtonImplementationFile(path)) {
       return;
     }
-    if (node.constructorName.type.name.lexeme != 'ShadButton') return;
+    final typeName = node.constructorName.type.name.lexeme;
+    if (typeName != 'FoxyButton' && typeName != 'ShadButton') return;
 
     for (final arg in node.argumentList.arguments) {
       if (arg is! NamedArgument) continue;

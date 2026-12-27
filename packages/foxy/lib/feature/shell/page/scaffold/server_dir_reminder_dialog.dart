@@ -3,8 +3,8 @@ import 'package:foxy/app/catalog/setting_section.dart';
 import 'package:foxy/app/router/router_facade.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Startup reminder shown when the server directory is not configured
 /// (e.g. an existing installation upgraded before `server_dir`/`dbc_dir`
@@ -23,11 +23,11 @@ class ServerDirReminderDialog extends StatelessWidget {
       title: '未配置服务端目录',
       description: '请前往「设置 → 游戏环境」配置服务端目录，程序会自动搜索 DBC 文件所在位置。',
       actions: [
-        ShadButton.outline(
+        FoxyButton.outline(
           onPressed: () => Navigator.of(context).maybePop(),
           child: const Text('稍后提醒'),
         ),
-        ShadButton(
+        FoxyButton(
           onPressed: () {
             Navigator.of(context).maybePop();
             GetIt.instance.get<RouterFacade>().navigateToSettings(

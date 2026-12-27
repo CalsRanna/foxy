@@ -11,7 +11,6 @@ import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
 import 'package:path/path.dart' as p;
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class CombinedExportDialog extends StatefulWidget {
@@ -71,7 +70,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
           return FoxyDialog(
             title: '导出完成',
             actions: [
-              ShadButton(
+              FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('确定'),
               ),
@@ -118,11 +117,11 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
           return FoxyDialog(
             title: '导出已取消',
             actions: [
-              ShadButton.outline(
+              FoxyButton.outline(
                 onPressed: _vm.reset,
                 child: const Text('重新选择'),
               ),
-              ShadButton(
+              FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('确定'),
               ),
@@ -149,7 +148,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
             title: '正在一键导出 DBC + MPQ',
             dismissible: false,
             actions: [
-              ShadButton.outline(
+              FoxyButton.outline(
                 enabled: workflowStatus != WorkflowStatus.cancelling,
                 onPressed: _vm.cancel,
                 child: Text(
@@ -177,7 +176,7 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
           title: '一键导出 DBC + MPQ',
           scrollable: false,
           actions: [
-            ShadButton.outline(
+            FoxyButton.outline(
               enabled: selection.canToggle,
               onPressed: () => _vm.setAllSelectableSelected(
                 !selection.allVisibleSelected,
@@ -197,11 +196,11 @@ class _CombinedExportDialogState extends State<CombinedExportDialog>
                 ),
               ),
             ),
-            ShadButton.outline(
+            FoxyButton.outline(
               onPressed: () => Navigator.of(context).maybePop(),
               child: const Text('取消'),
             ),
-            ShadButton(
+            FoxyButton(
               enabled:
                   selection.selectedCount > 0 &&
                   hasOutputDirectories &&

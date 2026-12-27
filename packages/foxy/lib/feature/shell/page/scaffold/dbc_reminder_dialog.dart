@@ -6,7 +6,6 @@ import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Startup reminder shown when registered DBC tables were never imported.
 ///
@@ -28,11 +27,11 @@ class DbcReminderDialog extends StatelessWidget {
       title: '发现未导入的 DBC 数据',
       description: '请前往「设置 → 数据工具」导入最新的 DBC 文件。',
       actions: [
-        ShadButton.outline(
+        FoxyButton.outline(
           onPressed: () => Navigator.of(context).maybePop(),
           child: const Text('稍后提醒'),
         ),
-        ShadButton(
+        FoxyButton(
           onPressed: () {
             Navigator.of(context).maybePop();
             GetIt.instance.get<RouterFacade>().navigateToSettings(

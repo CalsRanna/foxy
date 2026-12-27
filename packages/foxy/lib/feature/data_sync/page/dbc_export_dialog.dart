@@ -7,7 +7,6 @@ import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:hugeicons_stroke_font/hugeicons_stroke_font.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class DbcExportDialog extends StatefulWidget {
@@ -64,7 +63,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           return FoxyDialog(
             title: '导出完成',
             actions: [
-              ShadButton(
+              FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('确定'),
               ),
@@ -107,11 +106,11 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           return FoxyDialog(
             title: '导出已取消',
             actions: [
-              ShadButton.outline(
+              FoxyButton.outline(
                 onPressed: _vm.reset,
                 child: const Text('重新选择'),
               ),
-              ShadButton(
+              FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('确定'),
               ),
@@ -139,7 +138,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
             title: '正在导出 DBC',
             dismissible: false,
             actions: [
-              ShadButton.outline(
+              FoxyButton.outline(
                 enabled: workflowStatus != WorkflowStatus.cancelling,
                 onPressed: _vm.cancel,
                 child: Text(
@@ -163,7 +162,7 @@ class _DbcExportDialogState extends State<DbcExportDialog>
           title: '导出 DBC',
           scrollable: false,
           actions: [
-            ShadButton.outline(
+            FoxyButton.outline(
               enabled: selection.canToggle,
               onPressed: () => _vm.setAllSelectableSelected(
                 !selection.allVisibleSelected,
@@ -183,11 +182,11 @@ class _DbcExportDialogState extends State<DbcExportDialog>
                 ),
               ),
             ),
-            ShadButton.outline(
+            FoxyButton.outline(
               onPressed: () => Navigator.of(context).maybePop(),
               child: const Text('取消'),
             ),
-            ShadButton(
+            FoxyButton(
               enabled: selection.selectedCount > 0 && hasOutputDirectory,
               onPressed: () async {
                 try {

@@ -184,11 +184,11 @@ class _EntityPickerDialogState<T> extends State<_EntityPickerDialog<T>> {
           ),
           const Spacer(),
         ],
-        ShadButton.outline(
+        FoxyButton.outline(
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('取消'),
         ),
-        ShadButton(
+        FoxyButton(
           enabled: _hasSelection,
           onPressed: _confirm,
           child: const Text('确定'),

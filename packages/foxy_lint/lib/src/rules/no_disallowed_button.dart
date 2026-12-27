@@ -6,14 +6,14 @@ import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 
-/// Bans Material/Cupertino buttons, bare `ShadIconButton`, and disallowed
-/// `ShadButton` variants (`secondary`, `link`) in UI source files.
+/// Bans Material/Cupertino buttons and bare `ShadButton`/`ShadIconButton`
+/// widgets in UI source files.
 class NoDisallowedButton extends AnalysisRule {
   static const LintCode code = LintCode(
     'no_disallowed_button',
     "Disallowed button widget or variant '{0}'.",
     correctionMessage:
-        'Use ShadButton (primary/outline/ghost/destructive) for text buttons, '
+        'Use FoxyButton (primary/outline/ghost/destructive) for text buttons, '
         'FoxyIconButton for icon-only buttons, or FoxySegmentedControl for '
         'segmented switches.',
     severity: DiagnosticSeverity.WARNING,
@@ -28,18 +28,17 @@ class NoDisallowedButton extends AnalysisRule {
     'MaterialButton',
     'OutlinedButton',
     'RawMaterialButton',
+    'ShadButton',
     'ShadIconButton',
     'TextButton',
   };
-
-  static const _bannedShadVariants = {'secondary', 'link'};
 
   NoDisallowedButton()
     : super(
         name: 'no_disallowed_button',
         description:
-            'Bans Material/Cupertino button widgets, bare ShadIconButton, and '
-            'ShadButton.secondary/link variants in UI source files.',
+            'Bans Material/Cupertino button widgets and bare '
+            'ShadButton/ShadIconButton in UI source files.',
       );
 
   @override
@@ -64,23 +63,19 @@ class _Visitor extends SimpleAstVisitor<void> {
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
     final path = currentFilePath(context);
-    if (!isUiSourceFile(path)) return;
-
-    final typeName = node.constructorName.type.name.lexeme;
-    if (NoDisallowedButton._bannedTypes.contains(typeName)) {
-      rule.reportAtNode(node.constructorName, arguments: [typeName]);
+    if (!isUiSourceFile(path) ||
+        isFoxyButtonImplementationFile(path) ||
+        isFoxyIconButtonImplementationFile(path)) {
       return;
     }
 
-    if (typeName == 'ShadButton') {
+    final typeName = node.constructorName.type.name.lexeme;
+    if (NoDisallowedButton._bannedTypes.contains(typeName)) {
       final ctorName = node.constructorName.name?.name;
-      if (ctorName != null &&
-          NoDisallowedButton._bannedShadVariants.contains(ctorName)) {
-        rule.reportAtNode(
-          node.constructorName,
-          arguments: ['ShadButton.$ctorName'],
-        );
-      }
+      final label = typeName == 'ShadButton' && ctorName != null
+          ? '$typeName.$ctorName'
+          : typeName;
+      rule.reportAtNode(node.constructorName, arguments: [label]);
     }
   }
 }

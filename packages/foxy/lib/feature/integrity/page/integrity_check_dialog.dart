@@ -3,7 +3,7 @@ import 'package:foxy/feature/integrity/model/integrity_models.dart';
 import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy/shared/ui/dialog/foxy_dialog.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:foxy_ui/foxy_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 class IntegrityCheckDialog extends StatefulWidget {
@@ -34,7 +34,7 @@ class _IntegrityCheckDialogState extends State<IntegrityCheckDialog> {
             size: DialogSize.medium,
             title: '体检已取消',
             actions: [
-              ShadButton(
+              FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('确定'),
               ),
@@ -57,7 +57,7 @@ class _IntegrityCheckDialogState extends State<IntegrityCheckDialog> {
             size: DialogSize.medium,
             title: '体检完成',
             actions: [
-              ShadButton(
+              FoxyButton(
                 onPressed: () => Navigator.of(context).maybePop(),
                 child: const Text('确定'),
               ),
@@ -90,7 +90,7 @@ class _IntegrityCheckDialogState extends State<IntegrityCheckDialog> {
           title: '正在体检',
           dismissible: false,
           actions: [
-            ShadButton.outline(
+            FoxyButton.outline(
               enabled: !cancelling,
               onPressed: _vm.cancelScan,
               child: Text(cancelling ? '正在取消' : '取消体检'),

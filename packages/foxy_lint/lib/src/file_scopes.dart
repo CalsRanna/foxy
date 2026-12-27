@@ -109,6 +109,11 @@ bool isEntityFile(String path) {
       p.basename(path).endsWith('_entity.dart');
 }
 
+bool isFoxyButtonImplementationFile(String path) {
+  return isFoxyUiPackageFile(path) &&
+      normalizePath(path).endsWith('/lib/src/button/foxy_button.dart');
+}
+
 bool isFoxyIconButtonImplementationFile(String path) {
   return isFoxyUiPackageFile(path) &&
       normalizePath(path).endsWith('/lib/src/button/foxy_icon_button.dart');

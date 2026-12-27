@@ -82,12 +82,12 @@ class _DbcLocaleFieldEditorState extends State<DbcLocaleFieldEditor> {
       scrollable: false,
       dismissible: !_saving,
       actions: [
-        ShadButton.outline(
+        FoxyButton.outline(
           enabled: !_saving,
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('取消'),
         ),
-        ShadButton(
+        FoxyButton(
           enabled: !_saving,
           onPressed: _save,
           child: Text(_saving ? '保存中' : '保存'),

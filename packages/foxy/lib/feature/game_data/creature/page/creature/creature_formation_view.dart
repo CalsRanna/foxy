@@ -36,7 +36,7 @@ class _CreatureFormationViewState extends State<CreatureFormationView>
     builder: (_) {
       if (viewModel.refreshError.value != null) {
         return Center(
-          child: ShadButton.outline(
+          child: FoxyButton.outline(
             onPressed: viewModel.refresh,
             child: const Text('重新加载'),
           ),

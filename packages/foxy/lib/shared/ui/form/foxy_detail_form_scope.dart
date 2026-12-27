@@ -7,7 +7,6 @@ import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/dialog/dialog_util.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// Wires a detail form into the global save shortcut (`Cmd/Ctrl+S`), the
@@ -217,7 +216,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
               builder: (_) {
                 final loading = widget.loading.value;
                 final submitting = widget.submitting.value;
-                return ShadButton(
+                return FoxyButton(
                   enabled: !loading && !submitting && widget.viewModel.canSave,
                   onPressed: () => unawaited(_save()),
                   child: Text(submitting ? '保存中' : '保存'),
@@ -226,7 +225,7 @@ class _FoxyDetailFormScopeState extends State<FoxyDetailFormScope> {
             ),
             if (GetIt.instance.isRegistered<RouterFacade>())
               SignalBuilder(
-                builder: (_) => ShadButton.ghost(
+                builder: (_) => FoxyButton.ghost(
                   enabled: !widget.submitting.value,
                   onPressed: () => GetIt.instance.get<RouterFacade>().goBack(),
                   child: const Text('取消'),

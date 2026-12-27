@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foxy_ui/src/button/foxy_button.dart';
 import 'package:foxy_ui/src/table/foxy_pagination.dart';
 import 'package:foxy_ui/src/theme/foxy_theme.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -41,7 +42,7 @@ class FoxyTableSection extends StatelessWidget {
         Row(
           spacing: FoxyTheme.spacingMd,
           children: [
-            ShadButton(
+            FoxyButton(
               enabled: createEnabled,
               onPressed: onCreate,
               child: Text(createLabel),

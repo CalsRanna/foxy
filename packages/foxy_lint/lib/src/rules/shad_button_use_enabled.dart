@@ -6,12 +6,12 @@ import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:analyzer/error/error.dart';
 import 'package:foxy_lint/src/file_scopes.dart';
 
-/// `ShadButton` disabling must use `enabled:` rather than passing a
-/// conditional `null` to `onPressed:`.
+/// `FoxyButton`/`ShadButton` disabling must use `enabled:` rather than passing
+/// a conditional `null` to `onPressed:`.
 class ShadButtonUseEnabled extends AnalysisRule {
   static const LintCode code = LintCode(
     'shad_button_use_enabled',
-    'Disable ShadButton with enabled: instead of conditional null onPressed.',
+    'Disable FoxyButton/ShadButton with enabled: instead of conditional null onPressed.',
     correctionMessage:
         'Pass enabled: <condition> and keep onPressed non-null so disabled '
         'visuals and cursors stay consistent.',
@@ -22,8 +22,8 @@ class ShadButtonUseEnabled extends AnalysisRule {
     : super(
         name: 'shad_button_use_enabled',
         description:
-            'Requires ShadButton disabling to use enabled: instead of '
-            'conditional null onPressed.',
+            'Requires FoxyButton/ShadButton disabling to use enabled: instead '
+            'of conditional null onPressed.',
       );
 
   @override
@@ -48,7 +48,8 @@ class _Visitor extends SimpleAstVisitor<void> {
   @override
   void visitInstanceCreationExpression(InstanceCreationExpression node) {
     if (!isUiSourceFile(currentFilePath(context))) return;
-    if (node.constructorName.type.name.lexeme != 'ShadButton') return;
+    final typeName = node.constructorName.type.name.lexeme;
+    if (typeName != 'FoxyButton' && typeName != 'ShadButton') return;
 
     for (final arg in node.argumentList.arguments) {
       if (arg is! NamedArgument || arg.name.lexeme != 'onPressed') continue;

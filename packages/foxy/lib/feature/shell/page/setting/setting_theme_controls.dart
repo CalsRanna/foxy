@@ -90,7 +90,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
         enabled: widget.enabled,
         mouseCursor: widget.enabled
             ? SystemMouseCursors.click
-            : SystemMouseCursors.basic,
+            : SystemMouseCursors.forbidden,
         onShowFocusHighlight: (focused) {
           if (_focused != focused) setState(() => _focused = focused);
         },
@@ -105,7 +105,7 @@ class _ThemePresetCardState extends State<_ThemePresetCard> {
         child: MouseRegion(
           cursor: widget.enabled
               ? SystemMouseCursors.click
-              : SystemMouseCursors.basic,
+              : SystemMouseCursors.forbidden,
           onEnter: (_) {
             if (widget.enabled && !_hovered) setState(() => _hovered = true);
           },
