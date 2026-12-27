@@ -13,6 +13,11 @@ class GemPropertyEntity with _GemPropertyEntityMixin {
   final int id;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '物品附魔',
+    table: 'foxy.dbc_spell_item_enchantment',
+    column: 'ID',
+  )
   @FoxyFullField('Enchant_ID')
   final int enchantId;
 

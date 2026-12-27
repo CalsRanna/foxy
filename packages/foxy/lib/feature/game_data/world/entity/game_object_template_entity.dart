@@ -20,6 +20,11 @@ class GameObjectTemplateEntity with _GameObjectTemplateEntityMixin {
   @FoxyFullField('type')
   final int type;
 
+  @FoxyFieldMeaning.reference(
+    '外观模型',
+    table: 'foxy.dbc_game_object_display_info',
+    column: 'ID',
+  )
   @FoxyFullField('displayId')
   final int displayId;
 

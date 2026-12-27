@@ -29,6 +29,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   @FoxyFullField('OptionText')
   final String optionText;
 
+  @FoxyFieldMeaning.reference('选项广播文本', table: 'broadcast_text', column: 'ID')
   @FoxyFullField('OptionBroadcastTextID')
   final int optionBroadcastTextId;
 
@@ -58,6 +59,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   @FoxyFullField('BoxText')
   final String boxText;
 
+  @FoxyFieldMeaning.reference('确认广播文本', table: 'broadcast_text', column: 'ID')
   @FoxyFullField('BoxBroadcastTextID')
   final int boxBroadcastTextId;
 
@@ -65,6 +67,7 @@ class GossipMenuOptionEntity with _GossipMenuOptionEntityMixin {
   @FoxyFullField('ActionMenuID')
   final int actionMenuId;
 
+  @FoxyFieldMeaning.reference('兴趣点', table: 'points_of_interest', column: 'ID')
   @FoxyFullField('ActionPoiID')
   final int actionPoiId;
 

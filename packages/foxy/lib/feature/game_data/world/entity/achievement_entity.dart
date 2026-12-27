@@ -21,6 +21,11 @@ class AchievementEntity with _AchievementEntityMixin {
   @FoxyFullField('Instance_ID')
   final int instanceId;
 
+  @FoxyFieldMeaning.reference(
+    '前置成就',
+    table: 'foxy.dbc_achievement',
+    column: 'ID',
+  )
   @FoxyFullField('Supercedes')
   final int supercedes;
 
@@ -128,6 +133,11 @@ class AchievementEntity with _AchievementEntityMixin {
   @FoxyFullField('Description_lang_Flags')
   final int descriptionLangFlags;
 
+  @FoxyFieldMeaning.reference(
+    '成就分类',
+    table: 'foxy.dbc_achievement_category',
+    column: 'ID',
+  )
   @FoxyFullField('Category')
   final int category;
 
@@ -144,6 +154,11 @@ class AchievementEntity with _AchievementEntityMixin {
   @FoxyFullField('Flags')
   final int flags;
 
+  @FoxyFieldMeaning.reference(
+    '成就图标',
+    table: 'foxy.dbc_spell_icon',
+    column: 'ID',
+  )
   @FoxyFullField('IconID')
   final int iconId;
 
@@ -202,6 +217,11 @@ class AchievementEntity with _AchievementEntityMixin {
   @FoxyFullField('Minimum_criteria')
   final int minimumCriteria;
 
+  @FoxyFieldMeaning.reference(
+    '共享条件成就',
+    table: 'foxy.dbc_achievement',
+    column: 'ID',
+  )
   @FoxyFullField('Shares_criteria')
   final int sharesCriteria;
 

@@ -19,6 +19,7 @@ class TalentEntity with _TalentEntityMixin {
   final int id;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('天赋页', table: 'foxy.dbc_talent_tab', column: 'ID')
   @FoxyFullField('TabID')
   final int tabId;
 
@@ -31,39 +32,51 @@ class TalentEntity with _TalentEntityMixin {
   final int columnIndex;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('法术等级 0', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('SpellRank0')
   final int spellRank0;
 
+  @FoxyFieldMeaning.reference('法术等级 1', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('SpellRank1')
   final int spellRank1;
 
+  @FoxyFieldMeaning.reference('法术等级 2', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('SpellRank2')
   final int spellRank2;
 
+  @FoxyFieldMeaning.reference('法术等级 3', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('SpellRank3')
   final int spellRank3;
 
+  @FoxyFieldMeaning.reference('法术等级 4', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('SpellRank4')
   final int spellRank4;
 
+  @FoxyFieldMeaning.reference('法术等级 5', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('SpellRank5')
   final int spellRank5;
 
+  @FoxyFieldMeaning.reference('法术等级 6', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('SpellRank6')
   final int spellRank6;
 
+  @FoxyFieldMeaning.reference('法术等级 7', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('SpellRank7')
   final int spellRank7;
 
+  @FoxyFieldMeaning.reference('法术等级 8', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('SpellRank8')
   final int spellRank8;
 
+  @FoxyFieldMeaning.reference('前置天赋 0', table: 'foxy.dbc_talent', column: 'ID')
   @FoxyFullField('PrereqTalent0')
   final int prereqTalent0;
 
+  @FoxyFieldMeaning.reference('前置天赋 1', table: 'foxy.dbc_talent', column: 'ID')
   @FoxyFullField('PrereqTalent1')
   final int prereqTalent1;
 
+  @FoxyFieldMeaning.reference('前置天赋 2', table: 'foxy.dbc_talent', column: 'ID')
   @FoxyFullField('PrereqTalent2')
   final int prereqTalent2;
 
@@ -83,6 +96,7 @@ class TalentEntity with _TalentEntityMixin {
   @FoxyFullField('Flags')
   final int flags;
 
+  @FoxyFieldMeaning.reference('必需法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('RequiredSpellID')
   final int requiredSpellId;
 

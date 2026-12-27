@@ -13,14 +13,21 @@ class CreatureTemplateAddonEntity with _CreatureTemplateAddonEntityMixin {
   final int entry;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('路径', table: 'waypoint_data', column: 'id')
   @FoxyFullField('path_id')
   final int pathId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '坐骑模型',
+    table: 'foxy.dbc_creature_display_info',
+    column: 'ID',
+  )
   @FoxyFullField('mount')
   final int mount;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('表情', table: 'foxy.dbc_emotes', column: 'ID')
   @FoxyFullField('emote')
   final int emote;
 

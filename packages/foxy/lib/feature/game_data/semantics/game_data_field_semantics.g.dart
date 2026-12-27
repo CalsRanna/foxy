@@ -913,6 +913,13 @@ abstract final class GameDataFieldSemantics {
         label: '默认移动方式',
         values: {0: '静止', 1: '随机', 2: '路径点'},
       ),
+      'PetSpellDataId': ColumnSemantics.reference(
+        label: '宠物法术数据',
+        reference: ColumnReference(
+          table: 'foxy.dbc_creature_spell_data',
+          column: 'ID',
+        ),
+      ),
       'RacialLeader': ColumnSemantics.enumValues(
         label: '种族领袖',
         values: {0: '否', 1: '是'},
@@ -920,6 +927,10 @@ abstract final class GameDataFieldSemantics {
       'RegenHealth': ColumnSemantics.enumValues(
         label: '自动回复生命',
         values: {0: '否', 1: '是'},
+      ),
+      'VehicleId': ColumnSemantics.reference(
+        label: '载具数据',
+        reference: ColumnReference(table: 'foxy.dbc_vehicle', column: 'ID'),
       ),
       'difficulty_entry_1': ColumnSemantics.reference(
         label: '难度生物1',
@@ -1053,6 +1064,13 @@ abstract final class GameDataFieldSemantics {
         reference: ColumnReference(
           table: 'creature_loot_template',
           column: 'Entry',
+        ),
+      ),
+      'movementId': ColumnSemantics.reference(
+        label: '生物移动信息',
+        reference: ColumnReference(
+          table: 'foxy.dbc_creature_movement_info',
+          column: 'ID',
         ),
       ),
       'npcflag': ColumnSemantics.flags(
@@ -1228,6 +1246,21 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'creature_template_addon': {
+      'emote': ColumnSemantics.reference(
+        label: '表情',
+        reference: ColumnReference(table: 'foxy.dbc_emotes', column: 'ID'),
+      ),
+      'mount': ColumnSemantics.reference(
+        label: '坐骑模型',
+        reference: ColumnReference(
+          table: 'foxy.dbc_creature_display_info',
+          column: 'ID',
+        ),
+      ),
+      'path_id': ColumnSemantics.reference(
+        label: '路径',
+        reference: ColumnReference(table: 'waypoint_data', column: 'id'),
+      ),
       'visibilityDistanceType': ColumnSemantics.enumValues(
         label: '可见距离类型',
         values: {0: '正常', 1: '极小', 2: '较小', 3: '较大', 4: '巨大', 5: '无限'},
@@ -1439,6 +1472,13 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'foxy.dbc_achievement': {
+      'Category': ColumnSemantics.reference(
+        label: '成就分类',
+        reference: ColumnReference(
+          table: 'foxy.dbc_achievement_category',
+          column: 'ID',
+        ),
+      ),
       'Faction': ColumnSemantics.enumValues(
         label: '阵营',
         values: {-1: '双方', 0: '部落', 1: '联盟'},
@@ -1457,6 +1497,18 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 256, label: '服务器首次达成'),
           ColumnFlag(value: 512, label: '服务器首次击杀'),
         ],
+      ),
+      'IconID': ColumnSemantics.reference(
+        label: '成就图标',
+        reference: ColumnReference(table: 'foxy.dbc_spell_icon', column: 'ID'),
+      ),
+      'Shares_criteria': ColumnSemantics.reference(
+        label: '共享条件成就',
+        reference: ColumnReference(table: 'foxy.dbc_achievement', column: 'ID'),
+      ),
+      'Supercedes': ColumnSemantics.reference(
+        label: '前置成就',
+        reference: ColumnReference(table: 'foxy.dbc_achievement', column: 'ID'),
       ),
     },
     'foxy.dbc_achievement_category': {
@@ -1486,6 +1538,13 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'foxy.dbc_area_table': {
+      'AmbienceID': ColumnSemantics.reference(
+        label: '环境声音',
+        reference: ColumnReference(
+          table: 'foxy.dbc_sound_ambience',
+          column: 'ID',
+        ),
+      ),
       'FactionGroupMask': ColumnSemantics.enumValues(
         label: '区域阵营',
         values: {0: '无阵营', 2: '联盟', 4: '部落', 6: '双方'},
@@ -1524,6 +1583,55 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 536870912, label: '禁飞区'),
           ColumnFlag(value: 1073741824, label: '客户端标志（AzerothCore 未命名）'),
         ],
+      ),
+      'IntroSound': ColumnSemantics.reference(
+        label: '进入音乐',
+        reference: ColumnReference(
+          table: 'foxy.dbc_zone_intro_music_table',
+          column: 'ID',
+        ),
+      ),
+      'LightID': ColumnSemantics.reference(
+        label: '光照',
+        reference: ColumnReference(table: 'foxy.dbc_light', column: 'ID'),
+      ),
+      'LiquidTypeID0': ColumnSemantics.reference(
+        label: '水覆盖',
+        reference: ColumnReference(table: 'foxy.dbc_liquid_type', column: 'ID'),
+      ),
+      'LiquidTypeID1': ColumnSemantics.reference(
+        label: '海洋覆盖',
+        reference: ColumnReference(table: 'foxy.dbc_liquid_type', column: 'ID'),
+      ),
+      'LiquidTypeID2': ColumnSemantics.reference(
+        label: '岩浆覆盖',
+        reference: ColumnReference(table: 'foxy.dbc_liquid_type', column: 'ID'),
+      ),
+      'LiquidTypeID3': ColumnSemantics.reference(
+        label: '软泥覆盖',
+        reference: ColumnReference(table: 'foxy.dbc_liquid_type', column: 'ID'),
+      ),
+      'ParentAreaID': ColumnSemantics.reference(
+        label: '父级区域',
+        reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
+      ),
+      'SoundProviderPref': ColumnSemantics.reference(
+        label: '声音偏好',
+        reference: ColumnReference(
+          table: 'foxy.dbc_sound_provider_preferences',
+          column: 'ID',
+        ),
+      ),
+      'SoundProviderPrefUnderwater': ColumnSemantics.reference(
+        label: '水下声音偏好',
+        reference: ColumnReference(
+          table: 'foxy.dbc_sound_provider_preferences',
+          column: 'ID',
+        ),
+      ),
+      'ZoneMusic': ColumnSemantics.reference(
+        label: '区域音乐',
+        reference: ColumnReference(table: 'foxy.dbc_zone_music', column: 'ID'),
       ),
     },
     'foxy.dbc_creature_display_info': {
@@ -1947,6 +2055,13 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'foxy.dbc_gem_properties': {
+      'Enchant_ID': ColumnSemantics.reference(
+        label: '物品附魔',
+        reference: ColumnReference(
+          table: 'foxy.dbc_spell_item_enchantment',
+          column: 'ID',
+        ),
+      ),
       'Type': ColumnSemantics.enumValues(
         label: '宝石颜色',
         values: {
@@ -1965,6 +2080,14 @@ abstract final class GameDataFieldSemantics {
       'GlyphSlotFlags': ColumnSemantics.enumValues(
         label: '雕文类型',
         values: {0: '大型雕文', 1: '小型雕文'},
+      ),
+      'SpellID': ColumnSemantics.reference(
+        label: '法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'SpellIconID': ColumnSemantics.reference(
+        label: '法术图标',
+        reference: ColumnReference(table: 'foxy.dbc_spell_icon', column: 'ID'),
       ),
     },
     'foxy.dbc_item': {
@@ -2010,6 +2133,33 @@ abstract final class GameDataFieldSemantics {
       'ArenaBracket': ColumnSemantics.enumValues(
         label: '竞技场赛制',
         values: {0: '0 - 2v2 起', 1: '1 - 3v3 起', 2: '2 - 5v5'},
+      ),
+      'ItemID0': ColumnSemantics.reference(
+        label: '物品 ID 0',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'ItemID1': ColumnSemantics.reference(
+        label: '物品 ID 1',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'ItemID2': ColumnSemantics.reference(
+        label: '物品 ID 2',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'ItemID3': ColumnSemantics.reference(
+        label: '物品 ID 3',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'ItemID4': ColumnSemantics.reference(
+        label: '物品 ID 4',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
+      'ItemPurchaseGroup': ColumnSemantics.reference(
+        label: '物品购买组',
+        reference: ColumnReference(
+          table: 'foxy.dbc_item_purchase_group',
+          column: 'ID',
+        ),
       ),
     },
     'foxy.dbc_item_purchase_group': {
@@ -4042,6 +4192,13 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'foxy.dbc_spell_item_enchantment': {
+      'Condition_ID': ColumnSemantics.reference(
+        label: '附魔条件',
+        reference: ColumnReference(
+          table: 'foxy.dbc_spell_item_enchantment_condition',
+          column: 'ID',
+        ),
+      ),
       'Flags': ColumnSemantics.flags(
         label: '附魔标志',
         flags: [
@@ -4051,11 +4208,82 @@ abstract final class GameDataFieldSemantics {
           ColumnFlag(value: 8, label: '客户端标志 0x08'),
         ],
       ),
+      'ItemVisual': ColumnSemantics.reference(
+        label: '物品视觉',
+        reference: ColumnReference(
+          table: 'foxy.dbc_item_visuals',
+          column: 'ID',
+        ),
+      ),
+      'RequiredSkillID': ColumnSemantics.reference(
+        label: '所需技能',
+        reference: ColumnReference(table: 'foxy.dbc_skill_line', column: 'ID'),
+      ),
+      'Src_itemID': ColumnSemantics.reference(
+        label: '来源宝石物品',
+        reference: ColumnReference(table: 'item_template', column: 'entry'),
+      ),
     },
     'foxy.dbc_talent': {
       'Flags': ColumnSemantics.enumValues(
         label: '加入法术书',
         values: {0: '不直接加入法术书', 1: '直接加入法术书'},
+      ),
+      'PrereqTalent0': ColumnSemantics.reference(
+        label: '前置天赋 0',
+        reference: ColumnReference(table: 'foxy.dbc_talent', column: 'ID'),
+      ),
+      'PrereqTalent1': ColumnSemantics.reference(
+        label: '前置天赋 1',
+        reference: ColumnReference(table: 'foxy.dbc_talent', column: 'ID'),
+      ),
+      'PrereqTalent2': ColumnSemantics.reference(
+        label: '前置天赋 2',
+        reference: ColumnReference(table: 'foxy.dbc_talent', column: 'ID'),
+      ),
+      'RequiredSpellID': ColumnSemantics.reference(
+        label: '必需法术',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'SpellRank0': ColumnSemantics.reference(
+        label: '法术等级 0',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'SpellRank1': ColumnSemantics.reference(
+        label: '法术等级 1',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'SpellRank2': ColumnSemantics.reference(
+        label: '法术等级 2',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'SpellRank3': ColumnSemantics.reference(
+        label: '法术等级 3',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'SpellRank4': ColumnSemantics.reference(
+        label: '法术等级 4',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'SpellRank5': ColumnSemantics.reference(
+        label: '法术等级 5',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'SpellRank6': ColumnSemantics.reference(
+        label: '法术等级 6',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'SpellRank7': ColumnSemantics.reference(
+        label: '法术等级 7',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'SpellRank8': ColumnSemantics.reference(
+        label: '法术等级 8',
+        reference: ColumnReference(table: 'foxy.dbc_spell', column: 'ID'),
+      ),
+      'TabID': ColumnSemantics.reference(
+        label: '天赋页',
+        reference: ColumnReference(table: 'foxy.dbc_talent_tab', column: 'ID'),
       ),
     },
     'game_event': {
@@ -4434,6 +4662,13 @@ abstract final class GameDataFieldSemantics {
         dependsOn: ['type'],
         branches: GameObjectFieldSemantics.data9,
       ),
+      'displayId': ColumnSemantics.reference(
+        label: '外观模型',
+        reference: ColumnReference(
+          table: 'foxy.dbc_game_object_display_info',
+          column: 'ID',
+        ),
+      ),
       'type': ColumnSemantics.enumValues(
         label: '类型',
         values: {
@@ -4477,6 +4712,13 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'gameobject_template_addon': {
+      'faction': ColumnSemantics.reference(
+        label: '阵营模板',
+        reference: ColumnReference(
+          table: 'foxy.dbc_faction_template',
+          column: 'ID',
+        ),
+      ),
       'flags': ColumnSemantics.flags(
         label: '游戏对象标志位',
         flags: [
@@ -4499,9 +4741,21 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'gossip_menu_option': {
+      'ActionPoiID': ColumnSemantics.reference(
+        label: '兴趣点',
+        reference: ColumnReference(table: 'points_of_interest', column: 'ID'),
+      ),
+      'BoxBroadcastTextID': ColumnSemantics.reference(
+        label: '确认广播文本',
+        reference: ColumnReference(table: 'broadcast_text', column: 'ID'),
+      ),
       'BoxCoded': ColumnSemantics.enumValues(
         label: '需要输入文本',
         values: {0: '否', 1: '是'},
+      ),
+      'OptionBroadcastTextID': ColumnSemantics.reference(
+        label: '选项广播文本',
+        reference: ColumnReference(table: 'broadcast_text', column: 'ID'),
       ),
       'OptionIcon': ColumnSemantics.enumValues(
         label: '图标',
@@ -5629,6 +5883,10 @@ abstract final class GameDataFieldSemantics {
           10: '血精灵',
           11: '德莱尼',
         },
+      ),
+      'zone': ColumnSemantics.reference(
+        label: '出生区域',
+        reference: ColumnReference(table: 'foxy.dbc_area_table', column: 'ID'),
       ),
     },
     'playercreateinfo_action': {

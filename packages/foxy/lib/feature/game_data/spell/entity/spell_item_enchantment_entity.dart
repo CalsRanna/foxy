@@ -103,6 +103,11 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   @FoxyFullField('Name_lang_Flags')
   final int nameLangFlags;
 
+  @FoxyFieldMeaning.reference(
+    '物品视觉',
+    table: 'foxy.dbc_item_visuals',
+    column: 'ID',
+  )
   @FoxyFullField('ItemVisual')
   final int itemVisual;
 
@@ -113,12 +118,23 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   @FoxyFullField('Flags')
   final int flags;
 
+  @FoxyFieldMeaning.reference('来源宝石物品', table: 'item_template', column: 'entry')
   @FoxyFullField('Src_itemID')
   final int srcItemId;
 
+  @FoxyFieldMeaning.reference(
+    '附魔条件',
+    table: 'foxy.dbc_spell_item_enchantment_condition',
+    column: 'ID',
+  )
   @FoxyFullField('Condition_ID')
   final int conditionId;
 
+  @FoxyFieldMeaning.reference(
+    '所需技能',
+    table: 'foxy.dbc_skill_line',
+    column: 'ID',
+  )
   @FoxyFullField('RequiredSkillID')
   final int requiredSkillId;
 

@@ -37,22 +37,47 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
   final int arenaBracket;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '物品 ID 0',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID0')
   final int itemID0;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '物品 ID 1',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID1')
   final int itemID1;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '物品 ID 2',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID2')
   final int itemID2;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '物品 ID 3',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID3')
   final int itemID3;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '物品 ID 4',
+    table: 'item_template',
+    column: 'entry',
+  )
   @FoxyFullField('ItemID4')
   final int itemID4;
 
@@ -79,6 +104,11 @@ class ItemExtendedCostEntity with _ItemExtendedCostEntityMixin {
   @FoxyFullField('RequiredArenaRating')
   final int requiredArenaRating;
 
+  @FoxyFieldMeaning.reference(
+    '物品购买组',
+    table: 'foxy.dbc_item_purchase_group',
+    column: 'ID',
+  )
   @FoxyFullField('ItemPurchaseGroup')
   final int itemPurchaseGroup;
 

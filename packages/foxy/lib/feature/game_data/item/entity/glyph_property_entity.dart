@@ -16,6 +16,7 @@ class GlyphPropertyEntity with _GlyphPropertyEntityMixin {
   final int id;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference('法术', table: 'foxy.dbc_spell', column: 'ID')
   @FoxyFullField('SpellID')
   final int spellId;
 
@@ -28,6 +29,11 @@ class GlyphPropertyEntity with _GlyphPropertyEntityMixin {
   final int glyphSlotFlags;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '法术图标',
+    table: 'foxy.dbc_spell_icon',
+    column: 'ID',
+  )
   @FoxyFullField('SpellIconID')
   final int spellIconId;
 

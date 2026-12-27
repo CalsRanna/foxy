@@ -145,6 +145,11 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFullField('mingold')
   final int minGold;
 
+  @FoxyFieldMeaning.reference(
+    '生物移动信息',
+    table: 'foxy.dbc_creature_movement_info',
+    column: 'ID',
+  )
   @FoxyFullField('movementId')
   final int movementId;
 
@@ -163,6 +168,11 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFullField('npcflag')
   final int npcFlag;
 
+  @FoxyFieldMeaning.reference(
+    '宠物法术数据',
+    table: 'foxy.dbc_creature_spell_data',
+    column: 'ID',
+  )
   @FoxyFullField('PetSpellDataId')
   final int petSpellDataId;
 
@@ -242,6 +252,7 @@ class CreatureTemplateEntity with _CreatureTemplateEntityMixin {
   @FoxyFullField('unit_flags2')
   final int unitFlags2;
 
+  @FoxyFieldMeaning.reference('载具数据', table: 'foxy.dbc_vehicle', column: 'ID')
   @FoxyFullField('VehicleId')
   final int vehicleId;
 

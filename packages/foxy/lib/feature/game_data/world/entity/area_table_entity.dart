@@ -16,6 +16,11 @@ class AreaTableEntity with _AreaTableEntityMixin {
   @FoxyFullField('ContinentID')
   final int continentId;
 
+  @FoxyFieldMeaning.reference(
+    '父级区域',
+    table: 'foxy.dbc_area_table',
+    column: 'ID',
+  )
   @FoxyFullField('ParentAreaID')
   final int parentAreaId;
 
@@ -26,19 +31,44 @@ class AreaTableEntity with _AreaTableEntityMixin {
   @FoxyFullField('Flags')
   final int flags;
 
+  @FoxyFieldMeaning.reference(
+    '声音偏好',
+    table: 'foxy.dbc_sound_provider_preferences',
+    column: 'ID',
+  )
   @FoxyFullField('SoundProviderPref')
   final int soundProviderPref;
 
+  @FoxyFieldMeaning.reference(
+    '水下声音偏好',
+    table: 'foxy.dbc_sound_provider_preferences',
+    column: 'ID',
+  )
   @FoxyFullField('SoundProviderPrefUnderwater')
   final int soundProviderPrefUnderwater;
 
+  @FoxyFieldMeaning.reference(
+    '环境声音',
+    table: 'foxy.dbc_sound_ambience',
+    column: 'ID',
+  )
   @FoxyFullField('AmbienceID')
   final int ambienceId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '区域音乐',
+    table: 'foxy.dbc_zone_music',
+    column: 'ID',
+  )
   @FoxyFullField('ZoneMusic')
   final int zoneMusic;
 
+  @FoxyFieldMeaning.reference(
+    '进入音乐',
+    table: 'foxy.dbc_zone_intro_music_table',
+    column: 'ID',
+  )
   @FoxyFullField('IntroSound')
   final int introSound;
 
@@ -105,15 +135,35 @@ class AreaTableEntity with _AreaTableEntityMixin {
   @FoxyFullField('FactionGroupMask')
   final int factionGroupMask;
 
+  @FoxyFieldMeaning.reference(
+    '水覆盖',
+    table: 'foxy.dbc_liquid_type',
+    column: 'ID',
+  )
   @FoxyFullField('LiquidTypeID0')
   final int liquidTypeId0;
 
+  @FoxyFieldMeaning.reference(
+    '海洋覆盖',
+    table: 'foxy.dbc_liquid_type',
+    column: 'ID',
+  )
   @FoxyFullField('LiquidTypeID1')
   final int liquidTypeId1;
 
+  @FoxyFieldMeaning.reference(
+    '岩浆覆盖',
+    table: 'foxy.dbc_liquid_type',
+    column: 'ID',
+  )
   @FoxyFullField('LiquidTypeID2')
   final int liquidTypeId2;
 
+  @FoxyFieldMeaning.reference(
+    '软泥覆盖',
+    table: 'foxy.dbc_liquid_type',
+    column: 'ID',
+  )
   @FoxyFullField('LiquidTypeID3')
   final int liquidTypeId3;
 
@@ -124,6 +174,7 @@ class AreaTableEntity with _AreaTableEntityMixin {
   @FoxyFullField('Ambient_multiplier')
   final double ambientMultiplier;
 
+  @FoxyFieldMeaning.reference('光照', table: 'foxy.dbc_light', column: 'ID')
   @FoxyFullField('LightID')
   final int lightId;
 

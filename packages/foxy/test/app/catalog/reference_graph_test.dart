@@ -228,6 +228,93 @@ void main() {
       graph = ReferenceGraph.fromSemantics(GameDataFieldSemantics.values);
     });
 
+    test('indexes fixed world and DBC references in both directions', () {
+      void check(String source, Map<String, String> targets) {
+        final edges = graph.outgoingEdges(source);
+        for (final MapEntry(key: column, value: target) in targets.entries) {
+          final matches = edges.where((edge) => edge.sourceColumn == column);
+          expect(matches, hasLength(1), reason: '$source.$column');
+          final edge = matches.single;
+          expect(
+            '${edge.targetTable}.${edge.targetColumn}',
+            target,
+            reason: '$source.$column',
+          );
+          expect(edge.isConditional, isFalse);
+          expect(edge.matchMode, ReferenceMatchMode.exact);
+          expect(
+            graph.incomingEdges(
+              edge.targetTable,
+              targetColumn: edge.targetColumn,
+            ),
+            contains(edge),
+          );
+        }
+      }
+
+      check('creature_template_addon', {
+        'path_id': 'waypoint_data.id',
+        'mount': 'foxy.dbc_creature_display_info.ID',
+        'emote': 'foxy.dbc_emotes.ID',
+      });
+      check('creature_template', {
+        'PetSpellDataId': 'foxy.dbc_creature_spell_data.ID',
+        'VehicleId': 'foxy.dbc_vehicle.ID',
+        'movementId': 'foxy.dbc_creature_movement_info.ID',
+      });
+      check('gossip_menu_option', {
+        'ActionPoiID': 'points_of_interest.ID',
+        'OptionBroadcastTextID': 'broadcast_text.ID',
+        'BoxBroadcastTextID': 'broadcast_text.ID',
+      });
+      check('foxy.dbc_gem_properties', {
+        'Enchant_ID': 'foxy.dbc_spell_item_enchantment.ID',
+      });
+      check('foxy.dbc_glyph_properties', {
+        'SpellID': 'foxy.dbc_spell.ID',
+        'SpellIconID': 'foxy.dbc_spell_icon.ID',
+      });
+      check('foxy.dbc_item_extended_cost', {
+        'ItemPurchaseGroup': 'foxy.dbc_item_purchase_group.ID',
+        for (var i = 0; i < 5; i++) 'ItemID$i': 'item_template.entry',
+      });
+      check('foxy.dbc_spell_item_enchantment', {
+        'ItemVisual': 'foxy.dbc_item_visuals.ID',
+        'Src_itemID': 'item_template.entry',
+        'Condition_ID': 'foxy.dbc_spell_item_enchantment_condition.ID',
+        'RequiredSkillID': 'foxy.dbc_skill_line.ID',
+      });
+      check('foxy.dbc_talent', {
+        'TabID': 'foxy.dbc_talent_tab.ID',
+        'RequiredSpellID': 'foxy.dbc_spell.ID',
+        for (var i = 0; i < 9; i++) 'SpellRank$i': 'foxy.dbc_spell.ID',
+        for (var i = 0; i < 3; i++) 'PrereqTalent$i': 'foxy.dbc_talent.ID',
+      });
+      check('foxy.dbc_achievement', {
+        'Supercedes': 'foxy.dbc_achievement.ID',
+        'Category': 'foxy.dbc_achievement_category.ID',
+        'IconID': 'foxy.dbc_spell_icon.ID',
+        'Shares_criteria': 'foxy.dbc_achievement.ID',
+      });
+      check('foxy.dbc_area_table', {
+        'ParentAreaID': 'foxy.dbc_area_table.ID',
+        'AmbienceID': 'foxy.dbc_sound_ambience.ID',
+        'ZoneMusic': 'foxy.dbc_zone_music.ID',
+        'IntroSound': 'foxy.dbc_zone_intro_music_table.ID',
+        'SoundProviderPref': 'foxy.dbc_sound_provider_preferences.ID',
+        'SoundProviderPrefUnderwater': 'foxy.dbc_sound_provider_preferences.ID',
+        'LightID': 'foxy.dbc_light.ID',
+        for (var i = 0; i < 4; i++) 'LiquidTypeID$i': 'foxy.dbc_liquid_type.ID',
+      });
+      check('gameobject_template_addon', {
+        'faction': 'foxy.dbc_faction_template.ID',
+      });
+      check('gameobject_template', {
+        'displayId': 'foxy.dbc_game_object_display_info.ID',
+      });
+      check('playercreateinfo', {'zone': 'foxy.dbc_area_table.ID'});
+    });
+
     test('indexes static, conditional, and supplemental item references', () {
       final groups = graph.incomingBySourceTable(
         'item_template',

@@ -11,6 +11,11 @@ class GameObjectTemplateAddonEntity with _GameObjectTemplateAddonEntityMixin {
   final int entry;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '阵营模板',
+    table: 'foxy.dbc_faction_template',
+    column: 'ID',
+  )
   @FoxyFullField('faction')
   final int faction;
 
