@@ -34,6 +34,11 @@ final class IntegrityScanRules {
     'spell_loot_template',
   ];
 
+  static const _requirementKeys = [
+    'dungeon_access_id',
+    'requirement_type',
+    'requirement_id',
+  ];
   static const _formationKeys = ['leaderGUID', 'memberGUID'];
   static const _poolMembers = ['pool_creature', 'pool_gameobject'];
   static const _eventMembers = [
@@ -101,6 +106,13 @@ final class IntegrityScanRules {
           const {'creature', 'gameobject'}.contains(edge.targetTable))
         edge,
   ];
+  late final _entranceEdges = _orderedEdges(const {
+    'areatrigger_teleport': ['ID'],
+    'areatrigger_involvedrelation': ['id', 'quest'],
+    'areatrigger_tavern': ['id'],
+    'dungeon_access_template': ['map_id'],
+    'dungeon_access_requirements': ['dungeon_access_id', 'requirement_id'],
+  }).where((edge) => !edge.isTargetDbcTable);
   late final _worldDbcEdges = [
     for (final edge in _graph.allEdges)
       if (!edge.isSourceDbcTable && edge.isTargetDbcTable) edge,
@@ -127,6 +139,7 @@ final class IntegrityScanRules {
       ..._movementOverrides,
       ..._formations,
       ..._smartSpawns,
+      ..._entranceEdges,
       ..._worldDbcEdges,
       // Event membership checks use the event only as a repair destination.
       for (final table in _eventMembers) ..._edges(table, 'eventEntry'),
@@ -142,6 +155,7 @@ final class IntegrityScanRules {
       IntegrityRuleId.vendorItemMissing => _ruleVendorItemMissing(),
       IntegrityRuleId.questRelationMissing => _ruleQuestRelationMissing(),
       IntegrityRuleId.creatureConfigBroken => _ruleCreatureConfigBroken(),
+      IntegrityRuleId.entranceReferenceBroken => _ruleEntranceReferenceBroken(),
       IntegrityRuleId.spawnReferenceBroken => _ruleSpawnReferenceBroken(),
       IntegrityRuleId.lootGroupChanceExceeded => _ruleLootGroupChanceExceeded(),
       IntegrityRuleId.poolEventBroken => _rulePoolEventBroken(),
@@ -154,6 +168,17 @@ final class IntegrityScanRules {
 
   Iterable<ReferenceEdge> _edges(String table, String column) =>
       _graph.outgoingEdges(table).where((edge) => edge.sourceColumn == column);
+
+  String? _entranceParentSql(ReferenceEdge edge) => switch (edge.sourceTable) {
+    'areatrigger_teleport' => _reachableParentSql(edge.sourceTable, 'ID'),
+    'areatrigger_involvedrelation' ||
+    'areatrigger_tavern' => _reachableParentSql(edge.sourceTable, 'id'),
+    'dungeon_access_requirements' => _reachableParentSql(
+      edge.sourceTable,
+      'dungeon_access_id',
+    ),
+    _ => null,
+  };
 
   List<ReferenceEdge> _orderedEdges(Map<String, List<String>> columns) => [
     for (final entry in columns.entries)
@@ -170,6 +195,22 @@ final class IntegrityScanRules {
         edge,
         reasonBuilder: (value, _) =>
             '$label ${edge.sourceColumn} = $value 在 ${edge.targetTable} 中不存在',
+      );
+    }
+    return false;
+  }
+
+  Future<bool> _ruleEntranceReferenceBroken() async {
+    for (final edge in _entranceEdges) {
+      await _references.check(
+        edge,
+        requiredKey: true,
+        displayColumns: edge.sourceTable == 'dungeon_access_requirements'
+            ? _requirementKeys
+            : const [],
+        canLocateSql: _entranceParentSql(edge),
+        reasonBuilder: (value, _) =>
+            '${edge.fieldLabel} $value 在 ${edge.targetTable} 中不存在',
       );
     }
     return false;
@@ -468,6 +509,10 @@ final class IntegrityScanRules {
       await _references.check(
         edge,
         overrideTable: _worldDbcOverrideTable(target),
+        canLocateSql: _entranceParentSql(edge),
+        displayColumns: edge.sourceTable == 'dungeon_access_requirements'
+            ? _requirementKeys
+            : const [],
         reasonBuilder: (value, _) =>
             '${edge.fieldLabel} $value 在 $targetFile 中不存在',
       );

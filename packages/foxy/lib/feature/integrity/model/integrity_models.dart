@@ -148,6 +148,7 @@ enum IntegrityRuleId {
   questRelationMissing('任务关联缺失', IntegritySeverity.error),
   creatureConfigBroken('生物配置断链', IntegritySeverity.warning),
   spawnReferenceBroken('刷新实例断链', IntegritySeverity.error),
+  entranceReferenceBroken('副本与触发器断链', IntegritySeverity.error),
   lootGroupChanceExceeded('掉落分组概率越界', IntegritySeverity.warning),
   poolEventBroken('刷新池与事件断链', IntegritySeverity.error),
   referenceLootBroken('引用掉落断链', IntegritySeverity.error),
