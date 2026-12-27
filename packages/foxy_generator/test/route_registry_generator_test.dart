@@ -164,6 +164,7 @@ class SpellSection extends StatelessWidget {
               "'creature_template_spell': GeneratedSingleParentFallbackSpec(",
             ),
             contains("parentColumn: 'CreatureID',"),
+            contains('signedParent: true,'),
             contains(
               "'playercreateinfo_item': GeneratedCompositeParentFallbackSpec(",
             ),
@@ -208,6 +209,7 @@ class CreatureTemplateAddonEntity {
       '''
 @FoxyFullEntity()
 class CreatureTemplateSpellEntity {
+  @FoxyFieldMeaning.reference('Owner', table: 'creature_template', column: 'entry', negativeMeaning: 'Negative owner ID')
   @FoxyFullField('CreatureID', key: true)
   final int creatureID;
 

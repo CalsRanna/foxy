@@ -1,3 +1,4 @@
+import 'package:foxy/feature/game_data/world/semantics/achievement_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game/definition.dart';
 
@@ -16,10 +17,19 @@ class AchievementCriteriaEntity with _AchievementCriteriaEntityMixin {
   final int achievementId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '条件类型',
+    values: AchievementConstants.achievementCriteriaTypeOptions,
+  )
   @FoxyFullField('Type')
   final int type;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.conditional(
+    '条件资源',
+    dependsOn: ['type'],
+    branches: AchievementFieldSemantics.asset,
+  )
   @FoxyFullField('Asset_ID')
   final int assetId;
 

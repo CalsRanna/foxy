@@ -18,6 +18,7 @@ final class CatalogEntity {
   final String libRelativePath;
   final List<CatalogKeyField> keyFields;
   final Map<String, String> columnsByField;
+  final Set<String> signedColumns;
 
   const CatalogEntity({
     required this.className,
@@ -25,6 +26,7 @@ final class CatalogEntity {
     required this.libRelativePath,
     required this.keyFields,
     required this.columnsByField,
+    required this.signedColumns,
   });
 }
 

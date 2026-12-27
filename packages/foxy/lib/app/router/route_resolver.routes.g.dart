@@ -172,10 +172,12 @@ final class GeneratedSingleKeyRouteSpec {
 final class GeneratedSingleParentFallbackSpec {
   final String parentTable;
   final String parentColumn;
+  final bool signedParent;
 
   const GeneratedSingleParentFallbackSpec({
     required this.parentTable,
     required this.parentColumn,
+    this.signedParent = false,
   });
 }
 
@@ -1056,6 +1058,7 @@ abstract final class RouteRegistry {
         'game_event_creature': GeneratedSingleParentFallbackSpec(
           parentTable: 'game_event',
           parentColumn: 'eventEntry',
+          signedParent: true,
         ),
         'game_event_creature_quest': GeneratedSingleParentFallbackSpec(
           parentTable: 'game_event',
@@ -1064,6 +1067,7 @@ abstract final class RouteRegistry {
         'game_event_gameobject': GeneratedSingleParentFallbackSpec(
           parentTable: 'game_event',
           parentColumn: 'eventEntry',
+          signedParent: true,
         ),
         'game_event_gameobject_quest': GeneratedSingleParentFallbackSpec(
           parentTable: 'game_event',
@@ -1172,6 +1176,7 @@ abstract final class RouteRegistry {
         'spell_linked_spell': GeneratedSingleParentFallbackSpec(
           parentTable: 'foxy.dbc_spell',
           parentColumn: 'spell_trigger',
+          signedParent: true,
         ),
         'spell_loot_template': GeneratedSingleParentFallbackSpec(
           parentTable: 'foxy.dbc_spell',
@@ -1180,6 +1185,7 @@ abstract final class RouteRegistry {
         'spell_proc': GeneratedSingleParentFallbackSpec(
           parentTable: 'foxy.dbc_spell',
           parentColumn: 'SpellId',
+          signedParent: true,
         ),
         'spell_ranks': GeneratedSingleParentFallbackSpec(
           parentTable: 'foxy.dbc_spell',

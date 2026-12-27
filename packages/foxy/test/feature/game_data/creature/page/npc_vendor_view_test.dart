@@ -197,29 +197,11 @@ class _FakeNpcVendorRepository extends NpcVendorRepository {
   final updates = <(NpcVendorKey, int)>[];
 
   @override
-  Future<void> updateNpcVendor(
-    NpcVendorKey originalKey,
-    NpcVendorEntity npcVendor,
-  ) async {
-    updates.add((originalKey, npcVendor.item));
-  }
-
-  @override
   Future<int> countNpcVendors(int entry) async => 3;
 
   @override
   Future<int> countVendorLists({int entry = 0, String name = ''}) async =>
       entry == 0 ? 2 : 1;
-
-  @override
-  Future<List<VendorListSummary>> getVendorLists({
-    int entry = 0,
-    int page = 1,
-    String name = '',
-  }) async => [
-    for (final id in [77, 78])
-      if (entry == 0 || entry == id) (entry: id, rows: 2),
-  ];
 
   @override
   Future<void> destroyNpcVendor(NpcVendorKey key) async {
@@ -256,5 +238,23 @@ class _FakeNpcVendorRepository extends NpcVendorRepository {
       item: key.item,
       extendedCost: key.extendedCost,
     );
+  }
+
+  @override
+  Future<List<VendorListSummary>> getVendorLists({
+    int entry = 0,
+    int page = 1,
+    String name = '',
+  }) async => [
+    for (final id in [77, 78])
+      if (entry == 0 || entry == id) (entry: id, rows: 2),
+  ];
+
+  @override
+  Future<void> updateNpcVendor(
+    NpcVendorKey originalKey,
+    NpcVendorEntity npcVendor,
+  ) async {
+    updates.add((originalKey, npcVendor.item));
   }
 }

@@ -1,3 +1,4 @@
+import 'package:foxy/feature/game_data/spell/semantics/spell_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game/definition.dart';
 
@@ -348,12 +349,15 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('EquippedItemInvTypes')
   final int equippedItemInvTypes;
 
+  @FoxyFieldMeaning.enumValues('法术效果 0', values: SpellEnums.spellEffectOptions)
   @FoxyFullField('Effect0')
   final int effect0;
 
+  @FoxyFieldMeaning.enumValues('法术效果 1', values: SpellEnums.spellEffectOptions)
   @FoxyFullField('Effect1')
   final int effect1;
 
+  @FoxyFieldMeaning.enumValues('法术效果 2', values: SpellEnums.spellEffectOptions)
   @FoxyFullField('Effect2')
   final int effect2;
 
@@ -384,30 +388,66 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('EffectBasePoints2')
   final int effectBasePoints2;
 
+  @FoxyFieldMeaning.enumValues(
+    '效果机制 0',
+    values: SpellEnums.spellMechanicOptions,
+  )
   @FoxyFullField('EffectMechanic0')
   final int effectMechanic0;
 
+  @FoxyFieldMeaning.enumValues(
+    '效果机制 1',
+    values: SpellEnums.spellMechanicOptions,
+  )
   @FoxyFullField('EffectMechanic1')
   final int effectMechanic1;
 
+  @FoxyFieldMeaning.enumValues(
+    '效果机制 2',
+    values: SpellEnums.spellMechanicOptions,
+  )
   @FoxyFullField('EffectMechanic2')
   final int effectMechanic2;
 
+  @FoxyFieldMeaning.enumValues(
+    '隐式目标 A 0',
+    values: SpellEnums.spellImplicitTargetOptions,
+  )
   @FoxyFullField('ImplicitTargetA0')
   final int implicitTargetA0;
 
+  @FoxyFieldMeaning.enumValues(
+    '隐式目标 A 1',
+    values: SpellEnums.spellImplicitTargetOptions,
+  )
   @FoxyFullField('ImplicitTargetA1')
   final int implicitTargetA1;
 
+  @FoxyFieldMeaning.enumValues(
+    '隐式目标 A 2',
+    values: SpellEnums.spellImplicitTargetOptions,
+  )
   @FoxyFullField('ImplicitTargetA2')
   final int implicitTargetA2;
 
+  @FoxyFieldMeaning.enumValues(
+    '隐式目标 B 0',
+    values: SpellEnums.spellImplicitTargetOptions,
+  )
   @FoxyFullField('ImplicitTargetB0')
   final int implicitTargetB0;
 
+  @FoxyFieldMeaning.enumValues(
+    '隐式目标 B 1',
+    values: SpellEnums.spellImplicitTargetOptions,
+  )
   @FoxyFullField('ImplicitTargetB1')
   final int implicitTargetB1;
 
+  @FoxyFieldMeaning.enumValues(
+    '隐式目标 B 2',
+    values: SpellEnums.spellImplicitTargetOptions,
+  )
   @FoxyFullField('ImplicitTargetB2')
   final int implicitTargetB2;
 
@@ -420,12 +460,15 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('EffectRadiusIndex2')
   final int effectRadiusIndex2;
 
+  @FoxyFieldMeaning.enumValues('光环 0', values: SpellEnums.spellAuraTypeOptions)
   @FoxyFullField('EffectAura0')
   final int effectAura0;
 
+  @FoxyFieldMeaning.enumValues('光环 1', values: SpellEnums.spellAuraTypeOptions)
   @FoxyFullField('EffectAura1')
   final int effectAura1;
 
+  @FoxyFieldMeaning.enumValues('光环 2', values: SpellEnums.spellAuraTypeOptions)
   @FoxyFullField('EffectAura2')
   final int effectAura2;
 
@@ -480,21 +523,51 @@ class SpellEntity with _SpellEntityMixin {
   @FoxyFullField('EffectItemType2')
   final int effectItemType2;
 
+  @FoxyFieldMeaning.conditional(
+    '杂项值 0',
+    dependsOn: ['effect0', 'effectAura0'],
+    branches: SpellFieldSemantics.miscValue,
+  )
   @FoxyFullField('EffectMiscValue0')
   final int effectMiscValue0;
 
+  @FoxyFieldMeaning.conditional(
+    '杂项值 1',
+    dependsOn: ['effect1', 'effectAura1'],
+    branches: SpellFieldSemantics.miscValue,
+  )
   @FoxyFullField('EffectMiscValue1')
   final int effectMiscValue1;
 
+  @FoxyFieldMeaning.conditional(
+    '杂项值 2',
+    dependsOn: ['effect2', 'effectAura2'],
+    branches: SpellFieldSemantics.miscValue,
+  )
   @FoxyFullField('EffectMiscValue2')
   final int effectMiscValue2;
 
+  @FoxyFieldMeaning.conditional(
+    '杂项值 B 0',
+    dependsOn: ['effect0', 'effectAura0'],
+    branches: SpellFieldSemantics.miscValueB,
+  )
   @FoxyFullField('EffectMiscValueB0')
   final int effectMiscValueB0;
 
+  @FoxyFieldMeaning.conditional(
+    '杂项值 B 1',
+    dependsOn: ['effect1', 'effectAura1'],
+    branches: SpellFieldSemantics.miscValueB,
+  )
   @FoxyFullField('EffectMiscValueB1')
   final int effectMiscValueB1;
 
+  @FoxyFieldMeaning.conditional(
+    '杂项值 B 2',
+    dependsOn: ['effect2', 'effectAura2'],
+    branches: SpellFieldSemantics.miscValueB,
+  )
   @FoxyFullField('EffectMiscValueB2')
   final int effectMiscValueB2;
 

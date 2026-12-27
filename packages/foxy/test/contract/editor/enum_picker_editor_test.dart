@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foxy/feature/game_data/creature/picker/creature_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/item/entity/item_template_entity.dart';
 import 'package:foxy/feature/game_data/item/page/item_template/item_template_view.dart';
+import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/item/repository/item_template_repository.dart';
 import 'package:foxy/feature/game_data/item/view_model/item_template_detail_view_model.dart';
 import 'package:foxy/feature/game_data/rule/entity/smart_script_entity.dart';
@@ -16,6 +18,7 @@ import 'package:foxy/feature/game_data/spell/page/spell/spell_view.dart';
 import 'package:foxy/feature/game_data/spell/repository/spell_repository.dart';
 import 'package:foxy/feature/game_data/spell/view_model/spell_detail_view_model.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
+import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_enum_picker.dart';
 import 'package:foxy/shared/ui/picker/foxy_flag_picker.dart';
 import 'package:foxy_game/definition.dart';
@@ -140,6 +143,39 @@ void main() {
       await _pick(tester, '效果 0 · 类型', 0);
       expect(_picker('效果 0 · 资源类型'), findsNothing);
       expect(vm.effectMiscValue0Controller.collect(), 1);
+      await tester.pumpWidget(const SizedBox());
+      vm.dispose();
+    },
+  );
+
+  testWidgets(
+    'switching spell targets preserves the original numeric parameter',
+    (tester) async {
+      GetIt.instance.registerSingleton<SpellRepository>(_SpellRepository());
+      final vm = SpellDetailViewModel();
+      await vm.initSignals();
+      vm.effectMiscValue0Controller.init(42);
+      await _pumpEditor(tester, SpellView(viewModel: vm));
+      final picker = find.byWidgetPredicate(
+        (w) => w is FoxyEntityPicker && w.placeholder == 'EffectMiscValue0',
+      );
+      for (final effect in [28, 74, 77]) {
+        vm.effect0Controller.init(effect);
+        await tester.pumpAndSettle();
+        if (effect == 77) {
+          expect(picker, findsNothing);
+        } else {
+          expect(
+            tester.widget<FoxyEntityPicker<dynamic>>(picker).delegate,
+            same(
+              effect == 28
+                  ? CreatureEntityPickerDelegates.creatureTemplate
+                  : ItemEntityPickerDelegates.glyphProperty,
+            ),
+          );
+        }
+        expect(vm.effectMiscValue0Group.collect(), 42);
+      }
       await tester.pumpWidget(const SizedBox());
       vm.dispose();
     },

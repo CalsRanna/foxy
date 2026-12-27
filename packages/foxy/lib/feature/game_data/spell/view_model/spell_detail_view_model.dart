@@ -929,10 +929,10 @@ class SpellDetailViewModel with FieldControllerMixin {
     void sync() {
       final type = effect.collect();
       final auraType = aura.collect();
-      final (editor, editorB) = SpellEnums.miscValueEditors(type, auraType);
+      final (spec, specB) = SpellEnums.miscValueSpecs(type, auraType);
       // Restore partial drafts before the page observes the new mode.
-      misc.configure(editor);
-      miscB.configure(editorB);
+      misc.configure(spec.editor);
+      miscB.configure(specB.editor);
       effectSignal.value = type;
       auraSignal.value = auraType;
     }

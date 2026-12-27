@@ -5,7 +5,6 @@ import 'package:foxy/app/catalog/table_display_names.dart';
 import 'package:foxy/app/router/route_resolver.routes.g.dart';
 import 'package:foxy/app/router/router.gr.dart';
 import 'package:foxy/app/router/router_menu.dart';
-import 'package:foxy/feature/game_data/semantics/game_data_field_semantics.dart';
 
 /// Result of resolving a physical table (and optional key values) to a Foxy
 /// route and menu.
@@ -126,9 +125,7 @@ final class RouteResolver {
 
     final parentSpec = _singleParentSpecFor(normalized);
     if (parentSpec != null) {
-      final parentId = _isSignedColumn(normalized, parentSpec.parentColumn)
-          ? id.abs()
-          : id;
+      final parentId = parentSpec.signedParent ? id.abs() : id;
       final parentResolved = resolveById(parentSpec.parentTable, parentId);
       if (parentResolved == null) return null;
       return ResolvedRoute(
@@ -431,7 +428,7 @@ final class RouteResolver {
   ) {
     final rawId = lowered[spec.parentColumn.toLowerCase()];
     if (rawId == null) return null;
-    final id = _isSignedColumn(table, spec.parentColumn) ? rawId.abs() : rawId;
+    final id = spec.signedParent ? rawId.abs() : rawId;
     final resolved = resolveById(spec.parentTable, id);
     if (resolved == null) return null;
     return ResolvedRoute(
@@ -449,14 +446,6 @@ final class RouteResolver {
     final String text => int.tryParse(text.trim()),
     _ => null,
   };
-
-  static bool _isSignedColumn(String normalizedTable, String column) =>
-      GameDataFieldSemantics.values[normalizedTable]?.entries.any(
-        (entry) =>
-            entry.key.toLowerCase() == column.toLowerCase() &&
-            entry.value.reference?.matchMode == ReferenceMatchMode.signed,
-      ) ??
-      false;
 
   static Map<String, int> _lowercaseIntValues(Map<String, Object?> input) {
     final result = <String, int>{};

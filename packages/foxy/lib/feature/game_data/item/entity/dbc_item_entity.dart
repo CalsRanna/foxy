@@ -1,3 +1,4 @@
+import 'package:foxy/feature/game_data/item/semantics/item_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game/definition.dart';
 
@@ -13,10 +14,16 @@ class DbcItemEntity with _DbcItemEntityMixin {
   final int id;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues('物品类别', values: ItemEnums.itemClassOptions)
   @FoxyFullField('ClassID')
   final int classId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.conditional(
+    '物品子类别',
+    dependsOn: ['classId'],
+    branches: ItemFieldSemantics.subclass,
+  )
   @FoxyFullField('SubclassID')
   final int subclassId;
 
@@ -28,10 +35,19 @@ class DbcItemEntity with _DbcItemEntityMixin {
   final int material;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.reference(
+    '物品显示',
+    table: 'foxy.dbc_item_display_info',
+    column: 'ID',
+  )
   @FoxyFullField('DisplayInfoID')
   final int displayInfoId;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '装备位置',
+    values: ItemEnums.itemInventoryTypeOptions,
+  )
   @FoxyFullField('InventoryType')
   final int inventoryType;
 

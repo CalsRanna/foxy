@@ -7,6 +7,7 @@ import 'package:foxy/feature/game_data/quest/semantics/quest_field_semantics.dar
 import 'package:foxy/feature/game_data/rule/semantics/condition_field_semantics.dart';
 import 'package:foxy/feature/game_data/rule/semantics/disable_field_semantics.dart';
 import 'package:foxy/feature/game_data/rule/semantics/smart_script_field_semantics.dart';
+import 'package:foxy/feature/game_data/spell/semantics/spell_field_semantics.dart';
 import 'package:foxy/feature/game_data/spell/semantics/spell_group_field_semantics.dart';
 import 'package:foxy/feature/game_data/spell/semantics/spell_item_enchantment_field_semantics.dart';
 import 'package:foxy/feature/game_data/world/semantics/achievement_field_semantics.dart';

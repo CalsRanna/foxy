@@ -1,6 +1,7 @@
 // Spell enum constant definitions
 
 import 'package:foxy_game/src/definition/integer_field_spec.dart';
+import 'package:foxy_game/src/definition/spell_flags.dart';
 
 abstract final class SpellEnums {
   /// Only HandleAuraModStat accepts -2 as a second all-stats value.
@@ -870,52 +871,118 @@ abstract final class SpellEnums {
     23: '生命高于75%',
   };
 
+  /// SpellEffects.cpp and SpellInfo.cpp read MiscValue according to Effect.
+  static const effectMiscFields = <int, IntegerFieldSpec<SpellMiscReference>>{
+    28: IntegerReferenceFieldSpec(
+      '生物ID',
+      reference: SpellMiscReference.creature,
+    ),
+    30: IntegerEnumFieldSpec('资源类型', options: energizePowerTypeOptions),
+    38: IntegerEnumFieldSpec('驱散类型', options: spellDispelTypeOptions),
+    44: IntegerReferenceFieldSpec('技能ID', reference: SpellMiscReference.skill),
+    56: IntegerReferenceFieldSpec(
+      '宠物ID',
+      reference: SpellMiscReference.creature,
+    ),
+    74: IntegerReferenceFieldSpec('雕文ID', reference: SpellMiscReference.glyph),
+    77: IntegerNumberFieldSpec('脚本参数'),
+    83: IntegerReferenceFieldSpec(
+      '决斗旗帜ID',
+      reference: SpellMiscReference.gameObject,
+    ),
+    118: IntegerReferenceFieldSpec('技能ID', reference: SpellMiscReference.skill),
+  };
+
+  static const effectMiscBFields = <int, IntegerFieldSpec<SpellMiscReference>>{
+    28: IntegerNumberFieldSpec('召唤属性ID'),
+  };
+
+  /// SpellAuraEffects.cpp reads these parameters only on aura effects.
+  static const auraMiscFields = <int, IntegerFieldSpec<SpellMiscReference>>{
+    13: IntegerFlagsFieldSpec(
+      '法术学派掩码',
+      flags: SpellFlags.spellSchoolMaskOptions,
+    ),
+    87: IntegerFlagsFieldSpec(
+      '法术学派掩码',
+      flags: SpellFlags.spellSchoolMaskOptions,
+    ),
+    174: IntegerFlagsFieldSpec(
+      '法术学派掩码',
+      flags: SpellFlags.spellSchoolMaskOptions,
+    ),
+    182: IntegerFlagsFieldSpec(
+      '法术学派掩码',
+      flags: SpellFlags.spellSchoolMaskOptions,
+    ),
+    237: IntegerFlagsFieldSpec(
+      '法术学派掩码',
+      flags: SpellFlags.spellSchoolMaskOptions,
+    ),
+    238: IntegerFlagsFieldSpec(
+      '法术学派掩码',
+      flags: SpellFlags.spellSchoolMaskOptions,
+    ),
+    22: IntegerFlagsFieldSpec('抗性掩码', flags: SpellFlags.spellSchoolMaskOptions),
+    83: IntegerFlagsFieldSpec('抗性掩码', flags: SpellFlags.spellSchoolMaskOptions),
+    101: IntegerFlagsFieldSpec(
+      '抗性掩码',
+      flags: SpellFlags.spellSchoolMaskOptions,
+    ),
+    142: IntegerFlagsFieldSpec(
+      '抗性掩码',
+      flags: SpellFlags.spellSchoolMaskOptions,
+    ),
+    143: IntegerFlagsFieldSpec(
+      '抗性掩码',
+      flags: SpellFlags.spellSchoolMaskOptions,
+    ),
+    29: IntegerEnumFieldSpec('属性ID', options: modStatOptions),
+    80: IntegerEnumFieldSpec('属性ID', options: statTypeOptions),
+    137: IntegerEnumFieldSpec('属性ID', options: statTypeOptions),
+    175: IntegerEnumFieldSpec('属性ID', options: statsEnumOptions),
+    212: IntegerEnumFieldSpec('属性ID', options: statsEnumOptions),
+    219: IntegerEnumFieldSpec('属性ID', options: statsEnumOptions),
+    268: IntegerEnumFieldSpec('属性ID', options: statsEnumOptions),
+    36: IntegerEnumFieldSpec('变形形态', options: shapeshiftFormOptions),
+    107: IntegerEnumFieldSpec('法术修正操作', options: spellModOpOptions),
+    108: IntegerEnumFieldSpec('法术修正操作', options: spellModOpOptions),
+    30: IntegerReferenceFieldSpec('技能ID', reference: SpellMiscReference.skill),
+    75: IntegerNumberFieldSpec('语言ID'),
+    78: IntegerReferenceFieldSpec(
+      '坐骑生物ID',
+      reference: SpellMiscReference.creature,
+    ),
+    98: IntegerReferenceFieldSpec('技能ID', reference: SpellMiscReference.skill),
+  };
+
+  static const auraMiscBFields = <int, IntegerFieldSpec<SpellMiscReference>>{
+    174: IntegerEnumFieldSpec('属性ID', options: statsEnumOptions),
+    182: IntegerEnumFieldSpec('属性ID', options: statsEnumOptions),
+    220: IntegerEnumFieldSpec('属性ID', options: statsEnumOptions),
+  };
+
   static bool isAuraEffect(int effect) => switch (effect) {
     6 || 27 || 35 || 65 || 119 || 128 || 129 || 143 => true,
     _ => false,
   };
 
-  /// Editors for (EffectMiscValue, EffectMiscValueB) in one effect slot.
-  static (IntegerFieldEditor, IntegerFieldEditor) miscValueEditors(
-    int effect,
-    int aura,
-  ) {
-    const number = IntegerFieldEditor.number;
-    const choice = IntegerFieldEditor.enumValue;
-    const flags = IntegerFieldEditor.flags;
-    if (!isAuraEffect(effect)) {
-      return switch (effect) {
-        30 || 38 => (choice, number),
-        74 => (IntegerFieldEditor.reference, number),
-        _ => (number, number),
-      };
-    }
-    return switch (aura) {
-      174 || 182 => (flags, choice),
-      220 => (number, choice),
-      13 ||
-      22 ||
-      83 ||
-      87 ||
-      101 ||
-      142 ||
-      143 ||
-      237 ||
-      238 => (flags, number),
-      29 ||
-      36 ||
-      80 ||
-      107 ||
-      108 ||
-      137 ||
-      175 ||
-      212 ||
-      219 ||
-      268 => (choice, number),
-      _ => (number, number),
-    };
+  static (
+    IntegerFieldSpec<SpellMiscReference>,
+    IntegerFieldSpec<SpellMiscReference>,
+  )
+  miscValueSpecs(int effect, int aura) {
+    final isAura = isAuraEffect(effect);
+    return (
+      (isAura ? auraMiscFields[aura] : effectMiscFields[effect]) ??
+          const IntegerNumberFieldSpec('杂项值'),
+      (isAura ? auraMiscBFields[aura] : effectMiscBFields[effect]) ??
+          const IntegerNumberFieldSpec('杂项值B'),
+    );
   }
 }
+
+enum SpellMiscReference { creature, gameObject, glyph, skill }
 
 // Source: AzerothCore SharedDefines.h, SpellDefines.h, SpellAuraDefines.h,
 // UnitDefines.h

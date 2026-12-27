@@ -123,6 +123,9 @@ final class FoxyRouteRegistryGenerator implements Generator {
               table: tabTable,
               parentTable: parent.table,
               parentColumn: linkColumns.single,
+              signedParent: tabEntity.signedColumns.contains(
+                linkColumns.single,
+              ),
             ),
           );
           continue;
@@ -154,6 +157,9 @@ final class FoxyRouteRegistryGenerator implements Generator {
               table: tabTable,
               parentTable: parent.table,
               parentColumn: tabEntity.keyFields.single.column,
+              signedParent: tabEntity.signedColumns.contains(
+                tabEntity.keyFields.single.column,
+              ),
             ),
           );
           continue;
@@ -308,10 +314,12 @@ final class FoxyRouteRegistryGenerator implements Generator {
       ..writeln('final class GeneratedSingleParentFallbackSpec {')
       ..writeln('  final String parentTable;')
       ..writeln('  final String parentColumn;')
+      ..writeln('  final bool signedParent;')
       ..writeln()
       ..writeln('  const GeneratedSingleParentFallbackSpec({')
       ..writeln('    required this.parentTable,')
       ..writeln('    required this.parentColumn,')
+      ..writeln('    this.signedParent = false,')
       ..writeln('  });')
       ..writeln('}')
       ..writeln()
@@ -460,8 +468,11 @@ final class FoxyRouteRegistryGenerator implements Generator {
         )
         ..writeln(
           '      parentColumn: ${dartStringLiteral(fallback.parentColumn)},',
-        )
-        ..writeln('    ),');
+        );
+      if (fallback.signedParent) {
+        buffer.writeln('      signedParent: true,');
+      }
+      buffer.writeln('    ),');
     }
 
     buffer
@@ -595,10 +606,12 @@ final class _SingleParentFallback {
   final String table;
   final String parentTable;
   final String parentColumn;
+  final bool signedParent;
 
   const _SingleParentFallback({
     required this.table,
     required this.parentTable,
     required this.parentColumn,
+    required this.signedParent,
   });
 }

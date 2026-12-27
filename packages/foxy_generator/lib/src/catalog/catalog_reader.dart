@@ -157,6 +157,7 @@ final class CatalogReader {
 
         final keyFields = <CatalogKeyField>[];
         final columnsByField = <String, String>{};
+        final signedColumns = <String>{};
         final body = declaration.body;
         if (body is BlockClassBody) {
           for (final member in body.members) {
@@ -167,6 +168,17 @@ final class CatalogReader {
             if (fieldAnnotation == null) continue;
             final physicalColumn = _firstPositionalString(fieldAnnotation);
             if (physicalColumn == null || physicalColumn.isEmpty) continue;
+            final meaning = findAnnotation(member, const {
+              'FoxyFieldMeaning.reference',
+              'FoxyFieldMeaning',
+            });
+            final negative = namedArgument(
+              meaning?.arguments,
+              'negativeMeaning',
+            );
+            if (negative != null && negative is! NullLiteral) {
+              signedColumns.add(physicalColumn);
+            }
             final isKey = _namedBoolArgument(fieldAnnotation, 'key') ?? false;
             for (final variable in member.fields.variables) {
               final fieldName = variable.name.lexeme;
@@ -189,6 +201,7 @@ final class CatalogReader {
           libRelativePath: libRelativePath,
           keyFields: keyFields,
           columnsByField: columnsByField,
+          signedColumns: signedColumns,
         );
       }
     }

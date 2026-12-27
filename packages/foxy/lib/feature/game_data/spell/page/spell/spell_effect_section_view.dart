@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:foxy/feature/game_data/item/entity/glyph_property_entity.dart';
+import 'package:foxy/feature/game_data/creature/picker/creature_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/spell/picker/spell_entity_picker_delegates.dart';
 import 'package:foxy/feature/game_data/spell/view_model/spell_detail_view_model.dart';
+import 'package:foxy/feature/game_data/world/picker/world_entity_picker_delegates.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
@@ -44,8 +45,7 @@ class SpellEffectSectionView extends StatelessWidget {
           2 => viewModel.effectAura2Signal.value,
           _ => 0,
         };
-        final miscOptions = _miscValueOptions(effectValue, auraValue);
-        final miscBOptions = _miscValueBOptions(effectValue, auraValue);
+        final (misc, miscB) = SpellEnums.miscValueSpecs(effectValue, auraValue);
 
         // Controllers by index
         final effCtrl = switch (i) {
@@ -286,23 +286,21 @@ class SpellEffectSectionView extends StatelessWidget {
             FoxyFormRow.detail(
               children: [
                 FoxyFormItem(
-                  label: _miscValueLabel(effectValue, auraValue),
+                  label: misc.label,
                   child: _MiscValueInput(
-                    title:
-                        '$title · ${_miscValueLabel(effectValue, auraValue)}',
+                    title: '$title · ${misc.label}',
                     placeholder: 'EffectMiscValue$i',
                     group: miscValueGroup,
-                    options: miscOptions,
+                    spec: misc,
                   ),
                 ),
                 FoxyFormItem(
-                  label: _miscValueBLabel(effectValue, auraValue),
+                  label: miscB.label,
                   child: _MiscValueInput(
-                    title:
-                        '$title · ${_miscValueBLabel(effectValue, auraValue)}',
+                    title: '$title · ${miscB.label}',
                     placeholder: 'EffectMiscValueB$i',
                     group: miscValueBGroup,
-                    options: miscBOptions,
+                    spec: miscB,
                   ),
                 ),
               ],
@@ -395,164 +393,57 @@ class SpellEffectSectionView extends StatelessWidget {
       },
     );
   }
-
-  /// Dynamic label for MiscValueB
-  String _miscValueBLabel(int effect, int aura) {
-    if (effect == 0) return '杂项值B';
-    if (SpellEnums.isAuraEffect(effect)) {
-      return switch (aura) {
-        174 || 182 || 220 => '属性ID',
-        _ => '杂项值B',
-      };
-    }
-    return '杂项值B';
-  }
-
-  /// Returns the enum options for MiscValueB
-  _MiscValueOptions? _miscValueBOptions(int effect, int aura) {
-    if (effect == 0) return null;
-    if (SpellEnums.isAuraEffect(effect)) {
-      return switch (aura) {
-        174 || 182 || 220 => _MiscValueEnumPicker(SpellEnums.statsEnumOptions),
-        _ => null,
-      };
-    }
-    return null;
-  }
-
-  /// Returns the dynamic MiscValue label for the Effect/EffectAura pair
-  String _miscValueLabel(int effect, int aura) {
-    if (effect == 0) return '杂项值';
-    if (SpellEnums.isAuraEffect(effect)) {
-      return switch (aura) {
-        13 || 87 || 174 || 182 || 237 || 238 => '法术学派掩码',
-        22 || 83 || 101 || 142 || 143 => '抗性掩码',
-        29 || 80 || 137 || 175 || 212 || 219 || 268 => '属性ID',
-        30 || 98 => '技能ID',
-        36 => '变形形态',
-        75 => '语言ID',
-        78 => '坐骑生物ID',
-        107 || 108 => '法术修正操作',
-        _ => '杂项值',
-      };
-    }
-    return switch (effect) {
-      28 => '生物ID',
-      30 => '资源类型',
-      38 => '驱散类型',
-      44 => '技能ID',
-      56 => '宠物ID',
-      74 => '雕文ID',
-      77 => '脚本参数',
-      83 => '决斗旗帜ID',
-      118 => '技能ID',
-      _ => '杂项值',
-    };
-  }
-
-  /// Returns the enum options for MiscValue.
-  _MiscValueOptions? _miscValueOptions(int effect, int aura) {
-    if (effect == 0) return null;
-    if (SpellEnums.isAuraEffect(effect)) {
-      return switch (aura) {
-        13 ||
-        22 ||
-        83 ||
-        87 ||
-        101 ||
-        142 ||
-        143 ||
-        174 ||
-        182 ||
-        237 ||
-        238 => _MiscValueFlagPicker(SpellFlags.spellSchoolMaskOptions),
-        29 => _MiscValueEnumPicker(SpellEnums.modStatOptions),
-        80 || 137 => _MiscValueEnumPicker(SpellEnums.statTypeOptions),
-        175 ||
-        212 ||
-        219 ||
-        268 => _MiscValueEnumPicker(SpellEnums.statsEnumOptions),
-        36 => _MiscValueEnumPicker(SpellEnums.shapeshiftFormOptions),
-        107 || 108 => _MiscValueEnumPicker(SpellEnums.spellModOpOptions),
-        _ => null,
-      };
-    }
-    return switch (effect) {
-      30 => _MiscValueEnumPicker(
-        SpellEnums.energizePowerTypeOptions,
-      ), // ENERGIZE
-      38 => _MiscValueEnumPicker(SpellEnums.spellDispelTypeOptions), // DISPEL
-      74 => _MiscValueEntityPicker(
-        // APPLY_GLYPH — GlyphProperties.dbc ID
-        ItemEntityPickerDelegates.glyphProperty,
-      ),
-      _ => null,
-    };
-  }
 }
 
-class _MiscValueEntityPicker extends _MiscValueOptions {
-  final FoxyEntityPickerDelegate<BriefGlyphPropertyEntity> delegate;
-  const _MiscValueEntityPicker(this.delegate);
-}
-
-class _MiscValueEnumPicker extends _MiscValueOptions {
-  final Map<int, String> items;
-  const _MiscValueEnumPicker(this.items);
-}
-
-class _MiscValueFlagPicker extends _MiscValueOptions {
-  final List<FlagItem> flags;
-  const _MiscValueFlagPicker(this.flags);
-}
-
-/// Dynamically switches between number input, EnumPicker, FlagPicker, and
-/// EntityPicker based on the ViewModel group's active editor mode.
 class _MiscValueInput extends StatelessWidget {
   final String title;
   final IntFieldControllerGroup group;
-  final _MiscValueOptions? options;
+  final IntegerFieldSpec<SpellMiscReference> spec;
   final String placeholder;
 
   const _MiscValueInput({
     required this.title,
     required this.placeholder,
     required this.group,
-    this.options,
+    required this.spec,
   });
 
   @override
-  Widget build(BuildContext context) {
-    return switch ((group.editor, options)) {
-      (IntegerFieldEditor.flags, _MiscValueFlagPicker(:final flags)) =>
-        FoxyFlagPicker(
-          controller: group.flagController,
-          flags: flags,
-          title: title,
-          placeholder: placeholder,
-        ),
-      (IntegerFieldEditor.enumValue, _MiscValueEnumPicker(:final items)) =>
-        FoxyEnumPicker<int>(
-          title: title,
-          controller: group.enumController,
-          options: items,
-          placeholder: placeholder,
-        ),
-      (IntegerFieldEditor.reference, _MiscValueEntityPicker(:final delegate)) =>
-        FoxyEntityPicker<BriefGlyphPropertyEntity>(
-          controller: group.numberController,
-          delegate: delegate,
-          placeholder: placeholder,
-        ),
-      _ => FoxyNumberInput<int>(
-        placeholder: placeholder,
-        controller: group.numberController,
+  Widget build(BuildContext context) => switch (spec) {
+    IntegerFlagsFieldSpec(:final flags) => FoxyFlagPicker(
+      controller: group.flagController,
+      flags: flags,
+      title: title,
+      placeholder: placeholder,
+    ),
+    IntegerEnumFieldSpec(:final options) => FoxyEnumPicker<int>(
+      title: title,
+      controller: group.enumController,
+      options: options,
+      placeholder: placeholder,
+    ),
+    IntegerReferenceFieldSpec(:final reference) => switch (reference) {
+      SpellMiscReference.creature => _picker(
+        CreatureEntityPickerDelegates.creatureTemplate,
       ),
-    };
-  }
-}
+      SpellMiscReference.gameObject => _picker(
+        WorldEntityPickerDelegates.gameObjectTemplate,
+      ),
+      SpellMiscReference.glyph => _picker(
+        ItemEntityPickerDelegates.glyphProperty,
+      ),
+      SpellMiscReference.skill => _picker(SpellEntityPickerDelegates.skillLine),
+    },
+    IntegerNumberFieldSpec() => FoxyNumberInput<int>(
+      placeholder: placeholder,
+      controller: group.numberController,
+    ),
+  };
 
-/// Tri-state input modes for MiscValue.
-sealed class _MiscValueOptions {
-  const _MiscValueOptions();
+  Widget _picker<T>(FoxyEntityPickerDelegate<T> delegate) =>
+      FoxyEntityPicker<T>(
+        controller: group.numberController,
+        delegate: delegate,
+        placeholder: placeholder,
+      );
 }
