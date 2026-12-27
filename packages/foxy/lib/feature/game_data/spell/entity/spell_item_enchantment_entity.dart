@@ -1,3 +1,4 @@
+import 'package:foxy/feature/game_data/spell/semantics/spell_item_enchantment_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game/definition.dart';
 
@@ -15,12 +16,24 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   final int charges;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.enumValues(
+    '附魔效果 0',
+    values: SpellItemEnchantmentConstants.spellItemEnchantmentEffectTypeOptions,
+  )
   @FoxyFullField('Effect0')
   final int effect0;
 
+  @FoxyFieldMeaning.enumValues(
+    '附魔效果 1',
+    values: SpellItemEnchantmentConstants.spellItemEnchantmentEffectTypeOptions,
+  )
   @FoxyFullField('Effect1')
   final int effect1;
 
+  @FoxyFieldMeaning.enumValues(
+    '附魔效果 2',
+    values: SpellItemEnchantmentConstants.spellItemEnchantmentEffectTypeOptions,
+  )
   @FoxyFullField('Effect2')
   final int effect2;
 
@@ -42,12 +55,27 @@ class SpellItemEnchantmentEntity with _SpellItemEnchantmentEntityMixin {
   @FoxyFullField('EffectPointsMax2')
   final int effectPointsMax2;
 
+  @FoxyFieldMeaning.conditional(
+    '附魔参数 0',
+    dependsOn: ['effect0'],
+    branches: SpellItemEnchantmentFieldSemantics.argument,
+  )
   @FoxyFullField('EffectArg0')
   final int effectArg0;
 
+  @FoxyFieldMeaning.conditional(
+    '附魔参数 1',
+    dependsOn: ['effect1'],
+    branches: SpellItemEnchantmentFieldSemantics.argument,
+  )
   @FoxyFullField('EffectArg1')
   final int effectArg1;
 
+  @FoxyFieldMeaning.conditional(
+    '附魔参数 2',
+    dependsOn: ['effect2'],
+    branches: SpellItemEnchantmentFieldSemantics.argument,
+  )
   @FoxyFullField('EffectArg2')
   final int effectArg2;
 

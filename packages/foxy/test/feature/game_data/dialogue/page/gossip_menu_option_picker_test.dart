@@ -288,11 +288,12 @@ class _FakeGossipMenuRepository extends GossipMenuRepository {
 
 class _FakeVendorRepository extends NpcVendorRepository {
   @override
-  Future<int> countVendorLists({int entry = 0}) async =>
+  Future<int> countVendorLists({int entry = 0, String name = ''}) async =>
       (await getVendorLists(entry: entry)).length;
 
   @override
   Future<List<VendorListSummary>> getVendorLists({
+    String name = '',
     int entry = 0,
     int page = 1,
   }) async => [

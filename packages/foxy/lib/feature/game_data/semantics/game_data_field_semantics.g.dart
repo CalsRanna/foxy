@@ -4216,6 +4216,63 @@ abstract final class GameDataFieldSemantics {
           column: 'ID',
         ),
       ),
+      'Effect0': ColumnSemantics.enumValues(
+        label: '附魔效果 0',
+        values: {
+          0: '无效果',
+          1: '战斗触发法术',
+          2: '武器伤害',
+          3: '装备法术',
+          4: '抗性',
+          5: '属性',
+          6: '图腾武器伤害',
+          7: '使用法术',
+          8: '棱彩插槽',
+        },
+      ),
+      'Effect1': ColumnSemantics.enumValues(
+        label: '附魔效果 1',
+        values: {
+          0: '无效果',
+          1: '战斗触发法术',
+          2: '武器伤害',
+          3: '装备法术',
+          4: '抗性',
+          5: '属性',
+          6: '图腾武器伤害',
+          7: '使用法术',
+          8: '棱彩插槽',
+        },
+      ),
+      'Effect2': ColumnSemantics.enumValues(
+        label: '附魔效果 2',
+        values: {
+          0: '无效果',
+          1: '战斗触发法术',
+          2: '武器伤害',
+          3: '装备法术',
+          4: '抗性',
+          5: '属性',
+          6: '图腾武器伤害',
+          7: '使用法术',
+          8: '棱彩插槽',
+        },
+      ),
+      'EffectArg0': ColumnSemantics.conditional(
+        label: '附魔参数 0',
+        dependsOn: ['Effect0'],
+        branches: SpellItemEnchantmentFieldSemantics.argument,
+      ),
+      'EffectArg1': ColumnSemantics.conditional(
+        label: '附魔参数 1',
+        dependsOn: ['Effect1'],
+        branches: SpellItemEnchantmentFieldSemantics.argument,
+      ),
+      'EffectArg2': ColumnSemantics.conditional(
+        label: '附魔参数 2',
+        dependsOn: ['Effect2'],
+        branches: SpellItemEnchantmentFieldSemantics.argument,
+      ),
       'Flags': ColumnSemantics.flags(
         label: '附魔标志',
         flags: [
@@ -7526,6 +7583,11 @@ abstract final class GameDataFieldSemantics {
       ),
     },
     'trainer': {
+      'Requirement': ColumnSemantics.conditional(
+        label: '学习要求',
+        dependsOn: ['Type', 'Requirement'],
+        branches: TrainerFieldSemantics.requirement,
+      ),
       'Type': ColumnSemantics.enumValues(
         label: '训练师类型',
         values: {0: '职业训练师', 1: '坐骑训练师', 2: '专业技能训练师', 3: '宠物训练师'},

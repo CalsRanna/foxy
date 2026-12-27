@@ -22,7 +22,8 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
     ).count();
   }
 
-  Future<int> countVendorLists({int entry = 0}) => _vendorLists(entry).count();
+  Future<int> countVendorLists({int entry = 0, String name = ''}) =>
+      _vendorLists(entry, name).count();
 
   @override
   Future<NpcVendorEntity> createNpcVendor(int entry) async {
@@ -122,13 +123,13 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
 
   Future<List<VendorListSummary>> getVendorLists({
     int entry = 0,
+    String name = '',
     int page = 1,
   }) async {
-    final rows = await _vendorLists(entry)
-        .orderBy('entry')
-        .limit(kPageSize)
-        .offset((page - 1) * kPageSize)
-        .get();
+    final rows = await _vendorLists(
+      entry,
+      name,
+    ).orderBy('nv.entry').limit(kPageSize).offset((page - 1) * kPageSize).get();
     return [
       for (final row in rows)
         (entry: row['entry'] as int, rows: row['rowCount'] as int),
@@ -195,9 +196,16 @@ class NpcVendorRepository with RepositoryMixin, _NpcVendorRepositoryMixin {
   }
 
   // Standalone vendor lists need not have a matching creature template.
-  QueryBuilder _vendorLists(int entry) {
-    var builder = laconic.table(_table).where('entry', 0, comparator: '>');
-    if (entry != 0) builder = builder.where('entry', entry);
-    return builder.select(['entry', 'count(*) as rowCount']).groupBy('entry');
+  QueryBuilder _vendorLists(int entry, String name) {
+    var builder = _globalQuery(
+      entry: name,
+      item: '',
+      extendedCost: 0,
+      includeNames: false,
+    ).where('nv.entry', 0, comparator: '>');
+    if (entry != 0) builder = builder.where('nv.entry', entry);
+    return builder
+        .select(['nv.entry', 'count(*) as rowCount'])
+        .groupBy('nv.entry');
   }
 }

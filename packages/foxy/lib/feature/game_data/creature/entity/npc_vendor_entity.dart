@@ -70,6 +70,8 @@ extension BriefNpcVendorEntityDisplay on BriefNpcVendorEntity {
   String get displayCreatureName =>
       creatureLocaleName.isNotEmpty ? creatureLocaleName : creatureName;
 
-  String get displayName =>
-      itemLocaleName.isNotEmpty ? itemLocaleName : itemName;
+  String get displayName {
+    if (item < 0) return '商品列表 #${-item}';
+    return itemLocaleName.isNotEmpty ? itemLocaleName : itemName;
+  }
 }

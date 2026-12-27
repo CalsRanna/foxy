@@ -438,6 +438,66 @@ void main() {
             '${edge.targetTable}.${edge.targetColumn}',
       ];
 
+      test(
+        'trainer zero has no requirement and only professions require spells',
+        () {
+          List<String> requirement(int type, int id) => targets(
+            'trainer',
+            'Requirement',
+            {'Type': type, 'Requirement': id},
+          );
+          expect(requirement(2, 101), ['foxy.dbc_spell.ID']);
+          expect(requirement(2, 0), isEmpty);
+          for (final type in [0, 1, 3, 99]) {
+            expect(requirement(type, 101), isEmpty);
+          }
+          final field =
+              GameDataFieldSemantics.values['trainer']!['Requirement']!;
+          String? label(int type, int value) =>
+              field.describeForRow('Requirement', {
+                    'Type': type,
+                    'Requirement': value,
+                  })['valueLabel']
+                  as String?;
+          expect(label(2, 0), '无');
+          expect(label(0, 1), '战士');
+          expect(label(3, 1), '战士');
+          expect(label(1, 1), '人类');
+        },
+      );
+
+      test('each enchantment argument uses its own effect and ID domain', () {
+        const table = 'foxy.dbc_spell_item_enchantment';
+        for (var slot = 0; slot < 3; slot++) {
+          final arg = 'EffectArg$slot';
+          final effect = 'Effect$slot';
+          final columns = GameDataFieldSemantics.values[table]!;
+          expect(columns[effect]!.values[4], '抗性');
+          final field = columns[arg]!;
+          expect(field.dependsOn, [effect]);
+          for (final type in [1, 3, 7]) {
+            expect(targets(table, arg, {effect: type, arg: 38}), [
+              'foxy.dbc_spell.ID',
+            ]);
+          }
+          for (final type in [0, 2, 4, 5, 6, 8, 99]) {
+            expect(targets(table, arg, {effect: type, arg: 38}), isEmpty);
+          }
+          expect(
+            field.describeForRow(arg, {effect: 4, arg: 2})['valueLabel'],
+            '火焰',
+          );
+          expect(
+            field.describeForRow(arg, {effect: 5, arg: 38})['valueLabel'],
+            '攻击强度',
+          );
+          expect(
+            field.describeForRow(arg, {effect: 5, arg: 28})['valueLabel'],
+            isNull,
+          );
+        }
+      });
+
       test('initial actions distinguish spells, items and raw values', () {
         List<String> action(int type) => targets(
           'playercreateinfo_action',

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/creature/picker/creature_entity_picker_delegates.dart';
+import 'package:foxy/feature/game_data/creature/picker/npc_vendor_picker_sources.dart';
 import 'package:foxy/feature/game_data/creature/view_model/npc_vendor_detail_view_model.dart';
 import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
 import 'package:foxy/shared/ui/form/foxy_detail_form_scope.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy/shared/ui/picker/foxy_signed_entity_picker.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 /// Main form view for standalone `npc_vendor` detail page.
@@ -56,9 +58,10 @@ class NpcVendorDetailView extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '物品',
-              child: FoxyEntityPicker(
-                delegate: ItemEntityPickerDelegates.itemTemplate,
+              label: '物品或列表',
+              child: FoxySignedEntityPicker(
+                positiveSource: NpcVendorPickerSources.item,
+                negativeSource: NpcVendorPickerSources.vendorList,
                 controller: viewModel.itemController,
                 placeholder: 'item',
               ),

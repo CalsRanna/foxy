@@ -1,3 +1,4 @@
+import 'package:foxy/feature/game_data/creature/semantics/trainer_field_semantics.dart';
 import 'package:foxy_annotation/foxy_annotation.dart';
 import 'package:foxy_game/definition.dart';
 
@@ -21,6 +22,11 @@ class TrainerEntity with _TrainerEntityMixin {
   final int type;
 
   @FoxyBriefField()
+  @FoxyFieldMeaning.conditional(
+    '学习要求',
+    dependsOn: ['type', 'requirement'],
+    branches: TrainerFieldSemantics.requirement,
+  )
   @FoxyFullField('Requirement')
   final int requirement;
 

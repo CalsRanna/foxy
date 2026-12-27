@@ -112,8 +112,9 @@ class _NpcVendorListPageState extends State<NpcVendorListPage>
             cell: (_, item) => Text(item.slot.toString()),
           ),
           FoxyTableColumn.flex(
-            label: '物品',
+            label: '物品或列表',
             cell: (context, item) {
+              if (item.item < 0) return Text(item.displayName);
               final color = FoxyTheme.itemQualityColorOf(
                 context,
                 item.itemQuality,

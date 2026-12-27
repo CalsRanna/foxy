@@ -4,9 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:foxy/app/router/router.dart';
 import 'package:foxy/feature/game_data/creature/entity/npc_vendor_entity.dart';
 import 'package:foxy/feature/game_data/creature/page/creature_template/npc_vendor_view.dart';
+import 'package:foxy/feature/game_data/creature/page/npc_vendor/npc_vendor_detail_view.dart';
 import 'package:foxy/feature/game_data/creature/repository/npc_vendor_repository.dart';
+import 'package:foxy/feature/game_data/creature/view_model/npc_vendor_detail_view_model.dart';
 import 'package:foxy/feature/game_data/creature/view_model/npc_vendor_linked_list_view_model.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
+import 'package:foxy/shared/ui/picker/foxy_signed_entity_picker.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -15,6 +18,66 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   tearDown(() async => GetIt.instance.reset());
+
+  testWidgets(
+    'negative vendor rows open the list source and preserve their sign on confirm and cancel',
+    (tester) async {
+      GetIt.instance.registerSingleton<NpcVendorRepository>(
+        _FakeNpcVendorRepository(),
+      );
+      GetIt.instance.registerSingleton(FoxyStateViewModel());
+      final vm = NpcVendorDetailViewModel();
+      addTearDown(vm.dispose);
+      await vm.initSignals(
+        key: const NpcVendorKey(entry: 1, item: -77, extendedCost: 0),
+      );
+      tester.view.physicalSize = const Size(1400, 860);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        ShadApp(
+          home: Scaffold(body: NpcVendorDetailView(viewModel: vm)),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final search = find.descendant(
+        of: find.byType(FoxySignedEntityPicker),
+        matching: find.byIcon(LucideIcons.search),
+      );
+      for (final action in ['取消', '确定']) {
+        await tester.tap(search);
+        await tester.pumpAndSettle();
+        expect(find.text('选择后写入负值'), findsOneWidget);
+        await tester.tap(find.text('重置'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('78'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(action).last);
+        await tester.pumpAndSettle();
+        expect(vm.itemController.collect(), action == '取消' ? -77 : -78);
+      }
+    },
+  );
+
+  testWidgets('linked vendor edits use the original signed row key', (
+    tester,
+  ) async {
+    final repo = _FakeNpcVendorRepository();
+    final vm = await _pumpVendorView(tester, repo);
+    await _secondaryTapText(tester, '商品列表 #77');
+    await tester.tap(find.text('编辑'));
+    await tester.pumpAndSettle();
+    expect(find.byType(FoxySignedEntityPicker), findsOneWidget);
+    expect(vm.itemController.collect(), -77);
+    vm.itemController.init(-78);
+    await vm.persist();
+    expect(repo.updates, [
+      (const NpcVendorKey(entry: 1, item: -77, extendedCost: 0), -78),
+    ]);
+    await tester.tap(find.widgetWithText(ShadButton, '取消'));
+    await tester.pumpAndSettle();
+  });
 
   testWidgets(
     'Vendor context menu captures triggering row key even when selectedKey is mutated or cleared',
@@ -131,9 +194,32 @@ Future<void> _secondaryTapText(WidgetTester tester, String text) async {
 class _FakeNpcVendorRepository extends NpcVendorRepository {
   final destroyedKeys = <NpcVendorKey>[];
   final loadedKeys = <NpcVendorKey>[];
+  final updates = <(NpcVendorKey, int)>[];
 
   @override
-  Future<int> countNpcVendors(int entry) async => 2;
+  Future<void> updateNpcVendor(
+    NpcVendorKey originalKey,
+    NpcVendorEntity npcVendor,
+  ) async {
+    updates.add((originalKey, npcVendor.item));
+  }
+
+  @override
+  Future<int> countNpcVendors(int entry) async => 3;
+
+  @override
+  Future<int> countVendorLists({int entry = 0, String name = ''}) async =>
+      entry == 0 ? 2 : 1;
+
+  @override
+  Future<List<VendorListSummary>> getVendorLists({
+    int entry = 0,
+    int page = 1,
+    String name = '',
+  }) async => [
+    for (final id in [77, 78])
+      if (entry == 0 || entry == id) (entry: id, rows: 2),
+  ];
 
   @override
   Future<void> destroyNpcVendor(NpcVendorKey key) async {
@@ -159,6 +245,7 @@ class _FakeNpcVendorRepository extends NpcVendorRepository {
       itemName: '灰烬使者',
       itemQuality: 5,
     ),
+    BriefNpcVendorEntity(entry: 1, slot: 3, item: -77),
   ];
 
   @override

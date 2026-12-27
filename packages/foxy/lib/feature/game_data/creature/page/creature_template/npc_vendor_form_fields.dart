@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:foxy/feature/game_data/creature/picker/creature_entity_picker_delegates.dart';
+import 'package:foxy/feature/game_data/creature/picker/npc_vendor_picker_sources.dart';
 import 'package:foxy/feature/game_data/item/picker/item_entity_picker_delegates.dart';
 import 'package:foxy/shared/form/field_controller.dart';
 import 'package:foxy/shared/ui/form/foxy_number_input.dart';
 import 'package:foxy/shared/ui/picker/foxy_entity_picker.dart';
+import 'package:foxy/shared/ui/picker/foxy_signed_entity_picker.dart';
 import 'package:foxy_ui/foxy_ui.dart';
 
 /// Dialog form fields for the `npc_vendor` sub-tab ([NpcVendorView] inside
@@ -60,9 +62,10 @@ class NpcVendorFormFields extends StatelessWidget {
               ),
             ),
             FoxyFormItem(
-              label: '物品',
-              child: FoxyEntityPicker(
-                delegate: ItemEntityPickerDelegates.itemTemplate,
+              label: '物品或列表',
+              child: FoxySignedEntityPicker(
+                positiveSource: NpcVendorPickerSources.item,
+                negativeSource: NpcVendorPickerSources.vendorList,
                 controller: itemController,
                 placeholder: 'item',
               ),

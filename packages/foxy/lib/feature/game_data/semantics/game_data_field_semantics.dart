@@ -1,4 +1,5 @@
 import 'package:foxy/feature/game_data/creature/semantics/npc_vendor_field_semantics.dart';
+import 'package:foxy/feature/game_data/creature/semantics/trainer_field_semantics.dart';
 import 'package:foxy/feature/game_data/dialogue/semantics/gossip_menu_option_field_semantics.dart';
 import 'package:foxy/feature/game_data/item/semantics/item_field_semantics.dart';
 import 'package:foxy/feature/game_data/loot/semantics/loot_field_semantics.dart';
@@ -7,6 +8,7 @@ import 'package:foxy/feature/game_data/rule/semantics/condition_field_semantics.
 import 'package:foxy/feature/game_data/rule/semantics/disable_field_semantics.dart';
 import 'package:foxy/feature/game_data/rule/semantics/smart_script_field_semantics.dart';
 import 'package:foxy/feature/game_data/spell/semantics/spell_group_field_semantics.dart';
+import 'package:foxy/feature/game_data/spell/semantics/spell_item_enchantment_field_semantics.dart';
 import 'package:foxy/feature/game_data/world/semantics/achievement_field_semantics.dart';
 import 'package:foxy/feature/game_data/world/semantics/game_object_field_semantics.dart';
 import 'package:foxy/feature/game_data/world/semantics/player_create_info_action_field_semantics.dart';

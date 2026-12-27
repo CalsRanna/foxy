@@ -231,6 +231,14 @@ void main() {
       ]);
       expect(await repository.countVendorLists(entry: 77), 1);
       expect(await repository.getVendorLists(entry: 99), isEmpty);
+      expect(await repository.getVendorLists(name: '渔夫'), [
+        (entry: 10, rows: 2),
+      ]);
+      expect(await repository.countVendorLists(entry: 11, name: '渔夫'), 0);
+      expect(
+        (await repository.getBriefNpcVendors(77)).single.displayName,
+        '商品列表 #10',
+      );
     },
   );
 
