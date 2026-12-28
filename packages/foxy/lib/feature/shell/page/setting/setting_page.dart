@@ -13,10 +13,12 @@ import 'package:foxy/feature/data_sync/page/icon_extract_dialog.dart';
 import 'package:foxy/feature/data_sync/page/mpq_export_dialog.dart';
 import 'package:foxy/feature/data_sync/view_model/data_sync_state_view_model.dart';
 import 'package:foxy/feature/shell/page/component/directory_setting_row.dart';
+import 'package:foxy/feature/shell/page/component/feedback_dialog.dart';
 import 'package:foxy/feature/shell/page/component/update_dialog.dart';
 import 'package:foxy/feature/shell/page/setting/font_family_picker_dialog.dart';
 import 'package:foxy/feature/shell/page/setting/setting_section_card.dart';
 import 'package:foxy/feature/shell/page/setting/setting_theme_controls.dart';
+import 'package:foxy/feature/shell/use_case/collect_feedback_diagnostics_use_case.dart';
 import 'package:foxy/feature/shell/view_model/database_session_view_model.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
@@ -505,6 +507,15 @@ class _SettingPageState extends State<SettingPage> {
           ),
         ),
         SettingItem(
+          title: SettingEntry.feedback.title,
+          description: '提交缺陷报告或功能建议，自动附带环境诊断信息与错误日志。',
+          trailing: FoxyButton.outline(
+            size: FoxyButtonSize.sm,
+            onPressed: _showFeedbackDialog,
+            child: Text(SettingEntry.feedback.actionLabel),
+          ),
+        ),
+        SettingItem(
           title: SettingEntry.changelog.title,
           description: '在 GitHub 查看各版本的发布说明与变更记录。',
           trailing: FoxyButton.outline(
@@ -802,6 +813,23 @@ class _SettingPageState extends State<SettingPage> {
       context: context,
       barrierDismissible: false,
       builder: (context) => DbcExportDialog(vm: dataSync.dbcExport),
+    );
+  }
+
+  void _showFeedbackDialog() {
+    final collector =
+        GetIt.instance.isRegistered<CollectFeedbackDiagnosticsUseCase>()
+        ? GetIt.instance.get<CollectFeedbackDiagnosticsUseCase>()
+        : CollectFeedbackDiagnosticsUseCase(
+            configUtil: GetIt.instance.get<ConfigUtil>(),
+            loadAppVersion: () async => updateViewModel.currentVersion.value,
+          );
+    final localeEnabled = stateViewModel.localeEnabled.value;
+    DialogUtil.show<void>(
+      context: context,
+      builder: (context) => FeedbackDialog(
+        loadDiagnostics: () => collector.execute(localeEnabled: localeEnabled),
+      ),
     );
   }
 

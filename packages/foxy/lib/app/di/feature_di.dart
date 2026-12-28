@@ -15,6 +15,7 @@ import 'package:foxy/feature/agent/use_case/agent_read_only_data_source.dart';
 import 'package:foxy/feature/agent/use_case/load_record_context_summary_use_case.dart';
 import 'package:foxy/feature/agent/view_model/agent_provider_state_view_model.dart';
 import 'package:foxy/feature/agent/view_model/agent_view_model.dart';
+import 'package:foxy/feature/data_sync/model/dbc_sync_progress.dart';
 import 'package:foxy/feature/data_sync/repository/dbc_export_repository.dart';
 import 'package:foxy/feature/data_sync/use_case/check_dbc_reminder_use_case.dart';
 import 'package:foxy/feature/data_sync/use_case/combined_export_use_case.dart';
@@ -35,6 +36,7 @@ import 'package:foxy/feature/integrity/view_model/integrity_check_view_model.dar
 import 'package:foxy/feature/shell/repository/setting_repository.dart';
 import 'package:foxy/feature/shell/repository/version_repository.dart';
 import 'package:foxy/feature/shell/use_case/bootstrap_application_use_case.dart';
+import 'package:foxy/feature/shell/use_case/collect_feedback_diagnostics_use_case.dart';
 import 'package:foxy/feature/shell/use_case/global_entity_search_use_case.dart';
 import 'package:foxy/feature/shell/view_model/bootstrap_workflow_view_model.dart';
 import 'package:foxy/feature/shell/view_model/dashboard_read_view_model.dart';
@@ -42,9 +44,11 @@ import 'package:foxy/feature/shell/view_model/database_session_view_model.dart';
 import 'package:foxy/feature/shell/view_model/more_read_view_model.dart';
 import 'package:foxy/feature/shell/view_model/setup_status_view_model.dart';
 import 'package:foxy/feature/shell/view_model/update_view_model.dart';
+import 'package:foxy/shared/platform/foxy_build.dart';
 import 'package:foxy/shared/state/foxy_state_view_model.dart';
 import 'package:foxy_core/foxy_core.dart';
 import 'package:get_it/get_it.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 abstract final class FeatureDi {
   static void register(GetIt getIt) {
@@ -103,6 +107,24 @@ abstract final class FeatureDi {
         featureRepository: getIt.get<FeatureRepository>(),
         settingRepository: getIt.get<SettingRepository>(),
         versionRepository: getIt.get<VersionRepository>(),
+      ),
+    );
+    getIt.registerLazySingleton(
+      () => CollectFeedbackDiagnosticsUseCase(
+        configUtil: getIt.get<ConfigUtil>(),
+        versionRepository: getIt.get<VersionRepository>(),
+        loadAppVersion: () async {
+          final info = await PackageInfo.fromPlatform();
+          return FoxyBuild.versionLabel(info);
+        },
+        loadDbcSummary: () async {
+          if (Database.instance.config == null) return null;
+          final checks = await getIt.get<DbcSyncUtil>().checkTables();
+          final imported = checks
+              .where((item) => item.state == DbcTableState.ready)
+              .length;
+          return (imported, checks.length);
+        },
       ),
     );
     getIt.registerLazySingleton(

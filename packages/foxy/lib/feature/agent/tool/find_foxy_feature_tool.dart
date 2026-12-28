@@ -264,6 +264,8 @@ final class FindFoxyFeatureTool extends AgentTool {
         '打开「${entry.title}」开关，优先显示本地化表中的文本。检测到本地化表时可以使用。',
       SettingEntry.autoUpdateCheck =>
         '打开「${entry.title}」开关后，应用启动时会在后台静默检查新版本（每 24 小时最多一次）；关闭后仍可在「关于 Foxy」手动检查更新。',
+      SettingEntry.feedback =>
+        '在「${entry.title}」点击「${entry.actionLabel}」，选择反馈类型并填写标题与描述；系统会自动采集环境诊断信息与脱敏后的错误日志，支持前往 GitHub 提交或一键复制内容。',
       SettingEntry.dbcReminder =>
         '打开「${entry.title}」开关后，启动时如检测到尚未导入的 DBC 表会弹出提醒；关闭后不再提醒。',
       SettingEntry.themeMode => '在「${entry.title}」选择「跟随系统」「浅色」或「深色」切换界面外观。',
@@ -328,7 +330,15 @@ final class FindFoxyFeatureTool extends AgentTool {
         'Releases',
         'changelog',
       ],
-      SettingEntry.projectPage => const ['GitHub', '问题反馈'],
+      SettingEntry.feedback => const [
+        '反馈',
+        '提交 Bug',
+        '缺陷报告',
+        '功能建议',
+        '错误日志',
+        '报错反馈',
+      ],
+      SettingEntry.projectPage => const ['GitHub', '源码', '项目主页'],
     };
     return _FeatureEntry(
       entry.title,
